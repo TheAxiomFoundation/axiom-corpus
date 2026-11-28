@@ -979,7 +979,7 @@ running any of them on that scope. A selector that is only on disk or only
 staged does not count; a selector main committed after your branch point counts
 only once you merge or rebase main; and a checkout these scripts do not read,
 for example a worktree whose `data/corpus` links into the corpus they use,
-counts only when you run them from it or through its link.
+counts only when you run them from it or spell their paths through its link.
 
 **Signing.** `scripts/sign_release_scopes.sh` signs the draft's primary scopes
 that the predecessor lacks. It skips a base scope the predecessor also has as a
@@ -1104,7 +1104,7 @@ checkouts and of no other:
    stands at such a guarded place, or comes after a link at one, is refused
    rather than followed (see "Which artifact paths a tool checks", item 1). A
    tool takes the working directory as its physical path, so a `cd` through a
-   link adds no checkout here; spell the artifact path through the link instead.
+   link adds no checkout here; spell the path itself through the link instead.
 
 **Which selectors count.** The tracked selectors of those checkouts, and the
 selectors the run itself is given: dedup's canonical and target selectors,
@@ -1159,8 +1159,9 @@ predecessor. A base is known to a tool once one of these marks it.
    previous report of this script. Just before the write the content, place and
    directory rules run again, in that order, with the roots found afresh and
    before any directory is made, and the report replaces the path without
-   following a link at its name (limit 14). `/dev/null` is not a regular file,
-   so it is refused: the report has no "drop" mode.
+   following a link at its name. Repair follows links above that name
+   (limit 14). `/dev/null` is not a regular file, so it is refused: the report
+   has no "drop" mode.
 4. The signer's predecessor argument: byte for byte the committed selector the
    draft names first in its description, and, when HEAD has a merge base with
    main, at one of those merge bases with the same bytes.
@@ -1263,7 +1264,8 @@ Each limit lies outside one part of the definition above, named in brackets.
     `--release`) spelled through a checkout's linked `manifests` is held by the
     checkout the link leads into, so only that checkout's selectors are read on
     its account, not those of the checkout that holds the link. Run the tool
-    from the checkout that commits the base, or through its link; commit and
+    from the checkout that commits the base, or spell the tool's artifact
+    paths through that checkout's `data` or `data/corpus` link; commit and
     merge a base's selector before others run tools over that corpus.
 16. [Selectors, other readers] Three other readers of tracked selectors read
     the working tree, not HEAD: `selector_lineage.load_tracked_selectors` (the
