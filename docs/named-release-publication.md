@@ -947,11 +947,12 @@ writes a new version or moves, rewrites or unlinks an artifact:
   report path before it reads `--release` or fetches anything, runs the content,
   place and directory checks again just before it writes the report, before it
   makes any directory, and writes the report to a temporary file that replaces
-  the path, so it never writes through a link. Its rewrites of `--release`,
-  `manifests/**/*.yaml` and `SIGNING-COMMANDS.md` are not guarded. It must read
-  the release's scopes to plan the repair, so its scope and artifact refusals
-  come after it fetches and reads every scope the release selects, and before
-  its first move, rewrite or unlink.
+  the path's own directory entry, so it never writes through a link at the
+  report's name. It follows links above that name (limit 14). Its rewrites of
+  `--release`, `manifests/**/*.yaml` and `SIGNING-COMMANDS.md` are not guarded.
+  It must read the release's scopes to plan the repair, so its scope and
+  artifact refusals come after it fetches and reads every scope the release
+  selects, and before its first move, rewrite or unlink.
 
 On the command line, consolidation and composition read the
 `manifests/releases` of the checkout `resolver.cli_repo` finds from `--base`
@@ -1016,9 +1017,10 @@ selectors in the project environment (`uv run python`). It reads a draft's
 description as the selector parser does: a value that is not a string is turned
 into one, as the CI lineage guard reads it. It moves to the toplevel that
 `git rev-parse --show-toplevel` names, with exported `GIT_DIR` and
-`GIT_WORK_TREE` followed, and its own git commands follow them too, while its
-selector reads ignore them. So it reads the HEAD of the checkout it signs only
-when both variables, if exported, name one checkout's `.git` and working tree
+`GIT_WORK_TREE` followed. Its own git commands follow them too, its merge-base
+check of the predecessor included; only its read of the selectors committed at
+HEAD ignores them. So it reads the HEAD of the checkout it signs only when both
+variables, if exported, name one checkout's `.git` and working tree
 (the threat model's Terms and limit 11). A base the draft leaves out does not
 stop the script. The lineage check reports it as a dropped base, or as a dropped
 pair when the cut drops the pair whole. For a base the predecessor does not
@@ -1048,8 +1050,9 @@ are.
   `GIT_COMMON_DIR`, `GIT_INDEX_FILE` and `GIT_CEILING_DIRECTORIES` ignored;
   markers on disk play no part. The signer is the exception: it moves to the
   toplevel that `git rev-parse --show-toplevel` prints with the inherited
-  variables, and its own git commands follow them, while its selector reads
-  ignore them. So with `GIT_DIR` and `GIT_WORK_TREE` exported to one checkout's
+  variables, and its own git commands follow them, its merge-base check of the
+  predecessor included; only its read of the selectors committed at HEAD ignores
+  them. So with `GIT_DIR` and `GIT_WORK_TREE` exported to one checkout's
   `.git` and working tree, it signs that checkout, by its HEAD; exported
   otherwise, see limit 11.
 - A *tracked selector* of a checkout is a `*.json` file committed at HEAD under
@@ -1093,14 +1096,15 @@ checkouts and of no other:
    builder, the working directory's checkout.
 3. The checkout that physically holds each of the run's scope artifact paths
    (below), each of dedup's two selector files, and repair's `--release`.
-4. Each checkout that holds a link on one of those paths, or on the working
-   directory, as the tool spells it: a directory symlink at one of its guarded
-   places that the spelled path passes through. Such a checkout is found by the
-   resolver's rules, which recognise a checkout by `src/axiom_corpus` or
-   `.axiom/corpus-locks` on disk and follow any inherited `GIT_*` variables
-   (limit 11). A path on which a symlinked file stands at such a guarded place,
-   or comes after a link at one, is refused rather than followed (see "Which
-   artifact paths a tool checks", item 1).
+4. Each checkout that holds a link on one of those paths, as the tool spells it:
+   a directory symlink at one of its guarded places that the spelled path passes
+   through. Such a checkout is found by the resolver's rules, which recognise a
+   checkout by `src/axiom_corpus` or `.axiom/corpus-locks` on disk and follow
+   any inherited `GIT_*` variables (limit 11). A path on which a symlinked file
+   stands at such a guarded place, or comes after a link at one, is refused
+   rather than followed (see "Which artifact paths a tool checks", item 1). A
+   tool takes the working directory as its physical path, so a `cd` through a
+   link adds no checkout here; spell the artifact path through the link instead.
 
 **Which selectors count.** The tracked selectors of those checkouts, and the
 selectors the run itself is given: dedup's canonical and target selectors,
@@ -1119,9 +1123,9 @@ predecessor. A base is known to a tool once one of these marks it.
    jurisdiction, document class and version. A link at a guarded place on it
    must lead into a checkout; to share a corpus kept elsewhere, make that
    directory part of an axiom-corpus checkout. Each file dedup or CA promotion
-   rewrites in place, and each file in the sources repair moves (repair rewrites
-   each as it moves it), must have one link. Only these rewritten files are
-   checked for hard links; a tool's source paths are not (limit 8). Repair also
+   rewrites in place, and each file in the sources repair moves (repair may
+   rewrite each as it moves it), must have one link. A tool checks only these
+   files for hard links, not its source paths (limit 8). Repair also
    refuses a new scope's path that already exists and a symlink in the sources
    it moves. A path that leads through a symlinked file standing at a guarded
    place of a checkout the resolver recognises, or reached through a link at
@@ -1155,8 +1159,8 @@ predecessor. A base is known to a tool once one of these marks it.
    previous report of this script. Just before the write the content, place and
    directory rules run again, in that order, with the roots found afresh and
    before any directory is made, and the report replaces the path without
-   following a link. `/dev/null` is not a regular file, so it is refused: the
-   report has no "drop" mode.
+   following a link at its name (limit 14). `/dev/null` is not a regular file,
+   so it is refused: the report has no "drop" mode.
 4. The signer's predecessor argument: byte for byte the committed selector the
    draft names first in its description, and, when HEAD has a merge base with
    main, at one of those merge bases with the same bytes.
@@ -1182,10 +1186,10 @@ Each limit lies outside one part of the definition above, named in brackets.
    composer refuses a rewrite under the cut's own name, and only the signer
    compares its predecessor with main; the CI lineage guard sees an edit of a
    pinned selector only.
-8. [Paths] Hard links on paths a tool does not rewrite. Only the files a tool
-   rewrites are checked for hard links (item 1); its source paths are not: the
-   sources of composition and consolidation, the files repair reads and then
-   unlinks, and dedup's canonical files and base paths.
+8. [Paths] Hard links on paths a tool neither rewrites nor moves. A tool checks
+   for hard links only the files it rewrites in place or moves (item 1), not its
+   source paths: the sources of composition and consolidation, the files repair
+   reads and then unlinks, and dedup's canonical files and base paths.
 9. [Paths] Rewrites outside the scope artifacts: the signer's writes, and
    repair's rewrites of its `--release` selector, `manifests/**/*.yaml` and
    `SIGNING-COMMANDS.md`, which follow links and write into shared files.
