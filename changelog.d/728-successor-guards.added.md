@@ -39,8 +39,10 @@ report path that lies at or below a corpus, lock or selector place of `--repo`,
 of the checkout that physically holds it, or of a checkout that holds a link at
 one of its guarded places on the path as spelled, wherever that place leads, and
 one below an entry that is not a directory; one that is not a regular file
-(`/dev/null` included), and one over a file it did not write, and never writes
-the report through a link. The composer refuses to rewrite a tracked selector.
+(`/dev/null` included), and one over a file it did not write. It replaces the
+report's own directory entry, so it never writes through a link at that name,
+though it follows links above that name. The composer refuses to rewrite a
+tracked selector.
 The CA builder refuses a base in its selector and in-place promotion of a base.
 The signer checks that its predecessor is the committed selector the draft names
 first and, when a merge base with main exists, that one of those merge bases has
