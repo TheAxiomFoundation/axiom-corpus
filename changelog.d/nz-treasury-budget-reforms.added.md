@@ -1,0 +1,1 @@
+Add source-first snapshots and bounded, verbatim extracts of the official Budget 2025 Working for Families abatement initiative and Budget 2026 temporary in-work tax credit initiative, with a new NZ release cut plan preserving the eight existing scopes. The cut plan does not establish publication, activation, or policy certification.

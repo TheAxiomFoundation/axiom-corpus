@@ -1,0 +1,58 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/nz/policy/2026-08-29-treasury-budget-reforms.json",
+      "sha256": "1a786a5db38a28c8efb93050f3d3813c5c70b6dea81b1ccf3b0303aa9a883ea9"
+    },
+    {
+      "path": "data/corpus/inventory/nz/policy/2026-08-29-treasury-budget-reforms.json",
+      "sha256": "065c154a86427d7ba5bf39cda628c0ef4dfdcc78c37bfb49e1b9e93d5e174979"
+    },
+    {
+      "path": "data/corpus/provisions/nz/policy/2026-08-29-treasury-budget-reforms.jsonl",
+      "sha256": "4c9443f48bfe6f8041bc176310e9c81e2dbf81341c47d571766324835b542e56"
+    },
+    {
+      "path": "data/corpus/sources/nz/policy/2026-08-29-treasury-budget-reforms/official-documents/nz-treasury-budget-2025-wff-abatement.pdf",
+      "sha256": "e6f1e2dcd14665f0728a9f7cf5cff736637ea94152337deb108c18094c9bedec"
+    },
+    {
+      "path": "data/corpus/sources/nz/policy/2026-08-29-treasury-budget-reforms/official-documents/nz-treasury-budget-2026-temporary-iwtc.pdf",
+      "sha256": "4e82abcf7ef2b605ff7cd6eb75a63826a2c6c18b84fd9cea1b2ceb9a19eda0ae"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "ff4579f88b86f2bb61704f991007b39296cf61d0",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --frozen axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-08-29-treasury-budget-reforms --manifest manifests/nz-treasury-budget-reform-documents.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "policy",
+  "generated_at": "2026-08-30T01:46:15.478816+00:00",
+  "jurisdiction": "nz",
+  "reasoning_logs": [
+    {
+      "path": "manifests/nz-treasury-budget-reform-documents.yaml",
+      "sha256": "739ebfccc0ad5c566dd57c0536106df1c66f1cbb2351c7d8ee153e4d11db84cb"
+    }
+  ],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "gN/kF550oRu4d+37phVgNxFn9gPKEEyz9n6KVmjuSePcfXP8rMmZNz/O0kxbA2ahYJI8z1y+KG+gG/NvWUSTCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-08-29-treasury-budget-reforms"
+}

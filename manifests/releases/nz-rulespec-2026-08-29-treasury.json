@@ -1,0 +1,52 @@
+{
+  "description": "Immutable cut plan for the two official Treasury Budget initiative passages needed by RuleSpec-NZ's WFF/IWTC reform comparison. Reuses every scope from nz-rulespec-2026-07-25 unchanged and adds only the 2026-08-29-treasury-budget-reforms NZ policy scope. Merging this selector to main triggers publication; activation is separate and requires a reviewed preview and deliberate approval.",
+  "name": "nz-rulespec-2026-08-29-treasury",
+  "quality_profile": "complete-expression-dates-v1",
+  "scopes": [
+    {
+      "document_class": "statute",
+      "jurisdiction": "nz",
+      "version": "2026-06-16-rulespec-nz-pco"
+    },
+    {
+      "document_class": "regulation",
+      "jurisdiction": "nz",
+      "version": "2026-06-16-rulespec-nz-pco"
+    },
+    {
+      "document_class": "district-plan",
+      "jurisdiction": "nz",
+      "version": "2026-07-18-wellington-district-plan"
+    },
+    {
+      "document_class": "statute",
+      "jurisdiction": "nz",
+      "version": "2026-07-19-rulespec-nz-pco"
+    },
+    {
+      "document_class": "regulation",
+      "jurisdiction": "nz",
+      "version": "2026-07-19-rulespec-nz-pco"
+    },
+    {
+      "document_class": "guidance",
+      "jurisdiction": "nz",
+      "version": "2026-07-20-rulespec-nz-guidance"
+    },
+    {
+      "document_class": "statute",
+      "jurisdiction": "nz",
+      "version": "2026-07-25-rulespec-nz-pco"
+    },
+    {
+      "document_class": "guidance",
+      "jurisdiction": "nz",
+      "version": "2026-07-25-rulespec-nz-guidance"
+    },
+    {
+      "document_class": "policy",
+      "jurisdiction": "nz",
+      "version": "2026-08-29-treasury-budget-reforms"
+    }
+  ]
+}
