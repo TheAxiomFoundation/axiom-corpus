@@ -133,9 +133,20 @@ Key rotation must preserve the retiring public key before replacing the current
 pair. Set `AXIOM_CORPUS_RELEASE_LEGACY_PUBLIC_KEYS` to a JSON array of retired
 public keys, then rotate `AXIOM_CORPUS_RELEASE_PRIVATE_KEY` and
 `AXIOM_CORPUS_RELEASE_PUBLIC_KEY` together. Legacy keys authenticate only prior
-immutable release objects during safe scope reuse. Newly published objects,
-R2 readback, and activation must verify with the current public key. Keep every
-retired key needed by a release that can supply an already published scope.
+immutable release objects: during safe scope reuse, and in the activation gate,
+for the stored objects of the releases an activation displaces. Newly published
+objects, R2 readback, and activation, including the gate's check of the
+incoming release, must verify with the current public key. Keep every retired
+key needed by a release that can supply an already published scope or that
+still serves a pair. The publisher, and the activation gate in activate mode,
+refuse a retired-key list that includes the current public key or names one
+key twice in different spellings (raw base64 and PEM, for example); the gate
+exits before it runs any check. The activation workflow passes
+`AXIOM_CORPUS_RELEASE_LEGACY_PUBLIC_KEYS` to both of its gate steps (see the
+gate's known limits under "Successor cuts"). Publication, and activation
+through that workflow, therefore fail from the moment the variable lists the
+retiring key until you rotate the pair, so rotate the pair right after
+setting the variable.
 
 9. Activation is a separate, deliberate step (`scripts/activate_release.py`, or
    `publish_corpus.py --activate`), because it moves serving and can displace
@@ -152,7 +163,12 @@ retired key needed by a release that can supply an already published scope.
    for only the pairs this release carries — recording each takeover in
    `corpus.scope_activation_history` — and refreshes `current_provision_counts`.
    Any error rolls the transaction back. Preview the takeover first with
-   `activate_release.py --dry-run`.
+   `activate_release.py --dry-run`. Neither `activate_release.py` nor
+   `publish_corpus.py --activate` runs the activation gate
+   (`scripts/check_release_gate.py`), and `--dry-run` prints the preview
+   without the gate's checks. Of the workflows, only the activation workflow
+   below runs the gate in activate mode; see the gate's known limits under
+   "Successor cuts".
 
 Publication retains the exact signed release object as a 30-day GitHub Actions
 artifact. When production credentials are available only to GitHub Actions,
@@ -469,6 +485,828 @@ Apply `20260927110000` by hand, as `postgres`, at a time of low traffic:
    `current_provision_counts`, as activation does; count reads wait for that
    refresh. Serving reads see the previous state until it commits. It took
    2.9 s on the 401,299-row copy and 7.3 s for the derivation at 1.52M rows.
+
+### Successor cuts
+
+A later cut of a layered line carries every base scope of its predecessor
+unchanged. A shared composer builds new cuts that way. The selector lineage
+check reports a cut that does not. Dedup
+(`scripts/deduplicate_release_selector.py`), consolidation
+(`scripts/consolidate_release_scopes.py`), composition
+(`scripts/compose_scope_versions.py`), repair
+(`scripts/repair_plan_cascade_self_containment.py`), the CA composite builder
+(`scripts/build_ca_rulespec_composite_scope.py`), the composer
+(`compose_successor`) and the signer (`scripts/sign_release_scopes.sh`) leave
+alone a scope that a selector they read marks as a base, and refuse one named
+as a primary scope. The threat model at the end of this section defines what
+each reads: the checkouts whose committed selectors count, the selectors a run
+is given, and the artifact paths it checks. Its stated limits list what lies
+outside that. Other scripts that rewrite a scope in place have no layer check
+yet: `scripts/self_contain_usc_scope.py`,
+`scripts/slim_us_recovery_statutes.py`,
+`scripts/repair_us_release_source_references.py`, `scripts/recover_ingest.py`,
+`scripts/recover_ingest_batch.py` and the extract writer in
+`src/axiom_corpus/corpus/usc.py`. Don't run them on a base scope; #1002
+tracks their guard.
+
+**Composing a cut.** `axiom_corpus.corpus.successors.compose_successor` builds
+a successor's `ReleaseManifest` from its predecessor's. Each change names
+scopes as `(jurisdiction, document_class, version)` tuples of strings:
+
+- `add`: new primary scopes.
+- `replace`: a map from a primary scope of the predecessor to a new version in
+  the same pair.
+- `remove`: primary scopes of the predecessor to drop.
+- `add_base`: a base scope for a pair the predecessor has no base for.
+
+Every base scope of the predecessor appears in the result as the same
+`ReleaseScope`. The successor inherits the predecessor's quality profile. Its
+scopes are sorted by `(jurisdiction, document_class, version)`. The composer
+writes no file. It raises `SuccessorError` when a change would:
+
+- replace or remove a base scope;
+- replace or remove a scope the predecessor does not select as a primary
+  scope;
+- add a scope the predecessor selects, in either layer;
+- replace a scope with its own version, or with a version the predecessor
+  already selects;
+- add a scope, or replace a scope with a version, that a tracked selector
+  marks as a base (`tracked_bases`, read from `releases_dir`);
+- list one scope more than once across `add`, `replace`, `remove` and
+  `add_base`, or select one scope twice;
+- add a base for a pair the predecessor already has a base for, or two bases
+  for one pair;
+- give the successor the predecessor's name, or no scope at all.
+
+Replacing a base is a reviewed release decision, which the composer does not
+make. The lineage baseline records it under `base_replacements`.
+
+The description must name the predecessor. The lineage check takes the first
+tracked selector a description names as the cut's predecessor ([Selector
+lineage](release-gate-policy.md#selector-lineage)). The composer resolves the
+description against the tracked selector names and the predecessor's, as the
+check does, and refuses it unless the first name it finds is the predecessor.
+It reads the names from `releases_dir`, the `manifests/releases` of the
+checkout the cut is committed to, and without it from the checkout the module
+is imported from. A tracked selector is one committed at HEAD: when
+`releases_dir` is a checkout's `manifests/releases`, the composer reads the
+selectors committed there, so a file the working tree hides (a sparse checkout,
+`skip-worktree`, an unstaged deletion or edit) still counts as committed, and
+an untracked or only staged file does not. Any other directory, inside a
+checkout or not, is read from disk as given, byte for byte, line endings kept,
+unless a rule below refuses it. A `releases_dir` that is a symlink, whose parent
+directory is one (such as a checkout's `manifests` linked to another
+checkout's), that is spelled with `..`, or that holds a `.git` entry or whose
+parent directory does (a nested repository or a gitfile at a checkout's
+`manifests` or `manifests/releases`) raises `ValueError`. One for which git
+names a toplevel that does not hold it as its `manifests/releases`, or in which
+git cannot run, while a `.git` entry sits two levels above it (such as under a
+`core.worktree` setting, or with a bare git directory at `manifests`), raises
+`FileNotFoundError`. In each case git would read another repository than the
+checkout's. These rules also refuse a selectors directory directly in, or two
+levels below, a git working tree's root, such as `<checkout>/scratch-releases`;
+no command line passes one. `GIT_CEILING_DIRECTORIES` is ignored, as `GIT_DIR`
+and `GIT_WORK_TREE` are. The directory the names come from must hold the
+predecessor's selector as given, and every `*.json` entry in it must be a file.
+Otherwise the call refuses, and a missing directory or one with no selector
+raises `FileNotFoundError`. A `tracked` argument replaces the names: a copy
+installed outside a checkout must pass it or `releases_dir`, and `tracked=()`
+checks the predecessor's name alone. A name already committed in that directory
+is accepted only for a cut that reproduces the committed file byte for byte.
+Otherwise the composer refuses, because a tracked selector is never rewritten.
+Cut a chain one commit at a time. With the default directory, or a
+`releases_dir` that is a checkout's, a cut whose predecessor's selector is not
+yet committed is refused (`commit the predecessor's selector first`): commit
+`cut1`, then cut `cut2` from it. When a cut adds or replaces a primary scope,
+the composer also reads the tracked base scopes from the same directory, unless
+`tracked_bases` replaces them. The names, the bases and the committed file the
+byte rule compares with are all read when the call runs, from the checkout
+`releases_dir` names, or from the checkout the module is imported from. A copy
+imported from one checkout and used for a cut in another, without
+`releases_dir`, reads the wrong selectors and compares with the wrong file;
+pass `releases_dir`, or `tracked` (a tracked name with no file to compare with
+is then refused).
+
+**Rendering.** `render_selector` returns the selector text a new cut commits.
+Keys are sorted at every level, with a two-space indent, JSON escapes for
+non-ASCII characters and a final newline. Each scope uses its one encoding:
+`"layer": "base"` for a base scope and no `layer` key for a primary scope.
+That is the layout of `us-rulespec-2026-11-11-cms-w6-federal-guidance`.
+`tests/test_successors.py` rebuilds that selector byte for byte from its
+predecessor:
+
+```python
+from pathlib import Path
+
+from axiom_corpus.corpus.releases import ReleaseManifest
+from axiom_corpus.corpus.successors import compose_successor, render_selector
+
+releases = Path("manifests/releases")
+predecessor = ReleaseManifest.load(releases / "us-rulespec-2026-10-27-ks-liheap.json")
+successor = compose_successor(
+    predecessor,
+    name="us-rulespec-2026-11-11-cms-w6-federal-guidance",
+    description=DESCRIPTION,  # the committed text; it names the predecessor first
+    add=[("us", "guidance", "2026-10-06-w6-federal-cms-guidance")],
+)
+text = render_selector(successor)  # the committed selector's bytes
+```
+
+On main at `7242a0229`, loading and re-rendering reproduces 85 of the 164
+tracked selectors byte for byte. The other 79 use other layouts. The builders
+under `scripts/repro/` that reproduce historical cuts keep their own code. Use
+the composer for new cuts.
+
+**Lineage findings.** The selector lineage check
+(`axiom_corpus.corpus.selector_lineage`) runs in the required `test (3.14)`
+job through `tests/test_selector_lineage_repository.py`. Three of the findings
+[Selector lineage](release-gate-policy.md#selector-lineage) lists compare base
+scopes. The first two compare each cut with its predecessor; the third
+compares every tracked selector:
+
+| Finding | Rule |
+| --- | --- |
+| dropped base (`DroppedBase`) | the cut still carries a pair whose base scope its predecessor selects, and does not select that base as the same base scope: it leaves the base out, selects another version as the pair's base, or selects the base's version as a primary scope |
+| layer changed (`LayerChanged`) | a scope the predecessor selects as a primary scope is a base scope in the cut |
+| layer conflict (`LayerConflict`) | a scope one tracked selector selects as a base scope and another as a primary scope, unless a dropped base or layer changed finding already names it; no record allows it |
+
+A cut that drops a pair whole gets a dropped pair finding and no dropped base
+finding. A base scope added to a pair whose predecessor has no base is not a
+finding. The usual fix for a dropped base is to carry it unchanged. The fix for
+a layer change is to keep the scope primary. A new base for the pair takes a
+version the predecessor does not select, and the old base leaves the cut. A
+failing check prints each finding with its fix.
+
+**Base replacements.** A cut that serves a pair over a different base is a
+reviewed release decision. Record it in the optional `base_replacements`
+section of `manifests/selector-lineage-baseline.yaml`, and pin both selectors
+under `selector_digests`:
+
+```yaml
+base_replacements:
+  - selector: <the cut>
+    predecessor: <its predecessor>
+    pair: us/statute
+    replaced: "<the predecessor's base version>"
+    replaced_by: us/statute/<the cut's base version>
+    listed_on: <the date of the decision>
+    reason: <the decision, and why the new base replaces the old one>
+```
+
+Every field is required. Entries are sorted by selector, then pair, with one
+entry per selector and pair. `replaced_by` must be a scope of the same pair
+with a version other than `replaced`. The entry allows the dropped base when
+both selectors match their pins, the entry's predecessor is the cut's
+predecessor, that predecessor's base for the pair has the `replaced` version,
+the cut selects `replaced_by` as a base scope, and the cut no longer selects
+the `replaced` version. An entry that no longer holds is a baseline error,
+which fails the check. A layer change has no record, in either direction: a
+cut that keeps the replaced base as a primary scope fails even with an entry.
+A base that leaves a pair the cut carries without a new base has no record
+either. The check holds an entry built in code, rather than loaded from the
+file, to the same rules: keyed by its own selector and pair, with `replaced_by`
+in that pair. The tracked baseline has no `base_replacements` section, and the
+loader reads an absent section as empty.
+
+**Activation gate.** The activation workflow
+(`.github/workflows/activate-release.yml`) runs
+`scripts/check_release_gate.py --mode activate` in its preview job and again
+before it activates. Four of the gate's checks read scope layers, and its
+active-state preview reports the base of each release that activation
+displaces:
+
+- `cut_plan_provenance` reads each scope's layer from the cut plan,
+  `manifests/releases/<release>.json` as it stands in the working tree of
+  the checkout the gate runs in, parsing each scope as the selector loader
+  does, and from the signed object. It fails on a scope that one side marks
+  as a base and the other as a primary scope. Mirror mode runs this check
+  too. The threat model's stated limits list this reader among those that
+  read the working tree rather than HEAD.
+- The preview adds `current_base_version` to each pair whose active
+  release it reads: that release's base version for the pair, or null
+  when the release serves the pair without a base. It reads the base and
+  the pair's versions from the stored release object, and the publication
+  time from that object's row (`corpus.release_objects.created_at`, which
+  is not signed). It uses a stored object only when the object names the
+  release the row was looked up under, its recomputed content digest is
+  the row's `content_sha256`, and it verifies: the schema, which keeps
+  scope layers to `axiom-corpus/release-object/v4` and requires a v4
+  object to mark a base scope, the content and selector digests, and the
+  Ed25519 signature. The stored object of a release that activation
+  displaces may verify under the current release public key or under a
+  retired key listed in `AXIOM_CORPUS_RELEASE_LEGACY_PUBLIC_KEYS`, as
+  prior objects do in safe scope reuse. A stored object that fails any of
+  this fails every active-state check. The preview looks stored objects
+  up when a row with `changes` true names a release, and asks for the
+  incoming release's stored object too. When the database returns that
+  object, it must verify under the current key alone. The preview
+  function does not need the incoming release to be stored, so the
+  database may return none. The gate then verifies no stored copy of the
+  incoming release, and the rows carry no `incoming_published_at`:
+  `scope_monotonicity` fails each pair whose proof needs publication times
+  and passes a pair whose newest ordered version is newer than the active
+  release's newest version for the pair (a strict advance), provided every
+  version that only one of the two releases keeps is ordered; unordered
+  versions both releases keep are left out. `object_identity` verifies the
+  signed object the gate was given under the current key in every case.
+  The preview leaves `current_base_version` out when the displaced
+  release's stored object carries no version of the pair.
+- The live preview holds each row the database returns to the preview
+  function's five columns: `jurisdiction`, `document_class`,
+  `current_release_name`, `current_content_sha256` and `changes`. A row
+  with any other field, such as `current_versions`, or without one of the
+  five, fails every active-state check, so the database response cannot
+  supply the versions, base or publication times the gate derives from
+  verified stored objects. The stored-object lookup must return the
+  stored object of every release a row names as displaced, which
+  `corpus.active_scope_pointer`'s foreign key to `corpus.release_objects`
+  guarantees; a missing one fails every active-state check. Its response
+  must be a list of rows with exactly the query's four columns,
+  `release_name`, `content_sha256`, `published_at` and `release_object`,
+  each naming a release identity the query asked for as two non-empty
+  strings, and none twice. No two rows may share a `release_name` or a
+  `content_sha256`, which the table's primary key and unique constraint
+  rule out. Any other response fails every active-state check.
+- `base_carry_forward` fails when activation would stop serving the base of a
+  release it displaces. A pair passes when its active release serves no base
+  there, or when the incoming release selects the same version as the pair's
+  base scope. A base version that the incoming release selects as a primary
+  scope does not count. Otherwise the gate reads
+  `manifests/selector-lineage-baseline.yaml` from the checkout it runs in and
+  looks up the pair's `base_replacements` entry whose `selector` is the
+  incoming release. The pair passes only when the entry's `replaced` is the
+  active base, its `replaced_by` is the base scope the incoming release
+  selects for the pair, the incoming release no longer selects the `replaced`
+  version in either layer, and the incoming release's `selector_digests` pin
+  equals its signed `selector_sha256`. The gate reads the baseline only for a
+  pair that needs such an entry.
+- `base_only_pair` fails when the incoming release selects a base and no
+  primary scope for a pair, and the release it displaces there serves a
+  primary scope. The check subtracts only the active base from the active
+  versions, so an incoming base that relabels an active primary version fails
+  too. It reads no lineage baseline, and no entry waives it.
+- `primary_frontier` fails when activation would move a pair's newest
+  primary scope back, for a pair where the release it displaces serves a
+  base or the incoming release selects one. It leaves each side's base out
+  and compares the newest primary version on each side, ordered as
+  `scope_monotonicity` orders versions. So a base dated after the primary
+  scopes, whether new, carried or a recorded replacement, cannot hide a
+  dropped newest primary scope. A pair passes without an ordering proof when
+  the incoming release still selects every active primary scope there. The
+  check leaves a pair with no base on either side to `scope_monotonicity`,
+  and a pair the incoming release selects only a base for to
+  `base_only_pair`. It compares versions, never publication times. A cut
+  that folds a pair's newest primary scope into a newer base fails this
+  check, and passes only with `--allow-regression`, when the newest primary
+  scope it still selects there orders before the folded one. A cut that
+  also adds a newer primary scope passes this check without the flag: an
+  active release serving base B under primary scopes P1 and P2, replaced by
+  a cut that selects base B_NEW under P1 and P3, with P3 ordered after P2,
+  moves the newest primary scope forward. That cut still needs a
+  `base_replacements` entry to pass `base_carry_forward`.
+
+The three new checks run in activate mode only, each in a guard of its own:
+an error, such as a lineage baseline that does not load or repeats a
+mapping key, fails that check alone with `<check> could not run`. When the
+preview lookup raises a `KeyError`, `TypeError`, `ValueError` or
+`RuntimeError`, each reports `active-state evidence unavailable`.
+`base_carry_forward` and `base_only_pair` never set a warning, so
+`--allow-regression` softens neither. It turns a proven `primary_frontier`
+regression into a warning, as it does for `scope_monotonicity`; an evidence
+failure in either check stays a failure. All three read the preview rows
+through the same rules: each pair they check needs exactly one row with a
+boolean `changes`, and a row that displaces a release needs a non-empty
+`current_versions` list of version strings and a `current_base_version`
+field, whose non-null value must be one of `current_versions`. A row with
+`changes` false (the pair already serves the incoming release) displaces
+nothing and passes. So does a row with a null `current_release_name` (no
+release serves the pair) that carries no evidence of an active release:
+`current_versions` absent or empty, and `current_base_version`,
+`current_content_sha256` and `current_published_at` absent or null. A
+null-name row with any such evidence fails `base_carry_forward` and
+`primary_frontier`, and `base_only_pair` for a base-only pair, because the
+preview returns a null name only for a pair that has no active pointer.
+`scope_monotonicity` is unchanged: it fails a null-name row that lacks
+`current_versions` or gives a value that is not a list, and skips one whose
+`current_versions` is any list. A `base_replacements`
+entry clears `base_carry_forward` only for the cut it names as its
+`selector`. The gate compares the entry's `replaced` with the base of the
+release it displaces, whichever release that is, and never with the bases
+of cuts in between.
+
+A restore cut keeps the active release's primary scopes of a pair and adds a
+base under them. It passes `base_carry_forward` when the active release serves
+no base for the pair. `scope_monotonicity` orders every signed version of a
+pair, bases included. A base older than every primary scope leaves both
+frontiers at the newest primary scope, so the check takes its frontier-tie
+branch. Its branch for a cut that keeps every active version applies only when
+none of those versions parses as a dated version key. The tie branch needs
+both releases' publication timestamps and reports a regression when the
+incoming release's is earlier than the active release's. `primary_frontier`
+passes the restore, which keeps every active primary scope.
+
+Known limits of the activation gate:
+
+- A cut that adds a base dated after every version the active release serves
+  for a pair advances `scope_monotonicity`'s frontier there, so that check
+  compares no publication times for the pair: an incoming release published
+  before the active one passes it. `primary_frontier` compares versions only.
+- A cut that keeps the pair's base and newest primary scope and drops another
+  primary scope can pass every check. Serving then falls back to the base's
+  row for each path that only the dropped scope carried, where the base has
+  that path. This is the per-pair limit of `scope_monotonicity` that
+  [Selector lineage](release-gate-policy.md#selector-lineage) describes.
+- The gate passes no activation that would serve a pair from its base alone
+  while the active release serves primary scopes there. `base_only_pair` has
+  no override, so a reviewed retirement of a pair's primary scopes cannot pass
+  the gate.
+- Skipping activation of the cut that records a base replacement leaves the
+  old base serving, and a later cut that carries the new base then fails
+  `base_carry_forward`. The later cut carries the new base unchanged from its
+  predecessor, so the lineage check finds no dropped base for it, and an entry
+  for it is a baseline error. Activate the cut that records the replacement
+  before any later cut.
+- The gate does not check a `base_replacements` entry's `predecessor`, or that
+  predecessor's pin. The lineage check does, in the pull request that adds the
+  cut.
+- The gate verifies the incoming release's stored object, when the database
+  returns one, under the current release public key alone, and a displaced
+  release's stored object, which the database must return, under the current
+  key or a retired key listed in `AXIOM_CORPUS_RELEASE_LEGACY_PUBLIC_KEYS`.
+  The activation workflow passes that variable to both gate steps. An
+  activation that displaces a release signed under a retired key the variable
+  does not list fails every active-state check. A retired key the variable
+  lists authenticates a displaced release's stored object as it authenticates
+  prior objects in safe scope reuse.
+- The gate still trusts the database for which release serves each pair (the
+  preview's `current_release_name` and `current_content_sha256`) and for
+  publication times (`corpus.release_objects.created_at`, which is not
+  signed). A database that names a genuine, validly signed older release as
+  active passes verification.
+- The offline `--active-state-file` path is trusted as written: the gate
+  applies only the row rules above to it, not the live preview's column and
+  stored-object rules, so a row those rules do not cover passes whether or
+  not it is consistent, for example a row with `changes` true that names the
+  incoming release, or a named release with a null `current_content_sha256`.
+  For a row with `changes` true and a null `current_release_name`, the three
+  new checks accept `current_versions` absent or `[]`, but
+  `scope_monotonicity` fails the row without the field, so the file must
+  give `current_versions` as `[]` for the gate to pass it. The live preview
+  sets `current_versions` on every row with `changes` true, to `[]` when no
+  release serves the pair. The activation workflow uses the live preview.
+- `primary_frontier` checks only pairs where either side serves a base, and
+  leaves base-only incoming pairs to `base_only_pair`. A pair with no base on
+  either side keeps exactly the guarantees `scope_monotonicity` gives it.
+- Of the workflows, only `.github/workflows/activate-release.yml` runs the
+  gate in activate mode. Run by hand,
+  `scripts/check_release_gate.py --mode activate` reports the same checks and
+  activates nothing. `.github/workflows/mirror-release.yml` runs only its
+  mirror-mode checks (`--mode mirror`), which read no active state.
+  `scripts/activate_release.py` and `publish_corpus.py --activate` call the
+  activation RPC without it. Either can stop serving a base, serve a pair
+  from its base alone or move a primary scope back, and nothing refuses it.
+  Activate production releases through the workflow.
+- The gate judges serving as its preview read it. The workflow's activate
+  job reruns the gate in its "Revalidate takeover preview with deterministic
+  gate" step, installs the upload schema in the next step and activates in
+  the step after that. The activation RPC repoints each pair the release
+  carries without comparing against the release it displaces. The
+  workflow's concurrency group holds back only other runs of the same
+  workflow. An activation that lands between the rerun and the workflow's
+  own activation, such as a standalone `activate_release.py` run, is
+  therefore never checked. If it installs a cut that serves a base for a
+  pair, and the workflow's cut selects no base there, the workflow's
+  activation stops serving that base although both gate runs passed. Start
+  no other activation while an activation workflow run is open.
+
+**Dedup.** `scripts/deduplicate_release_selector.py` leaves alone every base
+scope the target declares or a tracked selector it reads marks. It never opens
+or cuts a base scope the target declares. Before it opens any artifact, it
+refuses a target that selects, as a primary scope, a scope a tracked selector
+it reads marks as a base. On the command line it reads the tracked selectors of
+the checkout `resolver.cli_repo` finds from `--corpus`; called as a function,
+those of `releases_dir`, which defaults to the script's own checkout. It also
+reads the tracked selectors of the working directory's checkout (on the command
+line), of the checkouts that physically hold the two selector files or a target
+scope's artifacts, and of each checkout the resolver recognises that holds a
+link at `data`, `data/corpus` or below on those paths as dedup spells them.
+Before it opens any artifact, it refuses an artifact that resolves to another
+scope's path, an added primary's file that shares its inode with another path, a
+link at those places that leads into no checkout, a path that leads through a
+symlinked file at or below a guarded place of a checkout the resolver
+recognises, a checkout whose `manifests` or `manifests/releases` is a symlink or
+holds a `.git` entry, and an added primary's file that a base it knows reaches
+through a link. To share a corpus kept outside every checkout, make that
+directory part of an axiom-corpus checkout. A checkout outside that list, such
+as one whose own `data/corpus` links into the corpus dedup uses, is not read;
+the threat model's stated limits list such cases. For a citation path both
+layers of a pair carry, serving picks the primary row, so a primary row over a
+base row is layering, not a duplicate. Primary scopes alone compete for a
+citation path. The target selector must carry every canonical scope in the same
+layer. A canonical base carried as a primary scope, or a canonical primary
+carried as a base, is refused as an omitted canonical scope. The report lists
+the base scopes the run left untouched under `untouched_base_scopes`.
+
+**Consolidation, composition and repair.** Four scripts write new scope
+versions or rewrite one in place. Each refuses a base scope it knows before it
+writes a new version or moves, rewrites or unlinks an artifact:
+
+- `scripts/consolidate_release_scopes.py` refuses a source or target scope that
+  a tracked selector it reads marks as a base, and a jurisdiction, document
+  class or version a selector could not spell (a lowercase letter or digit
+  followed by lowercase letters, digits, `.`, `_` and `-`). Artifact paths
+  strip whitespace and slashes and rewrite `:` and `\`, and a case-insensitive
+  filesystem folds case, so `v `, `v/` or `V` would otherwise name the files of
+  `v`. It refuses before it fetches, reads or writes any scope artifact.
+- `scripts/compose_scope_versions.py` refuses a base constituent or target, and
+  a misspelled name, in the same way.
+- `scripts/build_ca_rulespec_composite_scope.py` refuses a base scope in its
+  selector and consolidates through `consolidate_release_scopes.py`. It refuses
+  to promote program roots in place in a scope that a tracked selector it reads
+  marks as a base, in a name a selector could not spell, or when a file
+  promotion rewrites is also the provisions, inventory or coverage of a base it
+  knows, through a link.
+- `scripts/repair_plan_cascade_self_containment.py` refuses to repair a scope,
+  or to write a new scope, that the release selector it repairs or a tracked
+  selector it reads marks as a base, and a scope name a selector could not
+  spell. It also refuses a repaired scope's new artifact that already exists; a
+  link or a shared file in the sources it moves; and a file or sources directory
+  it would unlink or move that a base it knows reaches through a link, compared
+  by realpath and by file identity in both directions (the base's provisions,
+  inventory, coverage, ingest manifest, its sources directory or a link below
+  it, leading to such a file, into a moved directory, or to a directory that
+  holds one). It refuses a `--report` path that lies at or below a corpus, lock
+  or selector place of `--repo`, of the checkout that physically holds the path,
+  or of a checkout that holds a link at one of its guarded places on the path as
+  spelled, wherever that place leads (a place that does not exist yet and a
+  dangling link at a place included); that lies below an entry that is not a
+  directory; that names an input; that is a link (a dangling one included), a
+  directory, a shared file or anything but a regular file; or that holds a file
+  this script did not write (anything but a previous report).
+  `--report /dev/null` is refused: the report has no "drop" mode. It checks the
+  report path before it reads `--release` or fetches anything, runs the content,
+  place and directory checks again just before it writes the report, before it
+  makes any directory, and writes the report to a temporary file that replaces
+  the path's own directory entry, so it never writes through a link at the
+  report's name. It follows links above that name (limit 14). Its rewrites of
+  `--release`, `manifests/**/*.yaml` and `SIGNING-COMMANDS.md` are not guarded.
+  It must read the release's scopes to plan the repair, so its scope and
+  artifact refusals come after it fetches and reads every scope the release
+  selects, and before its first move, rewrite or unlink.
+
+On the command line, consolidation and composition read the
+`manifests/releases` of the checkout `resolver.cli_repo` finds from `--base`
+(the corpus CLI's rule), and stop when neither `--base` nor the working
+directory is in a checkout; repair reads `--repo`'s. Each also reads the
+tracked selectors of the working directory's checkout, of the checkouts that
+physically hold the artifact paths it reads or writes, and of each checkout the
+resolver recognises that holds a link on those paths as it spells them; repair
+also those of the checkout that physically holds `--release`, and the bases
+`--release` marks. A checkout outside that list is not read (see the threat
+model). Called as functions, the first two take `releases_dir`, which defaults
+to the script's own checkout. All three read the tracked base scopes with
+`tracked_base_scopes`, which loads every `*.json` selector committed at HEAD in
+that checkout (or, for any other directory, on disk) and stops on one that does
+not load, on an entry that is not a file, on a selectors directory that is a
+symlink, sits in one, is spelled with `..`, or holds a `.git` entry or sits in a
+directory that does, on one at which git names another toplevel, or cannot run,
+while a `.git` entry sits two levels above it, and on a directory with no
+selector. Corpus locks carry no layer, so the tracked selectors are the record
+of which scopes are bases. Known limit: a base becomes known to these scripts
+once a tracked selector of a checkout they read marks it. Until then they treat
+it as any other scope. Commit the selector of a cut that adds a base before
+running any of them on that scope. A selector that is only on disk or only
+staged does not count; a selector main committed after your branch point counts
+only once you merge or rebase main; and a checkout these scripts do not read,
+for example a worktree whose `data/corpus` links into the corpus they use,
+counts only when you run them from it or spell their paths through its link.
+
+**Signing.** `scripts/sign_release_scopes.sh` signs the draft's primary scopes
+that the predecessor lacks. It skips a base scope the predecessor also has as a
+base. The predecessor argument must be the committed file of the selector the
+draft names first in its description, the selector the lineage check takes. The
+script exits 1 when the draft names no tracked selector, when the file differs
+from that selector as committed at HEAD, or, when HEAD has a merge base with
+`origin/main` or `main` (as of the last fetch), when that selector is at none
+of those merge bases with the same bytes. With no such merge base, only the
+HEAD rule applies, so a predecessor first committed on the release branch
+passes. It exits 1, before it stages, commits or signs anything, when:
+
+- a selector file cannot be read as JSON, or the draft is not a JSON object with
+  a string name (the run reads the draft's name before it stages or signs
+  anything);
+- the checkout's `manifests` or `manifests/releases` is a symlink or holds a
+  `.git` entry (a nested repository or a gitfile): through it git would read
+  another repository;
+- a selector is not a JSON object, has no list of scopes, or gives a scope that
+  is not an object;
+- either selector spells a part of a scope in a way a selector cannot, or lists
+  a scope twice (this check and the one above run first, and the run reports
+  only their lines);
+- the draft has a base scope that the predecessor lacks;
+- the draft has a base scope that the predecessor has as a primary scope;
+- the draft has a primary scope that the predecessor has as a base;
+- either selector gives a scope a `layer` other than `"base"`;
+- the draft has a primary scope that a selector committed at HEAD under
+  `manifests/releases` marks as a base;
+- either selector does not load with the selector parser
+  (`ReleaseManifest.load`), after the layer checks.
+
+It names every such scope on stderr, one line each. The script reads the
+selectors in the project environment (`uv run python`). It reads a draft's
+description as the selector parser does: a value that is not a string is turned
+into one, as the CI lineage guard reads it. It moves to the toplevel that
+`git rev-parse --show-toplevel` names, with exported `GIT_DIR` and
+`GIT_WORK_TREE` followed. Its own git commands follow them too, its merge-base
+check of the predecessor included; only its read of the selectors committed at
+HEAD ignores them. So it reads the HEAD of the checkout it signs only when both
+variables, if exported, name one checkout's `.git` and working tree
+(the threat model's Terms and limit 11). A base the draft leaves out does not
+stop the script. The lineage check reports it as a dropped base, or as a dropped
+pair when the cut drops the pair whole. For a base the predecessor does not
+carry, the message says that "a base scope enters through its restore manifest".
+The restore procedure is not documented yet. It lands with the restoration work
+in [#728](https://github.com/TheAxiomFoundation/axiom-corpus/issues/728), which
+the message cites. `compose_successor`'s `add_base` puts a new base into a
+selector, but a draft that adds a base cannot go through this script.
+
+#### Threat model
+
+The offline checks in dedup, consolidation, composition, repair, the CA
+builder, the composer and the signer guard against mistakes, not against
+someone who means to get around them. They are not a defence against rewritten
+git history, edits made to the checkout while a tool runs, or a deliberate
+bypass. A tool refuses to change a scope, or to select it as a primary scope,
+when a selector it reads marks that scope as a base, at the artifact paths it
+checks. The paragraphs below define which checkouts, selectors and paths those
+are.
+
+**Terms.**
+
+- A *checkout* is a git working tree whose HEAD commits at least one
+  `manifests/releases/*.json`. The checkout that physically holds a path, and
+  the working directory's checkout, are found with
+  `git rev-parse --show-toplevel`, with `GIT_DIR`, `GIT_WORK_TREE`,
+  `GIT_COMMON_DIR`, `GIT_INDEX_FILE` and `GIT_CEILING_DIRECTORIES` ignored;
+  markers on disk play no part. The signer is the exception: it moves to the
+  toplevel that `git rev-parse --show-toplevel` prints with the inherited
+  variables, and its own git commands follow them, its merge-base check of the
+  predecessor included; only its read of the selectors committed at HEAD ignores
+  them. So with `GIT_DIR` and `GIT_WORK_TREE` exported to one checkout's
+  `.git` and working tree, it signs that checkout, by its HEAD; exported
+  otherwise, see limit 11.
+- A *tracked selector* of a checkout is a `*.json` file committed at HEAD under
+  its `manifests/releases`. A selectors directory that is not a checkout's
+  `manifests/releases` (a `releases_dir` elsewhere, inside a checkout or not) is
+  read from disk as given, byte for byte, unless it is refused as follows. A
+  selectors directory is refused when it or its parent directory is a symlink
+  (such as a checkout's `manifests` linked to another checkout's) or holds a
+  `.git` entry (a nested repository or a gitfile), when it is spelled with `..`,
+  and when git names a toplevel that does not hold it as its
+  `manifests/releases`, or cannot run there, while a `.git` entry sits two
+  levels above it, whatever the directory's names (such as under a
+  `core.worktree` setting, with a bare git directory at `manifests`, or with a
+  `.git/config` git cannot parse). Through any of these, git or the disk would
+  answer for another repository than the checkout's. The rule also refuses
+  layouts that would be read correctly: a dangling `manifests` link, a
+  `manifests` link into the checkout's own subdirectory, an outside alias
+  spelled through a link, a selectors directory directly under a top-level link
+  such as macOS's `/tmp`, and one directly in, or two levels below, a git
+  working tree's root that is not its `manifests/releases`. No command line
+  passes such a directory: each passes `<checkout>/manifests/releases`.
+- A checkout's *guarded places* are `data`, `data/corpus`,
+  `data/corpus/<artifact class>` and every path below them.
+- *Main*, for the signer and for the layer-conflict remedy, means the merge
+  bases of HEAD with `origin/main` and with `main`, as of the last fetch.
+
+**Which checkouts a tool reads.** A tool reads the tracked selectors of these
+checkouts and of no other:
+
+1. The command-line checkout: the one `resolver.cli_repo` finds from `--corpus`
+   (dedup) or `--base` (composition, consolidation and the CA builder), by the
+   resolver's rules. Through a link the resolver recognises, that is the
+   checkout holding the link; otherwise it is the checkout the path resolves
+   into, or the repository that an exported `GIT_WORK_TREE` or a `core.worktree`
+   setting names (limit 11). Repair reads `--repo`. A function caller names the
+   checkout with `releases_dir`; without it, each script reads its own checkout,
+   and the composer the checkout the module is imported from (limit 12). The
+   composer reads only this checkout (or takes `tracked` instead), and the
+   signer only the checkout it runs in.
+2. On the command line of dedup, consolidation, composition, repair and the CA
+   builder, the working directory's checkout.
+3. The checkout that physically holds each of the run's scope artifact paths
+   (below), each of dedup's two selector files, and repair's `--release`.
+4. Each checkout that holds a link on one of those paths, as the tool spells it:
+   a directory symlink at one of its guarded places that the spelled path passes
+   through. Such a checkout is found by the resolver's rules, which recognise a
+   checkout by `src/axiom_corpus` or `.axiom/corpus-locks` on disk and follow
+   any inherited `GIT_*` variables (limit 11). A path on which a symlinked file
+   stands at such a guarded place, or comes after a link at one, is refused
+   rather than followed (see "Which artifact paths a tool checks", item 1). A
+   tool takes the working directory as its physical path, so a `cd` through a
+   link adds no checkout here; spell the path itself through the link instead.
+
+**Which selectors count.** The tracked selectors of those checkouts, and the
+selectors the run itself is given: dedup's canonical and target selectors,
+repair's `--release`, the CA builder's selector, and the signer's draft and
+predecessor. A base is known to a tool once one of these marks it.
+
+**Which artifact paths a tool checks.**
+
+1. The run's own scope artifact paths, spelled through the corpus the tool uses:
+   for dedup, the provisions, inventory and coverage of every target scope; for
+   composition and consolidation, the inventory, provisions and sources of each
+   source version and of the target, and the target's coverage; for repair, the
+   coverage, inventory, provisions, sources and ingest manifest of each scope it
+   repairs and of each new scope; for CA promotion, its inventory, provisions
+   and coverage. Each must resolve to a path that ends in its own artifact kind,
+   jurisdiction, document class and version. A link at a guarded place on it
+   must lead into a checkout; to share a corpus kept elsewhere, make that
+   directory part of an axiom-corpus checkout. Each file dedup or CA promotion
+   rewrites in place, and each file in the sources repair moves (repair may
+   rewrite each as it moves it), must have one link. A tool checks only these
+   files for hard links, not its source paths (limit 8). Repair also
+   refuses a new scope's path that already exists and a symlink in the sources
+   it moves. A path that leads through a symlinked file standing at a guarded
+   place of a checkout the resolver recognises, or reached through a link at
+   one, is refused: placed corpus files are regular files, never symlinks
+   (`docs/corpus-storage.md`). The same holds for the other paths whose
+   checkouts a tool looks up: dedup's selector files and repair's `--release`
+   and `--report`.
+2. For dedup, repair and CA promotion, the artifact paths of every base the tool
+   knows, in the corpus it uses: the base's provisions, inventory and coverage,
+   and for repair also its ingest manifest, its sources directory and every
+   symlink below it. None may lead, through a symlink, a directory alias or a
+   hard link, to a file the tool rewrites or unlinks, or to or into a directory
+   it moves. For repair, a base's sources directory and each symlink below it
+   also may not lead to a directory that holds such a file or directory. Paths
+   are compared by realpath and by the file identity of each existing entry and
+   its ancestors, so a case alias or a firmlink spelling counts too. A symlink
+   below a base's sources that cannot be followed, because it loops or passes
+   through a file, is refused.
+3. Repair's `--report` path. Before the fetch it must not lie at or below a
+   corpus, lock or selector place (`data`, `data/corpus`, each artifact class,
+   `.axiom`, `.axiom/ingest-manifests`, `.axiom/corpus-locks`, `manifests` and
+   `manifests/releases`) of `--repo`, of the checkout that physically holds it,
+   or of a checkout that holds a link at one of its guarded places on it as
+   spelled; limit 14 names the links this rule does not follow. Each place is
+   followed to where it leads, a dangling link and a place that does not exist
+   yet included: the deepest existing entry on that path is compared with the
+   entries on the report's realpath by file identity, and the names below it by
+   name, letter case ignored. The nearest existing entry above the report path
+   must be a directory. The path must not be the `--release` or `--conflicts`
+   file, and it must be absent, or a regular file with one link that holds a
+   previous report of this script. Just before the write the content, place and
+   directory rules run again, in that order, with the roots found afresh and
+   before any directory is made, and the report replaces the path without
+   following a link at its name. Repair follows links above that name
+   (limit 14). `/dev/null` is not a regular file, so it is refused: the report
+   has no "drop" mode.
+4. The signer's predecessor argument: byte for byte the committed selector the
+   draft names first in its description, and, when HEAD has a merge base with
+   main, at one of those merge bases with the same bytes.
+5. A composer cut under a tracked selector's name: byte for byte that committed
+   file.
+
+##### Not checked (stated limits)
+
+Each limit lies outside one part of the definition above, named in brackets.
+
+1. [Compared] Whether a scope's bytes match its corpus lock or its signed
+   ingest manifest.
+2. [Checkouts] A checkout outside the four the definition names, such as a
+   corpus copied to a plain directory with no link.
+3. [Selectors] A base that no selector the tool reads marks yet.
+4. [Selectors] A base that main committed after the checkout's branch point.
+   Each tool reads the HEAD of the checkouts it finds; merge or rebase main
+   first.
+5. [Selectors] A selector that is staged but not committed. Commit it first.
+6. [Selectors] A commit on the branch that deletes a tracked selector marking a
+   base. From that commit on, the base no longer counts.
+7. [Compared] That a tracked selector was never edited after its cut. Only the
+   composer refuses a rewrite under the cut's own name, and only the signer
+   compares its predecessor with main; the CI lineage guard sees an edit of a
+   pinned selector only.
+8. [Paths] Hard links on paths a tool neither rewrites nor moves. A tool checks
+   for hard links only the files it rewrites in place or moves (item 1), not its
+   source paths: the sources of composition and consolidation, the files repair
+   reads and then unlinks, and dedup's canonical files and base paths.
+9. [Paths] Rewrites outside the scope artifacts: the signer's writes, and
+   repair's rewrites of its `--release` selector, `manifests/**/*.yaml` and
+   `SIGNING-COMMANDS.md`, which follow links and write into shared files.
+10. [Tools] Other scripts that rewrite a scope in place:
+    `scripts/self_contain_usc_scope.py`,
+    `scripts/slim_us_recovery_statutes.py`,
+    `scripts/repair_us_release_source_references.py`,
+    `scripts/recover_ingest.py`, `scripts/recover_ingest_batch.py` and the
+    extract writer in `src/axiom_corpus/corpus/usc.py`. They have no layer
+    check (#1002).
+11. [Checkouts] A checkout that holds a link but that the resolver does not
+    recognise: a sparse checkout without `src/axiom_corpus` and
+    `.axiom/corpus-locks`, or any checkout while `GIT_DIR` and `GIT_WORK_TREE`
+    are exported to another repository. Such a link, a directory link or a
+    symlinked file, counts as no link: the refusal of a symlinked file ("Which
+    artifact paths a tool checks", item 1) covers only checkouts the resolver
+    recognises. So that checkout's selectors are read only when it is also the
+    working directory's checkout, or the one that physically holds a path the
+    tool reads, its selector files included. On the command line, `cli_repo`
+    then returns the checkout the link leads into, or the repository
+    `GIT_WORK_TREE` names, not the checkout given. Git discovery is likewise
+    taken as git answers. Under a `core.worktree` setting that names another
+    directory, the physical holder of a path, `cli_repo` and the signer take the
+    directory git names. When that directory commits no selector, such as a
+    plain directory, the physical holder is none, `cli_repo` finds no checkout
+    unless markers are on disk there, and the signer reads that directory's
+    selectors from disk. Only a reader given the redirected checkout's own
+    `manifests/releases` refuses the setting. With `GIT_DIR` and `GIT_WORK_TREE`
+    exported to a git directory and a work tree that are not one checkout's, the
+    signer runs its git commands on that git directory but reads the tracked
+    selectors of the work tree's own repository, or the work tree's disk when it
+    holds no `.git` entry. A nested repository at a checkout's guarded place
+    (such as `git init` at `data/corpus`) is the physical holder of the paths
+    below it, or none when it commits no selector, so the guard does not count
+    the checkout around it, though `cli_repo` still finds that checkout by its
+    markers. A checkout in which git cannot run, such as one whose `.git/config`
+    does not parse, is no physical holder, and `cli_repo` does not find it. A
+    mount point or other filesystem redirect at `manifests` is read as git
+    answers there.
+12. [Checkouts] Called as functions, the scope tools default `releases_dir` to
+    the script's own checkout, and `compose_successor`, its byte rule included,
+    reads the checkout the module is imported from. A caller that works on
+    another checkout passes `releases_dir` (or, for the composer, `tracked`).
+13. [Compared] Drop and first-cut records in a `LineageBaseline` that code
+    builds: one whose selector or predecessor is absent and unpinned is
+    skipped. The baseline file's loader requires both pins; in memory, only
+    base replacements get the loader's checks.
+14. [Paths] A repair `--report` path that does not exist yet and is where a link
+    leads that the place rule in item 3 does not follow: a link below one of
+    those places (such as one deeper than `data/corpus/<artifact class>`, one
+    below `.axiom/ingest-manifests` or `.axiom/corpus-locks`, or a file link in
+    `manifests/releases`) of a checkout the rule reads, or any link of a
+    checkout it does not read, such as the working directory's checkout or
+    another checkout whose own link leads there. A report path spelled through
+    another checkout's linked `.axiom`, `.axiom/corpus-locks` or `manifests` is
+    such a case: none of those is a guarded place, so the link does not make
+    that checkout a root, and only the checkout the link leads into, if any, is
+    checked. The report creates a file where that checkout expects an artifact,
+    a lock, an ingest manifest or a selector it does not have yet; an existing
+    file is protected by the content rule.
+15. [Checkouts, paths] A link held elsewhere that leads into the paths a tool
+    uses. A tool knows a base only once a selector it reads marks it, and it
+    reads the selectors of the checkouts the definition names. A checkout whose
+    own `data` or `data/corpus` link leads into the corpus a tool uses is not
+    one of them unless it is the working directory's checkout or holds a
+    selector file the tool reads: for example, a worktree whose `data/corpus`
+    links to the main checkout's while the tool runs on the main checkout. A
+    tool also compares base artifact paths only in the corpus it uses, so a file
+    elsewhere that links to a file the tool rewrites is not seen. Likewise, a
+    selector file a tool reads (dedup's two selector files, repair's
+    `--release`) spelled through a checkout's linked `manifests` is held by the
+    checkout the link leads into, so only that checkout's selectors are read on
+    its account, not those of the checkout that holds the link. Run the tool
+    from the checkout that commits the base, or spell the tool's artifact
+    paths through that checkout's `data` or `data/corpus` link; commit and
+    merge a base's selector before others run tools over that corpus.
+16. [Selectors, other readers] Three other readers of tracked selectors read
+    the working tree, not HEAD: `selector_lineage.load_tracked_selectors` (the
+    CI lineage guard's reader), `release_policy.selectors_selecting`, and
+    `scripts/check_release_gate.py`'s `_provenance_check`. The CI guard runs in
+    a full checkout, where the working tree and HEAD agree; in a sparse or
+    edited checkout these readers miss a hidden selector and count an untracked
+    one.
+17. [Main] Main as the signer and the layer-conflict remedy see it: the merge
+    bases of HEAD with `origin/main` and with `main`, as of the last fetch. A
+    selector main gained after the last fetch is at neither; fetch and merge
+    main first. When neither ref has a merge base with HEAD, the signer checks
+    only that its predecessor is committed at HEAD and named first, so a
+    predecessor first committed on the release branch passes; the remedy then
+    names no selector.
+18. [Paths] A base artifact that leads, through a link, to a path where a tool
+    creates a new file: the targets of composition and consolidation, and the
+    new scope versions repair writes. Such a link dangles until the tool
+    creates the file, and these tools compare no base path with what they
+    create.
+
+Later checks enforce what these cannot:
+
+- The CI lineage guard (`tests/test_selector_lineage_repository.py`, part of
+  the required `test (3.14)` check) reads every selector of the pull request's
+  full checkout. It fails on a dropped base, a layer change or a layer conflict
+  that no baseline record allows, and on a pinned selector whose digest changed
+  (the digest leaves out the description,
+  `src/axiom_corpus/release/manifest.py:187-196`). It does not see a rewrite of
+  an unpinned selector, nor a description-only edit of a pinned one.
+- The activation gate (`scripts/check_release_gate.py`; **Activation gate**
+  above) checks each scope's layer in the signed object against the cut plan
+  (`cut_plan_provenance`, which mirror mode runs too). Before activation it
+  also compares the incoming release with the release that serves each of
+  its pairs: base carry-forward, base-only pairs and each layered pair's
+  newest primary scope.
+- Publication refuses a released triple whose artifacts differ from the
+  published ones (`scripts/publish_corpus.py:689-696`), so a local rewrite of a
+  released base cannot be published.
+- In lock mode, `guard-ingested` rejects tracked corpus artifacts in a pull
+  request (`src/axiom_corpus/corpus/ingest_manifests.py:424-429`).
 
 ## Commands
 
