@@ -1,0 +1,54 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure.json",
+      "sha256": "e1bdcc637b006d0d78f8aa0bfa7f232e915de923ac9c1d83ac7778352276939b"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure.json",
+      "sha256": "a8098351996d3743445288ca13ec886bb152d2ee72efe734387688c5df65a508"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure.jsonl",
+      "sha256": "0caee250b8429c6d28f70a1f562d4fdf0c9ae8d99b70de74626a8b1e228a31f8"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure/uslm/PLAW-119publ21.xml",
+      "sha256": "762ae9af06640f023ddb9eb6f474ff7cfa275691de338d4fd985cfb04a7b6dea"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f63e46e44fd5ce99ed5ec05598bb7cba7538f060",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python scripts/repro/us_pl_119_21_1396a_xx_line_structure.py build --base data/corpus (run note: docs/ingest-runs/2026-11-26-us-pl-119-21-1396a-xx-line-structure.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 12,
+    "missing_count": 0,
+    "provision_count": 12,
+    "source_count": 12
+  },
+  "document_class": "statute",
+  "generated_at": "2026-11-29T21:40:21.888475+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [
+    {
+      "path": "docs/ingest-runs/2026-11-26-us-pl-119-21-1396a-xx-line-structure.md",
+      "sha256": "91baa7e31978373a07ccec4e7621bc7640b91b24864604c74ed38dde6ca1afa8"
+    }
+  ],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Q/ixHWSeCwhRSlmnlw6d+q9BvRy1Sj2+GOccsi7orEqA5pOm2H2U3Q6Jada18k3m/GNumrN4sOL0AvIKeg/TAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure"
+}
