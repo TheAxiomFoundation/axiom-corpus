@@ -12,8 +12,9 @@ from the same retained USLM bytes, with one structural element per line and with
 Statutes at Large page markers, margin notes and amendatory quotes. It keeps the 12 citation
 paths.
 
-Nothing is signed, locked, pushed, published or activated, and no tracked selector is added
-or edited (see "Signing (TODO)" and "Release lines").
+The build signs, locks, pushes, publishes and activates nothing, and this branch adds or edits
+no tracked selector. The signed ingest manifest and corpus lock follow review (see "Signing");
+the selector is a separate change (see "Release lines").
 
 ## Problem
 
@@ -539,27 +540,32 @@ again at signing).
    here would make this scope carry its own evidence at no R2 cost (the object exists), but
    every fetch of the scope would then bring the zip.
 
-## Signing (TODO)
+## Signing
 
-Not done in this change. From `docs/corpus-storage.md` "Ingest": build the scope under
-`data/corpus`, then sign from a clean tracked tree; `--lock --push` writes the scope's lock,
-clones its files into the cache and uploads the objects R2 lacks (the source object,
-`762ae9af…`, is already locked by the released scope):
+After review, from `docs/corpus-storage.md` "Ingest": build the scope under `data/corpus`, then
+sign from a clean tracked tree whose HEAD carries this change. `--lock` writes the scope's lock
+and clones its files into the cache. The dry run lists the objects R2 lacks, and the push
+uploads them (the source object, `762ae9af…`, is already locked by the released scope):
 
 ```bash
 uv run --extra dev python scripts/repro/us_pl_119_21_1396a_xx_line_structure.py build --base data/corpus
-AXIOM_CORPUS_INGEST_PRIVATE_KEY="$(agent-secret get agent/axiom-corpus-ingest-private-key)" \
+AXIOM_CORPUS_INGEST_PRIVATE_KEY="$(agent-secret get agent/axiom-corpus-ingest-private-key TheAxiomFoundation/axiom-corpus)" \
 uv run --extra dev axiom-corpus-ingest sign-ingest-manifest \
   --repo . --base data/corpus \
   --jurisdiction us --document-class statute \
   --version 2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure \
   --command 'uv run --extra dev python scripts/repro/us_pl_119_21_1396a_xx_line_structure.py build --base data/corpus (run note: docs/ingest-runs/2026-11-26-us-pl-119-21-1396a-xx-line-structure.md)' \
-  --lock --push
+  --reasoning-log docs/ingest-runs/2026-11-26-us-pl-119-21-1396a-xx-line-structure.md \
+  --lock
+uv run --extra dev axiom-corpus-ingest corpus push --dry-run us/statute/2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure
+uv run --extra dev axiom-corpus-ingest corpus push --workers 1 us/statute/2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure
 ```
 
 One commit then carries
 `.axiom/ingest-manifests/us/statute/2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure.json`
 and
 `.axiom/corpus-locks/us/statute/2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure.json`;
-`axiom-corpus-ingest guard-ingested --base-ref origin/main` verifies it. After that,
-`content-check us/statute/<this version>` scans the locked scope.
+`axiom-corpus-ingest guard-ingested --base-ref origin/main` verifies it, and
+`corpus verify --remote --attest --changed-since origin/main` checks the lock against R2 and the
+signature. After that, `content-check us/statute/<this version> --check-baseline` scans the
+locked scope.
