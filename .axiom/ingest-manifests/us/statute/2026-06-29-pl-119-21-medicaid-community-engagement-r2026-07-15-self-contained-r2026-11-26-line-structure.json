@@ -18,7 +18,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "f63e46e44fd5ce99ed5ec05598bb7cba7538f060",
+    "commit": "f4b7166c1fd147f37421cc6297733e7e984c3b56",
     "dirty_tracked": false,
     "root": "."
   },
@@ -35,19 +35,19 @@
     "source_count": 12
   },
   "document_class": "statute",
-  "generated_at": "2026-11-29T21:40:21.888475+00:00",
+  "generated_at": "2026-11-29T22:10:57.345855+00:00",
   "jurisdiction": "us",
   "reasoning_logs": [
     {
       "path": "docs/ingest-runs/2026-11-26-us-pl-119-21-1396a-xx-line-structure.md",
-      "sha256": "91baa7e31978373a07ccec4e7621bc7640b91b24864604c74ed38dde6ca1afa8"
+      "sha256": "b638fc859220684933158d9f520c217c57b0f514fb04cdfaa5a38953bf8ab726"
     }
   ],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "Q/ixHWSeCwhRSlmnlw6d+q9BvRy1Sj2+GOccsi7orEqA5pOm2H2U3Q6Jada18k3m/GNumrN4sOL0AvIKeg/TAg=="
+    "value": "4LjCnv7VO4+jDsQKn2e4IQ4qJHIVKPidRZFwpEJBc+hbmLhJcfEyRGgB1Gu+DwoTL8F1pacnBmwqiNuv9BtfCg=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-06-29-pl-119-21-medicaid-community-engagement-r2026-07-15-self-contained-r2026-11-26-line-structure"
