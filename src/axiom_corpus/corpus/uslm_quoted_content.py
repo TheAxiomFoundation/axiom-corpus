@@ -285,15 +285,24 @@ def render_structural_element(
 
     The call raises :class:`UslmRenderError` unless it is one of the checked
     renders in :data:`VERIFIED_QUOTATIONS`: the quotation's canonical XML has a
-    listed fingerprint, ``element`` is one of its listed rows, ``label_path``
-    is that row's own label path, ``closing_slot`` is
-    ``last_text_slot(quotation)`` and ``drop_space_before_punctuation`` is the
-    recorded value. ``element`` and ``quotation`` must be plain ``ET.Element``
-    objects, ``label_path`` a plain ``tuple`` of plain ``str`` and
-    ``closing_slot`` a plain ``tuple`` whose kind is a plain ``str``. It renders
-    the matching row of a fresh parse of the serialization whose canonical form
-    it fingerprinted. An exception raised by an argument while it is checked
-    becomes :class:`UslmRenderError` too.
+    listed fingerprint, ``element`` is, by identity, the quotation's element
+    at the position of one of its listed rows, ``label_path`` is that row's own
+    label path, ``closing_slot`` is ``last_text_slot(quotation)`` and
+    ``drop_space_before_punctuation`` is the recorded value. ``element`` and
+    ``quotation`` must be plain ``ET.Element`` objects, ``label_path`` a plain
+    ``tuple`` of plain ``str`` and ``closing_slot`` a plain ``tuple`` whose kind
+    is a plain ``str``. It renders the row at that position in a fresh parse of
+    the serialization whose canonical form it fingerprinted, so the element's
+    own tag, attributes and text never reach the render. It refuses the call
+    if the quotation's element objects or their order change while it is
+    serialized. Any :class:`Exception` raised while the arguments are
+    checked, by an argument's own methods say, becomes
+    :class:`UslmRenderError` too. Exceptions that are not :class:`Exception`
+    subclasses (``KeyboardInterrupt``, ``SystemExit`` and other
+    ``BaseException`` subclasses) propagate unchanged, a call made at the
+    interpreter's recursion limit can raise ``RecursionError``, and Python's
+    own argument binding raises ``TypeError`` for a missing, extra or unknown
+    argument before the function runs.
     """
     try:
         snapshot_element, own_path, snapshot_slot, verified = _checked_render(
@@ -375,6 +384,9 @@ def _checked_render(
         raise _scope_error("the quotation and the element must be ElementTree elements")
     if type(quotation.tag) is not str or local_name(quotation.tag) != "quotedContent":
         raise _scope_error("the quotation is not a <quotedContent>")
+    # Take the caller's elements before serializing: an attribute value's own
+    # methods run during serialization and could rearrange the tree.
+    caller_nodes = list(quotation.iter())
     # Fingerprint and parse the same plain serialization, so the parsed copy
     # holds exactly what the fingerprint covers.
     try:
@@ -383,6 +395,11 @@ def _checked_render(
         snapshot = ET.fromstring(xml)
     except Exception as error:
         raise _scope_error("the quotation has no canonical XML") from error
+    after = list(quotation.iter())
+    if len(after) != len(caller_nodes) or any(
+        node is not before for node, before in zip(after, caller_nodes, strict=True)
+    ):
+        raise _scope_error("the quotation changed while it was serialized")
     verified = VERIFIED_QUOTATIONS.get(fingerprint)
     if verified is None:
         raise _scope_error("the quotation's fingerprint is not listed")
@@ -392,7 +409,6 @@ def _checked_render(
         )
     # A listed fingerprint has no comments or processing instructions, so the
     # caller's elements and the parsed ones correspond in document order.
-    caller_nodes = list(quotation.iter())
     snapshot_nodes = list(snapshot.iter())
     position = next((index for index, node in enumerate(caller_nodes) if node is element), None)
     if position is None or len(caller_nodes) != len(snapshot_nodes):

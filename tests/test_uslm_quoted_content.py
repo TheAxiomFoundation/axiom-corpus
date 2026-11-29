@@ -797,3 +797,44 @@ def test_scope_guard_converts_any_exception_raised_while_checking(
     monkeypatch.setattr(uslm_quoted_content, "_structural_nodes", raising)
     with pytest.raises(UslmRenderError, match="raised an exception while it was checked"):
         render_structural_element(paragraph, **_checked_arguments(quotation, ("xx", "11")))
+
+
+def test_scope_guard_refuses_a_quotation_that_changes_while_serialized(
+    retained_uslm: bytes,
+) -> None:
+    quotation, subsection = _quoted_subsection(ET.fromstring(retained_uslm))
+    assert quotation[0] is subsection
+    decoy = deepcopy(subsection)
+    fake = decoy[-1]
+    fake.tag = "unsupported"
+    decoy_slot = last_text_slot(decoy)
+    value = subsection.get("class")
+    assert value is not None
+
+    class ReentrantAttribute(str):
+        def __contains__(self, item: object) -> bool:  # type: ignore[override]
+            quotation[0] = decoy
+            return super().__contains__(item)  # type: ignore[operator]
+
+    subsection.set("class", ReentrantAttribute(value))
+    with pytest.raises(UslmRenderError, match="changed while it was serialized"):
+        render_structural_element(
+            fake,
+            quotation=quotation,
+            label_path=("xx", "11"),
+            closing_slot=decoy_slot,
+            drop_space_before_punctuation=True,
+        )
+
+
+def test_scope_guard_lets_exceptions_outside_exception_propagate(retained_uslm: bytes) -> None:
+    quotation, _subsection = _quoted_subsection(ET.fromstring(retained_uslm))
+    arguments = _checked_arguments(quotation, ("xx", "11"))
+
+    class Interrupting(str):
+        def __contains__(self, item: object) -> bool:  # type: ignore[override]
+            raise KeyboardInterrupt("attribute check interrupted")
+
+    quotation.set("extra", Interrupting("value"))
+    with pytest.raises(KeyboardInterrupt, match="attribute check interrupted"):
+        render_structural_element(_paragraph(quotation, "11"), **arguments)

@@ -107,20 +107,35 @@ next. See "Open questions".
 
 The renderer is verified only for Pub. L. 119-21 section 71119(a)'s quotation inserting
 42 U.S.C. 1396a(xx), and only for the 12 renders the build makes from it. The public
-function returns only those 12 renders. Every call it refuses raises `UslmRenderError`:
-the checks raise it themselves, and the function converts any other exception raised while
-it checks its arguments (an argument's own `__repr__`, `__contains__` or `rsplit` raising,
-say) into `UslmRenderError`. It accepts only:
+function returns only those 12 renders: each comes from a fresh parse of a serialization
+whose fingerprint is listed, with the label path, closing slot and punctuation setting taken
+from that parse, so the caller chooses only which checked row it gets. A call it refuses
+raises `UslmRenderError`: the checks raise it themselves, and the function converts any
+`Exception` raised while it checks its arguments (an argument's own `__repr__`,
+`__contains__` or `rsplit` raising, say) into `UslmRenderError`. Exceptions outside
+`Exception` (`KeyboardInterrupt`, `SystemExit` and other `BaseException` subclasses)
+propagate unchanged; a call at the interpreter's recursion limit can raise
+`RecursionError`; and Python's own argument binding raises `TypeError` for a missing, extra
+or unknown argument before the function runs. It accepts only:
 
 - as `quotation`, an object of exact type `ET.Element` (no subclass) whose tag is an exact
   `str` naming `<quotedContent>` and whose canonical XML fingerprint is listed in
   `VERIFIED_QUOTATIONS`;
-- as `element`, an object of exact type `ET.Element` that is one of that quotation's
-  listed rows, here subsection (xx) and its paragraphs (1) to (11), checked by identity;
+- as `element`, an object of exact type `ET.Element` that sits, by identity, at the
+  position of one of the quotation's listed rows (here subsection (xx) and its paragraphs
+  (1) to (11)) among the quotation's elements in document order. The guard takes that
+  list before serializing and refuses the call if the element objects or their order
+  differ afterwards (an attribute value's own methods run during serialization). It does
+  not check the element's own tag, attributes or text: it renders the row at that
+  position in the parse, so a caller who changes the element gets the checked render of
+  that row or a refusal;
 - as `label_path`, an exact `tuple` of exact `str` values equal to the row's own path;
-- as `closing_slot`, `last_text_slot(quotation)`: an exact two-item `tuple` whose node is
-  the quotation's own closing node, matched by identity at its position in the tree, and
-  whose slot name is an exact `str` equal to the recorded one;
+- as `closing_slot`, what `last_text_slot(quotation)` returns for the verified quotation:
+  an exact two-item `tuple` whose node is, by identity, the caller's element at the
+  closing node's position in the parse, and whose slot name is an exact `str` equal to
+  the parse's. The guard computes the slot from the parse and never calls
+  `last_text_slot` on the caller's tree, so a slot saved earlier is accepted even when
+  `last_text_slot` would now raise on that tree;
 - as `drop_space_before_punctuation`, the recorded value, here `True`.
 
 It serializes the quotation once, fingerprints the canonical form of that string and renders
@@ -130,7 +145,7 @@ nor a `str` subclass in its text, a `QName` attribute value or a tuple subclass.
 quotation whose serialization has the verified canonical form, such as one with a CR where
 the law has an LF (XML parsing reads both as LF), gets the checked render. A quotation
 with no canonical XML (a control character in its text, an unserializable value) and a
-comment kept in the tree raise `UslmRenderError`, and so does an exception raised while
+comment kept in the tree raise `UslmRenderError`, and so does an `Exception` raised while
 serializing. These checks make five failure patterns found outside the verified quotation
 unreachable through the public function.
 
@@ -306,12 +321,37 @@ raising `__repr__` in `label_path`, a quotation tag of a `str` subclass with a r
 `rsplit`, and an attribute value whose `__contains__` raised an exception with a raising
 `__repr__`. The refusal for a wrong `label_path` now formats only the row's own path, the
 quotation's tag must be an exact `str`, the serialization refusal no longer formats the
-error, and `render_structural_element` converts any other exception raised while checking
-into `UslmRenderError`. Tests pin each case, and one forces an internal helper to raise to
+error, and `render_structural_element` converts any other `Exception` raised while
+checking into `UslmRenderError`. Tests pin each case, and one forces an internal helper to raise to
 pin the conversion. The offline build produced the same four artifact hashes, the
 whole-law sweep again returned exactly the 12 checked renders (the other 5,058 calls
 raised `UslmRenderError`), and the two focused pytest files passed all 91 tests in one
 process; ruff, ruff format and `mypy` on the module reported nothing.
+
+### Round 11 changes
+
+Round 10's review (head `a61b3b5e8`) ran every check it was asked to and found no call that
+returned text other than the 12 checked renders. It found three gaps in what the note
+claimed. An attribute value whose `__contains__` raises `KeyboardInterrupt` or another
+`BaseException` subclass propagates that exception, not `UslmRenderError`. A call at the
+recursion limit raised `RecursionError`. And identity was checked against the caller's tree
+after serialization, so an attribute value that replaced the quotation's first child
+during serialization let a node of the replacement, with an unsupported tag, pass as row
+(11); the call still returned the checked (11) render, from the parse. The function now
+takes the quotation's element objects before serializing and refuses the call if those
+objects or their order differ afterwards. It still matches an element only by its
+position: a change to the element's own tag, attributes or text, during serialization or
+before it, leaves the call returning the checked render of the row at that position, or
+a refusal. The review also noted two behaviours the note now states: Python's argument
+binding raises `TypeError` for a missing, extra or unknown argument before the function
+runs, and a closing slot saved earlier is accepted even when `last_text_slot` would now
+raise on the caller's tree, since the guard computes the slot from the parse. The note
+and docstring now limit the exception guarantee to `Exception` and name the three cases
+outside it. Tests pin the re-entrant replacement and the `KeyboardInterrupt` case.
+The offline build produced the same four artifact hashes, the whole-law sweep again returned
+exactly the 12 checked renders (the other 5,058 calls raised `UslmRenderError`), and the
+two focused pytest files passed all 93 tests in one process; ruff, ruff format and `mypy`
+on the corpus package reported nothing.
 
 ## Open questions
 
