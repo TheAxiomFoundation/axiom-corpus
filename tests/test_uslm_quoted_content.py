@@ -902,46 +902,103 @@ def test_scope_guard_refuses_paragraphs_restored_only_while_serializing(
     assert subsection[first_index] is second
 
 
-class _Recording(str):
-    """A string that records any of its methods serialization or a check could call."""
+_RECORDED_CALLS: list[str] = []
 
-    calls: list[str] = []
+# Every method a check or the serialization could call on a field, plus
+# attribute lookup itself, so a refusal that reads any field is caught.
+_RECORDED_STR_METHODS = (
+    "__getattribute__",
+    "__contains__",
+    "__eq__",
+    "__ne__",
+    "__lt__",
+    "__hash__",
+    "__len__",
+    "__iter__",
+    "__getitem__",
+    "__str__",
+    "__repr__",
+    "__format__",
+    "__add__",
+    "__mod__",
+    "encode",
+    "replace",
+    "split",
+    "rsplit",
+    "partition",
+    "rpartition",
+    "startswith",
+    "endswith",
+    "find",
+    "rfind",
+    "strip",
+    "translate",
+)
+_RECORDED_DICT_METHODS = (
+    "__getattribute__",
+    "__contains__",
+    "__eq__",
+    "__getitem__",
+    "__iter__",
+    "__len__",
+    "copy",
+    "get",
+    "items",
+    "keys",
+    "values",
+)
+_RECORDED_ELEMENT_METHODS = (
+    "__getattribute__",
+    "__copy__",
+    "__deepcopy__",
+    "__getitem__",
+    "__len__",
+    "find",
+    "findall",
+    "get",
+    "items",
+    "iter",
+    "iterfind",
+    "itertext",
+    "keys",
+)
 
-    def _record(self, name: str) -> None:
-        _Recording.calls.append(name)
 
-    def __contains__(self, item: object) -> bool:  # type: ignore[override]
-        self._record("__contains__")
-        return super().__contains__(item)  # type: ignore[operator]
+def _recording_subclass(name: str, base: type, methods: tuple[str, ...]) -> type:
+    """A subclass of ``base`` that records each call of ``methods``."""
 
-    def __eq__(self, other: object) -> bool:
-        self._record("__eq__")
-        return super().__eq__(other)
+    def recorder(method_name: str) -> object:
+        method = getattr(base, method_name)
 
-    def __ne__(self, other: object) -> bool:
-        self._record("__ne__")
-        return super().__ne__(other)
+        def record(self: object, *args: object, **kwargs: object) -> object:
+            _RECORDED_CALLS.append(f"{name}.{method_name}")
+            return method(self, *args, **kwargs)
 
-    def __hash__(self) -> int:
-        return super().__hash__()
+        return record
 
-    def replace(self, *args: object, **kwargs: object) -> str:  # type: ignore[override]
-        self._record("replace")
-        return super().replace(*args, **kwargs)  # type: ignore[arg-type]
-
-    def __str__(self) -> str:
-        self._record("__str__")
-        return super().__str__()
+    return type(name, (base,), {method: recorder(method) for method in methods})
 
 
-class _RecordingDict(dict):  # type: ignore[type-arg]
-    def items(self):  # type: ignore[no-untyped-def]
-        _Recording.calls.append("items")
-        return super().items()
+_Recording = _recording_subclass("_Recording", str, _RECORDED_STR_METHODS)
+_RecordingDict = _recording_subclass("_RecordingDict", dict, _RECORDED_DICT_METHODS)
+_RecordingElement = _recording_subclass("_RecordingElement", ET.Element, _RECORDED_ELEMENT_METHODS)
 
 
-class _RecordingElement(ET.Element):
-    pass
+def test_recording_subclasses_record_what_they_define() -> None:
+    """The recorders work, so an empty record means nothing was called."""
+    _RECORDED_CALLS.clear()
+    text = _Recording("text")
+    attributes = _RecordingDict({"a": "b"})
+    element = _RecordingElement("tag")
+    element.append(ET.Element("child"))
+    assert "z" not in text and text.encode("utf-8") == b"text" and len(text) == 4
+    assert list(attributes.items()) == [("a", "b")]
+    assert [child.tag for child in element.iter()] == ["tag", "child"]
+    recorded = set(_RECORDED_CALLS)
+    assert {"_Recording.__contains__", "_Recording.encode", "_Recording.__len__"} <= recorded
+    assert {"_RecordingDict.__getattribute__", "_RecordingDict.items"} <= recorded
+    assert {"_RecordingElement.__getattribute__", "_RecordingElement.iter"} <= recorded
+    _RECORDED_CALLS.clear()
 
 
 def _make_text_subclassed(node: ET.Element) -> None:
@@ -1002,10 +1059,10 @@ def test_scope_guard_refuses_any_non_plain_node_without_calling_it(
     else:
         expected = "every node of the quotation must be a plain element"
     change(node)  # type: ignore[operator]
-    _Recording.calls.clear()
+    _RECORDED_CALLS.clear()
     with pytest.raises(UslmRenderError, match=expected):
         render_structural_element(paragraph, **arguments)
-    assert _Recording.calls == []
+    assert _RECORDED_CALLS == []
 
 
 def test_scope_guard_lets_exceptions_outside_exception_propagate(

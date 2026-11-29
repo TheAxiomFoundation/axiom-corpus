@@ -294,9 +294,12 @@ def render_structural_element(
     text and tail ``None`` or a plain ``str``, and its attributes a plain
     ``dict`` of plain ``str`` names and values. ``label_path`` must be a plain
     ``tuple`` of plain ``str`` and ``closing_slot`` a plain ``tuple`` whose
-    kind is a plain ``str``. The function checks each object's type before it
-    reads or compares the object, so the checks call none of the caller's
-    methods, and serializing a tree of those types calls none either. It
+    kind is a plain ``str``. The function checks each argument's type before
+    it reads the argument's fields or compares it, lists the quotation's
+    elements with a walk that calls none of their methods, and checks each
+    node's type before it reads the node's fields. So the checks call none of
+    the caller's methods, and serializing a tree of those types calls none
+    either. It
     renders the row at that position in a fresh parse of the serialization
     whose canonical form it fingerprinted, so the element's own tag,
     attributes and text never reach the render. As a backstop, it refuses the
@@ -307,9 +310,18 @@ def render_structural_element(
     other ``BaseException`` subclasses) propagate unchanged, a call made at
     the interpreter's recursion limit can raise ``RecursionError``, and
     Python's own argument binding raises ``TypeError`` for a missing, extra or
-    unknown argument before the function runs. Code that runs during the call
-    from another thread, a finalizer or a signal handler, and changes to this
-    module or the standard library, are outside the guard.
+    unknown argument before the function runs.
+
+    The guard covers what the caller passes as arguments. Code that runs
+    during the call without being reached through a method of an argument is
+    outside it. That includes a tracing, profiling or monitoring hook
+    (``sys.settrace``, ``sys.setprofile``, ``sys.monitoring``), a
+    ``gc.callbacks`` entry, a finalizer or weakref callback, a signal handler,
+    another thread, and any change to this module, the standard library or
+    the standard library's state, such as a namespace registered with
+    ``ET.register_namespace`` or the pure-Python ElementTree in place of the
+    C one. Such code can rewrite the guard's own variables, so with it in
+    place a call can return text that is none of the checked renders.
     """
     try:
         snapshot_element, own_path, snapshot_slot, verified = _checked_render(
@@ -403,7 +415,7 @@ def _checked_render(
         )
     # Fingerprint and parse the same serialization, so the parsed copy holds
     # exactly what the fingerprint covers. With only plain objects in the
-    # tree, serializing it runs none of the caller's code.
+    # tree, serializing it calls none of the caller's methods.
     try:
         xml = _quotation_xml(quotation)
         fingerprint = _xml_fingerprint(xml)

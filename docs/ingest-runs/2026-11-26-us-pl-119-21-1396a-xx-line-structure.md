@@ -106,21 +106,36 @@ next. See "Open questions".
 ## Known limits
 
 The renderer is verified only for Pub. L. 119-21 section 71119(a)'s quotation inserting
-42 U.S.C. 1396a(xx), and only for the 12 renders the build makes from it. The public
-function returns only those 12 renders: each comes from a fresh parse of a serialization
-whose fingerprint is listed, with the label path, closing slot and punctuation setting taken
-from that parse, so the caller chooses only which checked row it gets. The function checks
-each argument's type before it reads or compares it, and refuses a quotation holding
-anything but plain elements, strings and dicts before serializing it, so neither the checks
-nor the serialization call a method the caller defined. A call it refuses raises
+42 U.S.C. 1396a(xx), and only for the 12 renders the build makes from it. Outside the
+exclusions at the end of this paragraph, the public function returns only those 12 renders:
+each comes from a fresh parse of a serialization whose fingerprint is listed, with the label
+path and closing slot taken from that parse and the punctuation setting from the quotation's
+`VERIFIED_QUOTATIONS` record, so the caller chooses only which checked row it gets. The
+function checks each argument's type before it reads the argument's fields or compares it,
+lists the quotation's elements with a walk that calls none of their methods, checks each
+node's type before it reads the node's fields, and refuses a quotation holding anything but
+plain elements, strings and dicts before serializing it. So neither the checks nor the
+serialization call a method the caller defined. A call it refuses raises
 `UslmRenderError`: the checks raise it themselves, and the function converts any other
 `Exception` raised while it checks its arguments into `UslmRenderError`. Exceptions outside
 `Exception` (`KeyboardInterrupt`, `SystemExit` and other `BaseException` subclasses)
 propagate unchanged; a call at the interpreter's recursion limit can raise
 `RecursionError`; and Python's own argument binding raises `TypeError` for a missing, extra
-or unknown argument before the function runs. Code that runs during the call from another
-thread, a finalizer or a signal handler, and changes to this module or the standard
-library, are outside the guard. It accepts only:
+or unknown argument before the function runs.
+
+The guard covers what the caller passes as arguments. Code that runs during the call
+without being reached through a method of an argument is outside it: a tracing, profiling
+or monitoring hook (`sys.settrace`, `sys.setprofile`, `sys.monitoring`), a `gc.callbacks`
+entry, a finalizer or weakref callback, a signal handler, another thread, and any change to
+this module, the standard library or the standard library's state, such as a namespace
+registered with `ET.register_namespace` or the pure-Python ElementTree in place of the C
+one. Such code can rewrite the guard's own variables. In round 12 a `sys.setprofile` hook
+edited the guard's private parse as the render began, and the call returned text that is
+none of the 12 renders; profile, trace, monitoring and `gc.callbacks` hooks also passed
+round 11's paragraph swap. No check inside the function can hold against such code, so the
+12-render scope holds for calls made without it.
+
+It accepts only:
 
 - as `quotation`, an object of exact type `ET.Element` (no subclass) whose tag is an exact
   `str` naming `<quotedContent>`, every node of which is an exact `ET.Element` with an exact
@@ -374,21 +389,56 @@ serialization.
 
 The guard now refuses, before serializing, any quotation with a node that is not an exact
 `ET.Element` or whose tag, text, tail, attribute dict, or attribute names or values are not
-exact `str` and `dict` (`_is_plain_node`). It checks each object's type before reading it,
-and serializing a tree of those types calls none of the caller's methods, so the
-fingerprint covers the tree as the caller passed it. The before-and-after element check
+exact `str` and `dict` (`_is_plain_node`). It checks each node's type before reading its
+fields, and serializing a tree of those types calls none of the caller's methods, so,
+outside the exclusions in "Known limits", the fingerprint covers the tree as the caller
+passed it. The before-and-after element check
 stays as a backstop. `str` subclass text and `QName` attribute values, which round 9 let
 through to the checked render, are now refused, and so is a comment, whose tag is the
 `ET.Comment` function. Tests: round 11's swap and the earlier re-entrant replacement are
 refused with none of their methods called; a recording `str`, `dict` or element subclass
 put in the text, tail, attribute name, attribute value, attribute dict, tag or children of
 the quotation, its subsection, paragraph (11)'s number or the last node is refused with
-none of its methods called; the backstop and the propagation of `KeyboardInterrupt` are
+none of its methods called (round 13 widened what these record); the backstop and the propagation of `KeyboardInterrupt` are
 driven by replacing an internal function. The offline build produced the same four
 artifact hashes, the whole-law sweep returned exactly the 12 checked renders (the other
 5,058 calls raised `UslmRenderError`), and the two focused pytest files passed all 123
 tests in one process, on AC power; ruff, ruff format and `mypy` on the corpus package
 reported nothing.
+
+### Round 13 changes
+
+Round 12, at `15780d2be`, found no operation on an argument that runs a method the caller
+defined. The 112-element walk, round 11's swap, the whole-law sweep and the four artifact
+hashes held, and a sweep of 437 nodes with 8 non-plain changes each raised
+`UslmRenderError` with no subclass method called. Round 12 asked for the documentation to
+name what the guard does not cover. A `sys.setprofile` hook that edited the guard's private
+parse as the render began made the call return text that is none of the 12 renders, and
+profile, trace, `sys.monitoring` and `gc.callbacks` hooks each let round 11's paragraph swap
+through. These hooks run caller code during the call without calling any method of an
+argument, and they can rewrite the guard's own variables, so no check inside the function
+holds against them. Refusing every call while a hook is set was not adopted: coverage tools
+and debuggers set the same hooks, so the guard would refuse every render they observe.
+
+The changes are to documentation and tests only:
+
+- "Known limits" and the `render_structural_element` docstring state the exclusion as a
+  class: code that runs during the call without being reached through a method of an
+  argument. The hooks, `gc.callbacks`, finalizers and weakref callbacks, signal handlers,
+  other threads and standard-library state (`ET.register_namespace`, the pure-Python
+  ElementTree) are named as examples.
+- The 12-render and fingerprint statements now say they hold outside those exclusions. The
+  punctuation setting is described as coming from the quotation's `VERIFIED_QUOTATIONS`
+  record, and the type-check statement says the guard lists the quotation's elements, with
+  a walk that calls none of their methods, before it checks each node.
+- The recording subclasses now record attribute lookup (`__getattribute__`) and each
+  comparison, hashing, iteration, copy and string method that a check or the serialization
+  could call. A new test shows that they record such calls. All 28 recording cases still
+  record none.
+
+The two focused pytest files passed all 124 tests in one process, on AC power; ruff, ruff
+format and `mypy src/axiom_corpus/corpus --ignore-missing-imports` (as CI runs it) reported
+nothing. The render path's code is unchanged.
 
 ## Open questions
 
