@@ -109,26 +109,31 @@ The renderer is verified only for Pub. L. 119-21 section 71119(a)'s quotation in
 42 U.S.C. 1396a(xx), and only for the 12 renders the build makes from it. The public
 function returns only those 12 renders: each comes from a fresh parse of a serialization
 whose fingerprint is listed, with the label path, closing slot and punctuation setting taken
-from that parse, so the caller chooses only which checked row it gets. A call it refuses
-raises `UslmRenderError`: the checks raise it themselves, and the function converts any
-`Exception` raised while it checks its arguments (an argument's own `__repr__`,
-`__contains__` or `rsplit` raising, say) into `UslmRenderError`. Exceptions outside
+from that parse, so the caller chooses only which checked row it gets. The function checks
+each argument's type before it reads or compares it, and refuses a quotation holding
+anything but plain elements, strings and dicts before serializing it, so neither the checks
+nor the serialization call a method the caller defined. A call it refuses raises
+`UslmRenderError`: the checks raise it themselves, and the function converts any other
+`Exception` raised while it checks its arguments into `UslmRenderError`. Exceptions outside
 `Exception` (`KeyboardInterrupt`, `SystemExit` and other `BaseException` subclasses)
 propagate unchanged; a call at the interpreter's recursion limit can raise
 `RecursionError`; and Python's own argument binding raises `TypeError` for a missing, extra
-or unknown argument before the function runs. It accepts only:
+or unknown argument before the function runs. Code that runs during the call from another
+thread, a finalizer or a signal handler, and changes to this module or the standard
+library, are outside the guard. It accepts only:
 
 - as `quotation`, an object of exact type `ET.Element` (no subclass) whose tag is an exact
-  `str` naming `<quotedContent>` and whose canonical XML fingerprint is listed in
+  `str` naming `<quotedContent>`, every node of which is an exact `ET.Element` with an exact
+  `str` tag, text and tail that are `None` or exact `str`, and attributes in an exact `dict`
+  of exact `str` names and values, and whose canonical XML fingerprint is listed in
   `VERIFIED_QUOTATIONS`;
 - as `element`, an object of exact type `ET.Element` that sits, by identity, at the
   position of one of the quotation's listed rows (here subsection (xx) and its paragraphs
   (1) to (11)) among the quotation's elements in document order. The guard takes that
-  list before serializing and refuses the call if the element objects or their order
-  differ afterwards (an attribute value's own methods run during serialization). It does
-  not check the element's own tag, attributes or text: it renders the row at that
-  position in the parse, so a caller who changes the element gets the checked render of
-  that row or a refusal;
+  list before serializing and, as a backstop, refuses the call if the element objects or
+  their order differ afterwards. It does not check the element's own tag, attributes or
+  text: it renders the row at that position in the parse, so a caller who changes the
+  element before the call gets the checked render of that row or a refusal;
 - as `label_path`, an exact `tuple` of exact `str` values equal to the row's own path;
 - as `closing_slot`, what `last_text_slot(quotation)` returns for the verified quotation:
   an exact two-item `tuple` whose node is, by identity, the caller's element at the
@@ -140,14 +145,14 @@ or unknown argument before the function runs. It accepts only:
 
 It serializes the quotation once, fingerprints the canonical form of that string and renders
 the matching row of a fresh parse of the same string, with the label path and closing slot
-taken from the parse. Nothing of the caller's tree reaches the render: not a later change,
-nor a `str` subclass in its text, a `QName` attribute value or a tuple subclass. A
-quotation whose serialization has the verified canonical form, such as one with a CR where
-the law has an LF (XML parsing reads both as LF), gets the checked render. A quotation
-with no canonical XML (a control character in its text, an unserializable value) and a
-comment kept in the tree raise `UslmRenderError`, and so does an `Exception` raised while
-serializing. These checks make five failure patterns found outside the verified quotation
-unreachable through the public function.
+taken from the parse, so nothing of the caller's tree reaches the render. A quotation
+holding any other object (a subclassed element, string or dict, a `QName` attribute value,
+a comment kept in the tree) raises `UslmRenderError` before it is serialized. A quotation
+whose serialization has the verified canonical form, such as one with a CR where the law
+has an LF (XML parsing reads both as LF), gets the checked render. A quotation with no
+canonical XML (a control character in its text) raises `UslmRenderError`. These checks
+make five failure patterns found outside the verified quotation unreachable through the
+public function.
 
 - With `drop_space_before_punctuation`, `.25` can fuse with a preceding label as `(A).25`.
 - A margin note between a period and an em dash mid-heading can join them as `5 p.m.— filing`.
@@ -352,6 +357,38 @@ The offline build produced the same four artifact hashes, the whole-law sweep ag
 exactly the 12 checked renders (the other 5,058 calls raised `UslmRenderError`), and the
 two focused pytest files passed all 93 tests in one process; ruff, ruff format and `mypy`
 on the corpus package reported nothing.
+
+### Round 12 changes
+
+Round 11's review (head `c38b24318`) did not finish: the review lane's content filter
+stopped both attempts partway. Before the second stopped, it reported that a text callback
+could put two swapped paragraphs back in order only while the quotation was serialized, so
+that the original paragraph (2) object was accepted as paragraph (1). Reproduced at
+`c38b24318`: with paragraphs (1) and (2) swapped in the caller's tree, a `str` subclass in
+the subsection number's text put them back in order when serialization reached it, and one
+in paragraph (3)'s number swapped them again. The serialization matched the listed
+fingerprint, the element list was the same before and after, and the paragraph (2) object,
+at row (1)'s position, got row (1)'s checked render. The call returned only a checked
+render, but the fingerprint covered a state the caller's tree held only during
+serialization.
+
+The guard now refuses, before serializing, any quotation with a node that is not an exact
+`ET.Element` or whose tag, text, tail, attribute dict, or attribute names or values are not
+exact `str` and `dict` (`_is_plain_node`). It checks each object's type before reading it,
+and serializing a tree of those types calls none of the caller's methods, so the
+fingerprint covers the tree as the caller passed it. The before-and-after element check
+stays as a backstop. `str` subclass text and `QName` attribute values, which round 9 let
+through to the checked render, are now refused, and so is a comment, whose tag is the
+`ET.Comment` function. Tests: round 11's swap and the earlier re-entrant replacement are
+refused with none of their methods called; a recording `str`, `dict` or element subclass
+put in the text, tail, attribute name, attribute value, attribute dict, tag or children of
+the quotation, its subsection, paragraph (11)'s number or the last node is refused with
+none of its methods called; the backstop and the propagation of `KeyboardInterrupt` are
+driven by replacing an internal function. The offline build produced the same four
+artifact hashes, the whole-law sweep returned exactly the 12 checked renders (the other
+5,058 calls raised `UslmRenderError`), and the two focused pytest files passed all 123
+tests in one process, on AC power; ruff, ruff format and `mypy` on the corpus package
+reported nothing.
 
 ## Open questions
 

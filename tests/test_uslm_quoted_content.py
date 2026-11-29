@@ -613,7 +613,10 @@ def test_scope_guard_refuses_a_comment_kept_in_the_quotation(retained_uslm: byte
     quotation, subsection = _quoted_subsection(ET.fromstring(retained_uslm))
     arguments = _checked_arguments(quotation, ("xx",))
     subsection.insert(2, ET.Comment("note"))
-    with pytest.raises(UslmRenderError, match="fingerprint is not listed"):
+    # A comment's tag is the ET.Comment function, not a string.
+    with pytest.raises(
+        UslmRenderError, match="every node of the quotation must be a plain element"
+    ):
         render_structural_element(subsection, **arguments)
     with pytest.raises(UslmRenderError, match="non-string tag"):
         last_text_slot(quotation)
@@ -663,26 +666,31 @@ def test_scope_guard_compares_label_path_as_a_plain_tuple(retained_uslm: bytes) 
             render_structural_element(paragraph, **arguments)
 
 
-def test_scope_guard_renders_plain_text_whatever_the_callers_text_objects(
+def test_scope_guard_refuses_subclassed_text_before_serializing(
     retained_uslm: bytes,
 ) -> None:
-    _, rows = render_rows(retained_uslm)
-    expected = rows[11].rendered
     quotation, _subsection = _quoted_subsection(ET.fromstring(retained_uslm))
     paragraph = _paragraph(quotation, "11")
     number = next(child for child in paragraph.iter() if local_name(child.tag) == "num")
     first = next(child for child in number.iter() if child.text)
+    calls: list[str] = []
 
     class WrongText(str):
         def split(self, *args: object, **kwargs: object) -> list[str]:  # type: ignore[override]
+            calls.append("split")
             return ["\u201c(Z)"]
 
         def strip(self, *args: object, **kwargs: object) -> str:  # type: ignore[override]
+            calls.append("strip")
             return ""
 
+    arguments = _checked_arguments(quotation, ("xx", "11"))
     first.text = WrongText(first.text or "")
-    rendered = render_structural_element(paragraph, **_checked_arguments(quotation, ("xx", "11")))
-    assert rendered == expected
+    with pytest.raises(
+        UslmRenderError, match="every node of the quotation must be a plain element"
+    ):
+        render_structural_element(paragraph, **arguments)
+    assert calls == []
 
 
 def test_scope_guard_refuses_subclassed_elements(retained_uslm: bytes) -> None:
@@ -696,24 +704,19 @@ def test_scope_guard_refuses_subclassed_elements(retained_uslm: bytes) -> None:
         render_structural_element(Element("x"), **arguments)
 
 
-def test_scope_guard_renders_plain_strings_for_qname_attribute_values(
-    retained_uslm: bytes,
-) -> None:
+def test_scope_guard_refuses_qname_attribute_values(retained_uslm: bytes) -> None:
     quotation, _subsection = _quoted_subsection(ET.fromstring(retained_uslm))
     page = next(
         node
         for node in quotation.iter()
         if local_name(node.tag) == "page" and node.get("identifier")
     )
-    page.set("identifier", ET.QName(page.get("identifier") or ""))
-    # The QName serializes to the same canonical XML, so the parsed copy holds
-    # a plain string and the render is the checked one.
-    _, rows = render_rows(retained_uslm)
+    page.set("identifier", ET.QName(page.get("identifier") or ""))  # type: ignore[arg-type]
     paragraph = _paragraph(quotation, "11")
-    assert (
+    with pytest.raises(
+        UslmRenderError, match="every node of the quotation must be a plain element"
+    ):
         render_structural_element(paragraph, **_checked_arguments(quotation, ("xx", "11")))
-        == rows[11].rendered
-    )
 
 
 def test_scope_guard_renders_the_checked_text_for_parser_equivalent_line_endings(
@@ -774,13 +777,15 @@ def test_scope_guard_refuses_a_subclassed_quotation_tag(retained_uslm: bytes) ->
         render_structural_element(_paragraph(quotation, "11"), **arguments)
 
 
-def test_scope_guard_refuses_an_attribute_that_raises_while_serializing(
+def test_scope_guard_refuses_an_attribute_whose_methods_raise(
     retained_uslm: bytes,
 ) -> None:
     quotation, _subsection = _quoted_subsection(ET.fromstring(retained_uslm))
     arguments = _checked_arguments(quotation, ("xx", "11"))
     quotation.set("extra", _RaisingContains("value"))
-    with pytest.raises(UslmRenderError, match="has no canonical XML"):
+    with pytest.raises(
+        UslmRenderError, match="every node of the quotation must be a plain element"
+    ):
         render_structural_element(_paragraph(quotation, "11"), **arguments)
 
 
@@ -817,7 +822,9 @@ def test_scope_guard_refuses_a_quotation_that_changes_while_serialized(
             return super().__contains__(item)  # type: ignore[operator]
 
     subsection.set("class", ReentrantAttribute(value))
-    with pytest.raises(UslmRenderError, match="changed while it was serialized"):
+    with pytest.raises(
+        UslmRenderError, match="every node of the quotation must be a plain element"
+    ):
         render_structural_element(
             fake,
             quotation=quotation,
@@ -825,16 +832,194 @@ def test_scope_guard_refuses_a_quotation_that_changes_while_serialized(
             closing_slot=decoy_slot,
             drop_space_before_punctuation=True,
         )
+    # The attribute's method never ran, so the quotation is unchanged.
+    assert quotation[0] is subsection
 
 
-def test_scope_guard_lets_exceptions_outside_exception_propagate(retained_uslm: bytes) -> None:
+def test_scope_guard_refuses_a_quotation_whose_elements_change_during_serialization(
+    retained_uslm: bytes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The backstop behind the plain-node check: stand in for code that runs
+    # outside the caller's objects (a finalizer, say) and replaces a row.
+    from axiom_corpus.corpus import uslm_quoted_content
+
+    quotation, subsection = _quoted_subsection(ET.fromstring(retained_uslm))
+    arguments = _checked_arguments(quotation, ("xx", "11"))
+    paragraph = _paragraph(quotation, "11")
+    serialize = uslm_quoted_content._quotation_xml
+
+    def serialize_then_replace(tree: ET.Element) -> str:
+        xml = serialize(tree)
+        quotation[0] = deepcopy(subsection)
+        return xml
+
+    monkeypatch.setattr(uslm_quoted_content, "_quotation_xml", serialize_then_replace)
+    with pytest.raises(UslmRenderError, match="changed while it was serialized"):
+        render_structural_element(paragraph, **arguments)
+
+
+def test_scope_guard_refuses_paragraphs_restored_only_while_serializing(
+    retained_uslm: bytes,
+) -> None:
+    # Round 11's input: paragraphs (1) and (2) swapped, with text whose own
+    # method puts them back in order while the quotation is serialized and
+    # swaps them again afterwards. At c38b24318 the paragraph (2) object got
+    # row (1)'s checked render.
+    quotation, subsection = _quoted_subsection(ET.fromstring(retained_uslm))
+    first, second, third = (_paragraph(quotation, number) for number in ("1", "2", "3"))
+    children = list(subsection)
+    first_index, second_index = children.index(first), children.index(second)
+    calls: list[str] = []
+
+    def place(official: bool) -> None:
+        subsection[first_index], subsection[second_index] = (
+            (first, second) if official else (second, first)
+        )
+
+    class Restore(str):
+        def __contains__(self, item: object) -> bool:  # type: ignore[override]
+            calls.append("restore")
+            place(official=True)
+            return super().__contains__(item)  # type: ignore[operator]
+
+    class Reswap(str):
+        def __contains__(self, item: object) -> bool:  # type: ignore[override]
+            calls.append("reswap")
+            place(official=False)
+            return super().__contains__(item)  # type: ignore[operator]
+
+    subsection_number = next(child for child in subsection if local_name(child.tag) == "num")
+    third_number = next(child for child in third if local_name(child.tag) == "num")
+    place(official=False)
+    arguments = _checked_arguments(quotation, ("xx", "1"))
+    subsection_number.text = Restore(subsection_number.text or "")
+    third_number.text = Reswap(third_number.text or "")
+    with pytest.raises(
+        UslmRenderError, match="every node of the quotation must be a plain element"
+    ):
+        render_structural_element(second, **arguments)
+    assert calls == []
+    assert subsection[first_index] is second
+
+
+class _Recording(str):
+    """A string that records any of its methods serialization or a check could call."""
+
+    calls: list[str] = []
+
+    def _record(self, name: str) -> None:
+        _Recording.calls.append(name)
+
+    def __contains__(self, item: object) -> bool:  # type: ignore[override]
+        self._record("__contains__")
+        return super().__contains__(item)  # type: ignore[operator]
+
+    def __eq__(self, other: object) -> bool:
+        self._record("__eq__")
+        return super().__eq__(other)
+
+    def __ne__(self, other: object) -> bool:
+        self._record("__ne__")
+        return super().__ne__(other)
+
+    def __hash__(self) -> int:
+        return super().__hash__()
+
+    def replace(self, *args: object, **kwargs: object) -> str:  # type: ignore[override]
+        self._record("replace")
+        return super().replace(*args, **kwargs)  # type: ignore[arg-type]
+
+    def __str__(self) -> str:
+        self._record("__str__")
+        return super().__str__()
+
+
+class _RecordingDict(dict):  # type: ignore[type-arg]
+    def items(self):  # type: ignore[no-untyped-def]
+        _Recording.calls.append("items")
+        return super().items()
+
+
+class _RecordingElement(ET.Element):
+    pass
+
+
+def _make_text_subclassed(node: ET.Element) -> None:
+    node.text = _Recording(node.text or "")
+
+
+def _make_tail_subclassed(node: ET.Element) -> None:
+    node.tail = _Recording(node.tail or "")
+
+
+def _make_attribute_name_subclassed(node: ET.Element) -> None:
+    node.attrib[_Recording("extra")] = "value"
+
+
+def _make_attribute_value_subclassed(node: ET.Element) -> None:
+    node.set("extra", _Recording("value"))
+
+
+def _make_attributes_a_dict_subclass(node: ET.Element) -> None:
+    node.attrib = _RecordingDict(node.attrib)
+
+
+def _make_tag_subclassed(node: ET.Element) -> None:
+    node.tag = _Recording(node.tag)
+
+
+def _add_subclassed_child(node: ET.Element) -> None:
+    node.append(_RecordingElement(node[0].tag if len(node) else node.tag))
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        _make_text_subclassed,
+        _make_tail_subclassed,
+        _make_attribute_name_subclassed,
+        _make_attribute_value_subclassed,
+        _make_attributes_a_dict_subclass,
+        _make_tag_subclassed,
+        _add_subclassed_child,
+    ],
+)
+@pytest.mark.parametrize("where", ["quotation", "subsection", "paragraph-11-num", "last-node"])
+def test_scope_guard_refuses_any_non_plain_node_without_calling_it(
+    retained_uslm: bytes, change: object, where: str
+) -> None:
+    quotation, subsection = _quoted_subsection(ET.fromstring(retained_uslm))
+    paragraph = _paragraph(quotation, "11")
+    arguments = _checked_arguments(quotation, ("xx", "11"))
+    node = {
+        "quotation": quotation,
+        "subsection": subsection,
+        "paragraph-11-num": next(child for child in paragraph if local_name(child.tag) == "num"),
+        "last-node": list(quotation.iter())[-1],
+    }[where]
+    if where == "quotation" and change is _make_tag_subclassed:
+        expected = "not a <quotedContent>"
+    else:
+        expected = "every node of the quotation must be a plain element"
+    change(node)  # type: ignore[operator]
+    _Recording.calls.clear()
+    with pytest.raises(UslmRenderError, match=expected):
+        render_structural_element(paragraph, **arguments)
+    assert _Recording.calls == []
+
+
+def test_scope_guard_lets_exceptions_outside_exception_propagate(
+    retained_uslm: bytes, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # No caller object can raise during the checks now, so stand in for a
+    # signal arriving while the quotation is fingerprinted.
+    from axiom_corpus.corpus import uslm_quoted_content
+
+    def interrupted(xml: str) -> str:
+        raise KeyboardInterrupt("fingerprint interrupted")
+
     quotation, _subsection = _quoted_subsection(ET.fromstring(retained_uslm))
     arguments = _checked_arguments(quotation, ("xx", "11"))
-
-    class Interrupting(str):
-        def __contains__(self, item: object) -> bool:  # type: ignore[override]
-            raise KeyboardInterrupt("attribute check interrupted")
-
-    quotation.set("extra", Interrupting("value"))
-    with pytest.raises(KeyboardInterrupt, match="attribute check interrupted"):
+    monkeypatch.setattr(uslm_quoted_content, "_xml_fingerprint", interrupted)
+    with pytest.raises(KeyboardInterrupt, match="fingerprint interrupted"):
         render_structural_element(_paragraph(quotation, "11"), **arguments)

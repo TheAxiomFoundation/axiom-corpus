@@ -288,21 +288,28 @@ def render_structural_element(
     listed fingerprint, ``element`` is, by identity, the quotation's element
     at the position of one of its listed rows, ``label_path`` is that row's own
     label path, ``closing_slot`` is ``last_text_slot(quotation)`` and
-    ``drop_space_before_punctuation`` is the recorded value. ``element`` and
-    ``quotation`` must be plain ``ET.Element`` objects, ``label_path`` a plain
-    ``tuple`` of plain ``str`` and ``closing_slot`` a plain ``tuple`` whose kind
-    is a plain ``str``. It renders the row at that position in a fresh parse of
-    the serialization whose canonical form it fingerprinted, so the element's
-    own tag, attributes and text never reach the render. It refuses the call
-    if the quotation's element objects or their order change while it is
-    serialized. Any :class:`Exception` raised while the arguments are
-    checked, by an argument's own methods say, becomes
-    :class:`UslmRenderError` too. Exceptions that are not :class:`Exception`
-    subclasses (``KeyboardInterrupt``, ``SystemExit`` and other
-    ``BaseException`` subclasses) propagate unchanged, a call made at the
-    interpreter's recursion limit can raise ``RecursionError``, and Python's
-    own argument binding raises ``TypeError`` for a missing, extra or unknown
-    argument before the function runs.
+    ``drop_space_before_punctuation`` is the recorded value. ``element``,
+    ``quotation`` and every element in the quotation must be plain
+    ``ET.Element`` objects; each element's tag must be a plain ``str``, its
+    text and tail ``None`` or a plain ``str``, and its attributes a plain
+    ``dict`` of plain ``str`` names and values. ``label_path`` must be a plain
+    ``tuple`` of plain ``str`` and ``closing_slot`` a plain ``tuple`` whose
+    kind is a plain ``str``. The function checks each object's type before it
+    reads or compares the object, so the checks call none of the caller's
+    methods, and serializing a tree of those types calls none either. It
+    renders the row at that position in a fresh parse of the serialization
+    whose canonical form it fingerprinted, so the element's own tag,
+    attributes and text never reach the render. As a backstop, it refuses the
+    call if the quotation's element objects or their order differ after
+    serialization. Any :class:`Exception` raised while the arguments are
+    checked becomes :class:`UslmRenderError` too. Exceptions that are not
+    :class:`Exception` subclasses (``KeyboardInterrupt``, ``SystemExit`` and
+    other ``BaseException`` subclasses) propagate unchanged, a call made at
+    the interpreter's recursion limit can raise ``RecursionError``, and
+    Python's own argument binding raises ``TypeError`` for a missing, extra or
+    unknown argument before the function runs. Code that runs during the call
+    from another thread, a finalizer or a signal handler, and changes to this
+    module or the standard library, are outside the guard.
     """
     try:
         snapshot_element, own_path, snapshot_slot, verified = _checked_render(
@@ -375,26 +382,35 @@ def _checked_render(
     """Check one render against :data:`VERIFIED_QUOTATIONS`; return what to render.
 
     The returned element, label path and closing slot come from a fresh parse
-    of the serialization whose canonical form was fingerprinted. Nothing of the
-    caller's tree reaches the render: not its later changes, nor subclassed
-    text, attribute values or tuples. Messages format only values from that
+    of the serialization whose canonical form was fingerprinted, so nothing of
+    the caller's tree reaches the render. A tree holding a subclassed element,
+    string or dict is refused before it is serialized, since serializing it
+    could call that object's methods. Messages format only values from the
     parse, never an argument.
     """
     if type(quotation) is not ET.Element or type(element) is not ET.Element:
         raise _scope_error("the quotation and the element must be ElementTree elements")
     if type(quotation.tag) is not str or local_name(quotation.tag) != "quotedContent":
         raise _scope_error("the quotation is not a <quotedContent>")
-    # Take the caller's elements before serializing: an attribute value's own
-    # methods run during serialization and could rearrange the tree.
+    # Take the caller's elements, then refuse any object whose own methods
+    # serialization could call: a subclassed element, string or dict could
+    # rearrange the tree while it is serialized and restore it afterwards.
     caller_nodes = list(quotation.iter())
-    # Fingerprint and parse the same plain serialization, so the parsed copy
-    # holds exactly what the fingerprint covers.
+    if not all(_is_plain_node(node) for node in caller_nodes):
+        raise _scope_error(
+            "every node of the quotation must be a plain element whose tag, text, tail "
+            "and attributes are plain strings in a plain dict"
+        )
+    # Fingerprint and parse the same serialization, so the parsed copy holds
+    # exactly what the fingerprint covers. With only plain objects in the
+    # tree, serializing it runs none of the caller's code.
     try:
         xml = _quotation_xml(quotation)
         fingerprint = _xml_fingerprint(xml)
         snapshot = ET.fromstring(xml)
     except Exception as error:
         raise _scope_error("the quotation has no canonical XML") from error
+    # A backstop: nothing should have changed the tree's elements.
     after = list(quotation.iter())
     if len(after) != len(caller_nodes) or any(
         node is not before for node, before in zip(after, caller_nodes, strict=True)
@@ -441,6 +457,26 @@ def _checked_render(
     ):
         raise _scope_error("closing_slot must be last_text_slot(quotation)")
     return snapshot_element, own_path, snapshot_slot, verified
+
+
+def _is_plain_node(node: object) -> bool:
+    """Whether ``node`` is a plain element of plain strings, so serializing it runs no caller code.
+
+    The node's type is checked before any field is read, so no subclass's
+    property or method runs. Its tag must be an exact ``str``, its text and
+    tail ``None`` or exact ``str``, and its attributes an exact ``dict`` of
+    exact ``str`` names and values.
+    """
+    if type(node) is not ET.Element or type(node.tag) is not str:
+        return False
+    if (node.text is not None and type(node.text) is not str) or (
+        node.tail is not None and type(node.tail) is not str
+    ):
+        return False
+    attributes = node.attrib
+    return type(attributes) is dict and all(
+        type(name) is str and type(value) is str for name, value in dict.items(attributes)
+    )
 
 
 def _render_structural_element(
