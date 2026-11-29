@@ -291,15 +291,21 @@ def render_structural_element(
     ``drop_space_before_punctuation`` is the recorded value. ``element``,
     ``quotation`` and every element in the quotation must be plain
     ``ET.Element`` objects; each element's tag must be a plain ``str``, its
-    text and tail ``None`` or a plain ``str``, and its attributes a plain
-    ``dict`` of plain ``str`` names and values. ``label_path`` must be a plain
-    ``tuple`` of plain ``str`` and ``closing_slot`` a plain ``tuple`` whose
-    kind is a plain ``str``. The function checks each argument's type before
-    it reads the argument's fields or compares it, lists the quotation's
-    elements with a walk that calls none of their methods, and checks each
-    node's type before it reads the node's fields. So the checks call none of
-    the caller's methods, and serializing a tree of those types calls none
-    either. It
+    text and tail, as the element's getters return them, ``None`` or a plain
+    ``str``, and its attributes a plain ``dict`` of plain ``str`` names and
+    values. A text or tail that ``ET.TreeBuilder`` left as unjoined pieces is
+    joined by the guard's first read of it, so pieces of a ``str`` subclass
+    come back as a plain ``str`` and pass. ``label_path`` must be a plain ``tuple`` of plain
+    ``str`` and ``closing_slot`` a plain ``tuple`` whose kind is a plain
+    ``str``. The function checks each argument's type before it reads the
+    argument's fields or compares it, lists the quotation's elements with a
+    walk that calls none of their methods, and checks each node's type before
+    it reads the node's fields. So, apart from code of the excluded class
+    below, neither the checks nor the serialization call a method of a type
+    the caller defined. Such code can still run during them: a finalizer that
+    one of the guard's own reads sets off, and any method of an object such
+    code puts into the tree after the check, which the serialization then
+    calls. It
     renders the row at that position in a fresh parse of the serialization
     whose canonical form it fingerprinted, so the element's own tag,
     attributes and text never reach the render. As a backstop, it refuses the
@@ -312,16 +318,22 @@ def render_structural_element(
     Python's own argument binding raises ``TypeError`` for a missing, extra or
     unknown argument before the function runs.
 
-    The guard covers what the caller passes as arguments. Code that runs
-    during the call without being reached through a method of an argument is
-    outside it. That includes a tracing, profiling or monitoring hook
-    (``sys.settrace``, ``sys.setprofile``, ``sys.monitoring``), a
-    ``gc.callbacks`` entry, a finalizer or weakref callback, a signal handler,
-    another thread, and any change to this module, the standard library or
-    the standard library's state, such as a namespace registered with
-    ``ET.register_namespace`` or the pure-Python ElementTree in place of the
-    C one. Such code can rewrite the guard's own variables, so with it in
-    place a call can return text that is none of the checked renders.
+    The guard covers the types of the arguments, of each node and of each
+    field value as its getter returns it: it refuses any that is not the
+    exact built-in type, so no method of a type the caller defined is called
+    through them. Other code the caller arranges to run during the
+    call is outside it, even when one of the guard's own reads sets it off.
+    That includes a tracing, profiling or monitoring hook (``sys.settrace``,
+    ``sys.setprofile``, ``sys.monitoring``), a ``gc.callbacks`` entry, a
+    finalizer or weakref callback (among them one that runs when the guard's
+    first read of a node's text or tail joins and frees the pieces
+    ``ET.TreeBuilder`` left there), a signal handler, another thread, and any
+    change to this module, the standard library or the standard library's
+    state, such as a namespace registered with ``ET.register_namespace`` or
+    the pure-Python ElementTree in place of the C one. Such code can rewrite
+    the guard's own variables or the caller's tree, so with it in place a call
+    can return a checked render for a tree whose fingerprint is not listed, or
+    text that is none of the checked renders.
     """
     try:
         snapshot_element, own_path, snapshot_slot, verified = _checked_render(
@@ -396,9 +408,11 @@ def _checked_render(
     The returned element, label path and closing slot come from a fresh parse
     of the serialization whose canonical form was fingerprinted, so nothing of
     the caller's tree reaches the render. A tree holding a subclassed element,
-    string or dict is refused before it is serialized, since serializing it
-    could call that object's methods. Messages format only values from the
-    parse, never an argument.
+    a subclassed string as a field's value, or a subclassed dict is refused
+    before it is serialized, since serializing it could call that object's
+    methods. (A field ``ET.TreeBuilder`` left as unjoined pieces is checked as
+    its getter returns it, joined into a plain ``str``.) Messages format only
+    values from the parse, never an argument.
     """
     if type(quotation) is not ET.Element or type(element) is not ET.Element:
         raise _scope_error("the quotation and the element must be ElementTree elements")
@@ -415,7 +429,7 @@ def _checked_render(
         )
     # Fingerprint and parse the same serialization, so the parsed copy holds
     # exactly what the fingerprint covers. With only plain objects in the
-    # tree, serializing it calls none of the caller's methods.
+    # tree, serializing it calls no method defined on the caller's types.
     try:
         xml = _quotation_xml(quotation)
         fingerprint = _xml_fingerprint(xml)
@@ -472,12 +486,15 @@ def _checked_render(
 
 
 def _is_plain_node(node: object) -> bool:
-    """Whether ``node`` is a plain element of plain strings, so serializing it runs no caller code.
+    """Whether ``node`` is a plain element of plain strings, so serializing calls no caller method.
 
     The node's type is checked before any field is read, so no subclass's
     property or method runs. Its tag must be an exact ``str``, its text and
-    tail ``None`` or exact ``str``, and its attributes an exact ``dict`` of
-    exact ``str`` names and values.
+    tail, as the getters return them, ``None`` or exact ``str``, and its
+    attributes an exact ``dict`` of exact ``str`` names and values. A text or
+    tail that ``ET.TreeBuilder`` left as unjoined pieces is joined by the
+    getter here; freeing the pieces can run a finalizer, which is outside the
+    guard (see :func:`render_structural_element`).
     """
     if type(node) is not ET.Element or type(node.tag) is not str:
         return False

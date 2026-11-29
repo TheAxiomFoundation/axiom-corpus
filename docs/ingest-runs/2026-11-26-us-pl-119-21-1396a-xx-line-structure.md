@@ -107,15 +107,20 @@ next. See "Open questions".
 
 The renderer is verified only for Pub. L. 119-21 section 71119(a)'s quotation inserting
 42 U.S.C. 1396a(xx), and only for the 12 renders the build makes from it. Outside the
-exclusions at the end of this paragraph, the public function returns only those 12 renders:
+exclusions in the next paragraph, the public function returns only those 12 renders:
 each comes from a fresh parse of a serialization whose fingerprint is listed, with the label
 path and closing slot taken from that parse and the punctuation setting from the quotation's
 `VERIFIED_QUOTATIONS` record, so the caller chooses only which checked row it gets. The
 function checks each argument's type before it reads the argument's fields or compares it,
 lists the quotation's elements with a walk that calls none of their methods, checks each
-node's type before it reads the node's fields, and refuses a quotation holding anything but
-plain elements, strings and dicts before serializing it. So neither the checks nor the
-serialization call a method the caller defined. A call it refuses raises
+node's type before it reads the node's fields, and, before serializing, refuses a quotation in
+which any node, or any field value as its getter returns it, is not a plain element, string
+or dict (text or tail pieces `ET.TreeBuilder` left unjoined are checked joined; see below).
+So, apart from code of the excluded class in the next paragraph, neither the checks nor the
+serialization call a method of a type the caller defined. Such code can still run during
+them: a finalizer that one of the guard's own reads sets off, and any method of an object
+such code puts into the tree after the check, which the serialization then calls. A call it
+refuses raises
 `UslmRenderError`: the checks raise it themselves, and the function converts any other
 `Exception` raised while it checks its arguments into `UslmRenderError`. Exceptions outside
 `Exception` (`KeyboardInterrupt`, `SystemExit` and other `BaseException` subclasses)
@@ -123,25 +128,44 @@ propagate unchanged; a call at the interpreter's recursion limit can raise
 `RecursionError`; and Python's own argument binding raises `TypeError` for a missing, extra
 or unknown argument before the function runs.
 
-The guard covers what the caller passes as arguments. Code that runs during the call
-without being reached through a method of an argument is outside it: a tracing, profiling
-or monitoring hook (`sys.settrace`, `sys.setprofile`, `sys.monitoring`), a `gc.callbacks`
-entry, a finalizer or weakref callback, a signal handler, another thread, and any change to
-this module, the standard library or the standard library's state, such as a namespace
-registered with `ET.register_namespace` or the pure-Python ElementTree in place of the C
-one. Such code can rewrite the guard's own variables. In round 12 a `sys.setprofile` hook
-edited the guard's private parse as the render began, and the call returned text that is
-none of the 12 renders; profile, trace, monitoring and `gc.callbacks` hooks also passed
-round 11's paragraph swap. No check inside the function can hold against such code, so the
-12-render scope holds for calls made without it.
+The guard covers the types of the arguments, of each node and of each field value as its
+getter returns it: it refuses any that is not the exact built-in type, so no method of a type
+the caller defined is called through them. Other code the
+caller arranges to run during the call is outside it, even when one of the guard's own reads
+sets it off: a tracing, profiling or monitoring hook (`sys.settrace`, `sys.setprofile`,
+`sys.monitoring`), a `gc.callbacks` entry, a finalizer or weakref callback, a signal
+handler, another thread, and any change to this module, the standard library or the
+standard library's state, such as a namespace registered with `ET.register_namespace` or the
+pure-Python ElementTree in place of the C one. The finalizers include one that runs inside
+the guard's first read of a node's text or tail: `ET.TreeBuilder` can leave that field as a
+list of unjoined pieces, and the read joins the pieces and frees the list, so, if the list
+held the last references, a `str`-subclass piece's `__del__` (or a weakref callback on a
+piece) can run there. Such code can rewrite the guard's own
+variables or the caller's tree. In round 12 a `sys.setprofile` hook edited the guard's
+private parse as the render began, and the call returned text that is none of the 12
+renders; profile, trace, monitoring and `gc.callbacks` hooks also passed round 11's
+paragraph swap. In round 13 a piece finalizer at that first read restored a swapped or
+retitled tree and inserted a node the type check never saw. During serialization, that
+node's tail finalizer, or a `str`-subclass method in its text that the serialization called,
+put the change back and removed the node. So the call returned a checked render for a tree
+whose fingerprint, as passed and after the call, is not listed. The 12-render
+scope holds for calls made without such code. Checks inside the function cannot hold
+against the class as a whole, since hooks, threads and module changes can rewrite the
+checks' own results. A check made before the first field read could refuse the piece-list
+case: round 13 sketched one that refuses a node whose `gc.get_referents` holds a `list` with
+anything but exact `str` items, tested only in memory, on CPython 3.14.7 with the C
+accelerator, and not against the test suite. It is not adopted, since the class stays
+excluded either way.
 
 It accepts only:
 
 - as `quotation`, an object of exact type `ET.Element` (no subclass) whose tag is an exact
   `str` naming `<quotedContent>`, every node of which is an exact `ET.Element` with an exact
-  `str` tag, text and tail that are `None` or exact `str`, and attributes in an exact `dict`
-  of exact `str` names and values, and whose canonical XML fingerprint is listed in
-  `VERIFIED_QUOTATIONS`;
+  `str` tag, text and tail that the element's getters return as `None` or exact `str`, and
+  attributes in an exact `dict` of exact `str` names and values, and whose canonical XML
+  fingerprint is listed in `VERIFIED_QUOTATIONS`. A text or tail that `ET.TreeBuilder` left
+  as unjoined pieces is checked as the getter returns it, joined, so pieces of a `str`
+  subclass pass as an exact `str`;
 - as `element`, an object of exact type `ET.Element` that sits, by identity, at the
   position of one of the quotation's listed rows (here subsection (xx) and its paragraphs
   (1) to (11)) among the quotation's elements in document order. The guard takes that
@@ -161,8 +185,13 @@ It accepts only:
 It serializes the quotation once, fingerprints the canonical form of that string and renders
 the matching row of a fresh parse of the same string, with the label path and closing slot
 taken from the parse, so nothing of the caller's tree reaches the render. A quotation
-holding any other object (a subclassed element, string or dict, a `QName` attribute value,
-a comment kept in the tree) raises `UslmRenderError` before it is serialized. A quotation
+holding any other object as a node or a field's value (a subclassed element, a subclassed
+string as a text, tail, tag, attribute name or value, a subclassed dict, a `QName` attribute
+value, a comment kept in the tree) raises `UslmRenderError` before it is serialized.
+Subclassed string pieces that `ET.TreeBuilder` left unjoined in a text or tail are the
+exception above: the getter joins them into an exact `str`, and the call is judged as if
+the field held that exact `str` (round 13 got the checked (xx)(11) render this way). A
+quotation
 whose serialization has the verified canonical form, such as one with a CR where the law
 has an LF (XML parsing reads both as LF), gets the checked render. A quotation with no
 canonical XML (a control character in its text) raises `UslmRenderError`. These checks
@@ -390,11 +419,13 @@ serialization.
 The guard now refuses, before serializing, any quotation with a node that is not an exact
 `ET.Element` or whose tag, text, tail, attribute dict, or attribute names or values are not
 exact `str` and `dict` (`_is_plain_node`). It checks each node's type before reading its
-fields, and serializing a tree of those types calls none of the caller's methods, so,
-outside the exclusions in "Known limits", the fingerprint covers the tree as the caller
-passed it. The before-and-after element check
+fields, and serializing a tree of those types calls no method defined on the caller's types,
+so, outside the exclusions in "Known limits", the fingerprint covers the tree as the caller
+passed it. (Round 13 showed that this needs the piece-list finalizer named among those
+exclusions; see "Round 13 review".) The before-and-after element check
 stays as a backstop. `str` subclass text and `QName` attribute values, which round 9 let
-through to the checked render, are now refused, and so is a comment, whose tag is the
+through to the checked render, are now refused (except `str`-subclass pieces `ET.TreeBuilder`
+left unjoined; see "Known limits"), and so is a comment, whose tag is the
 `ET.Comment` function. Tests: round 11's swap and the earlier re-entrant replacement are
 refused with none of their methods called; a recording `str`, `dict` or element subclass
 put in the text, tail, attribute name, attribute value, attribute dict, tag or children of
@@ -409,7 +440,8 @@ reported nothing.
 ### Round 13 changes
 
 Round 12, at `15780d2be`, found no operation on an argument that runs a method the caller
-defined. The 112-element walk, round 11's swap, the whole-law sweep and the four artifact
+defined (round 13 found that the guard's own text read could run a piece's `__del__` at that
+head too; see "Round 13 review"). The 112-element walk, round 11's swap, the whole-law sweep and the four artifact
 hashes held, and a sweep of 437 nodes with 8 non-plain changes each raised
 `UslmRenderError` with no subclass method called. Round 12 asked for the documentation to
 name what the guard does not cover. A `sys.setprofile` hook that edited the guard's private
@@ -422,9 +454,9 @@ and debuggers set the same hooks, so the guard would refuse every render they ob
 
 The changes are to documentation and tests only:
 
-- "Known limits" and the `render_structural_element` docstring state the exclusion as a
+- "Known limits" and the `render_structural_element` docstring stated the exclusion as a
   class: code that runs during the call without being reached through a method of an
-  argument. The hooks, `gc.callbacks`, finalizers and weakref callbacks, signal handlers,
+  argument (the round 13 review replaced this definition; see "Round 13 review"). The hooks, `gc.callbacks`, finalizers and weakref callbacks, signal handlers,
   other threads and standard-library state (`ET.register_namespace`, the pure-Python
   ElementTree) are named as examples.
 - The 12-render and fingerprint statements now say they hold outside those exclusions. The
@@ -439,6 +471,61 @@ The changes are to documentation and tests only:
 The two focused pytest files passed all 124 tests in one process, on AC power; ruff, ruff
 format and `mypy src/axiom_corpus/corpus --ignore-missing-imports` (as CI runs it) reported
 nothing. The render path's code is unchanged.
+
+### Round 13 review
+
+Round 13, at `323c996f1`, requested changes. It found no call made without a finalizer that
+returned anything but a checked render. All four table rows held (row 2 for the tests'
+inputs):
+- the 112-element walk;
+- round 11's swap and the 28 recording cases;
+- the whole-law sweep, which returned exactly the 12 checked renders over 5,070 calls;
+- the four artifact hashes, reproduced byte for byte by a rebuild that called `build_scope`
+  directly (the CLI's fetch step was not exercised).
+
+It found one case the documentation did not name:
+- `ET.TreeBuilder` can leave a node's text or tail as a list of unjoined pieces;
+- the guard's first read of that field (`_is_plain_node`) joins the pieces and frees the list;
+- if the list held the last references, a `str`-subclass piece's `__del__` (or a weakref
+  callback) can then run inside the guard.
+
+Such a finalizer restored a swapped or retitled tree and inserted a node the type check never
+saw. During serialization, that node's tail finalizer, or a `str`-subclass method in its text
+that the serialization called, put the change back and removed the node, and the call
+returned a checked render. In V2 the backstop refused the call, but the serialization had
+already called `__getattribute__` and `__len__` of a recording string a finalizer inserted.
+In one run a finalizer set a profile hook, and the call returned text that is none of the
+checked renders. The review also found that `str`-subclass pieces with no finalizer pass the
+type check joined, and the call gets the checked render.
+
+The review brief had the same conflict as the documentation: its definition put this
+finalizer inside the guard, and its example list put it outside. The review said its verdict
+does not depend on the reading and left the choice to the owner. The owner kept the case
+excluded and rewrote the definition as code the caller arranges to run during the call, even
+when one of the guard's own reads sets it off. So it is recorded as a known limit, not a
+defect. The review's alternative, a pre-read `gc.get_referents` check, is described in
+"Known limits" and not adopted.
+
+The review also named seven sentences that were false or overstated. The PR author rates that
+documentation finding P3 (the review gave no levels) and corrects them here:
+- the exclusion's definition now reads "code the caller arranges to run during the call,
+  even when one of the guard's own reads sets it off", in place of "without being reached
+  through a method of an argument", and it names the guard's own read as one way such a
+  finalizer runs;
+- "neither the checks nor the serialization call a method the caller defined" now says "a
+  method of a type the caller defined", apart from the excluded class, and names the two
+  ways such code still runs;
+- the text-and-tail type statements now describe the value the getter returns;
+- the "any other object" sentence now gives the piece-list exception;
+- "No check inside the function can hold" now says what a pre-read check could and could not
+  do;
+- the "Round 12 changes" fingerprint statement now points here;
+- the paragraph pointer now reads "the next paragraph".
+
+Only docstrings and comments in `uslm_quoted_content.py` changed: the module's syntax tree
+without docstrings is identical, and no test file changed. So the code's behaviour and the
+tests are unchanged, and the four artifacts, which the code builds, should be too (checked
+again at signing).
 
 ## Open questions
 
