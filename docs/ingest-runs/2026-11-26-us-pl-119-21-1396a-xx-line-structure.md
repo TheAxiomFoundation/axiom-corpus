@@ -507,8 +507,10 @@ when one of the guard's own reads sets it off. So it is recorded as a known limi
 defect. The review's alternative, a pre-read `gc.get_referents` check, is described in
 "Known limits" and not adopted.
 
-The review also named seven sentences that were false or overstated. The PR author rates that
-documentation finding P3 (the review gave no levels) and corrects them here:
+The review also named seven sentences that were false or overstated. The review gave no
+levels. The PR author rates that documentation finding P2, as wording that could mislead a
+reader of the repository, and corrects the sentences here. Under this PR's review rules, a
+new P2 from a scoped round is fixed or filed without another round:
 - the exclusion's definition now reads "code the caller arranges to run during the call,
   even when one of the guard's own reads sets it off", in place of "without being reached
   through a method of an argument", and it names the guard's own read as one way such a
