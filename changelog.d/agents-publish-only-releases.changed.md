@@ -1,0 +1,1 @@
+AGENTS.md now lets an agent publish and mirror a release, never activate it, when an Axiom session cut the selector from its own merged pull requests and the release carries public-law content with no licensing question.
