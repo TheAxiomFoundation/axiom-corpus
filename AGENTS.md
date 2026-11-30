@@ -73,7 +73,13 @@ encodings in this repo.
 - Fetch what a task reads: `axiom-corpus-ingest corpus fetch <scope>` (or
   `--path`, `--release`, `--all`). Code-only tasks fetch nothing. The test
   suite reads real corpus data and needs `corpus fetch --all` (APFS clones:
-  almost no extra disk). CLI commands and `load_provisions`/`load_source_inventory`
+  almost no extra disk); without it, pytest stops before it collects a test.
+  For focused tests that read no corpus files, set
+  `AXIOM_CORPUS_PARTIAL_TESTS=1` instead, and run them without `-n`: the
+  session then fails if a test opens a locked file the checkout lacks. Under
+  `-n` that check can't fail the run. It also misses `exists()` calls,
+  directory listings and subprocess reads, so run the full suite on a fully
+  fetched tree. CLI commands and `load_provisions`/`load_source_inventory`
   fetch the locked inputs they name.
 
 ```bash
@@ -108,8 +114,12 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
 ```bash
 uv sync --extra dev
 
-# Focused corpus tests
+# Focused corpus tests (need `corpus fetch --all`)
 uv run --extra dev pytest -q -m "not integration and not slow"
+
+# Focused tests that read no corpus files, on a checkout without
+# `corpus fetch --all` (leave out `-n`)
+AXIOM_CORPUS_PARTIAL_TESTS=1 uv run --extra dev pytest -q tests/<test_file>.py
 
 # Extract official manifest-driven documents
 uv run axiom-corpus-ingest extract-official-documents \
@@ -225,14 +235,19 @@ fork-head pull request run does not receive this repository's Actions variable
 ## GitNexus index
 
 One shared index serves every session. `.gitnexusrc` names it and sets
-`skipAgentsMd`, so GitNexus writes no generated block into this file or
-`CLAUDE.md`. If a GitNexus run adds one anyway, don't commit it.
+`skipAgentsMd`, so `gitnexus analyze` run from the CLI writes no generated block
+into this file or `CLAUDE.md`. An analyze that doesn't read `.gitnexusrc`, such
+as one started from the `gitnexus serve` web server, can still add one. Whatever
+wrote it, never commit a generated GitNexus block (`gitnexus:start` to
+`gitnexus:end`) to either file.
 
 - **Home.** The index lives on a locked worktree of `origin/main` at `~/TheAxiomFoundation/_worktrees/gitnexus-index/axiom-corpus`. The graph shows `origin/main` as of the last refresh, not your branch.
 - **Refresh.** Run `gitnexus-index refresh axiom-corpus`. `gitnexus-index doctor` checks the setup. Don't run `gitnexus analyze` or a floating runner in a working checkout: `.gitnexusrc` names this index, so GitNexus runs the whole pipeline and then refuses to register a second path. From a session checkout the CLI warns that your cwd is a sibling clone and says to re-run `gitnexus analyze`; ignore that warning.
 - **Impact and context.** Pass `repo: "axiom-corpus"` to the MCP tools. The CLI form is `gitnexus impact "symbolName" --direction upstream --repo axiom-corpus`.
-- **Before you edit.** Run `impact` (direction upstream) on a function, class, or method before you change it, and report its callers, processes, and risk. Use `query` for concepts and flows and `context` for a named symbol; fall back to a text search only when the graph returns nothing or `UNKNOWN`, or for literals.
+- **Before you edit.** You must run `impact` (direction upstream) on a symbol before you edit it; never edit a function, class, or method without that analysis. Report its callers, processes, and risk. A text search does not replace it.
+- **Read-only questions.** Graph analysis comes first even when you won't edit: to trace callers, dependencies, imports, or execution flow, you must use `query` for concepts and flows, `context` for a named symbol, or `impact` for blast radius. Fall back to a text search only when the graph returns nothing or `UNKNOWN`, or for literals.
 - **Reading risk.** Warn on HIGH or CRITICAL `risk` before you edit, never ignore it, and never use `riskSharedAxes` to waive it. Treat `risk: UNKNOWN` as unresolved, not as low: an empty caller set can also mean callers the index cannot resolve (plain-object property access, dynamic dispatch, cross-language calls). Confirm with a text search before you change or delete such a symbol.
 - **Renames.** Rename a symbol with the `rename` tool, which follows the call graph, not with find-and-replace.
-- **Your branch's changes, before you commit.** Take your changed files from git, not from GitNexus: `git diff --name-only $(git merge-base origin/main HEAD)` lists the tracked files your commits and uncommitted edits touch, and `git ls-files --others --exclude-standard` lists new ones. Then run `impact` by name, with `file_path` set to the symbol's file as git prints it, such as `src/axiom_corpus/archive.py` (an absolute or `./` path finds nothing, even for a symbol the index holds), on each symbol you changed; in this repo that replaces `detect_changes`. Without `file_path`, a symbol you added can resolve to an older one of the same name. A symbol your branch adds, or one added on `origin/main` since the index commit (the `lastCommit` that `list_repos` shows for axiom-corpus), comes back not found; a refresh helps only with the second. Don't rely on `detect_changes` here. It matches your diff's new line numbers against each symbol's lines at the index commit, so wherever commits between the index commit and your merge-base, or your own edits, have moved lines, it names the wrong symbols, or none at risk "low". It can also name a file outside your diff, and its answer counts changed files without naming them.
+- **Your branch's changes, before you commit.** Take your changed files from git, not from GitNexus: `git diff --name-only $(git merge-base origin/main HEAD)` lists the tracked files your commits and uncommitted edits touch, and `git ls-files --others --exclude-standard` lists new ones. Then run `impact` by name, with `file_path` set to the symbol's file as git prints it, such as `src/axiom_corpus/archive.py` (an absolute or `./` path finds nothing, even for a symbol the index holds), on each symbol you changed; in this repo that replaces `detect_changes`. Never commit before that analysis. Without `file_path`, a symbol you added can resolve to an older one of the same name. A symbol your branch adds, or one added on `origin/main` since the index commit (the `lastCommit` that `list_repos` shows for axiom-corpus), comes back not found; a refresh helps only with the second. Don't rely on `detect_changes` here. It matches your diff's new line numbers against each symbol's lines at the index commit, so wherever commits between the index commit and your merge-base, or your own edits, have moved lines, it names the wrong symbols, or none at risk "low". It can also name a file outside your diff, and its answer counts changed files without naming them.
+- **Incomplete results.** A result marked `partial: true` or `truncated: true` is not a clean check, and that includes each `impact` run before you edit or commit: a zero or an empty process list means unseen, not unaffected. Re-run it, with a higher `limit` when an `impact` list was truncated. If it is still incomplete, report the gap; never treat it as complete.
 - **Resources.** `gitnexus://repo/axiom-corpus/context` gives a codebase overview and the index's freshness; `gitnexus://repo/axiom-corpus/clusters` lists functional areas, `gitnexus://repo/axiom-corpus/processes` lists execution flows, and `gitnexus://repo/axiom-corpus/process/{name}` traces one flow step by step.
