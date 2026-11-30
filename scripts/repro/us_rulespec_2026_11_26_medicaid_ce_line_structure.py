@@ -56,7 +56,7 @@ def build_release(
     )
     output = (output_dir or release_dir) / f"{RELEASE}.json"
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(render_selector(successor), encoding="utf-8")
+    output.write_bytes(render_selector(successor).encode("utf-8"))
     return output
 
 

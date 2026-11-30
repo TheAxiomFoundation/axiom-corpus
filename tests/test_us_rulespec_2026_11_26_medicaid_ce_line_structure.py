@@ -2,15 +2,21 @@ from __future__ import annotations
 
 import json
 import re
+from base64 import b64decode
 from pathlib import Path
 
 import pytest
 
+from axiom_corpus.corpus.corpus_locks import parse_lock
 from axiom_corpus.corpus.release_policy import WITHDRAWN_SCOPES_PATH, load_withdrawn_scopes
 from axiom_corpus.corpus.release_quality import validate_release
 from axiom_corpus.corpus.releases import ReleaseManifest, ReleaseScope
 from axiom_corpus.corpus.selector_lineage import declared_predecessor
-from axiom_corpus.corpus.successors import SuccessorError
+from axiom_corpus.corpus.successors import (
+    SuccessorError,
+    tracked_selector_text,
+    tracked_selector_texts,
+)
 from axiom_corpus.release.manifest import selector_sha256
 from scripts.repro.us_rulespec_2026_11_26_medicaid_ce_line_structure import (
     BASE_RELEASE,
@@ -66,7 +72,12 @@ PIN_SCOPES_REPLACED_EARLIER = {
         "-r2026-10-07-388-400-424-470-w6-110-15-182-consolidated",
     ),
 }
-ROW_COUNTS = {REGULATION_BASE: 14, STATUTE_BASE: 12}
+ROW_COUNTS = {
+    REGULATION_BASE: 14,
+    REGULATION_SUCCESSOR: 14,
+    STATUTE_BASE: 12,
+    STATUTE_SUCCESSOR: 12,
+}
 PUBLISH_ONLY = "Publish it only as a pin release for rulespec-us; do not activate it."
 
 
@@ -79,8 +90,8 @@ def _keys(release: str) -> list[tuple[str, str, str]]:
     return [_key(scope) for scope in payload["scopes"]]
 
 
-def _lock(key: tuple[str, str, str]) -> Path:
-    return ROOT / ".axiom/corpus-locks" / key[0] / key[1] / f"{key[2]}.json"
+def _axiom_file(kind: str, key: tuple[str, str, str]) -> Path:
+    return ROOT / ".axiom" / kind / key[0] / key[1] / f"{key[2]}.json"
 
 
 def _rows(key: tuple[str, str, str]) -> list[dict[str, object]]:
@@ -90,9 +101,10 @@ def _rows(key: tuple[str, str, str]) -> list[dict[str, object]]:
 
 
 def _bodies(key: tuple[str, str, str]) -> str:
-    bodies = [str(row.get("body") or "") for row in _rows(key)]
-    assert all(body.strip() for body in bodies), key
-    return "\n".join(bodies)
+    bodies = [row.get("body") for row in _rows(key)]
+    texts = [body for body in bodies if isinstance(body, str) and body.strip()]
+    assert len(texts) == len(bodies) == ROW_COUNTS[key]
+    return "\n".join(texts)
 
 
 def test_reproducer_constants_are_the_expected_swaps() -> None:
@@ -103,7 +115,9 @@ def test_reproducer_constants_are_the_expected_swaps() -> None:
 def test_reproducer_matches_committed_selector(tmp_path: Path) -> None:
     generated = build_release(release_dir=RELEASE_DIR, output_dir=tmp_path)
     assert generated == tmp_path / f"{EXPECTED_RELEASE}.json"
-    assert generated.read_bytes() == (RELEASE_DIR / f"{EXPECTED_RELEASE}.json").read_bytes()
+    committed = tracked_selector_text(RELEASE_DIR, EXPECTED_RELEASE)
+    assert committed is not None
+    assert generated.read_bytes() == committed.encode("utf-8")
 
 
 def test_selector_digest_matches_the_withdrawn_scope_ledger() -> None:
@@ -137,7 +151,7 @@ def test_selector_carries_every_scope_of_the_rulespec_us_pin_or_its_successor() 
 def test_the_description_names_the_base_and_says_publish_only() -> None:
     """The lineage check compares a cut with the first tracked selector its description names. The
     selector's digest does not cover the description."""
-    tracked = {path.stem for path in RELEASE_DIR.glob("*.json")}
+    tracked = set(tracked_selector_texts(RELEASE_DIR))
     release = ReleaseManifest.load(RELEASE_DIR / f"{EXPECTED_RELEASE}.json")
     assert declared_predecessor(release, tracked) == EXPECTED_BASE
     payload = json.loads((RELEASE_DIR / f"{EXPECTED_RELEASE}.json").read_text(encoding="utf-8"))
@@ -156,10 +170,15 @@ def test_selector_loads_and_keeps_the_quality_profile() -> None:
 def test_the_successors_are_signed_locked_and_not_withdrawn() -> None:
     withdrawn = load_withdrawn_scopes(ROOT / WITHDRAWN_SCOPES_PATH)
     for successor in SWAPS.values():
-        manifest = ROOT / ".axiom/ingest-manifests" / successor[0] / successor[1]
-        signed = json.loads((manifest / f"{successor[2]}.json").read_text(encoding="utf-8"))
-        assert signed["signature"]["value"], successor
-        assert _lock(successor).is_file(), successor
+        manifest = json.loads(_axiom_file("ingest-manifests", successor).read_text("utf-8"))
+        assert _key(manifest) == successor
+        assert manifest["signature"]["algorithm"] == "ed25519", successor
+        assert len(b64decode(manifest["signature"]["value"], validate=True)) == 64, successor
+        lock = parse_lock(_axiom_file("corpus-locks", successor).read_bytes())
+        assert (lock.jurisdiction, lock.document_class, lock.version) == successor
+        locked = {(entry.path, entry.sha256) for entry in lock.files}
+        assert locked == {(entry["path"], entry["sha256"]) for entry in manifest["applied_files"]}
+        assert len(locked) >= 4, successor  # source, inventory, provisions, coverage
         assert successor not in withdrawn, successor
 
 
@@ -168,7 +187,7 @@ def test_each_successor_holds_the_citation_paths_of_the_scope_it_replaces() -> N
         base_paths = [str(row["citation_path"]) for row in _rows(base)]
         successor_paths = [str(row["citation_path"]) for row in _rows(successor)]
         assert len(base_paths) == len(set(base_paths)) == ROW_COUNTS[base]
-        assert len(successor_paths) == len(set(successor_paths)) == ROW_COUNTS[base]
+        assert len(successor_paths) == len(set(successor_paths)) == ROW_COUNTS[successor]
         assert set(successor_paths) == set(base_paths)
 
 

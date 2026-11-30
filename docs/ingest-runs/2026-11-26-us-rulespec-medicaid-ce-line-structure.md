@@ -60,8 +60,9 @@ it.
   change to the reproducer cannot also change what the test checks for them.
 - The selector equals the base with exactly the two swaps, stays sorted, and holds every scope of the
   pin or the successor the two tables above name.
-- Each successor has a signed ingest manifest and a lock file, is not in the withdrawn-scope ledger, and
-  holds exactly the citation paths of the scope it replaces (14 and 12), each with text. The regulation
+- Each successor has an ingest manifest with an ed25519 signature and a lock that names the same files
+  and sha256s, is not in the withdrawn-scope ledger, and holds exactly the citation paths of the scope
+  it replaces (14 and 12), each with text. CI's lock audit verifies the signatures. The regulation
   successor has no `[[Page N]]` marker (the replaced scope has 9). The statute successor has no
   `N STAT. N` marker and no curly double quotation mark (the replaced scope has 16 and 223); it keeps
   the law's own single quotation marks. Each successor validates alone in `validate_release` with
@@ -92,8 +93,9 @@ validation after reading the staged R2 objects back, before it signs.
   `us-rulespec-2026-11-11-cms-w6-federal-guidance`, both drafts. This selector is the first one's
   successor by two swaps, so one re-pin to it replaces both. They close unmerged once that re-pin's pull
   request is open and carries what they hold. The re-pin meets what blocks #2500, which its description
-  records: signed encoding manifests that attest the current pin, and a us-de waiver record. #2501 is
-  stacked on #2500's branch and re-bases first.
+  records: signed encoding manifests that attest the current pin, and a us-de waiver record.
+  TheAxiomFoundation/.github#152 tracks the waiver part and names a second module,
+  `us/regulations/7-cfr/273/24.yaml`. #2501 is stacked on #2500's branch and re-bases first.
 - rulespec-us's waiver ledger holds active records for `us/regulations/42-cfr/435/552`, `555`, `556`,
   `558` and `561` and `us/statutes/42/1396a/xx`. Each fingerprints an outcome computed with the replaced
   text, so it can move under this release: the re-pin measures them again.
