@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build the US RuleSpec pin release that swaps in the line-structure Medicaid CE successors."""
+"""Print the US RuleSpec pin release that swaps in the line-structure Medicaid CE successors.
+
+It writes no file. The composer refuses a cut that does not reproduce the committed selector.
+"""
 
 from __future__ import annotations
 
-import argparse
+import sys
 from pathlib import Path
 
 from axiom_corpus.corpus.releases import ReleaseManifest
@@ -55,29 +58,8 @@ def render_release(*, release_dir: Path = RELEASE_DIR) -> str:
     return render_selector(successor)
 
 
-def build_release(*, release_dir: Path = RELEASE_DIR) -> Path:
-    """Write the selector beside its base, and never change a file that is already there.
-
-    It writes only to the directory the composer checked. There the composer refuses a cut that
-    does not reproduce the committed selector, and exclusive creation refuses a file or a link
-    in its place unless it is a regular file with the same bytes.
-    """
-    payload = render_release(release_dir=release_dir).encode("utf-8")
-    output = release_dir / f"{RELEASE}.json"
-    try:
-        with output.open("xb") as handle:
-            handle.write(payload)
-    except FileExistsError:
-        if output.is_symlink() or not output.is_file() or output.read_bytes() != payload:
-            raise
-    return output
-
-
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--release-dir", type=Path, default=RELEASE_DIR)
-    args = parser.parse_args()
-    print(build_release(release_dir=args.release_dir))
+    sys.stdout.buffer.write(render_release().encode("utf-8"))
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ from scripts.repro.us_rulespec_2026_11_26_medicaid_ce_line_structure import (
     BASE_RELEASE,
     RELEASE,
     REPLACE,
-    build_release,
+    main,
     render_release,
 )
 
@@ -125,60 +125,36 @@ def test_reproducer_constants_are_the_expected_swaps() -> None:
     assert {base: (base[0], base[1], version) for base, version in REPLACE.items()} == SWAPS
 
 
-def test_reproducer_matches_committed_selector(tmp_path: Path) -> None:
+def test_reproducer_prints_the_committed_selector(
+    capsysbinary: pytest.CaptureFixture[bytes],
+) -> None:
     committed = tracked_selector_text(RELEASE_DIR, EXPECTED_RELEASE)
     assert committed is not None
     assert render_release(release_dir=RELEASE_DIR) == committed
-    base = tmp_path / f"{EXPECTED_BASE}.json"
-    base.write_bytes((RELEASE_DIR / base.name).read_bytes())
-    for _ in range(2):  # the second run finds its own file and leaves it
-        generated = build_release(release_dir=tmp_path)
-        assert generated == tmp_path / f"{EXPECTED_RELEASE}.json"
-        assert generated.read_bytes() == committed.encode("utf-8")
-    assert set(tmp_path.iterdir()) == {base, generated}
+    main()
+    assert capsysbinary.readouterr().out == committed.encode("utf-8")
 
 
-@pytest.fixture
-def scratch_release_dir(make_checkout: MakeCheckout) -> Path:
-    """The selectors directory of a scratch checkout that has committed the base and the cut."""
+def test_render_release_writes_nothing_and_refuses_a_base_that_is_not_the_committed_one(
+    make_checkout: MakeCheckout,
+) -> None:
+    """A checkout's composer compares the base it is given with the one committed at HEAD."""
     names = (EXPECTED_BASE, EXPECTED_RELEASE)
     payloads = {
         name: json.loads((RELEASE_DIR / f"{name}.json").read_text(encoding="utf-8"))
         for name in names
     }
-    return make_checkout("checkout", payloads) / "manifests/releases"
-
-
-def test_build_release_refuses_a_base_that_is_not_the_committed_one(
-    scratch_release_dir: Path,
-) -> None:
-    """The check reads the directory the reproducer writes to, so a cut from an edited base cannot
-    replace the committed selector."""
-    output = scratch_release_dir / f"{EXPECTED_RELEASE}.json"
-    committed = output.read_bytes()
-    base = scratch_release_dir / f"{EXPECTED_BASE}.json"
-    payload = json.loads(base.read_text(encoding="utf-8"))
-    payload["scopes"] = payload["scopes"][:-1]
-    base.write_text(json.dumps(payload), encoding="utf-8")
+    release_dir = make_checkout("checkout", payloads) / "manifests/releases"
+    before = {path.name: path.read_bytes() for path in release_dir.iterdir()}
+    assert render_release(release_dir=release_dir) == tracked_selector_text(
+        RELEASE_DIR, EXPECTED_RELEASE
+    )
+    assert {path.name: path.read_bytes() for path in release_dir.iterdir()} == before
+    edited = payloads[EXPECTED_BASE]
+    edited["scopes"] = edited["scopes"][:-1]
+    (release_dir / f"{EXPECTED_BASE}.json").write_text(json.dumps(edited), encoding="utf-8")
     with pytest.raises(SuccessorError, match="does not hold the predecessor"):
-        build_release(release_dir=scratch_release_dir)
-    assert output.read_bytes() == committed
-
-
-@pytest.mark.parametrize("state", ["edited", "linked"])
-def test_build_release_never_changes_a_file_in_the_selectors_place(
-    scratch_release_dir: Path, state: str
-) -> None:
-    output = scratch_release_dir / f"{EXPECTED_RELEASE}.json"
-    if state == "edited":
-        output.write_bytes(output.read_bytes() + b"\n")
-    else:
-        output.symlink_to(output.rename(scratch_release_dir / "elsewhere.json"))
-    before = output.read_bytes()
-    with pytest.raises(FileExistsError):
-        build_release(release_dir=scratch_release_dir)
-    assert output.read_bytes() == before
-    assert output.is_symlink() is (state == "linked")
+        render_release(release_dir=release_dir)
 
 
 def test_selector_digest_matches_the_withdrawn_scope_ledger() -> None:
@@ -312,12 +288,14 @@ def test_every_withdrawn_scope_it_keeps_has_its_own_exception() -> None:
 
 
 @pytest.mark.parametrize("missing", sorted(SWAPS))
-def test_build_release_refuses_a_base_without_a_replaced_scope(
+def test_render_release_refuses_a_base_without_a_replaced_scope(
     tmp_path: Path, missing: tuple[str, str, str]
 ) -> None:
     """The composer swaps only a primary scope the base selects."""
     payload = json.loads((RELEASE_DIR / f"{EXPECTED_BASE}.json").read_text(encoding="utf-8"))
     payload["scopes"] = [scope for scope in payload["scopes"] if _key(scope) != missing]
-    (tmp_path / f"{EXPECTED_BASE}.json").write_text(json.dumps(payload), encoding="utf-8")
+    release_dir = tmp_path / "selectors"
+    release_dir.mkdir()
+    (release_dir / f"{EXPECTED_BASE}.json").write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(SuccessorError, match="is not a primary scope"):
-        build_release(release_dir=tmp_path)
+        render_release(release_dir=release_dir)

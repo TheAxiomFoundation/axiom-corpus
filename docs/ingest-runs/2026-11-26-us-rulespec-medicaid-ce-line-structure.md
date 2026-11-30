@@ -2,16 +2,16 @@
 
 Date: cut on 2026-11-30. The name's date, 2026-11-26, is the day both successor scopes were first
 built; the statute scope was signed and locked on 2026-11-29.
-`scripts/repro/us_rulespec_2026_11_26_medicaid_ce_line_structure.py` builds the selector
-`manifests/releases/us-rulespec-2026-11-26-medicaid-ce-line-structure.json` with the repository's
-composer (`axiom_corpus.corpus.successors`), and
+`scripts/repro/us_rulespec_2026_11_26_medicaid_ce_line_structure.py` prints the selector
+`manifests/releases/us-rulespec-2026-11-26-medicaid-ce-line-structure.json` as the repository's
+composer (`axiom_corpus.corpus.successors`) renders it, and
 `tests/test_us_rulespec_2026_11_26_medicaid_ce_line_structure.py` checks it.
 
 ## What it selects
 
-This selector takes the newest cut of rulespec-us's corpus pin line,
-`us-rulespec-2026-11-14-cms-smd-26-006` (432 scopes), and replaces two scopes with signed successors at
-the same citation paths:
+This selector takes `us-rulespec-2026-11-14-cms-smd-26-006` (432 scopes), the newest cut of
+rulespec-us's corpus pin line on `main` when this selector was cut, and replaces two scopes with signed
+successors at the same citation paths:
 
 | Pair | Replaced scope | Successor | Rows | What the successor changes |
 | --- | --- | --- | ---: | --- |
@@ -58,9 +58,9 @@ it.
 - The reproducer matches the committed selector byte for byte. The test pins the base, both swaps, the
   row counts, the selector's digest and the description's publish-only sentence as literals, so a
   change to the reproducer cannot also change what the test checks for them.
-- The reproducer writes only to the directory the composer checked, and only a file that is not there
-  yet. It refuses a base that is not the committed one, and an edited file or a link in the selector's
-  place.
+- The reproducer writes no file. In a checkout's `manifests/releases`, the composer refuses a base whose
+  parsed manifest differs from the one committed at `HEAD`, and a cut that is not the committed selector
+  byte for byte.
 - The selector equals the base with exactly the two swaps, stays sorted, and holds every scope of the
   pin or the successor the two tables above name.
 - Each successor has an ingest manifest in the form of an ed25519 attestation and a lock that names the
