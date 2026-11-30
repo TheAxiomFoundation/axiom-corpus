@@ -38,9 +38,9 @@ pipeline under `src/axiom_corpus/corpus/` for new work.
   (Max, 2026-09-30). They are content-addressed and write-once under R2
   `objects/sha256/`: an upload never overwrites an object and publishes
   nothing. CI fails an ingest pull request until R2 holds every object its new
-  lock entries name. Every other R2 write, release publication or mirroring
-  that the next rule does not allow, and activation still need the user's
-  explicit ask.
+  lock entries name. Any other R2 write, any release publication or mirroring,
+  and activation still need the user's explicit ask, except the `publish.yml`
+  and `mirror-release.yml` runs that the next rule allows.
 - An agent may publish and mirror a release without asking, and never activate
   it, when all of these hold (Max, 2026-11-30):
   - an Axiom session cut the release's selector from its own merged pull
@@ -52,8 +52,8 @@ pipeline under `src/axiom_corpus/corpus/` for new work.
     publish and mirror.
 
   The permission covers two dispatches only: `publish.yml`, including the
-  Supabase staging and release registration it runs, then
-  `mirror-release.yml`. Activation (`activate-release.yml`,
+  Supabase staging and release registration it runs, then, only after that run
+  succeeds, `mirror-release.yml`. Activation (`activate-release.yml`,
   `scripts/activate_release.py`, `publish_corpus.py --activate`) still needs
   the user's explicit ask and the `release-activation` reviewer.
 - A branch opened before the switch (#774) that tracks corpus files: merge

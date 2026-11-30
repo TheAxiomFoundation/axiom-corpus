@@ -2,10 +2,11 @@ name: Mirror release object to public bucket
 
 # The consumer-facing fetch (shared validate-rulespec workflow) reads release
 # objects from the dedicated public bucket (axiom-corpus-releases, interim
-# r2.dev domain). publish.yml validates, signs, and registers the release in
-# the canonical bucket (it never activates) but does not mirror — the
-# 2026-07-12 objects were mirrored manually. This dispatch-only workflow
-# copies an EXISTING canonical release object canonical -> public. Before any
+# r2.dev domain). publish.yml validates and signs the release, writes it to
+# the canonical bucket, and registers it in Supabase (it never activates),
+# but does not mirror — the 2026-07-12 objects were mirrored manually. This
+# dispatch-only workflow copies an EXISTING canonical release object
+# canonical -> public. Before any
 # write it runs the repository's own verifier (verify_release_object: schema,
 # recomputed content address, attestation, Ed25519 signature against the org
 # trust root) — a tampered, unsigned, or staged object cannot be mirrored.
