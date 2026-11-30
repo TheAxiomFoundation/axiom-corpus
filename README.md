@@ -65,12 +65,12 @@ Step-by-step workflows live in
 [`docs/agent-ingestion-runbook.md`](docs/agent-ingestion-runbook.md)
 (ingest) and
 [`docs/named-release-publication.md`](docs/named-release-publication.md)
-(release/publication model); [`CLAUDE.md`](CLAUDE.md) has the condensed
+(release/publication model); [`AGENTS.md`](AGENTS.md) has the condensed
 pipeline reference.
 
 > **Deprecated: `axiom crawl`.** The legacy web crawler (`axiom crawl`, backed
 > by `src/axiom_corpus/crawl.py`) is superseded by manifest-driven ingest — see
-> [CLAUDE.md](CLAUDE.md) and the `axiom-corpus-ingest` commands. It still works
+> [AGENTS.md](AGENTS.md) and the `axiom-corpus-ingest` commands. It still works
 > and emits a `DeprecationWarning`; it is scheduled for removal after 2026-Q3
 > unless a consumer objects.
 
