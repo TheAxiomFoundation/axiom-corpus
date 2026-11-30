@@ -14,6 +14,8 @@ lowercase alphanumeric segments separated by single hyphens.
 Merging a selector does not authorize publication. After review and green CI,
 an operator must explicitly dispatch `publish.yml` with that selector's
 immutable name or path. The workflow does not run on pushes to `main`.
+[AGENTS.md](../AGENTS.md) names the one case in which an agent may dispatch
+it without a further ask.
 
 Publication accepts only the canonical, non-symlink selector path
 `manifests/releases/<name>.json` from a clean Git checkout. The selector and
