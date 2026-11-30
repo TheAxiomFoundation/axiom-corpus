@@ -51,13 +51,23 @@ STATUTE_SUCCESSOR = (
     "-r2026-11-26-line-structure",
 )
 SWAPS = {REGULATION_BASE: REGULATION_SUCCESSOR, STATUTE_BASE: STATUTE_SUCCESSOR}
-# Pin scopes this line replaced before this cut (docs/ingest-runs/2026-11-24-us-rulespec-tier1-
-# source-text.md), each with a consolidated successor that holds every citation path.
+# Pin scopes this line replaced before this cut, and the successor of each
+# (docs/ingest-runs/2026-11-24-us-rulespec-tier1-source-text.md).
 PIN_SCOPES_REPLACED_EARLIER = {
-    ("us-co", "statute", "2026-07-19-rulespec-us-co-title-39-consolidated"),
-    ("us-wa", "regulation", "2026-06-25-388-450-r2026-07-15-self-contained"),
+    ("us-co", "statute", "2026-07-19-rulespec-us-co-title-39-consolidated"): (
+        "us-co",
+        "statute",
+        "2026-07-19-rulespec-us-co-title-39-consolidated-r2026-10-07-w6-title-10-consolidated",
+    ),
+    ("us-wa", "regulation", "2026-06-25-388-450-r2026-07-15-self-contained"): (
+        "us-wa",
+        "regulation",
+        "2026-06-25-388-450-r2026-07-15-self-contained"
+        "-r2026-10-07-388-400-424-470-w6-110-15-182-consolidated",
+    ),
 }
 ROW_COUNTS = {REGULATION_BASE: 14, STATUTE_BASE: 12}
+PUBLISH_ONLY = "Publish it only as a pin release for rulespec-us; do not activate it."
 
 
 def _key(scope: dict[str, str]) -> tuple[str, str, str]:
@@ -80,7 +90,9 @@ def _rows(key: tuple[str, str, str]) -> list[dict[str, object]]:
 
 
 def _bodies(key: tuple[str, str, str]) -> str:
-    return "\n".join(str(row.get("body") or "") for row in _rows(key))
+    bodies = [str(row.get("body") or "") for row in _rows(key)]
+    assert all(body.strip() for body in bodies), key
+    return "\n".join(bodies)
 
 
 def test_reproducer_constants_are_the_expected_swaps() -> None:
@@ -90,6 +102,7 @@ def test_reproducer_constants_are_the_expected_swaps() -> None:
 
 def test_reproducer_matches_committed_selector(tmp_path: Path) -> None:
     generated = build_release(release_dir=RELEASE_DIR, output_dir=tmp_path)
+    assert generated == tmp_path / f"{EXPECTED_RELEASE}.json"
     assert generated.read_bytes() == (RELEASE_DIR / f"{EXPECTED_RELEASE}.json").read_bytes()
 
 
@@ -109,27 +122,26 @@ def test_selector_is_the_base_with_exactly_the_two_swaps() -> None:
     assert release == sorted(release)
 
 
-def test_each_successor_is_a_new_version_in_the_pair_of_the_scope_it_replaces() -> None:
-    for base, successor in SWAPS.items():
-        assert successor[:2] == base[:2]
-        assert successor[2].startswith(f"{base[2]}-r")
-
-
 def test_selector_carries_every_scope_of_the_rulespec_us_pin_or_its_successor() -> None:
     """rulespec-us pins an earlier cut of the line. A re-pin to this selector keeps every pin scope
-    except the two this cut swaps and the two the line replaced earlier, and keeps a version of
-    every pair the pin selects."""
+    except the two this cut swaps and the two the line replaced earlier, holds the successor of
+    each, and keeps a version of every pair the pin selects."""
     pin, release = _keys(EXPECTED_PIN), _keys(EXPECTED_RELEASE)
+    replaced = SWAPS | PIN_SCOPES_REPLACED_EARLIER
     assert len(pin) == 276
-    assert set(pin) - set(release) == set(SWAPS) | PIN_SCOPES_REPLACED_EARLIER
+    assert set(pin) - set(release) == set(replaced)
+    assert set(replaced.values()) <= set(release)
     assert {key[:2] for key in pin} <= {key[:2] for key in release}
 
 
-def test_the_description_names_the_base_as_the_predecessor() -> None:
-    """The lineage check compares a cut with the first tracked selector its description names."""
+def test_the_description_names_the_base_and_says_publish_only() -> None:
+    """The lineage check compares a cut with the first tracked selector its description names. The
+    selector's digest does not cover the description."""
     tracked = {path.stem for path in RELEASE_DIR.glob("*.json")}
     release = ReleaseManifest.load(RELEASE_DIR / f"{EXPECTED_RELEASE}.json")
     assert declared_predecessor(release, tracked) == EXPECTED_BASE
+    payload = json.loads((RELEASE_DIR / f"{EXPECTED_RELEASE}.json").read_text(encoding="utf-8"))
+    assert payload["description"].endswith(f" {PUBLISH_ONLY}")
 
 
 def test_selector_loads_and_keeps_the_quality_profile() -> None:
@@ -141,9 +153,12 @@ def test_selector_loads_and_keeps_the_quality_profile() -> None:
     assert set(ours) == set(base)
 
 
-def test_the_successors_are_locked_and_not_withdrawn() -> None:
+def test_the_successors_are_signed_locked_and_not_withdrawn() -> None:
     withdrawn = load_withdrawn_scopes(ROOT / WITHDRAWN_SCOPES_PATH)
     for successor in SWAPS.values():
+        manifest = ROOT / ".axiom/ingest-manifests" / successor[0] / successor[1]
+        signed = json.loads((manifest / f"{successor[2]}.json").read_text(encoding="utf-8"))
+        assert signed["signature"]["value"], successor
         assert _lock(successor).is_file(), successor
         assert successor not in withdrawn, successor
 
@@ -167,10 +182,12 @@ def test_the_statute_successor_drops_the_statutes_at_large_markers_and_amendator
     marker = re.compile(r"\d+ STAT\. \d+")
     assert len(marker.findall(_bodies(STATUTE_BASE))) == 16
     assert marker.findall(_bodies(STATUTE_SUCCESSOR)) == []
-    assert not re.search("[“”]", _bodies(STATUTE_SUCCESSOR))
+    assert len(re.findall("[“”]", _bodies(STATUTE_BASE))) == 223
+    assert re.findall("[“”]", _bodies(STATUTE_SUCCESSOR)) == []
 
 
 def test_each_successor_validates_alone_with_strict_warnings() -> None:
+    """No error, no warning and no notice: neither scope has a content finding to record."""
     for successor in SWAPS.values():
         release = ReleaseManifest(
             name=f"{EXPECTED_RELEASE}-{successor[1]}-successor",
@@ -179,6 +196,7 @@ def test_each_successor_validates_alone_with_strict_warnings() -> None:
         )
         report = validate_release(CORPUS, release, strict_warnings=True).to_mapping()
         assert (report["ok"], report["issue_count"]) == (True, 0), report["issues"][:3]
+        assert report.get("notices", []) == []
 
 
 def test_it_selects_no_withdrawn_scope_the_base_does_not() -> None:
@@ -187,11 +205,11 @@ def test_it_selects_no_withdrawn_scope_the_base_does_not() -> None:
     assert not kept - set(_keys(EXPECTED_BASE))
 
 
-KEPT_WITHDRAWN = {"us-me", "us-mi", "us-mn"}  # 2026-07-13 recovery scopes the pin line still cites
+KEPT_WITHDRAWN = {"us-me", "us-mi", "us-mn"}  # 2026-07-13 recovery scopes rulespec-us still cites
 
 
 def test_every_withdrawn_scope_it_keeps_has_its_own_exception() -> None:
-    """Allowances don't carry forward: each kept withdrawn scope needs an exception for this selector."""
+    """Allowances don't carry forward: each kept withdrawn scope needs its own exception."""
     withdrawn = load_withdrawn_scopes(ROOT / WITHDRAWN_SCOPES_PATH)
     release = ReleaseManifest.load(RELEASE_DIR / f"{EXPECTED_RELEASE}.json")
     kept = [key for key in _keys(EXPECTED_RELEASE) if key in withdrawn]

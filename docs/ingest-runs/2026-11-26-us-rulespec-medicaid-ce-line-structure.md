@@ -1,6 +1,7 @@
 # us-rulespec-2026-11-26-medicaid-ce-line-structure: release selector
 
-Date: cut on 2026-11-30. The name's date, 2026-11-26, is the day both successor scopes were built.
+Date: cut on 2026-11-30. The name's date, 2026-11-26, is the day both successor scopes were first
+built; the statute scope was signed and locked on 2026-11-29.
 `scripts/repro/us_rulespec_2026_11_26_medicaid_ce_line_structure.py` builds the selector
 `manifests/releases/us-rulespec-2026-11-26-medicaid-ce-line-structure.json` with the repository's
 composer (`axiom_corpus.corpus.successors`), and
@@ -22,12 +23,16 @@ it selects 432. Never select a replaced scope together with its successor: they 
 path.
 
 rulespec-us `main` pins `us-rulespec-2026-10-29-ecfr-section-text` (276 scopes). This selector holds 272
-of that pin's 276 scopes. It replaces the other four: the two scopes above, and the two the line replaced
-earlier with consolidated successors that hold every citation path
-(`us-co/statute/2026-07-19-rulespec-us-co-title-39-consolidated` and
-`us-wa/regulation/2026-06-25-388-450-r2026-07-15-self-contained`;
-`docs/ingest-runs/2026-11-24-us-rulespec-tier1-source-text.md`). It keeps a version of every pair the pin
-selects.
+of them and a successor of each of the other four. Two are the scopes above. The line's 2026-11-24 cut
+replaced the other two with consolidated successors that hold every citation path
+(`docs/ingest-runs/2026-11-24-us-rulespec-tier1-source-text.md`):
+
+| Pair | Pin scope | Successor |
+| --- | --- | --- |
+| `us-co/statute` | `2026-07-19-rulespec-us-co-title-39-consolidated` | `…-r2026-10-07-w6-title-10-consolidated` |
+| `us-wa/regulation` | `2026-06-25-388-450-r2026-07-15-self-contained` | `…-r2026-10-07-388-400-424-470-w6-110-15-182-consolidated` |
+
+It keeps a version of every pair the pin selects.
 
 ## Why
 
@@ -51,15 +56,16 @@ it.
 ## Checks
 
 - The reproducer matches the committed selector byte for byte. The test pins the base, both swaps, the
-  row counts and the selector's digest as literals, so a change to the reproducer's constants cannot
-  also change what the test checks.
+  row counts, the selector's digest and the description's publish-only sentence as literals, so a
+  change to the reproducer cannot also change what the test checks for them.
 - The selector equals the base with exactly the two swaps, stays sorted, and holds every scope of the
-  pin or that scope's successor, as the table above lists.
-- Each successor has a lock file, is not in the withdrawn-scope ledger, and holds exactly the citation
-  paths of the scope it replaces (14 and 12). The regulation successor has no `[[Page N]]` marker (the
-  replaced scope has 9), and the statute successor has no `N STAT. N` marker or curly quotation mark
-  (the replaced scope has 16 of the former). Each successor validates alone under
-  `validate-release --strict-warnings` with no error, warning or notice.
+  pin or the successor the two tables above name.
+- Each successor has a signed ingest manifest and a lock file, is not in the withdrawn-scope ledger, and
+  holds exactly the citation paths of the scope it replaces (14 and 12), each with text. The regulation
+  successor has no `[[Page N]]` marker (the replaced scope has 9). The statute successor has no
+  `N STAT. N` marker and no curly double quotation mark (the replaced scope has 16 and 223); it keeps
+  the law's own single quotation marks. Each successor validates alone in `validate_release` with
+  strict warnings, with no error, warning or notice.
 - The selector keeps the line's three withdrawn scopes, `us-me`, `us-mi` and `us-mn`
   `statute/2026-07-13-recovery`. Allowances do not carry forward, so `manifests/withdrawn-scopes.yaml`
   records an exception for this selector on each and pins them to its digest (`db1d3eba…859e`).
@@ -67,13 +73,15 @@ it.
   (checked 2026-11-30). The first cut in the line after that re-pointing lands drops them.
 - The reproducer refuses a base that does not select a replaced scope.
 
-Run in this session before pushing, read-only: the lineage check and the test functions. The successor
-validation read the regulation scope's artifacts from the worktree that built it. The pytest run, the
-whole-selector `validate-release` (432 scopes), the R2 checks and `publish_corpus.py --dry-run` were not
-run on this checkout: the host sat below its free-disk line for local tests, and the whole-selector
-check needs every scope fetched. PR CI runs the suite, deep-validates every tracked selector, checks the
-lock entries against R2 and runs `content-check`; it does not run the publication dry run. `publish.yml`
-repeats deep validation after reading the staged R2 objects back, before it signs.
+Run before this cut was pushed, on a host whose free disk was below its line for local tests: the lineage
+check, and the test's functions called without pytest, with the successor validation reading the
+regulation scope's artifacts from the worktree that built them. The assertions added after that run
+first ran in PR CI. Not run on this checkout: pytest, mypy, `towncrier check`, the whole-selector
+`validate-release` (432 scopes), the R2 checks and `publish_corpus.py --dry-run`. PR CI runs pytest, mypy,
+a draft towncrier build and `content-check`, deep-validates every tracked selector, and checks each file
+it fetches against its lock's sha256. This change adds no lock, so CI's check that R2 serves each new
+lock entry has nothing to read. CI does not run the publication dry run; `publish.yml` repeats deep
+validation after reading the staged R2 objects back, before it signs.
 
 ## Coordination
 
@@ -81,9 +89,18 @@ repeats deep validation after reading the staged R2 objects back, before it sign
   the newest cut of the line, reruns its reproducer and re-records its digest and exceptions. It edits
   `manifests/withdrawn-scopes.yaml`, so it conflicts with this cut's ledger entries until then.
 - rulespec-us#2500 re-pins to `us-rulespec-2026-11-14-cms-smd-26-006` and #2196 to
-  `us-rulespec-2026-11-11-cms-w6-federal-guidance`. This selector is a successor of the first by two
-  swaps, so one re-pin to it supersedes both: the re-pin pull request names them, and they close
-  unmerged.
+  `us-rulespec-2026-11-11-cms-w6-federal-guidance`, both drafts. This selector is the first one's
+  successor by two swaps, so one re-pin to it replaces both. They close unmerged once that re-pin's pull
+  request is open and carries what they hold. The re-pin meets what blocks #2500, which its description
+  records: signed encoding manifests that attest the current pin, and a us-de waiver record. #2501 is
+  stacked on #2500's branch and re-bases first.
+- rulespec-us's waiver ledger holds active records for `us/regulations/42-cfr/435/552`, `555`, `556`,
+  `558` and `561` and `us/statutes/42/1396a/xx`. Each fingerprints an outcome computed with the replaced
+  text, so it can move under this release: the re-pin measures them again.
+- rulespec-us#2238 (draft, head 078e185c3) quotes the replaced text in three proofs: the page-marker
+  rules of 42 CFR 435.554 (`[[Page 33472]]`) and 435.558 (`[[Page 39031]]`), and 1396a(xx)(9)(B)'s
+  "‘ educational program ’", which the successor spaces as "‘educational program’". Those proofs cannot
+  match once rulespec-us pins this release, so whichever lands second accounts for them.
 
 ## After merge
 
