@@ -14,7 +14,8 @@ needed for their own jurisdiction.
 The corpus pipeline is source-first. The adapter snapshots official source
 material, builds a source inventory, emits normalized provision JSONL, and
 writes a coverage report. Supabase loading and R2 publication are separate
-controller steps after review.
+controller steps after review. [AGENTS.md](../AGENTS.md) names the one case
+in which an agent may run them without a further ask.
 
 ## Scope Selection
 
@@ -139,8 +140,9 @@ conditional SHA-256 R2 writes and exact readback, safe reuse checks against
 prior signed scope objects, invisible versioned database staging, direct
 pre-sign counts and canonical provision/navigation projection digests,
 post-readback deep validation, Ed25519 signing, and signed-object readback. It
-locally verifies the signature before a separate Supabase Management API
-credential invokes transactional activation; the staging service role cannot
+locally verifies the signature, then registers the signed object. It never
+activates: activation is a separate workflow, `activate-release.yml`, behind
+the `release-activation` environment, and the staging service role cannot
 activate. An exact retry reuses identical bytes and immutable scopes without
 rewriting them. The workflow does not synthesize missing parents or suppress
 projection/refresh errors. See `docs/named-release-publication.md`.

@@ -38,16 +38,24 @@ pipeline under `src/axiom_corpus/corpus/` for new work.
   (Max, 2026-09-30). They are content-addressed and write-once under R2
   `objects/sha256/`: an upload never overwrites an object and publishes
   nothing. CI fails an ingest pull request until R2 holds every object its new
-  lock entries name. Every other R2 write, release publication outside the
-  next rule, and activation still need the user's explicit ask.
-- An agent may publish a release without asking, never activate it, when an
-  Axiom session cut its selector from its own merged pull requests, that
-  selector merged on this repository's gates, and the release carries
-  public-law content with no licensing question (Max, 2026-11-30). Run
-  `publish.yml`, then `mirror-release.yml`. Activation (`activate-release.yml`,
+  lock entries name. Every other R2 write, release publication or mirroring
+  that the next rule does not allow, and activation still need the user's
+  explicit ask.
+- An agent may publish and mirror a release without asking, and never activate
+  it, when all of these hold (Max, 2026-11-30):
+  - an Axiom session cut the release's selector from its own merged pull
+    requests;
+  - that selector merged on this repository's gates;
+  - everything the release carries is public-law content with no licensing
+    question; and
+  - no one else owns the release. A release another person owns is theirs to
+    publish and mirror.
+
+  The permission covers two dispatches only: `publish.yml`, including the
+  Supabase staging and release registration it runs, then
+  `mirror-release.yml`. Activation (`activate-release.yml`,
   `scripts/activate_release.py`, `publish_corpus.py --activate`) still needs
-  the user's explicit ask and the `release-activation` reviewer. A release
-  another person owns is theirs to publish.
+  the user's explicit ask and the `release-activation` reviewer.
 - A branch opened before the switch (#774) that tracks corpus files: merge
   `main`, run `axiom-corpus-ingest corpus migrate`, commit, then
   `corpus push --changed-since origin/main`.
@@ -62,9 +70,10 @@ pipeline under `src/axiom_corpus/corpus/` for new work.
   `sources/`, `inventory/`, `provisions/`, and `coverage/`.
 - Coverage must be complete before a state is proposed for release promotion.
 - Do not publish to R2, load Supabase, merge to `main`, or delete old production
-  rows unless the user explicitly asks for publication. (An ingest's own
-  `corpus push` of content-addressed objects is not publication, and a
-  publish-only release that the rule above allows needs no further ask.)
+  rows unless the user explicitly asks for publication. The only exceptions
+  are an ingest's own `corpus push` of content-addressed objects, which is not
+  publication, and the `publish.yml` and `mirror-release.yml` runs that the
+  publish rule above allows, including the Supabase staging inside them.
 
 ## Required Checks
 
