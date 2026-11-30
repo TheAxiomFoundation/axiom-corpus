@@ -58,15 +58,20 @@ it.
 - The reproducer matches the committed selector byte for byte. The test pins the base, both swaps, the
   row counts, the selector's digest and the description's publish-only sentence as literals, so a
   change to the reproducer cannot also change what the test checks for them.
+- The reproducer writes only to the directory the composer checked, and only a file that is not there
+  yet. It refuses a base that is not the committed one, and an edited file or a link in the selector's
+  place.
 - The selector equals the base with exactly the two swaps, stays sorted, and holds every scope of the
   pin or the successor the two tables above name.
-- Each successor has an ingest manifest with an ed25519 signature and a lock that names the same files
-  and sha256s, is not in the withdrawn-scope ledger, and holds exactly the citation paths of the scope
-  it replaces (14 and 12), each with text. CI's lock audit verifies the signatures. The regulation
-  successor has no `[[Page N]]` marker (the replaced scope has 9). The statute successor has no
-  `N STAT. N` marker and no curly double quotation mark (the replaced scope has 16 and 223); it keeps
-  the law's own single quotation marks. Each successor validates alone in `validate_release` with
-  strict warnings, with no error, warning or notice.
+- Each successor has an ingest manifest in the form of an ed25519 attestation and a lock that names the
+  same files and sha256s: the scope's coverage, inventory and provisions and at least one source, 34 and
+  4 files in all. The test checks that structure, and CI's lock audit verifies the signatures. The test
+  reads each scope's provisions only when their bytes match its lock. Neither successor is in the
+  withdrawn-scope ledger, and each holds exactly the citation paths of the scope it replaces (14 and
+  12), each with text. The regulation successor has no `[[Page N]]` marker (the replaced scope has 9).
+  The statute successor has no `N STAT. N` marker and no curly double quotation mark (the replaced scope
+  has 16 and 223); it keeps the law's own single quotation marks. Each successor validates alone in
+  `validate_release` with strict warnings, with no error, warning or notice.
 - The selector keeps the line's three withdrawn scopes, `us-me`, `us-mi` and `us-mn`
   `statute/2026-07-13-recovery`. Allowances do not carry forward, so `manifests/withdrawn-scopes.yaml`
   records an exception for this selector on each and pins them to its digest (`db1d3eba…859e`).
@@ -106,8 +111,12 @@ validation after reading the staged R2 objects back, before it signs.
 
 ## After merge
 
-1. Dispatch `publish.yml` with this release, then `mirror-release.yml` with that run's id, name and
-   `content_sha256`. Merging a selector does not publish it. **Publish only. Do not activate it.**
-   rulespec-us pins this release; see `docs/named-release-publication.md`.
-2. Re-pin rulespec-us to this release with the published `content_sha256`, and move its
-   `axiom_corpus_ref` to a main commit at or after the release's signed provenance.
+1. Dispatch `publish.yml` on `main` with this release. Merging a selector does not publish it. **Publish
+   only. Do not activate it.**
+2. Once that run has succeeded, dispatch `mirror-release.yml` with its run id, this release's name and
+   the run's `content_sha256`. Do not mirror from a run that failed: a run whose registration fails can
+   leave a signed object and an artifact, and the mirror checks neither the run's conclusion nor the
+   registration.
+3. Once the mirror has succeeded, re-pin rulespec-us to this release with that `content_sha256`, and move
+   its `axiom_corpus_ref` to a main commit at or after the release's signed provenance. rulespec-us pins
+   this release; see `docs/named-release-publication.md`.

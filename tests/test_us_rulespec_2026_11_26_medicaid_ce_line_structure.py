@@ -3,11 +3,13 @@ from __future__ import annotations
 import json
 import re
 from base64 import b64decode
+from collections.abc import Callable, Mapping
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
 
-from axiom_corpus.corpus.corpus_locks import parse_lock
+from axiom_corpus.corpus.corpus_locks import CorpusLock, parse_lock
 from axiom_corpus.corpus.release_policy import WITHDRAWN_SCOPES_PATH, load_withdrawn_scopes
 from axiom_corpus.corpus.release_quality import validate_release
 from axiom_corpus.corpus.releases import ReleaseManifest, ReleaseScope
@@ -23,7 +25,10 @@ from scripts.repro.us_rulespec_2026_11_26_medicaid_ce_line_structure import (
     RELEASE,
     REPLACE,
     build_release,
+    render_release,
 )
+
+MakeCheckout = Callable[[str, Mapping[str, Mapping[str, object]]], Path]
 
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "data/corpus"
@@ -78,6 +83,7 @@ ROW_COUNTS = {
     STATUTE_BASE: 12,
     STATUTE_SUCCESSOR: 12,
 }
+LOCKED_FILES = {REGULATION_SUCCESSOR: 34, STATUTE_SUCCESSOR: 4}
 PUBLISH_ONLY = "Publish it only as a pin release for rulespec-us; do not activate it."
 
 
@@ -94,10 +100,17 @@ def _axiom_file(kind: str, key: tuple[str, str, str]) -> Path:
     return ROOT / ".axiom" / kind / key[0] / key[1] / f"{key[2]}.json"
 
 
+def _lock(key: tuple[str, str, str]) -> CorpusLock:
+    return parse_lock(_axiom_file("corpus-locks", key).read_bytes())
+
+
 def _rows(key: tuple[str, str, str]) -> list[dict[str, object]]:
-    path = CORPUS / "provisions" / key[0] / key[1] / f"{key[2]}.jsonl"
-    with path.open(encoding="utf-8") as handle:
-        return [json.loads(line) for line in handle if line.strip()]
+    """The scope's rows, read from exactly the bytes its lock names."""
+    path = f"data/corpus/provisions/{'/'.join(key)}.jsonl"
+    payload = (ROOT / path).read_bytes()
+    locked = {entry.path: entry.sha256 for entry in _lock(key).files}
+    assert sha256(payload).hexdigest() == locked[path], path
+    return [json.loads(line) for line in payload.splitlines() if line.strip()]
 
 
 def _bodies(key: tuple[str, str, str]) -> str:
@@ -113,11 +126,59 @@ def test_reproducer_constants_are_the_expected_swaps() -> None:
 
 
 def test_reproducer_matches_committed_selector(tmp_path: Path) -> None:
-    generated = build_release(release_dir=RELEASE_DIR, output_dir=tmp_path)
-    assert generated == tmp_path / f"{EXPECTED_RELEASE}.json"
     committed = tracked_selector_text(RELEASE_DIR, EXPECTED_RELEASE)
     assert committed is not None
-    assert generated.read_bytes() == committed.encode("utf-8")
+    assert render_release(release_dir=RELEASE_DIR) == committed
+    base = tmp_path / f"{EXPECTED_BASE}.json"
+    base.write_bytes((RELEASE_DIR / base.name).read_bytes())
+    for _ in range(2):  # the second run finds its own file and leaves it
+        generated = build_release(release_dir=tmp_path)
+        assert generated == tmp_path / f"{EXPECTED_RELEASE}.json"
+        assert generated.read_bytes() == committed.encode("utf-8")
+    assert set(tmp_path.iterdir()) == {base, generated}
+
+
+@pytest.fixture
+def scratch_release_dir(make_checkout: MakeCheckout) -> Path:
+    """The selectors directory of a scratch checkout that has committed the base and the cut."""
+    names = (EXPECTED_BASE, EXPECTED_RELEASE)
+    payloads = {
+        name: json.loads((RELEASE_DIR / f"{name}.json").read_text(encoding="utf-8"))
+        for name in names
+    }
+    return make_checkout("checkout", payloads) / "manifests/releases"
+
+
+def test_build_release_refuses_a_base_that_is_not_the_committed_one(
+    scratch_release_dir: Path,
+) -> None:
+    """The check reads the directory the reproducer writes to, so a cut from an edited base cannot
+    replace the committed selector."""
+    output = scratch_release_dir / f"{EXPECTED_RELEASE}.json"
+    committed = output.read_bytes()
+    base = scratch_release_dir / f"{EXPECTED_BASE}.json"
+    payload = json.loads(base.read_text(encoding="utf-8"))
+    payload["scopes"] = payload["scopes"][:-1]
+    base.write_text(json.dumps(payload), encoding="utf-8")
+    with pytest.raises(SuccessorError, match="does not hold the predecessor"):
+        build_release(release_dir=scratch_release_dir)
+    assert output.read_bytes() == committed
+
+
+@pytest.mark.parametrize("state", ["edited", "linked"])
+def test_build_release_never_changes_a_file_in_the_selectors_place(
+    scratch_release_dir: Path, state: str
+) -> None:
+    output = scratch_release_dir / f"{EXPECTED_RELEASE}.json"
+    if state == "edited":
+        output.write_bytes(output.read_bytes() + b"\n")
+    else:
+        output.symlink_to(output.rename(scratch_release_dir / "elsewhere.json"))
+    before = output.read_bytes()
+    with pytest.raises(FileExistsError):
+        build_release(release_dir=scratch_release_dir)
+    assert output.read_bytes() == before
+    assert output.is_symlink() is (state == "linked")
 
 
 def test_selector_digest_matches_the_withdrawn_scope_ledger() -> None:
@@ -167,18 +228,30 @@ def test_selector_loads_and_keeps_the_quality_profile() -> None:
     assert set(ours) == set(base)
 
 
-def test_the_successors_are_signed_locked_and_not_withdrawn() -> None:
+def test_the_successors_are_attested_locked_and_not_withdrawn() -> None:
+    """Structure only. CI's lock audit verifies the signatures, and its fetch the locked bytes."""
     withdrawn = load_withdrawn_scopes(ROOT / WITHDRAWN_SCOPES_PATH)
     for successor in SWAPS.values():
         manifest = json.loads(_axiom_file("ingest-manifests", successor).read_text("utf-8"))
         assert _key(manifest) == successor
         assert manifest["signature"]["algorithm"] == "ed25519", successor
         assert len(b64decode(manifest["signature"]["value"], validate=True)) == 64, successor
-        lock = parse_lock(_axiom_file("corpus-locks", successor).read_bytes())
+        lock = _lock(successor)
         assert (lock.jurisdiction, lock.document_class, lock.version) == successor
-        locked = {(entry.path, entry.sha256) for entry in lock.files}
-        assert locked == {(entry["path"], entry["sha256"]) for entry in manifest["applied_files"]}
-        assert len(locked) >= 4, successor  # source, inventory, provisions, coverage
+        locked = {entry.path: entry.sha256 for entry in lock.files}
+        applied = [(entry["path"], entry["sha256"]) for entry in manifest["applied_files"]]
+        assert sorted(locked.items()) == sorted(applied)
+        assert len(locked) == LOCKED_FILES[successor]
+        scope = "/".join(successor)
+        artifacts = {
+            f"data/corpus/coverage/{scope}.json",
+            f"data/corpus/inventory/{scope}.json",
+            f"data/corpus/provisions/{scope}.jsonl",
+        }
+        assert artifacts <= set(locked)
+        sources = set(locked) - artifacts
+        assert sources, successor
+        assert all(path.startswith(f"data/corpus/sources/{scope}/") for path in sources)
         assert successor not in withdrawn, successor
 
 

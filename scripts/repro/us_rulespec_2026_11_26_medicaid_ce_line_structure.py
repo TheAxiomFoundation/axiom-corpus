@@ -9,7 +9,7 @@ from pathlib import Path
 from axiom_corpus.corpus.releases import ReleaseManifest
 from axiom_corpus.corpus.successors import compose_successor, render_selector
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+RELEASE_DIR = Path(__file__).resolve().parents[2] / "manifests/releases"
 BASE_RELEASE = "us-rulespec-2026-11-14-cms-smd-26-006"
 RELEASE = "us-rulespec-2026-11-26-medicaid-ce-line-structure"
 REGULATION_BASE = (
@@ -26,10 +26,10 @@ STATUTE_BASE = (
 STATUTE_SUCCESSOR = f"{STATUTE_BASE[2]}-r2026-11-26-line-structure"
 REPLACE = {REGULATION_BASE: REGULATION_SUCCESSOR, STATUTE_BASE: STATUTE_SUCCESSOR}
 DESCRIPTION = (
-    f"Successor to {BASE_RELEASE} on rulespec-us's corpus pin line, whose newest cut that "
-    "selector is. This selector keeps 430 of its 432 scopes and replaces two Medicaid community "
-    "engagement scopes with signed successors at the same citation paths, which put each "
-    "paragraph or structural element on a line of its own: "
+    f"Successor to {BASE_RELEASE}, the newest cut of rulespec-us's corpus pin line on main when "
+    "this selector was cut. This selector keeps 430 of its 432 scopes and replaces two Medicaid "
+    "community engagement scopes with signed successors at the same citation paths, which put "
+    "each paragraph or structural element on a line of its own: "
     f"us/regulation/{REGULATION_BASE[2]} -> {REGULATION_SUCCESSOR} (42 CFR 435.550-435.563 "
     "without Federal Register page markers or hard wraps; "
     "docs/ingest-runs/2026-11-26-us-cms-2454-435-fr-page-markers.md) "
@@ -42,9 +42,7 @@ DESCRIPTION = (
 )
 
 
-def build_release(
-    *, release_dir: Path = REPO_ROOT / "manifests/releases", output_dir: Path | None = None
-) -> Path:
+def render_release(*, release_dir: Path = RELEASE_DIR) -> str:
     """Swap the two successor versions into the base with the repository's composer."""
     predecessor = ReleaseManifest.load(release_dir / f"{BASE_RELEASE}.json")
     successor = compose_successor(
@@ -54,18 +52,32 @@ def build_release(
         replace=REPLACE,
         releases_dir=release_dir,
     )
-    output = (output_dir or release_dir) / f"{RELEASE}.json"
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_bytes(render_selector(successor).encode("utf-8"))
+    return render_selector(successor)
+
+
+def build_release(*, release_dir: Path = RELEASE_DIR) -> Path:
+    """Write the selector beside its base, and never change a file that is already there.
+
+    It writes only to the directory the composer checked. There the composer refuses a cut that
+    does not reproduce the committed selector, and exclusive creation refuses a file or a link
+    in its place unless it is a regular file with the same bytes.
+    """
+    payload = render_release(release_dir=release_dir).encode("utf-8")
+    output = release_dir / f"{RELEASE}.json"
+    try:
+        with output.open("xb") as handle:
+            handle.write(payload)
+    except FileExistsError:
+        if output.is_symlink() or not output.is_file() or output.read_bytes() != payload:
+            raise
     return output
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--release-dir", type=Path, default=REPO_ROOT / "manifests/releases")
-    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--release-dir", type=Path, default=RELEASE_DIR)
     args = parser.parse_args()
-    print(build_release(release_dir=args.release_dir, output_dir=args.output_dir))
+    print(build_release(release_dir=args.release_dir))
 
 
 if __name__ == "__main__":
