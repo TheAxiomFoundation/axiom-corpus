@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Print the US RuleSpec pin release that swaps in the line-structure Medicaid CE successors.
 
-It writes no file. The composer refuses a cut that does not reproduce the committed selector.
+It writes no file. In a checkout's ``manifests/releases``, the composer refuses a cut that is not the
+committed selector byte for byte.
 """
 
 from __future__ import annotations

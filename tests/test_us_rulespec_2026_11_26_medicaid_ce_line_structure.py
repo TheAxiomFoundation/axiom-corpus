@@ -135,7 +135,7 @@ def test_reproducer_prints_the_committed_selector(
     assert capsysbinary.readouterr().out == committed.encode("utf-8")
 
 
-def test_render_release_writes_nothing_and_refuses_a_base_that_is_not_the_committed_one(
+def test_render_release_writes_no_selector_and_refuses_a_base_that_is_not_the_committed_one(
     make_checkout: MakeCheckout,
 ) -> None:
     """A checkout's composer compares the base it is given with the one committed at HEAD."""
@@ -145,6 +145,8 @@ def test_render_release_writes_nothing_and_refuses_a_base_that_is_not_the_commit
         for name in names
     }
     release_dir = make_checkout("checkout", payloads) / "manifests/releases"
+    # HEAD still holds the selector, so the composer reads it there, and a writer would put it back.
+    (release_dir / f"{EXPECTED_RELEASE}.json").unlink()
     before = {path.name: path.read_bytes() for path in release_dir.iterdir()}
     assert render_release(release_dir=release_dir) == tracked_selector_text(
         RELEASE_DIR, EXPECTED_RELEASE

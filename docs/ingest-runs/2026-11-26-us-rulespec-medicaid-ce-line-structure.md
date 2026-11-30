@@ -79,15 +79,15 @@ it.
   (checked 2026-11-30). The first cut in the line after that re-pointing lands drops them.
 - The reproducer refuses a base that does not select a replaced scope.
 
-Run before this cut was pushed, on a host whose free disk was below its line for local tests: the lineage
-check, and the test's functions called without pytest, with the successor validation reading the
-regulation scope's artifacts from the worktree that built them. The assertions added after that run
-first ran in PR CI. Not run on this checkout: pytest, mypy, `towncrier check`, the whole-selector
-`validate-release` (432 scopes), the R2 checks and `publish_corpus.py --dry-run`. PR CI runs pytest, mypy,
-a draft towncrier build and `content-check`, deep-validates every tracked selector, and checks each file
-it fetches against its lock's sha256. This change adds no lock, so CI's check that R2 serves each new
-lock entry has nothing to read. CI does not run the publication dry run; `publish.yml` repeats deep
-validation after reading the staged R2 objects back, before it signs.
+Run at the first commit, on a host whose free disk was below its line for local tests: the lineage
+check, and the test's functions as they then stood, called without pytest, with the successor validation
+reading the regulation scope's artifacts from the worktree that built them. Functions and assertions
+added since then run only in PR CI. Not run on this checkout: pytest, mypy, `towncrier check`, the
+whole-selector `validate-release` (432 scopes), the R2 checks and `publish_corpus.py --dry-run`. PR CI
+runs pytest, mypy, a draft towncrier build and `content-check`, deep-validates every tracked selector,
+and checks each file it fetches against its lock's sha256. This change adds no lock, so CI's check that
+R2 serves each new lock entry has nothing to read. CI does not run the publication dry run;
+`publish.yml` repeats deep validation after reading the staged R2 objects back, before it signs.
 
 ## Coordination
 
@@ -118,5 +118,5 @@ validation after reading the staged R2 objects back, before it signs.
    leave a signed object and an artifact, and the mirror checks neither the run's conclusion nor the
    registration.
 3. Once the mirror has succeeded, re-pin rulespec-us to this release with that `content_sha256`, and move
-   its `axiom_corpus_ref` to a main commit at or after the release's signed provenance. rulespec-us pins
-   this release; see `docs/named-release-publication.md`.
+   its `axiom_corpus_ref` to a main commit at or after the release's signed provenance. rulespec-us is
+   the only intended consumer of this release.
