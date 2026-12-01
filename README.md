@@ -83,14 +83,14 @@ archive = AxiomArchive()
 
 # Get a specific section
 eitc = archive.get("26 USC 32")
-print(eitc.title)        # "Earned income"
+print(eitc.section_title)  # "Earned income"
 print(eitc.text)         # Full section text
 print(eitc.subsections)  # Hierarchical structure
 
 # Search
 results = archive.search("child tax credit", title=26)
 for section in results:
-    print(f"{section.citation}: {section.title}")
+    print(f"{section.citation}: {section.section_title}")
 ```
 
 SQLite and PostgreSQL raise `UnsupportedAsOfError` for statute lookups
@@ -114,8 +114,9 @@ curl "http://localhost:8000/v1/search?q=earned+income&title=26"
 curl http://localhost:8000/v1/sections/26/32/a/1
 ```
 
-The section, subsection, and full-citation endpoints return HTTP 422 with
-`{"detail": "Omit as_of for statute lookups."}` for requests that supply a date.
+When a request reaches a statute lookup with a well-formed `as_of` date, the
+section, subsection, and full-citation endpoints return HTTP 422 with
+`{"detail": "Omit as_of for statute lookups."}`.
 
 ## Data Sources
 
@@ -150,8 +151,10 @@ axiom-corpus/
 │   ├── models.py         # Pydantic models for statutes
 │   ├── models_guidance.py # Models for IRS guidance
 │   ├── parsers/
-│   │   ├── uslm.py       # USLM XML parser
-│   │   └── ny_laws.py    # NY Open Legislation parser
+│   │   ├── us/
+│   │   │   └── statutes.py # USLM XML parser
+│   │   └── us_ny/
+│   │       └── statutes.py # New York Open Legislation parser
 │   ├── fetchers/
 │   │   ├── irs_bulk.py   # IRS bulk guidance fetcher
 │   │   └── irs_guidance.py
