@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 from axiom_corpus.archive import AxiomArchive
 from axiom_corpus.models import Citation, SearchResult, Section
+from axiom_corpus.storage.base import UnsupportedAsOfError
 
 
 # Response models
@@ -113,6 +114,12 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
     # Initialize archive
     archive = AxiomArchive(db_path=db_path)
 
+    def lookup_section(citation: Citation, as_of: date | None) -> Section | None:
+        try:
+            return archive.get(citation, as_of=as_of)
+        except UnsupportedAsOfError as e:
+            raise HTTPException(status_code=422, detail=str(e)) from e
+
     @app.get("/")
     async def root():
         """API root - returns basic info."""
@@ -141,15 +148,14 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
     async def get_section(
         title: int,
         section: str,
-        as_of: date | None = Query(None, description="Historical version date"),
+        as_of: date | None = Query(None, description="Omit for statute lookups"),
     ):
         """Get a specific section by title and section number.
 
         Examples:
             - /v1/sections/26/32 - Get IRC § 32 (EITC)
-            - /v1/sections/26/32?as_of=2020-01-01 - Historical version
         """
-        result = archive.get(
+        result = lookup_section(
             Citation(title=title, section=section),
             as_of=as_of,
         )
@@ -165,7 +171,7 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
         title: int,
         section: str,
         subsection: str,
-        as_of: date | None = Query(None, description="Historical version date"),
+        as_of: date | None = Query(None, description="Omit for statute lookups"),
     ):
         """Get a specific subsection.
 
@@ -174,7 +180,7 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
         """
         # For now, get the full section and let the client navigate
         # TODO: Return just the subsection
-        result = archive.get(
+        result = lookup_section(
             Citation(title=title, section=section, subsection=subsection),
             as_of=as_of,
         )
@@ -223,7 +229,7 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
     @app.get("/v1/citation/{citation:path}", response_model=SectionResponse)
     async def get_by_citation(
         citation: str,
-        as_of: date | None = Query(None, description="Historical version date"),
+        as_of: date | None = Query(None, description="Omit for statute lookups"),
     ):
         """Get a section by full citation string.
 
@@ -236,7 +242,7 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
         except ValueError as e:  # pragma: no cover
             raise HTTPException(status_code=400, detail=str(e)) from e  # pragma: no cover
 
-        result = archive.get(parsed, as_of=as_of)
+        result = lookup_section(parsed, as_of=as_of)
         if not result:
             raise HTTPException(
                 status_code=404,

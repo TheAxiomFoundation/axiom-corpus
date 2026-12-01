@@ -1,44 +1,18 @@
 # Historical versioning (`as_of`)
 
-**Status: incomplete — partial support.**
-
-This doc describes what the `as_of` parameter actually does today, what it
-does not do, and what a full implementation would require. It exists
-because the README advertises point-in-time queries across the archive,
-which is aspirational rather than uniformly implemented.
-
-Last updated: 2026-04-16.
-
 ## Current behavior
 
-`as_of` is accepted on the public API surface but is only honored by one
-subsystem:
-
-- **Accepted**
-  - `axiom_corpus.archive.AxiomArchive.get(citation, as_of=...)`
-  - `axiom_corpus.storage.base.StorageBackend.get_section(..., as_of=...)`
-  - REST endpoints under `src/axiom_corpus/api/main.py`
-    (`/v1/sections/...`, search) accept `as_of` as a query parameter.
-- **Honored (point-in-time retrieval works)**
-  - **eCFR regulations** — `axiom_corpus.converters.ecfr.ECFRConverter` passes
-    `as_of` through to the eCFR API, which natively serves historical
-    snapshots. Calls like `fetch("26/1.32", as_of=date(2020, 1, 1))`
-    return the CFR text that was in effect on that date.
-- **Silently ignored (parameter accepted, current version returned)**
-  - **SQLite storage backend** — `src/axiom_corpus/storage/sqlite.py`
-    `get_section()` has a `# TODO: Implement historical versions
-    (as_of parameter)` comment and queries the `sections` table without
-    any date predicate. Any call path that goes through
-    `axiom-corpus get "26 USC 32" --as-of 2020-01-01` therefore returns the
-    **currently ingested** section, regardless of the date supplied.
-  - **Postgres storage backend** — `src/axiom_corpus/storage/postgres.py`
-    accepts `as_of` but has no version table and likewise returns the
-    current row.
-  - **US Code, state statutes, IRS guidance, UK/Canada statutes** — no
-    ingest pipeline currently captures amendment history. Each re-ingest
-    overwrites prior text.
-
-In short: **`as_of` works for eCFR and is a no-op for everything else.**
+- **Statute lookups.** SQLite and PostgreSQL raise
+  `axiom_corpus.storage.base.UnsupportedAsOfError` when a lookup supplies
+  `as_of`. `AxiomArchive.get()` propagates the error. The section and
+  subsection routes under `/v1/sections/` and the full-citation route under
+  `/v1/citation/` return HTTP 422 with
+  `{"detail": "Omit as_of for statute lookups."}`. Omit `as_of` to retrieve the
+  stored section.
+- **eCFR regulations.** `axiom_corpus.converters.ecfr.ECFRConverter` passes
+  `as_of` through to the eCFR API, which serves historical snapshots. Calls
+  like `fetch("26/1.32", as_of=date(2020, 1, 1))` fetch the eCFR snapshot for
+  that date.
 
 ## Known gaps
 
@@ -51,8 +25,6 @@ In short: **`as_of` works for eCFR and is a no-op for everything else.**
 3. **No snapshot archive.** Axiom Corpus does not retain USLM/CLML XML from
    prior downloads. The corpus R2 bucket stores the most recent crawl
    only (R2 versioning is not enabled on source prefixes).
-4. **No test coverage.** There are no tests that exercise `as_of` on the
-   SQLite backend or the API layer.
 
 ## What "full support" would require
 
@@ -80,15 +52,3 @@ A minimum viable implementation, roughly in order:
    after Public Law 117-169?".
 6. **Tests**: round-trip tests that ingest two versions of the same
    section and verify `as_of` returns each.
-
-Until those land, `as_of` should be treated as **eCFR-only** and the
-other code paths documented (as here) rather than silently returning
-current text.
-
-## References
-
-- `src/axiom_corpus/storage/sqlite.py:230` — the `TODO` noting `as_of` is
-  unimplemented.
-- `src/axiom_corpus/converters/ecfr.py` — working `as_of` implementation via
-  eCFR API.
-- README section on historical queries.

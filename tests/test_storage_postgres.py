@@ -3,11 +3,13 @@
 All database calls are mocked since we don't have a real PostgreSQL instance.
 """
 
-from unittest.mock import MagicMock, patch
+from datetime import date
+from unittest.mock import MagicMock, patch, sentinel
 
 import pytest
 
 from axiom_corpus.models import Subsection
+from axiom_corpus.storage.base import UnsupportedAsOfError
 
 try:
     from axiom_corpus.storage.postgres import POSTGRES_AVAILABLE, PostgresStorage, get_engine
@@ -61,6 +63,36 @@ class TestGetEngine:
         assert engine.url.password == "pw"
 
 
+@pytest.mark.skipif(not POSTGRES_AVAILABLE, reason="SQLAlchemy not installed")
+class TestPostgresStorageGetSection:
+    @pytest.fixture
+    def storage(self):
+        storage = PostgresStorage.__new__(PostgresStorage)
+        storage.Session = MagicMock()
+        return storage
+
+    def test_get_section_without_as_of(self, storage):
+        session = storage.Session.return_value.__enter__.return_value
+        row = session.execute.return_value.fetchone.return_value
+
+        with patch.object(storage, "_row_to_section", return_value=sentinel.section) as convert:
+            assert storage.get_section(26, "32") is sentinel.section
+
+        session.execute.assert_called_once()
+        assert session.execute.call_args.args[1] == {
+            "title": 26,
+            "section": "32",
+            "jurisdiction": "federal",
+        }
+        convert.assert_called_once_with(row._mapping)
+
+    def test_get_section_with_as_of_is_refused_before_opening_session(self, storage):
+        with pytest.raises(UnsupportedAsOfError, match="as_of"):
+            storage.get_section(26, "32", as_of=date(2020, 1, 1))
+
+        storage.Session.assert_not_called()
+
+
 class TestPostgresStorageSubsectionConversion:
     @pytest.mark.skipif(not POSTGRES_AVAILABLE, reason="SQLAlchemy not installed")
     def test_subsection_to_dict(self):
@@ -80,7 +112,7 @@ class TestPostgresStorageSubsectionConversion:
 
     @pytest.mark.skipif(not POSTGRES_AVAILABLE, reason="SQLAlchemy not installed")
     def test_dict_to_subsection(self):
-        storage = MagicMock(spec=PostgresStorage)
+        storage = PostgresStorage.__new__(PostgresStorage)
         d = {
             "identifier": "a",
             "heading": "General rule",
@@ -89,7 +121,8 @@ class TestPostgresStorageSubsectionConversion:
                 {"identifier": "1", "text": "Rate is 5%.", "children": []},
             ],
         }
-        result = PostgresStorage._dict_to_subsection(storage, d)
+        result = storage._dict_to_subsection(d)
         assert isinstance(result, Subsection)
         assert result.identifier == "a"
         assert len(result.children) == 1
+        assert result.children[0].identifier == "1"

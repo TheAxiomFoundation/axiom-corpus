@@ -4,6 +4,7 @@ from datetime import date
 from unittest.mock import MagicMock, patch
 
 import pytest
+from httpx import ASGITransport, AsyncClient
 
 from axiom_corpus.api.main import (
     ReferencesResponse,
@@ -14,6 +15,7 @@ from axiom_corpus.api.main import (
     create_app,
 )
 from axiom_corpus.models import Citation, SearchResult, Section, Subsection, TitleInfo
+from axiom_corpus.storage.sqlite import SQLiteStorage
 
 
 @pytest.fixture
@@ -223,6 +225,26 @@ class TestAppEndpoints:
         client = TestClient(app)
         response = client.get("/v1/citation/26 USC 32")
         assert response.status_code == 404
+
+    @pytest.mark.parametrize(
+        "path",
+        ["/v1/sections/26/32", "/v1/sections/26/32/a/1", "/v1/citation/26 USC 32(a)(1)"],
+    )
+    async def test_statute_lookup_with_and_without_as_of(self, tmp_path, section, path):
+        db_path = tmp_path / "statutes.db"
+        storage = SQLiteStorage(db_path)
+        storage.store_section(section)
+        storage.db.conn.close()
+
+        transport = ASGITransport(app=create_app(db_path=db_path))
+        async with AsyncClient(transport=transport, base_url="http://testserver") as client:
+            undated = await client.get(path)
+            dated = await client.get(path, params={"as_of": "2020-01-01"})
+
+        assert undated.status_code == 200
+        assert undated.json()["text"] == section.text
+        assert dated.status_code == 422
+        assert dated.json() == {"detail": "Omit as_of for statute lookups."}
 
     @patch("axiom_corpus.api.main.AxiomArchive")
     def test_get_references(self, mock_archive_cls):

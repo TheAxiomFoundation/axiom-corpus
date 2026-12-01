@@ -91,17 +91,12 @@ print(eitc.subsections)  # Hierarchical structure
 results = archive.search("child tax credit", title=26)
 for section in results:
     print(f"{section.citation}: {section.title}")
-
-# Get historical version (see status note below)
-eitc_2020 = archive.get("26 USC 32", as_of="2020-01-01")
 ```
 
-> **Status: `as_of` historical versioning is incomplete.** It is honored
-> for eCFR regulations (via the eCFR API's native point-in-time support)
-> but is currently a no-op on statutes stored in SQLite/Postgres — the
-> parameter is accepted and the current version is returned. See
-> [`docs/historical-versioning.md`](docs/historical-versioning.md) for
-> the known gaps and what full support would require.
+SQLite and PostgreSQL raise `UnsupportedAsOfError` for statute lookups
+that supply `as_of`. Omit the date to retrieve the stored section.
+The eCFR converter supports dated fetches through the eCFR API.
+See [Historical versioning](docs/historical-versioning.md).
 
 ## REST API
 
@@ -117,10 +112,10 @@ curl "http://localhost:8000/v1/search?q=earned+income&title=26"
 
 # Get specific subsection
 curl http://localhost:8000/v1/sections/26/32/a/1
-
-# Historical version
-curl "http://localhost:8000/v1/sections/26/32?as_of=2020-01-01"
 ```
+
+The section, subsection, and full-citation endpoints return HTTP 422 with
+`{"detail": "Omit as_of for statute lookups."}` for requests that supply a date.
 
 ## Data Sources
 

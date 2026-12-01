@@ -10,7 +10,7 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 from axiom_corpus.models import Citation, SearchResult, Section, Subsection, TitleInfo
-from axiom_corpus.storage.base import StorageBackend
+from axiom_corpus.storage.base import StorageBackend, UnsupportedAsOfError
 
 # Lazy import - only load if postgres extras installed
 try:
@@ -294,7 +294,10 @@ class PostgresStorage(StorageBackend):
         as_of: date | None = None,
         jurisdiction: str = "federal",
     ) -> Section | None:
-        """Retrieve a section by citation."""
+        """Retrieve the stored section by citation."""
+        if as_of is not None:
+            raise UnsupportedAsOfError()
+
         with self.Session() as session:
             result = session.execute(
                 text("""

@@ -3,8 +3,11 @@
 from datetime import date
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from axiom_corpus.archive import AxiomArchive
 from axiom_corpus.models import Citation, SearchResult, Section, TitleInfo
+from axiom_corpus.storage.base import UnsupportedAsOfError
 
 
 def _make_section(**kwargs):
@@ -73,14 +76,14 @@ class TestAxiomArchiveGet:
         call_args = mock_storage.get_section.call_args
         assert call_args[1]["subsection"] == "a/1"
 
-    def test_get_with_as_of(self):
+    def test_get_propagates_unsupported_as_of(self):
         mock_storage = MagicMock()
-        mock_storage.get_section.return_value = None
-
+        mock_storage.get_section.side_effect = UnsupportedAsOfError()
         archive = AxiomArchive(storage=mock_storage)
-        result = archive.get("26 USC 32", as_of=date(2020, 1, 1))
 
-        assert result is None
+        with pytest.raises(UnsupportedAsOfError, match="as_of"):
+            archive.get("26 USC 32", as_of=date(2020, 1, 1))
+
         mock_storage.get_section.assert_called_once_with(
             title=26, section="32", subsection=None, as_of=date(2020, 1, 1)
         )
