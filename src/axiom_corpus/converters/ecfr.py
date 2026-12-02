@@ -27,6 +27,7 @@ from xml.etree import ElementTree as ET
 
 import httpx
 
+from axiom_corpus.corpus.ecfr import _bare_section_identifier
 from axiom_corpus.models_regulation import (
     CFRCitation,
     Regulation,
@@ -359,21 +360,18 @@ class ECFRConverter:
             # Try wrapping in a root element
             root = ET.fromstring(f"<root>{xml_content}</root>")  # pragma: no cover
 
-        # Find the section by N attribute (e.g., "§ 1.32-1")
-        target_patterns = [
-            f"§ {part}.{section}",
-            f"§{part}.{section}",
-            f"{part}.{section}",
-        ]
+        target_identifier = f"{part}.{section}"
+        for div8 in root.iter("DIV8"):
+            if div8.get("TYPE") != "SECTION":
+                continue
 
-        for div8 in root.iter():
-            if div8.tag == "DIV8" and div8.get("TYPE") == "SECTION":
-                n_attr = div8.get("N", "")
-                for pattern in target_patterns:
-                    if pattern in n_attr:
-                        return self._element_to_regulation(
-                            div8, title, source_url, as_of
-                        )
+            n_attr = div8.get("N", "")
+            identifier = " ".join(_bare_section_identifier(n_attr).split())
+            # eCFR can print a space after the dot (e.g., "52. 36").
+            identifier = re.sub(r"^(\d+\.) (?=\d)", r"\1", identifier)
+            # The identifier can be followed by a label such as "Reserved".
+            if identifier.partition(" ")[0] == target_identifier:
+                return self._element_to_regulation(div8, title, source_url, as_of)
 
         return None
 
@@ -494,7 +492,7 @@ class ECFRConverter:
 
         # Parse part and section from N attribute
         # Format: "§ 1.32-1" or "1.32-1"
-        section_match = re.search(r"(\d+)\.(\d+(?:-\d+)?)", n_attr)
+        section_match = re.search(r"(\d+)\.\s*(\d+(?:-\d+)?)", n_attr)
         if not section_match:
             return None  # pragma: no cover
 
@@ -510,7 +508,7 @@ class ECFRConverter:
         if head_elem is not None and head_elem.text:
             heading = head_elem.text.strip()
             # Remove section number prefix
-            heading = re.sub(r"^§\s*[\d.-]+\s*", "", heading).rstrip(".")
+            heading = re.sub(r"^§\s*(?:\d+\.\s+)?[\d.-]+\s*", "", heading).rstrip(".")
 
         # Extract all paragraph text
         paragraphs = []

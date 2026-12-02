@@ -3,6 +3,8 @@
 from datetime import date
 from unittest.mock import Mock, patch
 
+import pytest
+
 from axiom_corpus.converters.ecfr import (
     PRIORITY_TITLES,
     ECFRConverter,
@@ -216,6 +218,51 @@ class TestECFRFetch:
         assert result.regulation is not None
         assert result.regulation.citation.section == "32-1"
         assert result.error is None
+
+    @pytest.mark.parametrize("section,longer_section", [("32-1", "32-10"), ("32", "320")])
+    @pytest.mark.parametrize("longer_first", [False, True], ids=["exact-first", "longer-first"])
+    @pytest.mark.parametrize(
+        "n_format,separator",
+        [
+            pytest.param("§ {}", ".", id="spaced-sign"),
+            pytest.param("§{}", ".", id="compact-sign"),
+            pytest.param("{}", ".", id="bare"),
+            pytest.param("{} Reserved", ".", id="reserved"),
+            pytest.param("\u00a0§  {}\u00a0[Reserved]  ", ".", id="unicode-whitespace"),
+            pytest.param("{}", ".  ", id="space-after-dot"),
+        ],
+    )
+    def test_fetch_exact_section_identifier(
+        self, section, longer_section, longer_first, n_format, separator
+    ):
+        identifier = f"1{separator}{section}"
+        exact = (
+            f'<DIV8 N="{n_format.format(identifier)}" TYPE="SECTION">'
+            f"<HEAD>§ {identifier} Requested section.</HEAD><P>Exact section text.</P></DIV8>"
+        )
+        longer = (
+            f'<DIV8 N="§ 1.{longer_section}" TYPE="SECTION">'
+            "<P>Longer-numbered section text.</P></DIV8>"
+        )
+        sections = longer + exact if longer_first else exact + longer
+        converter = ECFRConverter()
+        converter._client = Mock()
+        response = converter._client.get.return_value
+        response.text = f"<ECFR>{sections}</ECFR>"
+
+        result = converter.fetch(f"26/1.{section}")
+
+        assert result.success
+        assert result.regulation is not None
+        assert result.regulation.citation.section == section
+        assert result.regulation.heading == "Requested section"
+        assert result.regulation.full_text == "Exact section text."
+
+        response.text = f"<ECFR>{longer}</ECFR>"
+        missing = converter.fetch(f"26/1.{section}")
+
+        assert not missing.success
+        assert missing.regulation is None
 
     def test_fetch_invalid_citation(self):
         """Fetch with invalid citation format."""
