@@ -79,7 +79,13 @@ class TestPostgresStorageGetSection:
             assert storage.get_section(26, "32") is sentinel.section
 
         session.execute.assert_called_once()
-        assert session.execute.call_args.args[1] == {
+        statement, parameters = session.execute.call_args.args
+        sql = " ".join(str(statement).split())
+        assert (
+            "WHERE title = :title AND section = :section AND jurisdiction = :jurisdiction"
+            in sql
+        )
+        assert parameters == {
             "title": 26,
             "section": "32",
             "jurisdiction": "federal",

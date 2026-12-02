@@ -4,7 +4,9 @@ from datetime import date
 from unittest.mock import MagicMock, patch
 
 import pytest
+from fastapi.routing import APIRoute
 from httpx import ASGITransport, AsyncClient
+from pydantic import TypeAdapter
 
 from axiom_corpus.api.main import (
     ReferencesResponse,
@@ -245,6 +247,45 @@ class TestAppEndpoints:
         assert undated.json()["text"] == section.text
         assert dated.status_code == 422
         assert dated.json() == {"detail": "Omit as_of for statute lookups."}
+
+    @pytest.mark.parametrize(
+        ("path", "openapi_path"),
+        [
+            ("/v1/sections/26/32", "/v1/sections/{title}/{section}"),
+            ("/v1/sections/26/32/a/1", "/v1/sections/{title}/{section}/{subsection}"),
+            ("/v1/citation/26 USC 32(a)(1)", "/v1/citation/{citation}"),
+        ],
+        ids=["section", "subsection", "citation"],
+    )
+    async def test_statute_lookup_422_matches_openapi(self, tmp_path, path, openapi_path):
+        app = create_app(db_path=tmp_path / "statutes.db")
+        transport = ASGITransport(app=app)
+        async with AsyncClient(transport=transport, base_url="http://testserver") as client:
+            refusal = await client.get(path, params={"as_of": "2020-01-01"})
+            invalid = await client.get(path, params={"as_of": "2020-02-30"})
+            openapi = (await client.get("/openapi.json")).json()
+
+        assert refusal.status_code == 422
+        assert invalid.status_code == 422
+        response = openapi["paths"][openapi_path]["get"]["responses"]["422"]
+        schema_ref = response["content"]["application/json"]["schema"]["$ref"]
+        schemas = openapi["components"]["schemas"]
+        schema = schemas[schema_ref.rsplit("/", 1)[-1]]
+        variants = schema["properties"]["detail"].get("anyOf", [])
+        assert {variant["type"] for variant in variants} == {"string", "array"}
+
+        route = next(
+            route for route in app.routes if isinstance(route, APIRoute) and route.path_format == openapi_path
+        )
+        adapter = TypeAdapter(route.responses[422]["model"])
+        model_schema = adapter.json_schema(ref_template="#/components/schemas/{model}")
+        for name, definition in model_schema.pop("$defs", {}).items():
+            assert schemas[name] == definition
+        assert schema == model_schema
+        assert adapter.validate_json(refusal.content, strict=True).detail == "Omit as_of for statute lookups."
+        errors = adapter.validate_json(invalid.content, strict=True).detail
+        assert isinstance(errors, list)
+        assert [error.loc for error in errors] == [["query", "as_of"]]
 
     @patch("axiom_corpus.api.main.AxiomArchive")
     def test_get_references(self, mock_archive_cls):

@@ -85,6 +85,20 @@ class ReferencesResponse(BaseModel):
     referenced_by: list[str]
 
 
+class RequestValidationErrorDetail(BaseModel):
+    """Fields present in a FastAPI request validation error."""
+
+    loc: list[str | int]
+    msg: str
+    type: str
+
+
+class StatuteLookupErrorResponse(BaseModel):
+    """Dated lookup refusal or request validation errors."""
+
+    detail: str | list[RequestValidationErrorDetail]
+
+
 def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
     """Create and configure the FastAPI application.
 
@@ -113,6 +127,12 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
 
     # Initialize archive
     archive = AxiomArchive(db_path=db_path)
+    lookup_error_responses = {
+        422: {
+            "model": StatuteLookupErrorResponse,
+            "description": "Dated statute lookup refused or request validation failed",
+        }
+    }
 
     def lookup_section(citation: Citation, as_of: date | None) -> Section | None:
         try:
@@ -144,7 +164,11 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
             for t in titles
         ]
 
-    @app.get("/v1/sections/{title}/{section}", response_model=SectionResponse)
+    @app.get(
+        "/v1/sections/{title}/{section}",
+        response_model=SectionResponse,
+        responses=lookup_error_responses,
+    )
     async def get_section(
         title: int,
         section: str,
@@ -166,7 +190,11 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
             )
         return SectionResponse.from_section(result)
 
-    @app.get("/v1/sections/{title}/{section}/{subsection:path}", response_model=SectionResponse)
+    @app.get(
+        "/v1/sections/{title}/{section}/{subsection:path}",
+        response_model=SectionResponse,
+        responses=lookup_error_responses,
+    )
     async def get_subsection(
         title: int,
         section: str,
@@ -226,7 +254,11 @@ def create_app(db_path: Path | str = "axiom.db") -> FastAPI:
             referenced_by=refs["referenced_by"],
         )
 
-    @app.get("/v1/citation/{citation:path}", response_model=SectionResponse)
+    @app.get(
+        "/v1/citation/{citation:path}",
+        response_model=SectionResponse,
+        responses=lookup_error_responses,
+    )
     async def get_by_citation(
         citation: str,
         as_of: date | None = Query(None, description="Omit for statute lookups"),

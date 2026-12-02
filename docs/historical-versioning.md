@@ -21,13 +21,16 @@
 
 ## Known gaps
 
-1. **No versioned schema.** `sections` has `enacted_date` and
-   `last_amended` columns but stores a single row per `(title, section)`.
-   There is no `valid_from` / `valid_to` or history table.
-2. **No amendment-aware ingest.** The
-   [USLM statute parser](../src/axiom_corpus/parsers/us/statutes.py) and the
-   [CLML parser](../src/axiom_corpus/parsers/clml.py) read the XML they receive.
-   The [New York statute parser](../src/axiom_corpus/parsers/us_ny/statutes.py)
+1. **No versioned schema.** `sections` has `enacted_date` and `last_amended`
+   columns. The unique section key is `(title, section)` in SQLite and
+   `(title, section, jurisdiction, doc_type)` in PostgreSQL. There is no
+   `valid_from` / `valid_to` or history table.
+2. **No reconstruction of section history.** The
+   [USLM statute parser](../src/axiom_corpus/parsers/us/statutes.py) reads the
+   XML it receives. The [CLML parser](../src/axiom_corpus/parsers/clml.py)
+   extracts amendment metadata from substitutions and their referenced
+   commentaries. The
+   [New York statute parser](../src/axiom_corpus/parsers/us_ny/statutes.py)
    converts sections from Open Legislation API responses.
 3. **No effective-date selection.** Corpus locks record source captures across
    versions and identify their bytes by digest. Archive statute lookups do
