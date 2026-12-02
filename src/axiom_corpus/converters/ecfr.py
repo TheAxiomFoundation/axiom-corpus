@@ -18,7 +18,9 @@ Priority titles for tax/benefit modeling:
 - Title 42: Public Health (Medicare/Medicaid at 42 CFR 400+)
 """
 
+import logging
 import re
+from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import date
@@ -27,7 +29,15 @@ from xml.etree import ElementTree as ET
 
 import httpx
 
-from axiom_corpus.corpus.ecfr import _SECTION_NUMBER_PATTERN, _bare_section_identifier
+from axiom_corpus.corpus.ecfr import (
+    _SECTION_NUMBER_PATTERN,
+    _bare_section_identifier,
+    _dotted_part_scoped_section,
+    _enclosing_part_by_section,
+    _section_evidence,
+    _section_path_segment,
+    _section_reading,
+)
 from axiom_corpus.models_regulation import (
     CFRCitation,
     Regulation,
@@ -39,9 +49,8 @@ ECFR_API_BASE = "https://www.ecfr.gov/api/versioner/v1"
 
 # The Regulation model stores parts as integers.
 _NUMERIC_PART_PATTERN = r"0|[1-9][0-9]*"
-_SECTION_IDENTIFIER = re.compile(
-    rf"({_NUMERIC_PART_PATTERN})\.(\s*)({_SECTION_NUMBER_PATTERN})(?=\s|$)"
-)
+_RESERVED_SUFFIX = re.compile(r"\s+(?ai:Reserved|\[Reserved\])\Z")
+logger = logging.getLogger(__name__)
 
 # Priority CFR titles for tax/benefit analysis
 PRIORITY_TITLES = {
@@ -95,8 +104,8 @@ class ECFRConverter:
         for reg in result.regulations:
             print(reg.cfr_cite)
 
-        # Fetch with specific date
-        result = converter.fetch("26/1.32", as_of=date(2024, 1, 1))
+        # Fetch from a historical snapshot (as_of is a datetime.date)
+        result = converter.fetch("26/1.32-2", as_of=as_of)
     """
 
     def __init__(
@@ -180,15 +189,18 @@ class ECFRConverter:
         match = re.fullmatch(
             rf"([0-9]+)/({_NUMERIC_PART_PATTERN})\.({_SECTION_NUMBER_PATTERN})", citation_str
         )
-        if not match:
+        if match is not None:
+            try:
+                title, part = int(match.group(1)), int(match.group(2))
+            except ValueError:
+                match = None
+        if match is None:
             return FetchResult(
                 success=False,
                 error=f"Invalid citation format: {citation_str}. "
-                "Expected format: title/part.section (e.g., 26/1.32)",
+                "Expected format: title/part.section (e.g., 26/1.32-2)",
             )
 
-        title = int(match.group(1))
-        part = int(match.group(2))
         section = match.group(3)
 
         # Build citation
@@ -367,36 +379,88 @@ class ECFRConverter:
             # Try wrapping in a root element
             root = ET.fromstring(f"<root>{xml_content}</root>")  # pragma: no cover
 
-        for elem, identifier in self._section_elements(root).items():
-            if identifier == (part, section):
-                return self._element_to_regulation(elem, title, identifier, source_url, as_of)
-
-        return None
+        identifier = (part, section)
+        elements = self._section_elements(root).get(identifier)
+        if elements is None:
+            return None
+        return self._section_regulation(elements, title, identifier, source_url, as_of)
 
     @staticmethod
-    def _section_elements(root: ET.Element) -> dict[ET.Element, tuple[int, str]]:
-        """Choose one source element per citation across the XML document."""
-        literal: dict[tuple[int, str], ET.Element] = {}
-        spaced: dict[tuple[int, str], ET.Element | None] = {}
-        for elem in root.iter("DIV8"):
-            if elem.get("TYPE") != "SECTION":
-                continue
-            match = _SECTION_IDENTIFIER.match(_bare_section_identifier(elem.get("N", "")))
-            if not match:
+    def _section_elements(root: ET.Element) -> dict[tuple[int, str], list[ET.Element]]:
+        """Group source elements by their exact, representable section identifier."""
+        elements = [elem for elem in root.iter("DIV8") if elem.get("TYPE") == "SECTION"]
+        enclosing_parts = _enclosing_part_by_section(root)
+        # A flat XML fragment still needs a literal sibling to establish numbering.
+        # The empty part identifier supplies no default for part-less sections.
+        fragment_evidence = _section_evidence(
+            "", (elem.get("N", "") for elem in elements if elem not in enclosing_parts)
+        )
+        candidates: list[tuple[ET.Element, tuple[int, str], bool, bool]] = []
+        for elem in elements:
+            enclosing_part, evidence = enclosing_parts.get(elem, ("", fragment_evidence))
+            bare = _bare_section_identifier(elem.get("N", ""))
+            identifier = _RESERVED_SUFFIX.sub("", bare)
+
+            # A dotted spelling of a hyphenated part cannot become a numeric
+            # citation, even if two spellings in the part claim the same path.
+            if _dotted_part_scoped_section(enclosing_part, identifier) is not None:
                 continue
 
-            part, gap, section = match.groups()
-            identifier = (int(part), section)
-            if gap:
-                spaced[identifier] = None if identifier in spaced else elem
-            else:
-                literal.setdefault(identifier, elem)
+            reading = _section_reading(identifier, enclosing_part, None)
+            repaired = reading is None
+            if repaired:
+                reading = _section_reading(identifier, enclosing_part, evidence)
+            if reading is None:
+                continue
+            part, section, _designation = reading
+            if not re.fullmatch(_NUMERIC_PART_PATTERN, part):
+                continue
+            try:
+                numeric_part = int(part)
+            except ValueError:
+                continue
+            candidates.append((elem, (numeric_part, section), identifier != bare, repaired))
 
-        # A post-dot space can be repaired only for an unclaimed, unique citation.
-        for identifier, elem in spaced.items():
-            if elem is not None:
-                literal.setdefault(identifier, elem)
-        return {elem: identifier for identifier, elem in literal.items()}
+        paths = Counter(
+            (part, _section_path_segment(section))
+            for _, (part, section), _, _ in candidates
+        )
+        literals = {
+            identifier for _, identifier, labeled, repaired in candidates
+            if not labeled and not repaired
+        }
+        sections: dict[tuple[int, str], list[ET.Element]] = {}
+        for elem, identifier_key, labeled, repaired in candidates:
+            numeric_part, section = identifier_key
+            if repaired and paths[numeric_part, _section_path_segment(section)] > 1:
+                continue
+            if labeled and identifier_key in literals:
+                continue
+            sections.setdefault(identifier_key, []).append(elem)
+        return sections
+
+    def _section_regulation(
+        self,
+        elements: list[ET.Element],
+        title: int,
+        identifier: tuple[int, str],
+        source_url: str,
+        as_of: date | None,
+        authority: str = "",
+    ) -> Regulation | None:
+        """Return the regulation only if all candidates give the same record."""
+        first, *duplicates = elements
+        regulation = self._element_to_regulation(
+            first, title, identifier, source_url, as_of, authority
+        )
+        for elem in duplicates:
+            duplicate = self._element_to_regulation(
+                elem, title, identifier, source_url, as_of, authority
+            )
+            if duplicate != regulation:
+                logger.warning("Skipping ambiguous eCFR section %s", regulation.cfr_cite)
+                return None
+        return regulation
 
     def _parse_part(
         self,
@@ -426,18 +490,18 @@ class ECFRConverter:
         # Get authority from the part
         authority = self._extract_authority(root)
 
-        sections = self._section_elements(root)
-        for elem in root.iter("DIV8"):
-            identifier = sections.get(elem)
-            if identifier is None or identifier[0] != part:
+        for identifier, elements in self._section_elements(root).items():
+            if identifier[0] != part:
                 continue
             try:
-                yield self._element_to_regulation(
-                    elem, title, identifier, source_url, as_of, authority
+                regulation = self._section_regulation(
+                    elements, title, identifier, source_url, as_of, authority
                 )
             except Exception:  # pragma: no cover
                 # Skip problematic sections
                 continue  # pragma: no cover
+            if regulation is not None:
+                yield regulation
 
     def _parse_title(
         self,
@@ -465,7 +529,10 @@ class ECFRConverter:
         # Track current authority by part
         current_authority = ""  # pragma: no cover
 
-        sections = self._section_elements(root)
+        sections = {
+            elements[0]: (identifier, elements)
+            for identifier, elements in self._section_elements(root).items()
+        }
         for elem in root.iter():  # pragma: no cover
             # Update authority when we enter a new part
             if elem.tag == "DIV5" and elem.get("TYPE") == "PART":  # pragma: no cover
@@ -474,20 +541,19 @@ class ECFRConverter:
                     current_authority = self._clean_text(  # pragma: no cover
                         ET.tostring(auth_elem, encoding="unicode", method="text")
                     )
-                # Extract part number
-                part_n = elem.get("N", "")  # pragma: no cover
-                if part_n.isdigit():  # pragma: no cover
-                    int(part_n)  # pragma: no cover
 
             # Parse sections
-            identifier = sections.get(elem)
-            if identifier is not None:
+            candidates = sections.get(elem)
+            if candidates is not None:
+                identifier, elements = candidates
                 try:  # pragma: no cover
-                    yield self._element_to_regulation(
-                        elem, title, identifier, source_url, as_of, current_authority
+                    regulation = self._section_regulation(
+                        elements, title, identifier, source_url, as_of, current_authority
                     )
                 except Exception:  # pragma: no cover
                     continue  # pragma: no cover
+                if regulation is not None:
+                    yield regulation
 
     def _element_to_regulation(
         self,
@@ -521,7 +587,7 @@ class ECFRConverter:
             heading = head_elem.text.strip()
             # Remove section number prefix
             heading = re.sub(
-                rf"^§\s*{part}\.\s*{re.escape(section)}(?=\s|$)\s*", "", heading
+                rf"^§\s*{part}\.\s*{re.escape(section)}\.?(?=\s|$)\s*", "", heading
             ).rstrip(".")
 
         # Extract all paragraph text

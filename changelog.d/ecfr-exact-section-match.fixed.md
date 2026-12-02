@@ -1,1 +1,1 @@
-Match eCFR sections by their full identifier, including parenthesized identifiers such as 26 CFR 1.401(k)-1. Section, part, and title fetches accept a post-dot space only when the resulting citation identifies one element and has no literal match.
+Match eCFR sections by their full identifier, including parenthesized identifiers such as 26 CFR 1.401(k)-1. Section, part, and title fetches use enclosing-part numbering to interpret source identifiers, require an uncontested citation path for post-dot space repairs, and skip conflicting duplicate records with a warning.

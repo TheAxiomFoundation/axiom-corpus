@@ -196,6 +196,28 @@ class TestECFRParsing:
         assert regulations[1].citation.section == "32-2"
 
 
+def _fetch_section_bodies(converter, entry_point, title, requests):
+    if entry_point == "fetch_title":
+        regulations = list(converter.fetch_title(title, cache=False))
+    else:
+        regulations = []
+        for part, sections in requests.items():
+            if entry_point == "fetch_part":
+                result = converter.fetch_part(title, part)
+                assert result.success
+                regulations.extend(result.regulations)
+                continue
+            for section in sections:
+                result = converter.fetch(f"{title}/{part}.{section}")
+                if result.success:
+                    assert result.regulation is not None
+                    regulations.append(result.regulation)
+                else:
+                    assert result.regulation is None
+                    assert result.error == f"Section {title} CFR {part}.{section} not found in response"
+    return [(reg.cfr_cite, reg.full_text) for reg in regulations]
+
+
 class TestECFRFetch:
     """Tests for fetching with mocked HTTP."""
 
@@ -373,8 +395,8 @@ class TestECFRFetch:
         converter._client = Mock()
         converter._client.get.return_value.text = (
             "<ECFR>"
-            '<DIV8 N="1.401" TYPE="SECTION"><P>first</P></DIV8>'
-            '<DIV8 N="1.401" TYPE="SECTION"><P>second</P></DIV8>'
+            '<DIV8 N="1.401" TYPE="SECTION" NODE="a"><P>first</P></DIV8>'
+            '<DIV8 N="1.401" TYPE="SECTION" NODE="b"><P>first</P></DIV8>'
             "</ECFR>"
         )
 
@@ -383,6 +405,151 @@ class TestECFRFetch:
         assert result.success
         assert [(reg.cfr_cite, reg.full_text) for reg in result.regulations] == [
             ("26 CFR 1.401", "first")
+        ]
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize("also_hyphenated", [False, True], ids=["dotted", "contested-dotted"])
+    def test_fetch_enclosing_part(self, entry_point, also_hyphenated):
+        dotted = '<DIV8 N="105.60.001" TYPE="SECTION"><P>chapter 105 body</P></DIV8>'
+        hyphenated = (
+            '<DIV8 N="105-60.001" TYPE="SECTION"><P>hyphenated body</P></DIV8>'
+            if also_hyphenated else ""
+        )
+        numeric = (
+            '<DIV5 N="105" TYPE="PART">'
+            '<DIV8 N="105.60.001" TYPE="SECTION"><P>numeric part body</P></DIV8>'
+            '</DIV5>'
+        )
+        converter = ECFRConverter()
+        converter._client = Mock()
+        if entry_point == "fetch":
+            result = converter.fetch("41/105-60.001")
+            assert not result.success
+            assert result.error.startswith("Invalid citation format:")
+            converter._client.get.assert_not_called()
+
+        for other_part, expected in [("", []), (numeric, [("41 CFR 105.60.001", "numeric part body")])]:
+            converter._client.get.return_value.text = (
+                f'<ECFR><DIV5 N="105-60" TYPE="PART">{dotted}{hyphenated}</DIV5>{other_part}</ECFR>'
+            )
+            assert _fetch_section_bodies(converter, entry_point, 41, {105: ("60.001",)}) == expected
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    def test_fetch_spaced_section_evidence(self, entry_point):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = """
+            <ECFR>
+              <DIV5 N="52" TYPE="PART">
+                <DIV8 N="52.35" TYPE="SECTION"><P>part 52 sibling</P></DIV8>
+                <DIV8 N="53. 36" TYPE="SECTION"><P>wrong part evidence</P></DIV8>
+                <DIV8 N="52. 401(k)-1" TYPE="SECTION"><P>local path collision</P></DIV8>
+                <DIV8 N="52.401-k-1" TYPE="SECTION"><P>local literal</P></DIV8>
+              </DIV5>
+              <DIV5 N="53" TYPE="PART">
+                <DIV8 N="53.35" TYPE="SECTION"><P>part 53 sibling</P></DIV8>
+                <DIV8 N="53. 401(k)-1" TYPE="SECTION"><P>cross-part path collision</P></DIV8>
+              </DIV5>
+              <DIV5 N="54" TYPE="PART">
+                <DIV8 N="53.401-k-1" TYPE="SECTION"><P>cross-part literal</P></DIV8>
+                <DIV8 N="54.35 Reserved" TYPE="SECTION"><P>reserved</P></DIV8>
+                <DIV8 N="54. 36" TYPE="SECTION"><P>reserved is not evidence</P></DIV8>
+              </DIV5>
+            </ECFR>
+        """
+        requests = {
+            52: ("35", "401(k)-1", "401-k-1"),
+            53: ("35", "36", "401(k)-1", "401-k-1"),
+            54: ("35", "36"),
+        }
+        assert _fetch_section_bodies(converter, entry_point, 36, requests) == [
+            ("36 CFR 52.35", "part 52 sibling"),
+            ("36 CFR 52.401-k-1", "local literal"),
+            ("36 CFR 53.35", "part 53 sibling"),
+            ("36 CFR 53.401-k-1", "cross-part literal"),
+            ("36 CFR 54.35", "reserved"),
+        ]
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    def test_fetch_supported_section_suffix(self, entry_point):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = """
+            <DIV5 N="53" TYPE="PART">
+              <DIV8 N="53.36 through 53.39" TYPE="SECTION"><P>range marker</P></DIV8>
+              <DIV8 N="53.36 [Reserved]" TYPE="SECTION"><P>labeled candidate</P></DIV8>
+              <DIV8 N="53.36" TYPE="SECTION"><P>literal body</P></DIV8>
+              <DIV8 N="53.41 through 53.49" TYPE="SECTION"><P>range without a section</P></DIV8>
+              <DIV8 N="53.50 [Reserved]" TYPE="SECTION"><P>reserved body</P></DIV8>
+            </DIV5>
+        """
+        assert _fetch_section_bodies(converter, entry_point, 36, {53: ("36", "41", "50")}) == [
+            ("36 CFR 53.36", "literal body"),
+            ("36 CFR 53.50", "reserved body"),
+        ]
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    def test_fetch_conflicting_literal_sections(self, entry_point, caplog):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        for second_body in ("first body", "conflicting body"):
+            converter._client.get.return_value.text = f"""
+                <DIV5 N="53" TYPE="PART">
+                  <DIV8 N="53.35" TYPE="SECTION"><P>unambiguous</P></DIV8>
+                  <DIV8 N="53.36" TYPE="SECTION" NODE="a"><P>first body</P></DIV8>
+                  <DIV8 N="53.36" TYPE="SECTION" NODE="b"><P>{second_body}</P></DIV8>
+                </DIV5>
+            """
+            expected = [("36 CFR 53.35", "unambiguous")]
+            if second_body == "first body":
+                expected.append(("36 CFR 53.36", "first body"))
+            assert _fetch_section_bodies(converter, entry_point, 36, {53: ("35", "36")}) == expected
+        assert "Skipping ambiguous eCFR section 36 CFR 53.36" in caplog.text
+
+    def test_fetch_heading_period(self):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = """
+            <DIV5 N="52" TYPE="PART">
+              <DIV8 N="52.36" TYPE="SECTION"><HEAD>§ 52.36. Heading.</HEAD></DIV8>
+              <DIV8 N="52.37" TYPE="SECTION"><HEAD>§ 52.37.1 Longer heading.</HEAD></DIV8>
+            </DIV5>
+        """
+        for section, expected in [("36", "Heading"), ("37", "§ 52.37.1 Longer heading")]:
+            result = converter.fetch(f"36/52.{section}")
+            assert result.success
+            assert result.regulation is not None
+            assert result.regulation.heading == expected
+
+    @pytest.mark.parametrize("position", ["title", "part"])
+    def test_fetch_oversized_citation_number(self, position):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        number = "9" * 5000
+        citation = f"{number}/52.36" if position == "title" else f"36/{number}.36"
+        result = converter.fetch(citation)
+        assert not result.success
+        assert result.regulation is None
+        assert result.error.startswith("Invalid citation format:")
+        converter._client.get.assert_not_called()
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    def test_fetch_skips_oversized_source_part(self, entry_point):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        number = "9" * 5000
+        converter._client.get.return_value.text = f"""
+            <ECFR>
+              <DIV5 N="{number}" TYPE="PART">
+                <DIV8 N="{number}.36" TYPE="SECTION"><P>unrepresentable</P></DIV8>
+              </DIV5>
+              <DIV5 N="52" TYPE="PART">
+                <DIV8 N="52.36" TYPE="SECTION"><P>valid body</P></DIV8>
+              </DIV5>
+            </ECFR>
+        """
+        assert _fetch_section_bodies(converter, entry_point, 36, {52: ("36",)}) == [
+            ("36 CFR 52.36", "valid body"),
         ]
 
     def test_fetch_invalid_citation(self):

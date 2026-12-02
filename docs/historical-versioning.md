@@ -22,8 +22,8 @@ subsystem:
 - **Honored (point-in-time retrieval works)**
   - **eCFR regulations** — `axiom_corpus.converters.ecfr.ECFRConverter` passes
     `as_of` through to the eCFR API, which natively serves historical
-    snapshots. Calls like `fetch("26/1.32", as_of=date(2020, 1, 1))`
-    return the CFR text that was in effect on that date.
+    snapshots. For example, `fetch("26/1.32-2", as_of=as_of)` requests the
+    exact section from the snapshot for the supplied `datetime.date`.
 - **Silently ignored (parameter accepted, current version returned)**
   - **SQLite storage backend** — `src/axiom_corpus/storage/sqlite.py`
     `get_section()` has a `# TODO: Implement historical versions
