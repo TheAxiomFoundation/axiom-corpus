@@ -28,7 +28,9 @@ a guess must not become identity. Two facts change the case for eCFR:
    requested.
 
 A row is made here only where the parse and eCFR's ids agree on the
-paragraph's start and end. The section row is kept unchanged beside its
+paragraph's label and on the label of the next paragraph outside it. The check
+compares labels in order, not character offsets, so it assumes the parser
+found each label at the same place eCFR did (see the limits below). The section row is kept unchanged beside its
 paragraphs, so nothing is split and nothing that cites the section moves. If
 the policy owner does not accept publisher ids as asserted structure, the same
 module still gives the anchors layer a confirmation step, and no successor
@@ -40,7 +42,8 @@ scope should be published.
    reads the paragraph tree. Nothing about the parse changes.
 2. **Confirm.** A parsed paragraph becomes a row only if eCFR publishes its id
    once, the next paragraph outside it is the same in the parse and in eCFR's
-   id order, and its parent paragraph became a row. Otherwise the outcome
+   id order and is not an id eCFR publishes twice, and its parent paragraph
+   became a row. Otherwise the outcome
    records why (`not_published_by_ecfr`, `next_paragraph_differs_from_ecfr`,
    `ecfr_publishes_this_id_twice`, `ancestor_not_confirmed`).
 3. **Section notes.** Text from the first block that starts with `Editorial
@@ -64,6 +67,15 @@ scope should be published.
 7. **No change to existing structure.** A section that already has any row
    below it keeps exactly that structure. A new path never names an existing
    row, and every successor row keeps its predecessor's id and body.
+
+Limits. The text alone cannot show where unlabeled text after the last
+paragraph of a level belongs. Such text (a footnote, an undesignated closing
+block at section level) stays in the last paragraph's row, and the
+confirmation rule cannot see it, because that paragraph has no next paragraph
+in either order. In part 273 this affects footnote text in three 7 CFR 273.4
+rows (`a/1`, `a/6/i/G`, `c/3/v`). Flush paragraphs are assigned to the last
+paragraph id before them in the renderer page; for 7 CFR 273.2(i)(4)(i)(B) the
+page nests the flush text inside (B)'s block, which was checked by hand.
 
 Round trip: for every section of 7 CFR part 273, the section's preamble, each
 parsed paragraph's own text and the section notes are the whole body, with

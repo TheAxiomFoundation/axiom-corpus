@@ -128,6 +128,9 @@ def build(
         result = rewrite(deepcopy(row), old, new)
         result["version"] = new
         moved = _move_identity(result, old, new)
+        # The promise is that every kept row keeps its id; a version-scoped id
+        # would move, so refuse instead of counting it.
+        _require(not moved, f"kept row has a version-scoped id: {row['citation_path']}")
         moved_ids += int(moved)
         identity = ("id", "parent_id")
         _require(
@@ -151,7 +154,10 @@ def build(
             updated.append(mapping)
             item = deepcopy(section_item)
             item["citation_path"] = record.citation_path
-            item["metadata"] = deepcopy(record.metadata)
+            item["metadata"] = {
+                **deepcopy(section_item.get("metadata") or {}),
+                **deepcopy(record.metadata or {}),
+            }
             new_items.append(rewrite(item, old, new))
 
     paths = [row["citation_path"] for row in updated]

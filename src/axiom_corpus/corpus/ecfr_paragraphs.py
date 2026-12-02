@@ -11,8 +11,11 @@ rules that make a paragraph row safe to cite:
 1. **Publisher confirmation.** eCFR publishes an id for each paragraph it
    recognizes (``<div id="p-273.11(c)(1)">`` in the renderer page). A parsed
    paragraph becomes a row only when eCFR publishes the same id and the next
-   paragraph outside it is also the same in both orders, so its span starts and
-   ends where eCFR's paragraph does. Its parent paragraph must pass too. A
+   paragraph outside it is also the same in both orders (and is not an id
+   eCFR prints twice). The check compares labels in order, not offsets, so a
+   row's end is right when the parser found each label where eCFR did; text
+   after the last paragraph of a level is not checked (see
+   ``docs/ecfr-paragraph-units.md``). Its parent paragraph must pass too. A
    section with no recorded ids gets no rows. A wrong paragraph boundary is
    worse than none, because a rule would bind to the wrong text.
 2. **Section notes stay with the section.** eCFR prints editorial and
@@ -70,6 +73,7 @@ STATUS_PARSE_REFUSED = "parse_refused"
 
 REASON_NOT_PUBLISHED = "not_published_by_ecfr"
 REASON_PUBLISHED_TWICE = "ecfr_publishes_this_id_twice"
+REASON_NEXT_PUBLISHED_TWICE = "next_paragraph_id_published_twice"
 REASON_BOUNDARY = "next_paragraph_differs_from_ecfr"
 REASON_IN_SECTION_NOTE = "inside_section_note"
 REASON_ANCESTOR = "ancestor_not_confirmed"
@@ -195,6 +199,8 @@ def parse_renderer_paragraph_ids(
     events: list[tuple[int, str | None]] = []
     for match in _RENDERER_ID.finditer(page):
         if html_lib.unescape(match.group(1)) != section_number:
+            # Another section's block: a flush paragraph after it is not ours.
+            events.append((match.start(), ""))
             continue
         labels = _ID_PART.findall(html_lib.unescape(match.group(2)))
         events.append((match.start(), "/".join(labels)))
@@ -206,6 +212,9 @@ def parse_renderer_paragraph_ids(
         if value is None:
             if current is not None and (not flush or flush[-1] != current):
                 flush.append(current)
+            continue
+        if value == "":
+            current = None
             continue
         # A repeated id is kept: eCFR sometimes prints one label twice, and the
         # confirmation step must see that the id names two paragraphs.
@@ -464,6 +473,10 @@ def section_paragraph_units(
             reason = REASON_PUBLISHED_TWICE
         elif parsed_next[relative] != published_next[relative]:
             reason = REASON_BOUNDARY
+        elif published_next[relative] in published_twice:
+            # The labels agree, but the parse may have ended this paragraph at
+            # the other paragraph that carries the repeated id.
+            reason = REASON_NEXT_PUBLISHED_TWICE
         elif policy.max_depth is not None and anchor.depth > policy.max_depth:
             reason = REASON_MAX_DEPTH
         elif parent_relative is not None and parent_relative not in kept:
@@ -473,7 +486,10 @@ def section_paragraph_units(
             continue
         start, end, parsed_own_end = spans[anchor.citation_path]
         same_children = parsed_children.get(relative, []) == published_children.get(relative, [])
-        own_end = parsed_own_end if same_children else None
+        first_child_twice = any(
+            child in published_twice for child in published_children.get(relative, [])[:1]
+        )
+        own_end = parsed_own_end if same_children and not first_child_twice else None
         units.append(
             ParagraphUnit(
                 anchor=anchor,

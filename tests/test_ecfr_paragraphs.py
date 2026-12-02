@@ -28,6 +28,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     REASON_BOUNDARY,
     REASON_IN_SECTION_NOTE,
     REASON_MAX_DEPTH,
+    REASON_NEXT_PUBLISHED_TWICE,
     REASON_NOT_PUBLISHED,
     REASON_PUBLISHED_TWICE,
     STATUS_ALL_CONFIRMED,
@@ -68,7 +69,7 @@ EXPECTED_ROWS = {
     "us/regulation/7/273/5": 25,
     "us/regulation/7/273/6": 13,
     "us/regulation/7/273/7": 459,
-    "us/regulation/7/273/8": 91,
+    "us/regulation/7/273/8": 90,
     "us/regulation/7/273/9": 194,
     "us/regulation/7/273/10": 116,
     "us/regulation/7/273/11": 213,
@@ -219,6 +220,34 @@ def test_an_id_published_twice_is_not_confirmed() -> None:
     )
     assert ("a/2/ii", REASON_PUBLISHED_TWICE) in outcome.unconfirmed
     assert "a/2/ii" not in {unit.relative_path for unit in units}
+
+
+def test_the_paragraph_before_a_twice_published_id_is_not_confirmed() -> None:
+    # The parser skips the run-in "(2)", so a/1 would end at the second (2).
+    body = "(a) Lead:\n\n(1) One; and (2) Two first.\n\n(2) Two second.\n\n(b) End."
+    units, outcome = section_paragraph_units(_section(body), _ids("a", "a/1", "a/2", "a/2", "b"))
+    kept = {unit.relative_path: unit for unit in units}
+    assert ("a/1", REASON_NEXT_PUBLISHED_TWICE) in outcome.unconfirmed
+    assert set(kept) == {"a", "b"}
+    assert body[: kept["a"].own_char_end] == "(a) Lead:"
+
+
+def test_a_child_of_a_dropped_paragraph_is_dropped() -> None:
+    units, outcome = section_paragraph_units(
+        _section(BODY), _ids("a", "a/1", "a/2/i", "a/2/ii", "b")
+    )
+    assert ("a/2", REASON_NOT_PUBLISHED) in outcome.unconfirmed
+    assert ("a/2/i", REASON_ANCESTOR) in outcome.unconfirmed
+    assert ("a/2/ii", REASON_ANCESTOR) in outcome.unconfirmed
+    assert "a/2/i" not in {unit.relative_path for unit in units}
+
+
+def test_a_flush_paragraph_after_another_sections_block_is_not_ours() -> None:
+    page = (
+        '<div id="p-273.11(c)"><p>(c)</p></div>'
+        '<div id="p-273.12(a)"><p>(a)</p><p class="flush-paragraph">x</p></div>'
+    )
+    assert parse_renderer_paragraph_ids(page, "273.11") == (("c",), ())
 
 
 def test_no_evidence_or_other_date_gives_no_rows() -> None:
@@ -406,7 +435,7 @@ def test_each_row_is_its_own_text_plus_its_subparagraphs(
 def test_rows_by_section_match_the_dry_run(part_273_rows: dict[str, ProvisionRecord]) -> None:
     counts = Counter(row.metadata["assertion_frontier"] for row in part_273_rows.values())  # type: ignore[index]
     assert dict(counts) == EXPECTED_ROWS
-    assert sum(counts.values()) == 2606
+    assert sum(counts.values()) == 2605
 
 
 def test_rows_are_byte_equal_spans_with_parents_present(
@@ -496,12 +525,17 @@ def test_sections_with_earlier_paragraph_rows_are_unchanged(
 # --------------------------------------------------------------------------- #
 
 
-def test_successor_keeps_every_predecessor_id_and_body(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    ("key", "version", "added"), [("snap-273", SNAP_273, 1431), ("recovery", RECOVERY, 1174)]
+)
+def test_successor_keeps_every_predecessor_id_and_body(
+    tmp_path: Path, key: str, version: str, added: int
+) -> None:
     from scripts.repro.ecfr_paragraph_successors import SCOPES, build
 
     base = tmp_path / "corpus"
     lock = json.loads(
-        (REPO_ROOT / ".axiom/corpus-locks/us/regulation" / f"{SNAP_273}.json").read_text()
+        (REPO_ROOT / ".axiom/corpus-locks/us/regulation" / f"{version}.json").read_text()
     )
     for entry in lock["files"]:
         relative = Path(entry["path"]).relative_to("data/corpus")
@@ -510,11 +544,11 @@ def test_successor_keeps_every_predecessor_id_and_body(tmp_path: Path) -> None:
             pytest.fail(f"locked file is missing: {entry['path']}")
         (base / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, base / relative)
-    report = build("snap-273", EVIDENCE, base=base, lock_dir=REPO_ROOT / ".axiom/corpus-locks")
-    new = SCOPES["snap-273"]["new"]
+    report = build(key, EVIDENCE, base=base, lock_dir=REPO_ROOT / ".axiom/corpus-locks")
+    new = SCOPES[key]["new"]
     before = [
         json.loads(line)
-        for line in (base / f"provisions/us/regulation/{SNAP_273}.jsonl").read_text().splitlines()
+        for line in (base / f"provisions/us/regulation/{version}.jsonl").read_text().splitlines()
     ]
     after = {
         row["citation_path"]: row
@@ -528,11 +562,11 @@ def test_successor_keeps_every_predecessor_id_and_body(tmp_path: Path) -> None:
         assert kept["id"] == row["id"]
         assert kept.get("body") == row.get("body")
         assert kept["version"] == new
-    assert report["added_rows"] == 1432 == len(after) - len(before)
+    assert report["added_rows"] == added == len(after) - len(before)
     assert report["version_scoped_ids_moved"] == 0
     coverage = json.loads((base / f"coverage/us/regulation/{new}.json").read_text())
     assert coverage["complete"] is True
     copied = base / f"sources/us/regulation/{new}/ecfr-paragraph-ids/{EVIDENCE.name}"
     assert copied.read_bytes() == EVIDENCE.read_bytes()
     with pytest.raises(ValueError, match="already exists"):
-        build("snap-273", EVIDENCE, base=base, lock_dir=REPO_ROOT / ".axiom/corpus-locks")
+        build(key, EVIDENCE, base=base, lock_dir=REPO_ROOT / ".axiom/corpus-locks")
