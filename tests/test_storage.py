@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from axiom_corpus.models import Citation, Section, Subsection
+from axiom_corpus.storage.base import UnsupportedAsOfError
 from axiom_corpus.storage.sqlite import SQLiteStorage
 
 
@@ -68,6 +69,12 @@ class TestSQLiteStorage:
         assert retrieved.citation.section == "32"
         assert retrieved.section_title == "Earned income"
         assert "eligible individual" in retrieved.text
+
+    def test_retrieve_section_with_as_of_is_refused(self, storage, sample_section):
+        storage.store_section(sample_section)
+
+        with pytest.raises(UnsupportedAsOfError, match="as_of"):
+            storage.get_section(26, "32", as_of=date(2020, 1, 1))
 
     def test_retrieve_nonexistent_section(self, storage):
         """Retrieving nonexistent section returns None."""
