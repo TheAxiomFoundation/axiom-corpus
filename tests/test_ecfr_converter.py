@@ -264,6 +264,127 @@ class TestECFRFetch:
         assert not missing.success
         assert missing.regulation is None
 
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize(
+        "second_identifier,selected_body",
+        [
+            pytest.param("52.36", "second", id="literal"),
+            pytest.param("52.  36", None, id="two-spaced"),
+        ],
+    )
+    def test_fetch_section_collision(self, entry_point, second_identifier, selected_body):
+        neighbor = '<DIV8 N="52.35" TYPE="SECTION"><P>neighbor</P></DIV8>'
+        spaced = '<DIV8 N="52. 36" TYPE="SECTION"><P>spaced</P></DIV8>'
+        second = f'<DIV8 N="{second_identifier}" TYPE="SECTION"><P>second</P></DIV8>'
+        converter = ECFRConverter()
+        converter._client = Mock()
+        response = converter._client.get.return_value
+
+        for candidates, expected_body in [
+            (spaced, "spaced"),
+            (spaced + second, selected_body),
+            (second + spaced, selected_body),
+        ]:
+            response.text = f'<ECFR><DIV5 N="52" TYPE="PART">{neighbor}{candidates}</DIV5></ECFR>'
+            if entry_point == "fetch":
+                result = converter.fetch("36/52.36")
+                if expected_body is None:
+                    assert not result.success
+                    assert result.regulation is None
+                    assert result.error == "Section 36 CFR 52.36 not found in response"
+                else:
+                    assert result.success
+                    assert result.regulation is not None
+                    assert result.regulation.cfr_cite == "36 CFR 52.36"
+                    assert result.regulation.full_text == expected_body
+                continue
+
+            if entry_point == "fetch_part":
+                result = converter.fetch_part(36, 52)
+                assert result.success
+                regulations = result.regulations
+            else:
+                regulations = list(converter.fetch_title(36, cache=False))
+            expected = [("36 CFR 52.35", "neighbor")]
+            if expected_body is not None:
+                expected.append(("36 CFR 52.36", expected_body))
+            assert [(reg.cfr_cite, reg.full_text) for reg in regulations] == expected
+
+    @pytest.mark.parametrize("has_sibling", [False, True], ids=["grouped-only", "with-sibling"])
+    def test_fetch_grouped_section(self, has_sibling):
+        grouped = (
+            '<DIV8 N="1.401(k)-1" TYPE="SECTION">'
+            "<HEAD>§ 1.401(k)-1 Cash or deferred arrangements.</HEAD><P>grouped</P></DIV8>"
+        )
+        sibling = '<DIV8 N="1.401" TYPE="SECTION"><P>plain</P></DIV8>' if has_sibling else ""
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = f"<ECFR>{sibling}{grouped}</ECFR>"
+
+        result = converter.fetch("26/1.401(k)-1")
+
+        assert result.success
+        assert result.citation is not None
+        assert result.citation.cfr_cite == "26 CFR 1.401(k)-1"
+        assert result.regulation is not None
+        assert result.regulation.cfr_cite == result.citation.cfr_cite
+        assert result.regulation.heading == "Cash or deferred arrangements"
+        assert result.regulation.full_text == "grouped"
+
+        plain = converter.fetch("26/1.401")
+        if has_sibling:
+            assert plain.success
+            assert plain.regulation is not None
+            assert plain.regulation.cfr_cite == "26 CFR 1.401"
+            assert plain.regulation.full_text == "plain"
+        else:
+            assert not plain.success
+            assert plain.regulation is None
+            assert plain.error == "Section 26 CFR 1.401 not found in response"
+
+    @pytest.mark.parametrize("citation", ["26/1.401/extra", "26/1.401 Reserved", "26/01.401"])
+    def test_fetch_unrepresentable_section(self, citation):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = '<DIV8 N="1.401" TYPE="SECTION"><P>plain</P></DIV8>'
+
+        result = converter.fetch(citation)
+
+        assert not result.success
+        assert result.regulation is None
+        assert result.error and result.error.startswith("Invalid citation format:")
+        converter._client.get.assert_not_called()
+
+    @pytest.mark.parametrize("identifier", ["1.401/extra", "Sec. 1.401", "01.401"])
+    def test_fetch_part_ignores_unrepresentable_identifiers(self, identifier):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = (
+            f'<DIV8 N="{identifier}" TYPE="SECTION"><P>unrepresentable</P></DIV8>'
+        )
+
+        result = converter.fetch_part(26, 1)
+
+        assert result.success
+        assert result.regulations == []
+
+    def test_fetch_part_unique_literal_section(self):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = (
+            "<ECFR>"
+            '<DIV8 N="1.401" TYPE="SECTION"><P>first</P></DIV8>'
+            '<DIV8 N="1.401" TYPE="SECTION"><P>second</P></DIV8>'
+            "</ECFR>"
+        )
+
+        result = converter.fetch_part(26, 1)
+
+        assert result.success
+        assert [(reg.cfr_cite, reg.full_text) for reg in result.regulations] == [
+            ("26 CFR 1.401", "first")
+        ]
+
     def test_fetch_invalid_citation(self):
         """Fetch with invalid citation format."""
         converter = ECFRConverter()

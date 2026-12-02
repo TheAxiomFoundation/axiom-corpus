@@ -1,1 +1,1 @@
-Match eCFR sections by their full identifier so a lookup cannot return a longer-numbered section that shares its prefix.
+Match eCFR sections by their full identifier, including parenthesized identifiers such as 26 CFR 1.401(k)-1. Section, part, and title fetches accept a post-dot space only when the resulting citation identifies one element and has no literal match.
