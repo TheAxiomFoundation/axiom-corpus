@@ -291,3 +291,11 @@ its `version` names, or fails the foreign key if no row does.
   So `…/365/180/A` resolves. See the PR body for how this retires the two us-ma
   entries in `rulespec-us/known-dangling.yaml` (follow-up work lives in
   rulespec-us; this repo stays additive).
+
+## Paragraph rows confirmed by eCFR
+
+[`ecfr-paragraph-units.md`](./ecfr-paragraph-units.md) turns this layer's parse
+of an eCFR section into paragraph provision rows where eCFR's own published
+paragraph ids confirm each paragraph's span. The anchors artifacts and their
+extractor version are unchanged.
+
