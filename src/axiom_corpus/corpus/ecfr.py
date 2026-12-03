@@ -1294,8 +1294,9 @@ def _scoped_structure_from_part_xml(
                 first_placement = placements[first]
                 if (
                     first_placement.parent_path(title) == placement.parent_path(title)
-                    and _section_fingerprint(first, first_placement.authority)
-                    == _section_fingerprint(elem, placement.authority)
+                    and first_placement.authority == placement.authority
+                    and first.get("NODE") == elem.get("NODE")
+                    and _section_fingerprint(first) == _section_fingerprint(elem)
                 ):
                     continue
                 raise ValueError(
@@ -1316,27 +1317,19 @@ def _scoped_structure_from_part_xml(
         "type": "part",
         "children": [],
     }
-    formal_subpart_by_section: dict[ET.Element, ET.Element] = {}
-    for subpart_elem in part_elem.findall("./DIV6"):
-        if subpart_elem.get("TYPE") != "SUBPART":
-            continue
-        for section_elem in subpart_elem.iter("DIV8"):
-            if section_elem.get("TYPE") == "SECTION":
-                formal_subpart_by_section[section_elem] = subpart_elem
-
     subpart_nodes: dict[ET.Element, dict[str, Any]] = {}
     for selector in requested:
         elem, reading = sections_by_selector[selector]
         actual_part, section, designation = reading
         head = elem.find("HEAD")
-        label = _element_text(head) if head is not None else f"§ {selector}"
+        label = _element_text_with_breaks(head) if head is not None else f"§ {selector}"
         section_node = {
             "identifier": f"{actual_part}.{section}",
             "label": label,
             "label_description": _section_heading(elem, actual_part, section, designation),
             "type": "section",
         }
-        formal_subpart_elem = formal_subpart_by_section.get(elem)
+        formal_subpart_elem = placements[elem].subpart_element
         if formal_subpart_elem is None:
             part_node["children"].append(section_node)
             continue
@@ -1915,7 +1908,9 @@ def _section_heading(
     head = elem.find("HEAD")
     if head is None:
         return None
-    heading = _without_section_designation(_element_text(head), part, section, designation)
+    heading = _without_section_designation(
+        _element_text_with_breaks(head), part, section, designation
+    )
     return heading.strip(" .") or None
 
 
@@ -2670,9 +2665,10 @@ def _subchapter_appendix_provision(
 def _ecfr_provision_children(elem: ET.Element) -> Iterator[ET.Element]:
     """Walk transparent groups in source order, stopping at provision nodes."""
     for child in elem:
-        if (child.tag, child.get("TYPE")) in {
-            ("DIV6", "SUBPART"), ("DIV8", "SECTION"), ("DIV9", "APPENDIX")
-        }:
+        kind = child.tag, child.get("TYPE")
+        if kind in {("DIV8", "SECTION"), ("DIV9", "APPENDIX")} or (
+            kind == ("DIV6", "SUBPART") and child.get("N")
+        ):
             yield child
         else:
             yield from _ecfr_provision_children(child)
@@ -2708,19 +2704,19 @@ def iter_ecfr_title_provisions(
     root = ET.fromstring(xml_content)
     target_by_part = {target.part: target for target in targets}
     section_placements = _enclosing_part_by_section(root, section_evidence)
-    section_copies: dict[tuple[str, str | None], list[ET.Element]] = {}
+    section_copies: dict[tuple[str, str | None], list[tuple[ET.Element, ProvisionRecord]]] = {}
 
     def new_source_copy(elem: ET.Element, record: ProvisionRecord) -> bool:
         key = record.citation_path, record.parent_citation_path
         copies = section_copies.setdefault(key, [])
-        if copies:
-            fingerprint = _section_fingerprint(elem, section_placements[elem].authority)
-            if any(
-                _section_fingerprint(copy, section_placements[copy].authority) == fingerprint
-                for copy in copies
-            ):
-                return False
-        copies.append(elem)
+        if any(
+            other == record
+            and section_placements[copy].authority == section_placements[elem].authority
+            and _canonical_section_xml(copy) == _canonical_section_xml(elem)
+            for copy, other in copies
+        ):
+            return False
+        copies.append((elem, record))
         return True
 
     def selected_subpart_appendix(
@@ -3359,23 +3355,30 @@ def _enclosing_part_by_section(
 ) -> dict[ET.Element, _SectionPlacement]:
     """Resolve sections to their nearest numbered part and its sibling evidence."""
     parts = set(_xml_part_elements(root))
-    placements: dict[ET.Element, tuple[ET.Element | None, str | None]] = {}
+    placements: dict[ET.Element, tuple[ET.Element | None, ET.Element | None, str]] = {}
     sections_by_part: dict[ET.Element, list[ET.Element]] = {part: [] for part in parts}
 
     def visit(
-        elem: ET.Element, part: ET.Element | None = None, subpart: str | None = None
+        elem: ET.Element,
+        part: ET.Element | None = None,
+        subpart: ET.Element | None = None,
+        authority: str = "",
     ) -> None:
         if elem in parts:
-            part, subpart = elem, None
-        if elem.tag == "DIV6" and elem.get("TYPE") == "SUBPART":
-            subpart = elem.get("N")
+            part, subpart, authority = elem, None, ""
+        if elem.tag == "DIV5" and (elem in parts or not elem.get("N")):
+            auth = elem.find("AUTH")
+            if auth is not None:
+                authority = _element_text_with_breaks(auth)
+        if elem.tag == "DIV6" and elem.get("TYPE") == "SUBPART" and elem.get("N"):
+            subpart = elem
         if elem.tag == "DIV8" and elem.get("TYPE") == "SECTION":
-            placements[elem] = part, subpart
+            placements[elem] = part, subpart, authority
             if part is not None:
                 sections_by_part[part].append(elem)
             return
         for child in elem:
-            visit(child, part, subpart)
+            visit(child, part, subpart, authority)
 
     visit(root)
     evidence_by_part = {
@@ -3387,16 +3390,13 @@ def _enclosing_part_by_section(
         for elem in parts
         if (number := elem.get("N"))
     }
-    authority_by_part = {
-        elem: _element_text(auth) for elem in parts if (auth := elem.find("AUTH")) is not None
-    }
     return {
         elem: _SectionPlacement(
             part, part.get("N") if part is not None else None, subpart,
             evidence_by_part[part] if part is not None else None,
-            authority_by_part.get(part, "") if part is not None else "",
+            authority,
         )
-        for elem, (part, subpart) in placements.items()
+        for elem, (part, subpart, authority) in placements.items()
     }
 
 
@@ -3418,7 +3418,7 @@ def _xml_part_elements(root: ET.Element) -> Iterator[ET.Element]:
 class _SectionPlacement:
     part_element: ET.Element | None
     part: str | None
-    subpart: str | None
+    subpart_element: ET.Element | None
     evidence: _SectionEvidence | None
     authority: str
 
@@ -3426,7 +3426,9 @@ class _SectionPlacement:
         if self.part is None:
             return None
         path = f"us/regulation/{title}/{self.part}"
-        return f"{path}/subpart-{self.subpart}" if self.subpart else path
+        if self.subpart_element is not None:
+            return f"{path}/subpart-{self.subpart_element.get('N')}"
+        return path
 
 
 @dataclass(frozen=True)
@@ -3447,6 +3449,28 @@ class EcfrXmlSection:
     @property
     def body(self) -> str:
         return _section_body(self.element)
+
+    @property
+    def source_citation(self) -> str:
+        citation = self.element.find(".//CITA")
+        if citation is None:
+            return ""
+        source = _element_text_with_breaks(citation)
+        return re.sub(r"^\[?TYPE=[^]]*\]?\s*", "", source).strip("[] \n")
+
+    @property
+    def subsections(self) -> tuple[tuple[str, str | None, str], ...]:
+        subsections = []
+        for paragraph in self.element.findall(".//P"):
+            text = _element_text_with_breaks(paragraph)
+            marker = re.match(r"^\(([a-zA-Z0-9]+)\)", text)
+            if marker:
+                italic = re.search(
+                    r"<I>([^<]+?)\.</I>", ET.tostring(paragraph, encoding="unicode")
+                )
+                heading = _clean_text(italic.group(1)) if italic else None
+                subsections.append((marker.group(1), heading, text))
+        return tuple(subsections)
 
 
 def _exact_section_candidate(
@@ -3482,6 +3506,8 @@ def _canonical_section_xml(elem: ET.Element) -> str:
     """Keep source markup and inline separators, ignoring block-edge whitespace."""
     section = deepcopy(elem)
     section.tail = None
+    # NODE describes placement in the source tree. Compare it within a parent.
+    section.attrib.pop("NODE", None)
 
     def normalize_block(block: ET.Element) -> None:
         inline: list[tuple[ET.Element, str]] = []
@@ -3519,10 +3545,15 @@ def _canonical_section_xml(elem: ET.Element) -> str:
     return ET.canonicalize(ET.tostring(section, encoding="unicode"))
 
 
-def _section_fingerprint(elem: ET.Element, authority: str) -> tuple[str, str, str]:
-    # The rendered body also preserves spacing with a meaning specific to the
-    # reader, such as whether a hyphen immediately precedes a table line break.
-    return authority, _canonical_section_xml(elem), _section_body(elem)
+def _section_fingerprint(elem: ET.Element) -> tuple[str, str, str]:
+    # The rendered heading and body preserve spacing with a meaning specific
+    # to the reader, such as a hyphen immediately before a line break.
+    head = elem.find("HEAD")
+    return (
+        _canonical_section_xml(elem),
+        _element_text_with_breaks(head) if head is not None else "",
+        _section_body(elem),
+    )
 
 
 def iter_ecfr_xml_sections(
@@ -3567,24 +3598,37 @@ def iter_ecfr_xml_sections(
             continue
         groups.setdefault(key, []).append(sec)
 
+    def content(sec: EcfrXmlSection) -> tuple[object, ...]:
+        return (
+            _canonical_section_xml(sec.element),
+            sec.heading,
+            sec.body,
+            sec.source_citation,
+            sec.subsections,
+        )
+
     selected: set[ET.Element] = set()
     for (cited_part, cited_section), copies in groups.items():
         first, *rest = copies
-        if rest:
-            fingerprint = _section_fingerprint(first.element, first.authority)
-            if any(
-                _section_fingerprint(copy.element, copy.authority) != fingerprint for copy in rest
+        if not rest:
+            selected.add(first.element)
+            continue
+        fingerprint = content(first)
+        by_parent = {first.parent_citation_path: first}
+        for copy in rest:
+            original = by_parent.setdefault(copy.parent_citation_path, copy)
+            if (
+                content(copy) != fingerprint
+                or copy.element.get("NODE") != original.element.get("NODE")
+                or copy.authority != original.authority
             ):
                 logger.warning(
                     "Skipping ambiguous eCFR section %s CFR %s.%s",
                     title, cited_part, cited_section,
                 )
-                continue
-        seen_parents: set[str | None] = set()
-        for sec in copies:
-            if sec.parent_citation_path not in seen_parents:
-                seen_parents.add(sec.parent_citation_path)
-                selected.add(sec.element)
+                break
+        else:
+            selected.update(copy.element for copy in by_parent.values())
     for sec, _, _ in candidates:
         if (
             sec.element in selected

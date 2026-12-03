@@ -7,6 +7,8 @@ from unittest.mock import Mock, patch
 from xml.etree import ElementTree as ET
 
 import pytest
+from hypothesis import example, given, settings
+from hypothesis import strategies as st
 
 from axiom_corpus.converters.ecfr import (
     PRIORITY_TITLES,
@@ -607,6 +609,66 @@ class TestECFRFetch:
         assert [(record.citation_label, record.body) for record in corpus] == sections
 
     @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @settings(deadline=None)
+    @given(space=st.sampled_from([" ", "  ", "\n", "\t"]))
+    def test_fetch_duplicate_break_layout(self, entry_point, space):
+        def section(break_tag):
+            return (
+                '<DIV8 N="52.36" TYPE="SECTION" NODE="36:1.0.1.1.52.1.1.1">'
+                f"<HEAD>§ 52.36 No{break_tag}tax.</HEAD>"
+                f"<P>(a) <I>In general.</I> gross{break_tag}income</P>"
+                f"<CITA>[TYPE=Official-{break_tag}source] [T.D. 123, Jan.{break_tag}2, 2024]</CITA>"
+                "</DIV8>"
+            )
+
+        copies = (section("<BR/>"), section(f"{space}<BR/>{space}"))
+        converter = ECFRConverter()
+        converter._client = Mock()
+        fetched = []
+        ingested = []
+        for first, second in (copies, copies[::-1]):
+            xml = f'<DIV5 N="52" TYPE="PART">{first}{second}</DIV5>'
+            converter._client.get.return_value.text = xml
+            (record,) = _fetch_sections(
+                converter, entry_point, 36, {52: ("36",)}, as_of=date(2026, 1, 1)
+            )
+            (subsection,) = record.subsections
+            fetched.append((
+                record.heading, record.full_text, record.source, record.effective_date,
+                subsection.id, subsection.heading, subsection.text,
+            ))
+            (provision,) = _corpus_sections(xml, 36, "52")
+            ingested.append((provision.heading, provision.body, provision.source_id))
+
+        body = "(a) In general. gross income"
+        assert fetched == [
+            ("No tax", body, "T.D. 123, Jan. 2, 2024", date(2024, 1, 2), "a", "In general", body)
+        ] * 2
+        assert ingested == [("No tax", body, "36:1.0.1.1.52.1.1.1")] * 2
+
+    @pytest.mark.parametrize("tag", ["HEAD", "CITA"])
+    @settings(deadline=None)
+    @given(reverse=st.booleans())
+    def test_fetch_duplicate_break_layout_with_distinct_text(self, tag, reverse):
+        copies = [
+            '<DIV8 N="52.36" TYPE="SECTION">'
+            f"<{tag}>Non-{space}<BR/>tax</{tag}><P>Common body.</P></DIV8>"
+            for space in ("", " ")
+        ]
+        if reverse:
+            copies.reverse()
+        xml = f'<DIV5 N="52" TYPE="PART">{"".join(copies)}</DIV5>'
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = xml
+
+        assert _fetch_sections(converter, "fetch", 36, {52: ("36",)}) == []
+        if tag == "HEAD":
+            assert {provision.heading for provision in _corpus_sections(xml, 36, "52")} == {
+                "Non-tax", "Non- tax",
+            }
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
     def test_fetch_uses_sibling_evidence_in_numbered_root(self, entry_point):
         converter = ECFRConverter()
         converter._client = Mock()
@@ -646,9 +708,10 @@ class TestECFRFetch:
     @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
     @pytest.mark.parametrize("parents", [("52", "53"), ("53", "52")], ids=["forward", "reverse"])
     def test_fetch_preserves_equivalent_sections_from_distinct_parents(self, entry_point, parents):
-        section = '<DIV8 N="52.36" TYPE="SECTION"><P>same body</P></DIV8>'
         parts = "".join(
-            f'<DIV5 N="{part}" TYPE="PART"><AUTH>7 U.S.C. 1</AUTH>{section}</DIV5>'
+            f'<DIV5 N="{part}" TYPE="PART"><AUTH>7 U.S.C. 1</AUTH>'
+            f'<DIV8 N="52.36" TYPE="SECTION" NODE="36:1.0.1.1.{part}.1.1.1">'
+            '<P>same body</P></DIV8></DIV5>'
             for part in parents
         )
         xml = f"<ECFR>{parts}</ECFR>"
@@ -665,6 +728,40 @@ class TestECFRFetch:
         ]
         assert [record.parent_citation_path for record in _corpus_sections(xml, 36, *parents)] == [
             f"us/regulation/36/{part}" for part in parents
+        ]
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @settings(deadline=None)
+    @given(
+        node_numbers=st.lists(st.integers(1, 99), unique=True, min_size=2, max_size=2),
+        reverse=st.booleans(),
+    )
+    @example(node_numbers=[1, 2], reverse=False)
+    def test_fetch_equivalent_subpart_nodes(self, entry_point, node_numbers, reverse):
+        parents = list(zip(("A", "B"), node_numbers, strict=True))
+        if reverse:
+            parents.reverse()
+        subparts = "".join(
+            f'<DIV6 N="{letter}" TYPE="SUBPART" NODE="36:1.0.1.1.52.{node}">'
+            f'<DIV8 N="52.36" TYPE="SECTION" NODE="36:1.0.1.1.52.{node}.1.1">'
+            '<P>same body</P></DIV8></DIV6>'
+            for letter, node in parents
+        )
+        xml = f'<DIV5 N="52" TYPE="PART">{subparts}</DIV5>'
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = xml
+
+        regulations = _fetch_sections(converter, entry_point, 36, {52: ("36",)})
+        assert [(record.cfr_cite, record.full_text, record.parent_citation_path)
+                for record in regulations] == [
+            ("36 CFR 52.36", "same body", f"us/regulation/36/52/subpart-{letter}")
+            for letter, _ in parents
+        ]
+        assert [(record.source_id, record.parent_citation_path)
+                for record in _corpus_sections(xml, 36, "52")] == [
+            (f"36:1.0.1.1.52.{node}.1.1", f"us/regulation/36/52/subpart-{letter}")
+            for letter, node in parents
         ]
 
     @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
@@ -1016,3 +1113,63 @@ class TestModuleFunctions:
 
             assert result.success
             mock_converter.fetch.assert_called_once_with("26/1.32", as_of=None)
+
+
+class TestEcfrWrappedProvenance:
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @settings(deadline=None)
+    @given(depth=st.integers(min_value=1, max_value=3), reverse=st.booleans())
+    @example(depth=1, reverse=False)
+    def test_fetch_keeps_wrapped_part_authority(self, entry_point, depth, reverse):
+        wrapper = '<DIV5 TYPE="PART">'
+        close = "</DIV5>"
+        section = '<DIV8 N="52.36" TYPE="SECTION"><P>Same body.</P></DIV8>'
+        sibling = '<DIV8 N="52.37" TYPE="SECTION"><P>No authority here.</P></DIV8>'
+        parts = [
+            f'<DIV5 N="52" TYPE="PART">{wrapper * depth}'
+            f"<AUTH>7 U.S.C. 1</AUTH>{section}{close * depth}{sibling}{close}",
+            f'<DIV5 N="53" TYPE="PART">{wrapper * depth}'
+            f"<AUTH>7 U.S.C. 2</AUTH>{section}{close * depth}{close}",
+        ]
+        if reverse:
+            parts.reverse()
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = f'<ECFR>{"".join(parts)}</ECFR>'
+
+        records = _fetch_sections(converter, entry_point, 36, {52: ("36", "37")})
+
+        assert sorted(
+            (record.cfr_cite, record.parent_citation_path, record.authority)
+            for record in records
+        ) == [
+            ("36 CFR 52.36", "us/regulation/36/52", "7 U.S.C. 1"),
+            ("36 CFR 52.36", "us/regulation/36/53", "7 U.S.C. 2"),
+            ("36 CFR 52.37", "us/regulation/36/52", ""),
+        ]
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @settings(deadline=None)
+    @given(
+        depth=st.integers(min_value=1, max_value=3),
+        parents=st.permutations(("A", "B")),
+    )
+    @example(depth=1, parents=["A", "B"])
+    def test_fetch_keeps_numbered_subpart_through_wrappers(self, entry_point, depth, parents):
+        wrapper = '<DIV6 TYPE="SUBPART">'
+        close = "</DIV6>"
+        section = '<DIV8 N="52.36" TYPE="SECTION"><P>Same body.</P></DIV8>'
+        subparts = "".join(
+            f'<DIV6 N="{parent}" TYPE="SUBPART">{wrapper * depth}'
+            f"{section}{close * depth}{close}"
+            for parent in parents
+        )
+        xml = f'<DIV5 N="52" TYPE="PART">{subparts}</DIV5>'
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = xml
+
+        records = _fetch_sections(converter, entry_point, 36, {52: ("36",)})
+        expected = [f"us/regulation/36/52/subpart-{parent}" for parent in parents]
+        assert [record.parent_citation_path for record in records] == expected
+        assert [record.parent_citation_path for record in _corpus_sections(xml, 36, "52")] == expected

@@ -12,7 +12,8 @@ CFR_CITATION_PATTERN = re.compile(
     r"C\.?F\.?R\.?\s*"  # CFR or C.F.R.
     r"§?\s*"  # Optional section symbol
     r"(\d+)"  # Part number
-    r"(?:\.(\d+(?:-\d+)?))?"  # Optional section (e.g., .32 or .32-1)
+    # Parenthetical groups followed by a hyphen belong to the section (e.g., .401(k)-1).
+    r"(?:\.(\d+(?:(?:\([a-zA-Z0-9]+\))+-\d+[a-zA-Z]*|-\d+)?))?"
     r"((?:\([a-zA-Z0-9]+\))*)?",  # Optional subsections like (a)(1)(i)
     re.IGNORECASE,
 )
@@ -165,7 +166,7 @@ class Regulation(BaseModel):
 
     # Source tracking
     parent_citation_path: str | None = Field(
-        None, description="Corpus citation path of the enclosing source part or subpart"
+        default=None, description="Corpus citation path of the enclosing source part or subpart"
     )
     source_url: str | None = Field(None, description="URL to eCFR or govinfo source")
     retrieved_at: date | None = Field(None, description="Date this version was retrieved")

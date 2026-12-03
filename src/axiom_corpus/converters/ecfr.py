@@ -30,7 +30,6 @@ import httpx
 from axiom_corpus.corpus.ecfr import (
     _SECTION_NUMBER_PATTERN,
     EcfrXmlSection,
-    _element_text,
     iter_ecfr_xml_sections,
 )
 from axiom_corpus.models_regulation import (
@@ -421,34 +420,11 @@ class ECFRConverter:
         retrieved_at: date,
     ) -> Regulation:
         """Project a corpus source record into the converter's regulation model."""
-        elem = record.element
-        # Extract subsection metadata from numbered paragraphs.
-        subsections = []
-
-        for p_elem in elem.findall(".//P"):
-            p_text = _element_text(p_elem)
-
-            # Check for subsection marker
-            subsec_match = re.match(r"^\s*\(([a-zA-Z0-9]+)\)", p_text)
-            if subsec_match:
-                subsec_id = subsec_match.group(1)
-                # Extract heading from italic text
-                heading_match = re.search(r"<I>([^<]+?)\.</I>",
-                    ET.tostring(p_elem, encoding="unicode"))
-                subsec_heading = heading_match.group(1) if heading_match else None
-
-                subsections.append(RegulationSubsection(
-                    id=subsec_id,
-                    heading=subsec_heading,
-                    text=p_text,
-                ))
-
-        # Extract source citation from CITA element
-        cita_elem = elem.find(".//CITA")
-        source = ""
-        if cita_elem is not None:
-            source = _element_text(cita_elem)
-            source = re.sub(r"^\[?TYPE=[^]]*\]?\s*", "", source).strip("[] \n")
+        subsections = [
+            RegulationSubsection(id=marker, heading=heading, text=text)
+            for marker, heading, text in record.subsections
+        ]
+        source = record.source_citation
 
         # Determine effective date
         effective = as_of or retrieved_at
