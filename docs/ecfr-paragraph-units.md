@@ -38,15 +38,22 @@ paragraphs, so nothing is split and nothing that cites the section moves.
 
 1. **Evidence.** `scripts/fetch_ecfr_paragraph_ids.py` reads the renderer page
    as markup. Only real `id` attributes of `div` elements in the section's own
-   block count; comments, `data-id` and blocks of other sections do not. Each
-   piece of text belongs to the innermost paragraph block that holds it, so
-   closing tags decide ownership. The page's section heading, source citation
-   and editorial notes are not section text. The evidence keeps, per section,
-   the ids in document order, each block's parent block, the blocks that hold
-   a flush paragraph, and the text as *runs*: maximal stretches with one owner
-   (an id, or the section itself), each with its length and a 128-bit SHA-256
-   digest of its normalized text (NFKC, white space and the `|` table-cell
-   separator of stored bodies removed). No source text is stored.
+   block count; comments and `data-id` do not. Attribute values are decoded
+   once. A paragraph id must be `p-`, this section's number, and one or more
+   labels of letters and digits only (`p-273.11(c)(1)(ii)`). Any other `p-` id
+   in the section (a label such as `(a/b)`, an entity, another section's
+   number) and any element with two `id` attributes is recorded as an id
+   error, and an id error refuses every paragraph of the section. Each piece
+   of text belongs to the innermost paragraph block that holds it, so closing
+   tags decide ownership. The page's section heading, source citation and
+   editorial notes are not section text. The evidence keeps, per section, the
+   ids in document order, each block's parent block, the blocks that hold a
+   flush paragraph, any id errors, and the text as *runs*: maximal stretches
+   with one owner (an id, or the section itself). Per run it keeps the length
+   and a 128-bit SHA-256 digest of the normalized text (NFKC per character,
+   white space and `|` removed), a second digest with `|` kept when the page
+   prints a `|`, and whether any of the run's text is in a table cell. No
+   source text is stored.
 2. **Alignment.** The section body, up to its first section note, is
    normalized the same way. Each top-level paragraph's runs are checked in
    order at their place: right after the verified block before it, or else at
@@ -59,7 +66,15 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    `text_after_paragraph_not_verified`, `start_not_found_in_body`,
    `start_found_more_than_once`, `ecfr_publishes_an_id_twice`,
    `block_nesting_differs_from_id`, `paragraph_printed_in_separate_places`,
-   `block_has_no_text`).
+   `block_has_no_text`, `boundary_does_not_map_to_one_place_in_body`,
+   `renderer_page_has_an_invalid_paragraph_id`).
+   Every block boundary must map to one place in the original body. A
+   boundary that falls inside one original character (a ligature such as
+   `ﬁ`, which normalizes to two characters), or that has a `|` next to it
+   that the comparison left out, refuses the top-level paragraph. Inside a
+   run, a `|` in the body must be one the page prints (checked with the second
+   digest), or a table-cell separator in a run whose text is in a table
+   cell on the page; otherwise the top-level paragraph is refused.
 3. **Rows.** An admitted block's row body runs from its first run to the last
    run of its subtree. `metadata.own_char_spans` lists the block's own runs.
    Closing text after a subparagraph is a later own span of the parent, as
@@ -80,10 +95,12 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    row, and every successor row keeps its predecessor's id and body.
 7. **Existing paragraph rows are bound to their inputs.** Each row records the
    section body digest (`parent_body_sha256`) and the digest of the section's
-   evidence without its retrieval date (`paragraph_evidence.content_sha256`). A
-   later run fails if the section body changed, or if the evidence it is given
-   for that section differs from what the rows were made from, or if that
-   evidence would now give other rows.
+   evidence without its retrieval date (`paragraph_evidence.content_sha256`).
+   A later run fails if the section body changed, if no evidence is supplied
+   for a section that has such rows, if the supplied evidence differs from
+   what the rows were made from, or if any row differs in any field (path, id,
+   parent path and id, level, ordinal, labels, body, span metadata) from the
+   row that evidence gives now. Only the evidence retrieval date may differ.
 
 Bodies overlap by design: a row holds its subparagraphs, and the section row
 holds everything. A reader that needs the lead-in of `(d)` to read
@@ -139,9 +156,13 @@ the section row has identifiers.
   `corpus:char_start`, `corpus:char_end`, `corpus:own_char_spans`,
   `corpus:own_char_end`, `corpus:confidence`, the rules version and the
   evidence fields).
-- The query client's `Section.full_text` and `get_section_deep` skip a child
-  whose `corpus:span_of` names the shown section (or the same section as a
-  shown paragraph row), so no text is repeated.
+- The query client's `get_section_with_children` and `get_section_deep` leave
+  paragraph rows out by default, so a caller gets the rows it got before
+  such rows existed; `include_spans=True` returns them. A deep request now
+  pages past the server's 1,000-row cap. With `include_spans=True`,
+  `Section.full_text` and `get_section_deep` skip a paragraph row whose
+  section, or a paragraph row of the same section that contains it, is shown
+  with its body anywhere in the result, so no text is repeated.
 - Exact-path lookup of a paragraph that has no row returns nothing. There is
   no automatic fallback to the section; a caller asks for the section row
   itself.
@@ -156,7 +177,8 @@ uv run python scripts/fetch_ecfr_paragraph_ids.py \
   --prefix us/regulation/7/273/ \
   --output sources/ecfr-paragraph-ids/title-7-part-273.json
 #    Add --refresh to fetch every section again and record what changed,
-#    or --check to compare without writing (exit 1 if a section changed).
+#    or --check to compare without writing (exit 1 if a section changed or
+#    is missing from the file). A section in several inputs is read once.
 
 # 2. Build a successor scope (reads the fetched predecessor; writes data/corpus).
 uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273 \

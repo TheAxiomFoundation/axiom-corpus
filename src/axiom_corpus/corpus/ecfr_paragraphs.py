@@ -12,7 +12,9 @@ The publisher's structure decides every boundary; no label is guessed:
 1. **Evidence.** :func:`parse_renderer_section` reads the renderer page as
    markup: only real ``id`` attributes of elements count, comments and other
    attributes do not, and each piece of text belongs to the innermost
-   paragraph block that holds it (closing tags matter). The evidence keeps,
+   paragraph block that holds it (closing tags matter). Attribute values are
+   decoded once; a paragraph id must have the strict form eCFR prints, and any
+   other paragraph id or a repeated ``id`` attribute refuses the section. The evidence keeps,
    per section, the paragraph ids in document order, each block's parent
    block, and the section's text as a sequence of *runs*: maximal stretches of
    text with one owner (a paragraph id, or the section itself). For each run
@@ -22,8 +24,10 @@ The publisher's structure decides every boundary; no label is guessed:
    every run's digest at its place. A top-level paragraph is admitted only if
    its start is unambiguous, every run of it and of its subparagraphs matches,
    the text right after it is verified as the start of the next block (or the
-   end of the section text), no id in it is printed twice, and its blocks nest
-   as their ids say. Otherwise the whole top-level paragraph gets no rows; the
+   end of the section text), no id in it is printed twice, its blocks nest
+   as their ids say, and every boundary maps to one place in the original
+   text (not inside one character, not next to a ``|`` the comparison left
+   out). Otherwise the whole top-level paragraph gets no rows; the
    section row still holds its text.
 3. **Rows.** An admitted block's row body runs from its first run to the last
    run of its subtree. ``metadata.own_char_spans`` lists the block's own runs,
@@ -34,8 +38,9 @@ The publisher's structure decides every boundary; no label is guessed:
    ``For Federal Register citations affecting §``).
 
 A section that already has rows below it keeps exactly that structure. If the
-rows below it were made here, they must still match the section body and the
-evidence they were made from (:func:`materialize_paragraph_records`).
+rows below it were made here, the evidence they were made from must be
+supplied, and they must still equal, field by field, the rows that the section
+body and that evidence give (:func:`materialize_paragraph_records`).
 
 The section rows themselves are never changed: their ids, bodies and every
 other field are inputs here, not outputs.
@@ -44,7 +49,6 @@ other field are inputs here, not outputs.
 from __future__ import annotations
 
 import hashlib
-import html as html_lib
 import json
 import re
 import unicodedata
@@ -66,7 +70,7 @@ from axiom_corpus.corpus.supabase import deterministic_provision_id
 UNIT_RULES_VERSION = f"{ECFR_PARAGRAPH_UNIT_RULES_PREFIX}1.0.0"
 EVIDENCE_SCHEMA = "axiom-corpus/ecfr-paragraph-ids/v2"
 EVIDENCE_KIND = "ecfr-renderer-paragraph-blocks"
-NORMALIZATION = "nfkc-per-char-no-whitespace-no-pipe/1"
+NORMALIZATION = "nfkc-per-char-no-whitespace-no-pipe/2"
 RUN_DIGEST = "sha256-128"
 RENDERER_BASE = "https://www.ecfr.gov/api/renderer/v1/content/enhanced"
 
@@ -87,17 +91,22 @@ REASON_TEXT_DIFFERS = "text_differs_from_publisher_block"
 REASON_TRAILING_TEXT = "text_after_paragraph_not_verified"
 REASON_SPLIT_BLOCK = "paragraph_printed_in_separate_places"
 REASON_EMPTY_BLOCK = "block_has_no_text"
+REASON_UNFAITHFUL_EDGE = "boundary_does_not_map_to_one_place_in_body"
+REASON_INVALID_ID = "renderer_page_has_an_invalid_paragraph_id"
 
 # A section note starts a block that eCFR renders outside every paragraph.
 _SECTION_NOTE = re.compile(
     r"\n\n(?=Editorial Note:|Effective Date Notes?:|"
     r"For Federal Register citations affecting § )"
 )
-_PARAGRAPH_ID = re.compile(r"^p-([^(]+)((?:\([^()]+\))+)$")
-_ID_PART = re.compile(r"\(([^()]+)\)")
-#: Characters the comparison ignores besides white space: the stored body
-#: separates table cells with ``|``, the renderer page with markup.
-_DROPPED = frozenset("|")
+#: A paragraph id as eCFR prints it: ``p-`` and the section number, then one
+#: or more labels, each letters and digits only (``p-273.11(c)(1)(ii)``).
+_PARAGRAPH_ID = re.compile(r"^p-([0-9A-Za-z][0-9A-Za-z.\-]*)((?:\([0-9A-Za-z]+\))+)$")
+_ID_PART = re.compile(r"\(([0-9A-Za-z]+)\)")
+#: The stored body separates table cells with ``|``; the renderer page uses
+#: markup. A run's digest leaves ``|`` out, and a run whose page text prints
+#: ``|`` also records a digest with it (``TextRun.pipes_digest``).
+_PIPE = "|"
 # Elements whose text is not section text: headings, the source citation,
 # editorial notes and scripts.
 _SKIP_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6", "script", "style"})
@@ -127,15 +136,17 @@ DERIVED_METADATA_KEYS = (
 # --------------------------------------------------------------------------- #
 
 
-def _normal_chars(char: str) -> str:
+def _normal_chars(char: str, *, keep_pipes: bool = False) -> str:
     return "".join(
-        c for c in unicodedata.normalize("NFKC", char) if not c.isspace() and c not in _DROPPED
+        c
+        for c in unicodedata.normalize("NFKC", char)
+        if not c.isspace() and (keep_pipes or c != _PIPE)
     )
 
 
-def normalize_text(text: str) -> str:
-    """The comparison form of text: NFKC per character, white space removed."""
-    return "".join(_normal_chars(char) for char in text)
+def normalize_text(text: str, *, keep_pipes: bool = False) -> str:
+    """The comparison form of text: NFKC per character, white space and ``|`` removed."""
+    return "".join(_normal_chars(char, keep_pipes=keep_pipes) for char in text)
 
 
 def normalized_with_offsets(text: str) -> tuple[str, list[int]]:
@@ -167,16 +178,41 @@ class TextRun:
     """
 
     owner: str
+    #: Length of the normalized text, without ``|``.
     chars: int
+    #: Digest of the normalized text, without ``|``.
     digest: str
+    #: Digest of the normalized text with ``|``, only when the page prints one.
+    pipes_digest: str | None = None
+    #: Whether some of the run's text is in a table cell on the page. Only then
+    #: may the stored body hold ``|`` cell separators the page does not print.
+    table: bool = False
 
     def to_list(self) -> list[Any]:
-        return [self.owner, self.chars, self.digest]
+        return [self.owner, self.chars, self.digest, self.pipes_digest, int(self.table)]
 
     @classmethod
     def from_list(cls, data: Sequence[Any]) -> TextRun:
-        owner, chars, digest = data
-        return cls(owner=str(owner), chars=int(chars), digest=str(digest))
+        if len(data) != 5:
+            raise ValueError(f"malformed text run: {data!r}")
+        return cls(
+            owner=str(data[0]),
+            chars=int(data[1]),
+            digest=str(data[2]),
+            pipes_digest=None if data[3] is None else str(data[3]),
+            table=bool(data[4]),
+        )
+
+    @classmethod
+    def from_text(cls, owner: str, text_with_pipes: str, *, table: bool = False) -> TextRun:
+        text = text_with_pipes.replace(_PIPE, "")
+        return cls(
+            owner=owner,
+            chars=len(text),
+            digest=run_digest(text),
+            pipes_digest=run_digest(text_with_pipes) if _PIPE in text_with_pipes else None,
+            table=table,
+        )
 
 
 @dataclass(frozen=True)
@@ -197,6 +233,10 @@ class SectionParagraphIds:
     text_runs: tuple[TextRun, ...]
     #: Ids whose block holds an unlabeled flush paragraph.
     flush_paragraph_ids: tuple[str, ...] = ()
+    #: Element ids in the section that are not a well-formed paragraph id of
+    #: this section, or elements with more than one id attribute. Any entry
+    #: refuses every paragraph of the section.
+    id_errors: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         if len(self.block_parents) != len(self.paragraph_ids):
@@ -214,6 +254,8 @@ class SectionParagraphIds:
         }
         if self.flush_paragraph_ids:
             out["flush_paragraph_ids"] = list(self.flush_paragraph_ids)
+        if self.id_errors:
+            out["id_errors"] = list(self.id_errors)
         return out
 
     @classmethod
@@ -229,6 +271,7 @@ class SectionParagraphIds:
             flush_paragraph_ids=tuple(
                 str(value) for value in data.get("flush_paragraph_ids") or ()
             ),
+            id_errors=tuple(str(value) for value in data.get("id_errors") or ()),
         )
 
     def content_sha256(self) -> str:
@@ -317,6 +360,7 @@ class RendererSection:
     block_parents: tuple[str, ...]
     text_runs: tuple[TextRun, ...]
     flush_paragraph_ids: tuple[str, ...]
+    id_errors: tuple[str, ...] = ()
 
 
 @dataclass
@@ -338,7 +382,8 @@ class _RendererParser(HTMLParser):
         self.ids: list[str] = []
         self.parents: list[str] = []
         self.flush: list[str] = []
-        self.runs: list[list[Any]] = []  # [owner, normalized text]
+        self.runs: list[list[Any]] = []  # [owner, normalized text with "|", in a table]
+        self.id_errors: list[str] = []
 
     # The renderer page is well formed; a <p> left open is closed by the next
     # block-level start tag, as HTML does.
@@ -364,20 +409,26 @@ class _RendererParser(HTMLParser):
         self._close_open_paragraph(tag)
         if tag in _VOID_TAGS:
             return
-        values = {name: value or "" for name, value in attrs}
+        # HTMLParser has already decoded each attribute value once; it is not
+        # decoded again. As in HTML, the first of repeated attributes wins.
+        ids = [value or "" for name, value in attrs if name == "id"]
+        first_id = ids[0] if ids else None
+        classes = set(next((value or "" for name, value in attrs if name == "class"), "").split())
         element = _Element(tag)
-        classes = set(values.get("class", "").split())
         inside, owner, skipped = self._context()
-        if tag == "div" and "section" in classes and values.get("id") == self.section_number:
+        if inside and not skipped and len(ids) > 1:
+            self.id_errors.append(f"<{tag}> has {len(ids)} id attributes: {ids!r}")
+        if tag == "div" and "section" in classes and first_id == self.section_number:
             element.role = "section"
             self.sections_seen += 1
         elif tag in _SKIP_TAGS or classes & _SKIP_CLASSES:
             element.role = "skip"
-        elif tag == "div" and "id" in values and _PARAGRAPH_ID.match(values["id"]):
-            match = _PARAGRAPH_ID.match(values["id"])
-            assert match is not None
-            if inside and not skipped and html_lib.unescape(match.group(1)) == self.section_number:
-                path = "/".join(_ID_PART.findall(html_lib.unescape(match.group(2))))
+        elif inside and not skipped and first_id is not None and first_id.startswith("p-"):
+            match = _PARAGRAPH_ID.match(first_id)
+            if tag != "div" or match is None or match.group(1) != self.section_number:
+                self.id_errors.append(f"<{tag}> id {first_id!r} is not a paragraph id of this section")
+            else:
+                path = "/".join(_ID_PART.findall(match.group(2)))
                 element.role = "block"
                 element.block = path
                 self.ids.append(path)
@@ -402,13 +453,15 @@ class _RendererParser(HTMLParser):
         inside, owner, skipped = self._context()
         if not inside or skipped or owner is None:
             return
-        text = normalize_text(data)
+        text = normalize_text(data, keep_pipes=True)
         if not text:
             return
+        in_cell = any(element.tag in {"td", "th"} for element in self.stack)
         if self.runs and self.runs[-1][0] == owner:
             self.runs[-1][1] += text
+            self.runs[-1][2] = self.runs[-1][2] or in_cell
         else:
-            self.runs.append([owner, text])
+            self.runs.append([owner, text, in_cell])
 
 
 def parse_renderer_section(page: str, section_number: str) -> RendererSection:
@@ -428,10 +481,10 @@ def parse_renderer_section(page: str, section_number: str) -> RendererSection:
         paragraph_ids=tuple(parser.ids),
         block_parents=tuple(parser.parents),
         text_runs=tuple(
-            TextRun(owner=owner, chars=len(text), digest=run_digest(text))
-            for owner, text in parser.runs
+            TextRun.from_text(owner, text, table=table) for owner, text, table in parser.runs
         ),
         flush_paragraph_ids=tuple(parser.flush),
+        id_errors=tuple(parser.id_errors),
     )
 
 
@@ -448,6 +501,7 @@ def section_evidence(
         block_parents=parsed.block_parents,
         text_runs=parsed.text_runs,
         flush_paragraph_ids=parsed.flush_paragraph_ids,
+        id_errors=parsed.id_errors,
     )
 
 
@@ -520,7 +574,34 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
     def matches(at: int, run: TextRun) -> bool:
         return at + run.chars <= len(normal) and run_digest(normal[at : at + run.chars]) == run.digest
 
+    def faithful_edge(k: int) -> bool:
+        """Whether a block boundary at normalized index ``k`` is one place in ``region``.
+
+        It is not when it falls inside one original character (a ligature
+        such as "ﬁ" normalizes to two), or when a ``|`` the comparison left
+        out lies at the boundary, where it could belong to either side.
+        """
+        if 0 < k < len(normal) and offsets[k - 1] == offsets[k]:
+            return False
+        left = offsets[k - 1] + 1 if k > 0 else 0
+        right = offsets[k] if k < len(normal) else len(region)
+        return _PIPE not in region[left:right]
+
+    def faithful_pipes(begin: int, stop: int, run: TextRun) -> bool:
+        """Every ``|`` inside a run is the page's own, or a cell separator in a table."""
+        span = region[offsets[begin] : offsets[stop - 1] + 1]
+        if run.pipes_digest is not None:
+            return run_digest(normalize_text(span, keep_pipes=True)) == run.pipes_digest
+        return run.table or _PIPE not in span
+
     refused: dict[str, str] = {}
+    if evidence.id_errors:
+        top_level = tuple(dict.fromkeys(pid.split("/")[0] for pid in evidence.paragraph_ids))
+        return SectionAlignment(
+            blocks=(),
+            refused=tuple((key, REASON_INVALID_ID) for key in top_level),
+            top_level=top_level,
+        )
     counts: dict[str, int] = {}
     for paragraph_id in evidence.paragraph_ids:
         counts[paragraph_id] = counts.get(paragraph_id, 0) + 1
@@ -570,9 +651,17 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
                 if not matches(cursor, run):
                     group.reason = REASON_TEXT_DIFFERS
                     break
+                if (
+                    run.chars == 0  # a run of "|" only: no place in the body to map
+                    or not faithful_pipes(cursor, cursor + run.chars, run)
+                    or not faithful_edge(cursor)
+                ):
+                    group.reason = REASON_UNFAITHFUL_EDGE
                 cursor += run.chars
             else:
                 group.end = cursor
+                if not faithful_edge(cursor):
+                    group.reason = REASON_UNFAITHFUL_EDGE
         previous_end = group.end
 
     for index, group in enumerate(groups):
@@ -864,6 +953,20 @@ def section_paragraph_records(
     ], outcome
 
 
+def _comparable_row(row: ProvisionRecord) -> dict[str, Any]:
+    """A row's full mapping without its evidence retrieval date.
+
+    The same blocks read again on a later date are the same evidence.
+    """
+    mapping = row.to_mapping()
+    metadata = dict(mapping.get("metadata") or {})
+    evidence = dict(metadata.get("paragraph_evidence") or {})
+    evidence.pop("retrieved", None)
+    metadata["paragraph_evidence"] = evidence
+    mapping["metadata"] = metadata
+    return mapping
+
+
 def _check_existing_paragraph_rows(
     section: ProvisionRecord,
     rows: Sequence[ProvisionRecord],
@@ -873,10 +976,13 @@ def _check_existing_paragraph_rows(
     """Refuse a scope whose earlier paragraph rows no longer match their inputs.
 
     Rows made here record the section body digest and the digest of the
-    publisher evidence they were made from. A changed section body, or
-    evidence for the section that differs from what the rows were made from,
-    means a path may now name other text: that needs a path-mapping event,
-    which this module does not write, so the run stops.
+    publisher evidence they were made from. The evidence must be supplied
+    again for every section that has such rows. A changed section body,
+    evidence that differs from what the rows were made from, or rows that
+    differ in any field from what that evidence gives now (path, id, parent,
+    span metadata, body, ordinal, level, labels) stop the run: a path may now
+    name other text, which needs a path-mapping event that this module does
+    not write.
     """
     body_digest = body_sha256(section.body or "")
     recorded = set()
@@ -889,17 +995,25 @@ def _check_existing_paragraph_rows(
             )
         recorded.add((metadata.get("paragraph_evidence") or {}).get("content_sha256"))
     if evidence is None:
-        return
+        raise ValueError(
+            f"{section.citation_path}: has paragraph rows but no evidence was supplied for "
+            "it; supply the evidence the rows were made from"
+        )
     if recorded != {evidence.content_sha256()}:
         raise ValueError(
             f"{section.citation_path}: eCFR's blocks differ from the evidence its paragraph "
             "rows were made from; a path-mapping event is required"
         )
     expected, _ = section_paragraph_records(section, evidence, policy)
-    have = {(row.citation_path, row.body) for row in rows}
-    if {(row.citation_path, row.body) for row in expected} != have:
+    want = {row.citation_path: _comparable_row(row) for row in expected}
+    have = {row.citation_path: _comparable_row(row) for row in rows}
+    if want != have:
+        differing = sorted(
+            path for path in set(want) | set(have) if want.get(path) != have.get(path)
+        )
         raise ValueError(
-            f"{section.citation_path}: paragraph rows differ from what their evidence gives"
+            f"{section.citation_path}: paragraph rows differ from what their evidence gives: "
+            f"{differing[:5]}"
         )
 
 

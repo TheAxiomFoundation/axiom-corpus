@@ -321,14 +321,17 @@ for a section prints each paragraph it recognizes as a nested block with an
 id (for example `<div id="p-273.11(c)(1)">`) and the text that block owns.
 `scripts/fetch_ecfr_paragraph_ids.py` records, under
 `sources/ecfr-paragraph-ids/`, the ids, how the blocks nest, and a digest and
-length of each owned stretch of text; no source text is stored. A successor
+length of each owned stretch of text; no source text is stored. Only ids of
+the strict form eCFR prints (labels of letters and digits) are accepted; any
+other paragraph id, or an element with two ids, refuses the whole section. A successor
 scope carries a copy of the file it was confirmed against. The section body is
 then aligned with those digests. A top-level paragraph and all its
 subparagraphs are admitted only if every owned stretch of text is found, in
 order, at one unambiguous place, the text right after the paragraph is
-verified, no id in it is printed twice, and its blocks nest as their ids say.
-Each row's start, own text and end are where the publisher's blocks were
-found. Anything else gives no rows for that whole top-level paragraph. A label
+verified, no id in it is printed twice, its blocks nest as their ids say, and
+every boundary maps to one place in the original text (not inside one
+character, and not next to a `|` that could belong to either side). Each
+row's start, own text and end are where the publisher's blocks were found. Anything else gives no rows for that whole top-level paragraph. A label
 parser never decides a boundary, and a section with no evidence gets no
 paragraph rows. The details are in
 [`ecfr-paragraph-units.md`](./ecfr-paragraph-units.md).
@@ -361,12 +364,14 @@ renamed in place.
 digest (`parent_body_sha256`) and the digest of the section's evidence
 without its retrieval date (`paragraph_evidence.content_sha256`). When a scope
 already has paragraph rows below a section, a later run fails if the section
-body changed, if the evidence it is given for that section differs from the
-evidence the rows were made from, or if that evidence would now give other
-rows. `scripts/repro/ecfr_paragraph_successors.py` also fails if any
+body changed, if no evidence is supplied for that section (the evidence must
+be kept for every section that has rows), if the supplied evidence differs
+from the evidence the rows were made from, or if any row differs in any field
+except the evidence retrieval date from the row that evidence gives now. `scripts/repro/ecfr_paragraph_successors.py` also fails if any
 predecessor row would change its id, parent id or body. The fetch script keeps
 each section's true retrieval date and has `--refresh` and `--check` modes to
-compare eCFR's current blocks with the recorded ones. Automated path-mapping
+compare eCFR's current blocks with the recorded ones; `--check` compares with
+the file as it was and exits 1 on any difference. Automated path-mapping
 events stay deferred: no code writes them, and that vocabulary is still a
 specification only. Until it exists, a changed section or changed evidence
 stops the run, and an operator must handle the change.

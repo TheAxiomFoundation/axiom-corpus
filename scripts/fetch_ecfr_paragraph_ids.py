@@ -17,7 +17,8 @@ A section already in the output file for the same renderer URL is kept with
 its own retrieval date; it is not fetched again. ``--refresh`` fetches every
 selected section again, records today's date for each, and prints which
 sections changed. ``--check`` does the same without writing and exits 1 if
-eCFR's blocks for any section differ from the file.
+eCFR's blocks for any section differ from the file, or the file lacks the
+section for that date. A section given by several inputs is read once.
 
 The page needs no credentials. Requests are spaced by ``--delay`` seconds.
 """
@@ -35,7 +36,6 @@ from pathlib import Path
 from axiom_corpus.corpus.ecfr import USER_AGENT
 from axiom_corpus.corpus.ecfr_paragraphs import (
     ParagraphIdEvidence,
-    SectionParagraphIds,
     is_ecfr_section,
     load_paragraph_id_evidence,
     renderer_url,
@@ -61,9 +61,14 @@ def collect_evidence(
     fetch: Callable[[str], str] = fetch_page,
     delay: float = 0.0,
 ) -> tuple[ParagraphIdEvidence, dict[str, str]]:
-    """Evidence for the selected sections, and per section kept/new/same/changed."""
-    sections: dict[str, SectionParagraphIds] = dict(cached.sections) if cached else {}
-    status: dict[str, str] = {}
+    """Evidence for the selected sections, and per section kept/new/same/changed.
+
+    Each section is read once, however many inputs carry it; inputs that give
+    one section two dates are refused. Every status compares with ``cached``
+    as it was passed in, never with an entry fetched earlier in this run.
+    """
+    original = dict(cached.sections) if cached else {}
+    targets: dict[str, tuple[str, str, str, str]] = {}
     for path in provisions:
         for record in load_provisions(path):
             if not is_ecfr_section(record) or not record.source_as_of:
@@ -75,28 +80,36 @@ def collect_evidence(
                 continue
             _, _, title, part, number = parts
             section_number = f"{part}.{number}"
-            url = renderer_url(title, part, section_number, record.source_as_of)
-            known = sections.get(record.citation_path)
-            if known is not None and known.renderer_url == url and not refresh:
-                status[record.citation_path] = "kept"
-                continue
-            item = section_evidence(
-                record.citation_path,
+            target = (
                 record.source_as_of,
-                url,
-                today,
-                fetch(url),
+                renderer_url(title, part, section_number, record.source_as_of),
                 section_number,
+                record.citation_path,
             )
-            if known is None or known.renderer_url != url:
-                status[record.citation_path] = "new"
-            elif known.content_sha256() == item.content_sha256():
-                status[record.citation_path] = "same"
-            else:
-                status[record.citation_path] = "changed"
-            sections[record.citation_path] = item
-            if delay:
-                time.sleep(delay)
+            known = targets.get(record.citation_path)
+            if known is not None and known != target:
+                raise ValueError(
+                    f"{record.citation_path}: inputs give two dates, {known[0]} and {target[0]}"
+                )
+            targets[record.citation_path] = target
+
+    sections = dict(original)
+    status: dict[str, str] = {}
+    for citation_path, (as_of, url, section_number, _) in targets.items():
+        known = original.get(citation_path)
+        if known is not None and known.renderer_url == url and not refresh:
+            status[citation_path] = "kept"
+            continue
+        item = section_evidence(citation_path, as_of, url, today, fetch(url), section_number)
+        if known is None or known.renderer_url != url:
+            status[citation_path] = "new"
+        elif known.content_sha256() == item.content_sha256():
+            status[citation_path] = "same"
+        else:
+            status[citation_path] = "changed"
+        sections[citation_path] = item
+        if delay:
+            time.sleep(delay)
     return ParagraphIdEvidence(sections=sections), status
 
 
@@ -122,14 +135,17 @@ def main(argv: list[str] | None = None) -> int:
         cached,
         refresh=args.refresh or args.check,
         today=dt.date.today().isoformat(),
+        fetch=fetch_page,
         delay=args.delay,
     )
     for path in sorted(status):
         print(f"{path}: {status[path]}", file=sys.stderr)
     changed = sorted(path for path, value in status.items() if value == "changed")
     if args.check:
-        print(f"{len(changed)} of {len(status)} sections changed")
-        return 1 if changed else 0
+        # A section the file lacks, or has for another date, is a change too.
+        differs = sorted(path for path, value in status.items() if value in {"changed", "new"})
+        print(f"{len(differs)} of {len(status)} sections differ from {args.output}")
+        return 1 if differs else 0
     write_paragraph_id_evidence(args.output, evidence)
     print(f"wrote {len(evidence.sections)} sections to {args.output}; changed: {len(changed)}")
     return 0

@@ -29,12 +29,14 @@ from axiom_corpus.corpus.anchors import (
     load_anchors,
 )
 from axiom_corpus.corpus.ecfr_paragraphs import (
+    REASON_INVALID_ID,
     REASON_NESTING,
     REASON_PUBLISHED_TWICE,
     REASON_START_AMBIGUOUS,
     REASON_START_NOT_FOUND,
     REASON_TEXT_DIFFERS,
     REASON_TRAILING_TEXT,
+    REASON_UNFAITHFUL_EDGE,
     STATUS_ALL_CONFIRMED,
     STATUS_BELOW_MIN_CHARS,
     STATUS_EVIDENCE_OTHER_DATE,
@@ -54,7 +56,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
 from axiom_corpus.corpus.io import load_provisions
 from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.supabase import deterministic_provision_id, provision_to_supabase_row
-from axiom_corpus.query.supabase import Rule, Section
+from axiom_corpus.query.supabase import Rule, Section, SupabaseQuery
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PROVISIONS_DIR = REPO_ROOT / "data" / "corpus" / "provisions" / "us" / "regulation"
@@ -170,15 +172,37 @@ def test_only_real_id_attributes_of_this_section_count() -> None:
         + _page(
             "<!-- <div id=\"p-1.1(q)\"> -->"
             '<div data-id="p-1.1(r)"><p>(a) Text.</p></div>'
-            '<div id="p-2.1(a)"><p>Other section.</p></div>'
             '<div id="p-1.1(a)"><p>(a) Text.</p></div>'
         )
     )
     parsed = parse_renderer_section(page, "1.1")
     assert parsed.paragraph_ids == ("a",)
-    # The data-id block and the other section's block are section text, not
-    # paragraphs; the comment is nothing.
+    assert parsed.id_errors == ()
+    # The data-id block is section text, not a paragraph; the comment is nothing.
     assert [run.owner for run in parsed.text_runs] == ["", "a"]
+
+
+@pytest.mark.parametrize(
+    "block",
+    [
+        # One label "(a/b)" is not the two labels (a)(b).
+        '<div id="p-1.1(a)"><p>(a) Parent.</p><div id="p-1.1(a/b)"><p>(a/b) Child.</p></div></div>',
+        # HTML keeps the first of two id attributes.
+        '<div id="p-1.1(a)" id="p-1.1(b)"><p>(a) Parent.</p></div>',
+        # The attribute is decoded once: the id holds the literal text "&#98;".
+        '<div id="p-1.1(a)"><p>(a) Parent.</p><div id="p-1.1(&amp;#98;)"><p>(b) X.</p></div></div>',
+        # A paragraph id of another section inside this section.
+        '<div id="p-1.1(a)"><p>(a) Parent.</p><div id="p-2.1(b)"><p>(b) X.</p></div></div>',
+    ],
+)
+def test_an_invalid_or_ambiguous_paragraph_id_refuses_the_section(block: str) -> None:
+    # Review r2 finding 3.
+    body = "(a) Parent.\n\n(a/b) Child.\n\n(b) X."
+    evidence = _evidence_for(block)
+    assert evidence.id_errors
+    units, outcome = section_paragraph_units(_section(body), evidence)
+    assert units == []
+    assert {reason for _, reason in outcome.refused} == {REASON_INVALID_ID}
 
 
 def test_closing_tags_decide_ownership() -> None:
@@ -340,6 +364,43 @@ def test_a_block_nested_against_its_id_is_refused() -> None:
     assert [unit.paragraph_id for unit in units] == ["b"]
 
 
+def test_a_boundary_inside_one_character_is_refused() -> None:
+    # Review r2 finding 2: "ﬁ" is one character that normalizes to "fi".
+    body = "(a) x\ufb01(b) y."
+    page = '<div id="p-1.1(a)"><p>(a) xf</p></div><div id="p-1.1(b)"><p>i(b) y.</p></div>'
+    units, outcome = section_paragraph_units(_section(body), _evidence_for(page))
+    assert units == []
+    assert dict(outcome.refused) == {"a": REASON_UNFAITHFUL_EDGE, "b": REASON_UNFAITHFUL_EDGE}
+
+
+def test_a_pipe_at_a_block_edge_is_refused() -> None:
+    # Review r2 finding 2: the page prints "|x|"; the end must not drop the "|".
+    body = "(a) |x|\n\n(b) Next."
+    page = '<div id="p-1.1(a)">(a) |x|</div><div id="p-1.1(b)">(b) Next.</div>'
+    units, outcome = section_paragraph_units(_section(body), _evidence_for(page))
+    # The "|" between the blocks could belong to either side, so both go.
+    assert units == []
+    assert dict(outcome.refused) == {"a": REASON_UNFAITHFUL_EDGE, "b": REASON_UNFAITHFUL_EDGE}
+
+
+def test_pipes_the_page_prints_must_be_the_bodys_pipes() -> None:
+    page = '<div id="p-1.1(a)">(a) x | y z.</div><div id="p-1.1(b)">(b) Next.</div>'
+    rows = _rows("(a) x | y z.\n\n(b) Next.", page)
+    assert rows["a"].body == "(a) x | y z."
+    _, outcome = section_paragraph_units(
+        _section("(a) x y | z.\n\n(b) Next."), _evidence_for(page)
+    )
+    assert outcome.refused == (("a", REASON_UNFAITHFUL_EDGE),)
+
+
+def test_a_pipe_outside_a_table_that_the_page_does_not_print_is_refused() -> None:
+    page = '<div id="p-1.1(a)"><p>(a) x y.</p></div><div id="p-1.1(b)"><p>(b) Next.</p></div>'
+    _, outcome = section_paragraph_units(
+        _section("(a) x | y.\n\n(b) Next."), _evidence_for(page)
+    )
+    assert outcome.refused == (("a", REASON_UNFAITHFUL_EDGE),)
+
+
 def test_section_notes_and_table_pipes() -> None:
     body = (
         "(a) Amounts:\n\nAmount | Months\n$0 to 249 | 1\n\n(b) End.\n\n"
@@ -482,6 +543,26 @@ def test_existing_paragraph_rows_must_match_their_evidence_and_section() -> None
     with pytest.raises(ValueError, match="path-mapping event"):
         materialize_paragraph_records([edited, *made], first)
 
+    # Review r2 finding 5: every derived field is compared, not only path and body.
+    a, b = made
+    wrong_parent = ProvisionRecord.from_mapping(
+        {
+            **a.to_mapping(),
+            "parent_citation_path": b.citation_path,
+            "parent_id": b.id,
+        }
+    )
+    with pytest.raises(ValueError, match="differ from what their evidence gives"):
+        materialize_paragraph_records([section, wrong_parent, b], first)
+    shifted = ProvisionRecord.from_mapping(
+        {**a.to_mapping(), "metadata": {**(a.metadata or {}), "own_char_end": 1}}
+    )
+    with pytest.raises(ValueError, match="differ from what their evidence gives"):
+        materialize_paragraph_records([section, shifted, b], first)
+    # Evidence must be kept for every section that has paragraph rows.
+    with pytest.raises(ValueError, match="no evidence was supplied"):
+        materialize_paragraph_records([section, *made], ParagraphIdEvidence(sections={}))
+
 
 # --------------------------------------------------------------------------- #
 # Consumers                                                                      #
@@ -612,6 +693,53 @@ def test_fetcher_keeps_retrieval_dates_and_refreshes_on_request(tmp_path: Path) 
     )
     assert status == {SECTION: "same"}
     assert same.sections[SECTION].content_sha256() == first.sections[SECTION].content_sha256()
+
+
+def test_check_reports_a_change_when_two_inputs_carry_the_section(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Review r2 finding 4.
+    import scripts.fetch_ecfr_paragraph_ids as fetcher
+    from axiom_corpus.corpus.ecfr_paragraphs import write_paragraph_id_evidence
+
+    provisions = _provisions_file(tmp_path, "(a) Old.")
+    second = tmp_path / "second.jsonl"
+    second.write_bytes(provisions.read_bytes())
+    output = tmp_path / "evidence.json"
+    from axiom_corpus.corpus.ecfr_paragraphs import renderer_url
+
+    write_paragraph_id_evidence(
+        output,
+        ParagraphIdEvidence(
+            sections={
+                SECTION: section_evidence(
+                    SECTION,
+                    AS_OF,
+                    renderer_url("1", "1", "1.1", AS_OF),
+                    "2026-01-02",
+                    _page('<div id="p-1.1(a)">(a) Old.</div>'),
+                    "1.1",
+                )
+            }
+        ),
+    )
+    before = output.read_bytes()
+    calls: list[str] = []
+
+    def fetch(url: str, **_: object) -> str:
+        calls.append(url)
+        return _page('<div id="p-1.1(a)">(a) New.</div>')
+
+    monkeypatch.setattr(fetcher, "fetch_page", fetch)
+    argv = [
+        "--provisions", str(provisions), "--provisions", str(second),
+        "--output", str(output), "--delay", "0",
+    ]
+    assert fetcher.main([*argv, "--check"]) == 1
+    assert len(calls) == 1  # the section is read once
+    assert output.read_bytes() == before  # --check writes nothing
+    monkeypatch.setattr(fetcher, "fetch_page", lambda url, **_: _page('<div id="p-1.1(a)">(a) Old.</div>'))
+    assert fetcher.main([*argv, "--check"]) == 0
 
 
 # --------------------------------------------------------------------------- #
@@ -757,6 +885,110 @@ def test_sections_with_earlier_paragraph_rows_are_unchanged(
     assert result.records == []
     statuses = {o.citation_path: o.status for o in result.outcomes}
     assert all(statuses[row.citation_path] == STATUS_HAS_DESCENDANT_ROWS for row in framed)
+
+
+# --------------------------------------------------------------------------- #
+# Query client over the real part shape                                          #
+# --------------------------------------------------------------------------- #
+
+
+def _origin_main_deep(query: SupabaseQuery, path: str) -> list[Rule]:
+    """get_section_with_children(deep=True) children as origin/main (a491f8bcd) fetches them."""
+    rule = query.get_section(path, "us")
+    assert rule is not None
+    params = [
+        ("citation_path", f"gte.{path}/"),
+        ("citation_path", f"lt.{path}0"),
+        ("jurisdiction", "eq.us"),
+        ("order", "citation_path"),
+        ("limit", "1000"),
+    ]
+    return [query._to_rule(row) for row in query._request(query.provisions_table, params) or []]
+
+
+def _served(records: list[ProvisionRecord]) -> SupabaseQuery:
+    from axiom_corpus.corpus.supabase import iter_supabase_rows
+    from tests.test_query_supabase import _EmulatedPostgrest
+
+    query = SupabaseQuery(url="https://test.supabase.co", anon_key="test-key")
+    query._request = _EmulatedPostgrest(  # type: ignore[method-assign]
+        {
+            "current_provisions": list(iter_supabase_rows(records)),
+            # Served without a base scope.
+            "current_release_scopes": [],
+        },
+        columns={
+            "current_release_scopes": (
+                "release_name", "jurisdiction", "document_class", "version", "layer"
+            )
+        },
+        max_rows=1000,
+    )
+    return query
+
+
+def test_part_queries_are_unchanged_by_paragraph_rows(
+    part_273: dict[str, list[ProvisionRecord]], evidence: ParagraphIdEvidence
+) -> None:
+    # Review r2 finding 1: the SNAP part row has no body; its sections and the
+    # 1,280 paragraph rows below them are more than one 1,000-row page.
+    predecessor = part_273[SNAP_273]
+    paragraphs = materialize_paragraph_records(predecessor, evidence).records
+    assert len(paragraphs) == 1280
+    part = "us/regulation/7/273"
+    before = _served(predecessor)
+    after = _served([*predecessor, *paragraphs])
+
+    old_children = _origin_main_deep(before, part)
+    assert len(old_children) == 15
+    section = after.get_section_with_children(part, deep=True)
+    assert section is not None
+    assert [child.citation_path for child in section.children] == [
+        child.citation_path for child in old_children
+    ]
+    old_text = before.get_section_deep(part)
+    assert old_text is not None
+    assert after.get_section_deep(part) == old_text
+    assert after.get_section_with_children(part, deep=False) == before.get_section_with_children(
+        part, deep=False
+    )
+    old_section = before.get_section_with_children("us/regulation/7/273/9")
+    assert old_section is not None and old_section.children == []
+    new_section = after.get_section_with_children("us/regulation/7/273/9")
+    assert new_section is not None and new_section.children == []
+
+    # Opting in pages past the row cap and still shows every text once.
+    every = after.get_section_with_children(part, deep=True, include_spans=True)
+    assert every is not None
+    assert len(every.children) == 15 + 1280
+    assert {"us/regulation/7/273/8", "us/regulation/7/273/9"} <= {
+        child.citation_path for child in every.children
+    }
+    assert after.get_section_deep(part, include_spans=True) == old_text
+    assert every.full_text == Section(rule=every.rule, children=old_children).full_text
+
+
+def test_a_part_without_body_shows_a_section_and_its_paragraph_once() -> None:
+    section, rows = _simple_rows()
+    part = Rule(
+        id="part",
+        jurisdiction="us",
+        doc_type="regulation",
+        parent_id=None,
+        level=1,
+        ordinal=None,
+        heading="Part",
+        body=None,
+        effective_date=None,
+        repeal_date=None,
+        source_url=None,
+        source_path=None,
+        rulespec_path=None,
+        has_rulespec=False,
+        citation_path="us/regulation/1/1",
+    )
+    text = Section(rule=part, children=[_rule(section), *map(_rule, rows)]).full_text
+    assert text.count("Item two.") == 1
 
 
 # --------------------------------------------------------------------------- #

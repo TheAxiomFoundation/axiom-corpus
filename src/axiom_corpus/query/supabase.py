@@ -74,16 +74,35 @@ class Rule:
 
 
 def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
-    """Children whose text is not already inside ``rule``'s body.
+    """The rows of ``children`` whose text is not already shown by a containing row.
 
-    An eCFR paragraph row is a slice of its section row's body, so it adds no
-    text to that section shown with its body, nor to a paragraph row of the
-    same section, whose body already holds its subparagraphs.
+    An eCFR paragraph row (``corpus:span_of``) is a slice of its section row's
+    body. It adds no text when that section, or a paragraph row of the same
+    section that contains it, is shown with its body: ``rule`` itself or any
+    other row in ``children``. A part without a body shows its sections, so
+    their paragraph rows are dropped there too.
     """
-    if not rule.body or not rule.citation_path:
-        return children
-    holders = {rule.citation_path, rule.span_of}
-    return [child for child in children if child.span_of is None or child.span_of not in holders]
+    shown = [rule, *children]
+    with_body = {row.citation_path for row in shown if row.body and row.citation_path}
+    out = []
+    for child in children:
+        source = child.span_of
+        path = child.citation_path
+        if source is not None and path:
+            if source in with_body:
+                continue
+            ancestors = {path.rsplit("/", depth)[0] for depth in range(1, path.count("/") + 1)}
+            if any(
+                other.span_of == source and other.citation_path in ancestors and other.body
+                for other in shown
+            ):
+                continue
+        out.append(child)
+    return out
+
+
+def _without_spans(rows: list[Rule]) -> list[Rule]:
+    return [row for row in rows if row.span_of is None]
 
 
 @dataclass
@@ -253,6 +272,7 @@ class SupabaseQuery:
         path: str,
         jurisdiction: str = "us",
         deep: bool = False,
+        include_spans: bool = False,
     ) -> Section | None:
         """Get a section with its children (subsections).
 
@@ -260,6 +280,9 @@ class SupabaseQuery:
             path: Citation path or shorthand (e.g., "26/32")
             jurisdiction: The jurisdiction
             deep: If True, fetch ALL descendants recursively (not just direct children)
+            include_spans: Also return eCFR paragraph rows (``corpus:span_of``),
+                whose bodies are slices of their section's body. Off by default,
+                so a caller sees the rows it saw before such rows existed.
 
         Returns:
             Section with rule and children, or None
@@ -269,20 +292,34 @@ class SupabaseQuery:
             return None
 
         if deep:
-            # Fetch ALL descendants by indexed citation_path range.
+            # Fetch ALL descendants by indexed citation_path range, page by page:
+            # one response holds at most the server's row cap.
             base_path = self._path_label(rule, self._normalize_citation_path(path, jurisdiction))
             params = [
                 ("citation_path", f"gte.{base_path}/"),
                 ("citation_path", f"lt.{base_path}0"),
                 ("jurisdiction", f"eq.{base_path.split('/', 1)[0]}"),
-                ("order", "citation_path"),
-                ("limit", "1000"),  # Reasonable limit for deep fetch
+                ("order", "citation_path,id"),
             ]
-            children_data = self._request(self.provisions_table, params) or []
+            children_data: list[dict[str, Any]] = []
+            while True:
+                page = self._request(
+                    self.provisions_table,
+                    [
+                        *params,
+                        ("limit", str(PAGE_ROWS)),
+                        ("offset", str(len(children_data))),
+                    ],
+                )
+                if not isinstance(page, list) or not page:
+                    break
+                children_data.extend(page)
             children = [self._to_rule(c) for c in children_data]
         else:
             children = self._direct_children(rule)
 
+        if not include_spans:
+            children = _without_spans(children)
         return Section(rule=rule, children=children)
 
     def _direct_children(self, rule: Rule) -> list[Rule]:
@@ -400,6 +437,7 @@ class SupabaseQuery:
         self,
         path: str,
         jurisdiction: str = "us",
+        include_spans: bool = False,
     ) -> str | None:
         """Get a section with ALL descendants as concatenated text.
 
@@ -413,7 +451,9 @@ class SupabaseQuery:
         Returns:
             Concatenated text of the section and all subsections, or None
         """
-        section = self.get_section_with_children(path, jurisdiction, deep=True)
+        section = self.get_section_with_children(
+            path, jurisdiction, deep=True, include_spans=include_spans
+        )
         if not section:
             return None
 
