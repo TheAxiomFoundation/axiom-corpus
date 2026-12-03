@@ -39,11 +39,16 @@ paragraphs, so nothing is split and nothing that cites the section moves.
 1. **Evidence.** `scripts/fetch_ecfr_paragraph_ids.py` reads the renderer page
    as markup. Only real `id` attributes of `div` elements in the section's own
    block count; comments and `data-id` do not. Attribute values are decoded
-   once. A paragraph id must be `p-`, this section's number, and one or more
-   labels of letters and digits only (`p-273.11(c)(1)(ii)`). Any other `p-` id
-   in the section (a label such as `(a/b)`, an entity, another section's
-   number) and any element with two `id` attributes is recorded as an id
-   error, and an id error refuses every paragraph of the section. Each piece
+   once. A paragraph id must be exactly (a full match) `p-`, this section's
+   number, and one or more labels of letters and digits only
+   (`p-273.11(c)(1)(ii)`), on a `div` that is not self-closing. The `id`
+   attributes of every element inside the section are checked, void and
+   self-closing elements included, and so are those of the section's own
+   block. Any other `p-` id in the section (a label such as `(a/b)`, an
+   entity, a trailing newline, another section's number, a `p-` id on a
+   `br`) and any element with two `id` attributes, the section's block
+   included, is recorded as an id error. An id error is part of the digested
+   evidence and refuses every paragraph of the section. Each piece
    of text belongs to the innermost paragraph block that holds it, so closing
    tags decide ownership. The page's section heading, source citation and
    editorial notes are not section text. The evidence keeps, per section, the
@@ -52,8 +57,9 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    with one owner (an id, or the section itself). Per run it keeps the length
    and a 128-bit SHA-256 digest of the normalized text (NFKC per character,
    white space and `|` removed), a second digest with `|` kept when the page
-   prints a `|`, and whether any of the run's text is in a table cell. No
-   source text is stored.
+   prints a `|`, and where the run's text is table-cell text: one range of
+   normalized characters per stretch of cells of one table. No source text is
+   stored.
 2. **Alignment.** The section body, up to its first section note, is
    normalized the same way. Each top-level paragraph's runs are checked in
    order at their place: right after the verified block before it, or else at
@@ -68,13 +74,15 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    `block_nesting_differs_from_id`, `paragraph_printed_in_separate_places`,
    `block_has_no_text`, `boundary_does_not_map_to_one_place_in_body`,
    `renderer_page_has_an_invalid_paragraph_id`).
-   Every block boundary must map to one place in the original body. A
-   boundary that falls inside one original character (a ligature such as
-   `ﬁ`, which normalizes to two characters), or that has a `|` next to it
-   that the comparison left out, refuses the top-level paragraph. Inside a
-   run, a `|` in the body must be one the page prints (checked with the second
-   digest), or a table-cell separator in a run whose text is in a table
-   cell on the page; otherwise the top-level paragraph is refused.
+   Every character the comparison leaves out, other than white space, must
+   belong to exactly one own span, or the top-level paragraph is refused. A
+   `|` is any character whose NFKC form holds one (U+FF5C, for example). A
+   block boundary that falls inside one original character (a ligature such
+   as `ﬁ`, which normalizes to two characters), or that has a `|` next to it,
+   refuses the top-level paragraph. Inside a run, a `|` in the body must be
+   one the page prints (checked with the second digest), or a table-cell
+   separator between two characters of one stretch of table cells; a `|` in
+   prose next to a table is refused.
 3. **Rows.** An admitted block's row body runs from its first run to the last
    run of its subtree. `metadata.own_char_spans` lists the block's own runs.
    Closing text after a subparagraph is a later own span of the parent, as
@@ -93,7 +101,15 @@ paragraphs, so nothing is split and nothing that cites the section moves.
 6. **No change to existing structure.** A section that already has any row
    below it keeps exactly that structure. A new path never names an existing
    row, and every successor row keeps its predecessor's id and body.
-7. **Existing paragraph rows are bound to their inputs.** Each row records the
+7. **Existing paragraph rows are bound to their inputs.** A row below a
+   section is one of these rows when it carries any key only they carry
+   (`paragraph_unit_rules`, `paragraph_evidence`, `own_char_end`,
+   `own_char_spans`, `contains_flush_paragraph`, or a `corpus:span_of`
+   identifier). Such a row must name a known `paragraph_unit_rules`
+   (`ecfr-paragraph-units/1.0.0`); otherwise every reader fails instead of
+   treating it as an ordinary row. `parent_body_sha256`, `char_start` and
+   `confidence` do not mark these rows, because the July recovery scope's 380
+   inferred rows carry them too. Each row records the
    section body digest (`parent_body_sha256`) and the digest of the section's
    evidence without its retrieval date (`paragraph_evidence.content_sha256`).
    A later run fails if the section body changed, if no evidence is supplied
@@ -106,6 +122,14 @@ Bodies overlap by design: a row holds its subparagraphs, and the section row
 holds everything. A reader that needs the lead-in of `(d)` to read
 `(d)(6)(iii)` takes it from the `(d)` row's own spans. Offsets are character
 offsets into the section body (Python string indices), not byte offsets.
+
+`content-check` reports one `navigation_body` finding in the snap-273
+successor: `7/273/2/j/4/iii/D`, whose body is the heading-only paragraph
+"(D) Residency.". It is a real paragraph. The repository records such
+findings in `manifests/release-content-baseline.json` when a scope is
+locked (`content-check <scope> --update-baseline`), so the entry belongs to
+the signing step; a baseline entry for an unlocked scope would fail the
+baseline check.
 
 In 7 CFR part 273 six top-level paragraphs are refused, each for a reason in
 the stored body or in eCFR's ids: 273.2(i) and 273.21(j) (the stored body
@@ -163,6 +187,13 @@ the section row has identifiers.
   `Section.full_text` and `get_section_deep` skip a paragraph row whose
   section, or a paragraph row of the same section that contains it, is shown
   with its body anywhere in the result, so no text is repeated.
+- `search` leaves paragraph rows out by default before `limit` applies: it
+  reads further pages until it has `limit` other rows or the matches end.
+  `include_spans=True` makes the same request as before. The other query
+  methods either take these rules (`get_by_citation` calls
+  `get_section_with_children`) or return one exact row (`get_section`) or
+  counts (`get_stats`, whose counts include paragraph rows once a release
+  serves them).
 - Exact-path lookup of a paragraph that has no row returns nothing. There is
   no automatic fallback to the section; a caller asks for the section row
   itself.

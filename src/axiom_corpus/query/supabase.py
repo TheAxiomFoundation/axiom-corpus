@@ -489,6 +489,7 @@ class SupabaseQuery:
         query: str,
         jurisdiction: str | None = None,
         limit: int = 20,
+        include_spans: bool = False,
     ) -> list[Rule]:
         """Search for rules by text.
 
@@ -496,6 +497,10 @@ class SupabaseQuery:
             query: Search query
             jurisdiction: Optional jurisdiction filter
             limit: Maximum results
+            include_spans: Also return eCFR paragraph rows (``corpus:span_of``).
+                Off by default: they are left out before ``limit`` applies, by
+                reading further pages, so a caller gets the rows it got before
+                such rows existed.
 
         Returns:
             List of matching rules
@@ -509,8 +514,26 @@ class SupabaseQuery:
         if jurisdiction:
             params["jurisdiction"] = f"eq.{jurisdiction}"
 
-        results = self._request(self.provisions_table, params) or []
-        return [self._to_rule(r) for r in results]
+        if include_spans:
+            results = self._request(self.provisions_table, params) or []
+            return [self._to_rule(r) for r in results]
+
+        found: list[Rule] = []
+        offset = 0
+        page_size = limit
+        while len(found) < limit:
+            page_params = dict(params, limit=str(page_size))
+            if offset:
+                page_params["offset"] = str(offset)
+            page = self._request(self.provisions_table, page_params)
+            if not isinstance(page, list) or not page:
+                break
+            offset += len(page)
+            found.extend(_without_spans([self._to_rule(r) for r in page]))
+            if len(page) < min(page_size, PAGE_ROWS):
+                break
+            page_size = PAGE_ROWS
+        return found[:limit]
 
     def get_by_citation(
         self,

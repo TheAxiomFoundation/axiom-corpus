@@ -15,9 +15,11 @@ provisions files, so a missing file fails rather than skips.
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from collections import Counter
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -193,6 +195,12 @@ def test_only_real_id_attributes_of_this_section_count() -> None:
         '<div id="p-1.1(a)"><p>(a) Parent.</p><div id="p-1.1(&amp;#98;)"><p>(b) X.</p></div></div>',
         # A paragraph id of another section inside this section.
         '<div id="p-1.1(a)"><p>(a) Parent.</p><div id="p-2.1(b)"><p>(b) X.</p></div></div>',
+        # Review r3 finding 2: a newline after the id ("$" would accept it).
+        '<div id="p-1.1(a)&#10;"><p>(a) Parent.</p></div>',
+        # A paragraph id on a void element.
+        '<div id="p-1.1(a)"><p>(a) Parent.</p><br id="p-1.1(a/b)"></div>',
+        # A self-closing block.
+        '<div id="p-1.1(a)"><p>(a) Parent.</p><div id="p-1.1(a)(1)"/></div>',
     ],
 )
 def test_an_invalid_or_ambiguous_paragraph_id_refuses_the_section(block: str) -> None:
@@ -203,6 +211,36 @@ def test_an_invalid_or_ambiguous_paragraph_id_refuses_the_section(block: str) ->
     units, outcome = section_paragraph_units(_section(body), evidence)
     assert units == []
     assert {reason for _, reason in outcome.refused} == {REASON_INVALID_ID}
+
+
+ROOT_CLEAN = '<div class="section" id="1.1"><div id="p-1.1(a)"><p>(a) Parent.</p></div></div>'
+
+
+def test_a_section_root_with_two_ids_is_refused() -> None:
+    page = '<div class="section" id="1.1" id="2.1"><div id="p-1.1(a)"><p>(a) Parent.</p></div></div>'
+    parsed = parse_renderer_section(page, "1.1")
+    assert parsed.id_errors
+    assert parse_renderer_section(ROOT_CLEAN, "1.1").id_errors == ()
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        ROOT_CLEAN.replace('id="p-1.1(a)"', 'id="p-1.1(a)&#10;"'),
+        ROOT_CLEAN.replace("<p>(a)", '<br id="p-1.1(a/b)"><p>(a)'),
+        ROOT_CLEAN.replace("<p>(a)", '<div id="p-1.1(a/b)"/><p>(a)'),
+        ROOT_CLEAN.replace('id="1.1"', 'id="1.1" id="2.1"'),
+    ],
+)
+def test_a_prohibited_id_changes_the_evidence_digest(page: str) -> None:
+    # Review r3 finding 2: each variant must change the evidence, so that a
+    # rerun stops and --check reports it.
+    def digest(html: str) -> str:
+        return section_evidence(
+            SECTION, AS_OF, "https://example.invalid/renderer", "2026-01-02", html, "1.1"
+        ).content_sha256()
+
+    assert digest(page) != digest(ROOT_CLEAN)
 
 
 def test_closing_tags_decide_ownership() -> None:
@@ -401,6 +439,33 @@ def test_a_pipe_outside_a_table_that_the_page_does_not_print_is_refused() -> Non
     assert outcome.refused == (("a", REASON_UNFAITHFUL_EDGE),)
 
 
+def test_table_text_does_not_excuse_pipes_in_prose() -> None:
+    # Review r3 finding 1: the run holds table text, but "|x|" is prose.
+    body = "(a) Pay |x|.\n\nAmount | Months\n\n(b) Next."
+    page = (
+        '<div id="p-1.1(a)"><p>(a) Pay x.</p>'
+        "<table><tr><td>Amount</td><td>Months</td></tr></table></div>"
+        '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
+    )
+    units, outcome = section_paragraph_units(_section(body), _evidence_for(page))
+    assert outcome.refused == (("a", REASON_UNFAITHFUL_EDGE),)
+    assert [unit.paragraph_id for unit in units] == ["b"]
+    rows = _rows("(a) Pay x.\n\nAmount | Months\n\n(b) Next.", page)
+    assert rows["a"].body == "(a) Pay x.\n\nAmount | Months"
+
+
+def test_a_fullwidth_vertical_line_counts_as_a_pipe() -> None:
+    # Review r3 finding 1: NFKC maps U+FF5C to "|", which the comparison drops.
+    body = "(a) Parent.\uff5c(1) Child.\n\n(b) Next."
+    page = (
+        '<div id="p-1.1(a)"><p>(a) Parent.</p><div id="p-1.1(a)(1)"><p>(1) Child.</p></div></div>'
+        '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
+    )
+    units, outcome = section_paragraph_units(_section(body), _evidence_for(page))
+    assert outcome.refused == (("a", REASON_UNFAITHFUL_EDGE),)
+    assert [unit.paragraph_id for unit in units] == ["b"]
+
+
 def test_section_notes_and_table_pipes() -> None:
     body = (
         "(a) Amounts:\n\nAmount | Months\n$0 to 249 | 1\n\n(b) End.\n\n"
@@ -559,6 +624,21 @@ def test_existing_paragraph_rows_must_match_their_evidence_and_section() -> None
     )
     with pytest.raises(ValueError, match="differ from what their evidence gives"):
         materialize_paragraph_records([section, shifted, b], first)
+    # Review r3 finding 4: a row with paragraph-unit keys but no known rule
+    # version fails closed instead of passing as a legacy row.
+    for rules in (None, "ecfr-paragraph-units/9.9.9", "other"):
+        metadata = dict(a.metadata or {})
+        if rules is None:
+            metadata.pop("paragraph_unit_rules")
+        else:
+            metadata["paragraph_unit_rules"] = rules
+        stripped = ProvisionRecord.from_mapping({**a.to_mapping(), "metadata": metadata})
+        with pytest.raises(ValueError, match="paragraph-unit keys"):
+            materialize_paragraph_records([section, stripped, b], ParagraphIdEvidence(sections={}))
+        with pytest.raises(ValueError, match="paragraph-unit keys"):
+            generate_anchors([section, stripped])
+        with pytest.raises(ValueError, match="paragraph-unit keys"):
+            provision_to_supabase_row(stripped)
     # Evidence must be kept for every section that has paragraph rows.
     with pytest.raises(ValueError, match="no evidence was supplied"):
         materialize_paragraph_records([section, *made], ParagraphIdEvidence(sections={}))
@@ -966,6 +1046,67 @@ def test_part_queries_are_unchanged_by_paragraph_rows(
     }
     assert after.get_section_deep(part, include_spans=True) == old_text
     assert every.full_text == Section(rule=every.rule, children=old_children).full_text
+
+
+class _TokenSearch:
+    """The emulated PostgREST, plus ``fts=wfts.<words>``: rows whose body holds every word."""
+
+    def __init__(self, records: list[ProvisionRecord]) -> None:
+        from axiom_corpus.corpus.supabase import iter_supabase_rows
+
+        self.rows = list(iter_supabase_rows(records))
+        self.requests: list[dict[str, str]] = []
+
+    def __call__(self, table: str, params: Any = None, single: bool = False) -> Any:
+        from tests.test_query_supabase import _EmulatedPostgrest
+
+        items = dict(params)
+        self.requests.append(items)
+        words = items.pop("fts").removeprefix("wfts.").lower().split()
+        matching = [
+            row
+            for row in self.rows
+            if all(word in re.findall(r"[a-z0-9]+", (row.get("body") or "").lower()) for word in words)
+        ]
+        return _EmulatedPostgrest({table: matching}, max_rows=1000)(table, items)
+
+
+def _searcher(records: list[ProvisionRecord]) -> tuple[SupabaseQuery, _TokenSearch]:
+    query = SupabaseQuery(url="https://test.supabase.co", anon_key="test-key")
+    backend = _TokenSearch(records)
+    query._request = backend  # type: ignore[method-assign]
+    return query, backend
+
+
+def _origin_main_search(query: SupabaseQuery, text: str, limit: int) -> list[Rule]:
+    """search() exactly as origin/main (a491f8bcd) has it."""
+    params = {"fts": f"wfts.{text}", "limit": str(limit), "order": "jurisdiction,citation_path"}
+    return [query._to_rule(row) for row in query._request(query.provisions_table, params) or []]
+
+
+@pytest.mark.parametrize("limit", [10, 20, 1000])
+def test_search_results_are_unchanged_by_paragraph_rows(
+    part_273: dict[str, list[ProvisionRecord]], evidence: ParagraphIdEvidence, limit: int
+) -> None:
+    # Review r3 finding 3, with the real SNAP part 273 shape.
+    predecessor = part_273[SNAP_273]
+    paragraphs = materialize_paragraph_records(predecessor, evidence).records
+    before, _ = _searcher(predecessor)
+    after, backend = _searcher([*predecessor, *paragraphs])
+    old = _origin_main_search(before, "income", limit)
+    assert [rule.citation_path for rule in old] == [
+        f"us/regulation/7/273/{number}" for number in ("10", "2", "24", "4", "5", "6", "7", "8", "9")
+    ]
+    assert after.search("income", limit=limit) == old
+    # Opting in is the request origin/main makes, spans included.
+    with_spans = after.search("income", limit=limit, include_spans=True)
+    assert with_spans == _origin_main_search(after, "income", limit)
+    assert any(rule.span_of for rule in with_spans)
+    assert len(backend.requests) > 2
+    # Paging: rows are left out before the limit, never after it.
+    many = after.search("the", limit=3)
+    assert [rule.span_of for rule in many] == [None, None, None]
+    assert len(many) == 3
 
 
 def test_a_part_without_body_shows_a_section_and_its_paragraph_once() -> None:

@@ -13,8 +13,11 @@ The publisher's structure decides every boundary; no label is guessed:
    markup: only real ``id`` attributes of elements count, comments and other
    attributes do not, and each piece of text belongs to the innermost
    paragraph block that holds it (closing tags matter). Attribute values are
-   decoded once; a paragraph id must have the strict form eCFR prints, and any
-   other paragraph id or a repeated ``id`` attribute refuses the section. The evidence keeps,
+   decoded once; a paragraph id must fully match the strict form eCFR prints,
+   on a ``div``. Any other paragraph id on any element of the section (void
+   and self-closing ones included), or a repeated ``id`` attribute (the
+   section's own block included), is an id error, which is part of the
+   evidence and refuses the section. The evidence keeps,
    per section, the paragraph ids in document order, each block's parent
    block, and the section's text as a sequence of *runs*: maximal stretches of
    text with one owner (a paragraph id, or the section itself). For each run
@@ -25,9 +28,10 @@ The publisher's structure decides every boundary; no label is guessed:
    its start is unambiguous, every run of it and of its subparagraphs matches,
    the text right after it is verified as the start of the next block (or the
    end of the section text), no id in it is printed twice, its blocks nest
-   as their ids say, and every boundary maps to one place in the original
-   text (not inside one character, not next to a ``|`` the comparison left
-   out). Otherwise the whole top-level paragraph gets no rows; the
+   as their ids say, and every character the comparison leaves out other
+   than white space belongs to exactly one own span (no boundary inside one
+   character or next to a ``|``; a ``|`` inside a run only where the page
+   prints it or between cells of one table). Otherwise the whole top-level paragraph gets no rows; the
    section row still holds its text.
 3. **Rows.** An admitted block's row body runs from its first run to the last
    run of its subtree. ``metadata.own_char_spans`` lists the block's own runs,
@@ -48,6 +52,7 @@ other field are inputs here, not outputs.
 
 from __future__ import annotations
 
+import bisect
 import hashlib
 import json
 import re
@@ -61,6 +66,7 @@ from typing import Any
 from axiom_corpus.corpus.anchors import (
     CONFIDENCE_MACHINE_ASSERTED,
     ECFR_PARAGRAPH_UNIT_RULES_PREFIX,
+    ECFR_PARAGRAPH_UNIT_RULES_VERSIONS,
     body_sha256,
     is_span_row,
 )
@@ -68,6 +74,8 @@ from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 UNIT_RULES_VERSION = f"{ECFR_PARAGRAPH_UNIT_RULES_PREFIX}1.0.0"
+if UNIT_RULES_VERSION not in ECFR_PARAGRAPH_UNIT_RULES_VERSIONS:  # pragma: no cover
+    raise RuntimeError(f"{UNIT_RULES_VERSION} is not a known paragraph-unit rule version")
 EVIDENCE_SCHEMA = "axiom-corpus/ecfr-paragraph-ids/v2"
 EVIDENCE_KIND = "ecfr-renderer-paragraph-blocks"
 NORMALIZATION = "nfkc-per-char-no-whitespace-no-pipe/2"
@@ -101,11 +109,13 @@ _SECTION_NOTE = re.compile(
 )
 #: A paragraph id as eCFR prints it: ``p-`` and the section number, then one
 #: or more labels, each letters and digits only (``p-273.11(c)(1)(ii)``).
-_PARAGRAPH_ID = re.compile(r"^p-([0-9A-Za-z][0-9A-Za-z.\-]*)((?:\([0-9A-Za-z]+\))+)$")
+_PARAGRAPH_ID = re.compile(r"p-([0-9A-Za-z][0-9A-Za-z.\-]*)((?:\([0-9A-Za-z]+\))+)")
 _ID_PART = re.compile(r"\(([0-9A-Za-z]+)\)")
 #: The stored body separates table cells with ``|``; the renderer page uses
-#: markup. A run's digest leaves ``|`` out, and a run whose page text prints
-#: ``|`` also records a digest with it (``TextRun.pipes_digest``).
+#: markup. A run's digest leaves ``|`` out (any character NFKC maps to one),
+#: a run whose page text prints ``|`` also records a digest with it
+#: (``TextRun.pipes_digest``), and ``TextRun.table_spans`` says where a body
+#: ``|`` may be a cell separator.
 _PIPE = "|"
 # Elements whose text is not section text: headings, the source citation,
 # editorial notes and scripts.
@@ -184,12 +194,21 @@ class TextRun:
     digest: str
     #: Digest of the normalized text with ``|``, only when the page prints one.
     pipes_digest: str | None = None
-    #: Whether some of the run's text is in a table cell on the page. Only then
-    #: may the stored body hold ``|`` cell separators the page does not print.
-    table: bool = False
+    #: Where the run's text is table-cell text on the page: ``[start, end)``
+    #: in the run's normalized characters (without ``|``), one range per
+    #: stretch of cells of one table. Only between two characters of one such
+    #: range may the stored body hold a ``|`` cell separator the page does not
+    #: print.
+    table_spans: tuple[tuple[int, int], ...] = ()
 
     def to_list(self) -> list[Any]:
-        return [self.owner, self.chars, self.digest, self.pipes_digest, int(self.table)]
+        return [
+            self.owner,
+            self.chars,
+            self.digest,
+            self.pipes_digest,
+            [list(span) for span in self.table_spans],
+        ]
 
     @classmethod
     def from_list(cls, data: Sequence[Any]) -> TextRun:
@@ -200,18 +219,24 @@ class TextRun:
             chars=int(data[1]),
             digest=str(data[2]),
             pipes_digest=None if data[3] is None else str(data[3]),
-            table=bool(data[4]),
+            table_spans=tuple((int(start), int(end)) for start, end in data[4]),
         )
 
     @classmethod
-    def from_text(cls, owner: str, text_with_pipes: str, *, table: bool = False) -> TextRun:
+    def from_text(
+        cls,
+        owner: str,
+        text_with_pipes: str,
+        *,
+        table_spans: Sequence[tuple[int, int]] = (),
+    ) -> TextRun:
         text = text_with_pipes.replace(_PIPE, "")
         return cls(
             owner=owner,
             chars=len(text),
             digest=run_digest(text),
             pipes_digest=run_digest(text_with_pipes) if _PIPE in text_with_pipes else None,
-            table=table,
+            table_spans=tuple(table_spans),
         )
 
 
@@ -371,6 +396,7 @@ class _Element:
     #: The paragraph id of a block (``c/1``), or a foreign block's marker.
     block: str | None = None
     flush: bool = False
+    serial: int = 0
 
 
 class _RendererParser(HTMLParser):
@@ -382,8 +408,11 @@ class _RendererParser(HTMLParser):
         self.ids: list[str] = []
         self.parents: list[str] = []
         self.flush: list[str] = []
-        self.runs: list[list[Any]] = []  # [owner, normalized text with "|", in a table]
+        # [owner, normalized text with "|", [[start, end, table serial], ...],
+        #  length of the text without "|"]
+        self.runs: list[list[Any]] = []
         self.id_errors: list[str] = []
+        self.serial = 0
 
     # The renderer page is well formed; a <p> left open is closed by the next
     # block-level start tag, as HTML does.
@@ -405,41 +434,62 @@ class _RendererParser(HTMLParser):
                 owner = element.block
         return inside, owner, False
 
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+    def handle_starttag(
+        self, tag: str, attrs: list[tuple[str, str | None]], self_closing: bool = False
+    ) -> None:
         self._close_open_paragraph(tag)
-        if tag in _VOID_TAGS:
-            return
+        self.serial += 1
         # HTMLParser has already decoded each attribute value once; it is not
-        # decoded again. As in HTML, the first of repeated attributes wins.
+        # decoded again. As in HTML, the first of repeated attributes wins, so a
+        # repeated id attribute anywhere in the section is an id error.
         ids = [value or "" for name, value in attrs if name == "id"]
         first_id = ids[0] if ids else None
         classes = set(next((value or "" for name, value in attrs if name == "class"), "").split())
-        element = _Element(tag)
         inside, owner, skipped = self._context()
-        if inside and not skipped and len(ids) > 1:
+        is_root = (
+            tag == "div"
+            and "section" in classes
+            and self.section_number in ids
+            and not self_closing
+        )
+        if (is_root or inside) and len(ids) > 1:
             self.id_errors.append(f"<{tag}> has {len(ids)} id attributes: {ids!r}")
-        if tag == "div" and "section" in classes and first_id == self.section_number:
+        block: str | None = None
+        if not is_root and inside and first_id is not None and first_id.startswith("p-"):
+            match = _PARAGRAPH_ID.fullmatch(first_id)
+            if (
+                tag != "div"
+                or self_closing
+                or skipped
+                or match is None
+                or match.group(1) != self.section_number
+            ):
+                self.id_errors.append(
+                    f"<{tag}{'/' if self_closing else ''}> id {first_id!r} is not a "
+                    "paragraph block id of this section"
+                )
+            else:
+                block = "/".join(_ID_PART.findall(match.group(2)))
+        if tag in _VOID_TAGS or self_closing:
+            return
+        element = _Element(tag, serial=self.serial)
+        if is_root:
             element.role = "section"
             self.sections_seen += 1
         elif tag in _SKIP_TAGS or classes & _SKIP_CLASSES:
             element.role = "skip"
-        elif inside and not skipped and first_id is not None and first_id.startswith("p-"):
-            match = _PARAGRAPH_ID.match(first_id)
-            if tag != "div" or match is None or match.group(1) != self.section_number:
-                self.id_errors.append(f"<{tag}> id {first_id!r} is not a paragraph id of this section")
-            else:
-                path = "/".join(_ID_PART.findall(match.group(2)))
-                element.role = "block"
-                element.block = path
-                self.ids.append(path)
-                self.parents.append(owner or "")
+        elif block is not None:
+            element.role = "block"
+            element.block = block
+            self.ids.append(block)
+            self.parents.append(owner or "")
         elif tag == "p" and "flush-paragraph" in classes and inside and not skipped and owner:
             if not self.flush or self.flush[-1] != owner:
                 self.flush.append(owner)
         self.stack.append(element)
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        self._close_open_paragraph(tag)
+        self.handle_starttag(tag, attrs, self_closing=True)
 
     def handle_endtag(self, tag: str) -> None:
         if tag in _VOID_TAGS:
@@ -456,12 +506,28 @@ class _RendererParser(HTMLParser):
         text = normalize_text(data, keep_pipes=True)
         if not text:
             return
-        in_cell = any(element.tag in {"td", "th"} for element in self.stack)
-        if self.runs and self.runs[-1][0] == owner:
-            self.runs[-1][1] += text
-            self.runs[-1][2] = self.runs[-1][2] or in_cell
-        else:
-            self.runs.append([owner, text, in_cell])
+        # The innermost table, when the text is in one of its cells.
+        table = None
+        for element in reversed(self.stack):
+            if element.tag in {"td", "th"} and table is None:
+                table = -1
+            if element.tag == "table" and table == -1:
+                table = element.serial
+                break
+        if table == -1:
+            table = None
+        if not (self.runs and self.runs[-1][0] == owner):
+            self.runs.append([owner, "", [], 0])
+        run = self.runs[-1]
+        start = run[3]
+        run[1] += text
+        run[3] = end = start + len(text.replace(_PIPE, ""))
+        if table is not None and end > start:
+            spans = run[2]
+            if spans and spans[-1][2] == table and spans[-1][1] == start:
+                spans[-1][1] = end
+            else:
+                spans.append([start, end, table])
 
 
 def parse_renderer_section(page: str, section_number: str) -> RendererSection:
@@ -481,7 +547,10 @@ def parse_renderer_section(page: str, section_number: str) -> RendererSection:
         paragraph_ids=tuple(parser.ids),
         block_parents=tuple(parser.parents),
         text_runs=tuple(
-            TextRun.from_text(owner, text, table=table) for owner, text, table in parser.runs
+            TextRun.from_text(
+                owner, text, table_spans=[(start, end) for start, end, _ in spans]
+            )
+            for owner, text, spans, _ in parser.runs
         ),
         flush_paragraph_ids=tuple(parser.flush),
         id_errors=tuple(parser.id_errors),
@@ -578,28 +647,45 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
         """Whether a block boundary at normalized index ``k`` is one place in ``region``.
 
         It is not when it falls inside one original character (a ligature
-        such as "ﬁ" normalizes to two), or when a ``|`` the comparison left
-        out lies at the boundary, where it could belong to either side.
+        such as "ﬁ" normalizes to two), or when a character the comparison
+        leaves out other than white space (a ``|``, or anything NFKC maps to
+        one, such as U+FF5C) lies at the boundary, where it could belong to
+        either side.
         """
         if 0 < k < len(normal) and offsets[k - 1] == offsets[k]:
             return False
         left = offsets[k - 1] + 1 if k > 0 else 0
         right = offsets[k] if k < len(normal) else len(region)
-        return _PIPE not in region[left:right]
+        return not any(_normal_chars(char, keep_pipes=True) for char in region[left:right])
 
     def faithful_pipes(begin: int, stop: int, run: TextRun) -> bool:
-        """Every ``|`` inside a run is the page's own, or a cell separator in a table."""
-        span = region[offsets[begin] : offsets[stop - 1] + 1]
+        """Every ``|`` inside a run is the page's own, or a separator between table cells.
+
+        A ``|`` is any character whose NFKC form holds one, as in the
+        comparison. When the page prints a ``|`` in the run, the body's text
+        with ``|`` kept must be the page's. Otherwise each ``|`` in the body
+        must lie between two characters of one stretch of table cells.
+        """
+        start, end = offsets[begin], offsets[stop - 1] + 1
         if run.pipes_digest is not None:
-            return run_digest(normalize_text(span, keep_pipes=True)) == run.pipes_digest
-        return run.table or _PIPE not in span
+            text = normalize_text(region[start:end], keep_pipes=True)
+            return run_digest(text) == run.pipes_digest
+        for index in range(start, end):
+            if _PIPE not in unicodedata.normalize("NFKC", region[index]):
+                continue
+            position = bisect.bisect_left(offsets, index, begin, stop) - begin
+            if not any(low < position < high for low, high in run.table_spans):
+                return False
+        return True
 
     refused: dict[str, str] = {}
     if evidence.id_errors:
         top_level = tuple(dict.fromkeys(pid.split("/")[0] for pid in evidence.paragraph_ids))
         return SectionAlignment(
             blocks=(),
-            refused=tuple((key, REASON_INVALID_ID) for key in top_level),
+            # "*" stands for the whole section when no valid id is left.
+            refused=tuple((key, REASON_INVALID_ID) for key in top_level)
+            or (("*", REASON_INVALID_ID),),
             top_level=top_level,
         )
     counts: dict[str, int] = {}
@@ -820,7 +906,7 @@ def section_paragraph_units(
     ]
     status = (
         STATUS_NO_PARAGRAPHS
-        if not alignment.top_level
+        if not alignment.top_level and not alignment.refused
         else STATUS_PARTLY_CONFIRMED
         if alignment.refused
         else STATUS_ALL_CONFIRMED

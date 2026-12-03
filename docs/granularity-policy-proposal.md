@@ -322,15 +322,19 @@ id (for example `<div id="p-273.11(c)(1)">`) and the text that block owns.
 `scripts/fetch_ecfr_paragraph_ids.py` records, under
 `sources/ecfr-paragraph-ids/`, the ids, how the blocks nest, and a digest and
 length of each owned stretch of text; no source text is stored. Only ids of
-the strict form eCFR prints (labels of letters and digits) are accepted; any
-other paragraph id, or an element with two ids, refuses the whole section. A successor
+the strict form eCFR prints (labels of letters and digits, full match, on a
+`div`) are accepted. Any other paragraph id on any element in the section, or
+any element with two ids (the section's own block included), refuses the
+whole section and changes the evidence digest. A successor
 scope carries a copy of the file it was confirmed against. The section body is
 then aligned with those digests. A top-level paragraph and all its
 subparagraphs are admitted only if every owned stretch of text is found, in
 order, at one unambiguous place, the text right after the paragraph is
 verified, no id in it is printed twice, its blocks nest as their ids say, and
-every boundary maps to one place in the original text (not inside one
-character, and not next to a `|` that could belong to either side). Each
+every character the comparison leaves out other than white space belongs to
+exactly one own span: no boundary inside one character, no `|` (or character
+NFKC maps to `|`) next to a boundary, and a `|` inside a run only where the
+page prints it or between cells of one table. Each
 row's start, own text and end are where the publisher's blocks were found. Anything else gives no rows for that whole top-level paragraph. A label
 parser never decides a boundary, and a section with no evidence gets no
 paragraph rows. The details are in
@@ -362,8 +366,11 @@ renamed in place.
 
 **What the code does about it today.** Each row records the section body
 digest (`parent_body_sha256`) and the digest of the section's evidence
-without its retrieval date (`paragraph_evidence.content_sha256`). When a scope
-already has paragraph rows below a section, a later run fails if the section
+without its retrieval date (`paragraph_evidence.content_sha256`). A row that carries any key only these rows carry
+(`paragraph_evidence`, `own_char_end`, `own_char_spans`,
+`contains_flush_paragraph`, `paragraph_unit_rules`, a `corpus:span_of`
+identifier) but no known `paragraph_unit_rules` makes every reader fail. When
+a scope already has paragraph rows below a section, a later run fails if the section
 body changed, if no evidence is supplied for that section (the evidence must
 be kept for every section that has rows), if the supplied evidence differs
 from the evidence the rows were made from, or if any row differs in any field

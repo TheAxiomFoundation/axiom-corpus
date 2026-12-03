@@ -92,6 +92,18 @@ _STATUS_ACTIVE = "active"
 #: section row (``metadata.assertion_frontier``), so it is anchored from its
 #: recorded offsets, never parsed again as if it were a section of its own.
 ECFR_PARAGRAPH_UNIT_RULES_PREFIX = "ecfr-paragraph-units/"
+#: The rule versions such rows may name.
+ECFR_PARAGRAPH_UNIT_RULES_VERSIONS = frozenset({f"{ECFR_PARAGRAPH_UNIT_RULES_PREFIX}1.0.0"})
+#: Metadata keys only those rows carry. (``parent_body_sha256``, ``char_start``
+#: and ``confidence`` are not among them: the inferred paragraph rows of the
+#: July recovery scope carry them too.)
+ECFR_PARAGRAPH_UNIT_METADATA_KEYS = (
+    "paragraph_unit_rules",
+    "paragraph_evidence",
+    "own_char_end",
+    "own_char_spans",
+    "contains_flush_paragraph",
+)
 
 # Roman-numeral (lowercase) recognizer for i..xxxix, used to disambiguate a
 # lowercase alpha label from a lowercase roman label by outline context.
@@ -838,9 +850,25 @@ def verify_anchor(anchor: ProvisionAnchor, parent_body: str) -> None:
 
 
 def is_span_row(provision: ProvisionRecord) -> bool:
-    """Whether ``provision`` is an eCFR paragraph row: a span of its section row."""
-    rules = (provision.metadata or {}).get("paragraph_unit_rules")
-    return isinstance(rules, str) and rules.startswith(ECFR_PARAGRAPH_UNIT_RULES_PREFIX)
+    """Whether ``provision`` is an eCFR paragraph row: a span of its section row.
+
+    Fails closed: a row that carries any key only such rows carry (see
+    ``ECFR_PARAGRAPH_UNIT_METADATA_KEYS``, or a ``corpus:span_of`` identifier)
+    but no known ``paragraph_unit_rules`` raises, so it is neither treated as
+    an ordinary row nor anchored as one.
+    """
+    metadata = provision.metadata or {}
+    marked = [key for key in ECFR_PARAGRAPH_UNIT_METADATA_KEYS if key in metadata] + [
+        key for key in (provision.identifiers or {}) if key == "corpus:span_of"
+    ]
+    if not marked:
+        return False
+    if metadata.get("paragraph_unit_rules") in ECFR_PARAGRAPH_UNIT_RULES_VERSIONS:
+        return True
+    raise ValueError(
+        f"{provision.citation_path}: carries eCFR paragraph-unit keys {marked} but "
+        f"paragraph_unit_rules is {metadata.get('paragraph_unit_rules')!r}"
+    )
 
 
 def _span_row_anchor(
