@@ -14,9 +14,12 @@ with only the scope version and the scope's source prefix moved, as in
 ``scripts/repro/ecfr_section_text_successors.py``. The script fails if any
 predecessor row would change otherwise. After each eCFR section it inserts
 the section's confirmed paragraph rows (``axiom_corpus.corpus.ecfr_paragraphs``)
-and one inventory item per row. The evidence file is copied into the
-successor's sources, so the signed scope carries the ids it was confirmed
-against. The script neither signs nor locks nor uploads its output.
+and one inventory item per row. A section whose paragraph rows were made by an
+earlier run must still match its body and the evidence those rows were made
+from; otherwise the script fails (a path-mapping event would be needed, and no
+code here writes one). The evidence file is copied into the successor's
+sources, so the signed scope carries the blocks it was confirmed against. The
+script neither signs nor locks nor uploads its output.
 """
 
 from __future__ import annotations
@@ -234,7 +237,7 @@ def build(
         "evidence": {
             "path": str(evidence_path),
             "sha256": digest(evidence_path),
-            "retrieved": evidence.retrieved,
+            "retrieved": list(evidence.retrieved_dates),
             "sections": len(evidence.sections),
         },
         "policy": {

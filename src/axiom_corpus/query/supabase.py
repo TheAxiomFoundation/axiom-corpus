@@ -64,6 +64,26 @@ class Rule:
     rulespec_path: str | None
     has_rulespec: bool
     citation_path: str | None
+    identifiers: dict[str, Any] | None = None
+
+    @property
+    def span_of(self) -> str | None:
+        """The row whose body this row's body is a slice of (eCFR paragraph rows)."""
+        value = (self.identifiers or {}).get("corpus:span_of")
+        return str(value) if value else None
+
+
+def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
+    """Children whose text is not already inside ``rule``'s body.
+
+    An eCFR paragraph row is a slice of its section row's body, so it adds no
+    text to that section shown with its body, nor to a paragraph row of the
+    same section, whose body already holds its subparagraphs.
+    """
+    if not rule.body or not rule.citation_path:
+        return children
+    holders = {rule.citation_path, rule.span_of}
+    return [child for child in children if child.span_of is None or child.span_of not in holders]
 
 
 @dataclass
@@ -82,7 +102,7 @@ class Section:
         if self.rule.body:
             parts.append(self.rule.body)
 
-        for child in self.children:
+        for child in _not_repeated(self.rule, self.children):
             if child.heading:
                 parts.append(f"\n## {child.heading}")
             if child.body:
@@ -175,6 +195,7 @@ class SupabaseQuery:
             rulespec_path=data.get("rulespec_path"),
             has_rulespec=data.get("has_rulespec", False),
             citation_path=data.get("citation_path"),
+            identifiers=data.get("identifiers") if isinstance(data.get("identifiers"), dict) else None,
         )
 
     @staticmethod
@@ -405,7 +426,7 @@ class SupabaseQuery:
             parts.append(section.rule.body)
 
         # Add all descendants, preserving hierarchy via indentation
-        for child in section.children:
+        for child in _not_repeated(section.rule, section.children):
             # Calculate depth from path
             child_path = self._path_label(child)
             base_path = self._path_label(section.rule, path)

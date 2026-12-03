@@ -1,16 +1,23 @@
 #!/usr/bin/env python3
-"""Record the paragraph ids eCFR publishes for the eCFR sections of provisions files.
+"""Record the paragraph blocks eCFR publishes for the eCFR sections of provisions files.
 
 For each eCFR section row (optionally only those under ``--prefix``), this reads
 the public eCFR renderer page for the row's own ``source_as_of`` date and keeps
-only the paragraph ids (``p-273.11(c)(1)`` becomes ``c/1``) and which paragraph
-blocks hold an unlabeled flush paragraph. No source text is stored. The output
-is the evidence file that ``scripts/repro/ecfr_paragraph_successors.py`` reads.
+the paragraph ids, how the blocks nest, which blocks hold an unlabeled flush
+paragraph, and the section's text as owned runs: per run its owner, its length
+and a digest of its normalized text. No source text is stored. The output is
+the evidence file that ``scripts/repro/ecfr_paragraph_successors.py`` reads.
 
     uv run python scripts/fetch_ecfr_paragraph_ids.py \\
         --provisions data/corpus/provisions/us/regulation/<version>.jsonl \\
         --prefix us/regulation/7/273/ \\
         --output sources/ecfr-paragraph-ids/title-7-part-273.json
+
+A section already in the output file for the same renderer URL is kept with
+its own retrieval date; it is not fetched again. ``--refresh`` fetches every
+selected section again, records today's date for each, and prints which
+sections changed. ``--check`` does the same without writing and exits 1 if
+eCFR's blocks for any section differ from the file.
 
 The page needs no credentials. Requests are spaced by ``--delay`` seconds.
 """
@@ -22,6 +29,7 @@ import datetime as dt
 import sys
 import time
 import urllib.request
+from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from axiom_corpus.corpus.ecfr import USER_AGENT
@@ -30,8 +38,8 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     SectionParagraphIds,
     is_ecfr_section,
     load_paragraph_id_evidence,
-    parse_renderer_paragraph_ids,
     renderer_url,
+    section_evidence,
     write_paragraph_id_evidence,
 )
 from axiom_corpus.corpus.io import load_provisions
@@ -43,27 +51,24 @@ def fetch_page(url: str, *, timeout: int = 60) -> str:
         return bytes(response.read()).decode("utf-8")
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--provisions", type=Path, action="append", required=True)
-    parser.add_argument("--prefix", action="append", default=[])
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--delay", type=float, default=1.0)
-    parser.add_argument(
-        "--retrieved",
-        default=dt.date.today().isoformat(),
-        help="Retrieval date to record (default: today).",
-    )
-    args = parser.parse_args(argv)
-
-    sections: dict[str, SectionParagraphIds] = {}
-    if args.output.exists():
-        sections.update(load_paragraph_id_evidence(args.output).sections)
-    for provisions in args.provisions:
-        for record in load_provisions(provisions):
+def collect_evidence(
+    provisions: Sequence[Path],
+    prefixes: Sequence[str],
+    cached: ParagraphIdEvidence | None,
+    *,
+    refresh: bool,
+    today: str,
+    fetch: Callable[[str], str] = fetch_page,
+    delay: float = 0.0,
+) -> tuple[ParagraphIdEvidence, dict[str, str]]:
+    """Evidence for the selected sections, and per section kept/new/same/changed."""
+    sections: dict[str, SectionParagraphIds] = dict(cached.sections) if cached else {}
+    status: dict[str, str] = {}
+    for path in provisions:
+        for record in load_provisions(path):
             if not is_ecfr_section(record) or not record.source_as_of:
                 continue
-            if args.prefix and not any(record.citation_path.startswith(p) for p in args.prefix):
+            if prefixes and not any(record.citation_path.startswith(p) for p in prefixes):
                 continue
             parts = record.citation_path.split("/")
             if len(parts) != 5 or parts[:2] != ["us", "regulation"]:
@@ -72,22 +77,61 @@ def main(argv: list[str] | None = None) -> int:
             section_number = f"{part}.{number}"
             url = renderer_url(title, part, section_number, record.source_as_of)
             known = sections.get(record.citation_path)
-            if known is not None and known.renderer_url == url:
+            if known is not None and known.renderer_url == url and not refresh:
+                status[record.citation_path] = "kept"
                 continue
-            ids, flush = parse_renderer_paragraph_ids(fetch_page(url), section_number)
-            sections[record.citation_path] = SectionParagraphIds(
-                citation_path=record.citation_path,
-                source_as_of=record.source_as_of,
-                renderer_url=url,
-                paragraph_ids=ids,
-                flush_paragraph_ids=flush,
+            item = section_evidence(
+                record.citation_path,
+                record.source_as_of,
+                url,
+                today,
+                fetch(url),
+                section_number,
             )
-            print(f"{record.citation_path}: {len(ids)} ids", file=sys.stderr)
-            time.sleep(args.delay)
-    write_paragraph_id_evidence(
-        args.output, ParagraphIdEvidence(retrieved=args.retrieved, sections=sections)
+            if known is None or known.renderer_url != url:
+                status[record.citation_path] = "new"
+            elif known.content_sha256() == item.content_sha256():
+                status[record.citation_path] = "same"
+            else:
+                status[record.citation_path] = "changed"
+            sections[record.citation_path] = item
+            if delay:
+                time.sleep(delay)
+    return ParagraphIdEvidence(sections=sections), status
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--provisions", type=Path, action="append", required=True)
+    parser.add_argument("--prefix", action="append", default=[])
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--delay", type=float, default=1.0)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--refresh", action="store_true", help="Fetch every section again.")
+    mode.add_argument(
+        "--check",
+        action="store_true",
+        help="Fetch every section again, write nothing, exit 1 if any section changed.",
     )
-    print(f"wrote {len(sections)} sections to {args.output}")
+    args = parser.parse_args(argv)
+
+    cached = load_paragraph_id_evidence(args.output) if args.output.exists() else None
+    evidence, status = collect_evidence(
+        args.provisions,
+        args.prefix,
+        cached,
+        refresh=args.refresh or args.check,
+        today=dt.date.today().isoformat(),
+        delay=args.delay,
+    )
+    for path in sorted(status):
+        print(f"{path}: {status[path]}", file=sys.stderr)
+    changed = sorted(path for path, value in status.items() if value == "changed")
+    if args.check:
+        print(f"{len(changed)} of {len(status)} sections changed")
+        return 1 if changed else 0
+    write_paragraph_id_evidence(args.output, evidence)
+    print(f"wrote {len(evidence.sections)} sections to {args.output}; changed: {len(changed)}")
     return 0
 
 

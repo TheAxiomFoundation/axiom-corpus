@@ -21,109 +21,142 @@ eCFR at the section, because a paragraph tree read from typography is a guess,
 and a guess must not become identity. Its §6 amendment (2026-12-03) admits the
 rows this document describes. Two facts changed the case for eCFR:
 
-1. eCFR publishes paragraph identity. The renderer page for a section gives
-   every paragraph it recognizes an id (`<div id="p-273.11(c)(1)">`), the same
-   ids `tests/fixtures/provision_anchors/` already uses as ground truth for the
-   anchors parser.
+1. eCFR publishes paragraph structure. The renderer page for a section prints
+   every paragraph it recognizes as a nested block with an id
+   (`<div id="p-273.11(c)(1)">`), and the text inside each block.
 2. The corpus already carries inferred eCFR paragraph rows. The July recovery
    scope has 380 rows under 42 CFR 435.601-603 and 7 CFR 246.7 and 247.9,
    written by `scripts/recover_ingest_batch.py` for the paths a plan
    requested.
 
-A row is made here only where the parse and eCFR's ids agree on the
-paragraph's label and on the label of the next paragraph outside it. The check
-compares labels in order, not character offsets, so it assumes the parser
-found each label at the same place eCFR did (see the limits below). The
-section row is kept unchanged beside its paragraphs, so nothing is split and
-nothing that cites the section moves. The section row is also the fallback
-for every paragraph that is not confirmed.
+No paragraph boundary here comes from a label parser. Each row's start, own
+text and end are the places where eCFR's own blocks are found in the section
+body by their text (rules 1-3). The section row is kept unchanged beside its
+paragraphs, so nothing is split and nothing that cites the section moves.
+
+## Rules
+
+1. **Evidence.** `scripts/fetch_ecfr_paragraph_ids.py` reads the renderer page
+   as markup. Only real `id` attributes of `div` elements in the section's own
+   block count; comments, `data-id` and blocks of other sections do not. Each
+   piece of text belongs to the innermost paragraph block that holds it, so
+   closing tags decide ownership. The page's section heading, source citation
+   and editorial notes are not section text. The evidence keeps, per section,
+   the ids in document order, each block's parent block, the blocks that hold
+   a flush paragraph, and the text as *runs*: maximal stretches with one owner
+   (an id, or the section itself), each with its length and a 128-bit SHA-256
+   digest of its normalized text (NFKC, white space and the `|` table-cell
+   separator of stored bodies removed). No source text is stored.
+2. **Alignment.** The section body, up to its first section note, is
+   normalized the same way. Each top-level paragraph's runs are checked in
+   order at their place: right after the verified block before it, or else at
+   the one place where its first run's digest matches (more than one place
+   refuses it). A top-level paragraph is admitted only if every run in it
+   matches, the text right after it is verified as the start of the next block
+   or the end of the section text, no id in it is printed twice, and every
+   block nests as its id says. Otherwise the whole top-level paragraph gets no
+   rows, and the outcome says why (`text_differs_from_publisher_block`,
+   `text_after_paragraph_not_verified`, `start_not_found_in_body`,
+   `start_found_more_than_once`, `ecfr_publishes_an_id_twice`,
+   `block_nesting_differs_from_id`, `paragraph_printed_in_separate_places`,
+   `block_has_no_text`).
+3. **Rows.** An admitted block's row body runs from its first run to the last
+   run of its subtree. `metadata.own_char_spans` lists the block's own runs.
+   Closing text after a subparagraph is a later own span of the parent, as
+   eCFR prints it, so it is in the parent's row and not in the subparagraph's.
+   `metadata.own_char_end` is the end of the first own span, given only when
+   the block's text starts with its own run (eCFR prints `(ii)(A)` as one
+   block, for example, so `(ii)` has no own lead-in).
+4. **Section notes.** Text from the first block that starts with `Editorial
+   Note:`, `Effective Date Note:` or `For Federal Register citations affecting
+   §` to the end of the body belongs to the section. Alignment stops before
+   it, so no row holds it.
+5. **Flush text and tables** follow eCFR's blocks, because the runs do. A row
+   whose block holds an unlabeled flush paragraph sets
+   `metadata.contains_flush_paragraph`. Labels inside table cells (7 CFR
+   273.18) have no eCFR id, so they are not rows.
+6. **No change to existing structure.** A section that already has any row
+   below it keeps exactly that structure. A new path never names an existing
+   row, and every successor row keeps its predecessor's id and body.
+7. **Existing paragraph rows are bound to their inputs.** Each row records the
+   section body digest (`parent_body_sha256`) and the digest of the section's
+   evidence without its retrieval date (`paragraph_evidence.content_sha256`). A
+   later run fails if the section body changed, or if the evidence it is given
+   for that section differs from what the rows were made from, or if that
+   evidence would now give other rows.
+
+Bodies overlap by design: a row holds its subparagraphs, and the section row
+holds everything. A reader that needs the lead-in of `(d)` to read
+`(d)(6)(iii)` takes it from the `(d)` row's own spans. Offsets are character
+offsets into the section body (Python string indices), not byte offsets.
+
+In 7 CFR part 273 six top-level paragraphs are refused, each for a reason in
+the stored body or in eCFR's ids: 273.2(i) and 273.21(j) (the stored body
+lacks a flush paragraph that eCFR prints), 273.4(a) and (c) (the stored body
+prints footnote text inline), 273.8(e) (eCFR prints `(e)(2)(iv)` twice) and
+273.8(h) (the stored body lacks a table that eCFR prints).
 
 ## Identity changes
 
 A paragraph row's id derives from its path. If eCFR changes its paragraph ids,
 or an amendment re-designates paragraphs, a path can stop naming the same
 text, and that change needs a path-mapping event
-([`provision-identity.md`](./provision-identity.md) §4). The successor builder
-does not detect or write such events. It only adds rows, refuses to change any
-predecessor row's id or body, and leaves a section that already has rows below
-it as it is. Each row records `parent_body_sha256` and its evidence's renderer
-URL and retrieval date, so a later successor can compare them.
-
-## Rules
-
-1. **Parse.** `generate_anchors_for_provision` (`provision-anchors/2.0.0`)
-   reads the paragraph tree. Nothing about the parse changes.
-2. **Confirm.** A parsed paragraph becomes a row only if eCFR publishes its id
-   once, the next paragraph outside it is the same in the parse and in eCFR's
-   id order and is not an id eCFR publishes twice, and its parent paragraph
-   became a row. Otherwise the outcome
-   records why (`not_published_by_ecfr`, `next_paragraph_differs_from_ecfr`,
-   `ecfr_publishes_this_id_twice`, `ancestor_not_confirmed`).
-3. **Section notes.** Text from the first block that starts with `Editorial
-   Note:`, `Effective Date Note:` or `For Federal Register citations affecting
-   §` to the end of the body belongs to the section. A row ends before it, and
-   a label inside it is never a row.
-4. **Own text and lead-in.** A row's body is the paragraph with all of its
-   subparagraphs, the span the anchors layer and the encoder already use.
-   `metadata.own_char_end` marks where the paragraph's own text (heading and
-   lead-in) ends. It is left out when the parsed and published direct
-   subparagraphs differ, because then the lead-in is not confirmed. A reader
-   that needs the lead-in of `(d)` to read `(d)(6)(iii)` takes it from the
-   `(d)` row. It is not copied into the child, so a section's text is stored
-   once in its paragraphs and an edit to a lead-in changes one row.
-5. **Flush text.** eCFR prints an unlabeled flush paragraph inside the block of
-   the paragraph before it (7 CFR 273.2(i)(4)(i)(B), 273.21(j)(1)(vii)(B)(2)).
-   The row follows eCFR and sets `metadata.contains_flush_paragraph`, because
-   such text often governs the parent.
-6. **Tables.** A table stays in the paragraph whose block holds it. Labels
-   inside table cells (7 CFR 273.18) have no eCFR id, so they are not rows.
-7. **No change to existing structure.** A section that already has any row
-   below it keeps exactly that structure. A new path never names an existing
-   row, and every successor row keeps its predecessor's id and body.
-
-Limits. The text alone cannot show where unlabeled text after the last
-paragraph of a level belongs. Such text (a footnote, an undesignated closing
-block at section level) stays in the last paragraph's row, and the
-confirmation rule cannot see it, because that paragraph has no next paragraph
-in either order. In part 273 this affects footnote text in three 7 CFR 273.4
-rows (`a/1`, `a/6/i/G`, `c/3/v`). Flush paragraphs are assigned to the last
-paragraph id before them in the renderer page; for 7 CFR 273.2(i)(4)(i)(B) the
-page nests the flush text inside (B)'s block, which was checked by hand.
-
-Round trip: for every section of 7 CFR part 273, the section's preamble, each
-parsed paragraph's own text and the section notes are the whole body, with
-only white space between them; and each confirmed row whose subparagraphs are
-all confirmed equals its own text plus its subparagraphs' rows
-(`tests/test_ecfr_paragraphs.py`).
+([`provision-identity.md`](./provision-identity.md) §4). Rule 7 makes a run
+stop in that case. No code here writes path-mapping events; that stays
+deferred.
 
 ## Policy knobs
 
 `ParagraphPolicy(min_section_chars=0, max_depth=None)`. The defaults take
 every size and depth. A row is cheap and the encoder picks its targets, so a
 size floor would only make the set of citable paragraphs depend on an
-arbitrary number. eCFR publishes ids to the sixth level, and the confirmation
-rule applies at every level.
+arbitrary number.
 
 ## Row shape
 
 Rows follow the recovery scope's paragraph rows: path-only ids
-(`uuid5("axiom:" + path)`), `kind: paragraph`, the printed label as
+(`uuid5("axiom:" + path)`), `kind: paragraph`, the last id label as
 `citation_label`, the parent paragraph or section as `parent_citation_path`,
-the section's source fields, and under `metadata` the section's metadata plus
-`assertion_frontier`, `char_start`, `char_end`, `own_char_end`, `confidence`
-(`label_inferred`), `extractor_version`, `paragraph_unit_rules`
-(`ecfr-paragraph-units/1.0.0`), `parent_body_sha256` and `paragraph_evidence`
-(renderer URL and retrieval date). They also carry `legal_identifier`
-(`7 CFR 273.11(c)`) and `identifiers["ecfr:paragraph"]`.
+the section's source fields, and under `metadata` the section's metadata
+(without any of the keys below, which are always derived here) plus
+`assertion_frontier` (the section), `char_start`, `char_end`,
+`own_char_spans`, `own_char_end` (when defined), `contains_flush_paragraph`
+(when true), `confidence` (`machine_asserted`: the span is a boundary the
+publisher prints), `paragraph_unit_rules` (`ecfr-paragraph-units/1.0.0`),
+`parent_body_sha256` and `paragraph_evidence` (renderer URL, retrieval date
+and evidence digest). They carry `legal_identifier` (`7 CFR 273.11(c)`) when
+the section path has the CFR form, and `identifiers["ecfr:paragraph"]` when
+the section row has identifiers.
+
+## Consumers
+
+- `generate_anchors` and the default `generate-anchors` command do not parse a
+  paragraph row as if it were a section; `generate_anchors_for_provision`
+  refuses one. `generate_asserted_descendant_anchors(section, rows)` anchors
+  the rows from their recorded spans, as `machine_asserted`.
+- `corpus.provisions` has no metadata column, so the Supabase projection adds
+  the span facts to a paragraph row's `identifiers` (`corpus:span_of`,
+  `corpus:char_start`, `corpus:char_end`, `corpus:own_char_spans`,
+  `corpus:own_char_end`, `corpus:confidence`, the rules version and the
+  evidence fields).
+- The query client's `Section.full_text` and `get_section_deep` skip a child
+  whose `corpus:span_of` names the shown section (or the same section as a
+  shown paragraph row), so no text is repeated.
+- Exact-path lookup of a paragraph that has no row returns nothing. There is
+  no automatic fallback to the section; a caller asks for the section row
+  itself.
 
 ## Commands
 
 ```bash
-# 1. Record eCFR's paragraph ids (no credentials; ids only, no text).
+# 1. Record eCFR's paragraph blocks (no credentials; digests only, no text).
+#    Sections already in the file are kept with their own retrieval date.
 uv run python scripts/fetch_ecfr_paragraph_ids.py \
   --provisions data/corpus/provisions/us/regulation/<version>.jsonl \
   --prefix us/regulation/7/273/ \
   --output sources/ecfr-paragraph-ids/title-7-part-273.json
+#    Add --refresh to fetch every section again and record what changed,
+#    or --check to compare without writing (exit 1 if a section changed).
 
 # 2. Build a successor scope (reads the fetched predecessor; writes data/corpus).
 uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273 \
@@ -133,6 +166,3 @@ uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273 \
 The builder neither signs, locks nor uploads. Signing, `corpus push`, the
 release selector, publication and the rulespec-us pin follow the normal ingest
 path.
-
-If the paragraph rows are not published, the same module still gives the
-anchors layer a confirmation step.
