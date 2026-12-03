@@ -1,7 +1,9 @@
 # eCFR paragraph units
 
-Status: **proposal with a working builder.** A maintainer decides whether the
-release line takes the successor scopes it builds.
+Status: **adopted 2026-12-03** as an amendment to the granularity policy
+([`granularity-policy-proposal.md`](./granularity-policy-proposal.md) §6).
+Signing, publication and the release selector still follow the normal ingest
+path.
 
 An eCFR section row holds the whole section. 7 CFR 273.11 is 70,728
 characters, 273.9 is 56,681 and 273.10 is 51,633. The encoder encodes one
@@ -14,9 +16,10 @@ scopes.
 
 ## Relation to the granularity policy
 
-[`granularity-policy-proposal.md`](./granularity-policy-proposal.md) keeps eCFR
-at the section, because a paragraph tree read from typography is a guess, and
-a guess must not become identity. Two facts change the case for eCFR:
+[`granularity-policy-proposal.md`](./granularity-policy-proposal.md) §4 kept
+eCFR at the section, because a paragraph tree read from typography is a guess,
+and a guess must not become identity. Its §6 amendment (2026-12-03) admits the
+rows this document describes. Two facts changed the case for eCFR:
 
 1. eCFR publishes paragraph identity. The renderer page for a section gives
    every paragraph it recognizes an id (`<div id="p-273.11(c)(1)">`), the same
@@ -30,11 +33,21 @@ a guess must not become identity. Two facts change the case for eCFR:
 A row is made here only where the parse and eCFR's ids agree on the
 paragraph's label and on the label of the next paragraph outside it. The check
 compares labels in order, not character offsets, so it assumes the parser
-found each label at the same place eCFR did (see the limits below). The section row is kept unchanged beside its
-paragraphs, so nothing is split and nothing that cites the section moves. If
-the policy owner does not accept publisher ids as asserted structure, the same
-module still gives the anchors layer a confirmation step, and no successor
-scope should be published.
+found each label at the same place eCFR did (see the limits below). The
+section row is kept unchanged beside its paragraphs, so nothing is split and
+nothing that cites the section moves. The section row is also the fallback
+for every paragraph that is not confirmed.
+
+## Identity changes
+
+A paragraph row's id derives from its path. If eCFR changes its paragraph ids,
+or an amendment re-designates paragraphs, a path can stop naming the same
+text, and that change needs a path-mapping event
+([`provision-identity.md`](./provision-identity.md) §4). The successor builder
+does not detect or write such events. It only adds rows, refuses to change any
+predecessor row's id or body, and leaves a section that already has rows below
+it as it is. Each row records `parent_body_sha256` and its evidence's renderer
+URL and retrieval date, so a later successor can compare them.
 
 ## Rules
 
@@ -120,3 +133,6 @@ uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273 \
 The builder neither signs, locks nor uploads. Signing, `corpus push`, the
 release selector, publication and the rulespec-us pin follow the normal ingest
 path.
+
+If the paragraph rows are not published, the same module still gives the
+anchors layer a confirmation step.

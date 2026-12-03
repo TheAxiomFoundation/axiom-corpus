@@ -18,6 +18,10 @@ that judgement into ``uuid5(citation_path)`` identity would make a heuristic
 load-bearing for every grounding, claim, and staleness pin. So sub-frontier
 structure lives here as **re-derivable annotation**: a wrong span is a
 re-derivation; a wrong identity is a migration across every consumer.
+(Amended 2026-12-03: an eCFR paragraph that eCFR's own published paragraph ids
+confirm may also become a provision row; see
+``docs/granularity-policy-proposal.md`` §6 and
+:mod:`axiom_corpus.corpus.ecfr_paragraphs`. This layer is unchanged.)
 
 Disciplines (enforced by this module and its tests)
 ---------------------------------------------------

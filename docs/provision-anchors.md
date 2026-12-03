@@ -18,7 +18,7 @@ the publisher actually asserts as identified nodes.
 | source | asserts to | example provision |
 |---|---|---|
 | USLM statutes | paragraph / clause | `us/statute/42/1397aa/a/1` |
-| eCFR | the **section** only | `us/regulation/7/273/9` (one row, 56 KB body) |
+| eCFR | the **section**; since 2026-12-03 also paragraphs that eCFR's own ids confirm (see the last section) | `us/regulation/7/273/9` (one row, 56 KB body) |
 | manuals / PDFs | block / page | `us-ma/regulation/106-cmr/365/180/A` |
 
 Paragraph hierarchy *inside* a CFR section — `7 CFR 273.9(d)(6)(iii)` — is
@@ -296,6 +296,9 @@ its `version` names, or fails the foreign key if no row does.
 
 [`ecfr-paragraph-units.md`](./ecfr-paragraph-units.md) turns this layer's parse
 of an eCFR section into paragraph provision rows where eCFR's own published
-paragraph ids confirm each paragraph's span. The anchors artifacts and their
-extractor version are unchanged.
+paragraph ids confirm each paragraph's span. The granularity policy admits
+these rows since its 2026-12-03 amendment
+([`granularity-policy-proposal.md`](./granularity-policy-proposal.md) §6). A
+paragraph that eCFR does not confirm stays annotation in this layer. The
+anchors artifacts and their extractor version are unchanged.
 
