@@ -12,12 +12,10 @@
   date. With valid query parameters, the full-citation route returns HTTP 400
   if it cannot parse the citation. Omit `as_of` to retrieve the stored section.
 - **eCFR regulations.** `axiom_corpus.converters.ecfr.ECFRConverter` sends
-  the `as_of` date to the eCFR API. For example,
+  the `as_of` date to the eCFR API and matches exact section identifiers
+  rather than prefix matches. For example,
   `fetch("26/1.32-1", as_of=date(2020, 1, 1))` requests § 1.32-1 from the
-  January 1, 2020 snapshot. Until the converter matches exact section numbers
-  ([issue #1024](https://github.com/TheAxiomFoundation/axiom-corpus/issues/1024)),
-  a request for a section number that is a prefix of another section number
-  can return the other section, such as `1.32-10` for `1.32-1`.
+  January 1, 2020 snapshot without matching `1.32-10`.
 
 ## Known gaps
 

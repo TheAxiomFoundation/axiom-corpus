@@ -3,6 +3,8 @@
 from datetime import date
 
 import pytest
+from hypothesis import example, given
+from hypothesis import strategies as st
 
 from axiom_corpus.models_regulation import (
     CFR_CITATION_PATTERN,
@@ -100,6 +102,27 @@ class TestCFRCitation:
     def test_path_with_subsection(self):
         cite = CFRCitation(title=26, part=1, section="32-1", subsection="a/1")
         assert cite.path == "regulation/26/1/32-1/a/1"
+
+
+@given(
+    section_number=st.integers(min_value=1, max_value=9999),
+    section_groups=st.lists(st.sampled_from(["a", "A", "1", "k", "10"]), min_size=1, max_size=3),
+    suffix=st.sampled_from(["1", "2", "10", "1T"]),
+    subsections=st.lists(st.sampled_from(["a", "1", "i"]), max_size=3),
+)
+@example(section_number=401, section_groups=["k"], suffix="1", subsections=[])
+def test_parenthetical_section_round_trips(
+    section_number: int, section_groups: list[str], suffix: str, subsections: list[str]
+) -> None:
+    groups = "".join(f"({group})" for group in section_groups)
+    citation = CFRCitation(
+        title=26,
+        part=1,
+        section=f"{section_number}{groups}-{suffix}",
+        subsection="/".join(subsections) or None,
+    )
+
+    assert CFRCitation.from_string(citation.cfr_cite) == citation
 
 
 class TestRegulationSubsection:
