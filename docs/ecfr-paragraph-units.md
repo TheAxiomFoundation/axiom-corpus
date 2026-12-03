@@ -63,7 +63,12 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    element in the section's text with its owner, position, rows and cells,
    whatever text they hold (empty tables, empty cells and cells holding only
    `|` included), so any change of table structure changes the evidence
-   digest. No source text is stored.
+   digest. It also records `structure_sha256`, a digest of the section
+   element's markup skeleton (every element in document order with its depth,
+   tag name and `id` values, opened and closed; no text, no other
+   attributes). So a change of publisher markup with no text change also
+   changes the evidence and stops a rerun for a section with rows, by design.
+   No source text is stored.
 2. **Alignment.** The section body, up to its first section note, is
    normalized the same way. Each top-level paragraph's runs are checked in
    order at their place: right after the verified block before it, or else at

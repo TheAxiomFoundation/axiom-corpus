@@ -276,6 +276,11 @@ class SectionParagraphIds:
     #: normalizes to nothing are kept. A top-level paragraph whose block holds
     #: any table is refused.
     tables: tuple[tuple[str, int, tuple[tuple[tuple[int, int], ...], ...]], ...] = ()
+    #: SHA-256 of the section element's markup skeleton: every element in
+    #: document order as its depth, tag name and ``id`` values, with opening and
+    #: closing, and no text or other attributes. Any change of publisher markup
+    #: structure changes it, even with no text change.
+    structure_sha256: str = ""
 
     def __post_init__(self) -> None:
         if len(self.block_parents) != len(self.paragraph_ids):
@@ -295,6 +300,8 @@ class SectionParagraphIds:
             out["flush_paragraph_ids"] = list(self.flush_paragraph_ids)
         if self.id_errors:
             out["id_errors"] = list(self.id_errors)
+        if self.structure_sha256:
+            out["structure_sha256"] = self.structure_sha256
         if self.tables:
             out["tables"] = [
                 [owner, position, [[list(cell) for cell in row] for row in rows]]
@@ -316,6 +323,7 @@ class SectionParagraphIds:
                 str(value) for value in data.get("flush_paragraph_ids") or ()
             ),
             id_errors=tuple(str(value) for value in data.get("id_errors") or ()),
+            structure_sha256=str(data.get("structure_sha256") or ""),
             tables=tuple(
                 (
                     str(owner),
@@ -414,6 +422,7 @@ class RendererSection:
     flush_paragraph_ids: tuple[str, ...]
     id_errors: tuple[str, ...] = ()
     tables: tuple[tuple[str, int, tuple[tuple[tuple[int, int], ...], ...]], ...] = ()
+    structure_sha256: str = ""
 
 
 @dataclass
@@ -429,6 +438,10 @@ class _Element:
     table: int | None = None
     #: For a ``td``/``th``: the cell's ``[start, end]`` list, closed on its end tag.
     cell: list[Any] | None = None
+    #: Whether the element is part of the section's markup skeleton, and its
+    #: depth below the section element there.
+    in_skeleton: bool = False
+    depth: int = 0
 
 
 class _RendererParser(HTMLParser):
@@ -450,12 +463,22 @@ class _RendererParser(HTMLParser):
         self.owner_chars: dict[str, int] = {}
         # [owner, position, rows]; rows: [[[start, end], ...], ...]
         self.tables: list[list[Any]] = []
+        # The section element's markup skeleton: ["<", depth, tag, ids] and
+        # ["/", depth, tag] events in document order.
+        self.skeleton: list[list[Any]] = []
+        self.root_depth = 0
 
     # The renderer page is well formed; a <p> left open is closed by the next
     # block-level start tag, as HTML does.
     def _close_open_paragraph(self, tag: str) -> None:
         if tag in {"p", "div", "table", "ul", "ol"} and self.stack and self.stack[-1].tag == "p":
-            self.stack.pop()
+            self._closed([self.stack.pop()])
+
+    def _closed(self, elements: Sequence[_Element]) -> None:
+        """Record the closing of ``elements`` (innermost last) in the skeleton."""
+        for element in reversed(elements):
+            if element.in_skeleton:
+                self.skeleton.append(["/", element.depth, element.tag])
 
     def _context(self) -> tuple[bool, str | None, bool]:
         """(inside our section, innermost owner, inside a skipped element)."""
@@ -512,9 +535,17 @@ class _RendererParser(HTMLParser):
                 )
             else:
                 block = "/".join(_ID_PART.findall(match.group(2)))
+        in_skeleton = is_root or inside
+        if is_root:
+            self.root_depth = len(self.stack)
+        depth = len(self.stack) - self.root_depth if in_skeleton else 0
+        if in_skeleton:
+            self.skeleton.append(["<", depth, tag, ids])
         if tag in _VOID_TAGS or self_closing:
+            if in_skeleton:
+                self.skeleton.append(["/", depth, tag])
             return
-        element = _Element(tag, serial=self.serial)
+        element = _Element(tag, serial=self.serial, in_skeleton=in_skeleton, depth=depth)
         if is_root:
             element.role = "section"
             self.sections_seen += 1
@@ -567,6 +598,7 @@ class _RendererParser(HTMLParser):
                         )
                         owner = self.tables[table][0] if table is not None else ""
                         element.cell[1] = self.owner_chars.get(owner, 0)
+                self._closed(self.stack[index:])
                 del self.stack[index:]
                 return
 
@@ -645,6 +677,9 @@ def parse_renderer_section(page: str, section_number: str) -> RendererSection:
             (owner, position, tuple(tuple((a, b) for a, b in row) for row in rows))
             for owner, position, rows in parser.tables
         ),
+        structure_sha256=hashlib.sha256(
+            json.dumps(parser.skeleton, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        ).hexdigest(),
     )
 
 
@@ -663,6 +698,7 @@ def section_evidence(
         flush_paragraph_ids=parsed.flush_paragraph_ids,
         id_errors=parsed.id_errors,
         tables=parsed.tables,
+        structure_sha256=parsed.structure_sha256,
     )
 
 

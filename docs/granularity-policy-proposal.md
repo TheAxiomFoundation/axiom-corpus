@@ -327,8 +327,10 @@ the strict form eCFR prints (labels of letters and digits, full match, on a
 (including on or inside an editorial note or citation), or any element with
 two ids (the section's own block included), refuses the whole section and
 changes the evidence digest. Every table element, with its rows and cells,
-is recorded too, whatever text it holds, so any change of table structure
-changes the digest. A successor
+is recorded too, whatever text it holds, and the evidence holds a digest of
+the section's whole markup skeleton (elements, nesting and ids, no text), so
+a change of publisher markup with no text change also stops a rerun, by
+design. A successor
 scope carries a copy of the file it was confirmed against. The section body is
 then aligned with those digests. A top-level paragraph and all its
 subparagraphs are admitted only if every owned stretch of text is found, in

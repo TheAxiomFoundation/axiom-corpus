@@ -274,6 +274,64 @@ def test_a_prohibited_id_changes_the_evidence_digest(page: str) -> None:
     assert digest(page) != digest(ROOT_CLEAN)
 
 
+NESTED_BEFORE = (
+    '<div id="p-1.1(a)"><p>(a) X.</p>'
+    "<table><tr><td><table></table></td><td></td></tr></table></div>"
+    '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
+)
+NESTED_AFTER = NESTED_BEFORE.replace(
+    "<td><table></table></td><td></td>", "<td></td><td><table></table></td>"
+)
+
+
+def test_markup_structure_changes_the_evidence_digest() -> None:
+    # Review r6: an empty nested table moved to another cell. The paragraph is
+    # refused either way; the evidence must still change.
+    before, after = _evidence_for(NESTED_BEFORE), _evidence_for(NESTED_AFTER)
+    assert before.structure_sha256 != after.structure_sha256
+    assert before.content_sha256() != after.content_sha256()
+    # A text change inside a paragraph keeps the structure; the runs catch it.
+    text = _evidence_for(SIMPLE_PAGE.replace("First rule.", "First rules."))
+    assert text.structure_sha256 == _evidence_for(SIMPLE_PAGE).structure_sha256
+    assert text.text_runs != _evidence_for(SIMPLE_PAGE).text_runs
+    # White space between tags is not structure, and not text either.
+    spaced = SIMPLE_PAGE.replace("><", ">\n  <")
+    assert _evidence_for(spaced).content_sha256() == _evidence_for(SIMPLE_PAGE).content_sha256()
+    # Markup outside the section element is not the section's structure.
+    outside = '<div class="wrapper"><p>Other.</p></div>'
+    assert (
+        section_evidence(
+            SECTION, AS_OF, "https://example.invalid/renderer", "2026-01-02",
+            outside + _page(SIMPLE_PAGE), "1.1",
+        ).content_sha256()
+        == _evidence_for(SIMPLE_PAGE).content_sha256()
+    )
+
+
+def test_check_reports_a_markup_only_change(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import scripts.fetch_ecfr_paragraph_ids as fetcher
+    from axiom_corpus.corpus.ecfr_paragraphs import renderer_url, write_paragraph_id_evidence
+
+    provisions = _provisions_file(tmp_path, "(a) X.\n\n(b) Next.")
+    output = tmp_path / "evidence.json"
+    write_paragraph_id_evidence(
+        output,
+        ParagraphIdEvidence(
+            sections={
+                SECTION: section_evidence(
+                    SECTION, AS_OF, renderer_url("1", "1", "1.1", AS_OF), "2026-01-02",
+                    _page(NESTED_BEFORE), "1.1",
+                )
+            }
+        ),
+    )
+    argv = ["--provisions", str(provisions), "--output", str(output), "--delay", "0", "--check"]
+    monkeypatch.setattr(fetcher, "fetch_page", lambda url, **_: _page(NESTED_AFTER))
+    assert fetcher.main(argv) == 1
+    monkeypatch.setattr(fetcher, "fetch_page", lambda url, **_: _page(NESTED_BEFORE))
+    assert fetcher.main(argv) == 0
+
+
 def test_closing_tags_decide_ownership() -> None:
     parsed = parse_renderer_section(
         _page(
