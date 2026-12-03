@@ -197,25 +197,30 @@ class TestECFRParsing:
 
 
 def _fetch_section_bodies(converter, entry_point, title, requests):
+    regulations = _fetch_sections(converter, entry_point, title, requests)
+    return [(reg.cfr_cite, reg.full_text) for reg in regulations]
+
+
+def _fetch_sections(converter, entry_point, title, requests, *, as_of=None):
     if entry_point == "fetch_title":
-        regulations = list(converter.fetch_title(title, cache=False))
+        regulations = list(converter.fetch_title(title, as_of=as_of, cache=False))
     else:
         regulations = []
         for part, sections in requests.items():
             if entry_point == "fetch_part":
-                result = converter.fetch_part(title, part)
+                result = converter.fetch_part(title, part, as_of=as_of)
                 assert result.success
                 regulations.extend(result.regulations)
                 continue
             for section in sections:
-                result = converter.fetch(f"{title}/{part}.{section}")
+                result = converter.fetch(f"{title}/{part}.{section}", as_of=as_of)
                 if result.success:
                     assert result.regulation is not None
                     regulations.append(result.regulation)
                 else:
                     assert result.regulation is None
                     assert result.error == f"Section {title} CFR {part}.{section} not found in response"
-    return [(reg.cfr_cite, reg.full_text) for reg in regulations]
+    return regulations
 
 
 class TestECFRFetch:
@@ -267,6 +272,8 @@ class TestECFRFetch:
             "<P>Longer-numbered section text.</P></DIV8>"
         )
         sections = longer + exact if longer_first else exact + longer
+        if separator != ".":
+            sections = f'<DIV5 N="1" TYPE="PART">{sections}</DIV5>'
         converter = ECFRConverter()
         converter._client = Mock()
         response = converter._client.get.return_value
@@ -395,8 +402,9 @@ class TestECFRFetch:
         converter._client = Mock()
         converter._client.get.return_value.text = (
             "<ECFR>"
-            '<DIV8 N="1.401" TYPE="SECTION" NODE="a"><P>first</P></DIV8>'
-            '<DIV8 N="1.401" TYPE="SECTION" NODE="b"><P>first</P></DIV8>'
+            '<DIV8 N="1.401" TYPE="SECTION" NODE="a"><P>first body</P></DIV8>'
+            "Text outside the section subtree."
+            '<DIV8 NODE="a" TYPE="SECTION" N="1.401">\n  <P>first  body</P>\n</DIV8>'
             "</ECFR>"
         )
 
@@ -404,7 +412,7 @@ class TestECFRFetch:
 
         assert result.success
         assert [(reg.cfr_cite, reg.full_text) for reg in result.regulations] == [
-            ("26 CFR 1.401", "first")
+            ("26 CFR 1.401", "first body")
         ]
 
     @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
@@ -497,7 +505,7 @@ class TestECFRFetch:
                 <DIV5 N="53" TYPE="PART">
                   <DIV8 N="53.35" TYPE="SECTION"><P>unambiguous</P></DIV8>
                   <DIV8 N="53.36" TYPE="SECTION" NODE="a"><P>first body</P></DIV8>
-                  <DIV8 N="53.36" TYPE="SECTION" NODE="b"><P>{second_body}</P></DIV8>
+                  <DIV8 N="53.36" TYPE="SECTION" NODE="a"><P>{second_body}</P></DIV8>
                 </DIV5>
             """
             expected = [("36 CFR 53.35", "unambiguous")]
@@ -505,6 +513,158 @@ class TestECFRFetch:
                 expected.append(("36 CFR 53.36", "first body"))
             assert _fetch_section_bodies(converter, entry_point, 36, {53: ("35", "36")}) == expected
         assert "Skipping ambiguous eCFR section 36 CFR 53.36" in caplog.text
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize(
+        "part,sibling,identifier",
+        [
+            pytest.param(52, "35", "36 Reserved", id="partless"),
+            pytest.param(52, "52.35", "52. 36 [Reserved]", id="spaced"),
+            pytest.param(52, "52.35", "52.36 (Rule 36) Reserved", id="rule-number"),
+            pytest.param(53, "53.35", "52.36 Reserved", id="different-part"),
+        ],
+    )
+    def test_fetch_requires_whole_reserved_identifier(
+        self, entry_point, part, sibling, identifier, caplog
+    ):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        response = converter._client.get.return_value
+        response.text = f"""
+            <DIV5 N="{part}" TYPE="PART">
+              <DIV8 N="{sibling}" TYPE="SECTION"><P>sibling</P></DIV8>
+              <DIV8 N="{identifier}" TYPE="SECTION"><P>unsupported label</P></DIV8>
+            </DIV5>
+        """
+        requests = {52: ("35", "36")} if part == 52 else {53: ("35",), 52: ("36",)}
+        assert _fetch_section_bodies(converter, entry_point, 36, requests) == [
+            (f"36 CFR {part}.35", "sibling")
+        ]
+        assert f"Skipping unsupported eCFR section identifier {identifier!r}" in caplog.text
+
+        response.text = """
+            <DIV5 N="52" TYPE="PART">
+              <DIV8 N="52.36 Reserved" TYPE="SECTION"><P>whole label</P></DIV8>
+            </DIV5>
+        """
+        assert _fetch_section_bodies(converter, entry_point, 36, {52: ("36",)}) == [
+            ("36 CFR 52.36", "whole label")
+        ]
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    def test_fetch_unwrapped_sections_do_not_supply_evidence(self, entry_point, caplog):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = """
+            <ECFR>
+              <DIV8 N="52.35" TYPE="SECTION"><P>literal</P></DIV8>
+              <DIV8 N="52. 36" TYPE="SECTION"><P>unconfirmed spacing</P></DIV8>
+            </ECFR>
+        """
+        assert _fetch_section_bodies(converter, entry_point, 36, {52: ("35", "36")}) == [
+            ("36 CFR 52.35", "literal")
+        ]
+        assert "Skipping unsupported eCFR section identifier '52. 36'" in caplog.text
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize("reverse", [False, True], ids=["forward", "reverse"])
+    @pytest.mark.parametrize(
+        "second_node,first_extra,second_extra",
+        [
+            pytest.param("a", "<FP>20 percent.</FP>", "<FP>40 percent.</FP>", id="flush-paragraph"),
+            pytest.param("a", "<FP>The <I>rate</I></FP>", "<FP>The<I>rate</I></FP>", id="inline-space"),
+            pytest.param("b", "", "", id="attributes"),
+        ],
+    )
+    def test_fetch_conflicting_section_xml(
+        self, entry_point, reverse, second_node, first_extra, second_extra, caplog
+    ):
+        copies = [
+            f'<DIV8 N="52.36" TYPE="SECTION" NODE="{node}">'
+            f"<P>The rate is as follows.</P>{extra}</DIV8>"
+            for node, extra in [("a", first_extra), (second_node, second_extra)]
+        ]
+        if reverse:
+            copies.reverse()
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = (
+            f'<DIV5 N="52" TYPE="PART">{"".join(copies)}</DIV5>'
+        )
+
+        assert _fetch_section_bodies(converter, entry_point, 36, {52: ("36",)}) == []
+        assert "Skipping ambiguous eCFR section 36 CFR 52.36" in caplog.text
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize("reverse", [False, True], ids=["forward", "reverse"])
+    def test_fetch_duplicate_sections_with_conflicting_authority(self, entry_point, reverse, caplog):
+        section = '<DIV8 N="3809.1" TYPE="SECTION"><P>identical body</P></DIV8>'
+        authorities = (2, 1) if reverse else (1, 2)
+        parts = "".join(
+            f'<DIV5 N="3800" TYPE="PART"><AUTH>43 U.S.C. {number}</AUTH>{section}</DIV5>'
+            for number in authorities
+        )
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = f"<ECFR>{parts}</ECFR>"
+
+        assert _fetch_section_bodies(converter, entry_point, 43, {3809: ("1",)}) == []
+        assert "Skipping ambiguous eCFR section 43 CFR 3809.1" in caplog.text
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize("reverse", [False, True], ids=["forward", "reverse"])
+    def test_fetch_section_uses_its_own_part_authority_and_body(self, entry_point, reverse):
+        parts = [
+            '<DIV5 N="3808" TYPE="PART"><AUTH>43 U.S.C. 1</AUTH></DIV5>',
+            """
+            <DIV5 N="3800" TYPE="PART">
+              <AUTH>43 U.S.C. <I>2</I></AUTH>
+              <DIV8 N="3809.1" TYPE="SECTION">
+                <P>The rate is as follows.</P><FP>20 percent.</FP>
+              </DIV8>
+            </DIV5>
+            """,
+            '<DIV5 N="3809" TYPE="PART"><DIV8 N="3809.2" TYPE="SECTION">'
+            "<P>No source authority.</P></DIV8></DIV5>",
+        ]
+        if reverse:
+            parts.reverse()
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = f'<ECFR>{"".join(parts)}</ECFR>'
+
+        regulations = _fetch_sections(converter, entry_point, 43, {3809: ("1", "2")})
+        assert {reg.cfr_cite: (reg.authority, reg.full_text) for reg in regulations} == {
+            "43 CFR 3809.1": ("43 U.S.C. 2", "The rate is as follows.\n20 percent."),
+            "43 CFR 3809.2": ("", "No source authority."),
+        }
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize("historical", [True, False], ids=["as-of", "default"])
+    def test_fetch_identical_sections_across_midnight(self, entry_point, historical, caplog):
+        first_day = date(2026, 12, 2)
+        next_day = date(2026, 12, 3)
+        as_of = date(2026, 11, 30) if historical else None
+        copy = '<DIV8 N="52.36" TYPE="SECTION"><P>identical body</P></DIV8>'
+        other = '<DIV8 N="52.37" TYPE="SECTION"><P>distinct section</P></DIV8>'
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = (
+            f'<DIV5 N="52" TYPE="PART">{copy}{copy}{other}</DIV5>'
+        )
+
+        with patch("axiom_corpus.converters.ecfr.date") as mocked_date:
+            mocked_date.today.side_effect = [first_day] + [next_day] * 8
+            regulations = _fetch_sections(converter, entry_point, 36, {52: ("36",)}, as_of=as_of)
+
+        expected_sections = ["36"] if entry_point == "fetch" else ["36", "37"]
+        assert [reg.citation.section for reg in regulations] == expected_sections
+        snapshot_date = as_of or first_day
+        assert {reg.effective_date for reg in regulations} == {snapshot_date}
+        assert {reg.retrieved_at for reg in regulations} == {first_day}
+        assert f"/full/{snapshot_date.isoformat()}/" in converter._client.get.call_args.args[0]
+        mocked_date.today.assert_called_once_with()
+        assert "Skipping ambiguous eCFR section" not in caplog.text
 
     def test_fetch_heading_period(self):
         converter = ECFRConverter()
