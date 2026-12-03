@@ -46,8 +46,9 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    self-closing elements included, and so are those of the section's own
    block. Any other `p-` id in the section (a label such as `(a/b)`, an
    entity, a trailing newline, another section's number, a `p-` id on a
-   `br`) and any element with two `id` attributes, the section's block
-   included, is recorded as an id error. An id error is part of the digested
+   `br`, a `p-` id on or inside a skipped element such as an editorial note
+   or a citation) and any element with two `id` attributes, the section's
+   block included, is recorded as an id error. An id error is part of the digested
    evidence and refuses every paragraph of the section. Each piece
    of text belongs to the innermost paragraph block that holds it, so closing
    tags decide ownership. The page's section heading, source citation and
@@ -57,9 +58,9 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    with one owner (an id, or the section itself). Per run it keeps the length
    and a 128-bit SHA-256 digest of the normalized text (NFKC per character,
    white space and `|` removed), a second digest with `|` kept when the page
-   prints a `|`, and where the run's text is table-cell text: one range of
-   normalized characters per stretch of cells of one table. No source text is
-   stored.
+   prints a `|`, and the run's table cells (each cell's range of normalized
+   characters, with its table and row), so a changed cell boundary or row
+   changes the evidence digest. No source text is stored.
 2. **Alignment.** The section body, up to its first section note, is
    normalized the same way. Each top-level paragraph's runs are checked in
    order at their place: right after the verified block before it, or else at
@@ -73,16 +74,18 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    `start_found_more_than_once`, `ecfr_publishes_an_id_twice`,
    `block_nesting_differs_from_id`, `paragraph_printed_in_separate_places`,
    `block_has_no_text`, `boundary_does_not_map_to_one_place_in_body`,
-   `renderer_page_has_an_invalid_paragraph_id`).
+   `renderer_page_has_an_invalid_paragraph_id`, `paragraph_holds_a_table`).
+   A top-level paragraph whose text includes any table cell is refused: the
+   stored body's `|` cell separators are not checked against the cells
+   (fail closed).
    Every character the comparison leaves out, other than white space, must
    belong to exactly one own span, or the top-level paragraph is refused. A
    `|` is any character whose NFKC form holds one (U+FF5C, for example). A
    block boundary that falls inside one original character (a ligature such
    as `ﬁ`, which normalizes to two characters), or that has a `|` next to it,
    refuses the top-level paragraph. Inside a run, a `|` in the body must be
-   one the page prints (checked with the second digest), or a table-cell
-   separator between two characters of one stretch of table cells; a `|` in
-   prose next to a table is refused.
+   one the page prints (checked with the second digest); any other `|`
+   refuses the top-level paragraph.
 3. **Rows.** An admitted block's row body runs from its first run to the last
    run of its subtree. `metadata.own_char_spans` lists the block's own runs.
    Closing text after a subparagraph is a later own span of the parent, as
@@ -94,10 +97,9 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    Note:`, `Effective Date Note:` or `For Federal Register citations affecting
    §` to the end of the body belongs to the section. Alignment stops before
    it, so no row holds it.
-5. **Flush text and tables** follow eCFR's blocks, because the runs do. A row
-   whose block holds an unlabeled flush paragraph sets
-   `metadata.contains_flush_paragraph`. Labels inside table cells (7 CFR
-   273.18) have no eCFR id, so they are not rows.
+5. **Flush text** follows eCFR's blocks, because the runs do. A row whose
+   block holds an unlabeled flush paragraph sets
+   `metadata.contains_flush_paragraph`. Tables: see rule 2.
 6. **No change to existing structure.** A section that already has any row
    below it keeps exactly that structure. A new path never names an existing
    row, and every successor row keeps its predecessor's id and body.
@@ -106,8 +108,13 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    (`paragraph_unit_rules`, `paragraph_evidence`, `own_char_end`,
    `own_char_spans`, `contains_flush_paragraph`, or a `corpus:span_of`
    identifier). Such a row must name a known `paragraph_unit_rules`
-   (`ecfr-paragraph-units/1.0.0`); otherwise every reader fails instead of
-   treating it as an ordinary row. `parent_body_sha256`, `char_start` and
+   (`ecfr-paragraph-units/1.0.0`); otherwise materialisation, `generate_anchors`, `generate_anchors_for_provision`, `generate_asserted_descendant_anchors`, the Supabase projection and the query client's row reader fail instead of
+   treating it as an ordinary row. The query client's reader checks the
+   projected `corpus:span_of` and `corpus:paragraph_unit_rules` identifiers
+   the same way. Before any section is examined, every such row in the scope
+   must lie below the eCFR section its `assertion_frontier` names (and its
+   `corpus:span_of`, when present, must name the same section); a row
+   anywhere else fails the run. `parent_body_sha256`, `char_start` and
    `confidence` do not mark these rows, because the July recovery scope's 380
    inferred rows carry them too. Each row records the
    section body digest (`parent_body_sha256`) and the digest of the section's
@@ -131,11 +138,11 @@ locked (`content-check <scope> --update-baseline`), so the entry belongs to
 the signing step; a baseline entry for an unlocked scope would fail the
 baseline check.
 
-In 7 CFR part 273 six top-level paragraphs are refused, each for a reason in
-the stored body or in eCFR's ids: 273.2(i) and 273.21(j) (the stored body
-lacks a flush paragraph that eCFR prints), 273.4(a) and (c) (the stored body
-prints footnote text inline), 273.8(e) (eCFR prints `(e)(2)(iv)` twice) and
-273.8(h) (the stored body lacks a table that eCFR prints).
+In 7 CFR part 273 thirteen top-level paragraphs are refused: 273.2(i) and
+273.21(j) (the stored body lacks a flush paragraph that eCFR prints),
+273.4(a) and (c) (the stored body prints footnote text inline), 273.8(e)
+(eCFR prints `(e)(2)(iv)` twice), and 273.8(h) and 273.18(b), (c), (d), (e),
+(f), (g) and (k) (they hold tables).
 
 ## Identity changes
 
@@ -189,6 +196,8 @@ the section row has identifiers.
   with its body anywhere in the result, so no text is repeated.
 - `search` leaves paragraph rows out by default before `limit` applies: it
   reads further pages until it has `limit` other rows or the matches end.
+  So a `limit` above the server's 1,000-row cap can now return more than
+  1,000 rows; that is intended.
   `include_spans=True` makes the same request as before. The other query
   methods either take these rules (`get_by_citation` calls
   `get_section_with_children`) or return one exact row (`get_section`) or

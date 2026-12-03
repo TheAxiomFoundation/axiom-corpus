@@ -323,18 +323,20 @@ id (for example `<div id="p-273.11(c)(1)">`) and the text that block owns.
 `sources/ecfr-paragraph-ids/`, the ids, how the blocks nest, and a digest and
 length of each owned stretch of text; no source text is stored. Only ids of
 the strict form eCFR prints (labels of letters and digits, full match, on a
-`div`) are accepted. Any other paragraph id on any element in the section, or
-any element with two ids (the section's own block included), refuses the
-whole section and changes the evidence digest. A successor
+`div`) are accepted. Any other paragraph id on any element in the section
+(including on or inside an editorial note or citation), or any element with
+two ids (the section's own block included), refuses the whole section and
+changes the evidence digest. Table cells and rows are recorded too, so a
+changed cell boundary or row changes the digest. A successor
 scope carries a copy of the file it was confirmed against. The section body is
 then aligned with those digests. A top-level paragraph and all its
 subparagraphs are admitted only if every owned stretch of text is found, in
 order, at one unambiguous place, the text right after the paragraph is
-verified, no id in it is printed twice, its blocks nest as their ids say, and
-every character the comparison leaves out other than white space belongs to
-exactly one own span: no boundary inside one character, no `|` (or character
-NFKC maps to `|`) next to a boundary, and a `|` inside a run only where the
-page prints it or between cells of one table. Each
+verified, no id in it is printed twice, its blocks nest as their ids say, it
+holds no table, and every character the comparison leaves out other than
+white space belongs to exactly one own span: no boundary inside one
+character, no `|` (or character NFKC maps to `|`) next to a boundary, and a
+`|` inside a run only where the page prints it. Each
 row's start, own text and end are where the publisher's blocks were found. Anything else gives no rows for that whole top-level paragraph. A label
 parser never decides a boundary, and a section with no evidence gets no
 paragraph rows. The details are in
@@ -369,7 +371,9 @@ digest (`parent_body_sha256`) and the digest of the section's evidence
 without its retrieval date (`paragraph_evidence.content_sha256`). A row that carries any key only these rows carry
 (`paragraph_evidence`, `own_char_end`, `own_char_spans`,
 `contains_flush_paragraph`, `paragraph_unit_rules`, a `corpus:span_of`
-identifier) but no known `paragraph_unit_rules` makes every reader fail. When
+identifier) but no known `paragraph_unit_rules` makes materialisation, `generate_anchors`, `generate_anchors_for_provision`, `generate_asserted_descendant_anchors`, the Supabase projection and the query client's row reader fail.
+Every such row must lie below the section its `assertion_frontier` names, or
+the run fails. When
 a scope already has paragraph rows below a section, a later run fails if the section
 body changed, if no evidence is supplied for that section (the evidence must
 be kept for every section that has rows), if the supplied evidence differs

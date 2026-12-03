@@ -14,10 +14,11 @@ The publisher's structure decides every boundary; no label is guessed:
    attributes do not, and each piece of text belongs to the innermost
    paragraph block that holds it (closing tags matter). Attribute values are
    decoded once; a paragraph id must fully match the strict form eCFR prints,
-   on a ``div``. Any other paragraph id on any element of the section (void
-   and self-closing ones included), or a repeated ``id`` attribute (the
-   section's own block included), is an id error, which is part of the
-   evidence and refuses the section. The evidence keeps,
+   on a ``div``. Any other paragraph id on any element of the section (void,
+   self-closing and skipped ones included, and anything inside a skipped
+   element), or a repeated ``id`` attribute (the section's own block
+   included), is an id error, which is part of the evidence and refuses the
+   section. Table cells and rows are recorded with each run. The evidence keeps,
    per section, the paragraph ids in document order, each block's parent
    block, and the section's text as a sequence of *runs*: maximal stretches of
    text with one owner (a paragraph id, or the section itself). For each run
@@ -28,10 +29,10 @@ The publisher's structure decides every boundary; no label is guessed:
    its start is unambiguous, every run of it and of its subparagraphs matches,
    the text right after it is verified as the start of the next block (or the
    end of the section text), no id in it is printed twice, its blocks nest
-   as their ids say, and every character the comparison leaves out other
-   than white space belongs to exactly one own span (no boundary inside one
-   character or next to a ``|``; a ``|`` inside a run only where the page
-   prints it or between cells of one table). Otherwise the whole top-level paragraph gets no rows; the
+   as their ids say, it holds no table, and every character the comparison
+   leaves out other than white space belongs to exactly one own span (no
+   boundary inside one character or next to a ``|``; a ``|`` inside a run
+   only where the page prints it). Otherwise the whole top-level paragraph gets no rows; the
    section row still holds its text.
 3. **Rows.** An admitted block's row body runs from its first run to the last
    run of its subtree. ``metadata.own_char_spans`` lists the block's own runs,
@@ -44,7 +45,8 @@ The publisher's structure decides every boundary; no label is guessed:
 A section that already has rows below it keeps exactly that structure. If the
 rows below it were made here, the evidence they were made from must be
 supplied, and they must still equal, field by field, the rows that the section
-body and that evidence give (:func:`materialize_paragraph_records`).
+body and that evidence give. Every such row must lie below the section its
+``assertion_frontier`` names (:func:`materialize_paragraph_records`).
 
 The section rows themselves are never changed: their ids, bodies and every
 other field are inputs here, not outputs.
@@ -52,7 +54,6 @@ other field are inputs here, not outputs.
 
 from __future__ import annotations
 
-import bisect
 import hashlib
 import json
 import re
@@ -101,6 +102,7 @@ REASON_SPLIT_BLOCK = "paragraph_printed_in_separate_places"
 REASON_EMPTY_BLOCK = "block_has_no_text"
 REASON_UNFAITHFUL_EDGE = "boundary_does_not_map_to_one_place_in_body"
 REASON_INVALID_ID = "renderer_page_has_an_invalid_paragraph_id"
+REASON_TABLE = "paragraph_holds_a_table"
 
 # A section note starts a block that eCFR renders outside every paragraph.
 _SECTION_NOTE = re.compile(
@@ -114,8 +116,8 @@ _ID_PART = re.compile(r"\(([0-9A-Za-z]+)\)")
 #: The stored body separates table cells with ``|``; the renderer page uses
 #: markup. A run's digest leaves ``|`` out (any character NFKC maps to one),
 #: a run whose page text prints ``|`` also records a digest with it
-#: (``TextRun.pipes_digest``), and ``TextRun.table_spans`` says where a body
-#: ``|`` may be a cell separator.
+#: (``TextRun.pipes_digest``). ``TextRun.table_cells`` records the page's table
+#: cells and rows; a top-level paragraph with any table text is refused.
 _PIPE = "|"
 # Elements whose text is not section text: headings, the source citation,
 # editorial notes and scripts.
@@ -194,12 +196,14 @@ class TextRun:
     digest: str
     #: Digest of the normalized text with ``|``, only when the page prints one.
     pipes_digest: str | None = None
-    #: Where the run's text is table-cell text on the page: ``[start, end)``
-    #: in the run's normalized characters (without ``|``), one range per
-    #: stretch of cells of one table. Only between two characters of one such
-    #: range may the stored body hold a ``|`` cell separator the page does not
-    #: print.
-    table_spans: tuple[tuple[int, int], ...] = ()
+    #: The run's table cells on the page, in document order:
+    #: ``(start, end, table, row)`` with ``[start, end)`` in the run's
+    #: normalized characters (without ``|``) and ``table``/``row`` numbered from
+    #: 0 within the run. A changed cell boundary or row changes the evidence
+    #: digest. A top-level paragraph with any table text is not admitted: the
+    #: stored body's cell separators cannot be checked against these cells
+    #: reliably.
+    table_cells: tuple[tuple[int, int, int, int], ...] = ()
 
     def to_list(self) -> list[Any]:
         return [
@@ -207,7 +211,7 @@ class TextRun:
             self.chars,
             self.digest,
             self.pipes_digest,
-            [list(span) for span in self.table_spans],
+            [list(cell) for cell in self.table_cells],
         ]
 
     @classmethod
@@ -219,7 +223,9 @@ class TextRun:
             chars=int(data[1]),
             digest=str(data[2]),
             pipes_digest=None if data[3] is None else str(data[3]),
-            table_spans=tuple((int(start), int(end)) for start, end in data[4]),
+            table_cells=tuple(
+                (int(start), int(end), int(table), int(row)) for start, end, table, row in data[4]
+            ),
         )
 
     @classmethod
@@ -228,7 +234,7 @@ class TextRun:
         owner: str,
         text_with_pipes: str,
         *,
-        table_spans: Sequence[tuple[int, int]] = (),
+        table_cells: Sequence[tuple[int, int, int, int]] = (),
     ) -> TextRun:
         text = text_with_pipes.replace(_PIPE, "")
         return cls(
@@ -236,7 +242,7 @@ class TextRun:
             chars=len(text),
             digest=run_digest(text),
             pipes_digest=run_digest(text_with_pipes) if _PIPE in text_with_pipes else None,
-            table_spans=tuple(table_spans),
+            table_cells=tuple(table_cells),
         )
 
 
@@ -408,7 +414,8 @@ class _RendererParser(HTMLParser):
         self.ids: list[str] = []
         self.parents: list[str] = []
         self.flush: list[str] = []
-        # [owner, normalized text with "|", [[start, end, table serial], ...],
+        # [owner, normalized text with "|",
+        #  [[start, end, table serial, row serial, cell serial], ...],
         #  length of the text without "|"]
         self.runs: list[list[Any]] = []
         self.id_errors: list[str] = []
@@ -452,15 +459,20 @@ class _RendererParser(HTMLParser):
             and self.section_number in ids
             and not self_closing
         )
+        is_skip = not is_root and (tag in _SKIP_TAGS or bool(classes & _SKIP_CLASSES))
         if (is_root or inside) and len(ids) > 1:
             self.id_errors.append(f"<{tag}> has {len(ids)} id attributes: {ids!r}")
         block: str | None = None
+        # A paragraph id on a skipped element (an editorial note, a citation,
+        # a heading) or inside one is an id error: the text there is not
+        # section text, so the id cannot name a paragraph.
         if not is_root and inside and first_id is not None and first_id.startswith("p-"):
             match = _PARAGRAPH_ID.fullmatch(first_id)
             if (
                 tag != "div"
                 or self_closing
                 or skipped
+                or is_skip
                 or match is None
                 or match.group(1) != self.section_number
             ):
@@ -476,7 +488,7 @@ class _RendererParser(HTMLParser):
         if is_root:
             element.role = "section"
             self.sections_seen += 1
-        elif tag in _SKIP_TAGS or classes & _SKIP_CLASSES:
+        elif is_skip:
             element.role = "skip"
         elif block is not None:
             element.role = "block"
@@ -506,28 +518,45 @@ class _RendererParser(HTMLParser):
         text = normalize_text(data, keep_pipes=True)
         if not text:
             return
-        # The innermost table, when the text is in one of its cells.
-        table = None
+        # The innermost cell, with its row and table, when the text is in one.
+        cell = row = table = None
         for element in reversed(self.stack):
-            if element.tag in {"td", "th"} and table is None:
-                table = -1
-            if element.tag == "table" and table == -1:
+            if element.tag in {"td", "th"} and cell is None:
+                cell = element.serial
+            elif element.tag == "tr" and cell is not None and row is None:
+                row = element.serial
+            elif element.tag == "table" and cell is not None:
                 table = element.serial
                 break
-        if table == -1:
-            table = None
         if not (self.runs and self.runs[-1][0] == owner):
             self.runs.append([owner, "", [], 0])
         run = self.runs[-1]
         start = run[3]
         run[1] += text
         run[3] = end = start + len(text.replace(_PIPE, ""))
-        if table is not None and end > start:
-            spans = run[2]
-            if spans and spans[-1][2] == table and spans[-1][1] == start:
-                spans[-1][1] = end
+        if cell is not None and end > start:
+            cells = run[2]
+            if cells and cells[-1][4] == cell and cells[-1][1] == start:
+                cells[-1][1] = end
             else:
-                spans.append([start, end, table])
+                cells.append([start, end, table or 0, row or 0, cell])
+
+
+def _renumbered_cells(cells: Sequence[Sequence[int]]) -> list[tuple[int, int, int, int]]:
+    """Cells with their table and row numbered from 0 in order of appearance."""
+    tables: dict[int, int] = {}
+    rows: dict[int, int] = {}
+    out = []
+    for start, end, table, row, _ in cells:
+        out.append(
+            (
+                start,
+                end,
+                tables.setdefault(table, len(tables)),
+                rows.setdefault(row, len(rows)),
+            )
+        )
+    return out
 
 
 def parse_renderer_section(page: str, section_number: str) -> RendererSection:
@@ -547,10 +576,8 @@ def parse_renderer_section(page: str, section_number: str) -> RendererSection:
         paragraph_ids=tuple(parser.ids),
         block_parents=tuple(parser.parents),
         text_runs=tuple(
-            TextRun.from_text(
-                owner, text, table_spans=[(start, end) for start, end, _ in spans]
-            )
-            for owner, text, spans, _ in parser.runs
+            TextRun.from_text(owner, text, table_cells=_renumbered_cells(cells))
+            for owner, text, cells, _ in parser.runs
         ),
         flush_paragraph_ids=tuple(parser.flush),
         id_errors=tuple(parser.id_errors),
@@ -659,24 +686,20 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
         return not any(_normal_chars(char, keep_pipes=True) for char in region[left:right])
 
     def faithful_pipes(begin: int, stop: int, run: TextRun) -> bool:
-        """Every ``|`` inside a run is the page's own, or a separator between table cells.
+        """Every ``|`` inside a run is the page's own.
 
         A ``|`` is any character whose NFKC form holds one, as in the
         comparison. When the page prints a ``|`` in the run, the body's text
-        with ``|`` kept must be the page's. Otherwise each ``|`` in the body
-        must lie between two characters of one stretch of table cells.
+        with ``|`` kept must be the page's; otherwise the body may hold none.
+        (A run with table text never gets here: its paragraph is refused.)
         """
         start, end = offsets[begin], offsets[stop - 1] + 1
         if run.pipes_digest is not None:
             text = normalize_text(region[start:end], keep_pipes=True)
             return run_digest(text) == run.pipes_digest
-        for index in range(start, end):
-            if _PIPE not in unicodedata.normalize("NFKC", region[index]):
-                continue
-            position = bisect.bisect_left(offsets, index, begin, stop) - begin
-            if not any(low < position < high for low, high in run.table_spans):
-                return False
-        return True
+        return not any(
+            _PIPE in unicodedata.normalize("NFKC", char) for char in region[start:end]
+        )
 
     refused: dict[str, str] = {}
     if evidence.id_errors:
@@ -711,6 +734,8 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
         if group.key and group.key in seen_keys:
             refused.setdefault(group.key, REASON_SPLIT_BLOCK)
         seen_keys.add(group.key)
+        if group.key and any(run.table_cells for _, run in group.runs):
+            refused.setdefault(group.key, REASON_TABLE)
 
     previous_end: int | None = 0
     for group in groups:
@@ -1121,13 +1146,33 @@ def materialize_paragraph_records(
     if len(existing) != len(rows):
         raise ValueError("scope has duplicate citation paths")
     result = MaterializedParagraphs()
+    # Every marked row is checked against its own section first, wherever its
+    # path is: a row moved outside its section must not escape the check.
+    sections = {row.citation_path: row for row in rows if is_ecfr_section(row)}
+    marked: dict[str, list[ProvisionRecord]] = {}
+    for row in rows:
+        if not is_ecfr_paragraph_row(row):
+            continue
+        frontier = (row.metadata or {}).get("assertion_frontier")
+        span_of = (row.identifiers or {}).get("corpus:span_of")
+        if (
+            not isinstance(frontier, str)
+            or frontier not in sections
+            or not row.citation_path.startswith(frontier + "/")
+            or (span_of is not None and span_of != frontier)
+        ):
+            raise ValueError(
+                f"{row.citation_path}: paragraph row is not below an eCFR section of this "
+                f"scope named by its assertion_frontier ({frontier!r})"
+            )
+        marked.setdefault(frontier, []).append(row)
     for section in rows:
         if not is_ecfr_section(section):
             continue
         prefix = section.citation_path + "/"
         below = [record for record in rows if record.citation_path.startswith(prefix)]
         if below:
-            ours = [record for record in below if is_ecfr_paragraph_row(record)]
+            ours = marked.get(section.citation_path, [])
             if ours:
                 if len(ours) != len(below):
                     raise ValueError(

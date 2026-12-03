@@ -36,6 +36,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     REASON_PUBLISHED_TWICE,
     REASON_START_AMBIGUOUS,
     REASON_START_NOT_FOUND,
+    REASON_TABLE,
     REASON_TEXT_DIFFERS,
     REASON_TRAILING_TEXT,
     REASON_UNFAITHFUL_EDGE,
@@ -53,6 +54,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     materialize_paragraph_records,
     parse_renderer_section,
     section_evidence,
+    section_paragraph_records,
     section_paragraph_units,
 )
 from axiom_corpus.corpus.io import load_provisions
@@ -69,7 +71,8 @@ PART_273_SCOPES = (SNAP_273, RECOVERY)
 SECTION = "us/regulation/1/1/1"
 AS_OF = "2026-01-01"
 
-# Rows the two successors add, by section (the dry run of 2026-12-03).
+# Rows the two successors add, by section (the dry run of 2026-12-03,
+# review round 4: top-level paragraphs with tables are refused).
 EXPECTED_ROWS = {
     "us/regulation/7/273/1": 44,
     "us/regulation/7/273/2": 335,
@@ -88,7 +91,7 @@ EXPECTED_ROWS = {
     "us/regulation/7/273/15": 78,
     "us/regulation/7/273/16": 124,
     "us/regulation/7/273/17": 26,
-    "us/regulation/7/273/18": 147,
+    "us/regulation/7/273/18": 67,
     "us/regulation/7/273/20": 3,
     "us/regulation/7/273/21": 152,
     "us/regulation/7/273/23": 53,
@@ -214,6 +217,34 @@ def test_an_invalid_or_ambiguous_paragraph_id_refuses_the_section(block: str) ->
 
 
 ROOT_CLEAN = '<div class="section" id="1.1"><div id="p-1.1(a)"><p>(a) Parent.</p></div></div>'
+
+
+@pytest.mark.parametrize("skip_class", ["editorial-note", "citation"])
+def test_a_paragraph_id_on_a_skipped_element_refuses_the_section(skip_class: str) -> None:
+    # Review r4 finding 2: the id is on the skipped element itself.
+    clean = '<div class="section" id="1.1"><div id="p-1.1(a)"><p>(a) Rule.</p>{}</div></div>'
+    note_without_id = f'<div class="{skip_class}">Note.</div>'
+    note_with_id = f'<div class="{skip_class}" id="p-1.1(a)">Note.</div>'
+    plain = parse_renderer_section(clean.format(note_without_id), "1.1")
+    marked = parse_renderer_section(clean.format(note_with_id), "1.1")
+    assert plain.id_errors == ()
+    assert marked.id_errors
+    assert marked.paragraph_ids == ("a",)
+
+    def digest(html: str) -> str:
+        return section_evidence(
+            SECTION, AS_OF, "https://example.invalid/renderer", "2026-01-02", html, "1.1"
+        ).content_sha256()
+
+    assert digest(clean.format(note_with_id)) != digest(clean.format(note_without_id))
+    units, outcome = section_paragraph_units(
+        _section("(a) Rule."),
+        section_evidence(
+            SECTION, AS_OF, "https://example.invalid/renderer", "2026-01-02",
+            clean.format(note_with_id), "1.1",
+        ),
+    )
+    assert units == [] and dict(outcome.refused) == {"a": REASON_INVALID_ID}
 
 
 def test_a_section_root_with_two_ids_is_refused() -> None:
@@ -439,19 +470,41 @@ def test_a_pipe_outside_a_table_that_the_page_does_not_print_is_refused() -> Non
     assert outcome.refused == (("a", REASON_UNFAITHFUL_EDGE),)
 
 
-def test_table_text_does_not_excuse_pipes_in_prose() -> None:
-    # Review r3 finding 1: the run holds table text, but "|x|" is prose.
-    body = "(a) Pay |x|.\n\nAmount | Months\n\n(b) Next."
-    page = (
-        '<div id="p-1.1(a)"><p>(a) Pay x.</p>'
-        "<table><tr><td>Amount</td><td>Months</td></tr></table></div>"
-        '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
-    )
-    units, outcome = section_paragraph_units(_section(body), _evidence_for(page))
-    assert outcome.refused == (("a", REASON_UNFAITHFUL_EDGE),)
-    assert [unit.paragraph_id for unit in units] == ["b"]
-    rows = _rows("(a) Pay x.\n\nAmount | Months\n\n(b) Next.", page)
-    assert rows["a"].body == "(a) Pay x.\n\nAmount | Months"
+TABLE_PAGE = (
+    '<div id="p-1.1(a)"><p>(a) Amounts:</p>'
+    "<table><tr><td>1</td><td>23</td></tr></table></div>"
+    '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
+)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        # Review r4 finding 1: separators where the page has no cell boundary.
+        "(a) Amounts:\n\n12 | 3\n\n(b) Next.",
+        # Separators where the page has them: still refused (fail closed).
+        "(a) Amounts:\n\n1 | 23\n\n(b) Next.",
+        # Review r3 finding 1: "|x|" in prose next to a table.
+        "(a) Amounts: |x|\n\n1 | 23\n\n(b) Next.",
+    ],
+)
+def test_a_top_level_paragraph_with_a_table_is_refused(body: str) -> None:
+    units, outcome = section_paragraph_units(_section(body), _evidence_for(TABLE_PAGE))
+    assert outcome.refused == (("a", REASON_TABLE),)
+    assert [body[unit.char_start : unit.char_end] for unit in units] == ["(b) Next."]
+
+
+@pytest.mark.parametrize(
+    "changed",
+    [
+        # Cell boundary moved: 1 | 23 becomes 12 | 3.
+        TABLE_PAGE.replace("<td>1</td><td>23</td>", "<td>12</td><td>3</td>"),
+        # Second cell moved onto another row.
+        TABLE_PAGE.replace("<td>1</td><td>23</td>", "<td>1</td></tr><tr><td>23</td>"),
+    ],
+)
+def test_a_changed_table_cell_or_row_changes_the_evidence(changed: str) -> None:
+    assert _evidence_for(changed).content_sha256() != _evidence_for(TABLE_PAGE).content_sha256()
 
 
 def test_a_fullwidth_vertical_line_counts_as_a_pipe() -> None:
@@ -466,18 +519,14 @@ def test_a_fullwidth_vertical_line_counts_as_a_pipe() -> None:
     assert [unit.paragraph_id for unit in units] == ["b"]
 
 
-def test_section_notes_and_table_pipes() -> None:
+def test_section_notes_stay_with_the_section() -> None:
     body = (
-        "(a) Amounts:\n\nAmount | Months\n$0 to 249 | 1\n\n(b) End.\n\n"
+        "(a) Amounts are set.\n\n(b) End.\n\n"
         "For Federal Register citations affecting § 1.1, see the List."
     )
-    page = (
-        '<div id="p-1.1(a)"><p>(a) Amounts:</p><table><tr><td>Amount</td><td>Months</td></tr>'
-        "<tr><td>$0 to 249</td><td>1</td></tr></table></div>"
-        '<div id="p-1.1(b)"><p>(b) End.</p></div>'
-    )
+    page = '<div id="p-1.1(a)"><p>(a) Amounts are set.</p></div><div id="p-1.1(b)"><p>(b) End.</p></div>'
     rows = _rows(body, page)
-    assert rows["a"].body == "(a) Amounts:\n\nAmount | Months\n$0 to 249 | 1"
+    assert rows["a"].body == "(a) Amounts are set."
     assert rows["b"].body == "(b) End."
 
 
@@ -489,16 +538,24 @@ def test_derived_metadata_never_leaks_from_the_section() -> None:
         '<div id="p-1.1(a)(2)"><p>(2) Second.</p></div></div>'
         '<div id="p-1.1(b)"><p>(b) End.</p></div>'
     )
-    rows = _rows(
+    section = _section(
         body,
-        page,
         metadata={
             "own_char_end": 99999,
             "contains_flush_paragraph": True,
             "confidence": "label_inferred",
+            "char_end": 99999,
             "kept": "yes",
         },
     )
+    # A scope with such a section fails closed: its metadata carries
+    # paragraph-unit keys without a rule version.
+    with pytest.raises(ValueError, match="paragraph-unit keys"):
+        materialize_paragraph_records(
+            [section], ParagraphIdEvidence(sections={SECTION: _evidence_for(page)})
+        )
+    made, _ = section_paragraph_records(section, _evidence_for(page))
+    rows = {row.citation_path.removeprefix(SECTION + "/"): row for row in made}
     metadata = rows["a"].metadata or {}
     assert "own_char_end" not in metadata
     assert metadata["own_char_spans"] == []
@@ -509,6 +566,7 @@ def test_derived_metadata_never_leaks_from_the_section() -> None:
         assert "contains_flush_paragraph" not in row_metadata
         assert row_metadata["confidence"] == CONFIDENCE_MACHINE_ASSERTED
         assert row_metadata["kept"] == "yes"
+        assert row_metadata["char_end"] != 99999
 
 
 def test_rows_use_path_only_ids_and_name_their_parent() -> None:
@@ -639,6 +697,20 @@ def test_existing_paragraph_rows_must_match_their_evidence_and_section() -> None
             generate_anchors([section, stripped])
         with pytest.raises(ValueError, match="paragraph-unit keys"):
             provision_to_supabase_row(stripped)
+    # Review r4 finding 3: a marked row moved outside its section's path is
+    # checked against its assertion_frontier, not skipped.
+    moved_path = "us/regulation/1/9/9/a"
+    moved = ProvisionRecord.from_mapping(
+        {**a.to_mapping(), "citation_path": moved_path, "id": deterministic_provision_id(moved_path)}
+    )
+    with pytest.raises(ValueError, match="not below an eCFR section"):
+        materialize_paragraph_records([section, moved, b], first)
+    other_section = ProvisionRecord.from_mapping(
+        {**section.to_mapping(), "citation_path": "us/regulation/1/9/9",
+         "id": deterministic_provision_id("us/regulation/1/9/9")}
+    )
+    with pytest.raises(ValueError, match="not below an eCFR section"):
+        materialize_paragraph_records([section, other_section, moved, b], first)
     # Evidence must be kept for every section that has paragraph rows.
     with pytest.raises(ValueError, match="no evidence was supplied"):
         materialize_paragraph_records([section, *made], ParagraphIdEvidence(sections={}))
@@ -707,6 +779,23 @@ def _rule(record: ProvisionRecord) -> Rule:
         citation_path=record.citation_path,
         identifiers=projected["identifiers"],  # type: ignore[arg-type]
     )
+
+
+def test_the_query_reader_refuses_an_unknown_span_rule_version() -> None:
+    # Review r4 finding 4.
+    _, rows = _simple_rows()
+    projected = provision_to_supabase_row(rows[0])
+    query = SupabaseQuery(url="https://test.supabase.co", anon_key="test-key")
+    assert query._to_rule(projected).span_of == SECTION
+    identifiers = dict(projected["identifiers"])  # type: ignore[call-overload]
+    for change in ({"corpus:paragraph_unit_rules": "ecfr-paragraph-units/9.9.9"}, None):
+        broken = dict(identifiers)
+        if change is None:
+            broken.pop("corpus:paragraph_unit_rules")
+        else:
+            broken.update(change)
+        with pytest.raises(ValueError, match="span identifiers"):
+            query._to_rule({**projected, "identifiers": broken})
 
 
 def test_section_text_does_not_repeat_paragraph_rows() -> None:
@@ -879,19 +968,22 @@ def test_rows_by_section_match_the_dry_run(part_273_result) -> None:  # type: ig
     rows, _ = part_273_result
     counts = Counter(row.metadata["assertion_frontier"] for row in rows.values())
     assert dict(counts) == EXPECTED_ROWS
-    assert sum(counts.values()) == 2413
+    assert sum(counts.values()) == 2333
 
 
 def test_refused_top_level_paragraphs(part_273_result) -> None:  # type: ignore[no-untyped-def]
-    # Each refusal has a cause in the stored body or in eCFR's ids:
-    # 273.2(i) and 273.21(j): the body lacks a flush paragraph eCFR prints;
-    # 273.4(a), (c): the body prints footnote text inline; 273.8(e): eCFR
-    # prints (e)(2)(iv) twice; 273.8(h): the body lacks a table eCFR prints.
+    # Each refusal has a cause in the stored body, in eCFR's ids or in the
+    # table rule: 273.2(i) and 273.21(j): the body lacks a flush paragraph
+    # eCFR prints; 273.4(a), (c): the body prints footnote text inline;
+    # 273.8(e): eCFR prints (e)(2)(iv) twice; 273.8(h) and seven paragraphs of
+    # 273.18 hold tables.
     _, refused = part_273_result
+    tables = tuple((key, REASON_TABLE) for key in "bcdefgk")
     assert refused == {
         "us/regulation/7/273/2": (("i", REASON_TEXT_DIFFERS),),
         "us/regulation/7/273/4": (("a", REASON_TEXT_DIFFERS), ("c", REASON_TEXT_DIFFERS)),
-        "us/regulation/7/273/8": (("e", REASON_PUBLISHED_TWICE), ("h", REASON_TEXT_DIFFERS)),
+        "us/regulation/7/273/8": (("e", REASON_PUBLISHED_TWICE), ("h", REASON_TABLE)),
+        "us/regulation/7/273/18": tables,
         "us/regulation/7/273/21": (("j", REASON_TEXT_DIFFERS),),
     }
 
@@ -1138,7 +1230,7 @@ def test_a_part_without_body_shows_a_section_and_its_paragraph_once() -> None:
 
 
 @pytest.mark.parametrize(
-    ("key", "version", "added"), [("snap-273", SNAP_273, 1280), ("recovery", RECOVERY, 1133)]
+    ("key", "version", "added"), [("snap-273", SNAP_273, 1280), ("recovery", RECOVERY, 1053)]
 )
 def test_successor_keeps_every_predecessor_id_and_body(
     tmp_path: Path, key: str, version: str, added: int

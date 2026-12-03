@@ -25,6 +25,8 @@ from typing import Any
 
 import httpx
 
+from axiom_corpus.corpus.anchors import ECFR_PARAGRAPH_UNIT_RULES_VERSIONS
+
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
 DEFAULT_AXIOM_SUPABASE_ANON_KEY = (
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
@@ -99,6 +101,28 @@ def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
                 continue
         out.append(child)
     return out
+
+
+def _checked_identifiers(data: dict[str, Any]) -> dict[str, Any] | None:
+    """A row's identifiers, refusing a span marker without a known rule version.
+
+    The projection writes ``corpus:span_of`` with ``corpus:paragraph_unit_rules``
+    on every eCFR paragraph row. A row that names one without the other, or an
+    unknown rule version, is not one this client can read safely.
+    """
+    identifiers = data.get("identifiers")
+    if not isinstance(identifiers, dict):
+        return None
+    span_of = identifiers.get("corpus:span_of")
+    rules = identifiers.get("corpus:paragraph_unit_rules")
+    if span_of is None and rules is None:
+        return identifiers
+    if not span_of or rules not in ECFR_PARAGRAPH_UNIT_RULES_VERSIONS:
+        raise ValueError(
+            f"{data.get('citation_path')}: span identifiers name rules {rules!r} "
+            f"and span_of {span_of!r}"
+        )
+    return identifiers
 
 
 def _without_spans(rows: list[Rule]) -> list[Rule]:
@@ -214,7 +238,7 @@ class SupabaseQuery:
             rulespec_path=data.get("rulespec_path"),
             has_rulespec=data.get("has_rulespec", False),
             citation_path=data.get("citation_path"),
-            identifiers=data.get("identifiers") if isinstance(data.get("identifiers"), dict) else None,
+            identifiers=_checked_identifiers(data),
         )
 
     @staticmethod
