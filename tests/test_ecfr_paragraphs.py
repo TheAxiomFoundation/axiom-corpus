@@ -507,6 +507,35 @@ def test_a_changed_table_cell_or_row_changes_the_evidence(changed: str) -> None:
     assert _evidence_for(changed).content_sha256() != _evidence_for(TABLE_PAGE).content_sha256()
 
 
+@pytest.mark.parametrize(
+    "table",
+    [
+        # Review r5 finding 1: a table that holds only "|".
+        "<table><tr><td>|</td></tr></table>",
+        # An empty table, and a table with an empty cell.
+        "<table></table>",
+        "<table><tr><td></td></tr></table>",
+    ],
+)
+def test_any_table_element_refuses_and_changes_the_evidence(table: str) -> None:
+    body = "(a) X | Y\n\n(b) Next."
+    plain = '<div id="p-1.1(a)"><p>(a) X | Y</p></div><div id="p-1.1(b)"><p>(b) Next.</p></div>'
+    # The same normalized text either way: the "|" is in the table's cell, or
+    # in the prose after an empty table.
+    after = " Y" if "|" in table else "| Y"
+    with_table = (
+        f'<div id="p-1.1(a)"><p>(a) X </p>{table}<p>{after}</p></div>'
+        '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
+    )
+    assert _evidence_for(with_table).content_sha256() != _evidence_for(plain).content_sha256()
+    units, outcome = section_paragraph_units(_section(body), _evidence_for(with_table))
+    assert outcome.refused == (("a", REASON_TABLE),)
+    assert [unit.paragraph_id for unit in units] == ["b"]
+    # The plain page is admitted, so the refusal comes from the table alone.
+    units, outcome = section_paragraph_units(_section(body), _evidence_for(plain))
+    assert outcome.refused == ()
+
+
 def test_a_fullwidth_vertical_line_counts_as_a_pipe() -> None:
     # Review r3 finding 1: NFKC maps U+FF5C to "|", which the comparison drops.
     body = "(a) Parent.\uff5c(1) Child.\n\n(b) Next."
@@ -788,7 +817,14 @@ def test_the_query_reader_refuses_an_unknown_span_rule_version() -> None:
     query = SupabaseQuery(url="https://test.supabase.co", anon_key="test-key")
     assert query._to_rule(projected).span_of == SECTION
     identifiers = dict(projected["identifiers"])  # type: ignore[call-overload]
-    for change in ({"corpus:paragraph_unit_rules": "ecfr-paragraph-units/9.9.9"}, None):
+    for change in (
+        {"corpus:paragraph_unit_rules": "ecfr-paragraph-units/9.9.9"},
+        None,
+        # Review r5 finding 2: present keys with null or empty values.
+        {"corpus:span_of": None, "corpus:paragraph_unit_rules": None},
+        {"corpus:span_of": "", "corpus:paragraph_unit_rules": UNIT_RULES_VERSION},
+        {"corpus:span_of": SECTION, "corpus:paragraph_unit_rules": 1},
+    ):
         broken = dict(identifiers)
         if change is None:
             broken.pop("corpus:paragraph_unit_rules")

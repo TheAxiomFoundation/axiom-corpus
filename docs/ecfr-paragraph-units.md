@@ -59,8 +59,11 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    and a 128-bit SHA-256 digest of the normalized text (NFKC per character,
    white space and `|` removed), a second digest with `|` kept when the page
    prints a `|`, and the run's table cells (each cell's range of normalized
-   characters, with its table and row), so a changed cell boundary or row
-   changes the evidence digest. No source text is stored.
+   characters, with its table and row). Separately, it records every `table`
+   element in the section's text with its owner, position, rows and cells,
+   whatever text they hold (empty tables, empty cells and cells holding only
+   `|` included), so any change of table structure changes the evidence
+   digest. No source text is stored.
 2. **Alignment.** The section body, up to its first section note, is
    normalized the same way. Each top-level paragraph's runs are checked in
    order at their place: right after the verified block before it, or else at
@@ -75,9 +78,9 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    `block_nesting_differs_from_id`, `paragraph_printed_in_separate_places`,
    `block_has_no_text`, `boundary_does_not_map_to_one_place_in_body`,
    `renderer_page_has_an_invalid_paragraph_id`, `paragraph_holds_a_table`).
-   A top-level paragraph whose text includes any table cell is refused: the
-   stored body's `|` cell separators are not checked against the cells
-   (fail closed).
+   A top-level paragraph whose block holds any `table` element is refused,
+   whatever the table holds: the stored body's `|` cell separators are not
+   checked against the cells (fail closed).
    Every character the comparison leaves out, other than white space, must
    belong to exactly one own span, or the top-level paragraph is refused. A
    `|` is any character whose NFKC form holds one (U+FF5C, for example). A
@@ -111,7 +114,8 @@ paragraphs, so nothing is split and nothing that cites the section moves.
    (`ecfr-paragraph-units/1.0.0`); otherwise materialisation, `generate_anchors`, `generate_anchors_for_provision`, `generate_asserted_descendant_anchors`, the Supabase projection and the query client's row reader fail instead of
    treating it as an ordinary row. The query client's reader checks the
    projected `corpus:span_of` and `corpus:paragraph_unit_rules` identifiers
-   the same way. Before any section is examined, every such row in the scope
+   the same way: if either key is present, both must be non-empty strings and
+   the rule version must be known. Before any section is examined, every such row in the scope
    must lie below the eCFR section its `assertion_frontier` names (and its
    `corpus:span_of`, when present, must name the same section); a row
    anywhere else fails the run. `parent_body_sha256`, `char_start` and

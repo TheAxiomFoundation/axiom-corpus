@@ -268,6 +268,14 @@ class SectionParagraphIds:
     #: this section, or elements with more than one id attribute. Any entry
     #: refuses every paragraph of the section.
     id_errors: tuple[str, ...] = ()
+    #: Every ``table`` element in the section's text, independent of its text:
+    #: ``(owner, position, rows)``. ``owner`` is the innermost paragraph id (or
+    #: ``""``); ``position`` counts the owner's normalized characters (``|``
+    #: included) before the table; ``rows`` lists each row's cells as
+    #: ``(start, end)`` in the same count, so empty cells and cells whose text
+    #: normalizes to nothing are kept. A top-level paragraph whose block holds
+    #: any table is refused.
+    tables: tuple[tuple[str, int, tuple[tuple[tuple[int, int], ...], ...]], ...] = ()
 
     def __post_init__(self) -> None:
         if len(self.block_parents) != len(self.paragraph_ids):
@@ -287,6 +295,11 @@ class SectionParagraphIds:
             out["flush_paragraph_ids"] = list(self.flush_paragraph_ids)
         if self.id_errors:
             out["id_errors"] = list(self.id_errors)
+        if self.tables:
+            out["tables"] = [
+                [owner, position, [[list(cell) for cell in row] for row in rows]]
+                for owner, position, rows in self.tables
+            ]
         return out
 
     @classmethod
@@ -303,6 +316,14 @@ class SectionParagraphIds:
                 str(value) for value in data.get("flush_paragraph_ids") or ()
             ),
             id_errors=tuple(str(value) for value in data.get("id_errors") or ()),
+            tables=tuple(
+                (
+                    str(owner),
+                    int(position),
+                    tuple(tuple((int(a), int(b)) for a, b in row) for row in rows),
+                )
+                for owner, position, rows in data.get("tables") or ()
+            ),
         )
 
     def content_sha256(self) -> str:
@@ -392,6 +413,7 @@ class RendererSection:
     text_runs: tuple[TextRun, ...]
     flush_paragraph_ids: tuple[str, ...]
     id_errors: tuple[str, ...] = ()
+    tables: tuple[tuple[str, int, tuple[tuple[tuple[int, int], ...], ...]], ...] = ()
 
 
 @dataclass
@@ -403,6 +425,10 @@ class _Element:
     block: str | None = None
     flush: bool = False
     serial: int = 0
+    #: For a ``table``: its index in ``_RendererParser.tables``.
+    table: int | None = None
+    #: For a ``td``/``th``: the cell's ``[start, end]`` list, closed on its end tag.
+    cell: list[Any] | None = None
 
 
 class _RendererParser(HTMLParser):
@@ -420,6 +446,10 @@ class _RendererParser(HTMLParser):
         self.runs: list[list[Any]] = []
         self.id_errors: list[str] = []
         self.serial = 0
+        # Normalized characters ("|" included) each owner holds so far.
+        self.owner_chars: dict[str, int] = {}
+        # [owner, position, rows]; rows: [[[start, end], ...], ...]
+        self.tables: list[list[Any]] = []
 
     # The renderer page is well formed; a <p> left open is closed by the next
     # block-level start tag, as HTML does.
@@ -498,7 +528,29 @@ class _RendererParser(HTMLParser):
         elif tag == "p" and "flush-paragraph" in classes and inside and not skipped and owner:
             if not self.flush or self.flush[-1] != owner:
                 self.flush.append(owner)
+        if inside and not skipped and not is_skip and owner is not None:
+            self._open_table_part(tag, owner, element)
         self.stack.append(element)
+
+    def _open_table_part(self, tag: str, owner: str, element: _Element) -> None:
+        """Record table structure whatever text it holds (empty cells too)."""
+        if tag == "table":
+            element.table = len(self.tables)
+            self.tables.append([owner, self.owner_chars.get(owner, 0), []])
+            return
+        if tag not in {"tr", "td", "th"}:
+            return
+        table = next((e.table for e in reversed(self.stack) if e.table is not None), None)
+        if table is None:
+            return
+        record = self.tables[table]
+        rows = record[2]
+        if tag == "tr" or not rows:
+            rows.append([])
+        if tag in {"td", "th"}:
+            position = self.owner_chars.get(record[0], 0)
+            element.cell = [position, position]
+            rows[-1].append(element.cell)
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         self.handle_starttag(tag, attrs, self_closing=True)
@@ -508,6 +560,13 @@ class _RendererParser(HTMLParser):
             return
         for index in range(len(self.stack) - 1, -1, -1):
             if self.stack[index].tag == tag:
+                for element in self.stack[index:]:
+                    if element.cell is not None:
+                        table = next(
+                            (e.table for e in reversed(self.stack) if e.table is not None), None
+                        )
+                        owner = self.tables[table][0] if table is not None else ""
+                        element.cell[1] = self.owner_chars.get(owner, 0)
                 del self.stack[index:]
                 return
 
@@ -518,6 +577,7 @@ class _RendererParser(HTMLParser):
         text = normalize_text(data, keep_pipes=True)
         if not text:
             return
+        self.owner_chars[owner] = self.owner_chars.get(owner, 0) + len(text)
         # The innermost cell, with its row and table, when the text is in one.
         cell = row = table = None
         for element in reversed(self.stack):
@@ -581,6 +641,10 @@ def parse_renderer_section(page: str, section_number: str) -> RendererSection:
         ),
         flush_paragraph_ids=tuple(parser.flush),
         id_errors=tuple(parser.id_errors),
+        tables=tuple(
+            (owner, position, tuple(tuple((a, b) for a, b in row) for row in rows))
+            for owner, position, rows in parser.tables
+        ),
     )
 
 
@@ -598,6 +662,7 @@ def section_evidence(
         text_runs=parsed.text_runs,
         flush_paragraph_ids=parsed.flush_paragraph_ids,
         id_errors=parsed.id_errors,
+        tables=parsed.tables,
     )
 
 
@@ -736,6 +801,11 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
         seen_keys.add(group.key)
         if group.key and any(run.table_cells for _, run in group.runs):
             refused.setdefault(group.key, REASON_TABLE)
+    # Any table element in a top-level paragraph's block refuses it, whatever
+    # text the table holds (an empty table, a table of "|" only).
+    for owner, _, _ in evidence.tables:
+        if owner:
+            refused.setdefault(owner.split("/")[0], REASON_TABLE)
 
     previous_end: int | None = 0
     for group in groups:

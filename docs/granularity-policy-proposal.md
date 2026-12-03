@@ -326,14 +326,15 @@ the strict form eCFR prints (labels of letters and digits, full match, on a
 `div`) are accepted. Any other paragraph id on any element in the section
 (including on or inside an editorial note or citation), or any element with
 two ids (the section's own block included), refuses the whole section and
-changes the evidence digest. Table cells and rows are recorded too, so a
-changed cell boundary or row changes the digest. A successor
+changes the evidence digest. Every table element, with its rows and cells,
+is recorded too, whatever text it holds, so any change of table structure
+changes the digest. A successor
 scope carries a copy of the file it was confirmed against. The section body is
 then aligned with those digests. A top-level paragraph and all its
 subparagraphs are admitted only if every owned stretch of text is found, in
 order, at one unambiguous place, the text right after the paragraph is
-verified, no id in it is printed twice, its blocks nest as their ids say, it
-holds no table, and every character the comparison leaves out other than
+verified, no id in it is printed twice, its blocks nest as their ids say, its
+block holds no table element, and every character the comparison leaves out other than
 white space belongs to exactly one own span: no boundary inside one
 character, no `|` (or character NFKC maps to `|`) next to a boundary, and a
 `|` inside a run only where the page prints it. Each

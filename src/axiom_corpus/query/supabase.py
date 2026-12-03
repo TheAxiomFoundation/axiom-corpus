@@ -113,11 +113,18 @@ def _checked_identifiers(data: dict[str, Any]) -> dict[str, Any] | None:
     identifiers = data.get("identifiers")
     if not isinstance(identifiers, dict):
         return None
+    # Key presence decides, not value: a marker key with a null, empty or
+    # non-string value is an error, not an absent marker.
+    if "corpus:span_of" not in identifiers and "corpus:paragraph_unit_rules" not in identifiers:
+        return identifiers
     span_of = identifiers.get("corpus:span_of")
     rules = identifiers.get("corpus:paragraph_unit_rules")
-    if span_of is None and rules is None:
-        return identifiers
-    if not span_of or rules not in ECFR_PARAGRAPH_UNIT_RULES_VERSIONS:
+    if (
+        not isinstance(span_of, str)
+        or not span_of
+        or not isinstance(rules, str)
+        or rules not in ECFR_PARAGRAPH_UNIT_RULES_VERSIONS
+    ):
         raise ValueError(
             f"{data.get('citation_path')}: span identifiers name rules {rules!r} "
             f"and span_of {span_of!r}"
