@@ -1,7 +1,10 @@
 """Tests for eCFR converter."""
 
+import re
 from datetime import date
+from functools import wraps
 from unittest.mock import Mock, patch
+from xml.etree import ElementTree as ET
 
 import pytest
 
@@ -11,6 +14,7 @@ from axiom_corpus.converters.ecfr import (
     FetchResult,
     fetch_regulation,
 )
+from axiom_corpus.corpus.ecfr import EcfrPartTarget, iter_ecfr_title_provisions
 from axiom_corpus.models_regulation import CFRCitation
 
 # Sample XML fragments for testing
@@ -63,6 +67,43 @@ SAMPLE_MULTIPLE_SECTIONS_XML = """<?xml version="1.0" encoding="UTF-8"?>
 </DIV5>
 </ECFR>
 """
+
+
+@pytest.fixture(autouse=True)
+def check_fixture_citation_parity(monkeypatch):
+    """Check every XML input consumed by a converter test against the corpus reader."""
+    from axiom_corpus.corpus.ecfr import iter_ecfr_xml_sections
+
+    fixtures = set()
+    parse_title = ECFRConverter._parse_title
+
+    def track(parse):
+        @wraps(parse)
+        def tracked(self, xml_content, title, *args, **kwargs):
+            fixtures.add((title, xml_content))
+            return parse(self, xml_content, title, *args, **kwargs)
+
+        return tracked
+
+    for method in ("_parse_section", "_parse_part", "_parse_title"):
+        monkeypatch.setattr(ECFRConverter, method, track(getattr(ECFRConverter, method)))
+
+    yield
+
+    for title, xml_content in sorted(fixtures):
+        expected = set()
+        for record in iter_ecfr_xml_sections(ET.fromstring(xml_content), title):
+            # CFRCitation represents canonical decimal parts as Python integers.
+            if re.fullmatch(r"0|[1-9][0-9]*", record.part):
+                try:
+                    numeric_part = int(record.part)
+                except ValueError:
+                    continue
+                expected.add(f"{title} CFR {numeric_part}.{record.section}")
+        actual = {reg.cfr_cite for reg in parse_title(
+            ECFRConverter(), xml_content, title, "https://example.com",
+        )}
+        assert actual == expected
 
 
 class TestECFRConverter:
@@ -125,7 +166,7 @@ class TestECFRParsing:
     def test_parse_section_basic(self):
         """Parse a basic CFR section."""
         converter = ECFRConverter()
-        reg = converter._parse_section(
+        reg, = converter._parse_section(
             SAMPLE_SECTION_XML, 26, 1, "32-1",
             "https://example.com", date(2024, 1, 1)
         )
@@ -139,7 +180,7 @@ class TestECFRParsing:
     def test_parse_section_full_text(self):
         """Section full text is extracted."""
         converter = ECFRConverter()
-        reg = converter._parse_section(
+        reg, = converter._parse_section(
             SAMPLE_SECTION_XML, 26, 1, "32-1",
             "https://example.com", None
         )
@@ -151,7 +192,7 @@ class TestECFRParsing:
     def test_parse_section_subsections(self):
         """Subsections are parsed."""
         converter = ECFRConverter()
-        reg = converter._parse_section(
+        reg, = converter._parse_section(
             SAMPLE_SECTION_XML, 26, 1, "32-1",
             "https://example.com", None
         )
@@ -164,7 +205,7 @@ class TestECFRParsing:
     def test_parse_section_source(self):
         """Source citation is extracted."""
         converter = ECFRConverter()
-        reg = converter._parse_section(
+        reg, = converter._parse_section(
             SAMPLE_SECTION_XML, 26, 1, "32-1",
             "https://example.com", None
         )
@@ -176,12 +217,12 @@ class TestECFRParsing:
     def test_parse_section_not_found(self):
         """Returns None when section not found."""
         converter = ECFRConverter()
-        reg = converter._parse_section(
+        regulations = converter._parse_section(
             SAMPLE_SECTION_XML, 26, 1, "999",
             "https://example.com", None
         )
 
-        assert reg is None
+        assert regulations == []
 
     def test_parse_part_multiple_sections(self):
         """Parse all sections in a part."""
@@ -201,6 +242,14 @@ def _fetch_section_bodies(converter, entry_point, title, requests):
     return [(reg.cfr_cite, reg.full_text) for reg in regulations]
 
 
+def _corpus_sections(xml, title, *parts):
+    targets = tuple(EcfrPartTarget(title=title, part=part) for part in parts)
+    return [
+        record for record in iter_ecfr_title_provisions(xml, targets, "2026-12-02", "fixture.xml")
+        if record.kind == "section"
+    ]
+
+
 def _fetch_sections(converter, entry_point, title, requests, *, as_of=None):
     if entry_point == "fetch_title":
         regulations = list(converter.fetch_title(title, as_of=as_of, cache=False))
@@ -215,8 +264,12 @@ def _fetch_sections(converter, entry_point, title, requests, *, as_of=None):
             for section in sections:
                 result = converter.fetch(f"{title}/{part}.{section}", as_of=as_of)
                 if result.success:
-                    assert result.regulation is not None
-                    regulations.append(result.regulation)
+                    if result.regulations:
+                        assert result.regulation is None
+                        regulations.extend(result.regulations)
+                    else:
+                        assert result.regulation is not None
+                        regulations.append(result.regulation)
                 else:
                     assert result.regulation is None
                     assert result.error == f"Section {title} CFR {part}.{section} not found in response"
@@ -513,6 +566,106 @@ class TestECFRFetch:
                 expected.append(("36 CFR 53.36", "first body"))
             assert _fetch_section_bodies(converter, entry_point, 36, {53: ("35", "36")}) == expected
         assert "Skipping ambiguous eCFR section 36 CFR 53.36" in caplog.text
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize("reverse", [False, True], ids=["forward", "reverse"])
+    @pytest.mark.parametrize("identifier", ["52.36", "52. 36"], ids=["literal", "repaired"])
+    @pytest.mark.parametrize(
+        "plain,formatted,expected",
+        [
+            pytest.param("<P>Rate</P>", "<P> Rate </P>", "Rate", id="paragraph"),
+            pytest.param(
+                "<GPOTABLE><TABLE><TR><TD><P>20 percent</P></TD></TR></TABLE></GPOTABLE>",
+                """<GPOTABLE>
+                     <TABLE>
+                       <TR><TD>
+                         <P> 20 percent </P>
+                       </TD></TR>
+                     </TABLE>
+                   </GPOTABLE>""",
+                "20 percent",
+                id="table",
+            ),
+        ],
+    )
+    def test_fetch_equivalent_nested_layout(
+        self, entry_point, reverse, identifier, plain, formatted, expected
+    ):
+        layouts = (formatted, plain) if reverse else (plain, formatted)
+        copies = "".join(
+            f'<DIV8 N="{identifier}" TYPE="SECTION">{layout}</DIV8>' for layout in layouts
+        )
+        neighbor = '<DIV8 N="52.35" TYPE="SECTION"><P>sibling</P></DIV8>'
+        xml = f'<DIV5 N="52" TYPE="PART">{neighbor}{copies}</DIV5>'
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = xml
+
+        sections = [("36 CFR 52.35", "sibling"), ("36 CFR 52.36", expected)]
+        assert _fetch_section_bodies(converter, entry_point, 36, {52: ("35", "36")}) == sections
+        corpus = _corpus_sections(xml, 36, "52")
+        assert [(record.citation_label, record.body) for record in corpus] == sections
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    def test_fetch_uses_sibling_evidence_in_numbered_root(self, entry_point):
+        converter = ECFRConverter()
+        converter._client = Mock()
+        xml = """
+            <DIV5 N="52">
+              <DIV8 N="52.35" TYPE="SECTION"><P>sibling</P></DIV8>
+              <DIV8 N="52. 36" TYPE="SECTION"><P>spaced</P></DIV8>
+            </DIV5>
+        """
+        converter._client.get.return_value.text = xml
+
+        assert _fetch_section_bodies(converter, entry_point, 36, {52: ("35", "36")}) == [
+            ("36 CFR 52.35", "sibling"), ("36 CFR 52.36", "spaced")
+        ]
+        assert [record.citation_label for record in _corpus_sections(xml, 36, "52")] == [
+            "36 CFR 52.35", "36 CFR 52.36"
+        ]
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    def test_fetch_resolves_part_through_unnumbered_wrapper(self, entry_point):
+        xml = """
+            <DIV5 N="105-60" TYPE="PART">
+              <DIV5 TYPE="PART">
+                <DIV8 N="105.60.001" TYPE="SECTION"><P>hyphenated part body</P></DIV8>
+              </DIV5>
+            </DIV5>
+        """
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = xml
+
+        assert _fetch_section_bodies(converter, entry_point, 41, {105: ("60.001",)}) == []
+        assert [record.citation_label for record in _corpus_sections(xml, 41, "105-60")] == [
+            "41 CFR 105-60.001"
+        ]
+
+    @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
+    @pytest.mark.parametrize("parents", [("52", "53"), ("53", "52")], ids=["forward", "reverse"])
+    def test_fetch_preserves_equivalent_sections_from_distinct_parents(self, entry_point, parents):
+        section = '<DIV8 N="52.36" TYPE="SECTION"><P>same body</P></DIV8>'
+        parts = "".join(
+            f'<DIV5 N="{part}" TYPE="PART"><AUTH>7 U.S.C. 1</AUTH>{section}</DIV5>'
+            for part in parents
+        )
+        xml = f"<ECFR>{parts}</ECFR>"
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = xml
+
+        records = _fetch_sections(converter, entry_point, 36, {52: ("36",)})
+        assert [(record.cfr_cite, record.full_text) for record in records] == [
+            ("36 CFR 52.36", "same body"), ("36 CFR 52.36", "same body")
+        ]
+        assert [record.parent_citation_path for record in records] == [
+            f"us/regulation/36/{part}" for part in parents
+        ]
+        assert [record.parent_citation_path for record in _corpus_sections(xml, 36, *parents)] == [
+            f"us/regulation/36/{part}" for part in parents
+        ]
 
     @pytest.mark.parametrize("entry_point", ["fetch", "fetch_part", "fetch_title"])
     @pytest.mark.parametrize(

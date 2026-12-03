@@ -164,6 +164,9 @@ class Regulation(BaseModel):
     )
 
     # Source tracking
+    parent_citation_path: str | None = Field(
+        None, description="Corpus citation path of the enclosing source part or subpart"
+    )
     source_url: str | None = Field(None, description="URL to eCFR or govinfo source")
     retrieved_at: date | None = Field(None, description="Date this version was retrieved")
 
