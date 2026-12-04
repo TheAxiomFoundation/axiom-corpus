@@ -145,13 +145,43 @@ successor: `7/273/2/j/4/iii/D`, whose body is the heading-only paragraph
 findings in `manifests/release-content-baseline.json` when a scope is
 locked (`content-check <scope> --update-baseline`), so the entry belongs to
 the signing step; a baseline entry for an unlocked scope would fail the
-baseline check.
+baseline check. In the successor built on the re-rendered section text
+(below) that row's source is eCFR XML, not the renderer page, and the scan
+reports no finding.
 
-In 7 CFR part 273 thirteen top-level paragraphs are refused: 273.2(i) and
-273.21(j) (the stored body lacks a flush paragraph that eCFR prints),
-273.4(a) and (c) (the stored body prints footnote text inline), 273.8(e)
-(eCFR prints `(e)(2)(iv)` twice), and 273.8(h) and 273.18(b), (c), (d), (e),
-(f), (g) and (k) (they hold tables).
+In 7 CFR part 273 thirteen top-level paragraphs are refused on the scopes
+as locked: 273.2(i) and 273.21(j) (the stored body lacks a flush paragraph
+that eCFR prints; those bodies were extracted before the adapter rendered
+`FP`), 273.4(a) and (c) (the stored body prints footnote text between the
+paragraphs), 273.8(e) (eCFR prints `(e)(2)(iv)` twice), and 273.8(h) and
+273.18(b), (c), (d), (e), (f), (g) and (k) (they hold tables; the stored
+273.8 body also lacks the table, which an extractor before 2026-06-15
+dropped).
+
+Section bodies now place footnotes as eCFR prints them (a reference is
+`[1]`, the footnote text follows the last body block and stands before an
+editorial note that ends the body; see `_place_footnotes` in
+`src/axiom_corpus/corpus/ecfr.py`), and
+`scripts/repro/ecfr_273_section_text_successors.py` writes successors of the
+two part 273 scopes that re-render only 273.2, 273.4, 273.8 and 273.21 from
+eCFR XML of the same date. On those successors (keys `snap-273-text` and
+`recovery-text` of `scripts/repro/ecfr_paragraph_successors.py`) only
+273.8(e) and the eight table paragraphs are refused. A section whose body
+changes cannot keep paragraph rows made from its old body (rule 7), so the
+paragraph rows of these sections are built on the re-rendered successors,
+not added to the scopes built before.
+
+Downstream effect. A RuleSpec module that pins a section's body hash goes
+stale when its repository's corpus pin moves to a release that selects the
+new body. At rulespec-us `main` (2026-12-03), one module does:
+`us/regulations/7-cfr/273/4.yaml` (with its encoding manifest) pins the old
+273.4 body, `846140bd…601b3`; the new body is `d2f3e592…378aa`. That module
+must be re-encoded as a replacement, which is the planned path for the federal
+SNAP core; 273.4(a) and (c) then have paragraph rows to encode against. No
+module pins the body hash of 273.2, 273.8 or 273.21. Modules that cite them
+without a hash (for example `us/regulations/7-cfr/273/2/j.yaml` and
+`us/regulations/7-cfr/273/8.yaml`) do not go stale; the text they cite is
+unchanged, as only 273.2(i), the table in 273.8(h) and 273.21(j) gain text.
 
 ## Identity changes
 
@@ -232,6 +262,18 @@ uv run python scripts/fetch_ecfr_paragraph_ids.py \
 # 2. Build a successor scope (reads the fetched predecessor; writes data/corpus).
 uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273 \
   --evidence sources/ecfr-paragraph-ids/title-7-part-273.json --report <report.json>
+
+# Part 273 with re-rendered 273.2, 273.4, 273.8 and 273.21: first the
+# section-text successors (the snap-273 one adds eCFR's XML of part 273 as of
+# 2026-04-29, fetched from the versioner API), sign and lock them, then build
+# the paragraph rows on them.
+uv run python -m scripts.repro.ecfr_273_section_text_successors --key snap-273 \
+  --xml <title-7-part-273 XML as of 2026-04-29>
+uv run python -m scripts.repro.ecfr_273_section_text_successors --key recovery
+uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273-text \
+  --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
+uv run python -m scripts.repro.ecfr_paragraph_successors --key recovery-text \
+  --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
 ```
 
 The builder neither signs, locks nor uploads. Signing, `corpus push`, the

@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 import zlib
 from collections import Counter
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
@@ -272,7 +272,23 @@ def _local_name(tag: str) -> str:
 _WORD_BREAK_TAGS = frozenset({"BR", "P", "FP", "PSPACE", "HED", "HD1", "HD2", "HD3", "LI", "DIV"})
 
 
-def _element_text_with_breaks(elem: ET.Element) -> str:
+def _is_footnote_reference(children: Sequence[ET.Element], index: int) -> bool:
+    """Whether ``children[index]`` is a footnote reference mark.
+
+    GPO XML marks a footnote reference as ``<SU>1</SU><FTREF/>``: a superscript
+    followed, with only white space between, by an empty ``FTREF``. A ``SU``
+    without ``FTREF`` is an ordinary superscript.
+    """
+    child = children[index]
+    return (
+        _local_name(child.tag) == "SU"
+        and index + 1 < len(children)
+        and _local_name(children[index + 1].tag) == "FTREF"
+        and not (child.tail or "").strip()
+    )
+
+
+def _element_text_with_breaks(elem: ET.Element, *, label: ET.Element | None = None) -> str:
     """Like ``_element_text``, but line breaks and block children separate words.
 
     eCFR breaks table headings with ``<br/>`` ("means<br/>less") and writes a
@@ -280,15 +296,22 @@ def _element_text_with_breaks(elem: ET.Element) -> str:
     joining ``itertext()`` would glue the words on either side. Inline markup
     (``<E>``, ``<sub>``, ``<sup>``) still joins: ``FEV<sub>1</sub>`` is ``FEV1``.
     A ``<br/>`` directly after a hyphen preserves the source join and hyphen.
+
+    A footnote reference (``<SU>1</SU><FTREF/>``) is written ``[1]``, as eCFR
+    prints it. ``label`` is a footnote's own number (see
+    ``_footnote_label``), also written ``[1]``; every other ``SU`` is plain text.
     """
     parts: list[str] = []
 
     def visit(node: ET.Element) -> None:
         if node.text:
             parts.append(node.text)
-        for child in node:
+        children = list(node)
+        for index, child in enumerate(children):
             name = _local_name(child.tag)
-            if name == "BR" and parts and parts[-1].endswith("-"):
+            if _is_footnote_reference(children, index) or child is label:
+                parts.append(f"[{_element_text(child)}]")
+            elif name == "BR" and parts and parts[-1].endswith("-"):
                 visit(child)
             elif name.startswith("FP-") or name in _WORD_BREAK_TAGS:
                 parts.append(" ")
@@ -2013,73 +2036,137 @@ def _section_body(
     *,
     appendix: bool = False,
 ) -> str:
-    blocks: list[str] = []
+    # Each block with its kind: "body", "note" (inside an EDNOTE) or
+    # "footnote" (inside an FTNT).
+    blocks: list[tuple[str, str]] = []
     transcriptions = graphic_transcriptions or {}
+    references = _footnote_reference_numbers(elem)
     # Sections and appendices both keep table captions and break words at <br/>
     # and block boundaries. Appendix rendering also keeps HD1-HD3 headings and
     # marks non-formula images.
+    #
+    # Footnotes: see ``_place_footnotes``. Inside a footnote every element is
+    # rendered as anywhere else (tables, formulas, images); only the footnote's
+    # own number is written "[1]" (``_footnote_label``).
 
-    def visit(node: ET.Element) -> None:
+    def visit(node: ET.Element, kind: str, label: ET.Element | None = None) -> None:
+        def add(text: str) -> None:
+            blocks.append((text, kind))
+
         for child in node:
             tag = _local_name(child.tag)
             if tag in {"HEAD", "CITA"}:
                 continue
+            if tag == "FTNT" and kind != "footnote":
+                visit(child, "footnote", _footnote_label(child, references))
+                continue
+            if tag == "EDNOTE" and kind == "body":
+                visit(child, "note")
+                continue
             if tag == "HED" or (appendix and tag in {"HD1", "HD2", "HD3"}):
                 text = _element_text_with_breaks(child)
                 if text:
-                    blocks.append(text)
+                    add(text)
                 for identifier in _non_math_graphic_identifiers(child) if appendix else ():
-                    blocks.append(
-                        f"[Official source image: ecfr/graphics/{identifier}.png]"
-                    )
+                    add(f"[Official source image: ecfr/graphics/{identifier}.png]")
                 continue
             if tag in {"P", "PSPACE"} or tag == "FP" or tag.startswith("FP-"):
-                text = _element_text_with_breaks(child)
+                text = _element_text_with_breaks(child, label=label)
                 if text:
-                    blocks.append(text)
+                    add(text)
                 for identifier in _non_math_graphic_identifiers(child) if appendix else ():
-                    blocks.append(
-                        f"[Official source image: ecfr/graphics/{identifier}.png]"
-                    )
+                    add(f"[Official source image: ecfr/graphics/{identifier}.png]")
                 continue
             if tag == "TABLE":
                 caption = _table_caption_text(child)
                 if caption:
                     # Distinguish captions from paragraph labels during anchor inference.
-                    blocks.append(f"[Table caption: {caption}]")
+                    add(f"[Table caption: {caption}]")
                 text = _table_text(child)
                 if text:
-                    blocks.append(text)
+                    add(text)
                 for identifier in _non_math_graphic_identifiers(child) if appendix else ():
-                    blocks.append(
-                        f"[Official source image: ecfr/graphics/{identifier}.png]"
-                    )
+                    add(f"[Official source image: ecfr/graphics/{identifier}.png]")
                 continue
             if tag == "MATH":
                 for identifier in _math_graphic_identifiers(child):
                     transcription = transcriptions.get(identifier)
                     if transcription:
-                        blocks.append(
-                            f"Formula ({identifier}, verified official image): {transcription}"
-                        )
+                        add(f"Formula ({identifier}, verified official image): {transcription}")
                     else:
-                        blocks.append(
-                            f"[Official formula image: ecfr/graphics/{identifier}.png]"
-                        )
+                        add(f"[Official formula image: ecfr/graphics/{identifier}.png]")
                 continue
             if appendix and tag == "IMG":
                 graphic_identifier = _graphic_identifier(child.get("src"))
                 if graphic_identifier:
-                    blocks.append(
-                        "[Official source image: "
-                        f"ecfr/graphics/{graphic_identifier}.png]"
-                    )
+                    add(f"[Official source image: ecfr/graphics/{graphic_identifier}.png]")
                 continue
-            visit(child)
+            visit(child, kind, label)
 
-    visit(elem)
-    return "\n\n".join(blocks)
+    visit(elem, "body")
+    return "\n\n".join(_place_footnotes(blocks))
 
+
+def _footnote_reference_numbers(elem: ET.Element) -> frozenset[str]:
+    """The numbers of the footnote references (``<SU>n</SU><FTREF/>``) in ``elem``."""
+    numbers = set()
+    for node in elem.iter():
+        children = list(node)
+        for index, child in enumerate(children):
+            if _is_footnote_reference(children, index):
+                numbers.add(_element_text(child))
+    return frozenset(numbers)
+
+
+def _footnote_label(footnote: ET.Element, references: frozenset[str]) -> ET.Element | None:
+    """The ``SU`` that is a footnote's own number, or ``None``.
+
+    It is the first ``SU`` of the footnote's first paragraph, with no text
+    before it, and only when its number is that of a footnote reference in the
+    same section or appendix. Any other superscript in a footnote (``<SU>14</SU>C``
+    in a later paragraph, say) stays plain text.
+    """
+    first = next(
+        (
+            child
+            for child in footnote
+            if _local_name(child.tag) in {"P", "PSPACE", "FP"}
+            or _local_name(child.tag).startswith("FP-")
+        ),
+        None,
+    )
+    if first is None or (first.text or "").strip() or not len(first):
+        return None
+    label = first[0]
+    if _local_name(label.tag) == "SU" and _element_text(label) in references:
+        return label
+    return None
+
+
+def _place_footnotes(blocks: Sequence[tuple[str, str]]) -> list[str]:
+    """Order a body's blocks so that footnotes stand where eCFR prints them.
+
+    GPO XML puts a footnote (``FTNT``) right after the paragraph that cites it.
+    eCFR prints the footnotes outside every paragraph, in a box after the
+    section text. The rule:
+
+    1. Body blocks keep their order. Source citations (``CITA``) are not body
+       text, so where they stand does not matter.
+    2. All footnote blocks follow the last body block, in document order.
+    3. Editorial-note blocks (from an ``EDNOTE`` at any depth, an ``EXTRACT``
+       included) keep their place among the body blocks, except that notes
+       after the last body block follow the footnotes.
+
+    So no footnote text lies between two body blocks, and the footnotes stand
+    before every editorial note that ends the body.
+    """
+    footnotes = [text for text, kind in blocks if kind == "footnote"]
+    rest = [(text, kind) for text, kind in blocks if kind != "footnote"]
+    last_body = max((index for index, (_, kind) in enumerate(rest) if kind == "body"), default=-1)
+    ordered = [text for text, _ in rest[: last_body + 1]]
+    ordered.extend(footnotes)
+    ordered.extend(text for text, _ in rest[last_body + 1 :])
+    return ordered
 
 
 def _ecfr_identifiers(
