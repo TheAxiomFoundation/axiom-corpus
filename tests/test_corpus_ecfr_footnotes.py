@@ -12,10 +12,15 @@ Invariants checked here, for any generated section:
 
 - Footnote text never sits between paragraphs: removing the footnote blocks
   gives the body of the same section with its ``FTNT`` elements deleted.
-- The footnote blocks are contiguous, in document order, and stand before any
-  editorial note (after the last paragraph when there is no note).
+- The footnote blocks are contiguous, in document order, follow the last body
+  block and stand before any editorial note that ends the body.
 - Only ``[`` and ``]`` around reference marks and footnote numbers, and white
   space, are added; no other character is lost or added.
+
+Inside a footnote every element renders as it does elsewhere (tables keep
+``|`` between cells, formula and image markers stay). Only the footnote's own
+number (the first superscript of its first paragraph, when a reference in the
+section uses that number) is written ``[1]``.
 """
 
 import xml.etree.ElementTree as ET
@@ -118,6 +123,84 @@ def test_nested_footnote_is_moved_too():
     ]
 
 
+def _blocks(xml: str, *, appendix: bool = False) -> list[str]:
+    return _section_body(ET.fromstring(xml), appendix=appendix).split("\n\n")
+
+
+def test_footnote_table_keeps_its_cell_boundaries():
+    xml = (
+        "<DIV8><P>A<SU>1</SU><FTREF/></P><FTNT><P><SU>1</SU> Rates:</P>"
+        "<TABLE><TR><TD>10</TD><TD>20</TD></TR></TABLE></FTNT></DIV8>"
+    )
+    assert _blocks(xml) == ["A[1]", "[1] Rates:", "10 | 20"]
+
+
+def test_footnote_formula_and_appendix_image_keep_their_markers():
+    formula = (
+        "<DIV8><P>A<SU>1</SU><FTREF/></P><FTNT><P><SU>1</SU> F:</P>"
+        '<MATH><IMG src="/graphics/ER01.001.gif"/></MATH></FTNT></DIV8>'
+    )
+    assert _blocks(formula) == [
+        "A[1]",
+        "[1] F:",
+        "[Official formula image: ecfr/graphics/ER01.001.png]",
+    ]
+    image = (
+        "<DIV9><P>A<SU>1</SU><FTREF/></P><FTNT><P><SU>1</SU> F:</P>"
+        '<IMG src="/graphics/EC01.002.gif"/></FTNT></DIV9>'
+    )
+    assert _blocks(image, appendix=True) == [
+        "A[1]",
+        "[1] F:",
+        "[Official source image: ecfr/graphics/EC01.002.png]",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("footnote", "expected"),
+    [
+        # A later paragraph's leading superscript is not a footnote number.
+        (
+            "<P><SU>1</SU> Isotope:</P><P><SU>14</SU>C remains radioactive.</P>",
+            ["[1] Isotope:", "14C remains radioactive."],
+        ),
+        # A leading superscript that no reference uses is plain text.
+        ("<P><SU>2</SU> Orphan.</P>", ["2 Orphan."]),
+        # Text before the superscript: not a label.
+        ("<P>See <SU>1</SU> above.</P>", ["See 1 above."]),
+    ],
+)
+def test_only_a_referenced_leading_number_is_a_footnote_label(footnote, expected):
+    xml = f"<DIV8><P>A<SU>1</SU><FTREF/></P><FTNT>{footnote}</FTNT></DIV8>"
+    assert _blocks(xml) == ["A[1]", *expected]
+
+
+def test_footnotes_follow_the_last_body_block_wherever_the_citation_is():
+    xml = (
+        "<DIV8><P>A<SU>1</SU><FTREF/></P><FTNT><P><SU>1</SU> Note.</P></FTNT>"
+        "<CITA>Source</CITA><P>B</P></DIV8>"
+    )
+    assert _blocks(xml) == ["A[1]", "B", "[1] Note."]
+
+
+def test_footnotes_stand_before_an_editorial_note_inside_an_extract():
+    xml = (
+        "<DIV8><P>A<SU>1</SU><FTREF/></P><FTNT><P><SU>1</SU> Note.</P></FTNT>"
+        "<EXTRACT><EDNOTE><HED>Editorial Note:</HED><PSPACE>See x.</PSPACE></EDNOTE>"
+        "</EXTRACT></DIV8>"
+    )
+    assert _blocks(xml) == ["A[1]", "[1] Note.", "Editorial Note:", "See x."]
+
+
+def test_an_editorial_note_between_body_blocks_keeps_its_place():
+    xml = (
+        "<DIV8><P>A<SU>1</SU><FTREF/></P><FTNT><P><SU>1</SU> Note.</P></FTNT>"
+        "<EDNOTE><PSPACE>Mid note.</PSPACE></EDNOTE><P>B</P>"
+        "<EDNOTE><HED>Editorial Note:</HED></EDNOTE></DIV8>"
+    )
+    assert _blocks(xml) == ["A[1]", "Mid note.", "B", "[1] Note.", "Editorial Note:"]
+
+
 # The renderer page as eCFR prints such a section (7 CFR 273.4, shortened):
 # reference marks inside the paragraph blocks, the footnote box after the
 # source citation, outside every block.
@@ -166,7 +249,10 @@ def _sections(draw):
         if draw(st.booleans()):
             number += 1
             items.append(("p", f"<P>{escape(text)} <SU>{number}</SU> <FTREF/>{escape(tail)}</P>"))
-            items.append(("ftnt", f"<FTNT><P><SU>{number}</SU> {escape(draw(_words))}</P></FTNT>"))
+            note_text = draw(_words)
+            items.append(("ftnt", f"<FTNT><P><SU>{number}</SU> {escape(note_text)}</P></FTNT>"))
+            # The expected block, written out independently of the renderer.
+            items.append(("expected", " ".join(f"[{number}] {note_text}".split())))
         else:
             items.append(("p", f"<P>{escape(text)} {escape(tail)}</P>"))
     return items, draw(st.booleans()), draw(st.booleans())
@@ -180,9 +266,9 @@ def _chars(text):
 @given(_sections())
 def test_footnote_properties(generated):
     items, cita, note = generated
-    inner = "".join(xml for _, xml in items)
+    inner = "".join(xml for kind, xml in items if kind != "expected")
     body = _section_body(_section(inner, cita=cita, note=note))
-    footnotes = [_section_body(_section(xml, cita=False)) for kind, xml in items if kind == "ftnt"]
+    footnotes = [text for kind, text in items if kind == "expected"]
     without = _section_body(
         _section("".join(xml for kind, xml in items if kind == "p"), cita=cita, note=note)
     )

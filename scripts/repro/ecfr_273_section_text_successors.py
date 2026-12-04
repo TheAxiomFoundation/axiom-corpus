@@ -19,9 +19,11 @@ with the current renderer's body (``axiom_corpus.corpus.ecfr._section_body``)
 of the same eCFR expression: the snap-273 scope's sections (as of 2026-04-29)
 from eCFR's XML for that date, which the successor adds as a source; the
 recovery scope's 273.21 (as of 2026-07-13) from the XML its lock already
-holds. The script fails if any other body would change, if a changed body
-loses a character of the stored body, or if any section row below a changed
-section exists. Run it from the repository root:
+holds. The script fails if any other body would change, if a stored or a
+re-rendered body differs from the reviewed one (SHA-256 pinned per section),
+if a re-rendered body deletes, replaces or moves any stored text other than
+the relocated footnotes (``only_insertions``, a second guard), or if any row
+below a changed section exists. Run it from the repository root:
 
     uv run python -m scripts.repro.ecfr_273_section_text_successors --key snap-273 \\
         --xml <title-7-part-273 XML as of 2026-04-29>
@@ -33,8 +35,10 @@ The script neither signs nor locks nor uploads its output.
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
+import re
 import shutil
 from collections import Counter
 from copy import deepcopy
@@ -61,7 +65,22 @@ SCOPES: dict[str, dict[str, Any]] = {
     "snap-273": {
         "old": _SNAP_273,
         "new": f"{_SNAP_273}-{REVISION}",
-        "sections": ("us/regulation/7/273/2", "us/regulation/7/273/4", "us/regulation/7/273/8"),
+        # Each changed section with the SHA-256 of its stored body and of the
+        # reviewed re-rendered body; any other input or output is refused.
+        "sections": {
+            "us/regulation/7/273/2": (
+                "5170032c722b16cdaec6ae942be6f7b5cb2bb18bfb564b2813551e940cc2dadc",
+                "280ac29d232c26530c8de5d4dd8af722a1de0648ba13873482ce6790c0b80fb4",
+            ),
+            "us/regulation/7/273/4": (
+                "846140bd0e210be0f69a81dc1006c3914c81b0dd7faebedcdd978be7526601b3",
+                "d2f3e592216ac8b017ac242230eec2fa1654db1a37503cbbfeefa6f1582378aa",
+            ),
+            "us/regulation/7/273/8": (
+                "c56b9dc05eb4a908259ef34f52313a71690d76e9b822519ef8e55beae9252c3e",
+                "b4b79dcba466d38b5b2eb56a392c325bb9f5924e0cf85c8019d916cb82ffa2b6",
+            ),
+        },
         "as_of": "2026-04-29",
         # Added to the successor's sources; the predecessor holds no XML.
         "xml": {
@@ -75,7 +94,12 @@ SCOPES: dict[str, dict[str, Any]] = {
     "recovery": {
         "old": _RECOVERY,
         "new": f"{_RECOVERY}-{REVISION}",
-        "sections": ("us/regulation/7/273/21",),
+        "sections": {
+            "us/regulation/7/273/21": (
+                "264dc9b8b6385384c022a89ee98f7c9837025d82aadc9d5260fb33905de7130a",
+                "b56ef69b9ff3e42e575bbef01b6a9c314ba49c4fd2efe0f5908f16213a468a74",
+            ),
+        },
         "as_of": "2026-07-13",
         "xml": None,
     },
@@ -84,6 +108,33 @@ SCOPES: dict[str, dict[str, Any]] = {
 
 def _non_space(text: str) -> Counter[str]:
     return Counter(char for char in text if not char.isspace())
+
+
+_FOOTNOTE_BLOCK = re.compile(r"\[(\d+)\] ")
+
+
+def only_insertions(stored: str, rendered: str) -> bool:
+    """Whether ``rendered`` is ``stored`` with text inserted and nothing else.
+
+    Order-sensitive. The two documented differences are undone first: each
+    footnote block that the renderer moved after the section text (``[1] ...``)
+    is taken out of both bodies (in the stored body it reads ``1 ...``, where
+    it stood), and each reference mark ``[1]`` of such a footnote reads ``1``
+    again. Then every whitespace-separated token of the stored body must be
+    kept, in order, with only insertions between: a deleted, replaced or
+    moved token refuses.
+    """
+    footnotes = [block for block in rendered.split("\n\n") if _FOOTNOTE_BLOCK.match(block)]
+    numbers = {_FOOTNOTE_BLOCK.match(block).group(1) for block in footnotes}  # type: ignore[union-attr]
+    plain = {_FOOTNOTE_BLOCK.sub(r"\1 ", block, count=1) for block in footnotes}
+    kept = [block for block in rendered.split("\n\n") if block not in footnotes]
+    rendered_text = "\n\n".join(kept)
+    for number in numbers:
+        rendered_text = rendered_text.replace(f"[{number}]", number)
+    stored_text = "\n\n".join(block for block in stored.split("\n\n") if block not in plain)
+    before, after = stored_text.split(), rendered_text.split()
+    matcher = difflib.SequenceMatcher(None, before, after, autojunk=False)
+    return all(tag in {"equal", "insert"} for tag, *_ in matcher.get_opcodes())
 
 
 def _render(xml_path: Path, citations: set[str]) -> dict[str, tuple[str, str | None]]:
@@ -133,7 +184,8 @@ def build(
         "predecessor inventory differs from its provisions",
     )
 
-    sections = set(config["sections"])
+    pins: dict[str, tuple[str, str]] = config["sections"]
+    sections = set(pins)
     for citation in sections:
         row = by_path.get(citation)
         _require(row is not None, f"predecessor lacks {citation}")
@@ -178,11 +230,20 @@ def build(
         body, heading = rendered[citation]
         stored = by_path[citation].get("body") or ""
         _require(by_path[citation].get("heading") == heading, f"heading differs: {citation}")
-        _require(body != stored, f"body would not change: {citation}")
-        # Only gains: every character of the stored body stays (the footnote
-        # mark "1" becomes "[1]"; whitespace may move).
-        lost = _non_space(stored) - _non_space(body)
-        _require(not lost, f"re-rendered body loses text: {citation}: {dict(lost)}")
+        stored_pin, rendered_pin = pins[citation]
+        _require(
+            hashlib.sha256(stored.encode()).hexdigest() == stored_pin,
+            f"stored body differs from the reviewed one: {citation}",
+        )
+        _require(
+            hashlib.sha256(body.encode()).hexdigest() == rendered_pin,
+            f"re-rendered body differs from the reviewed one: {citation}",
+        )
+        # Second guard, independent of the pins.
+        _require(
+            only_insertions(stored, body),
+            f"re-rendered body deletes or moves stored text: {citation}",
+        )
         changes.append(
             {
                 "citation_path": citation,

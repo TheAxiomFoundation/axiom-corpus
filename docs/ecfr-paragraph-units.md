@@ -159,7 +159,9 @@ paragraphs), 273.8(e) (eCFR prints `(e)(2)(iv)` twice), and 273.8(h) and
 dropped).
 
 Section bodies now place footnotes as eCFR prints them (a reference is
-`[1]`, the footnote text follows the section text), and
+`[1]`, the footnote text follows the last body block and stands before an
+editorial note that ends the body; see `_place_footnotes` in
+`src/axiom_corpus/corpus/ecfr.py`), and
 `scripts/repro/ecfr_273_section_text_successors.py` writes successors of the
 two part 273 scopes that re-render only 273.2, 273.4, 273.8 and 273.21 from
 eCFR XML of the same date. On those successors (keys `snap-273-text` and
@@ -168,6 +170,18 @@ eCFR XML of the same date. On those successors (keys `snap-273-text` and
 changes cannot keep paragraph rows made from its old body (rule 7), so the
 paragraph rows of these sections are built on the re-rendered successors,
 not added to the scopes built before.
+
+Downstream effect. A RuleSpec module that pins a section's body hash goes
+stale when its repository's corpus pin moves to a release that selects the
+new body. At rulespec-us `main` (2026-12-03), one module does:
+`us/regulations/7-cfr/273/4.yaml` (with its encoding manifest) pins the old
+273.4 body, `846140bd…601b3`; the new body is `d2f3e592…378aa`. That module
+must be re-encoded as a replacement, which is the planned path for the federal
+SNAP core; 273.4(a) and (c) then have paragraph rows to encode against. No
+module pins the body hash of 273.2, 273.8 or 273.21. Modules that cite them
+without a hash (for example `us/regulations/7-cfr/273/2/j.yaml` and
+`us/regulations/7-cfr/273/8.yaml`) do not go stale; the text they cite is
+unchanged, as only 273.2(i), the table in 273.8(h) and 273.21(j) gain text.
 
 ## Identity changes
 

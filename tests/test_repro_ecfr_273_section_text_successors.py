@@ -123,6 +123,67 @@ def test_recovery_successor_rerenders_only_273_21(tmp_path: Path) -> None:
     assert refused == {("us/regulation/7/273/18", key) for key in "bcdefgk"}
 
 
+def _altered_render(monkeypatch: pytest.MonkeyPatch, change) -> None:
+    from scripts.repro import ecfr_273_section_text_successors as module
+
+    real = module._render
+
+    def render(xml_path, citations):
+        return {
+            key: (change(body), heading)
+            for key, (body, heading) in real(xml_path, citations).items()
+        }
+
+    monkeypatch.setattr(module, "_render", render)
+
+
+def test_a_deleted_word_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """The reviewed case: drop "not" from "Households not required to submit ..."."""
+    from scripts.repro.ecfr_273_section_text_successors import (
+        SCOPES,
+        build,
+        only_insertions,
+    )
+
+    old = SCOPES["recovery"]["old"]
+    base = tmp_path / "corpus"
+    _copy_locked(old, base)
+    _altered_render(monkeypatch, lambda body: body.replace(" not ", " ", 1))
+    with pytest.raises(ValueError, match="differs from the reviewed one"):
+        build("recovery", base=base, lock_dir=LOCKS)
+    assert not (base / f"provisions/us/regulation/{SCOPES['recovery']['new']}.jsonl").exists()
+
+    # The second guard refuses it on its own too.
+    stored = _rows(base / f"provisions/us/regulation/{old}.jsonl")["us/regulation/7/273/21"]["body"]
+    assert "Households not required" in stored
+    assert only_insertions(stored, stored + "\n\nAdded block.")
+    assert not only_insertions(stored + "\n\nAdded block.", stored.replace(" not ", " ", 1))
+
+
+@pytest.mark.parametrize(
+    ("stored", "rendered", "ok"),
+    [
+        (
+            "(a) A citizen 1 ;\n\n1 For guidance.\n\n(b) Next.",
+            "(a) A citizen [1] ;\n\n(b) Next.\n\n[1] For guidance.",
+            True,
+        ),
+        (
+            "(a) A citizen 1 ;\n\n1 For guidance.\n\n(b) Next.",
+            "(a) A citizen [1] ;\n\n(b) Next.\n\n[1] For.",
+            False,
+        ),
+        ("(a) One.\n\n(b) Two.", "(b) Two.\n\n(a) One.", False),
+        ("(a) One.\n\n(b) Two.", "(a) One.\n\nFlush.\n\n(b) Two.", True),
+        ("(a) One not two.", "(a) One two.", False),
+    ],
+)
+def test_only_insertions(stored: str, rendered: str, ok: bool) -> None:
+    from scripts.repro.ecfr_273_section_text_successors import only_insertions
+
+    assert only_insertions(stored, rendered) is ok
+
+
 def test_snap_successor_refuses_an_unpinned_xml(tmp_path: Path) -> None:
     from scripts.repro.ecfr_273_section_text_successors import SCOPES, build
 
