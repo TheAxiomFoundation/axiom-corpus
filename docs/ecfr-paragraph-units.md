@@ -145,13 +145,29 @@ successor: `7/273/2/j/4/iii/D`, whose body is the heading-only paragraph
 findings in `manifests/release-content-baseline.json` when a scope is
 locked (`content-check <scope> --update-baseline`), so the entry belongs to
 the signing step; a baseline entry for an unlocked scope would fail the
-baseline check.
+baseline check. In the successor built on the re-rendered section text
+(below) that row's source is eCFR XML, not the renderer page, and the scan
+reports no finding.
 
-In 7 CFR part 273 thirteen top-level paragraphs are refused: 273.2(i) and
-273.21(j) (the stored body lacks a flush paragraph that eCFR prints),
-273.4(a) and (c) (the stored body prints footnote text inline), 273.8(e)
-(eCFR prints `(e)(2)(iv)` twice), and 273.8(h) and 273.18(b), (c), (d), (e),
-(f), (g) and (k) (they hold tables).
+In 7 CFR part 273 thirteen top-level paragraphs are refused on the scopes
+as locked: 273.2(i) and 273.21(j) (the stored body lacks a flush paragraph
+that eCFR prints; those bodies were extracted before the adapter rendered
+`FP`), 273.4(a) and (c) (the stored body prints footnote text between the
+paragraphs), 273.8(e) (eCFR prints `(e)(2)(iv)` twice), and 273.8(h) and
+273.18(b), (c), (d), (e), (f), (g) and (k) (they hold tables; the stored
+273.8 body also lacks the table, which an extractor before 2026-06-15
+dropped).
+
+Section bodies now place footnotes as eCFR prints them (a reference is
+`[1]`, the footnote text follows the section text), and
+`scripts/repro/ecfr_273_section_text_successors.py` writes successors of the
+two part 273 scopes that re-render only 273.2, 273.4, 273.8 and 273.21 from
+eCFR XML of the same date. On those successors (keys `snap-273-text` and
+`recovery-text` of `scripts/repro/ecfr_paragraph_successors.py`) only
+273.8(e) and the eight table paragraphs are refused. A section whose body
+changes cannot keep paragraph rows made from its old body (rule 7), so the
+paragraph rows of these sections are built on the re-rendered successors,
+not added to the scopes built before.
 
 ## Identity changes
 
@@ -232,6 +248,18 @@ uv run python scripts/fetch_ecfr_paragraph_ids.py \
 # 2. Build a successor scope (reads the fetched predecessor; writes data/corpus).
 uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273 \
   --evidence sources/ecfr-paragraph-ids/title-7-part-273.json --report <report.json>
+
+# Part 273 with re-rendered 273.2, 273.4, 273.8 and 273.21: first the
+# section-text successors (the snap-273 one adds eCFR's XML of part 273 as of
+# 2026-04-29, fetched from the versioner API), sign and lock them, then build
+# the paragraph rows on them.
+uv run python -m scripts.repro.ecfr_273_section_text_successors --key snap-273 \
+  --xml <title-7-part-273 XML as of 2026-04-29>
+uv run python -m scripts.repro.ecfr_273_section_text_successors --key recovery
+uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273-text \
+  --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
+uv run python -m scripts.repro.ecfr_paragraph_successors --key recovery-text \
+  --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
 ```
 
 The builder neither signs, locks nor uploads. Signing, `corpus push`, the

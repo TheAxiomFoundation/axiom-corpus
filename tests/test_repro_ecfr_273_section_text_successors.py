@@ -1,0 +1,174 @@
+"""The 7 CFR part 273 section-text successors and the paragraph rows built on them.
+
+These tests read the locked predecessor scopes (real corpus data). The
+snap-273 successor also needs eCFR's XML of part 273 as of 2026-04-29, which
+only its own signed successor scope holds; until that scope is locked, the
+test that builds it is skipped.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+
+from axiom_corpus.corpus.corpus_locks import CorpusLock, LockEntry, serialize_lock
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+LOCKS = REPO_ROOT / ".axiom/corpus-locks"
+EVIDENCE = REPO_ROOT / "sources/ecfr-paragraph-ids/title-7-part-273.json"
+
+
+def _copy_locked(version: str, base: Path) -> None:
+    lock = json.loads((LOCKS / "us/regulation" / f"{version}.json").read_text())
+    for entry in lock["files"]:
+        source = REPO_ROOT / entry["path"]
+        if not source.is_file():
+            pytest.fail(f"locked file is missing: {entry['path']}")
+        target = base / Path(entry["path"]).relative_to("data/corpus")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+
+
+def _lock_built_scope(base: Path, lock_dir: Path, version: str) -> None:
+    """An unsigned lock for a scope built under ``base``, as signing would list it."""
+    root = base / "provisions/us/regulation"
+    files = [
+        root / f"{version}.jsonl",
+        base / f"inventory/us/regulation/{version}.json",
+        base / f"coverage/us/regulation/{version}.json",
+        *(p for p in (base / f"sources/us/regulation/{version}").rglob("*") if p.is_file()),
+    ]
+    entries = [
+        LockEntry(
+            path="data/corpus/" + path.relative_to(base).as_posix(),
+            sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+            size=path.stat().st_size,
+        )
+        for path in files
+    ]
+    target = lock_dir / "us/regulation" / f"{version}.json"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(
+        serialize_lock(CorpusLock.from_entries(("us", "regulation", version), entries))
+    )
+
+
+def _rows(path: Path) -> dict[str, dict]:
+    return {row["citation_path"]: row for row in map(json.loads, path.read_text().splitlines())}
+
+
+def _check_successor(base: Path, old: str, new: str, changed: set[str]) -> dict[str, dict]:
+    before = _rows(base / f"provisions/us/regulation/{old}.jsonl")
+    after = _rows(base / f"provisions/us/regulation/{new}.jsonl")
+    assert set(after) == set(before)
+    for path, row in before.items():
+        kept = after[path]
+        assert kept["id"] == row["id"]
+        assert kept.get("parent_id") == row.get("parent_id")
+        assert kept["version"] == new
+        assert (kept.get("body") != row.get("body")) == (path in changed)
+        # Every character of the stored body stays.
+        lost = [
+            c
+            for c in set(row.get("body") or "")
+            if not c.isspace()
+            and (row.get("body") or "").count(c) > (kept.get("body") or "").count(c)
+        ]
+        assert not lost, path
+    coverage = json.loads((base / f"coverage/us/regulation/{new}.json").read_text())
+    assert coverage["complete"] is True
+    return after
+
+
+def _paragraphs(base: Path, lock_dir: Path, key: str) -> dict:
+    from scripts.repro.ecfr_paragraph_successors import SCOPES, build
+
+    _lock_built_scope(base, lock_dir, SCOPES[key]["old"])
+    return build(key, EVIDENCE, base=base, lock_dir=lock_dir)
+
+
+def test_recovery_successor_rerenders_only_273_21(tmp_path: Path) -> None:
+    from scripts.repro.ecfr_273_section_text_successors import SCOPES, build
+
+    old, new = SCOPES["recovery"]["old"], SCOPES["recovery"]["new"]
+    base = tmp_path / "corpus"
+    _copy_locked(old, base)
+    with pytest.raises(ValueError, match="do not pass --xml"):
+        build("recovery", xml=tmp_path / "x.xml", base=base, lock_dir=LOCKS)
+    report = build("recovery", base=base, lock_dir=LOCKS)
+    assert report["body_changed_paths"] == ["us/regulation/7/273/21"]
+    assert report["version_scoped_ids_moved"] == 0
+    after = _check_successor(base, old, new, {"us/regulation/7/273/21"})
+    assert (
+        "A State agency which elects to use the PA grant to be paid"
+        in after["us/regulation/7/273/21"]["body"]
+    )
+    with pytest.raises(ValueError, match="already exists"):
+        build("recovery", base=base, lock_dir=LOCKS)
+
+    lock_dir = tmp_path / "locks"
+    shutil.copytree(LOCKS, lock_dir)
+    paragraphs = _paragraphs(base, lock_dir, "recovery-text")
+    assert paragraphs["added_rows"] == 1095
+    assert paragraphs["added_by_section"]["us/regulation/7/273/21"] == 194
+    refused = {
+        (outcome["citation_path"], item["top_level_paragraph"])
+        for outcome in paragraphs["section_outcomes"]
+        for item in outcome.get("refused") or ()
+    }
+    assert refused == {("us/regulation/7/273/18", key) for key in "bcdefgk"}
+
+
+def test_snap_successor_refuses_an_unpinned_xml(tmp_path: Path) -> None:
+    from scripts.repro.ecfr_273_section_text_successors import SCOPES, build
+
+    base = tmp_path / "corpus"
+    _copy_locked(SCOPES["snap-273"]["old"], base)
+    with pytest.raises(ValueError, match="--xml is required"):
+        build("snap-273", base=base, lock_dir=LOCKS)
+    other = tmp_path / "other.xml"
+    other.write_text("<DIV5/>")
+    with pytest.raises(ValueError, match="pinned eCFR expression"):
+        build("snap-273", xml=other, base=base, lock_dir=LOCKS)
+
+
+def test_snap_successor_rerenders_273_2_4_8(tmp_path: Path) -> None:
+    from scripts.repro.ecfr_273_section_text_successors import SCOPES, build
+
+    old, new = SCOPES["snap-273"]["old"], SCOPES["snap-273"]["new"]
+    spec = SCOPES["snap-273"]["xml"]
+    if not (LOCKS / "us/regulation" / f"{new}.json").is_file():
+        pytest.skip("the snap-273 section-text successor is not locked yet; it holds the XML")
+    xml = REPO_ROOT / f"data/corpus/sources/us/regulation/{new}/official-documents/{spec['name']}"
+    base = tmp_path / "corpus"
+    _copy_locked(old, base)
+    report = build("snap-273", xml=xml, base=base, lock_dir=LOCKS)
+    changed = {"us/regulation/7/273/2", "us/regulation/7/273/4", "us/regulation/7/273/8"}
+    assert set(report["body_changed_paths"]) == changed
+    after = _check_successor(base, old, new, changed)
+    built = base / f"provisions/us/regulation/{new}.jsonl"
+    assert (
+        built.read_bytes()
+        == (REPO_ROOT / f"data/corpus/provisions/us/regulation/{new}.jsonl").read_bytes()
+    )
+    section_4 = after["us/regulation/7/273/4"]["body"]
+    assert "(1) A U.S. citizen [1] ;" in section_4
+    assert section_4.index("[1] For guidance") > section_4.index("(c)")
+
+    lock_dir = tmp_path / "locks"
+    shutil.copytree(LOCKS, lock_dir)
+    paragraphs = _paragraphs(base, lock_dir, "snap-273-text")
+    assert paragraphs["added_rows"] == 1374
+    refused = {
+        (outcome["citation_path"], item["top_level_paragraph"], item["reason"])
+        for outcome in paragraphs["section_outcomes"]
+        for item in outcome.get("refused") or ()
+    }
+    assert refused == {
+        ("us/regulation/7/273/8", "e", "ecfr_publishes_an_id_twice"),
+        ("us/regulation/7/273/8", "h", "paragraph_holds_a_table"),
+    }

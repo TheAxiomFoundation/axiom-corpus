@@ -13,7 +13,7 @@ import urllib.parse
 import urllib.request
 import zlib
 from collections import Counter
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
@@ -272,7 +272,23 @@ def _local_name(tag: str) -> str:
 _WORD_BREAK_TAGS = frozenset({"BR", "P", "FP", "PSPACE", "HED", "HD1", "HD2", "HD3", "LI", "DIV"})
 
 
-def _element_text_with_breaks(elem: ET.Element) -> str:
+def _is_footnote_reference(children: Sequence[ET.Element], index: int) -> bool:
+    """Whether ``children[index]`` is a footnote reference mark.
+
+    GPO XML marks a footnote reference as ``<SU>1</SU><FTREF/>``: a superscript
+    followed, with only white space between, by an empty ``FTREF``. A ``SU``
+    without ``FTREF`` is an ordinary superscript.
+    """
+    child = children[index]
+    return (
+        _local_name(child.tag) == "SU"
+        and index + 1 < len(children)
+        and _local_name(children[index + 1].tag) == "FTREF"
+        and not (child.tail or "").strip()
+    )
+
+
+def _element_text_with_breaks(elem: ET.Element, *, footnote: bool = False) -> str:
     """Like ``_element_text``, but line breaks and block children separate words.
 
     eCFR breaks table headings with ``<br/>`` ("means<br/>less") and writes a
@@ -280,15 +296,28 @@ def _element_text_with_breaks(elem: ET.Element) -> str:
     joining ``itertext()`` would glue the words on either side. Inline markup
     (``<E>``, ``<sub>``, ``<sup>``) still joins: ``FEV<sub>1</sub>`` is ``FEV1``.
     A ``<br/>`` directly after a hyphen preserves the source join and hyphen.
+
+    A footnote reference (``<SU>1</SU><FTREF/>``) is written ``[1]``, as eCFR
+    prints it. With ``footnote``, ``elem`` is a paragraph of a footnote, and a
+    ``SU`` that starts it is the footnote's own number, also written ``[1]``.
     """
     parts: list[str] = []
 
     def visit(node: ET.Element) -> None:
         if node.text:
             parts.append(node.text)
-        for child in node:
+        children = list(node)
+        for index, child in enumerate(children):
             name = _local_name(child.tag)
-            if name == "BR" and parts and parts[-1].endswith("-"):
+            if _is_footnote_reference(children, index) or (
+                footnote
+                and node is elem
+                and index == 0
+                and name == "SU"
+                and not (node.text or "").strip()
+            ):
+                parts.append(f"[{_element_text(child)}]")
+            elif name == "BR" and parts and parts[-1].endswith("-"):
                 visit(child)
             elif name.startswith("FP-") or name in _WORD_BREAK_TAGS:
                 parts.append(" ")
@@ -2014,15 +2043,32 @@ def _section_body(
     appendix: bool = False,
 ) -> str:
     blocks: list[str] = []
+    footnotes: list[str] = []
+    # Where the footnotes go: the first top-level source citation or editorial
+    # note, else the end of the body.
+    footnotes_at: int | None = None
     transcriptions = graphic_transcriptions or {}
     # Sections and appendices both keep table captions and break words at <br/>
     # and block boundaries. Appendix rendering also keeps HD1-HD3 headings and
     # marks non-formula images.
+    #
+    # Footnotes (FTNT) stand in the XML right after the paragraph that cites
+    # them. eCFR prints them outside the paragraphs, in a footnote box after the
+    # section's source citation, and prints each reference mark as "[1]". The
+    # body follows the publisher: a reference is "[1]" where it stands, and the
+    # footnote text follows the section text, before any editorial note, so no
+    # paragraph's text holds it.
 
     def visit(node: ET.Element) -> None:
+        nonlocal footnotes_at
         for child in node:
             tag = _local_name(child.tag)
+            if node is elem and tag in {"CITA", "EDNOTE"} and footnotes_at is None:
+                footnotes_at = len(blocks)
             if tag in {"HEAD", "CITA"}:
+                continue
+            if tag == "FTNT":
+                footnotes.extend(_footnote_blocks(child))
                 continue
             if tag == "HED" or (appendix and tag in {"HD1", "HD2", "HD3"}):
                 text = _element_text_with_breaks(child)
@@ -2078,7 +2124,28 @@ def _section_body(
             visit(child)
 
     visit(elem)
+    if footnotes:
+        at = len(blocks) if footnotes_at is None else footnotes_at
+        blocks[at:at] = footnotes
     return "\n\n".join(blocks)
+
+
+def _footnote_blocks(elem: ET.Element) -> list[str]:
+    """The text blocks of one ``FTNT`` element, each footnote number as ``[1]``."""
+    blocks: list[str] = []
+    if (elem.text or "").strip():
+        blocks.append(_clean_text(elem.text))
+    for child in elem:
+        tag = _local_name(child.tag)
+        if tag in {"P", "PSPACE", "FP"} or tag.startswith("FP-"):
+            text = _element_text_with_breaks(child, footnote=True)
+        else:
+            text = _element_text_with_breaks(child)
+        if text:
+            blocks.append(text)
+        if (child.tail or "").strip():
+            blocks.append(_clean_text(child.tail))
+    return blocks
 
 
 
