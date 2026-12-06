@@ -90,7 +90,7 @@ Measured at rulespec-us `main` c236dd4e. Every module that names a part 273 sect
 
 | Section | Modules with a `corpus_citation_path` | Effect |
 | --- | --- | --- |
-| 273.4 | `us/regulations/7-cfr/273/4.yaml` (with its encoding manifest) | stale: it pins the old body's sha256 (`846140bd…601b3`), and 2 of its 137 excerpts (`A U.S. citizen 1 ;`) no longer occur in the new body, which reads `[1]` |
+| 273.4 | `us/regulations/7-cfr/273/4.yaml` (with its encoding manifest) | stale: it pins the old body's sha256 (`846140bd…601b3`), and 2 of its 137 excerpts (`A U.S. citizen 1 ;`) no longer occur in the new body, which reads `A U.S. citizen [1] ;` |
 | 273.2 | `us/regulations/7-cfr/273/2/j.yaml`, `us-ca/policies/cdss/snap/modified-categorical-eligibility.yaml`, `us-ca/policies/cdss/snap/fy-2026-benefit-calculation.yaml` | none: no body hash pinned; all 22 excerpts occur in the new body |
 | 273.8 | `us/regulations/7-cfr/273/8.yaml` | none: no body hash pinned, no excerpt |
 | 273.21 | none | none |

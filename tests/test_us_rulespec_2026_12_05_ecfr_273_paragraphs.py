@@ -293,7 +293,7 @@ def test_the_successors_are_attested_locked_and_not_withdrawn() -> None:
         assert successor not in withdrawn, successor
 
 
-def test_each_successor_keeps_every_citation_path_and_changes_only_the_four_section_bodies() -> None:
+def test_each_successor_keeps_every_path_and_changes_only_the_four_section_bodies() -> None:
     for base, successor in SWAPS.items():
         old, new = _bodies(base), _bodies(successor)
         assert set(old) <= set(new)
