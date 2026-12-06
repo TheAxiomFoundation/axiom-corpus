@@ -53,9 +53,16 @@ from scripts.repro.ecfr_section_text_successors import (
 REVISION = "r2026-12-02-ecfr-paragraphs"
 _SNAP_273 = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained"
 _RECOVERY = "2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text"
+# The same scopes after scripts/repro/ecfr_273_section_text_successors.py
+# re-rendered 7 CFR 273.2, 273.4, 273.8 and 273.21 to match eCFR's text.
+_TEXT_REVISION = "r2026-12-04-ecfr-273-text"
+_SNAP_273_TEXT = f"{_SNAP_273}-{_TEXT_REVISION}"
+_RECOVERY_TEXT = f"{_RECOVERY}-{_TEXT_REVISION}"
 SCOPES = {
     "snap-273": {"old": _SNAP_273, "new": f"{_SNAP_273}-{REVISION}"},
     "recovery": {"old": _RECOVERY, "new": f"{_RECOVERY}-{REVISION}"},
+    "snap-273-text": {"old": _SNAP_273_TEXT, "new": f"{_SNAP_273_TEXT}-{REVISION}"},
+    "recovery-text": {"old": _RECOVERY_TEXT, "new": f"{_RECOVERY_TEXT}-{REVISION}"},
 }
 # Fields a successor may move on a kept row; every other field must be equal.
 _MOVED_FIELDS = ("version", "source_path")
