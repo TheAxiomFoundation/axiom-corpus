@@ -51,8 +51,10 @@ Against the replaced scopes, measured on the locked bytes:
 
 The encoder reads source text through rulespec-us's pin. The replaced scopes miss regulation text in
 273.2, 273.8 and 273.21 and place 273.4's footnotes inside its paragraphs, and they hold no paragraph rows,
-so modules can cite only whole sections of part 273. The successors fix the four bodies and give each
-paragraph eCFR prints its own citation path.
+so modules can cite only whole sections of part 273. The successors fix the four bodies and give a
+citation path to each paragraph eCFR prints, with nine intentional exclusions that stay section-only:
+273.8(e), 273.8(h) and 273.18(b) to (g) and (k), with their descendants (an id eCFR prints twice, and the
+table rule; see `docs/ecfr-paragraph-units.md`).
 
 ## The base
 
