@@ -79,6 +79,11 @@ the base (checked 2026-12-05).
   records an exception for this selector on each and pins them to its digest (`ce7bc651…0572`).
   rulespec-us#1365 is still closed without a merge (checked 2026-12-05).
 
+Run at the cut, on a corpus tree placed from a local object cache: the new test (16 passed), the lineage
+check, and `validate-release` on 429 of the 432 scopes with and without the swap (the same 541 warnings and
+54 notices). The three scopes left out were not in that cache and are unchanged from the base. Not run
+there: the whole suite, mypy, whole-selector validation and `publish_corpus.py --dry-run`.
+
 PR CI deep-validates every tracked selector and runs the whole test suite. CI does not run the publication
 dry run; `publish.yml` repeats deep validation after reading the staged R2 objects back, before it signs.
 This change adds no lock, so CI's check that R2 serves each new lock entry has nothing to read.
