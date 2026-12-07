@@ -450,6 +450,24 @@ connection errors), and 25 new editions:
 So the probe finds real new tax-year releases a few weeks after they are
 posted, at no cost to the monthly run (about 300 HEAD requests).
 
+The 25 new editions, checked against policyengine-us `main` (December 7):
+
+| Result | Editions | Follow-up |
+|---|---|---|
+| Value gap | Oklahoma Important Numbers for 2027: taxable wage base $24,400, maximum weekly benefit $703, maximum benefit amount $11,248; no conditional factor, so the base-period wages share is 50% | policyengine-us#11839 (draft) |
+| Rule gap | Wisconsin 2026 Schedule H line 14: 25% of rent when heat is not included; policyengine-us uses 20% for every renter | policyengine-us#11840 (issue) |
+| Values equal | Wisconsin 2026 brackets, standard deduction and phase-out, exemptions, credits and homestead limits; California 2026 rate schedules; Missouri 2026 weekly withholding table; Virginia 2026 Form 760 exemptions and filing thresholds | none |
+| Not modeled | IRS 2026 Form 8815 phase-out and Form 2555 exclusion amounts; Form 4952 (no indexed amounts) | none |
+| Out of policyengine-us scope | CMS 2027 rate announcement, Northern Mariana Islands Form 1040, Germany and Belgium tables, Louisiana provider updates (no CCAP values) | none |
+
+Policyengine-us already had explicit 2026 values for Wisconsin and California
+before the forms were posted, so for tax years the probe mostly confirms. The
+value gap was a state agency number for next year.
+
+Citation matching missed most of these at first: 4 of the 25 reached a
+cited file. A four-digit year after letters (`TaxForms2025`) is now an
+edition token, and 14 of the 25 reach one.
+
 Next steps, in order of need:
 
 1. Listings per program for releases whose URL carries no year: the FNS

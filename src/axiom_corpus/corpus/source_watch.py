@@ -1436,7 +1436,10 @@ def _mark_host_bursts(findings: Sequence[Finding]) -> list[dict[str, Any]]:
 
 
 _EDITION_TOKEN = re.compile(
-    r"(?<![0-9a-z])(?:(?:ffy|sfy|fy|py|cy|ty)?(?:19|20)\d{2}|(?:ffy|sfy|fy|py)\d{2})(?![0-9])",
+    # A four-digit year may follow letters (TaxForms2025); a two-digit year
+    # only with its prefix (fy26, py27).
+    r"(?:(?<![0-9a-z])(?:ffy|sfy|fy|py|cy|ty)(?:19|20)\d{2}|(?<![0-9])(?:19|20)\d{2}"
+    r"|(?<![0-9a-z])(?:ffy|sfy|fy|py)\d{2})(?![0-9])",
     re.IGNORECASE,
 )
 _HREF_LINE = re.compile(r"""^\s*-?\s*href:\s*['"]?([^'"\s#]+)""")

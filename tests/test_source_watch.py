@@ -691,6 +691,12 @@ def test_edition_keys_drop_year_tokens_only() -> None:
     assert a == b == "liheapch.acf.gov/docs/YEAR/state-plans/GA_Plan_YEAR.pdf"
     assert _edition_key("https://fns.gov/snap/cola-fy26.pdf") == "fns.gov/snap/cola-YEAR.pdf"
     assert _edition_key("https://legis.iowa.gov/docs/iac/chapter/441.170.pdf") is None
+    assert (
+        _edition_key("https://www.revenue.wi.gov/TaxForms2025/2025-Form1-Inst.pdf")
+        == _edition_key("https://revenue.wi.gov/TaxForms2026/2026-Form1-Inst.pdf")
+        == "revenue.wi.gov/TaxFormsYEAR/YEAR-Form1-Inst.pdf"
+    )
+    assert _edition_key("https://irs.gov/pub/irs-pdf/f1040.pdf") is None
 
 
 def test_a_gone_url_that_answers_a_second_request_is_transient(all_repo: Path) -> None:
