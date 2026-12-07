@@ -14,6 +14,12 @@ corpus_manifests:
 exclude_manifests:
   - manifests/us-*-liheap-*.yaml
   - manifests/us-liheap-*.yaml
+# Hosts that answer 404 to clients that are not browsers (December 2026:
+# tax.ohio.gov redirects browsers to dam.assets.ohio.gov and sends everything
+# else a 404). The watcher keeps its own user agent, so a 404 there is
+# "unreachable", for a person to check, not "gone".
+unreliable_404_hosts:
+  - tax.ohio.gov
 # Program of a manifest: the first pattern that matches its file name. A state
 # bundle that spans programs (for example benefits-w6, health-w6) is its own
 # group, and a manifest no pattern matches is "other".

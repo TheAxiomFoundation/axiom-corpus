@@ -9,7 +9,8 @@ manifests and their corpus locks, and checks each publisher:
 * URL templates (``next_year_probes``) for the fiscal year after the newest
   one known, so a file posted before its index link is still seen;
 * every corpus source URL, by ``HEAD``, for a size that differs from the
-  locked bytes (a changed document) or for a URL that is gone;
+  locked bytes (a changed document) or for a URL that is gone; a changed
+  document is then fetched and its sha256 compared with the lock;
 * extra ``watch_urls`` against the previous report.
 
 It records every check, "nothing new" included, in a JSON report and renders
@@ -37,13 +38,20 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 
 import yaml
 
 REGISTRY_SCHEMA = "axiom-corpus/source-watch-registry/v1"
 REPORT_SCHEMA = "axiom-corpus/source-watch-report/v1"
 USER_AGENT = "axiom-corpus-source-watch/1 (+https://github.com/TheAxiomFoundation/axiom-corpus)"
+
+# A host with at least this many changed files in one run is reported as one
+# burst (usually a site rebuild), not file by file.
+HOST_BURST_MIN = 20
+# A size difference below this fraction, from a publisher that serves
+# different bytes on each request, is the file being rebuilt, not a change.
+REGENERATED_NOISE = 0.001
 
 # Jurisdiction status, worst first. A jurisdiction takes the worst status of
 # its findings; with no findings and at least one successful check it is
@@ -270,6 +278,9 @@ class Registry:
     next_year_probes: tuple[NextYearProbe, ...]
     watch_urls: tuple[WatchUrl, ...]
     exclude_manifests: tuple[str, ...] = ()
+    # Hosts that answer 404 to clients that are not browsers; a 404 there is
+    # reported as unreachable (check by hand), never as gone.
+    unreliable_404_hosts: tuple[str, ...] = ()
     programs: tuple[ProgramPattern, ...] = ()
 
     def program_for(self, manifest: str) -> str:
@@ -345,6 +356,7 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
         next_year_probes=probes,
         watch_urls=watch_urls,
         exclude_manifests=tuple(data.get("exclude_manifests") or ()),
+        unreliable_404_hosts=tuple(str(h).lower() for h in data.get("unreliable_404_hosts") or ()),
         programs=programs,
     )
 
@@ -478,6 +490,12 @@ class Finding:
     source_id: str | None = None
     fiscal_year: int | None = None
     program: str | None = None
+    # For a changed file: "verified" (two fetches agree and differ from the
+    # lock) or "unstable" (the publisher serves different bytes each time).
+    confidence: str | None = None
+    host_burst: bool | None = None
+    cited_by: list[dict[str, str]] | None = None
+    cited_by_count: int | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {key: value for key, value in self.__dict__.items() if value is not None}
@@ -567,6 +585,8 @@ class WatchRun:
     today: dt.date
     previous: Mapping[str, Any] | None = None
     workers: int = 8
+    verify_changed: bool = True
+    citations: Citations | None = None
     checks: list[Check] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
     listed: list[ListedDocument] = field(default_factory=list)
@@ -581,6 +601,9 @@ class WatchRun:
         self._compare_listings(by_jurisdiction)
         self._probe_next_years(by_jurisdiction)
         self._check_held_urls(held)
+        self._recheck_gone()
+        if self.verify_changed:
+            self._verify_changed_files(held)
         self._check_watch_urls()
         self._flag_overdue(by_jurisdiction)
         return self._report(by_jurisdiction)
@@ -927,6 +950,109 @@ class WatchRun:
             )
         )
 
+    def _recheck_gone(self) -> None:
+        """Request each gone URL once more, by GET.
+
+        Some servers answer 404 to HEAD and 200 to GET, and some fail for a
+        moment. A URL that answers the second request is not gone. On a host
+        the registry lists as giving unreliable 404s, the finding becomes
+        ``unreachable`` for a person to check.
+        """
+        pending = [
+            (finding, check)
+            for finding in self.findings
+            if finding.kind == "held_source_gone"
+            for check in self.checks
+            if check.kind == "held_source" and check.url == finding.url
+        ]
+
+        def again(item: tuple[Finding, Check]) -> tuple[Finding, Check, HttpResult]:
+            finding, check = item
+            return (
+                finding,
+                check,
+                self.fetch("GET", check.url, self.registry.ca_certs_for(check.url)),
+            )
+
+        unreliable = set(self.registry.unreliable_404_hosts)
+        for finding, check, response in self._map(again, pending):
+            if response.status in (404, 410):
+                host = urlparse(check.url).netloc.lower()
+                if host in unreliable or host.removeprefix("www.") in unreliable:
+                    check.result = "unreachable"
+                    check.detail = (
+                        f"HTTP {response.status}; {host} answers 404 to automated requests, "
+                        "check by hand"
+                    )
+                    finding.status = "unreachable"
+                    finding.kind = "held_source_unreachable"
+                    finding.detail = f"{finding.source_id}: {check.detail}"
+                continue
+            check.result = "transient"
+            check.detail = (
+                f"HTTP {check.http_status}, then HTTP {response.status} on a second request"
+            )
+            self.findings.remove(finding)
+
+    def _verify_changed_files(self, held: Sequence[HeldDocument]) -> None:
+        """Fetch each changed file and compare its sha256 with the lock.
+
+        A size difference alone can come from a server that rebuilds the file
+        on each request. Equal bytes clear the finding; two fetches that differ
+        from each other mark the publisher unstable, and a tiny difference from
+        such a publisher is dropped as noise.
+        """
+        locked = {doc.source_url: doc for doc in held if doc.locked_sha256}
+        pending = [
+            (finding, check, locked[finding.url])
+            for finding in self.findings
+            if finding.kind == "held_source_changed" and finding.url in locked
+            for check in self.checks
+            if check.kind == "held_source" and check.url == finding.url
+        ]
+
+        def verify_one(
+            item: tuple[Finding, Check, HeldDocument],
+        ) -> tuple[Finding, Check, HeldDocument, list[str | None]]:
+            finding, check, doc = item
+            certs = self.registry.ca_certs_for(doc.source_url)
+            digests: list[str | None] = []
+            for _ in range(2):
+                response = self.fetch("GET", doc.source_url, certs)
+                if response.status != 200 or response.body is None:
+                    digests.append(None)
+                    break
+                digests.append(hashlib.sha256(response.body).hexdigest())
+                if digests[0] == doc.locked_sha256:
+                    break
+            return finding, check, doc, digests
+
+        for finding, check, doc, digests in self._map(verify_one, pending):
+            if not digests or digests[0] is None:
+                continue
+            check.sha256 = digests[0]
+            if digests[0] == doc.locked_sha256:
+                check.result = "same_bytes"
+                check.detail = "HEAD size differs, but the fetched bytes equal the lock"
+                self.findings.remove(finding)
+                continue
+            if len(digests) > 1 and digests[1] is not None and digests[1] != digests[0]:
+                served = check.content_length or 0
+                size = doc.locked_size or 0
+                if size and abs(served - size) / size < REGENERATED_NOISE:
+                    check.result = "regenerated"
+                    check.detail = (
+                        f"{check.detail}; the publisher serves different bytes on each "
+                        "request, and the size differs by less than 0.1%"
+                    )
+                    self.findings.remove(finding)
+                    continue
+                finding.confidence = "unstable"
+                finding.detail += "; the publisher serves different bytes on each request"
+                continue
+            finding.confidence = "verified"
+            finding.detail += "; sha256 differs from the lock"
+
     # -- extra watched URLs -----------------------------------------------
 
     def _check_watch_urls(self) -> None:
@@ -1031,6 +1157,14 @@ class WatchRun:
             return list(pool.map(function, items))
 
     def _report(self, by_jurisdiction: Mapping[str, list[HeldDocument]]) -> dict[str, Any]:
+        bursts = _mark_host_bursts(self.findings)
+        if self.citations is not None:
+            for finding in self.findings:
+                if finding.url:
+                    cited = self.citations.lookup(finding.url)
+                    if cited:
+                        finding.cited_by = cited[:CITED_BY_SHOWN]
+                        finding.cited_by_count = len(cited)
         carried = releases_by_scope(self.repo)
         checked_at = dt.datetime.now(dt.UTC).replace(microsecond=0).isoformat()
         findings_by = defaultdict(list)
@@ -1067,6 +1201,9 @@ class WatchRun:
                             "unchanged",
                             "first_seen",
                             "superseded",
+                            "same_bytes",
+                            "regenerated",
+                            "transient",
                         )
                         for c in checks
                     )
@@ -1117,7 +1254,9 @@ class WatchRun:
                 "by_status": _count(row["status"] for row in rows),
                 "checks": len(self.checks),
                 "check_results": _count(c.result for c in self.checks),
+                "findings_cited": sum(1 for f in self.findings if f.cited_by),
             },
+            "host_bursts": bursts,
             "index_findings": index_findings,
             "programs": programs,
             "jurisdictions": rows,
@@ -1127,6 +1266,99 @@ class WatchRun:
                 for c in self.checks
             ],
         }
+
+
+CITED_BY_SHOWN = 20
+
+
+def _mark_host_bursts(findings: Sequence[Finding]) -> list[dict[str, Any]]:
+    """Group a host's changed files when it has many: usually a site rebuild."""
+    by_host: dict[str, list[Finding]] = defaultdict(list)
+    for finding in findings:
+        if finding.kind == "held_source_changed" and finding.url:
+            by_host[urlparse(finding.url).netloc].append(finding)
+    bursts = []
+    for host, mine in sorted(by_host.items(), key=lambda item: -len(item[1])):
+        if len(mine) < HOST_BURST_MIN:
+            continue
+        for finding in mine:
+            finding.host_burst = True
+        bursts.append(
+            {
+                "host": host,
+                "changed": len(mine),
+                "verified": sum(1 for f in mine if f.confidence == "verified"),
+                "cited": sum(1 for f in mine if f.cited_by),
+                "programs": sorted({f.program for f in mine if f.program}),
+            }
+        )
+    return bursts
+
+
+_EDITION_TOKEN = re.compile(
+    r"(?<![0-9a-z])(?:(?:ffy|sfy|fy|py|cy|ty)?(?:19|20)\d{2}|(?:ffy|sfy|fy|py)\d{2})(?![0-9])",
+    re.IGNORECASE,
+)
+_HREF_LINE = re.compile(r"""^\s*-?\s*href:\s*['"]?([^'"\s#]+)""")
+
+
+def _url_key(url: str) -> str:
+    """A URL without scheme, www., fragment or trailing slash, its path unquoted."""
+    parsed = urlparse(url.strip())
+    host = parsed.netloc.lower().removeprefix("www.")
+    path = unquote(parsed.path).rstrip("/")
+    return f"{host}{path}" + (f"?{parsed.query}" if parsed.query else "")
+
+
+def _edition_key(url: str) -> str | None:
+    """The URL with year tokens (2026, fy2026, py26, ...) and query removed.
+
+    ``.../docs/2025/plan_2025.pdf`` and ``.../docs/2026/plan_2026.pdf`` share a
+    key: two editions of one document. A URL with no year token has none.
+    """
+    parsed = urlparse(url.strip())
+    path = unquote(parsed.path).rstrip("/")
+    stripped = _EDITION_TOKEN.sub("YEAR", path)
+    if stripped == path:
+        return None
+    return parsed.netloc.lower().removeprefix("www.") + stripped
+
+
+@dataclass
+class Citations:
+    """Files under one or more directories whose ``href`` lines cite a URL.
+
+    Built for a downstream repository such as policyengine-us, whose parameter
+    files cite their sources by ``href``. A finding then names the files that
+    cite its URL, or another edition of it.
+    """
+
+    by_url: dict[str, set[str]] = field(default_factory=dict)
+    by_edition: dict[str, set[str]] = field(default_factory=dict)
+
+    @classmethod
+    def scan(cls, roots: Sequence[Path]) -> Citations:
+        citations = cls()
+        for root in roots:
+            for path in sorted(root.rglob("*.yaml")):
+                name = f"{root.name}/{path.relative_to(root).as_posix()}"
+                for line in path.read_text(errors="replace").splitlines():
+                    match = _HREF_LINE.match(line)
+                    if not match:
+                        continue
+                    citations.by_url.setdefault(_url_key(match.group(1)), set()).add(name)
+                    edition = _edition_key(match.group(1))
+                    if edition:
+                        citations.by_edition.setdefault(edition, set()).add(name)
+        return citations
+
+    def lookup(self, url: str) -> list[dict[str, str]]:
+        exact = self.by_url.get(_url_key(url), set())
+        edition = _edition_key(url)
+        other = (self.by_edition.get(edition, set()) - exact) if edition else set()
+        return [{"file": name, "match": "url"} for name in sorted(exact)] + [
+            {"file": name, "match": "edition"} for name in sorted(other)
+        ]
 
 
 def _program_summaries(
@@ -1349,9 +1581,58 @@ def _render_programs(report: Mapping[str, Any]) -> list[str]:
         for row in report["jurisdictions"]
         for finding in row["findings"]
     ]
+    cited = sorted(
+        (f for f in findings if f.get("cited_by")),
+        key=lambda f: (
+            order.get(f["status"], 99),
+            f.get("confidence") != "verified",
+            f["jurisdiction"],
+        ),
+    )
+    if cited:
+        lines += [
+            "",
+            f"## Findings that reach a cited file ({len(cited)})",
+            "",
+            "| Jurisdiction | Status | Finding | Cited by |",
+            "|---|---|---|---|",
+        ]
+        for finding in cited:
+            files = ", ".join(
+                f"`{c['file']}`" + (" (edition)" if c["match"] == "edition" else "")
+                for c in finding["cited_by"][:3]
+            )
+            if finding.get("cited_by_count", 0) > 3:
+                files += f" and {finding['cited_by_count'] - 3} more"
+            detail = finding["detail"].replace("|", "/")
+            if finding.get("url"):
+                detail = f"[{detail}]({finding['url']})"
+            lines.append(
+                f"| {finding['jurisdiction']} | {finding['status']} | {detail} | {files} |"
+            )
+    bursts = report.get("host_bursts") or []
+    if bursts:
+        lines += [
+            "",
+            "## Hosts with many changed files",
+            "",
+            "Usually a site rebuild; listed once here, not file by file below.",
+            "",
+            "| Host | Changed | Verified | Cited | Programs |",
+            "|---|---:|---:|---:|---|",
+        ]
+        for burst in bursts:
+            lines.append(
+                f"| {burst['host']} | {burst['changed']} | {burst['verified']} | "
+                f"{burst['cited']} | {', '.join(burst['programs'])} |"
+            )
     for program in report["programs"]:
         mine = sorted(
-            (f for f in findings if f.get("program") == program["program"]),
+            (
+                f
+                for f in findings
+                if f.get("program") == program["program"] and not f.get("host_burst")
+            ),
             key=lambda f: (order.get(f["status"], 99), f["jurisdiction"], f.get("source_id", "")),
         )
         if not mine:
@@ -1374,8 +1655,9 @@ def _render_programs(report: Mapping[str, Any]) -> list[str]:
         "",
         "Statuses: changed (the served bytes differ from the locked copy, or the publisher's "
         "Last-Modified date moved since the previous report), gone (404 or 410), unreachable (the "
-        "check could not complete, often a bot block), current (nothing found). HTML pages are "
-        "compared by Last-Modified only, from the second monthly run on.",
+        "check could not complete, often a bot block), current (nothing found). A changed file "
+        "is fetched and its sha256 compared with the lock; HTML pages are compared by their "
+        "visible text with the previous report.",
     ]
     return lines
 
@@ -1395,6 +1677,19 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--markdown", type=Path, help="write the Markdown status table here")
     parser.add_argument("--date", help="today's date for calendar checks (YYYY-MM-DD)")
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument(
+        "--no-verify-changed",
+        action="store_true",
+        help="do not fetch changed files to compare their sha256 with the lock",
+    )
+    parser.add_argument(
+        "--cited-by",
+        type=Path,
+        action="append",
+        default=[],
+        help="a directory of YAML files (e.g. policyengine-us parameters) whose href lines "
+        "cite sources; each finding names the files that cite its URL or another edition",
+    )
     parser.add_argument(
         "--fail-on",
         default="",
@@ -1416,6 +1711,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         today=today,
         previous=previous,
         workers=args.workers,
+        verify_changed=not args.no_verify_changed,
+        citations=Citations.scan(args.cited_by) if args.cited_by else None,
     )
     report = run.run()
     text = json.dumps(report, indent=2, sort_keys=False) + "\n"

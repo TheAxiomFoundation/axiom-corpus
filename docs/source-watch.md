@@ -146,7 +146,9 @@ included:
 |---|---|---|
 | Listing | GET the index page | A listed document of a later fiscal year than the corpus copy: `newer_available` |
 | Next-year probe | HEAD the template URL | The file exists before the index links it: `newer_available` |
-| Held source | HEAD each distinct corpus source URL once, compared with the newest locked version that names it | Size differs from the locked bytes: `changed`. 404 or 410: `gone`. 202 (WAF challenge), 401, 403, 429, 5xx: `unreachable` |
+| Held source | HEAD each distinct corpus source URL once, compared with the newest locked version that names it | Size differs from the locked bytes: `changed`. 404 or 410, twice: `gone`. 202 (WAF challenge), 401, 403, 429, 5xx: `unreachable` |
+| Gone recheck | GET each `gone` URL once more | Any answer but 404 or 410: `transient`, no finding. A 404 from a host in `unreliable_404_hosts`: `unreachable`, check by hand |
+| Changed file | GET each `changed` file up to twice, sha256 compared with the lock | Locked bytes: `same_bytes`, no finding. Two different downloads that differ in size from the lock by under 0.1%: `regenerated`, no finding. Two equal downloads: confidence `verified`. Two different downloads, larger difference: confidence `unstable` |
 | Held HTML page | GET (one GET only, once last month's report shows the URL is HTML) | Visible text, without markup, scripts and spacing, hashes differently from the previous report: `changed` |
 | Watched URL | GET | sha256 differs from the previous report: `changed` |
 
@@ -177,9 +179,26 @@ Rules the watcher keeps:
 - A non-HTML source without a lock or without `Content-Length` is compared
   by `Last-Modified` with last month's report, unless the server stamps the
   serving time (within 60 seconds of `Date`).
-- A size comparison is cheap and exact for a changed PDF, but equal size
-  does not prove equal bytes. A `verify_hash` mode (GET and sha256 against
-  the lock, phase 2) can run quarterly or on demand.
+- A size difference is only a lead. Before a `changed` file is reported,
+  the watcher downloads it and compares its sha256 with the lock (turn this
+  off with `--no-verify-changed`). Equal size still does not prove equal
+  bytes; a full hash sweep of every held file can run quarterly or on
+  demand.
+- A publisher can answer 404 to HEAD, or to one request, and serve the file
+  to the next: every `gone` URL gets a second request by GET. Some hosts
+  answer 404 to any non-browser client (`unreliable_404_hosts` in the
+  registry, now `tax.ohio.gov`); their 404s are `unreachable`, not `gone`.
+- When one host changes 20 or more files in one run (`HOST_BURST_MIN`), the
+  Markdown report shows one row for the host (a site rebuild or a manual
+  republished in one go) instead of one row per file. The JSON keeps every
+  finding with `host_burst: true` and lists the hosts under `host_bursts`.
+- `--cited-by <dir>` (repeatable) scans the YAML files under each directory
+  for `href:` lines and names, for each finding, the files that cite its URL
+  (`match: url`) or another edition of it (`match: edition`: the URL with
+  its year tokens removed is equal). The workflow passes the
+  policyengine-us `parameters` tree, checked out sparse and read-only. The
+  Markdown report lists these findings first, under "Findings that reach a
+  cited file".
 
 Output: a JSON report (`axiom-corpus/source-watch-report/v1`) with a summary,
 one row per jurisdiction (corpus and published plan fiscal years, scopes and
@@ -327,7 +346,7 @@ takes up to about 4 hours and later runs about 2 (one GET per page).
 |---|---|---|
 | `same_size` | 7,962 | |
 | HTML (text recorded from the next run) | 24,492 | |
-| `changed` | 313 | 113 on dphhs.mt.gov; some differ by 1 to 12 bytes (PDFs rebuilt per request) |
+| `changed` | 313 | 113 on dphhs.mt.gov; some differ by only 1 to 12 bytes |
 | `gone` | 77 | mostly prior tax-year forms (Ohio, Illinois, Massachusetts) |
 | `unreachable` | 4,300 | 2,341 on www.dhhs.nh.gov (403); 774 with no response |
 
@@ -350,21 +369,51 @@ live documents and policyengine-us `main`:
 | Indiana TANF manual ch. 3400 | One cosmetic wording change |
 
 So the watcher finds real model gaps, but only after a person or an agent
-reads each finding, and most findings are reference-only. Next steps, in
-order of need:
+reads each finding, and most findings are reference-only.
 
-1. A noise filter for `changed`: drop a size difference under 0.1% that
-   comes back on a second request, and group by host when one host changes
-   hundreds of files at once.
-2. A `verify_hash` mode (GET and compare with the locked sha256) for the
-   findings that reach a policyengine-us parameter, before a person reads
-   them.
-3. Document identity in the policyengine-us map (source_id editions, form
-   numbers such as DHS-6413N to 6413O), not exact URLs.
-4. Listings and probes per program, so new editions at new URLs are found:
+### Second check and the noise filter (December 7, 2026)
+
+The remaining 38 findings that reach a cited parameter, checked the same
+way:
+
+| Result | Findings | Follow-up |
+|---|---|---|
+| Value gap | IRS Schedule A (Form 940) for 2026: California is the only credit-reduction state (0.015); the Virgin Islands exit | policyengine-us#11833 (draft) |
+| Value change | West Virginia CCAP Appendix B, republished November 4, 2026 under the October 1, 2024 header: two school-age rates differ | policyengine-us#11834 (draft) |
+| Rule change | Louisiana Bulletin 139, LR 52:1793 (October 2026): the §103 definition that the special-needs test uses is deleted | policyengine-us#11835 (issue) |
+| Reference only | Georgia, West Virginia, Oklahoma, IRS, New Mexico, Illinois, Massachusetts, Ohio, Kentucky: moved files, archived prior-year forms, new editions at the same URL, moved page anchors | policyengine-us#11832 (draft), except files that open pull requests already change |
+| Watcher defect | Kentucky: 404 to HEAD, 200 to GET. tax.ohio.gov: 404 to non-browser clients. Illinois HFS: a 404 that a second request does not repeat | Fixed: the gone recheck and `unreliable_404_hosts` |
+
+The first check's model gap (Iowa IAC 441-170) is policyengine-us#11829
+(draft) and #11830 (issue).
+
+The changed-file verification, run again on the 313 `changed` findings of
+the first full run (December 7, 10:50 to 10:58am EST):
+
+| Result | Files |
+|---|---|
+| `same_bytes` (the locked bytes, so not a change) | 2 |
+| `regenerated` (rebuilt per request, under 0.1%) | 1 |
+| `verified` (two equal downloads that differ from the lock) | 310 |
+| `unstable` | 0 |
+
+So nearly every size difference is a real change of bytes, including the
+1-to-12-byte ones: the noise is in where the changes cluster, not in the
+size check. Three hosts account for 191 of the 310 (dphhs.mt.gov 113,
+hhs.iowa.gov 40, www.vdh.virginia.gov 38), and the host grouping shows each
+as one row. 31 of the 310 reach a policyengine-us parameter file (165
+citations, all exact URL matches; no other-edition match in this run). A
+person now reads 31 findings first, not 313.
+
+Next steps, in order of need:
+
+1. Listings and probes per program, so new editions at new URLs are found:
    the FNS document listing for the SNAP COLA, the Federal Register API, the
-   next tax year's form URLs.
-5. `page_content` selectors for HTML pages whose text carries dates.
+   next tax year's form URLs. Without them the all-programs registry finds
+   changed and gone documents only.
+2. Document identity beyond year tokens (form numbers such as DHS-6413N to
+   6413O), so a citation of the old form matches the new one.
+3. `page_content` selectors for HTML pages whose text carries dates.
 
 ## Plan
 
@@ -373,9 +422,10 @@ order of need:
 2. Ingest the FY2027 LIHEAP plans and refreshes (#1031) and cut the release
    selector (#1032). Done as drafts; the loop test above passed on them.
 3. All-programs registry with per-program summaries (this pull request).
-4. The noise filter, `verify_hash` and document identity from section 6, so
-   that a finding that reaches a policyengine-us parameter is worth a
-   person's time.
+4. Make findings actionable: the gone recheck, changed-file verification
+   against the lock, host grouping and citation matching (`--cited-by`)
+   from section 2 (this pull request). Document identity beyond year tokens
+   is still open.
 5. Turn on issue upserts, after approval; close policyengine-us#11659 in
    favor of them.
 6. Listings and probes per program; Supabase check history and the axiom.org

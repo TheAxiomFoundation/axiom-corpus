@@ -63,6 +63,16 @@ jobs:
             echo "No earlier successful run."
           fi
 
+      - name: Check out policyengine-us parameters
+        # Public, read only. A finding then names the parameter files whose
+        # references cite its URL, or another edition of it.
+        uses: actions/checkout@v6.0.2
+        with:
+          repository: PolicyEngine/policyengine-us
+          path: consumers/policyengine-us
+          sparse-checkout: policyengine_us/parameters
+          persist-credentials: false
+
       - name: Run the watcher
         env:
           REGISTRY_INPUT: ${{ inputs.registry }}
@@ -83,6 +93,7 @@ jobs:
               --registry "$registry" \
               "${previous_args[@]}" \
               --workers 48 \
+              --cited-by consumers/policyengine-us/policyengine_us/parameters \
               --output "reports/$name.json" \
               --markdown "reports/$name.md"
             cat "reports/$name.md" >> "$GITHUB_STEP_SUMMARY"

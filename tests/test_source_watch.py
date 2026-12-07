@@ -161,7 +161,11 @@ class FakeFetcher:
 
     def __call__(self, method: str, url: str, ca_certs: Sequence[str]) -> HttpResult:
         self.calls.append((method, url))
-        return self.routes.get((method, url), HttpResult(url=url, status=404))
+        route = self.routes.get((method, url), HttpResult(url=url, status=404))
+        if isinstance(route, list):
+            # A list serves its responses in turn, the last one from then on.
+            return route.pop(0) if len(route) > 1 else route[0]
+        return route
 
 
 def _pdf(url: str, size: int) -> HttpResult:
@@ -381,7 +385,7 @@ def _html(url: str, last_modified: str, date: str = "Mon, 07 Dec 2026 15:00:00 G
     )
 
 
-def _run_all(repo: Path, routes, previous=None) -> tuple[dict, FakeFetcher]:
+def _run_all(repo: Path, routes, previous=None, citations=None) -> tuple[dict, FakeFetcher]:
     fetcher = FakeFetcher(routes)
     run = WatchRun(
         repo=repo,
@@ -390,6 +394,7 @@ def _run_all(repo: Path, routes, previous=None) -> tuple[dict, FakeFetcher]:
         today=dt.date(2026, 12, 7),
         previous=previous,
         workers=1,
+        citations=citations,
     )
     return run.run(), fetcher
 
@@ -569,3 +574,150 @@ def test_an_edition_replaced_by_a_newer_locked_edition_is_not_requested(all_repo
     (old,) = [c for c in report["checks"] if c["url"] == old_url]
     assert old["result"] == "superseded"
     assert old["detail"] == "replaced by wi-snap-manual-py2027 in us-wi/manual/2026-12-06"
+
+
+# -- verification, host bursts and citations ----------------------------------
+
+
+def _get(url: str, body: bytes) -> HttpResult:
+    return HttpResult(url=url, status=200, headers={"Content-Type": "application/pdf"}, body=body)
+
+
+def test_a_changed_size_with_the_locked_bytes_is_not_a_finding(all_repo: Path) -> None:
+    routes = _all_routes(snap_size=700)
+    # The lock fixture records sha256(source_id) as the locked bytes' hash.
+    routes[("GET", SNAP_PDF)] = _get(SNAP_PDF, b"snap-cola")
+    report, _ = _run_all(all_repo, routes)
+    assert not _row(report, "us")["findings"]
+    (check,) = [c for c in report["checks"] if c["url"] == SNAP_PDF]
+    assert check["result"] == "same_bytes"
+
+
+def test_a_changed_file_fetched_twice_alike_is_verified(all_repo: Path) -> None:
+    routes = _all_routes(snap_size=700)
+    routes[("GET", SNAP_PDF)] = _get(SNAP_PDF, b"new memo")
+    report, fetcher = _run_all(all_repo, routes)
+    (finding,) = _row(report, "us")["findings"]
+    assert finding["confidence"] == "verified"
+    assert finding["detail"].endswith("sha256 differs from the lock")
+    assert fetcher.calls.count(("GET", SNAP_PDF)) == 2
+
+
+def _big_tanf(repo: Path) -> str:
+    url = "https://tx.example.gov/tanf-manual.pdf"
+    _write(
+        repo / "manifests/us-tx-tanf-manual.yaml",
+        yaml.safe_dump(
+            {"version": "2026-05-01", "documents": [_doc("tx-tanf", "us-tx", "manual", url, "m")]}
+        ),
+    )
+    _lock(repo, "us-tx", "manual", "2026-05-01", {"tx-tanf": 100_000})
+    return url
+
+
+def test_a_rebuilt_file_with_a_tiny_size_difference_is_noise(all_repo: Path) -> None:
+    url = _big_tanf(all_repo)
+    routes = _all_routes()
+    routes[("HEAD", url)] = _pdf(url, 100_050)
+    routes[("GET", url)] = [_get(url, b"build 1"), _get(url, b"build 2")]
+    report, _ = _run_all(all_repo, routes)
+    assert not _row(report, "us-tx")["findings"]
+    (check,) = [c for c in report["checks"] if c["url"] == url]
+    assert check["result"] == "regenerated"
+
+
+def test_a_rebuilt_file_with_a_large_size_difference_stays_unstable(all_repo: Path) -> None:
+    url = _big_tanf(all_repo)
+    routes = _all_routes()
+    routes[("HEAD", url)] = _pdf(url, 120_000)
+    routes[("GET", url)] = [_get(url, b"build 1"), _get(url, b"build 2")]
+    report, _ = _run_all(all_repo, routes)
+    (finding,) = _row(report, "us-tx")["findings"]
+    assert finding["confidence"] == "unstable"
+
+
+def test_many_changed_files_on_one_host_are_one_burst(all_repo: Path) -> None:
+    routes = _all_routes()
+    docs = []
+    for index in range(20):
+        url = f"https://mt.example.gov/snap/{index}.pdf"
+        docs.append(_doc(f"mt-snap-{index}", "us-mt", "manual", url, "m"))
+        routes[("HEAD", url)] = _pdf(url, 5)
+    _write(
+        all_repo / "manifests/us-mt-snap-manual.yaml",
+        yaml.safe_dump({"version": "2026-05-01", "documents": docs}),
+    )
+    _lock(all_repo, "us-mt", "manual", "2026-05-01", {f"mt-snap-{i}": 9 for i in range(20)})
+    report, _ = _run_all(all_repo, routes)
+    (burst,) = report["host_bursts"]
+    assert burst["host"] == "mt.example.gov" and burst["changed"] == 20
+    assert all(f["host_burst"] for f in _row(report, "us-mt")["findings"])
+    text = render_markdown(report)
+    assert "| mt.example.gov | 20 |" in text
+    assert "mt-snap-3" not in text
+
+
+def test_findings_name_the_files_that_cite_their_url_or_another_edition(
+    all_repo: Path, tmp_path: Path
+) -> None:
+    from axiom_corpus.corpus.source_watch import Citations
+
+    params = tmp_path / "parameters"
+    _write(
+        params / "gov/usda/snap/cola.yaml",
+        f"metadata:\n  reference:\n    - title: COLA\n      href: {SNAP_PDF}#page=2\n",
+    )
+    old_edition = TANF_PAGE.replace("manual.html", "manual-fy2025.html")
+    _write(params / "gov/states/ga/tanf.yaml", f"reference:\n  - href: '{old_edition}'\n")
+    citations = Citations.scan([params])
+    routes = _all_routes(snap_size=700)
+    report, _ = _run_all(all_repo, routes, citations=citations)
+    (finding,) = _row(report, "us")["findings"]
+    assert finding["cited_by"] == [{"file": "parameters/gov/usda/snap/cola.yaml", "match": "url"}]
+    assert report["summary"]["findings_cited"] == 1
+    assert "Findings that reach a cited file (1)" in render_markdown(report)
+    edition = citations.lookup(TANF_PAGE.replace("manual.html", "manual-fy2026.html"))
+    assert edition == [{"file": "parameters/gov/states/ga/tanf.yaml", "match": "edition"}]
+
+
+def test_edition_keys_drop_year_tokens_only() -> None:
+    from axiom_corpus.corpus.source_watch import _edition_key
+
+    a = _edition_key("https://liheapch.acf.gov/docs/2026/state-plans/GA_Plan_2026.pdf")
+    b = _edition_key("https://www.liheapch.acf.gov/docs/2027/state-plans/GA_Plan_2027.pdf")
+    assert a == b == "liheapch.acf.gov/docs/YEAR/state-plans/GA_Plan_YEAR.pdf"
+    assert _edition_key("https://fns.gov/snap/cola-fy26.pdf") == "fns.gov/snap/cola-YEAR.pdf"
+    assert _edition_key("https://legis.iowa.gov/docs/iac/chapter/441.170.pdf") is None
+
+
+def test_a_gone_url_that_answers_a_second_request_is_transient(all_repo: Path) -> None:
+    routes = _all_routes()
+    routes[("HEAD", SNAP_PDF)] = HttpResult(url=SNAP_PDF, status=404)
+    # Some servers answer 404 to HEAD but serve the file to GET.
+    routes[("GET", SNAP_PDF)] = _get(SNAP_PDF, b"snap-cola")
+    report, _ = _run_all(all_repo, routes)
+    assert not _row(report, "us")["findings"]
+    (check,) = [c for c in report["checks"] if c["url"] == SNAP_PDF]
+    assert check["result"] == "transient"
+
+
+def test_a_url_gone_twice_is_a_finding(all_repo: Path) -> None:
+    routes = _all_routes()
+    routes[("HEAD", SNAP_PDF)] = HttpResult(url=SNAP_PDF, status=404)
+    report, fetcher = _run_all(all_repo, routes)
+    (finding,) = _row(report, "us")["findings"]
+    assert finding["kind"] == "held_source_gone"
+    assert fetcher.calls.count(("GET", SNAP_PDF)) == 1
+
+
+def test_a_404_on_an_unreliable_host_is_unreachable(all_repo: Path) -> None:
+    registry_path = all_repo / "manifests/source-watch/all.yaml"
+    registry = yaml.safe_load(registry_path.read_text())
+    registry["unreliable_404_hosts"] = ["fns.example.gov"]
+    registry_path.write_text(yaml.safe_dump(registry))
+    routes = _all_routes()
+    routes[("HEAD", SNAP_PDF)] = HttpResult(url=SNAP_PDF, status=404)
+    report, _ = _run_all(all_repo, routes)
+    (finding,) = _row(report, "us")["findings"]
+    assert finding["status"] == "unreachable"
+    assert "check by hand" in finding["detail"]
