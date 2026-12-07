@@ -8,6 +8,9 @@ manifests and their corpus locks, and checks each publisher:
   listed URLs the corpus does not hold;
 * URL templates (``next_year_probes``) for the fiscal year after the newest
   one known, so a file posted before its index link is still seen;
+* with ``edition_probes``, the URL of each held file whose path carries a
+  year, with every year one higher, so a new edition at a new URL is seen
+  for programs that have no listing;
 * every corpus source URL, by ``HEAD``, for a size that differs from the
   locked bytes (a changed document) or for a URL that is gone; a changed
   document is then fetched and its sha256 compared with the lock;
@@ -52,6 +55,10 @@ HOST_BURST_MIN = 20
 # A size difference below this fraction, from a publisher that serves
 # different bytes on each request, is the file being rebuilt, not a change.
 REGENERATED_NOISE = 0.001
+# Files whose URL is probed for the next edition when a registry turns on
+# ``edition_probes`` without naming extensions. HTML pages are left out: many
+# sites answer 200 with a "not found" page.
+DEFAULT_EDITION_PROBE_EXTENSIONS = (".pdf", ".xlsx", ".xls", ".docx", ".doc", ".csv", ".zip")
 
 # Jurisdiction status, worst first. A jurisdiction takes the worst status of
 # its findings; with no findings and at least one successful check it is
@@ -282,6 +289,12 @@ class Registry:
     # reported as unreachable (check by hand), never as gone.
     unreliable_404_hosts: tuple[str, ...] = ()
     programs: tuple[ProgramPattern, ...] = ()
+    # File extensions whose held URLs are probed for the next edition (every
+    # year in the path one higher). Empty: no edition probes.
+    edition_probe_extensions: tuple[str, ...] = ()
+    # URLs never probed: numbers that look like years but are bill, bulletin
+    # or chapter numbers.
+    edition_probe_exclude: tuple[re.Pattern[str], ...] = ()
 
     def program_for(self, manifest: str) -> str:
         """The program a manifest belongs to: the registry's own, or the first pattern that
@@ -345,6 +358,17 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
         ProgramPattern(str(item["program"]), re.compile(str(item["pattern"])))
         for item in data.get("programs") or ()
     )
+    edition_probes = data.get("edition_probes") or {}
+    if edition_probes and not isinstance(edition_probes, dict):
+        raise ValueError(f"{path}: edition_probes must be a mapping")
+    extensions = (
+        tuple(
+            "." + str(ext).lower().lstrip(".")
+            for ext in (edition_probes.get("extensions") or DEFAULT_EDITION_PROBE_EXTENSIONS)
+        )
+        if edition_probes.get("enabled")
+        else ()
+    )
     shown = path.relative_to(repo).as_posix() if repo and path.is_relative_to(repo) else str(path)
     return Registry(
         path=shown,
@@ -358,6 +382,10 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
         exclude_manifests=tuple(data.get("exclude_manifests") or ()),
         unreliable_404_hosts=tuple(str(h).lower() for h in data.get("unreliable_404_hosts") or ()),
         programs=programs,
+        edition_probe_extensions=extensions,
+        edition_probe_exclude=tuple(
+            re.compile(str(item)) for item in edition_probes.get("exclude") or ()
+        ),
     )
 
 
@@ -601,6 +629,7 @@ class WatchRun:
         self._compare_listings(by_jurisdiction)
         self._probe_next_years(by_jurisdiction)
         self._check_held_urls(held)
+        self._probe_next_editions(held)
         self._recheck_gone()
         if self.verify_changed:
             self._verify_changed_files(held)
@@ -724,6 +753,117 @@ class WatchRun:
                         "unreachable",
                         response.status,
                         response.error,
+                    )
+                )
+
+    def _probe_next_editions(self, held: Sequence[HeldDocument]) -> None:
+        """HEAD the next edition of each held file whose URL carries a year.
+
+        For each document (its URL with years removed) only the newest held
+        edition is probed, and only when the next one is not held already and
+        its year is this year or next year. A 200 that is not an HTML page and is not
+        a redirect to another path is a new edition at a new URL.
+        """
+        extensions = self.registry.edition_probe_extensions
+        if not extensions:
+            return
+        # A new release is this year's or next year's edition. An older
+        # successor is history the corpus may hold at a URL without a year.
+        floor, ceiling = self.today.year, self.today.year + 1
+        held_keys = {_url_key(doc.source_url) for doc in held}
+        newest: dict[str, tuple[int, HeldDocument]] = {}
+        for doc in held:
+            path = unquote(urlparse(doc.source_url).path).lower()
+            if not path.endswith(extensions) or any(
+                pattern.search(doc.source_url) for pattern in self.registry.edition_probe_exclude
+            ):
+                continue
+            years = _probe_years(doc.source_url)
+            key = _edition_key(doc.source_url)
+            if not years or key is None:
+                continue
+            rank = max(years)
+            current = newest.get(key)
+            if current is None or (rank, doc.version) > (current[0], current[1].version):
+                newest[key] = (rank, doc)
+        jobs: list[tuple[HeldDocument, int, str]] = []
+        for rank, doc in newest.values():
+            candidate = next_edition_url(doc.source_url)
+            if (
+                candidate is None
+                or not floor <= rank + 1 <= ceiling
+                or _url_key(candidate) in held_keys
+            ):
+                continue
+            jobs.append((doc, rank + 1, candidate))
+        jobs.sort(key=lambda job: job[2])
+
+        def probe_one(
+            job: tuple[HeldDocument, int, str],
+        ) -> tuple[HeldDocument, int, str, HttpResult]:
+            doc, year, url = job
+            return doc, year, url, self.fetch("HEAD", url, self.registry.ca_certs_for(url))
+
+        for doc, year, url, response in self._map(probe_one, jobs):
+            program = doc.program or None
+            moved = response.final_url is not None and _url_key(response.final_url) != _url_key(url)
+            same = response.status == 200 and _same_file(response, doc)
+            if response.status == 200 and not _is_html(response) and not moved and not same:
+                self.checks.append(
+                    Check(
+                        doc.jurisdiction,
+                        "edition_probe",
+                        url,
+                        "found",
+                        200,
+                        source_id=doc.source_id,
+                        content_length=_int(response.header("content-length")),
+                        last_modified=response.header("last-modified"),
+                        program=program,
+                    )
+                )
+                self.findings.append(
+                    Finding(
+                        doc.jurisdiction,
+                        "newer_available",
+                        "next_edition",
+                        f"a {year} edition of {doc.source_id} is posted; the corpus holds "
+                        f"{doc.source_url} in {doc.scope}",
+                        url,
+                        source_id=doc.source_id,
+                        program=program,
+                    )
+                )
+            elif response.status == 200 or response.status in (404, 410) or moved:
+                self.checks.append(
+                    Check(
+                        doc.jurisdiction,
+                        "edition_probe",
+                        url,
+                        "not_posted",
+                        response.status,
+                        (
+                            "the held edition's file again, served under the new name"
+                            if same
+                            else "an HTML page or a redirect, not the file"
+                        )
+                        if response.status == 200
+                        else None,
+                        source_id=doc.source_id,
+                        program=program,
+                    )
+                )
+            else:
+                self.checks.append(
+                    Check(
+                        doc.jurisdiction,
+                        "edition_probe",
+                        url,
+                        "unreachable",
+                        response.status,
+                        response.error or _blocked_detail(response.status),
+                        source_id=doc.source_id,
+                        program=program,
                     )
                 )
 
@@ -1302,6 +1442,30 @@ _EDITION_TOKEN = re.compile(
 _HREF_LINE = re.compile(r"""^\s*-?\s*href:\s*['"]?([^'"\s#]+)""")
 
 
+# A year in a URL path that names an edition: not part of a date such as
+# 2024-08/, 2026/03/, (2025-12) or 01.09.2024, which name a publication month.
+_PROBE_YEAR = re.compile(
+    r"(?<![0-9])(?<![-_.][0-9]{2}[-_.])(?:19|20)[0-9]{2}(?![0-9])(?![-_/.][0-9]{2}(?![0-9]))"
+)
+
+
+def _probe_years(url: str) -> list[int]:
+    return [int(match.group()) for match in _PROBE_YEAR.finditer(urlparse(url).path)]
+
+
+def next_edition_url(url: str) -> str | None:
+    """``url`` with every edition year in its path one higher, or None if it has none.
+
+    ``.../forms/2025/it201_2025.pdf`` becomes ``.../forms/2026/it201_2026.pdf``
+    and ``manual-2025-2026.pdf`` becomes ``manual-2026-2027.pdf``.
+    """
+    parsed = urlparse(url)
+    path = _PROBE_YEAR.sub(lambda match: str(int(match.group()) + 1), parsed.path)
+    if path == parsed.path:
+        return None
+    return parsed._replace(path=path).geturl()
+
+
 def _url_key(url: str) -> str:
     """A URL without scheme, www., fragment or trailing slash, its path unquoted."""
     parsed = urlparse(url.strip())
@@ -1506,6 +1670,17 @@ def _blocked_detail(status: int | None) -> str:
     if status in (401, 403, 429):
         return f"HTTP {status} (publisher refuses automated requests; check by hand)"
     return f"HTTP {status}"
+
+
+def _same_file(response: HttpResult, doc: HeldDocument) -> bool:
+    """Whether a probe's answer is the held edition again: some file APIs serve a
+    folder's document for any name, with the held file's size and name."""
+    disposition = response.header("content-disposition") or ""
+    held_name = unquote(urlparse(doc.source_url).path).rsplit("/", 1)[-1]
+    if held_name and f'filename="{held_name}"' in disposition:
+        return True
+    size = _int(response.header("content-length"))
+    return size is not None and size == doc.locked_size
 
 
 def _is_html(response: HttpResult) -> bool:

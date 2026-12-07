@@ -146,6 +146,7 @@ included:
 |---|---|---|
 | Listing | GET the index page | A listed document of a later fiscal year than the corpus copy: `newer_available` |
 | Next-year probe | HEAD the template URL | The file exists before the index links it: `newer_available` |
+| Edition probe (`edition_probes`) | HEAD each held file's URL with every edition year in its path one higher (newest held edition only, up to next year) | A file that is not an HTML page and not a redirect elsewhere: `newer_available`, kind `next_edition` |
 | Held source | HEAD each distinct corpus source URL once, compared with the newest locked version that names it | Size differs from the locked bytes: `changed`. 404 or 410, twice: `gone`. 202 (WAF challenge), 401, 403, 429, 5xx: `unreachable` |
 | Gone recheck | GET each `gone` URL once more | Any answer but 404 or 410: `transient`, no finding. A 404 from a host in `unreliable_404_hosts`: `unreachable`, check by hand |
 | Changed file | GET each `changed` file up to twice, sha256 compared with the lock | Locked bytes: `same_bytes`, no finding. Two different downloads that differ in size from the lock by under 0.1%: `regenerated`, no finding. Two equal downloads: confidence `verified`. Two different downloads, larger difference: confidence `unstable` |
@@ -172,6 +173,18 @@ Rules the watcher keeps:
   a hash of the page's visible text with last month's; the first run records
   it (`first_seen`). Pages whose text carries a date or a counter still need
   a per-source content selector (`page_content`, phase 2).
+- Edition probes shift only years that name an edition: `.../2025/it201_2025.pdf`
+  becomes `.../2026/it201_2026.pdf` and `manual-2025-2026.pdf` becomes
+  `manual-2026-2027.pdf`, but a publication month (`2024-08/`, `2026/03/`,
+  `(2025-12)`, `01.09.2024`) is left as it is, and such a URL is not probed.
+  Only files are probed (PDF, Excel, Word, CSV, ZIP by default): many sites
+  answer 200 with a "not found" HTML page. A 200 with an HTML body or a
+  redirect to another path is `not_posted`, and so is a file with the held
+  edition's size or `Content-Disposition` name (a file API that serves a
+  folder's document under any name). Only this year's and next year's
+  editions are probed: an older successor is history, which the corpus may
+  hold at a URL without a year. `edition_probes.exclude` lists URLs whose
+  "years" are bill, bulletin or chapter numbers.
 - An edition that the corpus already replaced is not requested. Two held
   documents are editions of one document when their `source_id`s differ only
   in a year token (`2026`, `fy2026`, `ffy2026`, `py2026`, ...). The older
@@ -405,12 +418,43 @@ as one row. 31 of the 310 reach a policyengine-us parameter file (165
 citations, all exact URL matches; no other-edition match in this run). A
 person now reads 31 findings first, not 313.
 
+### Edition probes (December 7, 2026)
+
+The all-programs registry has no listings, so until now it found changed and
+gone documents only. Its `edition_probes` now try the next edition of each
+held file whose URL carries a year. 1,182 held files carry a recent year in
+their path.
+
+The first live run (all years up to next year) took 13 minutes: 781 probes,
+134 files found. A check of the 134 found three kinds of false hit, now
+filtered:
+
+| False hit | Example | Filter |
+|---|---|---|
+| A file API that serves a folder's document under any name | New Mexico TRD (`execute-api` URLs): the "2024" file is the held 2023 file, with its size and `Content-Disposition` name | Same size or same name as the held edition: `not_posted` |
+| A number that looks like a year | Bills (`Session/2026/.../SB0071`, `2023RS/bills`), Michigan bulletins (`BPB/2018-016`), Indiana Medicaid manual chapters (`Medicaid_PM_2000`) | `edition_probes.exclude` |
+| A successor released long ago | IRS `f5695--2014`: the corpus holds the current form at a URL without a year | Only this year's and next year's editions are probed |
+
+The second run, with the filters (December 7, 1:26 to 1:37pm EST): 295
+probes in 11 minutes. 205 `not_posted`, 20 HTML pages or redirects, 1 held
+file served again, 44 `unreachable` (24 refused with 403, 17 timeouts or
+connection errors), and 25 new editions:
+
+| Program | New editions found |
+|---|---|
+| Income tax and credits | Wisconsin 2026 Form 1, Form 1 instructions and Schedules AD, H, SB, WD and WI-2441 (posted November 23 to December 1); California 2026 tax table and rate schedules; Virginia 2026 Form 760 (posted December 7) and 2027 Form 760ES; IRS 2026 Forms 2555, 4952 and 8815; Missouri 2026 weekly withholding table; Northern Mariana Islands 2026 Form 1040; Germany 2026 social insurance figures (two ordinances) |
+| Medicaid and CHIP | CMS 2027 Medicare Advantage rate announcement |
+| TANF and child care | Louisiana early childhood provider updates (February 2026) |
+| Other | Oklahoma 2027 employer numbers; Belgium 2026 family benefit table |
+
+So the probe finds real new tax-year releases a few weeks after they are
+posted, at no cost to the monthly run (about 300 HEAD requests).
+
 Next steps, in order of need:
 
-1. Listings and probes per program, so new editions at new URLs are found:
-   the FNS document listing for the SNAP COLA, the Federal Register API, the
-   next tax year's form URLs. Without them the all-programs registry finds
-   changed and gone documents only.
+1. Listings per program for releases whose URL carries no year: the FNS
+   document listing for the SNAP COLA, the Federal Register API, state
+   SNAP standard utility allowance pages.
 2. Document identity beyond year tokens (form numbers such as DHS-6413N to
    6413O), so a citation of the old form matches the new one.
 3. `page_content` selectors for HTML pages whose text carries dates.
@@ -425,7 +469,8 @@ Next steps, in order of need:
 4. Make findings actionable: the gone recheck, changed-file verification
    against the lock, host grouping and citation matching (`--cited-by`)
    from section 2 (this pull request). Document identity beyond year tokens
-   is still open.
+   is still open. Edition probes for every held file whose URL carries a
+   year (this pull request).
 5. Turn on issue upserts, after approval; close policyengine-us#11659 in
    favor of them.
 6. Listings and probes per program; Supabase check history and the axiom.org

@@ -15,6 +15,7 @@ from axiom_corpus.corpus.source_watch import (
     HttpResult,
     WatchRun,
     load_registry,
+    next_edition_url,
     parse_listing,
     render_markdown,
 )
@@ -546,6 +547,8 @@ def test_the_all_sources_registry_loads_and_leaves_liheap_to_its_registry() -> N
     assert registry.program_for("manifests/us-ca-calfresh-manual.yaml") == "SNAP"
     assert registry.program_for("manifests/us-ny-tanf-manual.yaml") == "TANF"
     assert registry.program_for("manifests/de-kindergeld-gii.yaml") == "Non-US jurisdictions"
+    assert ".pdf" in registry.edition_probe_extensions
+    assert ".html" not in registry.edition_probe_extensions
     held = collect_held_documents(root, registry)
     assert held and not any("liheap" in doc.manifest for doc in held)
 
@@ -721,3 +724,150 @@ def test_a_404_on_an_unreliable_host_is_unreachable(all_repo: Path) -> None:
     (finding,) = _row(report, "us")["findings"]
     assert finding["status"] == "unreachable"
     assert "check by hand" in finding["detail"]
+
+
+# -- edition probes ------------------------------------------------------------
+
+FORM_2025 = "https://tax.example.gov/forms/2025/it201_2025.pdf"
+FORM_2026 = "https://tax.example.gov/forms/2026/it201_2026.pdf"
+
+
+def _with_edition_probes(repo: Path, held: dict[str, str]) -> None:
+    registry = yaml.safe_load((repo / "manifests/source-watch/all.yaml").read_text())
+    registry["edition_probes"] = {"enabled": True}
+    _write(repo / "manifests/source-watch/all.yaml", yaml.safe_dump(registry))
+    for source_id, url in held.items():
+        _write(
+            repo / f"manifests/us-ny-tax-{source_id}.yaml",
+            yaml.safe_dump(
+                {
+                    "version": "2026-02-01",
+                    "documents": [_doc(source_id, "us-ny", "form", url, "form")],
+                }
+            ),
+        )
+    _lock(repo, "us-ny", "form", "2026-02-01", dict.fromkeys(held, 400))
+
+
+def test_next_edition_url_shifts_edition_years_but_not_publication_dates() -> None:
+    assert next_edition_url(FORM_2025) == FORM_2026
+    assert next_edition_url("https://x.gov/m-2025-2026.pdf") == "https://x.gov/m-2026-2027.pdf"
+    assert next_edition_url("https://x.gov/fy2026_plan.pdf") == "https://x.gov/fy2027_plan.pdf"
+    for dated in (
+        "https://x.gov/files/2024-08/01.09.2024%20-%20B.pdf",
+        "https://x.gov/wp/uploads/2026/03/a.pdf",
+        "https://x.gov/tp/2025-12/TP-1.D-V%282025-12%29.pdf",
+        "https://x.gov/a/20240326-r.pdf",
+        "https://x.gov/f1040.pdf",
+    ):
+        assert next_edition_url(dated) is None, dated
+
+
+def test_a_next_edition_posted_at_a_new_url_is_newer_available(all_repo: Path) -> None:
+    _with_edition_probes(all_repo, {"it201-2025": FORM_2025})
+    routes = _all_routes()
+    routes[("HEAD", FORM_2025)] = _pdf(FORM_2025, 400)
+    routes[("HEAD", FORM_2026)] = _pdf(FORM_2026, 450)
+    report, _ = _run_all(all_repo, routes)
+    row = _row(report, "us-ny")
+    assert row["status"] == "newer_available"
+    (finding,) = row["findings"]
+    assert finding["kind"] == "next_edition"
+    assert finding["url"] == FORM_2026
+    assert "us-ny/form/2026-02-01" in finding["detail"]
+
+
+def test_edition_probes_skip_held_editions_html_answers_and_redirects(all_repo: Path) -> None:
+    form_2024 = "https://tax.example.gov/forms/2024/it201_2024.pdf"
+    other_2025 = "https://tax.example.gov/forms/2025/it203_2025.pdf"
+    other_2026 = "https://tax.example.gov/forms/2026/it203_2026.pdf"
+    third_2025 = "https://tax.example.gov/forms/2025/it204_2025.pdf"
+    third_2026 = "https://tax.example.gov/forms/2026/it204_2026.pdf"
+    _with_edition_probes(
+        all_repo,
+        {
+            "it201-2024": form_2024,
+            "it201-2025": FORM_2025,
+            "it203-2025": other_2025,
+            "it204-2025": third_2025,
+        },
+    )
+    routes = _all_routes()
+    for url in (form_2024, FORM_2025, other_2025, third_2025):
+        routes[("HEAD", url)] = _pdf(url, 400)
+    # A "not found" page served with 200, and a redirect to the forms index.
+    routes[("HEAD", other_2026)] = _html(other_2026, "Mon, 07 Dec 2026 15:00:00 GMT")
+    routes[("HEAD", third_2026)] = HttpResult(
+        url=third_2026,
+        status=200,
+        headers={"Content-Type": "application/pdf"},
+        final_url="https://tax.example.gov/forms/index.pdf",
+    )
+    report, fetcher = _run_all(all_repo, routes)
+    probed = [url for method, url in fetcher.calls if method == "HEAD" and "/2026/" in url]
+    # Only the newest held edition of it201 is probed: 2025 -> 2026, never 2024 -> 2025.
+    assert sorted(probed) == sorted([FORM_2026, other_2026, third_2026])
+    assert not _row(report, "us-ny")["findings"]
+    results = {c["url"]: c["result"] for c in report["checks"] if c["kind"] == "edition_probe"}
+    assert results == {
+        FORM_2026: "not_posted",
+        other_2026: "not_posted",
+        third_2026: "not_posted",
+    }
+
+
+def test_edition_probes_stop_at_next_year(all_repo: Path) -> None:
+    future = "https://tax.example.gov/forms/2027/it201_2027.pdf"
+    _with_edition_probes(all_repo, {"it201-2027": future})
+    routes = _all_routes()
+    routes[("HEAD", future)] = _pdf(future, 400)
+    _, fetcher = _run_all(all_repo, routes)
+    assert not [url for _, url in fetcher.calls if "2028" in url]
+
+
+def test_edition_probes_are_off_unless_the_registry_turns_them_on(all_repo: Path) -> None:
+    _with_edition_probes(all_repo, {"it201-2025": FORM_2025})
+    registry = yaml.safe_load((all_repo / "manifests/source-watch/all.yaml").read_text())
+    del registry["edition_probes"]
+    _write(all_repo / "manifests/source-watch/all.yaml", yaml.safe_dump(registry))
+    routes = _all_routes()
+    routes[("HEAD", FORM_2025)] = _pdf(FORM_2025, 400)
+    _, fetcher = _run_all(all_repo, routes)
+    assert ("HEAD", FORM_2026) not in fetcher.calls
+
+
+def test_edition_probes_skip_old_successors_and_excluded_urls(all_repo: Path) -> None:
+    old = "https://irs.example.gov/irs-prior/f5695--2014.pdf"
+    bill = "https://leg.example.gov/Session/2025/bills/SB0071.pdf"
+    _with_edition_probes(all_repo, {"f5695-2014": old, "sb0071-2025": bill})
+    registry = yaml.safe_load((all_repo / "manifests/source-watch/all.yaml").read_text())
+    registry["edition_probes"]["exclude"] = ["/Session/\\d{4}/"]
+    _write(all_repo / "manifests/source-watch/all.yaml", yaml.safe_dump(registry))
+    routes = _all_routes()
+    for url in (old, bill):
+        routes[("HEAD", url)] = _pdf(url, 400)
+    _, fetcher = _run_all(all_repo, routes)
+    # 2015 is history, not a new release; the next year's SB0071 is another bill.
+    assert ("HEAD", "https://irs.example.gov/irs-prior/f5695--2015.pdf") not in fetcher.calls
+    assert not [url for _, url in fetcher.calls if "Session/2026" in url]
+
+
+def test_a_probe_answered_with_the_held_file_is_not_a_new_edition(all_repo: Path) -> None:
+    _with_edition_probes(all_repo, {"it201-2025": FORM_2025})
+    routes = _all_routes()
+    routes[("HEAD", FORM_2025)] = _pdf(FORM_2025, 400)
+    # A file API that serves the folder's document under any name.
+    routes[("HEAD", FORM_2026)] = HttpResult(
+        url=FORM_2026,
+        status=200,
+        headers={
+            "Content-Type": "application/pdf",
+            "Content-Length": "999",
+            "Content-Disposition": 'inline; filename="it201_2025.pdf"',
+        },
+    )
+    report, _ = _run_all(all_repo, routes)
+    assert not _row(report, "us-ny")["findings"]
+    (check,) = [c for c in report["checks"] if c["kind"] == "edition_probe"]
+    assert check["result"] == "not_posted"
+    assert "held edition" in check["detail"]

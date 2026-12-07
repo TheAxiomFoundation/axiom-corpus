@@ -8,6 +8,8 @@ description: >-
   publisher's Last-Modified date against the previous report for HTML pages, and
   404/410 or bot blocks for every URL. It has no listings or next-year probes;
   a program that needs them gets its own registry (docs/source-watch.md, section 6).
+  Its edition probes find the next edition of a held file whose URL carries a
+  year (a 2025 form at .../2025/form_2025.pdf, then .../2026/form_2026.pdf).
 corpus_manifests:
   - manifests/*.yaml
 # The LIHEAP registry watches these with its listings and probes.
@@ -20,6 +22,18 @@ exclude_manifests:
 # "unreachable", for a person to check, not "gone".
 unreliable_404_hosts:
   - tax.ohio.gov
+# Probe the next edition of each held file whose URL path carries a year:
+# every year in the path one higher, for the newest held edition only, up to
+# next year. HTML pages are not probed (soft 404 pages answer 200).
+edition_probes:
+  enabled: true
+  # Numbers that look like years but are not editions: a bill or bulletin of
+  # the next year is another bill or bulletin, and a manual chapter number
+  # one higher is another chapter (December 2026 live run).
+  exclude:
+    - '(?i)/bills?/|billstatus|/\d{4}RS/|/cf_pdf/|/Session/\d{4}/'
+    - '/BPB/\d{4}-\d+\.pdf'
+    - 'Medicaid_PM_\d{4}\.pdf'
 # Program of a manifest: the first pattern that matches its file name. A state
 # bundle that spans programs (for example benefits-w6, health-w6) is its own
 # group, and a manifest no pattern matches is "other".
