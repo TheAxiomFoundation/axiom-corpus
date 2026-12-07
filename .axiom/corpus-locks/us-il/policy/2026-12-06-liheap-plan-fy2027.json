@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "03361d4cefad2329916070e950705237e6432bca983220b0fd8c79159ee2083b", "size": 330},
+    {"path": "data/corpus/inventory/us-il/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "a8ad822df7883a10b63c558707481d0550ca6a4774df6b3718a0db40dfcfc6b0", "size": 31941},
+    {"path": "data/corpus/provisions/us-il/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "396c0147783d488c746b039c9e14c9e43f6fe2de6ee196539412206d9509f486", "size": 153087},
+    {"path": "data/corpus/sources/us-il/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-il-acf-liheap-plan-fy2027.pdf", "sha256": "48810d533b0b91523d8b0193d2765e613449f664f9cb39685fa121631720c71e", "size": 571955}
+  ]
+}

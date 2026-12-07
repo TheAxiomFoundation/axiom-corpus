@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wv",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-wv/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "b9529d2db973dfc542a3011904e7b19364ad1973c63ca25d2b498dff1d0249bc", "size": 330},
+    {"path": "data/corpus/inventory/us-wv/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "79db083a99a0df5b15da5cd59f98b712b88b8df0f5461671056e799e71e63b23", "size": 32046},
+    {"path": "data/corpus/provisions/us-wv/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "7406724ed21dbf976c7facb2843af884044a23b0fb58c086753adcc8793ae0fb", "size": 163171},
+    {"path": "data/corpus/sources/us-wv/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-wv-acf-liheap-plan-fy2027.pdf", "sha256": "d41e0faabc7d95fe854bb4a80eac355b67fb4b0eb9dade8e25e865bf21c6d7d3", "size": 536932}
+  ]
+}

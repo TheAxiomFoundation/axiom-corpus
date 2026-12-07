@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "540eec339be73f9b7f210e624ca6141e64e5c647f1590dd5f3147abb686b05ca", "size": 330},
+    {"path": "data/corpus/inventory/us-wa/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "6f8b5f162ce2c0027cf1582ba051b3d13b1cb717c2f6456a932da1b69ac87c8b", "size": 31983},
+    {"path": "data/corpus/provisions/us-wa/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "e9e28bb27c06b27b085d079adccdac0a5f8425f3f1cf2783fc44d0a046040b73", "size": 141860},
+    {"path": "data/corpus/sources/us-wa/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-wa-acf-liheap-plan-fy2027.pdf", "sha256": "d10b524cd6fe2d0ad4345757ee7a7d55198a355e251dc7d1de7633e703448416", "size": 469502}
+  ]
+}

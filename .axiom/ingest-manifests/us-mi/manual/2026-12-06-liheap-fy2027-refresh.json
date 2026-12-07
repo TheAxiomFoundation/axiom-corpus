@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/manual/2026-12-06-liheap-fy2027-refresh.json",
+      "sha256": "ba4aa08ce503e452853b878474e66c41eb256b96355cb448e3cd1892eb393c64"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/manual/2026-12-06-liheap-fy2027-refresh.json",
+      "sha256": "0b925842f907746e0cd2dfeb155d87e04c937e72ac316e2f9402bf60eb2c0f4f"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/manual/2026-12-06-liheap-fy2027-refresh.jsonl",
+      "sha256": "775152a1ae1b9b48bc09bda54c0361b4dbf5fd108db535c692988edc57250664"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-06-liheap-fy2027-refresh/official-documents/us-mi-liheap-mdhhs-erm-301.pdf",
+      "sha256": "793e4022405ceece19cd3dc1f9109a097d102cef052b118ce62d851b3c205267"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-06-liheap-fy2027-refresh/official-documents/us-mi-liheap-mpsc-meap-policy-manual.pdf",
+      "sha256": "546a7069e62bb456ce5734c4c99be73e8abc13dc1748d9b0fcb275321fc6b91f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "69ffad68401d85bd5d1fdadc55f4ef70ab7a8af5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-06-liheap-fy2027-refresh --manifest manifests/us-mi-liheap-benefit-matrix-manual-fy2027.yaml (run note: docs/ingest-runs/2026-12-06-liheap-fy2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 97,
+    "missing_count": 0,
+    "provision_count": 97,
+    "source_count": 97
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-07T04:36:38.147640+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "b+sZFzSnuu2Nzq1VavPCH6EZ20d5EluMm0QgLicy3R+E414aMIX+PUXf9D4ZBqYHklZtOdJl3H7MNhRSnUGPBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-06-liheap-fy2027-refresh"
+}

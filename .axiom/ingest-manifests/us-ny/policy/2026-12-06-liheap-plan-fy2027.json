@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/policy/2026-12-06-liheap-plan-fy2027.json",
+      "sha256": "e88e56184ac0ad8590911b8b0a332d2408bfd39d768313e9974f4368f3cbe2d9"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/policy/2026-12-06-liheap-plan-fy2027.json",
+      "sha256": "81defff80fe0bbc9cd17b8643302d8fd459976d41e420c32e8e9ba81b6f07d93"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/policy/2026-12-06-liheap-plan-fy2027.jsonl",
+      "sha256": "ed171198b58198af3107b0c0d5253abd6f930653f5690df0dbe7a1875e769015"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-ny-acf-liheap-plan-fy2027.pdf",
+      "sha256": "c5c700dbfbc6489c554bdb0a56d7ca6d3d44d04723c70a136b9ec35ce5c50985"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "69ffad68401d85bd5d1fdadc55f4ef70ab7a8af5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-06-liheap-plan-fy2027 --manifest manifests/us-ny-liheap-state-plan-fy2027.yaml (run note: docs/ingest-runs/2026-12-06-liheap-fy2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-07T04:35:15.305841+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "sSHUbhHG1pFrS4eCWLcPbu/cvIob6FrnrD4WsTIWwpvJzIDY8mMXrT+vYaivl/VSGL2l4+d3W1BC/4mKb+CXBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-06-liheap-plan-fy2027"
+}

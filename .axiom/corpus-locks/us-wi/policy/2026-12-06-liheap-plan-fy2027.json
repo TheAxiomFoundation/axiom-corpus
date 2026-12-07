@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "97d2b86d31b5ef0f2906c8e186fb3743edd88dc25a85519144af6938654a8f7f", "size": 330},
+    {"path": "data/corpus/inventory/us-wi/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "42e031df6b7df5d9d71cfd47ae60af210d92a7644d7ff2e1d7aee41a59631622", "size": 31962},
+    {"path": "data/corpus/provisions/us-wi/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "ecd44ba7284b4c08e9bf69268fb6613354687abe5bbb1f501f486e816cf63408", "size": 152033},
+    {"path": "data/corpus/sources/us-wi/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-wi-acf-liheap-plan-fy2027.pdf", "sha256": "3215890489a2c172247be983293aba397598552d590e681b748d12b746929efb", "size": 476549}
+  ]
+}

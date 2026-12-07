@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "manual",
+  "version": "2026-12-06-liheap-fy2027-refresh",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/manual/2026-12-06-liheap-fy2027-refresh.json", "sha256": "a15ca202685626475ae40c683735d46d82efe5c88663aaef5516657c006f9f80", "size": 336},
+    {"path": "data/corpus/inventory/us-wi/manual/2026-12-06-liheap-fy2027-refresh.json", "sha256": "e2ac044d6330d20b3b32f9f6b97e3e8a6aaad45010eeeda6531a1d72fdce9b40", "size": 385158},
+    {"path": "data/corpus/provisions/us-wi/manual/2026-12-06-liheap-fy2027-refresh.jsonl", "sha256": "e209f3a79fa1e6dcbd31b5f348aa004de8190e2513e70a4869817f7be07167d5", "size": 874368},
+    {"path": "data/corpus/sources/us-wi/manual/2026-12-06-liheap-fy2027-refresh/official-documents/us-wi-liheap-dehcr-wheap-manual-py2027.pdf", "sha256": "50eaf36f241fec7937a319ae51a7cef429e23686eeee4297c935a42817117c12", "size": 2573246}
+  ]
+}

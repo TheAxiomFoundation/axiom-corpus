@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/guidance/2026-12-06-liheap-fy2027-refresh.json",
+      "sha256": "b420793f313d6e8045569052cc04293c6f0542dce7cd90cc74303ba9a0268bf6"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/guidance/2026-12-06-liheap-fy2027-refresh.json",
+      "sha256": "07c0f6eefa7cc8e2ebf93b15a947fef97a7c1df571b4abe5e7247f1b6b574161"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/guidance/2026-12-06-liheap-fy2027-refresh.jsonl",
+      "sha256": "1cd31c30f0eff992f30e71b6b1bf495aae5d709374a075e651535716bd8f5926"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-06-liheap-fy2027-refresh/official-documents/us-ne-liheap-dhhs-liheap-guidance-document.pdf",
+      "sha256": "9e4d1e113cb0dc0ac6d29c2c842e15b85e060b24aa2a2df0a1b0a4a4f7c3ee5a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "69ffad68401d85bd5d1fdadc55f4ef70ab7a8af5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-06-liheap-fy2027-refresh --manifest manifests/us-ne-liheap-benefit-matrix-guidance-fy2027.yaml (run note: docs/ingest-runs/2026-12-06-liheap-fy2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-07T04:36:48.230133+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "zgmNhurta2d+IxXRl0TdmF5YlBVIrhR0QMCJ2VwrLGzxOOGdsmyiIzF6jZ5hPsvaBilLzjdSbyfY3dlzFitiBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-06-liheap-fy2027-refresh"
+}

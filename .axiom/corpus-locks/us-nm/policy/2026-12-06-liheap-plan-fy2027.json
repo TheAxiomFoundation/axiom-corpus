@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nm",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-nm/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "c4b15cb978111002f7645a0a2ca3f96ac8ab28fb754ad62da6013d13b8145054", "size": 330},
+    {"path": "data/corpus/inventory/us-nm/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "874187bfbc80613ce7ea6321ca26ed1eefef44e114659dc72f12867b11c62258", "size": 31982},
+    {"path": "data/corpus/provisions/us-nm/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "d244f9e11dfcec6bf07756a91a74daa2adfbd8afaed93d1a336b69fed4062c52", "size": 144427},
+    {"path": "data/corpus/sources/us-nm/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-nm-acf-liheap-plan-fy2027.pdf", "sha256": "088883984bb14bb41b5c12fb506e67a29e35f18aa8e123ed314784489b131f95", "size": 463446}
+  ]
+}

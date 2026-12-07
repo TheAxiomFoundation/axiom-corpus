@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "1ce6e81ae7c488715ea431a5a6ad3e2788c4adb8612c8e61e5e2432bc8e0024a", "size": 330},
+    {"path": "data/corpus/inventory/us-va/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "fd96c4537ac2ab21e4ceedf58cb6ef90bd419e1d6d81c37b052aad9ed41f51fc", "size": 31941},
+    {"path": "data/corpus/provisions/us-va/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "6fe6a446677cbccbcab8567c56e985b5af124e2c46b642e23fbefa73160b0075", "size": 162830},
+    {"path": "data/corpus/sources/us-va/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-va-acf-liheap-plan-fy2027.pdf", "sha256": "5e2dbccf6e3b5d75fcd7668cefed8417004c82bb4c16bd6822106bf8062006b9", "size": 516265}
+  ]
+}

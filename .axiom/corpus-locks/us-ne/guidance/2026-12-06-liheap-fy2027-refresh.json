@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ne",
+  "document_class": "guidance",
+  "version": "2026-12-06-liheap-fy2027-refresh",
+  "files": [
+    {"path": "data/corpus/coverage/us-ne/guidance/2026-12-06-liheap-fy2027-refresh.json", "sha256": "b420793f313d6e8045569052cc04293c6f0542dce7cd90cc74303ba9a0268bf6", "size": 332},
+    {"path": "data/corpus/inventory/us-ne/guidance/2026-12-06-liheap-fy2027-refresh.json", "sha256": "07c0f6eefa7cc8e2ebf93b15a947fef97a7c1df571b4abe5e7247f1b6b574161", "size": 15636},
+    {"path": "data/corpus/provisions/us-ne/guidance/2026-12-06-liheap-fy2027-refresh.jsonl", "sha256": "1cd31c30f0eff992f30e71b6b1bf495aae5d709374a075e651535716bd8f5926", "size": 26639},
+    {"path": "data/corpus/sources/us-ne/guidance/2026-12-06-liheap-fy2027-refresh/official-documents/us-ne-liheap-dhhs-liheap-guidance-document.pdf", "sha256": "9e4d1e113cb0dc0ac6d29c2c842e15b85e060b24aa2a2df0a1b0a4a4f7c3ee5a", "size": 329648}
+  ]
+}

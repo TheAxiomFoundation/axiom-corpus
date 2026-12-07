@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "7f388321da5ec20ae81ad3971c97c0df2bd1c477aae9ddec5f5c3c9e3c964b6e", "size": 330},
+    {"path": "data/corpus/inventory/us-fl/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "db7f24655e6d602515e0a8c0d790dcb618a0095f665d8e53d4db57adb7194684", "size": 31920},
+    {"path": "data/corpus/provisions/us-fl/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "827052e3b66d1397be9c9ec60ad8e2c074356af96d0ca6512bcda58aff3ec47a", "size": 133312},
+    {"path": "data/corpus/sources/us-fl/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-fl-acf-liheap-plan-fy2027.pdf", "sha256": "24de5496211a5812ccb103973d3398b9b183ec5fdea87fe55663565002cf27dc", "size": 472929}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-oh",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-oh/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "7b8a97eaef8e72b05be36d026fd88c1b2f1cc21375ba011b5206afc307d0b702", "size": 330},
+    {"path": "data/corpus/inventory/us-oh/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "52e3660f6ac69f48c353a0e1db86f22fa9217fe5303feecbcd52f6a733a05bc8", "size": 31857},
+    {"path": "data/corpus/provisions/us-oh/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "a54c45dc7bf050786b22b17b6c4ebab0c834c5520994eb40afdf7bb36c5a627e", "size": 149470},
+    {"path": "data/corpus/sources/us-oh/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-oh-acf-liheap-plan-fy2027.pdf", "sha256": "056fbaa42f330274f7a4c77b7ebfcaa92751fd232f4b0f6f18826b709cfcafd0", "size": 539984}
+  ]
+}

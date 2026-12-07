@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "e88e56184ac0ad8590911b8b0a332d2408bfd39d768313e9974f4368f3cbe2d9", "size": 330},
+    {"path": "data/corpus/inventory/us-ny/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "81defff80fe0bbc9cd17b8643302d8fd459976d41e420c32e8e9ba81b6f07d93", "size": 31941},
+    {"path": "data/corpus/provisions/us-ny/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "ed171198b58198af3107b0c0d5253abd6f930653f5690df0dbe7a1875e769015", "size": 145833},
+    {"path": "data/corpus/sources/us-ny/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-ny-acf-liheap-plan-fy2027.pdf", "sha256": "c5c700dbfbc6489c554bdb0a56d7ca6d3d44d04723c70a136b9ec35ce5c50985", "size": 480971}
+  ]
+}

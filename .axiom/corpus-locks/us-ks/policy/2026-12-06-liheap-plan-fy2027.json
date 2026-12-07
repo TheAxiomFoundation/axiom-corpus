@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ks",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-ks/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "8d55c2ff4c0213e3ead4e4262e58f42537136aaa0bb13d33ad3f7ff9105b4a5b", "size": 330},
+    {"path": "data/corpus/inventory/us-ks/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "41b6316c142252d2093cb45e57c4d70bf2b9b9806764ee1b64035ae6af2b596e", "size": 31898},
+    {"path": "data/corpus/provisions/us-ks/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "7f09d51b319780fd695c8604fadc173f70d72392dca54c84f71be756f0b761dd", "size": 131644},
+    {"path": "data/corpus/sources/us-ks/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-ks-acf-liheap-plan-fy2027.pdf", "sha256": "a2de377134a0cb9a453e4f9526ec54c053cee82c7493396774457961645b6784", "size": 447217}
+  ]
+}

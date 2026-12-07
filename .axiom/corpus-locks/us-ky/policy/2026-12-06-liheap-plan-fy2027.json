@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ky",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-ky/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "7f9f10944cd92f8a332dc59794fa70840fcf34b05f7aa7c608f0dcb2e3bbebfc", "size": 330},
+    {"path": "data/corpus/inventory/us-ky/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "2c79fd23021a511bdf8181914b59dc61c9227036a48f7e58da470f5ec5098c5f", "size": 31940},
+    {"path": "data/corpus/provisions/us-ky/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "f5821a44615a729394979adc5f2f4286b368882b886d4b70c9e00b102e56e155", "size": 137449},
+    {"path": "data/corpus/sources/us-ky/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-ky-acf-liheap-plan-fy2027.pdf", "sha256": "5b99076172f69ec06243f7a5cfdef0872de85d21d52f0a7de6992da28069401d", "size": 485739}
+  ]
+}

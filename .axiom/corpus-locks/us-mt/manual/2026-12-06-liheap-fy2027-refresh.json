@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "manual",
+  "version": "2026-12-06-liheap-fy2027-refresh",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/manual/2026-12-06-liheap-fy2027-refresh.json", "sha256": "da0369d476b7b55523978959d7b04950af95d457d6871e4f1316e93d851ab016", "size": 336},
+    {"path": "data/corpus/inventory/us-mt/manual/2026-12-06-liheap-fy2027-refresh.json", "sha256": "09b61ebb22bc03a7fa40c10d24965e8c1fc0d3537e6aa1787d8ce5e10dcbdd27", "size": 330650},
+    {"path": "data/corpus/provisions/us-mt/manual/2026-12-06-liheap-fy2027-refresh.jsonl", "sha256": "f2ad0e43562a118bbb8ebab5d2ec7e0e7c0265d92788efeb1c978ee42122173c", "size": 660417},
+    {"path": "data/corpus/sources/us-mt/manual/2026-12-06-liheap-fy2027-refresh/official-documents/us-mt-liheap-dphhs-liheap-policy-manual.pdf", "sha256": "a13caaa3b82841e725365dcc6dcda9411ffeedb5ad8bc0aaebe86fe40968b6ad", "size": 1729722}
+  ]
+}

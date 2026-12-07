@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/policy/2026-12-06-liheap-plan-fy2027.json",
+      "sha256": "4c6c9c21244649b8adc7c9592033532a830942efc2b07edb387d97aa49b1a5da"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/policy/2026-12-06-liheap-plan-fy2027.json",
+      "sha256": "652bb78252cffd3e128cb6b7e3b5b9df7d4cf3c537e29360ef5e445bee6e5ea7"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/policy/2026-12-06-liheap-plan-fy2027.jsonl",
+      "sha256": "dc58f36fc6dc95f7602e0deb2f57b634000e72ae15d934fd55df9540814b298f"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-pa-acf-liheap-plan-fy2027.pdf",
+      "sha256": "40d5b8fcdeb67b7b7261eeb42c626e653d7bc3746a9f50c6360dadbb98dfc635"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "69ffad68401d85bd5d1fdadc55f4ef70ab7a8af5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-06-liheap-plan-fy2027 --manifest manifests/us-pa-liheap-state-plan-fy2027.yaml (run note: docs/ingest-runs/2026-12-06-liheap-fy2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-07T04:35:36.359453+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "oZt6PCEo/ikRodLuNGLotfOM2o+lD0HmrYcS/rCgcC6T6+MMkJbi2yYttBK/2+2RaaCHM55hXob7NBmv4+wgDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-06-liheap-plan-fy2027"
+}

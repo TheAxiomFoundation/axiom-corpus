@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mo",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-mo/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "10b53716348d65f57de4863384b34dab767d3d3883bbbcd4c744610fc54835bf", "size": 330},
+    {"path": "data/corpus/inventory/us-mo/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "576e54da73c665c10b43254584150ba18066a37d4780af100c84d2609ff17a0d", "size": 31940},
+    {"path": "data/corpus/provisions/us-mo/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "d52a7359cc970c0e3bdefa7a433513b78d4e9cabcb95b3237bc8d4cc5c0ff178", "size": 141496},
+    {"path": "data/corpus/sources/us-mo/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-mo-acf-liheap-plan-fy2027.pdf", "sha256": "f6f377d1c746299295e864607aa4375d1a6e9c8a1ca17db69d6d59f082cfaf2f", "size": 478444}
+  ]
+}

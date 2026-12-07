@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nm",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-fy2027-refresh",
+  "files": [
+    {"path": "data/corpus/coverage/us-nm/policy/2026-12-06-liheap-fy2027-refresh.json", "sha256": "26ec9ceb252bc6e1328df0970325f819103520f56d007db7dfdcc0d0cae0586d", "size": 330},
+    {"path": "data/corpus/inventory/us-nm/policy/2026-12-06-liheap-fy2027-refresh.json", "sha256": "bdc4e5d39832a95d57f9c75682f442ac305011924a4a10763e4f188659b7832f", "size": 4833},
+    {"path": "data/corpus/provisions/us-nm/policy/2026-12-06-liheap-fy2027-refresh.jsonl", "sha256": "94e469569d1044731825bed671e6b8b1d3296613357f8bf288ad90e881d074f0", "size": 6878},
+    {"path": "data/corpus/sources/us-nm/policy/2026-12-06-liheap-fy2027-refresh/official-documents/us-nm-liheap-hca-liheap-point-and-income-guide-ffy2027.pdf", "sha256": "4b7433c4e267078ba2c45cbd1016fa8524c08dee053d41180ab0ec8027aa28f3", "size": 132516}
+  ]
+}
