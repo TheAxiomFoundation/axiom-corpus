@@ -1,0 +1,1 @@
+Added the immutable `us-rulespec-2026-12-06-liheap-fy2027` release selector: `us-rulespec-2026-12-05-ecfr-273-paragraphs` plus the 60 signed FY 2027 LIHEAP scopes of #1031 (55 Detailed Model Plans and five benefit-matrix refreshes for Michigan, Montana, Nebraska, New Mexico and Wisconsin). Publish it only as a pin release for rulespec-us; do not activate it.
