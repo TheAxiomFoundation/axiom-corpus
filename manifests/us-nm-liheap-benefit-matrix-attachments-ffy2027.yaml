@@ -1,0 +1,33 @@
+version: 2026-12-06-liheap-fy2027-refresh
+documents:
+- source_id: us-nm-liheap-hca-liheap-point-and-income-guide-ffy2027
+  jurisdiction: us-nm
+  document_class: policy
+  title: New Mexico LIHEAP FFY 2027 Income Guidelines, Points and Benefit Amount
+  source_url: https://www.hca.nm.gov/sites/default/files/2026-11/NM%20LIHEAP%20FFY%202027%20Point%20and%20Income%20Guidelines.pdf
+  source_format: pdf
+  source_as_of: '2026-12-06'
+  expression_date: '2026-10-01'
+  citation_path: us-nm/policy/hca/liheap-point-and-income-guide/ffy2027
+  metadata:
+    primary_source: true
+    source_authority: New Mexico Health Care Authority, Income Support Division
+    document_subtype: plan_attachment_benefit_matrix_pdf
+    program: LIHEAP
+    state: NM
+    closure_elements:
+    - LIHEAP-ST-09
+    index_url: https://liheapch.acf.gov/stateplans.htm#MANUALS
+    publisher_index_url: https://www.hca.nm.gov/get-help/programs-services-reforms-initiatives/financial-assistance-utility-programs/low-income-home-energy-assistance-program-liheap
+    on_clearinghouse_index: false
+    source_discovery_group: us-nm/policy/liheap-benefit-matrix
+    discovered_via: source-watch 2026-12-06 (FFY 2026 URL gone; FFY 2027 guide linked from the publisher page); successor
+      of the FFY 2026 guide, whose URL now answers 404
+    extraction_granularity: pdf_page
+    expression_date_note: FFY 2027 guide (Last-Modified 2026-11-16)
+    access_note: hca.nm.gov HTTP 200 to the plain client on 2026-12-06 (132,516 bytes). The page also links a 2026-12 copy,
+      ".../2026-12/NM LIHEAP FFY 2027 Point and Income Guidelines (3).pdf", with identical bytes (sha256 4b7433c4...28f3)
+    page_count: 1
+    benefit_matrix_pdf_pages: '1'
+    page_numbering_note: benefit_matrix_pdf_pages counts PDF pages; the corpus citation suffix page-N counts text-bearing
+      pages only (image-only and blank pages are skipped), so N can be smaller than the PDF page number
