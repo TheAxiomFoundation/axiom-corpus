@@ -1,0 +1,1 @@
+Add a source-release watcher (`python -m axiom_corpus.corpus.source_watch`), a LIHEAP source-watch registry, a monthly report-only `source-watch.yml` workflow and the design in `docs/source-watch.md`. The watcher reports, per jurisdiction, whether a publisher now serves a newer or changed source than the corpus holds.

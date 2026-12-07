@@ -1,0 +1,92 @@
+name: Source watch
+
+# Checks every program in manifests/source-watch/ for official releases newer
+# than the corpus copy (docs/source-watch.md). Report only: it reads public
+# publisher pages and this repository, writes a JSON report and a Markdown
+# status table as an artifact and the job summary, and never ingests, signs,
+# uploads to R2, writes Supabase, opens issues or posts comments.
+on:
+  schedule:
+    # 13:17 UTC on the 1st of each month (8:17am EST). LIHEAP's 60-day update
+    # duty leaves 30 days to act on a release this run finds.
+    - cron: "17 13 1 * *"
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: "One registry under manifests/source-watch/ (blank: all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  # Read the previous run's report artifact, to compare watched URLs with it.
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Watch program sources
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v6.2.0
+        with:
+          python-version: "3.14"
+
+      - name: Install package
+        run: bash .github/scripts/install-locked.sh --editable
+
+      - name: Download the previous report
+        # The newest successful run's artifact, if any. A first run has none.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p previous
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow source-watch.yml \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name source-watch-reports --dir previous \
+              || echo "No report artifact in run $run_id."
+          else
+            echo "No earlier successful run."
+          fi
+
+      - name: Run the watcher
+        env:
+          REGISTRY_INPUT: ${{ inputs.registry }}
+        run: |
+          mkdir -p reports
+          if [ -n "$REGISTRY_INPUT" ]; then
+            registries="manifests/source-watch/$(basename "$REGISTRY_INPUT")"
+          else
+            registries=$(ls manifests/source-watch/*.yaml)
+          fi
+          for registry in $registries; do
+            name=$(basename "$registry" .yaml)
+            previous_args=()
+            if [ -f "previous/$name.json" ]; then
+              previous_args=(--previous "previous/$name.json")
+            fi
+            python -m axiom_corpus.corpus.source_watch \
+              --registry "$registry" \
+              "${previous_args[@]}" \
+              --output "reports/$name.json" \
+              --markdown "reports/$name.md"
+            cat "reports/$name.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-watch-reports
+          path: reports/
+          retention-days: 90
+          if-no-files-found: error

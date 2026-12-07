@@ -1,0 +1,321 @@
+"""Tests for the source-release watcher (offline: a fake fetcher serves every URL)."""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+from collections.abc import Sequence
+from pathlib import Path
+
+import pytest
+import yaml
+
+from axiom_corpus.corpus.source_watch import (
+    HttpResult,
+    WatchRun,
+    load_registry,
+    parse_listing,
+    render_markdown,
+)
+
+PLAN_2026 = "https://liheapch.acf.gov/docs/2026/state-plans/GA_Plan_2026.pdf"
+PLAN_2027 = "https://liheapch.acf.gov/docs/2027/state-plans/GA_Plan_2027.pdf"
+KS_PLAN_2026 = "https://liheapch.acf.gov/docs/2026/state-plans/KS_Plan_2026.pdf"
+KS_PLAN_2027 = "https://liheapch.acf.gov/docs/2027/state-plans/KS_Plan_2027.pdf"
+GA_MANUAL = "https://dhs.georgia.gov/manual.pdf"
+KS_MATRIX = "https://www.dcf.ks.gov/matrix.pdf"
+INDEX = "https://liheapch.acf.gov/stateplans.htm"
+WATCHED = "https://www.mdhs.ms.gov/plan-2027.pdf"
+
+
+def _write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text)
+
+
+def _lock(
+    repo: Path, jurisdiction: str, document_class: str, version: str, sources: dict[str, int]
+) -> None:
+    files = [
+        {
+            "path": f"data/corpus/sources/{jurisdiction}/{document_class}/{version}/official-documents/{source_id}.pdf",
+            "sha256": hashlib.sha256(source_id.encode()).hexdigest(),
+            "size": size,
+            "git_blob": "0" * 40,
+        }
+        for source_id, size in sources.items()
+    ]
+    lock = {
+        "schema_version": "axiom-corpus/corpus-lock/v1",
+        "jurisdiction": jurisdiction,
+        "document_class": document_class,
+        "version": version,
+        "files": files,
+    }
+    _write(
+        repo / ".axiom/corpus-locks" / jurisdiction / document_class / f"{version}.json",
+        json.dumps(lock),
+    )
+
+
+def _doc(
+    source_id: str,
+    jurisdiction: str,
+    document_class: str,
+    url: str,
+    subtype: str,
+    fy: str | None = None,
+):
+    metadata = {"document_subtype": subtype, "program": "LIHEAP"}
+    if fy:
+        metadata["fiscal_year"] = fy
+    return {
+        "source_id": source_id,
+        "jurisdiction": jurisdiction,
+        "document_class": document_class,
+        "source_url": url,
+        "metadata": metadata,
+    }
+
+
+@pytest.fixture
+def repo(tmp_path: Path) -> Path:
+    registry = {
+        "schema_version": "axiom-corpus/source-watch-registry/v1",
+        "program": "LIHEAP",
+        "cadence": "monthly",
+        "corpus_manifests": ["manifests/us-*-liheap-*.yaml"],
+        "release_calendar": {"state_plan_pdf": {"expected_window": "08-01..11-30"}},
+        "listings": [
+            {
+                "id": "clearinghouse",
+                "url": INDEX,
+                "links": [
+                    {
+                        "document_subtype": "state_plan_pdf",
+                        "pattern": r"/docs/(?P<fy>\d{4})/state-plans/(?P<st>[A-Z]{2})_Plan_(?P=fy)\.pdf$",
+                    }
+                ],
+            }
+        ],
+        "next_year_probes": [
+            {
+                "document_subtype": "state_plan_pdf",
+                "template": "https://liheapch.acf.gov/docs/{fy}/state-plans/{ST}_Plan_{fy}.pdf",
+            }
+        ],
+        "watch_urls": [{"jurisdiction": "us-ms", "url": WATCHED, "note": "MS FY2027 plan"}],
+    }
+    _write(tmp_path / "manifests/source-watch/liheap.yaml", yaml.safe_dump(registry))
+    _write(
+        tmp_path / "manifests/us-ga-liheap-state-plan-fy2026.yaml",
+        yaml.safe_dump(
+            {
+                "version": "2026-09-10",
+                "documents": [
+                    _doc("ga-plan", "us-ga", "policy", PLAN_2026, "state_plan_pdf", "2026"),
+                    _doc("ga-manual", "us-ga", "policy", GA_MANUAL, "policy_manual_pdf"),
+                ],
+            }
+        ),
+    )
+    _lock(tmp_path, "us-ga", "policy", "2026-09-10", {"ga-plan": 1000, "ga-manual": 500})
+    _write(
+        tmp_path / "manifests/us-ks-liheap-state-plan-fy2026.yaml",
+        yaml.safe_dump(
+            {
+                "version": "2026-09-10",
+                "documents": [
+                    _doc("ks-plan", "us-ks", "policy", KS_PLAN_2026, "state_plan_pdf", "2026"),
+                    _doc(
+                        "ks-matrix",
+                        "us-ks",
+                        "policy",
+                        KS_MATRIX,
+                        "plan_attachment_benefit_matrix_pdf",
+                    ),
+                ],
+            }
+        ),
+    )
+    _lock(tmp_path, "us-ks", "policy", "2026-09-10", {"ks-plan": 2000, "ks-matrix": 300})
+    _write(
+        tmp_path / "manifests/releases/us-rulespec-test.json",
+        json.dumps(
+            {
+                "name": "us-rulespec-test",
+                "scopes": [
+                    {"jurisdiction": "us-ga", "document_class": "policy", "version": "2026-09-10"}
+                ],
+            }
+        ),
+    )
+    return tmp_path
+
+
+class FakeFetcher:
+    def __init__(self, routes: dict[tuple[str, str], HttpResult]) -> None:
+        self.routes = routes
+        self.calls: list[tuple[str, str]] = []
+
+    def __call__(self, method: str, url: str, ca_certs: Sequence[str]) -> HttpResult:
+        self.calls.append((method, url))
+        return self.routes.get((method, url), HttpResult(url=url, status=404))
+
+
+def _pdf(url: str, size: int) -> HttpResult:
+    return HttpResult(
+        url=url,
+        status=200,
+        headers={"Content-Type": "application/pdf", "Content-Length": str(size)},
+    )
+
+
+def _routes(**overrides: HttpResult) -> dict[tuple[str, str], HttpResult]:
+    index_html = (
+        f'<a href="/docs/2027/state-plans/GA_Plan_2027.pdf">GA</a><a href="{KS_PLAN_2026}">KS</a>'
+    )
+    routes = {
+        ("GET", INDEX): HttpResult(url=INDEX, status=200, body=index_html.encode()),
+        ("HEAD", PLAN_2026): _pdf(PLAN_2026, 1000),
+        ("HEAD", GA_MANUAL): _pdf(GA_MANUAL, 500),
+        ("HEAD", KS_PLAN_2026): _pdf(KS_PLAN_2026, 2000),
+        ("HEAD", KS_MATRIX): _pdf(KS_MATRIX, 300),
+        ("GET", WATCHED): HttpResult(url=WATCHED, status=200, body=b"plan v1"),
+    }
+    for key, value in overrides.items():
+        method, _, url = key.partition("__")
+        routes[(method, {"plan2026": PLAN_2026, "gamanual": GA_MANUAL, "ksmatrix": KS_MATRIX,
+                         "ks2027": KS_PLAN_2027, "watched": WATCHED}[url])] = value  # fmt: skip
+    return routes
+
+
+def _run(repo: Path, routes, *, today=dt.date(2026, 10, 15), previous=None) -> dict:
+    registry = load_registry(repo / "manifests/source-watch/liheap.yaml", repo)
+    run = WatchRun(
+        repo=repo,
+        registry=registry,
+        fetch=FakeFetcher(routes),
+        today=today,
+        previous=previous,
+        workers=1,
+    )
+    return run.run()
+
+
+def _row(report: dict, jurisdiction: str) -> dict:
+    return next(row for row in report["jurisdictions"] if row["jurisdiction"] == jurisdiction)
+
+
+def test_listing_reports_a_later_fiscal_year_than_the_corpus_holds(repo: Path) -> None:
+    report = _run(repo, _routes())
+    ga = _row(report, "us-ga")
+    assert ga["status"] == "newer_available"
+    assert ga["corpus_plan_fiscal_year"] == 2026
+    assert ga["published_plan_fiscal_year"] == 2027
+    assert [f["url"] for f in ga["findings"]] == [PLAN_2027]
+    assert ga["scopes"] == [
+        {"scope": "us-ga/policy/2026-09-10", "releases": 1, "newest_release": "us-rulespec-test"}
+    ]
+
+
+def test_a_jurisdiction_with_nothing_new_is_current_and_its_checks_are_recorded(repo: Path) -> None:
+    report = _run(repo, _routes())
+    ks = _row(report, "us-ks")
+    assert ks["status"] == "current"
+    assert ks["findings"] == []
+    # Two held sources compared by size, and the FY2027 probe found nothing.
+    assert ks["check_counts"] == {"not_posted": 1, "same_size": 2}
+    assert ks["scopes"][0]["releases"] == 0
+
+
+def test_next_year_probe_finds_a_plan_the_index_does_not_link(repo: Path) -> None:
+    report = _run(repo, _routes(HEAD__ks2027=_pdf(KS_PLAN_2027, 4000)))
+    ks = _row(report, "us-ks")
+    assert ks["status"] == "newer_available"
+    assert ks["findings"][0]["kind"] == "probed_state_plan_pdf"
+    assert ks["published_plan_fiscal_year"] == 2027
+
+
+def test_size_change_gone_and_refusal_are_findings(repo: Path) -> None:
+    routes = _routes(
+        HEAD__gamanual=_pdf(GA_MANUAL, 640),
+        HEAD__ksmatrix=HttpResult(url=KS_MATRIX, status=404),
+        HEAD__plan2026=HttpResult(url=PLAN_2026, status=403),
+    )
+    report = _run(repo, routes)
+    kinds = {f["kind"]: f for f in _row(report, "us-ga")["findings"]}
+    assert kinds["held_source_changed"]["detail"].endswith("served 640 bytes; corpus locked 500")
+    assert "refuses automated requests" in kinds["held_source_unreachable"]["detail"]
+    ks = _row(report, "us-ks")
+    assert ks["status"] == "gone"
+    assert ks["findings"][0]["source_id"] == "ks-matrix"
+
+
+def test_html_pages_are_not_compared_by_size(repo: Path) -> None:
+    html = HttpResult(
+        url=GA_MANUAL, status=200, headers={"Content-Type": "text/html", "Content-Length": "9"}
+    )
+    report = _run(repo, _routes(HEAD__gamanual=html))
+    checks = [c for c in report["checks"] if c["url"] == GA_MANUAL]
+    assert checks[0]["result"] == "unverified"
+    assert not any(f["kind"] == "held_source_changed" for f in _row(report, "us-ga")["findings"])
+
+
+def test_watch_urls_compare_with_the_previous_report(repo: Path) -> None:
+    first = _run(repo, _routes())
+    assert [c["result"] for c in first["checks"] if c["kind"] == "watch_url"] == ["first_seen"]
+    second = _run(repo, _routes(), previous=first)
+    assert [c["result"] for c in second["checks"] if c["kind"] == "watch_url"] == ["unchanged"]
+    third = _run(
+        repo,
+        _routes(GET__watched=HttpResult(url=WATCHED, status=200, body=b"plan v2")),
+        previous=second,
+    )
+    assert _row(third, "us-ms")["status"] == "changed"
+
+
+def test_overdue_after_the_release_window_closes(repo: Path) -> None:
+    index = HttpResult(url=INDEX, status=200, body=f'<a href="{KS_PLAN_2026}">KS</a>'.encode())
+    routes = _routes()
+    routes[("GET", INDEX)] = index
+    open_window = _run(repo, routes, today=dt.date(2026, 10, 15))
+    assert _row(open_window, "us-ga")["status"] == "current"
+    closed = _run(repo, routes, today=dt.date(2026, 12, 6))
+    assert _row(closed, "us-ga")["status"] == "overdue"
+    assert "no FY2027 state_plan_pdf" in _row(closed, "us-ga")["findings"][0]["detail"]
+
+
+def test_unreachable_listing_is_an_index_finding(repo: Path) -> None:
+    routes = _routes()
+    routes[("GET", INDEX)] = HttpResult(url=INDEX, status=None, error="ConnectionError: boom")
+    report = _run(repo, routes)
+    assert report["index_findings"][0]["kind"] == "listing_unreachable"
+    assert "Index problem" in render_markdown(report)
+
+
+def test_markdown_lists_worst_status_first(repo: Path) -> None:
+    text = render_markdown(_run(repo, _routes()))
+    assert text.index("| us-ga | newer_available") < text.index("| us-ks | current")
+
+
+def test_parse_listing_maps_usps_codes_and_skips_unknown(repo: Path) -> None:
+    registry = load_registry(repo / "manifests/source-watch/liheap.yaml", repo)
+    html = '<a href="/docs/2027/state-plans/GA_Plan_2027.pdf"></a><a href="/docs/2027/state-plans/ZZ_Plan_2027.pdf">'
+    listed = parse_listing(registry.listings[0], html)
+    assert [(item.jurisdiction, item.fiscal_year) for item in listed] == [("us-ga", 2027)]
+
+
+def test_registry_schema_is_checked(tmp_path: Path) -> None:
+    _write(tmp_path / "r.yaml", "schema_version: other\nprogram: X\n")
+    with pytest.raises(ValueError, match="schema_version"):
+        load_registry(tmp_path / "r.yaml")
+
+
+def test_the_liheap_registry_loads_and_matches_its_manifests() -> None:
+    root = Path(__file__).resolve().parents[1]
+    registry = load_registry(root / "manifests/source-watch/liheap.yaml", root)
+    assert registry.program == "LIHEAP"
+    assert {listing.id for listing in registry.listings} >= {"liheap-clearinghouse-state-plans"}
+    assert any((root / "manifests").glob("us-*-liheap-state-plan-fy2026.yaml"))
