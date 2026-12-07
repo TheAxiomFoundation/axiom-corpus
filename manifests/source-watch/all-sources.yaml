@@ -1,0 +1,42 @@
+schema_version: axiom-corpus/source-watch-registry/v1
+program: All programs
+cadence: monthly
+description: >-
+  Every official source the corpus manifests name, outside the program registries
+  that watch their own sources (LIHEAP). It checks each distinct source URL once a
+  month: a size change against the locked copy for PDFs and other files, the
+  publisher's Last-Modified date against the previous report for HTML pages, and
+  404/410 or bot blocks for every URL. It has no listings or next-year probes;
+  a program that needs them gets its own registry (docs/source-watch.md, section 6).
+corpus_manifests:
+  - manifests/*.yaml
+# The LIHEAP registry watches these with its listings and probes.
+exclude_manifests:
+  - manifests/us-*-liheap-*.yaml
+  - manifests/us-liheap-*.yaml
+# Program of a manifest: the first pattern that matches its file name. A state
+# bundle that spans programs (for example benefits-w6, health-w6) is its own
+# group, and a manifest no pattern matches is "other".
+programs:
+  - program: SNAP
+    pattern: snap|calfresh|foodshare|food-stamp|fns-|-sua|ecfr-273|7-cfr-27|-fsp-|-nap-|3squares
+  - program: TANF
+    pattern: tanf|calworks|-fip\b|-tea-|-fep-|-atap|wfnj|-ofa-|work-?first|family-assistance|tafdc|-tca-
+  - program: Medicaid and CHIP
+    pattern: medicaid|chip|-cms-|medi-cal|masshealth|ahcccs|-msp-|ltss|-aca-|marketplace|-health-
+  - program: Child care
+    pattern: ccdf|ccap|child-?care|-ccs-|-iccp|-erdc|-cca-|-caps-
+  - program: WIC
+    pattern: wic
+  - program: SSI and state supplements
+    pattern: ssi|-ssp|state-supplement|poms|ssa-
+  - program: Income tax and credits
+    pattern: tax|eitc|-ctc|-rtc-|-irc|revenue|-740|-1040|26-usc|usc-26|-irs-|-es(-|$)|-form|schedule|booklet|worksheet|-dor-|-it-\d|-estimate|separate-filing|contribution-rates
+  - program: Poverty guidelines and federal references
+    pattern: poverty-guidelines|hhs-poverty|-fpl|-smi-|usc-|uscode|public-laws|federal-guidance|agencies-w\d
+  - program: State multi-program bundles
+    pattern: ^us-[a-z]{2}-(state-)?(benefits|health)-w\d|-manuals$|combined-manual|keesm|bridges-manual|ess-manual|eaz-manual|dssm|eligibility-payments|des-faa\d|admin-code|-statutes?-|-regulations?(-|$)|-guidance(-|$)
+  - program: Tariff schedule
+    pattern: usitc|hts
+  - program: Non-US jurisdictions
+    pattern: ^(?!us-)

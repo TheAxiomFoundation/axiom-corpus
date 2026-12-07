@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import email.utils
 import glob
 import hashlib
 import json
@@ -246,6 +247,12 @@ class NextYearProbe:
 
 
 @dataclass(frozen=True)
+class ProgramPattern:
+    program: str
+    pattern: re.Pattern[str]
+
+
+@dataclass(frozen=True)
 class WatchUrl:
     jurisdiction: str
     url: str
@@ -262,6 +269,19 @@ class Registry:
     listings: tuple[Listing, ...]
     next_year_probes: tuple[NextYearProbe, ...]
     watch_urls: tuple[WatchUrl, ...]
+    exclude_manifests: tuple[str, ...] = ()
+    programs: tuple[ProgramPattern, ...] = ()
+
+    def program_for(self, manifest: str) -> str:
+        """The program a manifest belongs to: the registry's own, or the first pattern that
+        matches the manifest's file name in a registry that covers several programs."""
+        if not self.programs:
+            return self.program
+        name = Path(manifest).stem
+        for item in self.programs:
+            if item.pattern.search(name):
+                return item.program
+        return "other"
 
     def all_link_patterns(self) -> list[LinkPattern]:
         return [link for listing in self.listings for link in listing.links]
@@ -310,6 +330,10 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
         WatchUrl(str(item["jurisdiction"]), str(item["url"]), str(item.get("note") or ""))
         for item in data.get("watch_urls") or ()
     )
+    programs = tuple(
+        ProgramPattern(str(item["program"]), re.compile(str(item["pattern"])))
+        for item in data.get("programs") or ()
+    )
     shown = path.relative_to(repo).as_posix() if repo and path.is_relative_to(repo) else str(path)
     return Registry(
         path=shown,
@@ -320,6 +344,8 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
         listings=listings,
         next_year_probes=probes,
         watch_urls=watch_urls,
+        exclude_manifests=tuple(data.get("exclude_manifests") or ()),
+        programs=programs,
     )
 
 
@@ -337,6 +363,7 @@ class HeldDocument:
     manifest: str
     locked_sha256: str | None
     locked_size: int | None
+    program: str = ""
 
     @property
     def scope(self) -> str:
@@ -384,15 +411,23 @@ def _locked_source(
 def collect_held_documents(repo: Path, registry: Registry) -> list[HeldDocument]:
     patterns = registry.all_link_patterns()
     held: list[HeldDocument] = []
-    seen: set[str] = set()
+    seen: set[str] = {
+        path for pattern in registry.exclude_manifests for path in glob.glob(str(repo / pattern))
+    }
     for pattern in registry.corpus_manifests:
         for manifest_path in sorted(glob.glob(str(repo / pattern))):
             if manifest_path in seen:
                 continue
             seen.add(manifest_path)
             manifest = yaml.safe_load(Path(manifest_path).read_text()) or {}
+            if not isinstance(manifest, dict):
+                continue
             version = str(manifest.get("version") or "")
+            relative = Path(manifest_path).relative_to(repo).as_posix()
+            program = registry.program_for(relative)
             for doc in manifest.get("documents") or ():
+                if not doc.get("source_url") or not doc.get("source_id"):
+                    continue
                 metadata = doc.get("metadata") or {}
                 sha256, size = _locked_source(repo, doc, version)
                 held.append(
@@ -404,9 +439,10 @@ def collect_held_documents(repo: Path, registry: Registry) -> list[HeldDocument]
                         source_url=str(doc["source_url"]),
                         document_subtype=metadata.get("document_subtype"),
                         fiscal_year=_fiscal_year(doc, patterns),
-                        manifest=Path(manifest_path).relative_to(repo).as_posix(),
+                        manifest=relative,
                         locked_sha256=sha256,
                         locked_size=size,
+                        program=program,
                     )
                 )
     return held
@@ -441,6 +477,7 @@ class Finding:
     url: str | None = None
     source_id: str | None = None
     fiscal_year: int | None = None
+    program: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {key: value for key, value in self.__dict__.items() if value is not None}
@@ -459,6 +496,9 @@ class Check:
     last_modified: str | None = None
     etag: str | None = None
     sha256: str | None = None
+    text_sha256: str | None = None
+    program: str | None = None
+    documents: int | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {key: value for key, value in self.__dict__.items() if value is not None}
@@ -667,12 +707,56 @@ class WatchRun:
     # -- held documents ---------------------------------------------------
 
     def _check_held_urls(self, held: Sequence[HeldDocument]) -> None:
-        def check_one(doc: HeldDocument) -> tuple[HeldDocument, HttpResult]:
-            return doc, self.fetch(
-                "HEAD", doc.source_url, self.registry.ca_certs_for(doc.source_url)
-            )
+        """HEAD each distinct source URL once.
 
-        for doc, response in self._map(check_one, held):
+        Several scope versions often name one URL; the newest version with a lock
+        is the copy to compare with. Requests go out host by host in turn, so one
+        large publisher does not keep every worker waiting on its host lock.
+        """
+        successors = _successors(held)
+        by_url: dict[str, list[HeldDocument]] = defaultdict(list)
+        for doc in held:
+            by_url[doc.source_url].append(doc)
+        targets: list[HeldDocument] = []
+        for docs in by_url.values():
+            newest = _newest_held(docs)
+            key = _document_key(newest)
+            successor = successors.get(key) if key else None
+            if successor is not None and successor.source_url != newest.source_url:
+                # The corpus already holds the next edition of this document, so
+                # its old URL going away is expected and is not requested.
+                self.checks.append(
+                    Check(
+                        newest.jurisdiction,
+                        "held_source",
+                        newest.source_url,
+                        "superseded",
+                        detail=f"replaced by {successor.source_id} in {successor.scope}",
+                        source_id=newest.source_id,
+                        program=newest.program or None,
+                        documents=len(docs),
+                    )
+                )
+                continue
+            targets.append(newest)
+        before = _previous_held_checks(self.previous)
+
+        def check_one(doc: HeldDocument) -> tuple[HeldDocument, HttpResult, HttpResult | None]:
+            certs = self.registry.ca_certs_for(doc.source_url)
+            if (before.get(doc.source_url) or {}).get("text_sha256"):
+                # Last month this URL was an HTML page: one GET serves both the
+                # headers and the text, so the run makes no extra request.
+                both = self.fetch("GET", doc.source_url, certs)
+                return doc, both, both
+            head = self.fetch("HEAD", doc.source_url, certs)
+            page: HttpResult | None = None
+            if head.status == 200 and _is_html(head):
+                # Page text is the only reliable signal for an HTML page: its
+                # Last-Modified date moves whenever the site rebuilds its cache.
+                page = self.fetch("GET", doc.source_url, certs)
+            return doc, head, page
+
+        for doc, response, page in self._map(check_one, _round_robin_by_host(targets)):
             check = Check(
                 doc.jurisdiction,
                 "held_source",
@@ -683,8 +767,11 @@ class WatchRun:
                 content_length=_int(response.header("content-length")),
                 last_modified=response.header("last-modified"),
                 etag=response.header("etag"),
+                program=doc.program or None,
+                documents=len(by_url[doc.source_url]),
             )
             self.checks.append(check)
+            program = doc.program or None
             if (
                 response.status is None
                 or response.status >= 500
@@ -700,6 +787,7 @@ class WatchRun:
                         f"{doc.source_id}: {check.detail}",
                         doc.source_url,
                         doc.source_id,
+                        program=program,
                     )
                 )
                 continue
@@ -714,6 +802,7 @@ class WatchRun:
                         doc.source_url,
                         doc.source_id,
                         doc.fiscal_year,
+                        program=program,
                     )
                 )
                 continue
@@ -721,15 +810,25 @@ class WatchRun:
                 check.result = "unverified"
                 check.detail = f"HTTP {response.status}"
                 continue
-            if check.content_length is None or doc.locked_size is None or _is_html(response):
+            if _is_html(response):
                 # HTML pages carry page chrome that changes without the rules
-                # changing; a size comparison would only make noise.
+                # changing, so their size is never compared. Their visible text,
+                # compared with last month's report, is.
+                self._compare_page_text(doc, check, page, before.get(doc.source_url))
+                continue
+            if check.content_length is None or doc.locked_size is None:
                 check.result = "unverified"
-                check.detail = "no comparable size (HTML page, no Content-Length or no lock)"
+                check.detail = "no comparable size (no Content-Length or no lock)"
+                self._compare_last_modified(
+                    doc, check, before.get(doc.source_url), response.header("date")
+                )
                 continue
             if response.header("content-encoding"):
                 check.result = "unverified"
                 check.detail = "compressed response; size not comparable"
+                self._compare_last_modified(
+                    doc, check, before.get(doc.source_url), response.header("date")
+                )
                 continue
             if check.content_length != doc.locked_size:
                 check.result = "changed"
@@ -745,10 +844,88 @@ class WatchRun:
                         doc.source_url,
                         doc.source_id,
                         doc.fiscal_year,
+                        program=program,
                     )
                 )
             else:
                 check.result = "same_size"
+
+    def _compare_page_text(
+        self,
+        doc: HeldDocument,
+        check: Check,
+        page: HttpResult | None,
+        earlier: Mapping[str, Any] | None,
+    ) -> None:
+        """Flag an HTML page whose visible text changed since the previous report."""
+        if page is None or page.status != 200 or page.body is None:
+            check.result = "unverified"
+            check.detail = "HTML page; the page text could not be read"
+            return
+        check.text_sha256 = _text_digest(page.body)
+        prior = (earlier or {}).get("text_sha256")
+        if not prior:
+            check.result = "first_seen"
+            check.detail = "HTML page; text recorded for the next comparison"
+            return
+        if prior == check.text_sha256:
+            check.result = "unchanged"
+            return
+        check.result = "modified"
+        check.detail = "page text changed since the previous report"
+        self.findings.append(
+            Finding(
+                doc.jurisdiction,
+                "changed",
+                "held_source_modified",
+                f"{doc.source_id}: {check.detail}",
+                doc.source_url,
+                doc.source_id,
+                doc.fiscal_year,
+                program=doc.program or None,
+            )
+        )
+
+    def _compare_last_modified(
+        self,
+        doc: HeldDocument,
+        check: Check,
+        earlier: Mapping[str, Any] | None,
+        served_date: str | None,
+    ) -> None:
+        """Flag a page whose Last-Modified date moved later since the previous report.
+
+        A server that stamps every response with the time it was served (a
+        Last-Modified within a minute of the Date header) says nothing about the
+        content, so such a date is recorded as dynamic and never compared.
+        """
+        now = _http_date(check.last_modified) if check.last_modified else None
+        served = _http_date(served_date) if served_date else None
+        if now is not None and served is not None and abs((served - now).total_seconds()) < 60:
+            check.last_modified = None
+            check.detail = f"{check.detail}; Last-Modified is the serving time"
+            return
+        if not earlier or not earlier.get("last_modified") or now is None:
+            return
+        then = _http_date(str(earlier["last_modified"]))
+        if then is None or now <= then:
+            return
+        check.result = "modified"
+        check.detail = (
+            f"Last-Modified moved from {earlier['last_modified']} to {check.last_modified}"
+        )
+        self.findings.append(
+            Finding(
+                doc.jurisdiction,
+                "changed",
+                "held_source_modified",
+                f"{doc.source_id}: {check.detail}",
+                doc.source_url,
+                doc.source_id,
+                doc.fiscal_year,
+                program=doc.program or None,
+            )
+        )
 
     # -- extra watched URLs -----------------------------------------------
 
@@ -883,7 +1060,14 @@ class WatchRun:
                     "current"
                     if any(
                         c.result
-                        in ("same_size", "unverified", "not_posted", "unchanged", "first_seen")
+                        in (
+                            "same_size",
+                            "unverified",
+                            "not_posted",
+                            "unchanged",
+                            "first_seen",
+                            "superseded",
+                        )
                         for c in checks
                     )
                     else "unchecked"
@@ -905,6 +1089,7 @@ class WatchRun:
                     )
                     or None,
                     "documents_held": len(docs),
+                    "programs": sorted({doc.program for doc in docs if doc.program}),
                     "scopes": [
                         {
                             "scope": scope,
@@ -918,6 +1103,9 @@ class WatchRun:
                 }
             )
         index_findings = [f.as_dict() for f in findings_by.get("index", [])]
+        programs = _program_summaries(
+            [doc for docs in by_jurisdiction.values() for doc in docs], self.findings, self.checks
+        )
         return {
             "schema_version": REPORT_SCHEMA,
             "program": self.registry.program,
@@ -931,6 +1119,7 @@ class WatchRun:
                 "check_results": _count(c.result for c in self.checks),
             },
             "index_findings": index_findings,
+            "programs": programs,
             "jurisdictions": rows,
             "listed_documents": [item.__dict__ for item in self.listed],
             "checks": [
@@ -938,6 +1127,109 @@ class WatchRun:
                 for c in self.checks
             ],
         }
+
+
+def _program_summaries(
+    held: Sequence[HeldDocument], findings: Sequence[Finding], checks: Sequence[Check]
+) -> list[dict[str, Any]]:
+    """Per-program totals, worst status first, for a registry that covers several programs."""
+    names = sorted({doc.program for doc in held if doc.program})
+    out = []
+    for name in names:
+        docs = [doc for doc in held if doc.program == name]
+        mine = [f for f in findings if f.program == name]
+        out.append(
+            {
+                "program": name,
+                "status": _worst([f.status for f in mine]) if mine else "current",
+                "documents_held": len(docs),
+                "urls": len({doc.source_url for doc in docs}),
+                "manifests": len({doc.manifest for doc in docs}),
+                "jurisdictions": len({doc.jurisdiction for doc in docs}),
+                "findings_by_status": _count(f.status for f in mine),
+                "check_results": _count(c.result for c in checks if c.program == name),
+            }
+        )
+    order = {status: index for index, status in enumerate(STATUS_ORDER)}
+    return sorted(out, key=lambda row: (order.get(row["status"], 99), row["program"]))
+
+
+def _newest_held(docs: Sequence[HeldDocument]) -> HeldDocument:
+    """The document to compare a shared URL with: the newest version that has a lock."""
+    locked = [doc for doc in docs if doc.locked_size is not None]
+    return max(locked or docs, key=lambda doc: (doc.version, doc.scope))
+
+
+_YEAR_TOKEN = re.compile(r"^(?:ffy|sfy|fy|py|cy|ty)?(?:19|20)\d{2}$")
+
+
+def _document_key(doc: HeldDocument) -> tuple[str, str, str] | None:
+    """The document's identity across editions: its source_id without year tokens.
+
+    ``us-wi-liheap-dehcr-wheap-manual-py2026`` and ``...-py2027`` are two
+    editions of one manual. A source_id with no year token has no key.
+    """
+    tokens = doc.source_id.split("-")
+    stripped = ["YEAR" if _YEAR_TOKEN.match(token) else token for token in tokens]
+    if stripped == tokens:
+        return None
+    return (doc.jurisdiction, doc.document_class, "-".join(stripped))
+
+
+def _successors(held: Sequence[HeldDocument]) -> dict[tuple[str, str, str], HeldDocument]:
+    """For each document key, the newest locked edition the corpus holds."""
+    newest: dict[tuple[str, str, str], HeldDocument] = {}
+    for doc in held:
+        key = _document_key(doc)
+        if key is None or doc.locked_size is None:
+            continue
+        if key not in newest or (doc.version, doc.source_id) > (
+            newest[key].version,
+            newest[key].source_id,
+        ):
+            newest[key] = doc
+    return newest
+
+
+_SCRIPT_OR_STYLE = re.compile(r"<(script|style|noscript)\b.*?</\1\s*>", re.IGNORECASE | re.DOTALL)
+_TAG = re.compile(r"<[^>]+>")
+_SPACE = re.compile(r"\s+")
+
+
+def _text_digest(body: bytes) -> str:
+    """sha256 of a page's visible text, with markup, scripts and spacing removed."""
+    text = _SCRIPT_OR_STYLE.sub(" ", body.decode("utf-8", "replace"))
+    text = _SPACE.sub(" ", _TAG.sub(" ", text)).strip()
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _round_robin_by_host(docs: Sequence[HeldDocument]) -> list[HeldDocument]:
+    queues: dict[str, list[HeldDocument]] = defaultdict(list)
+    for doc in sorted(docs, key=lambda d: d.source_url):
+        queues[urlparse(doc.source_url).netloc].append(doc)
+    ordered: list[HeldDocument] = []
+    lanes = sorted(queues.values(), key=len, reverse=True)
+    for index in range(max((len(lane) for lane in lanes), default=0)):
+        ordered.extend(lane[index] for lane in lanes if index < len(lane))
+    return ordered
+
+
+def _previous_held_checks(previous: Mapping[str, Any] | None) -> dict[str, Mapping[str, Any]]:
+    return {
+        str(item["url"]): item
+        for item in (previous or {}).get("checks") or ()
+        if item.get("kind") == "held_source" and item.get("url")
+    }
+
+
+def _http_date(value: str) -> dt.datetime | None:
+    try:
+        parsed = email.utils.parsedate_to_datetime(value)
+    except (TypeError, ValueError, IndexError):
+        return None
+    if parsed is None:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=dt.UTC)
 
 
 def _baseline_fiscal_year(docs: Sequence[HeldDocument], subtype: str) -> int | None:
@@ -1005,6 +1297,8 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     ]
     for finding in report.get("index_findings") or ():
         lines.append(f"- Index problem: {finding['detail']} ({finding.get('url', '')})")
+    if len(report.get("programs") or ()) > 1:
+        return "\n".join(lines + _render_programs(report)) + "\n"
     lines += [
         "| Jurisdiction | Status | Corpus plan FY | Published plan FY | Findings |",
         "|---|---|---|---|---|",
@@ -1031,6 +1325,59 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         "check found nothing new).",
     ]
     return "\n".join(lines) + "\n"
+
+
+FINDINGS_SHOWN_PER_PROGRAM = 40
+
+
+def _render_programs(report: Mapping[str, Any]) -> list[str]:
+    """Program totals, then each program's findings (worst first), for a multi-program registry."""
+    order = {status: index for index, status in enumerate(STATUS_ORDER)}
+    lines = [
+        "| Program | Status | Jurisdictions | Manifests | URLs | Findings | Checks |",
+        "|---|---|---:|---:|---:|---|---|",
+    ]
+    for row in report["programs"]:
+        found = ", ".join(f"{k} {v}" for k, v in row["findings_by_status"].items()) or "none"
+        checked = ", ".join(f"{k} {v}" for k, v in sorted(row["check_results"].items()))
+        lines.append(
+            f"| {row['program']} | {row['status']} | {row['jurisdictions']} | {row['manifests']} | "
+            f"{row['urls']} | {found} | {checked} |"
+        )
+    findings = [
+        {**finding, "jurisdiction": row["jurisdiction"]}
+        for row in report["jurisdictions"]
+        for finding in row["findings"]
+    ]
+    for program in report["programs"]:
+        mine = sorted(
+            (f for f in findings if f.get("program") == program["program"]),
+            key=lambda f: (order.get(f["status"], 99), f["jurisdiction"], f.get("source_id", "")),
+        )
+        if not mine:
+            continue
+        lines += [
+            "",
+            f"## {program['program']} ({len(mine)} findings)",
+            "",
+            "| Jurisdiction | Status | Finding |",
+            "|---|---|---|",
+        ]
+        for finding in mine[:FINDINGS_SHOWN_PER_PROGRAM]:
+            detail = finding["detail"].replace("|", "/")
+            if finding.get("url"):
+                detail = f"[{detail}]({finding['url']})"
+            lines.append(f"| {finding['jurisdiction']} | {finding['status']} | {detail} |")
+        if len(mine) > FINDINGS_SHOWN_PER_PROGRAM:
+            lines.append(f"\n{len(mine) - FINDINGS_SHOWN_PER_PROGRAM} more in the JSON report.")
+    lines += [
+        "",
+        "Statuses: changed (the served bytes differ from the locked copy, or the publisher's "
+        "Last-Modified date moved since the previous report), gone (404 or 410), unreachable (the "
+        "check could not complete, often a bot block), current (nothing found). HTML pages are "
+        "compared by Last-Modified only, from the second monthly run on.",
+    ]
+    return lines
 
 
 # --------------------------------------------------------------------------

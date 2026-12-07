@@ -319,3 +319,253 @@ def test_the_liheap_registry_loads_and_matches_its_manifests() -> None:
     assert registry.program == "LIHEAP"
     assert {listing.id for listing in registry.listings} >= {"liheap-clearinghouse-state-plans"}
     assert any((root / "manifests").glob("us-*-liheap-state-plan-fy2026.yaml"))
+
+
+# -- multi-program registry ---------------------------------------------------
+
+SNAP_PDF = "https://fns.example.gov/cola.pdf"
+TANF_PAGE = "https://dhs.example.gov/tanf/manual.html"
+OTHER_PAGE = "https://other.example.gov/page.html"
+
+
+@pytest.fixture
+def all_repo(repo: Path) -> Path:
+    registry = {
+        "schema_version": "axiom-corpus/source-watch-registry/v1",
+        "program": "All programs",
+        "corpus_manifests": ["manifests/*.yaml"],
+        "exclude_manifests": ["manifests/us-*-liheap-*.yaml"],
+        "programs": [
+            {"program": "SNAP", "pattern": "snap"},
+            {"program": "TANF", "pattern": "tanf"},
+        ],
+    }
+    _write(repo / "manifests/source-watch/all.yaml", yaml.safe_dump(registry))
+    for version, size in (("2026-01-01", 700), ("2026-06-01", 800)):
+        _write(
+            repo / f"manifests/us-snap-cola-{version}.yaml",
+            yaml.safe_dump(
+                {
+                    "version": version,
+                    "documents": [_doc("snap-cola", "us", "guidance", SNAP_PDF, "memo")],
+                }
+            ),
+        )
+        _lock(repo, "us", "guidance", version, {"snap-cola": size})
+    _write(
+        repo / "manifests/us-ga-tanf-manual.yaml",
+        yaml.safe_dump(
+            {
+                "version": "2026-05-01",
+                "documents": [_doc("ga-tanf", "us-ga", "manual", TANF_PAGE, "manual")],
+            }
+        ),
+    )
+    _write(
+        repo / "manifests/us-ga-misc.yaml",
+        yaml.safe_dump(
+            {
+                "version": "2026-05-01",
+                "documents": [_doc("ga-misc", "us-ga", "guidance", OTHER_PAGE, "page")],
+            }
+        ),
+    )
+    return repo
+
+
+def _html(url: str, last_modified: str, date: str = "Mon, 07 Dec 2026 15:00:00 GMT") -> HttpResult:
+    return HttpResult(
+        url=url,
+        status=200,
+        headers={"Content-Type": "text/html", "Last-Modified": last_modified, "Date": date},
+    )
+
+
+def _run_all(repo: Path, routes, previous=None) -> tuple[dict, FakeFetcher]:
+    fetcher = FakeFetcher(routes)
+    run = WatchRun(
+        repo=repo,
+        registry=load_registry(repo / "manifests/source-watch/all.yaml", repo),
+        fetch=fetcher,
+        today=dt.date(2026, 12, 7),
+        previous=previous,
+        workers=1,
+    )
+    return run.run(), fetcher
+
+
+def _all_routes(
+    snap_size: int = 800,
+    tanf_modified: str = "Mon, 02 Nov 2026 10:00:00 GMT",
+    tanf_text: str = "<p>Payment standard: $280</p>",
+):
+    return {
+        ("HEAD", SNAP_PDF): _pdf(SNAP_PDF, snap_size),
+        ("HEAD", TANF_PAGE): _html(TANF_PAGE, tanf_modified),
+        ("GET", TANF_PAGE): HttpResult(
+            url=TANF_PAGE,
+            status=200,
+            headers={"Content-Type": "text/html", "Last-Modified": tanf_modified},
+            body=tanf_text.encode(),
+        ),
+        ("HEAD", OTHER_PAGE): _html(OTHER_PAGE, "Mon, 07 Dec 2026 15:00:00 GMT"),
+        ("GET", OTHER_PAGE): HttpResult(
+            url=OTHER_PAGE,
+            status=200,
+            headers={"Content-Type": "text/html"},
+            body=b"<p>other</p>",
+        ),
+    }
+
+
+def test_multi_program_registry_excludes_program_registries_and_groups_by_pattern(
+    all_repo: Path,
+) -> None:
+    report, fetcher = _run_all(all_repo, _all_routes())
+    # LIHEAP manifests belong to their own registry; each shared URL is requested once.
+    heads = sorted(url for method, url in fetcher.calls if method == "HEAD")
+    assert heads == sorted([SNAP_PDF, TANF_PAGE, OTHER_PAGE])
+    programs = {row["program"]: row for row in report["programs"]}
+    assert set(programs) == {"SNAP", "TANF", "other"}
+    assert programs["SNAP"]["manifests"] == 2 and programs["SNAP"]["urls"] == 1
+    assert programs["SNAP"]["status"] == "current"
+
+
+def test_a_shared_url_is_compared_with_the_newest_locked_version(all_repo: Path) -> None:
+    report, _ = _run_all(all_repo, _all_routes(snap_size=700))
+    (finding,) = _row(report, "us")["findings"]
+    assert finding["kind"] == "held_source_changed"
+    assert finding["detail"].endswith("served 700 bytes; corpus locked 800")
+    assert finding["program"] == "SNAP"
+    (check,) = [c for c in report["checks"] if c["url"] == SNAP_PDF]
+    assert check["documents"] == 2
+
+
+def _tanf_check(report: dict) -> dict:
+    (check,) = [c for c in report["checks"] if c["url"] == TANF_PAGE]
+    return check
+
+
+def test_html_page_text_is_compared_with_the_previous_report(all_repo: Path) -> None:
+    first, _ = _run_all(all_repo, _all_routes())
+    assert not _row(first, "us-ga")["findings"]
+    assert _tanf_check(first)["result"] == "first_seen"
+    same, _ = _run_all(all_repo, _all_routes(), previous=first)
+    assert not _row(same, "us-ga")["findings"]
+    assert _tanf_check(same)["result"] == "unchanged"
+    _, fetcher = _run_all(all_repo, _all_routes(), previous=same)
+    assert [m for m, url in fetcher.calls if url == TANF_PAGE] == ["GET"]
+    later, _ = _run_all(
+        all_repo, _all_routes(tanf_text="<p>Payment standard: $295</p>"), previous=same
+    )
+    (finding,) = _row(later, "us-ga")["findings"]
+    assert finding["kind"] == "held_source_modified"
+    assert finding["status"] == "changed" and finding["program"] == "TANF"
+
+
+def test_a_cache_rebuild_that_moves_last_modified_is_not_a_change(all_repo: Path) -> None:
+    first, _ = _run_all(all_repo, _all_routes())
+    rebuilt, _ = _run_all(
+        all_repo,
+        _all_routes(
+            tanf_modified="Tue, 01 Dec 2026 09:00:00 GMT",
+            tanf_text='<script>var t="x"</script>\n<p>Payment   standard: $280</p>',
+        ),
+        previous=first,
+    )
+    assert not _row(rebuilt, "us-ga")["findings"]
+    assert _tanf_check(rebuilt)["result"] == "unchanged"
+
+
+def _unlocked_pdf(url: str, modified: str, date: str) -> HttpResult:
+    return HttpResult(
+        url=url,
+        status=200,
+        headers={"Content-Type": "application/pdf", "Last-Modified": modified, "Date": date},
+    )
+
+
+def test_a_last_modified_equal_to_the_serving_time_is_never_compared(all_repo: Path) -> None:
+    # OTHER_PAGE has no lock, so a file there is judged by Last-Modified alone.
+    stamp = "Mon, 07 Dec 2026 15:00:00 GMT"
+    routes = _all_routes()
+    routes[("HEAD", OTHER_PAGE)] = _unlocked_pdf(OTHER_PAGE, stamp, stamp)
+    first, _ = _run_all(all_repo, routes)
+    (check,) = [c for c in first["checks"] if c["url"] == OTHER_PAGE]
+    assert "last_modified" not in check
+    assert check["detail"].endswith("Last-Modified is the serving time")
+    later = "Tue, 08 Dec 2026 15:00:00 GMT"
+    routes[("HEAD", OTHER_PAGE)] = _unlocked_pdf(OTHER_PAGE, later, later)
+    second, _ = _run_all(all_repo, routes, previous=first)
+    assert not _row(second, "us-ga")["findings"]
+
+
+def test_an_unlocked_file_with_a_later_last_modified_is_a_change(all_repo: Path) -> None:
+    routes = _all_routes()
+    routes[("HEAD", OTHER_PAGE)] = _unlocked_pdf(
+        OTHER_PAGE, "Mon, 02 Nov 2026 10:00:00 GMT", "Mon, 07 Dec 2026 15:00:00 GMT"
+    )
+    first, _ = _run_all(all_repo, routes)
+    routes[("HEAD", OTHER_PAGE)] = _unlocked_pdf(
+        OTHER_PAGE, "Fri, 04 Dec 2026 10:00:00 GMT", "Mon, 07 Dec 2026 15:00:00 GMT"
+    )
+    second, _ = _run_all(all_repo, routes, previous=first)
+    (finding,) = _row(second, "us-ga")["findings"]
+    assert finding["kind"] == "held_source_modified"
+
+
+def test_requests_alternate_between_hosts() -> None:
+    from axiom_corpus.corpus.source_watch import HeldDocument, _round_robin_by_host
+
+    def held(url: str) -> HeldDocument:
+        return HeldDocument("us", "manual", "v", url, url, None, None, "m.yaml", None, None)
+
+    docs = [held(f"https://a.gov/{i}") for i in range(3)] + [held("https://b.gov/1")]
+    hosts = [doc.source_url.split("/")[2] for doc in _round_robin_by_host(docs)]
+    assert hosts == ["a.gov", "b.gov", "a.gov", "a.gov"]
+
+
+def test_markdown_for_a_multi_program_registry_has_a_program_table(all_repo: Path) -> None:
+    report, _ = _run_all(all_repo, _all_routes(snap_size=700))
+    text = render_markdown(report)
+    assert "| Program | Status |" in text
+    assert text.index("| SNAP | changed") < text.index("| TANF | current")
+    assert "## SNAP (1 findings)" in text
+
+
+def test_the_all_sources_registry_loads_and_leaves_liheap_to_its_registry() -> None:
+    from axiom_corpus.corpus.source_watch import collect_held_documents
+
+    root = Path(__file__).resolve().parents[1]
+    registry = load_registry(root / "manifests/source-watch/all-sources.yaml", root)
+    assert registry.program_for("manifests/us-ca-calfresh-manual.yaml") == "SNAP"
+    assert registry.program_for("manifests/us-ny-tanf-manual.yaml") == "TANF"
+    assert registry.program_for("manifests/de-kindergeld-gii.yaml") == "Non-US jurisdictions"
+    held = collect_held_documents(root, registry)
+    assert held and not any("liheap" in doc.manifest for doc in held)
+
+
+def test_an_edition_replaced_by_a_newer_locked_edition_is_not_requested(all_repo: Path) -> None:
+    old_url = "https://wi.example.gov/Manual_PY26.pdf"
+    new_url = "https://wi.example.gov/Manual_PY27.pdf"
+    for version, year, url in (
+        ("2026-09-14", "py2026", old_url),
+        ("2026-12-06", "py2027", new_url),
+    ):
+        source_id = f"wi-snap-manual-{year}"
+        _write(
+            all_repo / f"manifests/us-wi-snap-manual-{year}.yaml",
+            yaml.safe_dump(
+                {"version": version, "documents": [_doc(source_id, "us-wi", "manual", url, "m")]}
+            ),
+        )
+        _lock(all_repo, "us-wi", "manual", version, {source_id: 900})
+    routes = _all_routes()
+    routes[("HEAD", new_url)] = _pdf(new_url, 900)
+    report, fetcher = _run_all(all_repo, routes)
+    assert ("HEAD", old_url) not in fetcher.calls
+    assert not _row(report, "us-wi")["findings"]
+    assert _row(report, "us-wi")["status"] == "current"
+    (old,) = [c for c in report["checks"] if c["url"] == old_url]
+    assert old["result"] == "superseded"
+    assert old["detail"] == "replaced by wi-snap-manual-py2027 in us-wi/manual/2026-12-06"

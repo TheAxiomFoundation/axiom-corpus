@@ -126,6 +126,12 @@ corpus manifests already say. It names:
   one known, so a file posted before its index link is seen.
 - `watch_urls`: official pages the corpus does not hold yet, compared with
   the previous report (for example Michigan's Home Heating Credit Table A).
+- `exclude_manifests`: globs left out, so that a registry for many programs
+  does not repeat what a program registry already watches.
+- `programs`: ordered `{program, pattern}` pairs. Each corpus manifest goes
+  to the first program whose regular expression matches its file name (no
+  `.yaml`), else to `other`. The report then has one summary row and one
+  findings section per program.
 
 Each registry should also name the person or team that acts on its findings.
 That is open (see Questions).
@@ -140,7 +146,8 @@ included:
 |---|---|---|
 | Listing | GET the index page | A listed document of a later fiscal year than the corpus copy: `newer_available` |
 | Next-year probe | HEAD the template URL | The file exists before the index links it: `newer_available` |
-| Held source | HEAD each corpus source URL | Size differs from the locked bytes: `changed`. 404 or 410: `gone`. 202 (WAF challenge), 401, 403, 429, 5xx: `unreachable` |
+| Held source | HEAD each distinct corpus source URL once, compared with the newest locked version that names it | Size differs from the locked bytes: `changed`. 404 or 410: `gone`. 202 (WAF challenge), 401, 403, 429, 5xx: `unreachable` |
+| Held HTML page | GET (one GET only, once last month's report shows the URL is HTML) | Visible text, without markup, scripts and spacing, hashes differently from the previous report: `changed` |
 | Watched URL | GET | sha256 differs from the previous report: `changed` |
 
 Then the calendar check marks `overdue` jurisdictions. Each jurisdiction
@@ -158,8 +165,18 @@ Rules the watcher keeps:
   user agent. A refusal or a bot challenge is recorded as `unreachable` for a
   person to check; the watcher does not route around it.
 - HTML pages are not compared by size: page chrome changes when the rules do
-  not. They count as `unverified` until a per-source content selector exists
-  (phase 2).
+  not. Their `Last-Modified` date is no signal either: Drupal and similar
+  sites move it each time they rebuild the page cache. The watcher compares
+  a hash of the page's visible text with last month's; the first run records
+  it (`first_seen`). Pages whose text carries a date or a counter still need
+  a per-source content selector (`page_content`, phase 2).
+- An edition that the corpus already replaced is not requested. Two held
+  documents are editions of one document when their `source_id`s differ only
+  in a year token (`2026`, `fy2026`, `ffy2026`, `py2026`, ...). The older
+  one's URL is recorded as `superseded`, so its 404 is not a finding.
+- A non-HTML source without a lock or without `Content-Length` is compared
+  by `Last-Modified` with last month's report, unless the server stamps the
+  serving time (within 60 seconds of `Date`).
 - A size comparison is cheap and exact for a changed PDF, but equal size
   does not prove equal bytes. A `verify_hash` mode (GET and sha256 against
   the lock, phase 2) can run quarterly or on demand.
@@ -195,6 +212,22 @@ and uploads the reports as an artifact kept 90 days. It needs no secrets.
   Treasury Table A (403), New Hampshire (403), Utah (500), FloridaCommerce
   (403), and four acf.gov pages behind the AWS WAF (HTTP 202).
 - 146 HTML manual topics were reachable but not compared.
+
+### Loop test (December 7, 2026)
+
+The pilot's question was whether a finding goes away once its source is
+ingested, and whether a second run stays quiet. Four more LIHEAP runs, on
+the FY2027 ingest branch (#1031):
+
+| Run | Watcher | Jurisdictions `current` | False findings |
+|---|---|---|---|
+| 1, after the ingest | as first run | 48 | 3: the ASPE poverty-guidelines page (`Last-Modified` moved, text the same), and the WI PY2026 and NM FFY2026 editions `gone` although their FY2027 successors are held |
+| 2 | as first run | 48 | the same WI and NM findings |
+| 3 | fixed: text hash, `superseded` | 51 | 0 (59 old editions `superseded`, 145 HTML pages `first_seen`) |
+| 4 | fixed | 50 | 0 (all 145 HTML pages `unchanged`) |
+
+The remaining rows are `unreachable` only: publishers that refuse automated
+requests (AZ, MI, NH, FL), Utah's HTTP 500, and the acf.gov WAF.
 
 ## 3. From a finding to a signed release
 
@@ -272,34 +305,81 @@ axiom.org app can show it. The table belongs with the corpus facts, apart
 from any LLM output, as the axiom-bills design keeps facts apart from
 hypotheses.
 
-## 6. Generalize after the pilot
+## 6. All programs
 
-Each program needs a registry and, where the publisher has no index page,
-a probe kind:
+`manifests/source-watch/all-sources.yaml` watches every corpus manifest that
+no program registry watches (LIHEAP is excluded), grouped by program: SNAP,
+TANF, Medicaid and CHIP, child care, WIC, SSI and state supplements, income
+tax and credits, federal references, state multi-program bundles, the tariff
+schedule, and non-US jurisdictions. It has no listings or probes yet: it
+checks held sources only, so it finds changed and gone documents, not new
+editions at new URLs.
 
-| Program | Sources | Probe |
+### First full run (December 7, 2026, 8:01 to 9:53am EST)
+
+37,261 distinct URLs from about 1,700 manifests in 1 hour 52 minutes with 48
+workers. The largest host (www.dhs.state.il.us, 4,771 HTML manual pages at
+one request per host at a time) sets the run time. This run used the HEAD
+check for HTML pages; with the text hash, the first run of the workflow
+takes up to about 4 hours and later runs about 2 (one GET per page).
+
+| Result | URLs | Notes |
 |---|---|---|
-| SNAP | FNS COLA memo (August), income eligibility standards, state SUA tables, state manuals | FNS document listing; Federal Register API search for notices; state manual pages with content selectors |
-| TANF | state payment standards, state plans (ACF, every 3 years), manuals | state pages with content selectors; ACF plan listing |
-| Child care (CCDF) | CCDF plans (triennial), payment-rate schedules | ACF CCDF plan listing; state rate pages |
-| State tax | tax tables, forms, instructions (annual) | the next tax year's URL template on each revenue department site |
+| `same_size` | 7,962 | |
+| HTML (text recorded from the next run) | 24,492 | |
+| `changed` | 313 | 113 on dphhs.mt.gov; some differ by 1 to 12 bytes (PDFs rebuilt per request) |
+| `gone` | 77 | mostly prior tax-year forms (Ohio, Illinois, Massachusetts) |
+| `unreachable` | 4,300 | 2,341 on www.dhhs.nh.gov (403); 774 with no response |
 
-New probe kinds, in order of need: `page_content` (GET, extract one CSS or
-XPath region, hash the normalized text), `federal_register` (the API's
-document search by agency and term), and `verify_hash` (GET and compare with
-the locked sha256).
+### End to end: findings against policyengine-us
+
+A map from corpus source URLs to the policyengine-us parameter files whose
+`reference` cites the same URL matched 1,608 URLs and 3,188 parameter files.
+It reaches tax (909 URLs) and TANF and child care (370) well, and SNAP (18),
+LIHEAP (1) and WIC (0) hardly at all: those references cite year-specific
+URLs that the corpus holds under another year. 48 `changed` or `gone`
+findings reach a cited parameter. Nine of them, checked by hand against the
+live documents and policyengine-us `main`:
+
+| Source | Verdict |
+|---|---|
+| Iowa IAC 441-170 (IAC 11/25/26, ARC 0773D) | Model gap, no pull request: from January 1, 2027 the earnings of every minor who is not the applicant parent are excluded; `ia/hhs/cca/income/minor_earnings_age` (14) and `minor_student_age` (18) no longer apply |
+| Minnesota DHS-6413N copay schedule | Model gap: the held form is now marked EXPIRED; DHS-6413O (effective October 12, 2026) has new brackets. policyengine-us#11436 (draft) covers it |
+| Missouri MHABD Appendix J | Already updated on `main` (2026-07-01 resource limits) |
+| Oklahoma 538-S and 538-H, IRS Form 5695, Indiana CCDF policy manual, Missouri Appendix E, Kentucky OMVOLV | Values equal; only the reference year or page anchors are stale |
+| Indiana TANF manual ch. 3400 | One cosmetic wording change |
+
+So the watcher finds real model gaps, but only after a person or an agent
+reads each finding, and most findings are reference-only. Next steps, in
+order of need:
+
+1. A noise filter for `changed`: drop a size difference under 0.1% that
+   comes back on a second request, and group by host when one host changes
+   hundreds of files at once.
+2. A `verify_hash` mode (GET and compare with the locked sha256) for the
+   findings that reach a policyengine-us parameter, before a person reads
+   them.
+3. Document identity in the policyengine-us map (source_id editions, form
+   numbers such as DHS-6413N to 6413O), not exact URLs.
+4. Listings and probes per program, so new editions at new URLs are found:
+   the FNS document listing for the SNAP COLA, the Federal Register API, the
+   next tax year's form URLs.
+5. `page_content` selectors for HTML pages whose text carries dates.
 
 ## Plan
 
-1. Pilot (this pull request): LIHEAP registry, watcher, tests, monthly
-   workflow, report only.
-2. Ingest the 56 FY2027 LIHEAP plans as one batch, and decide the `changed`
-   and `gone` findings above.
-3. Turn on issue upserts for LIHEAP in policyengine-us, after approval;
-   close #11659 in favor of them.
-4. `--draft-manifests`, `page_content` and `verify_hash`.
-5. SNAP, TANF, CCDF and state tax registries.
-6. Supabase check history and the axiom.org status page.
+1. Pilot: LIHEAP registry, watcher, tests, monthly workflow, report only
+   (this pull request).
+2. Ingest the FY2027 LIHEAP plans and refreshes (#1031) and cut the release
+   selector (#1032). Done as drafts; the loop test above passed on them.
+3. All-programs registry with per-program summaries (this pull request).
+4. The noise filter, `verify_hash` and document identity from section 6, so
+   that a finding that reaches a policyengine-us parameter is worth a
+   person's time.
+5. Turn on issue upserts, after approval; close policyengine-us#11659 in
+   favor of them.
+6. Listings and probes per program; Supabase check history and the axiom.org
+   status page.
 
 ## Questions
 
