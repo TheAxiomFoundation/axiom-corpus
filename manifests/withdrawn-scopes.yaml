@@ -72,6 +72,7 @@ selector_digests:
   us-rulespec-2026-11-24-tier1-source-text: 5911edf2f757cf4776c019cbb1eeb350b9578c094af26158bbbaa4794b482bba
   us-rulespec-2026-11-26-medicaid-ce-line-structure: db1d3ebae8b092185b74321318a8f2784a888c1b7d8dd0cf9d6cce7cbfd0859e
   us-rulespec-2026-12-05-ecfr-273-paragraphs: ce7bc6514505d6e53aa3f42359c1d10ad556da9d990dd748d08af7c6f88c0572
+  us-rulespec-2026-12-08-az-des-ece-standards: 30b2f1aeed0393891e1c361582204f6992d817a61b3575f85f4126b7a7b92254
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
   us-rulespec-snap-2026-07-21: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
 scopes:
@@ -560,6 +561,15 @@ scopes:
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-05). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
   - scope: us-mi/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -705,6 +715,15 @@ scopes:
           as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-05). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
   - scope: us-mn/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
@@ -853,6 +872,15 @@ scopes:
           as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-05). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
   - scope: us-ny/statute/2026-07-06-ny-tax-article22-core-us-ny-sections-tax-601-tax-606-tax-614-tax-615-tax-616
     withdrawn_on: "2026-10-03"
