@@ -468,14 +468,79 @@ Citation matching missed most of these at first: 4 of the 25 reached a
 cited file. A four-digit year after letters (`TaxForms2025`) is now an
 edition token, and 14 of the 25 reach one.
 
-Next steps, in order of need:
+Next steps, in order of need (the recall test below sets the order):
 
-1. Listings per program for releases whose URL carries no year: the FNS
+1. Compare each HTML page's text with its locked file.
+2. Listings per program for releases whose URL carries no year: the FNS
    document listing for the SNAP COLA, the Federal Register API, state
    SNAP standard utility allowance pages.
-2. Document identity beyond year tokens (form numbers such as DHS-6413N to
+3. Document identity beyond year tokens (form numbers such as DHS-6413N to
    6413O), so a citation of the old form matches the new one.
-3. `page_content` selectors for HTML pages whose text carries dates.
+4. `page_content` selectors for HTML pages whose text carries dates.
+
+## Recall test (December 8, 2026)
+
+The LIHEAP and loop tests measured detection and false findings for LIHEAP
+only. This test measures what the watcher misses in the other programs.
+
+Method:
+
+1. A separate agent, which had seen no watcher output, chose 25 held
+   documents with a 2026 new edition or a changed file. It confirmed each
+   one from an official announcement, a dated listing, or a revision date
+   printed in the new document. The list was fixed (sha256 `13597b36...`)
+   at 11:54am EST, before the run.
+2. The watcher at #1030 head (commit 7171f4484) ran with the all-programs
+   settings on the 25 manifests that hold these documents or another
+   edition of them: 11:55am to 12:38pm EST, read only, no change to the corpus
+   or the locks. There was no previous report, as in a first monthly run.
+
+Six of the 25 are not valid tests, because the corpus already held the new
+edition: the FY2027 SNAP COLA page and the 2026-27 WIC income guidelines
+are held at their new URLs (the watcher marks the old WIC URL
+`superseded`), and the Washington copay table, South Dakota rates, Michigan
+WIC 2.05 and Indiana CCDF manual changed before the corpus took its copy.
+The watcher still reports a later change of the Indiana manual.
+
+| ID | Document | Change | Result | Cause of a miss |
+|---|---|---|---|---|
+| gt01 | IRS Form 5695 | same URL, file changed | found: `changed`, verified | |
+| gt02 | IRS Schedule R instructions | same URL, file changed | found: `changed`, verified | |
+| gt06 | Oklahoma Form 538-H | same URL, file changed | found: `changed`, verified | |
+| gt07 | New Jersey NJ-1040-ES instructions | same URL, file changed | found: `changed`, verified | |
+| gt25 | Utah UI claimant guide | same URL, file changed | found: `changed`, verified | |
+| gt04 | Michigan income tax rate notice, 2026 | new URL | unreachable: 403 | Publisher blocks automated requests |
+| gt10 | Vermont 3SquaresVT tables (HTML) | same URL, page changed | missed: `first_seen` | HTML page: no earlier text to compare |
+| gt12 | Los Angeles County CalWORKs maximum aid payments (HTML) | same URL, page changed | missed: `first_seen` | HTML page: no earlier text to compare |
+| gt13 | Santa Clara County CalWORKs standards chart (HTML) | same URL, page changed | missed: `first_seen` | HTML page: no earlier text to compare |
+| gt17 | SSA POMS SI 02220.018 (HTML) | same URL, page changed | missed: `unverified` | HTML page: text not read on this run |
+| gt18 | SSA POMS SI 04040.020 (HTML) | same URL, page changed | missed: `first_seen` | HTML page: no earlier text to compare |
+| gt21 | Texas MEPD handbook A-2100 (HTML) | same URL, page changed | missed: `first_seen` | HTML page: no earlier text to compare |
+| gt23 | Utah CHIP manual 202-2 (HTML) | same URL, page changed | missed: `first_seen` | HTML page: no earlier text to compare |
+| gt24 | DOL FUTA credit reductions page (HTML) | same URL, page changed | missed: `first_seen` | HTML page: no earlier text to compare |
+| gt03 | IRS Rev. Proc. 2023-34 to 2026-35 | new URL | missed: `same_size` | New number, not a year: no listing |
+| gt05 | Alabama Form 40 booklet, `2025/01/24f40bk.pdf` to `2026/01/25f40bk.pdf` | new URL | missed: `same_size` | Two-digit tax year in the file name and a publication-month folder: no edition probe |
+| gt09 | Oregon SNAP transmittal PT-25-034 to PT-26-033 | new URL | missed: `same_size` | New number: no listing |
+| gt11 | Connecticut TANF state plan 2024-2026 to 2027-2029 | new URL | missed: `same_size` | New file name pattern: no listing |
+| gt22 | Federal Register CY2026 to CY2027 Part A premiums notice | new URL | missed: `first_seen` | New document number: no Federal Register search |
+
+Recall: 5 of 19 (26%), and 5 of the 18 reachable (28%). All five finds are
+files at the same URL; the watcher found no new edition at a new URL and no
+changed HTML page.
+
+What would catch each class of miss:
+
+| Class | Misses | Fix | Checked |
+|---|---|---|---|
+| HTML page with no earlier text | 8 | Compare the live page text with the text of the locked HTML file, not only with last month's report | The locked text differs from the live text on all 8 pages, with real edits (new dates, amounts and revision numbers). On 40 other held HTML pages from the same manifests, 34 had the locked text and 6 differed (some real revisions, some artifacts of picking the locked version in the test script, and one page locked as PDF bytes) |
+| New number or new file name | 4 (gt03, gt09, gt11, gt22) | Listings per publisher: the IRS `irs-drop` index or the Internal Revenue Bulletin, the Oregon transmittal index, the Connecticut DSS state plan page, the Federal Register API by agency and title | Not built |
+| Two-digit year | 1 (gt05) | Per-host edition templates (`{yy}f40bk.pdf` under `{yyyy}/{mm}/`) or the Alabama forms listing | Not built |
+| Blocked publisher | 1 (gt04) | Manual check, as now | |
+
+With the locked-text comparison, recall on this list would be 13 of 18
+reachable (72%); with the four listings and the Alabama template, 18 of 18.
+The locked-text comparison needs the locked HTML bytes, so the monthly
+workflow would fetch the HTML scopes from R2 (read only) before the run.
 
 ## Plan
 
