@@ -43,7 +43,7 @@ import time
 from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -283,6 +283,26 @@ class WatchUrl:
 
 
 @dataclass(frozen=True)
+class Series:
+    """A document whose next edition has a new number, found on a public listing.
+
+    ``listing`` is an HTML page (``format: html``: each link's text is matched)
+    or a Federal Register API search (``format: federal_register``: each
+    result's title and publication date, "Title (2026-11-19)", are matched). ``entry`` must name a group ``edition``, a
+    number that orders the editions (a year). A listed edition is held when
+    its URL, without the query, is a held URL, or when its Federal Register
+    document number appears in a held URL.
+    """
+
+    id: str
+    jurisdiction: str
+    program: str | None
+    listing: str
+    entry: re.Pattern[str]
+    format: str = "html"
+
+
+@dataclass(frozen=True)
 class EditionTemplate:
     """A held file whose edition is a two-digit year, and the URL of the next one.
 
@@ -332,6 +352,8 @@ class Registry:
     edition_probe_exclude: tuple[re.Pattern[str], ...] = ()
     # Held files whose edition is a two-digit year, with the next edition's URL.
     edition_templates: tuple[EditionTemplate, ...] = ()
+    # Documents whose next edition has a new number, with the listing that names it.
+    series: tuple[Series, ...] = ()
     # Per host, the class names or ids of page blocks that are page chrome
     # without a landmark role (a "related press releases" column). Their text
     # is not part of the page text.
@@ -372,6 +394,28 @@ def _edition_template(path: Path, item: Mapping[str, Any]) -> EditionTemplate:
     if "yy" not in pattern.groupindex:
         raise ValueError(f"{path}: edition template {item['match']!r} must name a group 'yy'")
     return EditionTemplate(pattern, str(item["next"]), int(item.get("posted_lag") or 0))
+
+
+SERIES_FORMATS = ("html", "federal_register")
+
+
+def _series(path: Path, item: Mapping[str, Any]) -> Series:
+    pattern = re.compile(str(item["entry"]))
+    if "edition" not in pattern.groupindex:
+        raise ValueError(f"{path}: series {item.get('id')!r} entry must name a group 'edition'")
+    kind = str(item.get("format") or "html")
+    if kind not in SERIES_FORMATS:
+        raise ValueError(
+            f"{path}: series {item.get('id')!r} format must be one of {SERIES_FORMATS}"
+        )
+    return Series(
+        id=str(item["id"]),
+        jurisdiction=str(item["jurisdiction"]),
+        program=str(item["program"]) if item.get("program") else None,
+        listing=str(item["listing"]),
+        entry=pattern,
+        format=kind,
+    )
 
 
 def load_registry(path: Path, repo: Path | None = None) -> Registry:
@@ -440,6 +484,7 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
             re.compile(str(item)) for item in edition_probes.get("exclude") or ()
         ),
         edition_templates=tuple(_edition_template(path, item) for item in templates),
+        series=tuple(_series(path, item) for item in data.get("series") or ()),
         page_chrome={
             str(host).lower(): frozenset(str(name) for name in names or ())
             for host, names in (data.get("page_chrome") or {}).items()
@@ -713,6 +758,7 @@ class WatchRun:
             self._verify_changed_files(held)
             self._verify_changed_pages()
         self._check_watch_urls()
+        self._check_series(held)
         self._flag_overdue(by_jurisdiction)
         return self._report(by_jurisdiction)
 
@@ -1525,6 +1571,116 @@ class WatchRun:
                 )
             )
 
+    # -- series -----------------------------------------------------------
+
+    def _check_series(self, held: Sequence[HeldDocument]) -> None:
+        """Compare each series' listing with the editions the corpus holds.
+
+        A listed edition newer than every held listed edition, and not held
+        itself, is ``newer_available``. A listing on which no held edition
+        appears is recorded as ``unmatched``, not a finding: the corpus may hold
+        it at another URL. Held editions are looked up in every corpus manifest,
+        not only the registry's: another registry may watch the manifest that
+        holds the newest edition (the 2026 poverty guidelines are in a LIHEAP
+        manifest).
+        """
+        if not self.registry.series:
+            return
+        everything = replace(
+            self.registry, corpus_manifests=("manifests/*.yaml",), exclude_manifests=()
+        )
+        held = [*held, *collect_held_documents(self.repo, everything)]
+        held_keys = {_bare_url_key(doc.source_url) for doc in held}
+        held_paths = {urlparse(doc.source_url).path for doc in held}
+        for series in self.registry.series:
+            response = self.fetch("GET", series.listing, self.registry.ca_certs_for(series.listing))
+            if response.status != 200 or response.body is None:
+                detail = response.error or _blocked_detail(response.status)
+                self.checks.append(
+                    Check(
+                        series.jurisdiction,
+                        "series",
+                        series.listing,
+                        "unreachable",
+                        response.status,
+                        f"{series.id}: {detail}",
+                        program=series.program,
+                    )
+                )
+                self.findings.append(
+                    Finding(
+                        series.jurisdiction,
+                        "unreachable",
+                        "series_unreachable",
+                        f"{series.id}: listing {detail}",
+                        series.listing,
+                        program=series.program,
+                    )
+                )
+                continue
+            entries = []
+            for url, label, number in _series_candidates(series, response):
+                found = series.entry.search(label)
+                if found is None:
+                    continue
+                is_held = _bare_url_key(url) in held_keys or bool(
+                    number and any(number in path for path in held_paths)
+                )
+                entries.append((int(found.group("edition")), label, url, is_held))
+            check = Check(
+                series.jurisdiction,
+                "series",
+                series.listing,
+                "current",
+                200,
+                program=series.program,
+            )
+            self.checks.append(check)
+            if not entries:
+                check.result = "unverified"
+                check.detail = f"{series.id}: no listed entry matches; check the listing by hand"
+                self.findings.append(
+                    Finding(
+                        series.jurisdiction,
+                        "unreachable",
+                        "series_no_match",
+                        check.detail,
+                        series.listing,
+                        program=series.program,
+                    )
+                )
+                continue
+            held_editions = [edition for edition, _, _, is_held in entries if is_held]
+            if not held_editions:
+                check.result = "unmatched"
+                check.detail = (
+                    f"{series.id}: none of the {len(entries)} listed editions is held "
+                    "at the listed URL"
+                )
+                continue
+            newest_held = max(held_editions)
+            newer = [entry for entry in entries if entry[0] > newest_held and not entry[3]]
+            if not newer:
+                check.detail = (
+                    f"{series.id}: the corpus holds the newest listed edition ({newest_held})"
+                )
+                continue
+            edition, label, url, _ = max(newer)
+            check.result = "found"
+            check.detail = f"{series.id}: {label} ({edition}); the corpus holds {newest_held}"
+            self.findings.append(
+                Finding(
+                    series.jurisdiction,
+                    "newer_available",
+                    "series_new_edition",
+                    f"{series.id}: the listing names {label}; the newest held edition is "
+                    f"{newest_held}",
+                    url,
+                    fiscal_year=edition,
+                    program=series.program,
+                )
+            )
+
     # -- calendar ---------------------------------------------------------
 
     def _flag_overdue(self, by_jurisdiction: Mapping[str, list[HeldDocument]]) -> None:
@@ -1614,6 +1770,7 @@ class WatchRun:
                             "same_bytes",
                             "same_validators",
                             "regenerated",
+                            "current",
                             "transient",
                         )
                         for c in checks
@@ -2095,6 +2252,59 @@ def _previous_held_checks(previous: Mapping[str, Any] | None) -> dict[str, Mappi
         for item in (previous or {}).get("checks") or ()
         if item.get("kind") == "held_source" and item.get("url")
     }
+
+
+def _bare_url_key(url: str) -> str:
+    """``_url_key`` without the query (a listing's link may carry a cache token)."""
+    return _url_key(url).split("?", 1)[0].lower()
+
+
+class _Links(HTMLParser):
+    """The links of a page with their text."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[tuple[str, str]] = []
+        self._href: str | None = None
+        self._text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "a":
+            self._href = dict(attrs).get("href")
+            self._text = []
+
+    def handle_data(self, data: str) -> None:
+        if self._href is not None:
+            self._text.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._href is not None:
+            self.links.append((self._href, _SPACE.sub(" ", "".join(self._text)).strip()))
+            self._href = None
+
+
+def _series_candidates(series: Series, response: HttpResult) -> list[tuple[str, str, str | None]]:
+    """(URL, label, Federal Register document number) of each entry on a listing."""
+    body = response.body or b""
+    if series.format == "federal_register":
+        try:
+            results = json.loads(body).get("results") or []
+        except (ValueError, AttributeError):
+            return []
+        return [
+            (
+                str(item.get("html_url") or ""),
+                f"{item.get('title') or ''} ({item.get('publication_date') or ''})",
+                str(item.get("document_number") or "") or None,
+            )
+            for item in results
+            if isinstance(item, dict)
+        ]
+    parser = _Links()
+    parser.feed(body.decode("utf-8", "replace"))
+    parser.close()
+    base = response.final_url or series.listing
+    return [(urljoin(base, href), text, None) for href, text in parser.links if text]
 
 
 def _same_validators(earlier: Mapping[str, Any], check: Check) -> bool:

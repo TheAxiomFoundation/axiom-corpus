@@ -151,6 +151,7 @@ included:
 | Gone recheck | GET each `gone` URL once more | Any answer but 404 or 410: `transient`, no finding. A 404 from a host in `unreliable_404_hosts`: `unreachable`, check by hand |
 | Changed file | GET each `changed` file up to twice, sha256 compared with the lock | Locked bytes: `same_bytes`, no finding. Two different downloads that differ in size from the lock by under 0.1%: `regenerated`, no finding. Two equal downloads: confidence `verified`. Two different downloads, larger difference: confidence `unstable` |
 | No served size | A HEAD answer without `Content-Length` (or a compressed one) for a file with a lock | The same `ETag` (else `Last-Modified`) as a previous report whose bytes equaled the lock: `same_validators`, no download. Otherwise a `changed` candidate that the changed-file check fetches and compares by sha256 (oklahoma.gov tax forms, December 2026). A file without a lock stays `unverified` |
+| Series (`series`) | GET a public listing of a document whose next edition has a new number: an HTML page (link text matched) or a Federal Register API search ("Title (publication date)" matched) | A listed edition newer than every held listed edition, and not held: `newer_available`, kind `series_new_edition`. Held editions are looked up in every corpus manifest. No held edition on the listing: `unmatched`, no finding. No entry matches: `series_no_match`, check by hand |
 | Held HTML page | GET (once last month's report shows the URL is HTML) | Visible text differs from the text of the locked HTML bytes: `changed`, kind `held_page_changed`. Locked bytes that are not HTML: `lock_type_mismatch`. No locked bytes: compared with the previous report's text hash (`first_seen` on the first run) |
 | Changed page | GET each `held_page_changed` page once more | The locked text: `unchanged`, no finding. The first text again: confidence `verified`. A third text that differs from the first by under 0.1% of words: `regenerated`, no finding. Otherwise confidence `unstable` |
 | Watched URL | GET | sha256 differs from the previous report: `changed` |
@@ -545,6 +546,41 @@ Next steps, in order of need (the recall test below sets the order):
 4. `page_content` selectors for HTML pages whose text carries dates beside
    other changing words (the `dates_only` rule covers stamps that are
    dates only).
+
+### Series: documents with a new number (December 8, 2026)
+
+Some documents get a new number with each edition, so no URL probe can find
+the next one. `series` in the all-programs registry reads a public listing
+that names them, where a stable one exists:
+
+| Series | Listing | First live run (December 8) |
+|---|---|---|
+| `ct-tanf-state-plan` | CT DSS "TANF state plans and federal reports" page | New: CT TANF State Plan 2027 - 2029; the corpus holds 2024 - 2026 |
+| `medicare-part-a-premiums` | Federal Register API, CMS | New: CY 2027 notice, FR doc. 2026-23604 |
+| `medicare-inpatient-deductible` | Federal Register API, CMS | New: CY 2027 notice, FR doc. 2026-23603 |
+| `medicare-part-b-rates` | Federal Register API, CMS | New: rates beginning January 1, 2027, FR doc. 2026-23601 |
+| `ssa-cola-determinations` | Federal Register API, SSA | New: "Cost-of-Living Increase and Other Determinations for 2027", FR doc. 2026-21796 |
+| `hhs-poverty-guidelines` | Federal Register API, HHS | Current (2026, held in a LIHEAP manifest) |
+| `wic-income-eligibility` | Federal Register API, FNS | Current (2026/2027) |
+
+The check reads 7 listings and takes about 13 seconds, most of it a second
+read of every corpus manifest. A first version looked up held editions only
+in the registry's own manifests and reported the 2026 poverty guidelines as
+new: the LIHEAP registry watches the manifest that holds them. Held editions
+now come from every manifest.
+
+Known gaps, with no stable public listing for a non-browser client:
+
+- **IRS revenue procedures** (`irs-drop/rp-YY-NN.pdf`). The inflation
+  adjustments are a new Rev. Proc. number each year (Rev. Proc. 2026-35 for
+  tax year 2027). The Internal Revenue Bulletin index lists bulletins, not
+  their contents, so finding the right Rev. Proc. needs each bulletin read.
+  The IRS newsroom release names it, but its title changes each year.
+- **Oregon OEP transmittals** (`pt26033.pdf`). The transmittal index page
+  (`odhs/transmittals/Pages/oep.aspx`) builds its list with JavaScript; the
+  HTML holds no transmittal link.
+- **Michigan Treasury taxpayer notices** (recall gt04): unreachable from the
+  watcher (the host refuses non-browser clients).
 
 ## Recall test (December 8, 2026)
 

@@ -50,6 +50,55 @@ edition_probes:
     - match: '^https://www\.revenue\.alabama\.gov/wp-content/uploads/\d{4}/\d{2}/(?P<yy>\d{2})(?P<name>f40[a-z_]*)\.pdf$'
       next: 'https://www.revenue.alabama.gov/wp-content/uploads/{posted}/01/{yy}{name}.pdf'
       posted_lag: 1
+# Documents whose next edition has a new number, with a stable public listing
+# that names it: an HTML page (link text matched) or a Federal Register API
+# search ("Title (publication date)" matched). `entry` names the edition, a
+# number that orders them. A listed edition newer than every held listed
+# edition is newer_available. December 2026: the IRS (Rev. Proc. numbers in
+# Internal Revenue Bulletins) and the Oregon OEP transmittal index (built by
+# JavaScript) have no such listing; see docs/source-watch.md.
+series:
+  - id: ct-tanf-state-plan
+    jurisdiction: us-ct
+    program: TANF
+    listing: 'https://portal.ct.gov/dss/knowledge-base/articles/state-plans-and-federal-reports/tanf-state-plans-and-federal-reports'
+    entry: '(?i)TANF State Plan (?P<edition>\d{4})\s*-\s*\d{4}'
+  - id: medicare-part-a-premiums
+    jurisdiction: us
+    program: Medicaid and CHIP
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=centers-for-medicare-medicaid-services&conditions[term]=%22Part+A+Premiums+for+the+Uninsured+Aged%22'
+    format: federal_register
+    entry: 'CY (?P<edition>\d{4}) Part A Premiums for the Uninsured Aged'
+  - id: medicare-inpatient-deductible
+    jurisdiction: us
+    program: Medicaid and CHIP
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=centers-for-medicare-medicaid-services&conditions[term]=%22Inpatient+Hospital+Deductible+and+Hospital+and+Extended+Care+Services+Coinsurance+Amounts%22'
+    format: federal_register
+    entry: 'CY (?P<edition>\d{4}) Inpatient Hospital Deductible'
+  - id: medicare-part-b-rates
+    jurisdiction: us
+    program: Medicaid and CHIP
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=centers-for-medicare-medicaid-services&conditions[term]=%22Part+B+Monthly+Actuarial+Rates%2C+Premium+Rates%2C+and+Annual+Deductible%22'
+    format: federal_register
+    entry: 'Part B Monthly Actuarial Rates, Premium Rates, and Annual Deductible Beginning January 1, (?P<edition>\d{4})'
+  - id: ssa-cola-determinations
+    jurisdiction: us
+    program: SSI and state supplements
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=social-security-administration&conditions[term]=%22Cost-of-Living+Increase+and+Other+Determinations%22'
+    format: federal_register
+    entry: '^Cost-of-Living Increase and Other Determinations for (?P<edition>\d{4})'
+  - id: hhs-poverty-guidelines
+    jurisdiction: us
+    program: Poverty guidelines and federal references
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=health-and-human-services-department&conditions[term]=%22Annual+Update+of+the+HHS+Poverty+Guidelines%22'
+    format: federal_register
+    entry: '^Annual Update of the HHS Poverty Guidelines \((?P<edition>\d{4})-'
+  - id: wic-income-eligibility
+    jurisdiction: us
+    program: WIC
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=food-and-nutrition-service&conditions[term]=%22Income+Eligibility+Guidelines%22'
+    format: federal_register
+    entry: '\(WIC\): (?P<edition>\d{4})/\d{4} Income Eligibility Guidelines'
 # Program of a manifest: the first pattern that matches its file name. A state
 # bundle that spans programs (for example benefits-w6, health-w6) is its own
 # group, and a manifest no pattern matches is "other".

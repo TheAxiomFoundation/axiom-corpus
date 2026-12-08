@@ -1440,3 +1440,176 @@ def test_page_text_drops_form_controls_and_hidden_blocks() -> None:
         "a paragraph marked hidden is not skipped, it may be unclosed "
         "Utility allowance: $451"
     )
+
+
+# -- series --------------------------------------------------------------------
+
+CT_LISTING = (
+    "https://portal.ct.gov/dss/knowledge-base/articles/state-plans-and-federal-reports/"
+    "tanf-state-plans-and-federal-reports"
+)
+CT_MEDIA = "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/tanf-state-plan/"
+CT_PLAN_2024 = CT_MEDIA + "ct-tanf-state-plan-2024---2026---41524-amendment.pdf"
+FR_API = (
+    "https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest"
+    "&conditions[term]=%22Part+A+Premiums+for+the+Uninsured+Aged%22"
+)
+FR_HELD = "https://www.govinfo.gov/content/pkg/FR-2025-11-19/html/2025-20250.htm"
+
+
+def _with_series(repo: Path, held: dict[str, tuple[str, str]]) -> None:
+    registry = yaml.safe_load((repo / "manifests/source-watch/all.yaml").read_text())
+    registry["series"] = [
+        {
+            "id": "ct-tanf-state-plan",
+            "jurisdiction": "us-ct",
+            "program": "TANF",
+            "listing": CT_LISTING,
+            "entry": r"(?i)TANF State Plan (?P<edition>\d{4})\s*-\s*\d{4}",
+        },
+        {
+            "id": "medicare-part-a-premiums",
+            "jurisdiction": "us",
+            "program": "Medicaid and CHIP",
+            "listing": FR_API,
+            "format": "federal_register",
+            "entry": r"CY (?P<edition>\d{4}) Part A Premiums for the Uninsured Aged",
+        },
+    ]
+    _write(repo / "manifests/source-watch/all.yaml", yaml.safe_dump(registry))
+    for source_id, (jurisdiction, url) in held.items():
+        _write(
+            repo / f"manifests/{jurisdiction}-series-{source_id}.yaml",
+            yaml.safe_dump(
+                {
+                    "version": "2026-09-13",
+                    "documents": [_doc(source_id, jurisdiction, "policy", url, "plan")],
+                }
+            ),
+        )
+        _lock(repo, jurisdiction, "policy", "2026-09-13", {source_id: 400})
+
+
+def _ct_listing(*plans: tuple[str, str]) -> HttpResult:
+    # Trimmed from the DSS page of December 8, 2026: each link carries a cache token.
+    links = "".join(
+        f'<li><a href="/dss/-/media/departments-and-agencies/dss/state-plans-and-federal-reports/'
+        f'tanf-state-plan/{name}?rev=d00cbad4&amp;hash=703B3C77">{text}</a></li>'
+        for name, text in plans
+    )
+    return HttpResult(
+        url=CT_LISTING,
+        status=200,
+        headers={"Content-Type": "text/html"},
+        body=f"<html><body><ul>{links}</ul></body></html>".encode(),
+    )
+
+
+def _fr_results(*items: tuple[str, str, str]) -> HttpResult:
+    results = [
+        {
+            "title": f"Medicare Program; CY {year} Part A Premiums for the Uninsured Aged and for "
+            "Certain Disabled Individuals Who Have Exhausted Other Entitlement",
+            "document_number": number,
+            "publication_date": date,
+            "html_url": f"https://www.federalregister.gov/documents/{date.replace('-', '/')}/{number}/x",
+        }
+        for year, number, date in items
+    ]
+    return HttpResult(
+        url=FR_API,
+        status=200,
+        headers={"Content-Type": "application/json"},
+        body=json.dumps({"count": len(results), "results": results}).encode(),
+    )
+
+
+def _series_routes() -> dict:
+    routes = _all_routes()
+    routes[("HEAD", CT_PLAN_2024)] = _pdf(CT_PLAN_2024, 400)
+    routes[("HEAD", FR_HELD)] = _pdf(FR_HELD, 400)
+    routes[("GET", CT_LISTING)] = _ct_listing(
+        ("tanf-state-plan-2027--2029.pdf", "CT TANF State Plan 2027 - 2029"),
+        ("ct-tanf-state-plan-2024---2026---41524-amendment.pdf", "CT TANF State Plan 2024 - 2026"),
+        ("ct-tanf-state-plan-2021-2023--draft.pdf", "CT TANF State Plan 2021 - 2023"),
+    )
+    routes[("GET", FR_API)] = _fr_results(
+        ("2027", "2026-23604", "2026-11-19"), ("2026", "2025-20250", "2025-11-19")
+    )
+    return routes
+
+
+def test_a_series_listing_names_a_new_edition(all_repo: Path) -> None:
+    _with_series(
+        all_repo,
+        {"ct-tanf-plan-2024": ("us-ct", CT_PLAN_2024), "cms-part-a-2026": ("us", FR_HELD)},
+    )
+    report, _ = _run_all(all_repo, _series_routes())
+    (ct,) = _row(report, "us-ct")["findings"]
+    assert ct["kind"] == "series_new_edition"
+    assert ct["url"] == CT_MEDIA + "tanf-state-plan-2027--2029.pdf?rev=d00cbad4&hash=703B3C77"
+    assert ct["detail"] == (
+        "ct-tanf-state-plan: the listing names CT TANF State Plan 2027 - 2029; "
+        "the newest held edition is 2024"
+    )
+    fr = [f for f in _row(report, "us")["findings"] if f["kind"] == "series_new_edition"]
+    assert [f["url"] for f in fr] == [
+        "https://www.federalregister.gov/documents/2026/11/19/2026-23604/x"
+    ]
+    assert fr[0]["program"] == "Medicaid and CHIP"
+
+
+def test_a_series_whose_newest_edition_is_held_is_current(all_repo: Path) -> None:
+    _with_series(all_repo, {"cms-part-a-2026": ("us", FR_HELD)})
+    routes = _series_routes()
+    routes[("GET", FR_API)] = _fr_results(("2026", "2025-20250", "2025-11-19"))
+    report, _ = _run_all(all_repo, routes)
+    checks = {c["url"]: c for c in report["checks"] if c["kind"] == "series"}
+    assert checks[FR_API]["result"] == "current"
+    # No CT plan is held: the listing is unmatched, not a finding.
+    assert checks[CT_LISTING]["result"] == "unmatched"
+    assert not [
+        f
+        for row in report["jurisdictions"]
+        for f in row["findings"]
+        if f["kind"].startswith("series")
+    ]
+
+
+def test_a_series_edition_held_in_a_manifest_the_registry_leaves_out_is_held(
+    all_repo: Path,
+) -> None:
+    _with_series(all_repo, {"cms-part-a-2026": ("us", FR_HELD)})
+    registry = yaml.safe_load((all_repo / "manifests/source-watch/all.yaml").read_text())
+    registry["exclude_manifests"] = ["manifests/us-series-*.yaml"]
+    _write(all_repo / "manifests/source-watch/all.yaml", yaml.safe_dump(registry))
+    routes = _series_routes()
+    routes[("GET", FR_API)] = _fr_results(("2026", "2025-20250", "2025-11-19"))
+    report, _ = _run_all(all_repo, routes)
+    (check,) = [c for c in report["checks"] if c["url"] == FR_API]
+    assert check["result"] == "current"
+
+
+def test_a_series_listing_that_fails_or_stops_matching_is_reported(all_repo: Path) -> None:
+    _with_series(all_repo, {"ct-tanf-plan-2024": ("us-ct", CT_PLAN_2024)})
+    routes = _series_routes()
+    routes[("GET", CT_LISTING)] = _ct_listing(("plan.pdf", "Annual report"))
+    routes[("GET", FR_API)] = HttpResult(url=FR_API, status=503)
+    report, _ = _run_all(all_repo, routes)
+    kinds = {f["kind"] for row in report["jurisdictions"] for f in row["findings"]}
+    assert {"series_no_match", "series_unreachable"} <= kinds
+
+
+def test_a_series_entry_must_name_an_edition(tmp_path: Path) -> None:
+    _write(
+        tmp_path / "r.yaml",
+        yaml.safe_dump(
+            {
+                "schema_version": "axiom-corpus/source-watch-registry/v1",
+                "program": "X",
+                "series": [{"id": "s", "jurisdiction": "us", "listing": "https://x", "entry": "y"}],
+            }
+        ),
+    )
+    with pytest.raises(ValueError, match="group 'edition'"):
+        load_registry(tmp_path / "r.yaml")
