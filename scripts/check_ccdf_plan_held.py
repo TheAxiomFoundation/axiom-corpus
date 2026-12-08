@@ -175,6 +175,8 @@ def holdings(repo_root: Path, jurisdiction: str) -> dict[str, Any]:
     candidates: dict[str, str | None] = {}
     lock_dir = repo_root / LOCK_ROOT / jurisdiction
     for lock in sorted(lock_dir.glob("*/*.json")) if lock_dir.is_dir() else []:
+        if lock.name.startswith("."):
+            continue  # hidden files (AppleDouble ._x.json, editor locks) are never locks
         version = lock.name.removesuffix(".json")
         subfamily = _subfamily_of_version(version)
         if subfamily is not None:
@@ -211,12 +213,15 @@ def holdings(repo_root: Path, jurisdiction: str) -> dict[str, Any]:
         entry for entry in held if entry["subfamily"] in (SUBFAMILY_PLAN, "mixed")
     ]
     # Plan citation paths sit under `<jurisdiction>/policy/...`, so only a policy
-    # scope can hold them; one that is locked but not fetched was not scanned.
+    # scope can hold them; one that is locked but not fetched was not scanned,
+    # whatever its version name says (an amendments-named scope can hold plan
+    # rows). Hidden files (AppleDouble ._x.json, editor locks) are never locks,
+    # and no fetch could clear them from this list.
     policy_locks = lock_dir / "policy"
     unscanned = [
-        scope
+        f"{jurisdiction}/policy/{lock.name.removesuffix('.json')}"
         for lock in (sorted(policy_locks.glob("*.json")) if policy_locks.is_dir() else [])
-        if (scope := f"{jurisdiction}/policy/{lock.name.removesuffix('.json')}") not in candidates
+        if not lock.name.startswith(".")
         and not (
             repo_root / PROVISIONS_ROOT / jurisdiction / "policy" / f"{lock.stem}.jsonl"
         ).is_file()

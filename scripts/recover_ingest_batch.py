@@ -1213,6 +1213,10 @@ def main() -> int:
             continue
     preflight: list[Path] = []
     for scope in sorted(written):
+        if any("\0" in part for part in scope):
+            # The store takes a NUL, but no file can be named with one: the
+            # loop's first write fails and records the entry as unparsed.
+            continue
         try:
             scope_paths = (
                 store.source_path(*scope, ""),
@@ -1223,6 +1227,12 @@ def main() -> int:
             continue
         preflight.extend(path.absolute() for path in scope_paths)
     ensure_corpus_paths(preflight, repo=REPO)
+    # The final reconciliation reads every provisions file and retained page in
+    # the corpus (_all_ingested_citation_paths). Fetch them now too: a fetch that
+    # fails, or is refused with fetching off, then stops the run before it
+    # rewrites any scope or tracked ingest manifest. The call there finds
+    # nothing left to fetch.
+    require_materialized([BASE / "provisions", BASE / "sources"], fetch=True, repo=REPO)
     scoped_items: dict[tuple[str, str, str], list[SourceInventoryItem]] = defaultdict(list)
     scoped_records: dict[tuple[str, str, str], list[ProvisionRecord]] = defaultdict(list)
     scoped_artifacts: dict[tuple[str, str, str], list[Path]] = defaultdict(list)

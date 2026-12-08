@@ -11,7 +11,9 @@ its document was parsed.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -402,14 +404,19 @@ def test_the_fetch_preflight_skips_only_entries_the_loop_cannot_place(
 ) -> None:
     """Before any write, the batch fetches each scope its documents write into, as the loop names it.
 
-    doc-x's jurisdiction is not a safe path segment and doc-y has no version,
-    so neither can be placed: the loop records both as unparsed, and the
-    preflight skips them rather than aborting the batch. doc-z's version is a
+    doc-x's jurisdiction is not a safe path segment, doc-y has no version and
+    doc-w's jurisdiction holds a NUL, so none can be placed: each carries a
+    valid sidecar, fails where the loop places its scope and is recorded as
+    unparsed, and the preflight skips it rather than aborting the batch (the
+    resolver, like the filesystem, rejects a NUL). doc-w's parse is stubbed to
+    succeed, as a real snapshot's would, so the loop reaches its first write,
+    where the NUL fails. doc-z's version is a
     number, which the loop writes under its string form, so that scope is
     fetched too. doc-b counts here as an assembled replacement of its scope:
     whether the merge then reads the scope's inventory and provisions depends
     on what parses, which is known only after the first write, so they are
-    fetched anyway.
+    fetched anyway. The corpus-wide read of the final reconciliation is
+    fetched before the first write as well.
     """
     report = _batch_run(monkeypatch, tmp_path)
     monkeypatch.setattr(batch, "ASSEMBLED_SCOPE_REPLACEMENTS", {"doc-b"})
@@ -423,14 +430,48 @@ def test_the_fetch_preflight_skips_only_entries_the_loop_cannot_place(
             if key != "proposed_version"
         },
         {**template, "document_id": "doc-z", "proposed_version": 7},
+        {**template, "document_id": "doc-w", "jurisdiction": "us-\0xx"},
     ]
     batch.PLAN.write_text(json.dumps(plan))
-    for document_id in ("doc-x", "doc-y", "doc-z"):
+    for document_id in ("doc-w", "doc-x", "doc-y", "doc-z"):
         (batch.FETCHED / f"{document_id}.xml").write_text("<law/>", encoding="utf-8")
+    for document_id in ("doc-w", "doc-x", "doc-y"):
+        snapshot = batch.FETCHED / f"{document_id}.xml"
+        sidecar = {
+            "url": f"https://example.gov/{document_id}",
+            "fetched_at": "2026-12-08T00:00:00Z",
+            "sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+        }
+        snapshot.with_name(snapshot.name + ".provenance.json").write_text(json.dumps(sidecar))
+    events: list[str] = []
     fetched: list[list[Path]] = []
-    monkeypatch.setattr(
-        batch, "ensure_corpus_paths", lambda paths, repo=None: fetched.append(list(paths))
-    )
+
+    def ensure(paths, repo=None):  # type: ignore[no-untyped-def]
+        for path in paths:
+            os.path.realpath(path)  # as the resolver does: ValueError on a NUL
+        events.append("fetch")
+        fetched.append(list(paths))
+
+    def require(paths, **_kwargs):  # type: ignore[no-untyped-def]
+        events.append("fetch corpus")
+
+    write_bytes = batch.CorpusArtifactStore.write_bytes
+
+    def write(self, path, data):  # type: ignore[no-untyped-def]
+        events.append("write")
+        return write_bytes(self, path, data)
+
+    parse = batch._parse
+
+    def parse_doc_w(entry, path, data, provenance, source_key):  # type: ignore[no-untyped-def]
+        if entry["document_id"] == "doc-w":
+            return [], []
+        return parse(entry, path, data, provenance, source_key)
+
+    monkeypatch.setattr(batch, "ensure_corpus_paths", ensure)
+    monkeypatch.setattr(batch, "require_materialized", require)
+    monkeypatch.setattr(batch.CorpusArtifactStore, "write_bytes", write)
+    monkeypatch.setattr(batch, "_parse", parse_doc_w)
 
     assert batch.main() == 0
 
@@ -442,10 +483,15 @@ def test_the_fetch_preflight_skips_only_entries_the_loop_cannot_place(
         for version in (OWN[2], "7")
         for kind, suffix in (("sources", ""), ("inventory", ".json"), ("provisions", ".jsonl"))
     ]
+    # doc-w's write is the first; both fetches come before it.
+    assert events[: events.index("write")] == ["fetch", "fetch corpus"]
     results = json.loads(report.read_text())
-    for document_id in ("doc-b", "doc-x", "doc-y", "doc-z"):
+    for document_id in ("doc-b", "doc-w", "doc-x", "doc-y", "doc-z"):
         assert results[document_id]["parsed"] is False
         assert results[document_id]["resolution_class"] == "unrecoverable-parse"
+    assert "null byte" in " ".join(results["doc-w"]["issues"])
+    assert "unsafe path segment" in " ".join(results["doc-x"]["issues"])
+    assert "proposed_version" in " ".join(results["doc-y"]["issues"])
 
 
 def test_a_class_counts_only_its_unresolved_citations(

@@ -439,6 +439,7 @@ def _scope_paths(root: Path, version: str) -> dict[str, Path]:
         ("ca-composite", True, ("sources",), "complete", True, ["S:sources", "N:sources"]),
         ("official-documents", False, (), "partial", True, ["S:sources", "S:inventory"]),
         ("official-documents", False, (), "complete", False, ["S:sources", "S:inventory"]),
+        ("official-documents", False, (), "malformed", True, ["S:sources", "S:inventory"]),
     ],
 )
 def test_build_reads_names_exactly_what_the_worker_reads(
@@ -458,6 +459,8 @@ def test_build_reads_names_exactly_what_the_worker_reads(
     Built into another base, the composer reads each original artifact the
     destination holds or locks there and the rest at the source base. A
     resumed run that keeps a complete successor only compares its sources.
+    Coverage that is not a JSON object is left to the worker, which reports
+    it as that scope's error, so the parent reads as for a fresh build.
     """
     from axiom_corpus.corpus import resolver
 
@@ -489,7 +492,8 @@ def test_build_reads_names_exactly_what_the_worker_reads(
                 path.mkdir(parents=True)
             else:
                 path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_text(json.dumps({"complete": True}))
+                malformed = successor == "malformed" and name == "coverage"
+                path.write_text("[]" if malformed else json.dumps({"complete": True}))
     monkeypatch.setattr(
         resolver,
         "locked_entries_under",
@@ -499,3 +503,59 @@ def test_build_reads_names_exactly_what_the_worker_reads(
     reads = build_reads(spec, base, source_base, resume=resume)
 
     assert reads == [roots[root][name] for root, name in (label.split(":") for label in expected)]
+
+
+@pytest.mark.parametrize("floor", [False, True])
+@pytest.mark.parametrize("resume", [False, True])
+def test_build_fetches_through_the_base_as_given_before_any_worker_runs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, resume: bool, floor: bool
+) -> None:
+    """The parent fetches what the builds read, through ``--base`` as given, before any worker.
+
+    Workers block the network, so a fetch moved into them would fail. The
+    paths keep the base's spelling: resolved, a ``data/corpus`` link loses its
+    checkout's locks. Below ``--min-free-gb`` a worker defers its scope before
+    reading, so nothing is fetched for it; with fetching off, the fetch used
+    to stop the run on a locked, absent original before any worker could
+    defer. A complete successor that ``--resume`` keeps is still compared, so
+    its two sources are fetched either way.
+    """
+    from axiom_corpus.corpus import resolver
+    from scripts.repro import hollow_root_successors as script
+
+    fresh = SuccessorSpec("xx", "policy", "2026-01-01-original", "nycrr", "manifests/xx.yaml")
+    kept = SuccessorSpec("xx", "policy", "2026-01-02-original", "nycrr", "manifests/xx.yaml")
+    real = tmp_path / "elsewhere"
+    for name, path in _scope_paths(real, kept.version).items():
+        if name == "sources":
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"complete": True}))
+    base = tmp_path / "checkout/data/corpus"
+    base.parent.mkdir(parents=True)
+    base.symlink_to(real, target_is_directory=True)
+    events: list[tuple[str, object]] = []
+    monkeypatch.setattr(
+        resolver, "ensure_corpus_paths", lambda paths, **_kw: events.append(("fetch", list(paths)))
+    )
+    monkeypatch.setattr(script, "select_specs", lambda _names: (fresh, kept))
+    monkeypatch.setattr(script, "_free_gb", lambda _path: 0.0)
+    monkeypatch.setattr(script, "_worker_init", lambda _cache: None)  # it blocks the network
+    monkeypatch.setattr(
+        script,
+        "_worker",
+        lambda spec, *_args: events.append(("run", spec.key)) or {"scope": spec.key, "deferred": "test"},
+    )
+
+    argv = ["build", "--base", str(base)]
+    script.main(argv + (["--min-free-gb", "1"] if floor else []) + (["--resume"] if resume else []))
+
+    reads: list[Path] = []
+    if not floor:
+        reads.append(_scope_paths(base, fresh.original_version)["sources"])
+    if resume or not floor:
+        reads.append(_scope_paths(base, kept.original_version)["sources"])
+    if resume:
+        reads.append(_scope_paths(base, kept.version)["sources"])
+    assert events == [("fetch", reads), ("run", fresh.key), ("run", kept.key)]

@@ -631,6 +631,18 @@ def select_specs(names: Sequence[str]) -> tuple[SuccessorSpec, ...]:
     return chosen
 
 
+def _kept_on_resume(spec: SuccessorSpec, base: Path) -> bool:
+    """Whether a ``--resume`` worker finds ``spec``'s successor complete and keeps it.
+
+    An error classifying it is left to the worker, which reports it as that
+    scope's error, so here it counts as not kept.
+    """
+    try:
+        return _existing_state(spec, base) == "complete"
+    except Exception:  # e.g. coverage JSON that is not an object
+        return False
+
+
 def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: bool) -> list[Path]:
     """The files a build of ``spec`` into ``base`` reads, given what ``base`` holds now.
 
@@ -650,14 +662,14 @@ def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: b
     original = _artifact_paths(
         source_base, spec.jurisdiction, spec.document_class, spec.original_version
     )
-    if resume and _existing_state(spec, base) == "complete":
+    if resume and _kept_on_resume(spec, base):
         successor = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.version)
         return [original["sources"], successor["sources"]]
     if spec.kind == "official-documents":
         return [original["sources"], original["inventory"]]
     if spec.kind == "nycrr":
         return [original["sources"]]
-    if base == source_base:
+    if base.resolve() == source_base.resolve():
         return [original["sources"], original["inventory"], original["provisions"]]
     local = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.original_version)
     reads = [original["sources"]]
@@ -675,12 +687,19 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     # Fetch what the builds read before any worker starts, since workers block
     # the network (no-op without locks): an unfetched source directory would
-    # read as empty.
+    # read as empty. The paths keep the bases as given, not resolved, so a
+    # `data/corpus` that is a link still carries its checkout's locks. Below
+    # `--min-free-gb` a worker defers its scope before reading anything, unless
+    # `--resume` keeps the successor, so only those comparisons are fetched.
+    spelled_base = args.base.absolute()
+    spelled_source = (args.source_base or args.base).absolute()
+    below_floor = args.min_free_gb is not None and _free_gb(base) < args.min_free_gb
     ensure_corpus_paths(
         [
             path.absolute()
             for spec in specs
-            for path in build_reads(spec, base, source_base, resume=args.resume)
+            if not below_floor or (args.resume and _kept_on_resume(spec, spelled_base))
+            for path in build_reads(spec, spelled_base, spelled_source, resume=args.resume)
         ]
     )
     results: list[dict[str, Any]] = []
@@ -902,17 +921,20 @@ def compare_scope(
 
 def cmd_compare(args: argparse.Namespace) -> int:
     specs = select_specs(args.scope)
-    left_base, right_base = args.left_base.resolve(), args.right_base.resolve()
     from axiom_corpus.corpus.resolver import ensure_corpus_paths
 
-    # Both sides are inputs here: fetch them (no-op without locks).
+    # Both sides are inputs here: fetch them (no-op without locks), through the
+    # bases as given, so a `data/corpus` that is a link keeps its locks.
     ensure_corpus_paths(
         [
             path
             for spec in specs
             for base, version in (
-                (left_base, spec.original_version if args.left == "original" else spec.version),
-                (right_base, spec.version),
+                (
+                    args.left_base.absolute(),
+                    spec.original_version if args.left == "original" else spec.version,
+                ),
+                (args.right_base.absolute(), spec.version),
             )
             for path in _artifact_paths(
                 base, spec.jurisdiction, spec.document_class, version

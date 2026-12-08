@@ -46,7 +46,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
-from axiom_corpus.corpus.resolver import ensure_corpus_paths
+from axiom_corpus.corpus.resolver import ensure_corpus_paths, fetch_locked_file
 from axiom_corpus.corpus.uslm_quoted_content import (
     CLOSE_QUOTE,
     OPEN_QUOTE,
@@ -366,11 +366,12 @@ def ensure_corpus_inputs(*, source_base: Path, olrc_zip: Path | None) -> None:
         root / "inventory" / scope_path / f"{SOURCE_VERSION}.json",
         root / "provisions" / scope_path / f"{SOURCE_VERSION}.jsonl",
     ]
-    if olrc_zip is not None:
-        # Any locked copy of the pinned zip will do, not only the default path;
-        # a zip no lock names is left as it is.
-        paths.append(olrc_zip.absolute())
     ensure_corpus_paths(paths, repo=REPO_ROOT)
+    if olrc_zip is not None:
+        # Any locked copy of the pinned zip will do, not only the default path.
+        # Only the file named is fetched, so a directory value fetches nothing;
+        # a zip no lock names is left as it is.
+        fetch_locked_file(olrc_zip.absolute())
 
 
 def main(argv: list[str] | None = None) -> int:

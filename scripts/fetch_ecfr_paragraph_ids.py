@@ -43,7 +43,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     write_paragraph_id_evidence,
 )
 from axiom_corpus.corpus.io import load_provisions
-from axiom_corpus.corpus.resolver import ensure_corpus_paths
+from axiom_corpus.corpus.resolver import fetch_locked_file
 
 
 def fetch_page(url: str, *, timeout: int = 60) -> str:
@@ -131,7 +131,8 @@ def main(argv: list[str] | None = None) -> int:
 
     # The output is also the cache it reads first, and a successor keeps a locked
     # copy in its sources; fetch it so an unfetched copy is not taken for no cache.
-    ensure_corpus_paths([args.output.absolute()])
+    # Only the file named is fetched, so a directory value fetches nothing.
+    fetch_locked_file(args.output.absolute())
     cached = load_paragraph_id_evidence(args.output) if args.output.exists() else None
     evidence, status = collect_evidence(
         args.provisions,

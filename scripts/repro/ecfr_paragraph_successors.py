@@ -41,7 +41,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     materialize_paragraph_records,
 )
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
-from axiom_corpus.corpus.resolver import ensure_corpus_paths
+from axiom_corpus.corpus.resolver import fetch_locked_file
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
@@ -97,6 +97,41 @@ def _move_identity(result: dict[str, Any], old: str, new: str) -> bool:
     return moved
 
 
+def successor_targets(base: Path, new: str) -> dict[str, Path]:
+    """The four artifacts of successor ``new``; a build refuses when any exists."""
+    return {
+        "provisions": base / f"provisions/us/regulation/{new}.jsonl",
+        "inventory": base / f"inventory/us/regulation/{new}.json",
+        "coverage": base / f"coverage/us/regulation/{new}.json",
+        "sources": base / f"sources/us/regulation/{new}",
+    }
+
+
+def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> None:
+    """The build's refusals that need no bytes, run before anything is fetched.
+
+    The build refuses an existing successor. An input flag's file can be a
+    locked copy in another successor's sources, but a fetch of a file in the
+    successor this run writes would place that successor's sources and make
+    every later build refuse it, so such a value is refused too, whether it
+    names those sources as ``base`` spells them or through a link.
+    """
+    targets = successor_targets(base, new)
+    _require(not any(target.exists() for target in targets.values()), "successor output already exists")
+    sources = targets["sources"]
+    for flag, path in inputs.items():
+        inside = path is not None and (
+            path.absolute().is_relative_to(sources.absolute())
+            or path.resolve().is_relative_to(sources.resolve())
+        )
+        _require(not inside, f"{flag} lies in the sources of the successor this run writes: {path}")
+
+
+def fetch_input(path: Path) -> None:
+    """Fetch exactly the file ``path`` if a lock names it; a directory fetches nothing."""
+    fetch_locked_file(path.absolute())
+
+
 def build(
     key: str,
     evidence_path: Path,
@@ -110,12 +145,7 @@ def build(
     if key not in SCOPES:
         raise ValueError(f"unknown paragraph successor key: {key}")
     old, new = SCOPES[key]["old"], SCOPES[key]["new"]
-    targets = {
-        "provisions": base / f"provisions/us/regulation/{new}.jsonl",
-        "inventory": base / f"inventory/us/regulation/{new}.json",
-        "coverage": base / f"coverage/us/regulation/{new}.json",
-        "sources": base / f"sources/us/regulation/{new}",
-    }
+    targets = successor_targets(base, new)
     _require(not any(path.exists() for path in targets.values()), "successor output already exists")
     locked_files = _locked_files(base, lock_dir, old)
     original = rows(base / f"provisions/us/regulation/{old}.jsonl")
@@ -284,16 +314,19 @@ def main() -> None:
     parser.add_argument("--max-depth", type=int, default=None)
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    # Every refusal that needs no bytes comes before the first fetch.
+    policy = ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth)
+    check_before_fetch(args.base, SCOPES[args.key]["new"], {"--evidence": args.evidence})
     ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
     # The evidence may itself be a locked file (another successor keeps its
-    # copy in its sources); no-op when no lock names it.
-    ensure_corpus_paths([args.evidence.absolute()])
+    # copy in its sources).
+    fetch_input(args.evidence)
     report = build(
         args.key,
         args.evidence,
         base=args.base,
         lock_dir=args.lock_dir,
-        policy=ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth),
+        policy=policy,
         report_path=args.report,
     )
     print(

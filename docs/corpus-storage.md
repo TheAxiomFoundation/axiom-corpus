@@ -264,8 +264,13 @@ separate command (`axiom_corpus.corpus.resolver`):
   `artifact-report`, `snapshot-provision-counts`,
   `scripts/validate_citation_paths.py`) refuse a partly fetched tree and name
   the fetch command. `validate_citation_paths.py` checks the tree against the
-  locks of each checkout that holds it, as spelled and through symlinks, so a
-  provisions directory linked or named into another checkout is checked too.
+  locks of every checkout it reaches: the directory it is given, as spelled
+  and after each symlink on the way is followed in turn, and every symlinked
+  directory below it, since its scan follows links. So a provisions directory
+  in another checkout, named there, linked to it directly or through a third
+  checkout, or linked in below, is checked against each of their locks. The
+  hint names a `corpus fetch --path` command per checkout, with the path
+  relative to that checkout and `--repo` when it is not the working directory.
   `analytics` requires only the versions its `--version`
   glob and `<version>-*` parts match, limited to its `--jurisdiction` and
   `--document-class` filters, in every lock that applies to its class
@@ -297,6 +302,10 @@ separate command (`axiom_corpus.corpus.resolver`):
     fetches them.
   - Where they depend on the data (a work order, a queue, the tasks a snapshot
     selects, the scope a batch merges into), the fetch sits next to the read.
+    `recover_ingest_batch.py` also fetches every provisions file and source
+    before its first write, because its final reconciliation reads them all,
+    so a fetch that fails stops the run before it rewrites any scope or
+    tracked ingest manifest.
   - A script that calls `release_quality.validate_release` directly fetches
     the release's scopes first, because validation reads with `exists()` and
     would report an unfetched scope as missing.
@@ -309,13 +318,15 @@ separate command (`axiom_corpus.corpus.resolver`):
     chosen key takes the flag at all, run before the fetch, so a value they
     refuse fetches nothing. A flag that no locked file could pass, such as a
     cache directory, a work order or a release object outside `data/corpus`,
-    fetches nothing.
+    fetches nothing. Only the file a flag names is fetched
+    (`fetch_locked_file`), so a directory value fetches nothing below it.
   - A new script that reads protected files follows the same pattern.
 - Three kinds of script are exceptions:
   - `check_ccdf_plan_held.py` fetches nothing. It answers from the locks and
     ingest manifests, scans only the provisions already fetched, and lists
-    each locked `policy` scope it did not scan. With `--exit-code` it exits 3,
-    not 0, while any such scope is left and the plan text is not found held.
+    each locked `policy` scope it did not scan, whatever its version name
+    says. With `--exit-code` it exits 1 when the plan text is held, and
+    otherwise 3, not 0, while any such scope is left.
   - `resolve_recovery_sibling_citations.py`, and
     `repro/resolve_us_co_8_ccr_1403_1.py`, which shares its check, run in
     axiom-encode's environment, which cannot import the resolver. They stop
@@ -324,14 +335,24 @@ separate command (`axiom_corpus.corpus.resolver`):
   - Reproductions and successor builders regenerate a successor at its own
     locked paths. They fetch their inputs, not the successor they write,
     and their check that a successor already exists looks only at the files
-    present. So a locked successor that is not fetched is rebuilt, and
-    `hollow_root_successors.py build --resume` counts it as absent (a partly
-    fetched one as partial, which it removes and rebuilds). A later
+    present. So a locked successor that is not fetched is rebuilt.
+    `hollow_root_successors.py build --resume` counts it as absent, and one
+    with some of its four artifacts not fetched as partial, which it removes
+    and rebuilds. One with all four present and its sources directory partly
+    fetched counts as complete: the run tops those sources up from the lock
+    and keeps the successor once they match the retained bytes. A later
     `corpus fetch --verify` or `corpus status --verify` reports any rebuilt
     file whose bytes differ from the lock as modified; without `--verify`,
-    only a file whose size differs is reported (see Fetch above). When an
-    input sits in the successor's own sources directory,
-    that whole directory comes with it, as for any source file.
+    only a file whose size differs is reported (see Fetch above).
+    `hollow_root_successors.py build` fetches before any worker starts,
+    through `--base` as given rather than resolved, and below `--min-free-gb`
+    only for a successor `--resume` keeps, since a worker defers its scope
+    there before reading anything. Fetching one source file places its
+    scope's whole sources directory, so the eCFR successor builders refuse a
+    flag value inside the sources of the successor they write. They make that
+    and their other checks that need no bytes (an existing successor, a flag
+    the key does not take, a bad policy value) before fetching the
+    predecessor or the flag's file.
 - `ensure_corpus_paths`, `ensure_corpus_scopes`, `resolve_corpus_path` and
   `require_materialized` are the building blocks. Each checks each path in
   the checkout that names it (below), whatever the working directory, and

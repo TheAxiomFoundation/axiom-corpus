@@ -37,6 +37,7 @@ import glob
 import json
 import os
 import re
+import shlex
 from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import Any
@@ -237,22 +238,103 @@ def print_report(result: dict[str, Any]) -> None:
     print("  RESULT:", "OK" if result["ok"] else "FAILED")
 
 
+def _spellings(path: Path) -> list[Path]:
+    """``path`` as spelled, then again after each symlink on the way is followed.
+
+    Links are followed one at a time, so a chain through an intermediate
+    checkout yields that checkout's spelling as well; the last spelling is the
+    resolved path.
+    """
+    current = Path(os.path.abspath(path))
+    spellings = [current]
+    for _ in range(64):  # more hops than any real chain; a loop stops here
+        for depth in range(1, len(current.parts) + 1):
+            head = Path(*current.parts[:depth])
+            if head.is_symlink():
+                target = Path(os.path.abspath(head.parent / os.readlink(head)))
+                current = target.joinpath(*current.parts[depth:])
+                if current not in spellings:
+                    spellings.append(current)
+                break
+        else:
+            break
+    resolved = Path(os.path.realpath(path))
+    if resolved not in spellings:
+        spellings.append(resolved)
+    return spellings
+
+
 def _checkouts_holding(path: Path) -> list[tuple[Path, str]]:
     """Each checkout that holds ``path``, with ``path``'s prefix in it.
 
-    A checkout is the nearest parent with ``.axiom/corpus-locks``. The path
-    is looked up as spelled and with its symlinks resolved, so a provisions
-    directory linked into another checkout is checked against both locks.
+    A checkout is the nearest parent with ``.axiom/corpus-locks``. Every
+    spelling of the path counts (``_spellings``), so a directory linked into
+    another checkout, directly or through a third one, is checked against
+    each of their locks.
     """
     found: list[tuple[Path, str]] = []
-    for candidate in (Path(os.path.abspath(path)), path.resolve()):
+    for candidate in _spellings(path):
         for root in candidate.parents:
             if (root / ".axiom" / "corpus-locks").is_dir():
                 prefix = candidate.relative_to(root).as_posix().rstrip("/") + "/"
-                if (root.resolve(), prefix) not in found:
-                    found.append((root.resolve(), prefix))
+                key = (Path(os.path.realpath(root)), prefix)
+                if key not in found:
+                    found.append(key)
                 break
     return found
+
+
+def _linked_dirs(top: Path) -> list[Path]:
+    """Each symlinked directory below ``top`` that the scan's recursive glob enters."""
+    linked: list[Path] = []
+    seen: set[str] = set()
+    for dirpath, dirnames, _files in os.walk(top, followlinks=True):
+        real = os.path.realpath(dirpath)
+        if real in seen:
+            dirnames[:] = []  # a second way into the same directory, or a loop
+            continue
+        seen.add(real)
+        linked.extend(
+            Path(dirpath) / name for name in dirnames if os.path.islink(os.path.join(dirpath, name))
+        )
+    return linked
+
+
+def _locked_paths(root: Path, cache: dict[Path, list[str]]) -> list[str]:
+    """Every path the lock files of checkout ``root`` name, read once per run."""
+    if root not in cache:
+        paths: list[str] = []
+        for lock_file in sorted((root / ".axiom" / "corpus-locks").glob("*/*/*.json")):
+            parts = lock_file.relative_to(root / ".axiom").parts[1:]
+            if any(part.startswith(".") for part in parts):
+                continue  # hidden files (AppleDouble ._x.json, editor swaps) are never locks
+            for entry in json.loads(lock_file.read_text(encoding="ascii")).get("files", []):
+                paths.append(entry.get("path", ""))
+        cache[root] = paths
+    return cache[root]
+
+
+def _unfetched_by_checkout(provisions_dir: Path) -> list[tuple[Path, str, list[str]]]:
+    """Each checkout holding part of the scanned tree that lacks some of its locked files.
+
+    Gives the checkout's root, the prefix there and the missing locked paths,
+    relative to that root. The scan follows links, so besides ``provisions_dir``
+    every symlinked directory below it is looked up too: a link into another
+    checkout brings that checkout's files, so its locks apply.
+    """
+    found: dict[tuple[Path, str], list[str]] = {}
+    reported: set[tuple[Path, str]] = set()
+    cache: dict[Path, list[str]] = {}
+    for view in [provisions_dir, *_linked_dirs(provisions_dir)]:
+        for root, prefix in _checkouts_holding(view):
+            for path in _locked_paths(root, cache):
+                if not path.startswith(prefix) or (root, path) in reported:
+                    continue
+                if (view / path[len(prefix) :]).is_file():
+                    continue
+                reported.add((root, path))
+                found.setdefault((root, prefix), []).append(path)
+    return [(root, prefix, paths) for (root, prefix), paths in found.items()]
 
 
 def unfetched_locked_provisions(provisions_dir: Path) -> list[str]:
@@ -260,26 +342,34 @@ def unfetched_locked_provisions(provisions_dir: Path) -> list[str]:
 
     Corpus bytes live outside git (docs/corpus-storage.md). This stays
     stdlib-only because CI runs the script without installing the package.
-    The locks of every checkout that holds ``provisions_dir`` apply, this
-    script's own or another one; a tree outside every checkout has none. A
-    path in another checkout is reported with that checkout's root.
+    The locks of every checkout that holds the scanned tree apply, this
+    script's own or another one, including one a link below the tree leads
+    into; a tree outside every checkout has none. A path in another checkout
+    is reported with that checkout's root.
     """
-    missing: list[str] = []
-    for root, prefix in _checkouts_holding(provisions_dir):
-        for lock_file in sorted((root / ".axiom" / "corpus-locks").glob("*/*/*.json")):
-            parts = lock_file.relative_to(root / ".axiom").parts[1:]
-            if any(part.startswith(".") for part in parts):
-                continue  # hidden files (AppleDouble ._x.json, editor swaps) are never locks
-            for entry in json.loads(lock_file.read_text(encoding="ascii")).get("files", []):
-                path = entry.get("path", "")
-                if not path.startswith(prefix):
-                    continue
-                if (provisions_dir / path[len(prefix) :]).is_file():
-                    continue
-                shown = path if root == REPO_ROOT else str(root / path)
-                if shown not in missing:
-                    missing.append(shown)
-    return missing
+    shown: list[str] = []
+    for root, _prefix, paths in _unfetched_by_checkout(provisions_dir):
+        for path in paths:
+            label = path if root == REPO_ROOT else str(root / path)
+            if label not in shown:
+                shown.append(label)
+    return shown
+
+
+def fetch_commands(provisions_dir: Path) -> list[str]:
+    """The ``corpus fetch`` command that places each checkout's missing files.
+
+    ``corpus fetch --path`` takes a path relative to the checkout it works
+    on, so each command names the prefix there and, unless that checkout is
+    the working directory, passes it as ``--repo``.
+    """
+    here = Path.cwd().resolve()
+    commands: list[str] = []
+    for root, prefix, _paths in _unfetched_by_checkout(provisions_dir):
+        repo = "" if root == here else f" --repo {shlex.quote(str(root))}"
+        target = shlex.quote(prefix.rstrip("/"))
+        commands.append(f"`axiom-corpus-ingest corpus fetch{repo} --path {target}`")
+    return commands
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -298,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"{len(missing)} locked provision file(s) under {args.provisions} are not "
             f"fetched (first: {missing[0]}); the scan would cover only part of the corpus. "
-            f"Run `axiom-corpus-ingest corpus fetch --path {args.provisions}` first."
+            f"Run {' and '.join(fetch_commands(args.provisions))} first."
         )
         return 2
 

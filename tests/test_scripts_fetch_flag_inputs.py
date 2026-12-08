@@ -1,16 +1,20 @@
 """Input flags that can name a locked file are fetched before the script reads them.
 
-Each fetching case replaces the script's fetch call with a recorder that stops
-the run, so it reads no corpus file and needs no lock. It checks which paths a
-script hands the resolver for a flag's value, and that a value the script
-refuses before reading fetches nothing. The two scripts that refuse instead of
-fetching are checked against temporary checkouts: they must refuse, or not
-pass, whenever a locked file they would read is absent (axiom-corpus#993).
+Each fetching case replaces the script's fetch call with a stand-in that
+records the path (and mostly stops the run), so it reads no corpus file and
+needs no lock. It checks which file a script hands the resolver for a flag's
+value, and that a value the script refuses before reading fetches nothing.
+The two scripts that refuse instead of fetching are checked against temporary
+checkouts: they must refuse, or not pass, whenever a locked file they would
+read is absent, and the fetch command one prints must select those files. The
+w6 decisions reader runs with fetching off against a temporary git repository
+(axiom-corpus#993).
 """
 
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -22,9 +26,11 @@ class _StopAtFetchError(Exception):
     """Raised by the recorder so the script stops at its first fetch."""
 
 
-def _recorder(calls: list[list[Path]]):  # type: ignore[no-untyped-def]
-    def record(paths, **_kwargs):  # type: ignore[no-untyped-def]
-        calls.append([Path(path) for path in paths])
+def _file_recorder(calls: list[Path]):  # type: ignore[no-untyped-def]
+    """Stands in for ``fetch_locked_file``, which fetches exactly the file it is given."""
+
+    def record(path):  # type: ignore[no-untyped-def]
+        calls.append(Path(path))
         raise _StopAtFetchError
 
     return record
@@ -33,50 +39,91 @@ def _recorder(calls: list[list[Path]]):  # type: ignore[no-untyped-def]
 def test_ecfr_paragraph_successors_fetch_the_evidence_file(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """``--evidence`` can name the copy another successor keeps in its locked sources."""
+    """``--evidence`` can name the copy another successor keeps in its locked sources.
+
+    The build's refusals that need no bytes run before anything is fetched,
+    the predecessor included: a bad policy value, an existing successor, and
+    a value inside the successor this run writes, whose fetch would place
+    that successor's sources and make every later run refuse.
+    """
     from scripts.repro import ecfr_paragraph_successors as script
 
-    calls: list[list[Path]] = []
+    calls: list[Path] = []
+    predecessors: list[object] = []
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(script, "ensure_predecessor_scope", lambda *_args: None)
-    monkeypatch.setattr(script, "ensure_corpus_paths", _recorder(calls))
+    monkeypatch.setattr(script, "ensure_predecessor_scope", lambda *args: predecessors.append(args))
+    monkeypatch.setattr(script, "fetch_locked_file", _file_recorder(calls))
     key = next(iter(script.SCOPES))
-    monkeypatch.setattr(sys, "argv", ["x", "--key", key, "--evidence", "ids/part-273.json"])
+    argv = ["x", "--key", key, "--evidence"]
+    monkeypatch.setattr(sys, "argv", [*argv, "ids/part-273.json"])
     with pytest.raises(_StopAtFetchError):
         script.main()
-    assert calls == [[tmp_path / "ids/part-273.json"]]
+    assert calls == [tmp_path / "ids/part-273.json"]
+    assert len(predecessors) == 1
+
+    own = f"data/corpus/sources/us/regulation/{script.SCOPES[key]['new']}"
+    monkeypatch.setattr(sys, "argv", [*argv, "ids/part-273.json", "--min-section-chars", "-1"])
+    with pytest.raises(ValueError, match="min_section_chars"):
+        script.main()
+    monkeypatch.setattr(sys, "argv", [*argv, f"{own}/ecfr-paragraph-ids/title-7-part-273.json"])
+    with pytest.raises(ValueError, match="sources of the successor this run writes"):
+        script.main()
+    # The same file spelled through a link to the corpus directory.
+    (tmp_path / "data/corpus").mkdir(parents=True)
+    (tmp_path / "linked").symlink_to(tmp_path / "data/corpus", target_is_directory=True)
+    linked = own.replace("data/corpus", "linked", 1)
+    monkeypatch.setattr(sys, "argv", [*argv, f"{linked}/ecfr-paragraph-ids/title-7-part-273.json"])
+    with pytest.raises(ValueError, match="sources of the successor this run writes"):
+        script.main()
+    (tmp_path / own).mkdir(parents=True)
+    monkeypatch.setattr(sys, "argv", [*argv, "ids/part-273.json"])
+    with pytest.raises(ValueError, match="successor output already exists"):
+        script.main()
+    assert calls == [tmp_path / "ids/part-273.json"]
+    assert len(predecessors) == 1
 
 
 def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """snap-273 reads ``--xml`` (any locked copy with the pinned digest); recovery refuses it."""
-    from scripts.repro import ecfr_273_section_text_successors as script
+    """snap-273 reads ``--xml`` (any locked copy with the pinned digest); recovery refuses it.
 
-    calls: list[list[Path]] = []
+    Both refusals run before anything is fetched, the predecessor included.
+    """
+    from scripts.repro import ecfr_273_section_text_successors as script
+    from scripts.repro import ecfr_paragraph_successors as shared
+
+    calls: list[Path] = []
+    predecessors: list[object] = []
     built: list[str] = []
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(script, "ensure_predecessor_scope", lambda *_args: None)
-    monkeypatch.setattr(script, "ensure_corpus_paths", _recorder(calls))
-
-    def refuse(key: str, **_kwargs: object) -> None:
-        built.append(key)
-        raise SystemExit(f"--xml is not used for {key}")
-
-    monkeypatch.setattr(script, "build", refuse)
+    monkeypatch.setattr(script, "ensure_predecessor_scope", lambda *args: predecessors.append(args))
+    monkeypatch.setattr(shared, "fetch_locked_file", _file_recorder(calls))
+    monkeypatch.setattr(script, "build", lambda key, **_kwargs: built.append(key))
     assert script.SCOPES["snap-273"]["xml"] is not None
     assert script.SCOPES["recovery"]["xml"] is None
 
     monkeypatch.setattr(sys, "argv", ["x", "--key", "snap-273", "--xml", "part-273.xml"])
     with pytest.raises(_StopAtFetchError):
         script.main()
-    assert calls == [[tmp_path / "part-273.xml"]]
-    assert built == []
+    assert calls == [tmp_path / "part-273.xml"]
+    assert len(predecessors) == 1
+
+    own = f"data/corpus/sources/us/regulation/{script.SCOPES['snap-273']['new']}"
+    monkeypatch.setattr(sys, "argv", ["x", "--key", "snap-273", "--xml", f"{own}/part-273.xml"])
+    with pytest.raises(ValueError, match="sources of the successor this run writes"):
+        script.main()
 
     monkeypatch.setattr(sys, "argv", ["x", "--key", "recovery", "--xml", "part-273.xml"])
-    with pytest.raises(SystemExit):
+    with pytest.raises(ValueError, match="renders from its locked XML"):
         script.main()
-    assert calls == [[tmp_path / "part-273.xml"]]
+    assert calls == [tmp_path / "part-273.xml"]
+    assert len(predecessors) == 1
+    assert built == []
+
+    monkeypatch.setattr(sys, "argv", ["x", "--key", "recovery"])
+    script.main()
+    assert calls == [tmp_path / "part-273.xml"]
     assert built == ["recovery"]
 
 
@@ -84,19 +131,23 @@ def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
 def test_us_pl_line_structure_fetches_the_olrc_zip_it_is_given(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path, given: str | None
 ) -> None:
-    """The zip is fetched wherever it sits, not only at the default path."""
+    """The zip is fetched wherever it sits, not only at the default path, as one file."""
     from scripts.repro import us_pl_119_21_1396a_xx_line_structure as script
 
-    calls: list[list[Path]] = []
+    scope_calls: list[list[Path]] = []
+    calls: list[Path] = []
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(script, "ensure_corpus_paths", _recorder(calls))
+    monkeypatch.setattr(
+        script, "ensure_corpus_paths", lambda paths, **_kw: scope_calls.append(list(paths))
+    )
+    monkeypatch.setattr(script, "fetch_locked_file", _file_recorder(calls))
     argv = ["build"] + ([] if given is None else ["--olrc-zip", given])
     with pytest.raises(_StopAtFetchError):
         script.main(argv)
     expected = tmp_path / (given or Path("data/corpus") / script.OLRC_SOURCE_PATH)
-    assert len(calls) == 1
-    assert calls[0][-1] == expected
-    assert calls[0].count(expected) == 1
+    assert calls == [expected]
+    assert len(scope_calls) == 1
+    assert expected not in scope_calls[0]
 
 
 def test_mn_extract_fetches_each_retained_file_after_checking_its_source_id(
@@ -105,9 +156,9 @@ def test_mn_extract_fetches_each_retained_file_after_checking_its_source_id(
     """A retained file can be a locked source; an unknown source id stops before any fetch."""
     from scripts import extract_w7_state_benefits_mn as script
 
-    calls: list[list[Path]] = []
+    calls: list[Path] = []
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(script, "ensure_corpus_paths", _recorder(calls))
+    monkeypatch.setattr(script, "fetch_locked_file", _file_recorder(calls))
     source_id = yaml.safe_load(script.MANIFEST.read_text())["documents"][0]["source_id"]
     base = ["x", "--base", str(tmp_path / "corpus"), "--work-dir", str(tmp_path)]
 
@@ -119,21 +170,41 @@ def test_mn_extract_fetches_each_retained_file_after_checking_its_source_id(
     monkeypatch.setattr(sys, "argv", [*base, "--retained", f"{source_id}=kept/page.html"])
     with pytest.raises(_StopAtFetchError):
         script.main()
-    assert calls == [[tmp_path / "kept/page.html"]]
+    assert calls == [tmp_path / "kept/page.html"]
 
 
 def test_ecfr_paragraph_id_fetcher_fetches_the_output_it_reads_as_its_cache(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """``--output`` is read first as the cache; a successor keeps a locked copy of it."""
+    """``--output`` is read first as the cache; a successor keeps a locked copy of it.
+
+    The stand-in fetch places the file, so the run takes it as its cache only
+    if the fetch comes before the existence check.
+    """
     from scripts import fetch_ecfr_paragraph_ids as script
 
-    calls: list[list[Path]] = []
+    calls: list[Path] = []
+    cache = object()
+    seen: list[object] = []
+
+    def place(path):  # type: ignore[no-untyped-def]
+        calls.append(Path(path))
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text("{}\n")
+        return True
+
+    def collect(_provisions, _prefixes, cached, **_kwargs):  # type: ignore[no-untyped-def]
+        seen.append(cached)
+        raise _StopAtFetchError
+
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr(script, "ensure_corpus_paths", _recorder(calls))
+    monkeypatch.setattr(script, "fetch_locked_file", place)
+    monkeypatch.setattr(script, "load_paragraph_id_evidence", lambda _path: cache)
+    monkeypatch.setattr(script, "collect_evidence", collect)
     with pytest.raises(_StopAtFetchError):
         script.main(["--provisions", "rows.jsonl", "--output", "ids/part-273.json", "--check"])
-    assert calls == [[tmp_path / "ids/part-273.json"]]
+    assert calls == [tmp_path / "ids/part-273.json"]
+    assert seen == [cache]
 
 
 def _lock_provisions(checkout: Path, version: str) -> str:
@@ -202,6 +273,130 @@ def test_ccdf_gate_does_not_pass_while_a_locked_policy_scope_is_unscanned(
     provisions.parent.mkdir(parents=True)
     provisions.write_text('{"citation_path": "us-zz/policy/other/1"}\n')
     assert script.main() == 0
+    # An AppleDouble file is no lock, and no fetch could clear it from the unscanned list.
+    (lock.parent / f"._{version}.json").write_bytes(b"\x00\x05\x16\x07")
+    assert script.main() == 0
+    # A scope named for amendments is unscanned too: its rows can still hold the plan.
+    amendments = lock.parent / "2026-10-12-ccdf-state-plan-amendments.json"
+    amendments.write_text('{"files": []}\n')
+    assert script.main() == 3
+    assert "us-zz/policy/2026-10-12-ccdf-state-plan-amendments" in capsys.readouterr().out
+    amendments.unlink()
+    assert script.main() == 0
     plan_row = {"citation_path": "us-zz/policy/acf/ccdf-plan/fy2025-2027/1"}
     provisions.write_text(json.dumps(plan_row) + "\n")
     assert script.main() == 1
+
+
+def test_citation_path_check_follows_links_below_the_tree_and_through_a_chain(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A link below the tree, or a chain of links, brings in each checkout it passes through.
+
+    The scan's recursive glob follows links, so a jurisdiction directory
+    linked into another checkout is scanned with that checkout's files, and a
+    tree reached through a middle checkout's link is that checkout's too.
+    """
+    from scripts import validate_citation_paths as script
+
+    own, other, middle = (tmp_path / name for name in ("own", "other", "middle"))
+    _lock_provisions(own, "v1")
+    v2 = _lock_provisions(other, "v2")
+    v3 = _lock_provisions(middle, "v3")
+    for checkout in (own, other):
+        (checkout / "data/corpus/provisions/nz/statute").mkdir(parents=True)
+    (own / "data/corpus/provisions/nz/statute/v1.jsonl").write_text("{}\n")
+    monkeypatch.setattr(script, "REPO_ROOT", own.resolve())
+
+    below = own / "data/corpus/provisions/nz"
+    below.rename(own / "nz-moved")
+    below.symlink_to(other / "data/corpus/provisions/nz", target_is_directory=True)
+    (other / "data/corpus/provisions/nz/statute/v1.jsonl").write_text("{}\n")
+    assert script.unfetched_locked_provisions(own / "data/corpus/provisions") == [
+        str(other.resolve() / v2)
+    ]
+
+    (middle / "data/corpus").mkdir(parents=True)
+    (middle / "data/corpus/provisions").symlink_to(
+        other / "data/corpus/provisions", target_is_directory=True
+    )
+    chain = tmp_path / "chain"
+    chain.symlink_to(middle / "data/corpus/provisions", target_is_directory=True)
+    assert script.unfetched_locked_provisions(chain) == [
+        str(middle.resolve() / v3),
+        str(other.resolve() / v2),
+    ]
+
+
+def test_citation_path_fetch_hint_is_a_command_that_selects_the_missing_files(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The printed command parses with the real CLI and selects exactly the missing file.
+
+    The hint used to print the absolute path of a tree in another checkout,
+    which ``corpus fetch --path`` matched to no lock entry, and gave no ``--repo``.
+    """
+    import argparse
+    import shlex
+
+    from axiom_corpus.corpus import corpus_cli
+    from axiom_corpus.corpus.corpus_locks import CorpusLock, LockEntry, load_locks, write_lock
+    from scripts import validate_citation_paths as script
+
+    own, other = (tmp_path / "own").resolve(), (tmp_path / "other dir").resolve()
+    own.mkdir()
+    path = "data/corpus/provisions/nz/statute/v1.jsonl"
+    write_lock(other, CorpusLock("nz", "statute", "v1", files=(LockEntry(path, "0" * 64, 1),)))
+    provisions = other / "data/corpus/provisions"
+    provisions.mkdir(parents=True)
+    monkeypatch.setattr(script, "REPO_ROOT", own)
+    parser = argparse.ArgumentParser()
+    corpus_cli.register(parser.add_subparsers())
+
+    def select(repo: Path, given: list[str]) -> list[str]:
+        entries = corpus_cli._selected_entries(
+            repo, load_locks(repo), scopes=[], select_all=False, paths=given
+        )
+        return [entry.path for entry in entries]
+
+    for cwd in (own, other):
+        monkeypatch.chdir(cwd)
+        [command] = script.fetch_commands(provisions)
+        words = shlex.split(command.strip("`"))
+        assert words[:3] == ["axiom-corpus-ingest", "corpus", "fetch"]
+        args = parser.parse_args(words[1:])
+        repo = Path(args.repo).resolve()
+        assert repo == other
+        assert select(repo, args.path) == [path]
+    with pytest.raises(SystemExit):
+        select(other, [str(provisions)])
+
+
+def test_w6_scope_reader_with_fetching_off_needs_the_git_blob_of_an_absent_file(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """With fetching off, an absent locked file is read from its ``git_blob``, or the run stops.
+
+    A lock without a blob (the w6 USC closure scopes) used to fail with a KeyError.
+    """
+    from scripts import build_w6_federal_decisions as script
+
+    monkeypatch.setenv("AXIOM_CORPUS_NO_FETCH", "1")
+    monkeypatch.setattr(script, "REPO", tmp_path)
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    blob = subprocess.run(
+        ["git", "-C", str(tmp_path), "hash-object", "-w", "--stdin"],
+        input='{"citation_path": "us/statute/a"}\n',
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.strip()
+    locks = tmp_path / ".axiom/corpus-locks/us/statute"
+    locks.mkdir(parents=True)
+    for version, extra in (("v1", {"git_blob": blob}), ("v2", {})):
+        entry = {"path": f"data/corpus/provisions/us/statute/{version}.jsonl", **extra}
+        (locks / f"{version}.json").write_text(json.dumps({"files": [entry]}))
+    reader = script.ScopeReader(tmp_path / "data/corpus")
+    assert reader.paths("us/statute/v1") == {"us/statute/a"}
+    with pytest.raises(SystemExit, match="names no git blob"):
+        reader.paths("us/statute/v2")

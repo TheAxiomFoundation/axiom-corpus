@@ -767,9 +767,10 @@ for _u in (
 class ScopeReader:
     """Reads a scope's citation paths from disk, or from the git blob its lock file names.
 
-    A locked file is fetched before it is read (no-op without locks): only files
-    that moved out of git at the switch carry a ``git_blob``, so without the
-    fetch a later scope would read as absent.
+    A locked file is fetched before it is read (no-op without locks). With
+    fetching off, an absent locked file is read from its ``git_blob``; only
+    files that moved out of git at the switch carry one, so a lock without a
+    blob stops the run rather than reading as absent.
     """
 
     def __init__(self, base: Path) -> None:
@@ -784,7 +785,7 @@ class ScopeReader:
         local = self.base / "provisions" / jur / cls / f"{version}.jsonl"
         if not fetch_disabled():
             # With fetching off, a locked file that is absent is read from its
-            # git blob below instead.
+            # git blob below instead, when its lock names one.
             ensure_corpus_paths([local.absolute()])
         text: str | None = None
         if local.exists():
@@ -793,18 +794,24 @@ class ScopeReader:
             lock = REPO / ".axiom/corpus-locks" / jur / cls / f"{version}.json"
             if lock.exists():
                 files = json.loads(lock.read_text())["files"]
-                blob = next(
+                entry = next(
                     (
-                        f["git_blob"]
+                        f
                         for f in files
                         if f["path"].startswith("data/corpus/provisions/")
                         and f["path"].endswith(".jsonl")
                     ),
                     None,
                 )
-                if blob:
+                if entry is not None:
+                    if not entry.get("git_blob"):
+                        # Read as absent, the scope's rows would be marked SKIPPED.
+                        raise SystemExit(
+                            f"{entry['path']} is locked but not fetched, and its lock names "
+                            f"no git blob; run `axiom-corpus-ingest corpus fetch {scope}` first"
+                        )
                     text = subprocess.run(
-                        ["git", "-C", str(REPO), "cat-file", "-p", blob],
+                        ["git", "-C", str(REPO), "cat-file", "-p", entry["git_blob"]],
                         check=True,
                         capture_output=True,
                         text=True,
