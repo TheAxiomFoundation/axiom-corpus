@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any, TextIO
 from uuid import NAMESPACE_URL, UUID, uuid5
 
+from axiom_corpus.corpus.anchors import is_span_row
 from axiom_corpus.corpus.deferred import DeferredError
 from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.projection_digest import (
@@ -436,6 +437,36 @@ def _sanitize_supabase_value(value: object) -> object:
     return value
 
 
+def _span_row_identifiers(record: ProvisionRecord) -> dict[str, str]:
+    """Span facts of an eCFR paragraph row, for readers of ``corpus.provisions``.
+
+    The table has no metadata column, so a reader would not otherwise know that
+    the row's body is a slice of its section row's body, nor where its own text
+    ends. Rows of other kinds get nothing.
+    """
+    metadata = record.metadata or {}
+    if not is_span_row(record):
+        return {}
+    out = {
+        "corpus:span_of": str(metadata["assertion_frontier"]),
+        "corpus:char_start": str(metadata["char_start"]),
+        "corpus:char_end": str(metadata["char_end"]),
+        "corpus:own_char_spans": json.dumps(metadata.get("own_char_spans") or []),
+        "corpus:confidence": str(metadata.get("confidence")),
+        "corpus:paragraph_unit_rules": str(metadata["paragraph_unit_rules"]),
+    }
+    if metadata.get("own_char_end") is not None:
+        out["corpus:own_char_end"] = str(metadata["own_char_end"])
+    if metadata.get("contains_flush_paragraph"):
+        out["corpus:contains_flush_paragraph"] = "true"
+    evidence = metadata.get("paragraph_evidence")
+    if isinstance(evidence, dict):
+        for key in ("renderer_url", "retrieved", "content_sha256"):
+            if evidence.get(key) is not None:
+                out[f"corpus:paragraph_evidence_{key}"] = str(evidence[key])
+    return out
+
+
 def provision_to_supabase_row(
     record: ProvisionRecord,
     *,
@@ -471,6 +502,8 @@ def provision_to_supabase_row(
     identifiers = dict(record.identifiers or {})
     if record.source_document_id is not None and source_document_id is None:
         identifiers.setdefault("source:document_id", record.source_document_id)
+
+    identifiers.update(_span_row_identifiers(record))
 
     # Coerce date columns so a malformed metadata value (the version-slug ingest
     # bug) can never fail the upsert; keep the original in identifiers so the
