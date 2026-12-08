@@ -308,7 +308,9 @@ def test_citation_path_check_applies_the_locks_of_the_checkout_holding_the_tree(
     assert script.unfetched_locked_provisions(linked) == unfetched
     assert script.unfetched_locked_provisions(other / "data/corpus/provisions") == unfetched
     assert script.main(["--provisions", str(linked)]) == 2
-    assert "not fetched" in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert "not fetched" in out
+    assert " and ".join(script.fetch_commands(linked)) in out
 
     (other / v1).unlink()
     assert script.unfetched_locked_provisions(linked) == [

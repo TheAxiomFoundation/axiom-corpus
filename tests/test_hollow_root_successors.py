@@ -536,13 +536,14 @@ def test_build_fetches_through_the_base_as_given_before_any_worker_runs(
     base = tmp_path / "checkout/data/corpus"
     base.parent.mkdir(parents=True)
     base.symlink_to(real, target_is_directory=True)
-    events: list[tuple[str, object]] = []
+    events: list[tuple[object, ...]] = []
     monkeypatch.setattr(
         resolver, "ensure_corpus_paths", lambda paths, **_kw: events.append(("fetch", list(paths)))
     )
     monkeypatch.setattr(script, "select_specs", lambda _names: (fresh, kept))
     monkeypatch.setattr(script, "_free_gb", lambda _path: 0.0)
-    monkeypatch.setattr(script, "_worker_init", lambda _cache: None)  # it blocks the network
+    # The real one blocks the network, so it must come after the fetch.
+    monkeypatch.setattr(script, "_worker_init", lambda _cache: events.append(("init",)))
     monkeypatch.setattr(
         script,
         "_worker",
@@ -562,9 +563,45 @@ def test_build_fetches_through_the_base_as_given_before_any_worker_runs(
         reads.append(_scope_paths(base, kept.version)["sources"])
     assert events == [
         ("fetch", reads),
+        ("init",),
         ("run", fresh.key, not floor),
         ("run", kept.key, resume or not floor),
     ]
+
+
+def test_build_below_the_floor_leaves_malformed_coverage_to_the_worker(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Coverage that is JSON but not an object is that scope's error, reported by its worker.
+
+    Below ``--min-free-gb`` the parent asks which successors ``--resume``
+    keeps; that question must not stop the run before any worker reports.
+    """
+    from axiom_corpus.corpus import resolver
+    from scripts.repro import hollow_root_successors as script
+
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "nycrr", "manifests/xx.yaml")
+    base = tmp_path / "data/corpus"
+    for name, path in _scope_paths(base, spec.version).items():
+        if name == "sources":
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("[]")
+    runs: list[object] = []
+    monkeypatch.setattr(resolver, "ensure_corpus_paths", lambda paths, **_kw: None)
+    monkeypatch.setattr(script, "select_specs", lambda _names: (spec,))
+    monkeypatch.setattr(script, "_free_gb", lambda _path: 0.0)
+    monkeypatch.setattr(script, "_worker_init", lambda _cache: None)
+    monkeypatch.setattr(
+        script,
+        "_worker",
+        lambda spec, *args: runs.append(args[-1]) or {"scope": spec.key, "deferred": "test"},
+    )
+
+    script.main(["build", "--base", str(base), "--resume", "--min-free-gb", "1"])
+
+    assert runs == [False]
 
 
 def test_a_worker_whose_inputs_were_not_fetched_defers_even_after_freeing_disk(
