@@ -216,6 +216,15 @@ Rules the watcher keeps:
   editions are probed: an older successor is history, which the corpus may
   hold at a URL without a year. `edition_probes.exclude` lists URLs whose
   "years" are bill, bulletin or chapter numbers.
+- `edition_probes.templates` covers editions that are a two-digit year,
+  which the four-digit probe cannot see. Each template is a regular
+  expression with a `yy` group and the next edition's URL, formatted with
+  the match's groups, `yy`, `yyyy` and `posted` (`yyyy` plus `posted_lag`,
+  the year the next edition is posted). The only template so far is
+  Alabama's Form 40 files: tax year 2024 is
+  `uploads/2025/01/24f40bk.pdf`, tax year 2025 is
+  `uploads/2026/01/25f40bk.pdf`. Only the newest held edition of each file
+  is probed, and only when the next one is posted this year or next year.
 - An edition that the corpus already replaced is not requested. Two held
   documents are editions of one document when their `source_id`s differ only
   in a year token (`2026`, `fy2026`, `ffy2026`, `py2026`, ...). The older

@@ -41,6 +41,15 @@ edition_probes:
     - '(?i)/bills?/|billstatus|/\d{4}RS/|/cf_pdf/|/Session/\d{4}/'
     - '/BPB/\d{4}-\d+\.pdf'
     - 'Medicaid_PM_\d{4}\.pdf'
+  # Files whose edition is a two-digit year, which the four-digit probe does
+  # not see. `next` takes the match's named groups and yy, yyyy (the next
+  # edition) and posted (yyyy + posted_lag). Alabama uploads each Form 40 file
+  # for tax year YY in January of the next year: uploads/2025/01/24f40bk.pdf,
+  # then uploads/2026/01/25f40bk.pdf.
+  templates:
+    - match: '^https://www\.revenue\.alabama\.gov/wp-content/uploads/\d{4}/\d{2}/(?P<yy>\d{2})(?P<name>f40[a-z_]*)\.pdf$'
+      next: 'https://www.revenue.alabama.gov/wp-content/uploads/{posted}/01/{yy}{name}.pdf'
+      posted_lag: 1
 # Program of a manifest: the first pattern that matches its file name. A state
 # bundle that spans programs (for example benefits-w6, health-w6) is its own
 # group, and a manifest no pattern matches is "other".

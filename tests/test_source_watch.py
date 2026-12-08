@@ -832,6 +832,87 @@ def test_next_edition_url_shifts_edition_years_but_not_publication_dates() -> No
         assert next_edition_url(dated) is None, dated
 
 
+AL_BOOKLET_TY2024 = "https://www.revenue.alabama.gov/wp-content/uploads/2025/01/24f40bk.pdf"
+AL_BOOKLET_TY2025 = "https://www.revenue.alabama.gov/wp-content/uploads/2026/01/25f40bk.pdf"
+AL_TEMPLATE = {
+    "match": r"^https://www\.revenue\.alabama\.gov/wp-content/uploads/\d{4}/\d{2}/"
+    r"(?P<yy>\d{2})(?P<name>f40[a-z_]*)\.pdf$",
+    "next": "https://www.revenue.alabama.gov/wp-content/uploads/{posted}/01/{yy}{name}.pdf",
+    "posted_lag": 1,
+}
+
+
+def _with_templates(repo: Path, held: dict[str, str]) -> None:
+    _with_edition_probes(repo, held)
+    registry = yaml.safe_load((repo / "manifests/source-watch/all.yaml").read_text())
+    registry["edition_probes"]["templates"] = [AL_TEMPLATE]
+    _write(repo / "manifests/source-watch/all.yaml", yaml.safe_dump(registry))
+
+
+def test_a_two_digit_year_template_gives_the_next_edition(tmp_path: Path) -> None:
+    _write(
+        tmp_path / "r.yaml",
+        yaml.safe_dump(
+            {
+                "schema_version": "axiom-corpus/source-watch-registry/v1",
+                "program": "X",
+                "edition_probes": {"enabled": True, "templates": [AL_TEMPLATE]},
+            }
+        ),
+    )
+    (template,) = load_registry(tmp_path / "r.yaml").edition_templates
+    assert template.next_edition(AL_BOOKLET_TY2024) == (2025, AL_BOOKLET_TY2025)
+    assert template.next_edition(
+        "https://www.revenue.alabama.gov/wp-content/uploads/2022/06/09f40abk.pdf"
+    ) == (2010, "https://www.revenue.alabama.gov/wp-content/uploads/2011/01/10f40abk.pdf")
+    assert template.next_edition("https://www.revenue.alabama.gov/forms/f40.pdf") is None
+    # The four-digit probe leaves this URL alone: 2025/01 is an upload month.
+    assert next_edition_url(AL_BOOKLET_TY2024) is None
+
+    _write(
+        tmp_path / "bad.yaml",
+        yaml.safe_dump(
+            {
+                "schema_version": "axiom-corpus/source-watch-registry/v1",
+                "program": "X",
+                "edition_probes": {
+                    "enabled": True,
+                    "templates": [{"match": r"(\d{2})f40\.pdf", "next": "x"}],
+                },
+            }
+        ),
+    )
+    with pytest.raises(ValueError, match="group 'yy'"):
+        load_registry(tmp_path / "bad.yaml")
+
+
+def test_a_two_digit_year_edition_posted_is_newer_available(all_repo: Path) -> None:
+    _with_templates(all_repo, {"al-40bk-2024": AL_BOOKLET_TY2024})
+    routes = _all_routes()
+    routes[("HEAD", AL_BOOKLET_TY2024)] = _pdf(AL_BOOKLET_TY2024, 400)
+    routes[("HEAD", AL_BOOKLET_TY2025)] = _pdf(AL_BOOKLET_TY2025, 520)
+    report, _ = _run_all(all_repo, routes)
+    (finding,) = _row(report, "us-ny")["findings"]
+    assert finding["kind"] == "next_edition"
+    assert finding["url"] == AL_BOOKLET_TY2025
+    assert finding["detail"].startswith("a 2025 edition of al-40bk-2024 is posted")
+
+
+def test_a_two_digit_year_edition_already_held_is_not_probed(all_repo: Path) -> None:
+    _with_templates(
+        all_repo, {"al-40bk-2024": AL_BOOKLET_TY2024, "al-40bk-2025": AL_BOOKLET_TY2025}
+    )
+    routes = _all_routes()
+    routes[("HEAD", AL_BOOKLET_TY2024)] = _pdf(AL_BOOKLET_TY2024, 400)
+    routes[("HEAD", AL_BOOKLET_TY2025)] = _pdf(AL_BOOKLET_TY2025, 400)
+    report, _ = _run_all(all_repo, routes)
+    # Only the newest held edition is probed: tax year 2026, posted in 2027.
+    (probe,) = [c for c in report["checks"] if c["kind"] == "edition_probe"]
+    assert probe["url"] == "https://www.revenue.alabama.gov/wp-content/uploads/2027/01/26f40bk.pdf"
+    assert probe["result"] == "not_posted"
+    assert not _row(report, "us-ny")["findings"]
+
+
 def test_a_next_edition_posted_at_a_new_url_is_newer_available(all_repo: Path) -> None:
     _with_edition_probes(all_repo, {"it201-2025": FORM_2025})
     routes = _all_routes()

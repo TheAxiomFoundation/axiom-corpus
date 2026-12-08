@@ -283,6 +283,33 @@ class WatchUrl:
 
 
 @dataclass(frozen=True)
+class EditionTemplate:
+    """A held file whose edition is a two-digit year, and the URL of the next one.
+
+    ``match`` must name a group ``yy``. ``next`` is formatted with the match's
+    named groups and with ``yy`` (the next edition, two digits), ``yyyy`` (the
+    next edition, four digits) and ``posted`` (``yyyy`` plus ``posted_lag``,
+    the year the next edition is posted). Alabama's Form 40 booklet for tax
+    year 2024 is ``uploads/2025/01/24f40bk.pdf``; the next is
+    ``uploads/2026/01/25f40bk.pdf``.
+    """
+
+    match: re.Pattern[str]
+    next: str
+    posted_lag: int = 0
+
+    def next_edition(self, url: str) -> tuple[int, str] | None:
+        """The next edition's year and URL, or None when ``url`` does not match."""
+        found = self.match.search(url)
+        if found is None:
+            return None
+        year = 2000 + int(found.group("yy")) + 1
+        values = {key: value or "" for key, value in found.groupdict().items()}
+        values.update(yy=f"{year % 100:02d}", yyyy=str(year), posted=str(year + self.posted_lag))
+        return year, self.next.format(**values)
+
+
+@dataclass(frozen=True)
 class Registry:
     path: str
     program: str
@@ -303,6 +330,8 @@ class Registry:
     # URLs never probed: numbers that look like years but are bill, bulletin
     # or chapter numbers.
     edition_probe_exclude: tuple[re.Pattern[str], ...] = ()
+    # Held files whose edition is a two-digit year, with the next edition's URL.
+    edition_templates: tuple[EditionTemplate, ...] = ()
     # Per host, the class names or ids of page blocks that are page chrome
     # without a landmark role (a "related press releases" column). Their text
     # is not part of the page text.
@@ -336,6 +365,13 @@ class Registry:
             if urlparse(probe.template).netloc == host and probe.ca_certs:
                 return probe.ca_certs
         return ()
+
+
+def _edition_template(path: Path, item: Mapping[str, Any]) -> EditionTemplate:
+    pattern = re.compile(str(item["match"]))
+    if "yy" not in pattern.groupindex:
+        raise ValueError(f"{path}: edition template {item['match']!r} must name a group 'yy'")
+    return EditionTemplate(pattern, str(item["next"]), int(item.get("posted_lag") or 0))
 
 
 def load_registry(path: Path, repo: Path | None = None) -> Registry:
@@ -377,6 +413,7 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
     edition_probes = data.get("edition_probes") or {}
     if edition_probes and not isinstance(edition_probes, dict):
         raise ValueError(f"{path}: edition_probes must be a mapping")
+    templates = edition_probes.get("templates") or () if edition_probes.get("enabled") else ()
     extensions = (
         tuple(
             "." + str(ext).lower().lstrip(".")
@@ -402,6 +439,7 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
         edition_probe_exclude=tuple(
             re.compile(str(item)) for item in edition_probes.get("exclude") or ()
         ),
+        edition_templates=tuple(_edition_template(path, item) for item in templates),
         page_chrome={
             str(host).lower(): frozenset(str(name) for name in names or ())
             for host, names in (data.get("page_chrome") or {}).items()
@@ -797,6 +835,35 @@ class WatchRun:
                     )
                 )
 
+    def _template_jobs(
+        self, held: Sequence[HeldDocument], held_keys: set[str], floor: int, ceiling: int
+    ) -> list[tuple[HeldDocument, int, str]]:
+        """Next-edition probes from the registry's two-digit-year templates: one per
+        template and document, from its newest held edition, when the next one is
+        posted this year or next year and is not held."""
+        newest: dict[tuple[int, str], tuple[int, str, HeldDocument]] = {}
+        for doc in held:
+            for index, template in enumerate(self.registry.edition_templates):
+                found = template.next_edition(doc.source_url)
+                if found is None:
+                    continue
+                year, url = found
+                match = template.match.search(doc.source_url)
+                assert match is not None
+                # The document: the URL without its two-digit year and upload folder.
+                bare = doc.source_url[: match.start("yy")] + doc.source_url[match.end("yy") :]
+                key = (index, re.sub(r"/\d{4}/\d{2}/", "/", bare))
+                current = newest.get(key)
+                if current is None or year > current[0]:
+                    newest[key] = (year, url, doc)
+                break
+        jobs = []
+        for (index, _), (year, url, doc) in newest.items():
+            posted = year + self.registry.edition_templates[index].posted_lag
+            if floor <= posted <= ceiling and _url_key(url) not in held_keys:
+                jobs.append((doc, year, url))
+        return jobs
+
     def _probe_next_editions(self, held: Sequence[HeldDocument]) -> None:
         """HEAD the next edition of each held file whose URL carries a year.
 
@@ -837,6 +904,7 @@ class WatchRun:
             ):
                 continue
             jobs.append((doc, rank + 1, candidate))
+        jobs.extend(self._template_jobs(held, held_keys, floor, ceiling))
         jobs.sort(key=lambda job: job[2])
 
         def probe_one(
