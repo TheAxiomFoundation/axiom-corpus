@@ -489,7 +489,8 @@ def test_the_fetch_preflight_skips_only_entries_the_loop_cannot_place(
     for document_id in ("doc-b", "doc-w", "doc-x", "doc-y", "doc-z"):
         assert results[document_id]["parsed"] is False
         assert results[document_id]["resolution_class"] == "unrecoverable-parse"
-    assert "null byte" in " ".join(results["doc-w"]["issues"])
+    # "embedded null byte" on macOS, "embedded null character in path" on Linux.
+    assert "embedded null" in " ".join(results["doc-w"]["issues"])
     assert "unsafe path segment" in " ".join(results["doc-x"]["issues"])
     assert "proposed_version" in " ".join(results["doc-y"]["issues"])
 
