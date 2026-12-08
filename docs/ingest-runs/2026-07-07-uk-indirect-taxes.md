@@ -34,9 +34,14 @@ current for FY 2026-27; as-of / expression-date 2026-06-30):
   the colour (including) General Form licence fee is "£180.00" for 2026-27. Version
   `2026-07-07-uk-tvl-regs-2004`.
 
-Encoding: the composed policy pipelines rulespec-uk uk/policies/govuk/{vat,
-fuel-duty,tv-licence}.yaml re-inline the operative atoms from these provisions.
-The over-75 (100 per cent) and blind (50 per cent) TV concession rates and the
-temporary fuel duty reduction are administered / Budget-resolution values not in
-the consolidated legislation; they are supplied simulation inputs (matching the
-PolicyEngine parameters) rather than corpus-grounded literals.
+Encoding (as at this 2026-07-07 ingest): the composed policy pipelines
+rulespec-uk uk/policies/govuk/{vat, fuel-duty,tv-licence}.yaml re-inline the
+operative atoms from these provisions. The over-75 (100 per cent) and blind (50
+per cent) TV concession rates and the temporary fuel duty reduction are
+administered / Budget-resolution values not in the consolidated legislation;
+they are supplied simulation inputs (matching the PolicyEngine parameters)
+rather than corpus-grounded literals.
+Correction (2026-12-08): the fuel duty reduction is not a Budget-resolution
+value. The Treasury orders that make it are in the corpus from the 2026-09-27
+ingest, so it can be corpus-grounded once encoded (rulespec-uk#349); until
+then the module still takes it as a supplied input.

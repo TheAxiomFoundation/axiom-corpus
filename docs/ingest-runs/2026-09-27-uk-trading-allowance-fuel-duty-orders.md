@@ -157,20 +157,29 @@ publishes it.
   from asc/2026/7, which inserts "s. 168(6)(e) and word" and so touches s. 168,
   not Part 6A.
 
-### Announced, not enacted (2026-12-08)
+So the retained December searches identified no later amendment or
+continuation of the orders. They cannot rule out a differently titled or not
+yet indexed instrument. The December evidence holds no ITTOIA 2005 effects
+feed and no Finance Bill status check, so it says nothing new about Part 6A
+Chapter 1 after 2026-09-27.
 
-Budget 2026 announced two changes that this ingest does not contain, because
-neither was law on 2026-12-08:
+### Announced after the snapshot (2026-12-08)
+
+Budget 2026 announced two changes after this ingest's 2026-09-27 snapshot. The
+ingested text contains neither, and the retained evidence identified no
+instrument making either:
 
 - Fuel duty: the government "will introduce legislation to extend the
   temporary 5 pence per litre (ppl) cut in the main rates of fuel duty ... from
   1 January 2027 until 30 June 2027", taking effect from 1 January 2027, and
   then uprate by RPI from 1 July 2027 (Budget 2026 OOTLAR, para. 2.18,
   https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar).
-  Until that legislation is made, SI 2026/164 art. 8 (55.95p from 1 January
-  2027) and the s. 6(1A) rates from 1 March 2027 are the law.
+  The searches above found no such instrument. As ingested, SI 2026/164
+  art. 8 sets 55.95p from 1 January 2027, and the s. 6(1A) rates apply from
+  1 March 2027.
 - Trading allowance: Finance Bill 2026-27 is to raise the allowance in
-  s. 783AD from £1,000 to £3,000 from 6 April 2027 (OOTLAR para. 1.5).
+  s. 783AD from £1,000 to £3,000 from 6 April 2027 (OOTLAR para. 1.5). No
+  retained evidence checks the Bill's progress.
 
 Each needs a new scope once its instrument is made.
 
@@ -205,11 +214,13 @@ point-in-time versions, as a separate scope.
 Three checks were run over all 47 rows. None of the scripts are committed;
 they live in the operator workspace.
 
-1. Against the archived CLML, with a separate parser. The parser walks each
-   provision's `P1` in document order and emits each `Text` element as a line
-   and each table as its rows. Footnote and commentary text is excluded. The
-   result must equal the body exactly, apart from whitespace. That catches
-   omissions, reorderings and misplaced table cells. All 47 rows passed. A
+1. Against the archived CLML, with a separate parser. The parser follows the
+   extractor's rendering: each provision's `Text` elements in document order,
+   one per line, then its tables in document order, as rows. Footnote and
+   commentary text is excluded. The result must equal the body exactly, apart
+   from whitespace. That catches omissions, reorderings within the prose or
+   the tables, and misplaced table cells. It does not test where a table sits
+   relative to the prose (see the extractor note below). All 47 rows passed. A
    negative control caught a dropped line, a changed cell and two swapped
    lines.
 2. Against the legislation.gov.uk HTML page, a separate rendering. Each
@@ -223,7 +234,12 @@ they live in the operator workspace.
 3. Independent verifiers for the first 39 rows, working from fresh fetches.
    They compared all 117 ITTOIA body lines with the section XML, in order.
    They compared every cell of Tables A to E with the live CLML, and
-   recomputed column (D) from columns (B) and (C) to 4 decimal places.
+   recomputed column (D) from columns (B) and (C) to 4 decimal places for
+   Tables A, B, D and E. Table C's column (D) cannot come from (B) and (C)
+   alone: its percentage addition is calculated by reference to the
+   underlying rate of duty (1979 Act s. 1(4)). The September record does not
+   say which rate the verifiers used, so this note claims no Table C
+   recomputation.
 
 ## Extractor behaviour an encoder should know
 
@@ -231,9 +247,11 @@ These are properties of the existing UK CLML extractor, not of this run:
 
 - Bodies omit the provision numbers: "(1)", "(a)" and the article number.
 - Table captions ("Table A", "Table D") are not carried. Tables are rendered as
-  Markdown after the provision's text, in source order. SI 2022/365 art. 3 and
-  SI 2026/164 art. 8 each carry two tables: the per-litre table (A or D) first,
-  then the road fuel gas table (B or E).
+  Markdown after all of the provision's text, in source order, wherever they
+  sit in the source. In SI 2026/164 art. 8 the CLML places Table D before the
+  road fuel gas paragraph; the row puts that paragraph first. SI 2022/365
+  art. 3 and SI 2026/164 art. 8 each carry two tables: the per-litre table (A
+  or D) first, then the road fuel gas table (B or E).
 - Footnotes and legislation.gov.uk annotations are not carried. Two cases
   matter here:
   - SI 2022/365 art. 4 has drafting footnotes on Table C. One, on the
@@ -300,9 +318,11 @@ on 2026-12-08, `corpus migrate --seed-cache` moved its 56 tracked corpus files
      `uk-rulespec-2026-11-02-uc-retirement-pension-income` (195 scopes on
      2026-12-08). It should not also carry `2026-06-01-uk-frs-microsim`, which
      has its own `.../783A` row; that selector does not.
-  2. Publish it. `publish.yml` runs `scripts/publish_corpus.py` when a selector
-     lands on `main`. That stages the rows and writes the signed release object
-     with its `content_sha256`. Activation for serving is a separate step (see
+  2. Publish it. Merging the selector does not start publication: an
+     operator dispatches `publish.yml` (`workflow_dispatch`, from `main`) with
+     the release name. It runs `scripts/publish_corpus.py`, which stages the
+     rows and writes the signed release object with its `content_sha256`.
+     Activation for serving is a separate step (see
      `docs/named-release-publication.md`).
   3. Rebind rulespec-uk's `.axiom/toolchain.toml` to the release name and
      `content_sha256`.
