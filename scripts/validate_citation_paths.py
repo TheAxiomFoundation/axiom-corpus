@@ -289,6 +289,8 @@ def _linked_dirs(top: Path) -> list[Path]:
     linked: list[Path] = []
     seen: set[str] = set()
     for dirpath, dirnames, _files in os.walk(top, followlinks=True):
+        # The glob never enters a hidden directory, so no lock applies through one.
+        dirnames[:] = [name for name in dirnames if not name.startswith(".")]
         real = os.path.realpath(dirpath)
         if real in seen:
             dirnames[:] = []  # a second way into the same directory, or a loop

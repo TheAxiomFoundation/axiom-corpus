@@ -358,12 +358,14 @@ def main() -> None:
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     config = SCOPES[args.key]
-    # Every refusal that needs no bytes comes before the first fetch: a key
-    # that renders from its locked XML refuses --xml, as build() does.
+    # Every refusal of the arguments comes before the first fetch: a key
+    # that renders from its locked XML refuses --xml and the others require
+    # it, as build() does.
     _require(
         args.xml is None or config["xml"] is not None,
         f"{args.key} renders from its locked XML; do not pass --xml",
     )
+    _require(args.xml is not None or config["xml"] is None, f"--xml is required for {args.key}")
     check_before_fetch(args.base, config["new"], {"--xml": args.xml})
     ensure_predecessor_scope(config["old"], args.base)
     if args.xml is not None:

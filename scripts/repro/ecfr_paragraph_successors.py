@@ -114,15 +114,20 @@ def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> 
     locked copy in another successor's sources, but a fetch of a file in the
     successor this run writes would place that successor's sources and make
     every later build refuse it, so such a value is refused too, whether it
-    names those sources as ``base`` spells them or through a link.
+    names those sources as ``base`` spells them, through a link, or in another
+    case (a case-insensitive volume, and the resolver, treat that as the same
+    file).
     """
     targets = successor_targets(base, new)
     _require(not any(target.exists() for target in targets.values()), "successor output already exists")
     sources = targets["sources"]
+
+    def within(path: Path, root: Path) -> bool:
+        return Path(str(path).casefold()).is_relative_to(Path(str(root).casefold()))
+
     for flag, path in inputs.items():
         inside = path is not None and (
-            path.absolute().is_relative_to(sources.absolute())
-            or path.resolve().is_relative_to(sources.resolve())
+            within(path.absolute(), sources.absolute()) or within(path.resolve(), sources.resolve())
         )
         _require(not inside, f"{flag} lies in the sources of the successor this run writes: {path}")
 
@@ -314,7 +319,7 @@ def main() -> None:
     parser.add_argument("--max-depth", type=int, default=None)
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
-    # Every refusal that needs no bytes comes before the first fetch.
+    # Every refusal of the arguments comes before the first fetch.
     policy = ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth)
     check_before_fetch(args.base, SCOPES[args.key]["new"], {"--evidence": args.evidence})
     ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)

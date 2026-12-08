@@ -539,6 +539,12 @@ def _worker_init(ocr_cache: str | None) -> None:
 
 
 def _free_gb(path: Path) -> float:
+    """Free disk at ``path``, or at its nearest existing parent.
+
+    A fresh checkout has no ``data/corpus`` until something is fetched.
+    """
+    while not path.exists() and path.parent != path:
+        path = path.parent
     return shutil.disk_usage(path).free / 1e9
 
 
@@ -574,6 +580,7 @@ def _worker(
     source_base: str,
     resume: bool = False,
     min_free_gb: float | None = None,
+    fetched: bool = True,
 ) -> dict[str, Any]:
     _OCR_STATS.hits = _OCR_STATS.misses = 0
     try:
@@ -594,7 +601,10 @@ def _worker(
                 return {"scope": spec.key, "original": spec.original_key, "skipped": "complete"}
             if state == "partial":
                 _remove_successor(spec, Path(base))
-        if min_free_gb is not None and _free_gb(Path(base)) < min_free_gb:
+        # The parent found free disk under the floor and fetched none of this
+        # scope's inputs. Removing a partial successor may have freed enough
+        # since, but the build would read sources that were never fetched.
+        if not fetched or (min_free_gb is not None and _free_gb(Path(base)) < min_free_gb):
             return {
                 "scope": spec.key,
                 "original": spec.original_key,
@@ -689,16 +699,20 @@ def cmd_build(args: argparse.Namespace) -> int:
     # the network (no-op without locks): an unfetched source directory would
     # read as empty. The paths keep the bases as given, not resolved, so a
     # `data/corpus` that is a link still carries its checkout's locks. Below
-    # `--min-free-gb` a worker defers its scope before reading anything, unless
-    # `--resume` keeps the successor, so only those comparisons are fetched.
+    # `--min-free-gb` here, only the comparisons of successors that `--resume`
+    # keeps are fetched, and every other worker defers its scope unread, even
+    # if removing a partial successor frees enough disk.
     spelled_base = args.base.absolute()
     spelled_source = (args.source_base or args.base).absolute()
     below_floor = args.min_free_gb is not None and _free_gb(base) < args.min_free_gb
+    fetched = [
+        not below_floor or (args.resume and _kept_on_resume(spec, spelled_base)) for spec in specs
+    ]
     ensure_corpus_paths(
         [
             path.absolute()
-            for spec in specs
-            if not below_floor or (args.resume and _kept_on_resume(spec, spelled_base))
+            for spec, fetch in zip(specs, fetched, strict=True)
+            if fetch
             for path in build_reads(spec, spelled_base, spelled_source, resume=args.resume)
         ]
     )
@@ -706,9 +720,9 @@ def cmd_build(args: argparse.Namespace) -> int:
     ocr_cache = str(args.ocr_cache) if args.ocr_cache else None
     if args.workers <= 1:
         _worker_init(ocr_cache)
-        for spec in specs:
+        for spec, fetch in zip(specs, fetched, strict=True):
             results.append(
-                _worker(spec, str(base), str(source_base), args.resume, args.min_free_gb)
+                _worker(spec, str(base), str(source_base), args.resume, args.min_free_gb, fetch)
             )
             print(json.dumps(results[-1]), flush=True)
     else:
@@ -717,9 +731,15 @@ def cmd_build(args: argparse.Namespace) -> int:
         ) as pool:
             futures = [
                 pool.submit(
-                    _worker, spec, str(base), str(source_base), args.resume, args.min_free_gb
+                    _worker,
+                    spec,
+                    str(base),
+                    str(source_base),
+                    args.resume,
+                    args.min_free_gb,
+                    fetch,
                 )
-                for spec in specs
+                for spec, fetch in zip(specs, fetched, strict=True)
             ]
             for future in as_completed(futures):
                 results.append(future.result())

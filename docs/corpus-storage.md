@@ -266,10 +266,11 @@ separate command (`axiom_corpus.corpus.resolver`):
   the fetch command. `validate_citation_paths.py` checks the tree against the
   locks of every checkout it reaches: the directory it is given, as spelled
   and after each symlink on the way is followed in turn, and every symlinked
-  directory below it, since its scan follows links. So a provisions directory
-  in another checkout, named there, linked to it directly or through a third
-  checkout, or linked in below, is checked against each of their locks. The
-  hint names a `corpus fetch --path` command per checkout, with the path
+  directory below it, since its scan follows links (it never enters a hidden
+  directory, so none of those counts). So a provisions directory in another
+  checkout, named there, linked to it directly or through a third checkout,
+  or linked in below, is checked against each of their locks. The hint names
+  a `corpus fetch --path` command per checkout and path prefix, with the path
   relative to that checkout and `--repo` when it is not the working directory.
   `analytics` requires only the versions its `--version`
   glob and `<version>-*` parts match, limited to its `--jurisdiction` and
@@ -318,8 +319,9 @@ separate command (`axiom_corpus.corpus.resolver`):
     chosen key takes the flag at all, run before the fetch, so a value they
     refuse fetches nothing. A flag that no locked file could pass, such as a
     cache directory, a work order or a release object outside `data/corpus`,
-    fetches nothing. Only the file a flag names is fetched
-    (`fetch_locked_file`), so a directory value fetches nothing below it.
+    fetches nothing. A flag's value is fetched as one file
+    (`fetch_locked_file`), so a directory value fetches nothing below it; a
+    file in a scope's sources brings that scope's whole sources directory.
   - A new script that reads protected files follows the same pattern.
 - Three kinds of script are exceptions:
   - `check_ccdf_plan_held.py` fetches nothing. It answers from the locks and
@@ -338,21 +340,26 @@ separate command (`axiom_corpus.corpus.resolver`):
     present. So a locked successor that is not fetched is rebuilt.
     `hollow_root_successors.py build --resume` counts it as absent, and one
     with some of its four artifacts not fetched as partial, which it removes
-    and rebuilds. One with all four present and its sources directory partly
-    fetched counts as complete: the run tops those sources up from the lock
-    and keeps the successor once they match the retained bytes. A later
+    and rebuilds (below `--min-free-gb`, removes and defers). One with all
+    four present and its sources directory partly fetched counts as
+    complete: the run tops those sources up from the lock and keeps the
+    successor once they match the retained bytes. A later
     `corpus fetch --verify` or `corpus status --verify` reports any rebuilt
     file whose bytes differ from the lock as modified; without `--verify`,
     only a file whose size differs is reported (see Fetch above).
     `hollow_root_successors.py build` fetches before any worker starts,
-    through `--base` as given rather than resolved, and below `--min-free-gb`
-    only for a successor `--resume` keeps, since a worker defers its scope
-    there before reading anything. Fetching one source file places its
-    scope's whole sources directory, so the eCFR successor builders refuse a
-    flag value inside the sources of the successor they write. They make that
-    and their other checks that need no bytes (an existing successor, a flag
-    the key does not take, a bad policy value) before fetching the
-    predecessor or the flag's file.
+    through `--base` as given rather than resolved. Below `--min-free-gb`
+    when the run starts, it fetches only for a successor `--resume` keeps,
+    and every other worker defers its scope unread, even if removing a
+    partial successor frees enough disk. Fetching one source file places its
+    scope's whole sources directory, so the eCFR part 273 text and paragraph
+    successor builders (`ecfr_273_section_text_successors.py`,
+    `ecfr_paragraph_successors.py`) refuse a flag value inside the sources of
+    the successor they write, however it is spelled: as `--base` spells them,
+    through a link or in another case. They make that check and the others
+    on their arguments (an existing successor, a flag the key does not take
+    or requires, a bad policy value) before fetching the predecessor or the
+    flag's file; their checks of the predecessor's lock come after.
 - `ensure_corpus_paths`, `ensure_corpus_scopes`, `resolve_corpus_path` and
   `require_materialized` are the building blocks. Each checks each path in
   the checkout that names it (below), whatever the working directory, and

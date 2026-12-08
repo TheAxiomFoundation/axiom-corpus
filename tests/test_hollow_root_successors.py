@@ -518,7 +518,8 @@ def test_build_fetches_through_the_base_as_given_before_any_worker_runs(
     reading, so nothing is fetched for it; with fetching off, the fetch used
     to stop the run on a locked, absent original before any worker could
     defer. A complete successor that ``--resume`` keeps is still compared, so
-    its two sources are fetched either way.
+    its two sources are fetched either way. Each worker learns whether its
+    scope's inputs were fetched.
     """
     from axiom_corpus.corpus import resolver
     from scripts.repro import hollow_root_successors as script
@@ -545,7 +546,8 @@ def test_build_fetches_through_the_base_as_given_before_any_worker_runs(
     monkeypatch.setattr(
         script,
         "_worker",
-        lambda spec, *_args: events.append(("run", spec.key)) or {"scope": spec.key, "deferred": "test"},
+        lambda spec, *args: events.append(("run", spec.key, args[-1]))
+        or {"scope": spec.key, "deferred": "test"},
     )
 
     argv = ["build", "--base", str(base)]
@@ -558,4 +560,51 @@ def test_build_fetches_through_the_base_as_given_before_any_worker_runs(
         reads.append(_scope_paths(base, kept.original_version)["sources"])
     if resume:
         reads.append(_scope_paths(base, kept.version)["sources"])
-    assert events == [("fetch", reads), ("run", fresh.key), ("run", kept.key)]
+    assert events == [
+        ("fetch", reads),
+        ("run", fresh.key, not floor),
+        ("run", kept.key, resume or not floor),
+    ]
+
+
+def test_a_worker_whose_inputs_were_not_fetched_defers_even_after_freeing_disk(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Below the floor the parent fetches nothing for a scope it expects to defer.
+
+    A ``--resume`` worker that removes that scope's partial successor can find
+    free disk above the floor again; it must still defer, since a build would
+    read original sources that were never fetched.
+    """
+    from scripts.repro import hollow_root_successors as script
+
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "nycrr", "manifests/xx.yaml")
+    base = tmp_path / "data/corpus"
+    partial = _scope_paths(base, spec.version)
+    partial["sources"].mkdir(parents=True)
+    partial["inventory"].parent.mkdir(parents=True)
+    partial["inventory"].write_text("{}")
+    built: list[str] = []
+    monkeypatch.setattr(script, "_free_gb", lambda _path: 100.0)
+    monkeypatch.setattr(
+        script, "build_one", lambda spec, **_kw: built.append(spec.key) or {"scope": spec.key}
+    )
+
+    result = script._worker(spec, str(base), str(base), True, 1.0, False)
+
+    assert "deferred" in result and built == []
+    assert not any(path.exists() for path in partial.values())
+    # With its inputs fetched, the same worker builds.
+    assert "deferred" not in script._worker(spec, str(base), str(base), True, 1.0, True)
+    assert built == [spec.key]
+
+
+def test_free_disk_is_read_at_the_nearest_existing_parent(tmp_path: Path) -> None:
+    """A fresh checkout has no ``data/corpus`` before a fetch; ``--min-free-gb`` still works."""
+    import shutil
+
+    from scripts.repro import hollow_root_successors as script
+
+    free = script._free_gb(tmp_path / "checkout/data/corpus")
+
+    assert abs(free - shutil.disk_usage(tmp_path).free / 1e9) < 1.0

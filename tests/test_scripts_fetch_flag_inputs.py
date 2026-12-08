@@ -43,8 +43,9 @@ def test_ecfr_paragraph_successors_fetch_the_evidence_file(
 
     The build's refusals that need no bytes run before anything is fetched,
     the predecessor included: a bad policy value, an existing successor, and
-    a value inside the successor this run writes, whose fetch would place
-    that successor's sources and make every later run refuse.
+    a value inside the successor this run writes (as spelled, in another case
+    or through a link), whose fetch would place that successor's sources and
+    make every later run refuse.
     """
     from scripts.repro import ecfr_paragraph_successors as script
 
@@ -68,6 +69,12 @@ def test_ecfr_paragraph_successors_fetch_the_evidence_file(
     monkeypatch.setattr(sys, "argv", [*argv, f"{own}/ecfr-paragraph-ids/title-7-part-273.json"])
     with pytest.raises(ValueError, match="sources of the successor this run writes"):
         script.main()
+    # The same file spelled in another case, which a case-insensitive volume,
+    # and the resolver, take for the same file.
+    upper = own.replace("data/corpus/sources", "DATA/Corpus/Sources", 1)
+    monkeypatch.setattr(sys, "argv", [*argv, f"{upper}/ecfr-paragraph-ids/title-7-part-273.json"])
+    with pytest.raises(ValueError, match="sources of the successor this run writes"):
+        script.main()
     # The same file spelled through a link to the corpus directory.
     (tmp_path / "data/corpus").mkdir(parents=True)
     (tmp_path / "linked").symlink_to(tmp_path / "data/corpus", target_is_directory=True)
@@ -88,7 +95,9 @@ def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
 ) -> None:
     """snap-273 reads ``--xml`` (any locked copy with the pinned digest); recovery refuses it.
 
-    Both refusals run before anything is fetched, the predecessor included.
+    Each refusal runs before anything is fetched, the predecessor included:
+    snap-273 without ``--xml``, recovery with it, and a value inside the
+    successor this run writes.
     """
     from scripts.repro import ecfr_273_section_text_successors as script
     from scripts.repro import ecfr_paragraph_successors as shared
@@ -116,6 +125,9 @@ def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
 
     monkeypatch.setattr(sys, "argv", ["x", "--key", "recovery", "--xml", "part-273.xml"])
     with pytest.raises(ValueError, match="renders from its locked XML"):
+        script.main()
+    monkeypatch.setattr(sys, "argv", ["x", "--key", "snap-273"])
+    with pytest.raises(ValueError, match="--xml is required for snap-273"):
         script.main()
     assert calls == [tmp_path / "part-273.xml"]
     assert len(predecessors) == 1
@@ -171,6 +183,60 @@ def test_mn_extract_fetches_each_retained_file_after_checking_its_source_id(
     with pytest.raises(_StopAtFetchError):
         script.main()
     assert calls == [tmp_path / "kept/page.html"]
+
+
+def test_pdf_markup_check_fetches_each_input_as_one_file(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """``--pdf`` and ``--html`` are each fetched as the file named, never as a tree."""
+    from scripts import compare_pdf_amendment_markup_with_html as script
+
+    calls: list[Path] = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(script, "fetch_locked_file", lambda path: calls.append(Path(path)))
+    argv = ["--manifest", "absent.yaml", "--pdf", "kept/a.pdf", "--html", "kept/a.html"]
+    with pytest.raises(FileNotFoundError, match="absent.yaml"):
+        script.main(argv)
+    assert calls == [tmp_path / "kept/a.pdf", tmp_path / "kept/a.html"]
+
+
+def test_hts_chapter_50_edition_fetches_the_retained_source_as_one_file(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The retained Revision 15 JSON is fetched as the file named, never as a tree."""
+    from scripts.repro import us_hts_rev15_chapter50_edition as script
+
+    calls: list[Path] = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(script, "fetch_locked_file", _file_recorder(calls))
+    with pytest.raises(_StopAtFetchError):
+        script.ensure_corpus_inputs(Path("kept/rev15.json"))
+    assert calls == [tmp_path / "kept/rev15.json"]
+
+
+def test_hts_chapter_50_fixture_fetches_each_input_as_one_file(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The fixture probe fetches its retained source and each historical artifact by name."""
+    import runpy
+
+    from axiom_corpus.corpus import resolver
+
+    calls: list[Path] = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(resolver, "fetch_locked_file", lambda path: calls.append(Path(path)))
+    probe = Path(__file__).resolve().parents[1] / "scripts/probes/hts_ch50_signed_fixture.py"
+    argv = ["x", "--retained-source", "kept/rev15.json", "--binding", "binding.json"]
+    argv += ["--historical-artifact", "kept/a.jsonl", "--historical-artifact", "kept/b.jsonl"]
+    monkeypatch.setattr(sys, "argv", argv)
+    # Nothing is placed, so reading the first historical artifact fails.
+    with pytest.raises(FileNotFoundError, match="a.jsonl"):
+        runpy.run_path(str(probe), run_name="__main__")
+    assert calls == [
+        tmp_path / "kept/rev15.json",
+        tmp_path / "kept/a.jsonl",
+        tmp_path / "kept/b.jsonl",
+    ]
 
 
 def test_ecfr_paragraph_id_fetcher_fetches_the_output_it_reads_as_its_cache(
@@ -279,6 +345,11 @@ def test_ccdf_gate_does_not_pass_while_a_locked_policy_scope_is_unscanned(
     # Nor is it a plan scope, even one named like a plan version.
     (lock.parent / "._2026-10-12-ccdf-plan-fy2025-2027.json").write_bytes(b"\x00\x05\x16\x07")
     assert script.main() == 0
+    # Nor is a lock in a hidden folder, as loading the locks treats it.
+    trash = lock.parent.parent / ".trash/2026-10-12-ccdf-plan-fy2025-2027.json"
+    trash.parent.mkdir()
+    trash.write_text('{"files": []}\n')
+    assert script.main() == 0
     # A scope named for amendments is unscanned too: its rows can still hold the plan.
     amendments = lock.parent / "2026-10-12-ccdf-state-plan-amendments.json"
     amendments.write_text('{"files": []}\n')
@@ -298,7 +369,8 @@ def test_citation_path_check_follows_links_below_the_tree_and_through_a_chain(
 
     The scan's recursive glob follows links, so a jurisdiction directory
     linked into another checkout is scanned with that checkout's files, and a
-    tree reached through a middle checkout's link is that checkout's too.
+    tree reached through a middle checkout's link is that checkout's too. It
+    never enters a hidden directory, linked or not.
     """
     from scripts import validate_citation_paths as script
 
@@ -329,6 +401,12 @@ def test_citation_path_check_follows_links_below_the_tree_and_through_a_chain(
         str(middle.resolve() / v3),
         str(other.resolve() / v2),
     ]
+
+    # The glob never enters a hidden directory, so a hidden link brings in no checkout.
+    hidden = tmp_path / "hidden/data/corpus/provisions"
+    hidden.mkdir(parents=True)
+    (hidden / ".prev").symlink_to(other / "data/corpus/provisions", target_is_directory=True)
+    assert script.unfetched_locked_provisions(hidden) == []
 
 
 def test_citation_path_fetch_hint_is_a_command_that_selects_the_missing_files(

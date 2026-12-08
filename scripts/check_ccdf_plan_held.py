@@ -175,8 +175,10 @@ def holdings(repo_root: Path, jurisdiction: str) -> dict[str, Any]:
     candidates: dict[str, str | None] = {}
     lock_dir = repo_root / LOCK_ROOT / jurisdiction
     for lock in sorted(lock_dir.glob("*/*.json")) if lock_dir.is_dir() else []:
-        if lock.name.startswith("."):
-            continue  # hidden files (AppleDouble ._x.json, editor locks) are never locks
+        if lock.name.startswith(".") or lock.parent.name.startswith("."):
+            # Hidden files and folders (AppleDouble ._x.json, editor locks, a
+            # .trash folder) are never locks, as loading the locks treats them.
+            continue
         version = lock.name.removesuffix(".json")
         subfamily = _subfamily_of_version(version)
         if subfamily is not None:

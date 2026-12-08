@@ -37,9 +37,9 @@ from axiom_corpus.corpus.usc import (
 from axiom_corpus.parsers.us_ca.regulations import extract_paragraphs, parse_mpp_sections
 
 if __package__:
-    from .recover_ingest import assert_ecfr_recovery_supported
+    from .recover_ingest import assert_ecfr_recovery_supported, names_a_file
 else:
-    from recover_ingest import assert_ecfr_recovery_supported
+    from recover_ingest import assert_ecfr_recovery_supported, names_a_file
 
 REPO = Path(__file__).parents[1]
 FETCHED = REPO / "recovered-fetched"
@@ -1213,9 +1213,10 @@ def main() -> int:
             continue
     preflight: list[Path] = []
     for scope in sorted(written):
-        if any("\0" in part for part in scope):
-            # The store takes a NUL, but no file can be named with one: the
-            # loop's first write fails and records the entry as unparsed.
+        if not all(names_a_file(part) for part in scope):
+            # The store takes a NUL or a lone surrogate, but no file can be
+            # named with one: the loop's first write fails and records the
+            # entry as unparsed.
             continue
         try:
             scope_paths = (
