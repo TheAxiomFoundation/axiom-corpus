@@ -631,23 +631,46 @@ def select_specs(names: Sequence[str]) -> tuple[SuccessorSpec, ...]:
     return chosen
 
 
+def _original_reads(spec: SuccessorSpec, base: Path, source_base: Path) -> tuple[str, ...]:
+    """The artifacts of ``spec``'s original scope that ``build_one`` reads.
+
+    Every build lists the sources. The official-documents builder also reads
+    the inventory, the NYCRR builder nothing more. The composer reads the
+    inventory and provisions, and the coverage too when it copies the scope
+    into another base.
+    """
+    if spec.kind == "official-documents":
+        return ("sources", "inventory")
+    if spec.kind == "nycrr":
+        return ("sources",)
+    if base != source_base:
+        return ("sources", "inventory", "provisions", "coverage")
+    return ("sources", "inventory", "provisions")
+
+
 def cmd_build(args: argparse.Namespace) -> int:
     base = args.base.resolve()
     source_base = (args.source_base or args.base).resolve()
     specs = select_specs(args.scope)
     from axiom_corpus.corpus.resolver import ensure_corpus_paths
 
-    # Fetch every original scope before any worker lists its sources (no-op
-    # without locks): an unfetched source directory would read as empty.
-    ensure_corpus_paths(
-        [
-            path
-            for spec in specs
-            for path in _artifact_paths(
-                source_base, spec.jurisdiction, spec.document_class, spec.original_version
-            ).values()
-        ]
-    )
+    # Fetch what the builds read before any worker starts, since workers block
+    # the network (no-op without locks): an unfetched source directory would
+    # read as empty.
+    paths: list[Path] = []
+    for spec in specs:
+        original = _artifact_paths(
+            source_base, spec.jurisdiction, spec.document_class, spec.original_version
+        )
+        paths += [original[name] for name in _original_reads(spec, base, source_base)]
+        if args.resume and _existing_state(spec, base) == "complete":
+            # --resume keeps this successor and compares its sources.
+            paths.append(
+                _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.version)[
+                    "sources"
+                ]
+            )
+    ensure_corpus_paths(paths)
     results: list[dict[str, Any]] = []
     ocr_cache = str(args.ocr_cache) if args.ocr_cache else None
     if args.workers <= 1:

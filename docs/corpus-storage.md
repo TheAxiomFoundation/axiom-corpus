@@ -284,12 +284,14 @@ separate command (`axiom_corpus.corpus.resolver`):
   does the same. An input-root override outside the checkout skips fetching
   the overridden source files, but the CalFresh and full-schedule scripts
   still fetch the repository comparison inputs they read from the checkout.
-- Every other tracked script that reads protected files directly fetches
-  them before its first read, and before any write into the same scope
+- The other tracked scripts that read protected files directly fetch the
+  locked files they read before reading them, and before writing into a
+  scope they also read
   ([axiom-corpus#993](https://github.com/TheAxiomFoundation/axiom-corpus/pull/993)
-  audited all of `scripts/` on 2026-11-13).
-  - Where the files a script reads are known after argument parsing, an
-    `ensure_corpus_inputs()` helper in `main()` fetches them.
+  audited `scripts/` at 2026-11-13 and again at 2026-12-07).
+  - Where the files a script reads are known once its arguments are parsed,
+    a fetch call in `main()` (often an `ensure_corpus_inputs()` helper)
+    fetches them.
   - Where they depend on the data (a work order, a queue, the tasks a snapshot
     selects, the scope a batch merges into), the fetch sits next to the read.
   - A script that calls `release_quality.validate_release` directly fetches
@@ -299,6 +301,22 @@ separate command (`axiom_corpus.corpus.resolver`):
     above, are unchanged. So are scripts that read only tracked manifests,
     caches outside `data/corpus`, R2 by key or the network.
   - A new script that reads protected files follows the same pattern.
+- Three kinds of script are exceptions:
+  - `check_ccdf_plan_held.py` fetches nothing. It answers from the locks and
+    ingest manifests, scans only the provisions already fetched, and lists
+    each locked `policy` scope it did not scan.
+  - `resolve_recovery_sibling_citations.py`, and
+    `repro/resolve_us_co_8_ccr_1403_1.py`, which shares its check, run in
+    axiom-encode's environment, which cannot import the resolver. They stop
+    and print a `corpus fetch --paths-from` command for the provisions they
+    lack.
+  - Reproductions and successor builders regenerate a successor at its own
+    locked paths. They fetch their inputs, not the successor they write,
+    and their check that a successor already exists looks only at the files
+    present. So a locked successor that is not fetched is rebuilt; a later
+    fetch then reports any file whose bytes differ as modified (see Fetch
+    above). When an input sits in the successor's own sources directory,
+    that whole directory comes with it, as for any source file.
 - `ensure_corpus_paths`, `ensure_corpus_scopes`, `resolve_corpus_path` and
   `require_materialized` are the building blocks. Each checks each path in
   the checkout that names it (below), whatever the working directory, and
@@ -595,10 +613,11 @@ Preconditions for the switch:
 
 The other scripts under `scripts/` were not a precondition. The switch merged
 on 2026-09-30 ([axiom-corpus#774](https://github.com/TheAxiomFoundation/axiom-corpus/pull/774)),
-and they were wired afterwards
+and the 39 scripts that still read protected files without fetching them
+changed afterwards
 ([axiom-corpus#993](https://github.com/TheAxiomFoundation/axiom-corpus/pull/993)).
-Each of them fails on missing input, or reads an unfetched scope as empty, only
-when someone runs it by hand. CI and the release path do not depend on them.
+They run only by hand: no workflow calls them, and neither `src/` nor any
+script a workflow runs imports them.
 
 Open branches that add corpus files merge `main` after the switch and run
 `corpus migrate`, which moves their added files into locks.

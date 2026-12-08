@@ -727,14 +727,14 @@ def test_repro_script_fetches_the_locked_inputs_it_reads_and_not_its_outputs(
 
 
 def test_scripts_fetch_the_locked_inputs_they_read_before_reading(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, capsys
 ) -> None:
     """Two scripts that read corpus files directly fetch exactly those files first.
 
     ``bind_inventory_source_hashes`` fetches in ``main()`` and failed on an
     unfetched inventory. ``build_tax_forms_manifests._coverage_class`` lists a
     coverage directory and silently answered None for a locked scope that was
-    not fetched.
+    not fetched; it fetches only the coverage files of the version it looks for.
     """
     from axiom_corpus.corpus import resolver as corpus_resolver
     from scripts import bind_inventory_source_hashes as bind
@@ -753,12 +753,14 @@ def test_scripts_fetch_the_locked_inputs_they_read_before_reading(
         "data/corpus/coverage/us-zz/guidance/v2.json": b'{"complete": true}\n',
     }
     # Neither script reads these: the selected scope's provisions and coverage,
-    # a scope the release does not select, and the form scope's provisions.
+    # a scope the release does not select, the form scope's provisions, and
+    # the coverage of another version in the jurisdiction the lookup lists.
     unread = {
         f"data/corpus/provisions/{selected}.jsonl": b'{"citation_path": "nz/statute/a"}\n',
         f"data/corpus/coverage/{selected}.json": b'{"complete": true}\n',
         "data/corpus/inventory/nz/statute/2026-07-11.json": b'{"items": []}\n',
         "data/corpus/provisions/us-zz/form/v1.jsonl": b'{"citation_path": "us-zz/form/a"}\n',
+        "data/corpus/coverage/us-zz/form/v0.json": b'{"complete": true}\n',
     }
     files = {**bind_inputs, **form_coverage, **unread}
     repo = _init_repo(tmp_path / "repo")
@@ -796,15 +798,20 @@ def test_scripts_fetch_the_locked_inputs_they_read_before_reading(
         write_lock(repo, _scope_lock({p: d for p, d in files.items() if scope_for_path(p) == scope}, scope))
     use_fresh_resolver()
 
-    # Unfetched, the script's read fails; after its fetch it binds the hash.
+    # Unfetched, the script's read fails; main() fetches first, then binds the hash.
     with pytest.raises(FileNotFoundError):
         bind.bind_inventory_source_hashes(repo, release)
-    bind.ensure_corpus_inputs(repo, release)
+    monkeypatch.setattr(
+        "sys.argv",
+        ["bind_inventory_source_hashes.py", "--repo-root", str(repo), "--release", str(release)],
+    )
+    capsys.readouterr()
+    assert bind.main() == 0
+    result = json.loads(capsys.readouterr().out)
     assert present() == set(bind_inputs)
-    result = bind.bind_inventory_source_hashes(repo, release)
     assert result["bound_items"] == 1 and result["changed_scopes"] == [selected]
 
-    # The listed coverage directory is completed before it is read.
+    # Each lookup fetches the coverage files of its version before listing them.
     assert tax_forms._coverage_class("us-zz", "v1") == "form"
     assert tax_forms._coverage_class("us-zz", "v2") == "guidance"
     assert present() == set(bind_inputs) | set(form_coverage)
