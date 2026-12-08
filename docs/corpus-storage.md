@@ -313,9 +313,11 @@ separate command (`axiom_corpus.corpus.resolver`):
   - Reproductions and successor builders regenerate a successor at its own
     locked paths. They fetch their inputs, not the successor they write,
     and their check that a successor already exists looks only at the files
-    present. So a locked successor that is not fetched is rebuilt; a later
-    fetch then reports any file whose bytes differ as modified (see Fetch
-    above). When an input sits in the successor's own sources directory,
+    present. So a locked successor that is not fetched is rebuilt. A later
+    `corpus fetch --verify` or `corpus status --verify` reports any rebuilt
+    file whose bytes differ from the lock as modified; without `--verify`,
+    only a file whose size differs is reported (see Fetch above). When an
+    input sits in the successor's own sources directory,
     that whole directory comes with it, as for any source file.
 - `ensure_corpus_paths`, `ensure_corpus_scopes`, `resolve_corpus_path` and
   `require_materialized` are the building blocks. Each checks each path in

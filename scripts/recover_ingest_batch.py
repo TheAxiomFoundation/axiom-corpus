@@ -1188,31 +1188,35 @@ def main() -> int:
     # writes into (no-op without locks): the scope's sources directory, which
     # is listed into its ingest manifest, and, unless an assembled replacement
     # rewrites the scope, the inventory and provisions merged below. An
-    # unfetched scope would read as empty.
+    # unfetched scope would read as empty. The scope is derived as the loop
+    # below derives it; an entry the loop cannot place (a missing or unsafe
+    # scope part) fails there, is recorded as unparsed and writes nothing, so
+    # it is skipped here rather than aborting the batch.
     written: dict[ScopeKey, bool] = {}
     for document_id in files:
         if document_id in previously_parsed and document_id not in REPROCESS:
             continue
-        planned = _planned_scope(entries[document_id])
-        if planned is not None:
-            replaced = document_id in ASSEMBLED_SCOPE_REPLACEMENTS
-            written[planned] = written.get(planned, False) or replaced
-    ensure_corpus_paths(
-        [
-            path.absolute()
-            for scope, replaced in sorted(written.items())
-            for path in (
-                (store.source_path(*scope, ""),)
-                if replaced
-                else (
-                    store.source_path(*scope, ""),
-                    store.inventory_path(*scope),
-                    store.provisions_path(*scope),
-                )
+        entry = entries[document_id]
+        try:
+            planned = (
+                str(entry["jurisdiction"]),
+                str(entry["document_class"]),
+                str(entry["proposed_version"]),
             )
-        ],
-        repo=REPO,
-    )
+        except KeyError:
+            continue
+        replaced = document_id in ASSEMBLED_SCOPE_REPLACEMENTS
+        written[planned] = written.get(planned, False) or replaced
+    preflight: list[Path] = []
+    for scope, replaced in sorted(written.items()):
+        try:
+            scope_paths = [store.source_path(*scope, "")]
+            if not replaced:
+                scope_paths += [store.inventory_path(*scope), store.provisions_path(*scope)]
+        except ValueError:
+            continue
+        preflight.extend(path.absolute() for path in scope_paths)
+    ensure_corpus_paths(preflight, repo=REPO)
     scoped_items: dict[tuple[str, str, str], list[SourceInventoryItem]] = defaultdict(list)
     scoped_records: dict[tuple[str, str, str], list[ProvisionRecord]] = defaultdict(list)
     scoped_artifacts: dict[tuple[str, str, str], list[Path]] = defaultdict(list)

@@ -710,8 +710,9 @@ def test_subcommands_fetch_the_locked_files_they_read(
     """On a checkout holding locks but no corpus bytes, each subcommand fetches its inputs.
 
     ``plan`` reads the committed provisions, ``snapshot`` the selected tasks'
-    PDFs and ``compare`` the plan's provisions again. Unfetched, the plan would
-    have no rows and the snapshot would record read errors.
+    PDFs and ``compare`` the plan's provisions again. Unfetched, building the
+    plan would fail to open the first locked provisions file, and the snapshot
+    would record read errors.
     """
     from axiom_corpus.corpus import resolver as corpus_resolver
     from axiom_corpus.corpus.content_store import ContentCache, content_key
