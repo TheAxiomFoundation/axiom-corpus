@@ -47,8 +47,6 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from axiom_corpus.corpus.resolver import ensure_corpus_paths
-
 REVISION = "r2026-10-13-hollow-roots"
 
 STATE_PLAN_JURISDICTIONS = (
@@ -637,6 +635,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     base = args.base.resolve()
     source_base = (args.source_base or args.base).resolve()
     specs = select_specs(args.scope)
+    from axiom_corpus.corpus.resolver import ensure_corpus_paths
+
     # Fetch every original scope before any worker lists its sources (no-op
     # without locks): an unfetched source directory would read as empty.
     ensure_corpus_paths(
@@ -868,6 +868,8 @@ def compare_scope(
 def cmd_compare(args: argparse.Namespace) -> int:
     specs = select_specs(args.scope)
     left_base, right_base = args.left_base.resolve(), args.right_base.resolve()
+    from axiom_corpus.corpus.resolver import ensure_corpus_paths
+
     # Both sides are inputs here: fetch them (no-op without locks).
     ensure_corpus_paths(
         [

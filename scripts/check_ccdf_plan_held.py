@@ -24,6 +24,11 @@ reads, in this order:
 4. ``data/corpus/provisions/<jurisdiction>/<class>/<version>.jsonl``, when fetched -
    the exact citation paths, and any path under a variant spelling of the family root.
 
+A scope found only by step 4 (a plan held under a wave-named scope that no queue
+pointer names) is invisible until it is fetched. The report therefore lists every
+locked ``policy`` scope of the jurisdiction that it did not scan because it is not
+fetched, so "NOT HELD" never silently stands for "not fetched".
+
 The family root is ``<jurisdiction>/policy/acf/ccdf-plan/<plan-version>``. The plan,
 its amendments and its appendices are three sub-families under that root, so a plan
 collides only with a plan. The amendment version is in the path for some
@@ -204,12 +209,24 @@ def holdings(repo_root: Path, jurisdiction: str) -> dict[str, Any]:
     plan_scopes = [
         entry for entry in held if entry["subfamily"] in (SUBFAMILY_PLAN, "mixed")
     ]
+    # Plan citation paths sit under `<jurisdiction>/policy/...`, so only a policy
+    # scope can hold them; one that is locked but not fetched was not scanned.
+    policy_locks = lock_dir / "policy"
+    unscanned = [
+        scope
+        for lock in (sorted(policy_locks.glob("*.json")) if policy_locks.is_dir() else [])
+        if (scope := f"{jurisdiction}/policy/{lock.name.removesuffix('.json')}") not in candidates
+        and not (
+            repo_root / PROVISIONS_ROOT / jurisdiction / "policy" / f"{lock.stem}.jsonl"
+        ).is_file()
+    ]
     return {
         "jurisdiction": jurisdiction,
         "plan_text_held": bool(plan_scopes),
         "plan_scopes": [entry["scope"] for entry in plan_scopes],
         "scopes": held,
         "variant_citation_paths": variants,
+        "unscanned_scopes": unscanned,
     }
 
 
@@ -237,6 +254,14 @@ def _print_report(report: dict[str, Any]) -> None:
             "  Do not fetch or extract this plan before reading those scopes: a new "
             "scope writing the same citation paths collides with them."
         )
+    if report["unscanned_scopes"]:
+        print(
+            f"  not scanned, locked but not fetched ({len(report['unscanned_scopes'])} policy "
+            "scope(s)); a plan held under one of them shows only once it is fetched "
+            "(axiom-corpus-ingest corpus fetch <scope>):"
+        )
+        for scope in report["unscanned_scopes"]:
+            print(f"    {scope}")
 
 
 def main() -> int:

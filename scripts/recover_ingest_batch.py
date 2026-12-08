@@ -1184,6 +1184,35 @@ def main() -> int:
         assert_ecfr_recovery_supported(entries[document_id], base=BASE)
 
     store = CorpusArtifactStore(BASE)
+    # Fetch, before the first write, what this run reads from each scope it
+    # writes into (no-op without locks): the scope's sources directory, which
+    # is listed into its ingest manifest, and, unless an assembled replacement
+    # rewrites the scope, the inventory and provisions merged below. An
+    # unfetched scope would read as empty.
+    written: dict[ScopeKey, bool] = {}
+    for document_id in files:
+        if document_id in previously_parsed and document_id not in REPROCESS:
+            continue
+        planned = _planned_scope(entries[document_id])
+        if planned is not None:
+            replaced = document_id in ASSEMBLED_SCOPE_REPLACEMENTS
+            written[planned] = written.get(planned, False) or replaced
+    ensure_corpus_paths(
+        [
+            path.absolute()
+            for scope, replaced in sorted(written.items())
+            for path in (
+                (store.source_path(*scope, ""),)
+                if replaced
+                else (
+                    store.source_path(*scope, ""),
+                    store.inventory_path(*scope),
+                    store.provisions_path(*scope),
+                )
+            )
+        ],
+        repo=REPO,
+    )
     scoped_items: dict[tuple[str, str, str], list[SourceInventoryItem]] = defaultdict(list)
     scoped_records: dict[tuple[str, str, str], list[ProvisionRecord]] = defaultdict(list)
     scoped_artifacts: dict[tuple[str, str, str], list[Path]] = defaultdict(list)
@@ -1268,7 +1297,9 @@ def main() -> int:
         )
         if not replace_scope:
             # Rows already in a locked scope are merged below; an unfetched
-            # scope would read as empty and lose them on the rewrite.
+            # scope would read as empty and lose them on the rewrite. The
+            # preflight above fetched them, so this only covers a scope whose
+            # assembled replacement failed to parse.
             ensure_corpus_paths(
                 [inventory_path.absolute(), provisions_path.absolute()], repo=REPO
             )

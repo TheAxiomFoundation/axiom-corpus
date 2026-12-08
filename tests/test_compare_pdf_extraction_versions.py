@@ -702,3 +702,53 @@ def test_end_to_end_equal_snapshots_reproduce_every_committed_row(
     report, _ = compare(tmp_path, plan, records, records)
     assert report["rows"]["committed_rows_reproduced_on_neither"] == 1
     assert report["rows"]["committed_rows_reproduced_on_both"] == 1
+
+
+def test_subcommands_fetch_the_locked_files_they_read(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """On a checkout holding locks but no corpus bytes, each subcommand fetches its inputs.
+
+    ``plan`` reads the committed provisions, ``snapshot`` the selected tasks'
+    PDFs and ``compare`` the plan's provisions again. Unfetched, the plan would
+    have no rows and the snapshot would record read errors.
+    """
+    from axiom_corpus.corpus import resolver as corpus_resolver
+    from axiom_corpus.corpus.content_store import ContentCache, content_key
+    from axiom_corpus.corpus.resolver import CorpusResolver
+    from tests.test_corpus_storage import _remote
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    provisions_path = _corpus(repo)
+    pdf_path = repo / "data" / "corpus" / SOURCE_PATH
+    stored = {path: path.read_bytes() for path in (pdf_path, provisions_path)}
+    remote, _fake = _remote(
+        {content_key(hashlib.sha256(data).hexdigest()): data for data in stored.values()}
+    )
+    monkeypatch.delenv("AXIOM_CORPUS_NO_FETCH", raising=False)
+    resolver = CorpusResolver(repo, cache=ContentCache(tmp_path / "cache"), sources=[remote])
+    monkeypatch.setitem(corpus_resolver._RESOLVERS, repo.resolve(), resolver)
+    for path in stored:
+        path.unlink()
+
+    plan_path = tmp_path / "plan.jsonl"
+    assert main(["--root", str(repo), "plan", "--out", str(plan_path)]) == 0
+    assert provisions_path.read_bytes() == stored[provisions_path]
+    assert not pdf_path.exists()  # the plan reads no source
+    plan = [json.loads(line) for line in plan_path.read_text().splitlines()]
+    assert [task["kind"] for task in plan] == ["document", "pdf"]
+    assert plan[0]["rows"] == 3
+
+    snapshot = tmp_path / "snapshot.jsonl"
+    assert run_snapshot(plan, snapshot, root=repo, kinds={"document", "pdf"}) == 2
+    assert pdf_path.read_bytes() == stored[pdf_path]
+
+    provisions_path.unlink()
+    capsys.readouterr()
+    argv = ["--root", str(repo), "compare", "--plan", str(plan_path)]
+    argv += ["--locked", str(snapshot), "--candidate", str(snapshot)]
+    assert main(argv) == 0
+    report = json.loads(capsys.readouterr().out)
+    assert report["rows"]["committed_rows_reproduced_on_both"] == 2
+    assert report["pdfs"]["pages_compared"] == 2

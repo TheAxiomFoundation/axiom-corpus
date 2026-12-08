@@ -19,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from axiom_corpus.corpus.resolver import ensure_corpus_paths
+from axiom_corpus.corpus.resolver import ensure_corpus_paths, fetch_disabled
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_w6_federal_manifests as manifests  # noqa: E402
@@ -782,7 +782,10 @@ class ScopeReader:
             return self.cache[scope]
         jur, cls, version = scope.split("/", 2)
         local = self.base / "provisions" / jur / cls / f"{version}.jsonl"
-        ensure_corpus_paths([local.absolute()])
+        if not fetch_disabled():
+            # With fetching off, a locked file that is absent is read from its
+            # git blob below instead.
+            ensure_corpus_paths([local.absolute()])
         text: str | None = None
         if local.exists():
             text = local.read_text(encoding="utf-8")
