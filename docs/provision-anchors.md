@@ -18,7 +18,7 @@ the publisher actually asserts as identified nodes.
 | source | asserts to | example provision |
 |---|---|---|
 | USLM statutes | paragraph / clause | `us/statute/42/1397aa/a/1` |
-| eCFR | the **section** only | `us/regulation/7/273/9` (one row, 56 KB body) |
+| eCFR | the **section**; since 2026-12-03 also paragraphs that eCFR's own blocks confirm (see the last section) | `us/regulation/7/273/9` (one row, 56 KB body) |
 | manuals / PDFs | block / page | `us-ma/regulation/106-cmr/365/180/A` |
 
 Paragraph hierarchy *inside* a CFR section — `7 CFR 273.9(d)(6)(iii)` — is
@@ -291,3 +291,18 @@ its `version` names, or fails the foreign key if no row does.
   So `…/365/180/A` resolves. See the PR body for how this retires the two us-ma
   entries in `rulespec-us/known-dangling.yaml` (follow-up work lives in
   rulespec-us; this repo stays additive).
+
+## Paragraph rows confirmed by eCFR
+
+[`ecfr-paragraph-units.md`](./ecfr-paragraph-units.md) makes paragraph
+provision rows below an eCFR section where eCFR's own paragraph blocks, found
+in the section body by their text, confirm each paragraph's start, own text
+and end. It does not use this layer's parse. The granularity policy admits
+these rows since its 2026-12-03 amendment
+([`granularity-policy-proposal.md`](./granularity-policy-proposal.md) §6). A
+paragraph that eCFR does not confirm stays annotation in this layer. The
+default `generate-anchors` run does not parse those rows again; use
+`--asserted-parent <section>` to anchor them from their recorded spans as
+`machine_asserted`. The anchors artifacts and their extractor version are
+unchanged.
+

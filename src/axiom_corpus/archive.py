@@ -44,15 +44,17 @@ class AxiomArchive:
 
         Args:
             citation: USC citation string (e.g., "26 USC 32") or Citation object
-            as_of: Optional date for historical version
+            as_of: Optional historical date. SQLite and PostgreSQL reject it.
 
         Returns:
             Section object or None if not found
 
+        Raises:
+            UnsupportedAsOfError: If the backend cannot honor the supplied date.
+
         Example:
             >>> archive.get("26 USC 32")
             >>> archive.get("26 USC 32(a)(1)")
-            >>> archive.get("26 USC 32", as_of=date(2020, 1, 1))
         """
         if isinstance(citation, str):
             citation = Citation.from_string(citation)
