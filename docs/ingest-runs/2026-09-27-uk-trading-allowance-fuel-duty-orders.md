@@ -275,8 +275,18 @@ toward the `uppercase_segments` family in `scripts/validate_citation_paths.py`.
 `uk/statute/ukpga/2005/5/783A` already exists (scope
 `2026-06-01-uk-frs-microsim`, a Lex capture). The other 18 paths, 783AA to
 783AR, are new unique paths, so the baseline in `schema/citation-path.v1.json`
-rises from 16280 to 16298. The validator's live count on this branch is 16298.
-The order article paths are lowercase and do not affect any ratchet.
+rises by 18. Measured against main in September, it went from 16280 to 16298.
+After main merged in on 2026-12-08 the base is main 9cfbd5a9c's 20215, so the
+baseline is now 20233; the merged-tree scan runs in PR CI. The order article
+paths are lowercase and do not affect any ratchet.
+
+## Storage
+
+This ingest predates corpus lock files (axiom-corpus#774). When main merged in
+on 2026-12-08, `corpus migrate --seed-cache` moved its 56 tracked corpus files
+(718,953 bytes) into three lock files under `.axiom/corpus-locks/uk/`, and
+`corpus push --changed-since main` uploaded the 56 objects to R2.
+`corpus verify --remote --changed-since main` found none missing.
 
 ## Landing and next steps
 
@@ -286,9 +296,10 @@ The order article paths are lowercase and do not affect any ratchet.
   stay an ancestor of `main`.
 - The encoder can cite these scopes only after three more steps:
   1. Cut and merge a UK release selector that carries them, the next
-     `manifests/releases/uk-rulespec-*.json` after `uk-rulespec-2026-09-07`.
-     It should not also carry `2026-06-01-uk-frs-microsim`, which has its own
-     `.../783A` row.
+     `manifests/releases/uk-rulespec-*.json` after
+     `uk-rulespec-2026-11-02-uc-retirement-pension-income` (195 scopes on
+     2026-12-08). It should not also carry `2026-06-01-uk-frs-microsim`, which
+     has its own `.../783A` row; that selector does not.
   2. Publish it. `publish.yml` runs `scripts/publish_corpus.py` when a selector
      lands on `main`. That stages the rows and writes the signed release object
      with its `content_sha256`. Activation for serving is a separate step (see
