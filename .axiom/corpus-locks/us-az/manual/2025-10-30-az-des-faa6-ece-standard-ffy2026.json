@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "manual",
+  "version": "2025-10-30-az-des-faa6-ece-standard-ffy2026",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/manual/2025-10-30-az-des-faa6-ece-standard-ffy2026.json", "sha256": "69bfd174b7966bcfe85ae96c55feacd7f33b8bcb1d7c99d72ff3ceb30e3dc76c", "size": 341},
+    {"path": "data/corpus/inventory/us-az/manual/2025-10-30-az-des-faa6-ece-standard-ffy2026.json", "sha256": "d091e2c1d65971ce05ae61b8775f230cf618dfee5faa60fccdde2f8d14a45d54", "size": 4197},
+    {"path": "data/corpus/provisions/us-az/manual/2025-10-30-az-des-faa6-ece-standard-ffy2026.jsonl", "sha256": "5b88e5ec70b1594f7349c67959055a3189386d8769e7bd5bce6c78665c1eb46b", "size": 5387},
+    {"path": "data/corpus/sources/us-az/manual/2025-10-30-az-des-faa6-ece-standard-ffy2026/official-documents/az-des-faa6-na-expanded-categorical-eligibility-standard-ffy2026.html", "sha256": "ec0c4d8019937df32d7367dbea6e7c14cb19b6dce2d700f5f379af176daa8674", "size": 11797}
+  ]
+}
