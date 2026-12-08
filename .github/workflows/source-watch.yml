@@ -2,9 +2,10 @@ name: Source watch
 
 # Checks every program in manifests/source-watch/ for official releases newer
 # than the corpus copy (docs/source-watch.md). Report only: it reads public
-# publisher pages and this repository, writes a JSON report and a Markdown
-# status table as an artifact and the job summary, and never ingests, signs,
-# uploads to R2, writes Supabase, opens issues or posts comments.
+# publisher pages, this repository and (read only) the locked HTML pages in
+# R2, writes a JSON report and a Markdown status table as an artifact and the
+# job summary, and never ingests, signs, uploads to R2, writes Supabase, opens
+# issues or posts comments.
 on:
   schedule:
     # 13:17 UTC on the 1st of each month (8:17am EST). LIHEAP's 60-day update
@@ -72,6 +73,40 @@ jobs:
           path: consumers/policyengine-us
           sparse-checkout: policyengine_us/parameters
           persist-credentials: false
+
+      - name: Fetch the locked HTML pages (read only)
+        # The watcher compares each HTML page's text with its locked copy. This
+        # reads only those files from R2 with the read-only corpus token that CI
+        # already uses (docs/corpus-storage.md); --no-git and --no-cache stream
+        # verified bytes into data/corpus. Without the token, or if the fetch
+        # fails, the watcher compares pages with last month's report instead.
+        continue-on-error: true
+        env:
+          REGISTRY_INPUT: ${{ inputs.registry }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_CORPUS_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_CORPUS_READ_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -n "$REGISTRY_INPUT" ]; then
+            registries="manifests/source-watch/$(basename "$REGISTRY_INPUT")"
+          else
+            registries=$(ls manifests/source-watch/*.yaml)
+          fi
+          : > locked-html.txt
+          for registry in $registries; do
+            python -m axiom_corpus.corpus.source_watch --registry "$registry" \
+              --list-locked-html "locked-html-$(basename "$registry" .yaml).txt"
+            cat "locked-html-$(basename "$registry" .yaml).txt" >> locked-html.txt
+          done
+          sort -u -o locked-html.txt locked-html.txt
+          echo "Locked HTML pages to fetch: $(wc -l < locked-html.txt)"
+          if [ -z "$R2_ACCESS_KEY_ID" ]; then
+            echo "No read-only R2 token; pages are compared with last month's report."
+            exit 0
+          fi
+          axiom-corpus-ingest corpus fetch --paths-from locked-html.txt --no-git --no-cache --workers 32
 
       - name: Run the watcher
         env:

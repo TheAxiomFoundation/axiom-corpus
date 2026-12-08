@@ -16,6 +16,7 @@ from axiom_corpus.corpus.source_watch import (
     WatchRun,
     load_registry,
     next_edition_url,
+    page_text,
     parse_listing,
     render_markdown,
 )
@@ -883,3 +884,271 @@ def test_a_probe_answered_with_the_held_file_is_not_a_new_edition(all_repo: Path
     (check,) = [c for c in report["checks"] if c["kind"] == "edition_probe"]
     assert check["result"] == "not_posted"
     assert "held edition" in check["detail"]
+
+
+# -- HTML pages against their locked copy ---------------------------------------
+
+PAGE = "https://hhs.example.gov/tanf/standards.html"
+WORDS = " ".join(f"word{i}" for i in range(2_000))
+
+
+def _page(body: str) -> bytes:
+    return f"<html><body><h1>Standards</h1><p>{body}</p></body></html>".encode()
+
+
+def _locked_page(repo: Path, data: bytes | None, ext: str = "html", write: bool = True) -> None:
+    """A held page whose lock records ``data``; the bytes sit in data/corpus when ``write``."""
+    version, source_id = "2026-09-01", "tx-tanf-standards"
+    _write(
+        repo / "manifests/us-tx-tanf-standards.yaml",
+        yaml.safe_dump(
+            {"version": version, "documents": [_doc(source_id, "us-tx", "manual", PAGE, "m")]}
+        ),
+    )
+    body = data if data is not None else b""
+    path = f"data/corpus/sources/us-tx/manual/{version}/official-documents/{source_id}.{ext}"
+    lock = {
+        "schema_version": "axiom-corpus/corpus-lock/v1",
+        "jurisdiction": "us-tx",
+        "document_class": "manual",
+        "version": version,
+        "files": [
+            {
+                "path": path,
+                "sha256": hashlib.sha256(body).hexdigest(),
+                "size": len(body),
+                "git_blob": "0" * 40,
+            }
+        ],
+    }
+    _write(repo / ".axiom/corpus-locks/us-tx/manual" / f"{version}.json", json.dumps(lock))
+    if write:
+        (repo / path).parent.mkdir(parents=True, exist_ok=True)
+        (repo / path).write_bytes(body)
+
+
+def _page_routes(*bodies: bytes) -> dict:
+    routes = _all_routes()
+    routes[("HEAD", PAGE)] = _html(PAGE, "Mon, 02 Nov 2026 10:00:00 GMT")
+    responses = [
+        HttpResult(url=PAGE, status=200, headers={"Content-Type": "text/html"}, body=body)
+        for body in bodies
+    ]
+    routes[("GET", PAGE)] = responses
+    return routes
+
+
+def _page_check(report: dict) -> dict:
+    (check,) = [c for c in report["checks"] if c["url"] == PAGE]
+    return check
+
+
+@pytest.fixture
+def empty_cache(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("AXIOM_CORPUS_CACHE", str(tmp_path / "no-cache"))
+
+
+def test_page_text_that_differs_from_the_lock_twice_is_a_verified_change(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(all_repo, _page("Payment standard: $280"))
+    new = _page("Payment standard: $295")
+    report, fetcher = _run_all(all_repo, _page_routes(new, new))
+    check = _page_check(report)
+    assert check["result"] == "changed"
+    (finding,) = _row(report, "us-tx")["findings"]
+    assert finding["kind"] == "held_page_changed"
+    assert finding["confidence"] == "verified"
+    assert "'$280' -> '$295'" in finding["detail"]
+    assert fetcher.calls.count(("GET", PAGE)) == 2
+
+
+def test_page_text_equal_to_the_lock_is_unchanged_despite_markup(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(all_repo, _page("Payment standard: $280"))
+    same = b"<html><head><script>var t=1;</script></head><body><div><h1>Standards</h1>\n<p>Payment   standard: $280</p></div></body></html>"
+    report, fetcher = _run_all(all_repo, _page_routes(same))
+    assert _page_check(report)["result"] == "unchanged"
+    assert not _row(report, "us-tx")["findings"]
+    assert fetcher.calls.count(("GET", PAGE)) == 1
+
+
+def test_a_page_locked_as_pdf_bytes_is_a_lock_type_mismatch(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(all_repo, b"%PDF-1.6 binary", ext="pdf")
+    report, _ = _run_all(all_repo, _page_routes(_page("Payment standard: $280")))
+    check = _page_check(report)
+    assert check["result"] == "lock_type_mismatch"
+    assert check["detail"] == (
+        "the locked copy is a PDF, but the publisher now serves an HTML page"
+    )
+    assert "## Sources locked as another type (1)" in render_markdown(report)
+    assert not _row(report, "us-tx")["findings"]
+
+
+def test_a_page_rebuilt_per_request_with_a_tiny_difference_is_regenerated(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(all_repo, _page(f"{WORDS} served at 10:00"))
+    first, second = _page(f"{WORDS} served at 10:01"), _page(f"{WORDS} served at 10:02")
+    report, _ = _run_all(all_repo, _page_routes(first, second))
+    assert _page_check(report)["result"] == "regenerated"
+    assert not _row(report, "us-tx")["findings"]
+
+
+def test_a_page_rebuilt_per_request_with_a_large_difference_stays_unstable(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(all_repo, _page("Payment standard: $280"))
+    first, second = (
+        _page("Payment standard: $295 at 10:01"),
+        _page("Payment standard: $295 at 10:02"),
+    )
+    report, _ = _run_all(all_repo, _page_routes(first, second))
+    (finding,) = _row(report, "us-tx")["findings"]
+    assert finding["confidence"] == "unstable"
+
+
+def test_a_second_fetch_with_the_locked_text_clears_the_change(
+    all_repo: Path, empty_cache: None
+) -> None:
+    locked = _page("Payment standard: $280")
+    _locked_page(all_repo, locked)
+    report, _ = _run_all(all_repo, _page_routes(_page("Maintenance notice"), locked))
+    assert _page_check(report)["result"] == "unchanged"
+    assert not _row(report, "us-tx")["findings"]
+
+
+def test_a_page_without_locked_bytes_falls_back_to_the_previous_report(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(all_repo, _page("Payment standard: $280"), write=False)
+    report, _ = _run_all(all_repo, _page_routes(_page("Payment standard: $295")))
+    check = _page_check(report)
+    assert check["result"] == "first_seen"
+    assert not _row(report, "us-tx")["findings"]
+
+
+def test_locked_bytes_are_read_from_the_content_cache(
+    all_repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    locked = _page("Payment standard: $280")
+    _locked_page(all_repo, locked, write=False)
+    digest = hashlib.sha256(locked).hexdigest()
+    cache = tmp_path / "cache"
+    _write(cache / "objects/sha256" / digest[:2] / digest, "")
+    (cache / "objects/sha256" / digest[:2] / digest).write_bytes(locked)
+    monkeypatch.setenv("AXIOM_CORPUS_CACHE", str(cache))
+    report, _ = _run_all(all_repo, _page_routes(locked))
+    assert _page_check(report)["result"] == "unchanged"
+
+
+def test_list_locked_html_names_the_newest_locked_page(all_repo: Path, tmp_path: Path) -> None:
+    from axiom_corpus.corpus.source_watch import main
+
+    _locked_page(all_repo, _page("Payment standard: $280"))
+    out = tmp_path / "paths.txt"
+    code = main(
+        [
+            "--repo",
+            str(all_repo),
+            "--registry",
+            "manifests/source-watch/all.yaml",
+            "--list-locked-html",
+            str(out),
+        ]
+    )
+    assert code == 0
+    assert out.read_text() == (
+        "data/corpus/sources/us-tx/manual/2026-09-01/official-documents/tx-tanf-standards.html\n"
+    )
+
+
+def test_a_change_in_site_navigation_only_is_not_a_change(
+    all_repo: Path, empty_cache: None
+) -> None:
+    body = "<main><p>Payment standard: $280</p></main>"
+    _locked_page(all_repo, f"<html><body><nav>Home NAPA</nav>{body}</body></html>".encode())
+    live = f"<html><body><nav>Home CARB (NAPA)</nav><header>Banner</header>{body}<footer>Updated</footer></body></html>"
+    report, _ = _run_all(all_repo, _page_routes(live.encode()))
+    assert _page_check(report)["result"] == "unchanged"
+    assert not _row(report, "us-tx")["findings"]
+
+
+def test_a_previous_text_hash_under_another_text_rule_is_not_compared(
+    all_repo: Path, empty_cache: None
+) -> None:
+    previous = {
+        "checks": [
+            {
+                "kind": "held_source",
+                "url": TANF_PAGE,
+                "result": "unchanged",
+                "text_sha256": "0" * 64,
+            }
+        ]
+    }
+    report, _ = _run_all(all_repo, _all_routes(), previous=previous)
+    assert _tanf_check(report)["result"] == "first_seen"
+    assert not _row(report, "us-ga")["findings"]
+
+
+def test_a_page_whose_dates_only_differ_from_the_lock_is_not_a_change(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(
+        all_repo,
+        _page("Effective Dates:&nbsp;08/17/2026 Batch run: 08/17/2026 Payment standard: $280"),
+    )
+    live = _page("Effective Dates:&nbsp;12/04/2017 Batch run: 10/21/2026 Payment standard: $280")
+    report, _ = _run_all(all_repo, _page_routes(live))
+    check = _page_check(report)
+    assert check["result"] == "dates_only"
+    assert not _row(report, "us-tx")["findings"]
+
+
+def test_a_date_change_with_other_words_is_still_a_change(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(all_repo, _page("Rev: 08/17/2026 TN 76 05-26 Payment standard: $280"))
+    live = _page("Rev: 09/22/2026 TN 82 09-26 Payment standard: $280")
+    report, _ = _run_all(all_repo, _page_routes(live, live))
+    assert _page_check(report)["result"] == "changed"
+    (finding,) = _row(report, "us-tx")["findings"]
+    assert finding["confidence"] == "verified"
+
+
+def test_a_page_whose_spacing_and_dashes_only_differ_is_not_a_change(
+    all_repo: Path, empty_cache: None
+) -> None:
+    _locked_page(all_repo, _page("A&mdash;1811 Pro-Rata budgets (SI 02001.015) , $280"))
+    live = _page("A-1811 Pro Rata budgets ( SI 02001.015 ), $280")
+    report, _ = _run_all(all_repo, _page_routes(live))
+    check = _page_check(report)
+    assert check["result"] == "format_only"
+    assert not _row(report, "us-tx")["findings"]
+
+
+def test_a_decimal_point_change_is_not_format_only(all_repo: Path, empty_cache: None) -> None:
+    _locked_page(all_repo, _page("Multiplier: 1.5"))
+    live = _page("Multiplier: 15")
+    report, _ = _run_all(all_repo, _page_routes(live, live))
+    assert _page_check(report)["result"] == "changed"
+
+
+def test_page_text_drops_form_controls_and_hidden_blocks() -> None:
+    body = (
+        b"<html><body><div class='omni'><label for='q'>Search IRS tasks</label>"
+        b"<input id='q' type='search'><button>Clear</button>"
+        b"<div class='results' hidden><div>Suggestions</div></div></div>"
+        b"<p>Payment standard: $280<p>Shelter cap: $712"
+        b"<p hidden>a paragraph marked hidden is not skipped, it may be unclosed"
+        b"<div>Utility allowance: $451</div></body></html>"
+    )
+    assert page_text(body) == (
+        "Payment standard: $280 Shelter cap: $712 "
+        "a paragraph marked hidden is not skipped, it may be unclosed "
+        "Utility allowance: $451"
+    )

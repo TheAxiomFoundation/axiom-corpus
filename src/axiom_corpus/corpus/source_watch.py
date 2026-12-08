@@ -14,6 +14,9 @@ manifests and their corpus locks, and checks each publisher:
 * every corpus source URL, by ``HEAD``, for a size that differs from the
   locked bytes (a changed document) or for a URL that is gone; a changed
   document is then fetched and its sha256 compared with the lock;
+* every HTML page's visible text against the text of its locked HTML bytes
+  (from ``data/corpus`` or the content cache), else against last month's
+  report;
 * extra ``watch_urls`` against the previous report.
 
 It records every check, "nothing new" included, in a JSON report and renders
@@ -26,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import difflib
 import email.utils
 import glob
 import hashlib
@@ -39,11 +43,14 @@ from collections import defaultdict
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote, urljoin, urlparse
 
 import yaml
+
+from axiom_corpus.corpus.content_store import content_key, default_cache_root
 
 REGISTRY_SCHEMA = "axiom-corpus/source-watch-registry/v1"
 REPORT_SCHEMA = "axiom-corpus/source-watch-report/v1"
@@ -404,6 +411,8 @@ class HeldDocument:
     locked_sha256: str | None
     locked_size: int | None
     program: str = ""
+    # The lock's path for the source bytes, under data/corpus/sources/.
+    locked_path: str | None = None
 
     @property
     def scope(self) -> str:
@@ -425,8 +434,8 @@ def _fiscal_year(doc: Mapping[str, Any], patterns: Iterable[LinkPattern]) -> int
 
 def _locked_source(
     repo: Path, doc: Mapping[str, Any], version: str
-) -> tuple[str | None, int | None]:
-    """The sha256 and size the corpus lock records for this document's source."""
+) -> tuple[str | None, int | None, str | None]:
+    """The sha256, size and path the corpus lock records for this document's source."""
     lock_path = (
         repo
         / ".axiom"
@@ -436,7 +445,7 @@ def _locked_source(
         / f"{version}.json"
     )
     if not lock_path.exists():
-        return None, None
+        return None, None, None
     lock = json.loads(lock_path.read_text())
     prefix = (
         f"data/corpus/sources/{doc['jurisdiction']}/{doc['document_class']}/{version}/"
@@ -444,8 +453,8 @@ def _locked_source(
     )
     for entry in lock.get("files") or ():
         if str(entry.get("path", "")).startswith(prefix):
-            return str(entry["sha256"]), int(entry["size"])
-    return None, None
+            return str(entry["sha256"]), int(entry["size"]), str(entry["path"])
+    return None, None, None
 
 
 # libyaml's loader parses the ~1,600 corpus manifests in seconds; PyYAML's
@@ -482,7 +491,7 @@ def collect_held_documents(repo: Path, registry: Registry) -> list[HeldDocument]
             if not doc.get("source_url") or not doc.get("source_id"):
                 continue
             metadata = doc.get("metadata") or {}
-            sha256, size = _locked_source(repo, doc, version)
+            sha256, size, locked_path = _locked_source(repo, doc, version)
             held.append(
                 HeldDocument(
                     jurisdiction=str(doc["jurisdiction"]),
@@ -496,6 +505,7 @@ def collect_held_documents(repo: Path, registry: Registry) -> list[HeldDocument]
                     locked_sha256=sha256,
                     locked_size=size,
                     program=program,
+                    locked_path=locked_path,
                 )
             )
     return held
@@ -556,6 +566,7 @@ class Check:
     etag: str | None = None
     sha256: str | None = None
     text_sha256: str | None = None
+    text_rule: int | None = None
     program: str | None = None
     documents: int | None = None
 
@@ -631,6 +642,9 @@ class WatchRun:
     checks: list[Check] = field(default_factory=list)
     findings: list[Finding] = field(default_factory=list)
     listed: list[ListedDocument] = field(default_factory=list)
+    # Locked and live text of pages whose text differs from the lock, for the
+    # second fetch that verifies them.
+    _page_texts: dict[str, tuple[str, str]] = field(default_factory=dict)
 
     def run(self) -> dict[str, Any]:
         held = collect_held_documents(self.repo, self.registry)
@@ -646,6 +660,7 @@ class WatchRun:
         self._recheck_gone()
         if self.verify_changed:
             self._verify_changed_files(held)
+            self._verify_changed_pages()
         self._check_watch_urls()
         self._flag_overdue(by_jurisdiction)
         return self._report(by_jurisdiction)
@@ -1038,11 +1053,57 @@ class WatchRun:
             check.result = "unverified"
             check.detail = "HTML page; the page text could not be read"
             return
-        check.text_sha256 = _text_digest(page.body)
+        live_text = page_text(page.body)
+        check.text_sha256 = hashlib.sha256(live_text.encode()).hexdigest()
+        check.text_rule = TEXT_RULE
+        locked = self._locked_bytes(doc)
+        mismatch: str | None = None
+        if locked is not None:
+            mismatch = _non_html_kind(locked)
+            if mismatch is None:
+                locked_text = page_text(locked)
+                if locked_text == live_text:
+                    check.result = "unchanged"
+                    check.detail = "page text equals the locked copy"
+                    return
+                summary = _text_change_summary(locked_text, live_text)
+                if _format_only(locked_text, live_text):
+                    check.result = "format_only"
+                    check.detail = f"only spacing or dashes differ from the locked copy: {summary}"
+                    return
+                if _dates_only(locked_text, live_text):
+                    check.result = "dates_only"
+                    check.detail = f"only dates differ from the locked copy: {summary}"
+                    return
+                check.result = "changed"
+                check.detail = f"page text differs from the locked copy: {summary}"
+                self._page_texts[doc.source_url] = (locked_text, live_text)
+                self.findings.append(
+                    Finding(
+                        doc.jurisdiction,
+                        "changed",
+                        "held_page_changed",
+                        f"{doc.source_id}: {check.detail}",
+                        doc.source_url,
+                        doc.source_id,
+                        doc.fiscal_year,
+                        program=doc.program or None,
+                    )
+                )
+                return
+        # No locked HTML bytes here, or a lock of another type: compare with
+        # last month's report.
         prior = (earlier or {}).get("text_sha256")
+        if (earlier or {}).get("text_rule") != TEXT_RULE:
+            prior = None
+        if mismatch is not None:
+            check.detail = (
+                f"the locked copy is {mismatch}, but the publisher now serves an HTML page"
+            )
         if not prior:
-            check.result = "first_seen"
-            check.detail = "HTML page; text recorded for the next comparison"
+            check.result = "lock_type_mismatch" if mismatch else "first_seen"
+            if not mismatch:
+                check.detail = "HTML page; text recorded for the next comparison"
             return
         if prior == check.text_sha256:
             check.result = "unchanged"
@@ -1061,6 +1122,76 @@ class WatchRun:
                 program=doc.program or None,
             )
         )
+
+    def _locked_bytes(self, doc: HeldDocument) -> bytes | None:
+        """The locked source bytes, from data/corpus or the content cache, if present.
+
+        Only bytes whose size and sha256 equal the lock are used; nothing is
+        fetched here. The monthly workflow fetches the locked HTML pages from
+        R2, read only, before the run (``--list-locked-html``).
+        """
+        if not doc.locked_path or not doc.locked_sha256:
+            return None
+        for path in (
+            self.repo / doc.locked_path,
+            default_cache_root() / content_key(doc.locked_sha256),
+        ):
+            try:
+                data = path.read_bytes()
+            except OSError:
+                continue
+            if len(data) == doc.locked_size and hashlib.sha256(data).hexdigest() == (
+                doc.locked_sha256
+            ):
+                return data
+        return None
+
+    def _verify_changed_pages(self) -> None:
+        """Fetch each page whose text differs from the lock once more.
+
+        Equal text on the second fetch: ``verified``. The locked text on the
+        second fetch: a passing difference, dropped. Text that differs from both:
+        the page is rebuilt per request; a difference from the lock below 0.1%
+        of its words is dropped as ``regenerated``, a larger one stays
+        ``unstable``.
+        """
+        pending = [
+            (finding, check)
+            for finding in self.findings
+            if finding.kind == "held_page_changed" and finding.url in self._page_texts
+            for check in self.checks
+            if check.kind == "held_source" and check.url == finding.url
+        ]
+
+        def again(item: tuple[Finding, Check]) -> tuple[Finding, Check, HttpResult]:
+            finding, check = item
+            url = str(finding.url)
+            return finding, check, self.fetch("GET", url, self.registry.ca_certs_for(url))
+
+        for finding, check, response in self._map(again, pending):
+            if response.status != 200 or response.body is None:
+                continue
+            locked_text, first = self._page_texts[str(finding.url)]
+            second = page_text(response.body)
+            if second == first:
+                finding.confidence = "verified"
+                finding.detail += "; a second fetch gives the same text"
+                continue
+            if second == locked_text:
+                check.result = "unchanged"
+                check.detail = "the second fetch gives the locked text"
+                self.findings.remove(finding)
+                continue
+            if _word_difference(locked_text, first) < REGENERATED_NOISE:
+                check.result = "regenerated"
+                check.detail = (
+                    "the page text differs on each request, and from the lock by "
+                    "less than 0.1% of its words"
+                )
+                self.findings.remove(finding)
+                continue
+            finding.confidence = "unstable"
+            finding.detail += "; the page text differs on each request"
 
     def _compare_last_modified(
         self,
@@ -1428,7 +1559,7 @@ def _mark_host_bursts(findings: Sequence[Finding]) -> list[dict[str, Any]]:
     """Group a host's changed files when it has many: usually a site rebuild."""
     by_host: dict[str, list[Finding]] = defaultdict(list)
     for finding in findings:
-        if finding.kind == "held_source_changed" and finding.url:
+        if finding.kind in ("held_source_changed", "held_page_changed") and finding.url:
             by_host[urlparse(finding.url).netloc].append(finding)
     bursts = []
     for host, mine in sorted(by_host.items(), key=lambda item: -len(item[1])):
@@ -1603,16 +1734,200 @@ def _successors(held: Sequence[HeldDocument]) -> dict[tuple[str, str, str], Held
     return newest
 
 
-_SCRIPT_OR_STYLE = re.compile(r"<(script|style|noscript)\b.*?</\1\s*>", re.IGNORECASE | re.DOTALL)
-_TAG = re.compile(r"<[^>]+>")
+# Elements whose text is not the page's content: code, page chrome (menus,
+# banners, footers) and form controls such as a site search box. A change in
+# them is a site redesign, not a change of the rules.
+_SKIPPED_ELEMENTS = frozenset(
+    {
+        "script",
+        "style",
+        "noscript",
+        "template",
+        "svg",
+        "nav",
+        "header",
+        "footer",
+        "label",
+        "button",
+        "select",
+        "textarea",
+    }
+)
+# Containers that a page may mark `hidden` (a search box's empty result list).
+# Only elements that are always closed, so an unclosed one cannot hide the rest
+# of the page.
+_HIDEABLE_ELEMENTS = frozenset(
+    {"div", "span", "section", "aside", "ul", "ol", "table", "form", "dialog", "details"}
+)
+_VOID_ELEMENTS = frozenset(
+    {
+        "area",
+        "base",
+        "br",
+        "col",
+        "embed",
+        "hr",
+        "img",
+        "input",
+        "link",
+        "meta",
+        "param",
+        "source",
+        "track",
+        "wbr",
+    }
+)
+# Numbers the normalization of page_text. A previous report's text hash under
+# another rule is not compared (it would differ for no change of the page).
+TEXT_RULE = 4
 _SPACE = re.compile(r"\s+")
 
 
+class _VisibleText(HTMLParser):
+    """Collects the text of a page outside skipped and hidden elements."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self._skip_tag: str | None = None
+        self._skip_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag in _VOID_ELEMENTS:
+            self.parts.append(" ")
+            return
+        if self._skip_tag is not None:
+            if tag == self._skip_tag:
+                self._skip_depth += 1
+            return
+        hidden = tag in _HIDEABLE_ELEMENTS and any(name == "hidden" for name, _ in attrs)
+        if tag in _SKIPPED_ELEMENTS or hidden:
+            self._skip_tag, self._skip_depth = tag, 1
+            return
+        self.parts.append(" ")
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.parts.append(" ")
+
+    def handle_endtag(self, tag: str) -> None:
+        if self._skip_tag is not None:
+            if tag == self._skip_tag:
+                self._skip_depth -= 1
+                if self._skip_depth == 0:
+                    self._skip_tag = None
+            return
+        self.parts.append(" ")
+
+    def handle_data(self, data: str) -> None:
+        if self._skip_tag is None:
+            self.parts.append(data)
+
+
+def page_text(body: bytes) -> str:
+    """A page's visible text: no markup, code, page chrome, form controls or
+    hidden blocks; entities decoded and spacing folded."""
+    parser = _VisibleText()
+    parser.feed(body.decode("utf-8", "replace"))
+    parser.close()
+    return _SPACE.sub(" ", "".join(parser.parts)).strip()
+
+
 def _text_digest(body: bytes) -> str:
-    """sha256 of a page's visible text, with markup, scripts and spacing removed."""
-    text = _SCRIPT_OR_STYLE.sub(" ", body.decode("utf-8", "replace"))
-    text = _SPACE.sub(" ", _TAG.sub(" ", text)).strip()
-    return hashlib.sha256(text.encode()).hexdigest()
+    """sha256 of a page's visible text."""
+    return hashlib.sha256(page_text(body).encode()).hexdigest()
+
+
+_HTML_MARK = re.compile(rb"<\s*(?:!doctype|html|head|body|div|p|table|span|a)\b", re.IGNORECASE)
+
+
+def _non_html_kind(data: bytes) -> str | None:
+    """None for HTML bytes, else what the bytes are (a PDF locked for a page)."""
+    start = data[:8].lstrip(b"\xef\xbb\xbf \t\r\n")
+    if start.startswith(b"%PDF"):
+        return "a PDF"
+    if start.startswith(b"PK\x03\x04"):
+        return "a ZIP or Office file"
+    if start.startswith(b"\xd0\xcf\x11\xe0"):
+        return "an older Office file"
+    if _HTML_MARK.search(data[:65536]):
+        return None
+    return "not HTML"
+
+
+# Pages above this many words are compared by a faster, approximate match.
+_EXACT_DIFF_WORDS = 20_000
+
+
+def _word_matcher(a: list[str], b: list[str]) -> difflib.SequenceMatcher[str]:
+    return difflib.SequenceMatcher(None, a, b, autojunk=max(len(a), len(b)) > _EXACT_DIFF_WORDS)
+
+
+def _word_difference(old: str, new: str) -> float:
+    """The share of words that differ between two texts (0 when equal)."""
+    return 1.0 - _word_matcher(old.split(), new.split()).ratio()
+
+
+_DATE_WORD = re.compile(
+    r"^[(\[]?(?:\d{1,2}[/.-]\d{1,2}[/.-](?:\d{2}|\d{4})|\d{4}-\d{2}-\d{2}"
+    r"|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
+    r"|\d{1,2}(?:st|nd|rd|th)?|(?:19|20)\d{2})[)\],.;:]?$",
+    re.IGNORECASE,
+)
+
+
+_LAYOUT_ONLY = re.compile(r"[\s\-\u2010-\u2015]+")
+
+
+def _format_only(old: str, new: str) -> bool:
+    """Whether two texts differ only in spacing, hyphens and dashes.
+
+    A re-rendered handbook moves a space before a comma or turns an em dash
+    into a hyphen ("A\u20141811" to "A-1811", "Pro-Rata" to "Pro Rata").
+    Digits, letters and other punctuation still count, so "1.5" to "15"
+    remains a change.
+    """
+    return _LAYOUT_ONLY.sub("", old) == _LAYOUT_ONLY.sub("", new)
+
+
+def _dates_only(old: str, new: str) -> bool:
+    """Whether every word that differs, on both sides, is a date or part of one.
+
+    Page stamps such as POMS "Effective Dates" and "Batch run" move without a
+    change of the text.
+    """
+    a, b = old.split(), new.split()
+    for op, i1, i2, j1, j2 in _word_matcher(a, b).get_opcodes():
+        if op == "equal":
+            continue
+        if not all(_DATE_WORD.match(word) for word in a[i1:i2] + b[j1:j2]):
+            return False
+    return True
+
+
+def _text_change_summary(old: str, new: str) -> str:
+    """How many runs of words differ, with the first one, for a reviewer."""
+    a, b = old.split(), new.split()
+    hunks = [op for op in _word_matcher(a, b).get_opcodes() if op[0] != "equal"]
+    if not hunks:
+        return "spacing only"
+    _, i1, i2, j1, j2 = hunks[0]
+    before = " ".join(a[i1:i2])[:60] or "(nothing)"
+    after = " ".join(b[j1:j2])[:60] or "(nothing)"
+    return f"{len(hunks)} changed passage(s), first '{before}' -> '{after}'"
+
+
+def locked_html_paths(held: Sequence[HeldDocument]) -> list[str]:
+    """The locked HTML files the page comparison reads: the newest locked copy of
+    each held URL whose lock path is an HTML file."""
+    by_url: dict[str, list[HeldDocument]] = defaultdict(list)
+    for doc in held:
+        by_url[doc.source_url].append(doc)
+    paths = set()
+    for docs in by_url.values():
+        newest = _newest_held(docs)
+        if newest.locked_path and newest.locked_path.lower().endswith((".html", ".htm")):
+            paths.add(newest.locked_path)
+    return sorted(paths)
 
 
 def _round_robin_by_host(docs: Sequence[HeldDocument]) -> list[HeldDocument]:
@@ -1817,6 +2132,23 @@ def _render_programs(report: Mapping[str, Any]) -> list[str]:
                 f"| {burst['host']} | {burst['changed']} | {burst['verified']} | "
                 f"{burst['cited']} | {', '.join(burst['programs'])} |"
             )
+    mismatches = [c for c in report.get("checks", []) if c.get("result") == "lock_type_mismatch"]
+    if mismatches:
+        lines += [
+            "",
+            f"## Sources locked as another type ({len(mismatches)})",
+            "",
+            "The publisher serves an HTML page where the corpus locked a file: the file may "
+            "be gone behind an error page, or the manifest binds the wrong document.",
+            "",
+            "| Jurisdiction | Source | Detail |",
+            "|---|---|---|",
+        ]
+        for check in mismatches:
+            lines.append(
+                f"| {check['jurisdiction']} | [{check.get('source_id') or check['url']}]"
+                f"({check['url']}) | {check.get('detail') or ''} |"
+            )
     for program in report["programs"]:
         mine = sorted(
             (
@@ -1848,7 +2180,8 @@ def _render_programs(report: Mapping[str, Any]) -> list[str]:
         "Last-Modified date moved since the previous report), gone (404 or 410), unreachable (the "
         "check could not complete, often a bot block), current (nothing found). A changed file "
         "is fetched and its sha256 compared with the lock; HTML pages are compared by their "
-        "visible text with the previous report.",
+        "visible text with the locked copy, or with the previous report when no locked HTML is "
+        "at hand.",
     ]
     return lines
 
@@ -1882,6 +2215,12 @@ def main(argv: Sequence[str] | None = None) -> int:
         "cite sources; each finding names the files that cite its URL or another edition",
     )
     parser.add_argument(
+        "--list-locked-html",
+        type=Path,
+        help="write the locked HTML files the page comparison reads, one data/corpus path "
+        "per line (for corpus fetch --paths-from), and exit without requests",
+    )
+    parser.add_argument(
         "--fail-on",
         default="",
         help="comma-separated statuses that make the exit code 3, e.g. newer_available,changed",
@@ -1891,6 +2230,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     repo = args.repo.resolve()
     registry_path = args.registry if args.registry.is_absolute() else repo / args.registry
     registry = load_registry(registry_path, repo)
+    if args.list_locked_html:
+        paths = locked_html_paths(collect_held_documents(repo, registry))
+        args.list_locked_html.parent.mkdir(parents=True, exist_ok=True)
+        args.list_locked_html.write_text("".join(f"{path}\n" for path in paths))
+        return 0
     previous = (
         json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else None
     )

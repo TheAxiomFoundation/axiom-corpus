@@ -150,7 +150,8 @@ included:
 | Held source | HEAD each distinct corpus source URL once, compared with the newest locked version that names it | Size differs from the locked bytes: `changed`. 404 or 410, twice: `gone`. 202 (WAF challenge), 401, 403, 429, 5xx: `unreachable` |
 | Gone recheck | GET each `gone` URL once more | Any answer but 404 or 410: `transient`, no finding. A 404 from a host in `unreliable_404_hosts`: `unreachable`, check by hand |
 | Changed file | GET each `changed` file up to twice, sha256 compared with the lock | Locked bytes: `same_bytes`, no finding. Two different downloads that differ in size from the lock by under 0.1%: `regenerated`, no finding. Two equal downloads: confidence `verified`. Two different downloads, larger difference: confidence `unstable` |
-| Held HTML page | GET (one GET only, once last month's report shows the URL is HTML) | Visible text, without markup, scripts and spacing, hashes differently from the previous report: `changed` |
+| Held HTML page | GET (once last month's report shows the URL is HTML) | Visible text differs from the text of the locked HTML bytes: `changed`, kind `held_page_changed`. Locked bytes that are not HTML: `lock_type_mismatch`. No locked bytes: compared with the previous report's text hash (`first_seen` on the first run) |
+| Changed page | GET each `held_page_changed` page once more | The locked text: `unchanged`, no finding. The first text again: confidence `verified`. A third text that differs from the first by under 0.1% of words: `regenerated`, no finding. Otherwise confidence `unstable` |
 | Watched URL | GET | sha256 differs from the previous report: `changed` |
 
 Then the calendar check marks `overdue` jurisdictions. Each jurisdiction
@@ -170,9 +171,28 @@ Rules the watcher keeps:
 - HTML pages are not compared by size: page chrome changes when the rules do
   not. Their `Last-Modified` date is no signal either: Drupal and similar
   sites move it each time they rebuild the page cache. The watcher compares
-  a hash of the page's visible text with last month's; the first run records
-  it (`first_seen`). Pages whose text carries a date or a counter still need
-  a per-source content selector (`page_content`, phase 2).
+  the page's visible text with the visible text of the locked HTML bytes
+  (from the checkout, else the content cache, and only when their size and
+  sha256 equal the lock). Visible text, read with Python's HTML parser,
+  drops markup, code (`<script>`, `<style>`, `<svg>`), page chrome (`<nav>`,
+  `<header>`, `<footer>`), form controls (`<label>`, `<button>`, `<select>`:
+  the IRS site search box added in late 2026) and containers marked
+  `hidden`, decodes entities and folds spacing. `TEXT_RULE` (now 4) numbers
+  this normalization; a previous report's text hash under another rule is
+  not compared.
+- A page whose text differs only in spacing, hyphens and dashes is
+  `format_only`, not a finding: the Texas handbooks moved spaces before
+  commas and turned `A—1811` into `A-1811`. Other punctuation still counts,
+  so `1.5` to `15` is a change.
+- A page whose differing words are all dates (`08/17/2026`, `2026-08-17`,
+  `Aug.`, `17th`, `2026`) is `dates_only`, not a finding: SSA POMS pages
+  move their "Effective Dates" and "Batch run" stamps without a change of
+  the text. A date change beside any other word is still a `changed` page.
+- A page locked as PDF, ZIP or Office bytes is `lock_type_mismatch`: a
+  source-binding defect to fix in the manifest, not a release.
+- Without locked bytes (no lock, or `corpus fetch` did not run), a page is
+  compared with last month's text hash, as before; the first run records it
+  (`first_seen`).
 - Edition probes shift only years that name an edition: `.../2025/it201_2025.pdf`
   becomes `.../2026/it201_2026.pdf` and `manual-2025-2026.pdf` becomes
   `manual-2026-2027.pdf`, but a publication month (`2024-08/`, `2026/03/`,
@@ -223,7 +243,19 @@ first.
 `.github/workflows/source-watch.yml` runs each registry on the 1st of every
 month at 13:17 UTC (8:17am EST) and on demand. It downloads the previous
 run's report to compare watched URLs, writes the table to the job summary,
-and uploads the reports as an artifact kept 90 days. It needs no secrets.
+and uploads the reports as an artifact kept 90 days.
+
+Before the run, the workflow fetches the newest locked HTML file of each
+held page (`--list-locked-html`, then `corpus fetch --paths-from ... --no-git
+--no-cache`). For all programs that is 12,072 files, 881 MB, read only, by
+content address from R2 `objects/sha256/`. It uses the read-only token that
+CI already uses (`R2_CORPUS_READ_ACCESS_KEY_ID`,
+`R2_CORPUS_READ_SECRET_ACCESS_KEY`) and the existing `R2_ACCOUNT_ID`,
+`R2_ENDPOINT` and `R2_BUCKET` secrets. It adds no secret, and it writes
+nothing to R2 or Supabase. Whether the scheduled workflow may read that
+token is a decision for the reviewers. Without it, the fetch step logs a
+notice and exits 0, and the watcher compares pages with last month's report
+only.
 
 ### First run (December 6, 2026, 10:35pm EST)
 
@@ -257,9 +289,22 @@ the FY2027 ingest branch (#1031):
 | 2 | as first run | 48 | the same WI and NM findings |
 | 3 | fixed: text hash, `superseded` | 51 | 0 (59 old editions `superseded`, 145 HTML pages `first_seen`) |
 | 4 | fixed | 50 | 0 (all 145 HTML pages `unchanged`) |
+| 5 (December 8) | page text compared with the locked HTML | 47 | 1: the ASPE poverty-guidelines page, whose menu changed. Fix: drop `<nav>`, `<header>` and `<footer>` (`TEXT_RULE` 2) |
+| 6 | as run 5, with the fix | 48 | 0 |
+| 7 | as run 6, with `dates_only` and entity decoding (`TEXT_RULE` 3) | 49 | 0 |
+| 8 | as run 7, with the HTML parser and `format_only` (`TEXT_RULE` 4) | 48 | 0 |
 
 The remaining rows are `unreachable` only: publishers that refuse automated
 requests (AZ, MI, NH, FL), Utah's HTTP 500, and the acf.gov WAF.
+
+Runs 5 to 7 found 6 real changes that runs 1 to 4 could not see, because
+the corpus took these pages before the first report: Alaska HAP addenda B,
+C and G, and Pennsylvania LIHEAP handbook sections 600, 605.1 and 650.1. All
+six are `verified` (two equal GETs that differ from the lock). Two pages are
+`lock_type_mismatch`: the Missouri LIHEAP manual URL serves an HTML page
+where the corpus locked a PDF, and in run 7 Utah's heat policy manual URL
+(`.pdf`) answered 200 with a 47 KB HTML page where it answers 500 in runs 6
+and 8. The report lists such sources in their own section.
 
 ## 3. From a finding to a signed release
 
@@ -470,13 +515,16 @@ edition token, and 14 of the 25 reach one.
 
 Next steps, in order of need (the recall test below sets the order):
 
-1. Compare each HTML page's text with its locked file.
+1. Compare each HTML page's text with its locked file. Done (section 2 and
+   the recall test below).
 2. Listings per program for releases whose URL carries no year: the FNS
    document listing for the SNAP COLA, the Federal Register API, state
    SNAP standard utility allowance pages.
 3. Document identity beyond year tokens (form numbers such as DHS-6413N to
    6413O), so a citation of the old form matches the new one.
-4. `page_content` selectors for HTML pages whose text carries dates.
+4. `page_content` selectors for HTML pages whose text carries dates beside
+   other changing words (the `dates_only` rule covers stamps that are
+   dates only).
 
 ## Recall test (December 8, 2026)
 
@@ -542,6 +590,49 @@ reachable (72%); with the four listings and the Alabama template, 18 of 18.
 The locked-text comparison needs the locked HTML bytes, so the monthly
 workflow would fetch the HTML scopes from R2 (read only) before the run.
 
+### Second run: locked-text comparison (December 8, 2026)
+
+The same 19 valid documents (list sha256 `13597b36...`, unchanged), the
+same 25 manifests and settings, with the locked-text comparison of
+section 2 (`TEXT_RULE` 4, working tree on commit f3552f5ff): 1:37 to
+1:56pm EST, read only, no previous report. The locked HTML bytes came from
+the local content cache, as `corpus fetch` puts them in CI.
+
+| ID | First run | Second run |
+|---|---|---|
+| gt10, gt12, gt13, gt17, gt18, gt21, gt23, gt24 (HTML pages) | missed | found: `changed`, verified (text differs from the locked copy, the same on two GETs) |
+| gt01, gt02, gt07, gt25 (files) | found | found |
+| gt06 (Oklahoma Form 538-H) | found | missed: `unverified`. The server sent no `Content-Length` on this run, so the size was not compared |
+| gt03, gt05, gt09, gt11, gt22 | missed | missed (same causes: no listing, two-digit year) |
+| gt04 | unreachable | unreachable |
+
+Recall: 12 of 19 (63%), and 12 of the 18 reachable (67%), up from 5 of 19.
+All 8 HTML pages are found. Expected 13: Oklahoma's server drops
+`Content-Length` on some answers (an earlier run found the change); a GET
+fallback for a file without `Content-Length` would close that gap.
+
+False findings. The run reported 123 changed pages beyond the ground
+truth, 102 of them in two host groups (SSA POMS 68, Texas handbooks 34).
+Most carry new revision numbers or dates beside text edits (Texas revision
+26-4, POMS transmittals). Classes that are false, and what was done:
+
+| Class | Pages | Now |
+|---|---:|---|
+| POMS date stamps only ("Effective Dates", "Batch run") | 142 | `dates_only`, no finding |
+| IRS site search box (a `<label>` and a `hidden` result list) | 17 | dropped from the visible text |
+| Spacing and dashes only (Texas `A—1811` to `A-1811`, POMS `( SI ... )`) | 7 | `format_only`, no finding |
+| IRS language menu ("Other languages") removed | 4 | still reported |
+| FNS menu label ("Locate Retailers" to "SNAP Retailer Locator") | 1 | still reported |
+
+The 4 IRS pages and the FNS page are the known false findings that
+remain; they need the `page_content` selectors of the next steps. Some
+other changed pages mix a spacing change with a text change and stay
+`changed`, which is right. The 40 held HTML pages sampled before (other
+than the ground truth) give 0 false findings: 34 `unchanged`, 3
+`dates_only` (POMS), 1 real change (POMS SI 00601.000, TN 82), 1
+`lock_type_mismatch` (an FNS page locked as a PDF) and 1 with no locked
+bytes (a Vermont page whose manifest records no version).
+
 ## Plan
 
 1. Pilot: LIHEAP registry, watcher, tests, monthly workflow, report only
@@ -553,7 +644,8 @@ workflow would fetch the HTML scopes from R2 (read only) before the run.
    against the lock, host grouping and citation matching (`--cited-by`)
    from section 2 (this pull request). Document identity beyond year tokens
    is still open. Edition probes for every held file whose URL carries a
-   year (this pull request).
+   year (this pull request). The text of each HTML page compared with its
+   locked copy, which the workflow reads from R2 (this pull request).
 5. Turn on issue upserts, after approval; close policyengine-us#11659 in
    favor of them.
 6. Listings and probes per program; Supabase check history and the axiom.org
