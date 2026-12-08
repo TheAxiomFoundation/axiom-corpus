@@ -120,8 +120,9 @@ The DES manual pages print no paragraph numbers, so the extractor carries each t
 `block-N` leaf and the bulletin PDF in a `page-1` leaf, as the earlier `us-az/manual/des` FAA5
 scopes do. The 92 rows add 78 paths to the `block_n` irregular family and 1 path to `page_n`,
 which `scripts/validate_citation_paths.py` caps. Main 085e7fe07 measured 105419 `block_n` and
-178888 `page_n` in CI, equal to the baselines. `schema/citation-path.v1.json` raises them to
-105497 and 178889 and records why. The other families and the identity-drift list do not change;
+178888 `page_n` in CI, equal to the baselines. After the merge of main f505429c0 on 2026-12-08
+(which holds the 2026-11-14 CMS guidance scope, `page_n` 178892), `schema/citation-path.v1.json`
+raises them to 105497 and 178893 and records why. The other families and the identity-drift list do not change;
 the 92 paths pass the grammar with no mismatch.
 
 The release selector follows in a later pull request. Merge this pull request with a merge
