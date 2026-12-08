@@ -328,7 +328,7 @@ def dangling_links(top: Path) -> list[Path]:
 
 
 def _shown(path: str | Path) -> str:
-    """``path`` with any bytes that are not UTF-8 escaped, as a UTF-8 terminal prints them."""
+    """``path`` with any bytes that are not UTF-8 written as ``\\xNN`` escapes."""
     return os.fsencode(path).decode("utf-8", "backslashreplace")
 
 

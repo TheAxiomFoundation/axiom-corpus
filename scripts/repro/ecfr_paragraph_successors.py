@@ -27,6 +27,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 from collections import Counter
 from copy import deepcopy
@@ -108,20 +109,45 @@ def successor_targets(base: Path, new: str) -> dict[str, Path]:
     }
 
 
+def _existing_part(path: Path) -> tuple[Path, tuple[str, ...]]:
+    """The deepest ancestor of ``path`` (itself included) that exists, and the parts below it."""
+    parts = path.parts
+    for depth in range(len(parts), 0, -1):
+        here = Path(*parts[:depth])
+        if here.exists():
+            return here, parts[depth:]
+    return Path(parts[0]), parts[1:]
+
+
 def _stored_within(path: Path, target: Path) -> bool:
     """True when the filesystem stores ``path`` at or below ``target``.
 
-    As spelled, through a link, or in another spelling it stores in the same
-    place: ``DATA/corpus/...`` is ``data/corpus/...`` only where the
-    filesystem looks names up case-insensitively (``stored_together``). The
-    question is where the value lies, not which lock names it.
+    The deepest existing directory on the way to ``target`` is compared by
+    identity (``os.stat``) with each existing ancestor of the value, both as
+    spelled and resolved, so a link, a firmlink (``/System/Volumes/Data/...``)
+    or a bind mount reaches it. Below it nothing exists yet, and there the
+    value must name the target's components in the same place: ``DATA/corpus``
+    is ``data/corpus`` only where the filesystem looks names up
+    case-insensitively (``stored_together``). The question is where the value
+    lies, not which lock names it.
     """
-    for mine, theirs in ((path.absolute(), target.absolute()), (path.resolve(), target.resolve())):
-        depth = len(theirs.parts)
-        if len(mine.parts) >= depth and stored_together(
-            Path(theirs.anchor), "/".join(mine.parts[1:depth]), "/".join(theirs.parts[1:])
-        ):
-            return True
+    for theirs in (target.absolute(), target.resolve()):
+        anchor, rest = _existing_part(theirs)
+        try:
+            place = os.stat(anchor)
+        except OSError:  # removed since it was found
+            continue
+        for mine in (path.absolute(), path.resolve()):
+            parts = mine.parts
+            for depth in range(len(parts) - len(rest), 0, -1):
+                try:
+                    here = os.stat(Path(*parts[:depth]))
+                except OSError:
+                    continue
+                if os.path.samestat(here, place) and stored_together(
+                    anchor, "/".join(parts[depth : depth + len(rest)]), "/".join(rest)
+                ):
+                    return True
     return False
 
 
@@ -134,10 +160,11 @@ def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> 
     file in its sources) would place that output and make every later build
     refuse it. So a value the filesystem stores at or below one of those
     outputs under ``base`` is refused too (``_stored_within``): as ``base``
-    spells it, through a link, or in another case where the filesystem stores
-    the two spellings in one place. The same successor's file in another
-    checkout is no output of this run, fetched or not: a fetch places it in
-    the checkout whose lock names it.
+    spells it, through a link or another mount of its directory, or in
+    another case where the filesystem stores the two spellings in one place.
+    The same successor's file in another checkout is no output of this run,
+    fetched or not, unless that checkout's corpus is this one's through a
+    link: a fetch places it in that checkout.
     """
     targets = successor_targets(base, new)
     _require(not any(target.exists() for target in targets.values()), "successor output already exists")

@@ -365,10 +365,12 @@ separate command (`axiom_corpus.corpus.resolver`):
     (`ecfr_273_section_text_successors.py`, `ecfr_paragraph_successors.py`)
     refuse a flag value that names an output of the successor they write (its
     provisions, inventory, coverage or a file in its sources): as `--base`
-    spells it, through a link, or in another case where the filesystem
-    stores the two spellings in one place. They ask where the value lies, not
-    which lock names it: the same successor's file in another checkout is no
-    output of the run, and a fetch places it there. They make that check and the
+    spells it, through a link or another mount of its directory (compared by
+    identity), or in another case where the filesystem stores the two
+    spellings in one place. They ask where the value lies, not which lock
+    names it: the same successor's file in another checkout is no output of
+    the run, and a fetch places it there, unless that checkout's corpus is
+    this one's through a link. They make that check and the
     others on their arguments (an existing successor, a flag the key does not
     take or requires, a bad policy value) before fetching the predecessor or
     the flag's file; their checks of the

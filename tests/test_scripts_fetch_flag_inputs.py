@@ -151,7 +151,36 @@ def test_ecfr_paragraph_successors_refuse_another_spelling_of_an_output_only_whe
     (linked / "data").symlink_to(checkout / "data", target_is_directory=True)
     with pytest.raises(ValueError, match="an output of the successor this run writes"):
         script.check_before_fetch(Path("data/corpus"), new, {"--evidence": linked / locked})
+    # So does this checkout's own spelling when `--base` reaches it through that link.
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
+        script.check_before_fetch(linked / "data/corpus", new, {"--evidence": Path(locked)})
     assert not (checkout / "data").exists()
+
+
+def test_ecfr_paragraph_successors_refuse_an_output_reached_through_another_mount_of_its_directory(
+    monkeypatch: pytest.MonkeyPatch,
+    make_checkout: Callable[[str, Mapping[str, Mapping[str, object]]], Path],
+) -> None:
+    """The guard compares directories by identity, which ``realpath`` cannot do for a mount.
+
+    macOS reaches ``/private/...`` again at ``/System/Volumes/Data/private/...``,
+    a firmlink ``realpath`` keeps, as a Linux bind mount is kept; a value or a
+    ``--base`` spelled through it still names this run's output.
+    """
+    from scripts.repro import ecfr_paragraph_successors as script
+
+    new = script.SCOPES[next(iter(script.SCOPES))]["new"]
+    locked = f"data/corpus/sources/us/regulation/{new}/ecfr-paragraph-ids/title-7-part-273.json"
+    checkout = make_checkout("checkout", {}).resolve()
+    alias = Path("/System/Volumes/Data") / checkout.relative_to(checkout.anchor)
+    if not (alias.is_dir() and os.path.samefile(alias, checkout)) or alias.resolve() == checkout:
+        pytest.skip("no second mount of the temporary directory that realpath keeps apart")
+    monkeypatch.chdir(checkout)
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
+        script.check_before_fetch(Path("data/corpus"), new, {"--evidence": alias / locked})
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
+        script.check_before_fetch(alias / "data/corpus", new, {"--evidence": Path(locked)})
+    script.check_before_fetch(alias / "data/corpus", new, {"--evidence": Path("ids/x.json")})
 
 
 def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
