@@ -314,6 +314,7 @@ the FY2027 ingest branch (#1031):
 | 6 | as run 5, with the fix | 48 | 0 |
 | 7 | as run 6, with `dates_only` and entity decoding (`TEXT_RULE` 3) | 49 | 0 |
 | 8 | as run 7, with the HTML parser and `format_only` (`TEXT_RULE` 4) | 48 | 0 |
+| 9 (December 8, 2 min 8 s) | side menus, `page_chrome`, sha256 for files without `Content-Length` (`TEXT_RULE` 6) | 48 | 0. The same 6 real changes, `verified`. Vermont DCF now answers 401 to 7 URLs: `unreachable`, check by hand |
 
 The remaining rows are `unreachable` only: publishers that refuse automated
 requests (AZ, MI, NH, FL), Utah's HTTP 500, and the acf.gov WAF.
@@ -538,14 +539,16 @@ Next steps, in order of need (the recall test below sets the order):
 
 1. Compare each HTML page's text with its locked file. Done (section 2 and
    the recall test below).
-2. Listings per program for releases whose URL carries no year: the FNS
-   document listing for the SNAP COLA, the Federal Register API, state
-   SNAP standard utility allowance pages.
+2. Listings per program for releases whose URL carries no year. Started:
+   `series` reads the CT DSS plan page and six Federal Register searches.
+   Still open: the FNS document listing for the SNAP COLA, state SNAP
+   standard utility allowance pages, the IRS revenue procedures and the
+   Oregon transmittals (no stable listing).
 3. Document identity beyond year tokens (form numbers such as DHS-6413N to
    6413O), so a citation of the old form matches the new one.
-4. `page_content` selectors for HTML pages whose text carries dates beside
-   other changing words (the `dates_only` rule covers stamps that are
-   dates only).
+4. Page chrome. Done for menus, side menus and landmark roles; one
+   per-host `page_chrome` entry (CMS). Add entries as new hosts show
+   chrome without a landmark role.
 
 ### Series: documents with a new number (December 8, 2026)
 
@@ -680,14 +683,63 @@ Most carry new revision numbers or dates beside text edits (Texas revision
 | IRS language menu ("Other languages") removed | 4 | still reported |
 | FNS menu label ("Locate Retailers" to "SNAP Retailer Locator") | 1 | still reported |
 
-The 4 IRS pages and the FNS page are the known false findings that
-remain; they need the `page_content` selectors of the next steps. Some
+The 4 IRS pages and the FNS page were the known false findings that
+remained; the third run below removes them. Some
 other changed pages mix a spacing change with a text change and stay
 `changed`, which is right. The 40 held HTML pages sampled before (other
 than the ground truth) give 0 false findings: 34 `unchanged`, 3
 `dates_only` (POMS), 1 real change (POMS SI 00601.000, TN 82), 1
 `lock_type_mismatch` (an FNS page locked as a PDF) and 1 with no locked
 bytes (a Vermont page whose manifest records no version).
+
+### Third run: refinements (December 8, 2026)
+
+Before the third run, the 123 changed pages of the second run were fetched
+again and classified by hand against their locked copies:
+
+| Class | Pages | Cause or content |
+|---|---:|---|
+| False finding | 13 | IRS side menu ("Other languages", 6 pages), CMS related-press-releases column (2), POMS date stamps beside a re-spaced link (4), a POMS effective date that moved back (1) |
+| Real: new revision or transmittal number | 83 | Texas handbook revisions 26-4 and 26-5, POMS transmittals |
+| Real: table of contents | 13 | POMS chapter tables whose sections have new transmittals |
+| Real: values or text | 8 | CalWORKs MAP levels (LA County, Santa Clara), the IRS estate-tax letter fee, the Utah CHIP non-citizen policy, Publication 915 for 2026, the Texas budget chart, the Vermont tables |
+| Real: wording only | 6 | the law renamed on two FNS pages, an IRS "historical content" notice, LA County spelling fixes, a Utah telephone line, the FUTA list moved from "potential" to "final" |
+
+Fixes: side menus and ARIA landmark menus are dropped from the page text,
+`page_chrome` names the CMS column, a passage that differs only in spacing
+may sit beside a date stamp in `dates_only`, and doubly encoded entities
+are decoded (`TEXT_RULE` 6). With them all 13 false findings are gone and
+the 110 real changes remain. Also new: files without `Content-Length` are
+compared by sha256, `edition_probes.templates` (Alabama two-digit years)
+and `series` (listings for documents with a new number).
+
+The watcher at #1030 head d93da114f ran on the same 25 manifests and the
+same fixed list from 3:48 to 4:07pm EST (19 minutes 15 seconds):
+
+| ID | Second run | Third run | How |
+|---|---|---|---|
+| gt05 Alabama Form 40 booklet | missed | found | `next_edition` from the Alabama template |
+| gt06 Oklahoma Form 538-H | missed (no `Content-Length`) | found | `changed`, verified (the server sent a size this time; Forms 511-NR and 538-S came without one and were compared by sha256) |
+| gt11 Connecticut TANF state plan 2027-2029 | missed | found | `series_new_edition` from the DSS plan page |
+| gt22 Federal Register CY 2027 Part A premiums | missed | found | `series_new_edition` from the Federal Register API |
+| gt03 IRS Rev. Proc. 2026-35 | missed | missed | no stable listing (known gap) |
+| gt09 Oregon transmittal PT-26-033 | missed | missed | no stable listing (known gap) |
+| gt04 Michigan rate notice | unreachable | unreachable | publisher blocks automated requests |
+
+Recall: 16 of 19 (84%), and 16 of the 18 reachable (89%), up from 12 of 19.
+gt05 needs a caveat: the corpus already holds the tax year 2025 booklet in
+`us-al/form/2026-09-10-tax-state-forms-ty2025`, a manifest the recall
+registry leaves out. A full run does not report it. Without gt05, recall is
+15 of 18 (83%) and 15 of 17 reachable (88%).
+
+False findings: none found. All 110 changed-page findings are in the set
+classified as real above, the 12 changed files differ from the lock by
+sha256 on two fetches, the 4 `gone` POMS sections answer 404 twice, and
+the 11 new editions are real (the Alabama TY2025 booklet as noted above).
+The series check also found the CY 2027 Medicare Part B and inpatient
+deductible notices and the 2027 SSA COLA notice, which the list did not
+contain; draft axiom-corpus#1037 ingests them with the two ground-truth
+documents.
 
 ## Plan
 
