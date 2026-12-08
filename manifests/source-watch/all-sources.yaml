@@ -22,6 +22,13 @@ exclude_manifests:
 # "unreachable", for a person to check, not "gone".
 unreliable_404_hosts:
   - tax.ohio.gov
+# Page blocks that are page chrome but carry no landmark role, by host: class
+# names or ids. Their text is not compared. Add one only when the general
+# rule (menus, <aside>, banners, footers) is not enough (December 2026: the
+# CMS "related press releases" column changes with each new release).
+page_chrome:
+  www.cms.gov:
+    - region-cms-rightnav
 # Probe the next edition of each held file whose URL path carries a year:
 # every year in the path one higher, for the newest held edition only, up to
 # next year. HTML pages are not probed (soft 404 pages answer 200).

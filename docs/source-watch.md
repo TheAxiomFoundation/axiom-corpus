@@ -179,11 +179,14 @@ Rules the watcher keeps:
   roles `navigation`, `complementary`, `banner`, `contentinfo` and
   `search`), form controls (`<label>`, `<button>`, `<select>`: the IRS site
   search box added in late 2026) and containers marked `hidden`, decodes
-  entities and folds spacing. The side menus are the IRS "Other languages"
-  entry (four pages) and the FNS SNAP menu label "Locate Retailers"; one
-  general rule covers them, so no publisher needs its own `page_content`
-  selector yet. `TEXT_RULE` (now 5) numbers this normalization; a previous
-  report's text hash under another rule is not compared.
+  entities (twice: an older copy can show a doubly encoded `&ndash;` as
+  text) and folds spacing. The side menus are the IRS "Other languages"
+  entry (four pages) and the FNS SNAP menu label "Locate Retailers"; the
+  general rule covers them. `page_chrome` in a registry names, per host, the
+  class names or ids of chrome blocks without a landmark role; the only one
+  so far is the CMS "related press releases" column
+  (`region-cms-rightnav`). `TEXT_RULE` (now 6) numbers this normalization;
+  a previous report's text hash under another rule is not compared.
 - A page whose text differs only in spacing, hyphens and dashes is
   `format_only`, not a finding: the Texas handbooks moved spaces before
   commas and turned `A—1811` into `A-1811`. Other punctuation still counts,
@@ -191,7 +194,10 @@ Rules the watcher keeps:
 - A page whose differing words are all dates (`08/17/2026`, `2026-08-17`,
   `Aug.`, `17th`, `2026`) is `dates_only`, not a finding: SSA POMS pages
   move their "Effective Dates" and "Batch run" stamps without a change of
-  the text. A date change beside any other word is still a `changed` page.
+  the text. A passage that differs only in spacing or dashes may sit beside
+  them (a POMS link that gained a space: `SI 02220.031.` to
+  `SI 02220.031 .`). A date change beside any other word is still a
+  `changed` page.
 - A page locked as PDF, ZIP or Office bytes is `lock_type_mismatch`: a
   source-binding defect to fix in the manifest, not a release.
 - Without locked bytes (no lock, or `corpus fetch` did not run), a page is

@@ -1131,6 +1131,61 @@ def test_a_page_whose_spacing_and_dashes_only_differ_is_not_a_change(
     assert not _row(report, "us-tx")["findings"]
 
 
+def test_a_date_stamp_beside_a_respaced_link_is_not_a_change(
+    all_repo: Path, empty_cache: None
+) -> None:
+    # SSA POMS SI 02220.012, locked copy and December 8, 2026 copy.
+    _locked_page(
+        all_repo,
+        _page(
+            "involving sensitive instructions SI 02220.031. "
+            "11/02/2006 Batch run: 09/01/2026 Rev: 02/20/2025"
+        ),
+    )
+    live = _page(
+        "involving sensitive instructions SI 02220.031 . "
+        "11/02/2006 Batch run: 10/15/2026 Rev: 02/20/2025"
+    )
+    report, _ = _run_all(all_repo, _page_routes(live))
+    assert _page_check(report)["result"] == "dates_only"
+    assert not _row(report, "us-tx")["findings"]
+
+
+def test_a_doubly_encoded_entity_reads_as_its_character() -> None:
+    # SSA POMS SI 01801.300SF: the locked copy shows "&ndash;" as text.
+    locked = b"<p>Supplemental Nutrition Assistance Program (SNAP) Application &amp;ndash; California</p>"
+    live = b"<p>Supplemental Nutrition Assistance Program (SNAP) Application &ndash; California</p>"
+    assert page_text(locked) == page_text(live)
+    assert "&" not in page_text(locked)
+
+
+def test_page_chrome_names_blocks_without_a_landmark_role(tmp_path: Path) -> None:
+    _write(
+        tmp_path / "r.yaml",
+        "schema_version: axiom-corpus/source-watch-registry/v1\nprogram: X\n"
+        "page_chrome:\n  WWW.CMS.GOV:\n    - region-cms-rightnav\n",
+    )
+    registry = load_registry(tmp_path / "r.yaml")
+    chrome = registry.chrome_for("https://www.cms.gov/newsroom/fact-sheets/2026-medicare-parts-b")
+    assert chrome == frozenset({"region-cms-rightnav"})
+    assert registry.chrome_for("https://www.irs.gov/taxtopics/tc409") == frozenset()
+
+    def fact_sheet(release: bytes) -> bytes:
+        # Trimmed from the CMS Part B fact sheet, locked copy and December 8, 2026 copy.
+        return (
+            b"<div class='ds-l-col--12'><p>The standard monthly premium for Medicare Part B "
+            b"enrollees will be $202.90 for 2026.</p></div>"
+            b'<div class="region region-cms-rightnav"><div class="view-content"><ul>'
+            b"<li>Press Releases " + release + b"</li></ul></div></div>"
+        )
+
+    before = fact_sheet(b"Sep 08, 2026 CMS Cracks Down on Medical Equipment Supplier Fraud")
+    after = fact_sheet(b"Nov 23, 2026 CMS Announces Lower Negotiated Prices for 13 Drugs")
+    assert page_text(before, chrome) == page_text(after, chrome)
+    assert "$202.90" in page_text(after, chrome)
+    assert page_text(before) != page_text(after)
+
+
 def test_a_decimal_point_change_is_not_format_only(all_repo: Path, empty_cache: None) -> None:
     _locked_page(all_repo, _page("Multiplier: 1.5"))
     live = _page("Multiplier: 15")

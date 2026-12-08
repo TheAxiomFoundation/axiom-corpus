@@ -33,6 +33,7 @@ import difflib
 import email.utils
 import glob
 import hashlib
+import html
 import json
 import re
 import sys
@@ -302,6 +303,14 @@ class Registry:
     # URLs never probed: numbers that look like years but are bill, bulletin
     # or chapter numbers.
     edition_probe_exclude: tuple[re.Pattern[str], ...] = ()
+    # Per host, the class names or ids of page blocks that are page chrome
+    # without a landmark role (a "related press releases" column). Their text
+    # is not part of the page text.
+    page_chrome: Mapping[str, frozenset[str]] = field(default_factory=dict)
+
+    def chrome_for(self, url: str) -> frozenset[str]:
+        """The page-chrome class names and ids that ``page_chrome`` names for ``url``'s host."""
+        return self.page_chrome.get(urlparse(url).netloc.lower(), frozenset())
 
     def program_for(self, manifest: str) -> str:
         """The program a manifest belongs to: the registry's own, or the first pattern that
@@ -393,6 +402,10 @@ def load_registry(path: Path, repo: Path | None = None) -> Registry:
         edition_probe_exclude=tuple(
             re.compile(str(item)) for item in edition_probes.get("exclude") or ()
         ),
+        page_chrome={
+            str(host).lower(): frozenset(str(name) for name in names or ())
+            for host, names in (data.get("page_chrome") or {}).items()
+        },
     )
 
 
@@ -1053,7 +1066,8 @@ class WatchRun:
             check.result = "unverified"
             check.detail = "HTML page; the page text could not be read"
             return
-        live_text = page_text(page.body)
+        chrome = self.registry.chrome_for(doc.source_url)
+        live_text = page_text(page.body, chrome)
         check.text_sha256 = hashlib.sha256(live_text.encode()).hexdigest()
         check.text_rule = TEXT_RULE
         locked = self._locked_bytes(doc)
@@ -1061,7 +1075,7 @@ class WatchRun:
         if locked is not None:
             mismatch = _non_html_kind(locked)
             if mismatch is None:
-                locked_text = page_text(locked)
+                locked_text = page_text(locked, chrome)
                 if locked_text == live_text:
                     check.result = "unchanged"
                     check.detail = "page text equals the locked copy"
@@ -1073,7 +1087,9 @@ class WatchRun:
                     return
                 if _dates_only(locked_text, live_text):
                     check.result = "dates_only"
-                    check.detail = f"only dates differ from the locked copy: {summary}"
+                    check.detail = (
+                        f"only dates (and spacing or dashes) differ from the locked copy: {summary}"
+                    )
                     return
                 check.result = "changed"
                 check.detail = f"page text differs from the locked copy: {summary}"
@@ -1172,7 +1188,7 @@ class WatchRun:
             if response.status != 200 or response.body is None:
                 continue
             locked_text, first = self._page_texts[str(finding.url)]
-            second = page_text(response.body)
+            second = page_text(response.body, self.registry.chrome_for(str(finding.url)))
             if second == first:
                 finding.confidence = "verified"
                 finding.detail += "; a second fetch gives the same text"
@@ -1784,15 +1800,16 @@ _VOID_ELEMENTS = frozenset(
 )
 # Numbers the normalization of page_text. A previous report's text hash under
 # another rule is not compared (it would differ for no change of the page).
-TEXT_RULE = 5
+TEXT_RULE = 6
 _SPACE = re.compile(r"\s+")
 
 
 class _VisibleText(HTMLParser):
     """Collects the text of a page outside skipped and hidden elements."""
 
-    def __init__(self) -> None:
+    def __init__(self, chrome: frozenset[str] = frozenset()) -> None:
         super().__init__(convert_charrefs=True)
+        self.chrome = chrome
         self.parts: list[str] = []
         self._skip_tag: str | None = None
         self._skip_depth = 0
@@ -1806,7 +1823,9 @@ class _VisibleText(HTMLParser):
                 self._skip_depth += 1
             return
         hidden = tag in _HIDEABLE_ELEMENTS and any(
-            name == "hidden" or (name == "role" and (value or "").strip().lower() in _CHROME_ROLES)
+            name == "hidden"
+            or (name == "role" and (value or "").strip().lower() in _CHROME_ROLES)
+            or (name in ("class", "id") and not self.chrome.isdisjoint((value or "").split()))
             for name, value in attrs
         )
         if tag in _SKIPPED_ELEMENTS or hidden:
@@ -1831,19 +1850,24 @@ class _VisibleText(HTMLParser):
             self.parts.append(data)
 
 
-def page_text(body: bytes) -> str:
+def page_text(body: bytes, chrome: frozenset[str] = frozenset()) -> str:
     """A page's visible text: no markup, code, page chrome (menus, side menus,
-    banners, footers), form controls or hidden blocks; entities decoded and
-    spacing folded."""
-    parser = _VisibleText()
+    banners, footers, and blocks whose class or id is in ``chrome``), form
+    controls or hidden blocks; entities decoded and spacing folded.
+
+    Entities are decoded twice: an older copy of a page may carry a doubly
+    encoded entity (``&amp;ndash;`` shows as "&ndash;") that a later copy
+    serves as the character itself.
+    """
+    parser = _VisibleText(chrome)
     parser.feed(body.decode("utf-8", "replace"))
     parser.close()
-    return _SPACE.sub(" ", "".join(parser.parts)).strip()
+    return _SPACE.sub(" ", html.unescape("".join(parser.parts))).strip()
 
 
-def _text_digest(body: bytes) -> str:
+def _text_digest(body: bytes, chrome: frozenset[str] = frozenset()) -> str:
     """sha256 of a page's visible text."""
-    return hashlib.sha256(page_text(body).encode()).hexdigest()
+    return hashlib.sha256(page_text(body, chrome).encode()).hexdigest()
 
 
 _HTML_MARK = re.compile(rb"<\s*(?:!doctype|html|head|body|div|p|table|span|a)\b", re.IGNORECASE)
@@ -1899,14 +1923,18 @@ def _format_only(old: str, new: str) -> bool:
 
 
 def _dates_only(old: str, new: str) -> bool:
-    """Whether every word that differs, on both sides, is a date or part of one.
+    """Whether every passage that differs is a date (each word on both sides a
+    date or part of one) or differs only in spacing, hyphens and dashes.
 
     Page stamps such as POMS "Effective Dates" and "Batch run" move without a
-    change of the text.
+    change of the text, sometimes beside a re-rendered link that gained a
+    space ("SI 02220.031." to "SI 02220.031 .").
     """
     a, b = old.split(), new.split()
     for op, i1, i2, j1, j2 in _word_matcher(a, b).get_opcodes():
         if op == "equal":
+            continue
+        if _format_only(" ".join(a[i1:i2]), " ".join(b[j1:j2])):
             continue
         if not all(_DATE_WORD.match(word) for word in a[i1:i2] + b[j1:j2]):
             return False
