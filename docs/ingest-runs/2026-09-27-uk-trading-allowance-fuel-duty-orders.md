@@ -136,16 +136,43 @@ corpus, states the same period.
 
 ## Currency and outstanding effects
 
-- The 1979 Act and order sources list no unapplied effects.
-- A verifier checked legislation.gov.uk's effects feeds on 2026-09-27
-  (`/changes/affected/uksi/2026/164`, `/changes/affected/uksi/2022/365`,
-  `/changes/affecting/uksi/2026/555`). It also searched titles for 2026
-  instruments. No instrument other than SI 2022/365, 2023/329, 2024/300,
-  2025/228, 2026/164 and 2026/555 affects either order. Every listed effect is
-  applied. The newest 2026 UKSI on legislation.gov.uk at the time was
-  2026/1053.
-- Each ITTOIA 2005 source lists one unapplied effect. It comes from asc/2026/7
-  and inserts "s. 168(6)(e) and word", so it touches s. 168, not Part 6A.
+These claims rest only on the legislation.gov.uk feed responses fetched on
+2026-12-08 and digested in
+`docs/ingest-runs/evidence/2026-09-27-uk-trading-allowance-fuel-duty-orders/legislation-gov-uk-feeds-2026-12-08.json`
+(each feed's URL, the sha256 of the response, and every effect it lists). The
+ingested text is the text as at 2026-09-27. Neither date proves that no later
+instrument exists: an instrument can be made before legislation.gov.uk
+publishes it.
+
+- `/changes/affected/uksi/2026/164` lists only effects from SI 2026/164 itself
+  and SI 2026/555, all applied.
+- `/changes/affected/uksi/2022/365` lists only effects from SI 2022/365 itself,
+  SI 2023/329, SI 2024/300, SI 2025/228, SI 2026/164 and SI 2026/555, all
+  applied.
+- `/changes/affecting/uksi/2026/555` lists only SI 2026/555's own effects, all
+  applied.
+- Title searches over 2026 UKSIs for "surcharges" and "hydrocarbon" return only
+  SI 2026/164 and SI 2026/555.
+- The 2026-09-27 ingest saw one unapplied effect on each ITTOIA 2005 source,
+  from asc/2026/7, which inserts "s. 168(6)(e) and word" and so touches s. 168,
+  not Part 6A.
+
+### Announced, not enacted (2026-12-08)
+
+Budget 2026 announced two changes that this ingest does not contain, because
+neither was law on 2026-12-08:
+
+- Fuel duty: the government "will introduce legislation to extend the
+  temporary 5 pence per litre (ppl) cut in the main rates of fuel duty ... from
+  1 January 2027 until 30 June 2027", taking effect from 1 January 2027, and
+  then uprate by RPI from 1 July 2027 (Budget 2026 OOTLAR, para. 2.18,
+  https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar).
+  Until that legislation is made, SI 2026/164 art. 8 (55.95p from 1 January
+  2027) and the s. 6(1A) rates from 1 March 2027 are the law.
+- Trading allowance: Finance Bill 2026-27 is to raise the allowance in
+  s. 783AD from £1,000 to £3,000 from 6 April 2027 (OOTLAR para. 1.5).
+
+Each needs a new scope once its instrument is made.
 
 The trading allowance text is the form for tax year 2024-25 onwards. Finance
 Act 2022 Sch. 1 para. 21 omitted Step 3 (the overlap profit deduction) and
