@@ -1,0 +1,77 @@
+version: 2026-12-08-medicare-annual-notices-2027
+documents:
+- source_id: us-cms-cy2027-part-a-premiums-notice
+  jurisdiction: us
+  document_class: guidance
+  title: Medicare Program; CY 2027 Part A Premiums for the Uninsured Aged and for Certain Disabled Individuals Who Have Exhausted
+    Other Entitlement (91 FR 74556)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23604.htm
+  source_format: html
+  source_as_of: '2026-12-08'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/cms/part-a-premiums/2027/federal-register
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 74556
+    federal_register_document_number: 2026-23604
+    federal_register_publication_date: '2026-11-19'
+    federal_register_pdf_url: https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23604.pdf
+    effective_date: '2027-01-01'
+    determination: part_a_premiums
+    discovered_via: 'source-watch series check (axiom-corpus #1030), December 8, 2026'
+    program: MEDICARE
+    calendar_year: '2027'
+    source_discovery_group: us/guidance/cms
+    supersedes: us-cms-cy2026-part-a-premiums-notice
+- source_id: us-cms-cy2027-part-a-deductible-coinsurance-notice
+  jurisdiction: us
+  document_class: guidance
+  title: Medicare Program; CY 2027 Inpatient Hospital Deductible and Hospital and Extended Care Services Coinsurance Amounts
+    (91 FR 74582)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23603.htm
+  source_format: html
+  source_as_of: '2026-12-08'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/cms/part-a-deductible-coinsurance/2027/federal-register
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 74582
+    federal_register_document_number: 2026-23603
+    federal_register_publication_date: '2026-11-19'
+    federal_register_pdf_url: https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23603.pdf
+    effective_date: '2027-01-01'
+    determination: part_a_deductible_coinsurance
+    discovered_via: 'source-watch series check (axiom-corpus #1030), December 8, 2026'
+    program: MEDICARE
+    calendar_year: '2027'
+    source_discovery_group: us/guidance/cms
+    supersedes: us-cms-cy2026-part-a-deductible-coinsurance-notice
+- source_id: us-cms-cy2027-part-b-premium-deductible-notice
+  jurisdiction: us
+  document_class: guidance
+  title: Medicare Program; Medicare Part B Monthly Actuarial Rates, Premium Rates, and Annual Deductible Beginning January
+    1, 2027 (91 FR 74570)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23601.htm
+  source_format: html
+  source_as_of: '2026-12-08'
+  expression_date: '2027-01-01'
+  citation_path: us/guidance/cms/part-b-premium-deductible/2027/federal-register
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services via U.S. Government Publishing Office
+    document_subtype: federal_register_notice
+    federal_register_citation: 91 FR 74570
+    federal_register_document_number: 2026-23601
+    federal_register_publication_date: '2026-11-19'
+    federal_register_pdf_url: https://www.govinfo.gov/content/pkg/FR-2026-11-19/pdf/2026-23601.pdf
+    effective_date: '2027-01-01'
+    determination: part_b_premium_deductible_irmaa
+    discovered_via: 'source-watch series check (axiom-corpus #1030), December 8, 2026'
+    program: MEDICARE
+    calendar_year: '2027'
+    source_discovery_group: us/guidance/cms
+    supersedes: us-cms-cy2026-part-b-premium-deductible-notice
