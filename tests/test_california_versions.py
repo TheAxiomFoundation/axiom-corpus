@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
-from hypothesis import given
+from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from axiom_corpus.corpus.california_versions import (
@@ -264,8 +264,20 @@ _VALID_VERSION = _mojarra_anchor(
 )
 
 
-def test_navigation_commands_are_not_versions():
-    picker = parse_leginfo_picker(_picker_html(_FAVORITES, _VALID_VERSION, '<a href="#">Top</a>'))
+@pytest.mark.parametrize(
+    "navigation",
+    [
+        '<a href="#">Top</a>',
+        # A field name inside a longer word is not a field (axiom-corpus#917 review).
+        '<a href="#top_section">Top</a>',
+        '<a href="#" id="top_section">Top</a>',
+        '<a href="/faces/home.xhtml?stop_chapter=1">Home</a>',
+        '<a href="#" id="op_sections">Sections</a>',
+    ],
+    ids=["plain", "href-top_section", "id-top_section", "href-stop_chapter", "id-op_sections"],
+)
+def test_navigation_commands_are_not_versions(navigation):
+    picker = parse_leginfo_picker(_picker_html(_FAVORITES, _VALID_VERSION, navigation))
     assert picker is not None
     assert picker.versions == (("2024", "798", "1"),)
 
@@ -390,15 +402,34 @@ def test_operative_and_repealed_clauses_carry_their_own_date(when, triple, joine
     assert leginfo_variant_slug(f"(Effective {_long(when)}.)", version) == version.act_slug
 
 
-# Navigation command ids, nested in naming containers or not, with no row index.
+_FIELD_NAMES = ("op_statues", "op_chapter", "op_section")
+_WORD_CHARACTERS = st.from_regex(r"[A-Za-z0-9_]{1,3}", fullmatch=True)
+# A submission field name inside a longer word, such as ``top_section`` or
+# ``op_sections``, is not a field (axiom-corpus#917 review).
+_FIELD_NAME_LOOKALIKES = st.one_of(
+    st.builds("{}{}".format, _WORD_CHARACTERS, st.sampled_from(_FIELD_NAMES)),
+    st.builds("{}{}".format, st.sampled_from(_FIELD_NAMES), _WORD_CHARACTERS),
+)
+# Navigation command ids, nested in naming containers or not, with no row index. A part
+# may hold a field name inside a longer word, but is never a whole field name.
 _NAVIGATION_NAMES = (
-    st.lists(st.from_regex(r"[A-Za-z][A-Za-z0-9_]{0,8}", fullmatch=True), min_size=1, max_size=3)
+    st.lists(
+        st.one_of(
+            st.from_regex(r"[A-Za-z][A-Za-z0-9_]{0,8}", fullmatch=True), _FIELD_NAME_LOOKALIKES
+        ),
+        min_size=1,
+        max_size=3,
+    )
+    .filter(lambda parts: not set(parts) & set(_FIELD_NAMES))
     .map(":".join)
-    .filter(lambda name: "op_" not in name)
 )
 _COMPONENT_IDS = st.from_regex(r"[A-Za-z_][A-Za-z0-9_-]{0,8}", fullmatch=True)
 
 
+# Each example parses two pickers. On a loaded host the default 200 ms deadline and the
+# too_slow health check fail this test with no assertion failing (axiom-corpus#917
+# review); CI's Hypothesis profile already sets both of these.
+@settings(deadline=None, suppress_health_check=[HealthCheck.too_slow])
 @given(
     st.lists(_TRIPLES, min_size=1, max_size=4),
     st.lists(_NAVIGATION_NAMES, max_size=3),
@@ -414,8 +445,7 @@ def test_a_picker_yields_every_version_link_in_order_or_raises(
     without its submission fields raises wherever it sits in the picker."""
     anchors = [
         _mojarra_anchor(
-            _command(f"j_idt139:{index}:j_idt141")
-            | dict(zip(("op_statues", "op_chapter", "op_section"), triple, strict=True)),
+            _command(f"j_idt139:{index}:j_idt141") | dict(zip(_FIELD_NAMES, triple, strict=True)),
             attrs='class="portletNav"',
         )
         for index, triple in enumerate(triples)
