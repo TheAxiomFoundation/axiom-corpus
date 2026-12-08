@@ -192,6 +192,34 @@ def test_mn_extract_fetches_each_retained_file_after_checking_its_source_id(
     assert calls == [tmp_path / "kept/page.html"]
 
 
+def test_ecfr_section_text_successors_refuse_an_existing_successor_before_fetching(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """An existing successor is refused before the predecessor is fetched."""
+    from scripts.repro import ecfr_section_text_successors as script
+
+    fetched: list[object] = []
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(script, "ensure_predecessor_scope", lambda *args: fetched.append(args))
+
+    def stop(*_args: object, **_kwargs: object) -> None:
+        raise _StopAtFetchError
+
+    monkeypatch.setattr(script, "reconstruct", stop)
+    key = next(iter(script.SCOPES))
+    monkeypatch.setattr(sys, "argv", ["x", "--key", key])
+    with pytest.raises(_StopAtFetchError):
+        script.main()
+    assert fetched == [(script.SCOPES[key]["old"], Path("data/corpus"))]
+
+    coverage = tmp_path / f"data/corpus/coverage/us/regulation/{script.SCOPES[key]['new']}.json"
+    coverage.parent.mkdir(parents=True)
+    coverage.write_text("{}\n")
+    with pytest.raises(ValueError, match="successor output already exists"):
+        script.main()
+    assert len(fetched) == 1
+
+
 def test_pdf_markup_check_fetches_each_input_as_one_file(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:

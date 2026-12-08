@@ -438,6 +438,21 @@ def main() -> None:
     parser.add_argument("--lock-dir", type=Path, default=Path(".axiom/corpus-locks"))
     parser.add_argument("--report", type=Path, help="Also write the JSON report to this path; it always prints to stdout.")
     args = parser.parse_args()
+    # reconstruct() refuses an existing successor; refuse it before the
+    # predecessor is fetched as well, so a refused run downloads nothing.
+    new = SCOPES[args.key]["new"]
+    _require(
+        not any(
+            (args.base / f"{kind}/us/regulation/{new}{suffix}").exists()
+            for kind, suffix in (
+                ("provisions", ".jsonl"),
+                ("inventory", ".json"),
+                ("coverage", ".json"),
+                ("sources", ""),
+            )
+        ),
+        "successor output already exists",
+    )
     ensure_corpus_inputs(args.key, args.base)
     report = reconstruct(args.key, base=args.base, lock_dir=args.lock_dir, report_path=args.report)
     print(json.dumps(report, sort_keys=True))

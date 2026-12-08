@@ -358,10 +358,12 @@ separate command (`axiom_corpus.corpus.resolver`):
     refuse a flag value that names an output of the successor they write (its
     provisions, inventory, coverage or a file in its sources), however it is
     spelled: as `--base` spells it, through a link or in another case. They
-    make that check and the others
-    on their arguments (an existing successor, a flag the key does not take
-    or requires, a bad policy value) before fetching the predecessor or the
-    flag's file; their checks of the predecessor's lock come after.
+    make that check and the others on their arguments (an existing
+    successor, a flag the key does not take or requires, a bad policy value)
+    before fetching the predecessor or the flag's file; their checks of the
+    predecessor's lock come after.
+    `ecfr_section_text_successors.py`, which takes no input flag, likewise
+    refuses an existing successor before it fetches the predecessor.
 - `ensure_corpus_paths`, `ensure_corpus_scopes`, `resolve_corpus_path` and
   `require_materialized` are the building blocks. Each checks each path in
   the checkout that names it (below), whatever the working directory, and
