@@ -276,6 +276,9 @@ def test_ccdf_gate_does_not_pass_while_a_locked_policy_scope_is_unscanned(
     # An AppleDouble file is no lock, and no fetch could clear it from the unscanned list.
     (lock.parent / f"._{version}.json").write_bytes(b"\x00\x05\x16\x07")
     assert script.main() == 0
+    # Nor is it a plan scope, even one named like a plan version.
+    (lock.parent / "._2026-10-12-ccdf-plan-fy2025-2027.json").write_bytes(b"\x00\x05\x16\x07")
+    assert script.main() == 0
     # A scope named for amendments is unscanned too: its rows can still hold the plan.
     amendments = lock.parent / "2026-10-12-ccdf-state-plan-amendments.json"
     amendments.write_text('{"files": []}\n')
