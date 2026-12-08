@@ -43,4 +43,4 @@ uv run axiom-corpus-ingest extract-official-documents --base data/corpus \
 ## Citation-path ratchet
 
 `block_n` 105419 to 105420 (+1, the single `block-1` leaf; the DES pages print no paragraph numbers).
-If #1013 (+78) lands first, the baseline becomes 105498.
+#1013 (+78) landed first on 2026-12-08, so after the merge of main the baseline is 105498 (105497 + 1).
