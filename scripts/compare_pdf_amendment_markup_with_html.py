@@ -407,15 +407,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--html", type=Path, required=True)
     parser.add_argument("--source-id", help="Manifest document to use (default: the only one).")
     args = parser.parse_args(argv)
-    # The documented inputs are retained corpus sources; fetch each if locked
-    # (only the file named: a directory value fetches nothing).
-    for path in (args.pdf, args.html):
-        fetch_locked_file(path.absolute())
     entries = yaml.safe_load(args.manifest.read_text())["documents"]
     if args.source_id:
         entries = [entry for entry in entries if entry["source_id"] == args.source_id]
     if len(entries) != 1:
         parser.error("the manifest must select exactly one document (use --source-id)")
+    # The documented inputs are retained corpus sources; fetch each if locked
+    # (only the file named: a directory value fetches nothing), once the
+    # manifest checks, which read no corpus bytes, have passed.
+    for path in (args.pdf, args.html):
+        fetch_locked_file(path.absolute())
     extraction = entries[0].get("extraction") or {}
     result = compare(
         html_words(args.html.read_bytes()),

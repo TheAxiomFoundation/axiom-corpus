@@ -43,9 +43,9 @@ def test_ecfr_paragraph_successors_fetch_the_evidence_file(
 
     The build's refusals that need no bytes run before anything is fetched,
     the predecessor included: a bad policy value, an existing successor, and
-    a value inside the successor this run writes (as spelled, in another case
-    or through a link), whose fetch would place that successor's sources and
-    make every later run refuse.
+    a value naming an output of the successor this run writes (a file in its
+    sources as spelled, in another case or through a link, or its coverage),
+    whose fetch would place that output and make every later run refuse.
     """
     from scripts.repro import ecfr_paragraph_successors as script
 
@@ -67,20 +67,26 @@ def test_ecfr_paragraph_successors_fetch_the_evidence_file(
     with pytest.raises(ValueError, match="min_section_chars"):
         script.main()
     monkeypatch.setattr(sys, "argv", [*argv, f"{own}/ecfr-paragraph-ids/title-7-part-273.json"])
-    with pytest.raises(ValueError, match="sources of the successor this run writes"):
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
         script.main()
     # The same file spelled in another case, which a case-insensitive volume,
     # and the resolver, take for the same file.
     upper = own.replace("data/corpus/sources", "DATA/Corpus/Sources", 1)
     monkeypatch.setattr(sys, "argv", [*argv, f"{upper}/ecfr-paragraph-ids/title-7-part-273.json"])
-    with pytest.raises(ValueError, match="sources of the successor this run writes"):
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
         script.main()
     # The same file spelled through a link to the corpus directory.
     (tmp_path / "data/corpus").mkdir(parents=True)
     (tmp_path / "linked").symlink_to(tmp_path / "data/corpus", target_is_directory=True)
     linked = own.replace("data/corpus", "linked", 1)
     monkeypatch.setattr(sys, "argv", [*argv, f"{linked}/ecfr-paragraph-ids/title-7-part-273.json"])
-    with pytest.raises(ValueError, match="sources of the successor this run writes"):
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
+        script.main()
+    # Any other output of that successor: placing its locked coverage would
+    # make every later run refuse just the same.
+    coverage = f"data/corpus/coverage/us/regulation/{script.SCOPES[key]['new']}.json"
+    monkeypatch.setattr(sys, "argv", [*argv, coverage])
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
         script.main()
     (tmp_path / own).mkdir(parents=True)
     monkeypatch.setattr(sys, "argv", [*argv, "ids/part-273.json"])
@@ -120,7 +126,7 @@ def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
 
     own = f"data/corpus/sources/us/regulation/{script.SCOPES['snap-273']['new']}"
     monkeypatch.setattr(sys, "argv", ["x", "--key", "snap-273", "--xml", f"{own}/part-273.xml"])
-    with pytest.raises(ValueError, match="sources of the successor this run writes"):
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
         script.main()
 
     monkeypatch.setattr(sys, "argv", ["x", "--key", "recovery", "--xml", "part-273.xml"])
@@ -188,15 +194,25 @@ def test_mn_extract_fetches_each_retained_file_after_checking_its_source_id(
 def test_pdf_markup_check_fetches_each_input_as_one_file(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    """``--pdf`` and ``--html`` are each fetched as the file named, never as a tree."""
+    """``--pdf`` and ``--html`` are each fetched as the file named, never as a tree.
+
+    A manifest that selects no document, or several, is refused first.
+    """
     from scripts import compare_pdf_amendment_markup_with_html as script
 
     calls: list[Path] = []
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(script, "fetch_locked_file", lambda path: calls.append(Path(path)))
-    argv = ["--manifest", "absent.yaml", "--pdf", "kept/a.pdf", "--html", "kept/a.html"]
-    with pytest.raises(FileNotFoundError, match="absent.yaml"):
-        script.main(argv)
+    documents = [{"source_id": "a"}, {"source_id": "b"}]
+    (tmp_path / "manifest.yaml").write_text(yaml.safe_dump({"documents": documents}))
+    argv = ["--manifest", "manifest.yaml", "--pdf", "kept/a.pdf", "--html", "kept/a.html"]
+    # The manifest checks read no corpus bytes, so they refuse before any fetch.
+    for extra in ([], ["--source-id", "c"]):
+        with pytest.raises(SystemExit):
+            script.main([*argv, *extra])
+    assert calls == []
+    with pytest.raises(FileNotFoundError, match="a.html"):
+        script.main([*argv, "--source-id", "a"])
     assert calls == [tmp_path / "kept/a.pdf", tmp_path / "kept/a.html"]
 
 

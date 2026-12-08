@@ -111,25 +111,25 @@ def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> 
     """The build's refusals that need no bytes, run before anything is fetched.
 
     The build refuses an existing successor. An input flag's file can be a
-    locked copy in another successor's sources, but a fetch of a file in the
-    successor this run writes would place that successor's sources and make
-    every later build refuse it, so such a value is refused too, whether it
-    names those sources as ``base`` spells them, through a link, or in another
-    case (a case-insensitive volume, and the resolver, treat that as the same
-    file).
+    locked copy in another successor's sources, but a fetch of any output of
+    the successor this run writes (its provisions, inventory, coverage or a
+    file in its sources) would place that output and make every later build
+    refuse it, so such a value is refused too, whether it names the output as
+    ``base`` spells it, through a link, or in another case (a case-insensitive
+    volume, and the resolver, treat that as the same file).
     """
     targets = successor_targets(base, new)
     _require(not any(target.exists() for target in targets.values()), "successor output already exists")
-    sources = targets["sources"]
 
     def within(path: Path, root: Path) -> bool:
         return Path(str(path).casefold()).is_relative_to(Path(str(root).casefold()))
 
     for flag, path in inputs.items():
-        inside = path is not None and (
-            within(path.absolute(), sources.absolute()) or within(path.resolve(), sources.resolve())
+        inside = path is not None and any(
+            within(path.absolute(), target.absolute()) or within(path.resolve(), target.resolve())
+            for target in targets.values()
         )
-        _require(not inside, f"{flag} lies in the sources of the successor this run writes: {path}")
+        _require(not inside, f"{flag} names an output of the successor this run writes: {path}")
 
 
 def fetch_input(path: Path) -> None:

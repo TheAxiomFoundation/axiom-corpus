@@ -526,6 +526,39 @@ def test_the_ecfr_appendix_check_leaves_an_unnameable_destination_to_the_batch(
     assert_ecfr_recovery_supported(entry, base=tmp_path / "data/corpus")
 
 
+def test_the_ecfr_appendix_check_fetches_a_locked_destination_inventory(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The check fetches the destination inventory before it reads it.
+
+    A locked inventory that is not fetched would look absent, and the check
+    would then pass a scope that already holds appendices.
+    """
+    import scripts.recover_ingest as recover
+    from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+
+    base = tmp_path / "data/corpus"
+    inventory = CorpusArtifactStore(base).inventory_path("us", "regulation", "2026-01-01")
+    fetched: list[list[Path]] = []
+
+    def place(paths: list[Path]) -> None:
+        fetched.append(list(paths))
+        inventory.parent.mkdir(parents=True)
+        items = [{"citation_path": "us/regulation/7/273/appendix-a"}]
+        inventory.write_text(json.dumps({"items": items}))
+
+    monkeypatch.setattr(recover, "ensure_corpus_paths", place)
+    entry = {
+        "parser": "ecfr-xml",
+        "jurisdiction": "us",
+        "document_class": "regulation",
+        "version": "2026-01-01",
+    }
+    with pytest.raises(ValueError, match="destination inventory already contains appendices"):
+        recover.assert_ecfr_recovery_supported(entry, base=base)
+    assert fetched == [[inventory]]
+
+
 def test_a_class_counts_only_its_unresolved_citations(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
