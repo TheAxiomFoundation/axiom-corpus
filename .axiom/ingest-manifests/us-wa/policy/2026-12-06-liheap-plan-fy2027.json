@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/policy/2026-12-06-liheap-plan-fy2027.json",
+      "sha256": "540eec339be73f9b7f210e624ca6141e64e5c647f1590dd5f3147abb686b05ca"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/policy/2026-12-06-liheap-plan-fy2027.json",
+      "sha256": "6f8b5f162ce2c0027cf1582ba051b3d13b1cb717c2f6456a932da1b69ac87c8b"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/policy/2026-12-06-liheap-plan-fy2027.jsonl",
+      "sha256": "e9e28bb27c06b27b085d079adccdac0a5f8425f3f1cf2783fc44d0a046040b73"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-wa-acf-liheap-plan-fy2027.pdf",
+      "sha256": "d10b524cd6fe2d0ad4345757ee7a7d55198a355e251dc7d1de7633e703448416"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "69ffad68401d85bd5d1fdadc55f4ef70ab7a8af5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-06-liheap-plan-fy2027 --manifest manifests/us-wa-liheap-state-plan-fy2027.yaml (run note: docs/ingest-runs/2026-12-06-liheap-fy2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-07T04:36:19.494287+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HMKbgN6Eh2aZ7t2bNhTDEViUXgq8py21yU06FJcozHfR3c4FMJNQlbLLKFXBkFZ8BzGebULgq29u5QvCiQV5AA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-06-liheap-plan-fy2027"
+}

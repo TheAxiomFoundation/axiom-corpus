@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wy",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-wy/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "833ab47ad20fffa05105552b6be0b53f4fb54b1fbed8c93d308349025852b0f8", "size": 330},
+    {"path": "data/corpus/inventory/us-wy/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "dfd6cc23948d880c0d089831b7a5dc3f213ac5e36a2789282ce39f115b48875b", "size": 31919},
+    {"path": "data/corpus/provisions/us-wy/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "635fde799a417f1654ed6cf12ea2257f07977e27e1731f487226502f4f299976", "size": 129511},
+    {"path": "data/corpus/sources/us-wy/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-wy-acf-liheap-plan-fy2027.pdf", "sha256": "d1a64107b7bffb02ceba37d1604833ff3b460e1b6f3f8aef4d4a2f377bd4f3a5", "size": 458833}
+  ]
+}

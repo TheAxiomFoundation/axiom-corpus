@@ -1,0 +1,32 @@
+version: 2026-12-06-liheap-fy2027-refresh
+documents:
+- source_id: us-mt-liheap-dphhs-liheap-policy-manual
+  jurisdiction: us-mt
+  document_class: manual
+  title: Montana LIHEAP Policy Manual, 2026-2027
+  source_url: https://dphhs.mt.gov/assets/hcsd/liheap/LIHEAPmanual.pdf
+  source_format: pdf
+  source_as_of: '2026-12-06'
+  expression_date: '2026-10-01'
+  citation_path: us-mt/manual/dphhs/liheap-policy-manual
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services, Human and Community Services Division
+    document_subtype: policy_manual_pdf
+    program: LIHEAP
+    state: MT
+    closure_elements:
+    - LIHEAP-ST-09
+    - LIHEAP-ST-18
+    index_url: https://liheapch.acf.gov/stateplans.htm#MANUALS
+    publisher_index_url: https://dphhs.mt.gov/hcsd/energyassistance/
+    on_clearinghouse_index: true
+    source_discovery_group: us-mt/manual/liheap-benefit-matrix
+    discovered_via: source-watch 2026-12-06 (served size 1,729,722 bytes against 1,409,971 locked); successor of us-mt/manual/2026-09-14-liheap-benefit-matrix
+    extraction_granularity: pdf_page
+    expression_date_note: 2026-2027 heating season manual (every page header prints 2026–2027); Last-Modified 2026-12-05
+    access_note: dphhs.mt.gov HTTP 200 to the plain client on 2026-12-06 (1,729,722 bytes)
+    page_count: 158
+    benefit_matrix_pdf_pages: 136-139
+    page_numbering_note: benefit_matrix_pdf_pages counts PDF pages; the corpus citation suffix page-N counts text-bearing
+      pages only (image-only and blank pages are skipped), so N can be smaller than the PDF page number

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "4c6c9c21244649b8adc7c9592033532a830942efc2b07edb387d97aa49b1a5da", "size": 330},
+    {"path": "data/corpus/inventory/us-pa/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "652bb78252cffd3e128cb6b7e3b5b9df7d4cf3c537e29360ef5e445bee6e5ea7", "size": 32024},
+    {"path": "data/corpus/provisions/us-pa/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "dc58f36fc6dc95f7602e0deb2f57b634000e72ae15d934fd55df9540814b298f", "size": 149301},
+    {"path": "data/corpus/sources/us-pa/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-pa-acf-liheap-plan-fy2027.pdf", "sha256": "40d5b8fcdeb67b7b7261eeb42c626e653d7bc3746a9f50c6360dadbb98dfc635", "size": 459091}
+  ]
+}

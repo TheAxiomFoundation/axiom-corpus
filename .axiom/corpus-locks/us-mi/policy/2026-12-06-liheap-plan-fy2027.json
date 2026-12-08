@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "c941da5741505b892a77f006de8ff26ea8dca8f458b0261aed4ae2b416bf2c8c", "size": 330},
+    {"path": "data/corpus/inventory/us-mi/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "fedaf3f5a89149921fc531b46ef4e7f1564e44848ce1e062253756ab2e4943b6", "size": 31941},
+    {"path": "data/corpus/provisions/us-mi/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "847857669cd58ba3e3d164612e504884c67ceda682952582275c732f1e375915", "size": 165335},
+    {"path": "data/corpus/sources/us-mi/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-mi-acf-liheap-plan-fy2027.pdf", "sha256": "8de249ccde8b5afb17595d636bf98d67b581a9ff78998e75fcfc4e237da95146", "size": 536765}
+  ]
+}

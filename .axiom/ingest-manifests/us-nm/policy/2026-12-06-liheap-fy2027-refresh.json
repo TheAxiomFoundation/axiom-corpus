@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nm/policy/2026-12-06-liheap-fy2027-refresh.json",
+      "sha256": "26ec9ceb252bc6e1328df0970325f819103520f56d007db7dfdcc0d0cae0586d"
+    },
+    {
+      "path": "data/corpus/inventory/us-nm/policy/2026-12-06-liheap-fy2027-refresh.json",
+      "sha256": "bdc4e5d39832a95d57f9c75682f442ac305011924a4a10763e4f188659b7832f"
+    },
+    {
+      "path": "data/corpus/provisions/us-nm/policy/2026-12-06-liheap-fy2027-refresh.jsonl",
+      "sha256": "94e469569d1044731825bed671e6b8b1d3296613357f8bf288ad90e881d074f0"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/policy/2026-12-06-liheap-fy2027-refresh/official-documents/us-nm-liheap-hca-liheap-point-and-income-guide-ffy2027.pdf",
+      "sha256": "4b7433c4e267078ba2c45cbd1016fa8524c08dee053d41180ab0ec8027aa28f3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "69ffad68401d85bd5d1fdadc55f4ef70ab7a8af5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-06-liheap-fy2027-refresh --manifest manifests/us-nm-liheap-benefit-matrix-attachments-ffy2027.yaml (run note: docs/ingest-runs/2026-12-06-liheap-fy2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-07T04:36:52.375565+00:00",
+  "jurisdiction": "us-nm",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "oW97sXWjoq2t+oJZ+xMZkkNYy2Iq29nGf8qMX7mj4ps0UVTbviKEJT+ptzDu3jjBCX/NwkPVHb9jIErmGEbPBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-06-liheap-fy2027-refresh"
+}

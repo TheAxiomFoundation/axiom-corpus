@@ -1,0 +1,1 @@
+Add the FY 2027 LIHEAP Detailed Model Plans for 55 states, DC and territories from the ACF LIHEAP Clearinghouse (`us-xx/policy/2026-12-06-liheap-plan-fy2027`), and `scripts/roll_liheap_state_plan_manifests.py`, which rolls the plan manifests forward one fiscal year.

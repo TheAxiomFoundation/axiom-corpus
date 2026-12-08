@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "d3065e460c9dd397ea62454f95b45d09d3531ab8dd1e3d77fc075d90e47403f9", "size": 330},
+    {"path": "data/corpus/inventory/us-az/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "faf41caddb5d627de36eacbac965e20107eac52b1704ef7bbdf959ac8c3c581a", "size": 31920},
+    {"path": "data/corpus/provisions/us-az/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "c25f517b18ee86356dc411e5febeff0fabb72156ad61df9c8f799dafac4fadde", "size": 153122},
+    {"path": "data/corpus/sources/us-az/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-az-acf-liheap-plan-fy2027.pdf", "sha256": "fc141d14693bf864f7afbab3f18f244a4ab866ce422b08fdd431fd477000dcfc", "size": 491515}
+  ]
+}

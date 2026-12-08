@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "manual",
+  "version": "2026-12-06-liheap-fy2027-refresh",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/manual/2026-12-06-liheap-fy2027-refresh.json", "sha256": "ba4aa08ce503e452853b878474e66c41eb256b96355cb448e3cd1892eb393c64", "size": 333},
+    {"path": "data/corpus/inventory/us-mi/manual/2026-12-06-liheap-fy2027-refresh.json", "sha256": "0b925842f907746e0cd2dfeb155d87e04c937e72ac316e2f9402bf60eb2c0f4f", "size": 230455},
+    {"path": "data/corpus/provisions/us-mi/manual/2026-12-06-liheap-fy2027-refresh.jsonl", "sha256": "775152a1ae1b9b48bc09bda54c0361b4dbf5fd108db535c692988edc57250664", "size": 423389},
+    {"path": "data/corpus/sources/us-mi/manual/2026-12-06-liheap-fy2027-refresh/official-documents/us-mi-liheap-mdhhs-erm-301.pdf", "sha256": "793e4022405ceece19cd3dc1f9109a097d102cef052b118ce62d851b3c205267", "size": 266241},
+    {"path": "data/corpus/sources/us-mi/manual/2026-12-06-liheap-fy2027-refresh/official-documents/us-mi-liheap-mpsc-meap-policy-manual.pdf", "sha256": "546a7069e62bb456ce5734c4c99be73e8abc13dc1748d9b0fcb275321fc6b91f", "size": 4241302}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/manual/2026-12-06-liheap-fy2027-refresh.json",
+      "sha256": "a15ca202685626475ae40c683735d46d82efe5c88663aaef5516657c006f9f80"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/manual/2026-12-06-liheap-fy2027-refresh.json",
+      "sha256": "e2ac044d6330d20b3b32f9f6b97e3e8a6aaad45010eeeda6531a1d72fdce9b40"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/manual/2026-12-06-liheap-fy2027-refresh.jsonl",
+      "sha256": "e209f3a79fa1e6dcbd31b5f348aa004de8190e2513e70a4869817f7be07167d5"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-06-liheap-fy2027-refresh/official-documents/us-wi-liheap-dehcr-wheap-manual-py2027.pdf",
+      "sha256": "50eaf36f241fec7937a319ae51a7cef429e23686eeee4297c935a42817117c12"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "69ffad68401d85bd5d1fdadc55f4ef70ab7a8af5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-06-liheap-fy2027-refresh --manifest manifests/us-wi-liheap-benefit-matrix-manual-py2027.yaml (run note: docs/ingest-runs/2026-12-06-liheap-fy2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 179,
+    "missing_count": 0,
+    "provision_count": 179,
+    "source_count": 179
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-07T04:36:56.863528+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "C9PxltQjOjfqVS/C+AMqQ//36beQAtthefWmaP1Hu5kPihdhk/22zHARo54o8XBWauOXE+AN4T99MosDmapEAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-06-liheap-fy2027-refresh"
+}

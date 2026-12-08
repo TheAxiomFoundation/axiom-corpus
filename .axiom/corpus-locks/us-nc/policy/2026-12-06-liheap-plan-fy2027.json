@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "policy",
+  "version": "2026-12-06-liheap-plan-fy2027",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "25cfe157095bd5ac0f4558b4fb91c05135ad6974cbaea3ddf57b4744f7ea4087", "size": 330},
+    {"path": "data/corpus/inventory/us-nc/policy/2026-12-06-liheap-plan-fy2027.json", "sha256": "e6772594f5d703ddb8495d4a66b2e89dfc8df2fd3935c263bcbd4b50f1445c32", "size": 32067},
+    {"path": "data/corpus/provisions/us-nc/policy/2026-12-06-liheap-plan-fy2027.jsonl", "sha256": "5e751391c6d66a1d03fc4358c8574bd8ae5b3b17a1b2aabc8b1d7d8196a85c76", "size": 131557},
+    {"path": "data/corpus/sources/us-nc/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-nc-acf-liheap-plan-fy2027.pdf", "sha256": "5d3e1bca9d82df0f29145cb11f23eafb7235d80227126167b886b618b7ca44d9", "size": 442670}
+  ]
+}

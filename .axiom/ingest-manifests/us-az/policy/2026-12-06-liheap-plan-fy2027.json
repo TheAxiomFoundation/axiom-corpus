@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/policy/2026-12-06-liheap-plan-fy2027.json",
+      "sha256": "d3065e460c9dd397ea62454f95b45d09d3531ab8dd1e3d77fc075d90e47403f9"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/policy/2026-12-06-liheap-plan-fy2027.json",
+      "sha256": "faf41caddb5d627de36eacbac965e20107eac52b1704ef7bbdf959ac8c3c581a"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/policy/2026-12-06-liheap-plan-fy2027.jsonl",
+      "sha256": "c25f517b18ee86356dc411e5febeff0fabb72156ad61df9c8f799dafac4fadde"
+    },
+    {
+      "path": "data/corpus/sources/us-az/policy/2026-12-06-liheap-plan-fy2027/official-documents/us-az-acf-liheap-plan-fy2027.pdf",
+      "sha256": "fc141d14693bf864f7afbab3f18f244a4ab866ce422b08fdd431fd477000dcfc"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "69ffad68401d85bd5d1fdadc55f4ef70ab7a8af5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-06-liheap-plan-fy2027 --manifest manifests/us-az-liheap-state-plan-fy2027.yaml (run note: docs/ingest-runs/2026-12-06-liheap-fy2027.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-07T04:32:08.020654+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "MPXM9wRWoDBM/B89zV83ATU2hEJYgfV2yhoiVNMNOx3b98gJql3OLNUZQkpbaByutBUSnGNKVQzGexENbMf+Bw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-06-liheap-plan-fy2027"
+}
