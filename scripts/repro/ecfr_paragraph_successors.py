@@ -1,0 +1,302 @@
+#!/usr/bin/env python3
+"""Add publisher-confirmed paragraph rows to eCFR scopes as successor scopes.
+
+Fetch each predecessor first, record eCFR's paragraph ids for its sections
+(``scripts/fetch_ecfr_paragraph_ids.py``), then run from the repository root:
+
+    uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273 \\
+        --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
+    uv run python -m scripts.repro.ecfr_paragraph_successors --key recovery \\
+        --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
+
+Every predecessor row is kept: the same citation path, id, body and fields,
+with only the scope version and the scope's source prefix moved, as in
+``scripts/repro/ecfr_section_text_successors.py``. The script fails if any
+predecessor row would change otherwise. After each eCFR section it inserts
+the section's confirmed paragraph rows (``axiom_corpus.corpus.ecfr_paragraphs``)
+and one inventory item per row. A section whose paragraph rows were made by an
+earlier run must still match its body and the evidence those rows were made
+from; otherwise the script fails (a path-mapping event would be needed, and no
+code here writes one). The evidence file is copied into the successor's
+sources, so the signed scope carries the blocks it was confirmed against. The
+script neither signs nor locks nor uploads its output.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+from collections import Counter
+from copy import deepcopy
+from pathlib import Path
+from typing import Any
+
+from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.ecfr_paragraphs import (
+    UNIT_RULES_VERSION,
+    ParagraphPolicy,
+    load_paragraph_id_evidence,
+    materialize_paragraph_records,
+)
+from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.supabase import deterministic_provision_id
+from scripts.repro.ecfr_section_text_successors import (
+    _locked_files,
+    _require,
+    digest,
+    rewrite,
+    rows,
+)
+
+REVISION = "r2026-12-02-ecfr-paragraphs"
+_SNAP_273 = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained"
+_RECOVERY = "2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text"
+# The same scopes after scripts/repro/ecfr_273_section_text_successors.py
+# re-rendered 7 CFR 273.2, 273.4, 273.8 and 273.21 to match eCFR's text.
+_TEXT_REVISION = "r2026-12-04-ecfr-273-text"
+_SNAP_273_TEXT = f"{_SNAP_273}-{_TEXT_REVISION}"
+_RECOVERY_TEXT = f"{_RECOVERY}-{_TEXT_REVISION}"
+SCOPES = {
+    "snap-273": {"old": _SNAP_273, "new": f"{_SNAP_273}-{REVISION}"},
+    "recovery": {"old": _RECOVERY, "new": f"{_RECOVERY}-{REVISION}"},
+    "snap-273-text": {"old": _SNAP_273_TEXT, "new": f"{_SNAP_273_TEXT}-{REVISION}"},
+    "recovery-text": {"old": _RECOVERY_TEXT, "new": f"{_RECOVERY_TEXT}-{REVISION}"},
+}
+# Fields a successor may move on a kept row; every other field must be equal.
+_MOVED_FIELDS = ("version", "source_path")
+
+
+def _without_moved(row: dict[str, Any]) -> dict[str, Any]:
+    kept = {key: value for key, value in row.items() if key not in _MOVED_FIELDS}
+    metadata = kept.get("metadata")
+    if isinstance(metadata, dict):
+        kept["metadata"] = {key: value for key, value in metadata.items() if key != "source_path"}
+    return kept
+
+
+def _move_identity(result: dict[str, Any], old: str, new: str) -> bool:
+    """Move a version-scoped id; keep a path-only id. Return whether one moved."""
+    moved = False
+    for field, citation in (
+        ("id", result["citation_path"]),
+        ("parent_id", result.get("parent_citation_path")),
+    ):
+        if not citation or not result.get(field):
+            continue
+        if result[field] == deterministic_provision_id(citation):
+            continue
+        if result[field] == deterministic_provision_id(citation, old):
+            result[field] = deterministic_provision_id(citation, new)
+            moved = True
+            continue
+        raise ValueError(f"unknown {field} scheme: {result['citation_path']}: {result[field]}")
+    return moved
+
+
+def build(
+    key: str,
+    evidence_path: Path,
+    *,
+    base: Path = Path("data/corpus"),
+    lock_dir: Path = Path(".axiom/corpus-locks"),
+    policy: ParagraphPolicy = ParagraphPolicy(),
+    report_path: Path | None = None,
+) -> dict[str, Any]:
+    """Write one successor scope and return its JSON-compatible report."""
+    if key not in SCOPES:
+        raise ValueError(f"unknown paragraph successor key: {key}")
+    old, new = SCOPES[key]["old"], SCOPES[key]["new"]
+    targets = {
+        "provisions": base / f"provisions/us/regulation/{new}.jsonl",
+        "inventory": base / f"inventory/us/regulation/{new}.json",
+        "coverage": base / f"coverage/us/regulation/{new}.json",
+        "sources": base / f"sources/us/regulation/{new}",
+    }
+    _require(not any(path.exists() for path in targets.values()), "successor output already exists")
+    locked_files = _locked_files(base, lock_dir, old)
+    original = rows(base / f"provisions/us/regulation/{old}.jsonl")
+    by_path = {row["citation_path"]: row for row in original}
+    _require(len(by_path) == len(original), "predecessor has duplicate citations")
+    inventory = json.loads((base / f"inventory/us/regulation/{old}.json").read_text())
+    items_by_path = {item["citation_path"]: item for item in inventory["items"]}
+    _require(
+        Counter(item["citation_path"] for item in inventory["items"]) == Counter(by_path.keys()),
+        "predecessor inventory differs from its provisions",
+    )
+
+    evidence = load_paragraph_id_evidence(evidence_path)
+    records = [ProvisionRecord.from_mapping(row) for row in original]
+    materialized = materialize_paragraph_records(records, evidence, policy)
+
+    updated: list[dict[str, Any]] = []
+    new_items: list[dict[str, Any]] = []
+    moved_ids = 0
+    added_by_section: dict[str, int] = {}
+    for row in original:
+        result = rewrite(deepcopy(row), old, new)
+        result["version"] = new
+        moved = _move_identity(result, old, new)
+        # The promise is that every kept row keeps its id; a version-scoped id
+        # would move, so refuse instead of counting it.
+        _require(not moved, f"kept row has a version-scoped id: {row['citation_path']}")
+        moved_ids += int(moved)
+        identity = ("id", "parent_id")
+        _require(
+            {k: v for k, v in _without_moved(result).items() if k not in identity}
+            == {k: v for k, v in _without_moved(row).items() if k not in identity},
+            f"kept row would change: {row['citation_path']}",
+        )
+        _require(
+            moved or all(result.get(k) == row.get(k) for k in identity),
+            f"kept row id would change: {row['citation_path']}",
+        )
+        updated.append(result)
+        new_items.append(rewrite(deepcopy(items_by_path[row["citation_path"]]), old, new))
+        paragraph_rows = materialized.by_section.get(row["citation_path"], [])
+        if paragraph_rows:
+            added_by_section[row["citation_path"]] = len(paragraph_rows)
+        section_item = items_by_path[row["citation_path"]]
+        for record in paragraph_rows:
+            mapping = rewrite(record.to_mapping(), old, new)
+            mapping["version"] = new
+            updated.append(mapping)
+            item = deepcopy(section_item)
+            item["citation_path"] = record.citation_path
+            item["metadata"] = {
+                **deepcopy(section_item.get("metadata") or {}),
+                **deepcopy(record.metadata or {}),
+            }
+            new_items.append(rewrite(item, old, new))
+
+    paths = [row["citation_path"] for row in updated]
+    _require(len(paths) == len(set(paths)), "successor has duplicate citations")
+    present = set(paths)
+    residuals = sorted(
+        row["citation_path"]
+        for row in updated
+        if row.get("kind") == "paragraph"
+        and row.get("metadata", {}).get("paragraph_unit_rules") == UNIT_RULES_VERSION
+        and row.get("parent_citation_path") not in present
+    )
+    _require(not residuals, f"new paragraph rows without a parent: {residuals[:5]}")
+    for row in updated:
+        if row.get("metadata", {}).get("paragraph_unit_rules") != UNIT_RULES_VERSION:
+            continue
+        section = by_path[row["metadata"]["assertion_frontier"]]
+        start, end = row["metadata"]["char_start"], row["metadata"]["char_end"]
+        _require(
+            section["body"][start:end] == row["body"],
+            f"span is not byte-equal: {row['citation_path']}",
+        )
+        _require(
+            hashlib.sha256(section["body"].encode()).hexdigest()
+            == row["metadata"]["parent_body_sha256"],
+            f"parent hash differs: {row['citation_path']}",
+        )
+
+    coverage = compare_provision_coverage(
+        [SourceInventoryItem.from_mapping(item) for item in new_items],
+        [ProvisionRecord.from_mapping(row) for row in updated],
+        "us",
+        "regulation",
+        new,
+    )
+    _require(coverage.complete, f"successor coverage incomplete: {coverage.to_mapping()}")
+
+    source_prefix = f"sources/us/regulation/{old}/"
+    for relative in locked_files:
+        if relative.startswith(source_prefix):
+            target = base / rewrite(relative, old, new)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(base / relative, target)
+            entry = locked_files[relative]
+            _require(
+                target.stat().st_size == entry.size and digest(target) == entry.sha256,
+                f"copied source byte drift: {target}",
+            )
+    evidence_copy = targets["sources"] / "ecfr-paragraph-ids" / evidence_path.name
+    evidence_copy.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(evidence_path, evidence_copy)
+
+    for category in ("provisions", "inventory", "coverage"):
+        targets[category].parent.mkdir(parents=True, exist_ok=True)
+    targets["provisions"].write_text(
+        "".join(json.dumps(row, sort_keys=True, ensure_ascii=False) + "\n" for row in updated),
+        encoding="utf-8",
+    )
+    new_inventory = rewrite(deepcopy(inventory), old, new)
+    new_inventory["items"] = new_items
+    targets["inventory"].write_text(
+        json.dumps(new_inventory, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    targets["coverage"].write_text(
+        json.dumps(coverage.to_mapping(), indent=2, sort_keys=True) + "\n"
+    )
+
+    report = {
+        "key": key,
+        "old": old,
+        "new": new,
+        "recipe": f"keep every predecessor row; add {UNIT_RULES_VERSION} paragraph rows",
+        "evidence": {
+            "path": str(evidence_path),
+            "sha256": digest(evidence_path),
+            "retrieved": list(evidence.retrieved_dates),
+            "sections": len(evidence.sections),
+        },
+        "policy": {
+            "min_section_chars": policy.min_section_chars,
+            "max_depth": policy.max_depth,
+        },
+        "predecessor_rows": len(original),
+        "successor_rows": len(updated),
+        "added_rows": len(updated) - len(original),
+        "added_by_section": added_by_section,
+        "version_scoped_ids_moved": moved_ids,
+        "section_outcomes": [
+            outcome.to_mapping()
+            for outcome in materialized.outcomes
+            if outcome.citation_path in evidence.sections or outcome.units
+        ],
+        "status_counts": dict(Counter(outcome.status for outcome in materialized.outcomes)),
+        "artifacts": {category: str(path) for category, path in targets.items()},
+    }
+    if report_path is not None:
+        report_path.parent.mkdir(parents=True, exist_ok=True)
+        report_path.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--key", required=True, choices=tuple(SCOPES))
+    parser.add_argument("--evidence", type=Path, required=True)
+    parser.add_argument("--base", type=Path, default=Path("data/corpus"))
+    parser.add_argument("--lock-dir", type=Path, default=Path(".axiom/corpus-locks"))
+    parser.add_argument("--min-section-chars", type=int, default=0)
+    parser.add_argument("--max-depth", type=int, default=None)
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    report = build(
+        args.key,
+        args.evidence,
+        base=args.base,
+        lock_dir=args.lock_dir,
+        policy=ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth),
+        report_path=args.report,
+    )
+    print(
+        json.dumps(
+            {key: value for key, value in report.items() if key != "section_outcomes"},
+            sort_keys=True,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -14,7 +14,7 @@ from axiom_corpus.parsers.us.statutes import download_title
 from axiom_corpus.storage.guidance import GuidanceStorage
 
 console = Console()
-DEFAULT_ENCODING_MODEL = "claude-sonnet-4-20250514"
+DEFAULT_ENCODING_MODEL = "claude-sonnet-5-5"
 DEFAULT_ENCODING_WORKSPACE = Path.home() / ".axiom" / "workspace"
 
 
@@ -996,7 +996,7 @@ def crawl(
 ):
     """Crawl statutes from official sources. [DEPRECATED]
 
-    DEPRECATED: superseded by manifest-driven ingest (see CLAUDE.md and the
+    DEPRECATED: superseded by manifest-driven ingest (see AGENTS.md and the
     `axiom-corpus-ingest` commands). This command still works but is scheduled
     for removal after 2026-Q3 unless a consumer objects. Prefer authoring a
     source manifest and running `axiom-corpus-ingest extract-official-documents`.
@@ -1024,12 +1024,12 @@ def crawl(
     from datetime import datetime
 
     # Deprecated: superseded by manifest-driven ingest (axiom-corpus-ingest;
-    # see CLAUDE.md). Scheduled for removal after 2026-Q3 unless a consumer
+    # see AGENTS.md). Scheduled for removal after 2026-Q3 unless a consumer
     # objects. DeprecationWarning is silent by default under the CLI, so also
     # surface a visible notice on the console.
     warnings.warn(
         "`axiom crawl` is deprecated and superseded by manifest-driven ingest "
-        "(`axiom-corpus-ingest`; see CLAUDE.md). It is scheduled for removal "
+        "(`axiom-corpus-ingest`; see AGENTS.md). It is scheduled for removal "
         "after 2026-Q3 unless a consumer objects.",
         DeprecationWarning,
         stacklevel=2,
@@ -1037,7 +1037,7 @@ def crawl(
     console.print(
         "[yellow]⚠ `axiom crawl` is deprecated[/yellow] — superseded by "
         "manifest-driven ingest ([cyan]axiom-corpus-ingest[/cyan]; see "
-        "CLAUDE.md). Scheduled for removal after 2026-Q3 unless a consumer "
+        "AGENTS.md). Scheduled for removal after 2026-Q3 unless a consumer "
         "objects."
     )
 

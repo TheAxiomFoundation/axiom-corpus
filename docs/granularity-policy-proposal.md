@@ -6,6 +6,11 @@ granularity policy decided (subsection paths: encode-at-subsection vs
 section-rollup)."* This document analyzes the choice and makes **one**
 recommendation with rationale; the decision is recorded when this PR merges.
 
+> **Amended 2026-12-03 (eCFR only).** The text below is kept as ratified.
+> [§6](#6-amendment-2026-12-03--ecfr-paragraph-rows) admits eCFR paragraph rows
+> where eCFR's own published paragraph blocks confirm the boundary. Where §6
+> and the eCFR statements in §4 and §5 differ, §6 applies.
+
 **TL;DR:** the federal case that motivated issue #14 (`7 CFR 273.9(d)(6)(iii)`
 across 7 SNAP specs) has **already been resolved along the section-rollup path**
 — a subsection-*path* module (rulespec-us #440) grounded on the section-level
@@ -207,6 +212,8 @@ assertion frontier is the section. It is not a cap on depth:
   and baking its output into `uuid5(citation_path)` identity makes the
   heuristic load-bearing for every grounding, claim, and staleness pin.
   Hence rollup to the section, with the paragraph as metadata + span.
+  *(Amended 2026-12-03: see §6. eCFR's renderer prints paragraph blocks with
+  ids, and a paragraph row is admitted only where those blocks confirm it.)*
 - **Manuals and PDFs** often assert nothing below the document; they get
   block/page provisions for the same reason.
 
@@ -300,3 +307,92 @@ justifies a deliberate `split`. This is the pattern that already resolved
 the federal #14 case (#440), it puts segmentation judgment in re-derivable
 annotations instead of load-bearing identity, and it honors the v2 plan's
 rule against broad re-segmentation before oracle coverage exists.**
+
+## 6. Amendment 2026-12-03 — eCFR paragraph rows
+
+Status: **decided** by the encoder owner on 2026-12-03; the original
+ratifier is informed. This section amends the eCFR case of §4 and §5. It does
+not change the rule for USLM statutes, manuals or PDFs, and it does not
+rewrite §1-§5.
+
+**Rule.** An eCFR paragraph becomes a provision row only where the
+publisher's own paragraph blocks confirm its boundary. eCFR's renderer page
+for a section prints each paragraph it recognizes as a nested block with an
+id (for example `<div id="p-273.11(c)(1)">`) and the text that block owns.
+`scripts/fetch_ecfr_paragraph_ids.py` records, under
+`sources/ecfr-paragraph-ids/`, the ids, how the blocks nest, and a digest and
+length of each owned stretch of text; no source text is stored. Only ids of
+the strict form eCFR prints (labels of letters and digits, full match, on a
+`div`) are accepted. Any other paragraph id on any element in the section
+(including on or inside an editorial note or citation), or any element with
+two ids (the section's own block included), refuses the whole section and
+changes the evidence digest. Every table element, with its rows and cells,
+is recorded too, whatever text it holds, and the evidence holds a digest of
+the section's whole markup skeleton (elements, nesting and ids, no text), so
+a change of publisher markup with no text change also stops a rerun, by
+design. A successor
+scope carries a copy of the file it was confirmed against. The section body is
+then aligned with those digests. A top-level paragraph and all its
+subparagraphs are admitted only if every owned stretch of text is found, in
+order, at one unambiguous place, the text right after the paragraph is
+verified, no id in it is printed twice, its blocks nest as their ids say, its
+block holds no table element, and every character the comparison leaves out other than
+white space belongs to exactly one own span: no boundary inside one
+character, no `|` (or character NFKC maps to `|`) next to a boundary, and a
+`|` inside a run only where the page prints it. Each
+row's start, own text and end are where the publisher's blocks were found. Anything else gives no rows for that whole top-level paragraph. A label
+parser never decides a boundary, and a section with no evidence gets no
+paragraph rows. The details are in
+[`ecfr-paragraph-units.md`](./ecfr-paragraph-units.md).
+
+**Section rows do not change.** Each eCFR section row stays as it is, with
+the same id and body, beside its paragraph rows. It still holds the text of
+every paragraph that is not admitted, and it is the row to cite for the whole
+section. Exact-path lookup does not fall back to it: a paragraph without a row
+resolves to nothing, and a caller asks for the section. Paragraph rows are
+added (`introduce`), not cut out of the section, so no `split` event is needed
+and no existing grounding moves.
+
+**Why.** The encoder encodes one corpus unit per run. Without paragraph rows
+it receives a whole section, such as 7 CFR 273.9 (56,681 characters), for a
+rule that sits in one paragraph, and it must slice the paragraph out of the
+section text itself. Its slicer refuses some targets (for example 273.9(d)
+and 273.11(c)). The §4 objection to paragraph identity was that eCFR does not
+identify paragraphs, so a paragraph tree is a parser's guess. eCFR does print
+paragraph blocks with ids, and the rule above admits only what those blocks
+confirm.
+
+**Identity risk.** A paragraph row has a path-only id
+(`uuid5("axiom:" + citation_path)`). If eCFR later changes its paragraph
+blocks, or an amendment re-designates paragraphs, a path can stop naming the
+same text. That change requires a path-mapping event
+([`provision-identity.md`](./provision-identity.md) §4); paths are never
+renamed in place.
+
+**What the code does about it today.** Each row records the section body
+digest (`parent_body_sha256`) and the digest of the section's evidence
+without its retrieval date (`paragraph_evidence.content_sha256`). A row that carries any key only these rows carry
+(`paragraph_evidence`, `own_char_end`, `own_char_spans`,
+`contains_flush_paragraph`, `paragraph_unit_rules`, a `corpus:span_of`
+identifier) but no known `paragraph_unit_rules` makes materialisation, `generate_anchors`, `generate_anchors_for_provision`, `generate_asserted_descendant_anchors`, the Supabase projection and the query client's row reader fail.
+Every such row must lie below the section its `assertion_frontier` names, or
+the run fails. When
+a scope already has paragraph rows below a section, a later run fails if the section
+body changed, if no evidence is supplied for that section (the evidence must
+be kept for every section that has rows), if the supplied evidence differs
+from the evidence the rows were made from, or if any row differs in any field
+except the evidence retrieval date from the row that evidence gives now. `scripts/repro/ecfr_paragraph_successors.py` also fails if any
+predecessor row would change its id, parent id or body. The fetch script keeps
+each section's true retrieval date and has `--refresh` and `--check` modes to
+compare eCFR's current blocks with the recorded ones; `--check` compares with
+the file as it was and exits 1 on any difference. Automated path-mapping
+events stay deferred: no code writes them, and that vocabulary is still a
+specification only. Until it exists, a changed section or changed evidence
+stops the run, and an operator must handle the change.
+
+**Metadata.** The admitted rows set `metadata.confidence` to
+`machine_asserted`, the existing value for a span that passes through a
+boundary the publisher asserts, and `metadata.assertion_frontier` to the
+section whose body they are spans of. `metadata.paragraph_unit_rules`
+(`ecfr-paragraph-units/1.0.0`) and `metadata.paragraph_evidence` name the rule
+and the evidence.

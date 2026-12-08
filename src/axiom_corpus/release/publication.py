@@ -34,6 +34,9 @@ _CONDITIONAL_WRITE_CONFLICT_CODES = {
     "PreconditionFailed",
 }
 _MAX_CONDITIONAL_WRITE_ATTEMPTS = 3
+# Artifact objects are verified from R2 in reads of this size, never whole: a
+# provisions artifact can be 756 MB, and sixteen staging workers run at once.
+_R2_READ_BYTES = 1024 * 1024
 # Publication drives R2 from a bounded thread pool. Sixteen workers keep a
 # 17,000-object release inside one CI job without approaching R2's per-bucket
 # request limits; ``publish_corpus.py --r2-workers`` overrides it.
@@ -95,10 +98,10 @@ def stage_release_artifacts(
     Existing objects are never overwritten. A byte mismatch at a SHA-256 key is
     a storage-integrity failure and aborts publication.
 
-    ``workers`` bounds a thread pool over the per-artifact sequence (snapshot
-    and hash locally, read the existing object, conditionally write, read back,
-    verify bytes and hash). Every artifact still runs that whole sequence on
-    its own; the first failure cancels the remaining work and is re-raised.
+    ``workers`` bounds a thread pool over distinct R2 keys. Every local path
+    is snapshotted and hashed, one snapshot at a time per key. One remote
+    staging sequence (existence check, conditional write and verified readback)
+    runs per key. The first failure cancels the remaining work and is re-raised.
     ``verified_keys`` keeps the artifact order of ``release_content`` regardless
     of completion order, so the signed readback evidence is identical for any
     worker count. ``progress_stream`` receives flushed, timestamped progress.
@@ -120,6 +123,12 @@ def stage_release_artifacts(
         _validated_artifact_entry(root, index, raw_entry, bucket=config.bucket)
         for index, raw_entry in enumerate(artifacts)
     )
+    groups: dict[str, list[_ArtifactEntry]] = {}
+    for entry in entries:
+        group = groups.setdefault(entry.key, [])
+        if group and (entry.sha256 != group[0].sha256 or entry.size != group[0].size):
+            raise ReleaseManifestError(f"inconsistent artifact metadata for R2 key: {entry.key}")
+        group.append(entry)
     expected_bytes = sum(entry.size for entry in entries)
     started = time.monotonic()
     emit_progress(
@@ -146,21 +155,22 @@ def stage_release_artifacts(
         )
 
     if workers == 1:
-        for entry in entries:
-            staged[entry.index] = _stage_one_artifact(r2, bucket=config.bucket, entry=entry)
+        for group in groups.values():
+            for result in _stage_artifact_group(r2, bucket=config.bucket, entries=group):
+                staged[result.index] = result
             _report()
     else:
         with ThreadPoolExecutor(max_workers=workers) as executor:
-            futures: list[Future[_StagedArtifact]] = [
-                executor.submit(_stage_one_artifact, r2, bucket=config.bucket, entry=entry)
-                for entry in entries
+            futures: list[Future[tuple[_StagedArtifact, ...]]] = [
+                executor.submit(_stage_artifact_group, r2, bucket=config.bucket, entries=group)
+                for group in groups.values()
             ]
             try:
                 for future in as_completed(futures):
                     # The first failure propagates unchanged; pending work is
                     # cancelled so a storage-integrity error stops staging.
-                    result = future.result()
-                    staged[result.index] = result
+                    for result in future.result():
+                        staged[result.index] = result
                     _report()
             except BaseException:
                 for pending in futures:
@@ -231,8 +241,9 @@ def _validated_artifact_entry(
     )
 
 
-def _stage_one_artifact(client: Any, *, bucket: str, entry: _ArtifactEntry) -> _StagedArtifact:
-    """Stage one artifact: snapshot, hash, conditional write, exact readback."""
+@contextmanager
+def _checked_artifact_snapshot(entry: _ArtifactEntry) -> Iterator[SpooledTemporaryFile[bytes]]:
+    """Snapshot one path and check its own declared size and hash."""
     with _snapshot_file(entry.path) as (snapshot, actual_digest, actual_bytes):
         # Hash, size, and upload all refer to this one immutable snapshot.
         # In particular, the repository path is never reopened after the
@@ -247,9 +258,37 @@ def _stage_one_artifact(client: Any, *, bucket: str, entry: _ArtifactEntry) -> _
                 f"local artifact sha256 mismatch for {entry.path_value}: "
                 f"expected {entry.sha256}, got {actual_digest}"
             )
+        yield snapshot
 
-        remote = _read_object_or_none(client, bucket=bucket, key=entry.key)
-        if remote is None:
+
+def _stage_artifact_group(
+    client: Any, *, bucket: str, entries: list[_ArtifactEntry]
+) -> tuple[_StagedArtifact, ...]:
+    """Check every local copy, then run one remote staging sequence for its key."""
+    # Close each duplicate's snapshot before opening the next. Keeping the
+    # first snapshot open while checking the others would double the spool
+    # memory for a key, even though only one copy can be uploaded.
+    for entry in entries[1:]:
+        with _checked_artifact_snapshot(entry):
+            pass
+    first = _stage_one_artifact(client, bucket=bucket, entry=entries[0])
+    return (
+        first,
+        *(
+            _StagedArtifact(index=entry.index, key=entry.key, size=entry.size, uploaded=False)
+            for entry in entries[1:]
+        ),
+    )
+
+
+def _stage_one_artifact(client: Any, *, bucket: str, entry: _ArtifactEntry) -> _StagedArtifact:
+    """Stage one artifact: snapshot, hash, conditional write, exact readback."""
+    with _checked_artifact_snapshot(entry) as snapshot:
+        if _verify_object_or_none(
+            client, bucket=bucket, key=entry.key, sha256=entry.sha256, size=entry.size
+        ):
+            was_uploaded = False
+        else:
             was_uploaded = _put_snapshot_if_absent(
                 client,
                 bucket=bucket,
@@ -259,16 +298,13 @@ def _stage_one_artifact(client: Any, *, bucket: str, entry: _ArtifactEntry) -> _
                 sha256=entry.sha256,
                 size=entry.size,
             )
-        else:
-            _verify_bytes(remote, sha256=entry.sha256, size=entry.size, label=entry.key)
-            was_uploaded = False
 
     # Always read after the upload decision. Metadata, ETags, and upload
     # return values are not evidence that R2 persisted the expected bytes.
-    readback = _read_object_or_none(client, bucket=bucket, key=entry.key)
-    if readback is None:
+    if not _verify_object_or_none(
+        client, bucket=bucket, key=entry.key, sha256=entry.sha256, size=entry.size
+    ):
         raise ReleaseManifestError(f"R2 readback is missing after staging: {entry.key}")
-    _verify_bytes(readback, sha256=entry.sha256, size=entry.size, label=entry.key)
     return _StagedArtifact(index=entry.index, key=entry.key, size=entry.size, uploaded=was_uploaded)
 
 
@@ -367,9 +403,7 @@ def _put_snapshot_if_absent(
         except ClientError as exc:
             if not _is_conditional_write_conflict(exc):
                 raise
-            remote = _read_object_or_none(client, bucket=bucket, key=key)
-            if remote is not None:
-                _verify_bytes(remote, sha256=sha256, size=size, label=key)
+            if _verify_object_or_none(client, bucket=bucket, key=key, sha256=sha256, size=size):
                 return False
             if attempt + 1 == _MAX_CONDITIONAL_WRITE_ATTEMPTS:
                 raise ReleaseManifestError(
@@ -425,7 +459,7 @@ def _is_conditional_write_conflict(exc: ClientError) -> bool:
     return code in _CONDITIONAL_WRITE_CONFLICT_CODES or status in {409, 412}
 
 
-def _read_object_or_none(client: Any, *, bucket: str, key: str) -> bytes | None:
+def _object_body_or_none(client: Any, *, bucket: str, key: str) -> Any | None:
     try:
         response = client.get_object(Bucket=bucket, Key=key)
     except ClientError as exc:
@@ -439,6 +473,14 @@ def _read_object_or_none(client: Any, *, bucket: str, key: str) -> bytes | None:
     body = response.get("Body")
     if body is None:
         raise ReleaseManifestError(f"R2 returned no body for {key}")
+    return body
+
+
+def _read_object_or_none(client: Any, *, bucket: str, key: str) -> bytes | None:
+    """Read a whole object; only for small ones, such as signed release objects."""
+    body = _object_body_or_none(client, bucket=bucket, key=key)
+    if body is None:
+        return None
     with closing(body):
         raw = body.read()
     if isinstance(raw, str):
@@ -446,6 +488,48 @@ def _read_object_or_none(client: Any, *, bucket: str, key: str) -> bytes | None:
     if not isinstance(raw, bytes):
         raise ReleaseManifestError(f"R2 returned a non-byte body for {key}")
     return raw
+
+
+def _verify_object_or_none(
+    client: Any,
+    *,
+    bucket: str,
+    key: str,
+    sha256: str,
+    size: int,
+) -> bool:
+    """Stream one artifact object and verify its bytes; ``False`` if absent.
+
+    Reads in bounded chunks and holds only a running hash and length, then
+    fails exactly as reading the whole object and calling ``_verify_bytes``
+    did: byte count first, then SHA-256.
+    """
+    body = _object_body_or_none(client, bucket=bucket, key=key)
+    if body is None:
+        return False
+    digest = hashlib.sha256()
+    length = 0
+    with closing(body):
+        while True:
+            chunk = body.read(_R2_READ_BYTES)
+            if isinstance(chunk, str):
+                chunk = chunk.encode("utf-8")
+            if not isinstance(chunk, bytes):
+                raise ReleaseManifestError(f"R2 returned a non-byte body for {key}")
+            if not chunk:
+                break
+            digest.update(chunk)
+            length += len(chunk)
+    if length != size:
+        raise ReleaseManifestError(
+            f"R2 readback byte count mismatch for {key}: expected {size}, got {length}"
+        )
+    actual = digest.hexdigest()
+    if actual != sha256:
+        raise ReleaseManifestError(
+            f"R2 readback sha256 mismatch for {key}: expected {sha256}, got {actual}"
+        )
+    return True
 
 
 def _verify_bytes(payload: bytes, *, sha256: str, size: int, label: str) -> None:

@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import io
 import json
 import re
 import subprocess
@@ -19,7 +20,8 @@ from binascii import Error as BinasciiError
 from collections.abc import Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from tempfile import SpooledTemporaryFile
+from typing import TYPE_CHECKING, Any
 
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives import serialization
@@ -28,16 +30,36 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PublicKey,
 )
 
-from axiom_corpus.corpus.io import load_provisions, load_source_inventory
+from axiom_corpus.corpus.corpus_locks import (
+    LOCK_ROOT,
+    LockSet,
+    load_locks_at_ref,
+    scope_for_path,
+)
+from axiom_corpus.corpus.io import (
+    iter_nonblank_lines,
+    iter_provisions,
+    load_source_inventory_references,
+)
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord
 from axiom_corpus.corpus.releases import (
     COMPLETE_EXPRESSION_DATES_PROFILE,
+    LAYER_BASE,
     ReleaseManifest,
     validate_release_name,
 )
 
+if TYPE_CHECKING:
+    from axiom_corpus.corpus.navigation import NavigationNode
+
 RELEASE_OBJECT_SCHEMA_V2 = "axiom-corpus/release-object/v2"
-RELEASE_OBJECT_SCHEMA_VERSION = "axiom-corpus/release-object/v3"
+RELEASE_OBJECT_SCHEMA_V3 = "axiom-corpus/release-object/v3"
+# v4 is v3 plus signed scope layers. It is emitted only for a release that
+# carries at least one base scope, so every release without one keeps producing
+# byte-identical v3 objects.
+RELEASE_OBJECT_SCHEMA_V4 = "axiom-corpus/release-object/v4"
+RELEASE_OBJECT_SCHEMA_VERSION = RELEASE_OBJECT_SCHEMA_V3
+_PROFILED_SCHEMAS = frozenset({RELEASE_OBJECT_SCHEMA_V3, RELEASE_OBJECT_SCHEMA_V4})
 RELEASE_OBJECT_SIGNATURE_ALGORITHM = "ed25519"
 RELEASE_OBJECT_SIGNATURE_KEY_ID = "axiom-corpus-release-v2"
 RELEASE_OBJECT_PRIVATE_KEY_ENV = "AXIOM_CORPUS_RELEASE_PRIVATE_KEY"
@@ -47,6 +69,10 @@ DEFAULT_R2_BUCKET = "axiom-corpus"
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _SCOPE_COMPONENT_RE = re.compile(r"^[a-z0-9][a-z0-9._-]{0,255}$")
 _ARTIFACT_CLASSES = ("inventory", "provisions", "coverage", "sources")
+# A provisions snapshot spills from memory to a temporary file past this size;
+# the largest artifacts (756 MB for the May whole-eCFR scope) live on disk.
+_SNAPSHOT_MEMORY_BYTES = 8 * 1024 * 1024
+_SNAPSHOT_READ_BYTES = 1024 * 1024
 
 
 class ReleaseManifestError(RuntimeError):
@@ -159,16 +185,11 @@ def release_content_sha256(content: Mapping[str, Any]) -> str:
 
 
 def selector_sha256(release: ReleaseManifest) -> str:
+    # A primary scope maps to exactly its three identity fields, so a selector
+    # without a base scope hashes exactly as it did before layers existed.
     selector: dict[str, Any] = {
         "name": release.name,
-        "scopes": [
-            {
-                "jurisdiction": scope.jurisdiction,
-                "document_class": scope.document_class,
-                "version": scope.version,
-            }
-            for scope in release.scopes
-        ],
+        "scopes": [scope.to_selector_mapping() for scope in release.scopes],
     }
     if release.quality_profile is not None:
         selector["quality_profile"] = release.quality_profile
@@ -207,6 +228,11 @@ def build_release_content(
         raise ReleaseManifestError("immutable releases require corpus_base data/corpus")
 
     root = repo_root.resolve()
+    # Corpus bytes may live outside git (docs/corpus-storage.md): make sure
+    # every locked file of the selected scopes is present before hashing.
+    from axiom_corpus.corpus.resolver import ensure_corpus_scopes
+
+    ensure_corpus_scopes(release.scope_keys, repo=root)
     base_path = (root / base).resolve()
     try:
         base_path.relative_to(root)
@@ -237,23 +263,16 @@ def build_release_content(
             root,
             str(provision_entries[0]["path"]),
         )
-        records = _load_provision_snapshot(
+        provision_projection, navigation = _provision_snapshot_projection(
             provision_path,
             expected_sha256=str(provision_entries[0]["sha256"]),
             expected_bytes=int(provision_entries[0]["bytes"]),
             expected_rows=provision_rows,
         )
-        # Local imports avoid a module cycle: navigation's stable provision IDs
+        # Local import avoids a module cycle: navigation's stable provision IDs
         # live in the Supabase projection module, which also exposes release RPCs.
-        from axiom_corpus.corpus.navigation import build_navigation_nodes
-        from axiom_corpus.corpus.projection_digest import (
-            navigation_projection_sha256,
-            provision_projection_sha256,
-        )
-        from axiom_corpus.corpus.supabase import iter_supabase_rows
+        from axiom_corpus.corpus.projection_digest import navigation_projection_sha256
 
-        provision_projection = provision_projection_sha256(iter_supabase_rows(records))
-        navigation = build_navigation_nodes(records)
         if len(navigation) != provision_rows:
             raise ReleaseManifestError(
                 "release navigation projection must contain one row per provision: "
@@ -262,17 +281,18 @@ def build_release_content(
         navigation_projection = navigation_projection_sha256(
             node.to_supabase_row() for node in navigation
         )
-        scopes.append(
-            {
-                "jurisdiction": scope.jurisdiction,
-                "document_class": scope.document_class,
-                "version": scope.version,
-                "provision_rows": provision_rows,
-                "navigation_rows": provision_rows,
-                "provision_projection_sha256": provision_projection,
-                "navigation_projection_sha256": navigation_projection,
-            }
-        )
+        scope_entry: dict[str, Any] = {
+            "jurisdiction": scope.jurisdiction,
+            "document_class": scope.document_class,
+            "version": scope.version,
+            "provision_rows": provision_rows,
+            "navigation_rows": provision_rows,
+            "provision_projection_sha256": provision_projection,
+            "navigation_projection_sha256": navigation_projection,
+        }
+        if scope.is_base:
+            scope_entry["layer"] = LAYER_BASE
+        scopes.append(scope_entry)
         artifacts.extend(scope_entries)
 
     _require_tracked_release_inputs(root, release=release, artifacts=artifacts)
@@ -309,11 +329,20 @@ def build_unsigned_release_object(content: Mapping[str, Any]) -> dict[str, Any]:
             "new release objects require the complete-expression-dates-v1 quality profile"
         )
     return {
-        "schema_version": RELEASE_OBJECT_SCHEMA_VERSION,
+        "schema_version": _release_object_schema_for(materialized),
         "release": release,
         "content_sha256": release_content_sha256(materialized),
         "content": materialized,
     }
+
+
+def _release_object_schema_for(content: Mapping[str, Any]) -> str:
+    scopes = content.get("scopes")
+    if isinstance(scopes, list) and any(
+        isinstance(scope, dict) and "layer" in scope for scope in scopes
+    ):
+        return RELEASE_OBJECT_SCHEMA_V4
+    return RELEASE_OBJECT_SCHEMA_V3
 
 
 def canonical_release_object_bytes(payload: Mapping[str, Any]) -> bytes:
@@ -340,7 +369,7 @@ def sign_release_object(
     """Attach an Ed25519 signature to an already validated release object."""
     signed = copy.deepcopy(dict(payload))
     signed.pop("signature", None)
-    if signed.get("schema_version") != RELEASE_OBJECT_SCHEMA_VERSION:
+    if signed.get("schema_version") not in _PROFILED_SCHEMAS:
         raise ReleaseManifestError(
             "new signatures require the current profiled release object schema"
         )
@@ -406,8 +435,9 @@ def _validate_unsigned_release_object(payload: Mapping[str, Any]) -> None:
             f"release object has unsupported top-level fields: {', '.join(sorted(extra))}"
         )
     schema_version = payload.get("schema_version")
-    if schema_version not in {RELEASE_OBJECT_SCHEMA_V2, RELEASE_OBJECT_SCHEMA_VERSION}:
+    if schema_version not in {RELEASE_OBJECT_SCHEMA_V2, *_PROFILED_SCHEMAS}:
         raise ReleaseManifestError("release object uses an unsupported schema version")
+    profiled = schema_version in _PROFILED_SCHEMAS
     release = payload.get("release")
     if not isinstance(release, str):
         raise ReleaseManifestError("release object is missing its release name")
@@ -426,17 +456,14 @@ def _validate_unsigned_release_object(payload: Mapping[str, Any]) -> None:
         "artifacts",
         "validation",
     }
-    if schema_version == RELEASE_OBJECT_SCHEMA_VERSION:
+    if profiled:
         expected_content_fields.add("quality_profile")
     if set(content) != expected_content_fields:
         raise ReleaseManifestError(
             f"release object content does not match the {schema_version} schema"
         )
     quality_profile = content.get("quality_profile")
-    if (
-        schema_version == RELEASE_OBJECT_SCHEMA_VERSION
-        and quality_profile != COMPLETE_EXPRESSION_DATES_PROFILE
-    ):
+    if profiled and quality_profile != COMPLETE_EXPRESSION_DATES_PROFILE:
         raise ReleaseManifestError("release object has an unsupported quality profile")
     if content.get("release") != release:
         raise ReleaseManifestError("release object name does not match its content")
@@ -464,15 +491,19 @@ def _validate_unsigned_release_object(payload: Mapping[str, Any]) -> None:
         raise ReleaseManifestError("release object must contain at least one scope")
     if not isinstance(artifacts, list) or not artifacts:
         raise ReleaseManifestError("release object must contain artifact entries")
-    _validate_scope_entries(scopes)
+    _validate_scope_entries(scopes, layered=schema_version == RELEASE_OBJECT_SCHEMA_V4)
     selector: dict[str, Any] = {
         "name": release,
         "scopes": [
-            {field: raw[field] for field in ("jurisdiction", "document_class", "version")}
+            {
+                field: raw[field]
+                for field in ("jurisdiction", "document_class", "version", "layer")
+                if field in raw
+            }
             for raw in scopes
         ],
     }
-    if schema_version == RELEASE_OBJECT_SCHEMA_VERSION:
+    if profiled:
         selector["quality_profile"] = quality_profile
     if not isinstance(content.get("selector_sha256"), str) or not _SHA256_RE.fullmatch(
         content["selector_sha256"]
@@ -499,20 +530,19 @@ def _validate_unsigned_release_object(payload: Mapping[str, Any]) -> None:
         scopes=scopes,
         artifacts=artifacts,
         bucket=bucket,
-        quality_profile=(
-            str(quality_profile)
-            if schema_version == RELEASE_OBJECT_SCHEMA_VERSION
-            else None
-        ),
+        quality_profile=str(quality_profile) if profiled else None,
     )
 
 
-def _validate_scope_entries(scopes: Sequence[Any]) -> None:
+def _validate_scope_entries(scopes: Sequence[Any], *, layered: bool = False) -> None:
     seen: set[tuple[str, str, str]] = set()
+    base_pairs: set[tuple[str, str]] = set()
     for raw in scopes:
         if not isinstance(raw, dict):
             raise ReleaseManifestError("release object contains a non-object scope")
-        if set(raw) != {
+        # Only v4 may carry a layer, and only the base layer is spelled out: a
+        # primary scope keeps exactly its historical signed dictionary.
+        if set(raw) - ({"layer"} if layered else set()) != {
             "jurisdiction",
             "document_class",
             "version",
@@ -522,6 +552,17 @@ def _validate_scope_entries(scopes: Sequence[Any]) -> None:
             "navigation_projection_sha256",
         }:
             raise ReleaseManifestError("release object scope does not match the v2 schema")
+        if "layer" in raw:
+            if raw["layer"] != LAYER_BASE:
+                raise ReleaseManifestError(
+                    f"release object scope has an unsupported layer: {raw['layer']!r}"
+                )
+            pair = (str(raw.get("jurisdiction") or ""), str(raw.get("document_class") or ""))
+            if pair in base_pairs:
+                raise ReleaseManifestError(
+                    f"release object has more than one base scope for {'/'.join(pair)}"
+                )
+            base_pairs.add(pair)
         key = tuple(
             str(raw.get(field) or "") for field in ("jurisdiction", "document_class", "version")
         )
@@ -560,6 +601,10 @@ def _validate_scope_entries(scopes: Sequence[Any]) -> None:
                 raise ReleaseManifestError(
                     f"release object scope has invalid {digest_field}: {'/'.join(key)}"
                 )
+    if layered and not base_pairs:
+        raise ReleaseManifestError(
+            "release-object/v4 is reserved for releases with at least one base scope"
+        )
 
 
 def _validate_artifact_entries(artifacts: Sequence[Any], *, bucket: str) -> None:
@@ -798,35 +843,121 @@ def _validate_validation_attestation(
             )
 
 
-def _load_provision_snapshot(
+def _provision_snapshot_projection(
     path: Path,
     *,
     expected_sha256: str,
     expected_bytes: int,
     expected_rows: int,
-) -> tuple[ProvisionRecord, ...]:
-    """Parse the exact provision bytes already named by the artifact entry."""
-    raw = path.read_bytes()
-    if len(raw) != expected_bytes or hashlib.sha256(raw).hexdigest() != expected_sha256:
-        raise ReleaseManifestError(
-            f"provisions artifact changed while building release content: {path}"
-        )
-    records: list[ProvisionRecord] = []
-    try:
-        for line in raw.decode("utf-8").splitlines():
-            if not line.strip():
-                continue
-            value = json.loads(line)
-            if not isinstance(value, dict):
-                raise ReleaseManifestError(f"provisions artifact contains a non-object row: {path}")
-            records.append(ProvisionRecord.from_mapping(value))
-    except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
-        raise ReleaseManifestError(f"cannot parse provisions artifact {path}: {exc}") from exc
-    if len(records) != expected_rows:
+) -> tuple[str, tuple[NavigationNode, ...]]:
+    """Project the exact provision bytes already named by the artifact entry.
+
+    Returns the provision projection digest and the navigation rows. The
+    artifact is copied once into a spooled temporary file while it is hashed;
+    after the size and hash match the entry, records are parsed from that
+    verified copy one at a time. The digest keeps each row's identity and
+    32-byte digest and the navigation build keeps compact per-row metadata, so
+    memory does not grow with provision bodies.
+
+    Failures rank as they did when the snapshot was held as bytes and parsed
+    into records first: a changed artifact, then bytes that are not UTF-8,
+    then the first row that does not parse, then a changed row count, then the
+    first row the Supabase projection rejects, then digest and navigation
+    errors.
+    """
+    # Local imports avoid a module cycle: navigation's stable provision IDs
+    # live in the Supabase projection module, which also exposes release RPCs.
+    from axiom_corpus.corpus.navigation import (
+        NavigationSource,
+        build_navigation_nodes_from_sources,
+        navigation_source,
+    )
+    from axiom_corpus.corpus.projection_digest import (
+        PROVISION_PROJECTION_COLUMNS,
+        ProjectionDigest,
+    )
+    from axiom_corpus.corpus.supabase import SupabaseRowProjector
+
+    projector = SupabaseRowProjector()
+    provisions = ProjectionDigest(
+        columns=PROVISION_PROJECTION_COLUMNS,
+        order_by=("citation_path", "id"),
+        mapping_columns={"identifiers"},
+    )
+    sources: list[NavigationSource] = []
+    shared: dict[object, object] = {}
+    rows = 0
+    parse_failure: Exception | None = None
+    projection_failure: Exception | None = None
+    with SpooledTemporaryFile(max_size=_SNAPSHOT_MEMORY_BYTES, mode="w+b") as snapshot:
+        digest = hashlib.sha256()
+        size = 0
+        with path.open("rb") as source:
+            for chunk in iter(lambda: source.read(_SNAPSHOT_READ_BYTES), b""):
+                snapshot.write(chunk)
+                digest.update(chunk)
+                size += len(chunk)
+        if size != expected_bytes or digest.hexdigest() != expected_sha256:
+            raise ReleaseManifestError(
+                f"provisions artifact changed while building release content: {path}"
+            )
+        snapshot.seek(0)
+        undecodable = False
+        text = io.TextIOWrapper(snapshot, encoding="utf-8", newline=None)
+        try:
+            for line in iter_nonblank_lines(text):
+                try:
+                    record = _snapshot_record(line, path)
+                except Exception as exc:
+                    parse_failure = exc
+                    break
+                rows += 1
+                if projection_failure is None:
+                    try:
+                        provisions.add(projector.project(record))
+                    except Exception as exc:
+                        projection_failure = exc
+                sources.append(navigation_source(record, shared))
+            if parse_failure is not None:
+                # The whole snapshot used to be decoded before any row was
+                # parsed, so undecodable bytes anywhere outrank a bad row.
+                for _ in text:
+                    pass
+        except UnicodeDecodeError:
+            undecodable = True
+        finally:
+            text.detach()
+        if undecodable:
+            # Decode the verified copy whole so the error names the same byte
+            # position as before; only an invalid artifact takes this path.
+            snapshot.seek(0)
+            try:
+                snapshot.read().decode("utf-8")
+            except UnicodeDecodeError as exc:
+                raise ReleaseManifestError(
+                    f"cannot parse provisions artifact {path}: {exc}"
+                ) from exc
+            raise ReleaseManifestError(f"provisions snapshot decoded inconsistently: {path}")
+    if parse_failure is not None:
+        raise parse_failure
+    if rows != expected_rows:
         raise ReleaseManifestError(
             f"provisions artifact row count changed while building release content: {path}"
         )
-    return tuple(records)
+    if projection_failure is not None:
+        raise projection_failure
+    provision_projection = provisions.hexdigest()
+    return provision_projection, build_navigation_nodes_from_sources(sources)
+
+
+def _snapshot_record(line: str, path: Path) -> ProvisionRecord:
+    try:
+        value = json.loads(line)
+        if not isinstance(value, dict):
+            raise ReleaseManifestError(f"provisions artifact contains a non-object row: {path}")
+        return ProvisionRecord.from_mapping(value)
+    except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError, ValueError) as exc:
+        raise ReleaseManifestError(f"cannot parse provisions artifact {path}: {exc}") from exc
 
 
 def _scope_artifact_entries(
@@ -919,17 +1050,17 @@ def _validate_signed_source_references(
         repo_root,
         str(by_class["provisions"][0]["path"]),
     )
-    try:
-        inventory = load_source_inventory(inventory_path)
-        provisions = load_provisions(provisions_path)
-    except (
+    parse_errors = (
         AttributeError,
         json.JSONDecodeError,
         KeyError,
         OSError,
         TypeError,
         ValueError,
-    ) as exc:
+    )
+    try:
+        inventory = load_source_inventory_references(inventory_path)
+    except parse_errors as exc:
         raise ReleaseManifestError(
             "cannot parse scope source references for "
             f"{jurisdiction}/{document_class}/{version}: {exc}"
@@ -940,42 +1071,65 @@ def _validate_signed_source_references(
         for entry in by_class["sources"]
         if isinstance(entry.get("path"), str)
     }
+    # Provisions stream below instead of being loaded whole first. A row that
+    # does not parse still outranks every reference failure, so the first
+    # inventory and provision failures are held until the stream has ended.
+    inventory_failure: Exception | None = None
     inventory_source_paths: set[str] = set()
-    for item in inventory:
-        relative = _canonical_signed_source_reference(
-            repo_root,
-            base=base,
-            scope_key=scope_key,
-            source_path=item.source_path,
-            owner=f"inventory item {item.citation_path}",
-        )
-        signed_entry = source_entries.get(relative)
-        if signed_entry is None:
-            raise ReleaseManifestError(
-                f"inventory source reference is absent from signed artifacts: {relative}"
+    try:
+        for item in inventory:
+            relative = _canonical_signed_source_reference(
+                repo_root,
+                base=base,
+                scope_key=scope_key,
+                source_path=item.source_path,
+                owner=f"inventory item {item.citation_path}",
             )
-        if not isinstance(item.sha256, str) or item.sha256 != signed_entry.get("sha256"):
-            raise ReleaseManifestError(
-                f"inventory source sha256 does not match signed artifact: {relative}"
-            )
-        inventory_source_paths.add(relative)
+            signed_entry = source_entries.get(relative)
+            if signed_entry is None:
+                raise ReleaseManifestError(
+                    f"inventory source reference is absent from signed artifacts: {relative}"
+                )
+            if not isinstance(item.sha256, str) or item.sha256 != signed_entry.get("sha256"):
+                raise ReleaseManifestError(
+                    f"inventory source sha256 does not match signed artifact: {relative}"
+                )
+            inventory_source_paths.add(relative)
+    except Exception as exc:
+        inventory_failure = exc
 
-    for record in provisions:
-        relative = _canonical_signed_source_reference(
-            repo_root,
-            base=base,
-            scope_key=scope_key,
-            source_path=record.source_path,
-            owner=f"provision {record.citation_path}",
-        )
-        if relative not in source_entries:
-            raise ReleaseManifestError(
-                f"provision source reference is absent from signed artifacts: {relative}"
-            )
-        if relative not in inventory_source_paths:
-            raise ReleaseManifestError(
-                f"provision source reference is absent from scope inventory: {relative}"
-            )
+    provision_failure: Exception | None = None
+    try:
+        for record in iter_provisions(provisions_path):
+            if inventory_failure is not None or provision_failure is not None:
+                continue
+            try:
+                relative = _canonical_signed_source_reference(
+                    repo_root,
+                    base=base,
+                    scope_key=scope_key,
+                    source_path=record.source_path,
+                    owner=f"provision {record.citation_path}",
+                )
+                if relative not in source_entries:
+                    raise ReleaseManifestError(
+                        f"provision source reference is absent from signed artifacts: {relative}"
+                    )
+                if relative not in inventory_source_paths:
+                    raise ReleaseManifestError(
+                        f"provision source reference is absent from scope inventory: {relative}"
+                    )
+            except Exception as exc:
+                provision_failure = exc
+    except parse_errors as exc:
+        raise ReleaseManifestError(
+            "cannot parse scope source references for "
+            f"{jurisdiction}/{document_class}/{version}: {exc}"
+        ) from exc
+    if inventory_failure is not None:
+        raise inventory_failure
+    if provision_failure is not None:
+        raise provision_failure
 
 
 def _canonical_signed_source_reference(
@@ -1064,9 +1218,81 @@ def _require_tracked_release_inputs(
     except (FileNotFoundError, subprocess.CalledProcessError) as exc:
         raise ReleaseManifestError("cannot verify tracked release inputs") from exc
     tracked = {item.decode("utf-8") for item in result.stdout.split(b"\0") if item}
-    missing = sorted(required - tracked)
+    untracked = required - tracked
+    locked = _committed_corpus_locks(repo_root) if untracked or _has_lock_root(repo_root) else None
+    if locked is not None:
+        untracked -= _artifacts_pinned_by_locks(artifacts, locked)
+        _require_complete_locked_scopes(release, artifacts, locked)
+    missing = sorted(untracked)
     if missing:
-        raise ReleaseManifestError("release inputs must be tracked in Git: " + ", ".join(missing))
+        raise ReleaseManifestError(
+            "release inputs must be tracked in Git or pinned by a committed corpus lock "
+            "with the same sha256: " + ", ".join(missing)
+        )
+
+
+def _has_lock_root(repo_root: Path) -> bool:
+    return (repo_root / LOCK_ROOT).is_dir()
+
+
+def _committed_corpus_locks(repo_root: Path) -> LockSet:
+    """Lock files as committed at HEAD (publication already requires a clean tree)."""
+    try:
+        locks = load_locks_at_ref(repo_root, "HEAD")
+    except (subprocess.CalledProcessError, OSError, ValueError) as exc:
+        raise ReleaseManifestError(f"cannot read committed corpus locks: {exc}") from exc
+    if locks.errors:
+        raise ReleaseManifestError("invalid corpus lock files: " + "; ".join(locks.errors))
+    return locks
+
+
+def _artifacts_pinned_by_locks(
+    artifacts: Sequence[Mapping[str, Any]],
+    locks: LockSet,
+) -> set[str]:
+    pinned: set[str] = set()
+    for entry in artifacts:
+        path = entry.get("path")
+        lock_entry = locks.by_path.get(path) if isinstance(path, str) else None
+        if (
+            lock_entry is not None
+            and lock_entry.sha256 == entry.get("sha256")
+            and lock_entry.size == entry.get("bytes")
+        ):
+            pinned.add(lock_entry.path)
+    return pinned
+
+
+def _require_complete_locked_scopes(
+    release: ReleaseManifest,
+    artifacts: Sequence[Mapping[str, Any]],
+    locks: LockSet,
+) -> None:
+    """A locked scope's artifacts must be exactly its lock entries.
+
+    Source files are enumerated from the worktree, so a scope that was only
+    partly fetched would otherwise sign a release that silently omits files.
+    """
+    # Group once: comparing every artifact with every scope took minutes on
+    # the largest union release.
+    artifacts_by_scope: dict[tuple[str, str, str], set[str]] = {}
+    for entry in artifacts:
+        path = str(entry.get("path"))
+        key = scope_for_path(path)
+        if key is not None:
+            artifacts_by_scope.setdefault(key, set()).add(path)
+    for scope in release.scopes:
+        lock = locks.locks.get(scope.key)
+        if lock is None:
+            continue
+        locked_paths = {entry.path for entry in lock.files}
+        absent = sorted(locked_paths - artifacts_by_scope.get(scope.key, set()))
+        if absent:
+            raise ReleaseManifestError(
+                f"release scope {'/'.join(scope.key)} is not fully materialized; "
+                f"run `axiom-corpus-ingest corpus fetch {'/'.join(scope.key)}` "
+                f"(missing: {', '.join(absent[:5])})"
+            )
 
 
 def _git_provenance(repo_root: Path) -> dict[str, str] | None:
