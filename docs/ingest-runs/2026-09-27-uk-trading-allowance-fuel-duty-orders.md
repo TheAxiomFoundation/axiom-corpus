@@ -175,8 +175,9 @@ instrument making either:
   then uprate by RPI from 1 July 2027 (Budget 2026 OOTLAR, para. 2.18,
   https://www.gov.uk/government/publications/budget-2026-overview-of-tax-legislation-and-rates-ootlar).
   The searches above found no such instrument. As ingested, SI 2026/164
-  art. 8 sets 55.95p from 1 January 2027, and the s. 6(1A) rates apply from
-  1 March 2027.
+  art. 8 deducts 3.45% from the duty payable on unleaded petrol and heavy oil
+  from 1 January 2027 (its Table D gives the resulting 55.95p a litre for
+  reference only), and the s. 6(1A) rates apply in full from 1 March 2027.
 - Trading allowance: Finance Bill 2026-27 is to raise the allowance in
   s. 783AD from £1,000 to £3,000 from 6 April 2027 (OOTLAR para. 1.5). No
   retained evidence checks the Bill's progress.
