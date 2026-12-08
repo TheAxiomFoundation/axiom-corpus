@@ -175,7 +175,14 @@ def _locked_files(base: Path, lock_dir: Path, old: str) -> dict[str, LockEntry]:
 
 def ensure_corpus_inputs(key: str, base: Path = Path("data/corpus")) -> None:
     """Fetch the whole predecessor scope, every file of which is read; no-op without locks."""
-    old = SCOPES[key]["old"]
+    ensure_predecessor_scope(SCOPES[key]["old"], base)
+
+
+def ensure_predecessor_scope(old: str, base: Path = Path("data/corpus")) -> None:
+    """Fetch every file of the predecessor ``old``; ``_locked_files`` hashes each one.
+
+    The part 273 text and paragraph successors share this. No-op without locks.
+    """
     ensure_corpus_paths(
         [
             (base / part).absolute()

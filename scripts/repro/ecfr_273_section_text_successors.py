@@ -52,6 +52,7 @@ from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
     _require,
     digest,
+    ensure_predecessor_scope,
     rewrite,
     rows,
 )
@@ -356,6 +357,7 @@ def main() -> None:
     parser.add_argument("--lock-dir", type=Path, default=Path(".axiom/corpus-locks"))
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
     report = build(
         args.key, xml=args.xml, base=args.base, lock_dir=args.lock_dir, report_path=args.report
     )

@@ -46,6 +46,7 @@ from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
     _require,
     digest,
+    ensure_predecessor_scope,
     rewrite,
     rows,
 )
@@ -282,6 +283,7 @@ def main() -> None:
     parser.add_argument("--max-depth", type=int, default=None)
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
     report = build(
         args.key,
         args.evidence,
