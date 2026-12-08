@@ -14,6 +14,7 @@ w6 decisions reader runs with fetching off against a temporary git repository
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections.abc import Callable, Mapping
 from pathlib import Path
@@ -128,7 +129,18 @@ def test_ecfr_paragraph_successors_refuse_a_case_variant_only_where_it_names_the
         script.check_before_fetch(Path("data/corpus"), new, {"--evidence": Path(locked)})
     script.check_before_fetch(Path("data/corpus"), new, {"--evidence": Path(copy)})
     script.check_before_fetch(Path("data/corpus"), new, {"--evidence": Path("ids/x.json")})
+    # A directory above the locked file is no file a fetch could place.
+    script.check_before_fetch(
+        Path("data/corpus"), new, {"--evidence": Path("data/corpus/sources/us")}
+    )
     assert not (checkout / "data").exists()
+    # Another checkout's copy of that file, already in place, is read as it
+    # is: nothing would be fetched.
+    elsewhere = make_checkout("elsewhere", {})
+    write_lock(elsewhere, CorpusLock("us", "regulation", new, (LockEntry(locked, "1" * 64, 2),)))
+    (elsewhere / locked).parent.mkdir(parents=True)
+    (elsewhere / locked).write_text("{}")
+    script.check_before_fetch(Path("data/corpus"), new, {"--evidence": elsewhere / locked})
 
 
 def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
@@ -534,6 +546,33 @@ def test_citation_path_check_refuses_a_link_below_the_tree_that_leads_nowhere(
         assert script.main(argv) == 2
         assert f"{link} -> {target}" in capsys.readouterr().out
         link.unlink()
+    # The message survives a target it cannot print as given, or read.
+    odd = tree / "odd"
+    os.symlink(os.fsencode(tmp_path / "gone") + b"\xff", os.fsencode(odd))
+    assert script.main(argv) == 2
+    assert "gone\\xff" in capsys.readouterr().out
+    readlink = os.readlink
+
+    def refuse(_path: object) -> str:
+        raise PermissionError(13, "Permission denied")
+
+    monkeypatch.setattr(os, "readlink", refuse)
+    assert script.main(argv) == 2
+    monkeypatch.setattr(os, "readlink", readlink)
+    assert "-> ? (Permission denied)" in capsys.readouterr().out
+    odd.unlink()
+    # One reached only through a visible link to a directory outside the
+    # tree, here twice, is found, and once.
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    (elsewhere / "v4.jsonl").symlink_to(tmp_path / "gone.jsonl")
+    for name in ("l1", "l2"):
+        (tree / name).symlink_to(elsewhere, target_is_directory=True)
+    [found] = script.dangling_links(tree)
+    assert (found.name, found.parent.name in ("l1", "l2")) == ("v4.jsonl", True)
+    assert script.main(argv) == 2
+    for name in ("l1", "l2"):
+        (tree / name).unlink()
     capsys.readouterr()
     assert script.main(argv) in (0, 1)
 

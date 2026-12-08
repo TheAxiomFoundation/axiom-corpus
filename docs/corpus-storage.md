@@ -352,21 +352,26 @@ separate command (`axiom_corpus.corpus.resolver`):
     `hollow_root_successors.py build` fetches before any worker starts,
     through `--base` as given rather than resolved. Below `--min-free-gb`
     when the run starts, it fetches only for a successor `--resume` keeps,
-    and every other worker defers its scope unread, even if removing a
-    partial successor frees enough disk. It fetches nothing for a successor
-    `--resume` cannot classify (coverage that is not a JSON object), whose
-    worker reports that as the scope's error. A fetch of a flag's file would
-    place that file, or for a source file its scope's whole sources directory, so
-    the eCFR part 273 text and paragraph successor builders
+    and every other worker whose successor it can classify defers its scope
+    unread, even if removing a partial successor frees enough disk. It
+    fetches nothing for a successor `--resume` cannot classify (coverage that
+    parses as JSON but not as an object, or cannot be read), whose worker
+    reports that as the scope's error. When `--base` and `--source-base` name
+    one directory spelled two ways, the composite builder's original scope is
+    fetched under both spellings, since each carries its own checkout's locks.
+    A fetch of a flag's file would place that file, or for a source file its
+    scope's whole sources directory, so the eCFR part 273 text and paragraph
+    successor builders
     (`ecfr_273_section_text_successors.py`, `ecfr_paragraph_successors.py`)
     refuse a flag value that names an output of the successor they write (its
     provisions, inventory, coverage or a file in its sources): as `--base`
-    spells it, through a link, or in any spelling the resolver maps to that
-    successor's locked file (another case only where the filesystem stores
-    the two in one place). They make that check and the others on their
-    arguments (an existing successor, a flag the key does not take or
-    requires, a bad policy value)
-    before fetching the predecessor or the flag's file; their checks of the
+    spells it or through a link, and, where a fetch would act (the value is
+    absent, or a symlinked file stands there), in any spelling the resolver
+    maps to a locked file of that successor (another case only where the
+    filesystem stores the two in one place). They make that check and the
+    others on their arguments (an existing successor, a flag the key does not
+    take or requires, a bad policy value) before fetching the predecessor or
+    the flag's file; their checks of the
     predecessor's lock come after.
     `ecfr_section_text_successors.py`, which takes no input flag, likewise
     refuses an existing successor before it fetches the predecessor.

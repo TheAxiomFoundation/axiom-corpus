@@ -660,14 +660,15 @@ def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: b
 
     ``cmd_build`` fetches these before any worker starts, since workers block
     the network. With ``resume``, a complete successor is kept once its sources
-    match the original sources, and that comparison is all the run reads; one
-    that cannot be classified reads nothing, since its worker reports that as
-    the scope's error first. Otherwise every build lists the original sources.
-    The official-documents builder also reads the original inventory, the
-    NYCRR builder nothing more, and the composer, in the same base, the
-    inventory and provisions, under each spelling of that base given, since
-    each carries its own checkout's locks. Built into another base, the
-    composer reads the original scope at ``base``:
+    match the original sources, and that comparison is all the run reads (for
+    the composer, the original sources under each spelling of one base, as
+    below); one that cannot be classified reads nothing, since its worker
+    reports that as the scope's error first. Otherwise every build lists the
+    original sources. The official-documents builder also reads the original
+    inventory, the NYCRR builder nothing more, and the composer, in the same
+    base, the inventory and provisions, under each spelling of that base
+    given, since each carries its own checkout's locks. Built into another
+    base, the composer reads the original scope at ``base``:
     ``build_ca_composite`` copies in from ``source_base`` each artifact
     ``base`` lacks, so one that ``base`` holds or locks is read there and the
     others at ``source_base``.
@@ -677,17 +678,22 @@ def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: b
     original = _artifact_paths(
         source_base, spec.jurisdiction, spec.document_class, spec.original_version
     )
+    local = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.original_version)
     state = _resume_state(spec, base) if resume else "rebuilt"
     if state == "unreadable":
         return []
     if state == "kept":
         successor = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.version)
-        return [original["sources"], successor["sources"]]
+        kept = [original["sources"], successor["sources"]]
+        if spec.kind == "ca-composite" and base.resolve() == source_base.resolve():
+            # The composer read the original through ``base``, whose checkout's
+            # locks apply as well.
+            kept.insert(1, local["sources"])
+        return list(dict.fromkeys(kept))
     if spec.kind == "official-documents":
         return [original["sources"], original["inventory"]]
     if spec.kind == "nycrr":
         return [original["sources"]]
-    local = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.original_version)
     if base.resolve() == source_base.resolve():
         # One directory, but each spelling carries its own checkout's locks.
         names = ("sources", "inventory", "provisions")
@@ -711,10 +717,12 @@ def cmd_build(args: argparse.Namespace) -> int:
     # read as empty. The paths keep the bases as given, not resolved, so a
     # `data/corpus` that is a link still carries its checkout's locks. Below
     # `--min-free-gb` here, only the comparisons of successors that `--resume`
-    # keeps are fetched, and every other worker defers its scope unread, even
-    # if removing a partial successor frees enough disk. A successor that
-    # `--resume` cannot classify is fetched nothing at any disk level: its
-    # worker reports that as the scope's error before it reads anything.
+    # keeps are fetched, and every other worker whose successor it can
+    # classify defers its scope unread, even if removing a partial successor
+    # frees enough disk. A successor that `--resume` cannot classify (coverage
+    # that parses as JSON but not as an object, or cannot be read) is fetched
+    # nothing at any disk level: its worker reports that as the scope's error
+    # before it reads anything.
     spelled_base = args.base.absolute()
     spelled_source = (args.source_base or args.base).absolute()
     below_floor = args.min_free_gb is not None and _free_gb(base) < args.min_free_gb

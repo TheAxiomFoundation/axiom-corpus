@@ -16,8 +16,10 @@ scans every record in ``data/corpus/provisions/**/*.jsonl``, and checks:
    path-only nor the versioned uuid5 identity) does not grow beyond its
    baseline list in ``identity_drift_ratchet``.
 
-Exit code 0 = clean; 1 = one or more checks failed. No network, no Supabase;
-pure local file scan. Additive tooling — binds to nothing.
+Exit code 0 = clean; 1 = one or more checks failed; 2 = refused before the
+scan (locked provision files not fetched, or a visible link below the tree
+that leads nowhere). No network, no Supabase; pure local file scan. Additive
+tooling — binds to nothing.
 
 Usage::
 
@@ -325,6 +327,11 @@ def dangling_links(top: Path) -> list[Path]:
     return found
 
 
+def _shown(path: str | Path) -> str:
+    """``path`` printable in any locale: bytes no encoding can show are escaped."""
+    return os.fsencode(path).decode("utf-8", "backslashreplace")
+
+
 def _locked_paths(root: Path, cache: dict[Path, list[str]]) -> list[str]:
     """Every path the lock files of checkout ``root`` name, read once per run."""
     if root not in cache:
@@ -369,9 +376,9 @@ def unfetched_locked_provisions(provisions_dir: Path) -> list[str]:
     stdlib-only because CI runs the script without installing the package.
     The locks of every checkout that holds the scanned tree apply, this
     script's own or another one, including one a link below the tree leads
-    into; a tree outside every checkout has none. A link below the tree that
-    leads nowhere brings in no checkout, so ``main`` refuses it first
-    (``dangling_links``). A path in another checkout is reported with that
+    into; a tree outside every checkout has none. A visible link below the
+    tree that leads nowhere brings in no checkout, so ``main`` refuses it
+    first (``dangling_links``). A path in another checkout is reported with that
     checkout's root.
     """
     shown: list[str] = []
@@ -412,11 +419,15 @@ def main(argv: list[str] | None = None) -> int:
 
     dangling = dangling_links(args.provisions)
     if dangling:
+        try:
+            target = os.readlink(dangling[0])
+        except OSError as error:  # removed since the walk, or unreadable
+            target = f"? ({error.strerror})"
         print(
-            f"{len(dangling)} link(s) under {args.provisions} lead nowhere (first: "
-            f"{dangling[0]} -> {os.readlink(dangling[0])}); the scan cannot read what "
-            f"belongs there. Restore what they lead to (in a checkout, `axiom-corpus-ingest "
-            f"corpus fetch` there places its locked files) or remove them first."
+            f"{len(dangling)} link(s) under {_shown(args.provisions)} lead nowhere (first: "
+            f"{_shown(dangling[0])} -> {_shown(target)}); the scan cannot read what belongs "
+            f"there. Restore what they lead to (in a checkout, `axiom-corpus-ingest corpus "
+            f"fetch` there places its locked files) or remove them first."
         )
         return 2
 

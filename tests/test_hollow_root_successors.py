@@ -513,7 +513,9 @@ def test_the_composer_in_one_base_spelled_two_ways_reads_under_both_spellings(
 
     Each spelling carries its own checkout's locks, so the parent fetches the
     original scope under both: under ``--source-base`` alone, a file only the
-    linking checkout locks went unchecked, and the build left it out.
+    linking checkout locks went unchecked, and the build left it out. The
+    composer read the original through ``--base``, so a complete successor
+    that ``--resume`` keeps is compared against it under both spellings too.
     """
     spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "ca-composite", "manifests/xx.yaml")
     source_base = tmp_path / "source"
@@ -528,6 +530,18 @@ def test_the_composer_in_one_base_spelled_two_ways_reads_under_both_spellings(
     ]
     assert build_reads(spec, source_base, source_base, resume=False) == [
         spelled[0][name] for name in names
+    ]
+    successor = _scope_paths(base, spec.version)
+    for name, path in successor.items():
+        if name == "sources":
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"complete": True}))
+    assert build_reads(spec, base, source_base, resume=True) == [
+        spelled[0]["sources"],
+        spelled[1]["sources"],
+        successor["sources"],
     ]
 
 
@@ -632,6 +646,38 @@ def test_build_leaves_malformed_coverage_to_the_worker_and_fetches_nothing_for_i
     script.main(["build", "--base", str(base), "--resume", "--min-free-gb", "1"])
 
     assert (fetched, runs) == ([], [False])
+
+
+def test_a_worker_reports_an_unreadable_successor_before_it_reads_or_defers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Coverage that is JSON but not an object is the scope's error, at any disk level.
+
+    The parent fetches nothing for such a scope, so its worker must neither
+    build from unfetched inputs, nor remove the successor and defer it.
+    """
+    from scripts.repro import hollow_root_successors as script
+
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "nycrr", "manifests/xx.yaml")
+    base = tmp_path / "data/corpus"
+    successor = _scope_paths(base, spec.version)
+    for name, path in successor.items():
+        if name == "sources":
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("[]")
+    built: list[str] = []
+    monkeypatch.setattr(
+        script, "build_one", lambda spec, **_kw: built.append(spec.key) or {"scope": spec.key}
+    )
+    for free, floor in ((100.0, None), (100.0, 1.0), (0.0, 1.0)):
+        monkeypatch.setattr(script, "_free_gb", lambda _path, free=free: free)
+
+        result = script._worker(spec, str(base), str(base), True, floor, False)
+
+        assert "error" in result and "deferred" not in result, result
+        assert built == [] and all(path.exists() for path in successor.values())
 
 
 def test_a_worker_whose_inputs_were_not_fetched_defers_even_after_freeing_disk(

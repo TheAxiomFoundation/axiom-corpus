@@ -116,9 +116,11 @@ def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> 
     the successor this run writes (its provisions, inventory, coverage or a
     file in its sources) would place that output and make every later build
     refuse it. So such a value is refused too: one that names the output as
-    ``base`` spells it or through a link, and one the resolver takes for a
-    locked file of that successor (as ``DATA/corpus/...`` names
-    ``data/corpus/...`` only where the filesystem stores the two in one place).
+    ``base`` spells it or through a link, and, where a fetch would act (the
+    value is absent, or a symlink that is not a directory stands there), one
+    the resolver takes for a locked file of that successor, in this checkout
+    or another that locks it (as ``DATA/corpus/...`` names ``data/corpus/...``
+    only where the filesystem stores the two in one place).
     """
     targets = successor_targets(base, new)
     _require(not any(target.exists() for target in targets.values()), "successor output already exists")
@@ -131,12 +133,15 @@ def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> 
             or path.resolve().is_relative_to(target.resolve())
             for target in targets.values()
         ) or (
-            # A fetch places only locked files, each where the resolver maps
-            # the value; fetch_input never fetches a directory.
+            # fetch_locked_file acts only on the one file the resolver maps the
+            # value to, when it is absent or a symlinked file stands there; it
+            # never fetches a directory. Its sources widening stays in that
+            # file's own scope.
             not path.is_dir()
+            and (path.is_symlink() or not path.exists())
             and any(
-                scope_for_path(entry.path) == scope
-                for _here, entry in locked_entries_under([path.absolute()])
+                here == path.absolute() and scope_for_path(entry.path) == scope
+                for here, entry in locked_entries_under([path.absolute()])
             )
         )
         _require(not inside, f"{flag} names an output of the successor this run writes: {path}")
