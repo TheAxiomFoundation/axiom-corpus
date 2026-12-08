@@ -1,0 +1,87 @@
+# Source-watch registry for LIHEAP (pilot). See docs/source-watch.md.
+#
+# The watcher reads this file, collects what the corpus holds for the program
+# from `corpus_manifests` and their corpus locks, and checks every source for a
+# newer or changed official release. It writes a report; it never ingests,
+# signs, uploads or posts anything.
+schema_version: axiom-corpus/source-watch-registry/v1
+program: LIHEAP
+cadence: monthly
+owner_note: >-
+  PolicyEngine owes LIHEAP updates within 60 days of each state change for
+  12 months after Completion, FY2028 included, so every state release must be
+  seen within one monthly cycle (30 days), leaving 30 days to update.
+
+# Federal fiscal year: FY N runs from October 1 of N-1 to September 30 of N.
+fiscal_year:
+  starts: "10-01"
+
+# Corpus manifests whose documents the watcher compares with what publishers
+# now serve. Globs are relative to the repository root.
+corpus_manifests:
+  - manifests/us-*-liheap-*.yaml
+  - manifests/us-liheap-annual-figures-2026.yaml
+
+# When each kind of document is expected. The watcher marks a jurisdiction
+# "overdue" when the window for the next fiscal year has closed and no newer
+# document is published. Windows are month-day pairs, from..to, and may wrap
+# the year end.
+release_calendar:
+  state_plan_pdf:
+    expected_window: "08-01..12-31"
+    note: >-
+      Grantees submit the Detailed Model Plan by September 1 for the fiscal
+      year that starts October 1; the Clearinghouse posts plans from about
+      October to December.
+  plan_attachment_benefit_matrix_pdf:
+    expected_window: "09-01..01-31"
+    note: Benefit matrices are plan attachments or separate state postings.
+  policy_manual_pdf:
+    expected_window: null
+    note: Manuals change without a fixed schedule; watched for content change.
+  policy_manual_topic_html:
+    expected_window: null
+    note: Manual pages change without a fixed schedule.
+
+# Index pages that list releases. A listed document that is newer than the
+# corpus copy, or a listed URL the corpus does not hold, is a finding.
+listings:
+  - id: liheap-clearinghouse-state-plans
+    url: https://liheapch.acf.gov/stateplans.htm
+    ca_certs:
+      - data/certs/entrust-dv-tls-issuing-rsa-ca-2.pem
+    links:
+      - document_subtype: state_plan_pdf
+        # Named groups: st (USPS code), fy (four-digit fiscal year).
+        pattern: '/docs/(?P<fy>\d{4})/state-plans/(?P<st>[A-Z]{2})_Plan_(?P=fy)\.pdf$'
+      - document_subtype: policy_manual_pdf
+        pattern: '/docs/(?P<fy>\d{4})/manuals/(?P<st>[A-Z]{2})_PolicyManual_(?P=fy)\.pdf$'
+  - id: liheap-clearinghouse-benefit-matrices
+    url: https://liheapch.acf.gov/delivery/benefits.htm
+    ca_certs:
+      - data/certs/entrust-dv-tls-issuing-rsa-ca-2.pem
+    links:
+      - document_subtype: plan_attachment_benefit_matrix_pdf
+        pattern: '/docs/(?P<fy>\d{4})/benefits-matricies/(?P<st>[A-Z]{2})_BenefitMatrix[^/]*_(?P=fy)\.(?:pdf|xlsx|docx)$'
+
+# URL templates probed for the fiscal year after the newest one known, so a
+# file posted before the index page links it is still seen.
+next_year_probes:
+  - document_subtype: state_plan_pdf
+    template: https://liheapch.acf.gov/docs/{fy}/state-plans/{ST}_Plan_{fy}.pdf
+    ca_certs:
+      - data/certs/entrust-dv-tls-issuing-rsa-ca-2.pem
+
+# Official pages outside the corpus that announce values the corpus does not
+# hold yet (from PolicyEngine/policyengine-us#11659). The watcher compares each
+# with the previous report and records first_seen, unchanged or changed.
+watch_urls:
+  - jurisdiction: us-mi
+    url: https://www.michigan.gov/taxes/iit/tax-guidance/credits-exemptions/home-heating-credit/table-a-home-heating-credit-mi-1040cr-7-standard-allowance
+    note: Home Heating Credit Table A, tax year 2026 (forms due January 2027).
+  - jurisdiction: us-ms
+    url: https://www.mdhs.ms.gov/wp-content/uploads/2026/10/FY-2027-LIHEAP-State-Plan-Final-Unmarked.pdf
+    note: FY2027 plan with benefit matrix Revision 1 (October 6, 2026).
+  - jurisdiction: us-fl
+    url: https://www.floridajobs.org/docs/default-document-library/ffy2027_comm_liheap_model-plan.pdf
+    note: FloridaCommerce copy of the FY2027 plan; differs from the Clearinghouse copy.

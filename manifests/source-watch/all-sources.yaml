@@ -1,0 +1,127 @@
+schema_version: axiom-corpus/source-watch-registry/v1
+program: All programs
+cadence: monthly
+description: >-
+  Every official source the corpus manifests name, outside the program registries
+  that watch their own sources (LIHEAP). It checks each distinct source URL once a
+  month: a size change against the locked copy for PDFs and other files, the
+  publisher's Last-Modified date against the previous report for HTML pages, and
+  404/410 or bot blocks for every URL. It has no listings or next-year probes;
+  a program that needs them gets its own registry (docs/source-watch.md, section 6).
+  Its edition probes find the next edition of a held file whose URL carries a
+  year (a 2025 form at .../2025/form_2025.pdf, then .../2026/form_2026.pdf).
+corpus_manifests:
+  - manifests/*.yaml
+# The LIHEAP registry watches these with its listings and probes.
+exclude_manifests:
+  - manifests/us-*-liheap-*.yaml
+  - manifests/us-liheap-*.yaml
+# Hosts that answer 404 to clients that are not browsers (December 2026:
+# tax.ohio.gov redirects browsers to dam.assets.ohio.gov and sends everything
+# else a 404). The watcher keeps its own user agent, so a 404 there is
+# "unreachable", for a person to check, not "gone".
+unreliable_404_hosts:
+  - tax.ohio.gov
+# Page blocks that are page chrome but carry no landmark role, by host: class
+# names or ids. Their text is not compared. Add one only when the general
+# rule (menus, <aside>, banners, footers) is not enough (December 2026: the
+# CMS "related press releases" column changes with each new release).
+page_chrome:
+  www.cms.gov:
+    - region-cms-rightnav
+# Probe the next edition of each held file whose URL path carries a year:
+# every year in the path one higher, for the newest held edition only, up to
+# next year. HTML pages are not probed (soft 404 pages answer 200).
+edition_probes:
+  enabled: true
+  # Numbers that look like years but are not editions: a bill or bulletin of
+  # the next year is another bill or bulletin, and a manual chapter number
+  # one higher is another chapter (December 2026 live run).
+  exclude:
+    - '(?i)/bills?/|billstatus|/\d{4}RS/|/cf_pdf/|/Session/\d{4}/'
+    - '/BPB/\d{4}-\d+\.pdf'
+    - 'Medicaid_PM_\d{4}\.pdf'
+  # Files whose edition is a two-digit year, which the four-digit probe does
+  # not see. `next` takes the match's named groups and yy, yyyy (the next
+  # edition) and posted (yyyy + posted_lag). Alabama uploads each Form 40 file
+  # for tax year YY in January of the next year: uploads/2025/01/24f40bk.pdf,
+  # then uploads/2026/01/25f40bk.pdf.
+  templates:
+    - match: '^https://www\.revenue\.alabama\.gov/wp-content/uploads/\d{4}/\d{2}/(?P<yy>\d{2})(?P<name>f40[a-z_]*)\.pdf$'
+      next: 'https://www.revenue.alabama.gov/wp-content/uploads/{posted}/01/{yy}{name}.pdf'
+      posted_lag: 1
+# Documents whose next edition has a new number, with a stable public listing
+# that names it: an HTML page (link text matched) or a Federal Register API
+# search ("Title (publication date)" matched). `entry` names the edition, a
+# number that orders them. A listed edition newer than every held listed
+# edition is newer_available. December 2026: the IRS (Rev. Proc. numbers in
+# Internal Revenue Bulletins) and the Oregon OEP transmittal index (built by
+# JavaScript) have no such listing; see docs/source-watch.md.
+series:
+  - id: ct-tanf-state-plan
+    jurisdiction: us-ct
+    program: TANF
+    listing: 'https://portal.ct.gov/dss/knowledge-base/articles/state-plans-and-federal-reports/tanf-state-plans-and-federal-reports'
+    entry: '(?i)TANF State Plan (?P<edition>\d{4})\s*-\s*\d{4}'
+  - id: medicare-part-a-premiums
+    jurisdiction: us
+    program: Medicaid and CHIP
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=centers-for-medicare-medicaid-services&conditions[term]=%22Part+A+Premiums+for+the+Uninsured+Aged%22'
+    format: federal_register
+    entry: 'CY (?P<edition>\d{4}) Part A Premiums for the Uninsured Aged'
+  - id: medicare-inpatient-deductible
+    jurisdiction: us
+    program: Medicaid and CHIP
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=centers-for-medicare-medicaid-services&conditions[term]=%22Inpatient+Hospital+Deductible+and+Hospital+and+Extended+Care+Services+Coinsurance+Amounts%22'
+    format: federal_register
+    entry: 'CY (?P<edition>\d{4}) Inpatient Hospital Deductible'
+  - id: medicare-part-b-rates
+    jurisdiction: us
+    program: Medicaid and CHIP
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=centers-for-medicare-medicaid-services&conditions[term]=%22Part+B+Monthly+Actuarial+Rates%2C+Premium+Rates%2C+and+Annual+Deductible%22'
+    format: federal_register
+    entry: 'Part B Monthly Actuarial Rates, Premium Rates, and Annual Deductible Beginning January 1, (?P<edition>\d{4})'
+  - id: ssa-cola-determinations
+    jurisdiction: us
+    program: SSI and state supplements
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=social-security-administration&conditions[term]=%22Cost-of-Living+Increase+and+Other+Determinations%22'
+    format: federal_register
+    entry: '^Cost-of-Living Increase and Other Determinations for (?P<edition>\d{4})'
+  - id: hhs-poverty-guidelines
+    jurisdiction: us
+    program: Poverty guidelines and federal references
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=health-and-human-services-department&conditions[term]=%22Annual+Update+of+the+HHS+Poverty+Guidelines%22'
+    format: federal_register
+    entry: '^Annual Update of the HHS Poverty Guidelines \((?P<edition>\d{4})-'
+  - id: wic-income-eligibility
+    jurisdiction: us
+    program: WIC
+    listing: 'https://www.federalregister.gov/api/v1/documents.json?per_page=5&order=newest&fields[]=title&fields[]=document_number&fields[]=publication_date&fields[]=html_url&conditions[agencies][]=food-and-nutrition-service&conditions[term]=%22Income+Eligibility+Guidelines%22'
+    format: federal_register
+    entry: '\(WIC\): (?P<edition>\d{4})/\d{4} Income Eligibility Guidelines'
+# Program of a manifest: the first pattern that matches its file name. A state
+# bundle that spans programs (for example benefits-w6, health-w6) is its own
+# group, and a manifest no pattern matches is "other".
+programs:
+  - program: SNAP
+    pattern: snap|calfresh|foodshare|food-stamp|fns-|-sua|ecfr-273|7-cfr-27|-fsp-|-nap-|3squares
+  - program: TANF
+    pattern: tanf|calworks|-fip\b|-tea-|-fep-|-atap|wfnj|-ofa-|work-?first|family-assistance|tafdc|-tca-
+  - program: Medicaid and CHIP
+    pattern: medicaid|chip|-cms-|medi-cal|masshealth|ahcccs|-msp-|ltss|-aca-|marketplace|-health-
+  - program: Child care
+    pattern: ccdf|ccap|child-?care|-ccs-|-iccp|-erdc|-cca-|-caps-
+  - program: WIC
+    pattern: wic
+  - program: SSI and state supplements
+    pattern: ssi|-ssp|state-supplement|poms|ssa-
+  - program: Income tax and credits
+    pattern: tax|eitc|-ctc|-rtc-|-irc|revenue|-740|-1040|26-usc|usc-26|-irs-|-es(-|$)|-form|schedule|booklet|worksheet|-dor-|-it-\d|-estimate|separate-filing|contribution-rates
+  - program: Poverty guidelines and federal references
+    pattern: poverty-guidelines|hhs-poverty|-fpl|-smi-|usc-|uscode|public-laws|federal-guidance|agencies-w\d
+  - program: State multi-program bundles
+    pattern: ^us-[a-z]{2}-(state-)?(benefits|health)-w\d|-manuals$|combined-manual|keesm|bridges-manual|ess-manual|eaz-manual|dssm|eligibility-payments|des-faa\d|admin-code|-statutes?-|-regulations?(-|$)|-guidance(-|$)
+  - program: Tariff schedule
+    pattern: usitc|hts
+  - program: Non-US jurisdictions
+    pattern: ^(?!us-)
