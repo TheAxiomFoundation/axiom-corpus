@@ -406,9 +406,13 @@ def test_the_fetch_preflight_skips_only_entries_the_loop_cannot_place(
     so neither can be placed: the loop records both as unparsed, and the
     preflight skips them rather than aborting the batch. doc-z's version is a
     number, which the loop writes under its string form, so that scope is
-    fetched too.
+    fetched too. doc-b counts here as an assembled replacement of its scope:
+    whether the merge then reads the scope's inventory and provisions depends
+    on what parses, which is known only after the first write, so they are
+    fetched anyway.
     """
     report = _batch_run(monkeypatch, tmp_path)
+    monkeypatch.setattr(batch, "ASSEMBLED_SCOPE_REPLACEMENTS", {"doc-b"})
     plan = json.loads(batch.PLAN.read_text())
     template = plan["documents"][0]
     plan["documents"] += [

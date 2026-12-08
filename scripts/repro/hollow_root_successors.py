@@ -631,21 +631,40 @@ def select_specs(names: Sequence[str]) -> tuple[SuccessorSpec, ...]:
     return chosen
 
 
-def _original_reads(spec: SuccessorSpec, base: Path, source_base: Path) -> tuple[str, ...]:
-    """The artifacts of ``spec``'s original scope that ``build_one`` reads.
+def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: bool) -> list[Path]:
+    """The files a build of ``spec`` into ``base`` reads, given what ``base`` holds now.
 
-    Every build lists the sources. The official-documents builder also reads
-    the inventory, the NYCRR builder nothing more. The composer reads the
-    inventory and provisions, and the coverage too when it copies the scope
-    into another base.
+    ``cmd_build`` fetches these before any worker starts, since workers block
+    the network. With ``resume``, a complete successor is kept once its sources
+    match the original sources, and that comparison is all the run reads.
+    Otherwise every build lists the original sources. The official-documents
+    builder also reads the original inventory, the NYCRR builder nothing more,
+    and the composer, in the same base, the inventory and provisions. Built
+    into another base, the composer reads the original scope at ``base``:
+    ``build_ca_composite`` copies in from ``source_base`` each artifact
+    ``base`` lacks, so one that ``base`` holds or locks is read there and the
+    others at ``source_base``.
     """
+    from axiom_corpus.corpus.resolver import locked_entries_under
+
+    original = _artifact_paths(
+        source_base, spec.jurisdiction, spec.document_class, spec.original_version
+    )
+    if resume and _existing_state(spec, base) == "complete":
+        successor = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.version)
+        return [original["sources"], successor["sources"]]
     if spec.kind == "official-documents":
-        return ("sources", "inventory")
+        return [original["sources"], original["inventory"]]
     if spec.kind == "nycrr":
-        return ("sources",)
-    if base != source_base:
-        return ("sources", "inventory", "provisions", "coverage")
-    return ("sources", "inventory", "provisions")
+        return [original["sources"]]
+    if base == source_base:
+        return [original["sources"], original["inventory"], original["provisions"]]
+    local = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.original_version)
+    reads = [original["sources"]]
+    for name, path in local.items():
+        held = path.exists() or bool(locked_entries_under([path.absolute()]))
+        reads.append(path if held else original[name])
+    return list(dict.fromkeys(reads))
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -657,20 +676,13 @@ def cmd_build(args: argparse.Namespace) -> int:
     # Fetch what the builds read before any worker starts, since workers block
     # the network (no-op without locks): an unfetched source directory would
     # read as empty.
-    paths: list[Path] = []
-    for spec in specs:
-        original = _artifact_paths(
-            source_base, spec.jurisdiction, spec.document_class, spec.original_version
-        )
-        paths += [original[name] for name in _original_reads(spec, base, source_base)]
-        if args.resume and _existing_state(spec, base) == "complete":
-            # --resume keeps this successor and compares its sources.
-            paths.append(
-                _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.version)[
-                    "sources"
-                ]
-            )
-    ensure_corpus_paths(paths)
+    ensure_corpus_paths(
+        [
+            path.absolute()
+            for spec in specs
+            for path in build_reads(spec, base, source_base, resume=args.resume)
+        ]
+    )
     results: list[dict[str, Any]] = []
     ocr_cache = str(args.ocr_cache) if args.ocr_cache else None
     if args.workers <= 1:

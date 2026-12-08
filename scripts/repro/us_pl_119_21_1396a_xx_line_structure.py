@@ -366,8 +366,10 @@ def ensure_corpus_inputs(*, source_base: Path, olrc_zip: Path | None) -> None:
         root / "inventory" / scope_path / f"{SOURCE_VERSION}.json",
         root / "provisions" / scope_path / f"{SOURCE_VERSION}.jsonl",
     ]
-    if olrc_zip is not None and olrc_zip.resolve() == (root / OLRC_SOURCE_PATH).resolve():
-        paths.append(root / OLRC_SOURCE_PATH)
+    if olrc_zip is not None:
+        # Any locked copy of the pinned zip will do, not only the default path;
+        # a zip no lock names is left as it is.
+        paths.append(olrc_zip.absolute())
     ensure_corpus_paths(paths, repo=REPO_ROOT)
 
 

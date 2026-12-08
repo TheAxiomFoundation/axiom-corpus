@@ -27,7 +27,8 @@ reads, in this order:
 A scope found only by step 4 (a plan held under a wave-named scope that no queue
 pointer names) is invisible until it is fetched. The report therefore lists every
 locked ``policy`` scope of the jurisdiction that it did not scan because it is not
-fetched, so "NOT HELD" never silently stands for "not fetched".
+fetched, so "NOT HELD" never silently stands for "not fetched". With ``--exit-code``,
+such a scope makes the run exit 3 rather than 0.
 
 The family root is ``<jurisdiction>/policy/acf/ccdf-plan/<plan-version>``. The plan,
 its amendments and its appendices are three sub-families under that root, so a plan
@@ -277,7 +278,9 @@ def main() -> int:
     parser.add_argument(
         "--exit-code",
         action="store_true",
-        help="exit 1 when the plan text is already held, for use as a pre-fetch gate",
+        help="exit 1 when the plan text is already held, and 3 when it is not but a "
+        "locked policy scope was not scanned because it is not fetched; for use as a "
+        "pre-fetch gate",
     )
     args = parser.parse_args()
 
@@ -300,8 +303,13 @@ def main() -> int:
     else:
         for report in reports:
             _print_report(report)
-    if args.exit_code and any(report["plan_text_held"] for report in reports):
-        return 1
+    if args.exit_code:
+        if any(report["plan_text_held"] for report in reports):
+            return 1
+        if any(report["unscanned_scopes"] for report in reports):
+            # NOT HELD is not an answer yet: a plan held under one of these scopes
+            # shows only once it is fetched.
+            return 3
     return 0
 
 

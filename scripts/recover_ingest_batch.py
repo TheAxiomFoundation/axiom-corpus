@@ -1184,36 +1184,41 @@ def main() -> int:
         assert_ecfr_recovery_supported(entries[document_id], base=BASE)
 
     store = CorpusArtifactStore(BASE)
-    # Fetch, before the first write, what this run reads from each scope it
+    # Fetch, before the first write, what this run may read from each scope it
     # writes into (no-op without locks): the scope's sources directory, which
-    # is listed into its ingest manifest, and, unless an assembled replacement
-    # rewrites the scope, the inventory and provisions merged below. An
-    # unfetched scope would read as empty. The scope is derived as the loop
-    # below derives it. An entry with a missing scope part, or one the store
-    # rejects as an unsafe path segment, fails there, is recorded as unparsed
-    # and writes nothing, so it is skipped here rather than aborting the batch
-    # (the appendix check above still refuses an eCFR entry like that).
-    written: dict[ScopeKey, bool] = {}
+    # is listed into its ingest manifest, and the inventory and provisions
+    # merged below. Whether the merge reads those two depends on what parses
+    # (an assembled replacement whose marked rows come back rewrites the scope
+    # instead), which is known only after the first write, so every written
+    # scope gets all three. An unfetched scope would read as empty. The scope
+    # is derived as the loop below derives it. An entry with a missing scope
+    # part, or one the store rejects as an unsafe path segment, fails there, is
+    # recorded as unparsed and writes nothing, so it is skipped here rather
+    # than aborting the batch (the appendix check above still refuses an eCFR
+    # entry like that).
+    written: set[ScopeKey] = set()
     for document_id in files:
         if document_id in previously_parsed and document_id not in REPROCESS:
             continue
         entry = entries[document_id]
         try:
-            planned = (
-                str(entry["jurisdiction"]),
-                str(entry["document_class"]),
-                str(entry["proposed_version"]),
+            written.add(
+                (
+                    str(entry["jurisdiction"]),
+                    str(entry["document_class"]),
+                    str(entry["proposed_version"]),
+                )
             )
         except KeyError:
             continue
-        replaced = document_id in ASSEMBLED_SCOPE_REPLACEMENTS
-        written[planned] = written.get(planned, False) or replaced
     preflight: list[Path] = []
-    for scope, replaced in sorted(written.items()):
+    for scope in sorted(written):
         try:
-            scope_paths = [store.source_path(*scope, "")]
-            if not replaced:
-                scope_paths += [store.inventory_path(*scope), store.provisions_path(*scope)]
+            scope_paths = (
+                store.source_path(*scope, ""),
+                store.inventory_path(*scope),
+                store.provisions_path(*scope),
+            )
         except ValueError:
             continue
         preflight.extend(path.absolute() for path in scope_paths)
@@ -1300,15 +1305,9 @@ def main() -> int:
             and (record.metadata or {}).get("recovery_parser") == "assembled:az-des-faa5-html"
             for record in records
         )
-        if not replace_scope:
-            # Rows already in a locked scope are merged below; an unfetched
-            # scope would read as empty and lose them on the rewrite. The
-            # preflight above fetched them unless the scope has an assembled
-            # replacement document, so this covers a scope whose replacement
-            # produced no marked replacement rows.
-            ensure_corpus_paths(
-                [inventory_path.absolute(), provisions_path.absolute()], repo=REPO
-            )
+        # Rows already in a locked scope are merged below; the preflight above
+        # fetched its inventory and provisions, so an unfetched scope does not
+        # read as empty and lose them on the rewrite.
         if inventory_path.exists() and not replace_scope:
             inventory_payload = json.loads(inventory_path.read_text())
             existing_items = [

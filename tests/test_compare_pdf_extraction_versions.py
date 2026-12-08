@@ -712,10 +712,13 @@ def test_subcommands_fetch_the_locked_files_they_read(
     ``plan`` reads the committed provisions, ``snapshot`` the selected tasks'
     PDFs and ``compare`` the plan's provisions again. Unfetched, building the
     plan would fail to open the first locked provisions file, and the snapshot
-    would record read errors.
+    would record read errors. The scope's inventory and coverage, and another
+    scope's inventory, are locked but read by no subcommand, so a fetch
+    widened to the scope or the corpus would place them.
     """
     from axiom_corpus.corpus import resolver as corpus_resolver
     from axiom_corpus.corpus.content_store import ContentCache, content_key
+    from axiom_corpus.corpus.corpus_locks import CorpusLock, LockEntry, write_lock
     from axiom_corpus.corpus.resolver import CorpusResolver
     from tests.test_corpus_storage import _remote
 
@@ -723,7 +726,36 @@ def test_subcommands_fetch_the_locked_files_they_read(
     repo.mkdir()
     provisions_path = _corpus(repo)
     pdf_path = repo / "data" / "corpus" / SOURCE_PATH
-    stored = {path: path.read_bytes() for path in (pdf_path, provisions_path)}
+    jurisdiction, document_class, version = SCOPE
+    other = (jurisdiction, document_class, "2026-02-01-other")
+    corpus = repo / "data" / "corpus"
+    unread = {
+        SCOPE: [
+            corpus / kind / jurisdiction / document_class / f"{version}.json"
+            for kind in ("inventory", "coverage")
+        ],
+        other: [corpus / "inventory" / jurisdiction / document_class / f"{other[2]}.json"],
+    }
+    for paths in unread.values():
+        for path in paths:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text('{"items": []}\n')
+    for scope, paths in (
+        (SCOPE, [pdf_path, provisions_path, *unread[SCOPE]]),
+        (other, unread[other]),
+    ):
+        write_lock(
+            repo,
+            CorpusLock.from_entries(
+                scope,
+                [
+                    LockEntry(path.relative_to(repo).as_posix(), _sha256(path), path.stat().st_size)
+                    for path in paths
+                ],
+            ),
+        )
+    sentinels = [path for paths in unread.values() for path in paths]
+    stored = {path: path.read_bytes() for path in (pdf_path, provisions_path, *sentinels)}
     remote, _fake = _remote(
         {content_key(hashlib.sha256(data).hexdigest()): data for data in stored.values()}
     )
@@ -737,6 +769,7 @@ def test_subcommands_fetch_the_locked_files_they_read(
     assert main(["--root", str(repo), "plan", "--out", str(plan_path)]) == 0
     assert provisions_path.read_bytes() == stored[provisions_path]
     assert not pdf_path.exists()  # the plan reads no source
+    assert not any(path.exists() for path in sentinels)
     plan = [json.loads(line) for line in plan_path.read_text().splitlines()]
     assert [task["kind"] for task in plan] == ["document", "pdf"]
     assert plan[0]["rows"] == 3
@@ -744,6 +777,7 @@ def test_subcommands_fetch_the_locked_files_they_read(
     snapshot = tmp_path / "snapshot.jsonl"
     assert run_snapshot(plan, snapshot, root=repo, kinds={"document", "pdf"}) == 2
     assert pdf_path.read_bytes() == stored[pdf_path]
+    assert not any(path.exists() for path in sentinels)
 
     provisions_path.unlink()
     capsys.readouterr()
@@ -753,3 +787,5 @@ def test_subcommands_fetch_the_locked_files_they_read(
     report = json.loads(capsys.readouterr().out)
     assert report["rows"]["committed_rows_reproduced_on_both"] == 2
     assert report["pdfs"]["pages_compared"] == 2
+    assert provisions_path.read_bytes() == stored[provisions_path]
+    assert not any(path.exists() for path in sentinels)

@@ -263,7 +263,10 @@ separate command (`axiom_corpus.corpus.resolver`):
 - Commands and scripts that list whole artifact directories (`analytics`,
   `artifact-report`, `snapshot-provision-counts`,
   `scripts/validate_citation_paths.py`) refuse a partly fetched tree and name
-  the fetch command. `analytics` requires only the versions its `--version`
+  the fetch command. `validate_citation_paths.py` checks the tree against the
+  locks of each checkout that holds it, as spelled and through symlinks, so a
+  provisions directory linked or named into another checkout is checked too.
+  `analytics` requires only the versions its `--version`
   glob and `<version>-*` parts match, limited to its `--jurisdiction` and
   `--document-class` filters, in every lock that applies to its class
   directories (`locked_entries_under`). `scripts/audit_us_release_publishability.py
@@ -300,11 +303,19 @@ separate command (`axiom_corpus.corpus.resolver`):
   - Scripts that only write corpus files, or read through the fetching loaders
     above, are unchanged. So are scripts that read only tracked manifests,
     caches outside `data/corpus`, R2 by key or the network.
+  - An input flag is fetched when the script reads the file it names and
+    some locked file would pass the flag's own checks (a pinned digest, a
+    file name, a format). Checks that need no bytes, such as whether the
+    chosen key takes the flag at all, run before the fetch, so a value they
+    refuse fetches nothing. A flag that no locked file could pass, such as a
+    cache directory, a work order or a release object outside `data/corpus`,
+    fetches nothing.
   - A new script that reads protected files follows the same pattern.
 - Three kinds of script are exceptions:
   - `check_ccdf_plan_held.py` fetches nothing. It answers from the locks and
     ingest manifests, scans only the provisions already fetched, and lists
-    each locked `policy` scope it did not scan.
+    each locked `policy` scope it did not scan. With `--exit-code` it exits 3,
+    not 0, while any such scope is left and the plan text is not found held.
   - `resolve_recovery_sibling_citations.py`, and
     `repro/resolve_us_co_8_ccr_1403_1.py`, which shares its check, run in
     axiom-encode's environment, which cannot import the resolver. They stop
@@ -313,7 +324,9 @@ separate command (`axiom_corpus.corpus.resolver`):
   - Reproductions and successor builders regenerate a successor at its own
     locked paths. They fetch their inputs, not the successor they write,
     and their check that a successor already exists looks only at the files
-    present. So a locked successor that is not fetched is rebuilt. A later
+    present. So a locked successor that is not fetched is rebuilt, and
+    `hollow_root_successors.py build --resume` counts it as absent (a partly
+    fetched one as partial, which it removes and rebuilds). A later
     `corpus fetch --verify` or `corpus status --verify` reports any rebuilt
     file whose bytes differ from the lock as modified; without `--verify`,
     only a file whose size differs is reported (see Fetch above). When an
@@ -615,11 +628,13 @@ Preconditions for the switch:
 
 The other scripts under `scripts/` were not a precondition. The switch merged
 on 2026-09-30 ([axiom-corpus#774](https://github.com/TheAxiomFoundation/axiom-corpus/pull/774)),
-and the 39 scripts that still read protected files without fetching them
-changed afterwards
+and the 43 scripts that still read protected files without fetching them,
+or without refusing a partly fetched tree, changed afterwards
 ([axiom-corpus#993](https://github.com/TheAxiomFoundation/axiom-corpus/pull/993)).
-They run only by hand: no workflow calls them, and neither `src/` nor any
-script a workflow runs imports them.
+Of them, CI runs only `validate_citation_paths.py` as a step, after fetching
+every provisions file, and neither `src/` nor any script a workflow runs
+imports them. CI's test suite imports some of them, but it runs after
+`corpus fetch --all`, so a missing fetch never showed there.
 
 Open branches that add corpus files merge `main` after the switch and run
 `corpus migrate`, which moves their added files into locks.

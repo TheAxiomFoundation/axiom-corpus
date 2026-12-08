@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import glob
 import json
+import os
 import re
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -236,25 +237,48 @@ def print_report(result: dict[str, Any]) -> None:
     print("  RESULT:", "OK" if result["ok"] else "FAILED")
 
 
+def _checkouts_holding(path: Path) -> list[tuple[Path, str]]:
+    """Each checkout that holds ``path``, with ``path``'s prefix in it.
+
+    A checkout is the nearest parent with ``.axiom/corpus-locks``. The path
+    is looked up as spelled and with its symlinks resolved, so a provisions
+    directory linked into another checkout is checked against both locks.
+    """
+    found: list[tuple[Path, str]] = []
+    for candidate in (Path(os.path.abspath(path)), path.resolve()):
+        for root in candidate.parents:
+            if (root / ".axiom" / "corpus-locks").is_dir():
+                prefix = candidate.relative_to(root).as_posix().rstrip("/") + "/"
+                if (root.resolve(), prefix) not in found:
+                    found.append((root.resolve(), prefix))
+                break
+    return found
+
+
 def unfetched_locked_provisions(provisions_dir: Path) -> list[str]:
     """Locked provision files (``.axiom/corpus-locks``) missing from ``provisions_dir``.
 
     Corpus bytes live outside git (docs/corpus-storage.md). This stays
     stdlib-only because CI runs the script without installing the package.
+    The locks of every checkout that holds ``provisions_dir`` apply, this
+    script's own or another one; a tree outside every checkout has none. A
+    path in another checkout is reported with that checkout's root.
     """
-    try:
-        relative = provisions_dir.resolve().relative_to(REPO_ROOT)
-    except ValueError:
-        return []
-    prefix = relative.as_posix().rstrip("/") + "/"
     missing: list[str] = []
-    for lock_file in sorted((REPO_ROOT / ".axiom" / "corpus-locks").glob("*/*/*.json")):
-        if any(part.startswith(".") for part in lock_file.relative_to(REPO_ROOT / ".axiom").parts[1:]):
-            continue  # hidden files (AppleDouble ._x.json, editor swaps) are never locks
-        for entry in json.loads(lock_file.read_text(encoding="ascii")).get("files", []):
-            path = entry.get("path", "")
-            if path.startswith(prefix) and not (REPO_ROOT / path).is_file():
-                missing.append(path)
+    for root, prefix in _checkouts_holding(provisions_dir):
+        for lock_file in sorted((root / ".axiom" / "corpus-locks").glob("*/*/*.json")):
+            parts = lock_file.relative_to(root / ".axiom").parts[1:]
+            if any(part.startswith(".") for part in parts):
+                continue  # hidden files (AppleDouble ._x.json, editor swaps) are never locks
+            for entry in json.loads(lock_file.read_text(encoding="ascii")).get("files", []):
+                path = entry.get("path", "")
+                if not path.startswith(prefix):
+                    continue
+                if (provisions_dir / path[len(prefix) :]).is_file():
+                    continue
+                shown = path if root == REPO_ROOT else str(root / path)
+                if shown not in missing:
+                    missing.append(shown)
     return missing
 
 
@@ -272,9 +296,9 @@ def main(argv: list[str] | None = None) -> int:
     missing = unfetched_locked_provisions(args.provisions)
     if missing:
         print(
-            f"{len(missing)} locked provision file(s) under {args.provisions} are not in this "
-            f"checkout (first: {missing[0]}); the scan would cover only part of the corpus. "
-            "Run `axiom-corpus-ingest corpus fetch --path data/corpus/provisions` first."
+            f"{len(missing)} locked provision file(s) under {args.provisions} are not "
+            f"fetched (first: {missing[0]}); the scan would cover only part of the corpus. "
+            f"Run `axiom-corpus-ingest corpus fetch --path {args.provisions}` first."
         )
         return 2
 

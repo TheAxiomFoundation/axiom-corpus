@@ -28,6 +28,7 @@ from scripts.repro.hollow_root_successors import (
     SuccessorSpec,
     block_network,
     build_one,
+    build_reads,
     compare_rows,
     source_prefix_map,
     successor_specs,
@@ -401,3 +402,100 @@ def test_compare_rows_finds_no_change_after_a_pure_reversion(rows: list[dict[str
         prefixes=(old, new),
     )
     assert quoted["changed_fields"] == {"body": 1}
+
+
+def _scope_paths(root: Path, version: str) -> dict[str, Path]:
+    return {
+        "sources": root / "sources" / "xx" / "policy" / version,
+        "inventory": root / "inventory" / "xx" / "policy" / f"{version}.json",
+        "provisions": root / "provisions" / "xx" / "policy" / f"{version}.jsonl",
+        "coverage": root / "coverage" / "xx" / "policy" / f"{version}.json",
+    }
+
+
+@pytest.mark.parametrize(
+    ("kind", "cross_base", "held", "successor", "resume", "expected"),
+    [
+        ("official-documents", False, (), None, False, ["S:sources", "S:inventory"]),
+        ("nycrr", False, (), None, False, ["S:sources"]),
+        ("ca-composite", False, (), None, False, ["S:sources", "S:inventory", "S:provisions"]),
+        (
+            "ca-composite",
+            True,
+            (),
+            None,
+            False,
+            ["S:sources", "S:inventory", "S:provisions", "S:coverage"],
+        ),
+        (
+            "ca-composite",
+            True,
+            ("sources", "inventory:locked"),
+            None,
+            False,
+            ["S:sources", "B:sources", "B:inventory", "S:provisions", "S:coverage"],
+        ),
+        ("official-documents", False, (), "complete", True, ["S:sources", "N:sources"]),
+        ("ca-composite", True, ("sources",), "complete", True, ["S:sources", "N:sources"]),
+        ("official-documents", False, (), "partial", True, ["S:sources", "S:inventory"]),
+        ("official-documents", False, (), "complete", False, ["S:sources", "S:inventory"]),
+    ],
+)
+def test_build_reads_names_exactly_what_the_worker_reads(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    kind: str,
+    cross_base: bool,
+    held: tuple[str, ...],
+    successor: str | None,
+    resume: bool,
+    expected: list[str],
+) -> None:
+    """The parent fetches what a build reads, since its workers block the network.
+
+    S is the original scope at the source base, B the original scope as the
+    destination base holds it (present, or only locked), and N the successor.
+    Built into another base, the composer reads each original artifact the
+    destination holds or locks there and the rest at the source base. A
+    resumed run that keeps a complete successor only compares its sources.
+    """
+    from axiom_corpus.corpus import resolver
+
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", kind, "manifests/xx.yaml")
+    source_base = tmp_path / "source"
+    base = tmp_path / "base" if cross_base else source_base
+    roots = {
+        "S": _scope_paths(source_base, spec.original_version),
+        "B": _scope_paths(base, spec.original_version),
+        "N": _scope_paths(base, spec.version),
+    }
+    locked: set[Path] = set()
+    for item in held:
+        name, _, how = item.partition(":")
+        path = roots["B"][name]
+        if how == "locked":
+            locked.add(path.absolute())
+        elif name == "sources":
+            path.mkdir(parents=True)
+            (path / "page.html").write_text("<p>retained</p>")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("{}")
+    if successor is not None:
+        for name, path in roots["N"].items():
+            if successor == "partial" and name == "coverage":
+                continue
+            if name == "sources":
+                path.mkdir(parents=True)
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps({"complete": True}))
+    monkeypatch.setattr(
+        resolver,
+        "locked_entries_under",
+        lambda paths, repo=None: [(Path(path), None) for path in paths if Path(path) in locked],
+    )
+
+    reads = build_reads(spec, base, source_base, resume=resume)
+
+    assert reads == [roots[root][name] for root, name in (label.split(":") for label in expected)]

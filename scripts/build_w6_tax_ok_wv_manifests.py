@@ -961,7 +961,13 @@ def update_queue(base: Path, decisions: Path) -> None:
     # src/ on sys.path.
     from axiom_corpus.corpus.resolver import ensure_corpus_paths, locked_entries_under
 
-    # Fetch the locked provisions the glob below lists (no-op without locks);
+    def queued(prov: Path) -> bool:
+        jur, version = prov.parts[-3], prov.stem
+        return jur in STATE_NAMES and bool(
+            re.search(rf"-{jur.split('-')[1]}(-|$)", version.replace(VERSION_PREFIX, ""))
+        )
+
+    # Fetch the locked provisions the loop below reads (no-op without locks);
     # an unfetched scope would otherwise drop out of the queue block.
     ensure_corpus_paths(
         [
@@ -969,13 +975,13 @@ def update_queue(base: Path, decisions: Path) -> None:
             for path, _entry in locked_entries_under(
                 [(base / "provisions" / jur).absolute() for jur in STATE_NAMES]
             )
-            if fnmatch(path.name, f"{VERSION_PREFIX}-*.jsonl")
+            if fnmatch(path.name, f"{VERSION_PREFIX}-*.jsonl") and queued(path)
         ]
     )
     for prov in sorted(base.glob(f"provisions/us-*/*/{VERSION_PREFIX}-*.jsonl")):
         jur, cls = prov.parts[-3], prov.parts[-2]
         version = prov.stem
-        if jur not in STATE_NAMES or not re.search(rf"-{jur.split('-')[1]}(-|$)", version.replace(VERSION_PREFIX, "")):
+        if not queued(prov):
             continue
         rows = prov.read_text().count("\n")
         family = next((f for c, f in FAMILY.items() if c == cls), cls)

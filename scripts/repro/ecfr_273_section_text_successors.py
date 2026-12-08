@@ -47,6 +47,7 @@ from typing import Any
 from xml.etree import ElementTree as ET
 
 from axiom_corpus.corpus.ecfr import _section_body, _section_citation_from_element, _section_heading
+from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from scripts.repro.ecfr_paragraph_successors import _move_identity
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
@@ -358,6 +359,10 @@ def main() -> None:
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
+    if args.xml is not None and SCOPES[args.key]["xml"] is not None:
+        # A locked copy of the pinned XML is a valid --xml; no-op when no lock
+        # names it. A key that renders from its locked XML refuses --xml.
+        ensure_corpus_paths([args.xml.absolute()])
     report = build(
         args.key, xml=args.xml, base=args.base, lock_dir=args.lock_dir, report_path=args.report
     )

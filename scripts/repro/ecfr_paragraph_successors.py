@@ -41,6 +41,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     materialize_paragraph_records,
 )
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
@@ -284,6 +285,9 @@ def main() -> None:
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
+    # The evidence may itself be a locked file (another successor keeps its
+    # copy in its sources); no-op when no lock names it.
+    ensure_corpus_paths([args.evidence.absolute()])
     report = build(
         args.key,
         args.evidence,
