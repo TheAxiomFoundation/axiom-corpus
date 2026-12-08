@@ -33,7 +33,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
-from axiom_corpus.corpus.corpus_locks import scope_for_path
+from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.ecfr_paragraphs import (
     UNIT_RULES_VERSION,
@@ -42,7 +42,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     materialize_paragraph_records,
 )
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
-from axiom_corpus.corpus.resolver import fetch_locked_file, locked_entries_under
+from axiom_corpus.corpus.resolver import fetch_locked_file
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
@@ -108,6 +108,23 @@ def successor_targets(base: Path, new: str) -> dict[str, Path]:
     }
 
 
+def _stored_within(path: Path, target: Path) -> bool:
+    """True when the filesystem stores ``path`` at or below ``target``.
+
+    As spelled, through a link, or in another spelling it stores in the same
+    place: ``DATA/corpus/...`` is ``data/corpus/...`` only where the
+    filesystem looks names up case-insensitively (``stored_together``). The
+    question is where the value lies, not which lock names it.
+    """
+    for mine, theirs in ((path.absolute(), target.absolute()), (path.resolve(), target.resolve())):
+        depth = len(theirs.parts)
+        if len(mine.parts) >= depth and stored_together(
+            Path(theirs.anchor), "/".join(mine.parts[1:depth]), "/".join(theirs.parts[1:])
+        ):
+            return True
+    return False
+
+
 def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> None:
     """The build's refusals that need no bytes, run before anything is fetched.
 
@@ -115,35 +132,19 @@ def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> 
     locked copy in another successor's sources, but a fetch of any output of
     the successor this run writes (its provisions, inventory, coverage or a
     file in its sources) would place that output and make every later build
-    refuse it. So such a value is refused too: one that names the output as
-    ``base`` spells it or through a link, and, where a fetch would act (the
-    value is absent, or a symlink that is not a directory stands there), one
-    the resolver takes for a locked file of that successor, in this checkout
-    or another that locks it (as ``DATA/corpus/...`` names ``data/corpus/...``
-    only where the filesystem stores the two in one place).
+    refuse it. So a value the filesystem stores at or below one of those
+    outputs under ``base`` is refused too (``_stored_within``): as ``base``
+    spells it, through a link, or in another case where the filesystem stores
+    the two spellings in one place. The same successor's file in another
+    checkout is no output of this run, fetched or not: a fetch places it in
+    the checkout whose lock names it.
     """
     targets = successor_targets(base, new)
     _require(not any(target.exists() for target in targets.values()), "successor output already exists")
-    scope = ("us", "regulation", new)
     for flag, path in inputs.items():
         if path is None:
             continue
-        inside = any(
-            path.absolute().is_relative_to(target.absolute())
-            or path.resolve().is_relative_to(target.resolve())
-            for target in targets.values()
-        ) or (
-            # fetch_locked_file acts only on the one file the resolver maps the
-            # value to, when it is absent or a symlinked file stands there; it
-            # never fetches a directory. Its sources widening stays in that
-            # file's own scope.
-            not path.is_dir()
-            and (path.is_symlink() or not path.exists())
-            and any(
-                here == path.absolute() and scope_for_path(entry.path) == scope
-                for here, entry in locked_entries_under([path.absolute()])
-            )
-        )
+        inside = any(_stored_within(path, target) for target in targets.values())
         _require(not inside, f"{flag} names an output of the successor this run writes: {path}")
 
 

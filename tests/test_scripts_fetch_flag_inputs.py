@@ -94,15 +94,17 @@ def test_ecfr_paragraph_successors_fetch_the_evidence_file(
 
 
 @pytest.mark.parametrize("folds_case", [True, False])
-def test_ecfr_paragraph_successors_refuse_a_case_variant_only_where_it_names_the_locked_file(
+def test_ecfr_paragraph_successors_refuse_another_spelling_of_an_output_only_where_it_is_stored(
     monkeypatch: pytest.MonkeyPatch,
     make_checkout: Callable[[str, Mapping[str, Mapping[str, object]]], Path],
     folds_case: bool,
 ) -> None:
-    """A value in another case is refused where the resolver takes it for the locked file.
+    """A value is refused where the filesystem stores it inside the successor's output.
 
-    That is where the filesystem stores the two spellings in one place, so a
-    fetch would place the successor's output; elsewhere it names another file.
+    A value in another case is refused only where the filesystem stores the
+    two spellings in one place; elsewhere it names another file. The same
+    successor's file in another checkout is no output of this run, fetched or
+    not, unless that checkout's corpus is this one's through a link.
     """
     from axiom_corpus.corpus import corpus_locks
     from axiom_corpus.corpus.corpus_locks import CorpusLock, LockEntry, write_lock
@@ -134,13 +136,22 @@ def test_ecfr_paragraph_successors_refuse_a_case_variant_only_where_it_names_the
         Path("data/corpus"), new, {"--evidence": Path("data/corpus/sources/us")}
     )
     assert not (checkout / "data").exists()
-    # Another checkout's copy of that file, already in place, is read as it
-    # is: nothing would be fetched.
+    # Another checkout's copy of that file passes, absent or in place: a
+    # fetch would place it in that checkout.
     elsewhere = make_checkout("elsewhere", {})
     write_lock(elsewhere, CorpusLock("us", "regulation", new, (LockEntry(locked, "1" * 64, 2),)))
+    script.check_before_fetch(Path("data/corpus"), new, {"--evidence": elsewhere / locked})
     (elsewhere / locked).parent.mkdir(parents=True)
     (elsewhere / locked).write_text("{}")
     script.check_before_fetch(Path("data/corpus"), new, {"--evidence": elsewhere / locked})
+    # A checkout whose corpus is this one's, through a link that leads to the
+    # not yet created `data`, names this run's output.
+    linked = make_checkout("linked", {})
+    write_lock(linked, CorpusLock("us", "regulation", new, (LockEntry(locked, "1" * 64, 2),)))
+    (linked / "data").symlink_to(checkout / "data", target_is_directory=True)
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
+        script.check_before_fetch(Path("data/corpus"), new, {"--evidence": linked / locked})
+    assert not (checkout / "data").exists()
 
 
 def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
