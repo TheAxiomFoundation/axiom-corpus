@@ -448,43 +448,56 @@ def _locked_source(
     return None, None
 
 
-def collect_held_documents(repo: Path, registry: Registry) -> list[HeldDocument]:
-    patterns = registry.all_link_patterns()
-    held: list[HeldDocument] = []
+# libyaml's loader parses the ~1,600 corpus manifests in seconds; PyYAML's
+# pure-Python loader takes over a minute.
+_YAML_LOADER: Any = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def registry_manifest_paths(repo: Path, registry: Registry) -> list[Path]:
+    """The corpus manifests a registry watches, in order, without reading them."""
     seen: set[str] = {
         path for pattern in registry.exclude_manifests for path in glob.glob(str(repo / pattern))
     }
+    paths: list[Path] = []
     for pattern in registry.corpus_manifests:
         for manifest_path in sorted(glob.glob(str(repo / pattern))):
             if manifest_path in seen:
                 continue
             seen.add(manifest_path)
-            manifest = yaml.safe_load(Path(manifest_path).read_text()) or {}
-            if not isinstance(manifest, dict):
+            paths.append(Path(manifest_path))
+    return paths
+
+
+def collect_held_documents(repo: Path, registry: Registry) -> list[HeldDocument]:
+    patterns = registry.all_link_patterns()
+    held: list[HeldDocument] = []
+    for manifest_path in registry_manifest_paths(repo, registry):
+        manifest = yaml.load(manifest_path.read_text(), Loader=_YAML_LOADER) or {}
+        if not isinstance(manifest, dict):
+            continue
+        version = str(manifest.get("version") or "")
+        relative = Path(manifest_path).relative_to(repo).as_posix()
+        program = registry.program_for(relative)
+        for doc in manifest.get("documents") or ():
+            if not doc.get("source_url") or not doc.get("source_id"):
                 continue
-            version = str(manifest.get("version") or "")
-            relative = Path(manifest_path).relative_to(repo).as_posix()
-            program = registry.program_for(relative)
-            for doc in manifest.get("documents") or ():
-                if not doc.get("source_url") or not doc.get("source_id"):
-                    continue
-                metadata = doc.get("metadata") or {}
-                sha256, size = _locked_source(repo, doc, version)
-                held.append(
-                    HeldDocument(
-                        jurisdiction=str(doc["jurisdiction"]),
-                        document_class=str(doc["document_class"]),
-                        version=version,
-                        source_id=str(doc["source_id"]),
-                        source_url=str(doc["source_url"]),
-                        document_subtype=metadata.get("document_subtype"),
-                        fiscal_year=_fiscal_year(doc, patterns),
-                        manifest=relative,
-                        locked_sha256=sha256,
-                        locked_size=size,
-                        program=program,
-                    )
+            metadata = doc.get("metadata") or {}
+            sha256, size = _locked_source(repo, doc, version)
+            held.append(
+                HeldDocument(
+                    jurisdiction=str(doc["jurisdiction"]),
+                    document_class=str(doc["document_class"]),
+                    version=version,
+                    source_id=str(doc["source_id"]),
+                    source_url=str(doc["source_url"]),
+                    document_subtype=metadata.get("document_subtype"),
+                    fiscal_year=_fiscal_year(doc, patterns),
+                    manifest=relative,
+                    locked_sha256=sha256,
+                    locked_size=size,
+                    program=program,
                 )
+            )
     return held
 
 

@@ -540,7 +540,7 @@ def test_markdown_for_a_multi_program_registry_has_a_program_table(all_repo: Pat
 
 
 def test_the_all_sources_registry_loads_and_leaves_liheap_to_its_registry() -> None:
-    from axiom_corpus.corpus.source_watch import collect_held_documents
+    from axiom_corpus.corpus.source_watch import registry_manifest_paths
 
     root = Path(__file__).resolve().parents[1]
     registry = load_registry(root / "manifests/source-watch/all-sources.yaml", root)
@@ -549,8 +549,14 @@ def test_the_all_sources_registry_loads_and_leaves_liheap_to_its_registry() -> N
     assert registry.program_for("manifests/de-kindergeld-gii.yaml") == "Non-US jurisdictions"
     assert ".pdf" in registry.edition_probe_extensions
     assert ".html" not in registry.edition_probe_extensions
-    held = collect_held_documents(root, registry)
-    assert held and not any("liheap" in doc.manifest for doc in held)
+    # The manifest list, not the parsed manifests: parsing every corpus
+    # manifest is the monthly run's work, not this test's.
+    manifests = registry_manifest_paths(root, registry)
+    assert len(manifests) > 1_000
+    liheap = load_registry(root / "manifests/source-watch/liheap.yaml", root)
+    liheap_manifests = {path.name for path in registry_manifest_paths(root, liheap)}
+    assert len(liheap_manifests) > 50
+    assert liheap_manifests.isdisjoint(path.name for path in manifests)
 
 
 def test_an_edition_replaced_by_a_newer_locked_edition_is_not_requested(all_repo: Path) -> None:
