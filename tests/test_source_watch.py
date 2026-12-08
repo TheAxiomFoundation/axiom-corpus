@@ -613,6 +613,62 @@ def test_a_changed_file_fetched_twice_alike_is_verified(all_repo: Path) -> None:
     assert fetcher.calls.count(("GET", SNAP_PDF)) == 2
 
 
+def _no_length(url: str, etag: str = 'W/"3ced1-6619733116d40"') -> HttpResult:
+    # oklahoma.gov answers HEAD for its tax forms without a Content-Length.
+    return HttpResult(
+        url=url,
+        status=200,
+        headers={
+            "Content-Type": "application/pdf",
+            "ETag": etag,
+            "Last-Modified": "Tue, 01 Dec 2026 19:04:45 GMT",
+        },
+    )
+
+
+def test_a_file_without_content_length_is_compared_by_sha256(all_repo: Path) -> None:
+    routes = _all_routes()
+    routes[("HEAD", SNAP_PDF)] = _no_length(SNAP_PDF)
+    routes[("GET", SNAP_PDF)] = _get(SNAP_PDF, b"2026 Form 538-H")
+    report, fetcher = _run_all(all_repo, routes)
+    (finding,) = _row(report, "us")["findings"]
+    assert finding["kind"] == "held_source_changed"
+    assert finding["confidence"] == "verified"
+    assert "no Content-Length" in finding["detail"]
+    assert "fetched 15 bytes, corpus locked 800" in finding["detail"]
+    assert fetcher.calls.count(("GET", SNAP_PDF)) == 2
+
+
+def test_a_file_without_content_length_and_the_locked_bytes_is_not_a_finding(
+    all_repo: Path,
+) -> None:
+    routes = _all_routes()
+    routes[("HEAD", SNAP_PDF)] = _no_length(SNAP_PDF)
+    routes[("GET", SNAP_PDF)] = _get(SNAP_PDF, b"snap-cola")
+    report, fetcher = _run_all(all_repo, routes)
+    assert not _row(report, "us")["findings"]
+    (check,) = [c for c in report["checks"] if c["url"] == SNAP_PDF]
+    assert check["result"] == "same_bytes"
+    assert check["detail"] == "no Content-Length; the fetched bytes equal the lock"
+
+    # Next month: the same ETag after a report whose bytes equaled the lock
+    # settles it without a download.
+    routes = _all_routes()
+    routes[("HEAD", SNAP_PDF)] = _no_length(SNAP_PDF)
+    report, fetcher = _run_all(all_repo, routes, previous=report)
+    (check,) = [c for c in report["checks"] if c["url"] == SNAP_PDF]
+    assert check["result"] == "same_validators"
+    assert ("GET", SNAP_PDF) not in fetcher.calls
+    assert not _row(report, "us")["findings"]
+
+    # A new ETag: the file is fetched again.
+    routes = _all_routes()
+    routes[("HEAD", SNAP_PDF)] = _no_length(SNAP_PDF, etag='W/"4aced-6619732c52200"')
+    routes[("GET", SNAP_PDF)] = _get(SNAP_PDF, b"2026 Form 538-H")
+    report, _ = _run_all(all_repo, routes, previous=report)
+    assert _row(report, "us")["findings"][0]["kind"] == "held_source_changed"
+
+
 def _big_tanf(repo: Path) -> str:
     url = "https://tx.example.gov/tanf-manual.pdf"
     _write(

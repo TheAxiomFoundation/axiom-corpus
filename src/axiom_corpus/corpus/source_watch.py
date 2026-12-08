@@ -1020,16 +1020,50 @@ class WatchRun:
                 # compared with last month's report, is.
                 self._compare_page_text(doc, check, page, before.get(doc.source_url))
                 continue
-            if check.content_length is None or doc.locked_size is None:
-                check.result = "unverified"
-                check.detail = "no comparable size (no Content-Length or no lock)"
-                self._compare_last_modified(
-                    doc, check, before.get(doc.source_url), response.header("date")
+            no_size = (
+                "compressed response"
+                if response.header("content-encoding")
+                else "no Content-Length"
+                if check.content_length is None
+                else None
+            )
+            if no_size and doc.locked_sha256:
+                # The served size cannot be compared. Unchanged validators
+                # (ETag, Last-Modified) since a report whose bytes equaled the
+                # lock settle it; else the file is fetched and its sha256
+                # compared with the lock (_verify_changed_files).
+                earlier = before.get(doc.source_url) or {}
+                if earlier.get("result") in ("same_bytes", "same_validators") and (
+                    _same_validators(earlier, check)
+                ):
+                    check.result = "same_validators"
+                    check.detail = (
+                        f"{no_size}; ETag or Last-Modified equals the previous report, "
+                        "whose bytes equaled the lock"
+                    )
+                    continue
+                check.result = "changed"
+                check.detail = f"{no_size}; the fetched bytes are compared with the lock"
+                self.findings.append(
+                    Finding(
+                        doc.jurisdiction,
+                        "changed",
+                        "held_source_changed",
+                        f"{doc.source_id}: {check.detail}",
+                        doc.source_url,
+                        doc.source_id,
+                        doc.fiscal_year,
+                        program=program,
+                    )
                 )
                 continue
-            if response.header("content-encoding"):
+            if no_size or doc.locked_size is None:
                 check.result = "unverified"
-                check.detail = "compressed response; size not comparable"
+                check.detail = (
+                    "compressed response; size not comparable"
+                    if no_size == "compressed response"
+                    else "no comparable size (no Content-Length or no lock)"
+                )
                 self._compare_last_modified(
                     doc, check, before.get(doc.source_url), response.header("date")
                 )
@@ -1313,31 +1347,39 @@ class WatchRun:
 
         def verify_one(
             item: tuple[Finding, Check, HeldDocument],
-        ) -> tuple[Finding, Check, HeldDocument, list[str | None]]:
+        ) -> tuple[Finding, Check, HeldDocument, list[str | None], int]:
             finding, check, doc = item
             certs = self.registry.ca_certs_for(doc.source_url)
             digests: list[str | None] = []
+            first_size = 0
             for _ in range(2):
                 response = self.fetch("GET", doc.source_url, certs)
                 if response.status != 200 or response.body is None:
                     digests.append(None)
                     break
                 digests.append(hashlib.sha256(response.body).hexdigest())
+                first_size = first_size or len(response.body)
                 if digests[0] == doc.locked_sha256:
                     break
-            return finding, check, doc, digests
+            return finding, check, doc, digests, first_size
 
-        for finding, check, doc, digests in self._map(verify_one, pending):
+        for finding, check, doc, digests, first_size in self._map(verify_one, pending):
             if not digests or digests[0] is None:
                 continue
             check.sha256 = digests[0]
             if digests[0] == doc.locked_sha256:
                 check.result = "same_bytes"
-                check.detail = "HEAD size differs, but the fetched bytes equal the lock"
+                check.detail = (
+                    "HEAD size differs, but the fetched bytes equal the lock"
+                    if check.content_length is not None
+                    else f"{(check.detail or 'no Content-Length').split(';')[0]}; the fetched bytes equal the lock"
+                )
                 self.findings.remove(finding)
                 continue
+            if check.content_length is None:
+                finding.detail += f"; fetched {first_size} bytes, corpus locked {doc.locked_size}"
             if len(digests) > 1 and digests[1] is not None and digests[1] != digests[0]:
-                served = check.content_length or 0
+                served = check.content_length or first_size
                 size = doc.locked_size or 0
                 if size and abs(served - size) / size < REGENERATED_NOISE:
                     check.result = "regenerated"
@@ -1502,6 +1544,7 @@ class WatchRun:
                             "first_seen",
                             "superseded",
                             "same_bytes",
+                            "same_validators",
                             "regenerated",
                             "transient",
                         )
@@ -1984,6 +2027,15 @@ def _previous_held_checks(previous: Mapping[str, Any] | None) -> dict[str, Mappi
         for item in (previous or {}).get("checks") or ()
         if item.get("kind") == "held_source" and item.get("url")
     }
+
+
+def _same_validators(earlier: Mapping[str, Any], check: Check) -> bool:
+    """Whether the ETag, or else the Last-Modified date, equals the previous report's."""
+    if earlier.get("etag") and check.etag:
+        return bool(earlier["etag"] == check.etag)
+    if earlier.get("last_modified") and check.last_modified:
+        return bool(earlier["last_modified"] == check.last_modified)
+    return False
 
 
 def _http_date(value: str) -> dt.datetime | None:
