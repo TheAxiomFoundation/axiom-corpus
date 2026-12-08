@@ -1189,9 +1189,10 @@ def main() -> int:
     # is listed into its ingest manifest, and, unless an assembled replacement
     # rewrites the scope, the inventory and provisions merged below. An
     # unfetched scope would read as empty. The scope is derived as the loop
-    # below derives it; an entry the loop cannot place (a missing or unsafe
-    # scope part) fails there, is recorded as unparsed and writes nothing, so
-    # it is skipped here rather than aborting the batch.
+    # below derives it. An entry with a missing scope part, or one the store
+    # rejects as an unsafe path segment, fails there, is recorded as unparsed
+    # and writes nothing, so it is skipped here rather than aborting the batch
+    # (the appendix check above still refuses an eCFR entry like that).
     written: dict[ScopeKey, bool] = {}
     for document_id in files:
         if document_id in previously_parsed and document_id not in REPROCESS:
@@ -1302,8 +1303,9 @@ def main() -> int:
         if not replace_scope:
             # Rows already in a locked scope are merged below; an unfetched
             # scope would read as empty and lose them on the rewrite. The
-            # preflight above fetched them, so this only covers a scope whose
-            # assembled replacement failed to parse.
+            # preflight above fetched them unless the scope has an assembled
+            # replacement document, so this covers a scope whose replacement
+            # produced no marked replacement rows.
             ensure_corpus_paths(
                 [inventory_path.absolute(), provisions_path.absolute()], repo=REPO
             )

@@ -112,7 +112,7 @@ All live under `axiom-corpus-ingest corpus`:
 
 | Command | Effect |
 | --- | --- |
-| `corpus fetch [SCOPE…] [--all] [--release SELECTOR] [--path PATH] [--paths-from FILE]` | Place locked files in `data/corpus` |
+| `corpus fetch [SCOPE…] [--all] [--release SELECTOR] [--path PATH] [--paths-from FILE] [--verify] [--force]` | Place locked files in `data/corpus` |
 | `corpus status [SCOPE…] [--verify]` | Count present, missing, modified and unlocked files (hidden files included) |
 | `corpus lock SCOPE… [--push] [--drop-missing]` | Hash scopes' files into their locks and cache the bytes; refuses hidden files such as `.DS_Store` |
 | `corpus push [SCOPE…\|--all\|--changed-since REF] [--dry-run]` | Upload locked objects R2 lacks |

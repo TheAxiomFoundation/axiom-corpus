@@ -397,6 +397,53 @@ def test_a_failed_reparse_answers_the_same_in_every_run(
     assert answers[0]["provenance_ok"] is False
 
 
+def test_the_fetch_preflight_skips_only_entries_the_loop_cannot_place(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Before any write, the batch fetches each scope its documents write into, as the loop names it.
+
+    doc-x's jurisdiction is not a safe path segment and doc-y has no version,
+    so neither can be placed: the loop records both as unparsed, and the
+    preflight skips them rather than aborting the batch. doc-z's version is a
+    number, which the loop writes under its string form, so that scope is
+    fetched too.
+    """
+    report = _batch_run(monkeypatch, tmp_path)
+    plan = json.loads(batch.PLAN.read_text())
+    template = plan["documents"][0]
+    plan["documents"] += [
+        {**template, "document_id": "doc-x", "jurisdiction": "a/b"},
+        {
+            key: value
+            for key, value in {**template, "document_id": "doc-y"}.items()
+            if key != "proposed_version"
+        },
+        {**template, "document_id": "doc-z", "proposed_version": 7},
+    ]
+    batch.PLAN.write_text(json.dumps(plan))
+    for document_id in ("doc-x", "doc-y", "doc-z"):
+        (batch.FETCHED / f"{document_id}.xml").write_text("<law/>", encoding="utf-8")
+    fetched: list[list[Path]] = []
+    monkeypatch.setattr(
+        batch, "ensure_corpus_paths", lambda paths, repo=None: fetched.append(list(paths))
+    )
+
+    assert batch.main() == 0
+
+    base = batch.BASE.absolute()
+    assert fetched[0] == [
+        base / "sources" / "us-xx" / "statute" / version
+        if kind == "sources"
+        else base / kind / "us-xx" / "statute" / f"{version}{suffix}"
+        for version in (OWN[2], "7")
+        for kind, suffix in (("sources", ""), ("inventory", ".json"), ("provisions", ".jsonl"))
+    ]
+    results = json.loads(report.read_text())
+    for document_id in ("doc-b", "doc-x", "doc-y", "doc-z"):
+        assert results[document_id]["parsed"] is False
+        assert results[document_id]["resolution_class"] == "unrecoverable-parse"
+
+
 def test_a_class_counts_only_its_unresolved_citations(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
