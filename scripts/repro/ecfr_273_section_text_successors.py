@@ -47,11 +47,17 @@ from typing import Any
 from xml.etree import ElementTree as ET
 
 from axiom_corpus.corpus.ecfr import _section_body, _section_citation_from_element, _section_heading
-from scripts.repro.ecfr_paragraph_successors import _move_identity
+from scripts.repro.ecfr_paragraph_successors import (
+    _move_identity,
+    check_before_fetch,
+    fetch_input,
+    successor_targets,
+)
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
     _require,
     digest,
+    ensure_predecessor_scope,
     rewrite,
     rows,
 )
@@ -166,12 +172,7 @@ def build(
         raise ValueError(f"unknown part 273 section-text successor key: {key}")
     config = SCOPES[key]
     old, new = config["old"], config["new"]
-    targets = {
-        "provisions": base / f"provisions/us/regulation/{new}.jsonl",
-        "inventory": base / f"inventory/us/regulation/{new}.json",
-        "coverage": base / f"coverage/us/regulation/{new}.json",
-        "sources": base / f"sources/us/regulation/{new}",
-    }
+    targets = successor_targets(base, new)
     _require(not any(path.exists() for path in targets.values()), "successor output already exists")
     locked_files = _locked_files(base, lock_dir, old)
     original = rows(base / f"provisions/us/regulation/{old}.jsonl")
@@ -356,6 +357,20 @@ def main() -> None:
     parser.add_argument("--lock-dir", type=Path, default=Path(".axiom/corpus-locks"))
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    config = SCOPES[args.key]
+    # Every refusal of the arguments comes before the first fetch: a key
+    # that renders from its locked XML refuses --xml and the others require
+    # it, as build() does.
+    _require(
+        args.xml is None or config["xml"] is not None,
+        f"{args.key} renders from its locked XML; do not pass --xml",
+    )
+    _require(args.xml is not None or config["xml"] is None, f"--xml is required for {args.key}")
+    check_before_fetch(args.base, config["new"], {"--xml": args.xml})
+    ensure_predecessor_scope(config["old"], args.base)
+    if args.xml is not None:
+        # A locked copy of the pinned XML is a valid --xml.
+        fetch_input(args.xml)
     report = build(
         args.key, xml=args.xml, base=args.base, lock_dir=args.lock_dir, report_path=args.report
     )

@@ -539,6 +539,12 @@ def _worker_init(ocr_cache: str | None) -> None:
 
 
 def _free_gb(path: Path) -> float:
+    """Free disk at ``path``, or at its nearest existing parent.
+
+    A fresh checkout has no ``data/corpus`` until something is fetched.
+    """
+    while not path.exists() and path.parent != path:
+        path = path.parent
     return shutil.disk_usage(path).free / 1e9
 
 
@@ -574,6 +580,7 @@ def _worker(
     source_base: str,
     resume: bool = False,
     min_free_gb: float | None = None,
+    fetched: bool = True,
 ) -> dict[str, Any]:
     _OCR_STATS.hits = _OCR_STATS.misses = 0
     try:
@@ -594,7 +601,10 @@ def _worker(
                 return {"scope": spec.key, "original": spec.original_key, "skipped": "complete"}
             if state == "partial":
                 _remove_successor(spec, Path(base))
-        if min_free_gb is not None and _free_gb(Path(base)) < min_free_gb:
+        # The parent found free disk under the floor and fetched none of this
+        # scope's inputs. Removing a partial successor may have freed enough
+        # since, but the build would read sources that were never fetched.
+        if not fetched or (min_free_gb is not None and _free_gb(Path(base)) < min_free_gb):
             return {
                 "scope": spec.key,
                 "original": spec.original_key,
@@ -631,17 +641,108 @@ def select_specs(names: Sequence[str]) -> tuple[SuccessorSpec, ...]:
     return chosen
 
 
+def _resume_state(spec: SuccessorSpec, base: Path) -> str:
+    """What a ``--resume`` worker does with ``spec``'s successor.
+
+    ``kept`` (complete: the run only compares its sources), ``rebuilt``
+    (absent or partial: a fresh build), or ``unreadable``: classifying it
+    raised (e.g. coverage JSON that is not an object), and the worker reports
+    that as the scope's error before it reads anything.
+    """
+    try:
+        return "kept" if _existing_state(spec, base) == "complete" else "rebuilt"
+    except Exception:
+        return "unreadable"
+
+
+def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: bool) -> list[Path]:
+    """The files a build of ``spec`` into ``base`` reads, given what ``base`` holds now.
+
+    ``cmd_build`` fetches these before any worker starts, since workers block
+    the network. With ``resume``, a complete successor is kept once its sources
+    match the original sources, and that comparison is all the run reads (for
+    the composer, the original sources under each spelling of one base, as
+    below); one that cannot be classified reads nothing, since its worker
+    reports that as the scope's error first. Otherwise every build lists the
+    original sources. The official-documents builder also reads the original
+    inventory, the NYCRR builder nothing more, and the composer, in the same
+    base, the inventory and provisions, under each spelling of that base
+    given, since each carries its own checkout's locks. Built into another
+    base, the composer reads the original scope at ``base``:
+    ``build_ca_composite`` copies in from ``source_base`` each artifact
+    ``base`` lacks, so one that ``base`` holds or locks is read there and the
+    others at ``source_base``.
+    """
+    from axiom_corpus.corpus.resolver import locked_entries_under
+
+    original = _artifact_paths(
+        source_base, spec.jurisdiction, spec.document_class, spec.original_version
+    )
+    local = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.original_version)
+    state = _resume_state(spec, base) if resume else "rebuilt"
+    if state == "unreadable":
+        return []
+    if state == "kept":
+        successor = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.version)
+        kept = [original["sources"], successor["sources"]]
+        if spec.kind == "ca-composite" and base.resolve() == source_base.resolve():
+            # The composer read the original through ``base``, whose checkout's
+            # locks apply as well.
+            kept.insert(1, local["sources"])
+        return list(dict.fromkeys(kept))
+    if spec.kind == "official-documents":
+        return [original["sources"], original["inventory"]]
+    if spec.kind == "nycrr":
+        return [original["sources"]]
+    if base.resolve() == source_base.resolve():
+        # One directory, but each spelling carries its own checkout's locks.
+        names = ("sources", "inventory", "provisions")
+        spellings = [original[name] for name in names] + [local[name] for name in names]
+        return list(dict.fromkeys(spellings))
+    reads = [original["sources"]]
+    for name, path in local.items():
+        held = path.exists() or bool(locked_entries_under([path.absolute()]))
+        reads.append(path if held else original[name])
+    return list(dict.fromkeys(reads))
+
+
 def cmd_build(args: argparse.Namespace) -> int:
     base = args.base.resolve()
     source_base = (args.source_base or args.base).resolve()
     specs = select_specs(args.scope)
+    from axiom_corpus.corpus.resolver import ensure_corpus_paths
+
+    # Fetch what the builds read before any worker starts, since workers block
+    # the network (no-op without locks): an unfetched source directory would
+    # read as empty. The paths keep the bases as given, not resolved, so a
+    # `data/corpus` that is a link still carries its checkout's locks. Below
+    # `--min-free-gb` here, only the comparisons of successors that `--resume`
+    # keeps are fetched, and every other worker whose successor it can
+    # classify defers its scope unread, even if removing a partial successor
+    # frees enough disk. A successor that `--resume` cannot classify (coverage
+    # that parses as JSON but not as an object, or cannot be read) is fetched
+    # nothing at any disk level: its worker reports that as the scope's error
+    # before it reads anything.
+    spelled_base = args.base.absolute()
+    spelled_source = (args.source_base or args.base).absolute()
+    below_floor = args.min_free_gb is not None and _free_gb(base) < args.min_free_gb
+    states = [_resume_state(spec, spelled_base) if args.resume else "rebuilt" for spec in specs]
+    fetched = [state == "kept" or (state == "rebuilt" and not below_floor) for state in states]
+    ensure_corpus_paths(
+        [
+            path.absolute()
+            for spec, fetch in zip(specs, fetched, strict=True)
+            if fetch
+            for path in build_reads(spec, spelled_base, spelled_source, resume=args.resume)
+        ]
+    )
     results: list[dict[str, Any]] = []
     ocr_cache = str(args.ocr_cache) if args.ocr_cache else None
     if args.workers <= 1:
         _worker_init(ocr_cache)
-        for spec in specs:
+        for spec, fetch in zip(specs, fetched, strict=True):
             results.append(
-                _worker(spec, str(base), str(source_base), args.resume, args.min_free_gb)
+                _worker(spec, str(base), str(source_base), args.resume, args.min_free_gb, fetch)
             )
             print(json.dumps(results[-1]), flush=True)
     else:
@@ -650,9 +751,15 @@ def cmd_build(args: argparse.Namespace) -> int:
         ) as pool:
             futures = [
                 pool.submit(
-                    _worker, spec, str(base), str(source_base), args.resume, args.min_free_gb
+                    _worker,
+                    spec,
+                    str(base),
+                    str(source_base),
+                    args.resume,
+                    args.min_free_gb,
+                    fetch,
                 )
-                for spec in specs
+                for spec, fetch in zip(specs, fetched, strict=True)
             ]
             for future in as_completed(futures):
                 results.append(future.result())
@@ -854,6 +961,26 @@ def compare_scope(
 
 def cmd_compare(args: argparse.Namespace) -> int:
     specs = select_specs(args.scope)
+    from axiom_corpus.corpus.resolver import ensure_corpus_paths
+
+    # Both sides are inputs here: fetch them (no-op without locks), through the
+    # bases as given, so a `data/corpus` that is a link keeps its locks.
+    ensure_corpus_paths(
+        [
+            path
+            for spec in specs
+            for base, version in (
+                (
+                    args.left_base.absolute(),
+                    spec.original_version if args.left == "original" else spec.version,
+                ),
+                (args.right_base.absolute(), spec.version),
+            )
+            for path in _artifact_paths(
+                base, spec.jurisdiction, spec.document_class, version
+            ).values()
+        ]
+    )
     rows = []
     for spec in specs:
         left_version = spec.original_version if args.left == "original" else spec.version

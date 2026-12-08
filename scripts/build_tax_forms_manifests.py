@@ -25,6 +25,8 @@ from typing import Any
 import requests
 import yaml
 
+from axiom_corpus.corpus.resolver import ensure_corpus_paths, locked_entries_under
+
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS_BASE = Path(os.environ.get("AXIOM_CORPUS_BASE", str(ROOT / "data" / "corpus")))
 SOURCE_AS_OF = "2026-09-10"
@@ -833,6 +835,16 @@ def _coverage_class(jurisdiction: str, version: str | None) -> str | None:
     if version is None:
         return None
     base = CORPUS_BASE / "coverage" / jurisdiction
+    # Coverage files are fetched, not tracked: fetch the locked
+    # <class>/<version>.json files the listing below looks for (no-op without
+    # locks), or a locked scope would read as absent.
+    ensure_corpus_paths(
+        [
+            path
+            for path, _entry in locked_entries_under([base.absolute()])
+            if path.name == f"{version}.json"
+        ]
+    )
     if not base.is_dir():
         return None
     for class_dir in sorted(base.iterdir()):

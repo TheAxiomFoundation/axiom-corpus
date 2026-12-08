@@ -26,7 +26,7 @@ from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.ecfr import EcfrPartTarget, iter_ecfr_title_provisions
 from axiom_corpus.corpus.ingest_manifests import build_ingest_manifest, default_ingest_manifest_path
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
-from axiom_corpus.corpus.resolver import require_materialized
+from axiom_corpus.corpus.resolver import ensure_corpus_paths, require_materialized
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from axiom_corpus.corpus.usc import (
     _build_usc_inventory,
@@ -37,9 +37,9 @@ from axiom_corpus.corpus.usc import (
 from axiom_corpus.parsers.us_ca.regulations import extract_paragraphs, parse_mpp_sections
 
 if __package__:
-    from .recover_ingest import assert_ecfr_recovery_supported
+    from .recover_ingest import assert_ecfr_recovery_supported, names_a_file
 else:
-    from recover_ingest import assert_ecfr_recovery_supported
+    from recover_ingest import assert_ecfr_recovery_supported, names_a_file
 
 REPO = Path(__file__).parents[1]
 FETCHED = REPO / "recovered-fetched"
@@ -1184,6 +1184,56 @@ def main() -> int:
         assert_ecfr_recovery_supported(entries[document_id], base=BASE)
 
     store = CorpusArtifactStore(BASE)
+    # Fetch, before the first write, what this run may read from each scope it
+    # writes into (no-op without locks): the scope's sources directory, which
+    # is listed into its ingest manifest, and the inventory and provisions
+    # merged below. Whether the merge reads those two depends on what parses
+    # (an assembled replacement whose marked rows come back rewrites the scope
+    # instead), which is known only after the first write, so every written
+    # scope gets all three. An unfetched scope would read as empty. The scope
+    # is derived as the loop below derives it. An entry with a missing scope
+    # part, or one the store rejects as an unsafe path segment, fails there, is
+    # recorded as unparsed and writes nothing, so it is skipped here rather
+    # than aborting the batch (the appendix check above still refuses an eCFR
+    # entry like that).
+    written: set[ScopeKey] = set()
+    for document_id in files:
+        if document_id in previously_parsed and document_id not in REPROCESS:
+            continue
+        entry = entries[document_id]
+        try:
+            written.add(
+                (
+                    str(entry["jurisdiction"]),
+                    str(entry["document_class"]),
+                    str(entry["proposed_version"]),
+                )
+            )
+        except KeyError:
+            continue
+    preflight: list[Path] = []
+    for scope in sorted(written):
+        if not all(names_a_file(part) for part in scope):
+            # The store takes a NUL or a lone surrogate, but no file can be
+            # named with one: the loop's first write fails and records the
+            # entry as unparsed.
+            continue
+        try:
+            scope_paths = (
+                store.source_path(*scope, ""),
+                store.inventory_path(*scope),
+                store.provisions_path(*scope),
+            )
+        except ValueError:
+            continue
+        preflight.extend(path.absolute() for path in scope_paths)
+    ensure_corpus_paths(preflight, repo=REPO)
+    # The final reconciliation reads every provisions file and retained page in
+    # the corpus (_all_ingested_citation_paths). Fetch them now too: a fetch that
+    # fails, or is refused with fetching off, then stops the run before it
+    # rewrites any scope or tracked ingest manifest. The call there finds
+    # nothing left to fetch.
+    require_materialized([BASE / "provisions", BASE / "sources"], fetch=True, repo=REPO)
     scoped_items: dict[tuple[str, str, str], list[SourceInventoryItem]] = defaultdict(list)
     scoped_records: dict[tuple[str, str, str], list[ProvisionRecord]] = defaultdict(list)
     scoped_artifacts: dict[tuple[str, str, str], list[Path]] = defaultdict(list)
@@ -1266,6 +1316,9 @@ def main() -> int:
             and (record.metadata or {}).get("recovery_parser") == "assembled:az-des-faa5-html"
             for record in records
         )
+        # Rows already in a locked scope are merged below; the preflight above
+        # fetched its inventory and provisions, so an unfetched scope does not
+        # read as empty and lose them on the rewrite.
         if inventory_path.exists() and not replace_scope:
             inventory_payload = json.loads(inventory_path.read_text())
             existing_items = [

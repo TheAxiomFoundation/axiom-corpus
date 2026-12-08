@@ -27,12 +27,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.ecfr_paragraphs import (
     UNIT_RULES_VERSION,
@@ -41,11 +43,13 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     materialize_paragraph_records,
 )
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.resolver import fetch_locked_file
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
     _require,
     digest,
+    ensure_predecessor_scope,
     rewrite,
     rows,
 )
@@ -95,6 +99,87 @@ def _move_identity(result: dict[str, Any], old: str, new: str) -> bool:
     return moved
 
 
+def successor_targets(base: Path, new: str) -> dict[str, Path]:
+    """The four artifacts of successor ``new``; a build refuses when any exists."""
+    return {
+        "provisions": base / f"provisions/us/regulation/{new}.jsonl",
+        "inventory": base / f"inventory/us/regulation/{new}.json",
+        "coverage": base / f"coverage/us/regulation/{new}.json",
+        "sources": base / f"sources/us/regulation/{new}",
+    }
+
+
+def _existing_part(path: Path) -> tuple[Path, tuple[str, ...]]:
+    """The deepest ancestor of ``path`` (itself included) that exists, and the parts below it."""
+    parts = path.parts
+    for depth in range(len(parts), 0, -1):
+        here = Path(*parts[:depth])
+        if here.exists():
+            return here, parts[depth:]
+    return Path(parts[0]), parts[1:]
+
+
+def _stored_within(path: Path, target: Path) -> bool:
+    """True when the filesystem stores ``path`` at or below ``target``.
+
+    The deepest existing directory on the way to ``target`` is compared by
+    identity (``os.stat``) with each existing ancestor of the value, both as
+    spelled and resolved, so a link, a firmlink (``/System/Volumes/Data/...``)
+    or a bind mount reaches it. Below it nothing exists yet, and there the
+    value must name the target's components in the same place: ``DATA/corpus``
+    is ``data/corpus`` only where the filesystem looks names up
+    case-insensitively (``stored_together``). The question is where the value
+    lies, not which lock names it.
+    """
+    for theirs in (target.absolute(), target.resolve()):
+        anchor, rest = _existing_part(theirs)
+        try:
+            place = os.stat(anchor)
+        except OSError:  # removed since it was found
+            continue
+        for mine in (path.absolute(), path.resolve()):
+            parts = mine.parts
+            for depth in range(len(parts) - len(rest), 0, -1):
+                try:
+                    here = os.stat(Path(*parts[:depth]))
+                except OSError:
+                    continue
+                if os.path.samestat(here, place) and stored_together(
+                    anchor, "/".join(parts[depth : depth + len(rest)]), "/".join(rest)
+                ):
+                    return True
+    return False
+
+
+def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> None:
+    """The build's refusals that need no bytes, run before anything is fetched.
+
+    The build refuses an existing successor. An input flag's file can be a
+    locked copy in another successor's sources, but a fetch of any output of
+    the successor this run writes (its provisions, inventory, coverage or a
+    file in its sources) would place that output and make every later build
+    refuse it. So a value the filesystem stores at or below one of those
+    outputs under ``base`` is refused too (``_stored_within``): as ``base``
+    spells it, through a link or another mount of its directory, or in
+    another case where the filesystem stores the two spellings in one place.
+    The same successor's file in another checkout is no output of this run,
+    fetched or not, unless that checkout's corpus is this one's through a
+    link: a fetch places it in that checkout.
+    """
+    targets = successor_targets(base, new)
+    _require(not any(target.exists() for target in targets.values()), "successor output already exists")
+    for flag, path in inputs.items():
+        if path is None:
+            continue
+        inside = any(_stored_within(path, target) for target in targets.values())
+        _require(not inside, f"{flag} names an output of the successor this run writes: {path}")
+
+
+def fetch_input(path: Path) -> None:
+    """Fetch exactly the file ``path`` if a lock names it; a directory fetches nothing."""
+    fetch_locked_file(path.absolute())
+
+
 def build(
     key: str,
     evidence_path: Path,
@@ -108,12 +193,7 @@ def build(
     if key not in SCOPES:
         raise ValueError(f"unknown paragraph successor key: {key}")
     old, new = SCOPES[key]["old"], SCOPES[key]["new"]
-    targets = {
-        "provisions": base / f"provisions/us/regulation/{new}.jsonl",
-        "inventory": base / f"inventory/us/regulation/{new}.json",
-        "coverage": base / f"coverage/us/regulation/{new}.json",
-        "sources": base / f"sources/us/regulation/{new}",
-    }
+    targets = successor_targets(base, new)
     _require(not any(path.exists() for path in targets.values()), "successor output already exists")
     locked_files = _locked_files(base, lock_dir, old)
     original = rows(base / f"provisions/us/regulation/{old}.jsonl")
@@ -282,12 +362,19 @@ def main() -> None:
     parser.add_argument("--max-depth", type=int, default=None)
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    # Every refusal of the arguments comes before the first fetch.
+    policy = ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth)
+    check_before_fetch(args.base, SCOPES[args.key]["new"], {"--evidence": args.evidence})
+    ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
+    # The evidence may itself be a locked file (another successor keeps its
+    # copy in its sources).
+    fetch_input(args.evidence)
     report = build(
         args.key,
         args.evidence,
         base=args.base,
         lock_dir=args.lock_dir,
-        policy=ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth),
+        policy=policy,
         report_path=args.report,
     )
     print(

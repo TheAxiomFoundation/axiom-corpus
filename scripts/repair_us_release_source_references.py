@@ -13,13 +13,19 @@ import json
 from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.release_quality import validate_release
 from axiom_corpus.corpus.releases import ReleaseManifest
-from axiom_corpus.corpus.resolver import require_materialized
+from axiom_corpus.corpus.resolver import (
+    ensure_corpus_paths,
+    ensure_corpus_scopes,
+    locked_entries_under,
+    require_materialized,
+)
 
 REPO = Path(__file__).parents[1]
 BASE = REPO / "data/corpus"
@@ -41,6 +47,9 @@ def _sha256(path: Path) -> str:
 def main() -> int:
     store = CorpusArtifactStore(BASE)
     release = ReleaseManifest.load(SELECTOR)
+    # validate_release reads every scope without fetching: an absent file would
+    # read as a missing-artifact issue, not as a source to repair.
+    ensure_corpus_scopes(release.scope_keys, repo=REPO)
     report = validate_release(BASE, release, max_issues=100_000)
     affected = {
         (issue.jurisdiction, issue.document_class, issue.version)
@@ -144,25 +153,44 @@ def main() -> int:
         store.write_json(coverage_path, coverage.to_mapping())
         changed.update((provisions_path, coverage_path))
 
-    resigned: list[str] = []
+    manifests: list[tuple[Path, dict[str, Any], list[Any]]] = []
     for manifest_path in sorted((REPO / ".axiom/ingest-manifests").rglob("*.json")):
         manifest = json.loads(manifest_path.read_text())
         files = manifest.get("applied_files")
-        if not isinstance(files, list):
-            continue
+        if isinstance(files, list):
+            manifests.append((manifest_path, manifest, files))
+    # A locked file that is not fetched is compared with its lock entry, which
+    # holds the committed bytes' sha256, so looking for drift fetches nothing.
+    absent = [
+        REPO / row["path"]
+        for _, _, files in manifests
+        for row in files
+        if isinstance(row, dict)
+        and isinstance(row.get("path"), str)
+        and not (REPO / row["path"]).is_file()
+    ]
+    locked = {path: entry.sha256 for path, entry in locked_entries_under(absent, repo=REPO)}
+
+    def drifted(row: object) -> bool:
+        if not isinstance(row, dict) or not isinstance(row.get("path"), str):
+            return False
+        path = REPO / row["path"]
+        if path.is_file():
+            return bool(row.get("sha256") != _sha256(path))
+        return path in locked and row.get("sha256") != locked[path]
+
+    resigned: list[str] = []
+    for manifest_path, manifest, files in manifests:
         referenced = {
             REPO / row["path"]
             for row in files
             if isinstance(row, dict) and isinstance(row.get("path"), str)
         }
-        hash_drift = any(
-            (REPO / str(row.get("path", ""))).is_file()
-            and row.get("sha256") != _sha256(REPO / str(row["path"]))
-            for row in files
-            if isinstance(row, dict)
-        )
+        hash_drift = any(drifted(row) for row in files)
         if not referenced.intersection(changed) and not hash_drift:
             continue
+        # Every file is re-hashed below: fetch the ones not in place.
+        ensure_corpus_paths(sorted(referenced), repo=REPO)
         for row in files:
             path = REPO / str(row["path"])
             if not path.is_file():

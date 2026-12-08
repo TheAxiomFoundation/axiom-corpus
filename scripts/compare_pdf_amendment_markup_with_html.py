@@ -44,6 +44,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Comment, NavigableString
 
 from axiom_corpus.corpus import documents
+from axiom_corpus.corpus.resolver import fetch_locked_file
 
 # A word and its labels, one per character: D (deleted), I (inserted) or P
 # (plain), so ``("20056", "PPPDI")`` is a number whose 5 is struck and 6 inserted.
@@ -411,6 +412,11 @@ def main(argv: list[str] | None = None) -> int:
         entries = [entry for entry in entries if entry["source_id"] == args.source_id]
     if len(entries) != 1:
         parser.error("the manifest must select exactly one document (use --source-id)")
+    # The documented inputs are retained corpus sources; fetch each if locked
+    # (only the file named: a directory value fetches nothing), once the
+    # manifest checks, which read no corpus bytes, have passed.
+    for path in (args.pdf, args.html):
+        fetch_locked_file(path.absolute())
     extraction = entries[0].get("extraction") or {}
     result = compare(
         html_words(args.html.read_bytes()),
