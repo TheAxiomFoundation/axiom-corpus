@@ -269,9 +269,11 @@ separate command (`axiom_corpus.corpus.resolver`):
   directory below it, since its scan follows links (it never enters a hidden
   directory, so none of those counts). So a provisions directory in another
   checkout, named there, linked to it directly or through a third checkout,
-  or linked in below, is checked against each of their locks. The hint names
-  a `corpus fetch --path` command per checkout and path prefix, with the path
-  relative to that checkout and `--repo` when it is not the working directory.
+  or linked in below, is checked against each of their locks. A link below it
+  that leads nowhere (not hidden) is refused first, since neither the scan nor
+  the lock check can follow it. The hint names a `corpus fetch --path` command
+  per checkout and path prefix, with the path relative to that checkout and
+  `--repo` when it is not the working directory.
   `analytics` requires only the versions its `--version`
   glob and `<version>-*` parts match, limited to its `--jurisdiction` and
   `--document-class` filters, in every lock that applies to its class
@@ -351,15 +353,19 @@ separate command (`axiom_corpus.corpus.resolver`):
     through `--base` as given rather than resolved. Below `--min-free-gb`
     when the run starts, it fetches only for a successor `--resume` keeps,
     and every other worker defers its scope unread, even if removing a
-    partial successor frees enough disk. A fetch of a flag's file would place
-    that file, or for a source file its scope's whole sources directory, so
+    partial successor frees enough disk. It fetches nothing for a successor
+    `--resume` cannot classify (coverage that is not a JSON object), whose
+    worker reports that as the scope's error. A fetch of a flag's file would
+    place that file, or for a source file its scope's whole sources directory, so
     the eCFR part 273 text and paragraph successor builders
     (`ecfr_273_section_text_successors.py`, `ecfr_paragraph_successors.py`)
     refuse a flag value that names an output of the successor they write (its
-    provisions, inventory, coverage or a file in its sources), however it is
-    spelled: as `--base` spells it, through a link or in another case. They
-    make that check and the others on their arguments (an existing
-    successor, a flag the key does not take or requires, a bad policy value)
+    provisions, inventory, coverage or a file in its sources): as `--base`
+    spells it, through a link, or in any spelling the resolver maps to that
+    successor's locked file (another case only where the filesystem stores
+    the two in one place). They make that check and the others on their
+    arguments (an existing successor, a flag the key does not take or
+    requires, a bad policy value)
     before fetching the predecessor or the flag's file; their checks of the
     predecessor's lock come after.
     `ecfr_section_text_successors.py`, which takes no input flag, likewise

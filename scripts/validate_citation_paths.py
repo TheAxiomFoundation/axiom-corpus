@@ -302,6 +302,29 @@ def _linked_dirs(top: Path) -> list[Path]:
     return linked
 
 
+def dangling_links(top: Path) -> list[Path]:
+    """Each visible link below ``top`` that leads nowhere, in the scan's own walk.
+
+    The glob reads nothing through such a link, and the lock check cannot
+    follow it into the checkout it names, so whatever belongs there would go
+    unscanned unseen. A hidden one is skipped, as the glob skips it.
+    """
+    found: list[Path] = []
+    seen: set[str] = set()
+    for dirpath, dirnames, filenames in os.walk(top, followlinks=True):
+        dirnames[:] = [name for name in dirnames if not name.startswith(".")]
+        real = os.path.realpath(dirpath)
+        if real in seen:
+            dirnames[:] = []
+            continue
+        seen.add(real)
+        for name in filenames:
+            path = os.path.join(dirpath, name)
+            if not name.startswith(".") and os.path.islink(path) and not os.path.exists(path):
+                found.append(Path(path))
+    return found
+
+
 def _locked_paths(root: Path, cache: dict[Path, list[str]]) -> list[str]:
     """Every path the lock files of checkout ``root`` name, read once per run."""
     if root not in cache:
@@ -346,8 +369,10 @@ def unfetched_locked_provisions(provisions_dir: Path) -> list[str]:
     stdlib-only because CI runs the script without installing the package.
     The locks of every checkout that holds the scanned tree apply, this
     script's own or another one, including one a link below the tree leads
-    into; a tree outside every checkout has none. A path in another checkout
-    is reported with that checkout's root.
+    into; a tree outside every checkout has none. A link below the tree that
+    leads nowhere brings in no checkout, so ``main`` refuses it first
+    (``dangling_links``). A path in another checkout is reported with that
+    checkout's root.
     """
     shown: list[str] = []
     for root, _prefix, paths in _unfetched_by_checkout(provisions_dir):
@@ -384,6 +409,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--update-baselines", action="store_true",
                     help="Rewrite ratchet baselines and identity-drift list to current live values.")
     args = ap.parse_args(argv)
+
+    dangling = dangling_links(args.provisions)
+    if dangling:
+        print(
+            f"{len(dangling)} link(s) under {args.provisions} lead nowhere (first: "
+            f"{dangling[0]} -> {os.readlink(dangling[0])}); the scan cannot read what "
+            f"belongs there. Restore what they lead to (in a checkout, `axiom-corpus-ingest "
+            f"corpus fetch` there places its locked files) or remove them first."
+        )
+        return 2
 
     missing = unfetched_locked_provisions(args.provisions)
     if missing:

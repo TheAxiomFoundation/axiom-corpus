@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import sys
+from collections.abc import Callable, Mapping
 from pathlib import Path
 
 import pytest
@@ -45,8 +46,8 @@ def test_ecfr_paragraph_successors_fetch_the_evidence_file(
     The build's refusals that need no bytes run before anything is fetched,
     the predecessor included: a bad policy value, an existing successor, and
     a value naming an output of the successor this run writes (a file in its
-    sources as spelled, in another case or through a link, or its coverage),
-    whose fetch would place that output and make every later run refuse.
+    sources as spelled or through a link, or its coverage), whose fetch would
+    place that output and make every later run refuse.
     """
     from scripts.repro import ecfr_paragraph_successors as script
 
@@ -70,12 +71,6 @@ def test_ecfr_paragraph_successors_fetch_the_evidence_file(
     monkeypatch.setattr(sys, "argv", [*argv, f"{own}/ecfr-paragraph-ids/title-7-part-273.json"])
     with pytest.raises(ValueError, match="an output of the successor this run writes"):
         script.main()
-    # The same file spelled in another case, which a case-insensitive volume,
-    # and the resolver, take for the same file.
-    upper = own.replace("data/corpus/sources", "DATA/Corpus/Sources", 1)
-    monkeypatch.setattr(sys, "argv", [*argv, f"{upper}/ecfr-paragraph-ids/title-7-part-273.json"])
-    with pytest.raises(ValueError, match="an output of the successor this run writes"):
-        script.main()
     # The same file spelled through a link to the corpus directory.
     (tmp_path / "data/corpus").mkdir(parents=True)
     (tmp_path / "linked").symlink_to(tmp_path / "data/corpus", target_is_directory=True)
@@ -95,6 +90,45 @@ def test_ecfr_paragraph_successors_fetch_the_evidence_file(
         script.main()
     assert calls == [tmp_path / "ids/part-273.json"]
     assert len(predecessors) == 1
+
+
+@pytest.mark.parametrize("folds_case", [True, False])
+def test_ecfr_paragraph_successors_refuse_a_case_variant_only_where_it_names_the_locked_file(
+    monkeypatch: pytest.MonkeyPatch,
+    make_checkout: Callable[[str, Mapping[str, Mapping[str, object]]], Path],
+    folds_case: bool,
+) -> None:
+    """A value in another case is refused where the resolver takes it for the locked file.
+
+    That is where the filesystem stores the two spellings in one place, so a
+    fetch would place the successor's output; elsewhere it names another file.
+    """
+    from axiom_corpus.corpus import corpus_locks
+    from axiom_corpus.corpus.corpus_locks import CorpusLock, LockEntry, write_lock
+    from scripts.repro import ecfr_paragraph_successors as script
+
+    new = script.SCOPES[next(iter(script.SCOPES))]["new"]
+    locked = f"data/corpus/sources/us/regulation/{new}/ecfr-paragraph-ids/title-7-part-273.json"
+    other = "2026-01-01-another-successor"
+    copy = f"data/corpus/sources/us/regulation/{other}/ecfr-paragraph-ids/title-7-part-273.json"
+    checkout = make_checkout("checkout", {})
+    write_lock(checkout, CorpusLock("us", "regulation", new, (LockEntry(locked, "1" * 64, 2),)))
+    write_lock(checkout, CorpusLock("us", "regulation", other, (LockEntry(copy, "2" * 64, 2),)))
+    monkeypatch.setattr(corpus_locks, "looks_up_case_insensitively", lambda _directory: folds_case)
+    monkeypatch.chdir(checkout)
+    upper = Path(locked.replace("data/corpus/sources", "DATA/Corpus/Sources", 1))
+    if folds_case:
+        with pytest.raises(ValueError, match="an output of the successor this run writes"):
+            script.check_before_fetch(Path("data/corpus"), new, {"--evidence": upper})
+    else:
+        script.check_before_fetch(Path("data/corpus"), new, {"--evidence": upper})
+    # The locked spelling itself is refused either way. Another successor's
+    # locked copy passes, as does a file no lock names.
+    with pytest.raises(ValueError, match="an output of the successor this run writes"):
+        script.check_before_fetch(Path("data/corpus"), new, {"--evidence": Path(locked)})
+    script.check_before_fetch(Path("data/corpus"), new, {"--evidence": Path(copy)})
+    script.check_before_fetch(Path("data/corpus"), new, {"--evidence": Path("ids/x.json")})
+    assert not (checkout / "data").exists()
 
 
 def test_ecfr_273_successors_fetch_xml_only_for_the_key_that_reads_it(
@@ -461,6 +495,47 @@ def test_citation_path_check_follows_links_below_the_tree_and_through_a_chain(
     hidden.mkdir(parents=True)
     (hidden / ".prev").symlink_to(other / "data/corpus/provisions", target_is_directory=True)
     assert script.unfetched_locked_provisions(hidden) == []
+
+
+def test_citation_path_check_refuses_a_link_below_the_tree_that_leads_nowhere(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A link into a checkout that fetched nothing there is refused, not passed over.
+
+    The lock check follows only links to directories, so one whose target is
+    absent brought in no checkout's locks and the scan passed without the
+    files that belong there; a dangling ``.jsonl`` link stopped the scan with
+    a FileNotFoundError. A hidden one is skipped, as the scan skips it.
+    """
+    from scripts import validate_citation_paths as script
+
+    other = tmp_path / "other"
+    _lock_provisions(other, "v1")
+    tree = tmp_path / "loose/provisions"
+    (tree / "us/statute").mkdir(parents=True)
+    (tree / "us/statute/v1.jsonl").write_text('{"citation_path": "us/statute/a"}\n')
+    schema = tmp_path / "schema.json"
+    schema.write_text(script.SCHEMA_PATH.read_text(encoding="utf-8"), encoding="utf-8")
+    monkeypatch.setattr(script, "REPO_ROOT", (tmp_path / "own").resolve())
+    argv = ["--provisions", str(tree), "--schema", str(schema)]
+
+    (tree / ".prev").symlink_to(other / "data/corpus/provisions/nz", target_is_directory=True)
+    (tree / "us/statute/.x.jsonl").symlink_to(tmp_path / "gone.jsonl")
+    (tree / ".trash").mkdir()
+    (tree / ".trash/v3.jsonl").symlink_to(tmp_path / "gone.jsonl")
+    assert script.dangling_links(tree) == []
+    for link, target in (
+        (tree / "nz", other / "data/corpus/provisions/nz"),
+        (tree / "us/statute/v2.jsonl", tmp_path / "gone.jsonl"),
+    ):
+        link.symlink_to(target)
+        assert script.unfetched_locked_provisions(tree) == []
+        assert script.dangling_links(tree) == [link]
+        assert script.main(argv) == 2
+        assert f"{link} -> {target}" in capsys.readouterr().out
+        link.unlink()
+    capsys.readouterr()
+    assert script.main(argv) in (0, 1)
 
 
 def test_citation_path_fetch_hint_is_a_command_that_selects_the_missing_files(

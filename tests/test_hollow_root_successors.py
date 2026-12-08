@@ -439,7 +439,7 @@ def _scope_paths(root: Path, version: str) -> dict[str, Path]:
         ("ca-composite", True, ("sources",), "complete", True, ["S:sources", "N:sources"]),
         ("official-documents", False, (), "partial", True, ["S:sources", "S:inventory"]),
         ("official-documents", False, (), "complete", False, ["S:sources", "S:inventory"]),
-        ("official-documents", False, (), "malformed", True, ["S:sources", "S:inventory"]),
+        ("official-documents", False, (), "malformed", True, []),
     ],
 )
 def test_build_reads_names_exactly_what_the_worker_reads(
@@ -460,7 +460,8 @@ def test_build_reads_names_exactly_what_the_worker_reads(
     destination holds or locks there and the rest at the source base. A
     resumed run that keeps a complete successor only compares its sources.
     Coverage that is not a JSON object is left to the worker, which reports
-    it as that scope's error, so the parent reads as for a fresh build.
+    it as that scope's error before it reads anything, so the parent reads
+    nothing for it.
     """
     from axiom_corpus.corpus import resolver
 
@@ -503,6 +504,31 @@ def test_build_reads_names_exactly_what_the_worker_reads(
     reads = build_reads(spec, base, source_base, resume=resume)
 
     assert reads == [roots[root][name] for root, name in (label.split(":") for label in expected)]
+
+
+def test_the_composer_in_one_base_spelled_two_ways_reads_under_both_spellings(
+    tmp_path: Path,
+) -> None:
+    """``--base`` through a link and ``--source-base`` direct name one directory.
+
+    Each spelling carries its own checkout's locks, so the parent fetches the
+    original scope under both: under ``--source-base`` alone, a file only the
+    linking checkout locks went unchecked, and the build left it out.
+    """
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "ca-composite", "manifests/xx.yaml")
+    source_base = tmp_path / "source"
+    source_base.mkdir()
+    base = tmp_path / "linked"
+    base.symlink_to(source_base, target_is_directory=True)
+    names = ("sources", "inventory", "provisions")
+    spelled = [_scope_paths(root, spec.original_version) for root in (source_base, base)]
+
+    assert build_reads(spec, base, source_base, resume=False) == [
+        paths[name] for paths in spelled for name in names
+    ]
+    assert build_reads(spec, source_base, source_base, resume=False) == [
+        spelled[0][name] for name in names
+    ]
 
 
 @pytest.mark.parametrize("floor", [False, True])
@@ -569,13 +595,16 @@ def test_build_fetches_through_the_base_as_given_before_any_worker_runs(
     ]
 
 
-def test_build_below_the_floor_leaves_malformed_coverage_to_the_worker(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+@pytest.mark.parametrize("floor", [False, True])
+def test_build_leaves_malformed_coverage_to_the_worker_and_fetches_nothing_for_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, floor: bool
 ) -> None:
     """Coverage that is JSON but not an object is that scope's error, reported by its worker.
 
-    Below ``--min-free-gb`` the parent asks which successors ``--resume``
-    keeps; that question must not stop the run before any worker reports.
+    The parent asks which successors ``--resume`` keeps; that question must
+    not stop the run before any worker reports. Nor does the parent fetch the
+    scope's inputs at any disk level: the worker reports the error before it
+    reads them, and with fetching off that fetch stopped the whole run.
     """
     from axiom_corpus.corpus import resolver
     from scripts.repro import hollow_root_successors as script
@@ -589,9 +618,10 @@ def test_build_below_the_floor_leaves_malformed_coverage_to_the_worker(
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text("[]")
     runs: list[object] = []
-    monkeypatch.setattr(resolver, "ensure_corpus_paths", lambda paths, **_kw: None)
+    fetched: list[Path] = []
+    monkeypatch.setattr(resolver, "ensure_corpus_paths", lambda paths, **_kw: fetched.extend(paths))
     monkeypatch.setattr(script, "select_specs", lambda _names: (spec,))
-    monkeypatch.setattr(script, "_free_gb", lambda _path: 0.0)
+    monkeypatch.setattr(script, "_free_gb", lambda _path: 0.0 if floor else 10.0)
     monkeypatch.setattr(script, "_worker_init", lambda _cache: None)
     monkeypatch.setattr(
         script,
@@ -601,7 +631,7 @@ def test_build_below_the_floor_leaves_malformed_coverage_to_the_worker(
 
     script.main(["build", "--base", str(base), "--resume", "--min-free-gb", "1"])
 
-    assert runs == [False]
+    assert (fetched, runs) == ([], [False])
 
 
 def test_a_worker_whose_inputs_were_not_fetched_defers_even_after_freeing_disk(

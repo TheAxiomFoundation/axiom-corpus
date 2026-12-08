@@ -641,16 +641,18 @@ def select_specs(names: Sequence[str]) -> tuple[SuccessorSpec, ...]:
     return chosen
 
 
-def _kept_on_resume(spec: SuccessorSpec, base: Path) -> bool:
-    """Whether a ``--resume`` worker finds ``spec``'s successor complete and keeps it.
+def _resume_state(spec: SuccessorSpec, base: Path) -> str:
+    """What a ``--resume`` worker does with ``spec``'s successor.
 
-    An error classifying it is left to the worker, which reports it as that
-    scope's error, so here it counts as not kept.
+    ``kept`` (complete: the run only compares its sources), ``rebuilt``
+    (absent or partial: a fresh build), or ``unreadable``: classifying it
+    raised (e.g. coverage JSON that is not an object), and the worker reports
+    that as the scope's error before it reads anything.
     """
     try:
-        return _existing_state(spec, base) == "complete"
-    except Exception:  # e.g. coverage JSON that is not an object
-        return False
+        return "kept" if _existing_state(spec, base) == "complete" else "rebuilt"
+    except Exception:
+        return "unreadable"
 
 
 def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: bool) -> list[Path]:
@@ -658,11 +660,14 @@ def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: b
 
     ``cmd_build`` fetches these before any worker starts, since workers block
     the network. With ``resume``, a complete successor is kept once its sources
-    match the original sources, and that comparison is all the run reads.
-    Otherwise every build lists the original sources. The official-documents
-    builder also reads the original inventory, the NYCRR builder nothing more,
-    and the composer, in the same base, the inventory and provisions. Built
-    into another base, the composer reads the original scope at ``base``:
+    match the original sources, and that comparison is all the run reads; one
+    that cannot be classified reads nothing, since its worker reports that as
+    the scope's error first. Otherwise every build lists the original sources.
+    The official-documents builder also reads the original inventory, the
+    NYCRR builder nothing more, and the composer, in the same base, the
+    inventory and provisions, under each spelling of that base given, since
+    each carries its own checkout's locks. Built into another base, the
+    composer reads the original scope at ``base``:
     ``build_ca_composite`` copies in from ``source_base`` each artifact
     ``base`` lacks, so one that ``base`` holds or locks is read there and the
     others at ``source_base``.
@@ -672,16 +677,22 @@ def build_reads(spec: SuccessorSpec, base: Path, source_base: Path, *, resume: b
     original = _artifact_paths(
         source_base, spec.jurisdiction, spec.document_class, spec.original_version
     )
-    if resume and _kept_on_resume(spec, base):
+    state = _resume_state(spec, base) if resume else "rebuilt"
+    if state == "unreadable":
+        return []
+    if state == "kept":
         successor = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.version)
         return [original["sources"], successor["sources"]]
     if spec.kind == "official-documents":
         return [original["sources"], original["inventory"]]
     if spec.kind == "nycrr":
         return [original["sources"]]
-    if base.resolve() == source_base.resolve():
-        return [original["sources"], original["inventory"], original["provisions"]]
     local = _artifact_paths(base, spec.jurisdiction, spec.document_class, spec.original_version)
+    if base.resolve() == source_base.resolve():
+        # One directory, but each spelling carries its own checkout's locks.
+        names = ("sources", "inventory", "provisions")
+        spellings = [original[name] for name in names] + [local[name] for name in names]
+        return list(dict.fromkeys(spellings))
     reads = [original["sources"]]
     for name, path in local.items():
         held = path.exists() or bool(locked_entries_under([path.absolute()]))
@@ -701,13 +712,14 @@ def cmd_build(args: argparse.Namespace) -> int:
     # `data/corpus` that is a link still carries its checkout's locks. Below
     # `--min-free-gb` here, only the comparisons of successors that `--resume`
     # keeps are fetched, and every other worker defers its scope unread, even
-    # if removing a partial successor frees enough disk.
+    # if removing a partial successor frees enough disk. A successor that
+    # `--resume` cannot classify is fetched nothing at any disk level: its
+    # worker reports that as the scope's error before it reads anything.
     spelled_base = args.base.absolute()
     spelled_source = (args.source_base or args.base).absolute()
     below_floor = args.min_free_gb is not None and _free_gb(base) < args.min_free_gb
-    fetched = [
-        not below_floor or (args.resume and _kept_on_resume(spec, spelled_base)) for spec in specs
-    ]
+    states = [_resume_state(spec, spelled_base) if args.resume else "rebuilt" for spec in specs]
+    fetched = [state == "kept" or (state == "rebuilt" and not below_floor) for state in states]
     ensure_corpus_paths(
         [
             path.absolute()
