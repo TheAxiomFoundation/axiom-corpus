@@ -175,11 +175,15 @@ Rules the watcher keeps:
   (from the checkout, else the content cache, and only when their size and
   sha256 equal the lock). Visible text, read with Python's HTML parser,
   drops markup, code (`<script>`, `<style>`, `<svg>`), page chrome (`<nav>`,
-  `<header>`, `<footer>`), form controls (`<label>`, `<button>`, `<select>`:
-  the IRS site search box added in late 2026) and containers marked
-  `hidden`, decodes entities and folds spacing. `TEXT_RULE` (now 4) numbers
-  this normalization; a previous report's text hash under another rule is
-  not compared.
+  `<header>`, `<footer>`, `<aside>`, and containers with the ARIA landmark
+  roles `navigation`, `complementary`, `banner`, `contentinfo` and
+  `search`), form controls (`<label>`, `<button>`, `<select>`: the IRS site
+  search box added in late 2026) and containers marked `hidden`, decodes
+  entities and folds spacing. The side menus are the IRS "Other languages"
+  entry (four pages) and the FNS SNAP menu label "Locate Retailers"; one
+  general rule covers them, so no publisher needs its own `page_content`
+  selector yet. `TEXT_RULE` (now 5) numbers this normalization; a previous
+  report's text hash under another rule is not compared.
 - A page whose text differs only in spacing, hyphens and dashes is
   `format_only`, not a finding: the Texas handbooks moved spaces before
   commas and turned `A—1811` into `A-1811`. Other punctuation still counts,

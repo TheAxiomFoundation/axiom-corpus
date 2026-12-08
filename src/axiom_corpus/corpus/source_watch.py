@@ -1747,18 +1747,23 @@ _SKIPPED_ELEMENTS = frozenset(
         "nav",
         "header",
         "footer",
+        "aside",
         "label",
         "button",
         "select",
         "textarea",
     }
 )
-# Containers that a page may mark `hidden` (a search box's empty result list).
-# Only elements that are always closed, so an unclosed one cannot hide the rest
-# of the page.
+# Containers that a page may mark `hidden` (a search box's empty result list)
+# or give a page-chrome landmark role. Only elements that are always closed, so
+# an unclosed one cannot hide the rest of the page.
 _HIDEABLE_ELEMENTS = frozenset(
     {"div", "span", "section", "aside", "ul", "ol", "table", "form", "dialog", "details"}
 )
+# ARIA landmark roles of page chrome: menus, side menus ("complementary"), site
+# banners and footers, and the site search. The IRS side menu ("Other
+# languages") and the FNS SNAP side menu ("Locate Retailers") are of this kind.
+_CHROME_ROLES = frozenset({"navigation", "complementary", "banner", "contentinfo", "search"})
 _VOID_ELEMENTS = frozenset(
     {
         "area",
@@ -1779,7 +1784,7 @@ _VOID_ELEMENTS = frozenset(
 )
 # Numbers the normalization of page_text. A previous report's text hash under
 # another rule is not compared (it would differ for no change of the page).
-TEXT_RULE = 4
+TEXT_RULE = 5
 _SPACE = re.compile(r"\s+")
 
 
@@ -1800,7 +1805,10 @@ class _VisibleText(HTMLParser):
             if tag == self._skip_tag:
                 self._skip_depth += 1
             return
-        hidden = tag in _HIDEABLE_ELEMENTS and any(name == "hidden" for name, _ in attrs)
+        hidden = tag in _HIDEABLE_ELEMENTS and any(
+            name == "hidden" or (name == "role" and (value or "").strip().lower() in _CHROME_ROLES)
+            for name, value in attrs
+        )
         if tag in _SKIPPED_ELEMENTS or hidden:
             self._skip_tag, self._skip_depth = tag, 1
             return
@@ -1824,8 +1832,9 @@ class _VisibleText(HTMLParser):
 
 
 def page_text(body: bytes) -> str:
-    """A page's visible text: no markup, code, page chrome, form controls or
-    hidden blocks; entities decoded and spacing folded."""
+    """A page's visible text: no markup, code, page chrome (menus, side menus,
+    banners, footers), form controls or hidden blocks; entities decoded and
+    spacing folded."""
     parser = _VisibleText()
     parser.feed(body.decode("utf-8", "replace"))
     parser.close()

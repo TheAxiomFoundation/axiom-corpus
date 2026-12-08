@@ -1138,6 +1138,102 @@ def test_a_decimal_point_change_is_not_format_only(all_repo: Path, empty_cache: 
     assert _page_check(report)["result"] == "changed"
 
 
+# Trimmed from the locked copy and the December 8, 2026 copy of each page: the
+# side menu changed, the content did not.
+_IRS_SIDE_MENU = (
+    b'<aside class="col-md-3"><div class="sidebar"><ul class="menu">'
+    b'<li class="level-2"><a href="/taxtopics" title="Tax topics">Tax topics</a></li>'
+    b"%s</ul></div></aside>"
+)
+_IRS_OTHER_LANGUAGES = (
+    b'<li class="level-2"><a href="/help/languages" title="Other languages" '
+    b'id="term-28316" rel="child" lang="en">Other languages</a></li>'
+)
+_FNS_SIDE_MENU = (
+    b'<article class="grid-container"><aside class="layout-sidebar-first" '
+    b'role="complementary"><ul class="usa-sidenav fns-font-5">'
+    b'<li class="usa-sidenav__item"><a href="/snap/retailer-locator">'
+    b"<span>%s</span></a></li></ul></aside>"
+    b'<div class="layout-content"><h2>ABAWD Work Requirements</h2>'
+    b"<p>Able-bodied adults without dependents can only get 3 months of SNAP "
+    b"benefits in 3 years.</p></div></article>"
+)
+
+
+@pytest.mark.parametrize(
+    ("page", "before", "after"),
+    [
+        (
+            f"irs {name}",
+            b"<html><body>"
+            + _IRS_SIDE_MENU % _IRS_OTHER_LANGUAGES
+            + b'<main role="main"><h1>'
+            + title
+            + b"</h1><p>"
+            + body
+            + b"</p></main></body></html>",
+            b"<html><body>"
+            + _IRS_SIDE_MENU % b""
+            + b'<main role="main"><h1>'
+            + title
+            + b"</h1><p>"
+            + body
+            + b"</p></main></body></html>",
+        )
+        for name, title, body in [
+            (
+                "faqs/social-security-income",
+                b"Social Security income",
+                b"Are my Social Security or railroad retirement tier I benefits taxable?",
+            ),
+            (
+                "taxtopics/tc409",
+                b"Topic no. 409, Capital gains and losses",
+                b"Almost everything you own and use for personal or investment purposes",
+            ),
+            (
+                "taxtopics/tc452",
+                b"Topic no. 452, Alimony and separate maintenance",
+                b"Alimony payments are deductible by the payer spouse",
+            ),
+            (
+                "taxtopics/tc505",
+                b"Topic no. 505, Interest expense",
+                b"Investment interest is interest paid on money you borrowed",
+            ),
+        ]
+    ]
+    + [
+        (
+            "fns snap/work-requirements",
+            b"<html><body>" + _FNS_SIDE_MENU % b"Locate Retailers" + b"</body></html>",
+            b"<html><body>" + _FNS_SIDE_MENU % b"SNAP Retailer Locator" + b"</body></html>",
+        )
+    ],
+)
+def test_a_side_menu_change_is_not_a_page_change(page: str, before: bytes, after: bytes) -> None:
+    assert page_text(before) == page_text(after), page
+    assert "Other languages" not in page_text(before)
+    assert "Locate Retailers" not in page_text(before)
+
+
+def test_landmark_roles_drop_menus_but_keep_the_content() -> None:
+    body = (
+        b"<html><body><div role='banner'>Site banner</div>"
+        b"<div role='navigation'><ul><li>Home</li></ul></div>"
+        b"<form role='search'><p>Search this site</p></form>"
+        b"<div role='main'><p>Gross income limit: 130% of the poverty line</p>"
+        b"<section role='region'><p>Net income limit: 100%</p></section></div>"
+        b"<div role='contentinfo'>Footer links</div>"
+        b"<li role='navigation'>an unclosed list item is never skipped"
+        b"<p>Asset limit: $3,000</p></body></html>"
+    )
+    assert page_text(body) == (
+        "Gross income limit: 130% of the poverty line Net income limit: 100% "
+        "an unclosed list item is never skipped Asset limit: $3,000"
+    )
+
+
 def test_page_text_drops_form_controls_and_hidden_blocks() -> None:
     body = (
         b"<html><body><div class='omni'><label for='q'>Search IRS tasks</label>"
