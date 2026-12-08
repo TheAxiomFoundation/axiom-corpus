@@ -14,12 +14,13 @@ w6 decisions reader runs with fetching off against a temporary git repository
 from __future__ import annotations
 
 import json
-import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 import yaml
+
+from tests.conftest import fixture_git
 
 
 class _StopAtFetchError(Exception):
@@ -376,6 +377,13 @@ def test_ccdf_gate_does_not_pass_while_a_locked_policy_scope_is_unscanned(
     amendments.unlink()
     assert script.main() == 0
     plan_row = {"citation_path": "us-zz/policy/acf/ccdf-plan/fy2025-2027/1"}
+    # A hidden provisions file, or one in a hidden folder, holds no scope,
+    # even with a plan row in it.
+    (provisions.parent / f"._{version}.jsonl").write_text(json.dumps(plan_row) + "\n")
+    hidden = provisions.parent.parent / ".trash" / f"{version}.jsonl"
+    hidden.parent.mkdir()
+    hidden.write_text(json.dumps(plan_row) + "\n")
+    assert script.main() == 0
     provisions.write_text(json.dumps(plan_row) + "\n")
     assert script.main() == 1
 
@@ -482,14 +490,9 @@ def test_w6_scope_reader_with_fetching_off_needs_the_git_blob_of_an_absent_file(
 
     monkeypatch.setenv("AXIOM_CORPUS_NO_FETCH", "1")
     monkeypatch.setattr(script, "REPO", tmp_path)
-    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
-    blob = subprocess.run(
-        ["git", "-C", str(tmp_path), "hash-object", "-w", "--stdin"],
-        input='{"citation_path": "us/statute/a"}\n',
-        check=True,
-        capture_output=True,
-        text=True,
-    ).stdout.strip()
+    fixture_git(tmp_path, "init", "-q")
+    (tmp_path / "row.jsonl").write_text('{"citation_path": "us/statute/a"}\n')
+    blob = fixture_git(tmp_path, "hash-object", "-w", "row.jsonl").stdout.strip()
     locks = tmp_path / ".axiom/corpus-locks/us/statute"
     locks.mkdir(parents=True)
     for version, extra in (("v1", {"git_blob": blob}), ("v2", {})):
@@ -497,5 +500,7 @@ def test_w6_scope_reader_with_fetching_off_needs_the_git_blob_of_an_absent_file(
         (locks / f"{version}.json").write_text(json.dumps({"files": [entry]}))
     reader = script.ScopeReader(tmp_path / "data/corpus")
     assert reader.paths("us/statute/v1") == {"us/statute/a"}
-    with pytest.raises(SystemExit, match="names no git blob"):
+    with pytest.raises(SystemExit, match="names no git") as stopped:
         reader.paths("us/statute/v2")
+    # The remedy places the file where --base reads it, whatever --base is.
+    assert f"--base {tmp_path / 'data/corpus'}" in str(stopped.value)

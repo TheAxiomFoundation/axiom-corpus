@@ -768,9 +768,11 @@ class ScopeReader:
     """Reads a scope's citation paths from disk, or from the git blob its lock file names.
 
     A locked file is fetched before it is read (no-op without locks). With
-    fetching off, an absent locked file is read from its ``git_blob``; only
-    files that moved out of git at the switch carry one, so a lock without a
-    blob stops the run rather than reading as absent.
+    fetching off, an absent locked provisions file is read from the
+    ``git_blob`` that this checkout's lock names; only files that moved out of
+    git at the switch carry one, so a lock without a blob stops the run rather
+    than reading as absent. An absent locked coverage file has no such
+    fallback: with fetching off, ``complete()`` stops the run.
     """
 
     def __init__(self, base: Path) -> None:
@@ -806,9 +808,11 @@ class ScopeReader:
                 if entry is not None:
                     if not entry.get("git_blob"):
                         # Read as absent, the scope's rows would be marked SKIPPED.
+                        # The lock is this checkout's, whatever --base is.
                         raise SystemExit(
-                            f"{entry['path']} is locked but not fetched, and its lock names "
-                            f"no git blob; run `axiom-corpus-ingest corpus fetch {scope}` first"
+                            f"{local} is absent, and the lock for {scope} names no git "
+                            f"blob to read instead; run `axiom-corpus-ingest corpus fetch "
+                            f"{scope}` in {REPO} and pass --base {REPO / 'data/corpus'}"
                         )
                     text = subprocess.run(
                         ["git", "-C", str(REPO), "cat-file", "-p", entry["git_blob"]],

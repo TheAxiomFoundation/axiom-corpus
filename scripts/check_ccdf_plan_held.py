@@ -129,6 +129,9 @@ def _fetched_paths(repo_root: Path, jurisdiction: str) -> tuple[
         return {}, []
     prefix = f"{jurisdiction}/{FAMILY_ROOT}"
     for provisions_file in sorted(root.glob("*/*.jsonl")):
+        if provisions_file.name.startswith(".") or provisions_file.parent.name.startswith("."):
+            # A hidden file (AppleDouble ._x.jsonl) or folder holds no scope.
+            continue
         document_class = provisions_file.parent.name
         version = provisions_file.name.removesuffix(".jsonl")
         scope = f"{jurisdiction}/{document_class}/{version}"
