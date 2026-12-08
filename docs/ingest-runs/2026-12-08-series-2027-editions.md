@@ -32,3 +32,12 @@ uv run axiom-corpus-ingest sign-ingest-manifest --base data/corpus \
 ```
 
 No release selector, Supabase load or activation is part of this run.
+
+## Citation-path ratchet
+
+`scripts/validate_citation_paths.py` on the three locked provision files gives
+`block_n` 4 (one `block-1` leaf per Federal Register notice, as in the 2026
+editions) and `page_n` 57 (pages 1 to 57 of the Connecticut plan, as in the FFY
+2024-2026 plan); every other family is 0. `schema/citation-path.v1.json` raises
+`block_n` from 105,498 to 105,502 and `page_n` from 178,893 to 178,950. The
+full-tree scan needs every locked scope, so PR CI runs it.
