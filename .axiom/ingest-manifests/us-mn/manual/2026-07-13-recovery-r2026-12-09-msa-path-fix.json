@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix.json",
+      "sha256": "09777130c06c3e08c25b08296a0bec85109a9c4525305a454d9eb73c99bd8e52"
+    },
+    {
+      "path": "data/corpus/inventory/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix.json",
+      "sha256": "2e1c5579d83463a8a7dee9b749a662e0211870286c26b057a3449f1e54aed322"
+    },
+    {
+      "path": "data/corpus/provisions/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix.jsonl",
+      "sha256": "60e63290e5a1d9a8b5713318ee7e3f6dd1d25a4913371ecf528d72f6398747a7"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix/official-documents/release-scope-us-mn-manual-2026-05-27-mn-combined-manual",
+      "sha256": "3f70f7b53567aaf0ff32c870ac65101bbbae777e921246b4553403939aca61b5"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix/official-documents/us-mn-combined-manual",
+      "sha256": "3f70f7b53567aaf0ff32c870ac65101bbbae777e921246b4553403939aca61b5"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix/provenance/release-scope-us-mn-manual-2026-05-27-mn-combined-manual.json",
+      "sha256": "243f5ac48b3c92e6b4a3c8d6743e0324920f7111ef54962e6ed02902a1026f70"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix/provenance/us-mn-combined-manual.json",
+      "sha256": "ec58896e0f359148a7f9eaeb16cd45eb913bfa406e51939df5c7cfac5f3235db"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a16bf39ccb24861538da4da4fb2c4433d97a8a6d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python scripts/repro/us_mn_manual_recovery_msa_path.py --base data/corpus (run note: docs/ingest-runs/2026-12-09-mn-manual-recovery-msa-path.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1354,
+    "missing_count": 0,
+    "provision_count": 1354,
+    "source_count": 1354
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-09T04:52:05.834296+00:00",
+  "jurisdiction": "us-mn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wN1t47LKRe5TjzmryWWI2Zm/eB90GkI81uVI8cqVDC9uYqnayZk1TKp/uuvLXM4lbyWhF9SJDF8Sz45yJ/jhDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-13-recovery-r2026-12-09-msa-path-fix"
+}
