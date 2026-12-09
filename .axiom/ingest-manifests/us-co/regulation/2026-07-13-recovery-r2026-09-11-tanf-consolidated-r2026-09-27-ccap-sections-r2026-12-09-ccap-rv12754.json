@@ -6,11 +6,11 @@
     },
     {
       "path": "data/corpus/inventory/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754.json",
-      "sha256": "9a08a3518e4f4a656679acab1d276e12b496147211268c9d8b891bb86f61fb21"
+      "sha256": "a3fc57236cc8fbf5cd0b01b02f8022ff94c6c56649bcf1471c476b8cc252b127"
     },
     {
       "path": "data/corpus/provisions/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754.jsonl",
-      "sha256": "5d13c81ff140caa1a5a530e98828301c6da8fdb02d2ba7f3eedb44c5db68c9ef"
+      "sha256": "e17646b98388117fc85e49095ba1711ec0cc97e1753963cfa72a077e1c27e645"
     },
     {
       "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-07-13-recovery/official-documents/release-scope-us-co-regulation-2026-04-29-10-ccr-2506-1",
@@ -50,7 +50,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "6094e732c5fe6da213b650ab0bef6debfd2791de",
+    "commit": "112f654920bcfb43f0146195127bf1b0457b196e",
     "dirty_tracked": false,
     "root": "."
   },
@@ -67,14 +67,14 @@
     "source_count": 224
   },
   "document_class": "regulation",
-  "generated_at": "2026-12-09T04:44:33.677881+00:00",
+  "generated_at": "2026-12-09T05:18:03.357168+00:00",
   "jurisdiction": "us-co",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "JRt3SGsKsos7U5KOCVQ0K/mYoCGVLGHZKLCl3zfbwYEa9h3YyCo8pM+YiIMeU5Eoh8vvcO9+CDo0RIvidQjFBQ=="
+    "value": "HLSj9svhppFt9C5TBIsi+RcndJEL9IOYTOITuRlI7yrcNdA/1eNyedju0aCVw0EjTsS2Byz/qOE/Edjz9ey+Cw=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754"

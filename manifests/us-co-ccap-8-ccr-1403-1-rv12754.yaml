@@ -23,6 +23,14 @@ documents:
     - ^8 CCR 1403-1$
     - ^Colorado Child Care Assistance Program$
     - ^\d{1,3}$
+    - ^Family$
+    - ^Size$
+    - ^100% Federal$
+    - ^Poverty Guideline$
+    - ^\(FPG\)$
+    - ^85% State Median Income \(SMI\) \(State$
+    - ^and Federal Maximum Income Limit\)$
+    join_line_end_hyphens: true
     drop_lines:
     - Code of Colorado Regulations
     - Secretary of State
@@ -44,4 +52,4 @@ documents:
     supersedes_rule_version_id: '12658'
     rule_info_url: https://www.coloradosos.gov/CCR/DisplayRule.do?action=ruleinfo&ruleId=3397&deptID=26&agencyID=216&seriesNum=8%20CCR%201403-1
     discovered_via: source-staleness triage 2026-12-09 (number_changed on the rulespec-us 3.111 H module); the Secretary of State rule-info page lists 12754 as the current version
-    extraction_note: same labeled_sections configuration as the 11042 manifest (us-co-ccap-8-ccr-1403-1.yaml); from ruleVersionId 11133 on, 3.111 is Low-Income Child Care Eligibility and Parent Fees is 3.124
+    extraction_note: the labeled_sections configuration of the 11042 manifest (us-co-ccap-8-ccr-1403-1.yaml) plus two positive rules, page_header_patterns 5 to 11 drop the 3.111 H income table's column header where it repeats at the top of a continuation page (PDF pages 42 and 43 only), and join_line_end_hyphens closes up a hyphen that ends a PDF line (the hyphen is kept); from ruleVersionId 11133 on, 3.111 is Low-Income Child Care Eligibility and Parent Fees is 3.124

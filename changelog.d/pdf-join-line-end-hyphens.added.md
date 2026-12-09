@@ -1,0 +1,1 @@
+Add the opt-in PDF `labeled_sections` key `join_line_end_hyphens`: a hyphen that ends a PDF line before a word joins the next line with no space and keeps the hyphen (Colorado 8 CCR 1403-1 ruleVersionId 12754 uses it).

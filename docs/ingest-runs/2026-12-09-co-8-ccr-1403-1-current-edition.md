@@ -67,9 +67,9 @@ has no version for H.3.
 ## Build
 
 `scripts/repro/us_co_8_ccr_1403_1_current_edition.py` runs the official-documents adapter
-(`labeled_sections`, `manifests/us-co-ccap-8-ccr-1403-1-rv12754.yaml`: the 11042 manifest with only
-the source and edition fields changed) over the pinned PDF, offline, and splices the result into the
-predecessor:
+(`labeled_sections`, `manifests/us-co-ccap-8-ccr-1403-1-rv12754.yaml`: the 11042 manifest with the
+source and edition fields changed and the two rules below) over the pinned PDF, offline, and splices the
+result into the predecessor:
 
 - the 54 rows under `us-co/regulation/8-ccr-1403-1` (root and 53 sections of 11042) become 50 rows of
   12754 in the same position: the bodyless root, §§3.100 to 3.147, and `editors-notes`;
@@ -87,13 +87,32 @@ uv run --extra dev python scripts/repro/us_co_8_ccr_1403_1_current_edition.py \
   --base data/corpus --source-pdf <12754 PDF>
 ```
 
+## Two extraction rules for this edition
+
+- **Line-break hyphens** (`join_line_end_hyphens: true`, a new opt-in key of PDF `labeled_sections`,
+  off for every other manifest). A body line that ends in a letter or digit and `-`, followed by a line
+  that starts with a letter or digit, joins with no space; the hyphen is kept. The PDF text layer prints
+  every such hyphen as U+002D (67 of 67), so it does not tell a soft hyphen from a hard one; all 67
+  breaks fall inside compounds, citations and URLs ("eighty-five", "re-determination", "26.5-4-102",
+  "cdec-memo-series"), so keeping the hyphen is right for each. 67 joins, 0 non-words. One join to note:
+  "calendar-" + "days", which the same PDF also prints as "calendar-days" inside a line. Two hyphen-spaces
+  the PDF prints inside one line stay as printed: "25-4- 902" (3.125) and "State- prescribed" (3.126).
+  Without the rule, 50 rows held line-break artifacts such as "eighty- five", which broke rulespec-us
+  excerpts.
+- **Repeated table header** (`page_header_patterns` 5 to 11). The §3.111 H income tables repeat their
+  column header ("Family / Size / 100% Federal / Poverty Guideline / (FPG) / 85% State Median Income
+  (SMI) (State / and Federal Maximum Income Limit)") at the top of each continuation page. By position,
+  right after the running header, these lines go; this happens on PDF pages 42 and 43 only. H.2 now reads
+  "6 $3,595.83 $12,974.06 7 $4,054.17 …", and H.3 ends "Each Additional $473.33 $308.50 person", where
+  before the repeated header split "Each Additional" from "person".
+
 ## Results
 
 - 224 rows, coverage complete, 224 unique citation paths.
 - `8-ccr-1403-1/3.111`: before (sections scope) 11,611 characters, Parent Fees, body sha256
-  `29579136…`; after 36,831 characters, Low-Income Child Care Eligibility, body sha256 `9e7b1f51…`.
-- Provisions sha256 `5d13c81ff140caa1a5a530e98828301c6da8fdb02d2ba7f3eedb44c5db68c9ef`, inventory
-  `9a08a3518e4f4a656679acab1d276e12b496147211268c9d8b891bb86f61fb21`, coverage
+  `29579136…`; after 36,524 characters, Low-Income Child Care Eligibility, body sha256 `5a19e6cb…`.
+- Provisions sha256 `e17646b98388117fc85e49095ba1711ec0cc97e1753963cfa72a077e1c27e645`, inventory
+  `a3fc57236cc8fbf5cd0b01b02f8022ff94c6c56649bcf1471c476b8cc252b127`, coverage
   `e43ccf41db94ec247b34f325c3b3c3df0949ec1186eda2fbeb63836a4a43bb45`.
 
 ## Predecessor objects
