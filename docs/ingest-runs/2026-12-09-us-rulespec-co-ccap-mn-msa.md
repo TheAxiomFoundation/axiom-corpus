@@ -63,6 +63,16 @@ A source-staleness triage of rulespec-us (2026-12-09) found two modules whose ci
 - Draft #1032 (`us-rulespec-2026-12-06-liheap-fy2027`) succeeds an older cut of the line; whichever
   of the two merges second re-bases on the other and re-records its digest and exceptions.
 
+## Review fixes (2026-12-09)
+
+- The Colorado successor was re-extracted with two rules (line-break hyphens closed up, 67 joins; the
+  repeated income-table header dropped on PDF pages 42 and 43), re-signed and re-locked. The scope name
+  is unchanged, so the selector and its digest are unchanged. Re-run on the new bytes:
+  `validate-release` ok (0 errors, 541 warnings, 58 notices), publication dry run passes, tests pass.
+- The Minnesota text at `…/msa-revised-sections-2026-01` is a DHS draft attachment (cover: "DRAFT /
+  PROPOSED CHANGES"). Its 7 values agree with issued sources; see
+  `docs/ingest-runs/2026-12-09-mn-manual-recovery-msa-path.md`.
+
 ## After merge
 
 1. Merge the two ingest branches first (this branch contains them), with their `corpus push`.
