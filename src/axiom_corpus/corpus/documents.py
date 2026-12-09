@@ -2259,6 +2259,9 @@ def _extract_labeled_pdf_section_blocks(
     normalize_parentheticals = bool(
         extraction.get("normalize_parenthetical_label_components", False)
     )
+    join_hyphens = extraction.get("join_line_end_hyphens", False)
+    if not isinstance(join_hyphens, bool):
+        raise ValueError("join_line_end_hyphens must be true or false")
     if heading_requires_bold:
         styled_lines = _filtered_pdf_styled_lines(content, extraction=extraction)
         lines = tuple((line, page) for line, page, _style in styled_lines)
@@ -2316,7 +2319,9 @@ def _extract_labeled_pdf_section_blocks(
         ):
             return
         pages = current_body_pages or [current_start_page]
-        body = _normalize_text("\n".join(current_body))
+        body = _normalize_text(
+            _join_line_end_hyphens(current_body) if join_hyphens else "\n".join(current_body)
+        )
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -6578,6 +6583,36 @@ def _date_text(value: date | str | None, fallback: str) -> str:
     if isinstance(value, date):
         return value.isoformat()
     return value
+
+
+_LINE_END_HYPHEN_RE = re.compile(r"[A-Za-z0-9]-$")
+_LINE_START_WORD_RE = re.compile(r"^[A-Za-z0-9]")
+
+
+def _join_line_end_hyphens(lines: list[str]) -> str:
+    """Join PDF lines, closing up a hyphen that ends a line before the next word.
+
+    Opt-in (``join_line_end_hyphens: true``, PDF ``labeled_sections``). A
+    line that ends in a letter or digit and an ASCII hyphen-minus, followed by
+    a line that starts with a letter or digit, joins the next line with no
+    space and keeps the hyphen ("eighty-" + "five" -> "eighty-five"). The
+    hyphen is kept because a text layer that prints U+002D does not tell a
+    soft hyphen from a hard one, and the compounds these documents break
+    ("re-determination", "26.5-4-102") need it. A hyphen-space inside a line,
+    and every other line break, are left as they are.
+    """
+    joined: list[str] = []
+    for line in lines:
+        stripped = line.rstrip()
+        if (
+            joined
+            and _LINE_END_HYPHEN_RE.search(joined[-1])
+            and _LINE_START_WORD_RE.match(stripped.lstrip())
+        ):
+            joined[-1] = joined[-1] + stripped.lstrip()
+        else:
+            joined.append(stripped)
+    return "\n".join(joined)
 
 
 def _normalize_text(text: str) -> str:
