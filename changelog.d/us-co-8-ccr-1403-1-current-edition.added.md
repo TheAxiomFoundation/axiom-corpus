@@ -1,0 +1,1 @@
+Carry Colorado 8 CCR 1403-1 in its current edition, Secretary of State ruleVersionId 12754 (effective 2026-10-15), in sections as a successor of the 11042 sections scope: `8-ccr-1403-1/3.111` is now §3.111 Low-Income Child Care Eligibility with the H.2 table (through 2026-09-30) and the H.3 table (from 2026-10-01).
