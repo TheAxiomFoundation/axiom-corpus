@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import gzip
 import json
+import logging
 import re
 import tempfile
 import time
@@ -15,6 +16,7 @@ import zlib
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from copy import deepcopy
 from dataclasses import dataclass
 from datetime import date
 from functools import partial
@@ -32,6 +34,7 @@ ECFR_API_BASE = "https://www.ecfr.gov/api/versioner/v1"
 ECFR_READER_BASE = "https://www.ecfr.gov/current"
 USER_AGENT = "axiom-corpus/0.1"
 DEFAULT_CFR_TITLES = tuple(range(1, 51))
+logger = logging.getLogger(__name__)
 
 
 class EcfrAppendixError(ValueError):
@@ -475,6 +478,7 @@ _RULE_NUMBER_IDENTIFIER_PATTERN = (
     r"\s+\(Rule\s+([0-9A-Za-z.-]+)\)"
 )
 _PART_LESS_SECTION_PATTERN = r"[0-9]+(?:[-.][0-9]+)*"
+_RESERVED_SECTION_SUFFIX = re.compile(r"\s+(?ai:Reserved|\[Reserved\])\Z")
 
 
 def _section_path_segment(section: str) -> str:
@@ -691,15 +695,18 @@ def _section_citation_from_element(
     return _section_citation_path(title, named_part, section), named_part, section
 
 
-def _element_section_evidence(part_elem: ET.Element) -> _SectionEvidence:
-    """The evidence of a part element's section elements."""
+def _element_section_evidence(
+    part_elem: ET.Element, sections: Iterable[ET.Element] | None = None
+) -> _SectionEvidence:
+    """The evidence of a part's distinct XML identifiers."""
+    if sections is None:
+        sections = part_elem.iter("DIV8")
+    identifiers = dict.fromkeys(
+        elem.get("N", "") for elem in sections if elem.get("TYPE") == "SECTION"
+    )
     return _section_evidence(
         part_elem.get("N", ""),
-        (
-            elem.get("N", "")
-            for elem in part_elem.iter("DIV8")
-            if elem.get("TYPE") == "SECTION"
-        ),
+        identifiers,
     )
 
 
@@ -1285,34 +1292,41 @@ def _scoped_structure_from_part_xml(
     part_elem = next(
         (
             elem
-            for elem in root.iter("DIV5")
-            if elem.get("TYPE") == "PART" and elem.get("N") == part
+            for elem in _xml_part_elements(root)
+            if elem.get("N") == part
         ),
         None,
     )
-    if part_elem is None and root.tag == "DIV5" and root.get("N") == part:
-        part_elem = root
     if part_elem is None:
         raise ValueError(f"retained eCFR XML does not contain part {part}")
 
     requested = tuple(dict.fromkeys(only_sections))
-    evidence = _element_section_evidence(part_elem)
-    sections_by_selector: dict[str, ET.Element] = {}
-    for elem in part_elem.iter("DIV8"):
-        if elem.get("TYPE") != "SECTION":
+    sections_by_selector: dict[str, tuple[ET.Element, _SectionReading]] = {}
+    placements = _enclosing_part_by_section(root)
+    for elem, placement in placements.items():
+        if placement.part_element is not part_elem:
             continue
-        reading = _selectable_section_reading(elem, part, evidence)
+        reading = _selectable_section_reading(elem, part, placement.evidence)
         if reading is None:
             continue
         actual_part, section, _designation = reading
         selector = f"{actual_part}.{section}"
         if selector in requested:
             if selector in sections_by_selector:
+                first, _ = sections_by_selector[selector]
+                first_placement = placements[first]
+                if (
+                    first_placement.parent_path(title) == placement.parent_path(title)
+                    and first_placement.authority == placement.authority
+                    and first.get("NODE") == elem.get("NODE")
+                    and _section_fingerprint(first) == _section_fingerprint(elem)
+                ):
+                    continue
                 raise ValueError(
                     f"eCFR section selector {selector} names more than one section "
                     "in retained XML"
                 )
-            sections_by_selector[selector] = elem
+            sections_by_selector[selector] = elem, reading
     missing = [selector for selector in requested if selector not in sections_by_selector]
     if missing:
         raise ValueError(
@@ -1326,30 +1340,19 @@ def _scoped_structure_from_part_xml(
         "type": "part",
         "children": [],
     }
-    formal_subpart_by_section: dict[ET.Element, ET.Element] = {}
-    for subpart_elem in part_elem.findall("./DIV6"):
-        if subpart_elem.get("TYPE") != "SUBPART":
-            continue
-        for section_elem in subpart_elem.iter("DIV8"):
-            if section_elem.get("TYPE") == "SECTION":
-                formal_subpart_by_section[section_elem] = subpart_elem
-
     subpart_nodes: dict[ET.Element, dict[str, Any]] = {}
     for selector in requested:
-        elem = sections_by_selector[selector]
-        reading = _selectable_section_reading(elem, part, evidence)
-        if reading is None:
-            continue
+        elem, reading = sections_by_selector[selector]
         actual_part, section, designation = reading
         head = elem.find("HEAD")
-        label = _element_text(head) if head is not None else f"§ {selector}"
+        label = _element_text_with_breaks(head) if head is not None else f"§ {selector}"
         section_node = {
             "identifier": f"{actual_part}.{section}",
             "label": label,
             "label_description": _section_heading(elem, actual_part, section, designation),
             "type": "section",
         }
-        formal_subpart_elem = formal_subpart_by_section.get(elem)
+        formal_subpart_elem = placements[elem].subpart_element
         if formal_subpart_elem is None:
             part_node["children"].append(section_node)
             continue
@@ -1913,7 +1916,9 @@ def _without_section_designation(
 ) -> str:
     """Drop one leading section designation: "§ PART.SECTION", or else the published
     designation of a confirmed reading ("Sec. 1-1", "Section 03", "§ 52. 36")."""
-    stripped = re.sub(rf"^§\s*{re.escape(part)}\.{re.escape(section)}\s*", "", text)
+    stripped = re.sub(
+        rf"^§\s*{re.escape(part)}\.\s*{re.escape(section)}\.?(?=\s|$)\s*", "", text
+    )
     if stripped != text or not designation:
         return stripped
     pattern = r"\s+".join(re.escape(token) for token in designation.split())
@@ -1926,7 +1931,9 @@ def _section_heading(
     head = elem.find("HEAD")
     if head is None:
         return None
-    heading = _without_section_designation(_element_text(head), part, section, designation)
+    heading = _without_section_designation(
+        _element_text_with_breaks(head), part, section, designation
+    )
     return heading.strip(" .") or None
 
 
@@ -2745,9 +2752,10 @@ def _subchapter_appendix_provision(
 def _ecfr_provision_children(elem: ET.Element) -> Iterator[ET.Element]:
     """Walk transparent groups in source order, stopping at provision nodes."""
     for child in elem:
-        if (child.tag, child.get("TYPE")) in {
-            ("DIV6", "SUBPART"), ("DIV8", "SECTION"), ("DIV9", "APPENDIX")
-        }:
+        kind = child.tag, child.get("TYPE")
+        if kind in {("DIV8", "SECTION"), ("DIV9", "APPENDIX")} or (
+            kind == ("DIV6", "SUBPART") and child.get("N")
+        ):
             yield child
         else:
             yield from _ecfr_provision_children(child)
@@ -2782,6 +2790,21 @@ def iter_ecfr_title_provisions(
     """
     root = ET.fromstring(xml_content)
     target_by_part = {target.part: target for target in targets}
+    section_placements = _enclosing_part_by_section(root, section_evidence)
+    section_copies: dict[tuple[str, str | None], list[tuple[ET.Element, ProvisionRecord]]] = {}
+
+    def new_source_copy(elem: ET.Element, record: ProvisionRecord) -> bool:
+        key = record.citation_path, record.parent_citation_path
+        copies = section_copies.setdefault(key, [])
+        if any(
+            other == record
+            and section_placements[copy].authority == section_placements[elem].authority
+            and _canonical_section_xml(copy) == _canonical_section_xml(elem)
+            for copy, other in copies
+        ):
+            return False
+        copies.append((elem, record))
+        return True
 
     def selected_subpart_appendix(
         elem: ET.Element,
@@ -2901,9 +2924,7 @@ def iter_ecfr_title_provisions(
             graphic_transcriptions=graphic_transcriptions,
         )
 
-    for div5 in root.iter("DIV5"):
-        if div5.get("TYPE") != "PART":
-            continue
+    for div5 in _xml_part_elements(root):
         part = div5.get("N")
         if not part:
             continue
@@ -2922,11 +2943,6 @@ def iter_ecfr_title_provisions(
             yield part_record
 
         parent_citation_path = f"us/regulation/{target.title}/{part}"
-        evidence = (
-            section_evidence.get(part)
-            if section_evidence is not None
-            else _element_section_evidence(div5)
-        )
         numbering_by_container: _AppendixNumbering = {}
         if include_appendices:
             numbering_by_container = (
@@ -2946,6 +2962,10 @@ def iter_ecfr_title_provisions(
                     yield appendix_record
                 continue
             if child.tag == "DIV8":
+                placement = section_placements[child]
+                if placement.part_element is not div5:
+                    continue
+                evidence = placement.evidence
                 record = _section_provision(
                     child,
                     target.title,
@@ -2969,7 +2989,8 @@ def iter_ecfr_title_provisions(
                     is None
                 ):
                     continue
-                yield record
+                if new_source_copy(child, record):
+                    yield record
                 continue
             subpart_record = _subpart_provision(
                 child,
@@ -3000,6 +3021,10 @@ def iter_ecfr_title_provisions(
                     continue
                 if nested.tag != "DIV8" or nested.get("TYPE") != "SECTION":
                     continue
+                placement = section_placements[nested]
+                if placement.part_element is not div5:
+                    continue
+                evidence = placement.evidence
                 record = _section_provision(
                     nested,
                     target.title,
@@ -3024,7 +3049,8 @@ def iter_ecfr_title_provisions(
                     is None
                 ):
                     continue
-                yield record
+                if new_source_copy(nested, record):
+                    yield record
 
 
 def extract_ecfr(
@@ -3413,21 +3439,290 @@ def _reject_repeated_citation_paths(provisions: tuple[ProvisionRecord, ...]) -> 
 def _enclosing_part_by_section(
     root: ET.Element,
     section_evidence: Mapping[str, _SectionEvidence] | None = None,
-) -> dict[ET.Element, tuple[str, _SectionEvidence | None]]:
-    """Map each section element to the N of the part element that encloses it and that
-    part's evidence, from ``section_evidence`` when given (see
-    iter_ecfr_title_provisions)."""
-    return {
-        section: (part, evidence)
-        for part_elem in root.iter("DIV5")
-        if part_elem.get("TYPE") == "PART" and (part := part_elem.get("N"))
-        for evidence in (
-            section_evidence.get(part)
+) -> dict[ET.Element, _SectionPlacement]:
+    """Resolve sections to their nearest numbered part and its sibling evidence."""
+    parts = set(_xml_part_elements(root))
+    placements: dict[ET.Element, tuple[ET.Element | None, ET.Element | None, str]] = {}
+    sections_by_part: dict[ET.Element, list[ET.Element]] = {part: [] for part in parts}
+
+    def visit(
+        elem: ET.Element,
+        part: ET.Element | None = None,
+        subpart: ET.Element | None = None,
+        authority: str = "",
+    ) -> None:
+        if elem in parts:
+            part, subpart, authority = elem, None, ""
+        if elem.tag == "DIV5" and (elem in parts or not elem.get("N")):
+            auth = elem.find("AUTH")
+            if auth is not None:
+                authority = _element_text_with_breaks(auth)
+        if elem.tag == "DIV6" and elem.get("TYPE") == "SUBPART" and elem.get("N"):
+            subpart = elem
+        if elem.tag == "DIV8" and elem.get("TYPE") == "SECTION":
+            placements[elem] = part, subpart, authority
+            if part is not None:
+                sections_by_part[part].append(elem)
+            return
+        for child in elem:
+            visit(child, part, subpart, authority)
+
+    visit(root)
+    evidence_by_part = {
+        elem: (
+            section_evidence.get(number)
             if section_evidence is not None
-            else _element_section_evidence(part_elem),
+            else _element_section_evidence(elem, sections_by_part[elem])
         )
-        for section in part_elem.iter("DIV8")
+        for elem in parts
+        if (number := elem.get("N"))
     }
+    return {
+        elem: _SectionPlacement(
+            part, part.get("N") if part is not None else None, subpart,
+            evidence_by_part[part] if part is not None else None,
+            authority,
+        )
+        for elem, (part, subpart, authority) in placements.items()
+    }
+
+
+def _xml_part_elements(root: ET.Element) -> Iterator[ET.Element]:
+    """Numbered parts, including a part-scoped DIV5 response without TYPE."""
+    numbered = [
+        elem for elem in root.iter("DIV5") if elem.get("TYPE") == "PART" and elem.get("N")
+    ]
+    if (
+        root.tag == "DIV5"
+        and (number := root.get("N"))
+        and all(elem.get("N") != number for elem in numbered)
+    ):
+        yield root
+    yield from numbered
+
+
+@dataclass(frozen=True)
+class _SectionPlacement:
+    part_element: ET.Element | None
+    part: str | None
+    subpart_element: ET.Element | None
+    evidence: _SectionEvidence | None
+    authority: str
+
+    def parent_path(self, title: int) -> str | None:
+        if self.part is None:
+            return None
+        path = f"us/regulation/{title}/{self.part}"
+        if self.subpart_element is not None:
+            return f"{path}/subpart-{self.subpart_element.get('N')}"
+        return path
+
+
+@dataclass(frozen=True)
+class EcfrXmlSection:
+    """A selected section and its source parent in a versioner XML response."""
+
+    element: ET.Element
+    part: str
+    section: str
+    designation: str | None
+    parent_citation_path: str | None
+    authority: str
+
+    @property
+    def heading(self) -> str | None:
+        return _section_heading(self.element, self.part, self.section, self.designation)
+
+    @property
+    def body(self) -> str:
+        return _section_body(self.element)
+
+    @property
+    def source_citation(self) -> str:
+        citation = self.element.find(".//CITA")
+        if citation is None:
+            return ""
+        source = _element_text_with_breaks(citation)
+        return re.sub(r"^\[?TYPE=[^]]*\]?\s*", "", source).strip("[] \n")
+
+    @property
+    def subsections(self) -> tuple[tuple[str, str | None, str], ...]:
+        subsections = []
+        for paragraph in self.element.findall(".//P"):
+            text = _element_text_with_breaks(paragraph)
+            marker = re.match(r"^\(([a-zA-Z0-9]+)\)", text)
+            if marker:
+                italic = re.search(
+                    r"<I>([^<]+?)\.</I>", ET.tostring(paragraph, encoding="unicode")
+                )
+                heading = _clean_text(italic.group(1)) if italic else None
+                subsections.append((marker.group(1), heading, text))
+        return tuple(subsections)
+
+
+def _exact_section_candidate(
+    elem: ET.Element, placement: _SectionPlacement
+) -> tuple[_SectionReading, bool, bool] | None:
+    """Read the whole XML identifier, admitting only supported reserved labels."""
+    bare = _bare_section_identifier(elem.get("N", ""))
+    identifier = _RESERVED_SECTION_SUFFIX.sub("", bare)
+    labeled = identifier != bare
+    part, evidence = placement.part, placement.evidence
+
+    if labeled:
+        reading = _section_reading(identifier, None, None)
+        if reading != _selectable_section_reading(elem, part, None):
+            return None
+        return (reading, True, False) if reading is not None else None
+
+    reading = _section_reading(identifier, part, evidence)
+    dotted = _dotted_part_scoped_section(part, identifier)
+    if reading is None or (dotted is not None and reading[:2] != dotted):
+        # A contested dotted spelling still belongs to its hyphenated part.
+        return None
+    return reading, False, reading != _section_reading(identifier, part, None)
+
+
+_SECTION_XML_BLOCKS = _WORD_BREAK_TAGS | {
+    "DIV8", "HEAD", "CITA", "GPOTABLE", "TABLE", "CAPTION", "COLGROUP",
+    "THEAD", "TBODY", "TFOOT", "TR", "TH", "TD", "MATH",
+}
+
+
+def _canonical_section_xml(elem: ET.Element) -> str:
+    """Keep source markup and inline separators, ignoring block-edge whitespace."""
+    section = deepcopy(elem)
+    section.tail = None
+    # NODE describes placement in the source tree. Compare it within a parent.
+    section.attrib.pop("NODE", None)
+
+    def normalize_block(block: ET.Element) -> None:
+        inline: list[tuple[ET.Element, str]] = []
+
+        def finish_inline() -> None:
+            for slots, strip in ((inline, str.lstrip), (reversed(inline), str.rstrip)):
+                for node, attr in slots:
+                    value = strip(getattr(node, attr) or "")
+                    setattr(node, attr, value or None)
+                    if value:
+                        break
+            inline.clear()
+
+        def add_text(node: ET.Element, attr: str) -> None:
+            value = getattr(node, attr)
+            if value:
+                setattr(node, attr, re.sub(r"\s+", " ", value))
+                inline.append((node, attr))
+
+        def visit(node: ET.Element) -> None:
+            add_text(node, "text")
+            for child in node:
+                tag = _local_name(child.tag)
+                if tag in _SECTION_XML_BLOCKS or tag.startswith("FP-"):
+                    finish_inline()
+                    normalize_block(child)
+                else:
+                    visit(child)
+                add_text(child, "tail")
+
+        visit(block)
+        finish_inline()
+
+    normalize_block(section)
+    return ET.canonicalize(ET.tostring(section, encoding="unicode"))
+
+
+def _section_fingerprint(elem: ET.Element) -> tuple[str, str, str]:
+    # The rendered heading and body preserve spacing with a meaning specific
+    # to the reader, such as a hyphen immediately before a line break.
+    head = elem.find("HEAD")
+    return (
+        _canonical_section_xml(elem),
+        _element_text_with_breaks(head) if head is not None else "",
+        _section_body(elem),
+    )
+
+
+def iter_ecfr_xml_sections(
+    root: ET.Element, title: int, *, part: str | None = None, section: str | None = None
+) -> Iterator[EcfrXmlSection]:
+    """Read exact section records from XML alone, in source order.
+
+    Inventory-driven ingestion also supports legacy identifiers and validates
+    every selected claimant against its unique storage citation path.
+    """
+    candidates: list[tuple[EcfrXmlSection, bool, bool]] = []
+    for elem, placement in _enclosing_part_by_section(root).items():
+        candidate = _exact_section_candidate(elem, placement)
+        if candidate is None:
+            logger.warning("Skipping unsupported eCFR section identifier %r", elem.get("N"))
+            continue
+        (cited_part, cited_section, designation), labeled, repaired = candidate
+        candidates.append((
+            EcfrXmlSection(
+                elem, cited_part, cited_section, designation, placement.parent_path(title),
+                placement.authority,
+            ),
+            labeled,
+            repaired,
+        ))
+
+    # Repeated copies of the same spelling reach the content comparison.
+    # Distinct spellings that fold to the same path still contest a repair.
+    path_spellings: dict[tuple[str, str], set[str]] = {}
+    literals: set[tuple[str, str]] = set()
+    for sec, labeled, repaired in candidates:
+        path = sec.part, _section_path_segment(sec.section)
+        path_spellings.setdefault(path, set()).add(sec.element.get("N", ""))
+        if not labeled and not repaired:
+            literals.add((sec.part, sec.section))
+    groups: dict[tuple[str, str], list[EcfrXmlSection]] = {}
+    for sec, labeled, repaired in candidates:
+        key = sec.part, sec.section
+        if repaired and len(path_spellings[sec.part, _section_path_segment(sec.section)]) > 1:
+            continue
+        if labeled and key in literals:
+            continue
+        groups.setdefault(key, []).append(sec)
+
+    def content(sec: EcfrXmlSection) -> tuple[object, ...]:
+        return (
+            _canonical_section_xml(sec.element),
+            sec.heading,
+            sec.body,
+            sec.source_citation,
+            sec.subsections,
+        )
+
+    selected: set[ET.Element] = set()
+    for (cited_part, cited_section), copies in groups.items():
+        first, *rest = copies
+        if not rest:
+            selected.add(first.element)
+            continue
+        fingerprint = content(first)
+        by_parent = {first.parent_citation_path: first}
+        for copy in rest:
+            original = by_parent.setdefault(copy.parent_citation_path, copy)
+            if (
+                content(copy) != fingerprint
+                or copy.element.get("NODE") != original.element.get("NODE")
+                or copy.authority != original.authority
+            ):
+                logger.warning(
+                    "Skipping ambiguous eCFR section %s CFR %s.%s",
+                    title, cited_part, cited_section,
+                )
+                break
+        else:
+            selected.update(copy.element for copy in by_parent.values())
+    for sec, _, _ in candidates:
+        if (
+            sec.element in selected
+            and (part is None or sec.part == part)
+            and (section is None or sec.section == section)
+        ):
+            yield sec
 
 
 def _capture_ecfr_math_graphics(
@@ -3455,15 +3750,12 @@ def _capture_ecfr_math_graphics(
     if allowed_citation_paths is None:
         graphic_roots = (root,)
     else:
-        part_by_section = _enclosing_part_by_section(root, section_evidence)
         graphic_roots = tuple(
             elem
-            for elem in root.iter("DIV8")
-            if elem.get("TYPE") == "SECTION"
-            and (enclosing := part_by_section.get(elem, (None, None)))
-            and (
+            for elem, placement in _enclosing_part_by_section(root, section_evidence).items()
+            if (
                 selected := _selectable_section_from_element(
-                    title, elem, enclosing[0], evidence=enclosing[1]
+                    title, elem, placement.part, evidence=placement.evidence
                 )
             )
             is not None

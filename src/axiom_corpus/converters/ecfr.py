@@ -27,6 +27,11 @@ from xml.etree import ElementTree as ET
 
 import httpx
 
+from axiom_corpus.corpus.ecfr import (
+    _SECTION_NUMBER_PATTERN,
+    EcfrXmlSection,
+    iter_ecfr_xml_sections,
+)
 from axiom_corpus.models_regulation import (
     CFRCitation,
     Regulation,
@@ -35,6 +40,9 @@ from axiom_corpus.models_regulation import (
 
 # eCFR API base URL
 ECFR_API_BASE = "https://www.ecfr.gov/api/versioner/v1"
+
+# The Regulation model stores parts as integers.
+_NUMERIC_PART_PATTERN = r"0|[1-9][0-9]*"
 
 # Priority CFR titles for tax/benefit analysis
 PRIORITY_TITLES = {
@@ -80,7 +88,7 @@ class ECFRConverter:
         converter = ECFRConverter()
 
         # Fetch a specific section
-        result = converter.fetch("26/1.32")  # EITC regulations
+        result = converter.fetch("26/1.32-2")  # EITC regulations
         print(result.regulation.heading)
 
         # Fetch entire part
@@ -88,8 +96,8 @@ class ECFRConverter:
         for reg in result.regulations:
             print(reg.cfr_cite)
 
-        # Fetch with specific date
-        result = converter.fetch("26/1.32", as_of=date(2024, 1, 1))
+        # Fetch from a historical snapshot (as_of is a datetime.date)
+        result = converter.fetch("26/1.32-2", as_of=as_of)
     """
 
     def __init__(
@@ -163,31 +171,37 @@ class ECFRConverter:
         """Fetch a specific CFR section.
 
         Args:
-            citation_str: Citation like "26/1.32" or "26/1.32-1"
+            citation_str: Citation like "26/1.32-1" or "26/1.401(k)-1"
                          (title/part.section format)
             as_of: Point-in-time date (defaults to current)
 
         Returns:
-            FetchResult with the regulation or error
+            The matching regulation or an error. When distinct source parents
+            publish equivalent copies, all matches are in ``regulations``.
         """
-        # Parse citation: "26/1.32" -> title=26, part=1, section="32"
-        match = re.match(r"(\d+)/(\d+)\.(\d+(?:-\d+)?)", citation_str)
-        if not match:
+        match = re.fullmatch(
+            rf"([0-9]+)/({_NUMERIC_PART_PATTERN})\.({_SECTION_NUMBER_PATTERN})", citation_str
+        )
+        if match is not None:
+            try:
+                title, part = int(match.group(1)), int(match.group(2))
+            except ValueError:
+                match = None
+        if match is None:
             return FetchResult(
                 success=False,
                 error=f"Invalid citation format: {citation_str}. "
-                "Expected format: title/part.section (e.g., 26/1.32)",
+                "Expected format: title/part.section (e.g., 26/1.32-2)",
             )
 
-        title = int(match.group(1))
-        part = int(match.group(2))
         section = match.group(3)
 
         # Build citation
         citation = CFRCitation(title=title, part=part, section=section)
 
         # Fetch the part XML (API doesn't support section-level queries)
-        url = self.get_title_url(title, as_of=as_of, part=part)
+        retrieved_at = date.today()
+        url = self.get_title_url(title, as_of=as_of or retrieved_at, part=part)
 
         try:
             response = self.client.get(url, follow_redirects=True)
@@ -209,10 +223,10 @@ class ECFRConverter:
 
         # Parse XML and find the specific section
         try:
-            regulation = self._parse_section(
-                response.text, title, part, section, url, as_of
+            matches = self._parse_section(
+                response.text, title, part, section, url, as_of, retrieved_at=retrieved_at
             )
-            if regulation is None:
+            if not matches:
                 return FetchResult(  # pragma: no cover
                     success=False,
                     citation=citation,
@@ -223,7 +237,8 @@ class ECFRConverter:
             return FetchResult(
                 success=True,
                 citation=citation,
-                regulation=regulation,
+                regulation=matches[0] if len(matches) == 1 else None,
+                regulations=matches if len(matches) > 1 else [],
                 source_url=url,
             )
         except ET.ParseError as e:  # pragma: no cover
@@ -251,7 +266,8 @@ class ECFRConverter:
             FetchResult with list of regulations
         """
         citation = CFRCitation(title=title, part=part)
-        url = self.get_title_url(title, as_of=as_of, part=part)
+        retrieved_at = date.today()
+        url = self.get_title_url(title, as_of=as_of or retrieved_at, part=part)
 
         try:
             response = self.client.get(url, follow_redirects=True)
@@ -274,7 +290,7 @@ class ECFRConverter:
         # Parse all sections in the part
         try:
             regulations = list(
-                self._parse_part(response.text, title, part, url, as_of)
+                self._parse_part(response.text, title, part, url, as_of, retrieved_at=retrieved_at)
             )
             return FetchResult(
                 success=True,
@@ -306,10 +322,12 @@ class ECFRConverter:
         Yields:
             Regulation objects for each section
         """
-        url = self.get_title_url(title, as_of=as_of)  # pragma: no cover
+        retrieved_at = date.today()
+        snapshot_date = as_of or retrieved_at
+        url = self.get_title_url(title, as_of=snapshot_date)  # pragma: no cover
 
         # Check cache
-        cache_path = self._get_cache_path(title, as_of)  # pragma: no cover
+        cache_path = self._get_cache_path(title, snapshot_date)  # pragma: no cover
         if cache and cache_path.exists():  # pragma: no cover
             xml_content = cache_path.read_text()  # pragma: no cover
         else:
@@ -323,7 +341,9 @@ class ECFRConverter:
                 cache_path.write_text(xml_content)  # pragma: no cover
 
         # Parse all sections
-        yield from self._parse_title(xml_content, title, url, as_of)  # pragma: no cover
+        yield from self._parse_title(
+            xml_content, title, url, as_of, retrieved_at=retrieved_at
+        )  # pragma: no cover
 
     def _get_cache_path(self, title: int, as_of: date | None = None) -> Path:
         """Get the cache file path for a title."""
@@ -338,44 +358,13 @@ class ECFRConverter:
         section: str,
         source_url: str,
         as_of: date | None = None,
-    ) -> Regulation | None:
-        """Parse a specific section from XML content.
-
-        Args:
-            xml_content: Raw XML string
-            title: CFR title number
-            part: Part number
-            section: Section number (e.g., "32" or "32-1")
-            source_url: Source URL for tracking
-            as_of: Point-in-time date
-
-        Returns:
-            Regulation object or None if not found
-        """
-        # Wrap content to ensure valid XML with a root
-        try:
-            root = ET.fromstring(xml_content)
-        except ET.ParseError:  # pragma: no cover
-            # Try wrapping in a root element
-            root = ET.fromstring(f"<root>{xml_content}</root>")  # pragma: no cover
-
-        # Find the section by N attribute (e.g., "§ 1.32-1")
-        target_patterns = [
-            f"§ {part}.{section}",
-            f"§{part}.{section}",
-            f"{part}.{section}",
-        ]
-
-        for div8 in root.iter():
-            if div8.tag == "DIV8" and div8.get("TYPE") == "SECTION":
-                n_attr = div8.get("N", "")
-                for pattern in target_patterns:
-                    if pattern in n_attr:
-                        return self._element_to_regulation(
-                            div8, title, source_url, as_of
-                        )
-
-        return None
+        *,
+        retrieved_at: date | None = None,
+    ) -> list[Regulation]:
+        return list(self._parse_part(
+            xml_content, title, part, source_url, as_of,
+            retrieved_at=retrieved_at, section=section,
+        ))
 
     def _parse_part(
         self,
@@ -384,39 +373,14 @@ class ECFRConverter:
         part: int,
         source_url: str,
         as_of: date | None = None,
+        *,
+        retrieved_at: date | None = None,
+        section: str | None = None,
     ) -> Iterator[Regulation]:
-        """Parse all sections in a part.
-
-        Args:
-            xml_content: Raw XML string
-            title: CFR title number
-            part: Part number
-            source_url: Source URL for tracking
-            as_of: Point-in-time date
-
-        Yields:
-            Regulation objects
-        """
-        try:
-            root = ET.fromstring(xml_content)
-        except ET.ParseError:  # pragma: no cover
-            root = ET.fromstring(f"<root>{xml_content}</root>")  # pragma: no cover
-
-        # Get authority from the part
-        authority = self._extract_authority(root)
-
-        # Find all sections
-        for div8 in root.iter():
-            if div8.tag == "DIV8" and div8.get("TYPE") == "SECTION":
-                try:
-                    reg = self._element_to_regulation(
-                        div8, title, source_url, as_of, authority
-                    )
-                    if reg and reg.citation.part == part:
-                        yield reg
-                except Exception:  # pragma: no cover
-                    # Skip problematic sections
-                    continue  # pragma: no cover
+        yield from self._parse_title(
+            xml_content, title, source_url, as_of,
+            retrieved_at=retrieved_at, part=part, section=section,
+        )
 
     def _parse_title(
         self,
@@ -424,128 +388,46 @@ class ECFRConverter:
         title: int,
         source_url: str,
         as_of: date | None = None,
+        *,
+        retrieved_at: date | None = None,
+        part: int | None = None,
+        section: str | None = None,
     ) -> Iterator[Regulation]:
-        """Parse all sections in a title.
-
-        Args:
-            xml_content: Raw XML string
-            title: CFR title number
-            source_url: Source URL for tracking
-            as_of: Point-in-time date
-
-        Yields:
-            Regulation objects
-        """
-        try:  # pragma: no cover
-            root = ET.fromstring(xml_content)  # pragma: no cover
+        try:
+            root = ET.fromstring(xml_content)
         except ET.ParseError:  # pragma: no cover
-            root = ET.fromstring(f"<root>{xml_content}</root>")  # pragma: no cover
+            root = ET.fromstring(f"<root>{xml_content}</root>")
 
-        # Track current authority by part
-        current_authority = ""  # pragma: no cover
-
-        for elem in root.iter():  # pragma: no cover
-            # Update authority when we enter a new part
-            if elem.tag == "DIV5" and elem.get("TYPE") == "PART":  # pragma: no cover
-                auth_elem = elem.find(".//AUTH")  # pragma: no cover
-                if auth_elem is not None:  # pragma: no cover
-                    current_authority = self._clean_text(  # pragma: no cover
-                        ET.tostring(auth_elem, encoding="unicode", method="text")
-                    )
-                # Extract part number
-                part_n = elem.get("N", "")  # pragma: no cover
-                if part_n.isdigit():  # pragma: no cover
-                    int(part_n)  # pragma: no cover
-
-            # Parse sections
-            if elem.tag == "DIV8" and elem.get("TYPE") == "SECTION":  # pragma: no cover
-                try:  # pragma: no cover
-                    reg = self._element_to_regulation(  # pragma: no cover
-                        elem, title, source_url, as_of, current_authority
-                    )
-                    if reg:  # pragma: no cover
-                        yield reg  # pragma: no cover
-                except Exception:  # pragma: no cover
-                    continue  # pragma: no cover
+        retrieved_at = retrieved_at or date.today()
+        for record in iter_ecfr_xml_sections(
+            root, title, part=str(part) if part is not None else None, section=section,
+        ):
+            if not re.fullmatch(_NUMERIC_PART_PATTERN, record.part):
+                continue
+            try:
+                numeric_part = int(record.part)
+            except ValueError:
+                continue
+            citation = CFRCitation(title=title, part=numeric_part, section=record.section)
+            yield self._element_to_regulation(record, citation, source_url, as_of, retrieved_at)
 
     def _element_to_regulation(
         self,
-        elem: ET.Element,
-        title: int,
+        record: EcfrXmlSection,
+        citation: CFRCitation,
         source_url: str,
-        as_of: date | None = None,
-        authority: str = "",
-    ) -> Regulation | None:
-        """Convert a DIV8 section element to a Regulation.
-
-        Args:
-            elem: DIV8 XML element
-            title: CFR title number
-            source_url: Source URL for tracking
-            as_of: Point-in-time date
-            authority: Authority statement from parent part
-
-        Returns:
-            Regulation object or None
-        """
-        # Extract section info from attributes
-        n_attr = elem.get("N", "")
-        elem.get("NODE", "")
-
-        # Parse part and section from N attribute
-        # Format: "§ 1.32-1" or "1.32-1"
-        section_match = re.search(r"(\d+)\.(\d+(?:-\d+)?)", n_attr)
-        if not section_match:
-            return None  # pragma: no cover
-
-        part = int(section_match.group(1))
-        section = section_match.group(2)
-
-        # Build citation
-        citation = CFRCitation(title=title, part=part, section=section)
-
-        # Extract heading from HEAD element
-        head_elem = elem.find("HEAD")
-        heading = ""
-        if head_elem is not None and head_elem.text:
-            heading = head_elem.text.strip()
-            # Remove section number prefix
-            heading = re.sub(r"^§\s*[\d.-]+\s*", "", heading).rstrip(".")
-
-        # Extract all paragraph text
-        paragraphs = []
-        subsections = []
-
-        for p_elem in elem.findall(".//P"):
-            p_text = self._get_element_text(p_elem)
-            paragraphs.append(p_text)
-
-            # Check for subsection marker
-            subsec_match = re.match(r"^\s*\(([a-zA-Z0-9]+)\)", p_text)
-            if subsec_match:
-                subsec_id = subsec_match.group(1)
-                # Extract heading from italic text
-                heading_match = re.search(r"<I>([^<]+?)\.</I>",
-                    ET.tostring(p_elem, encoding="unicode"))
-                subsec_heading = heading_match.group(1) if heading_match else None
-
-                subsections.append(RegulationSubsection(
-                    id=subsec_id,
-                    heading=subsec_heading,
-                    text=p_text,
-                ))
-
-        full_text = "\n".join(paragraphs)
-
-        # Extract source citation from CITA element
-        cita_elem = elem.find(".//CITA")
-        source = ""
-        if cita_elem is not None:
-            source = self._get_element_text(cita_elem)
-            source = re.sub(r"^\[?TYPE=[^]]*\]?\s*", "", source).strip("[] \n")
+        as_of: date | None,
+        retrieved_at: date,
+    ) -> Regulation:
+        """Project a corpus source record into the converter's regulation model."""
+        subsections = [
+            RegulationSubsection(id=marker, heading=heading, text=text)
+            for marker, heading, text in record.subsections
+        ]
+        source = record.source_citation
 
         # Determine effective date
-        effective = as_of or date.today()
+        effective = as_of or retrieved_at
         # Try to parse from source citation
         date_match = re.search(r"(\w+\.?\s+\d+,\s+\d{4})", source)
         if date_match:
@@ -557,39 +439,23 @@ class ECFRConverter:
 
         # Extract cross-references to statutes
         source_statutes = []
-        auth_match = re.search(r"(\d+)\s*U\.?S\.?C\.?\s*(\d+)", authority)
+        auth_match = re.search(r"(\d+)\s*U\.?S\.?C\.?\s*(\d+)", record.authority)
         if auth_match:
             source_statutes.append(f"{auth_match.group(1)} USC {auth_match.group(2)}")
 
         return Regulation(
             citation=citation,
-            heading=heading,
-            authority=authority or f"{title} U.S.C. 7805",
+            heading=record.heading or "",
+            authority=record.authority,
             source=source,
-            full_text=full_text,
+            full_text=record.body.replace("\n\n", "\n"),
             effective_date=effective,
             subsections=subsections,
             source_statutes=source_statutes,
+            parent_citation_path=record.parent_citation_path,
             source_url=source_url,
-            retrieved_at=date.today(),
+            retrieved_at=retrieved_at,
         )
-
-    def _extract_authority(self, root: ET.Element) -> str:
-        """Extract authority statement from XML."""
-        auth_elem = root.find(".//AUTH")
-        if auth_elem is not None:
-            return self._clean_text(
-                ET.tostring(auth_elem, encoding="unicode", method="text")
-            )
-        return ""  # pragma: no cover
-
-    def _get_element_text(self, elem: ET.Element) -> str:
-        """Get all text content from an element."""
-        return self._clean_text("".join(elem.itertext()))
-
-    def _clean_text(self, text: str) -> str:
-        """Clean text by normalizing whitespace."""
-        return re.sub(r"\s+", " ", text).strip()
 
     # Convenience methods for priority titles
 
@@ -705,7 +571,7 @@ if __name__ == "__main__":
     # Example usage
     import sys
 
-    citation = sys.argv[1] if len(sys.argv) > 1 else "26/1.32"
+    citation = sys.argv[1] if len(sys.argv) > 1 else "26/1.32-2"
     print(f"Fetching {citation}...")
 
     result = fetch_regulation(citation)
