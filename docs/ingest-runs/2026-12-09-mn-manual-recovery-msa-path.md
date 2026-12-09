@@ -20,7 +20,7 @@ An ingest error in the July recovery, not in a selector or the extractor:
 - `manifests/us-mn-combined-manual.yaml` registers `…/msa-revised-sections-2026-01` for the DHS "MSA
   revised sections, issued 01/2026" PDF
   (`https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-073585.pdf`).
-  `us-mn/manual/2026-06-27-mn-dhs-msa-revised-sections-2026-01` holds that PDF (9 rows, provisions
+  `us-mn/manual/2026-06-27-mn-dhs-msa-revised-sections-2026-01` holds that PDF (9 rows: the root and 8 pages; provisions
   sha256 `f8bdc86c…`, signed). No release of rulespec-us's pin line selects it.
 - `us-mn/manual/2026-07-13-recovery`, which every cut of the line selects, holds the whole-manual PDF
   (`dhs-327301.pdf`, sha256 `3f70f7b5…61b5`) twice, 1,354 rows each: once at
@@ -41,6 +41,45 @@ An ingest error in the July recovery, not in a selector or the extractor:
   $1,321.00; and 0020.24: "MSA: The personal needs allowance is $132."
 - The DHS HTML page for 0020.24 (`dDocName=cm_002024`) answers automated clients with a Radware
   CAPTCHA page; it was not passed or bypassed. The PDF above is the official source for $132.
+
+## The 01/2026 PDF is a draft attachment
+
+The first page of `mndhs-073585.pdf` reads "COMBINED MANUAL DESCRIPTION OF CHANGES ATTACHMENT REVISED
+SECTIONS – ISSUED 01/2026", then "DRAFT" and "PROPOSED CHANGES". Its section pages print "ISSUE DATE
+01/2026". So the text this path serves is DHS's draft of the revised sections, not the issued manual
+pages. Comparison of the 7 values the rulespec-us module quotes:
+
+| Value | Draft PDF (this path) | Issued source | Agree |
+| --- | --- | --- | --- |
+| Person living alone | $1,055.00 | $1,055.00 (a) | yes |
+| Person living with others | $755.33 | $755.33 (a) | yes |
+| Married couple living alone | $1,582.00 | $1,582.00 (a) | yes |
+| Married couple living with others | $1,058.00 | $1,058.00 (a) | yes |
+| Pre-1994 couple living alone | $1,597.00 | $1,597.00 (a) | yes |
+| Pre-1994 couple living with others | $1,321.00 | $1,321.00 (a) | yes |
+| Personal needs allowance | $132 | $132 (b) | yes |
+
+(a) Combined Manual 0020.21, "ISSUE DATE 03/2026", as the corpus already holds it in
+`us-mn/manual/2026-09-14-ssi-state-supplement-standards` at `us-mn/manual/dhs/combined-manual/0020-21`
+(signed 2026-09-14). That ingest fetched the DHS page with a browser TLS profile past the publisher's
+Radware challenge (its manifest's `access_note`); this run did not fetch it. On 2026-12-09 the page
+(`…dDocName=cm_002021`) and 0020.24 (`…dDocName=cm_002024`) return the Radware CAPTCHA page to a plain
+client.
+
+(b) Minn. Stat. § 256D.44, subd. 3(g): the MSA standard for these recipients "is the personal needs
+allowance for medical assistance recipients under section 256B.35"
+(https://www.revisor.mn.gov/statutes/cite/256D.44, HTTP 200, sha256 `937d9fc5…6406`). DHS's Minnesota
+Health Care Programs Eligibility Policy Manual, Appendix F, gives the Clothing and Personal Needs Allowance
+as $132 for January 1 to December 31, 2026 (and $137 for 2027)
+(https://hcopub.dhs.state.mn.us/epm/appendix_f.htm, HTTP 200, sha256 `e0ee2515…3e6e`). Both read
+2026-12-09T05:19Z with a plain client.
+
+Result: the corpus text at this path is a draft document; for all 7 values checked it agrees with the
+issued sources. To replace it with issued text, a person should download, in a browser, Combined Manual
+0020.21 and 0020.24 as issued (or a non-draft DHS revised-sections PDF for 01/2026), from
+https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_002021
+and the same address with `dDocName=cm_002024`. A rulespec-us re-point of the module to
+`us-mn/manual/dhs/combined-manual/0020-21` (issued text, already in the corpus) is the other option.
 
 ## Build
 
