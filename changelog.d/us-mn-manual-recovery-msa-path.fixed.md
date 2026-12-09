@@ -1,0 +1,1 @@
+Add `us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix`, the Minnesota manual recovery scope without the 1,354 rows that filed the whole 08/2020 Combined Manual under `us-mn/manual/dhs/combined-manual/msa-revised-sections-2026-01`, the path of the DHS MSA revised sections issued 01/2026.
