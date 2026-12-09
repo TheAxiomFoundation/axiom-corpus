@@ -1,10 +1,12 @@
 import hashlib
 import json
+import re
 from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
+from axiom_corpus.corpus import documents as documents_module
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from scripts.repro.us_co_8_ccr_1403_1_current_edition import (
@@ -146,3 +148,35 @@ def test_3_111_h_carries_both_dated_income_tables(built) -> None:
     assert rows[f"{ROOT_CITATION_PATH}/3.124"].heading == "3.124 PARENT FEES"
     notes = rows[f"{ROOT_CITATION_PATH}/editors-notes"].body or ""
     assert notes.endswith("3.124 P-T eff. 10/15/2026.")
+
+
+def test_line_end_hyphens_close_up_and_keep_the_hyphen(built) -> None:
+    rows = {r.citation_path: r for r in load_provisions(built.provisions_path)}
+    body = rows[f"{ROOT_CITATION_PATH}/3.111"].body or ""
+    assert (
+        "gross income must not exceed eighty-five percent (85%) of the state median income" in body
+    )
+    assert "for one-hundred percent (100%)" in body
+    assert "Each Additional $473.33 $308.50 person 4. Generally" in body
+    # A hyphen-space the PDF prints inside one line stays as printed.
+    assert "sections 25-4- 902 and 25-4-908" in (rows[f"{ROOT_CITATION_PATH}/3.125"].body or "")
+    remaining = [
+        (path, match.group(0))
+        for path, row in rows.items()
+        if _is_rulebook(path)
+        for match in re.finditer(r"\w- \w", row.body or "")
+    ]
+    assert remaining == [
+        (f"{ROOT_CITATION_PATH}/3.125", "4- 9"),
+        (f"{ROOT_CITATION_PATH}/3.126", "e- p"),
+    ]
+
+
+def test_join_line_end_hyphens_rule() -> None:
+    join = documents_module._join_line_end_hyphens
+    assert join(["exceed eighty-", "five percent"]) == "exceed eighty-five percent"
+    assert join(["sections 25-4-", "902 and"]) == "sections 25-4-902 and"
+    assert join(["a hyphen -", "stays"]) == "a hyphen -\nstays"
+    assert join(["ends-", "(b) next"]) == "ends-\n(b) next"
+    assert join(["State- prescribed", "next"]) == "State- prescribed\nnext"
+    assert join(["one-", "two-", "three"]) == "one-two-three"
