@@ -6204,9 +6204,8 @@ def _california_html_table_rows(table: Tag) -> list[str]:
             for cell in row.find_all(["td", "th"])
             if cell.find_parent("tr") is row
         ]
-        line = " | ".join(cell for cell in cells if cell)
-        if line:
-            lines.append(line)
+        if any(cells):
+            lines.append(" | ".join(cells))
     return lines
 
 
