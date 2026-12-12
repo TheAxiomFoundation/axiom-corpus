@@ -283,6 +283,7 @@ def _fetch_docx(
     for attempt in range(1, attempts + 1):
         try:
             resp = client.get(url, timeout=timeout)
+            resp.raise_for_status()
             data = resp.content
             if not data:
                 raise ValueError(f"empty body for {url}")
