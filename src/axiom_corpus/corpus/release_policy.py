@@ -579,8 +579,17 @@ def sha256_file(path: str | Path) -> str:
 def load_content_baseline(path: str | Path) -> ContentBaseline:
     """Parse ``manifests/release-content-baseline.json``; reject anything malformed."""
     where = str(path)
+
+    def unique_object(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        result: dict[str, object] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ReleasePolicyError(f"{where}: the key {key!r} repeats in one JSON object")
+            result[key] = value
+        return result
+
     try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        data = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=unique_object)
     except json.JSONDecodeError as exc:
         raise ReleasePolicyError(f"{where}: {exc}") from exc
     data = _require_mapping(data, where)
