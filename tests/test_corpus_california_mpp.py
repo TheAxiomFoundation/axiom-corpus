@@ -4,8 +4,10 @@ import json
 import zipfile
 from datetime import date
 from io import BytesIO
+from unittest.mock import Mock
 
 import pytest
+import requests
 
 from axiom_corpus.corpus import california_mpp
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
@@ -169,9 +171,70 @@ def test_parse_mpp_sections_falls_back_to_first_paragraph_without_body_marker():
     assert sections[0].title == "Application Process"
 
 
+def _mpp_response(status, body):
+    response = requests.Response()
+    response.status_code = status
+    response.url = "https://example.invalid/manual.docx"
+    response.raw = BytesIO(body)
+    return response
+
+
+@pytest.mark.parametrize("status", [404, 429, 500])
+def test_fetch_docx_rejects_http_errors_without_caching(tmp_path, status):
+    cache = tmp_path / "manual.docx"
+    client = Mock(spec=requests.Session)
+    errors = [_mpp_response(status, b"error page") for _ in range(2)]
+    client.get.side_effect = errors
+
+    with pytest.raises(RuntimeError, match=f"after 2 attempts: {status}"):
+        california_mpp._fetch_docx(
+            client, url=errors[0].url, timeout=12, attempts=2, cache_path=cache, delay_seconds=0
+        )
+
+    assert client.get.call_count == 2
+    assert all(error.raw.tell() == 0 for error in errors)
+    assert not cache.exists()
+
+
+@pytest.mark.parametrize("retry", [False, True])
+def test_fetch_docx_caches_successful_response(tmp_path, retry):
+    cache = tmp_path / "manual.docx"
+    client = Mock(spec=requests.Session)
+    success = _mpp_response(200, b"fake-docx")
+    client.get.side_effect = [_mpp_response(500, b"error page"), success] if retry else [success]
+
+    data = california_mpp._fetch_docx(
+        client, url=success.url, timeout=12, attempts=2, cache_path=cache, delay_seconds=0
+    )
+
+    assert client.get.call_count == (2 if retry else 1)
+    assert data == cache.read_bytes() == b"fake-docx"
+
+
+def test_fetch_docx_uses_existing_cache_without_request(tmp_path):
+    cache = tmp_path / "manual.docx"
+    cache.write_bytes(b"cached-docx")
+    client = Mock(spec=requests.Session)
+
+    data = california_mpp._fetch_docx(
+        client,
+        url="https://example.invalid/manual.docx",
+        timeout=12,
+        attempts=2,
+        cache_path=cache,
+        delay_seconds=0,
+    )
+
+    assert data == b"cached-docx"
+    client.get.assert_not_called()
+
+
 def test_extract_california_mpp_calfresh_writes_artifacts(monkeypatch, tmp_path):
     class Response:
         content = b"fake-docx"
+
+        def raise_for_status(self):
+            pass
 
     class Session:
         def get(self, url, *, timeout):
