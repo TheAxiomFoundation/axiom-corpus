@@ -43,7 +43,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Iterable, Mapping
+from collections.abc import Hashable, Iterable, Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -350,10 +350,46 @@ def _sorted_unique_scopes(labels: list[str], where: str) -> None:
         )
 
 
+class _PolicySafeLoader(yaml.SafeLoader):
+    """Reject repeated keys in each mapping, as the selector lineage loader does."""
+
+    def flatten_mapping(self, node: yaml.MappingNode) -> None:
+        # PyYAML removes merge keys while flattening, including in merge sources.
+        merges = [key for key, _ in node.value if key.tag == "tag:yaml.org,2002:merge"]
+        if len(merges) > 1:
+            raise ReleasePolicyError(
+                f"line {merges[1].start_mark.line + 1}: the key '<<' repeats in one mapping"
+            )
+        super().flatten_mapping(node)
+
+    def construct_mapping(self, node: yaml.MappingNode, deep: bool = False) -> dict[Hashable, Any]:
+        mapping = super().construct_mapping(node, deep=deep)
+        # The flattened node retains every pair, even when the dict lost a value
+        # to an explicit key that also came from a merge.
+        if len(mapping) != len(node.value):
+            seen: set[Hashable] = set()
+            for key_node, _ in node.value:
+                key = self.construct_object(key_node, deep=deep)  # type: ignore[no-untyped-call]
+                if key in seen:
+                    raise ReleasePolicyError(
+                        f"line {key_node.start_mark.line + 1}: the key {key!r} repeats in one mapping"
+                    )
+                seen.add(key)
+        return mapping
+
+
+def _load_policy_yaml(path: str | Path) -> Mapping[str, Any]:
+    try:
+        loaded = yaml.load(Path(path).read_text(encoding="utf-8"), Loader=_PolicySafeLoader)
+    except ReleasePolicyError as exc:
+        raise ReleasePolicyError(f"{path}: {exc}") from exc
+    return _require_mapping(loaded, str(path))
+
+
 def load_withdrawn_scopes(path: str | Path) -> dict[ScopeKey, WithdrawnScope]:
     """Parse ``manifests/withdrawn-scopes.yaml``; reject anything malformed."""
     where = str(path)
-    data = _require_mapping(yaml.safe_load(Path(path).read_text(encoding="utf-8")), where)
+    data = _load_policy_yaml(path)
     if set(data) - _WITHDRAWN_FIELDS:
         raise ReleasePolicyError(
             f"{where}: unsupported fields {sorted(set(data) - _WITHDRAWN_FIELDS)}"
@@ -470,7 +506,7 @@ def load_reviewed_empty(path: str | Path) -> dict[ScopeKey, ReviewedEmptyScope]:
     jurisdiction and document class, with a known reason and a note.
     """
     where = str(path)
-    data = _require_mapping(yaml.safe_load(Path(path).read_text(encoding="utf-8")), where)
+    data = _load_policy_yaml(path)
     if set(data) != _REVIEWED_FIELDS:
         raise ReleasePolicyError(f"{where}: fields must be {sorted(_REVIEWED_FIELDS)}")
     if data["schema_version"] != REVIEWED_EMPTY_SCHEMA:
