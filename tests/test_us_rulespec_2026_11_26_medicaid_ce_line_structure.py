@@ -1,11 +1,18 @@
 from __future__ import annotations
 
+import builtins
+import io
 import json
+import os
 import re
+import runpy
+import sys
 from base64 import b64decode
 from collections.abc import Callable, Mapping
 from hashlib import sha256
 from pathlib import Path
+from typing import Any
+from unittest.mock import Mock
 
 import pytest
 
@@ -31,6 +38,7 @@ from scripts.repro.us_rulespec_2026_11_26_medicaid_ce_line_structure import (
 MakeCheckout = Callable[[str, Mapping[str, Mapping[str, object]]], Path]
 
 ROOT = Path(__file__).resolve().parents[1]
+SCRIPT = ROOT / "scripts/repro/us_rulespec_2026_11_26_medicaid_ce_line_structure.py"
 CORPUS = ROOT / "data/corpus"
 RELEASE_DIR = ROOT / "manifests/releases"
 
@@ -125,6 +133,27 @@ def test_reproducer_constants_are_the_expected_swaps() -> None:
     assert {base: (base[0], base[1], version) for base, version in REPLACE.items()} == SWAPS
 
 
+@pytest.fixture
+def forbid_output_files(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Catch even an identical rewrite before the file opens. Git uses existing pipe fds."""
+    open_file, open_fd = io.open, os.open
+
+    def read_only(file: Any, mode: str = "r", *args: Any, **kwargs: Any) -> Any:
+        if not isinstance(file, int) and set(mode).intersection("wax+"):
+            pytest.fail(f"attempted output to {file}")
+        return open_file(file, mode, *args, **kwargs)
+
+    def read_only_fd(path: Any, flags: int, *args: Any, **kwargs: Any) -> int:
+        if flags & (os.O_WRONLY | os.O_RDWR | os.O_CREAT | os.O_TRUNC | os.O_APPEND):
+            pytest.fail(f"attempted output to {path}")
+        return open_fd(path, flags, *args, **kwargs)
+
+    monkeypatch.setattr(builtins, "open", read_only)
+    monkeypatch.setattr(io, "open", read_only)
+    monkeypatch.setattr(os, "open", read_only_fd)
+
+
+@pytest.mark.usefixtures("forbid_output_files")
 def test_reproducer_prints_the_committed_selector(
     capsysbinary: pytest.CaptureFixture[bytes],
 ) -> None:
@@ -133,6 +162,48 @@ def test_reproducer_prints_the_committed_selector(
     assert render_release(release_dir=RELEASE_DIR) == committed
     main()
     assert capsysbinary.readouterr().out == committed.encode("utf-8")
+
+
+@pytest.mark.usefixtures("forbid_output_files")
+@pytest.mark.parametrize("args", [["--release-dir", "X"], ["--unknown"], ["stray"]])
+def test_reproducer_rejects_arguments_before_rendering(
+    args: list[str], monkeypatch: pytest.MonkeyPatch, capsysbinary: pytest.CaptureFixture[bytes]
+) -> None:
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT), *args])
+    load = Mock(side_effect=AssertionError("started rendering"))
+    monkeypatch.setattr(ReleaseManifest, "load", load)
+    with pytest.raises(SystemExit) as exc:
+        runpy.run_path(str(SCRIPT), run_name="__main__")
+    assert exc.value.code == 2
+    assert capsysbinary.readouterr().out == b""
+    load.assert_not_called()
+
+
+@pytest.mark.usefixtures("forbid_output_files")
+def test_reproducer_finishes_short_writes(monkeypatch: pytest.MonkeyPatch) -> None:
+    committed = tracked_selector_text(RELEASE_DIR, EXPECTED_RELEASE)
+    assert committed is not None
+    output = io.BytesIO()
+    stdout = Mock()
+    stdout.buffer.write.side_effect = lambda data: output.write(data[:997])
+    monkeypatch.setattr(sys, "stdout", stdout)
+    monkeypatch.setattr(sys, "argv", [str(SCRIPT)])
+    runpy.run_path(str(SCRIPT), run_name="__main__")
+    assert output.getvalue() == committed.encode("utf-8")
+
+
+@pytest.mark.usefixtures("forbid_output_files")
+@pytest.mark.parametrize("failure", [0, None, BrokenPipeError()])
+def test_reproducer_fails_on_incomplete_output(
+    failure: int | None | OSError, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stdout = Mock()
+    # A third attempt exhausts the iterator and fails the test instead of hanging.
+    stdout.buffer.write.side_effect = [7, failure]
+    monkeypatch.setattr(sys, "stdout", stdout)
+    with pytest.raises(OSError):
+        main()
+    assert stdout.buffer.write.call_count == 2
 
 
 def test_render_release_writes_no_selector_and_refuses_a_base_that_is_not_the_committed_one(
