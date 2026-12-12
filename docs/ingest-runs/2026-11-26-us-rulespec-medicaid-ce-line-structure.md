@@ -58,9 +58,10 @@ it.
 - The reproducer matches the committed selector byte for byte. The test pins the base, both swaps, the
   row counts, the selector's digest and the description's publish-only sentence as literals, so a
   change to the reproducer cannot also change what the test checks for them.
-- The reproducer writes no file. In a checkout's `manifests/releases`, the composer refuses a base whose
-  parsed manifest differs from the one committed at `HEAD`, and a cut that is not the committed selector
-  byte for byte.
+- The reproducer takes no arguments, prints the selector to stdout and opens no output file.
+  With any argument, it exits with status 2 before rendering and leaves stdout empty.
+  In a checkout's `manifests/releases`, the composer checks the parsed base against `HEAD` and
+  requires the new cut to match the committed selector byte for byte.
 - The selector equals the base with exactly the two swaps, stays sorted, and holds every scope of the
   pin or the successor the two tables above name.
 - Each successor has an ingest manifest in the form of an ed25519 attestation and a lock that names the
