@@ -60,6 +60,35 @@ class TestCFRParser:
         assert "earned income means" in section.full_text
         assert "wages, salaries, tips" in section.full_text
 
+    def test_xml_character_references_preserve_source_text(self):
+        from axiom_corpus.parsers.cfr import parse_section
+
+        xml = (
+            '<DIV8 N="1.1" NODE="26:1" TYPE="SECTION">'
+            "<HEAD>Example</HEAD>"
+            "<P>(a) <I>Inputs &amp; bounds.</I> "
+            "A &lt; B &amp; C &gt; D; literal &amp;lt;tag&amp;gt;.</P>"
+            "<CITA>[Alpha &amp; Beta]</CITA>"
+            "</DIV8>"
+        )
+        section = parse_section(xml)
+        assert section.full_text == "(a) Inputs & bounds. A < B & C > D; literal &lt;tag&gt;."
+        assert section.subsections[0].text == section.full_text
+        assert section.subsections[0].heading == "Inputs & bounds"
+        assert section.source == "Alpha & Beta"
+
+    def test_numeric_references_and_literal_markup(self):
+        from axiom_corpus.parsers.cfr import parse_section
+
+        section = parse_section(
+            '<DIV8 N="1.1" NODE="26:1" TYPE="SECTION">'
+            "<P>(a) <I>&lt;tag&gt; &#38; &amp;lt;.</I> A &#x3C; B.</P>"
+            "<P>Ordinary   text.</P>"
+            "</DIV8>"
+        )
+        assert section.subsections[0].heading == "<tag> & &lt;"
+        assert section.full_text == "(a) <tag> & &lt;. A < B.\nOrdinary text."
+
     def test_parse_section_subsections(self):
         """Subsections are parsed from paragraph structure."""
         from axiom_corpus.parsers.cfr import parse_section
@@ -89,6 +118,15 @@ class TestCFRParser:
 
 class TestCFRPartParser:
     """Tests for parsing CFR parts with authority."""
+
+    def test_part_authority_character_references(self):
+        from axiom_corpus.parsers.cfr import parse_part
+
+        part = parse_part(
+            '<DIV5 TYPE="PART"><AUTH>Alpha &amp; Beta</AUTH>' + SAMPLE_SECTION_XML + "</DIV5>"
+        )
+        assert part["authority"] == "Alpha & Beta"
+        assert part["sections"][0].authority == "Alpha & Beta"
 
     def test_parse_part_with_authority(self):
         """Parse part to extract authority statement."""
@@ -153,7 +191,7 @@ class TestCFRTitleParser:
         <DIV1 N="1" NODE="26:1" TYPE="TITLE">
         <DIV5 N="1" NODE="26:1.0.1.1.1" TYPE="PART">
         <HEAD>PART 1</HEAD>
-        <AUTH><HED>Authority:</HED><PSPACE>26 U.S.C. 7805</PSPACE></AUTH>
+        <AUTH><HED>Authority: </HED><PSPACE>26 U.S.C. 7805 &amp; 32</PSPACE></AUTH>
         {SAMPLE_SECTION_XML}
         </DIV5>
         </DIV1>
@@ -164,6 +202,7 @@ class TestCFRTitleParser:
         sections = list(parser.iter_sections())
         assert len(sections) >= 1
         assert sections[0].citation.section == "32-1"
+        assert sections[0].authority == "Authority: 26 U.S.C. 7805 & 32"
 
 
 class TestParagraphParsing:
