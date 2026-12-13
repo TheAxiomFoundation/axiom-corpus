@@ -88,6 +88,8 @@ def test_section_is_kept_whole(title: int, marker: str, section: str, subsection
         ("1395w-4 Federal", "1395w-4"),
         ("1320a-7 U.S. Citizenship", "1320a-7"),
         ("1320a-7 FR Doc. 1", "1320a-7"),
+        ("1396r-8\nStat. Auth.: ORS 413", "1396r-8"),
+        ("1320b-7 Federal funds", "1320b-7"),
         ("1396 (2018)", "1396"),
     ],
 )
@@ -138,6 +140,11 @@ def test_a_hyphen_between_two_full_citations_keeps_both() -> None:
         "42USC 1397",
         "42 C. F. R. 435",
         "85 F.R. 1",
+        "85 Fed. Reg. at 12,345",
+        "85 Fed.  Reg. 1",
+        "85 Fed.\r\nReg. No. 12",
+        "85 Federal Register 1",
+        "85 FR, at 12",
     ],
 )
 def test_a_section_stops_at_a_hyphen_before_another_citation(following: str) -> None:
@@ -189,6 +196,12 @@ def test_subsections_belong_to_the_first_section(
         ("32, subsection (a)(1)", "a/1"),
         ("32, subsec. (a)(10)(A)", "a/10/A"),
         ("32 Subsections (a)", "a"),
+        ("32, subsect. (a)(1)", "a/1"),
+        ("32, subd. (a)(10)(A)", "a/10/A"),
+        ("32, Subdiv. (a)", "a"),
+        ("32, sub-sec. (a), sub-par. (1)", "a/1"),
+        ("32(a), subd. (b)", "a"),
+        ("32(a) \xb6\xb6 (1)", "a/1"),
         ("32, (a)(1)", "a/1"),
         ("32(a), paragraph (1)", "a/1"),
         ("32(a) par. (1), subparagraph (A), cl. (i), subclause (I)", "a/1/A/i/I"),
@@ -221,7 +234,9 @@ def test_parsers_accept_every_spelling_of_usc(written: str) -> None:
     assert Statute.parse_citation(written)["section"] == "32"
 
 
-@pytest.mark.parametrize("filler", [" ", ", ", "(", "(a)", ", subsection ", ", par.", "a", "-1"])
+@pytest.mark.parametrize(
+    "filler", [" ", ", ", "(", "(a)", ", subsection ", ", par.", "a", "-1", "psub"]
+)
 def test_long_malformed_text_is_read_quickly(filler: str) -> None:
     text = "42 U.S.C. 1396" + filler * 20_000 + "x"
     started = time.perf_counter()
