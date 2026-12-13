@@ -158,10 +158,45 @@ class TestHTMLSourceParsing:
         content = soup.find("div")
         source = HTMLSource(_make_config())
         subs = source._parse_subsections(content)
-        assert len(subs) >= 2
+        assert [(sub.identifier, sub.text) for sub in subs] == [
+            ("a", "First subsection text here."),
+            ("b", "Second subsection text here."),
+            ("1", "Numbered paragraph."),
+        ]
 
 
 class TestHTMLSourceFetching:
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            (
+                "(a) The amount is 250 dollars. (1) First numbered rule. (2) Second numbered rule.",
+                [
+                    ("a", "The amount is 250 dollars."),
+                    ("1", "First numbered rule."),
+                    ("2", "Second numbered rule."),
+                ],
+            ),
+            (
+                "(11) 250 dollars per month. (12) Pay within 30 days.",
+                [("11", "250 dollars per month."), ("12", "Pay within 30 days.")],
+            ),
+            ("(a) First. (b) Last.", [("a", "First."), ("b", "Last.")]),
+            ("(A) First. (iv) Last.", [("A", "First."), ("iv", "Last.")]),
+            ("No subsection markers.", []),
+        ],
+    )
+    @patch.object(HTMLSource, "_get")
+    def test_get_section_subsections(self, mock_get, text, expected):
+        mock_get.return_value.text = f'<div class="section-content">{text}</div>'
+        source = HTMLSource(_make_config())
+
+        result = source.get_section("orc", "5747.02")
+
+        assert result is not None
+        assert result.text == text
+        assert [(sub.identifier, sub.text) for sub in result.subsections] == expected
+
     @patch.object(HTMLSource, "_get")
     def test_get_section_success(self, mock_get):
         mock_response = MagicMock()

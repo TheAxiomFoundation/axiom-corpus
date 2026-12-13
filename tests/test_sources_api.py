@@ -125,7 +125,38 @@ class TestNYLegislationSource:
         source = NYLegislationSource()
         text = "(a) General rule applies. (b) Exceptions exist."
         subs = source._parse_subsections(text)
-        assert len(subs) >= 1
+        assert [(sub.identifier, sub.text) for sub in subs] == [
+            ("a", "General rule applies."),
+            ("b", "Exceptions exist."),
+        ]
+
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            (
+                "(a) The amount is 250 dollars. (1) First numbered rule. (2) Second numbered rule.",
+                [
+                    ("a", "The amount is 250 dollars."),
+                    ("1", "First numbered rule."),
+                    ("2", "Second numbered rule."),
+                ],
+            ),
+            ("(11) First. (12) Last.", [("11", "First."), ("12", "Last.")]),
+            ("(a) First. (b) Last.", [("a", "First."), ("b", "Last.")]),
+            ("(A) First. (iv) Last.", []),
+            ("No subsection markers.", []),
+        ],
+    )
+    @patch.object(NYLegislationSource, "_api_get")
+    def test_get_section_subsections(self, mock_api_get, text, expected):
+        mock_api_get.return_value = {"result": {"title": "Fixture", "text": text}}
+        source = NYLegislationSource()
+
+        result = source.get_section("TAX", "601")
+
+        assert result is not None
+        assert result.text == text
+        assert [(sub.identifier, sub.text) for sub in result.subsections] == expected
 
     @patch.object(NYLegislationSource, "_api_get")
     def test_list_sections(self, mock_api_get):

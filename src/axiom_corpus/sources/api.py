@@ -126,7 +126,8 @@ class NYLegislationSource(APISource):
     def _parse_subsections(self, text: str) -> list[StatuteSubsection]:
         """Parse subsections from NY statute text."""
         subsections = []
-        pattern = r"\(([a-z]|\d+)\)\s*([^(]+?)(?=\([a-z]|\d+\)|$)"
+        marker_pattern = r"[a-z]|\d+"
+        pattern = rf"\(({marker_pattern})\)(.*?)(?=\((?:{marker_pattern})\)|$)"
 
         for match in re.finditer(pattern, text, re.DOTALL):
             marker = match.group(1)

@@ -83,8 +83,8 @@ class HTMLSource(StatuteSource):
         subsections = []
         text = content.get_text(separator="\n", strip=True)
 
-        # Common subsection pattern
-        pattern = r"\(([a-zA-Z]|\d+|[ivx]+)\)\s*([^(]+?)(?=\([a-zA-Z]|\d+|[ivx]+\)|$)"
+        marker_pattern = r"[a-zA-Z]|\d+|[ivx]+"
+        pattern = rf"\(({marker_pattern})\)(.*?)(?=\((?:{marker_pattern})\)|$)"
 
         for match in re.finditer(pattern, text, re.DOTALL):
             marker = match.group(1)
