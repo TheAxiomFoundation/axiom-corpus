@@ -5,6 +5,7 @@ import pytest
 from axiom_corpus.citations.extractor import extract_all
 from axiom_corpus.models import Citation
 from axiom_corpus.models_statute import Statute
+from axiom_corpus.parsers.us.statutes import USLMParser
 
 
 @pytest.mark.parametrize(
@@ -66,6 +67,13 @@ def test_section_is_kept_whole(title: int, marker: str, section: str, subsection
         ("1396aor", "1396a"),
         ("401note", "401"),
         ("401NOTE", "401"),
+        ("7801etseq.", "7801"),
+        ("1397aaet seq.", "1397aa"),
+        ("1397aaNOTE", "1397aa"),
+        ("1396r-6and", "1396r-6"),
+        ("1396nnote", "1396n"),
+        ("1396through", "1396"),
+        ("1397aA", "1397a"),
     ],
 )
 def test_reference_stops_after_first_section(written: str, section: str) -> None:
@@ -88,6 +96,65 @@ def test_ranges_in_prose() -> None:
     assert [body[ref.start_offset : ref.end_offset] for ref in refs] == [r.raw_text for r in refs]
 
 
-def test_parsers_ignore_case() -> None:
-    assert Citation.from_string("26 usc 32").section == "32"
-    assert Statute.parse_citation("26 usc 32")["section"] == "32"
+def test_a_hyphen_between_two_full_citations_keeps_both() -> None:
+    body = "See 42 U.S.C. 1396-42 U.S.C. 1397aa(b) and 26 U.S.C. 1-7 U.S.C. 2011."
+    refs = extract_all(body)
+    assert [(ref.raw_text, ref.target_citation_path) for ref in refs] == [
+        ("42 U.S.C. 1396", "us/statute/42/1396"),
+        ("42 U.S.C. 1397aa(b)", "us/statute/42/1397aa/b"),
+        ("26 U.S.C. 1", "us/statute/26/1"),
+        ("7 U.S.C. 2011", "us/statute/7/2011"),
+    ]
+    assert [body[ref.start_offset : ref.end_offset] for ref in refs] == [r.raw_text for r in refs]
+    assert Citation.from_string("42 USC 1396-42 USC 1397") == Citation(title=42, section="1396")
+
+
+@pytest.mark.parametrize(
+    ("written", "section", "subsection"),
+    [
+        ("1396-1396v(a)", "1396", None),
+        ("1397aa-1397mm(a)(1)", "1397aa", None),
+        ("1395w-101-1395w-154(a)", "1395w-101", None),
+        ("1396(a)-1396v(b)", "1396", "a"),
+        ("1396a(a)(10)(A) and (b)", "1396a", "a/10/A"),
+        ("1396r-6 (a) (1)", "1396r-6", "a/1"),
+        ("1397aa(a", "1397aa", None),
+    ],
+)
+def test_subsections_belong_to_the_first_section(
+    written: str, section: str, subsection: str | None
+) -> None:
+    text = f"42 U.S.C. {written}"
+    assert Citation.from_string(text) == Citation(title=42, section=section, subsection=subsection)
+    parsed = Statute.parse_citation(text)
+    assert (parsed["section"], parsed["subsection_path"]) == (section, subsection)
+
+    (ref,) = extract_all(f"See {text}.")
+    assert ref.target_citation_path == "/".join(
+        filter(None, ["us/statute/42", section, subsection])
+    )
+
+
+@pytest.mark.parametrize(
+    "written", ["26 usc 32", "26USC32", "26 U.S.C.32", " 26 u. s. c. \xa7 32 "]
+)
+def test_parsers_accept_every_spelling_of_usc(written: str) -> None:
+    assert Citation.from_string(written) == Citation(title=26, section="32")
+    assert Statute.parse_citation(written)["section"] == "32"
+
+
+def test_uslm_links_keep_the_whole_section(tmp_path) -> None:
+    namespace = "http://xml.house.gov/schemas/uslm/1.0"
+    links = ["/us/usc/t42/s1395ss", "/us/usc/t42/s300gg-91/a", "/us/usc/t26/s32", "/us/pl/1/2"]
+    path = tmp_path / "usc.xml"
+    path.write_text(
+        f'<section xmlns="{namespace}">'
+        + "".join(f'<ref href="{h}"/>' for h in links)
+        + "</section>"
+    )
+    parser = USLMParser(path)
+    assert sorted(parser._extract_references(parser.tree.getroot())) == [
+        "26 USC 32",
+        "42 USC 1395ss",
+        "42 USC 300gg-91",
+    ]
