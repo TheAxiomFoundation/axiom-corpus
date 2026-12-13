@@ -300,31 +300,53 @@ class TestStatuteSource:
         statutes = list(source.download_code("TAX"))
         assert len(statutes) == 2
 
-    def test_download_jurisdiction(self):
+    @pytest.mark.parametrize(
+        "configured, options, expected_codes, expected_sections",
+        [
+            pytest.param(["B", "A"], {"codes": []}, [], [], id="empty-selection"),
+            pytest.param(["B", "A"], {}, ["B", "A"], ["1", "2"], id="omitted"),
+            pytest.param(["B", "A"], {"codes": None}, ["B", "A"], ["1", "2"], id="none"),
+            pytest.param(
+                ["A", "B", "C"], {"codes": ["C", "A"]}, ["C", "A"], ["1", "2"], id="subset"
+            ),
+            pytest.param([], {}, [], [], id="empty-config"),
+            pytest.param(
+                ["B", "A"], {"max_sections_per_code": 1}, ["B", "A"], ["1"], id="per-code-limit"
+            ),
+        ],
+    )
+    def test_download_jurisdiction(self, configured, options, expected_codes, expected_sections):
         config = SourceConfig(
             jurisdiction="test",
             name="Test",
             source_type="html",
-            base_url="https://example.com",
-            codes={"TAX": "Tax", "EDN": "Education"},
+            base_url="https://example.invalid",
+            codes={code: f"Code {code}" for code in configured},
         )
+        listed_codes = []
+        requested_sections = []
 
         class ConcreteSource(StatuteSource):
             def get_section(self, code, section, **kwargs):
+                requested_sections.append((code, section))
                 return self._create_statute(
                     code=code,
                     section=section,
                     title=f"Section {section}",
                     text="text",
-                    source_url="https://example.com",
+                    source_url=self.config.base_url,
                 )
 
             def list_sections(self, code, **kwargs):
-                yield "1"
+                listed_codes.append(code)
+                return iter(["1", "2"])
 
         source = ConcreteSource(config)
-        statutes = list(source.download_jurisdiction())
-        assert len(statutes) == 2
+        statutes = list(source.download_jurisdiction(**options))
+        expected = [(code, section) for code in expected_codes for section in expected_sections]
+        assert listed_codes == expected_codes
+        assert requested_sections == expected
+        assert [(statute.code, statute.section) for statute in statutes] == expected
 
 
 class TestLoadSource:
