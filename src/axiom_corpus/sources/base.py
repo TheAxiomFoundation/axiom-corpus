@@ -12,14 +12,27 @@ Source Types:
 - BulkSource: Bulk downloads (CA, some federal)
 """
 
+import re
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from datetime import datetime
+from string import ascii_lowercase
 
 import httpx
 
 from axiom_corpus.models_statute import Statute, StatuteSubsection
+
+# Subsection markers: 12, a, aa, xlix, and inserted forms such as a-1, e.1, 1-a and 5b.
+# Only the same letter repeats, so "(or)" and "(if)" in prose do not match. Suffixes stop
+# at two digits, so bill numbers such as "(H.4216)" do not match either.
+_LETTER = "|".join(f"{letter}+" for letter in ascii_lowercase)
+_ROMAN = r"(?:x?l)?[ivx]+|xl"
+_MARKER = rf"(?:(?:{_LETTER}|{_ROMAN})\d{{0,2}}|\d+(?:-?[a-z])?)(?:[-.]\d{{1,2}})*"
+# A marker in parentheses, then its text up to the next marker.
+SUBSECTION_PATTERN = re.compile(
+    rf"\(({_MARKER})\)(.*?)(?=\({_MARKER}\)|$)", re.DOTALL | re.IGNORECASE
+)
 
 
 @dataclass
