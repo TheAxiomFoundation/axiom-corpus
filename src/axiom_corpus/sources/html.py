@@ -11,7 +11,7 @@ import httpx
 from bs4 import BeautifulSoup
 
 from axiom_corpus.models_statute import Statute, StatuteSubsection
-from axiom_corpus.sources.base import StatuteSource
+from axiom_corpus.sources.base import SUBSECTION_PATTERN, StatuteSource
 
 
 class HTMLSource(StatuteSource):
@@ -78,15 +78,12 @@ class HTMLSource(StatuteSource):
     def _parse_subsections(self, content: BeautifulSoup) -> list[StatuteSubsection]:
         """Parse subsections using common patterns.
 
-        Handles markers like (a), (1), (A), (i).
+        Handles markers like (a), (1), (A), (i), (II), (aa), (a-1).
         """
         subsections = []
         text = content.get_text(separator="\n", strip=True)
 
-        marker_pattern = r"[a-zA-Z]|\d+|[ivx]+"
-        pattern = rf"\(({marker_pattern})\)(.*?)(?=\((?:{marker_pattern})\)|$)"
-
-        for match in re.finditer(pattern, text, re.DOTALL):
+        for match in SUBSECTION_PATTERN.finditer(text):
             marker = match.group(1)
             content_text = match.group(2).strip()
             if content_text:

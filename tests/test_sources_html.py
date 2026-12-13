@@ -164,6 +164,25 @@ class TestHTMLSourceParsing:
             ("1", "Numbered paragraph."),
         ]
 
+    @pytest.mark.parametrize(
+        "markers",
+        [
+            "i ii iii iv xi xl xlix lii",
+            "I II III IV XI XL",
+            "h z aa bbb H Z AA",
+            "a a-1 c3 d-7.1 e.1 D-20.5 III.5",
+            "1 1-a 2.5 5b 1A",
+        ],
+    )
+    def test_parse_subsections_markers(self, markers):
+        from bs4 import BeautifulSoup
+
+        expected = [(marker, f"Text {marker}.") for marker in markers.split()]
+        text = " ".join(f"({marker}) {content}" for marker, content in expected)
+        content = BeautifulSoup(text, "html.parser")
+        subs = HTMLSource(_make_config())._parse_subsections(content)
+        assert [(sub.identifier, sub.text) for sub in subs] == expected
+
 
 class TestHTMLSourceFetching:
     @pytest.mark.parametrize(
@@ -182,7 +201,15 @@ class TestHTMLSourceFetching:
                 [("11", "250 dollars per month."), ("12", "Pay within 30 days.")],
             ),
             ("(a) First. (b) Last.", [("a", "First."), ("b", "Last.")]),
-            ("(A) First. (iv) Last.", [("A", "First."), ("iv", "Last.")]),
+            (
+                "(a) Pay (including wages) counts. (b) Sick (ill) or (if) absent.",
+                [
+                    ("a", "Pay (including wages) counts."),
+                    ("b", "Sick (ill) or (if) absent."),
+                ],
+            ),
+            ("(a)(1) Nested text. (2) Second.", [("1", "Nested text."), ("2", "Second.")]),
+            ("(A) First\nline. (iv) Last.", [("A", "First\nline."), ("iv", "Last.")]),
             ("No subsection markers.", []),
         ],
     )

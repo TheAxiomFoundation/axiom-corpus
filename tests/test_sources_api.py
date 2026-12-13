@@ -131,6 +131,16 @@ class TestNYLegislationSource:
         ]
 
     @pytest.mark.parametrize(
+        "markers",
+        ["i ii iii iv xi xl xlix lii", "h z aa bbb A II", "a a-1 c3 d-7.1 e.1", "1 1-a 2.5 5b"],
+    )
+    def test_parse_subsections_markers(self, markers):
+        expected = [(marker, f"Text {marker}.") for marker in markers.split()]
+        text = " ".join(f"({marker}) {content}" for marker, content in expected)
+        subs = NYLegislationSource()._parse_subsections(text)
+        assert [(sub.identifier, sub.text) for sub in subs] == expected
+
+    @pytest.mark.parametrize(
         ("text", "expected"),
         [
             (
@@ -143,7 +153,19 @@ class TestNYLegislationSource:
             ),
             ("(11) First. (12) Last.", [("11", "First."), ("12", "Last.")]),
             ("(a) First. (b) Last.", [("a", "First."), ("b", "Last.")]),
-            ("(A) First. (iv) Last.", []),
+            (
+                "(a) First line\ncontinues. (b) Last.",
+                [("a", "First line\ncontinues."), ("b", "Last.")],
+            ),
+            (
+                "(a) Pay (including wages) counts. (b) Sick (ill) or (if) absent.",
+                [
+                    ("a", "Pay (including wages) counts."),
+                    ("b", "Sick (ill) or (if) absent."),
+                ],
+            ),
+            ("(a)(1) Nested text. (2) Second.", [("1", "Nested text."), ("2", "Second.")]),
+            ("(A) First (H.4216). (iv) Last.", [("A", "First (H.4216)."), ("iv", "Last.")]),
             ("No subsection markers.", []),
         ],
     )

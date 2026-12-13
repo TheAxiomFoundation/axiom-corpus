@@ -1,1 +1,1 @@
-Keep subsections that precede numbered markers in HTML and New York API statutes, and preserve numbers in HTML subsection text.
+Keep subsections that precede numbered markers in HTML and New York API statutes, preserve numbers in HTML subsection text, and recognize Roman numerals, repeated letters, uppercase letters and inserted markers such as (a-1) as separate subsections.

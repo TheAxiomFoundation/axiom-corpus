@@ -5,13 +5,12 @@ Some jurisdictions provide public APIs:
 - LegiScan: legiscan.com (all 50 states, requires API key)
 """
 
-import re
 from collections.abc import Iterator
 
 import httpx
 
 from axiom_corpus.models_statute import Statute, StatuteSubsection
-from axiom_corpus.sources.base import SourceConfig, StatuteSource
+from axiom_corpus.sources.base import SUBSECTION_PATTERN, SourceConfig, StatuteSource
 
 
 class APISource(StatuteSource):
@@ -126,10 +125,8 @@ class NYLegislationSource(APISource):
     def _parse_subsections(self, text: str) -> list[StatuteSubsection]:
         """Parse subsections from NY statute text."""
         subsections = []
-        marker_pattern = r"[a-z]|\d+"
-        pattern = rf"\(({marker_pattern})\)(.*?)(?=\((?:{marker_pattern})\)|$)"
 
-        for match in re.finditer(pattern, text, re.DOTALL):
+        for match in SUBSECTION_PATTERN.finditer(text):
             marker = match.group(1)
             content = match.group(2).strip()
             if content:
