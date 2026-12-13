@@ -15,17 +15,24 @@ _USC_LETTERS = (
 )
 _USC = r"(?i:U\.?\s?S\.?\s?C)(?![A-Za-z])"
 # A hyphen can also join another citation: "42 U.S.C. 1396-42 C.F.R. 435.110".
-_NEXT_CITATION = r"\d+\s*(?i:U\.?\s?S\.?\s?C|(?:C\.?\s?F\.?\s?R|F\.?\s?R|Fed|Stat)(?![A-Za-z]))"
+# Other sources need a number after them: "1320a-7 FR Doc. 2" keeps its suffix.
+_NEXT_CITATION = (
+    r"\d+\s*(?i:(?:U\.?\s?S\.?\s?C(?:\.?\s?[AS])?|C\.?\s?F\.?\s?R)(?![A-Za-z])"
+    r"|(?:F\.?\s?R|Fed\.?\s?Reg|Stat)\.?\s*\d)"
+)
 USC_SECTION_PATTERN = (
     rf"(?P<section>(?P<number>\d+)(?P<letters>{_USC_LETTERS})"
     rf"(?:-(?!{_NEXT_CITATION})(?P<tail>\d+){_USC_LETTERS})?)"
 )
-_USC_CITATION = re.compile(rf"(?P<title>\d+)\s*{_USC}\.?\s*(?:\xa7\s*)?{USC_SECTION_PATTERN}")
-_SUBDIVISION = r"(?i:(?:sub)?(?:paragraph|par|clause|cl)s?\.?|items?)"
+_USC_CITATION = re.compile(
+    rf"(?P<title>\d+)\s*{_USC}\.?\s*(?:\xa7{{1,2}}\s*)?{USC_SECTION_PATTERN}"
+)
+_SUBDIVISION = r"(?:(?i:(?:sub-?)?(?:paragraph|para|par|clause|cl|item)s?\.?)|\xb6+)"
+_PARENTHESES = r"\((?!\d{4}\))[^()\s]+\)"  # (2018) is a code year
 # A section's own subsections: "(a)(1)", ", subsection (a)(1)" or "(a), paragraph (1)".
 _USC_SUBSECTIONS = re.compile(
-    rf"[\s,]*(?:(?i:sub(?:section|sec)s?)\.?[\s,]*)?(?:{_SUBDIVISION}\s*)?\([^)]+\)"
-    rf"(?:(?:\s*|,?\s*{_SUBDIVISION}\s*)\([^)]+\))*"
+    rf"[\s,]*(?:(?i:sub-?(?:section|sec|division)?s?)\.?[\s,]*)?(?:{_SUBDIVISION}\s*)?{_PARENTHESES}"
+    rf"(?:(?:\s*|,?\s*{_SUBDIVISION}\s*){_PARENTHESES})*"
 )
 
 

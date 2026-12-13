@@ -29,6 +29,7 @@ from axiom_corpus.parsers.us.statutes import USLMParser
         (42, "U.S.C.", "1396n", "c"),
         (26, "U.S.C.", "32", "a/1"),
         (26, "USC \xa7", "32A", "a/1"),
+        (26, "U.S.C.", "45AA", "a"),
     ],
 )
 def test_section_is_kept_whole(title: int, marker: str, section: str, subsection: str) -> None:
@@ -76,6 +77,18 @@ def test_section_is_kept_whole(title: int, marker: str, section: str, subsection
         ("1396nnote", "1396n"),
         ("1396through", "1396"),
         ("1397aA", "1397a"),
+        ("12131-34", "12131"),
+        ("12101-12213", "12101"),
+        ("1320a\u20137b", "1320a"),
+        ("1396to 1396v", "1396"),
+        ("1396or 1397", "1396"),
+        ("401notes", "401"),
+        ("1396AND 1397", "1396"),
+        ("1396android", "1396a"),
+        ("1395w-4 Federal", "1395w-4"),
+        ("1320a-7 U.S. Citizenship", "1320a-7"),
+        ("1320a-7 FR Doc. 1", "1320a-7"),
+        ("1396 (2018)", "1396"),
     ],
 )
 def test_reference_stops_after_first_section(written: str, section: str) -> None:
@@ -120,6 +133,11 @@ def test_a_hyphen_between_two_full_citations_keeps_both() -> None:
         "85 Fed. Reg. 1",
         "85 FR 1",
         "94 Stat. 5",
+        "42 u.s.c. 1397",
+        "42 U. S. C. 1397",
+        "42USC 1397",
+        "42 C. F. R. 435",
+        "85 F.R. 1",
     ],
 )
 def test_a_section_stops_at_a_hyphen_before_another_citation(following: str) -> None:
@@ -175,6 +193,12 @@ def test_subsections_belong_to_the_first_section(
         ("32(a), paragraph (1)", "a/1"),
         ("32(a) par. (1), subparagraph (A), cl. (i), subclause (I)", "a/1/A/i/I"),
         ("32, paragraph (1)", "1"),
+        ("32, PARA. (1)", "1"),
+        ("32(a), paragraphs (1), subpara. (A)", "a/1/A"),
+        ("32(a)(1)(A)(i)(I), item (aa), subitem (AA)", "a/1/A/i/I/aa/AA"),
+        ("32(viii)(a-1)", "viii/a-1"),
+        ("32(a) (2018)", "a"),
+        ("32(a) (2018 & Supp. IV 2022)", "a"),
         ("32(a), subsection (b)", "a"),
         ("32(a), (b)", "a"),
         ("32-34, subsection (a)", None),
@@ -189,7 +213,8 @@ def test_parsers_read_written_out_subdivisions(written: str, subsection: str | N
 
 
 @pytest.mark.parametrize(
-    "written", ["26 usc 32", "26USC32", "26 U.S.C.32", " 26 u. s. c. \xa7 32 "]
+    "written",
+    ["26 usc 32", "26USC32", "26 U.S.C.32", "26 U.S.C. \xa7\xa7 32", " 26 u. s. c. \xa7 32 "],
 )
 def test_parsers_accept_every_spelling_of_usc(written: str) -> None:
     assert Citation.from_string(written) == Citation(title=26, section="32")
@@ -203,6 +228,16 @@ def test_long_malformed_text_is_read_quickly(filler: str) -> None:
     assert Citation.from_string(text).section.startswith("1396")
     assert extract_all(text)
     assert time.perf_counter() - started < 5
+
+
+def test_a_code_year_is_not_a_subsection() -> None:
+    text = "26 U.S.C. 32(a)(1) (2018) and 42 C.F.R. 435.110 (2018)"
+    usc, cfr = sorted(extract_all(text), key=lambda ref: ref.start_offset)
+    assert (usc.raw_text, usc.target_citation_path) == (
+        "26 U.S.C. 32(a)(1)",
+        "us/statute/26/32/a/1",
+    )
+    assert cfr.raw_text.endswith("(2018)")  # regulations are read as before
 
 
 def test_a_very_long_number_is_a_range_end() -> None:

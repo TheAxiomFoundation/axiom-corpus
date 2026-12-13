@@ -139,7 +139,7 @@ class USCExtractor(Extractor):
     _FORMAL = re.compile(
         r"\b(?P<title>\d{1,2})\s+U\.?\s?S\.?\s?C\.?\s*(?:§{1,2}\s*)?"
         rf"{USC_SECTION_PATTERN}"
-        rf"(?P<sub>{_SUBSECTION_CHAIN})"
+        r"(?P<sub>(?:\s*\((?!\d{4}\))[A-Za-z0-9]+\))*)"  # (2018) is a code year
     )
 
     # Form 2 — "section N ... Internal Revenue Code". The "Internal
