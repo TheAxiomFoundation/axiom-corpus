@@ -184,13 +184,13 @@ class StatuteSource(ABC):
         """Download all statutes from this jurisdiction.
 
         Args:
-            codes: Specific codes to download (None = all)
+            codes: Specific codes to download (None = all, [] = none)
             max_sections_per_code: Limit per code (for testing)
 
         Yields:
             Statute objects
         """
-        target_codes = codes or list(self.config.codes.keys())
+        target_codes = list(self.config.codes) if codes is None else codes
 
         for code in target_codes:
             print(f"Downloading {self.config.jurisdiction}/{code}...")
