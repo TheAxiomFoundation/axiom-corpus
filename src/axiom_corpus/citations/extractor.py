@@ -29,6 +29,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import ClassVar
 
+from axiom_corpus.models import USC_SECTION_PATTERN
+
 # --- Data model -----------------------------------------------------------
 
 
@@ -133,10 +135,10 @@ class USCExtractor(Extractor):
     pattern_kind: ClassVar[str] = "usc"
 
     # Form 1 — formal "NN U.S.C." notation, with optional section sign,
-    # optional letter suffix, optional chain of parenthesized subsections.
+    # section identifier and optional chain of parenthesized subsections.
     _FORMAL = re.compile(
         r"\b(?P<title>\d{1,2})\s+U\.?\s?S\.?\s?C\.?\s*(?:§{1,2}\s*)?"
-        r"(?P<section>\d+[A-Za-z]?)"
+        rf"(?P<section>{USC_SECTION_PATTERN})"
         rf"(?P<sub>{_SUBSECTION_CHAIN})"
     )
 

@@ -4,6 +4,12 @@ from datetime import date
 
 from pydantic import BaseModel, Field
 
+USC_SECTION_PATTERN = r"\d+[A-Za-z]*(?:-[A-Za-z0-9]+)*"
+USC_CITATION_PATTERN = (
+    r"(\d+)\s*U\.?S\.?C\.?\s*(?:\xa7\s*)?"
+    rf"({USC_SECTION_PATTERN})(?:\(([^)]+)\))?"
+)
+
 
 class Citation(BaseModel):
     """A legal citation to a specific statute section."""
@@ -35,9 +41,7 @@ class Citation(BaseModel):
         """Parse a citation string like '26 USC 32(a)(1)'."""
         import re
 
-        # Match patterns like "26 USC 32" or "26 USC 32(a)(1)(A)"
-        pattern = r"(\d+)\s*(?:U\.?S\.?C\.?|USC)\s*(?:§\s*)?(\d+[A-Za-z]?)(?:\(([^)]+)\))?"
-        match = re.match(pattern, cite.strip(), re.IGNORECASE)
+        match = re.match(USC_CITATION_PATTERN, cite.strip(), re.IGNORECASE)
         if not match:
             raise ValueError(f"Cannot parse citation: {cite}")
 
