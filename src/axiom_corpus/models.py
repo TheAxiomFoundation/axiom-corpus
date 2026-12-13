@@ -14,12 +14,19 @@ _USC_LETTERS = (
     rf"(?:(?!{_NEXT_WORD})(?:(?:{_REPEATED_LETTER})(?:(?={_NEXT_WORD})|(?![A-Za-z]))|[A-Za-z]))?"
 )
 _USC = r"(?i:U\.?\s?S\.?\s?C)(?![A-Za-z])"
-# A hyphen can also join two full citations: "42 U.S.C. 1396-42 U.S.C. 1397".
+# A hyphen can also join another citation: "42 U.S.C. 1396-42 C.F.R. 435.110".
+_NEXT_CITATION = r"\d+\s*(?i:U\.?\s?S\.?\s?C|(?:C\.?\s?F\.?\s?R|F\.?\s?R|Fed|Stat)(?![A-Za-z]))"
 USC_SECTION_PATTERN = (
     rf"(?P<section>(?P<number>\d+)(?P<letters>{_USC_LETTERS})"
-    rf"(?:-(?!\d+\s*{_USC})(?P<tail>\d+){_USC_LETTERS})?)"
+    rf"(?:-(?!{_NEXT_CITATION})(?P<tail>\d+){_USC_LETTERS})?)"
 )
 _USC_CITATION = re.compile(rf"(?P<title>\d+)\s*{_USC}\.?\s*(?:\xa7\s*)?{USC_SECTION_PATTERN}")
+_SUBDIVISION = r"(?i:(?:sub)?(?:paragraph|par|clause|cl)s?\.?|items?)"
+# A section's own subsections: "(a)(1)", ", subsection (a)(1)" or "(a), paragraph (1)".
+_USC_SUBSECTIONS = re.compile(
+    rf"[\s,]*(?:(?i:sub(?:section|sec)s?)\.?[\s,]*)?(?:{_SUBDIVISION}\s*)?\([^)]+\)"
+    rf"(?:(?:\s*|,?\s*{_SUBDIVISION}\s*)\([^)]+\))*"
+)
 
 
 def usc_section(match: re.Match[str]) -> str:
@@ -33,20 +40,23 @@ def usc_section(match: re.Match[str]) -> str:
     first = f"{number}{letters}"
     if tail and not letters and len(tail) > 1:
         tail = number[: -len(tail)] + tail  # 3801-12 ends at 3812, but 403-4b is a suffix
-    is_range = tail and first != "1a" and int(tail) >= int(number)
-    return first if is_range else match["section"]
+    if not tail or first == "1a":
+        return match["section"]
+    width = max(len(tail), len(number))  # compare as text: int() refuses very long numbers
+    return first if tail.zfill(width) >= number.zfill(width) else match["section"]
 
 
 def parse_usc_citation(cite: str) -> tuple[str, str, str | None] | None:
     """Return the title, section and subsection path of a citation like 26 USC 32(a)(1).
 
-    Only the parentheses right after the section belong to it: 1396-1396v(a) has none.
+    Only the parentheses right after the section belong to it: 1396-1396v(a) has none,
+    and 1396a(a) and (b) gives (a).
     """
     match = _USC_CITATION.match(cite)
     if not match:
         return None
     section = usc_section(match)
-    chain = re.match(r"(?:\s*\([^)]+\))*", cite[match.start("section") + len(section) :])
+    chain = _USC_SUBSECTIONS.match(cite, match.start("section") + len(section))
     subsections = re.findall(r"\(([^)]+)\)", chain[0]) if chain else []
     return match["title"], section, "/".join(subsections) or None
 

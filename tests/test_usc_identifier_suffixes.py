@@ -1,5 +1,7 @@
 """USC section identifiers must survive parsing and extraction intact."""
 
+import time
+
 import pytest
 
 from axiom_corpus.citations.extractor import extract_all
@@ -106,7 +108,35 @@ def test_a_hyphen_between_two_full_citations_keeps_both() -> None:
         ("7 U.S.C. 2011", "us/statute/7/2011"),
     ]
     assert [body[ref.start_offset : ref.end_offset] for ref in refs] == [r.raw_text for r in refs]
-    assert Citation.from_string("42 USC 1396-42 USC 1397") == Citation(title=42, section="1396")
+
+
+@pytest.mark.parametrize(
+    "following",
+    [
+        "42 U.S.C. 1397",
+        "42 USCA 1397",
+        "42 C.F.R. 435.110",
+        "42 CFR 435",
+        "85 Fed. Reg. 1",
+        "85 FR 1",
+        "94 Stat. 5",
+    ],
+)
+def test_a_section_stops_at_a_hyphen_before_another_citation(following: str) -> None:
+    text = f"42 U.S.C. 1396-{following}"
+    assert Citation.from_string(text) == Citation(title=42, section="1396")
+    assert Statute.parse_citation(text)["section"] == "1396"
+    refs = sorted(extract_all(text), key=lambda ref: ref.start_offset)
+    assert refs[0].raw_text == "42 U.S.C. 1396"
+    assert all(a.end_offset < b.start_offset for a, b in zip(refs, refs[1:], strict=False))
+
+
+def test_a_regulation_after_a_hyphen_is_still_found() -> None:
+    refs = extract_all("42 U.S.C. 1396-42 C.F.R. 435.110")
+    assert sorted((ref.start_offset, ref.raw_text, ref.pattern_kind) for ref in refs) == [
+        (0, "42 U.S.C. 1396", "usc"),
+        (15, "42 C.F.R. 435.110", "cfr"),
+    ]
 
 
 @pytest.mark.parametrize(
@@ -136,11 +166,49 @@ def test_subsections_belong_to_the_first_section(
 
 
 @pytest.mark.parametrize(
+    ("written", "subsection"),
+    [
+        ("32, subsection (a)(1)", "a/1"),
+        ("32, subsec. (a)(10)(A)", "a/10/A"),
+        ("32 Subsections (a)", "a"),
+        ("32, (a)(1)", "a/1"),
+        ("32(a), paragraph (1)", "a/1"),
+        ("32(a) par. (1), subparagraph (A), cl. (i), subclause (I)", "a/1/A/i/I"),
+        ("32, paragraph (1)", "1"),
+        ("32(a), subsection (b)", "a"),
+        ("32(a), (b)", "a"),
+        ("32-34, subsection (a)", None),
+        ("32, as amended by subsection (a)", None),
+    ],
+)
+def test_parsers_read_written_out_subdivisions(written: str, subsection: str | None) -> None:
+    text = f"26 U.S.C. {written}"
+    assert Citation.from_string(text) == Citation(title=26, section="32", subsection=subsection)
+    parsed = Statute.parse_citation(text)
+    assert (parsed["section"], parsed["subsection_path"]) == ("32", subsection)
+
+
+@pytest.mark.parametrize(
     "written", ["26 usc 32", "26USC32", "26 U.S.C.32", " 26 u. s. c. \xa7 32 "]
 )
 def test_parsers_accept_every_spelling_of_usc(written: str) -> None:
     assert Citation.from_string(written) == Citation(title=26, section="32")
     assert Statute.parse_citation(written)["section"] == "32"
+
+
+@pytest.mark.parametrize("filler", [" ", ", ", "(", "(a)", ", subsection ", ", par.", "a", "-1"])
+def test_long_malformed_text_is_read_quickly(filler: str) -> None:
+    text = "42 U.S.C. 1396" + filler * 20_000 + "x"
+    started = time.perf_counter()
+    assert Citation.from_string(text).section.startswith("1396")
+    assert extract_all(text)
+    assert time.perf_counter() - started < 5
+
+
+def test_a_very_long_number_is_a_range_end() -> None:
+    text = "42 U.S.C. 1396-" + "9" * 5_000
+    assert Citation.from_string(text).section == "1396"
+    assert extract_all(text)[0].raw_text == "42 U.S.C. 1396"
 
 
 def test_uslm_links_keep_the_whole_section(tmp_path) -> None:
