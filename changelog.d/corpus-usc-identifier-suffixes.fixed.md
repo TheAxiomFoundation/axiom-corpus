@@ -1,1 +1,1 @@
-Keep full section identifiers and subsection paths when parsing and extracting USC citations such as 42 USC 1396r-6(a)(1) and 42 USC 1397aa(a)(1).
+Keep section identifiers with an ASCII hyphen or several letters, and their subsections, when parsing and extracting USC citations such as 42 USC 1396r-6(a)(1) and 42 USC 1397aa(a)(1). A range such as 42 USC 1396-1396v still refers to its first section.
