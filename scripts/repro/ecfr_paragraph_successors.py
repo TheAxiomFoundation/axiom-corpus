@@ -17,9 +17,11 @@ the section's confirmed paragraph rows (``axiom_corpus.corpus.ecfr_paragraphs``)
 and one inventory item per row. A section whose paragraph rows were made by an
 earlier run must still match its body and the evidence those rows were made
 from; otherwise the script fails (a path-mapping event would be needed, and no
-code here writes one). The evidence file is copied into the successor's
-sources, so the signed scope carries the blocks it was confirmed against. The
-script neither signs nor locks nor uploads its output.
+code here writes one). A key listed in ``_WITHOUT_ROWS`` adds no rows below
+the sections it names; the report lists them in ``sections_without_rows`` and
+marks their outcomes ``rows_suppressed``. The evidence file is copied into
+the successor's sources, so the signed scope carries the blocks it was
+confirmed against. The script neither signs nor locks nor uploads its output.
 """
 
 from __future__ import annotations
@@ -62,11 +64,20 @@ _RECOVERY = "2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text
 _TEXT_REVISION = "r2026-12-04-ecfr-273-text"
 _SNAP_273_TEXT = f"{_SNAP_273}-{_TEXT_REVISION}"
 _RECOVERY_TEXT = f"{_RECOVERY}-{_TEXT_REVISION}"
+# The snap-273 successor that re-renders 273.2 and 273.8 only and keeps the
+# stored 273.4 body (key snap-273-2-8 of that script).
+_SNAP_273_TEXT_2_8 = f"{_SNAP_273}-r2026-12-14-ecfr-273-2-8-text"
+# Sections a key adds no paragraph rows below. rulespec-us's 273.4 module
+# pins the stored 273.4 body and has no replacement yet; its source
+# attestation carries to a successor file only when no row is added, dropped
+# or changed below the section it cites, so 273.4 gets no rows here.
+_WITHOUT_ROWS = {"snap-273-2-8-text": frozenset({"us/regulation/7/273/4"})}
 SCOPES = {
     "snap-273": {"old": _SNAP_273, "new": f"{_SNAP_273}-{REVISION}"},
     "recovery": {"old": _RECOVERY, "new": f"{_RECOVERY}-{REVISION}"},
     "snap-273-text": {"old": _SNAP_273_TEXT, "new": f"{_SNAP_273_TEXT}-{REVISION}"},
     "recovery-text": {"old": _RECOVERY_TEXT, "new": f"{_RECOVERY_TEXT}-{REVISION}"},
+    "snap-273-2-8-text": {"old": _SNAP_273_TEXT_2_8, "new": f"{_SNAP_273_TEXT_2_8}-{REVISION}"},
 }
 # Fields a successor may move on a kept row; every other field must be equal.
 _MOVED_FIELDS = ("version", "source_path")
@@ -206,6 +217,18 @@ def build(
         "predecessor inventory differs from its provisions",
     )
 
+    without_rows = _WITHOUT_ROWS.get(key, frozenset())
+    for citation in sorted(without_rows):
+        section = by_path.get(citation)
+        _require(
+            section is not None and section.get("kind") == "section",
+            f"no section to keep without rows: {citation}",
+        )
+        _require(
+            not any(path.startswith(citation + "/") for path in by_path),
+            f"rows below a section kept without rows already exist: {citation}",
+        )
+
     evidence = load_paragraph_id_evidence(evidence_path)
     records = [ProvisionRecord.from_mapping(row) for row in original]
     materialized = materialize_paragraph_records(records, evidence, policy)
@@ -234,7 +257,11 @@ def build(
         )
         updated.append(result)
         new_items.append(rewrite(deepcopy(items_by_path[row["citation_path"]]), old, new))
-        paragraph_rows = materialized.by_section.get(row["citation_path"], [])
+        paragraph_rows = (
+            []
+            if row["citation_path"] in without_rows
+            else materialized.by_section.get(row["citation_path"], [])
+        )
         if paragraph_rows:
             added_by_section[row["citation_path"]] = len(paragraph_rows)
         section_item = items_by_path[row["citation_path"]]
@@ -335,9 +362,14 @@ def build(
         "successor_rows": len(updated),
         "added_rows": len(updated) - len(original),
         "added_by_section": added_by_section,
+        "sections_without_rows": sorted(without_rows),
         "version_scoped_ids_moved": moved_ids,
         "section_outcomes": [
-            outcome.to_mapping()
+            (
+                {**outcome.to_mapping(), "rows_suppressed": True}
+                if outcome.citation_path in without_rows
+                else outcome.to_mapping()
+            )
             for outcome in materialized.outcomes
             if outcome.citation_path in evidence.sections or outcome.units
         ],
