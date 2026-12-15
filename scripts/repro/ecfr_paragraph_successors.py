@@ -17,9 +17,11 @@ the section's confirmed paragraph rows (``axiom_corpus.corpus.ecfr_paragraphs``)
 and one inventory item per row. A section whose paragraph rows were made by an
 earlier run must still match its body and the evidence those rows were made
 from; otherwise the script fails (a path-mapping event would be needed, and no
-code here writes one). The evidence file is copied into the successor's
-sources, so the signed scope carries the blocks it was confirmed against. The
-script neither signs nor locks nor uploads its output.
+code here writes one). A key listed in ``_WITHOUT_ROWS`` adds no rows below
+the sections it names; the report lists them in ``sections_without_rows`` and
+marks their outcomes ``rows_suppressed``. The evidence file is copied into
+the successor's sources, so the signed scope carries the blocks it was
+confirmed against. The script neither signs nor locks nor uploads its output.
 """
 
 from __future__ import annotations
@@ -363,7 +365,11 @@ def build(
         "sections_without_rows": sorted(without_rows),
         "version_scoped_ids_moved": moved_ids,
         "section_outcomes": [
-            outcome.to_mapping()
+            (
+                {**outcome.to_mapping(), "rows_suppressed": True}
+                if outcome.citation_path in without_rows
+                else outcome.to_mapping()
+            )
             for outcome in materialized.outcomes
             if outcome.citation_path in evidence.sections or outcome.units
         ],

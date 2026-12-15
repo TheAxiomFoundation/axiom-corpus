@@ -262,13 +262,13 @@ def test_snap_successor_2_8_keeps_the_stored_273_4(tmp_path: Path) -> None:
     config, full = SCOPES["snap-273-2-8"], SCOPES["snap-273"]
     old, new = config["old"], config["new"]
     assert old == full["old"] and new != full["new"]
-    assert config["xml"] == full["xml"]
     assert set(config["sections"]) == set(full["sections"]) - {"us/regulation/7/273/4"}
     assert PARAGRAPH_SCOPES["snap-273-2-8-text"]["old"] == new
     if not (LOCKS / "us/regulation" / f"{full['new']}.json").is_file():
         pytest.skip("the snap-273 section-text successor is not locked yet; it holds the XML")
     xml = REPO_ROOT / f"data/corpus/sources/us/regulation/{full['new']}/official-documents/"
     xml = xml / config["xml"]["name"]
+    assert hashlib.sha256(xml.read_bytes()).hexdigest() == config["xml"]["sha256"]
     base = tmp_path / "corpus"
     _copy_locked(old, base)
     report = build("snap-273-2-8", xml=xml, base=base, lock_dir=LOCKS)
@@ -291,6 +291,12 @@ def test_snap_successor_2_8_keeps_the_stored_273_4(tmp_path: Path) -> None:
     assert paragraphs["added_rows"] == 1302
     assert "us/regulation/7/273/4" not in paragraphs["added_by_section"]
     assert paragraphs["sections_without_rows"] == ["us/regulation/7/273/4"]
+    suppressed = {
+        outcome["citation_path"]
+        for outcome in paragraphs["section_outcomes"]
+        if outcome.get("rows_suppressed")
+    }
+    assert suppressed == {"us/regulation/7/273/4"}
     refused = {
         (outcome["citation_path"], item["top_level_paragraph"], item["reason"])
         for outcome in paragraphs["section_outcomes"]
@@ -312,6 +318,22 @@ def test_snap_successor_2_8_keeps_the_stored_273_4(tmp_path: Path) -> None:
     assert _without_version(built[section_4], built_version, new) == _without_version(
         _rows(base / f"provisions/us/regulation/{old}.jsonl")[section_4], old, old
     )
+    # What the carry compares beyond the masked location (version, source
+    # root, id): the 273.4 row and its ancestor rows equal the stored scope's,
+    # and 273.4 cites the same official document, byte for byte.
+    stored = _rows(base / f"provisions/us/regulation/{old}.jsonl")
+    masked = {"version", "source_path", "id"}
+    for path in (section_4, "us/regulation/7/273"):
+        assert {k: v for k, v in built[path].items() if k not in masked} == {
+            k: v for k, v in stored[path].items() if k not in masked
+        }, path
+    built_root = f"sources/us/regulation/{built_version}/"
+    stored_root = f"sources/us/regulation/{old}/"
+    built_source = built[section_4]["source_path"]
+    stored_source = stored[section_4]["source_path"]
+    assert built_source.startswith(built_root) and stored_source.startswith(stored_root)
+    assert built_source.removeprefix(built_root) == stored_source.removeprefix(stored_root)
+    assert (base / built_source).read_bytes() == (base / stored_source).read_bytes()
     for path in set(built) | set(full_rows):
         if path == section_4 or path.startswith(section_4 + "/"):
             continue

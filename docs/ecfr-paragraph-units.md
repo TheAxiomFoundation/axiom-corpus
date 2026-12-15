@@ -182,16 +182,24 @@ So the snap-273 scope has a second section-text successor (key
 `snap-273-2-8`, version suffix `r2026-12-14-ecfr-273-2-8-text`) that
 re-renders only 273.2 and 273.8 and keeps the stored 273.4 body, and a
 paragraph successor built on it (key `snap-273-2-8-text`) that adds no row
-below 273.4. A release that selects that paragraph successor in place of the
-`snap-273-text` one keeps 273.4 and the rows around it as the module's
-attestation saw them: a source attestation carries to a successor file only
-when no row is added, dropped or changed at, above or below the section it
-cites. (On the stored body only 273.4(b) would be confirmed anyway, as (a) and
-(c) print footnote text between paragraphs.) That successor adds 1,302 rows,
-against 1,374; every other row equals the `snap-273-text` successor's row. When the module is re-encoded as a
-replacement (the planned path for the federal SNAP core), a release can
-select the `snap-273-text` successor again, and 273.4(a) and (c) then have
-paragraph rows to encode against. No
+below 273.4. That successor keeps 273.4 and the rows around it as the
+module's attestation saw them: a source attestation carries to a successor
+file only when no row is added, dropped or changed at, above or below the
+section it cites. (On the stored body only 273.4(b) would be confirmed
+anyway, as (a) and (c) print footnote text between paragraphs.) It adds
+1,302 rows, against 1,374; every other row equals the `snap-273-text`
+successor's row.
+
+A release that uses it selects the
+`…-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs` scope instead
+of the `snap-273-text` successors, and selects no other scope of the
+`us/regulation` pair that holds 273.4: not the `snap-273-2-8` section-text
+scope and not the self-contained scope it is built on. Two selected holders
+of the 273.4 citation make the downstream carry refuse it as ambiguous.
+
+When the module is re-encoded as a replacement (the planned path for the
+federal SNAP core), a release can select the `snap-273-text` successor
+again, and 273.4(a) and (c) then have paragraph rows to encode against. No
 module pins the body hash of 273.2, 273.8 or 273.21. Modules that cite them
 without a hash (for example `us/regulations/7-cfr/273/2/j.yaml` and
 `us/regulations/7-cfr/273/8.yaml`) do not go stale; the text they cite is
@@ -289,7 +297,9 @@ uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273-text \
 uv run python -m scripts.repro.ecfr_paragraph_successors --key recovery-text \
   --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
 
-# The same, with 273.4 kept as stored (see "Downstream effect").
+# The same, with 273.4 kept as stored (see "Downstream effect"): build the
+# snap-273-2-8 section-text successor, sign and lock it, then build its
+# paragraph rows.
 uv run python -m scripts.repro.ecfr_273_section_text_successors --key snap-273-2-8 \
   --xml <title-7-part-273 XML as of 2026-04-29>
 uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273-2-8-text \
