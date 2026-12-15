@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-08-ssa-cola-2027.json",
+      "sha256": "c307c489f0808e1548f5fd24423257f704ac0a93acf86c27353d6d3a93c0b335"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-08-ssa-cola-2027.json",
+      "sha256": "948292777f811f93ae2713529db406899f18d1f7658ef76c6761e955b86abab7"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-08-ssa-cola-2027.jsonl",
+      "sha256": "ad6bda366b406cff82625f5564282f7f732b2cf3c8cfeec002c5809f18e73a14"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-08-ssa-cola-2027/official-documents/ssa-cola-2027-federal-register-notice.html",
+      "sha256": "89b04bc216c7b616187ae611e614b43870116abcf3fb06536c0229c484bcef7c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "aa35c12b7224a894099af17cd9dfedb90d57f1b8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-08-ssa-cola-2027 --manifest manifests/us-ssa-cola-2027-federal-register.yaml (run note: docs/ingest-runs/2026-12-08-series-2027-editions.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-08T20:59:25.924989+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "1N756v9pN544miJDC+u6SABNraab8cqqmv+BInqbCP85oNpj3KeTvZ8HXtK4h5gYJ1RSnCu19XRFybGi9ciPDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-08-ssa-cola-2027"
+}
