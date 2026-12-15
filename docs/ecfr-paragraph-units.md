@@ -176,8 +176,22 @@ stale when its repository's corpus pin moves to a release that selects the
 new body. At rulespec-us `main` (2026-12-03), one module does:
 `us/regulations/7-cfr/273/4.yaml` (with its encoding manifest) pins the old
 273.4 body, `846140bd…601b3`; the new body is `d2f3e592…378aa`. That module
-must be re-encoded as a replacement, which is the planned path for the federal
-SNAP core; 273.4(a) and (c) then have paragraph rows to encode against. No
+cannot be carried over the changed body, and it has no replacement yet.
+
+So the snap-273 scope has a second section-text successor (key
+`snap-273-2-8`, version suffix `r2026-12-14-ecfr-273-2-8-text`) that
+re-renders only 273.2 and 273.8 and keeps the stored 273.4 body, and a
+paragraph successor built on it (key `snap-273-2-8-text`) that adds no row
+below 273.4. A release that selects that paragraph successor in place of the
+`snap-273-text` one keeps 273.4 and the rows around it as the module's
+attestation saw them: a source attestation carries to a successor file only
+when no row is added, dropped or changed at, above or below the section it
+cites. (On the stored body only 273.4(b) would be confirmed anyway, as (a) and
+(c) print footnote text between paragraphs.) That successor adds 1,302 rows,
+against 1,374; every other row equals the `snap-273-text` successor's row. When the module is re-encoded as a
+replacement (the planned path for the federal SNAP core), a release can
+select the `snap-273-text` successor again, and 273.4(a) and (c) then have
+paragraph rows to encode against. No
 module pins the body hash of 273.2, 273.8 or 273.21. Modules that cite them
 without a hash (for example `us/regulations/7-cfr/273/2/j.yaml` and
 `us/regulations/7-cfr/273/8.yaml`) do not go stale; the text they cite is
@@ -273,6 +287,12 @@ uv run python -m scripts.repro.ecfr_273_section_text_successors --key recovery
 uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273-text \
   --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
 uv run python -m scripts.repro.ecfr_paragraph_successors --key recovery-text \
+  --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
+
+# The same, with 273.4 kept as stored (see "Downstream effect").
+uv run python -m scripts.repro.ecfr_273_section_text_successors --key snap-273-2-8 \
+  --xml <title-7-part-273 XML as of 2026-04-29>
+uv run python -m scripts.repro.ecfr_paragraph_successors --key snap-273-2-8-text \
   --evidence sources/ecfr-paragraph-ids/title-7-part-273.json
 ```
 

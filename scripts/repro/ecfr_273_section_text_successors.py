@@ -29,6 +29,10 @@ below a changed section exists. Run it from the repository root:
         --xml <title-7-part-273 XML as of 2026-04-29>
     uv run python -m scripts.repro.ecfr_273_section_text_successors --key recovery
 
+Key ``snap-273-2-8`` builds a second successor of the snap-273 scope that
+re-renders only 273.2 and 273.8 and keeps the stored 273.4 body (see its
+entry in ``SCOPES``); it takes the same ``--xml``.
+
 The script neither signs nor locks nor uploads its output.
 """
 
@@ -63,39 +67,61 @@ from scripts.repro.ecfr_section_text_successors import (
 )
 
 REVISION = "r2026-12-04-ecfr-273-text"
+# The successor that re-renders 273.2 and 273.8 only (key snap-273-2-8).
+REVISION_2_8 = "r2026-12-14-ecfr-273-2-8-text"
 _SNAP_273 = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained"
 _RECOVERY = "2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text"
 _SNAP_XML_NAME = "ecfr-title-7-part-273-2026-04-29.xml"
 _SNAP_XML_URL = "https://www.ecfr.gov/api/versioner/v1/full/2026-04-29/title-7.xml?part=273"
+# Each changed section with the SHA-256 of its stored body and of the
+# reviewed re-rendered body; any other input or output is refused.
+_PIN_273_2 = (
+    "5170032c722b16cdaec6ae942be6f7b5cb2bb18bfb564b2813551e940cc2dadc",
+    "280ac29d232c26530c8de5d4dd8af722a1de0648ba13873482ce6790c0b80fb4",
+)
+_PIN_273_4 = (
+    "846140bd0e210be0f69a81dc1006c3914c81b0dd7faebedcdd978be7526601b3",
+    "d2f3e592216ac8b017ac242230eec2fa1654db1a37503cbbfeefa6f1582378aa",
+)
+_PIN_273_8 = (
+    "c56b9dc05eb4a908259ef34f52313a71690d76e9b822519ef8e55beae9252c3e",
+    "b4b79dcba466d38b5b2eb56a392c325bb9f5924e0cf85c8019d916cb82ffa2b6",
+)
+# Added to the successor's sources; the predecessor holds no XML.
+_SNAP_XML: dict[str, Any] = {
+    "name": _SNAP_XML_NAME,
+    "sha256": "4aca400f3c19aaa680e061a6ba77ce5f20c4809caf74aa5def66fd91044615b2",
+    "size": 895625,
+    "url": _SNAP_XML_URL,
+    "fetched_at": "2026-12-04T22:00:45Z",
+}
 SCOPES: dict[str, dict[str, Any]] = {
     "snap-273": {
         "old": _SNAP_273,
         "new": f"{_SNAP_273}-{REVISION}",
-        # Each changed section with the SHA-256 of its stored body and of the
-        # reviewed re-rendered body; any other input or output is refused.
         "sections": {
-            "us/regulation/7/273/2": (
-                "5170032c722b16cdaec6ae942be6f7b5cb2bb18bfb564b2813551e940cc2dadc",
-                "280ac29d232c26530c8de5d4dd8af722a1de0648ba13873482ce6790c0b80fb4",
-            ),
-            "us/regulation/7/273/4": (
-                "846140bd0e210be0f69a81dc1006c3914c81b0dd7faebedcdd978be7526601b3",
-                "d2f3e592216ac8b017ac242230eec2fa1654db1a37503cbbfeefa6f1582378aa",
-            ),
-            "us/regulation/7/273/8": (
-                "c56b9dc05eb4a908259ef34f52313a71690d76e9b822519ef8e55beae9252c3e",
-                "b4b79dcba466d38b5b2eb56a392c325bb9f5924e0cf85c8019d916cb82ffa2b6",
-            ),
+            "us/regulation/7/273/2": _PIN_273_2,
+            "us/regulation/7/273/4": _PIN_273_4,
+            "us/regulation/7/273/8": _PIN_273_8,
         },
         "as_of": "2026-04-29",
-        # Added to the successor's sources; the predecessor holds no XML.
-        "xml": {
-            "name": _SNAP_XML_NAME,
-            "sha256": "4aca400f3c19aaa680e061a6ba77ce5f20c4809caf74aa5def66fd91044615b2",
-            "size": 895625,
-            "url": _SNAP_XML_URL,
-            "fetched_at": "2026-12-04T22:00:45Z",
+        "xml": _SNAP_XML,
+    },
+    # A second successor of the same predecessor that leaves 273.4 as stored.
+    # rulespec-us's 273.4 module pins the stored body's hash, and a module
+    # cannot be carried over a changed body; until that module has a
+    # replacement, a release can select this scope in place of snap-273's,
+    # so 273.4 keeps its stored body (and only the paragraph rows that body
+    # confirms) while 273.2 and 273.8 get the same re-rendered bodies.
+    "snap-273-2-8": {
+        "old": _SNAP_273,
+        "new": f"{_SNAP_273}-{REVISION_2_8}",
+        "sections": {
+            "us/regulation/7/273/2": _PIN_273_2,
+            "us/regulation/7/273/8": _PIN_273_8,
         },
+        "as_of": "2026-04-29",
+        "xml": _SNAP_XML,
     },
     "recovery": {
         "old": _RECOVERY,
@@ -352,7 +378,9 @@ def build(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--key", required=True, choices=tuple(SCOPES))
-    parser.add_argument("--xml", type=Path, help="eCFR XML of title 7 part 273 (snap-273 only)")
+    parser.add_argument(
+        "--xml", type=Path, help="eCFR XML of title 7 part 273 (snap-273 keys only)"
+    )
     parser.add_argument("--base", type=Path, default=Path("data/corpus"))
     parser.add_argument("--lock-dir", type=Path, default=Path(".axiom/corpus-locks"))
     parser.add_argument("--report", type=Path)
