@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/manual/2025-10-30-az-des-faa6-ece-standard-ffy2026.json",
+      "sha256": "69bfd174b7966bcfe85ae96c55feacd7f33b8bcb1d7c99d72ff3ceb30e3dc76c"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/manual/2025-10-30-az-des-faa6-ece-standard-ffy2026.json",
+      "sha256": "d091e2c1d65971ce05ae61b8775f230cf618dfee5faa60fccdde2f8d14a45d54"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/manual/2025-10-30-az-des-faa6-ece-standard-ffy2026.jsonl",
+      "sha256": "5b88e5ec70b1594f7349c67959055a3189386d8769e7bd5bce6c78665c1eb46b"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2025-10-30-az-des-faa6-ece-standard-ffy2026/official-documents/az-des-faa6-na-expanded-categorical-eligibility-standard-ffy2026.html",
+      "sha256": "ec0c4d8019937df32d7367dbea6e7c14cb19b6dce2d700f5f379af176daa8674"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "8cca591a16dc75e62337ff0cd3bd7e6ea4afa6da",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2025-10-30-az-des-faa6-ece-standard-ffy2026 --manifest manifests/us-az-des-faa6-ece-standard-ffy2026.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-08T16:06:38.547848+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "UikKeoQ1fcmT/KQPIbuRPk0OW801RwZoVkMCQUPTEtnjlClyQKgwsMEz9XiCM39mQ9x6KstSo00uqQwIyG4EAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2025-10-30-az-des-faa6-ece-standard-ffy2026"
+}

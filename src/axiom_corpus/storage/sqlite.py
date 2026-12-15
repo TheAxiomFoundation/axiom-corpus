@@ -7,7 +7,7 @@ from pathlib import Path
 import sqlite_utils
 
 from axiom_corpus.models import Citation, SearchResult, Section, Subsection, TitleInfo
-from axiom_corpus.storage.base import StorageBackend
+from axiom_corpus.storage.base import StorageBackend, UnsupportedAsOfError
 
 
 class SQLiteStorage(StorageBackend):
@@ -226,15 +226,10 @@ class SQLiteStorage(StorageBackend):
         subsection: str | None = None,
         as_of: date | None = None,
     ) -> Section | None:
-        """Retrieve a section by citation.
+        """Retrieve the stored section by citation."""
+        if as_of is not None:
+            raise UnsupportedAsOfError()
 
-        Note: the ``as_of`` parameter is accepted but currently ignored by
-        this backend. There is no version table; the most recently
-        ingested row is always returned. See
-        ``docs/historical-versioning.md`` for the roadmap.
-        """
-        # TODO: Implement historical versions (as_of parameter) —
-        # see docs/historical-versioning.md.
         row = self.db.execute(
             "SELECT * FROM sections WHERE title = ? AND section = ?", [title, section]
         ).fetchone()

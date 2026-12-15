@@ -18,6 +18,8 @@ from enum import StrEnum
 
 from pydantic import BaseModel, Field, field_validator
 
+from axiom_corpus.models import parse_usc_citation
+
 
 class JurisdictionType(StrEnum):
     """Type of jurisdiction."""
@@ -301,20 +303,13 @@ class Statute(BaseModel):
         cite = cite.strip()
 
         # Federal USC format: "26 USC 32(a)(1)"
-        usc_pattern = r"(\d+)\s*(?:U\.?S\.?C\.?|USC)\s*(?:§\s*)?(\d+[A-Za-z]?)(?:\(([^)]+)\))?"
-        match = re.match(usc_pattern, cite, re.IGNORECASE)
-        if match:
-            subsection = None
-            remainder = cite[match.end() :]
-            if remainder or match.group(3):
-                sub_pattern = r"\(([^)]+)\)"
-                subs = re.findall(sub_pattern, cite)
-                if subs:
-                    subsection = "/".join(subs)
+        federal = parse_usc_citation(cite)
+        if federal:
+            title, section, subsection = federal
             return {
                 "jurisdiction": "us",
-                "code": match.group(1),
-                "section": match.group(2),
+                "code": title,
+                "section": section,
                 "subsection_path": subsection,
             }
 

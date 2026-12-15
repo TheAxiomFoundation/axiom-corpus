@@ -269,3 +269,6 @@ its predecessor's page paths and its Appendix A page, which the validator counts
 `schema/citation-path.v1.json` raises `block_n` from 105419 to 105425 and `page_n` from 178888 to
 179722; the merged-tree scan in PR CI checks both. The validator finds no pattern, jurisdiction,
 document-class or identity failures in the new rows.
+
+After merging `main` at `bb80d1450`, whose baselines had moved to 105498 and 178893, the same 6 and 834
+paths raise `block_n` from 105498 to 105504 and `page_n` from 178893 to 179727.

@@ -24,6 +24,12 @@ reads, in this order:
 4. ``data/corpus/provisions/<jurisdiction>/<class>/<version>.jsonl``, when fetched -
    the exact citation paths, and any path under a variant spelling of the family root.
 
+A scope found only by step 4 (a plan held under a wave-named scope that no queue
+pointer names) is invisible until it is fetched. The report therefore lists every
+locked ``policy`` scope of the jurisdiction that it did not scan because it is not
+fetched, so "NOT HELD" never silently stands for "not fetched". With ``--exit-code``,
+such a scope makes the run exit 3 rather than 0.
+
 The family root is ``<jurisdiction>/policy/acf/ccdf-plan/<plan-version>``. The plan,
 its amendments and its appendices are three sub-families under that root, so a plan
 collides only with a plan. The amendment version is in the path for some
@@ -123,6 +129,9 @@ def _fetched_paths(repo_root: Path, jurisdiction: str) -> tuple[
         return {}, []
     prefix = f"{jurisdiction}/{FAMILY_ROOT}"
     for provisions_file in sorted(root.glob("*/*.jsonl")):
+        if provisions_file.name.startswith(".") or provisions_file.parent.name.startswith("."):
+            # A hidden file (AppleDouble ._x.jsonl) or folder holds no scope.
+            continue
         document_class = provisions_file.parent.name
         version = provisions_file.name.removesuffix(".jsonl")
         scope = f"{jurisdiction}/{document_class}/{version}"
@@ -169,6 +178,10 @@ def holdings(repo_root: Path, jurisdiction: str) -> dict[str, Any]:
     candidates: dict[str, str | None] = {}
     lock_dir = repo_root / LOCK_ROOT / jurisdiction
     for lock in sorted(lock_dir.glob("*/*.json")) if lock_dir.is_dir() else []:
+        if lock.name.startswith(".") or lock.parent.name.startswith("."):
+            # Hidden files and folders (AppleDouble ._x.json, editor locks, a
+            # .trash folder) are never locks, as loading the locks treats them.
+            continue
         version = lock.name.removesuffix(".json")
         subfamily = _subfamily_of_version(version)
         if subfamily is not None:
@@ -204,12 +217,27 @@ def holdings(repo_root: Path, jurisdiction: str) -> dict[str, Any]:
     plan_scopes = [
         entry for entry in held if entry["subfamily"] in (SUBFAMILY_PLAN, "mixed")
     ]
+    # Plan citation paths sit under `<jurisdiction>/policy/...`, so only a policy
+    # scope can hold them; one that is locked but not fetched was not scanned,
+    # whatever its version name says (an amendments-named scope can hold plan
+    # rows). Hidden files (AppleDouble ._x.json, editor locks) are never locks,
+    # and no fetch could clear them from this list.
+    policy_locks = lock_dir / "policy"
+    unscanned = [
+        f"{jurisdiction}/policy/{lock.name.removesuffix('.json')}"
+        for lock in (sorted(policy_locks.glob("*.json")) if policy_locks.is_dir() else [])
+        if not lock.name.startswith(".")
+        and not (
+            repo_root / PROVISIONS_ROOT / jurisdiction / "policy" / f"{lock.stem}.jsonl"
+        ).is_file()
+    ]
     return {
         "jurisdiction": jurisdiction,
         "plan_text_held": bool(plan_scopes),
         "plan_scopes": [entry["scope"] for entry in plan_scopes],
         "scopes": held,
         "variant_citation_paths": variants,
+        "unscanned_scopes": unscanned,
     }
 
 
@@ -237,6 +265,14 @@ def _print_report(report: dict[str, Any]) -> None:
             "  Do not fetch or extract this plan before reading those scopes: a new "
             "scope writing the same citation paths collides with them."
         )
+    if report["unscanned_scopes"]:
+        print(
+            f"  not scanned, locked but not fetched ({len(report['unscanned_scopes'])} policy "
+            "scope(s)); a plan held under one of them shows only once it is fetched "
+            "(axiom-corpus-ingest corpus fetch <scope>):"
+        )
+        for scope in report["unscanned_scopes"]:
+            print(f"    {scope}")
 
 
 def main() -> int:
@@ -252,7 +288,9 @@ def main() -> int:
     parser.add_argument(
         "--exit-code",
         action="store_true",
-        help="exit 1 when the plan text is already held, for use as a pre-fetch gate",
+        help="exit 1 when the plan text is already held, and 3 when it is not but a "
+        "locked policy scope was not scanned because it is not fetched; for use as a "
+        "pre-fetch gate",
     )
     args = parser.parse_args()
 
@@ -275,8 +313,13 @@ def main() -> int:
     else:
         for report in reports:
             _print_report(report)
-    if args.exit_code and any(report["plan_text_held"] for report in reports):
-        return 1
+    if args.exit_code:
+        if any(report["plan_text_held"] for report in reports):
+            return 1
+        if any(report["unscanned_scopes"] for report in reports):
+            # NOT HELD is not an answer yet: a plan held under one of these scopes
+            # shows only once it is fetched.
+            return 3
     return 0
 
 
