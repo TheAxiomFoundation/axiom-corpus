@@ -71,7 +71,8 @@ def _rows(key: tuple[str, str, str]) -> dict[str, dict[str, object]]:
 
 
 def _text(row: dict[str, object]) -> tuple[object, object]:
-    return (row["heading"], row["body"])
+    """Heading and body; rows without one of them (paragraph rows have no heading) give None."""
+    return (row.get("heading"), row.get("body"))
 
 
 def test_reproducer_constants_are_the_expected_change() -> None:
@@ -143,9 +144,13 @@ def test_the_swap_changes_only_273_4_and_adds_no_path() -> None:
     dropped = set(replaced) - set(new)
     assert set(new) < set(replaced)
     assert dropped and all(path.startswith(f"{SECTION_4}/") for path in dropped)
+    # Every other row is the replaced scope's row in full, the scope's own location apart.
+    moved = {"version", "source_path"}
     for path, row in new.items():
         if path != SECTION_4:
-            assert _text(row) == _text(replaced[path]), path
+            assert {k: v for k, v in row.items() if k not in moved} == {
+                k: v for k, v in replaced[path].items() if k not in moved
+            }, path
     stored = _rows(STORED)
     for path in RERENDERED:
         assert _text(new[path]) != _text(stored[path]), path
