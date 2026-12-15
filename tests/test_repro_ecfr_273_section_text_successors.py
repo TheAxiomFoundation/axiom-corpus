@@ -251,9 +251,9 @@ def test_snap_successor_2_8_keeps_the_stored_273_4(tmp_path: Path) -> None:
     footnote text between paragraphs. Every row outside 273.4 equals the
     snap-273 successor's row.
     """
-    from axiom_corpus.corpus.anchors import (
-        AnchorVerificationError,
-        generate_asserted_descendant_anchors,
+    from axiom_corpus.corpus.ecfr_paragraphs import (
+        ParagraphPolicy,
+        _check_existing_paragraph_rows,
     )
     from axiom_corpus.corpus.models import ProvisionRecord
     from scripts.repro.ecfr_273_section_text_successors import SCOPES, build
@@ -354,5 +354,6 @@ def test_snap_successor_2_8_keeps_the_stored_273_4(tmp_path: Path) -> None:
         for path, row in sorted(full_rows.items())
         if path.startswith(section_4 + "/b")
     ]
-    with pytest.raises(AnchorVerificationError, match="section body changed"):
-        generate_asserted_descendant_anchors(section, other)
+    assert other
+    with pytest.raises(ValueError, match="changed since the paragraph row was made"):
+        _check_existing_paragraph_rows(section, other, None, ParagraphPolicy())
