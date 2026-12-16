@@ -79,8 +79,6 @@ from typing import Any
 
 import yaml
 
-from axiom_corpus.corpus.resolver import ensure_corpus_paths, require_materialized
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DIGEST_CHARS = 16
 # A document snapshot's block entry.
@@ -563,7 +561,11 @@ def run_snapshot(
     done = _finished_keys(records, retry_errors=retry_errors)
     tasks = select_tasks(plan, done=done, kinds=kinds, ocr=ocr)
     # Fetch the source files the selected tasks read (no-op without locks): a
-    # file that is not fetched would be recorded as a read error.
+    # file that is not fetched would be recorded as a read error. Imported here
+    # because importing this module must not load axiom_corpus: the amendment
+    # markup sweep imports it in workers that then load another tree's package.
+    from axiom_corpus.corpus.resolver import ensure_corpus_paths
+
     ensure_corpus_paths(
         [
             root / "data" / "corpus" / task["source_path"]
@@ -977,6 +979,8 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     if args.command == "plan":
         # The plan reads every locked provisions file; fetch any that are absent.
+        from axiom_corpus.corpus.resolver import require_materialized
+
         require_materialized([root / "data" / "corpus" / "provisions"], repo=root, fetch=True)
         tasks = build_plan(root)
         with args.out.open("w", encoding="utf-8") as handle:
@@ -1001,6 +1005,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{count} task(s) in {time.monotonic() - started:.0f}s", file=sys.stderr)
         return 0
     # Compare reads the committed provisions of the plan's document tasks.
+    from axiom_corpus.corpus.resolver import ensure_corpus_paths
+
     ensure_corpus_paths(
         sorted({root / task["provisions_path"] for task in plan if task["kind"] == "document"}),
         repo=root,
