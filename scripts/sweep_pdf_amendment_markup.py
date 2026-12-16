@@ -79,6 +79,7 @@ import tarfile
 import time
 import warnings
 from collections import Counter
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Any
 
@@ -197,14 +198,21 @@ def _import_documents(src: str) -> Any:
     return documents
 
 
-def _page_entry(documents: Any, page: Any, number: int, markup: Any) -> list[Any]:
+def _page_entry(
+    documents: Any, page: Any, number: int, markup: Any, **options: Any
+) -> list[Any]:
     default_text = documents._normalize_text(documents._pdf_page_text(page, extraction={}))
-    type3 = sum(1 for font in page.get_fonts() if font[2] == "Type3")
+    # Font counts are diagnostic only. Page.xref is unsafe on non-PDF inputs.
+    try:
+        fonts = page.get_fonts() if page.parent.is_pdf else ()
+        type3 = sum(1 for font in fonts if font[2] == "Type3")
+    except Exception:
+        type3 = None
     try:
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
             text, metadata = documents._pdf_page_layered_text(
-                page, extraction=EXTRACTION, markup=markup, page_number=number
+                page, extraction=EXTRACTION, markup=markup, page_number=number, **options
             )
     except Exception as exc:  # noqa: BLE001 - recorded and compared, not hidden
         message = f"{type(exc).__name__}: {exc}"[:ERROR_CHARS]
@@ -250,9 +258,15 @@ def snapshot_markup(task: dict[str, Any], root: str) -> dict[str, Any]:
         return result
     result["pdf_sha256"] = hashlib.sha256(content).hexdigest()
     try:
-        with fitz.open(stream=content, filetype="pdf") as document:
+        with fitz.open(stream=content, filetype="pdf") as document, ExitStack() as stack:
+            # Share one comparison copy across pages when this revision supports it.
+            options = {}
+            if hasattr(documents, "_PdfGlyphs"):
+                glyphs = documents._PdfGlyphs(document)
+                stack.callback(glyphs.close)
+                options["glyphs"] = glyphs
             result["pages"] = [
-                _page_entry(documents, page, number, markup)
+                _page_entry(documents, page, number, markup, **options)
                 for number, page in enumerate(document, start=1)
             ]
     except Exception as exc:  # noqa: BLE001 - recorded and compared, not hidden

@@ -579,34 +579,20 @@ The strike and underline classifier is geometric. A visible horizontal rule at
 most 1.5 pt thick (a rectangle's height plus its stroke width when stroked, or a
 line's stroke width) marks a character when its offset from the text baseline,
 in multiples of the font size, is from -0.40 to -0.10 (strike) or from 0.05 to
-0.22 (underline). The classifier ignores white rules, rules with zero opacity,
-and drawings that are glyphs: MuPDF draws some Type 3 glyphs as vector paths and
-reports their characters as hidden text, and the bar of such a hyphen would
-strike the text around it, an underscore underline it. The classifier takes a
-drawing for a glyph when the page's next command, paths without segments aside,
-is hidden text of one character in a font named as only the page's Type 3 fonts
-are, and the drawing lies inside that character's bound and spans at most two of
-its font sizes each way. The bound alone would let a long rule through: a font
-that declares a large box gives each character a bound to match, about 20 font
-sizes wide on some CMS pages. The Type 3 names are the ones
-`_pdf_type3_font_names` gives (the helper the OCR overlay uses), less any name
-another font shares. The classifier reads every font the page can show text in,
-through its resources, forms, tiling patterns, soft masks, Type 3 glyph
-procedures and annotation appearance streams; when it can't read them all, it
-takes no drawing on the page for a glyph. It finds
-each drawing's command by number in `get_bboxlog`, which numbers commands as the
-text trace does; `get_drawings` skips paths without segments, which the bbox log
-bounds with an empty rectangle, and the classifier skips them too. It recognises
-a glyph drawn as several paths only by its last one. Which glyphs MuPDF draws
-this way depends on its version. A file MuPDF does not open as a PDF (a Word
-file saved under a `.pdf` name) has no Type 3 fonts, and the classifier reads no
-fonts there; on a page without a rule it reads no fonts and no text. Hidden text
-still counts: a rule under the text of an OCR layer reads as an underline. A thin
-table rule drawn 1-2 pt under 10 pt text reads as an underline too. Extraction
-warns (`PdfAmendmentMarkupWarning`) about a page with a rule within 0.03 font
-sizes of a threshold, or with a rule from 1.5 to 3 pt thick at a strike or
-underline position, which is not classified. Check every new use against a
-rendering of the pages or the publisher's HTML before ingesting it.
+0.22 (underline). White rules and rules with zero opacity are ignored.
+
+MuPDF sometimes reports a Type 3 hyphen or underscore as a drawing. To keep
+the character from marking itself, the extractor compares the page with a
+copy where Type 3 characters paint nothing. It ignores a drawing only if
+every identical copy disappears. If the comparison fails or a new drawing
+appears, all rules stay. A strike or underline drawn as a Type 3 character
+can therefore go unrecognised. Hidden text still counts. A thin table rule
+1–2 pt below 10 pt text can read as an underline even on an OCR layer.
+
+Extraction warns (`PdfAmendmentMarkupWarning`) about a page with a rule within
+0.03 font sizes of a threshold, or with a rule from 1.5 to 3 pt thick at a
+strike or underline position, which is not classified. Check every new use
+against a rendering of the pages or the publisher's HTML before ingesting it.
 `scripts/compare_pdf_amendment_markup_with_html.py` compares the marked text
 with HTML whose inline styles carry the markup. It labels every character,
 normalizes typographic spelling (hyphen, dash and quote variants), and compares

@@ -16,6 +16,7 @@ import warnings
 import zipfile
 from collections import Counter
 from collections.abc import Iterator, Sequence
+from contextlib import closing, suppress
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
@@ -1115,7 +1116,10 @@ def _extract_pdf_blocks(
     typographic_matches = dict.fromkeys(markup.typographic_underlines, 0) if markup else {}
     blocks: list[_DocumentBlock] = []
     page_citation_prefix = extraction_config.get("page_citation_prefix")
-    with fitz.open(stream=content, filetype="pdf") as document:
+    with (
+        fitz.open(stream=content, filetype="pdf") as document,
+        closing(_PdfGlyphs(document)) as glyphs,
+    ):
         if markup is not None and markup.start_page > document.page_count:
             raise ValueError(
                 f"amendment_markup start_page {markup.start_page} is past the last page "
@@ -1129,6 +1133,7 @@ def _extract_pdf_blocks(
                     page,
                     extraction=extraction_config,
                     markup=page_markup,
+                    glyphs=glyphs,
                     page_number=index,
                 )
                 for phrase, count in (
@@ -1225,29 +1230,6 @@ _PDF_UNDERLINE_OFFSET_RANGE = (0.05, 0.22)
 # would flip it between marked and unmarked.
 _PDF_RULE_NEAR_THRESHOLD_MARGIN = 0.03
 _PDF_RULE_HORIZONTAL_TOLERANCE = 0.5
-# ``Page.get_texttrace`` span type of text the page does not paint (PyMuPDF:
-# "ignored text", PDF text rendering mode 3).
-_PDF_TEXTTRACE_HIDDEN = 3
-# ``Page.get_bboxlog`` entry kinds: a filled path, a stroked path, and text the
-# page does not paint.
-_PDF_BBOX_FILL_PATH = "fill-path"
-_PDF_BBOX_STROKE_PATH = "stroke-path"
-_PDF_BBOX_HIDDEN_TEXT = "ignore-text"
-# A drawing's rectangle and a bbox-log bound agree within this many points.
-_PDF_BOUND_TOLERANCE = 0.01
-# A drawing is a glyph only if it is at most this many font sizes wide and high. In
-# the 105 retained PDFs with a Type 3 font (PyMuPDF 1.26.7, 2026-11-08), each of the
-# 2,499,765 drawings whose next command shows one hidden character of a glyph font
-# lies inside that character's bound and spans at most 1.002 font sizes. The bound
-# alone admits far longer rules: a font that declares a box 20 units on a side, as
-# Arizona's and Michigan's do, gives each character a bound about 20 font sizes wide.
-_PDF_GLYPH_MAX_EXTENT = 2.0
-# The most resource dictionaries ``_pdf_page_fonts`` reads on one page; a page that
-# reaches more recognises no glyphs.
-_PDF_FONT_RESOURCES = 4096
-# MuPDF keeps at most this many bytes of a font's name (``fz_font.name`` is 32
-# bytes with its terminating zero), so a longer name reaches spans cut short.
-_PDF_FONT_NAME_BYTES = 31
 _PDF_LAYERED_TEXT_UNSUPPORTED_KEYS = ("ocr", "force_ocr", "text_replacements", "sort_text")
 _PDF_WARNING_EXAMPLES = 8
 
@@ -1337,6 +1319,7 @@ def _pdf_page_layered_text(
     extraction: dict[str, Any],
     markup: _PdfAmendmentMarkupConfig | None,
     page_number: int,
+    glyphs: _PdfGlyphs | None = None,
 ) -> tuple[str, dict[str, Any] | None]:
     """Build normalized page text from the character layer.
 
@@ -1357,7 +1340,7 @@ def _pdf_page_layered_text(
     sort_blocks = extraction.get("sort_blocks") is True
     flags = _pdf_text_flags(extraction, default=fitz.TEXTFLAGS_TEXT)
     default_text = _normalize_text(_pdf_page_text(page, extraction=extraction))
-    rules, thick_rules = _pdf_horizontal_rules(page) if markup is not None else ((), ())
+    rules, thick_rules = _pdf_horizontal_rules(page, glyphs) if markup is not None else ((), ())
     near_threshold: list[list[float]] = []
     thick_rule_hits: list[list[float]] = []
 
@@ -1823,6 +1806,7 @@ def _pdf_warn_about_rules(
 
 def _pdf_horizontal_rules(
     page: Any,
+    glyphs: _PdfGlyphs | None = None,
 ) -> tuple[tuple[_PdfHorizontalRule, ...], tuple[_PdfHorizontalRule, ...]]:
     """Return the page's visible horizontal vector rules.
 
@@ -1832,21 +1816,21 @@ def _pdf_horizontal_rules(
     thickness is its height plus, when it is stroked, the stroke width; a line's
     is its stroke width. White paint and paint with zero opacity are invisible and
     never make a rule, and neither does a drawing that is a glyph
-    (``_pdf_glyph_drawings``). Glyphs are looked for only among the drawings that
-    would make a rule, so a page without any reads no fonts and no text.
+    (``_pdf_glyph_drawings``). Only pages with candidates need a comparison.
     """
-    found: list[tuple[list[_PdfHorizontalRule], list[_PdfHorizontalRule]]] = []
-    paths: list[dict[str, Any]] = []
-    for path in page.get_drawings():
+    paths = page.get_drawings()
+    found = {}
+    for index, path in enumerate(paths):
         thin, thick = _pdf_path_rules(path)
         if thin or thick:
-            found.append((thin, thick))
-            paths.append(path)
-    glyphs = _pdf_glyph_drawings(page, paths)
+            found[index] = (thin, thick)
+    if not found:
+        return (), ()
+    excluded = _pdf_glyph_drawings(page, paths, glyphs)
     rules: list[_PdfHorizontalRule] = []
     thick_rules: list[_PdfHorizontalRule] = []
-    for position, (thin, thick) in enumerate(found):
-        if position not in glyphs:
+    for index, (thin, thick) in found.items():
+        if index not in excluded:
             rules.extend(thin)
             thick_rules.extend(thick)
     return tuple(rules), tuple(thick_rules)
@@ -1892,340 +1876,148 @@ def _pdf_path_rules(
     return rules, thick_rules
 
 
-def _pdf_glyph_drawings(page: Any, paths: list[dict[str, Any]]) -> frozenset[int]:
-    """Return the positions in ``paths``, drawings of ``page``, that are Type 3 glyphs.
+def _pdf_dictionaries(obj: Any) -> Iterator[Any]:
+    """Visit inline dictionaries. Each indirect object gets its own visit by xref."""
+    pdf = fitz.mupdf
+    if pdf.pdf_is_indirect(obj):
+        return
+    if pdf.pdf_is_dict(obj):
+        yield obj
+        for index in range(pdf.pdf_dict_len(obj)):
+            yield from _pdf_dictionaries(pdf.pdf_dict_get_val(obj, index))
+    elif pdf.pdf_is_array(obj):
+        for index in range(pdf.pdf_array_len(obj)):
+            yield from _pdf_dictionaries(pdf.pdf_array_get(obj, index))
 
-    MuPDF draws a Type 3 glyph that it cannot cache by running the glyph's
-    procedure on the page, and then shows the character as hidden text so that it
-    can still be extracted (``pdf_show_char`` in MuPDF's ``pdf-op-run.c``, which
-    flushes pending text before such a glyph and again before the next character,
-    so the hidden text is one call that holds that one character). PyMuPDF
-    therefore lists the glyph among the page's drawings, and the page's next
-    command is that hidden character. Such a drawing is text the page shows, not
-    a rule: the bar of a hyphen lies at a strike offset from its own line and an
-    underscore at an underline offset.
 
-    A drawing is taken for such a glyph only when all of these hold:
+def _pdf_empty_glyphs(document: Any, holders: list[int]) -> bool:
+    """Redirect only Type 3 glyphs to an empty procedure in the private copy.
 
-    - its command, found in ``Page.get_bboxlog`` by its number
-      (``_pdf_drawing_commands``), agrees with it (``_pdf_drawing_end``);
-    - the next command that is not a path without segments (which draws
-      nothing) is hidden text that ``Page.get_texttrace`` reports as one span of
-      one character, in a font named as only Type 3 fonts on the page are
-      (``_pdf_glyph_font_names``);
-    - the drawing lies inside that character's bound and is at most
-      ``_PDF_GLYPH_MAX_EXTENT`` font sizes wide and high.
-
-    Any other drawing stays a rule. MuPDF draws no glyph for text that the PDF
-    itself hides (render mode 3), so a rule right before such a character is taken
-    for a glyph only if it lies inside the character's bound and is no larger than
-    a glyph. A glyph drawn as several paths is recognised only by its last one,
-    and a glyph whose character maps to several characters (a ligature) not at
-    all.
-
-    Only a PDF has Type 3 fonts. MuPDF opens some other files given as PDF (a Word
-    file saved under a ``.pdf`` name opens as an Office document), and on such a
-    page reading ``Page.xref``, which ``_pdf_type3_font_names`` does, crashed
-    PyMuPDF 1.26.7 with a segmentation fault; its drawings are never glyphs here.
+    A page, form, pattern or annotation can run the very same stream. Leave
+    every existing stream and even a shared CharProcs dictionary intact.
     """
-    if not paths or not page.parent.is_pdf:
-        return frozenset()
-    fonts = _pdf_glyph_font_names(page)
-    if not fonts:
-        return frozenset()
-    log = page.get_bboxlog()
-    commands = _pdf_drawing_commands(log)
-    spans: dict[int, list[dict[str, Any]]] = {}
-    for span in page.get_texttrace():
-        spans.setdefault(int(span["seqno"]), []).append(span)
-    glyphs: set[int] = set()
-    for position, path in enumerate(paths):
-        seqno = path.get("seqno")
-        index = commands.get(seqno) if isinstance(seqno, int) else None
-        end = None if index is None else _pdf_drawing_end(path, log, index)
-        while end is not None and end < len(log) and _pdf_entry_is_empty_path(log[end]):
-            end += 1  # a path with no segments draws nothing
-        if end is None or end >= len(log) or log[end][0] != _PDF_BBOX_HIDDEN_TEXT:
-            continue
-        text = spans.get(end, [])
-        if len(text) != 1:
-            continue
-        span = text[0]
-        size = float(span["size"])
-        rect = path["rect"]
-        if (
-            span["type"] == _PDF_TEXTTRACE_HIDDEN
-            and span["font"] in fonts
-            and len(span["chars"]) == 1
-            and size > 0
-            and max(rect.width, rect.height) <= _PDF_GLYPH_MAX_EXTENT * size
-            and _pdf_rect_within(rect, log[end][1])
-        ):
-            glyphs.add(position)
-    return frozenset(glyphs)
-
-
-def _pdf_drawing_commands(log: list[tuple[Any, ...]]) -> dict[int, int]:
-    """Map ``Page.get_drawings`` numbers (``seqno``) to positions in ``Page.get_bboxlog``.
-
-    In PyMuPDF 1.26.7 the bbox log has an entry for each path the page fills or
-    strokes, each text call (painted or hidden), shading and image, in order, and
-    ``Page.get_texttrace`` numbers its spans by the same count, so a span's
-    ``seqno`` is the position of its text's entry. ``get_drawings`` counts the
-    same commands, except that it leaves out, without counting, a path that has
-    no segments (only moves). MuPDF bounds such a path with an empty rectangle
-    (``fz_bound_path`` in ``path.c``) and a path with a segment with a proper one,
-    so leaving out the paths whose bounds are empty numbers the rest of the bbox
-    log as ``get_drawings`` does.
-    """
-    commands: dict[int, int] = {}
-    for position, entry in enumerate(log):
-        if not _pdf_entry_is_empty_path(entry):
-            commands[len(commands)] = position
-    return commands
-
-
-def _pdf_entry_is_empty_path(entry: tuple[Any, ...]) -> bool:
-    """Whether a bbox-log entry is a path with no segments (``_pdf_drawing_commands``)."""
-    return entry[0] in (_PDF_BBOX_FILL_PATH, _PDF_BBOX_STROKE_PATH) and _pdf_bound_is_inverted(
-        entry[1]
-    )
-
-
-def _pdf_drawing_end(path: dict[str, Any], log: list[tuple[Any, ...]], index: int) -> int | None:
-    """Return the bbox-log position right after a drawing's commands, or None when the
-    entry at ``index`` does not agree with the drawing.
-
-    A fill (``f``) agrees with a ``fill-path`` entry whose bound is its rectangle,
-    and a stroke (``s``) with a ``stroke-path`` entry whose bound, widened by the
-    stroke, holds its rectangle. PyMuPDF reports a stroke of the same segments as
-    the fill before it as one drawing (``fs``), numbered as the fill; it agrees
-    only when the stroke is the very next entry.
-    """
-    kind, bound = log[index][0], log[index][1]
-    rect = path["rect"]
-    path_type = path.get("type")
-    if path_type == "f" and kind == _PDF_BBOX_FILL_PATH and _pdf_rect_matches(rect, bound):
-        return index + 1
-    if path_type == "s" and kind == _PDF_BBOX_STROKE_PATH and _pdf_rect_within(rect, bound):
-        return index + 1
-    if (
-        path_type == "fs"
-        and kind == _PDF_BBOX_FILL_PATH
-        and _pdf_rect_matches(rect, bound)
-        and index + 1 < len(log)
-        and log[index + 1][0] == _PDF_BBOX_STROKE_PATH
-        and _pdf_rect_within(rect, log[index + 1][1])
-    ):
-        return index + 2
-    return None
-
-
-def _pdf_bound_is_inverted(bound: Any) -> bool:
-    """Whether a bound is MuPDF's empty rectangle, which ends before it starts.
-
-    A path of one point has a bound of no width that still counts as a drawing, so this
-    is not ``_pdf_rect_is_empty``, which takes a box of no width for empty too.
-    """
-    x0, y0, x1, y1 = bound
-    return bool(x0 > x1 or y0 > y1)
-
-
-def _pdf_rect_matches(rect: Any, bound: Any) -> bool:
-    return all(
-        abs(float(a) - float(b)) <= _PDF_BOUND_TOLERANCE for a, b in zip(rect, bound, strict=True)
-    )
-
-
-def _pdf_rect_within(rect: Any, bound: Any) -> bool:
-    x0, y0, x1, y1 = (float(value) for value in rect)
-    left, top, right, bottom = (float(value) for value in bound)
-    return bool(
-        x0 >= left - _PDF_BOUND_TOLERANCE
-        and y0 >= top - _PDF_BOUND_TOLERANCE
-        and x1 <= right + _PDF_BOUND_TOLERANCE
-        and y1 <= bottom + _PDF_BOUND_TOLERANCE
-    )
-
-
-def _pdf_glyph_font_names(page: Any) -> frozenset[str]:
-    """Return the span font names that only the page's Type 3 fonts carry.
-
-    A span names its font but not the font's type, so nothing tells a Type 3 font
-    from another font with the same name (a Type 3 font named "Helvetica" beside a
-    Type 1 Helvetica), and this leaves such names out (``_pdf_other_font_names``).
-    When it can't read all of the page's other fonts, it gives no name at all, and
-    every drawing on the page stays a rule, as before the classifier recognised
-    glyphs.
-    """
-    type3 = _pdf_type3_font_names(page)
-    if not type3:
-        return frozenset()
-    others = _pdf_other_font_names(page)
-    if others is None:
-        return frozenset()
-    return frozenset(type3 - others)
-
-
-def _pdf_other_font_names(page: Any) -> frozenset[str] | None:
-    """Return every name the spans of the page's fonts that are not Type 3 may carry,
-    or None when it can't name them all.
-
-    MuPDF names the spans of such a font after its /BaseFont (a Type0 font's after
-    its descendant font's) and keeps the name's first ``_PDF_FONT_NAME_BYTES``
-    bytes, and PyMuPDF leaves out a subset prefix, six characters before the
-    name's first "+" (``_pdf_span_name_forms``). The fonts are every font the page
-    can show text in (``_pdf_page_fonts``). A name listed that no span carries
-    only keeps a Type 3 font's glyphs drawn as rules; a font missing from the list
-    could make its hidden text pass for a Type 3 font's, so a walk that can't
-    finish, or a font without a name to read, gives None.
-    """
-    fonts = _pdf_page_fonts(page)
-    if fonts is None:
-        return None
-    document = page.parent
-    count = document.xref_length()
-    names: set[str] = set()
-    for font in fonts:
-        forms = _pdf_font_span_names(document, font, count)
-        if not forms:
-            return None  # a font without a /BaseFont: its spans' name is unknown
-        names |= forms
-    return frozenset(names)
-
-
-def _pdf_page_fonts(page: Any) -> list[int | str] | None:
-    """Every font that is not Type 3 and that the page can show text in: its object
-    number, or its printed dictionary when the font is written inline. None when the
-    walk can't finish: a read raised, or the page reaches more than
-    ``_PDF_FONT_RESOURCES`` resource dictionaries.
-
-    MuPDF runs content with the page's resources (its own, or those of the page-tree
-    node it inherits them from), with those of its annotation and widget appearance
-    streams (/Annots, then each annotation's /AP /N: a stream, or a dictionary of
-    appearance states), and, reached from any of these, with those of forms
-    (/XObject), tiling patterns (/Pattern), soft-mask groups (/ExtGState, its /SMask
-    and the mask's /G) and Type 3 fonts, whose glyph procedures can show text in
-    other fonts. This reads all of them; ``get_fonts`` reads only the page's and its
-    forms'. It reads resource dictionaries in their printed form
-    (``_pdf_dict_entries``), so no resource name serves as a lookup path, and reads
-    each object once.
-    """
-    document = page.parent
-    count = document.xref_length()
-
-    def references(text: str) -> list[int]:
-        return [n for n in map(int, _PDF_OBJECT_REFERENCE.findall(text)) if 0 < n < count]
-
-    def resolved(kind: str, value: str) -> str:
-        if kind == "xref":
-            numbers = references(value)
-            return str(document.xref_object(numbers[0])) if numbers else ""
-        return str(value) if kind == "dict" else ""
-
-    def entries(value: str) -> dict[str, str]:
-        return _pdf_dict_entries(_pdf_entry_text(document, value, count))
-
-    fonts: list[int | str] = []
-    # Printed resource dictionaries, and objects whose /Resources to read.
-    pending: list[int | str] = []
-    seen: set[int] = set()
-    read = 0
-    try:
-        holder = page.xref
-        for _ in range(64):  # the page's resources, or the page-tree node's it inherits
-            kind, value = document.xref_get_key(holder, "Resources")
-            if kind != "null":
-                pending.append(resolved(kind, value))
-                break
-            kind, value = document.xref_get_key(holder, "Parent")
-            if kind != "xref":
-                break
-            holder = int(value.split()[0])
-        kind, value = document.xref_get_key(page.xref, "Annots")
-        for annot in references(resolved(kind, value) or str(value)):
-            kind, value = document.xref_get_key(annot, "AP/N")
-            if kind == "xref":
-                numbers = references(value)
-                if numbers and not document.xref_is_stream(numbers[0]):
-                    value = document.xref_object(numbers[0])  # a dictionary of states
-            pending.extend(references(value) if kind in ("xref", "dict") else [])
-        while pending:
-            item = pending.pop()
-            if isinstance(item, int):
-                if item in seen:
+    pdf = fitz.mupdf
+    doc = pdf.pdf_document_from_fz_document(document.this)
+    empty = None
+    for number in holders:
+        for font in _pdf_dictionaries(pdf.pdf_load_object(doc, number)):
+            if pdf.pdf_to_name(pdf.pdf_dict_gets(font, "Subtype")) != "Type3":
+                continue
+            procedures = pdf.pdf_dict_gets(font, "CharProcs")
+            if not pdf.pdf_is_dict(procedures):
+                continue
+            replacement = pdf.pdf_copy_dict(procedures)
+            for index in range(pdf.pdf_dict_len(procedures)):
+                if not pdf.pdf_is_stream(pdf.pdf_dict_get_val(procedures, index)):
                     continue
-                seen.add(item)
-                item = resolved(*document.xref_get_key(item, "Resources"))
-            read += 1
-            if read > _PDF_FONT_RESOURCES:
+                if empty is None:
+                    xref = document.get_new_xref()
+                    document.update_object(xref, "<<>>")
+                    document.update_stream(xref, b"0 0 d0")
+                    empty = pdf.pdf_new_indirect(doc, xref, 0)
+                pdf.pdf_dict_put(replacement, pdf.pdf_dict_get_key(procedures, index), empty)
+            pdf.pdf_dict_puts(font, "CharProcs", replacement)
+    return empty is not None
+
+
+def _pdf_document_bytes(document: Any) -> bytes:
+    if document.stream is not None:
+        return bytes(document.stream)
+    # For a path, snapshot the open file. Reopening its name could read a
+    # different file if the path was replaced after the document was opened.
+    pdf = fitz.mupdf
+    buffer = pdf.fz_new_buffer(8192)
+    output = pdf.FzOutput(buffer)
+    pdf.pdf_write_snapshot(pdf.pdf_document_from_fz_document(document.this), output)
+    output.fz_close_output()
+    return bytes(buffer.fz_buffer_extract())
+
+
+class _PdfGlyphs:
+    """At most one lazy comparison copy per extraction, including failed attempts."""
+
+    def __init__(self, document: Any) -> None:
+        self.copy: Any = None
+        self.checked = False
+        self.document: Any = None
+        # Only compare an unedited input. Loading a page can itself set
+        # is_dirty, so check once, before the extraction loop. Even querying
+        # Page.xref on a non-PDF can crash PyMuPDF 1.26.7.
+        with suppress(Exception):
+            if document.is_pdf and not document.is_dirty:
+                self.document = document
+
+    def close(self) -> None:
+        if self.copy is not None:
+            with suppress(Exception):
+                self.copy.close()
+            self.copy = None
+
+    def drawings(self, page: Any) -> list[dict[str, Any]] | None:
+        document = self.document
+        if document is None or page.parent is not document or document.is_repaired:
+            return None
+        if not self.checked:
+            self.checked = True
+            if document.xref_get_key(-1, "Encrypt")[0] != "null":
                 return None
-            resources = _pdf_dict_entries(item)
-            for value in entries(resources.get("Font", "")).values():
-                if value.startswith("<<"):
-                    font = _pdf_dict_entries(value)
-                    if font.get("Subtype") == "/Type3":
-                        pending.append(_pdf_entry_text(document, font.get("Resources", ""), count))
-                    else:
-                        fonts.append(value)
-                    continue
-                for number in references(value):
-                    if document.xref_get_key(number, "Subtype") == ("name", "/Type3"):
-                        pending.append(number)
-                    elif number not in seen:
-                        seen.add(number)
-                        fonts.append(number)
-            for key in ("XObject", "Pattern"):
-                for value in entries(resources.get(key, "")).values():
-                    pending.extend(references(value))
-            for value in entries(resources.get("ExtGState", "")).values():
-                mask = entries(entries(value).get("SMask", ""))
-                pending.extend(references(mask.get("G", "")))
-    except Exception:
-        return None
-    return fonts
+            # Cross-reference tables can have unused slots between live objects.
+            pdf = fitz.mupdf.pdf_document_from_fz_document(document.this)
+            holders = [
+                n
+                for n in range(1, document.xref_length())
+                if pdf.pdf_object_exists(n)
+                and "/CharProcs" in document.xref_object(n, compressed=True)
+            ]
+            if not holders or document.is_repaired:
+                return None
+            other = fitz.open(stream=_pdf_document_bytes(document), filetype="pdf")
+            try:
+                if not other.is_pdf or other.is_repaired or not _pdf_empty_glyphs(other, holders):
+                    return None
+                self.copy = other
+            finally:
+                if self.copy is None:
+                    other.close()
+        if self.copy is None or self.copy.is_repaired:
+            return None
+        paths: list[dict[str, Any]] = self.copy[page.number].get_drawings()
+        return None if self.copy.is_repaired else paths
 
 
-def _pdf_span_name_forms(name: str) -> set[str]:
-    """Every name MuPDF may give the spans of a font named ``name``: the name whole
-    and cut to ``_PDF_FONT_NAME_BYTES`` bytes, each with and without a subset prefix
-    (six characters before the first "+"). ``name`` is read as PyMuPDF prints font
-    names, one character to a byte."""
-    forms: set[str] = set()
-    for form in (name, name[:_PDF_FONT_NAME_BYTES]):
-        forms.add(form)
-        if form.find("+") == 6:
-            forms.add(form[7:])
-    return forms
+def _pdf_drawing_key(path: dict[str, Any]) -> tuple[Any, ...]:
+    """All path geometry and paint, excluding only the changing command number."""
+    return tuple(
+        (key, tuple(value) if isinstance(value, list) else value)
+        for key, value in sorted(path.items())
+        if key != "seqno"
+    )
 
 
-def _pdf_font_span_names(document: Any, font: int | str, count: int) -> set[str]:
-    """Every name the spans of a font that is not Type 3 may carry (``_pdf_span_name_forms``),
-    from its /BaseFont and, for a Type0 font, its descendant fonts'. ``font`` is the font's
-    object number or its dictionary as printed; ``count`` is the document's
-    ``xref_length``. A name that can't be read gives none, and this never raises."""
-    names: set[str] = set()
-    try:
-        entries = _pdf_dict_entries(
-            str(document.xref_object(font)) if isinstance(font, int) else font
-        )
-        dictionaries = [entries]
-        if entries.get("Subtype") == "/Type0":
-            descendants = _pdf_entry_text(document, entries.get("DescendantFonts", ""), count)
-            descendants = descendants.strip()
-            for number in map(int, _PDF_OBJECT_REFERENCE.findall(descendants)):
-                if 0 < number < count:
-                    dictionaries.append(_pdf_dict_entries(str(document.xref_object(number))))
-            if descendants.startswith("[") and descendants.endswith("]"):
-                dictionaries.append(_pdf_dict_entries(descendants[1:-1]))  # written inline
-        for dictionary in dictionaries:
-            value = _pdf_entry_text(document, dictionary.get("BaseFont", ""), count)
-            name = _pdf_printed_name(value.strip())
-            if name:
-                names |= _pdf_span_name_forms(name.decode("latin-1"))
-    except Exception:
-        pass
-    return names
+def _pdf_glyph_drawings(
+    page: Any, paths: list[dict[str, Any]], glyphs: _PdfGlyphs | None = None
+) -> frozenset[int]:
+    """Only a path absent from the copy can be attributed to a glyph.
+
+    Compare the whole page, including non-rules. If even one drawing appears
+    (e.g. a combined fill and stroke split), the comparison proves nothing.
+    If a duplicate survives, keep every occurrence, including any real rule.
+    """
+    # Glyph recognition is optional. A failed comparison must keep the rules.
+    with suppress(Exception):
+        if glyphs is None:
+            with closing(_PdfGlyphs(page.parent)) as single:
+                remaining = single.drawings(page)
+        else:
+            remaining = glyphs.drawings(page)
+        if remaining == []:
+            return frozenset(range(len(paths)))
+        if remaining is not None:
+            keys = list(map(_pdf_drawing_key, paths))
+            kept = Counter(map(_pdf_drawing_key, remaining))
+            if kept <= Counter(keys):
+                return frozenset(i for i, key in enumerate(keys) if key not in kept)
+    return frozenset()
 
 
 def _pdf_paint_is_visible(color: Any, opacity: Any) -> bool:

@@ -1,61 +1,13 @@
-"""A drawing that is a glyph is not an amendment rule.
+"""Type 3 glyphs can draw bars. Only real page rules should mark the text.
 
-MuPDF draws a Type 3 glyph that it cannot cache by running the glyph's
-procedure on the page, and then reports the character as hidden text. PyMuPDF
-lists such a glyph among the page's drawings, so ``amendment_markup`` took the
-bar of a hyphen for a strike and an underscore for an underline. With PyMuPDF
-1.26.7 that marked characters on ten pages of CMS state plan approval packages
-set in Type 3 fonts. PyMuPDF 1.28.2 paints those fonts' glyphs as text and
-marks none of them; it still draws the glyphs of the font built here.
-``_pdf_glyph_drawings`` recognises the glyph drawings and
-``_pdf_horizontal_rules`` leaves them out.
-
-Invariants (Hypothesis):
-
-1. Text does not mark itself. A page whose only drawings are its own glyphs
-   extracts, with ``amendment_markup``, to its default text with no runs.
-2. Real rules mark as before. On a page of drawn Type 3 text with real strike
-   and underline rules, each character's state is the one the real rules give
-   it, and extraction stops only where a real strike and a real underline meet.
-3. Leaving glyph drawings out only removes rules. A page's rules are the rules
-   of the same page without its glyph drawings, they are among the rules found
-   when no drawing is taken for a glyph, and they are all of those when the
-   page has no Type 3 font, in which case the page's text is neither traced nor
-   bounded. A page without a rule reads no fonts and no text. A glyph drawing
-   is one whose next command, paths without segments aside, is hidden text of
-   one span of one character in a font only the page's Type 3 fonts are named,
-   and that lies inside that character's bound and is at most two of its font
-   sizes wide and high. The drawings and the bbox log are matched by command
-   number as PyMuPDF 1.26.7 numbers them, which a model page reproduces.
-4. Only a PDF has Type 3 fonts. A page of a file MuPDF opens as something else
-   (a Word file saved under a ``.pdf`` name) has no glyph drawings, its fonts
-   are never read, and it extracts with ``amendment_markup`` as before.
-5. A path without segments changes nothing. Adding such paths anywhere in a
-   page's content, or inside a glyph's procedure, leaves its extraction as it
-   was, though ``get_drawings`` neither lists nor counts them.
-6. Only a Type 3 font's hidden character makes a glyph. A hidden character in
-   another font never makes the drawing before it a glyph, however the page's
-   Type 3 and other fonts are named (a subset prefix, a name MuPDF cuts short,
-   a Type0 font named after its descendant) and wherever the other font sits:
-   the page's resources (referenced, inline, under a resource name with a "/" in
-   it, or inherited from the page tree), an annotation's appearance stream, a
-   tiling pattern, a soft mask's group, or a Type 3 font's glyph procedure. A page
-   whose other fonts can't all be read has no glyph drawings.
-7. The drawings taken for glyphs are the ones the glyph procedures paint. On a
-   page of drawn Type 3 text and real rules, they are exactly the drawings that
-   go away when every glyph procedure paints nothing, an oracle that reads no
-   bbox log, text trace or font name.
-
-The Type 3 fonts are the ones ``_pdf_type3_font_names`` (the OCR overlay's
-helper) names.
+The generated PDFs specify their real rules independently of the classifier.
+They exercise hidden text, coincident paths, shared streams and copy failures.
 """
 
 from __future__ import annotations
 
-import ast
-import re
 import warnings
-from collections import Counter
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -65,12 +17,14 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from axiom_corpus.corpus import documents as documents_module
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.documents import (
     PdfAmendmentMarkupWarning,
     _amendment_markup_runs,
     _normalize_text,
     _strip_amendment_markup,
 )
+from axiom_corpus.corpus.io import load_provisions
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SOURCES = REPO_ROOT / "data" / "corpus" / "sources"
@@ -100,7 +54,9 @@ def _advance(character: str, size: float) -> float:
     return _GLYPHS[character][1] * size / 1000
 
 
-def _type3_document(stream: str, *, font_name: str = "/Name /T1 ") -> bytes:
+def _type3_document(
+    stream: str, *, font_name: str = "/Name /T1 ", empty: bool = False
+) -> bytes:
     """A one-page PDF with the content ``stream`` and the Type 3 font ``/T1``.
 
     Each glyph procedure fills its shape in the page's current colour (``d0``).
@@ -112,6 +68,8 @@ def _type3_document(stream: str, *, font_name: str = "/Name /T1 ") -> bytes:
     for name, advance, body in _GLYPHS.values():
         xref = document.get_new_xref()
         document.update_object(xref, "<<>>")
+        if empty:
+            body = ""
         document.update_stream(xref, f"{advance} 0 d0 {body}".encode(), compress=False)
         procedures[name] = xref
     first_code, last_code = 32, 97
@@ -191,7 +149,7 @@ def _states(body: str) -> list[tuple[str, str | None]]:
     ]
 
 
-def _no_glyph_drawings(_page: Any, _paths: list[dict[str, Any]]) -> frozenset[int]:
+def _no_glyph_drawings(*args: Any) -> frozenset[int]:
     return frozenset()
 
 
@@ -202,66 +160,6 @@ def _glyph_seqnos(page: Any) -> set[int]:
         drawings[position]["seqno"]
         for position in documents_module._pdf_glyph_drawings(page, drawings)
     }
-
-
-# 1. What PyMuPDF reports for drawn Type 3 text ------------------------------------
-
-
-def test_pymupdf_draws_each_glyph_and_then_reports_its_character_as_hidden_text() -> None:
-    # The rule rests on this. If a PyMuPDF release stops drawing this font's
-    # glyphs as paths, the tests below no longer exercise the glyph rule.
-    with fitz.open(stream=_type3_pdf("a-_ a"), filetype="pdf") as document:
-        page = document[0]
-        commands = [kind for kind, _bbox in page.get_bboxlog()]
-        drawings = page.get_drawings()
-        trace = page.get_texttrace()
-
-    # "a", "-", "_": a filled path, then one hidden character. The empty space
-    # glyph is painted as text. Then the last "a".
-    assert commands == [
-        "fill-path",
-        "ignore-text",
-        "fill-path",
-        "ignore-text",
-        "fill-path",
-        "ignore-text",
-        "fill-text",
-        "fill-path",
-        "ignore-text",
-    ]
-    assert [path["seqno"] for path in drawings] == [0, 2, 4, 7]
-    assert [(span["seqno"], span["type"], span["font"], len(span["chars"])) for span in trace] == [
-        (1, 3, "T1", 1),
-        (3, 3, "T1", 1),
-        (5, 3, "T1", 1),
-        (6, 0, "T1", 1),
-        (8, 3, "T1", 1),
-    ]
-
-
-def test_the_glyph_drawings_are_found_by_the_hidden_character_that_follows_each() -> None:
-    with fitz.open(stream=_type3_pdf("a-_ a"), filetype="pdf") as document:
-        page = document[0]
-        log = page.get_bboxlog()
-        drawings = page.get_drawings()
-        glyphs = documents_module._pdf_glyph_drawings(page, drawings)
-
-    assert glyphs == {0, 1, 2, 3}
-    # Without empty paths the drawings' numbers are their bbox-log positions.
-    assert documents_module._pdf_drawing_commands(log) == {n: n for n in range(len(log))}
-    for path in drawings:
-        # Each glyph lies inside the bound of the hidden character after it,
-        # which MuPDF gives one point more on each side.
-        (left, top, right, bottom) = log[path["seqno"] + 1][1]
-        rect = path["rect"]
-        assert (rect.x0 - left, rect.y0 - top, right - rect.x1, bottom - rect.y1) == pytest.approx(
-            (1.0, 1.0, 1.0, 1.0), abs=1e-4
-        )
-    # The largest, the block of "a", is half a font size high.
-    assert max(max(path["rect"].width, path["rect"].height) for path in drawings) == 6.0
-
-
-# 2. Text does not mark itself ------------------------------------------------------
 
 
 def test_a_hyphen_and_an_underscore_do_not_mark_themselves(
@@ -282,19 +180,9 @@ def test_a_hyphen_and_an_underscore_do_not_mark_themselves(
 
 
 def test_the_glyphs_of_a_type3_font_without_a_name_do_not_mark_its_text() -> None:
-    # MuPDF makes up a name for such a font: "Unnamed-T3" (1.26) or one from
-    # its object number (1.28). get_fonts reports an empty base name.
     stream = f"BT /T1 {SIZE} Tf {LEFT} {PAGE_HEIGHT - BASELINE} Td (aa-aa_a a) Tj ET\n"
     content = _type3_document(stream, font_name="")
 
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        (font,) = page.get_fonts(full=True)
-        assert (font[2], font[3]) == ("Type3", "")
-        (name,) = {span["font"] for span in page.get_texttrace()}
-        assert name in ("Unnamed-T3", f"Type3 ({font[0]} 0 R)")
-        # One drawn glyph for each character but the space.
-        assert len(_glyph_seqnos(page)) == 8
     assert [block.body for block in _marked(content)] == ["aa-aa_a a"]
 
 
@@ -333,20 +221,16 @@ def test_a_heavy_glyph_bar_draws_no_thick_rule_warning(monkeypatch: pytest.Monke
         _marked(content)
 
 
-def test_a_glyph_drawn_as_two_paths_is_recognised_only_by_its_last_one() -> None:
-    # "=" fills its upper bar, then its lower one. Only the lower bar is the
-    # drawing right before the hidden character, so the upper one, at a strike
-    # offset, still marks it.
-    with fitz.open(stream=_type3_pdf("a=a"), filetype="pdf") as document:
-        page = document[0]
-        assert [path["seqno"] for path in page.get_drawings()] == [0, 2, 3, 5]
-        assert _glyph_seqnos(page) == {0, 3, 5}
-
-    assert [block.body for block in _marked(_type3_pdf("a=a"))] == ["a[-=-]a"]
+def test_both_bars_are_glyphs() -> None:
+    content = _type3_pdf("a=a")
+    with fitz.open(stream=content, filetype="pdf") as doc:
+        paths = doc[0].get_drawings()
+        assert len(paths) == 4
+        assert _glyph_seqnos(doc[0]) == {path["seqno"] for path in paths}
+    assert [block.body for block in _marked(content)] == ["a=a"]
 
 
 def test_hidden_text_in_an_ordinary_font_keeps_the_rule_drawn_before_it() -> None:
-    # A rule followed by one hidden character is a glyph only in a Type 3 font.
     # An OCR layer's hidden text over a table rule is classified as before.
     document = fitz.open()
     page = document.new_page()
@@ -355,43 +239,129 @@ def test_hidden_text_in_an_ordinary_font_keeps_the_rule_drawn_before_it() -> Non
     content = document.tobytes()
     document.close()
 
-    with fitz.open(stream=content, filetype="pdf") as reopened:
-        assert [kind for kind, _bbox in reopened[0].get_bboxlog()] == ["stroke-path", "ignore-text"]
-        assert _glyph_seqnos(reopened[0]) == set()
     assert [block.body for block in _marked(content)] == ["{+I+}"]
 
 
 @pytest.mark.parametrize(
     ("state", "x0", "x1", "expected"),
     [
-        # Underlines 120 pt and 7.2 pt long (the width of the "a") lie below the
-        # character's bound, so neither is taken for its glyph.
         (I, LEFT, LEFT + 120.0, "{+a+}"),
         (I, LEFT, LEFT + 7.2, "{+a+}"),
-        # A strike 5 pt long lies inside the bound and is glyph-sized: it is taken
-        # for a glyph. One 18 pt long runs out of the bound and marks.
-        (D, LEFT + 1.0, LEFT + 6.0, "a"),
+        (D, LEFT + 1.0, LEFT + 6.0, "[-a-]"),
         (D, LEFT, LEFT + 18.0, "[-a-]"),
     ],
 )
-def test_a_rule_before_hidden_type3_text_is_a_glyph_only_inside_its_bound(
+def test_a_rule_before_hidden_type3_text_survives(
     state: str, x0: float, x1: float, expected: str
 ) -> None:
-    # Text rendering mode 3 hides the "a" in the PDF itself, so MuPDF does not
-    # draw its glyph, and the rule drawn before it is the previous command.
-    stream = _line(x0, x1, REAL_OFFSETS[state], SIZE) + (
-        f"BT /T1 {SIZE} Tf 3 Tr {LEFT} {PAGE_HEIGHT - BASELINE} Td (a) Tj ET\n"
-    )
-    content = _type3_document(stream)
-
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        log = page.get_bboxlog()
-        assert [kind for kind, _bbox in log] == ["stroke-path", "ignore-text"]
-        # The character's bound is its glyph's box and a point more each way.
-        assert log[1][1] == pytest.approx((LEFT + 0.2, 93.0, LEFT + 7.0, 101.0), abs=1e-4)
-        assert _glyph_seqnos(page) == ({0} if expected == "a" else set())
+    content = _type3_document(_line(x0, x1, REAL_OFFSETS[state], SIZE) + _HIDDEN)
     assert [block.body for block in _marked(content)] == [expected]
+
+
+_STRIKE = _line(73, 78, -0.30, SIZE)
+_HIDDEN = "BT /T1 12 Tf 3 Tr 72 742 Td (a) Tj ET"
+_REAL = [
+    (_STRIKE, "[-a-]"),
+    ("0.6 w 73 745 m 75 745 l 75 745 m 78 745 l S ", "[-a-]"),
+    ("73 745 5 .6 re f ", "[-a-]"),
+    (_line(73, 78, 0.082, SIZE), "{+a+}"),
+    (_line(73, 78, 0.17, SIZE) + _STRIKE, None),
+]
+_COINCIDENT = (
+    "BT /T1 12 Tf 72 742 Td (=) Tj ET "
+    "q .012 0 0 .012 72 742 cm 50 330 500 70 re f Q "
+    + _HIDDEN
+)
+
+
+def _shared_name_pdf(state: bool) -> bytes:
+    """The unused Type 3 and the hidden Type 1 both bear the name Helvetica."""
+    select = "/G gs" if state else "/H 12 Tf"
+    stream = f"{_STRIKE}BT {select} 3 Tr 72 742 Td (a) Tj ET"
+    content = _type3_document(stream, font_name="/Name /Helvetica ")
+    with fitz.open(stream=content, filetype="pdf") as doc:
+        page = doc[0].xref
+        other = doc.get_new_xref()
+        doc.update_object(other, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+        if state:
+            doc.xref_set_key(
+                page, "Resources/ExtGState", f"<< /G << /Font [{other} 0 R 12] >> >>"
+            )
+        else:
+            doc.xref_set_key(page, "Resources/Font/H", f"{other} 0 R")
+            resources = doc.xref_get_key(page, "Resources")[1]
+            doc.xref_set_key(page, "Resources", "null")
+            parent = int(doc.xref_get_key(page, "Parent")[1].split()[0])
+            doc.xref_set_key(parent, "Resources", resources)
+            for _ in range(66):
+                node = doc.get_new_xref()
+                doc.update_object(
+                    node,
+                    f"<< /Type /Pages /Parent {parent} 0 R /Kids [{page} 0 R] /Count 1 >>",
+                )
+                doc.xref_set_key(parent, "Kids", f"[{node} 0 R]")
+                doc.xref_set_key(page, "Parent", f"{node} 0 R")
+                parent = node
+        return doc.tobytes()
+
+
+def _public_page(tmp_path: Path, content: bytes) -> str | None:
+    """Return the page written by the manifest-driven extractor."""
+    (tmp_path / "page.pdf").write_bytes(content)
+    manifest = tmp_path / "manifest.yaml"
+    manifest.write_text(
+        """documents:
+  - source_id: test
+    jurisdiction: us-md
+    document_class: statute
+    title: Test
+    source_url: https://example.org/page.pdf
+    local_path: page.pdf
+    extraction: {amendment_markup: true}
+"""
+    )
+    report = documents_module.extract_official_documents(
+        CorpusArtifactStore(tmp_path / "corpus"), manifest_path=manifest, version="2026-12-16"
+    )
+    return load_provisions(report.provisions_path)[1].body
+
+
+@pytest.mark.parametrize(("rule", "expected"), _REAL)
+def test_hidden_type3_keeps_real_rules(tmp_path: Path, rule: str, expected: str | None) -> None:
+    content = _type3_document(rule + _HIDDEN)
+    if expected is None:
+        with pytest.raises(ValueError, match="both struck through and underlined"):
+            _public_page(tmp_path, content)
+    else:
+        assert _public_page(tmp_path, content) == expected
+
+
+@pytest.mark.parametrize("state", [True, False], ids=["ExtGState", "inherited-66"])
+def test_shared_name_keeps_real_strike(tmp_path: Path, state: bool) -> None:
+    assert _public_page(tmp_path, _shared_name_pdf(state)) == "[-a-]"
+
+
+def test_unreadable_font_list_keeps_real_strike(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    content = _type3_document(_HIDDEN + " " + _STRIKE)
+
+    def unreadable(*args: Any, **kwargs: Any) -> None:
+        raise RuntimeError("unreadable fonts")
+
+    monkeypatch.setattr(fitz.Page, "get_fonts", unreadable)
+    assert _public_page(tmp_path, content) == "[-a-]"
+
+
+def test_coincident_rule_survives(tmp_path: Path) -> None:
+    content = _type3_document(_COINCIDENT)
+    assert _public_page(tmp_path, content) == "[-=a-]"
+    # The first and third fills coincide. Dropping either one produces the
+    # same text, so check that only the lower bar (the second fill) goes.
+    with fitz.open(stream=content, filetype="pdf") as doc:
+        upper, lower, rule = doc[0].get_drawings()
+        assert upper["rect"] == rule["rect"] != lower["rect"]
+        assert _glyph_seqnos(doc[0]) == {lower["seqno"]}
 
 
 _WORDS = st.lists(st.text(alphabet="a-_", min_size=1, max_size=5), min_size=1, max_size=4)
@@ -451,370 +421,317 @@ def test_property_only_real_rules_mark_drawn_type3_text(
     ]
 
 
-def _drawing_key(path: dict[str, Any]) -> tuple[Any, ...]:
-    return (path["type"], *(round(value, 2) for value in path["rect"]))
-
-
-def _empty_glyph_procedures(document: Any) -> None:
-    """Make every glyph procedure of the document's Type 3 fonts paint nothing."""
-    for xref in range(1, document.xref_length()):
-        if document.xref_get_key(xref, "Subtype") == ("name", "/Type3"):
-            _kind, procedures = document.xref_get_key(xref, "CharProcs")
-            for number in re.findall(r"(\d+) 0 R", procedures):
-                document.update_stream(int(number), b"0 0 d0")
+@settings(max_examples=100, deadline=None, suppress_health_check=[HealthCheck.too_slow])
+@given(case=_text_and_real_rules(), size=_SIZES)
+def test_property_known_glyph_positions(
+    case: tuple[str, list[tuple[str, int, int]]], size: float
+) -> None:
+    # This generator draws every glyph before any real rule. Each non-space
+    # glyph fills one path, so we know the exact indices without a second PDF.
+    text, rules = case
+    count = len(text.replace(" ", ""))
+    with fitz.open(stream=_type3_pdf(text, rules=rules, size=size), filetype="pdf") as doc:
+        page = doc[0]
+        paths = page.get_drawings()
+        assert len(paths) == count + len(rules)
+        assert documents_module._pdf_glyph_drawings(page, paths) == set(range(count))
 
 
 @settings(max_examples=100, deadline=None, suppress_health_check=[HealthCheck.too_slow])
-@given(case=_text_and_real_rules(), size=_SIZES)
-def test_property_the_glyph_drawings_are_the_ones_the_glyph_procedures_paint(
-    case: tuple[str, list[tuple[str, int, int]]], size: float
+@given(
+    start=st.integers(50, 200),
+    glyph=st.sampled_from(["-", "_", "="]),
+    marks=st.permutations([D, I, None]),
+    pieces=st.lists(st.booleans(), min_size=3, max_size=3),
+)
+def test_property_mixed_text_keeps_exactly_real_marks(
+    start: int, glyph: str, marks: list[str | None], pieces: list[bool]
 ) -> None:
-    text, rules = case
-    content = _type3_pdf(text, rules=rules, size=size)
-
-    with (
-        fitz.open(stream=content, filetype="pdf") as document,
-        fitz.open(stream=content, filetype="pdf") as emptied,
-    ):
-        _empty_glyph_procedures(emptied)
-        drawings = document[0].get_drawings()
-        left = Counter(_drawing_key(path) for path in emptied[0].get_drawings())
-        glyphs = documents_module._pdf_glyph_drawings(document[0], drawings)
-
-    assert Counter(_drawing_key(drawings[position]) for position in glyphs) == (
-        Counter(_drawing_key(path) for path in drawings) - left
-    )
-    # The emptied copy still has every real rule.
-    assert sum(left.values()) == len(rules)
-
-
-# 3. Leaving glyph drawings out only removes rules ----------------------------------
-
-# Object number, get_fonts base name, font type, and the name MuPDF gives the
-# font's spans in a text trace. A Type 3 font without a /Name has an empty base
-# name and is "Unnamed-T3" to MuPDF 1.26, "Type3 (N 0 R)" to MuPDF 1.28. A Type0
-# font's spans carry its descendant's name (``_DESCENDANTS``). MuPDF keeps 31
-# bytes of a name and PyMuPDF leaves out a subset prefix (six characters and "+").
-_LONG_NAME = "ABCDEF+AVeryLongFontNameThatMuPDFCutsShort"
-_FONTS = [
-    (11, "T1", "Type3", "T1"),
-    (12, "", "Type3", "Unnamed-T3"),
-    (13, "", "Type3", "Type3 (13 0 R)"),
-    (14, "Helvetica", "Type1", "Helvetica"),
-    (15, "ABCDEF+HiddenHorzOCR-Identity-H", "Type0", "HiddenHorzOCR"),
-    # Named as the Type 3 font T1.
-    (16, "T1", "TrueType", "T1"),
-    # Its descendant is named as the Type 3 fonts without a name.
-    (17, "GHIJKL+Other-Identity-H", "Type0", "Unnamed-T3"),
-    # Its spans' name, cut short and without the prefix, is the next font's name.
-    (18, _LONG_NAME, "Type1", _LONG_NAME[7:31]),
-    (19, _LONG_NAME[7:31], "Type3", _LONG_NAME[7:31]),
-]
-# A Type0 font's descendant: its object number and /BaseFont.
-_DESCENDANTS = {15: (25, "ABCDEF+HiddenHorzOCR"), 17: (27, "GHIJKL+Unnamed-T3")}
-_TRACE_NAMES = sorted({font[3] for font in _FONTS}) + [
-    "Type3 (12 0 R)",
-    "Type3 (14 0 R)",
-    "NotOnThePage",
-]
-# MuPDF's bound of a path with no segments, as PyMuPDF prints it.
-_EMPTY_BOUND = (2147483520.0, 2147483520.0, -2147483648.0, -2147483648.0)
-_STROKE = 0.2
-_TEXT_KINDS = {0: "fill-text", 1: "stroke-text", 3: "ignore-text"}
-
-
-class _CommandDocument:
-    """The PDF a ``_CommandPage`` belongs to: its objects are the page's fonts.
-
-    It answers what the glyph rule reads: the page's resources, which list its
-    fonts, each font's /Subtype and a Type 3 font's /Name (``xref_get_key``), and
-    any other font's dictionary (``xref_object``), with a Type0 font's descendant.
-    Every other key is null, so the page has no annotations and no forms.
-    """
-
-    is_pdf = True
-
-    def __init__(self, fonts: list[tuple[int, str, str, str]]) -> None:
-        self.fonts = {font[0]: font for font in fonts}
-
-    def xref_length(self) -> int:
-        return 100
-
-    def xref_get_key(self, xref: int, key: str) -> tuple[str, str]:
-        if xref == _CommandPage.xref and key == "Resources":
-            fonts = " ".join(f"/F{number} {number} 0 R" for number in self.fonts)
-            return "dict", f"<< /Font << {fonts} >> >>"
-        font = self.fonts.get(xref)
-        if font is not None and key == "Subtype":
-            return "name", f"/{font[2]}"
-        if font is not None and font[2] == "Type3" and key == "Name" and font[1]:
-            return "name", f"/{font[1]}"
-        return "null", "null"
-
-    def xref_object(self, xref: int) -> str:
-        for number, (descendant, name) in _DESCENDANTS.items():
-            if xref == descendant and number in self.fonts:
-                return f"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{name} >>"
-        if xref not in self.fonts:
-            return "null"
-        _number, base, kind, _trace_name = self.fonts[xref]
-        entries = f"/Type /Font /Subtype /{kind}" + (f" /BaseFont /{base}" if base else "")
-        if xref in _DESCENDANTS:
-            entries += f" /DescendantFonts [{_DESCENDANTS[xref][0]} 0 R]"
-        return f"<< {entries} >>"
-
-
-def _rule_rect(command: tuple[Any, ...]) -> fitz.Rect:
-    _kind, x0, x1, y, thickness, _paint = command
-    return fitz.Rect(x0, y - thickness / 2, x1, y + thickness / 2)
-
-
-class _CommandPage:
-    """A page given as its sequence of commands: rules, empty paths and text.
-
-    ``commands`` holds ``("rule", x0, x1, y, thickness, paint)``, a rectangle
-    filled (``f``), stroked (``s``) or both (``fs``); ``("empty", kind)``, a path
-    with no segments; and ``("text", trace font name, span type, characters,
-    font size, bound, spans)``. It numbers them as PyMuPDF 1.26.7 does: the bbox
-    log has an entry for each command, two for a filled and stroked rectangle,
-    and a text's spans carry its entry's position; ``get_drawings`` lists the
-    rectangles, numbered by the entries before them less the empty paths, which
-    it neither lists nor counts. ``fonts`` holds entries of ``_FONTS``.
-    """
-
-    xref = 1
-
-    def __init__(
-        self, commands: list[tuple[Any, ...]], fonts: list[tuple[int, str, str, str]]
-    ) -> None:
-        self.commands = commands
-        self.fonts = fonts
-        self.reads: Counter[str] = Counter()
-        self.parent = _CommandDocument(fonts)
-
-    def _starts(self) -> tuple[list[int], list[int]]:
-        """Each command's first bbox-log position and ``get_drawings`` number."""
-        positions, numbers = [], []
-        position = number = 0
-        for command in self.commands:
-            positions.append(position)
-            numbers.append(number)
-            entries = 2 if command[0] == "rule" and command[5] == "fs" else 1
-            position += entries
-            number += 0 if command[0] == "empty" else entries
-        return positions, numbers
-
-    def get_fonts(self, full: bool = False) -> list[tuple[Any, ...]]:
-        assert full
-        self.reads["fonts"] += 1
-        return [
-            (xref, "n/a", kind, base, f"F{xref}", "", 0)
-            for xref, base, kind, _trace_name in self.fonts
-        ]
-
-    def get_bboxlog(self) -> list[tuple[str, tuple[float, ...]]]:
-        self.reads["bboxlog"] += 1
-        log: list[tuple[str, tuple[float, ...]]] = []
-        for command in self.commands:
-            if command[0] == "rule":
-                rect = _rule_rect(command)
-                half = _STROKE / 2
-                if "f" in command[5]:
-                    log.append(("fill-path", tuple(rect)))
-                if "s" in command[5]:
-                    log.append(
-                        (
-                            "stroke-path",
-                            (rect.x0 - half, rect.y0 - half, rect.x1 + half, rect.y1 + half),
-                        )
-                    )
-            elif command[0] == "empty":
-                log.append((command[1], _EMPTY_BOUND))
+    # One visible Type 3 character, two hidden characters (Type 3 and
+    # Helvetica), then a drawn glyph with a real fill exactly on its bar.
+    stream = ""
+    for index, (font, mode, char) in enumerate([("T1", 0, glyph), ("T1", 3, "a"), ("H", 3, "a")]):
+        x = start + 24 * index
+        if marks[index]:
+            offset = REAL_OFFSETS[marks[index]]
+            if pieces[index]:
+                stream += _line(x, x + 3, offset, SIZE) + _line(x + 3, x + 7, offset, SIZE)
             else:
-                log.append((_TEXT_KINDS[command[2]], command[5]))
-        return log
-
-    def get_texttrace(self) -> list[dict[str, Any]]:
-        self.reads["texttrace"] += 1
-        positions, _numbers = self._starts()
-        return [
-            {
-                "seqno": positions[index],
-                "type": command[2],
-                "font": command[1],
-                "chars": ((),) * command[3],
-                "size": command[4],
-            }
-            for index, command in enumerate(self.commands)
-            if command[0] == "text"
-            for _span in range(command[6])
-        ]
-
-    def get_drawings(self) -> list[dict[str, Any]]:
-        _positions, numbers = self._starts()
-        drawings = []
-        for index, command in enumerate(self.commands):
-            if command[0] != "rule":
-                continue
-            rect = _rule_rect(command)
-            paint = command[5]
-            drawing: dict[str, Any] = {
-                "seqno": numbers[index],
-                "type": paint,
-                "rect": rect,
-                "items": [("re", rect, 1)],
-                "command": index,
-            }
-            if "f" in paint:
-                drawing |= {"fill": (0.0, 0.0, 0.0), "fill_opacity": 1.0}
-            if "s" in paint:
-                drawing |= {"color": (0.0, 0.0, 0.0), "stroke_opacity": 1.0, "width": _STROKE}
-            drawings.append(drawing)
-        return drawings
+                stream += _line(x, x + 7, offset, SIZE)
+        stream += f"BT /{font} 12 Tf {mode} Tr {x} 742 Td ({char}) Tj ET\n"
+    x = start + 72
+    stream += f"BT /T1 12 Tf 0 Tr {x} 742 Td (=) Tj ET\n"
+    stream += f"q .012 0 0 .012 {x} 742 cm 50 330 500 70 re f Q"
+    expected = list(zip(glyph + "aa=", [*marks, D], strict=True))
+    for empty in (True, False):
+        content = _type3_document(stream, font_name="/Name /Helvetica ", empty=empty)
+        with fitz.open(stream=content, filetype="pdf") as doc:
+            doc[0].insert_font(fontname="helv")
+            other = doc.xref_get_key(doc[0].xref, "Resources/Font/helv")[1]
+            doc.xref_set_key(doc[0].xref, "Resources/Font/H", other)
+            content = doc.tobytes()
+        assert [pair for block in _marked(content) for pair in _states(block.body)] == expected
 
 
-class _WithoutCommands(_CommandPage):
-    """The same page with some rules left out and no fonts; numbers are kept."""
-
-    def __init__(self, page: _CommandPage, dropped: set[int]) -> None:
-        super().__init__(page.commands, [])
-        self.dropped = dropped
-
-    def get_drawings(self) -> list[dict[str, Any]]:
-        return [path for path in super().get_drawings() if path["command"] not in self.dropped]
-
-
-# Rules 3 to 228 pt long and text of 4 to 40 pt: some rules are glyph-sized
-# for some of the text, some for none. The text bounds hold all, some or none of
-# the rules.
-_TEXT_BOUNDS = [(70.0, 90.0, 310.0, 130.0), (71.0, 99.0, 112.0, 104.0), (0.0, 0.0, 10.0, 10.0)]
-_RULE_COMMAND = st.tuples(
-    st.just("rule"),
-    st.sampled_from([72.0, 80.0, 100.0]),
-    st.sampled_from([103.0, 110.0, 150.0, 300.0]),
-    st.sampled_from([97.0, 101.5, 120.0]),
-    st.sampled_from([0.4, 0.8, 2.0, 5.0]),
-    st.sampled_from(["f", "s", "fs"]),
-)
-_EMPTY_COMMAND = st.tuples(st.just("empty"), st.sampled_from(["fill-path", "stroke-path"]))
-_TEXT_COMMAND = st.tuples(
-    st.just("text"),
-    st.sampled_from(_TRACE_NAMES),
-    st.sampled_from([0, 1, 3]),
-    st.integers(min_value=1, max_value=3),
-    st.sampled_from([4.0, 12.0, 40.0]),
-    st.sampled_from(_TEXT_BOUNDS),
-    st.sampled_from([1, 1, 1, 2]),
-)
-_COMMAND_PAGES = st.builds(
-    _CommandPage,
-    st.lists(st.one_of(_RULE_COMMAND, _EMPTY_COMMAND, _TEXT_COMMAND), max_size=14),
-    st.lists(st.sampled_from(_FONTS), unique=True, max_size=len(_FONTS)),
-)
+@pytest.mark.parametrize("inline", ["page", "resource", "font"])
+@pytest.mark.parametrize("indirect", [False, True])
+def test_inline_font(inline: str, indirect: bool) -> None:
+    with fitz.open(stream=_type3_pdf("a-a"), filetype="pdf") as doc:
+        page = doc[0].xref
+        font = int(doc.xref_get_key(page, "Resources/Font/T1")[1].split()[0])
+        if indirect:
+            procs = doc.get_new_xref()
+            doc.update_object(procs, doc.xref_get_key(font, "CharProcs")[1])
+            doc.xref_set_key(font, "CharProcs", f"{procs} 0 R")
+        if inline != "font":
+            doc.xref_set_key(page, "Resources/Font/T1", doc.xref_object(font))
+            doc.update_object(font, "null")
+        if inline == "resource":
+            resources = doc.get_new_xref()
+            doc.update_object(resources, doc.xref_get_key(page, "Resources")[1])
+            doc.xref_set_key(page, "Resources", f"{resources} 0 R")
+        content = doc.tobytes()
+    assert [block.body for block in _marked(content)] == ["a-a"]
 
 
-def _oracle_glyph_commands(page: _CommandPage) -> set[int]:
-    """Walk the commands: a glyph-sized rule inside the bound of the one hidden
-    character after it, empty paths aside, in a font only Type 3 fonts are named."""
-    type3: set[str] = set()
-    others: set[str] = set()
-    for xref, base, kind, trace_name in page.fonts:
-        if kind == "Type3":
-            type3 |= {base} if base else {"Unnamed-T3", f"Type3 ({xref} 0 R)"}
-        else:
-            others.add(trace_name)
-    glyphs = set()
-    for index, command in enumerate(page.commands):
-        following = next(
-            (later for later in page.commands[index + 1 :] if later[0] != "empty"), None
+def test_ligature() -> None:
+    # A single bar whose character code maps to the two letters "fi".
+    with fitz.open(stream=_type3_pdf("-"), filetype="pdf") as doc:
+        cmap = doc.get_new_xref()
+        doc.update_object(cmap, "<<>>")
+        doc.update_stream(
+            cmap,
+            b"begincmap 1 begincodespacerange <00> <FF> endcodespacerange "
+            b"1 beginbfchar <2D> <00660069> endbfchar endcmap",
         )
-        if command[0] != "rule" or following is None or following[0] != "text":
-            continue
-        rect = _rule_rect(command)
-        _kind, font, span_type, characters, size, (left, top, right, bottom), spans = following
-        if (
-            font in type3 - others
-            and (span_type, characters, spans) == (3, 1, 1)
-            and max(rect.width, rect.height) <= 2 * size
-            and left <= rect.x0 <= rect.x1 <= right
-            and top <= rect.y0 <= rect.y1 <= bottom
-        ):
-            glyphs.add(index)
-    return glyphs
+        font = int(doc.xref_get_key(doc[0].xref, "Resources/Font/T1")[1].split()[0])
+        doc.xref_set_key(font, "ToUnicode", f"{cmap} 0 R")
+        content = doc.tobytes()
+    assert [block.body for block in _marked(content)] == ["fi"]
 
 
-@settings(max_examples=2000, deadline=None)
-@given(_COMMAND_PAGES)
-def test_property_leaving_glyph_drawings_out_only_removes_rules(page: _CommandPage) -> None:
-    rules = documents_module._pdf_horizontal_rules(page)
-    every_rule = documents_module._pdf_horizontal_rules(_WithoutCommands(page, set()))
-    glyphs = _oracle_glyph_commands(page)
-
-    assert rules == documents_module._pdf_horizontal_rules(_WithoutCommands(page, glyphs))
-    for kept, all_of_them in zip(rules, every_rule, strict=True):
-        assert not Counter(kept) - Counter(all_of_them)
-    if not any(kind == "Type3" for _xref, _base, kind, _trace_name in page.fonts):
-        assert rules == every_rule
-        assert page.reads["texttrace"] == page.reads["bboxlog"] == 0
-    if every_rule == ((), ()):
-        assert not page.reads
-    # The drawings taken for glyphs are the oracle's, among those that would make rules.
-    candidates = [
-        path for path in page.get_drawings() if any(documents_module._pdf_path_rules(path))
-    ]
-    found = documents_module._pdf_glyph_drawings(page, candidates)
-    assert {candidates[position]["command"] for position in found} == glyphs & {
-        path["command"] for path in candidates
-    }
+def test_shared_glyph_stream() -> None:
+    # The form uses the hyphen procedure to paint a real strike through "a".
+    stream = "BT /T1 12 Tf 72 742 Td (a-) Tj ET q .012 0 0 .012 73 742 cm /Bar Do Q"
+    with fitz.open(stream=_type3_document(stream), filetype="pdf") as doc:
+        page = doc[0].xref
+        ref = doc.xref_get_key(page, "Resources/Font/T1/CharProcs/hyphen")[1]
+        bar = int(ref.split()[0])
+        doc.xref_set_key(bar, "Subtype", "/Form")
+        doc.xref_set_key(bar, "BBox", "[0 0 500 500]")
+        doc.xref_set_key(page, "Resources/XObject", f"<< /Bar {ref} >>")
+        content = doc.tobytes()
+    assert [block.body for block in _marked(content)] == ["[-a-]-"]
 
 
-def test_a_page_without_a_type3_font_is_not_traced() -> None:
-    page = _CommandPage(
-        [
-            ("rule", 72.0, 110.0, 101.5, 0.6, "f"),
-            ("text", "Helvetica", 3, 1, 40.0, _TEXT_BOUNDS[0], 1),
-        ],
-        [_FONTS[3], _FONTS[4]],
+def test_appearing_drawing() -> None:
+    # MuPDF combines a filled glyph and the page's stroke into one drawing.
+    # Without that glyph a new stroke appears. Even the other hyphen must stay.
+    stream = (
+        "BT /T1 12 Tf 72 742 Td (--) Tj ET "
+        "q .012 0 0 .012 76.2 742 cm 10 w 50 190 250 70 re S Q"
     )
-
-    thin, thick = documents_module._pdf_horizontal_rules(page)
-
-    assert (len(thin), len(thick), page.reads["texttrace"], page.reads["bboxlog"]) == (1, 0, 0, 0)
-
-
-def test_a_page_without_a_rule_reads_no_fonts_and_no_text(monkeypatch: pytest.MonkeyPatch) -> None:
-    # Drawn Type 3 text and no rule: its glyphs are not looked for.
-    monkeypatch.setattr(documents_module, "_pdf_type3_font_names", _refuse_type3_lookup)
-    with fitz.open(stream=_type3_pdf("a a"), filetype="pdf") as document:
-        page = document[0]
-        assert page.get_drawings()  # the glyphs of "a", a block 3.6 by 6 pt
-
-        assert documents_module._pdf_horizontal_rules(page) == ((), ())
+    content = _type3_document(stream)
+    with fitz.open(stream=content, filetype="pdf") as doc:
+        assert [path["type"] for path in doc[0].get_drawings()] == ["f", "fs"]
+    assert [block.body for block in _marked(content)] == ["[----]"]
 
 
-def _refuse_type3_lookup(page: Any) -> frozenset[str]:
-    raise AssertionError("read the Type 3 fonts of a page")
+def test_duplicate_in_copy(monkeypatch: pytest.MonkeyPatch) -> None:
+    # An additional occurrence invalidates the comparison even if its key
+    # was present. Duplicate a non-rule so comparing only rules also fails.
+    content = _type3_document("BT /T1 12 Tf 72 742 Td (-) Tj ET 10 20 4 8 re f")
+    original = documents_module._PdfGlyphs.drawings
+
+    def drawings(self: Any, page: Any) -> list[Any]:
+        paths = original(self, page)
+        return paths + paths
+
+    monkeypatch.setattr(documents_module._PdfGlyphs, "drawings", drawings)
+    assert [block.body for block in _marked(content)] == ["[---]"]
 
 
-def test_a_page_of_a_file_that_is_not_a_pdf_has_no_glyph_drawings(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    # The glyph a Type 3 font draws is the only drawing taken for text, and only a
-    # PDF has Type 3 fonts, so the fonts of another document are never read.
-    page = _CommandPage(
-        [("rule", 72.0, 110.0, 101.5, 0.6, "f"), ("text", "T1", 3, 1, 40.0, _TEXT_BOUNDS[0], 1)],
-        [_FONTS[0]],
+def test_no_candidates(monkeypatch: pytest.MonkeyPatch) -> None:
+    # The "a" glyph makes a drawing, but its block is too tall for a rule.
+    content = _type3_pdf("aa")
+    original = fitz.open
+    opened = []
+
+    def track(*args: Any, **kwargs: Any) -> Any:
+        opened.append(original(*args, **kwargs))
+        return opened[-1]
+
+    monkeypatch.setattr(fitz, "open", track)
+    assert [block.body for block in _marked(content)] == ["aa"]
+    assert len(opened) == 1
+
+
+def test_no_procedures(monkeypatch: pytest.MonkeyPatch) -> None:
+    with fitz.open() as doc:
+        page = doc.new_page()
+        page.insert_text((72, 100), "a", fontsize=12)
+        page.draw_line((72, 97), (80, 97))
+        content = doc.tobytes()
+    original = fitz.Page.get_drawings
+    reads = []
+
+    def track(page: Any) -> Any:
+        reads.append(page.number)
+        return original(page)
+
+    monkeypatch.setattr(fitz.Page, "get_drawings", track)
+    assert [block.body for block in _marked(content)] == ["[-a-]"]
+    assert reads == [0]
+
+
+@pytest.mark.parametrize("sweep", [False, True])
+def test_copy_lifetime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sweep: bool) -> None:
+    with fitz.open(stream=_type3_pdf("-"), filetype="pdf") as doc:
+        doc.fullcopy_page(0)
+        content = doc.tobytes()
+    original = fitz.open
+    opened = []
+
+    def track(*args: Any, **kwargs: Any) -> Any:
+        opened.append(original(*args, **kwargs))
+        return opened[-1]
+
+    monkeypatch.setattr(fitz, "open", track)
+    if sweep:
+        from scripts import sweep_pdf_amendment_markup as script
+
+        def unreadable(*args: Any, **kwargs: Any) -> None:
+            raise RuntimeError("unreadable fonts")
+
+        monkeypatch.setattr(fitz.Page, "get_fonts", unreadable)
+        monkeypatch.setattr(script, "_quiet_mupdf", lambda: None)
+        (tmp_path / "two.pdf").write_bytes(content)
+        task = {"src": str(REPO_ROOT / "src"), "key": "two", "path": "two.pdf", "code": "test"}
+        result = script.snapshot_markup(task, str(tmp_path))
+        assert [entry[script.STATES] for entry in result["pages"]] == ["P1", "P1"]
+    else:
+        assert [block.body for block in _marked(content)] == ["-", "-"]
+    assert len(opened) == 2
+    assert all(doc.is_closed for doc in opened)
+
+
+def test_two_documents(tmp_path: Path) -> None:
+    path = tmp_path / "visible.pdf"
+    path.write_bytes(_type3_pdf("-"))
+    hidden = _type3_document(_STRIKE + _HIDDEN)
+    with fitz.open(path) as first, fitz.open(stream=hidden, filetype="pdf") as second:
+        original = first[0].get_drawings()
+        with closing(documents_module._PdfGlyphs(first)) as glyphs:
+            assert documents_module._pdf_glyph_drawings(first[0], original, glyphs) == {0}
+            page = second[0]
+            assert not documents_module._pdf_glyph_drawings(page, page.get_drawings(), glyphs)
+            assert _glyph_seqnos(page) == set()
+        assert first[0].get_drawings() == original
+        assert not first.is_dirty and not second.is_dirty
+
+
+def test_edited_document_keeps_every_rule() -> None:
+    with fitz.open(stream=_type3_pdf("-"), filetype="pdf") as doc:
+        page = doc[0]
+        page.draw_line((72, 97), (76, 97))
+        assert doc.is_dirty
+        assert not _glyph_seqnos(page)
+
+
+def test_page_load_can_set_dirty() -> None:
+    # MuPDF marks this input dirty just by reading it. The extraction
+    # begins with unedited bytes and can still recognise its drawn glyphs.
+    path = (
+        SOURCES
+        / "us-ga/policy/2026-09-13-medicaid-state-plan/official-documents"
+        / "us-ga-cms-medicaid-state-plan-spa-ga-22-0002-path-approval-document.pdf"
     )
-    page.parent.is_pdf = False
-    monkeypatch.setattr(documents_module, "_pdf_type3_font_names", _refuse_type3_lookup)
+    blocks = documents_module._extract_pdf_blocks(
+        path.read_bytes(), extraction={"amendment_markup": {"start_page": 12, "end_page": 12}}
+    )
+    marked = next(block for block in blocks if block.metadata["page_number"] == 12)
+    assert marked.metadata["amendment_markup"]["inserted_runs"] == 0
+    assert marked.metadata["amendment_markup"]["deleted_runs"] == 2
 
-    thin, thick = documents_module._pdf_horizontal_rules(page)
 
-    assert (len(thin), len(thick), page.reads["texttrace"], page.reads["bboxlog"]) == (1, 0, 0, 0)
-    with fitz.open(stream=b"<p>Some <u>underlined</u> text</p>", filetype="html") as document:
-        assert not document.is_pdf
-        drawing = {"seqno": 0, "type": "f", "rect": fitz.Rect(72, 100, 110, 101), "items": []}
-        assert documents_module._pdf_glyph_drawings(document[0], [drawing]) == frozenset()
+@pytest.mark.parametrize("encrypted", [True, False], ids=["encrypted", "repaired"])
+def test_encrypted_or_repaired_pdf(encrypted: bool) -> None:
+    content = _type3_pdf("-")
+    if encrypted:
+        with fitz.open(stream=content, filetype="pdf") as doc:
+            content = doc.tobytes(encryption=fitz.PDF_ENCRYPT_AES_256, owner_pw="owner")
+    else:
+        content = content[: content.rindex(b"startxref")]
+        with fitz.open(stream=content, filetype="pdf") as doc:
+            assert doc.is_repaired
+    assert [block.body for block in _marked(content)] == ["[---]"]
+
+
+@pytest.mark.parametrize(
+    ("owner", "method"),
+    [
+        (fitz.Document, "xref_get_key"),
+        (fitz.Document, "xref_length"),
+        (fitz.mupdf.PdfDocument, "pdf_object_exists"),
+        (fitz.Document, "xref_object"),
+        (documents_module, "_pdf_document_bytes"),
+        (fitz, "open"),
+        (fitz.mupdf, "pdf_load_object"),
+        (fitz.mupdf, "pdf_copy_dict"),
+        (fitz.Document, "get_new_xref"),
+        (fitz.Document, "update_object"),
+        (fitz.Document, "update_stream"),
+        (fitz.mupdf, "pdf_new_indirect"),
+        (fitz.mupdf, "pdf_dict_put"),
+        (fitz.mupdf, "pdf_dict_puts"),
+        (fitz.Document, "load_page"),
+        (fitz.Page, "get_drawings"),
+        (documents_module, "_pdf_drawing_key"),
+    ],
+    ids=lambda value: value if isinstance(value, str) else value.__name__,
+)
+def test_copy_failure(monkeypatch: pytest.MonkeyPatch, owner: Any, method: str) -> None:
+    content = _type3_pdf("a-a", rules=[(D, 0, 0)])
+    original = getattr(owner, method)
+    calls = 0
+
+    def unreadable(*args: Any, **kwargs: Any) -> Any:
+        nonlocal calls
+        calls += 1
+        if method in ("open", "load_page", "get_drawings") and calls == 1:
+            return original(*args, **kwargs)
+        raise RuntimeError("unreadable copy")
+
+    monkeypatch.setattr(owner, method, unreadable)
+    assert [block.body for block in _marked(content)] == ["[-a--]a"]
+    assert calls >= (2 if method in ("open", "load_page", "get_drawings") else 1)
+
+
+def test_exact_drawing_keys() -> None:
+    with fitz.open(stream=_type3_pdf("-"), filetype="pdf") as doc:
+        path = doc[0].get_drawings()[0]
+    key = documents_module._pdf_drawing_key
+    assert key(path) == key(dict(path, seqno=50))
+    for change in [
+        {"type": "fs"},
+        {"rect": path["rect"] + (0.001, 0, 0, 0)},
+        {"items": [("re", path["rect"], -1)]},
+        {"width": 0.01},
+        {"color": (0, 0, 0)},
+        {"fill": (1, 0, 0)},
+        {"stroke_opacity": 0.9},
+        {"fill_opacity": 0.9},
+    ]:
+        assert key(path) != key(path | change)
+
+
+def test_no_glyphs_on_non_pdf(monkeypatch: pytest.MonkeyPatch) -> None:
+    with fitz.open(stream=b"<p>Some <u>underlined</u> text</p>", filetype="html") as doc:
+        assert not doc.is_pdf
+        reads = []
+        monkeypatch.setattr(fitz.Document, "xref_length", lambda self: reads.append(1))
+        assert _glyph_seqnos(doc[0]) == set()
+        assert not reads
 
 
 # A Word 2007+ file saved under a .pdf name; MuPDF opens it as an Office document.
@@ -852,189 +769,6 @@ def test_a_word_file_given_as_a_pdf_still_extracts_with_amendment_markup() -> No
 
     assert result.returncode == 0, (result.returncode, result.stderr[-2000:])
     assert int(result.stdout.split()[-1]) > 0
-
-
-_RULE = ("rule", 72.0, 110.0, 101.5, 0.6, "f")
-_AROUND = _TEXT_BOUNDS[0]
-
-
-@pytest.mark.parametrize(
-    ("commands", "fonts", "glyph"),
-    [
-        # The rule is 38 pt long: 0.95 and 2 font sizes of the text after it.
-        ([_RULE, ("text", "T1", 3, 1, 40.0, _AROUND, 1)], [0], True),
-        ([_RULE, ("text", "Unnamed-T3", 3, 1, 19.0, _AROUND, 1)], [1], True),
-        ([_RULE, ("text", "Type3 (13 0 R)", 3, 1, 40.0, _AROUND, 1)], [2], True),
-        # Stroked, or filled and stroked; or with empty paths before or after it.
-        ([(*_RULE[:5], "s"), ("text", "T1", 3, 1, 40.0, _AROUND, 1)], [0], True),
-        ([(*_RULE[:5], "fs"), ("text", "T1", 3, 1, 40.0, _AROUND, 1)], [0], True),
-        (
-            [("empty", "fill-path"), ("empty", "stroke-path"), _RULE, ("empty", "fill-path")]
-            + [("text", "T1", 3, 1, 40.0, _AROUND, 1)],
-            [0],
-            True,
-        ),
-        # The object number of a font that is not Type 3.
-        ([_RULE, ("text", "Type3 (14 0 R)", 3, 1, 40.0, _AROUND, 1)], [0, 3], False),
-        # Longer than two font sizes, or not inside the character's bound.
-        ([_RULE, ("text", "T1", 3, 1, 18.0, _AROUND, 1)], [0], False),
-        ([_RULE, ("text", "T1", 3, 1, 40.0, (0.0, 0.0, 10.0, 10.0), 1)], [0], False),
-        # Painted text, several hidden characters or spans, or hidden text in another font.
-        ([_RULE, ("text", "T1", 0, 1, 40.0, _AROUND, 1)], [0], False),
-        ([_RULE, ("text", "T1", 3, 2, 40.0, _AROUND, 1)], [0], False),
-        ([_RULE, ("text", "T1", 3, 1, 40.0, _AROUND, 2)], [0], False),
-        ([_RULE, ("text", "HiddenHorzOCR", 3, 1, 40.0, _AROUND, 1)], [0, 4], False),
-        # A Type 3 font named as another font on the page: as a TrueType font,
-        # as a Type0 font's descendant, or as a long name cut short.
-        ([_RULE, ("text", "T1", 3, 1, 40.0, _AROUND, 1)], [0, 5], False),
-        ([_RULE, ("text", "Unnamed-T3", 3, 1, 40.0, _AROUND, 1)], [1, 6], False),
-        ([_RULE, ("text", "Type3 (12 0 R)", 3, 1, 40.0, _AROUND, 1)], [1, 6], True),
-        ([_RULE, ("text", _LONG_NAME[7:31], 3, 1, 40.0, _AROUND, 1)], [8], True),
-        ([_RULE, ("text", _LONG_NAME[7:31], 3, 1, 40.0, _AROUND, 1)], [7, 8], False),
-        # Another drawing in between.
-        (
-            [_RULE, (*_RULE[:3], 300.0, 0.6, "f"), ("text", "T1", 3, 1, 40.0, _AROUND, 1)],
-            [0],
-            False,
-        ),
-    ],
-)
-def test_a_drawing_is_a_glyph_only_right_before_one_hidden_type3_character(
-    commands: list[tuple[Any, ...]], fonts: list[int], glyph: bool
-) -> None:
-    page = _CommandPage(commands, [_FONTS[index] for index in fonts])
-    index = commands.index(next(command for command in commands if command[0] == "rule"))
-
-    thin, _thick = documents_module._pdf_horizontal_rules(page)
-
-    assert (index in _oracle_glyph_commands(page)) is glyph
-    assert all(rule.y != 101.5 for rule in thin) is glyph
-
-
-@pytest.mark.parametrize(
-    ("width", "height", "glyph"),
-    [
-        # Before a 12 pt hidden Type 3 character, up to 24 pt each way.
-        (3.0, 0.8, True),
-        (24.0, 0.8, True),
-        (24.01, 0.8, False),
-        # Several short rules stacked in one tall path.
-        (3.0, 24.0, True),
-        (3.0, 24.01, False),
-    ],
-)
-def test_a_glyph_drawing_is_at_most_two_font_sizes_wide_and_high(
-    width: float, height: float, glyph: bool
-) -> None:
-    rect = fitz.Rect(72.0, 90.0, 72.0 + width, 90.0 + height)
-    drawing = {"seqno": 0, "type": "f", "rect": rect, "items": [("re", rect, 1)]}
-    page = _CommandPage([("text", "T1", 3, 1, 12.0, _AROUND, 1)], [_FONTS[0]])
-    page.get_bboxlog = lambda: [("fill-path", tuple(rect)), ("ignore-text", _AROUND)]  # type: ignore[method-assign]
-    page.get_texttrace = lambda: [  # type: ignore[method-assign]
-        {"seqno": 1, "type": 3, "font": "T1", "chars": ((),), "size": 12.0}
-    ]
-
-    assert (documents_module._pdf_glyph_drawings(page, [drawing]) == {0}) is glyph
-
-
-_R = (72.0, 100.0, 110.0, 101.0)
-_WIDE = (71.9, 99.9, 110.1, 101.1)
-
-
-@pytest.mark.parametrize(
-    ("path_type", "log", "end"),
-    [
-        ("f", [("fill-path", _R)], 1),
-        ("f", [("fill-path", _WIDE)], None),
-        ("f", [("stroke-path", _WIDE)], None),
-        ("s", [("stroke-path", _WIDE)], 1),
-        ("s", [("stroke-path", (72.0, 100.0, 109.0, 101.0))], None),
-        ("s", [("fill-path", _R)], None),
-        ("fs", [("fill-path", _R), ("stroke-path", _WIDE)], 2),
-        ("fs", [("fill-path", _R)], None),
-        # PyMuPDF merges a stroke into the fill before it across text; the
-        # drawing then does not agree with the entries after its fill.
-        ("fs", [("fill-path", _R), ("ignore-text", _WIDE), ("stroke-path", _WIDE)], None),
-    ],
-)
-def test_a_drawing_agrees_with_its_bbox_log_entries(
-    path_type: str, log: list[tuple[str, tuple[float, ...]]], end: int | None
-) -> None:
-    path = {"type": path_type, "rect": fitz.Rect(_R)}
-
-    assert documents_module._pdf_drawing_end(path, log, 0) == end
-
-
-_LOG_ENTRY = st.one_of(
-    st.tuples(
-        st.sampled_from(["fill-path", "stroke-path"]), st.sampled_from([_R, _WIDE, _EMPTY_BOUND])
-    ),
-    st.tuples(
-        st.sampled_from(["fill-text", "ignore-text", "fill-shade", "fill-image"]), st.just(_R)
-    ),
-)
-
-
-@settings(max_examples=300, deadline=None)
-@given(st.lists(_LOG_ENTRY, max_size=20))
-def test_property_drawing_numbers_skip_exactly_the_empty_paths(
-    log: list[tuple[str, tuple[float, ...]]],
-) -> None:
-    commands = documents_module._pdf_drawing_commands(log)
-
-    kept = [
-        position
-        for position, (kind, bound) in enumerate(log)
-        if not (kind.endswith("-path") and bound == _EMPTY_BOUND)
-    ]
-    assert list(commands) == list(range(len(kept)))
-    assert list(commands.values()) == kept
-
-
-@pytest.mark.parametrize(
-    "body",
-    [
-        b"5 5 m 5 5 l f 10 10 m 20 10 l 0.5 w S",
-        b"5 5 m 5 5 l S 10 10 m 20 10 l 0.5 w S",
-        b"0 0 m f 10 10 m 20 10 l 0.5 w S",
-        b"5 5 m h f 10 10 m 20 10 l 0.5 w S",
-    ],
-)
-def test_a_path_of_one_point_keeps_its_drawing_number(body: bytes) -> None:
-    # MuPDF bounds a path without segments by a rectangle that ends before it
-    # starts, and PyMuPDF makes no drawing of it; a path of one point has a bound of
-    # no width and is a drawing.
-    document = fitz.open()
-    page = document.new_page(width=100, height=100)
-    page.insert_text((1, 99), " ")
-    document.update_stream(page.get_contents()[0], body)
-    page = document[0]
-    log = page.get_bboxlog()
-    commands = documents_module._pdf_drawing_commands(log)
-    drawings = page.get_drawings()
-
-    assert len(drawings) == (2 if b"5 5 l" in body else 1)
-    for drawing in drawings:
-        index = commands[drawing["seqno"]]
-        assert documents_module._pdf_drawing_end(drawing, log, index) == index + 1
-
-
-def test_no_function_of_the_documents_module_replaces_another() -> None:
-    # A second ``def`` of a name replaces the first for every caller, and ruff does
-    # not report it when a function body uses the first. The OCR overlay's helper
-    # takes a box of no width for empty; the drawing numbers must not.
-    tree = ast.parse(Path(documents_module.__file__).read_text(encoding="utf-8"))
-    names = Counter(
-        node.name for node in tree.body if isinstance(node, ast.FunctionDef | ast.ClassDef)
-    )
-
-    assert [name for name, count in names.items() if count > 1] == []
-    assert documents_module._pdf_rect_is_empty((5.0, 5.0, 5.0, 9.0))
-    assert not documents_module._pdf_bound_is_inverted((5.0, 5.0, 5.0, 9.0))
-    assert documents_module._pdf_bound_is_inverted(_EMPTY_BOUND)
-
-
-# 4. A path without segments changes nothing --------------------------------------
 
 
 def _type3_stream_with_empty_paths(
@@ -1084,11 +818,6 @@ def test_property_paths_without_segments_change_nothing(
         _GLYPHS.clear()
         _GLYPHS.update(saved)
 
-    with fitz.open(stream=content, filetype="pdf") as document:
-        log = document[0].get_bboxlog()
-    assert sum(bound == _EMPTY_BOUND for _kind, bound in log) >= len(
-        places & set(range(len(text) + len(rules) + 1))
-    )
     try:
         expected = [block.body for block in _marked(plain)]
     except ValueError as error:
@@ -1100,9 +829,6 @@ def test_property_paths_without_segments_change_nothing(
 
 
 def test_empty_paths_before_a_drawn_glyph_do_not_hide_a_real_underline() -> None:
-    # Two empty fills put get_drawings' numbers two behind the bbox log's. The
-    # underline is then the command before the hidden "a" by get_drawings'
-    # count, but not on the page: it stays a rule and marks the "a".
     stream = (
         "0 0 m f 1 1 m f\n"
         f"BT /T1 {SIZE} Tf {LEFT} {PAGE_HEIGHT - BASELINE} Td (a) Tj ET\n"
@@ -1110,26 +836,11 @@ def test_empty_paths_before_a_drawn_glyph_do_not_hide_a_real_underline() -> None
     )
     content = _type3_document(stream)
 
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        assert [kind for kind, _bbox in page.get_bboxlog()] == [
-            "fill-path",
-            "fill-path",
-            "fill-path",
-            "ignore-text",
-            "stroke-path",
-        ]
-        assert [(path["seqno"], path["type"]) for path in page.get_drawings()] == [
-            (0, "f"),
-            (2, "s"),
-        ]
-        assert _glyph_seqnos(page) == {0}
     assert [block.body for block in _marked(content)] == ["{+a+}"]
 
 
 def test_a_glyph_filled_and_stroked_is_one_drawing_and_still_a_glyph() -> None:
-    # B fills and strokes the hyphen's bar: PyMuPDF reports one drawing (fs)
-    # numbered as the fill, and the stroke's number goes unused.
+    # B fills and strokes the hyphen's bar in one drawing.
     saved = dict(_GLYPHS)
     try:
         _GLYPHS["-"] = ("hyphen", 350, "50 190 250 70 re B")
@@ -1142,342 +853,10 @@ def test_a_glyph_filled_and_stroked_is_one_drawing_and_still_a_glyph() -> None:
 
     with fitz.open(stream=content, filetype="pdf") as document:
         page = document[0]
-        assert [(path["seqno"], path["type"]) for path in page.get_drawings()] == [
-            (0, "f"),
-            (2, "fs"),
-            (5, "f"),
-        ]
-        assert _glyph_seqnos(page) == {0, 2, 5}
+        assert [path["type"] for path in page.get_drawings()] == ["f", "fs", "f"]
+        assert len(_glyph_seqnos(page)) == 3
     assert [block.body for block in _marked(content)] == ["a-a"]
 
-
-# 5. Only a Type 3 font's hidden character makes a glyph --------------------------
-
-
-_WHERE = [
-    "page",
-    "page-inline",
-    "page-inline-escaped",
-    "page-inherited",
-    "page-inherited-inline",
-    "form",
-    "form-inline",
-    "appearance",
-    "appearance-inline",
-    "appearance-states",
-    "pattern",
-    "soft-mask",
-    "type3-glyph",
-    "type3-glyph-inline",
-]
-# The second Type 3 font of the "type3-glyph" pages, whose glyph shows the "a".
-_GLYPH_FONT = "Outline"
-
-
-def _hidden_other_font_page(
-    type3_name: str, other: str, base: str, descendant: str, *, where: str = "page"
-) -> bytes:
-    """A strike inside the bound of one hidden "a", then that "a", in a font that is
-    not Type 3: a Type 1 font named ``base``, or a Type0 font named ``base`` whose
-    descendant is named ``descendant``. The page also has a Type 3 font named
-    ``type3_name``. ``where`` (one of ``_WHERE``) says where the "a" and its font
-    sit:
-
-    - ``page``: in the page's content and resources, the font referenced;
-      ``-inline`` writes it in the resources, ``-escaped`` also names it there
-      ``/H#2F1`` (a "/" in its resource name), and ``-inherited`` moves the
-      resources to the page-tree node the page inherits them from;
-    - ``form``: in a form the page draws right after the strike, the font
-      referenced or (``-inline``) written inline;
-    - ``appearance``: in an annotation's appearance stream, the font referenced
-      or (``-inline``) written inline; ``-states`` reaches the stream through a
-      dictionary of appearance states;
-    - ``pattern``, ``soft-mask``: in a tiling pattern the page fills with, or in
-      the group of a soft mask the page paints through, right after the strike;
-    - ``type3-glyph``: in the procedure of a glyph of a second Type 3 font
-      (``_GLYPH_FONT``; with ``-inline`` both fonts are written inline). The
-      procedure shows the "a" and then strokes a line in the width it inherits,
-      so MuPDF draws the glyph on the page, and the glyph's own hidden character
-      follows.
-
-    The strike is always the page's first command and the "a" its second."""
-    document = fitz.open(
-        stream=_type3_document("", font_name=f"/Name /{type3_name} "), filetype="pdf"
-    )
-    page = document[0]
-    if other == "Type1":
-        font = f"<< /Type /Font /Subtype /Type1 /BaseFont /{base} >>"
-        code = "(a)"
-    else:
-        cid = document.get_new_xref()
-        document.update_object(
-            cid,
-            f"<< /Type /Font /Subtype /CIDFontType2 /BaseFont /{descendant} "
-            "/CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> "
-            f"/FontDescriptor << /Type /FontDescriptor /FontName /{descendant} /Flags 32 "
-            "/FontBBox [0 -200 1000 800] /ItalicAngle 0 /Ascent 800 /Descent -200 "
-            "/CapHeight 700 /StemV 80 >> >>",
-        )
-        font = (
-            f"<< /Type /Font /Subtype /Type0 /BaseFont /{base} /Encoding /Identity-H "
-            f"/DescendantFonts [{cid} 0 R] >>"
-        )
-        code = "<0041>"
-
-    def placed(dictionary: str) -> str:
-        """``dictionary`` as written in a resource dictionary: inline, or referenced."""
-        if "inline" in where:
-            return dictionary
-        xref = document.get_new_xref()
-        document.update_object(xref, dictionary)
-        return f"{xref} 0 R"
-
-    def stream_object(dictionary: str, stream: str) -> int:
-        xref = document.get_new_xref()
-        document.update_object(xref, dictionary)
-        document.update_stream(xref, stream.encode(), compress=False)
-        return xref
-
-    name = "H#2F1" if where.endswith("escaped") else "H"
-    own = f"<< /Font << /{name} {placed(font)} >> >>"  # the resources the "a" runs with
-    y = PAGE_HEIGHT - (BASELINE + REAL_OFFSETS[D] * SIZE)
-    strike = f"0.6 w {LEFT + 1} {y} m {LEFT + 6} {y} l S\n"
-    text = f"BT 3 Tr /{name} {SIZE} Tf {LEFT} {PAGE_HEIGHT - BASELINE} Td {code} Tj ET\n"
-    square = f"{LEFT} {PAGE_HEIGHT - BASELINE - 2} 20 20 re f"
-    fonts = "/T1 " + document.xref_get_key(page.xref, "Resources/Font/T1")[1]
-    others = ""
-    stream = strike + text
-    form = f"/Type /XObject /Subtype /Form /BBox [0 0 595 {PAGE_HEIGHT}]"
-    if where.startswith("page"):
-        fonts += f" /{name} {placed(font)}"
-    elif where.startswith("form"):
-        drawn = stream_object(f"<< {form} /Resources {own} >>", text)
-        others = f" /XObject << /Fm1 {drawn} 0 R >>"
-        stream = strike + "/Fm1 Do\n"
-    elif where.startswith("appearance"):
-        normal = f"{stream_object(f'<< {form} /Resources {own} >>', stream)} 0 R"
-        if where.endswith("states"):
-            states = document.get_new_xref()
-            document.update_object(states, f"<< /On {normal} >>")
-            normal = f"{states} 0 R"
-        annotation = document.get_new_xref()
-        document.update_object(
-            annotation,
-            f"<< /Type /Annot /Subtype /Square /Rect [0 0 595 {PAGE_HEIGHT}] /F 4 /AS /On "
-            f"/AP << /N {normal} >> >>",
-        )
-        document.xref_set_key(page.xref, "Annots", f"[{annotation} 0 R]")
-        stream = ""
-    elif where == "pattern":
-        pattern = stream_object(
-            f"<< /PatternType 1 /PaintType 1 /TilingType 1 /BBox [0 0 595 {PAGE_HEIGHT}] "
-            f"/XStep 595 /YStep {PAGE_HEIGHT} /Resources {own} >>",
-            text,
-        )
-        others = f" /Pattern << /P1 {pattern} 0 R >>"
-        stream = strike + f"/Pattern cs /P1 scn {square}\n"
-    elif where == "soft-mask":
-        group = stream_object(
-            f"<< {form} /Group << /S /Transparency /CS /DeviceGray >> /Resources {own} >>",
-            text + f"1 g 0 0 595 {PAGE_HEIGHT} re f\n",
-        )
-        others = f" /ExtGState << /G1 << /SMask << /S /Luminosity /G {group} 0 R >> >> >>"
-        stream = strike + f"q /G1 gs 0 0 1 rg {square} Q\n"
-    else:
-        procedure = stream_object(
-            "<<>>", f"600 0 d0 BT 3 Tr /{name} 1000 Tf 0 0 Td {code} Tj ET 0 0 m 0 500 l S"
-        )
-        glyphs = (
-            f"<< /Type /Font /Subtype /Type3 /Name /{_GLYPH_FONT} /FontBBox [0 -200 1000 800] "
-            f"/FontMatrix [0.001 0 0 0.001 0 0] /Resources {own} /CharProcs << /g {procedure} "
-            "0 R >> /Encoding << /Type /Encoding /Differences [98 /g] >> /FirstChar 98 "
-            "/LastChar 98 /Widths [600] >>"
-        )
-        fonts += f" /G {placed(glyphs)}"
-        stream = strike + f"BT /G {SIZE} Tf {LEFT} {PAGE_HEIGHT - BASELINE} Td (b) Tj ET\n"
-    resources = f"<< /Font << {fonts} >>{others} >>"
-    holder = page.xref
-    if "inherited" in where:
-        holder = int(document.xref_get_key(document.pdf_catalog(), "Pages")[1].split()[0])
-        document.xref_set_key(page.xref, "Resources", "null")
-    document.xref_set_key(holder, "Resources", resources)
-    contents = stream_object("<<>>", stream)
-    document.xref_set_key(page.xref, "Contents", f"{contents} 0 R")
-    content = document.tobytes()
-    document.close()
-    return content
-
-
-def _hidden_a(page: Any) -> dict[str, Any]:
-    """The span of the hidden "a" of a ``_hidden_other_font_page``: the page's second
-    command."""
-    (span,) = [span for span in page.get_texttrace() if span["seqno"] == 1]
-    return span
-
-
-_NAMES = st.sampled_from(
-    ["Helvetica", "T1", "ABCDEF+T1", "AB+CDEF+T1", _LONG_NAME, _LONG_NAME[7:31]]
-)
-
-
-@settings(max_examples=120, deadline=None, suppress_health_check=[HealthCheck.too_slow])
-@given(
-    type3_name=_NAMES,
-    other=st.sampled_from(["Type1", "Type0"]),
-    base=_NAMES,
-    descendant=_NAMES,
-    where=st.sampled_from(_WHERE),
-)
-def test_property_hidden_text_in_another_font_never_makes_a_glyph(
-    type3_name: str, other: str, base: str, descendant: str, where: str
-) -> None:
-    content = _hidden_other_font_page(type3_name, other, base, descendant, where=where)
-
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        span = _hidden_a(page)
-        assert span["type"] == 3
-        names = documents_module._pdf_type3_font_names(page)
-        # The span carries the name of a font that is not Type 3; some cases
-        # give it a Type 3 font's name.
-        assert span["font"] not in documents_module._pdf_glyph_font_names(page)
-        # Only the second Type 3 font's glyph, the line its procedure strokes, is one.
-        assert _glyph_seqnos(page) == ({2} if where.startswith("type3-glyph") else set())
-        thin, _thick = documents_module._pdf_horizontal_rules(page)
-    assert len(thin) == 1
-    if type3_name == base and other == "Type1" and len(base) <= 31:
-        assert span["font"] in names  # the collision the rule guards against
-
-
-@pytest.mark.parametrize("where", _WHERE)
-def test_a_type3_font_named_as_another_font_keeps_that_fonts_rule(
-    where: str, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    # An unused Type 3 font named Helvetica, then a strike inside the bound of one
-    # hidden Type 1 Helvetica "a": the hidden character's span names a Type 3 font
-    # too, and without the other fonts' names the strike is taken for its glyph.
-    content = _hidden_other_font_page("Helvetica", "Type1", "Helvetica", "", where=where)
-    second = {_GLYPH_FONT} if where.startswith("type3-glyph") else set()
-
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        assert documents_module._pdf_type3_font_names(page) == {"Helvetica"} | second
-        assert "Helvetica" in (documents_module._pdf_other_font_names(page) or ())
-        assert documents_module._pdf_glyph_font_names(page) == second
-    kept = [block.body for block in _marked(content)]
-    monkeypatch.setattr(documents_module, "_pdf_other_font_names", lambda _page: frozenset())
-    lost = [block.body for block in _marked(content)]
-    assert [_strip_amendment_markup(body) for body in kept] == [
-        _strip_amendment_markup(body) for body in lost
-    ]
-    assert "[-a" in kept[0] and "[-" not in lost[0]
-
-
-@pytest.mark.parametrize(
-    "where",
-    [
-        "page-inline",
-        "page-inline-escaped",
-        "page-inherited-inline",
-        "form-inline",
-        "appearance-inline",
-    ],
-)
-def test_an_inline_type0_font_is_known_by_its_descendant_name(where: str) -> None:
-    # MuPDF names a Type0 font's spans after its descendant font, here "T1", the
-    # name of the page's Type 3 font too.
-    content = _hidden_other_font_page("T1", "Type0", "Outer-Identity-H", "T1", where=where)
-
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        assert _hidden_a(page)["font"] == "T1"
-        assert "T1" in documents_module._pdf_type3_font_names(page)
-        assert documents_module._pdf_glyph_font_names(page) == frozenset()
-
-
-# When the page's other fonts can't all be read, nothing on it is a glyph, and its
-# drawn glyphs mark it as they did before the classifier recognised glyphs.
-_DRAWN = "aa-aa_a a"
-_AS_BEFORE = "aa[---]aa{+_+}a a"
-
-
-def _with_page_resources(content: bytes, resources: str) -> bytes:
-    """``content`` with its page's resources set to ``resources``, in which ``{t1}``
-    stands for the Type 3 font and ``{new}`` for a new object's number; the new
-    object, when used, is a form that draws itself (``/XObject << /X0 {new} 0 R >>``
-    in its own resources)."""
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        new = document.get_new_xref()
-        document.update_object(
-            new,
-            "<< /Type /XObject /Subtype /Form /BBox [0 0 10 10] "
-            f"/Resources << /XObject << /X0 {new} 0 R >> >> >>",
-        )
-        document.update_stream(new, b"", compress=False)
-        t1 = document.xref_get_key(page.xref, "Resources/Font/T1")[1]
-        document.xref_set_key(page.xref, "Resources", resources.format(t1=t1, new=new))
-        return document.tobytes()
-
-
-def test_a_walk_past_its_bound_recognises_no_glyph(monkeypatch: pytest.MonkeyPatch) -> None:
-    content = _type3_pdf(_DRAWN)
-    assert [block.body for block in _marked(content)] == [_DRAWN]
-
-    monkeypatch.setattr(documents_module, "_PDF_FONT_RESOURCES", 0)
-    with fitz.open(stream=content, filetype="pdf") as document:
-        assert documents_module._pdf_page_fonts(document[0]) is None
-        assert documents_module._pdf_glyph_font_names(document[0]) == frozenset()
-    assert [block.body for block in _marked(content)] == [_AS_BEFORE]
-
-
-def test_a_read_that_raises_recognises_no_glyph(monkeypatch: pytest.MonkeyPatch) -> None:
-    # The Type 1 Helvetica "a" sits in an appearance stream; the walk can't read
-    # the annotation, so the strike stays a rule though a Type 3 font is named
-    # Helvetica too.
-    content = _hidden_other_font_page("Helvetica", "Type1", "Helvetica", "", where="appearance")
-
-    def unreadable(_document: Any, _xref: int) -> bool:
-        raise RuntimeError("an object that can't be read")
-
-    monkeypatch.setattr(fitz.Document, "xref_is_stream", unreadable)
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        assert documents_module._pdf_page_fonts(page) is None
-        assert documents_module._pdf_other_font_names(page) is None
-        assert documents_module._pdf_type3_font_names(page) == {"Helvetica"}
-        assert documents_module._pdf_glyph_font_names(page) == frozenset()
-    assert [block.body for block in _marked(content)] == ["[-a-]"]
-
-
-def test_a_font_without_a_name_recognises_no_glyph() -> None:
-    # MuPDF names the spans of a font without a /BaseFont after nothing in its
-    # dictionary (an empty name, for one without a font program), so nothing tells
-    # its hidden text from a Type 3 font's.
-    content = _with_page_resources(
-        _type3_pdf(_DRAWN), "<< /Font << /T1 {t1} /F2 << /Type /Font /Subtype /Type1 >> >> >>"
-    )
-
-    with fitz.open(stream=content, filetype="pdf") as document:
-        page = document[0]
-        assert documents_module._pdf_page_fonts(page) == ["<</Type/Font/Subtype/Type1>>"]
-        assert documents_module._pdf_other_font_names(page) is None
-    assert [block.body for block in _marked(content)] == [_AS_BEFORE]
-
-
-def test_a_form_that_draws_itself_ends_no_walk() -> None:
-    # The walk reads each object once, so a cycle through a form's resources
-    # neither loops nor reaches the bound, and the glyphs stay glyphs.
-    content = _with_page_resources(
-        _type3_pdf(_DRAWN), "<< /Font << /T1 {t1} >> /XObject << /X0 {new} 0 R >> >>"
-    )
-
-    with fitz.open(stream=content, filetype="pdf") as document:
-        assert documents_module._pdf_page_fonts(document[0]) == []
-    assert [block.body for block in _marked(content)] == [_DRAWN]
-
-
-# 6. The CMS approval package pages -------------------------------------------------
 
 AZ_22_0007 = (
     "us-az/policy/2026-09-13-chip-state-plan/official-documents/"

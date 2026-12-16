@@ -103,18 +103,6 @@ def _no_warnings(content: bytes, extraction: dict[str, Any]) -> list[Any]:
 # 1. The layered path's newlines ------------------------------------------------
 
 
-class _NoObjectsPdf:
-    """The PDF of a fake page: every key reads as null, so it has no annotations."""
-
-    is_pdf = True
-
-    def xref_length(self) -> int:
-        return 1
-
-    def xref_get_key(self, xref: int, key: str) -> tuple[str, str]:
-        return "null", "null"
-
-
 class _FakePage:
     """A page whose character layer and plain text are given directly.
 
@@ -123,9 +111,6 @@ class _FakePage:
     read them. The plain text is PyMuPDF's printer applied to the same
     characters (``_printer_text``), unless ``text`` overrides it.
     """
-
-    xref = 0
-    parent = _NoObjectsPdf()
 
     def __init__(self, blocks: list[list[str]], *, text: str | None = None) -> None:
         self.blocks = blocks
@@ -154,9 +139,6 @@ class _FakePage:
                 lines.append({"spans": spans})
             raw_blocks.append({"type": 0, "lines": lines})
         return raw_blocks
-
-    def get_fonts(self, full: bool = False) -> list[Any]:
-        return []
 
     def get_drawings(self) -> list[Any]:
         return []

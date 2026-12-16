@@ -1,1 +1,1 @@
-PDF `amendment_markup` no longer takes a Type 3 glyph that MuPDF draws as one vector path, right before the glyph's character, for a strike or underline rule, so the bar of a hyphen or an underscore no longer marks the text around it as deleted or inserted.
+PDF `amendment_markup` checks which drawings disappear when Type 3 characters paint nothing, so hyphens and underscores no longer mark themselves as edits.
