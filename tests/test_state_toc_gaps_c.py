@@ -16,11 +16,14 @@ chapter of former provisions, a repealed or reserved South Carolina chapter.
 """
 
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
+import requests
 
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
-from axiom_corpus.corpus.state_adapters import oregon
+from axiom_corpus.corpus.models import SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import indiana, oregon, south_carolina
 from axiom_corpus.corpus.state_adapters.indiana import (
     INDIANA_CODE_SOURCE_FORMAT,
     extract_indiana_code,
@@ -44,6 +47,19 @@ from tests.test_corpus_south_carolina import SAMPLE_MASTER_HTML as SC_MASTER
 from tests.test_corpus_south_carolina import SAMPLE_TITLE_HTML as SC_TITLE_12
 from tests.test_state_extraction_gaps import MAINTENANCE, _assert_visible_gaps, _write_sources
 from tests.test_state_toc_gaps_a import FAILURES, VERSION, _fail_page, _store
+
+
+@pytest.mark.parametrize("adapter", [indiana, oregon, south_carolina], ids=["in", "or", "sc"])
+@pytest.mark.parametrize(
+    "path, digest", [(None, "a" * 64), ("source.html", None)], ids=["no-path", "no-hash"]
+)
+def test_gap_requires_saved_evidence(adapter, path, digest):
+    item = SourceInventoryItem(citation_path="expected", source_path=path, sha256=digest)
+    seen, items = set(), []
+    with pytest.raises(ValueError, match="expected"):
+        adapter._append_inventory_gap(seen, items, item)
+    assert not seen and not items
+
 
 # --- Indiana ----------------------------------------------------------------
 
@@ -94,6 +110,33 @@ def test_indiana_failed_title_page_remains_inventory_gap(tmp_path, failure):
         missing={IN_TITLE_5},
         gap_source=IN_TITLE_5_PAGE,
     )
+
+
+def test_indiana_duplicate_title_files(tmp_path):
+    pages = {
+        "a/5.html": "",
+        "b/5.html": IN_TITLE_6.replace("6", "5"),
+        "6.html": IN_TITLE_6,
+    }
+    with pytest.raises(ValueError) as exc:
+        _extract_indiana(tmp_path, pages)
+    assert "a/5.html" in str(exc.value) and "b/5.html" in str(exc.value)
+    assert not (tmp_path / "corpus" / "sources").exists()
+
+
+def test_indiana_wrong_title(tmp_path):
+    pages = {"7.html": IN_TITLE_6, "17.html": IN_TITLE_17_REPEALED}
+    store, report = _extract_indiana(tmp_path, pages)
+    assert report.errors[0].startswith("title 7: ")
+    _assert_visible_gaps(
+        store,
+        report,
+        expected={"us-in/statute/7", "us-in/statute/17"},
+        missing={"us-in/statute/7"},
+        gap_source=f"{INDIANA_CODE_SOURCE_FORMAT}/2025_Indiana_Code_HTML/7.html",
+    )
+    with pytest.raises(ValueError, match="no Indiana Code provisions extracted"):
+        extract_indiana_code(store, version=VERSION, source_dir=tmp_path / "source", only_title=7)
 
 
 def test_indiana_repealed_title_listing_nothing_stays_complete(tmp_path):
@@ -150,6 +193,46 @@ def test_oregon_failed_chapter_page_remains_inventory_gap(tmp_path, failure):
     _fail_page(pages, "ors091.html", failure, OR_CHAPTER_91_NO_SECTIONS)
     store, report = _extract_oregon(tmp_path, pages)
     assert report.section_count == 6
+    assert report.errors[0].startswith("chapter 091: ")
+    _assert_visible_gaps(
+        store,
+        report,
+        expected=OR_GOOD | {OR_CHAPTER_91},
+        missing={OR_CHAPTER_91},
+        gap_source=OR_CHAPTER_91_PAGE,
+    )
+
+
+def test_oregon_unpadded_chapter_gap(tmp_path):
+    pages = {"ors090.html": OR_CHAPTER_90, "ors91.html": OR_CHAPTER_91_NO_SECTIONS}
+    store, report = _extract_oregon(tmp_path, pages)
+    _assert_visible_gaps(
+        store,
+        report,
+        expected=(OR_GOOD - {"us-or/statute/title-10"}) | {OR_CHAPTER_91},
+        missing={OR_CHAPTER_91},
+        gap_source=f"{OREGON_ORS_SOURCE_FORMAT}/ors91.html",
+    )
+    assert report.source_paths[-1].read_text() == pages["ors91.html"]
+
+
+@pytest.mark.parametrize("workers", [1, 2])
+def test_oregon_wrong_chapter(tmp_path, monkeypatch, workers):
+    pages = {
+        "ORS.aspx": OR_LANDING,
+        "ors090.html": OR_CHAPTER_90,
+        "ors091.html": "<p>Chapter 90 — Residential Landlord and Tenant</p>",
+    }
+
+    def download_wrong_chapter(url):
+        name = url.rsplit("/", 1)[1]
+        if name not in pages:
+            raise ValueError("404")
+        return pages[name].encode()
+
+    monkeypatch.setattr(oregon, "_download_oregon_page", download_wrong_chapter)
+    store = _store(tmp_path)
+    report = extract_oregon_ors(store, version=VERSION, workers=workers)
     assert report.errors[0].startswith("chapter 091: ")
     _assert_visible_gaps(
         store,
@@ -289,6 +372,79 @@ def _extract_south_carolina(tmp_path: Path, pages: dict[str, str], **kwargs):
     return store, report
 
 
+@pytest.mark.parametrize(
+    "html",
+    [
+        SC_CHAPTER_6,
+        SC_CHAPTER_8_HTML.replace("CHAPTER 8", "CHAPTER 6"),
+        SC_CHAPTER_8_HTML.replace("12-8-10", "11-8-10"),
+    ],
+    ids=["duplicate", "wrong-heading", "wrong-title"],
+)
+def test_south_carolina_wrong_chapter(tmp_path, html):
+    pages = _south_carolina_pages()
+    pages[SC_CHAPTER_8_PAGE] = html
+    store, report = _extract_south_carolina(tmp_path, pages, only_title=12)
+    assert report.errors[0].startswith("title 12 chapter 8: ")
+    _assert_visible_gaps(
+        store,
+        report,
+        expected=SC_TITLE_12_GOOD - {"us-sc/statute/12-8-10"},
+        missing={SC_CHAPTER_8},
+        gap_source=SC_CHAPTER_8_PAGE,
+    )
+
+
+@pytest.mark.parametrize(
+    "timeouts",
+    [{"title11.php"}, {"t12c008.php"}, {"title11.php", "title12.php"}],
+    ids=["title", "chapter", "all-titles"],
+)
+def test_south_carolina_download_timeout(tmp_path, monkeypatch, timeouts):
+    pages = {
+        "statmast.php": SC_MASTER,
+        "title11.php": SC_TITLE_11_HTML,
+        "t11c001.php": SC_TITLE_11_CHAPTER_1_HTML,
+        "title12.php": SC_TITLE_12,
+        "t12c006.php": SC_CHAPTER_6,
+        "t12c008.php": SC_CHAPTER_8_HTML,
+    }
+    failed = set()
+
+    def get_with_timeout(self, url, *, timeout):
+        name = url.rsplit("/", 1)[1]
+        if name in timeouts:
+            failed.add(name)
+            raise requests.Timeout(f"timeout fetching {name}")
+        return Mock(content=pages[name].encode())
+
+    monkeypatch.setattr(requests.Session, "get", get_with_timeout)
+    store = _store(tmp_path)
+    options = {"version": VERSION, "request_attempts": 1, "request_delay_seconds": 0}
+    if len(timeouts) == 2:
+        with pytest.raises(ValueError, match="no South Carolina provisions extracted"):
+            extract_south_carolina_code(store, **options)
+        assert failed == timeouts
+        return
+
+    report = extract_south_carolina_code(store, **options)
+    assert failed == timeouts
+    assert report.skipped_source_count == 1
+    assert "timeout fetching" in report.errors[0]
+    title_failed = "title11.php" in timeouts
+    if title_failed:
+        expected = SC_TITLE_12_GOOD | {SC_TITLE_11}
+    else:
+        expected = SC_TITLE_11_GOOD | (SC_TITLE_12_GOOD - {"us-sc/statute/12-8-10"})
+    _assert_visible_gaps(
+        store,
+        report,
+        expected=expected,
+        missing={SC_TITLE_11 if title_failed else SC_CHAPTER_8},
+        gap_source=SC_MASTER_PAGE if title_failed else SC_TITLE_12_PAGE,
+    )
+
+
 def test_south_carolina_sample_titles_extract_complete(tmp_path):
     _store_, report = _extract_south_carolina(tmp_path, _south_carolina_pages())
     assert report.errors == ()
@@ -328,6 +484,35 @@ def test_south_carolina_failed_chapter_page_remains_inventory_gap(tmp_path, fail
         missing={SC_CHAPTER_8},
         gap_source=SC_TITLE_12_PAGE if failure == "missing-file" else SC_CHAPTER_8_PAGE,
     )
+
+
+@pytest.mark.parametrize(
+    "note", ["All rights reserved.", "Records must be preserved.", "Section 12-8-25 was repealed."]
+)
+def test_south_carolina_incidental_status_is_a_gap(tmp_path, note):
+    pages = _south_carolina_pages()
+    pages[SC_CHAPTER_8_PAGE] = SC_CHAPTER_8_HEAD + note + "</body></html>"
+    store, report = _extract_south_carolina(tmp_path, pages, only_title=12)
+    _assert_visible_gaps(
+        store,
+        report,
+        expected=SC_TITLE_12_GOOD - {"us-sc/statute/12-8-10"},
+        missing={SC_CHAPTER_8},
+        gap_source=SC_CHAPTER_8_PAGE,
+    )
+
+
+def test_south_carolina_late_chapter_repeal(tmp_path):
+    pages = _south_carolina_pages()
+    pages[SC_CHAPTER_8_PAGE] = (
+        SC_CHAPTER_8_HEAD
+        + "Editor's Note<br />Act 12<br />Effective July 1.<br />Chapter 8 was repealed.</body></html>"
+    )
+    _, report = _extract_south_carolina(tmp_path, pages, only_title=12)
+    assert report.errors == ()
+    assert report.coverage.complete
+    records = {record.citation_path: record for record in load_provisions(report.provisions_path)}
+    assert records[SC_CHAPTER_8].metadata["status"] == "repealed"
 
 
 @pytest.mark.parametrize("status", sorted(SC_CHAPTER_8_EMPTY_BY_LAW))

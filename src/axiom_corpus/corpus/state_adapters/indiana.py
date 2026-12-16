@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from datetime import date
 from io import BytesIO
@@ -144,6 +144,9 @@ def extract_indiana_code(
 
         try:
             provisions = parse_indiana_title_html(source.data)
+            for provision in provisions:
+                if provision.title != source.title:
+                    raise ValueError(f"page contains title {provision.title}")
         except ValueError as exc:
             errors.append(f"title {source.title}: {exc}")
             _append_inventory_gap(seen, items, title_gap)
@@ -340,13 +343,24 @@ def _iter_indiana_title_sources(
         run_id,
         zip_relative,
     )
-    store.write_bytes(zip_artifact_path, zip_bytes)
-    source_paths.append(zip_artifact_path)
-
     with zipfile.ZipFile(BytesIO(zip_bytes)) as archive:
-        for member in _indiana_zip_title_members(archive, source_year):
+        members = _indiana_zip_title_members(archive, source_year)
+        _check_unique_title_sources(members)
+        store.write_bytes(zip_artifact_path, zip_bytes)
+        source_paths.append(zip_artifact_path)
+        for member in members:
             title = _title_from_html_name(member)
             yield _IndianaTitleSource(title=title, data=archive.read(member))
+
+
+def _check_unique_title_sources(paths: Iterable[str | Path]) -> None:
+    """Reject ambiguous titles before writing any source snapshot."""
+    by_title: dict[int, str | Path] = {}
+    for path in paths:
+        title = int(Path(path).stem)
+        if title in by_title:
+            raise ValueError(f"duplicate Indiana title {title}: {by_title[title]} and {path}")
+        by_title[title] = path
 
 
 def _iter_indiana_title_sources_from_dir(source_dir: Path) -> Iterator[_IndianaTitleSource]:
@@ -357,6 +371,7 @@ def _iter_indiana_title_sources_from_dir(source_dir: Path) -> Iterator[_IndianaT
         for path in source_dir.rglob("*.html")
         if path.is_file() and re.fullmatch(r"\d+\.html", path.name)
     ]
+    _check_unique_title_sources(paths)
     for path in sorted(paths, key=lambda item: int(item.stem)):
         yield _IndianaTitleSource(title=path.stem, data=path.read_bytes())
 
@@ -434,6 +449,8 @@ def _append_inventory_gap(
     The inventory item has no matching provision, so coverage lists it in
     ``missing_from_provisions``. Its source is the title page the run read.
     """
+    if not item.source_path or not item.sha256:
+        raise ValueError(f"gap for {item.citation_path} requires a source path and sha256")
     if item.citation_path in seen:
         return
     seen.add(item.citation_path)

@@ -18,7 +18,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import pytest
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
@@ -110,6 +110,34 @@ def _indiana_title_page(title: int, outcome: str) -> str:
     return f"<html><body>{body}</body></html>"
 
 
+@pytest.mark.parametrize("source", ["source_dir", "source_zip"])
+@_SETTINGS
+@example(title=5, padding=0)
+@given(title=st.integers(2, 99), padding=st.integers(0, 2))
+def test_indiana_duplicate_sources_never_write_snapshots(source, title, padding):
+    first = f"a/{title}.html"
+    second = f"b/{'0' * padding}{title}.html"
+    pages = {
+        "1.html": _indiana_title_page(1, "good"),
+        first: "",
+        second: _indiana_title_page(title, "good"),
+    }
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        path = root / source
+        if source == "source_zip":
+            with zipfile.ZipFile(path, "w") as archive:
+                for name, html in pages.items():
+                    archive.writestr(name, html)
+        else:
+            _write_sources(path, pages)
+        store = CorpusArtifactStore(root / "corpus")
+        with pytest.raises(ValueError) as exc:
+            extract_indiana_code(store, version=VERSION, **{source: path})
+        assert first in str(exc.value) and second in str(exc.value)
+        assert not (store.root / "sources").exists()
+
+
 @_SETTINGS
 @given(outcomes=st.lists(st.sampled_from(_IN_OUTCOMES), min_size=1, max_size=6))
 def test_indiana_title_failures_keep_coverage_incomplete(outcomes):
@@ -180,6 +208,29 @@ def _oregon_chapter_page(chapter: int, outcome: str) -> str:
             f"{chapter}.010 Definitions. As used in this chapter, words mean what they say.",
         ]
     return "<html><body>" + "".join(f"<p>{line}</p>" for line in lines) + "</body></html>"
+
+
+@_SETTINGS
+@example(chapter=1, folder="nested/")
+@given(chapter=st.integers(1, 89), folder=st.sampled_from(["", "nested/", "part/one/"]))
+def test_oregon_gap_keeps_discovered_path(chapter, folder):
+    page = f"{folder}ors{chapter}.html"
+    pages = {
+        "ors090.html": _oregon_chapter_page(90, "former"),
+        page: _oregon_chapter_page(chapter, "no-children"),
+    }
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", pages)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_oregon_ors(store, version=VERSION, source_dir=root / "source")
+        missing = f"us-or/statute/chapter-{chapter:03d}"
+        _assert_gaps(
+            store,
+            report,
+            expected={"us-or/statute/chapter-090", missing},
+            failed={missing: f"{OREGON_ORS_SOURCE_FORMAT}/{page}"},
+        )
 
 
 @_SETTINGS
@@ -295,6 +346,44 @@ def _sc_pages(titles: dict[int, tuple[str, dict[int, str]]]) -> dict[str, str]:
 
 
 @_SETTINGS
+@example(chapter=1, status="repealed", depth=0, form="other")
+@example(chapter=8, status="reserved", depth=4, form="named")
+@example(chapter=8, status="reserved", depth=0, form="nested")
+@given(
+    chapter=st.integers(1, 99),
+    status=st.sampled_from(["repealed", "reserved"]),
+    depth=st.integers(0, 10),
+    form=st.sampled_from(["other", "nested", "named", "leading", "[", "(", "heading"]),
+)
+def test_south_carolina_disposition_requires_chapter_evidence(chapter, status, depth, form):
+    pages = _sc_pages({1: ("good", {chapter: "no-children"})})
+    page = f"{_SC_ROOT}/title-1/chapter-{chapter}.html"
+    note = {
+        "other": f"Chapter {chapter}0 was {status}.",
+        "nested": f"[[{status}]]",
+        "named": f"CHAPTER {chapter} was {status}.",
+        "leading": status.title(),
+        "[": f"[{status}]",
+        "(": f"({status})",
+        "heading": "",
+    }[form]
+    if form == "heading":
+        title = f"{_SC_ROOT}/title-1.html"
+        pages[title] = pages[title].replace("</td>", f" [{status}]</td>", 1)
+    pages[page] = pages[page].replace("</body>", "Note<br />" * depth + note + "</body>")
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", pages)
+        report = extract_south_carolina_code(
+            CorpusArtifactStore(root / "corpus"), version=VERSION, source_dir=root / "source"
+        )
+        applies = form not in {"other", "nested"}
+        assert report.coverage.complete is applies
+        if applies:
+            assert load_provisions(report.provisions_path)[1].metadata["status"] == status
+
+
+@_SETTINGS
 @given(
     plan=st.lists(
         st.tuples(
@@ -342,3 +431,41 @@ def test_south_carolina_title_and_chapter_failures_keep_coverage_incomplete(plan
             return
         report = extract_south_carolina_code(store, version=VERSION, source_dir=root / "source")
         _assert_gaps(store, report, expected=expected, failed=failed)
+
+
+@pytest.mark.parametrize("state", ["in", "or", "sc"])
+@_SETTINGS
+@example(actual=2)
+@given(actual=st.integers(2, 89))
+def test_wrong_page_never_supplies_records(state, actual):
+    if state == "in":
+        extract = extract_indiana_code
+        pages = {
+            "1.html": _indiana_title_page(actual, "good"),
+            "90.html": _indiana_title_page(90, "repealed"),
+        }
+        missing = "us-in/statute/1"
+        good = "us-in/statute/90"
+        evidence = "1.html"
+    elif state == "or":
+        extract = extract_oregon_ors
+        pages = {
+            "ors001.html": _oregon_chapter_page(actual, "good"),
+            "ors090.html": _oregon_chapter_page(90, "former"),
+        }
+        missing = "us-or/statute/chapter-001"
+        good = "us-or/statute/chapter-090"
+        evidence = "ors001.html"
+    else:
+        extract = extract_south_carolina_code
+        pages = _sc_pages({1: ("good", {1: "good"})})
+        evidence = f"{_SC_ROOT}/title-1/chapter-1.html"
+        pages[evidence] = pages[evidence].replace("1-1-10", f"1-{actual}-10")
+        good = "us-sc/statute/title-1"
+        missing = f"{good}/chapter-1"
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", pages)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract(store, version=VERSION, source_dir=root / "source")
+        _assert_gaps(store, report, expected={good, missing}, failed={missing: evidence})

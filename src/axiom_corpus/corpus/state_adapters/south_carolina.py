@@ -380,11 +380,9 @@ def extract_south_carolina_code(
     # index for a title, the title page for a chapter); a page the run fetched
     # that lists nothing stays a gap whose source is that page. Either way
     # coverage reads incomplete instead of silently losing everything under
-    # it. The run writes a chapter that lists no section as before only when
-    # its page carries a note and the note or the chapter's heading marks it
-    # repealed or reserved (every such chapter in the live Code does). The run
-    # skips, rather than loses, a title whose chapters the chapter filter
-    # leaves out.
+    # it. A chapter without sections needs a heading or a note marking
+    # the chapter itself repealed or reserved. A title excluded by the
+    # chapter filter is skipped.
     for title in titles:
         if remaining_sections is not None and remaining_sections <= 0:
             break
@@ -499,21 +497,23 @@ def extract_south_carolina_code(
             chapter_sha = store.write_bytes(chapter_path, chapter_page.data)
             source_paths.append(chapter_path)
             chapter_source_key = _state_source_key(jurisdiction, run_id, chapter_page.relative_path)
-            listed_sections = parse_south_carolina_chapter_html(
-                chapter_page.data,
-                title=title.number,
-                chapter=chapter.number,
-            )
-            sections = tuple(
-                section
-                for section in listed_sections
-                if section.section.lower() not in excluded_section_keys
-            )
-            chapter_body_lines = _chapter_note_lines(chapter_page.data) if not sections else []
-            chapter_body = "\n".join(chapter_body_lines).strip() or None
-            chapter_status = _status(chapter.heading, chapter_body_lines)
-            if not listed_sections and (chapter_body is None or chapter_status is None):
-                errors.append(f"title {title.number} chapter {chapter.number}: no sections parsed")
+            try:
+                listed_sections = parse_south_carolina_chapter_html(
+                    chapter_page.data,
+                    title=title.number,
+                    chapter=chapter.number,
+                )
+                sections = tuple(
+                    section
+                    for section in listed_sections
+                    if section.section.lower() not in excluded_section_keys
+                )
+                chapter_body_lines = _chapter_note_lines(chapter_page.data) if not sections else []
+                chapter_status = _chapter_status(chapter, chapter_body_lines)
+                if not listed_sections and chapter_status is None:
+                    raise ValueError("no sections parsed")
+            except ValueError as exc:
+                errors.append(f"title {title.number} chapter {chapter.number}: {exc}")
                 _append_inventory_gap(
                     seen,
                     items,
@@ -527,6 +527,7 @@ def extract_south_carolina_code(
                 continue
 
             if chapter.citation_path not in seen:
+                chapter_body = "\n".join(chapter_body_lines).strip() or None
                 seen.add(chapter.citation_path)
                 container_count += 1
                 _append_record(
@@ -834,6 +835,16 @@ def parse_south_carolina_chapter_html(
         i += 1
 
     finish_current()
+    # Section metadata is populated from the request. Check the page itself
+    # before filters or duplicate citations can hide an unexpected chapter.
+    for line in lines:
+        if match := re.match(r"^CHAPTER\s+(\d+[A-Z]?)\b", line, re.I):
+            if match[1].lstrip("0") != chapter_number:
+                raise ValueError(f"page identifies chapter {match[1]}")
+            break
+    for section in sections:
+        if not section.section.startswith(f"{title}-{chapter_number}-"):
+            raise ValueError(f"page contains section {section.section}")
     return tuple(sections)
 
 
@@ -1183,6 +1194,8 @@ def _append_inventory_gap(
     ``missing_from_provisions``. Its source is the page that shows the run
     expects the provision: its parent listing, or its own unusable page.
     """
+    if not item.source_path or not item.sha256:
+        raise ValueError(f"gap for {item.citation_path} requires a source path and sha256")
     if item.citation_path in seen:
         return
     seen.add(item.citation_path)
@@ -1394,7 +1407,7 @@ def _chapter_note_lines(html: str | bytes) -> list[str]:
             continue
         if _footer_noise(line):
             break
-        if _chapter_noise(line):
+        if _chapter_noise(line) and not line.startswith("CHAPTER "):
             continue
         body.append(line)
     return body
@@ -1417,6 +1430,27 @@ def _footer_noise(line: str) -> bool:
         or line.startswith("Legislative Services Agency")
         or line.startswith("h t t p")
     )
+
+
+def _chapter_status(chapter: SouthCarolinaChapter, body_lines: list[str]) -> str | None:
+    """Recognize a repeal or reservation that applies to the chapter itself."""
+    heading = chapter.heading or ""
+    # The page can repeat the title listing's heading with an added [Repealed] tag.
+    if heading and body_lines and re.fullmatch(
+        rf"{re.escape(heading)}\s+\[(?:repealed|reserved)\]", body_lines[0], re.I
+    ):
+        heading = body_lines[0]
+    disposition = re.compile(r"\b(repealed|reserved)\b", re.I)
+    if match := disposition.search(heading):
+        return match[1].lower()
+    for line in body_lines:
+        match = disposition.search(line)
+        if match and (
+            line[: match.start()].strip() in {"", "[", "("}
+            or re.search(rf"\bchapter\s+{re.escape(chapter.number)}\b", line, re.I)
+        ):
+            return match[1].lower()
+    return None
 
 
 def _status(heading: str | None, body_lines: list[str]) -> str | None:
