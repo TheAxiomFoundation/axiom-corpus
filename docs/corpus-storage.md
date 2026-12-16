@@ -112,7 +112,7 @@ All live under `axiom-corpus-ingest corpus`:
 
 | Command | Effect |
 | --- | --- |
-| `corpus fetch [SCOPE…] [--all] [--release SELECTOR] [--path PATH] [--paths-from FILE]` | Place locked files in `data/corpus` |
+| `corpus fetch [SCOPE…] [--all] [--release SELECTOR] [--path PATH] [--paths-from FILE] [--verify] [--force]` | Place locked files in `data/corpus` |
 | `corpus status [SCOPE…] [--verify]` | Count present, missing, modified and unlocked files (hidden files included) |
 | `corpus lock SCOPE… [--push] [--drop-missing]` | Hash scopes' files into their locks and cache the bytes; refuses hidden files such as `.DS_Store` |
 | `corpus push [SCOPE…\|--all\|--changed-since REF] [--dry-run]` | Upload locked objects R2 lacks |
@@ -135,6 +135,11 @@ For each selected lock entry, fetch:
 
 `--no-cache` streams verified bytes straight into place. CI uses it: runners
 have no copy-on-write clones, so a cache would double disk use.
+
+`--no-git` excludes the local Git object source. Combine it with `--no-cache`
+to stream verified R2 bytes into place. When a file needs materialization,
+the fetch fails if R2 cannot supply bytes matching its lock, even if Git holds
+a copy. Other fetches keep the source order described above.
 
 Bytes on their way into a checkout wait in `data/corpus/.corpus-fetch-tmp/`,
 on the same filesystem but outside every scope, so an interrupted fetch never
@@ -168,7 +173,11 @@ during the same call (`rolled_back`). It removes only a file that is still as
 placed (same inode, size and modification time) and still holds the locked
 bytes; the content check catches a same-size rewrite within one coarse
 timestamp tick. A file that an extractor or another fetch has rewritten
-stays, and fetch reports it as modified. An interrupt is handled without asynchronous
+stays, and fetch reports it as modified. A retry asks for the rolled-back files
+along with the failed one. `FetchReport.ok` reads false while `rolled_back`
+holds a file, and `corpus fetch` exits nonzero for those reported rollback
+leftovers. Its text summary counts all of them and lists at most 20 rolled-back
+paths. An interrupt is handled without asynchronous
 exceptions: on the main thread Ctrl-C only stores a flag (no lock, so a burst
 of signals cannot deadlock the handler), each worker logs its own outcome and
 the file it placed, and on an interrupt (or a progress callback that raises)
@@ -206,9 +215,12 @@ simultaneous reads on the same object` (`GetObject`), `429 Too Many Requests`
   retries inside a read: `R2ObjectStore.from_environment` gives reads a client
   with botocore's own retries off (`make_r2_client(..., sdk_retries=False)`).
   Above the store, `corpus fetch` and the resolver call `materialize_resilient`,
-  which re-asks entries that still failed up to three more times (1, 4 and 10 s
-  later, at a quarter of the concurrency), so an entry that keeps failing is
-  read in at most 4 passes before the fetch fails. After
+  which re-asks entries that still failed, and the files their rollback removed,
+  up to three more times (1, 4 and 10 s later, at a quarter of the concurrency),
+  so an entry that keeps failing is read in at most 4 passes before the fetch
+  fails. Both callers stop after the first pass when a failure reads
+  `[Errno 28]`, since a second pass would download the scope and fill the disk
+  again. After
   failure `n` the read waits a random time between half and all of
   `min(30 s, 2^(n-1) s)`, or the `Retry-After` R2 sent (at most 30 s) plus up
   to a second, so parallel readers spread out instead of retrying in step;
@@ -251,7 +263,18 @@ separate command (`axiom_corpus.corpus.resolver`):
 - Commands and scripts that list whole artifact directories (`analytics`,
   `artifact-report`, `snapshot-provision-counts`,
   `scripts/validate_citation_paths.py`) refuse a partly fetched tree and name
-  the fetch command. `analytics` requires only the versions its `--version`
+  the fetch command. `validate_citation_paths.py` checks the tree against the
+  locks of every checkout it reaches: the directory it is given, as spelled
+  and after each symlink on the way is followed in turn, and every symlinked
+  directory below it, since its scan follows links (it never enters a hidden
+  directory, so none of those counts). So a provisions directory in another
+  checkout, named there, linked to it directly or through a third checkout,
+  or linked in below, is checked against each of their locks. A link below it
+  that leads nowhere (not hidden) is refused first, since neither the scan nor
+  the lock check can follow it. The hint names a `corpus fetch --path` command
+  per checkout and path prefix, with the path relative to that checkout and
+  `--repo` when it is not the working directory.
+  `analytics` requires only the versions its `--version`
   glob and `<version>-*` parts match, limited to its `--jurisdiction` and
   `--document-class` filters, in every lock that applies to its class
   directories (`locked_entries_under`). `scripts/audit_us_release_publishability.py
@@ -269,10 +292,91 @@ separate command (`axiom_corpus.corpus.resolver`):
   `ensure_corpus_inputs()` first in `main()`, which fetches the locked files
   the script reads: its retained sources and any other scope it compares
   against. `scripts/repro/us_hts_rev15_chapter50_edition.py`, added later,
-  still reads its retained source directly, without the helper. An
-  input-root override outside the checkout skips fetching the overridden
-  source files, but the CalFresh and full-schedule scripts still fetch the
-  repository comparison inputs they read from the checkout.
+  does the same. An input-root override outside the checkout skips fetching
+  the overridden source files, but the CalFresh and full-schedule scripts
+  still fetch the repository comparison inputs they read from the checkout.
+- The other tracked scripts that read protected files directly fetch the
+  locked files they read before reading them, and before writing into a
+  scope they also read
+  ([axiom-corpus#993](https://github.com/TheAxiomFoundation/axiom-corpus/pull/993)
+  audited `scripts/` at 2026-11-13 and again at 2026-12-07).
+  - Where the files a script reads are known once its arguments are parsed,
+    a fetch call in `main()` (often an `ensure_corpus_inputs()` helper)
+    fetches them.
+  - Where they depend on the data (a work order, a queue, the tasks a snapshot
+    selects, the scope a batch merges into), the fetch sits next to the read.
+    `recover_ingest_batch.py` also fetches every provisions file and source
+    before its first write, because its final reconciliation reads them all,
+    so a fetch that fails stops the run before it rewrites any scope or
+    tracked ingest manifest.
+  - A script that calls `release_quality.validate_release` directly fetches
+    the release's scopes first, because validation reads with `exists()` and
+    would report an unfetched scope as missing.
+  - Scripts that only write corpus files, or read through the fetching loaders
+    above, are unchanged. So are scripts that read only tracked manifests,
+    caches outside `data/corpus`, R2 by key or the network.
+  - An input flag is fetched when the script reads the file it names and
+    some locked file would pass the flag's own checks (a pinned digest, a
+    file name, a format). Checks that need no bytes, such as whether the
+    chosen key takes the flag at all, run before the fetch, so a value they
+    refuse fetches nothing. A flag that no locked file could pass, such as a
+    cache directory, a work order or a release object outside `data/corpus`,
+    fetches nothing. A flag's value is fetched as one file
+    (`fetch_locked_file`), so a directory value fetches nothing below it; a
+    file in a scope's sources brings that scope's whole sources directory.
+  - A new script that reads protected files follows the same pattern.
+- Three kinds of script are exceptions:
+  - `check_ccdf_plan_held.py` fetches nothing. It answers from the locks and
+    ingest manifests, scans only the provisions already fetched, and lists
+    each locked `policy` scope it did not scan, whatever its version name
+    says. With `--exit-code` it exits 1 when the plan text is held, and
+    otherwise 3, not 0, while any such scope is left.
+  - `resolve_recovery_sibling_citations.py`, and
+    `repro/resolve_us_co_8_ccr_1403_1.py`, which shares its check, run in
+    axiom-encode's environment, which cannot import the resolver. They stop
+    and print a `corpus fetch --paths-from` command for the provisions they
+    lack.
+  - Reproductions and successor builders regenerate a successor at its own
+    locked paths. They fetch their inputs, not the successor they write,
+    and their check that a successor already exists looks only at the files
+    present. So a locked successor that is not fetched is rebuilt.
+    `hollow_root_successors.py build --resume` counts it as absent, and one
+    with some of its four artifacts not fetched as partial, which it removes
+    and rebuilds (below `--min-free-gb`, removes and defers). One with all
+    four present and its sources directory partly fetched counts as
+    complete: the run tops those sources up from the lock and keeps the
+    successor once they match the retained bytes. A later
+    `corpus fetch --verify` or `corpus status --verify` reports any rebuilt
+    file whose bytes differ from the lock as modified; without `--verify`,
+    only a file whose size differs is reported (see Fetch above).
+    `hollow_root_successors.py build` fetches before any worker starts,
+    through `--base` as given rather than resolved. Below `--min-free-gb`
+    when the run starts, it fetches only for a successor `--resume` keeps,
+    and every other worker whose successor it can classify defers its scope
+    unread, even if removing a partial successor frees enough disk. It
+    fetches nothing for a successor `--resume` cannot classify (coverage that
+    parses as JSON but not as an object, or cannot be read), whose worker
+    reports that as the scope's error. When `--base` and `--source-base` name
+    one directory spelled two ways, the composite builder's original scope is
+    fetched under both spellings, since each carries its own checkout's locks.
+    A fetch of a flag's file would place that file, or for a source file its
+    scope's whole sources directory, so the eCFR part 273 text and paragraph
+    successor builders
+    (`ecfr_273_section_text_successors.py`, `ecfr_paragraph_successors.py`)
+    refuse a flag value that names an output of the successor they write (its
+    provisions, inventory, coverage or a file in its sources): as `--base`
+    spells it, through a link or another mount of its directory (compared by
+    identity), or in another case where the filesystem stores the two
+    spellings in one place. They ask where the value lies, not which lock
+    names it: the same successor's file in another checkout is no output of
+    the run, and a fetch places it there, unless that checkout's corpus is
+    this one's through a link. They make that check and the
+    others on their arguments (an existing successor, a flag the key does not
+    take or requires, a bad policy value) before fetching the predecessor or
+    the flag's file; their checks of the
+    predecessor's lock come after.
+    `ecfr_section_text_successors.py`, which takes no input flag, likewise
+    refuses an existing successor before it fetches the predecessor.
 - `ensure_corpus_paths`, `ensure_corpus_scopes`, `resolve_corpus_path` and
   `require_materialized` are the building blocks. Each checks each path in
   the checkout that names it (below), whatever the working directory, and
@@ -327,7 +431,9 @@ files belong. Here `data`, `data/corpus` and the artifact-class directories
 path naming one selects the locked files below it. That is for naming
 paths: the CLI still takes only paths under the four protected prefixes as
 inputs, so `--base data/corpus` names no input by itself. A path that reaches
-exactly the protected path it spells, through any links, names that path.
+the protected path it spells, through any links, names that path; it may
+spell it in another spelling its filesystem stores in the same place
+(`data/corpus/PROVISIONS` on APFS, below).
 So a worktree whose `data/corpus/provisions` links to another checkout's
 `data/corpus/provisions` reads that checkout's files, that checkout's lock
 decides what is fetched there, and fetch writes into it. The worktree's lock
@@ -359,6 +465,52 @@ where it reaches the same entry. Any other live symlink, such as one outside
 a checkout or outside the protected paths, is read as before without
 consulting the locks. A dangling one is fetched like the file it names, from
 the checkout its target lies in.
+
+Within a checkout, a lock names each file by one spelling, but a
+case-insensitive filesystem stores other spellings of a path in the same
+place: on APFS `DATA/corpus/provisions/x.jsonl` is
+`data/corpus/provisions/x.jsonl`. `LockSet.locked_spelling` maps such a
+spelling onto the locked path or locked directory, whether or not the file
+has been fetched, and the resolver looks locks up through it. Each part and
+view of a selection takes its name from it, so the sharing and nested
+layouts of invariant 11 keep every lock that applies under any spelling (a
+source read spelled `.../NZ/...` still checks its whole scope directory, and
+a sharing link spelled `PROVISIONS`, live or dangling, still sends its files
+to the checkout it leads to), and so do `CorpusResolver.resolve` and `entries_for_paths`,
+`LockSet.missing_under`, `corpus fetch --path` and `corpus status` (a file
+stored under another spelling of a locked path is not counted as unlocked).
+The CLI takes a path under the protected prefixes in any spelling as an
+input, and a `--base` that is another spelling of `data/corpus` as the
+corpus base. The partial-test audit hook still matches spellings exactly.
+A candidate is a
+locked name with the same `fold_path` or the same Unicode canonical caseless
+form, and `stored_together` decides, one component at a time from the
+checkout. Where an entry exists under the locked name, the other spelling
+must reach the same place: the same directory, through any link to it; for
+a dangling link, the same place it leads to; otherwise the same file itself
+(a symlinked file is never its target, and two hard links are two names, as
+they are when the directory cannot be listed to tell). Where neither exists
+yet, they share a place when the filesystem the names would land on finds
+one of its own names in the other ASCII case, and the names are canonical
+caseless matches, which is how case-insensitive APFS compares names in every
+case the tests try. That filesystem is asked in the deepest existing
+directory, through any links (a link to another volume is asked there), or
+the nearest directory above it on the same filesystem. Nothing is written to
+find out. A name with other hard links, or a directory that changes while a
+name is being asked about (an entry added, removed or renamed, even when
+renamed back), leaves the question to the next name; where no name on that
+filesystem can tell (an empty mount point), the two count as one place,
+which only makes the checks stricter. On a case-sensitive filesystem the
+other spelling is another path that no lock names, and it reads as before,
+unless a link under that name leads to the same directory. Two limits apply
+only before the file exists. Case-sensitive APFS still stores canonically
+equivalent names (a decomposed `é`, the Kelvin sign for `K`) in one place;
+until the locked file is there, such a spelling is taken for another path. A
+filesystem that compares names differently from APFS (HFS+ ignores some
+format characters, per `fold_path`) may be misjudged; if a spelling is
+fetched as a locked file and still does not reach it, `resolve_corpus_path`
+refuses it rather than return a path that does not exist, and
+`fetch_locked_file` returns False.
 
 ## Ingest
 
@@ -477,8 +629,15 @@ not caught, which is why real runs use the full tree.
 CI jobs fetch before they read, and skip the fetch when no lock files exist:
 
 - `test`: `corpus verify --remote --changed-since <base>` (every entry on
-  pushes and the daily run), then `corpus fetch --all --no-cache`. The job's
-  full-history checkout serves moved files from git objects.
+  pushes and the daily run), then `corpus fetch --all --no-git --no-cache`.
+  A blobless checkout retains full commit and tree history. An explicit
+  prefetch supplies endpoint metadata, historical release-policy metadata,
+  changed protected files, and the Git blobs the guard and audit require.
+  Prefetch may omit a migrated blob only when the canonical verifier validates
+  a signed manifest attesting its path and SHA256; changed lock scopes retain
+  all their Git blobs. Missing required Git objects fail before the original
+  guard and whole-lock audit run. Payloads then stream from R2 with the usual
+  SHA256 and size checks.
 - `citation-path-grammar`: `corpus fetch --path data/corpus/provisions`.
 - `validate-release`: fetches every selector's scopes, then validates with
   `AXIOM_CORPUS_NO_FETCH=1`, under which a missing locked file fails loudly.
@@ -511,6 +670,16 @@ Preconditions for the switch:
 - the one-off `scripts/repro/*` reproductions fetch their input scopes
   ([axiom-corpus#770](https://github.com/TheAxiomFoundation/axiom-corpus/pull/770));
 - axiom-encode fetches after checking out a corpus ref (below).
+
+The other scripts under `scripts/` were not a precondition. The switch merged
+on 2026-09-30 ([axiom-corpus#774](https://github.com/TheAxiomFoundation/axiom-corpus/pull/774)),
+and the 43 scripts that still read protected files without fetching them,
+or without refusing a partly fetched tree, changed afterwards
+([axiom-corpus#993](https://github.com/TheAxiomFoundation/axiom-corpus/pull/993)).
+Of them, CI runs only `validate_citation_paths.py` as a step, after fetching
+every provisions file, and neither `src/` nor any script a workflow runs
+imports them. CI's test suite imports some of them, but it runs after
+`corpus fetch --all`, so a missing fetch never showed there.
 
 Open branches that add corpus files merge `main` after the switch and run
 `corpus migrate`, which moves their added files into locks.
@@ -615,15 +784,18 @@ exactly those 1,362 files.
     there, and the helpers use the nested one, as git does). Protected paths
     here include `data`, `data/corpus` and the artifact-class directories. A
     symlinked file at a protected path names itself. Any other path that
-    reaches exactly the protected path it spells names that path, through
-    any links. Otherwise a path through a symlink at a protected path names
+    reaches the protected path it spells, exactly or in another spelling its
+    filesystem stores in the same place, names that path, through any
+    links. Otherwise a path through a symlink at a protected path names
     the last protected path it stands at, links inside link targets
     included, unless that path has the name of the protected path it
     reaches. Any other path names the entry it reaches. A bare
     `data/corpus/...` path names itself as written; one with a `..`
     component resolves through the checkout like an absolute path. A symlink
     at a locked path never counts as fetched, and fetch never writes through
-    one.
+    one. Another spelling of a locked path names that locked file exactly
+    when the filesystem stores the two in one place, fetched or not, save on
+    case-sensitive APFS (under Resolver).
 11. **Every lock that applies.** The helpers split each path they are given
     (`fetch_locked_file`, `require_materialized`, `ensure_corpus_paths`,
     `ensure_corpus_scopes`, `resolve_corpus_path`, CLI inputs) into parts: the
@@ -659,7 +831,9 @@ exactly those 1,362 files.
 and are read-only (5), idempotence (6), no links (7), portable names (9,
 with a differential test against a brute-force reference) and path naming
 (10, against a reference model of the layouts and the filesystem's identity
-of the entry each spelling reaches) and every lock that applies (11, against
+of the entry each spelling reaches, and for locked spellings, decided with
+the file absent or partly in place, against the filesystem's identity once
+it is placed) and every lock that applies (11, against
 a reference model of the sharing layout: random locks in both checkouts,
 files in place, link depth and selection, bare or absolute, with or without
 `repo`; the property for 10 also checks, for its layouts, that with fetching

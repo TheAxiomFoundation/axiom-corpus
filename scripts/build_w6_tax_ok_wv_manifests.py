@@ -24,6 +24,7 @@ import csv
 import json
 import re
 import sys
+from fnmatch import fnmatch
 from pathlib import Path
 from typing import Any
 
@@ -956,10 +957,31 @@ def update_queue(base: Path, decisions: Path) -> None:
             status_counts.setdefault(r["jurisdiction"], {}).setdefault(r["new_status"], 0)
             status_counts[r["jurisdiction"]][r["new_status"]] += 1
     scopes: dict[str, list[dict[str, Any]]] = {}
+    # Imported here, like this script's other axiom_corpus imports: main() puts
+    # src/ on sys.path.
+    from axiom_corpus.corpus.resolver import ensure_corpus_paths, locked_entries_under
+
+    def queued(prov: Path) -> bool:
+        jur, version = prov.parts[-3], prov.stem
+        return jur in STATE_NAMES and bool(
+            re.search(rf"-{jur.split('-')[1]}(-|$)", version.replace(VERSION_PREFIX, ""))
+        )
+
+    # Fetch the locked provisions the loop below reads (no-op without locks);
+    # an unfetched scope would otherwise drop out of the queue block.
+    ensure_corpus_paths(
+        [
+            path
+            for path, _entry in locked_entries_under(
+                [(base / "provisions" / jur).absolute() for jur in STATE_NAMES]
+            )
+            if fnmatch(path.name, f"{VERSION_PREFIX}-*.jsonl") and queued(path)
+        ]
+    )
     for prov in sorted(base.glob(f"provisions/us-*/*/{VERSION_PREFIX}-*.jsonl")):
         jur, cls = prov.parts[-3], prov.parts[-2]
         version = prov.stem
-        if jur not in STATE_NAMES or not re.search(rf"-{jur.split('-')[1]}(-|$)", version.replace(VERSION_PREFIX, "")):
+        if not queued(prov):
             continue
         rows = prov.read_text().count("\n")
         family = next((f for c, f in FAMILY.items() if c == cls), cls)
