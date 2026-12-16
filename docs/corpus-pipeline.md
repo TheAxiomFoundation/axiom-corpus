@@ -167,6 +167,56 @@ the same part grammar (`Appendix A to Part 60-300` is
 sections and the XML pass read `60-20.1` as part 20, section 1; no release selector under
 `manifests/releases/` carried title 41 then.
 
+A few live section identifiers break the PART.SECTION form (the eCFR's own reader files
+the stray-space and rule-numbered ones as appendices). The adapter reads each only where
+the enclosing part confirms it:
+
+| Published identifier | Citation path | Confirmed by |
+| --- | --- | --- |
+| `105.60.001` in part 105-60 | `us/regulation/41/105-60/001` | the dotted spelling of the enclosing hyphenated part |
+| `52. 36`, `1222. 27` | `us/regulation/36/52/36`, `us/regulation/12/1222/27` | another section of the part names part 52, 1222 |
+| `3141. 5` in 43 CFR part 3140 | `us/regulation/43/3141/5`, as its sibling `3141.3`; it belongs to part 3140, as below | another section of part 3140 names 3141 |
+| `956.1 (Rule 1)` | `us/regulation/39/956/1` (heading keeps "(Rule 1)") | another section names part 956; the rule number is the section number |
+| `03`, `1-1`, `19-8.1` in 14 CFR part 241 | `us/regulation/14/241/03`, `.../1-1`, `.../19-8.1` | no section of part 241 names any part; the number is digits joined by `-` or `.` and does not begin with `241` |
+
+No confirmed reading takes a path that another section of the same part would take; a
+refused dotted spelling keeps the earlier reading. The inventory reads this evidence
+from the title structure, and `extract-ecfr` gives the same evidence to the XML pass, so
+the two passes confirm the same sections. Headings drop one designation (`Sec. 1-1`,
+`Section 03`, `§ 52. 36`). The inventory records that heading because the eCFR's
+`label_description` splits inside `52. 36`. `--section` selectors take the PART.SECTION
+form (`241.19-8.1`, `105-60.001`). Before this change the inventory skipped 61 of these 62
+sections and filed `105.60.001` under part 105 (`us/regulation/41/105/60.001`), and the
+XML pass read `19-8.1` as part 8, section 1. No locked eCFR source contains these parts.
+
+A section may be numbered for a part other than the eCFR part that holds it. The title
+43 fixtures in `tests/test_corpus_ecfr_group_part_sections.py` model BLM group part
+3800: its subpart 3809 holds 43 CFR 3809.1, and the structure fixture has no part 3809.
+Such a section keeps the path of its citation, `us/regulation/43/3809/1`.
+It belongs to the part that holds it:
+
+- its parent is `us/regulation/43/3800/subpart-3809`;
+- `--only-part 3800` includes it, and `--section 3809.1` selects it;
+- its source URL is on part 3800's eCFR page;
+- `metadata.enclosing_part` is `3800`.
+
+An inventory that would put two items under one citation path fails, and so does a
+retained XML (`--source-xml`) whose selector names two sections. When XML is parsed,
+fresh or reparsed, two elements under one selected path are a fatal validation error,
+even with `--allow-incomplete`. Complete cached provisions whose pinned source hashes
+match are reused as before; their XML is not re-checked for duplicate paths.
+A retained-XML rebuild that fails identity validation, or cannot parse the previous
+run's inventory or provisions, preserves the previous run's artifacts, including its
+source snapshot. Cached graphics are read only after the snapshot is replaced, so a
+cached graphic that is unreadable or invalid can leave the new snapshot beside the old
+provisions (#934). In the XML, a section numbered for another part is read only from an
+identifier the structure grammar reads whole, so an identifier that merely contains
+one (`19-3809.1`) cannot take its path.
+
+Source XML and graphic writes wait until every pending title has passed fatal
+validation. An ordinary resume reuses cached provisions only when their source
+bytes match the inventory's pinned hashes; missing or changed snapshots are reparsed.
+
 Targeted rebuilds are scoped and do not certify the whole source:
 
 ```bash
@@ -238,7 +288,13 @@ and only certifies coverage for that scoped inventory.
 byte-for-byte as the inventoried source under `sources/us/statute/{run_id}/olrc/`
 (inventory and provision `source_path` and `sha256` point at the zip, and
 `metadata.source_archive_member` names the parsed member), which keeps Title 42
-scopes under GitHub's 100 MB file limit: the extracted `usc42.xml` is 113 MB.
+scopes under GitHub's 100 MB file limit: the extracted `usc42.xml`
+is 113,735,961 bytes (113.7 MB) at release point 119-103.
+The zip is refused before parsing if it is over 512 MiB, if any member name is
+unsafe (absolute, drive-letter, backslash, NUL, or an empty, `.` or `..`
+segment), if a member is a symlink, encrypted or duplicated, or if the member
+inflates past 512 MiB or has corrupt compressed data. Release validation reruns
+these checks on each retained `olrc/*.zip`.
 
 ```bash
 axiom-corpus-ingest extract-usc \
@@ -409,6 +465,22 @@ writes a row for every page that has text and reads none of them, so
 extraction stops with an error that names any page filter set without one of
 those segmentations.
 
+`drop_lines` and `drop_line_patterns` drop a line they match wherever it sits,
+except a bare number (a line of digits only). A bare number goes only where a
+page number prints: in the page's margin (no line the filters keep shares its
+row, and every kept line on the page lies below it, or every one lies above
+it), or in the place matched bare numbers print page after page (the same
+height, within 3 points, on at least 30% of the pages with text and on two or
+more). So `^\d{1,3}$` removes the page number in the running header or footer,
+even beside header text the filters keep, and keeps a table cell, list number
+or citation title that is the same kind of number. Position decides, not the
+value: a bare number with no kept text beside it and none above (or none
+below) still goes, and so does a cell that sits at a page-number height on
+that many pages. Where that matters, drop the page number with
+`page_header_patterns` instead of a bare-number `drop_line_patterns` entry. A
+bare number the page cannot place, OCR text or text that does not run left to
+right, is dropped wherever it sits.
+
 ### Retained copies (`local_path`)
 
 A manifest entry with `local_path` reads the document's bytes from that file
@@ -447,8 +519,17 @@ such PDFs. Without them extraction is unchanged.
   `typographic_underlines` list. Each marked page row carries
   `metadata.amendment_markup`: the notation and its counts of deleted and
   inserted runs.
-  - Removing the four delimiters gives back exactly the page text extracted
-    without the option. Every marked page is checked against that text.
+  - Removing the delimiters gives back exactly the page text extracted without
+    the option. Every marked page is checked against that text.
+  - Read the delimiters left to right: outside a run only an opener (`[-` or
+    `{+`) is a delimiter, and inside a run only that run's closer (`-]` or
+    `+}`) is, the first one ending the run. Do not remove every occurrence of
+    the four tokens. A struck run that ends in a literal `[` is written
+    `[-[-]`, and an underlined run that ends in `{` is written `{+{+}`.
+    Maryland prints a deletion in brackets and strikes the brackets where an
+    amendment struck it, so 2025 ch. 604 reads
+    `the budget bill [-[-]shall[-] MAY-] specify`: the brackets and "MAY" are
+    struck and "shall" is not.
   - Limit the page range to the amended text, so that ordinary emphasis
     underlines elsewhere are not marked.
   - List in `typographic_underlines` any exact phrase whose underline is
@@ -489,7 +570,10 @@ an error naming the page if the walk and `rawdict` do not line up, or if the
 result still differs from the default text. This needs PyMuPDF 1.26.6 or later.
 `amendment_markup` also fails if a page's own text already contains one of the
 delimiters, if a character is both struck through and underlined, or if
-`start_page` is past the last page.
+`start_page` is past the last page. It fails too if the text spells a delimiter
+once its zero-width characters are dropped (`[`, U+200B, `-`) and both
+characters sit in the same run or the same plain text, so that no written
+delimiter separates them.
 
 The strike and underline classifier is geometric. A visible horizontal rule at
 most 1.5 pt thick (a rectangle's height plus its stroke width when stroked, or a
@@ -507,6 +591,22 @@ normalizes typographic spelling (hyphen, dash and quote variants), and compares
 the labels character by character in both directions, so labels swapped between
 words or inside a word (a struck and an inserted digit) fail, and so does a word
 that moves and changes label.
+
+Before changing the classifier or the reader, measure the change on every
+fetched PDF with `scripts/sweep_pdf_amendment_markup.py`. It reads every page
+twice, with the extractor at a base git ref and with the working tree, both with
+and without `amendment_markup: true` on every page, and sorts each page into one
+outcome: identical, fixed (the base refuses the page and the working tree marks
+it), marks removed, added or changed, other warnings only, refused, or a changed
+default text. It
+exits 0 only when no page changes in a way that `--allow` does not name, and
+lists every page that is not identical in `details.jsonl`:
+
+```bash
+uv run axiom-corpus-ingest corpus fetch --all
+uv run python scripts/sweep_pdf_amendment_markup.py run \
+  --base-ref origin/main --out-dir ~/.axiom/workspace/amendment-markup-sweep --workers 4
+```
 
 See `manifests/us-ca-cdss-acl-06-31.yaml` and
 `manifests/us-de-register-13-de-reg-1550.yaml`.

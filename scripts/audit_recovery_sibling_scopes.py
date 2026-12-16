@@ -368,6 +368,7 @@ def read_page(
     """
     from axiom_corpus.corpus.documents import (
         _HEADING_TAGS,
+        _html_node_text,
         _html_soup,
         _html_text_nodes,
         _main_content,
@@ -390,7 +391,7 @@ def read_page(
     root = _main_content(soup)
     nodes = []
     for element in _html_text_nodes(root, extraction=None):
-        text = _normalize_text(element.get_text(" ", strip=True))
+        text = _html_node_text(element)
         if not text:
             continue
         if _is_in(element, histories):
@@ -418,13 +419,13 @@ def read_page(
 def _matching_run(body: str, page: Page) -> list[Node] | None:
     """The extractor block whose body is exactly ``body``.
 
-    ``_extract_html_blocks`` stores ``_normalize_text("\n\n".join(parts))`` for each
-    run of non-heading nodes; a row matches a run only when it is that string.
+    ``_extract_html_blocks`` stores ``_join_html_text_parts(parts)`` for each run of
+    non-heading nodes; a row matches a run only when it is that string.
     """
-    from axiom_corpus.corpus.documents import _normalize_text
+    from axiom_corpus.corpus.documents import _join_html_text_parts
 
     for run in page.runs():
-        if _normalize_text("\n\n".join(node.text for node in run)) == body:
+        if _join_html_text_parts([node.text for node in run]) == body:
             return run
     return None
 
@@ -450,10 +451,17 @@ def _pdf_extraction(repo_root: Path, manifest: str, citation_path: str) -> dict[
 
 @cache
 def _pdf_text(path: Path, extraction_json: str) -> PdfText:
-    from axiom_corpus.corpus.documents import _extract_pdf_blocks
+    from unittest import mock
+
+    from axiom_corpus.corpus import documents
 
     extraction = json.loads(extraction_json) or None
-    blocks = _extract_pdf_blocks(path.read_bytes(), extraction=extraction)
+    # These rows were made when a drop pattern removed a matching bare number
+    # anywhere on its page. The extractor now removes one only from the page
+    # margin (axiom-corpus#814), so replay the rule the rows were made with:
+    # every matched bare number counts as margin.
+    with mock.patch.object(documents, "_in_pdf_page_margin", lambda _extent, _body: True):
+        blocks = documents._extract_pdf_blocks(path.read_bytes(), extraction=extraction)
     return PdfText(
         pages={block.ordinal: block.body for block in blocks if block.kind == "page"},
         sections={

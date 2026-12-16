@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text.json", "sha256": "dd5045ae8a2cc7eb7fe996517abdeb093cb8bbe530aa278143edb74363f3be77", "size": 384},
+    {"path": "data/corpus/inventory/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text.json", "sha256": "4584905936756f350b9381d28051c844ec51d9b97e43882228efba8deb227141", "size": 12601},
+    {"path": "data/corpus/provisions/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text.jsonl", "sha256": "d20137995db1868511199cfefd36ce5ce53c26b8f676b37ceeb7912e899173a0", "size": 520420},
+    {"path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text/official-documents/ecfr-title-7-part-273-2026-04-29.xml", "sha256": "4aca400f3c19aaa680e061a6ba77ce5f20c4809caf74aa5def66fd91044615b2", "size": 895625},
+    {"path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text/official-documents/release-scope-us-regulation-2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained", "sha256": "8eae2d749ffb007fc304cd914f6f75022e3aa2dbbf30feb57e3744ec9a6156da", "size": 1628162},
+    {"path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text/provenance/ecfr-title-7-part-273-2026-04-29.xml.json", "sha256": "38cbca7aafa9902ab85235d76fee2e724e6aa134684e70b7972d007650f3f527", "size": 327},
+    {"path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text/provenance/release-scope-us-regulation-2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained.json", "sha256": "457b5e7d4c1f1cb11b115c5f875984489ccc98436455e293f5d635646f9e30bf", "size": 397}
+  ]
+}

@@ -22,6 +22,8 @@ superseded scope.
 from __future__ import annotations
 
 import dataclasses
+import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -57,6 +59,10 @@ CFR_PROVISIONS = PROVISIONS_DIR / "us" / "regulation" / f"{CFR_SCOPE}.jsonl"
 CFR_ANCHORS = ANCHORS_DIR / "us" / "regulation" / f"{CFR_SCOPE}.jsonl"
 CFR_SECTION = "us/regulation/7/273/9"
 CFR_LEAF = "us/regulation/7/273/9/d/6/iii"
+# The paragraph ids eCFR itself publishes for 7 CFR 273.9 on the scope's date.
+CFR_ECFR_IDS = (
+    REPO_ROOT / "tests" / "fixtures" / "provision_anchors" / "ecfr_paragraph_ids_7_cfr_273_9.json"
+)
 
 # --- Target 2: us-ma 106 CMR 365.180 (state, stored block leaf) ---
 MA_PROVISIONS = (
@@ -141,6 +147,25 @@ def test_cfr_top_level_is_a_through_d(cfr_anchors: list[ProvisionAnchor]) -> Non
     # 7 CFR 273.9 has exactly four top-level paragraphs: (a)-(d).
     tops = sorted(a.label for a in cfr_anchors if a.depth == 0)
     assert tops == ["a", "b", "c", "d"]
+
+
+def test_cfr_paths_equal_the_paragraph_ids_ecfr_publishes(
+    cfr_section: ProvisionRecord, cfr_anchors: list[ProvisionAnchor]
+) -> None:
+    # Differential check on production data. eCFR renders each paragraph as
+    # <div id="p-273.9(c)(2)(i)">: the publisher's own reading of the outline,
+    # from markup (italic fifth- and sixth-level labels) the stored body lacks.
+    published = json.loads(CFR_ECFR_IDS.read_text())
+    body = cfr_section.body or ""
+    assert hashlib.sha256(body.encode()).hexdigest() == published["body_sha256"]
+    prefix = CFR_SECTION + "/"
+    paths = sorted(a.citation_path.removeprefix(prefix) for a in cfr_anchors)
+    assert paths == sorted(published["ecfr_paragraph_ids"])
+    assert len(paths) == 194
+    # The 1.0.0 extractor filed (c)(2) through (c)(11) under (c)(1)(vii)(C):
+    # a numeral after a capital letter read as that letter's child.
+    assert "c/2" in paths and "c/11" in paths
+    assert not [path for path in paths if path.startswith("c/1/vii/C/")]
 
 
 def test_cfr_inline_first_child_is_captured(
@@ -664,6 +689,10 @@ def test_committed_anchor_artifact_tracks_its_provisions(anchors_path: Path) -> 
             f"{anchor.citation_path}: anchor version {anchor.version!r} != parent "
             f"version {parent.version!r}"
         )
+        assert anchor.extractor_version == EXTRACTOR_VERSION, (
+            f"{_repo_relative(anchors_path)} carries stale extractor version "
+            f"{anchor.extractor_version!r}; regenerate with {EXTRACTOR_VERSION}"
+        )
 
 
 def test_roundtrip_jsonl(
@@ -680,6 +709,31 @@ def test_extractor_version_is_stamped(cfr_anchors: list[ProvisionAnchor]) -> Non
     assert all(a.extractor_version == EXTRACTOR_VERSION for a in cfr_anchors)
     # The parent-body hash is recorded for the staleness guard.
     assert all(len(a.parent_body_sha256) == 64 for a in cfr_anchors)
+
+
+def test_caption_mask_changes_the_legacy_rebuild_cache_version() -> None:
+    provision = ProvisionRecord(
+        jurisdiction="us",
+        document_class="regulation",
+        citation_path="us/regulation/26/1/1",
+        id="caption-cache-fixture",
+        body=(
+            "(a) Paragraph.\n\n"
+            "[Table caption: Text—(1) FIRST CATEGORY]\n\n"
+            "Cell\n\n(b) End."
+        ),
+    )
+
+    anchors = generate_anchors_for_provision(provision)
+
+    # 1.0.0 returned /a/1 for this identical body. Masking changes that output,
+    # so its replacement must identify a distinct rebuild cache entry.
+    assert [anchor.citation_path for anchor in anchors] == [
+        f"{provision.citation_path}/a", f"{provision.citation_path}/b",
+    ]
+    assert {anchor.extractor_version for anchor in anchors}.isdisjoint({
+        "provision-anchors/1.0.0",
+    })
 
 
 def test_generation_is_deterministic(cfr_section: ProvisionRecord) -> None:

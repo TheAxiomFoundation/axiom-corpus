@@ -28,6 +28,7 @@ from axiom_corpus.corpus.anchors import (
     generate_anchors_for_provision,
     generate_asserted_descendant_anchors,
     generate_stored_leaf_anchors,
+    is_span_row,
     load_anchors,
     verify_anchors_against_provisions,
     write_anchors_jsonl,
@@ -615,7 +616,13 @@ def _cmd_generate_anchors(args: argparse.Namespace) -> int:
     stored_leaves = list(args.stored_leaf or [])
     if not targets and not asserted_parents and not stored_leaves:
         # Default: parse every provision in the file that has a body.
-        targets = [r.citation_path for r in records if (r.body or "").strip()]
+        # eCFR paragraph rows are spans of their section and are not parsed
+        # again (anchor them with --asserted-parent <section>).
+        targets = [
+            r.citation_path
+            for r in records
+            if (r.body or "").strip() and not is_span_row(r)
+        ]
 
     anchors = []
     for citation_path in targets:
@@ -5927,7 +5934,7 @@ def build_parser() -> argparse.ArgumentParser:
     inventory_ecfr.add_argument(
         "--include-appendices",
         action="store_true",
-        help="Include supported part appendices; reject unsupported selected appendix shapes.",
+        help="Include supported part and subpart appendices; reject unsupported selected appendix shapes.",
     )
     inventory_ecfr.add_argument(
         "--section",
@@ -5988,7 +5995,7 @@ def build_parser() -> argparse.ArgumentParser:
     extract_ecfr_cmd.add_argument(
         "--include-appendices",
         action="store_true",
-        help="Include supported part appendices and their source images; reject unsupported shapes.",
+        help="Include supported part and subpart appendices and their source images; reject unsupported shapes.",
     )
     extract_ecfr_cmd.add_argument(
         "--section",

@@ -29,6 +29,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import ClassVar
 
+from axiom_corpus.models import USC_SECTION_PATTERN, usc_section
+
 # --- Data model -----------------------------------------------------------
 
 
@@ -133,11 +135,11 @@ class USCExtractor(Extractor):
     pattern_kind: ClassVar[str] = "usc"
 
     # Form 1 — formal "NN U.S.C." notation, with optional section sign,
-    # optional letter suffix, optional chain of parenthesized subsections.
+    # section identifier and optional chain of parenthesized subsections.
     _FORMAL = re.compile(
         r"\b(?P<title>\d{1,2})\s+U\.?\s?S\.?\s?C\.?\s*(?:§{1,2}\s*)?"
-        r"(?P<section>\d+[A-Za-z]?)"
-        rf"(?P<sub>{_SUBSECTION_CHAIN})"
+        rf"{USC_SECTION_PATTERN}"
+        r"(?P<sub>(?:\s*\((?!\d{4}\))[A-Za-z0-9]+\))*)"  # (2018) is a code year
     )
 
     # Form 2 — "section N ... Internal Revenue Code". The "Internal
@@ -163,8 +165,10 @@ class USCExtractor(Extractor):
 
     def _to_formal(self, match: re.Match[str]) -> ExtractedRef | None:
         title = match.group("title")
-        section = match.group("section")
-        sub = match.group("sub") or ""
+        section = usc_section(match)
+        # A range refers to its first section, so drop what follows the hyphen.
+        sub = match.group("sub") if section == match.group("section") else ""
+        end = match.start("section") + len(section) + len(sub)
 
         # Guard against stat-volume look-alikes. USC titles are 1–54.
         try:
@@ -176,11 +180,11 @@ class USCExtractor(Extractor):
         path_parts = ["us", "statute", title, section]
         path_parts.extend(_subsection_segments(sub))
         return ExtractedRef(
-            raw_text=match.group(0),
+            raw_text=match.string[match.start() : end],
             pattern_kind=self.pattern_kind,
             target_citation_path="/".join(path_parts),
             start_offset=match.start(),
-            end_offset=match.end(),
+            end_offset=end,
             confidence=1.0,
         )
 

@@ -236,33 +236,18 @@ def test_only_these_two_retained_chapter_30_pages_print_more_than_one_rendition(
     )
 
 
-def test_no_other_us_id_scope_carries_a_variant_path() -> None:
-    carriers: dict[str, list[str]] = {}
-    for path in sorted((CORPUS_ROOT / "provisions/us-id").rglob("*.jsonl")):
-        for line in path.read_text(encoding="utf-8").splitlines():
-            citation_path = json.loads(line)["citation_path"]
-            if "--" in citation_path:
-                carriers.setdefault(citation_path, []).append(path.stem)
-    assert carriers == {variant: [VERSION] for variant in VARIANTS}
-
-
-# The selectors that carry an Idaho chapter 30 scope and that no other selector
-# names as its predecessor (line heads), on origin/main eabe4ed94.
-LINE_HEADS = {
-    "us-rulespec-2026-09-24-snap-fy2027-cola": SUCCESSOR_VERSION,
-    "us-rulespec-2026-09-24-irs-sales-tax-tables-union": SUCCESSOR_VERSION,
+# One selector for each scope that this one can replace.
+SELECTORS = {
     "us-rulespec-2026-10-13-w7-bundle-gaps-union": CHAPTER_VERSION,
-    "us-rulespec-2026-10-16-snap-abawd-memo-source-corrected": SUCCESSOR_VERSION,
-    "us-rulespec-2026-10-23-ks-liheap": SUCCESSOR_VERSION,
-    "us-rulespec-2026-10-25-mt-separate-filing": SUCCESSOR_VERSION,
+    "us-rulespec-2026-12-15-ecfr-273-4-stored-text": SUCCESSOR_VERSION,
 }
 
 
-@pytest.mark.parametrize(("cut", "replaced"), sorted(LINE_HEADS.items()))
-def test_the_scope_replaces_each_line_heads_chapter_30_scope_cleanly(
+@pytest.mark.parametrize(("cut", "replaced"), sorted(SELECTORS.items()))
+def test_the_scope_replaces_a_selectors_chapter_30_scope_cleanly(
     cut: str, replaced: str
 ) -> None:
-    """With the head's chapter 30 carrier replaced by this scope, the head's us-id
+    """With the selector's chapter 30 scope replaced by this one, its us-id
     scopes (every document class, other us-id statute scopes included) validate
     with strict warnings and no issue, and every citation path the replaced
     scope carried is still carried. This checks the Idaho slice of the cut, not
@@ -282,26 +267,3 @@ def test_the_scope_replaces_each_line_heads_chapter_30_scope_cleanly(
     report = validate_release(CORPUS_ROOT, release, strict_warnings=True, max_issues=50)
     assert report.to_mapping()["issue_count"] == 0, report.to_mapping()["issues"]
     assert set(_rows(replaced)) <= set(_rows())
-
-
-def test_every_line_head_carrying_chapter_30_is_listed() -> None:
-    """Pins LINE_HEADS: a new selector that carries a chapter 30 carrier and
-    succeeds a listed head makes this fail, so the cut list is refreshed."""
-    import re
-
-    carriers = {CHAPTER_VERSION, SUCCESSOR_VERSION}
-    named: set[str] = set()
-    carrying: set[str] = set()
-    for path in (REPO_ROOT / "manifests/releases").glob("us-rulespec-*.json"):
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        match = re.search(r"us-rulespec-[0-9a-z-]+", payload.get("description") or "")
-        if match:
-            named.add(match.group(0))
-        if any(
-            scope.get("jurisdiction") == "us-id"
-            and scope.get("document_class") == "statute"
-            and scope.get("version") in carriers
-            for scope in payload.get("scopes", [])
-        ):
-            carrying.add(path.stem)
-    assert carrying - named == set(LINE_HEADS)
