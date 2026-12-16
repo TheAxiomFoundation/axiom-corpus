@@ -19,6 +19,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+from axiom_corpus.corpus.resolver import ensure_corpus_paths, fetch_disabled
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_w6_federal_manifests as manifests  # noqa: E402
 
@@ -763,7 +765,15 @@ for _u in (
 
 
 class ScopeReader:
-    """Reads a scope's citation paths from disk, or from the git blob its lock file names."""
+    """Reads a scope's citation paths from disk, or from the git blob its lock file names.
+
+    A locked file is fetched before it is read (no-op without locks). With
+    fetching off, an absent locked provisions file is read from the
+    ``git_blob`` that this checkout's lock names; only files that moved out of
+    git at the switch carry one, so a lock without a blob stops the run rather
+    than reading as absent. An absent locked coverage file has no such
+    fallback: with fetching off, ``complete()`` stops the run.
+    """
 
     def __init__(self, base: Path) -> None:
         self.base = base
@@ -775,6 +785,10 @@ class ScopeReader:
             return self.cache[scope]
         jur, cls, version = scope.split("/", 2)
         local = self.base / "provisions" / jur / cls / f"{version}.jsonl"
+        if not fetch_disabled():
+            # With fetching off, a locked file that is absent is read from its
+            # git blob below instead, when its lock names one.
+            ensure_corpus_paths([local.absolute()])
         text: str | None = None
         if local.exists():
             text = local.read_text(encoding="utf-8")
@@ -782,18 +796,26 @@ class ScopeReader:
             lock = REPO / ".axiom/corpus-locks" / jur / cls / f"{version}.json"
             if lock.exists():
                 files = json.loads(lock.read_text())["files"]
-                blob = next(
+                entry = next(
                     (
-                        f["git_blob"]
+                        f
                         for f in files
                         if f["path"].startswith("data/corpus/provisions/")
                         and f["path"].endswith(".jsonl")
                     ),
                     None,
                 )
-                if blob:
+                if entry is not None:
+                    if not entry.get("git_blob"):
+                        # Read as absent, the scope's rows would be marked SKIPPED.
+                        # The lock is this checkout's, whatever --base is.
+                        raise SystemExit(
+                            f"{local} is absent, and the lock for {scope} names no git "
+                            f"blob to read instead; run `axiom-corpus-ingest corpus fetch "
+                            f"{scope}` in {REPO} and pass --base {REPO / 'data/corpus'}"
+                        )
                     text = subprocess.run(
-                        ["git", "-C", str(REPO), "cat-file", "-p", blob],
+                        ["git", "-C", str(REPO), "cat-file", "-p", entry["git_blob"]],
                         check=True,
                         capture_output=True,
                         text=True,
@@ -819,6 +841,7 @@ class ScopeReader:
     def complete(self, scope: str) -> bool:
         jur, cls, version = scope.split("/", 2)
         coverage = self.base / "coverage" / jur / cls / f"{version}.json"
+        ensure_corpus_paths([coverage.absolute()])
         return coverage.exists() and bool(json.loads(coverage.read_text()).get("complete"))
 
 

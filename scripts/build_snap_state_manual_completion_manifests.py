@@ -60,7 +60,7 @@ from urllib.parse import urljoin
 import requests
 import yaml
 
-from axiom_corpus.corpus.resolver import require_materialized
+from axiom_corpus.corpus.resolver import locked_entries_under, require_materialized
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "manifests" / "snap-completion-agent-queue.yaml"
@@ -1716,7 +1716,14 @@ def main() -> int:
                              "(skipped and recorded); omit in a sparse worktree without data/corpus")
     args = parser.parse_args()
     corpus_base = args.corpus_base
-    if corpus_base is not None and not (corpus_base / "provisions").is_dir():
+    # Provisions are fetched, not tracked: a checkout whose provisions are all
+    # locked but unfetched has none on disk, and corpus_citation_paths fetches
+    # each jurisdiction's before scanning it.
+    if (
+        corpus_base is not None
+        and not (corpus_base / "provisions").is_dir()
+        and not locked_entries_under([(corpus_base / "provisions").absolute()])
+    ):
         print(f"--corpus-base {corpus_base} has no provisions directory", file=sys.stderr)
         return 1
 

@@ -357,8 +357,8 @@ class USLMParser:
                 # /us/usc/t26/s32 -> 26 USC 32
                 parts = href.split("/")  # pragma: no cover
                 if len(parts) >= 5:  # pragma: no cover
-                    title = parts[3].replace("t", "")  # pragma: no cover
-                    section = parts[4].replace("s", "")  # pragma: no cover
+                    title = parts[3].removeprefix("t")  # pragma: no cover
+                    section = parts[4].removeprefix("s")  # pragma: no cover
                     references.append(f"{title} USC {section}")  # pragma: no cover
 
         return list(set(references))  # Deduplicate  # pragma: no cover
