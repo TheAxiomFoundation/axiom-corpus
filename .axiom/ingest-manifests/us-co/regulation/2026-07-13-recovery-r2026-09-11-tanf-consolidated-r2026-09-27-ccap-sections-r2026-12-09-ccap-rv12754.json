@@ -1,0 +1,81 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754.json",
+      "sha256": "e43ccf41db94ec247b34f325c3b3c3df0949ec1186eda2fbeb63836a4a43bb45"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754.json",
+      "sha256": "a3fc57236cc8fbf5cd0b01b02f8022ff94c6c56649bcf1471c476b8cc252b127"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754.jsonl",
+      "sha256": "e17646b98388117fc85e49095ba1711ec0cc97e1753963cfa72a077e1c27e645"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-07-13-recovery/official-documents/release-scope-us-co-regulation-2026-04-29-10-ccr-2506-1",
+      "sha256": "62edf85ec202b1009c4c4655519596a75ea2e4b716ad2e5a9ce5bc6544a72784"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-07-13-recovery/official-documents/us-co-8-ccr-1403-1",
+      "sha256": "b76234b6ce316b86adef29e5ea8d5942bb490b1fe630c37c71a44516229765af"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-07-13-recovery/official-documents/us-co-9-ccr-2503-6",
+      "sha256": "0e0ba2ab150c9327d9907af7e45a54dd2e14cb992c0d04f935245cfffe5fbf41"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-07-13-recovery/provenance/release-scope-us-co-regulation-2026-04-29-10-ccr-2506-1.json",
+      "sha256": "a797ee3ace7de2b6af48bbaa4b7eaba0ff37a9e4542e5d6823e5967de19875ec"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-07-13-recovery/provenance/us-co-8-ccr-1403-1.json",
+      "sha256": "033e2e748ef6f85a41f654f2b6b90d08a5e0f3f6a0389559d36691d6f6d32bc0"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-07-13-recovery/provenance/us-co-9-ccr-2503-6.json",
+      "sha256": "db8524b75128135a8d868ef94a8625ea8d83b73ff0b5770ed380f7c8311fdf13"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-09-10-tanf-state-policy-manual/official-documents/us-co-ccr-9-2503-6-colorado-works.pdf",
+      "sha256": "9509f0f5d7a6bb9d32b2ab2e55568763abda3b11edf945331d036506c326635f"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-12-09-rv12754/official-documents/us-co-8-ccr-1403-1.pdf",
+      "sha256": "17eb0a744114d811501b45266a4b7b38f57e633b46366c2da79194c6a4c0b116"
+    },
+    {
+      "path": "data/corpus/sources/us-co/regulation/2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754/2026-12-09-rv12754/provenance/us-co-8-ccr-1403-1.json",
+      "sha256": "bae0c2def20c0d8421d639e8f97ebca9f135d6a7399f8672f2c214ee5cbc1087"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "112f654920bcfb43f0146195127bf1b0457b196e",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python scripts/repro/us_co_8_ccr_1403_1_current_edition.py --base data/corpus --source-pdf <ruleVersionId 12754 PDF> (run note: docs/ingest-runs/2026-12-09-co-8-ccr-1403-1-current-edition.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 224,
+    "missing_count": 0,
+    "provision_count": 224,
+    "source_count": 224
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-09T05:18:03.357168+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HLSj9svhppFt9C5TBIsi+RcndJEL9IOYTOITuRlI7yrcNdA/1eNyedju0aCVw0EjTsS2Byz/qOE/Edjz9ey+Cw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-13-recovery-r2026-09-11-tanf-consolidated-r2026-09-27-ccap-sections-r2026-12-09-ccap-rv12754"
+}

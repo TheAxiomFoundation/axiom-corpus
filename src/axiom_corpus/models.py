@@ -1,8 +1,77 @@
 """Data models for statute representation."""
 
+import re
 from datetime import date
+from string import ascii_letters
 
 from pydantic import BaseModel, Field
+
+# A suffix is one letter or a repeated letter: 1396r, 1397aa, 1437aaa. These words can run
+# into a section, as in "1397aaet seq.", and are not part of it.
+_REPEATED_LETTER = "|".join(f"{letter}+" for letter in ascii_letters)
+_NEXT_WORD = r"(?i:et(?:seq)?|notes?|and|or|to|through)(?![A-Za-z])"
+_USC_LETTERS = (
+    rf"(?:(?!{_NEXT_WORD})(?:(?:{_REPEATED_LETTER})(?:(?={_NEXT_WORD})|(?![A-Za-z]))|[A-Za-z]))?"
+)
+_USC = r"(?i:U\.?\s?S\.?\s?C)(?![A-Za-z])"
+# A hyphen can also join another citation: "42 U.S.C. 1396-42 C.F.R. 435.110".
+# "1320a-7 FR Doc. 2" and "1396r-8 Stat. Auth." start a new line of text, not a citation.
+_NEXT_CITATION = (
+    r"\d+\s*(?i:U\.?\s*S\.?\s*C(?:\.?\s*[AS])?|C\.?\s*F\.?\s*R"
+    r"|F(?:ed(?:eral)?)?\.?\s*R(?:eg(?:ister)?)?(?!\.?\s*Doc)|Stat(?!\.?\s*Auth))(?![A-Za-z])"
+)
+USC_SECTION_PATTERN = (
+    rf"(?P<section>(?P<number>\d+)(?P<letters>{_USC_LETTERS})"
+    rf"(?:-(?!{_NEXT_CITATION})(?P<tail>\d+){_USC_LETTERS})?)"
+)
+_USC_CITATION = re.compile(
+    rf"(?P<title>\d+)\s*{_USC}\.?\s*(?:\xa7{{1,2}}\s*)?{USC_SECTION_PATTERN}"
+)
+# A label before a parenthesis. Any "sub" word can come first, but "32(a), subsection (b)"
+# starts again, so later ones are subparagraphs, subclauses and subitems however shortened.
+_SUBSECTION = r"(?i:sub[a-z-]*(?![a-z-]))\.?"
+_SUBDIVISION = (
+    r"(?:(?i:(?:sub-?(?:p|cl|it)[a-z]*|(?:paragraph|para|par|clause|cl|item)s?)(?![a-z-]))\.?"
+    r"|\xb6+)"
+)
+_PARENTHESES = r"\((?!\d{4}\))[^()\s]+\)"  # (2018) is a code year
+# A section's own subsections: "(a)(1)", ", subsection (a)(1)" or "(a), paragraph (1)".
+_USC_SUBSECTIONS = re.compile(
+    rf"[\s,]*(?:{_SUBSECTION}[\s,]*)?(?:{_SUBDIVISION}\s*)?{_PARENTHESES}"
+    rf"(?:(?:\s*|,?\s*{_SUBDIVISION}\s*){_PARENTHESES})*"
+)
+
+
+def usc_section(match: re.Match[str]) -> str:
+    """Return the section matched by USC_SECTION_PATTERN, or the first one of a range.
+
+    A hyphen joins a suffix (1320a-7b, 1087-58) or a range (1396-1396v, 3801-12).
+    Only a range ends at or above its section number, except that 16 USC 1a has
+    sections such as 1a-5.
+    """
+    number, letters, tail = match.group("number", "letters", "tail")
+    first = f"{number}{letters}"
+    if tail and not letters and len(tail) > 1:
+        tail = number[: -len(tail)] + tail  # 3801-12 ends at 3812, but 403-4b is a suffix
+    if not tail or first == "1a":
+        return match["section"]
+    width = max(len(tail), len(number))  # compare as text: int() refuses very long numbers
+    return first if tail.zfill(width) >= number.zfill(width) else match["section"]
+
+
+def parse_usc_citation(cite: str) -> tuple[str, str, str | None] | None:
+    """Return the title, section and subsection path of a citation like 26 USC 32(a)(1).
+
+    Only the parentheses right after the section belong to it: 1396-1396v(a) has none,
+    and 1396a(a) and (b) gives (a).
+    """
+    match = _USC_CITATION.match(cite)
+    if not match:
+        return None
+    section = usc_section(match)
+    chain = _USC_SUBSECTIONS.match(cite, match.start("section") + len(section))
+    subsections = re.findall(r"\(([^)]+)\)", chain[0]) if chain else []
+    return match["title"], section, "/".join(subsections) or None
 
 
 class Citation(BaseModel):
@@ -33,27 +102,11 @@ class Citation(BaseModel):
     @classmethod
     def from_string(cls, cite: str) -> Citation:
         """Parse a citation string like '26 USC 32(a)(1)'."""
-        import re
-
-        # Match patterns like "26 USC 32" or "26 USC 32(a)(1)(A)"
-        pattern = r"(\d+)\s*(?:U\.?S\.?C\.?|USC)\s*(?:§\s*)?(\d+[A-Za-z]?)(?:\(([^)]+)\))?"
-        match = re.match(pattern, cite.strip(), re.IGNORECASE)
-        if not match:
+        parsed = parse_usc_citation(cite.strip())
+        if not parsed:
             raise ValueError(f"Cannot parse citation: {cite}")
-
-        title = int(match.group(1))
-        section = match.group(2)
-
-        # Parse subsections like (a)(1)(A) into a/1/A
-        subsection = None
-        remainder = cite[match.end() :]
-        if remainder or match.group(3):
-            sub_pattern = r"\(([^)]+)\)"
-            subs = re.findall(sub_pattern, cite)
-            if subs:
-                subsection = "/".join(subs)
-
-        return cls(title=title, section=section, subsection=subsection)
+        title, section, subsection = parsed
+        return cls(title=int(title), section=section, subsection=subsection)
 
 
 class Subsection(BaseModel):
