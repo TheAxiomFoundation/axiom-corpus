@@ -65,12 +65,12 @@ Step-by-step workflows live in
 [`docs/agent-ingestion-runbook.md`](docs/agent-ingestion-runbook.md)
 (ingest) and
 [`docs/named-release-publication.md`](docs/named-release-publication.md)
-(release/publication model); [`CLAUDE.md`](CLAUDE.md) has the condensed
+(release/publication model); [`AGENTS.md`](AGENTS.md) has the condensed
 pipeline reference.
 
 > **Deprecated: `axiom crawl`.** The legacy web crawler (`axiom crawl`, backed
 > by `src/axiom_corpus/crawl.py`) is superseded by manifest-driven ingest — see
-> [CLAUDE.md](CLAUDE.md) and the `axiom-corpus-ingest` commands. It still works
+> [AGENTS.md](AGENTS.md) and the `axiom-corpus-ingest` commands. It still works
 > and emits a `DeprecationWarning`; it is scheduled for removal after 2026-Q3
 > unless a consumer objects.
 
@@ -83,25 +83,20 @@ archive = AxiomArchive()
 
 # Get a specific section
 eitc = archive.get("26 USC 32")
-print(eitc.title)        # "Earned income"
+print(eitc.section_title)  # "Earned income"
 print(eitc.text)         # Full section text
 print(eitc.subsections)  # Hierarchical structure
 
 # Search
 results = archive.search("child tax credit", title=26)
 for section in results:
-    print(f"{section.citation}: {section.title}")
-
-# Get historical version (see status note below)
-eitc_2020 = archive.get("26 USC 32", as_of="2020-01-01")
+    print(f"{section.citation}: {section.section_title}")
 ```
 
-> **Status: `as_of` historical versioning is incomplete.** It is honored
-> for eCFR regulations (via the eCFR API's native point-in-time support)
-> but is currently a no-op on statutes stored in SQLite/Postgres — the
-> parameter is accepted and the current version is returned. See
-> [`docs/historical-versioning.md`](docs/historical-versioning.md) for
-> the known gaps and what full support would require.
+SQLite and PostgreSQL raise `UnsupportedAsOfError` for statute lookups
+that supply `as_of`. Omit the date to retrieve the stored section.
+The eCFR converter supports dated fetches through the eCFR API.
+See [Historical versioning](docs/historical-versioning.md).
 
 ## REST API
 
@@ -117,10 +112,11 @@ curl "http://localhost:8000/v1/search?q=earned+income&title=26"
 
 # Get specific subsection
 curl http://localhost:8000/v1/sections/26/32/a/1
-
-# Historical version
-curl "http://localhost:8000/v1/sections/26/32?as_of=2020-01-01"
 ```
+
+When a request reaches a statute lookup with a well-formed `as_of` date, the
+section, subsection, and full-citation endpoints return HTTP 422 with
+`{"detail": "Omit as_of for statute lookups."}`.
 
 ## Data Sources
 
@@ -155,8 +151,10 @@ axiom-corpus/
 │   ├── models.py         # Pydantic models for statutes
 │   ├── models_guidance.py # Models for IRS guidance
 │   ├── parsers/
-│   │   ├── uslm.py       # USLM XML parser
-│   │   └── ny_laws.py    # NY Open Legislation parser
+│   │   ├── us/
+│   │   │   └── statutes.py # USLM XML parser
+│   │   └── us_ny/
+│   │       └── statutes.py # New York Open Legislation parser
 │   ├── fetchers/
 │   │   ├── irs_bulk.py   # IRS bulk guidance fetcher
 │   │   └── irs_guidance.py

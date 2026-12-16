@@ -21,8 +21,11 @@ Usage:
 
 import os
 from dataclasses import dataclass
+from typing import Any
 
 import httpx
+
+from axiom_corpus.corpus.anchors import ECFR_PARAGRAPH_UNIT_RULES_VERSIONS
 
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
 DEFAULT_AXIOM_SUPABASE_ANON_KEY = (
@@ -34,6 +37,13 @@ DEFAULT_AXIOM_SUPABASE_ANON_KEY = (
 )
 DEFAULT_DOC_TYPE = "statute"
 DOC_TYPE_SEGMENTS = {"statute", "regulation", "rulemaking"}
+# Provision ids per `id=in.(...)` request: each UUID adds about 37 characters
+# to the URL, and gateways reject long request lines.
+CHILD_ID_BATCH = 100
+# Rows asked for per paged request. PostgREST returns at most its db-max-rows
+# (1,000 on Supabase) whatever the limit, so paging advances by the rows
+# received rather than by this number.
+PAGE_ROWS = 1000
 QueryParams = dict[str, str] | list[tuple[str, str]]
 
 
@@ -56,6 +66,74 @@ class Rule:
     rulespec_path: str | None
     has_rulespec: bool
     citation_path: str | None
+    identifiers: dict[str, Any] | None = None
+
+    @property
+    def span_of(self) -> str | None:
+        """The row whose body this row's body is a slice of (eCFR paragraph rows)."""
+        value = (self.identifiers or {}).get("corpus:span_of")
+        return str(value) if value else None
+
+
+def _not_repeated(rule: Rule, children: list[Rule]) -> list[Rule]:
+    """The rows of ``children`` whose text is not already shown by a containing row.
+
+    An eCFR paragraph row (``corpus:span_of``) is a slice of its section row's
+    body. It adds no text when that section, or a paragraph row of the same
+    section that contains it, is shown with its body: ``rule`` itself or any
+    other row in ``children``. A part without a body shows its sections, so
+    their paragraph rows are dropped there too.
+    """
+    shown = [rule, *children]
+    with_body = {row.citation_path for row in shown if row.body and row.citation_path}
+    out = []
+    for child in children:
+        source = child.span_of
+        path = child.citation_path
+        if source is not None and path:
+            if source in with_body:
+                continue
+            ancestors = {path.rsplit("/", depth)[0] for depth in range(1, path.count("/") + 1)}
+            if any(
+                other.span_of == source and other.citation_path in ancestors and other.body
+                for other in shown
+            ):
+                continue
+        out.append(child)
+    return out
+
+
+def _checked_identifiers(data: dict[str, Any]) -> dict[str, Any] | None:
+    """A row's identifiers, refusing a span marker without a known rule version.
+
+    The projection writes ``corpus:span_of`` with ``corpus:paragraph_unit_rules``
+    on every eCFR paragraph row. A row that names one without the other, or an
+    unknown rule version, is not one this client can read safely.
+    """
+    identifiers = data.get("identifiers")
+    if not isinstance(identifiers, dict):
+        return None
+    # Key presence decides, not value: a marker key with a null, empty or
+    # non-string value is an error, not an absent marker.
+    if "corpus:span_of" not in identifiers and "corpus:paragraph_unit_rules" not in identifiers:
+        return identifiers
+    span_of = identifiers.get("corpus:span_of")
+    rules = identifiers.get("corpus:paragraph_unit_rules")
+    if (
+        not isinstance(span_of, str)
+        or not span_of
+        or not isinstance(rules, str)
+        or rules not in ECFR_PARAGRAPH_UNIT_RULES_VERSIONS
+    ):
+        raise ValueError(
+            f"{data.get('citation_path')}: span identifiers name rules {rules!r} "
+            f"and span_of {span_of!r}"
+        )
+    return identifiers
+
+
+def _without_spans(rows: list[Rule]) -> list[Rule]:
+    return [row for row in rows if row.span_of is None]
 
 
 @dataclass
@@ -74,7 +152,7 @@ class Section:
         if self.rule.body:
             parts.append(self.rule.body)
 
-        for child in self.children:
+        for child in _not_repeated(self.rule, self.children):
             if child.heading:
                 parts.append(f"\n## {child.heading}")
             if child.body:
@@ -122,6 +200,7 @@ class SupabaseQuery:
             raise ValueError("SUPABASE_ANON_KEY env var required")
         self.rest_url = f"{self.url}/rest/v1"
         self.provisions_table = "provisions" if include_legacy else "current_provisions"
+        self.navigation_table = "current_navigation_nodes"
         self.provision_counts_table = (
             "provision_counts" if include_legacy else "current_provision_counts"
         )
@@ -166,6 +245,7 @@ class SupabaseQuery:
             rulespec_path=data.get("rulespec_path"),
             has_rulespec=data.get("has_rulespec", False),
             citation_path=data.get("citation_path"),
+            identifiers=_checked_identifiers(data),
         )
 
     @staticmethod
@@ -223,6 +303,7 @@ class SupabaseQuery:
         path: str,
         jurisdiction: str = "us",
         deep: bool = False,
+        include_spans: bool = False,
     ) -> Section | None:
         """Get a section with its children (subsections).
 
@@ -230,6 +311,9 @@ class SupabaseQuery:
             path: Citation path or shorthand (e.g., "26/32")
             jurisdiction: The jurisdiction
             deep: If True, fetch ALL descendants recursively (not just direct children)
+            include_spans: Also return eCFR paragraph rows (``corpus:span_of``),
+                whose bodies are slices of their section's body. Off by default,
+                so a caller sees the rows it saw before such rows existed.
 
         Returns:
             Section with rule and children, or None
@@ -239,32 +323,152 @@ class SupabaseQuery:
             return None
 
         if deep:
-            # Fetch ALL descendants by indexed citation_path range.
+            # Fetch ALL descendants by indexed citation_path range, page by page:
+            # one response holds at most the server's row cap.
             base_path = self._path_label(rule, self._normalize_citation_path(path, jurisdiction))
             params = [
                 ("citation_path", f"gte.{base_path}/"),
                 ("citation_path", f"lt.{base_path}0"),
                 ("jurisdiction", f"eq.{base_path.split('/', 1)[0]}"),
-                ("order", "citation_path"),
-                ("limit", "1000"),  # Reasonable limit for deep fetch
+                ("order", "citation_path,id"),
             ]
-            children_data = self._request(self.provisions_table, params) or []
+            children_data: list[dict[str, Any]] = []
+            while True:
+                page = self._request(
+                    self.provisions_table,
+                    [
+                        *params,
+                        ("limit", str(PAGE_ROWS)),
+                        ("offset", str(len(children_data))),
+                    ],
+                )
+                if not isinstance(page, list) or not page:
+                    break
+                children_data.extend(page)
             children = [self._to_rule(c) for c in children_data]
         else:
-            # Fetch only direct children
+            children = self._direct_children(rule)
+
+        if not include_spans:
+            children = _without_spans(children)
+        return Section(rule=rule, children=children)
+
+    def _direct_children(self, rule: Rule) -> list[Rule]:
+        """Fetch the served direct children of ``rule``.
+
+        A pair served without a base scope keeps the lookup by ``parent_id``
+        exactly as it was before layered serving. Where a base scope is served
+        under primary scopes (20260927110000), a served section's children can
+        come from more than one scope: a primary title's sections may be base
+        rows whose ``parent_id`` names the base title's versioned id, not the
+        served title's. The served navigation tree links children by stable
+        parent path, so there the children are its nodes under the rule's
+        citation path, in navigation order, read back from the served
+        provisions by their winning ids.
+        """
+        if (
+            self.provisions_table != "current_provisions"
+            or not rule.citation_path
+            or not self._serves_base_layer(rule)
+        ):
             params = {
                 "parent_id": f"eq.{rule.id}",
                 "order": "ordinal",
             }
             children_data = self._request(self.provisions_table, params) or []
-            children = [self._to_rule(c) for c in children_data]
+            return [self._to_rule(c) for c in children_data]
 
-        return Section(rule=rule, children=children)
+        ids = [
+            str(node["provision_id"])
+            for node in self._navigation_children(rule)
+            if node.get("provision_id")
+        ]
+        rows: dict[str, dict[str, Any]] = {}
+        for start in range(0, len(ids), CHILD_ID_BATCH):
+            batch = ids[start : start + CHILD_ID_BATCH]
+            for row in self._all_rows(
+                self.provisions_table,
+                {"id": f"in.({','.join(batch)})", "order": "id"},
+                at_most=len(batch),
+            ):
+                rows[str(row["id"])] = row
+        children: dict[str, Rule] = {}
+        for provision_id in ids:
+            if provision_id not in rows:
+                continue
+            child = self._to_rule(rows[provision_id])
+            key = child.citation_path or child.id
+            kept = children.get(key)
+            # Activation rejects a layered pair whose layer carries a path
+            # twice, so each child is served once; should one be served twice,
+            # keep one child per path, the rule's own scope's where it has one.
+            if kept is None or (kept.parent_id != rule.id and child.parent_id == rule.id):
+                children[key] = child
+        return list(children.values())
+
+    def _serves_base_layer(self, rule: Rule) -> bool:
+        """Whether the release serving the rule's pair serves a base scope.
+
+        Reads every membership row of the pair, past the row cap: the base
+        scope's row can come anywhere among a release's scopes. Selects every
+        column and orders by columns the view has always had: until
+        20260927110000 is applied the view has no ``layer`` column, so a filter
+        or order on it would be an error, and no pair is served with a base
+        scope. One release serves a pair, so its versions order the rows
+        totally.
+        """
+        scopes = self._all_rows(
+            "current_release_scopes",
+            {
+                "select": "*",
+                "jurisdiction": f"eq.{rule.jurisdiction}",
+                "document_class": f"eq.{rule.doc_type or 'unknown'}",
+                "order": "release_name,version",
+            },
+        )
+        return any(scope.get("layer") == "base" for scope in scopes)
+
+    def _navigation_children(self, rule: Rule) -> list[dict[str, Any]]:
+        """Every served navigation node under ``rule``, in navigation order."""
+        params = {
+            "select": "provision_id",
+            "jurisdiction": f"eq.{rule.jurisdiction}",
+            "parent_path": f"eq.{rule.citation_path}",
+        }
+        if rule.doc_type:
+            params["doc_type"] = f"eq.{rule.doc_type}"
+        params["order"] = "sort_key,path,id"
+        return self._all_rows(self.navigation_table, params)
+
+    def _all_rows(
+        self,
+        table: str,
+        params: dict[str, str],
+        *,
+        at_most: int | None = None,
+    ) -> list[dict[str, Any]]:
+        """Every row a request selects, past PostgREST's row cap.
+
+        One response holds at most the server's row cap, so this pages by
+        offset, in the request's order (which must be total), until a page
+        comes back empty or ``at_most`` rows, all the request can select, are
+        in.
+        """
+        rows: list[dict[str, Any]] = []
+        while at_most is None or len(rows) < at_most:
+            page = self._request(
+                table, {**params, "limit": str(PAGE_ROWS), "offset": str(len(rows))}
+            )
+            if not isinstance(page, list) or not page:
+                break
+            rows.extend(page)
+        return rows
 
     def get_section_deep(
         self,
         path: str,
         jurisdiction: str = "us",
+        include_spans: bool = False,
     ) -> str | None:
         """Get a section with ALL descendants as concatenated text.
 
@@ -278,7 +482,9 @@ class SupabaseQuery:
         Returns:
             Concatenated text of the section and all subsections, or None
         """
-        section = self.get_section_with_children(path, jurisdiction, deep=True)
+        section = self.get_section_with_children(
+            path, jurisdiction, deep=True, include_spans=include_spans
+        )
         if not section:
             return None
 
@@ -291,7 +497,7 @@ class SupabaseQuery:
             parts.append(section.rule.body)
 
         # Add all descendants, preserving hierarchy via indentation
-        for child in section.children:
+        for child in _not_repeated(section.rule, section.children):
             # Calculate depth from path
             child_path = self._path_label(child)
             base_path = self._path_label(section.rule, path)
@@ -314,6 +520,7 @@ class SupabaseQuery:
         query: str,
         jurisdiction: str | None = None,
         limit: int = 20,
+        include_spans: bool = False,
     ) -> list[Rule]:
         """Search for rules by text.
 
@@ -321,6 +528,10 @@ class SupabaseQuery:
             query: Search query
             jurisdiction: Optional jurisdiction filter
             limit: Maximum results
+            include_spans: Also return eCFR paragraph rows (``corpus:span_of``).
+                Off by default: they are left out before ``limit`` applies, by
+                reading further pages, so a caller gets the rows it got before
+                such rows existed.
 
         Returns:
             List of matching rules
@@ -334,8 +545,26 @@ class SupabaseQuery:
         if jurisdiction:
             params["jurisdiction"] = f"eq.{jurisdiction}"
 
-        results = self._request(self.provisions_table, params) or []
-        return [self._to_rule(r) for r in results]
+        if include_spans:
+            results = self._request(self.provisions_table, params) or []
+            return [self._to_rule(r) for r in results]
+
+        found: list[Rule] = []
+        offset = 0
+        page_size = limit
+        while len(found) < limit:
+            page_params = dict(params, limit=str(page_size))
+            if offset:
+                page_params["offset"] = str(offset)
+            page = self._request(self.provisions_table, page_params)
+            if not isinstance(page, list) or not page:
+                break
+            offset += len(page)
+            found.extend(_without_spans([self._to_rule(r) for r in page]))
+            if len(page) < min(page_size, PAGE_ROWS):
+                break
+            page_size = PAGE_ROWS
+        return found[:limit]
 
     def get_by_citation(
         self,

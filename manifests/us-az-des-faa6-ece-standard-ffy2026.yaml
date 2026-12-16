@@ -1,0 +1,40 @@
+# Arizona DES FAA6.J02B.04 NA Expanded Categorical Eligibility Standard as in effect
+# 10/01/2025 to 02/28/2026: the 185% FPL dollar table by budgetary-unit size.
+#
+# From 03/01/2026 DES replaced this table with the 200% table (FAA6.J02B.04 "NA 200%
+# of the Federal Poverty Level", us-az/manual/des/faa6/na-200-percent-fpl-standard,
+# axiom-corpus #1013). This scope keeps the earlier table at its own path so an
+# effective-dated encoding can bind both.
+#
+# The live DES manual answers unattended clients with a Cloudflare challenge.
+# download_url is the Internet Archive capture of the official URL, the same
+# convention as us-az/manual/2026-07-12-az-des-faa6-utility-amounts (#310) and the
+# 2025-10-30 FAA5 manual ingest.
+#
+# Version is set on the command line; this key is documentation only:
+version: 2025-10-30-az-des-faa6-ece-standard-ffy2026
+documents:
+  - source_id: az-des-faa6-na-expanded-categorical-eligibility-standard-ffy2026
+    jurisdiction: us-az
+    document_class: manual
+    citation_path: us-az/manual/des/faa6/na-expanded-categorical-eligibility-standard
+    title: DES FAA6.J Standards, Fees, and Amounts — 02B.04 NA Expanded Categorical Eligibility Standard (185% FPL, effective 10/01/2025)
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_Expanded_Categorical_Eligibility_Standard.html
+    download_url: https://web.archive.org/web/20251030220702id_/https://dbmefaapolicy.azdes.gov/FAA6/NA_Expanded_Categorical_Eligibility_Standard.html
+    source_format: html
+    source_as_of: "2025-10-30"
+    expression_date: "2025-10-01"
+    metadata:
+      primary_source: true
+      source_authority: Arizona Department of Economic Security
+      policy_manual: Family Assistance Administration Cash and Nutrition Assistance Policy Manual
+      manual_chapter: FAA6
+      document_subtype: policy_manual_standard_table
+      document_number: FAA6.J02B.04
+      program: nutrition_assistance
+      topic: ffy2026_expanded_categorical_eligibility_gross_income_limit
+      effective_start: "2025-10-01"
+      effective_end: "2026-02-28"
+      effective_basis: DES archive lists this table as "Effective 10/01/25 to 02/28/26"; replaced by the 200% table from benefit month 03/2026 (What's Changed on 03/23/2026, us-az/manual/des/archived-policy/2026-03-23-whats-changed).
+      discovered_via: axiom-parity-runs 2026-12-07 AZ SNAP triage (185% BBCE limit)
+      archive_note: live manual is bot-challenged; Wayback capture 20251030220702 of the official URL (CDX digest BWYO6DKDADII6GV7ZBKWXVJYLWW2OUNO), same convention as the 2025-10-30 FAA5 manual ingest

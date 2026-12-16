@@ -2,14 +2,16 @@ name: Mirror release object to public bucket
 
 # The consumer-facing fetch (shared validate-rulespec workflow) reads release
 # objects from the dedicated public bucket (axiom-corpus-releases, interim
-# r2.dev domain). publish.yml validates, signs, and activates into the
-# canonical bucket but does not mirror — the 2026-07-12 objects were mirrored
-# manually. This dispatch-only workflow copies an EXISTING canonical release
-# object canonical -> public. Before any write it runs the repository's own
-# verifier (verify_release_object: schema, recomputed content address,
-# attestation, Ed25519 signature against the org trust root) — a tampered,
-# unsigned, or staged object cannot be mirrored. Public keys are immutable:
-# an existing destination must be byte-identical or the run fails.
+# r2.dev domain). publish.yml validates and signs the release, writes it to
+# the canonical bucket, and registers it in Supabase (it never activates),
+# but does not mirror — the 2026-07-12 objects were mirrored manually. This
+# dispatch-only workflow copies an EXISTING canonical release object
+# canonical -> public. Before any
+# write it runs the repository's own verifier (verify_release_object: schema,
+# recomputed content address, attestation, Ed25519 signature against the org
+# trust root) — a tampered, unsigned, or staged object cannot be mirrored.
+# Public keys are immutable: an existing destination must be byte-identical or
+# the run fails.
 #
 # HARDENING NOTE (for the repo owner): move the R2_* secrets into the
 # `release-mirror` environment below and restrict it to the default branch
@@ -58,17 +60,16 @@ jobs:
       - uses: actions/checkout@v6.0.2
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - uses: actions/setup-python@v6.2.0
         with:
           python-version: "3.14"
 
-      # Dependencies are installed BEFORE any secret enters the environment.
+      # Dependencies are installed BEFORE any secret enters the environment:
+      # every package, boto3 included, at the version and hashes uv.lock pins.
       - name: Install verifier and client (no secrets in env)
-        run: |
-          set -euo pipefail
-          python -m pip install --quiet 'boto3==1.40.11'
-          python -m pip install --quiet -e .
+        run: bash .github/scripts/install-locked.sh --editable
 
       - name: Download signed publication object
         uses: actions/download-artifact@v8
