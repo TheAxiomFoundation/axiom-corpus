@@ -1,0 +1,1 @@
+The Oregon adapter drops a chapter from a live run only when the site answers that its page does not exist. A chapter it could not check, because of a timeout or a server error, stays in the inventory as a gap. A run that extracts nothing now names the fetch failures.

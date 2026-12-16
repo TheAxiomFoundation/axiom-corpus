@@ -210,7 +210,7 @@ def test_oregon_chapter_failures_keep_coverage_incomplete(outcomes):
             name = url.rsplit("/", 1)[1]
             fetches[name] = fetches.get(name, 0) + 1
             if name not in pages:
-                raise ValueError(f"failed to fetch Oregon source page {url}: 404 Client Error")
+                raise oregon._OregonPageNotFoundError(url)
             missing = name != "ORS.aspx" and chapters[int(name[3:6])] == "missing-file"
             if missing and fetches[name] > 1:
                 # Discovery saw the chapter; the extraction fetch then fails.

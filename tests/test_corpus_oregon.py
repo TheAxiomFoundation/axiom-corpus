@@ -285,6 +285,9 @@ def test_extract_oregon_ors_filters_title_and_reports_invalid_inputs(tmp_path):
         extract_oregon_ors(store, version="2026-05-05", source_dir=source_dir, only_title="title x")
 
 
+# Two pages, each tried twice with a 30-second limit, so an outage skips this
+# test rather than running into CI's 60 seconds.
+@pytest.mark.timeout(150)
 def test_extract_oregon_ors_real_source_smoke(tmp_path):
     store = CorpusArtifactStore(tmp_path / "corpus")
     try:
@@ -346,13 +349,11 @@ def test_oregon_live_discovery_and_helper_edges(monkeypatch, tmp_path):
     class FakeFetcher:
         def fetch_chapter(self, token: str):
             if token not in {"001", "001A"}:
-                raise ValueError(token)
+                raise oregon_adapter._OregonPageNotFoundError(token)
             return object()
 
     discovered = oregon_adapter._discover_live_chapters((title,), fetcher=FakeFetcher(), workers=1)
     assert [chapter.chapter for chapter in discovered] == ["001", "001A"]
-    assert oregon_adapter._live_chapter_exists(FakeFetcher(), "001") is True
-    assert oregon_adapter._live_chapter_exists(FakeFetcher(), "001B") is False
     with pytest.raises(ValueError, match="landing page"):
         oregon_adapter._discover_live_chapters((), fetcher=FakeFetcher(), workers=1)
 
@@ -468,6 +469,38 @@ def test_oregon_download_page_success_and_retry_failure(monkeypatch):
         oregon_adapter._download_oregon_page("https://example.test/ors091.html")
 
 
+@pytest.mark.parametrize(("status", "absent"), [(404, True), (410, True), (403, False), (503, False)])
+def test_only_a_not_found_answer_means_the_page_is_absent(monkeypatch, status, absent):
+    def answer(*args, **kwargs):
+        response = requests.Response()
+        response.status_code = status
+        return response
+
+    monkeypatch.setattr(oregon_adapter.requests, "get", answer)
+    monkeypatch.setattr(oregon_adapter.time, "sleep", lambda seconds: None)
+    with pytest.raises(ValueError, match="failed to fetch Oregon source page") as caught:
+        oregon_adapter._download_oregon_page("https://example.test/ors001A.html")
+    assert isinstance(caught.value, oregon_adapter._OregonPageNotFoundError) is absent
+
+
+def test_a_run_that_extracts_nothing_says_why(tmp_path, monkeypatch):
+    """The smoke test skips on the fetch failure this message carries."""
+
+    def download(url):
+        if url.endswith("ORS.aspx"):
+            return b"<html></html>"
+        raise ValueError(f"failed to fetch Oregon source page {url}: timed out")
+
+    monkeypatch.setattr(oregon_adapter, "_download_oregon_page", download)
+    with pytest.raises(
+        ValueError,
+        match="no Oregon ORS provisions extracted; chapter 316: failed to fetch Oregon source page",
+    ):
+        extract_oregon_ors(
+            CorpusArtifactStore(tmp_path / "corpus"), version="2026-05-05", only_chapter="316"
+        )
+
+
 def test_oregon_extract_without_landing_and_error_edges(tmp_path):
     source_dir = tmp_path / "source"
     source_dir.mkdir()
@@ -506,7 +539,7 @@ def test_oregon_extract_without_landing_and_error_edges(tmp_path):
     class FakeFetcher:
         def fetch_chapter(self, token: str):
             if token != "001":
-                raise ValueError(token)
+                raise oregon_adapter._OregonPageNotFoundError(token)
             return object()
 
     title = oregon_adapter.OregonOrsTitle(

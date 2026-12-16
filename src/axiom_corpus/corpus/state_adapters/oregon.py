@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 import time
 from collections.abc import Iterable, Iterator
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -91,6 +91,8 @@ class OregonOrsChapter:
     title_heading: str | None = None
     title_ordinal: int | None = None
     ordinal: int | None = None
+    # Why discovery couldn't tell whether the chapter exists, if it couldn't.
+    unchecked: str | None = None
 
     @property
     def source_id(self) -> str:
@@ -157,6 +159,10 @@ class _OregonSourcePage:
     relative_path: str
     source_url: str
     data: bytes
+
+
+class _OregonPageNotFoundError(ValueError):
+    """The site answers that the page does not exist."""
 
 
 @dataclass(frozen=True)
@@ -304,6 +310,8 @@ def extract_oregon_ors(
         if remaining_sections is not None and remaining_sections <= 0:
             break
         try:
+            if chapter.unchecked is not None:
+                raise ValueError(chapter.unchecked)
             page = fetcher.fetch_chapter(chapter.chapter)
         except ValueError as exc:
             skipped_source_count += 1
@@ -459,7 +467,7 @@ def extract_oregon_ors(
                 container_count += 1
 
     if not records:
-        raise ValueError("no Oregon ORS provisions extracted")
+        raise ValueError("; ".join(["no Oregon ORS provisions extracted", *errors[:3]]))
 
     inventory_path = store.inventory_path(jurisdiction, DocumentClass.STATUTE, run_id)
     store.write_inventory(inventory_path, items)
@@ -725,25 +733,27 @@ def _discover_live_chapters(
         for title in titles
         for token in _candidate_chapter_tokens(title.start_chapter, title.end_chapter)
     ]
-    found: list[OregonOrsChapter] = []
     with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
-        future_to_candidate = {
-            executor.submit(_live_chapter_exists, fetcher, token): (token, title)
-            for token, title in candidates
-        }
-        for future in as_completed(future_to_candidate):
-            token, title = future_to_candidate[future]
-            if future.result():
-                found.append(_chapter_from_title(token, title))
-    return tuple(found)
+        found = executor.map(lambda candidate: _live_chapter(fetcher, *candidate), candidates)
+        return tuple(chapter for chapter in found if chapter is not None)
 
 
-def _live_chapter_exists(fetcher: _OregonFetcher, token: str) -> bool:
+def _live_chapter(
+    fetcher: _OregonFetcher, token: str, title: OregonOrsTitle
+) -> OregonOrsChapter | None:
+    """The chapter, or ``None`` when the site answers that it does not exist.
+
+    Any other failure leaves the chapter unchecked, so the run records a gap
+    rather than reading an outage as a chapter that is not there.
+    """
+    chapter = _chapter_from_title(token, title)
     try:
         fetcher.fetch_chapter(token)
-    except ValueError:
-        return False
-    return True
+    except _OregonPageNotFoundError:
+        return None
+    except ValueError as exc:
+        return replace(chapter, unchecked=f"could not check whether it exists: {exc}")
+    return chapter
 
 
 def _chapter_with_parse_metadata(
@@ -1243,7 +1253,7 @@ def _references_to(text: str, self_section: str) -> tuple[str, ...]:
 
 
 def _download_oregon_page(url: str) -> bytes:
-    last_error: Exception | None = None
+    last_error: requests.RequestException | None = None
     for attempt in range(2):
         try:
             response = requests.get(
@@ -1257,7 +1267,11 @@ def _download_oregon_page(url: str) -> bytes:
             last_error = exc
             if attempt == 0:
                 time.sleep(0.5)
-    raise ValueError(f"failed to fetch Oregon source page {url}: {last_error}")
+    message = f"failed to fetch Oregon source page {url}: {last_error}"
+    answer = last_error.response if last_error is not None else None
+    if answer is not None and answer.status_code in (404, 410):
+        raise _OregonPageNotFoundError(message)
+    raise ValueError(message)
 
 
 def _source_dir_file(source_root: Path, relative_path: str) -> Path | None:
