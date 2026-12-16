@@ -327,21 +327,30 @@ def main(argv: list[str] | None = None) -> int:
     if unknown:
         raise SystemExit(f"--from names no restoration: {sorted(unknown)}")
 
-    # Fetching the scopes' locked artifacts changes no tracked state.
+    # Fetching locked inputs changes no tracked state. ``check`` reads the
+    # provisions of every scope in both modes.
     require_materialized(
-        [
-            repo / CORPUS / kind / f"{r.scope}{suffix}"
-            for r in RESTORATIONS
-            for kind, suffix in (
-                ("provisions", ".jsonl"),
-                ("inventory", ".json"),
-                ("coverage", ".json"),
-            )
-        ],
+        [repo / CORPUS / "provisions" / f"{r.scope}.jsonl" for r in RESTORATIONS],
         repo=repo,
         fetch=True,
     )
-    if not args.check:
+    if args.check:
+        # The restored sources are inputs only to the check; they are locked now.
+        require_materialized(
+            [repo / CORPUS / r.source_path for r in RESTORATIONS], repo=repo, fetch=True
+        )
+    else:
+        # Before any write: the SNAP QC scope's artifacts, which the rename
+        # rewrites in place, and each --from file that is itself a locked
+        # corpus file, which ``place`` hashes.
+        require_materialized(
+            [
+                *_artifact_paths(repo, SNAP_QC_RENAME).values(),
+                *(path.absolute() for path in from_files.values()),
+            ],
+            repo=repo,
+            fetch=True,
+        )
         for path in apply_rename(repo, SNAP_QC_RENAME):
             print(f"rewrote {path}")
         for restoration in RESTORATIONS:

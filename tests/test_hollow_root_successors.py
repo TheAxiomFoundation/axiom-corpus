@@ -28,6 +28,7 @@ from scripts.repro.hollow_root_successors import (
     SuccessorSpec,
     block_network,
     build_one,
+    build_reads,
     compare_rows,
     source_prefix_map,
     successor_specs,
@@ -401,3 +402,322 @@ def test_compare_rows_finds_no_change_after_a_pure_reversion(rows: list[dict[str
         prefixes=(old, new),
     )
     assert quoted["changed_fields"] == {"body": 1}
+
+
+def _scope_paths(root: Path, version: str) -> dict[str, Path]:
+    return {
+        "sources": root / "sources" / "xx" / "policy" / version,
+        "inventory": root / "inventory" / "xx" / "policy" / f"{version}.json",
+        "provisions": root / "provisions" / "xx" / "policy" / f"{version}.jsonl",
+        "coverage": root / "coverage" / "xx" / "policy" / f"{version}.json",
+    }
+
+
+@pytest.mark.parametrize(
+    ("kind", "cross_base", "held", "successor", "resume", "expected"),
+    [
+        ("official-documents", False, (), None, False, ["S:sources", "S:inventory"]),
+        ("nycrr", False, (), None, False, ["S:sources"]),
+        ("ca-composite", False, (), None, False, ["S:sources", "S:inventory", "S:provisions"]),
+        (
+            "ca-composite",
+            True,
+            (),
+            None,
+            False,
+            ["S:sources", "S:inventory", "S:provisions", "S:coverage"],
+        ),
+        (
+            "ca-composite",
+            True,
+            ("sources", "inventory:locked"),
+            None,
+            False,
+            ["S:sources", "B:sources", "B:inventory", "S:provisions", "S:coverage"],
+        ),
+        ("official-documents", False, (), "complete", True, ["S:sources", "N:sources"]),
+        ("ca-composite", True, ("sources",), "complete", True, ["S:sources", "N:sources"]),
+        ("official-documents", False, (), "partial", True, ["S:sources", "S:inventory"]),
+        ("official-documents", False, (), "complete", False, ["S:sources", "S:inventory"]),
+        ("official-documents", False, (), "malformed", True, []),
+    ],
+)
+def test_build_reads_names_exactly_what_the_worker_reads(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    kind: str,
+    cross_base: bool,
+    held: tuple[str, ...],
+    successor: str | None,
+    resume: bool,
+    expected: list[str],
+) -> None:
+    """The parent fetches what a build reads, since its workers block the network.
+
+    S is the original scope at the source base, B the original scope as the
+    destination base holds it (present, or only locked), and N the successor.
+    Built into another base, the composer reads each original artifact the
+    destination holds or locks there and the rest at the source base. A
+    resumed run that keeps a complete successor only compares its sources.
+    Coverage that is not a JSON object is left to the worker, which reports
+    it as that scope's error before it reads anything, so the parent reads
+    nothing for it.
+    """
+    from axiom_corpus.corpus import resolver
+
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", kind, "manifests/xx.yaml")
+    source_base = tmp_path / "source"
+    base = tmp_path / "base" if cross_base else source_base
+    roots = {
+        "S": _scope_paths(source_base, spec.original_version),
+        "B": _scope_paths(base, spec.original_version),
+        "N": _scope_paths(base, spec.version),
+    }
+    locked: set[Path] = set()
+    for item in held:
+        name, _, how = item.partition(":")
+        path = roots["B"][name]
+        if how == "locked":
+            locked.add(path.absolute())
+        elif name == "sources":
+            path.mkdir(parents=True)
+            (path / "page.html").write_text("<p>retained</p>")
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("{}")
+    if successor is not None:
+        for name, path in roots["N"].items():
+            if successor == "partial" and name == "coverage":
+                continue
+            if name == "sources":
+                path.mkdir(parents=True)
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                malformed = successor == "malformed" and name == "coverage"
+                path.write_text("[]" if malformed else json.dumps({"complete": True}))
+    monkeypatch.setattr(
+        resolver,
+        "locked_entries_under",
+        lambda paths, repo=None: [(Path(path), None) for path in paths if Path(path) in locked],
+    )
+
+    reads = build_reads(spec, base, source_base, resume=resume)
+
+    assert reads == [roots[root][name] for root, name in (label.split(":") for label in expected)]
+
+
+def test_the_composer_in_one_base_spelled_two_ways_reads_under_both_spellings(
+    tmp_path: Path,
+) -> None:
+    """``--base`` through a link and ``--source-base`` direct name one directory.
+
+    Each spelling carries its own checkout's locks, so the parent fetches the
+    original scope under both: under ``--source-base`` alone, a file only the
+    linking checkout locks went unchecked, and the build left it out. The
+    composer read the original through ``--base``, so a complete successor
+    that ``--resume`` keeps is compared against it under both spellings too.
+    """
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "ca-composite", "manifests/xx.yaml")
+    source_base = tmp_path / "source"
+    source_base.mkdir()
+    base = tmp_path / "linked"
+    base.symlink_to(source_base, target_is_directory=True)
+    names = ("sources", "inventory", "provisions")
+    spelled = [_scope_paths(root, spec.original_version) for root in (source_base, base)]
+
+    assert build_reads(spec, base, source_base, resume=False) == [
+        paths[name] for paths in spelled for name in names
+    ]
+    assert build_reads(spec, source_base, source_base, resume=False) == [
+        spelled[0][name] for name in names
+    ]
+    successor = _scope_paths(base, spec.version)
+    for name, path in successor.items():
+        if name == "sources":
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"complete": True}))
+    assert build_reads(spec, base, source_base, resume=True) == [
+        spelled[0]["sources"],
+        spelled[1]["sources"],
+        successor["sources"],
+    ]
+
+
+@pytest.mark.parametrize("floor", [False, True])
+@pytest.mark.parametrize("resume", [False, True])
+def test_build_fetches_through_the_base_as_given_before_any_worker_runs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, resume: bool, floor: bool
+) -> None:
+    """The parent fetches what the builds read, through ``--base`` as given, before any worker.
+
+    Workers block the network, so a fetch moved into them would fail. The
+    paths keep the base's spelling: resolved, a ``data/corpus`` link loses its
+    checkout's locks. Below ``--min-free-gb`` a worker defers its scope before
+    reading, so nothing is fetched for it; with fetching off, the fetch used
+    to stop the run on a locked, absent original before any worker could
+    defer. A complete successor that ``--resume`` keeps is still compared, so
+    its two sources are fetched either way. Each worker learns whether its
+    scope's inputs were fetched.
+    """
+    from axiom_corpus.corpus import resolver
+    from scripts.repro import hollow_root_successors as script
+
+    fresh = SuccessorSpec("xx", "policy", "2026-01-01-original", "nycrr", "manifests/xx.yaml")
+    kept = SuccessorSpec("xx", "policy", "2026-01-02-original", "nycrr", "manifests/xx.yaml")
+    real = tmp_path / "elsewhere"
+    for name, path in _scope_paths(real, kept.version).items():
+        if name == "sources":
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps({"complete": True}))
+    base = tmp_path / "checkout/data/corpus"
+    base.parent.mkdir(parents=True)
+    base.symlink_to(real, target_is_directory=True)
+    events: list[tuple[object, ...]] = []
+    monkeypatch.setattr(
+        resolver, "ensure_corpus_paths", lambda paths, **_kw: events.append(("fetch", list(paths)))
+    )
+    monkeypatch.setattr(script, "select_specs", lambda _names: (fresh, kept))
+    monkeypatch.setattr(script, "_free_gb", lambda _path: 0.0)
+    # The real one blocks the network, so it must come after the fetch.
+    monkeypatch.setattr(script, "_worker_init", lambda _cache: events.append(("init",)))
+    monkeypatch.setattr(
+        script,
+        "_worker",
+        lambda spec, *args: events.append(("run", spec.key, args[-1]))
+        or {"scope": spec.key, "deferred": "test"},
+    )
+
+    argv = ["build", "--base", str(base)]
+    script.main(argv + (["--min-free-gb", "1"] if floor else []) + (["--resume"] if resume else []))
+
+    reads: list[Path] = []
+    if not floor:
+        reads.append(_scope_paths(base, fresh.original_version)["sources"])
+    if resume or not floor:
+        reads.append(_scope_paths(base, kept.original_version)["sources"])
+    if resume:
+        reads.append(_scope_paths(base, kept.version)["sources"])
+    assert events == [
+        ("fetch", reads),
+        ("init",),
+        ("run", fresh.key, not floor),
+        ("run", kept.key, resume or not floor),
+    ]
+
+
+@pytest.mark.parametrize("floor", [False, True])
+def test_build_leaves_malformed_coverage_to_the_worker_and_fetches_nothing_for_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, floor: bool
+) -> None:
+    """Coverage that is JSON but not an object is that scope's error, reported by its worker.
+
+    The parent asks which successors ``--resume`` keeps; that question must
+    not stop the run before any worker reports. Nor does the parent fetch the
+    scope's inputs at any disk level: the worker reports the error before it
+    reads them, and with fetching off that fetch stopped the whole run.
+    """
+    from axiom_corpus.corpus import resolver
+    from scripts.repro import hollow_root_successors as script
+
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "nycrr", "manifests/xx.yaml")
+    base = tmp_path / "data/corpus"
+    for name, path in _scope_paths(base, spec.version).items():
+        if name == "sources":
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("[]")
+    runs: list[object] = []
+    fetched: list[Path] = []
+    monkeypatch.setattr(resolver, "ensure_corpus_paths", lambda paths, **_kw: fetched.extend(paths))
+    monkeypatch.setattr(script, "select_specs", lambda _names: (spec,))
+    monkeypatch.setattr(script, "_free_gb", lambda _path: 0.0 if floor else 10.0)
+    monkeypatch.setattr(script, "_worker_init", lambda _cache: None)
+    monkeypatch.setattr(
+        script,
+        "_worker",
+        lambda spec, *args: runs.append(args[-1]) or {"scope": spec.key, "deferred": "test"},
+    )
+
+    script.main(["build", "--base", str(base), "--resume", "--min-free-gb", "1"])
+
+    assert (fetched, runs) == ([], [False])
+
+
+def test_a_worker_reports_an_unreadable_successor_before_it_reads_or_defers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Coverage that is JSON but not an object is the scope's error, at any disk level.
+
+    The parent fetches nothing for such a scope, so its worker must neither
+    build from unfetched inputs, nor remove the successor and defer it.
+    """
+    from scripts.repro import hollow_root_successors as script
+
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "nycrr", "manifests/xx.yaml")
+    base = tmp_path / "data/corpus"
+    successor = _scope_paths(base, spec.version)
+    for name, path in successor.items():
+        if name == "sources":
+            path.mkdir(parents=True)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("[]")
+    built: list[str] = []
+    monkeypatch.setattr(
+        script, "build_one", lambda spec, **_kw: built.append(spec.key) or {"scope": spec.key}
+    )
+    for free, floor in ((100.0, None), (100.0, 1.0), (0.0, 1.0)):
+        monkeypatch.setattr(script, "_free_gb", lambda _path, free=free: free)
+
+        result = script._worker(spec, str(base), str(base), True, floor, False)
+
+        assert "error" in result and "deferred" not in result, result
+        assert built == [] and all(path.exists() for path in successor.values())
+
+
+def test_a_worker_whose_inputs_were_not_fetched_defers_even_after_freeing_disk(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Below the floor the parent fetches nothing for a scope it expects to defer.
+
+    A ``--resume`` worker that removes that scope's partial successor can find
+    free disk above the floor again; it must still defer, since a build would
+    read original sources that were never fetched.
+    """
+    from scripts.repro import hollow_root_successors as script
+
+    spec = SuccessorSpec("xx", "policy", "2026-01-01-original", "nycrr", "manifests/xx.yaml")
+    base = tmp_path / "data/corpus"
+    partial = _scope_paths(base, spec.version)
+    partial["sources"].mkdir(parents=True)
+    partial["inventory"].parent.mkdir(parents=True)
+    partial["inventory"].write_text("{}")
+    built: list[str] = []
+    monkeypatch.setattr(script, "_free_gb", lambda _path: 100.0)
+    monkeypatch.setattr(
+        script, "build_one", lambda spec, **_kw: built.append(spec.key) or {"scope": spec.key}
+    )
+
+    result = script._worker(spec, str(base), str(base), True, 1.0, False)
+
+    assert "deferred" in result and built == []
+    assert not any(path.exists() for path in partial.values())
+    # With its inputs fetched, the same worker builds.
+    assert "deferred" not in script._worker(spec, str(base), str(base), True, 1.0, True)
+    assert built == [spec.key]
+
+
+def test_free_disk_is_read_at_the_nearest_existing_parent(tmp_path: Path) -> None:
+    """A fresh checkout has no ``data/corpus`` before a fetch; ``--min-free-gb`` still works."""
+    import shutil
+
+    from scripts.repro import hollow_root_successors as script
+
+    free = script._free_gb(tmp_path / "checkout/data/corpus")
+
+    assert abs(free - shutil.disk_usage(tmp_path).free / 1e9) < 1.0
