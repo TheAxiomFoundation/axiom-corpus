@@ -444,6 +444,43 @@ def test_a_section_heading_quoted_in_a_note_is_never_a_variant():
     assert error.primary.body == "[effective until January 1, 2027] (1) Old."
 
 
+@settings(deadline=None)
+@given(apostrophe=st.sampled_from(("’", "&rsquo;", "&#8217;", "&#x2019;")))
+def test_typographic_compiler_notes_refuse_quoted_headings(apostrophe):
+    page = _section_page(
+        "63-3022E",
+        [
+            ("Current. [effective until January 1, 2027] Old.", [f"Compiler{apostrophe}s notes:"]),
+            ("Quotation. Commentary.", []),
+        ],
+        "",
+    )
+
+    error = _versions_error(page)
+
+    assert "rendition 2 after its History or notes begin" in str(error)
+    # The plain parser historically includes the typographic note in the body.
+    assert error.primary.body == "[effective until January 1, 2027] Old.\nCompiler’s notes:"
+
+
+@pytest.mark.parametrize("inside_div", [False, True])
+def test_blockquoted_headings_are_never_renditions(inside_div):
+    quote = "63-3022E. Quotation. Commentary."
+    block = (
+        _rendition_div(f"<blockquote>{quote}</blockquote>")
+        if inside_div
+        else f"<blockquote>{_rendition_div(quote)}</blockquote>"
+    )
+    page = _section_page(
+        "63-3022E", [("Current. [effective until January 1, 2027] Old.", [])], ""
+    ).replace("</div></body>", block + "</div></body>")
+
+    error = _versions_error(page)
+
+    assert "blockquote" in str(error)
+    assert error.primary.body == "[effective until January 1, 2027] Old."
+
+
 def test_a_section_heading_quoted_after_a_bare_history_is_never_a_variant():
     page = _section_page(
         "63-3022E",
@@ -492,6 +529,75 @@ def test_notes_printed_without_a_history_are_shared_by_every_variant():
     assert plain.heading == "B"
     assert plain.source_notes == future.source_notes == ("Shared note.",)
     assert future.body == "[effective January 1, 2027] Future."
+
+
+@settings(deadline=None)
+@given(until=st.booleans(), blanks=st.lists(st.sampled_from(("", "&nbsp;")), max_size=2))
+def test_split_marker_dates_the_variant(until, blanks):
+    note = "effective until January 1, 2027" if until else "effective January 1, 2027"
+    current = "effective January 1, 2027" if until else "effective until January 1, 2027"
+    page = _section_page(
+        "63-3022E",
+        [
+            (f"Current. [{current}] Old.", []),
+            ("Future.", [*blanks, f"[{note}] New."]),
+        ],
+        "[Added 2026.]",
+    )
+    as_of = "2027-01-01" if until else "2026-09-14"
+
+    plain, variant = parse_idaho_section_versions(
+        page, listing=RENDITIONED_LISTING, source=SAMPLE_RECORDED, expression_date=as_of
+    )
+
+    assert plain == parse_idaho_section_page(
+        page, listing=RENDITIONED_LISTING, source=SAMPLE_RECORDED, expression_date=as_of
+    )
+    assert variant.variant == ("effective-until-2027-01-01" if until else "effective-2027-01-01")
+    assert variant.effective_note == note
+    assert variant.status == ("effective_until" if until else "future_or_conditional")
+    assert variant.body == f"[{note}] New."
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        ["Text before the marker.", "[effective January 1, 2027] New."],
+        ["[effective January 1, 2027] New.", "[effective January 1, 2028] Later."],
+        ["[effective February 30, 2027] New."],
+        ["[effective January 1, 2025] Also in force."],
+    ],
+    ids=["late", "multiple", "invalid", "conflicting"],
+)
+def test_ambiguous_split_marker_refuses_variants(lines):
+    page = _section_page(
+        "63-3022E",
+        [("Current. [effective until January 1, 2027] Old.", []), ("Other.", lines)],
+        "",
+    )
+
+    error = _versions_error(page)
+
+    assert error.primary.body == "[effective until January 1, 2027] Old."
+
+
+@pytest.mark.parametrize("centered", [True, False], ids=["centered", "marker-only"])
+@settings(deadline=None)
+@given(as_of=st.sampled_from(("2026-09-14", "2027-01-01")), history=st.booleans())
+def test_empty_rendition_refuses_variants(centered, as_of, history):
+    future = "Future. [effective January 1, 2027]" + (" New." if centered else "")
+    page = _section_page(
+        "63-3022E",
+        [("Current. [effective until January 1, 2027] Old.", []), (future, [])],
+        "[Added 2026.]" if history else "",
+    )
+    if centered:
+        div = _rendition_div(f"63-3022E. {future}")
+        page = page.replace(div, div.replace("justify", "center"))
+
+    error = _versions_error(page, expression_date=as_of)
+
+    assert "rendition 2 has no substantive text" in str(error)
 
 
 def test_a_quoted_marker_never_names_a_variant():

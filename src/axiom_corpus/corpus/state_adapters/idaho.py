@@ -741,9 +741,9 @@ def parse_idaho_section_versions(
     every rendition.
 
     It raises :class:`IdahoRenditionError`, carrying the plain section, when a
-    rendition opens after the page's History or notes begin (a heading quoted
-    in a note), when a rendition's marker is not the first thing after its
-    heading (a quoted marker), or when two variants would share a name.
+    rendition opens in a blockquote or after the page's History or notes begin,
+    when a marker is ambiguous or conflicts with the plain row, when a body
+    has no substantive text, or when two variants would share a name.
     """
     plain = parse_idaho_section_page(
         html, listing=listing, source=source, expression_date=expression_date
@@ -766,23 +766,49 @@ def parse_idaho_section_versions(
     for rendition in renditions:
         if rendition.start > apparatus_start:
             raise refuse(f"prints rendition {rendition.position} after its History or notes begin")
+        # The blockquote can wrap the content div or just the heading inside it.
+        first = next(node for node in divs[rendition.start].strings if node.strip())
+        if first.find_parent("blockquote") is not None:
+            raise refuse(f"prints rendition {rendition.position} in a blockquote")
         if not rendition.marker_leads:
             raise refuse(f"rendition {rendition.position} has a marker inside its text")
 
     sections = [plain]
     names: set[str] = set()
-    for rendition in renditions:
-        if rendition is primary:
+    assert expression_date is not None
+    as_of = _coerce_expression_date(expression_date)
+    for original in renditions:
+        try:
+            rendition = _rendition_with_body_marker(
+                original,
+                divs[original.start : min(original.end, apparatus_start)],
+                section=listing.section,
+            )
+        except ValueError as exc:
+            raise refuse(
+                f"rendition {original.position} has an invalid or ambiguous marker"
+            ) from exc
+        is_primary = original is primary
+        if (
+            rendition.effective_date is not None
+            and _rendition_in_force(rendition, as_of) != is_primary
+        ):
+            raise refuse(f"rendition {original.position} conflicts with the rendition in force")
+        parsed = plain
+        if not is_primary:
+            parsed = _parse_section_divs(
+                _rendition_divs(divs, renditions, rendition, suffix_start=apparatus_start),
+                listing=listing,
+                source=source,
+            )
+        if not _RENDITION_EFFECTIVE_RE.sub("", parsed.body or "", count=1).strip():
+            raise refuse(f"rendition {rendition.position} has no substantive text")
+        if is_primary:
             continue
         variant = _rendition_variant(rendition)
         if variant in names:
             raise refuse(f"prints two renditions named {variant!r}")
         names.add(variant)
-        parsed = _parse_section_divs(
-            _rendition_divs(divs, renditions, rendition, suffix_start=apparatus_start),
-            listing=listing,
-            source=source,
-        )
         sections.append(
             replace(
                 parsed,
@@ -1328,16 +1354,33 @@ def _section_renditions(
     return tuple(renditions)
 
 
+def _rendition_with_body_marker(
+    rendition: _IdahoRendition, divs: tuple[Tag, ...], *, section: str
+) -> _IdahoRendition:
+    """Read a leading marker across divs without changing plain-row selection."""
+    first, _ = _strip_section_heading(_clean_text(divs[0]), section)
+    body = " ".join([first or "", *map(_clean_text, divs[1:])]).strip()
+    markers = re.findall(r"\[effective\b", body, re.I)
+    if not markers:
+        return rendition
+    if len(markers) != 1 or not _RENDITION_EFFECTIVE_RE.match(body):
+        raise ValueError("expected one leading effective marker")
+    if rendition.effective_date is not None:
+        return rendition
+    marker = _rendition_effective_marker(body)
+    assert marker is not None
+    return replace(rendition, effective_date=marker[0], until=marker[1], note=marker[2])
+
+
 def _apparatus_start(divs: tuple[Tag, ...]) -> int:
     """The page's first History or notes marker (``len(divs)`` if none)."""
-    return next(
-        (
-            index
-            for index, div in enumerate(divs)
-            if _is_history_marker(_clean_text(div)) or _is_note_marker(_clean_text(div))
-        ),
-        len(divs),
-    )
+    for index, div in enumerate(divs):
+        # Normalize decoded apostrophes here only. The plain parser keeps its
+        # original interpretation of the note and its text.
+        text = _clean_text(div).replace("’", "'")
+        if _is_history_marker(text) or _is_note_marker(text):
+            return index
+    return len(divs)
 
 
 def _primary_rendition(
