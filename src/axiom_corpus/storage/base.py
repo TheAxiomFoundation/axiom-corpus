@@ -6,6 +6,13 @@ from datetime import date
 from axiom_corpus.models import SearchResult, Section, TitleInfo
 
 
+class UnsupportedAsOfError(ValueError):
+    """Raised when a storage backend cannot serve a dated statute lookup."""
+
+    def __init__(self) -> None:
+        super().__init__("Omit as_of for statute lookups.")
+
+
 class StorageBackend(ABC):
     """Abstract storage backend interface."""
 
@@ -22,7 +29,10 @@ class StorageBackend(ABC):
         subsection: str | None = None,
         as_of: date | None = None,
     ) -> Section | None:
-        """Retrieve a section by citation."""
+        """Retrieve a section by citation.
+
+        Raise UnsupportedAsOfError if the backend cannot honor a supplied date.
+        """
         pass
 
     @abstractmethod

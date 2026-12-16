@@ -50,12 +50,11 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    # The 22 green runs from 2026-11-13 to 11-18 took 18 to 32 minutes. Each
-    # checked out in 10-15 seconds and prefetched Git blobs in under 65; the
-    # R2 corpus fetch (4-7 minutes) now varies most. 60 covers the slowest
-    # run plus one test running to its 20-minute budget (tests/corpus_scan.py),
-    # so pytest-timeout rather than the runner reports a hang. Commit/tree
-    # history remains complete for merge-base and first-parent attestations.
+    # 76 green runs from 2026-12-08 to 12-16 took 17 to 31 minutes. 60 covers
+    # the slowest plus one test at its full 20-minute budget
+    # (tests/corpus_scan.py), so pytest-timeout rather than the runner reports
+    # a hang. Commit/tree history remains complete for merge-base and
+    # first-parent attestations.
     timeout-minutes: 60
     env:
       AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
@@ -372,7 +371,7 @@ jobs:
           # corpus fetch (tests/conftest.py).
           AXIOM_CORPUS_PARTIAL_TESTS: "1"
         run: |
-          pytest -v tests/test_atomic_release_postgres.py tests/test_layered_serving_postgres.py
+          pytest -v tests/test_atomic_release_postgres.py tests/test_layered_serving_postgres.py tests/test_storage_postgres.py
 
       - name: Test work queue claims in PostgreSQL
         env:
