@@ -160,10 +160,11 @@ def build_ingest_manifest(
 # `$HOME`, `$TMPDIR` or a `file:` URL. A root inside a longer path or a web
 # address (`data/tmp/x`, `https://example.org/home`) is not one.
 _LOCAL_PATH = re.compile(
-    r"(?<![\w./:>-])"
+    r"(?:(?<![\w./-])|(?<=\s-\w))(?!(?<=:)//)"
     r"(?:/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media)\b"
     r"|~[\w.-]*/|\$\{?(?:HOME|TMPDIR)\b|file:/)[^\s'\"]*"
 )
+_PLACEHOLDER = re.compile(r"<[\w.-]+>")
 
 
 def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
@@ -177,7 +178,9 @@ def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
     if isinstance(value, list):
         return [found for item in value for found in manifest_local_paths(item, field)]
     if isinstance(value, str):
-        return [(field, match.group()) for match in _LOCAL_PATH.finditer(value)]
+        # `<scratch>/tmp/x` is a placeholder's path, and `>/tmp/x` is a local one.
+        text = _PLACEHOLDER.sub(lambda match: "x" * len(match.group()), value)
+        return [(field, value[slice(*match.span())]) for match in _LOCAL_PATH.finditer(text)]
     return []
 
 

@@ -63,6 +63,12 @@ def test_no_other_signed_manifest_names_a_local_path() -> None:
         ("extract $HOME/a.pdf", "$HOME/a.pdf"),
         ("extract ${TMPDIR}/a.pdf", "${TMPDIR}/a.pdf"),
         ("extract file:///srv/a.pdf", "file:///srv/a.pdf"),
+        ("pip git+file:///srv/a", "file:///srv/a"),
+        ("PYTHONPATH=src:/Users/jane/lib extract", "/Users/jane/lib"),
+        ("extract 2>/tmp/run.log", "/tmp/run.log"),
+        ("extract </tmp/in.xml", "/tmp/in.xml"),
+        ("extract -o/tmp/out.pdf", "/tmp/out.pdf"),
+        ("extract /tmp/<run>/a.pdf", "/tmp/<run>/a.pdf"),
     ],
 )
 def test_a_local_path_is_found(text: str, path: str) -> None:
