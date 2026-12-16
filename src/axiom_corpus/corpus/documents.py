@@ -5183,25 +5183,12 @@ def _ocr_pdf_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
 
 
 def _ocr_pixmap_text(pixmap: Any, *, extraction: dict[str, Any]) -> str:
-    """OCR of a rendered page, read upright on request when it was scanned turned.
+    """Read a rendered page, optionally trying Tesseract's proposed orientation.
 
-    Tesseract's layout analysis reads a page turned a quarter clockwise (its vertical-text
-    detection turns the lines back) but reads a page turned a quarter counter-clockwise,
-    or upside down, as upside-down text: "(uas)pjiy usoqun sjuerddy" for "Applicant's
-    Unborn Child(ren)" on a sideways slide in the Utah 14-0007-MM approval document.
-
-    With ``ocr_orientation: true``, Tesseract's orientation detection runs first
-    (_tesseract_page_turn). A page it finds upright, or cannot judge, is read with exactly
-    the command and image used without the setting. Otherwise detection is only a
-    proposal: it names upright CMS letterheads "Rotate: 180" at confidence 19, and the
-    sideways Utah slide "Rotate: 90" at confidence 4. So the page is read as rendered and
-    turned by the proposed angle (an exact pixel rotation, _rotate_pixmap_clockwise), and
-    the turned read replaces the read as rendered only when it reads better
-    (_turned_read_is_better). Detection sometimes names the wrong side of a sideways page,
-    so when a quarter turn is not kept the opposite quarter turn is tried too.
-
-    The setting is off by default. Its thresholds were measured on English pages only, and
-    detection needs Tesseract's ``osd`` model, whose absence stops the extraction.
+    With orientation off (the default), upright, or undecided, use the original
+    image and command. Otherwise try the proposed turn, then the opposite if a
+    quarter turn was rejected. Detection requires the osd model. See
+    _turned_read_is_better for the limits of the comparison.
     """
     language = str(extraction.get("ocr_language") or "eng")
     page_segmentation_mode = extraction.get("ocr_psm")
@@ -5217,8 +5204,9 @@ def _ocr_pixmap_text(pixmap: Any, *, extraction: dict[str, Any]) -> str:
             turned_path = Path(temp_dir) / f"turned-{candidate}.png"
             _rotate_pixmap_clockwise(pixmap, candidate).save(str(turned_path))
             turned = _tesseract_read(turned_path, language, page_segmentation_mode)
-            # A tie is good enough only for the clockwise-turned page detection named.
-            if _turned_read_is_better(turned, rendered, tie=candidate == turn == 270):
+            if _turned_read_is_better(
+                turned, rendered, degrees=candidate, width=pixmap.width, height=pixmap.height
+            ):
                 return turned.text
         return rendered.text
 
@@ -5251,18 +5239,23 @@ def _tesseract_text(image_path: Path, language: str, page_segmentation_mode: Any
     return _run_tesseract(command).stdout
 
 
+class _TesseractWord(NamedTuple):
+    text: str
+    confidence: float
+    line: tuple[int, int, int, int]  # page, block, paragraph, line
+    box: tuple[int, int, int, int]  # left, top, right, bottom (exclusive)
+
+
 @dataclass(frozen=True)
 class _TesseractRead:
-    """A Tesseract read of a page image: its text and its words' confidences (0-100)."""
-
     text: str
-    word_confidences: tuple[float, ...]
+    words: tuple[_TesseractWord, ...]
 
 
 def _tesseract_read(
     image_path: Path, language: str, page_segmentation_mode: Any
 ) -> _TesseractRead:
-    """The page's text, as ``_tesseract_text`` reads it, with each word's confidence.
+    """The page's text, as ``_tesseract_text`` reads it, with word locations and confidence.
 
     One Tesseract run writes the ``txt`` and ``tsv`` outputs of a single recognition; the
     ``txt`` output is the text the ``stdout`` read prints.
@@ -5272,17 +5265,24 @@ def _tesseract_read(
     _run_tesseract([*command, "txt", "tsv"])
     text = base.with_suffix(".txt").read_bytes().decode("utf-8", errors="replace")
     tsv = base.with_suffix(".tsv").read_bytes().decode("utf-8", errors="replace")
-    return _TesseractRead(text=text, word_confidences=_tsv_word_confidences(tsv))
+    return _TesseractRead(text=text, words=_tsv_words(tsv))
 
 
-def _tsv_word_confidences(tsv: str) -> tuple[float, ...]:
-    """Confidences of the recognized words (level 5 rows with text) in Tesseract TSV."""
-    confidences: list[float] = []
-    for line in tsv.splitlines()[1:]:
-        cells = line.split("\t")
+def _tsv_words(tsv: str) -> tuple[_TesseractWord, ...]:
+    """Keep only Tesseract's level 5 rows with text."""
+    words = []
+    for row in tsv.splitlines()[1:]:
+        cells = row.split("\t", 11)
         if len(cells) == 12 and cells[0] == "5" and cells[11].strip():
-            confidences.append(float(cells[10]))
-    return tuple(confidences)
+            page, block, paragraph, line = map(int, cells[1:5])
+            x, y, width, height = map(int, cells[6:10])
+            words.append(
+                _TesseractWord(
+                    cells[11], float(cells[10]), (page, block, paragraph, line),
+                    (x, y, x + width, y + height),
+                )
+            )
+    return tuple(words)
 
 
 # Orientation detection reports "Rotate: R", the clockwise turn in degrees that makes the
@@ -5292,7 +5292,13 @@ def _tsv_word_confidences(tsv: str) -> tuple[float, ...]:
 # rendered if detection still declines. Any other failure (osd.traineddata missing) stops
 # extraction.
 _TESSERACT_TURN_RE = re.compile(r"^Rotate:\s*(\d+)\s*$", re.MULTILINE)
-_TESSERACT_TOO_FEW_CHARACTERS = "Too few characters"
+# Tesseract 5.5.3 prints the first line once on a blank page and sometimes
+# twice on a sparse page. Any other diagnostic must stop extraction.
+_TESSERACT_TOO_FEW_CHARACTERS = (
+    "Too few characters. Skipping this page\nError during processing.\n",
+    "Too few characters. Skipping this page\n"
+    "Too few characters. Skipping this page\nError during processing.\n",
+)
 _OSD_SPARSE_MIN_CHARACTERS = 10
 
 
@@ -5322,46 +5328,92 @@ def _tesseract_osd_turn(image_path: Path, *, min_characters: int | None) -> int 
         if turn not in (0, 90, 180, 270):
             raise RuntimeError(f"PDF OCR orientation detection gave Rotate: {turn}")
         return turn
-    if _TESSERACT_TOO_FEW_CHARACTERS in f"{result.stderr}\n{result.stdout}":
+    if result.returncode == 1 and not result.stdout and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS:
         return None
     message = result.stderr.strip() or result.stdout.strip()
     raise RuntimeError(f"PDF OCR orientation detection failed: {message}")
 
 
-# The read-quality gate, set from four-way reads of the 1,552 English pages the
-# 2026-10-13 orientation sweep picked.
-# A word Tesseract reads at _OCR_CONFIDENT_WORD or more counts as read: upside-down text
-# yields many junk words at 50-60. A turned read must hold _OCR_TURN_MIN_RATIO times the
-# read words of the read as rendered and _OCR_TURN_MIN_GAIN more; the sideways Utah
-# slides gain only 4-6 words (from 1-4). A page turned a quarter clockwise reads about as
-# well as rendered as turned upright, so for that turn a tie is enough when the read as
-# rendered is itself good (at least _OCR_GOOD_READ_SHARE of its words read) and the
-# turned read holds _OCR_TIE_MIN_WORDS read words. An upright page turned that way reads
-# upside down and never ties; a page that reads upside down as rendered is not a good
-# read, so two upside-down reads never tie either.
 _OCR_CONFIDENT_WORD = 70.0
 _OCR_TURN_MIN_RATIO = 1.5
 _OCR_TURN_MIN_GAIN = 3
-_OCR_TIE_MIN_WORDS = 5
-_OCR_GOOD_READ_SHARE = 0.5
 
 
-def _turned_read_is_better(turned: _TesseractRead, rendered: _TesseractRead, *, tie: bool) -> bool:
-    """Whether the read of the turned page beats the read as rendered (ties too, with ``tie``,
-    when the read as rendered is good)."""
-    turned_words = sum(1 for c in turned.word_confidences if c >= _OCR_CONFIDENT_WORD)
-    rendered_words = sum(1 for c in rendered.word_confidences if c >= _OCR_CONFIDENT_WORD)
+def _rendered_box(
+    box: tuple[int, int, int, int], degrees: int, width: int, height: int
+) -> tuple[int, int, int, int]:
+    """Undo the clockwise turn on pixel edges, using the original page dimensions."""
+    left, top, right, bottom = box
+    if degrees == 90:
+        return top, height - right, bottom, height - left
+    if degrees == 180:
+        return width - right, height - bottom, width - left, height - top
+    if degrees == 270:
+        return width - bottom, left, width - top, right
+    raise ValueError(f"Unexpected page turn: {degrees}")
+
+
+def _word_is_covered(word: _TesseractWord, candidates: list[_TesseractWord]) -> bool:
+    left, top, right, bottom = word.box
+    area = (right - left) * (bottom - top)
+    numeric = sum(c.isdigit() for c in word.text) >= 3
+    for candidate in candidates:
+        x0, y0, x1, y1 = candidate.box
+        dx = min(right, x1) - max(left, x0)
+        dy = min(bottom, y1) - max(top, y0)
+        if dx <= 0 or dy <= 0 or (numeric and candidate.text != word.text):
+            continue
+        # Count a single box, never a sum of overlapping slivers. Normally
+        # require half the area. Even a wholly contained word can be narrower
+        # after a turn (the paragraph test's 20x20 "Y" becomes an 8x20 "A").
+        contained = dx == x1 - x0 and dy == y1 - y0
+        if dx * dy >= area * (0.4 if contained else 0.5):
+            return True
+    return False
+
+
+def _turned_read_is_better(
+    turned: _TesseractRead, rendered: _TesseractRead, *, degrees: int, width: int, height: int
+) -> bool:
+    """Require a gain in confident words and coverage of their original locations.
+
+    At confidence >= 70, require at least 1.5 times as many words and at least
+    three more. Each original confident word needs a confident turned word
+    covering half its box (40% if fully contained). For tokens with three or
+    more digits the text must also match. One unmatched token of at most two
+    non-digit characters is allowed if it is the only confident word on its line.
+
+    This protects locations, not spelling. Confident words can still be wrong
+    in the same place. Low-confidence text and the isolated token can be lost,
+    and uncovered junk can prevent an otherwise useful turn.
+    """
+    original = [w for w in rendered.words if w.confidence >= _OCR_CONFIDENT_WORD]
+    confident = [w for w in turned.words if w.confidence >= _OCR_CONFIDENT_WORD]
     if (
-        turned_words >= _OCR_TURN_MIN_RATIO * rendered_words
-        and turned_words >= rendered_words + _OCR_TURN_MIN_GAIN
+        len(confident) < _OCR_TURN_MIN_RATIO * len(original)
+        or len(confident) < len(original) + _OCR_TURN_MIN_GAIN
     ):
-        return True
-    return (
-        tie
-        and rendered_words >= _OCR_GOOD_READ_SHARE * len(rendered.word_confidences)
-        and turned_words >= rendered_words
-        and turned_words >= _OCR_TIE_MIN_WORDS
-    )
+        return False
+
+    mapped = [
+        w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident
+    ]
+    per_line = Counter(w.line for w in original)
+    unmatched = 0
+    for word in original:
+        if _word_is_covered(word, mapped):
+            continue
+        # UT-14-0007-MM p. 144 has a lone unmatched "EL". Allow one
+        # such fragment, never a digit or a word on a line with another hit.
+        unmatched += 1
+        if (
+            unmatched > 1
+            or per_line[word.line] > 1
+            or len(word.text) > 2
+            or any(c.isdigit() for c in word.text)
+        ):
+            return False
+    return True
 
 
 def _rotate_pixmap_clockwise(pixmap: Any, degrees: int) -> Any:

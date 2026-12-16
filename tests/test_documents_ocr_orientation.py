@@ -1,33 +1,25 @@
-"""OCR of PDF pages scanned sideways or upside down (``ocr_orientation``).
+"""Tests for opt-in OCR orientation correction.
 
-The 2026-09-13 Utah CMS state-plan approval documents include training slides scanned
-turned a quarter counter-clockwise. Tesseract read them as upside-down text: page 21 of
-UT-14-0007-MM came out "(uas)pjiy usoqun sjuerddy" for "Applicant's Unborn Child(ren)".
-With ``ocr_orientation: true`` such a page is turned upright before it is read, and a
-page Tesseract finds upright is read exactly as before. The setting is off by default.
-
-Invariants (property tests below, real Tesseract where marked):
-- The page turn is an exact pixel permutation: turning by d then by 360-d gives back the
-  same pixmap, turns compose, and every pixel lands where the rotation sends it.
-- A page orientation detection finds upright, or cannot judge, is read with exactly the
-  command and image used without the setting, so its text is unchanged.
-- A turned read replaces the read as rendered only when the turn reads better
-  (``_turned_read_is_better``), so a detection mistake on an upright page changes nothing.
-- An upright text page turned by 90, 180 or 270 degrees is read as the upright page.
+Pixel rotations compose exactly. An upright or undecided page takes the original
+OCR path. For other pages the decision uses both confident word counts and word
+locations. The generated PDFs check preservation of known tokens in those layouts.
+Neither confidence nor spatial overlap proves that arbitrary text is correct.
 """
 
 from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
 import tempfile
+from collections import Counter
 from pathlib import Path
 
 import fitz
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 import axiom_corpus.corpus.documents as documents_module
@@ -36,7 +28,6 @@ from axiom_corpus.corpus.documents import (
     _rotate_pixmap_clockwise,
     _tesseract_page_turn,
     _TesseractRead,
-    _tsv_word_confidences,
     _turned_read_is_better,
 )
 
@@ -120,7 +111,7 @@ def test_turn_refuses_alpha():
 TSV_HEADER = "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext"
 
 
-def test_tsv_word_confidences_reads_only_words_with_text():
+def test_tsv_reads_only_words_with_text():
     tsv = "\n".join(
         [
             TSV_HEADER,
@@ -131,9 +122,12 @@ def test_tsv_word_confidences_reads_only_words_with_text():
             "5\t1\t1\t1\t1\t3\t180\t10\t80\t40\t40.25\tSpouse",
         ]
     )
-    assert _tsv_word_confidences(tsv) == (96.5, 40.25)
-    assert _tsv_word_confidences(TSV_HEADER) == ()
-    assert _tsv_word_confidences("") == ()
+    assert documents_module._tsv_words(tsv) == (
+        ("Applicant", 96.5, (1, 1, 1, 1), (10, 10, 90, 50)),
+        ("Spouse", 40.25, (1, 1, 1, 1), (180, 10, 260, 50)),
+    )
+    assert documents_module._tsv_words(TSV_HEADER) == ()
+    assert documents_module._tsv_words("") == ()
 
 
 def _completed(returncode: int, stdout: str = "", stderr: str = ""):
@@ -197,6 +191,12 @@ def test_page_turn_is_zero_when_tesseract_cannot_judge(monkeypatch, tmp_path):
             "Error opening data file /x/osd.traineddata\nFailed loading language 'osd'\n"
             "Tesseract couldn't load any languages!\nCould not initialize tesseract.\n",
         ),
+        _completed(-9, stderr=DECLINED.stderr),
+        _completed(2, stderr=DECLINED.stderr + "Fatal error\n"),
+        _completed(1, stderr=DECLINED.stderr + "Fatal error\n"),
+        _completed(1, stderr="Too few characters. Skipping this page\n"),
+        _completed(1, stdout=DECLINED.stderr),
+        _completed(1, stdout="Fatal error", stderr=DECLINED.stderr),
         _osd(45),
         _completed(0, "Page number: 0\n"),
         _completed(1, "", "Error during processing.\n"),
@@ -210,6 +210,20 @@ def test_page_turn_fails_closed(monkeypatch, tmp_path, result, declined_first):
         _tesseract_page_turn(tmp_path / "page.png")
 
 
+@given(st.integers().filter(lambda status: status != 1))
+def test_only_exit_one_can_decline(status):
+    with pytest.MonkeyPatch.context() as patch:
+        _scripted_run(patch, _completed(status, stderr=DECLINED.stderr))
+        with pytest.raises(RuntimeError, match="orientation detection"):
+            documents_module._tesseract_osd_turn(Path("page.png"), min_characters=None)
+
+
+def test_decline_can_repeat_the_sparse_page_line(monkeypatch, tmp_path):
+    twice = "Too few characters. Skipping this page\n" + DECLINED.stderr
+    _scripted_run(monkeypatch, _completed(1, stderr=twice), _osd(90))
+    assert _tesseract_page_turn(tmp_path / "page.png") == 90
+
+
 # ---------------------------------------------------------------------------
 # Which read a page gets (a fake Tesseract records every command and image).
 
@@ -217,9 +231,9 @@ def test_page_turn_fails_closed(monkeypatch, tmp_path, result, declined_first):
 class FakeTesseract:
     """Stands in for the tesseract CLI. OSD answers ``osd`` in turn (None: declines); the
     ``stdout`` read prints ``reads[image name]``'s text; the ``txt tsv`` read writes that
-    text and its word confidences."""
+    text and either recorded TSV rows or synthetic words at the given confidences."""
 
-    def __init__(self, osd, reads: dict[str, tuple[str, tuple[float, ...]]]):
+    def __init__(self, osd, reads: dict[str, tuple[str, tuple[float, ...] | list[str]]]):
         self.osd = list(osd) if isinstance(osd, (list, tuple)) else [osd, osd]
         self.reads = reads
         self.commands: list[list[str]] = []
@@ -240,9 +254,16 @@ class FakeTesseract:
         assert command[-2:] == ["txt", "tsv"]
         base = Path(command[2])
         base.with_suffix(".txt").write_text(text, encoding="utf-8")
-        rows = [TSV_HEADER] + [
-            f"5\t1\t1\t1\t1\t{i}\t0\t0\t1\t1\t{c}\tw{i}" for i, c in enumerate(confidences, 1)
-        ]
+        if isinstance(confidences, list):
+            rows = [TSV_HEADER, *confidences]
+        else:
+            # Synthetic confidence-only reads put every word at the centre pixel.
+            pixmap = fitz.Pixmap(str(image))
+            x, y = pixmap.width // 2, pixmap.height // 2
+            rows = [TSV_HEADER] + [
+                f"5\t1\t1\t1\t1\t{i}\t{x}\t{y}\t1\t1\t{c}\tword"
+                for i, c in enumerate(confidences, 1)
+            ]
         base.with_suffix(".tsv").write_text("\n".join(rows), encoding="utf-8")
         return _completed(0)
 
@@ -317,7 +338,6 @@ def test_a_turn_that_does_not_read_better_is_not_kept(monkeypatch):
 
 @pytest.mark.parametrize("turn", [90, 270])
 def test_the_other_side_is_tried_when_detection_names_the_wrong_side(monkeypatch, turn):
-    # OH-09-027 page 48: detection said 270 (confidence 0.5); the page reads at 90.
     other = 360 - turn
     fake = FakeTesseract(
         OSD_TURN_90.replace("Rotate: 90", f"Rotate: {turn}"),
@@ -331,29 +351,16 @@ def test_the_other_side_is_tried_when_detection_names_the_wrong_side(monkeypatch
     assert fake.read_images() == ["page.png", f"turned-{turn}.png", f"turned-{other}.png"]
 
 
-@pytest.mark.parametrize(
-    ("turn", "kept"),
-    [
-        # Detection says the page is turned a quarter clockwise, which Tesseract reads about
-        # as well as upright: the upright read is kept on a tie.
-        (270, "turned\n"),
-        # A tie is no evidence for 90 or 180: an upright page turned 90 also reads well.
-        (90, "as rendered\n"),
-        (180, "as rendered\n"),
-    ],
-)
-def test_only_a_detected_quarter_clockwise_turn_wins_a_tie(monkeypatch, turn, kept):
+@pytest.mark.parametrize("turn", [90, 180, 270])
+def test_no_turn_wins_a_tie(monkeypatch, turn):
     reads = {"page.png": ("as rendered\n", _confident(60))}
     for candidate in (90, 180, 270):
         reads[f"turned-{candidate}.png"] = ("turned\n", _confident(60))
     fake = FakeTesseract(OSD_TURN_90.replace("Rotate: 90", f"Rotate: {turn}"), reads)
-    assert _read(monkeypatch, fake, UPRIGHT) == kept
+    assert _read(monkeypatch, fake, UPRIGHT) == "as rendered\n"
 
 
 def test_two_upside_down_reads_do_not_tie(monkeypatch):
-    # OH-10-006 page 48: detection said 270, but the page is turned the other way. As
-    # rendered and turned 270 it reads upside down (18 and 21 read words of 121); the
-    # opposite turn reads it.
     fake = FakeTesseract(
         OSD_TURN_90.replace("Rotate: 90", "Rotate: 270"),
         {
@@ -371,21 +378,35 @@ RECORDED = json.loads(
 )["pages"]
 
 
-@pytest.mark.parametrize("page", RECORDED, ids=lambda p: f"{p['document'][:40]}-p{p['page']}")
-def test_recorded_reads_take_the_turn_the_sweep_chose(monkeypatch, page):
-    """Real pages: the OSD answers and word confidences Tesseract 5.5.3 gave (2026-10-13
-    sweep) replayed through the rule, which must pick the turn chosen on the evidence."""
+def test_recorded_words_have_text_and_boxes():
+    for page in RECORDED:
+        for rows in page["reads"].values():
+            assert rows
+            for row in rows:
+                assert isinstance(row, str)
+                cells = row.split("\t", 11)
+                assert cells[0] == "5" and cells[11].strip()
+                left, top, width, height = map(int, cells[6:10])
+                assert min(left, top) >= 0 and min(width, height) > 0
+
+
+@pytest.mark.parametrize("page", RECORDED, ids=lambda p: f"{p['document']}-p{p['page']}")
+def test_recorded_reads_replay_orientation_and_word_boxes(monkeypatch, page):
     osd = [
         None if answer is None else OSD_TURN_90.replace("Rotate: 90", f"Rotate: {answer}")
         for answer in page["osd"]
-        if answer != "unused"
     ]
     reads = {
-        ("page.png" if turn == "0" else f"turned-{turn}.png"): (f"turn {turn}\n", tuple(confidences))
-        for turn, confidences in page["reads"].items()
+        ("page.png" if turn == "0" else f"turned-{turn}.png"): (f"turn {turn}\n", rows)
+        for turn, rows in page["reads"].items()
     }
     fake = FakeTesseract(osd, reads)
-    assert _read(monkeypatch, fake, UPRIGHT) == f"turn {page['turn']}\n", page["why"]
+    monkeypatch.setattr(documents_module.subprocess, "run", fake)
+    # Use the recorded dimensions so the inverse transforms have the right origin.
+    width, height = page["size"]
+    pixmap = fitz.Pixmap(fitz.csGRAY, width, height, bytes(width * height), False)
+    pixmap.clear_with(255)
+    assert _ocr_pixmap_text(pixmap, extraction=UPRIGHT) == f"turn {page['turn']}\n"
 
 
 @pytest.mark.parametrize("value", ["yes", 1, None, "true"])
@@ -401,49 +422,42 @@ def _read_words(confidences) -> int:
     return sum(c >= documents_module._OCR_CONFIDENT_WORD for c in confidences)
 
 
+def _same_box_gate(turned, rendered):
+    def read(values):
+        return _TesseractRead("", tuple(
+            documents_module._TesseractWord("word", c, (1, 1, 1, 1), (0, 0, 1, 1)) for c in values
+        ))
+
+    return _turned_read_is_better(read(turned), read(rendered), degrees=90, width=1, height=1)
+
+
 @settings(max_examples=1000, deadline=None)
-@given(confidences, confidences, st.booleans())
-def test_the_turn_gate_never_keeps_a_worse_read(turned, rendered, tie):
-    t, r = _TesseractRead("", tuple(turned)), _TesseractRead("", tuple(rendered))
-    if not _turned_read_is_better(t, r, tie=tie):
-        return
-    assert _read_words(turned) >= _read_words(rendered)
-    if not _turned_read_is_better(t, r, tie=False):
-        # Kept only as a tie: the read as rendered was good and the turn holds enough words.
-        assert tie
-        assert _read_words(rendered) >= documents_module._OCR_GOOD_READ_SHARE * len(rendered)
-        assert _read_words(turned) >= documents_module._OCR_TIE_MIN_WORDS
-    else:
-        assert _read_words(turned) >= _read_words(rendered) + documents_module._OCR_TURN_MIN_GAIN
-        assert not _turned_read_is_better(r, t, tie=False)
+@given(confidences, confidences)
+def test_the_turn_requires_both_gains(turned, rendered):
+    count, original = _read_words(turned), _read_words(rendered)
+    assert _same_box_gate(turned, rendered) == (count >= 1.5 * original and count >= original + 3)
+    if _same_box_gate(turned, rendered):
+        assert not _same_box_gate(rendered, turned)
 
 
 @settings(max_examples=500, deadline=None)
 @given(confidences)
 def test_the_strict_gate_is_never_a_tie(turned):
-    t = _TesseractRead("", tuple(turned))
-    assert not _turned_read_is_better(t, t, tie=False)
-    good = _read_words(turned) >= documents_module._OCR_GOOD_READ_SHARE * len(turned)
-    enough = _read_words(turned) >= documents_module._OCR_TIE_MIN_WORDS
-    assert _turned_read_is_better(t, t, tie=True) == (good and enough)
+    assert not _same_box_gate(turned, turned)
 
 
 @settings(max_examples=1000, deadline=None)
-@given(confidences, confidences, st.floats(min_value=0, max_value=100, allow_nan=False), st.booleans())
-def test_the_turn_gate_is_monotone_in_the_turned_read(turned, rendered, extra, tie):
-    t, r = _TesseractRead("", tuple(turned)), _TesseractRead("", tuple(rendered))
-    if _turned_read_is_better(t, r, tie=tie):
-        assert _turned_read_is_better(_TesseractRead("", (*turned, extra)), r, tie=tie)
-    if _turned_read_is_better(t, r, tie=False):
-        assert _turned_read_is_better(t, r, tie=True)
+@given(confidences, confidences, st.floats(min_value=0, max_value=100, allow_nan=False))
+def test_the_turn_gate_is_monotone_in_the_turned_read(turned, rendered, extra):
+    if _same_box_gate(turned, rendered):
+        assert _same_box_gate([*turned, extra], rendered)
 
 
 @settings(max_examples=1000, deadline=None)
 @given(confidences, confidences, st.floats(min_value=0, max_value=100, allow_nan=False))
 def test_a_better_read_as_rendered_never_loses_to_a_strict_turn(turned, rendered, extra):
-    t, r = _TesseractRead("", tuple(turned)), _TesseractRead("", tuple(rendered))
-    if not _turned_read_is_better(t, r, tie=False):
-        assert not _turned_read_is_better(t, _TesseractRead("", (*rendered, extra)), tie=False)
+    if not _same_box_gate(turned, rendered):
+        assert not _same_box_gate(turned, [*rendered, extra])
 
 
 # ---------------------------------------------------------------------------
@@ -554,17 +568,163 @@ def test_an_upright_letter_detection_calls_upside_down_reads_as_before():
 
 
 @real_tesseract
-def test_a_sideways_organisation_chart_reads_upright():
-    on, off = _reads(_cms_page("ut", "medicaid-state-plan", "ut-14-0004-mm-approval-document", 24))
-    assert "Executive Director" in on and "David Patton" in on
+def test_a_sideways_chart_with_uncovered_words_keeps_the_rendered_read():
+    pixmap = _cms_page("ut", "medicaid-state-plan", "ut-14-0004-mm-approval-document", 24)
+    on, off = _reads(pixmap)
+    upright = _ocr_pixmap_text(_rotate_pixmap_clockwise(pixmap, 90), extraction={"ocr": True})
+    assert "Executive Director" in upright and "David Patton" in upright
     assert "Executive Director" not in off
+    assert on == off
 
 
 @real_tesseract
-def test_a_sideways_slide_never_reads_worse():
-    # UT-14-0007-MM page 21 reads "(uas)pjiy usoqun sjuerddy" as rendered. With Tesseract
-    # 5.5.3 the turned read wins by 6 confident words to 2 and is kept; a Tesseract that
-    # reads it differently may keep the read as rendered, never a worse one.
+def test_a_sideways_slide_recovers_spouse_of_applicant():
     on, off = _reads(_cms_page("ut", "medicaid-state-plan", "ut-14-0007-mm-approval-document", 21))
     assert "Spouse of Applicant" not in off
-    assert on == off or "Spouse of Applicant" in on
+    assert "Spouse of Applicant" in on
+
+
+def _extract_text(pdf: bytes, **options) -> str:
+    (block,) = documents_module._extract_pdf_blocks(pdf, extraction={"force_ocr": True, **options})
+    return " ".join(block.body.split())
+
+
+@real_tesseract
+def test_upright_numbers_survive_a_confidence_tie():
+    row = "609 696 669 900 999 906"
+    with fitz.open() as document:
+        page = document.new_page(width=310, height=185)
+        for i in range(7):
+            page.insert_text((15, 25 + 23 * i), row, fontsize=16, fontname="helv")
+        pdf = document.tobytes()
+    expected = " ".join([row] * 7)
+    assert _extract_text(pdf) == expected
+    assert _extract_text(pdf, ocr_orientation=True) == expected
+
+
+ELIGIBILITY = (
+    "Annual income limit is $24,650. Effective July 2026.",
+    "Do not count the income of children.",
+)
+
+
+def _mixed_pdf(
+    position: str, *, rotation: int = 0, lines=ELIGIBILITY, margin=15, offset=0, table_x=40, table_y=398
+) -> bytes:
+    with fitz.open() as document:
+        page = document.new_page(width=446, height=422)
+        y = {"above": 26, "below": 370, "beside": 180, "between": 203}[position]
+        for i, line in enumerate(lines):
+            page.insert_text(
+                (margin, y + offset + i * 22), line, fontsize=10 if position == "beside" else 14
+            )
+        for i in range(10):
+            x, bottom, size = table_x + i * 38, table_y, 14
+            if position == "below":
+                bottom = 320
+            elif position == "beside":
+                x = 280 + i * 17
+            elif position == "between":
+                x, bottom, size = 55 + (i % 5) * 76, 180 if i < 5 else 410, 9
+            page.insert_text(
+                (x, bottom), f"Household {i + 1} monthly benefit is $609", fontsize=size, rotate=90
+            )
+        page.set_rotation(rotation)
+        return document.tobytes()
+
+
+@real_tesseract
+@pytest.mark.parametrize("position", ["above", "below", "beside", "between"])
+def test_mixed_page_keeps_both_eligibility_lines(position):
+    pdf = _mixed_pdf(position)
+    off = _extract_text(pdf)
+    on = _extract_text(pdf, ocr_orientation=True)
+    for line in ELIGIBILITY:
+        assert line in off
+        assert line in on
+
+
+@real_tesseract
+def test_mixed_page_rotated_180_keeps_the_table():
+    pdf = _mixed_pdf("above", rotation=180)
+    off = _extract_text(pdf)
+    assert "monthly benefit" in off
+    assert _extract_text(pdf, ocr_orientation=True) == off
+
+
+@settings(max_examples=200)
+@given(
+    st.sampled_from([90, 180, 270]),
+    st.integers(1, 300), st.integers(1, 300),
+    st.integers(1, 80), st.integers(1, 80),
+)
+def test_confident_word_boxes_map_back_to_rendered_pixels(turn, x, y, w, h):
+    width, height = 420, 510
+    box = (x, y, x + w, y + h)
+    rotated = {
+        90: (height - y - h, x, height - y, x + w),
+        180: (width - x - w, height - y - h, width - x, height - y),
+        270: (y, width - x - w, y + h, width - x),
+    }
+    assert documents_module._rendered_box(rotated[turn], turn, width, height) == box
+
+
+@pytest.mark.parametrize(
+    "original, candidate, accepted",
+    [
+        (["EL"], None, True),
+        (["EL", "jo"], None, False),
+        (["EL", "jo"], "jo", False),
+        (["Income"], None, False),
+        (["609"], None, False),
+        (["609"], "906", False),
+        (["$6.90"], "$9.60", False),
+        (["609"], "609", True),
+        (["Income"], "income", True),
+    ],
+)
+def test_only_one_isolated_short_fragment_may_go_uncovered(original, candidate, accepted):
+    word = documents_module._TesseractWord
+    line = (1, 1, 1, 1)
+    rendered = tuple(word(t, 70, line, (10 + i * 20, 10, 20 + i * 20, 20))
+                     for i, t in enumerate(original))
+    # A 180° turn on a 100x60 page. No number of confident words elsewhere
+    # compensates for missing words here, even with a 69-confidence match.
+    turned = [word("other", 95, line, (0, 0, 10, 10))] * 10
+    turned.append(word(original[0], 69, line, (80, 40, 90, 50)))
+    if candidate:
+        x = 80 - (len(original) - 1) * 20
+        turned.append(word(candidate, 70, line, (x, 40, x + 10, 50)))
+    assert _turned_read_is_better(
+        _TesseractRead("", tuple(turned)), _TesseractRead("", rendered),
+        degrees=180, width=100, height=60,
+    ) is accepted
+
+
+def test_overlapping_slivers_do_not_cover_a_word():
+    word = documents_module._TesseractWord("text", 95, (1, 1, 1, 1), (0, 0, 20, 20))
+    covered = documents_module._word_is_covered
+    assert not covered(word, [word._replace(box=(12, 0, 32, 20))] * 10)
+    assert not covered(word, [word._replace(box=(0, 0, 7, 20))])
+    assert covered(word, [word._replace(box=(0, 0, 8, 20))])
+    assert covered(word, [word._replace(box=(10, 0, 30, 20))])
+
+
+@real_tesseract
+@settings(max_examples=6, deadline=None, derandomize=True)
+@example(15, 0, 40, 398)
+@given(st.integers(10, 55), st.integers(0, 25), st.integers(20, 60), st.integers(365, 415))
+def test_mixed_page_preserves_correct_words_and_numbers(margin, offset, table_x, table_y):
+    lines = ("Annual income limit is $68,900. Effective July 2026.", ELIGIBILITY[1])
+    pdf = _mixed_pdf(
+        "above", lines=lines, margin=margin, offset=offset, table_x=table_x, table_y=table_y
+    )
+    rows = [f"Household {i} monthly benefit is $609" for i in range(1, 11)]
+
+    def tokens(text):
+        return Counter(re.findall(r"[A-Za-z]+|\d+(?:[,.]\d+)*", text))
+
+    known = tokens(" ".join([*lines, *rows]))
+    correct = known & tokens(_extract_text(pdf))
+    assert correct["income"] and correct["68,900"]
+    assert correct <= tokens(_extract_text(pdf, ocr_orientation=True))
