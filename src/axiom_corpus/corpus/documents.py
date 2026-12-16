@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import csv
+import math
 import re
 import shutil
 import subprocess
@@ -14,7 +15,7 @@ import unicodedata
 import warnings
 import zipfile
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
@@ -22,7 +23,7 @@ from io import BytesIO, StringIO
 from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
-from typing import Any, Self, TextIO, cast
+from typing import Any, NamedTuple, Self, TextIO, cast
 from xml.etree import ElementTree
 
 import fitz
@@ -1169,7 +1170,11 @@ def _extract_pdf_blocks(
 # the page's thin horizontal rules and written with the GNU wdiff delimiters:
 # ``[-deleted text-]`` and ``{+inserted text+}``. Removing the delimiters gives
 # back exactly the page text that extraction without the markup would produce;
-# ``_pdf_check_layered_page_text`` checks that on every layered page.
+# ``_pdf_page_layered_text`` checks that on every marked page. The delimiters
+# are read left to right (``_amendment_markup_runs``): outside a run only an
+# opener is a delimiter, and inside a run only that run's closer is. Replacing
+# every occurrence of the four tokens is not the same: a struck run that ends
+# in a literal "[" reads ``[-[-]``.
 #
 # The classification is geometric: any thin horizontal rule at a strike or
 # underline offset from a text line marks it, so a table rule drawn just under a
@@ -1183,6 +1188,10 @@ _AMENDMENT_MARKUP_DELIMITERS = {
     _AMENDMENT_INSERTED: ("{+", "+}"),
 }
 _AMENDMENT_MARKUP_TOKENS = ("[-", "-]", "{+", "+}")
+_AMENDMENT_MARKUP_OPENERS = {
+    opener: state for state, (opener, _closer) in _AMENDMENT_MARKUP_DELIMITERS.items()
+}
+_AMENDMENT_MARKUP_OPENER = re.compile("|".join(map(re.escape, _AMENDMENT_MARKUP_OPENERS)))
 _AMENDMENT_MARKUP_NOTATION = {
     "notation": "wdiff",
     "deleted": "[-text-]",
@@ -1405,7 +1414,21 @@ def _pdf_page_layered_text(
     rendered = _render_amendment_markup(
         raw_text, states, typographic_underlines=markup.typographic_underlines
     )
-    if _strip_amendment_markup(rendered.text) != plain_text:
+    if rendered.delimiters_in_text:
+        # The raw text holds no delimiter, so the two characters were apart in it:
+        # normalizing drops the zero-width characters between them.
+        raise ValueError(
+            f"PDF page {page_number} text contains amendment markup delimiters "
+            f"{list(rendered.delimiters_in_text)} once its zero-width characters are "
+            "dropped; amendment_markup output would be ambiguous"
+        )
+    try:
+        stripped = _strip_amendment_markup(rendered.text)
+    except ValueError as error:
+        raise RuntimeError(
+            f"amendment markup of PDF page {page_number} cannot be read back: {error}"
+        ) from error
+    if stripped != plain_text:
         raise RuntimeError(f"amendment markup changed the text of PDF page {page_number}")
     for phrase, count in rendered.typographic_underlines_kept.items():
         if count:
@@ -1933,9 +1956,15 @@ class _RenderedAmendmentMarkup:
     inserted_runs: int
     typographic_underlines: dict[str, int]
     typographic_underlines_kept: dict[str, int]
+    # Delimiter tokens that the text itself spells inside one run or inside one
+    # stretch of plain text between runs. With any, the markup cannot be read back.
+    delimiters_in_text: tuple[str, ...] = ()
 
 
 _WORD_SEPARATOR = "separator"
+# Stands where a delimiter was written, in the copy of the output that is
+# searched for delimiters the text spells. It is in none of the four tokens.
+_AMENDMENT_MARKUP_BREAK = "\n"
 
 
 def _render_amendment_markup(
@@ -1957,6 +1986,11 @@ def _render_amendment_markup(
     name followed by a footnote digit. Every occurrence, overlapping ones
     included, is judged on the states before any phrase is
     applied, so the result does not depend on the order of the phrases.
+
+    ``delimiters_in_text`` lists the delimiter tokens that the text itself
+    spells inside one run or inside one stretch of plain text between runs.
+    Two characters with a delimiter written between them, such as an underlined
+    "[" before a plain "-" (``{+[+}-``), spell none.
     """
     kept = [
         (character, state)
@@ -1997,6 +2031,7 @@ def _render_amendment_markup(
     typographic_kept = dict.fromkeys(typographic_underlines, 0)
     counts = {_AMENDMENT_DELETED: 0, _AMENDMENT_INSERTED: 0}
     rendered: list[str] = []
+    rendered_stretches: list[str] = []
     for paragraph in paragraphs:
         paragraph_text = "".join(character for character, _state in paragraph)
         cleared: set[int] = set()
@@ -2017,14 +2052,18 @@ def _render_amendment_markup(
             if state == _AMENDMENT_INSERTED:
                 paragraph[position] = (character, None)
         out: list[str] = []
+        # The same characters with a break where each delimiter is written.
+        stretches: list[str] = []
         open_state: str | None = None
         for position, (character, state) in enumerate(paragraph):
             if state == _WORD_SEPARATOR:
                 next_state = paragraph[position + 1][1]
                 if open_state is not None and open_state != next_state:
                     out.append(_AMENDMENT_MARKUP_DELIMITERS[open_state][1])
+                    stretches.append(_AMENDMENT_MARKUP_BREAK)
                     open_state = None
                 out.append(character)
+                stretches.append(character)
                 continue
             if state != open_state:
                 if open_state is not None:
@@ -2032,17 +2071,24 @@ def _render_amendment_markup(
                 if state is not None:
                     out.append(_AMENDMENT_MARKUP_DELIMITERS[state][0])
                     counts[state] += 1
+                stretches.append(_AMENDMENT_MARKUP_BREAK)
                 open_state = state
             out.append(character)
+            stretches.append(character)
         if open_state is not None:
             out.append(_AMENDMENT_MARKUP_DELIMITERS[open_state][1])
         rendered.append("".join(out))
+        rendered_stretches.append("".join(stretches))
+    text_without_delimiters = _AMENDMENT_MARKUP_BREAK.join(rendered_stretches)
     return _RenderedAmendmentMarkup(
         text="\n\n".join(rendered),
         deleted_runs=counts[_AMENDMENT_DELETED],
         inserted_runs=counts[_AMENDMENT_INSERTED],
         typographic_underlines=typographic_counts,
         typographic_underlines_kept=typographic_kept,
+        delimiters_in_text=tuple(
+            token for token in _AMENDMENT_MARKUP_TOKENS if token in text_without_delimiters
+        ),
     )
 
 
@@ -2083,10 +2129,63 @@ def _typographic_underline_occurrence(
     return _AMENDMENT_INSERTED not in (before, after)
 
 
+def _amendment_markup_runs(text: str) -> list[tuple[str, str | None]]:
+    """Split text that ``_render_amendment_markup`` wrote into (text, state) runs.
+
+    The delimiters are read left to right. Outside a run only an opener, ``[-``
+    or ``{+``, is a delimiter; inside a run only that run's closer, ``-]`` or
+    ``+}``, is, and the first one ends the run. Removing every occurrence of
+    the four tokens instead misreads a run whose last character and its closer
+    make a token: a struck run ending in "[" is written ``[-[-]``, and an
+    underlined run ending in "{" is written ``{+{+}``. Maryland prints a
+    deletion in brackets and strikes the brackets where an amendment struck it
+    (2025 ch. 604, page 87: ``the budget bill [-[-]shall[-] MAY-] specify``).
+
+    In the markup of a page ``_pdf_page_layered_text`` accepts, plain text
+    between runs and the text of a run hold none of the four tokens: it refuses
+    a page whose markup has one there
+    (``_RenderedAmendmentMarkup.delimiters_in_text``). So this reads only such
+    text, and raises ``ValueError`` for a token there, a run left open or an
+    empty run. A page outside the marked range is plain text, not markup.
+    """
+    runs: list[tuple[str, str | None]] = []
+    position = 0
+    while True:
+        opener = _AMENDMENT_MARKUP_OPENER.search(text, position)
+        plain_end = len(text) if opener is None else opener.start()
+        _check_amendment_markup_run(text, position, plain_end, state=None)
+        if plain_end > position:
+            runs.append((text[position:plain_end], None))
+        if opener is None:
+            return runs
+        state = _AMENDMENT_MARKUP_OPENERS[opener.group()]
+        closer = _AMENDMENT_MARKUP_DELIMITERS[state][1]
+        end = text.find(closer, opener.end())
+        if end < 0:
+            raise ValueError(
+                f"amendment markup run opened at offset {opener.start()} is never closed"
+            )
+        if end == opener.end():
+            raise ValueError(f"amendment markup run at offset {opener.start()} is empty")
+        _check_amendment_markup_run(text, opener.end(), end, state=state)
+        runs.append((text[opener.end() : end], state))
+        position = end + len(closer)
+
+
+def _check_amendment_markup_run(text: str, start: int, end: int, *, state: str | None) -> None:
+    run = text[start:end]
+    found = [token for token in _AMENDMENT_MARKUP_TOKENS if token in run]
+    if found:
+        where = "outside a run" if state is None else f"inside a {state} run"
+        raise ValueError(
+            f"amendment markup has {found} {where} (offsets {start} to {end}); "
+            "markup that amendment_markup accepts has no delimiter there"
+        )
+
+
 def _strip_amendment_markup(text: str) -> str:
-    for token in _AMENDMENT_MARKUP_TOKENS:
-        text = text.replace(token, "")
-    return text
+    """Remove the delimiters ``_render_amendment_markup`` wrote (``_amendment_markup_runs``)."""
+    return "".join(run for run, _state in _amendment_markup_runs(text))
 
 
 _SINGLE_BLOCK_PDF_FILTER_KEYS = (
@@ -3259,6 +3358,7 @@ def _filtered_pdf_styled_lines(
     page_header_patterns = _page_header_patterns(extraction)
     started = start_after_re is None
     lines: list[tuple[str, int, int]] = []
+    pages: list[tuple[int, tuple[_PdfLine, ...]]] = []
     with fitz.open(stream=content, filetype="pdf") as document:
         page_count = document.page_count
         for page_index, page in enumerate(document, start=1):
@@ -3266,16 +3366,21 @@ def _filtered_pdf_styled_lines(
                 continue
             if parsed_end_page is not None and page_index > parsed_end_page:
                 break
-            for line, style in _without_page_header(
-                _pdf_page_styled_lines(page, extraction=extraction), page_header_patterns
-            ):
-                if not line or _drop_pdf_line(line, drop_lines, drop_line_patterns):
-                    continue
-                if not started:
-                    if start_after_re is not None and start_after_re.search(line):
-                        started = True
-                    continue
-                lines.append((line, page_index, style))
+            pages.append(
+                (
+                    page_index,
+                    _without_page_header(
+                        _pdf_page_styled_lines(page, extraction=extraction), page_header_patterns
+                    ),
+                )
+            )
+    for page_index, kept in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
+        for line, style in kept:
+            if not started:
+                if start_after_re is not None and start_after_re.search(line):
+                    started = True
+                continue
+            lines.append((line, page_index, style))
     last_page = min(parsed_end_page or page_count, page_count)
     context = (
         f"PDF start_page {start_page} is beyond its {page_count} pages"
@@ -3371,30 +3476,36 @@ def _windowed_pdf_styled_lines(
     started: dict[int, bool] = {id(window): window.start_at_re is None for window in windows}
     stopped: dict[int, bool] = {id(window): False for window in windows}
     lines: list[tuple[str, int, int]] = []
+    pages: list[tuple[int, tuple[_PdfLine, ...]]] = []
     with fitz.open(stream=content, filetype="pdf") as document:
         page_count = document.page_count
         for page_index, page in enumerate(document, start=1):
             if page_index > last_page:
                 break
-            page_window = window_by_page.get(page_index)
-            if page_window is None or stopped[id(page_window)]:
+            if page_index in window_by_page:
+                pages.append(
+                    (
+                        page_index,
+                        _without_page_header(
+                            _pdf_page_styled_lines(page, extraction=extraction),
+                            page_header_patterns,
+                        ),
+                    )
+                )
+    for page_index, kept in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
+        page_window = window_by_page[page_index]
+        if stopped[id(page_window)]:
+            continue
+        for line, style in kept:
+            if not started[id(page_window)]:
+                if page_window.start_at_re is not None and page_window.start_at_re.search(line):
+                    started[id(page_window)] = True
+                    lines.append((line, page_index, style))
                 continue
-            for line, style in _without_page_header(
-                _pdf_page_styled_lines(page, extraction=extraction), page_header_patterns
-            ):
-                if not line or _drop_pdf_line(line, drop_lines, drop_line_patterns):
-                    continue
-                if not started[id(page_window)]:
-                    if page_window.start_at_re is not None and page_window.start_at_re.search(
-                        line
-                    ):
-                        started[id(page_window)] = True
-                        lines.append((line, page_index, style))
-                    continue
-                if page_window.stop_at_re is not None and page_window.stop_at_re.search(line):
-                    stopped[id(page_window)] = True
-                    break
-                lines.append((line, page_index, style))
+            if page_window.stop_at_re is not None and page_window.stop_at_re.search(line):
+                stopped[id(page_window)] = True
+                break
+            lines.append((line, page_index, style))
     for window in windows:
         if window.start_at_re is not None and not started[id(window)]:
             raise ValueError(
@@ -3404,12 +3515,27 @@ def _windowed_pdf_styled_lines(
     return tuple(lines)
 
 
-def _pdf_page_styled_lines(
-    page: Any, *, extraction: dict[str, Any]
-) -> tuple[tuple[str, int], ...]:
-    """Pair the normal PDF text stream with first-span font flags by occurrence."""
+class _PdfLine(NamedTuple):
+    """One line of a PDF page's text stream, with its font flags and its place on the page."""
+
+    text: str
+    style: int
+    # Top and bottom of the line on the page. None when the page's dict output
+    # has no left-to-right line with this text: OCR text, or rotated text.
+    extent: tuple[float, float] | None
+
+
+def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_PdfLine, ...]:
+    """Pair the normal PDF text stream with the dict output's lines by occurrence.
+
+    A text-stream line takes the first-span font flags and the vertical extent
+    of the dict output's line with the same text and occurrence. The extent is
+    left unknown for every line of a text that the two outputs hold a different
+    number of times: their lines are split differently there, so the k-th
+    occurrences need not be the same line.
+    """
     text_replacements = _text_replacements(extraction)
-    styles: dict[str, list[int]] = {}
+    placements: dict[str, list[tuple[int, tuple[float, float] | None]]] = {}
     if not extraction.get("force_ocr"):
         page_dict = page.get_text(
             "dict",
@@ -3428,22 +3554,44 @@ def _pdf_page_styled_lines(
                 text = "".join(str(span.get("text", "")) for span in spans)
                 text = _normalize_text(_replace_text(text, text_replacements))
                 if text:
-                    styles.setdefault(text, []).append(
-                        int(first_span.get("flags", 0))
+                    placements.setdefault(text, []).append(
+                        (int(first_span.get("flags", 0)), _pdf_line_extent(line))
                     )
 
+    stream = [
+        line
+        for line in (
+            _normalize_text(raw_line)
+            for raw_line in _pdf_page_text(page, extraction=extraction).splitlines()
+        )
+        if line
+    ]
+    counts = Counter(stream)
     occurrences: dict[str, int] = {}
-    lines: list[tuple[str, int]] = []
-    for raw_line in _pdf_page_text(page, extraction=extraction).splitlines():
-        line = _normalize_text(raw_line)
-        if not line:
-            continue
+    lines: list[_PdfLine] = []
+    for line in stream:
         occurrence = occurrences.get(line, 0)
         occurrences[line] = occurrence + 1
-        line_styles = styles.get(line, ())
-        style = line_styles[occurrence] if occurrence < len(line_styles) else 0
-        lines.append((line, style))
+        line_placements = placements.get(line, ())
+        style, extent = (
+            line_placements[occurrence] if occurrence < len(line_placements) else (0, None)
+        )
+        if len(line_placements) != counts[line]:
+            extent = None
+        lines.append(_PdfLine(line, style, extent))
     return tuple(lines)
+
+
+def _pdf_line_extent(line: dict[str, Any]) -> tuple[float, float] | None:
+    """The top and bottom of a dict-output line that runs left to right, else None.
+
+    Rows and margins are horizontal bands, which mean nothing for rotated text.
+    """
+    direction = line.get("dir") or (1.0, 0.0)
+    bbox = line.get("bbox")
+    if bbox is None or float(direction[0]) <= 0 or abs(float(direction[1])) > 0.02:
+        return None
+    return (float(bbox[1]), float(bbox[3]))
 
 
 def _pdf_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
@@ -5077,31 +5225,140 @@ def _page_header_patterns(extraction: dict[str, Any]) -> tuple[re.Pattern[str], 
     return tuple(re.compile(pattern) for pattern in raw)
 
 
-def _without_page_header(
-    page_lines: tuple[tuple[str, int], ...], patterns: tuple[re.Pattern[str], ...]
-) -> tuple[tuple[str, int], ...]:
+def _without_page_header[PageLine: tuple[Any, ...]](
+    page_lines: tuple[PageLine, ...], patterns: tuple[re.Pattern[str], ...]
+) -> tuple[PageLine, ...]:
     """Drop one page's running header, by position rather than by content.
 
     ``page_header_patterns`` lists the header's lines in order: the page's
     k-th line is dropped when it fully matches the k-th pattern and every
     line above it was dropped. The first mismatch ends the header, so a page
-    whose top does not look like the header loses nothing. Unlike
-    ``drop_line_patterns``, which drops a matching line anywhere, this can
-    remove a bare page number without removing the same number printed as a
-    table cell further down the page.
+    whose top does not look like the header loses nothing. Position here is
+    the line's place in the text stream, not on the page: it removes a page
+    number the stream emits with the header even where nothing else marks it
+    as one (``drop_line_patterns`` drops a bare number only where a page
+    number prints; see ``_kept_pdf_lines_by_page``).
 
     The header is matched on the page's lines as extracted, before
     ``drop_lines`` and ``drop_line_patterns`` run: a line those filters would
     remove still counts as a line, so list it here if it sits inside the
     header. Each pattern must match its whole line (``fullmatch``), where
-    ``drop_line_patterns`` uses ``search``.
+    ``drop_line_patterns`` uses ``search``. Each page line is a tuple whose
+    first item is its text.
     """
     header_length = 0
-    for (line, _style), pattern in zip(page_lines, patterns, strict=False):
-        if pattern.fullmatch(line) is None:
+    for page_line, pattern in zip(page_lines, patterns, strict=False):
+        if pattern.fullmatch(page_line[0]) is None:
             break
         header_length += 1
     return page_lines[header_length:]
+
+
+# A line that is only digits, as a page number prints.
+_BARE_NUMBER_LINE = re.compile(r"\d+")
+
+
+# A page number prints in the same place page after page. A matched bare
+# number lies in that place when matched bare numbers sit within this many
+# points of its vertical centre on at least this share of the document's pages
+# with text, and on at least two of them.
+_PAGE_NUMBER_SLOT_TOLERANCE = 3.0
+_PAGE_NUMBER_SLOT_SHARE = 0.3
+
+
+def _kept_pdf_lines_by_page(
+    pages: Sequence[tuple[int, tuple[_PdfLine, ...]]],
+    drop_lines: set[str],
+    drop_line_patterns: tuple[re.Pattern[str], ...],
+) -> list[tuple[int, tuple[tuple[str, int], ...]]]:
+    """Apply ``drop_lines`` and ``drop_line_patterns`` to a document's pages.
+
+    A line either filter matches is dropped, except a bare number (a line of
+    digits only): that is dropped only where a page number prints, so a table
+    cell, list number or citation title that a page-number pattern matches
+    stays. A bare number prints where a page number does when either
+
+    - it lies in its page's margin: no line the filters keep shares its row,
+      and every kept line lies below it, or every one lies above it (two lines
+      share a row when either one's vertical centre falls within the other's
+      height); or
+    - it lies in the document's page-number slot: matched bare numbers sit at
+      the same height (within ``_PAGE_NUMBER_SLOT_TOLERANCE`` points) on at
+      least ``_PAGE_NUMBER_SLOT_SHARE`` of the pages with text, and on two or
+      more. This catches a page number printed beside running-header text the
+      filters keep, which the margin test reads as body text.
+
+    Position decides, not the value, so a bare number with no kept text above
+    it (or below it) and none on its row still goes, as a page number would;
+    ``page_header_patterns`` can drop header lines by their place in the text
+    stream instead. A bare number the page cannot place (OCR text, text that
+    does not run left to right) is dropped as before.
+    """
+    matched_pages: list[tuple[int, tuple[_PdfLine, ...], tuple[bool, ...]]] = []
+    bare_centres: list[tuple[int, float]] = []
+    for page_index, page_lines in pages:
+        matched = tuple(
+            not line.text or _drop_pdf_line(line.text, drop_lines, drop_line_patterns)
+            for line in page_lines
+        )
+        matched_pages.append((page_index, page_lines, matched))
+        bare_centres.extend(
+            (page_index, (line.extent[0] + line.extent[1]) / 2)
+            for line, dropped in zip(page_lines, matched, strict=True)
+            if dropped and line.extent is not None and _BARE_NUMBER_LINE.fullmatch(line.text)
+        )
+    pages_with_text = sum(1 for _page_index, page_lines in pages if page_lines)
+    slot_pages = max(2, math.ceil(_PAGE_NUMBER_SLOT_SHARE * pages_with_text))
+
+    def in_page_number_slot(extent: tuple[float, float]) -> bool:
+        centre = (extent[0] + extent[1]) / 2
+        nearby = {
+            page_index
+            for page_index, other in bare_centres
+            if abs(other - centre) <= _PAGE_NUMBER_SLOT_TOLERANCE
+        }
+        return len(nearby) >= slot_pages
+
+    kept_pages: list[tuple[int, tuple[tuple[str, int], ...]]] = []
+    for page_index, page_lines, matched in matched_pages:
+        body = tuple(
+            line.extent
+            for line, dropped in zip(page_lines, matched, strict=True)
+            if not dropped and line.extent is not None
+        )
+        kept = tuple(
+            (line.text, line.style)
+            for line, dropped in zip(page_lines, matched, strict=True)
+            if not dropped
+            or (
+                line.extent is not None
+                and _BARE_NUMBER_LINE.fullmatch(line.text) is not None
+                and not _in_pdf_page_margin(line.extent, body)
+                and not in_page_number_slot(line.extent)
+            )
+        )
+        kept_pages.append((page_index, kept))
+    return kept_pages
+
+
+def _in_pdf_page_margin(extent: tuple[float, float], body: tuple[tuple[float, float], ...]) -> bool:
+    """Whether a line shares no row with the body lines and has all of them on one side."""
+    centre = (extent[0] + extent[1]) / 2
+    above = below = False
+    for other in body:
+        if _same_pdf_row(extent, other):
+            return False
+        if (other[0] + other[1]) / 2 < centre:
+            above = True
+        else:
+            below = True
+    return not (above and below)
+
+
+def _same_pdf_row(first: tuple[float, float], second: tuple[float, float]) -> bool:
+    first_centre = (first[0] + first[1]) / 2
+    second_centre = (second[0] + second[1]) / 2
+    return first[0] <= second_centre <= first[1] or second[0] <= first_centre <= second[1]
 
 
 def _drop_pdf_line(
