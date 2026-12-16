@@ -50,10 +50,12 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    # Keep the 90-minute margin until real CI measurements establish the
-    # partial checkout and explicit prefetch's worst-case duration. Commit/tree
-    # history remains complete for merge-base and first-parent attestations.
-    timeout-minutes: 90
+    # 76 green runs from 2026-12-08 to 12-16 took 17 to 31 minutes. 60 covers
+    # the slowest plus one test at its full 20-minute budget
+    # (tests/corpus_scan.py), so pytest-timeout rather than the runner reports
+    # a hang. Commit/tree history remains complete for merge-base and
+    # first-parent attestations.
+    timeout-minutes: 60
     env:
       AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
     strategy:
