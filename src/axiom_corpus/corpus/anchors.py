@@ -18,6 +18,10 @@ that judgement into ``uuid5(citation_path)`` identity would make a heuristic
 load-bearing for every grounding, claim, and staleness pin. So sub-frontier
 structure lives here as **re-derivable annotation**: a wrong span is a
 re-derivation; a wrong identity is a migration across every consumer.
+(Amended 2026-12-03: an eCFR paragraph that eCFR's own published paragraph
+blocks confirm may also become a provision row; see
+``docs/granularity-policy-proposal.md`` §6 and
+:mod:`axiom_corpus.corpus.ecfr_paragraphs`. This layer is unchanged.)
 
 Disciplines (enforced by this module and its tests)
 ---------------------------------------------------
@@ -82,6 +86,24 @@ _CONFIDENCE_VALUES = frozenset(
 )
 
 _STATUS_ACTIVE = "active"
+
+#: ``metadata.paragraph_unit_rules`` of the eCFR paragraph rows made by
+#: :mod:`axiom_corpus.corpus.ecfr_paragraphs`. Such a row is a span of its
+#: section row (``metadata.assertion_frontier``), so it is anchored from its
+#: recorded offsets, never parsed again as if it were a section of its own.
+ECFR_PARAGRAPH_UNIT_RULES_PREFIX = "ecfr-paragraph-units/"
+#: The rule versions such rows may name.
+ECFR_PARAGRAPH_UNIT_RULES_VERSIONS = frozenset({f"{ECFR_PARAGRAPH_UNIT_RULES_PREFIX}1.0.0"})
+#: Metadata keys only those rows carry. (``parent_body_sha256``, ``char_start``
+#: and ``confidence`` are not among them: the inferred paragraph rows of the
+#: July recovery scope carry them too.)
+ECFR_PARAGRAPH_UNIT_METADATA_KEYS = (
+    "paragraph_unit_rules",
+    "paragraph_evidence",
+    "own_char_end",
+    "own_char_spans",
+    "contains_flush_paragraph",
+)
 
 # Roman-numeral (lowercase) recognizer for i..xxxix, used to disambiguate a
 # lowercase alpha label from a lowercase roman label by outline context.
@@ -827,6 +849,52 @@ def verify_anchor(anchor: ProvisionAnchor, parent_body: str) -> None:
         )
 
 
+def is_span_row(provision: ProvisionRecord) -> bool:
+    """Whether ``provision`` is an eCFR paragraph row: a span of its section row.
+
+    Fails closed: a row that carries any key only such rows carry (see
+    ``ECFR_PARAGRAPH_UNIT_METADATA_KEYS``, or a ``corpus:span_of`` identifier)
+    but no known ``paragraph_unit_rules`` raises, so it is neither treated as
+    an ordinary row nor anchored as one.
+    """
+    metadata = provision.metadata or {}
+    marked = [key for key in ECFR_PARAGRAPH_UNIT_METADATA_KEYS if key in metadata] + [
+        key for key in (provision.identifiers or {}) if key == "corpus:span_of"
+    ]
+    if not marked:
+        return False
+    if metadata.get("paragraph_unit_rules") in ECFR_PARAGRAPH_UNIT_RULES_VERSIONS:
+        return True
+    raise ValueError(
+        f"{provision.citation_path}: carries eCFR paragraph-unit keys {marked} but "
+        f"paragraph_unit_rules is {metadata.get('paragraph_unit_rules')!r}"
+    )
+
+
+def _span_row_anchor(
+    parent_provision: ProvisionRecord, row: ProvisionRecord
+) -> tuple[int, int, ProvisionRecord, str, int]:
+    """Locate an eCFR paragraph row in its section by its recorded offsets."""
+    metadata = row.metadata or {}
+    body = parent_provision.body or ""
+    if metadata.get("assertion_frontier") != parent_provision.citation_path:
+        raise AnchorVerificationError(
+            f"{row.citation_path}: is a span of {metadata.get('assertion_frontier')!r}, "
+            f"not of {parent_provision.citation_path!r}"
+        )
+    if metadata.get("parent_body_sha256") != body_sha256(body):
+        raise AnchorVerificationError(
+            f"{row.citation_path}: section body changed since the row was made"
+        )
+    start, end = int(metadata["char_start"]), int(metadata["char_end"])
+    if body[start:end] != (row.body or ""):
+        raise AnchorVerificationError(
+            f"{row.citation_path}: recorded span is not the row body"
+        )
+    relative_path = row.citation_path.removeprefix(f"{parent_provision.citation_path}/")
+    return (start, end, row, relative_path.rsplit("/", 1)[-1], relative_path.count("/"))
+
+
 def generate_anchors_for_provision(
     provision: ProvisionRecord,
     *,
@@ -843,6 +911,12 @@ def generate_anchors_for_provision(
     ``include_intermediate`` also emits ancestor paragraphs (``(d)``, ``(d)(6)``)
     so intermediate citation paths resolve, not only the deepest leaves.
     """
+    if is_span_row(provision):
+        raise ValueError(
+            f"provision {provision.citation_path!r} is a span of "
+            f"{(provision.metadata or {}).get('assertion_frontier')!r}; anchor that "
+            "section instead"
+        )
     body = provision.body or ""
     parent_id = provision.id
     if not parent_id:
@@ -936,6 +1010,11 @@ def generate_asserted_descendant_anchors(
                 f"{descendant.citation_path!r} is not below "
                 f"{parent_provision.citation_path!r}"
             )
+        if is_span_row(descendant):
+            # The publisher-confirmed span is recorded on the row; it shares the
+            # section's source id, so the source-id rule below does not apply.
+            located.append(_span_row_anchor(parent_provision, descendant))
+            continue
         if not descendant.source_id or not descendant.source_id.startswith(
             source_prefix
         ):
@@ -1145,6 +1224,9 @@ def generate_anchors(
         if wanted is not None and provision.citation_path not in wanted:
             continue
         if not (provision.body or "").strip():
+            continue
+        if is_span_row(provision) and wanted is None:
+            # A span of its section: the section's own parse covers it.
             continue
         out.extend(
             generate_anchors_for_provision(provision, confidence=confidence)

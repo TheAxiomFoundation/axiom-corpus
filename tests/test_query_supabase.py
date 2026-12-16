@@ -209,20 +209,24 @@ class TestSupabaseQuery:
             parent_id=parent["id"],
         ).__dict__
 
-        with patch.object(query, "_request", side_effect=[[parent], [child]]) as request:
+        with patch.object(query, "_request", side_effect=[[parent], [child], []]) as request:
             section = query.get_section_with_children("26/32", deep=True)
 
         assert section is not None
         assert [c.citation_path for c in section.children] == ["us/statute/26/32/a"]
         child_table, child_params = request.call_args_list[1].args
         assert child_table == "current_provisions"
+        # Pages by offset until a page is empty: one response holds at most the
+        # server's row cap.
         assert child_params == [
             ("citation_path", "gte.us/statute/26/32/"),
             ("citation_path", "lt.us/statute/26/320"),
             ("jurisdiction", "eq.us"),
-            ("order", "citation_path"),
+            ("order", "citation_path,id"),
             ("limit", "1000"),
+            ("offset", "0"),
         ]
+        assert request.call_args_list[2].args[1][-1] == ("offset", "1")
         assert all(name != "source_path" for name, _ in child_params)
 
     def test_get_section_children_of_legacy_rows_use_parent_ids(self):
