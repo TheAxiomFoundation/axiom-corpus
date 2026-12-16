@@ -1,7 +1,11 @@
 import json
-from datetime import date
+import re
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
+from hypothesis import given
+from hypothesis import strategies as st
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.uk_legislation import _date_text, extract_uk_legislation_sections
@@ -616,6 +620,106 @@ def test_extract_uk_legislation_fetches_article_citation_xml(tmp_path, monkeypat
     )
 
 
+UK_CLML_FIXTURES = Path(__file__).parent / "fixtures" / "uk_clml"
+
+
+def test_extract_uk_legislation_real_order_article_clml(tmp_path, monkeypatch):
+    """Real legislation.gov.uk article CLML, fetched 2026-09-27: SI 2026/164 art. 8
+    is a revised Order article with two tables; SI 2026/555 art. 3 exists only as
+    made, so legislation.gov.uk serves it with a ``/made`` DocumentURI."""
+    import axiom_corpus.corpus.uk_legislation as uk_legislation
+
+    fixtures = {
+        "https://www.legislation.gov.uk/uksi/2026/164/article/8/data.xml": (
+            "uksi-2026-164-article-8.xml"
+        ),
+        "https://www.legislation.gov.uk/uksi/2026/555/article/3/data.xml": (
+            "uksi-2026-555-article-3-made.xml"
+        ),
+    }
+
+    class FakeFetcher:
+        def build_url(self, citation):
+            return citation.data_xml_url
+
+        async def _fetch_xml(self, url):
+            return (UK_CLML_FIXTURES / fixtures[url]).read_text(encoding="utf-8")
+
+    monkeypatch.setattr(uk_legislation, "UKLegislationFetcher", FakeFetcher)
+    base = tmp_path / "data" / "corpus"
+    version = "2026-09-27-uk-fuel-duty-reduction-orders"
+
+    report = extract_uk_legislation_sections(
+        CorpusArtifactStore(base),
+        version=version,
+        citations=("uksi/2026/164/article/8", "uksi/2026/555/article/3"),
+        source_as_of="2026-09-27",
+        expression_date=date(2026, 9, 27),
+    )
+
+    assert [class_report.document_class for class_report in report.class_reports] == [
+        "regulation"
+    ]
+    assert report.class_reports[0].coverage.complete
+    rows = {
+        row["citation_path"]: row
+        for row in map(
+            json.loads,
+            (base / f"provisions/uk/regulation/{version}.jsonl")
+            .read_text(encoding="utf-8")
+            .splitlines(),
+        )
+    }
+    assert sorted(rows) == [
+        "uk/regulation/uksi/2026/164/article/8",
+        "uk/regulation/uksi/2026/555/article/3",
+    ]
+
+    revised = rows["uk/regulation/uksi/2026/164/article/8"]
+    assert revised["kind"] == "article"
+    assert revised["citation_label"] == "UKSI 2026/164 art. 8"
+    assert revised["heading"] == "Article 8"
+    assert revised["source_url"] == "http://www.legislation.gov.uk/uksi/2026/164/article/8"
+    assert revised["identifiers"]["legislation.gov.uk:provision"] == "article/8"
+    assert revised["expression_date"] == "2026-09-27"
+    # Tables D and E follow the article's text, in source order, captions dropped.
+    text, _, tables = revised["body"].partition("\n|")
+    assert text.startswith("The following are adjusted in accordance with Table D—\n")
+    assert text.endswith("are only for ease of reference and comprehension of effect.")
+    assert "|" + tables == "\n".join(
+        [
+            "|  | (A) | (B) | (C) | (D) |",
+            "| --- | --- | --- | --- | --- |",
+            "|  | Product | Amount payable before adjustment (£ per litre) | Percentage deduction"
+            " | Amount payable after adjustment (£ per litre) |",
+            "| (a) | Unleaded petrol | 0.5795 | 3.45 | 0.5595 |",
+            "| (b) | Light oil other than unleaded petrol or aviation gasoline"
+            " | 0.6767 | 2.96 | 0.6567 |",
+            "| (c) | Heavy oil | 0.5795 | 3.45 | 0.5595 |",
+            "| (d) | Aviation gasoline | 0.3820 | 2.02 | 0.3743 |",
+            "| (e) | Biodiesel | 0.5795 | 3.45 | 0.5595 |",
+            "| (f) | Bioblend | 0.5795 | 3.45 | 0.5595 |",
+            "| (g) | Bioethanol | 0.5795 | 3.45 | 0.5595 |",
+            "| (h) | Bioethanol blend | 0.5795 | 3.45 | 0.5595 |",
+            "| (i) | Aqua methanol | 0.0790 | 3.45 | 0.0763 |",
+            "|  | (A) | (B) | (C) | (D) |",
+            "| --- | --- | --- | --- | --- |",
+            "|  | Product | Amount payable before adjustment | Percentage deduction"
+            " | Amount payable after adjustment (£ per kilogram) |",
+            "| (a) | Natural road fuel gas | 0.2470 | 3.45 | 0.2385 |",
+            "| (b) | Road fuel gas other than natural road fuel gas | 0.3161 | 3.45 | 0.3052 |",
+        ]
+    )
+
+    made = rows["uk/regulation/uksi/2026/555/article/3"]
+    assert made["kind"] == "article"
+    assert made["citation_label"] == "UKSI 2026/555 art. 3"
+    assert made["heading"] == "Article 3"
+    assert made["source_url"] == "http://www.legislation.gov.uk/uksi/2026/555/article/3/made"
+    assert made["source_path"] == f"sources/uk/regulation/{version}/uksi/2026/555/article-3.xml"
+    assert "in column (C), for “2.05” substitute “9.96”;" in made["body"]
+
+
 def test_extract_uk_legislation_fetch_rejects_document_level_citations(tmp_path):
     with pytest.raises(
         ValueError, match="section, regulation, article, schedule, or appendix required"
@@ -919,3 +1023,72 @@ def test_extract_uk_legislation_non_date_version_without_explicit_dates_raises(t
             version="ctr",
             source_xmls=(source_xml,),
         )
+
+
+# ---------------------------------------------------------------------------
+# _date_text: a ``datetime`` is a ``date`` subclass (axiom-corpus#809). It must
+# resolve to the date it falls on, never to a ``YYYY-MM-DDTHH:MM:SS`` string.
+# ---------------------------------------------------------------------------
+
+
+def test_date_text_datetime_value_resolves_to_its_date():
+    value = datetime(2026, 4, 6, 12, 30)
+    assert _date_text(value, "unused-fallback", flag="--expression-date") == "2026-04-06"
+
+
+def test_date_text_aware_datetime_resolves_to_its_own_calendar_date():
+    # The date the value names in its own offset, which is also the prefix of
+    # its isoformat() string: no conversion to UTC or to the host's zone.
+    value = datetime(2026, 4, 6, 23, 30, tzinfo=timezone(timedelta(hours=-5)))
+    assert _date_text(value, "unused-fallback", flag="--source-as-of") == "2026-04-06"
+    assert _date_text(value.isoformat(), "unused", flag="--source-as-of") == "2026-04-06"
+
+
+@pytest.mark.parametrize("field", ["source_as_of", "expression_date"])
+def test_extract_uk_legislation_datetime_writes_date_only_field(tmp_path, field):
+    base = tmp_path / "data" / "corpus"
+    source_xml = tmp_path / "child-benefit-reg-2.xml"
+    source_xml.write_text(SAMPLE_UKSI_REGULATION_XML)
+
+    extract_uk_legislation_sections(
+        CorpusArtifactStore(base),
+        version="2026-05-29-uk-benefits",
+        source_xmls=(source_xml,),
+        **{field: datetime(2026, 4, 6, 12, 30)},
+    )
+
+    provisions_path = base / "provisions/uk/regulation/2026-05-29-uk-benefits.jsonl"
+    row = json.loads(provisions_path.read_text().strip())
+    assert row[field] == "2026-04-06"
+    for date_field in ("source_as_of", "expression_date"):
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", row[date_field]), row[date_field]
+
+
+_DATE_TEXT_STRINGS = st.one_of(
+    st.dates().map(date.isoformat),
+    st.datetimes().map(datetime.isoformat),
+    st.tuples(st.dates(), st.text()).map(lambda pair: pair[0].isoformat() + pair[1]),
+    st.text(),
+)
+_DATE_TEXT_VALUES = st.one_of(
+    st.none(),
+    st.dates(),
+    st.datetimes(timezones=st.none() | st.timezones()),
+    _DATE_TEXT_STRINGS,
+)
+
+
+@given(value=_DATE_TEXT_VALUES, fallback=_DATE_TEXT_STRINGS)
+def test_date_text_accepted_result_is_always_a_calendar_date(value, fallback):
+    # The fallback is the version slug or the resolved source_as_of text, so
+    # it is always a string. Every accepted input resolves to a date-only
+    # ISO string; a date or datetime resolves to the date it names.
+    try:
+        result = _date_text(value, fallback, flag="--expression-date")
+    except ValueError:
+        return
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", result), result
+    assert date.fromisoformat(result).isoformat() == result
+    if isinstance(value, date):
+        expected = value.date() if isinstance(value, datetime) else value
+        assert result == expected.isoformat()

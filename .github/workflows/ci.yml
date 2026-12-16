@@ -10,6 +10,15 @@ on:
     # active named release points at navigation/provision scopes that diverge.
     - cron: "0 12 * * *"
 
+# Each run reads tens of thousands of corpus objects from R2, and R2 throttles
+# simultaneous reads of one object. A new push to a pull request cancels that
+# pull request's older, superseded run instead of reading alongside it. Pushes
+# to main and the daily run each have a group of their own: never cancelled,
+# never queued behind another run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   workflow-lint:
     name: Validate GitHub workflows
@@ -41,7 +50,10 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Keep the 90-minute margin until real CI measurements establish the
+    # partial checkout and explicit prefetch's worst-case duration. Commit/tree
+    # history remains complete for merge-base and first-parent attestations.
+    timeout-minutes: 90
     env:
       AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
     strategy:
@@ -80,6 +92,14 @@ jobs:
       - uses: actions/checkout@v6.0.2
         with:
           fetch-depth: 0
+          filter: blob:none
+
+      - name: Disable implicit Git object downloads after checkout
+        # Checkout hydrates HEAD first. Every later verifier, installer and
+        # corpus reader must fail locally rather than lazily fetching a gap.
+        run: |
+          echo 'GIT_NO_LAZY_FETCH=1' >> "$GITHUB_ENV"
+          echo 'GIT_NO_REPLACE_OBJECTS=1' >> "$GITHUB_ENV"
 
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v6.2.0
@@ -87,10 +107,9 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: Install corpus artifact guard
-        if: github.event_name != 'schedule'
+        # Every install in this workflow goes through install-locked.sh, which
+        # installs the versions uv.lock pins (docs/dependency-lock.md).
         run: |
-          cd "$RUNNER_TEMP"
-          python -I -m pip install --upgrade pip
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             BASE_REF="${{ github.event.pull_request.base.sha }}"
             VERIFIER_DIR="$RUNNER_TEMP/axiom-corpus-verifier"
@@ -101,14 +120,43 @@ jobs:
             git -C "$VERIFIER_DIR" fetch --depth 1 origin "$BASE_REF"
             git -C "$VERIFIER_DIR" checkout --detach "$BASE_REF"
             if [ -f "$VERIFIER_DIR/src/axiom_corpus/corpus/ingest_manifests.py" ]; then
-              python -I -m pip install "$VERIFIER_DIR"
+              # The base commit's code, on the versions its uv.lock pins,
+              # installed by its own install-locked.sh. This workflow file
+              # still comes from the pull request, so review of
+              # .github/workflows and .github/scripts stays the trust root.
+              if [ -f "$VERIFIER_DIR/.github/scripts/install-locked.sh" ]; then
+                bash "$VERIFIER_DIR/.github/scripts/install-locked.sh" --project "$VERIFIER_DIR"
+              else
+                # The base predates install-locked.sh, and its lock may still
+                # pin a package that has only a source distribution.
+                bash .github/scripts/install-locked.sh --project "$VERIFIER_DIR" --allow-source-builds
+              fi
             else
               echo "Base commit has no ingest guard yet; using checked-out bootstrap guard."
-              python -I -m pip install -e "$GITHUB_WORKSPACE"
+              bash .github/scripts/install-locked.sh --editable
             fi
           else
-            python -I -m pip install -e "$GITHUB_WORKSPACE"
+            bash .github/scripts/install-locked.sh --editable
           fi
+
+      - name: Prefetch and verify the required local Git blobs
+        env:
+          AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
+          EVENT_BASE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          EXPECTED_HEAD: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          args=(--repo "$GITHUB_WORKSPACE" --head-ref "$EXPECTED_HEAD"
+                --payload-source r2
+                --output-dir "$RUNNER_TEMP/corpus-git-prefetch")
+          if [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            base="$EVENT_BASE"
+            if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+              base="HEAD~1"
+            fi
+            args+=(--base-ref "$base")
+          fi
+          python -I .github/scripts/prefetch-git-blobs.py "${args[@]}"
 
       - name: Guard generated corpus artifacts
         if: github.event_name != 'schedule'
@@ -157,15 +205,13 @@ jobs:
               # push and schedule runs audit the branch's own commit with its own code.
               echo "No base verifier on ${{ github.event_name }} runs; auditing with the checked-out code."
             fi
-            python -I -m pip install -e "$GITHUB_WORKSPACE"
+            bash .github/scripts/install-locked.sh --editable
           fi
           axiom-corpus-ingest corpus verify --attest --ref "${{ github.sha }}"
 
       - name: Install dependencies
-        run: |
-          cd "$RUNNER_TEMP"
-          python -I -m pip install --upgrade pip
-          python -I -m pip install -e "${GITHUB_WORKSPACE}[dev]"
+        # The checked-out code and the dev extra, on the versions uv.lock pins.
+        run: bash .github/scripts/install-locked.sh --editable --extra dev
 
       - name: Check R2 serves every new corpus lock entry
         # Every object a lock entry names must be fetchable before it merges;
@@ -192,8 +238,10 @@ jobs:
         # Tests read real corpus data (often whole release selectors), and
         # tests/conftest.py stops the session if any locked file is absent.
         # --no-cache streams verified bytes into place: runners have no
-        # copy-on-write clones, so a cache would double disk use. The full
-        # history checkout above serves migrated files from git objects.
+        # copy-on-write clones, so a cache would double disk use. The
+        # explicit prefetch above retains Git blobs needed by the unchanged
+        # guard/audit. Fetch payloads from R2 so old migrated bytes need not
+        # enter the Git object store. SHA256/size and remote gates remain.
         # No-op without lock files.
         env:
           # Read-only R2 token for corpus bytes kept outside git
@@ -203,7 +251,7 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_CORPUS_READ_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_CORPUS_READ_SECRET_ACCESS_KEY }}
-        run: axiom-corpus-ingest corpus fetch --all --no-cache --workers 32
+        run: axiom-corpus-ingest corpus fetch --all --no-git --no-cache --workers 32
 
       - name: Check changelog fragments
         run: python -m towncrier build --draft --version 0.0.0
@@ -231,10 +279,21 @@ jobs:
         env:
           AXIOM_CORPUS_REQUIRE_TESSERACT: "1"
         run: |
-          python -I -m pip install pytest-cov pytest-timeout pytest-xdist
           # Four processes (the runner's cores); a test file's tests stay in
           # one process, with its module-level fixtures.
           pytest -v -n 4 --dist loadfile --cov=axiom_corpus --cov-report=term-missing --cov-config=pyproject.toml --timeout=60
+
+      - name: Check the release content baseline
+        # Every locked scope's content findings (page navigation, chrome-prefixed
+        # bodies, hollow document roots, version pickers) must match
+        # manifests/release-content-baseline.json, which pins each scope's
+        # provisions and inventory digests. A new scope with no findings needs no
+        # entry; one with findings fails until its extraction is fixed or the
+        # findings are recorded on purpose (docs/release-gate-policy.md).
+        # Run after the four-worker tests so the checks share the runner's four
+        # cores sequentially. Check the baseline even when tests failed.
+        if: ${{ !cancelled() }}
+        run: axiom-corpus-ingest content-check --all --check-baseline --workers 3
 
   citation-path-grammar:
     name: Citation-path grammar (A6)
@@ -266,7 +325,7 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_CORPUS_READ_SECRET_ACCESS_KEY }}
         run: |
           if [ -d .axiom/corpus-locks ]; then
-            python -I -m pip install -e .
+            bash .github/scripts/install-locked.sh --editable
             axiom-corpus-ingest corpus fetch --path data/corpus/provisions --no-cache --workers 32
           else
             echo "No corpus lock files; corpus bytes are tracked in git."
@@ -303,9 +362,7 @@ jobs:
           python-version: "3.14"
 
       - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e ".[dev,postgres]"
+        run: bash .github/scripts/install-locked.sh --editable --extra dev --extra postgres
 
       - name: Test PostgreSQL connection
         env:
@@ -325,7 +382,7 @@ jobs:
           # corpus fetch (tests/conftest.py).
           AXIOM_CORPUS_PARTIAL_TESTS: "1"
         run: |
-          pytest -v tests/test_atomic_release_postgres.py
+          pytest -v tests/test_atomic_release_postgres.py tests/test_layered_serving_postgres.py tests/test_storage_postgres.py
 
       - name: Test work queue claims in PostgreSQL
         env:
@@ -359,9 +416,7 @@ jobs:
           python-version: "3.14"
 
       - name: Install package
-        run: |
-          python -m pip install --upgrade pip
-          pip install -e .
+        run: bash .github/scripts/install-locked.sh --editable
 
       - name: Verify release coverage
         if: env.SUPABASE_ANON_KEY != ''
@@ -387,7 +442,7 @@ jobs:
         with:
           python-version: "3.14"
       - name: Install package
-        run: python -I -m pip install -e .
+        run: bash .github/scripts/install-locked.sh --editable
       - name: Fetch the corpus the selectors name
         # Deep validation reads every selected scope's artifacts; with corpus
         # bytes outside git they come from R2. No-op without lock files.

@@ -167,6 +167,56 @@ the same part grammar (`Appendix A to Part 60-300` is
 sections and the XML pass read `60-20.1` as part 20, section 1; no release selector under
 `manifests/releases/` carried title 41 then.
 
+A few live section identifiers break the PART.SECTION form (the eCFR's own reader files
+the stray-space and rule-numbered ones as appendices). The adapter reads each only where
+the enclosing part confirms it:
+
+| Published identifier | Citation path | Confirmed by |
+| --- | --- | --- |
+| `105.60.001` in part 105-60 | `us/regulation/41/105-60/001` | the dotted spelling of the enclosing hyphenated part |
+| `52. 36`, `1222. 27` | `us/regulation/36/52/36`, `us/regulation/12/1222/27` | another section of the part names part 52, 1222 |
+| `3141. 5` in 43 CFR part 3140 | `us/regulation/43/3141/5`, as its sibling `3141.3`; it belongs to part 3140, as below | another section of part 3140 names 3141 |
+| `956.1 (Rule 1)` | `us/regulation/39/956/1` (heading keeps "(Rule 1)") | another section names part 956; the rule number is the section number |
+| `03`, `1-1`, `19-8.1` in 14 CFR part 241 | `us/regulation/14/241/03`, `.../1-1`, `.../19-8.1` | no section of part 241 names any part; the number is digits joined by `-` or `.` and does not begin with `241` |
+
+No confirmed reading takes a path that another section of the same part would take; a
+refused dotted spelling keeps the earlier reading. The inventory reads this evidence
+from the title structure, and `extract-ecfr` gives the same evidence to the XML pass, so
+the two passes confirm the same sections. Headings drop one designation (`Sec. 1-1`,
+`Section 03`, `§ 52. 36`). The inventory records that heading because the eCFR's
+`label_description` splits inside `52. 36`. `--section` selectors take the PART.SECTION
+form (`241.19-8.1`, `105-60.001`). Before this change the inventory skipped 61 of these 62
+sections and filed `105.60.001` under part 105 (`us/regulation/41/105/60.001`), and the
+XML pass read `19-8.1` as part 8, section 1. No locked eCFR source contains these parts.
+
+A section may be numbered for a part other than the eCFR part that holds it. The title
+43 fixtures in `tests/test_corpus_ecfr_group_part_sections.py` model BLM group part
+3800: its subpart 3809 holds 43 CFR 3809.1, and the structure fixture has no part 3809.
+Such a section keeps the path of its citation, `us/regulation/43/3809/1`.
+It belongs to the part that holds it:
+
+- its parent is `us/regulation/43/3800/subpart-3809`;
+- `--only-part 3800` includes it, and `--section 3809.1` selects it;
+- its source URL is on part 3800's eCFR page;
+- `metadata.enclosing_part` is `3800`.
+
+An inventory that would put two items under one citation path fails, and so does a
+retained XML (`--source-xml`) whose selector names two sections. When XML is parsed,
+fresh or reparsed, two elements under one selected path are a fatal validation error,
+even with `--allow-incomplete`. Complete cached provisions whose pinned source hashes
+match are reused as before; their XML is not re-checked for duplicate paths.
+A retained-XML rebuild that fails identity validation, or cannot parse the previous
+run's inventory or provisions, preserves the previous run's artifacts, including its
+source snapshot. Cached graphics are read only after the snapshot is replaced, so a
+cached graphic that is unreadable or invalid can leave the new snapshot beside the old
+provisions (#934). In the XML, a section numbered for another part is read only from an
+identifier the structure grammar reads whole, so an identifier that merely contains
+one (`19-3809.1`) cannot take its path.
+
+Source XML and graphic writes wait until every pending title has passed fatal
+validation. An ordinary resume reuses cached provisions only when their source
+bytes match the inventory's pinned hashes; missing or changed snapshots are reparsed.
+
 Targeted rebuilds are scoped and do not certify the whole source:
 
 ```bash
@@ -238,7 +288,13 @@ and only certifies coverage for that scoped inventory.
 byte-for-byte as the inventoried source under `sources/us/statute/{run_id}/olrc/`
 (inventory and provision `source_path` and `sha256` point at the zip, and
 `metadata.source_archive_member` names the parsed member), which keeps Title 42
-scopes under GitHub's 100 MB file limit: the extracted `usc42.xml` is 113 MB.
+scopes under GitHub's 100 MB file limit: the extracted `usc42.xml`
+is 113,735,961 bytes (113.7 MB) at release point 119-103.
+The zip is refused before parsing if it is over 512 MiB, if any member name is
+unsafe (absolute, drive-letter, backslash, NUL, or an empty, `.` or `..`
+segment), if a member is a symlink, encrypted or duplicated, or if the member
+inflates past 512 MiB or has corrupt compressed data. Release validation reruns
+these checks on each retained `olrc/*.zip`.
 
 ```bash
 axiom-corpus-ingest extract-usc \
@@ -399,6 +455,39 @@ axiom-corpus-ingest extract-official-documents \
   --manifest manifests/us-co-snap-primary-policy.yaml
 ```
 
+### PDF page filters
+
+The page filters `page_windows`, `start_page`, `end_page`,
+`start_after_pattern`, `drop_lines`, `drop_line_patterns` and
+`page_header_patterns` work only with the `single_block`, `numbered_sections`
+and `labeled_sections` PDF segmentations. The default per-page segmentation
+writes a row for every page that has text and reads none of them, so
+extraction stops with an error that names any page filter set without one of
+those segmentations.
+
+### Retained copies (`local_path`)
+
+A manifest entry with `local_path` reads the document's bytes from that file
+instead of fetching them, for a publisher that blocks or breaks automated
+fetches. A relative `local_path` is relative to the manifest file. The rows
+record the official URL, never the file: `metadata.download_url` is the entry's
+`download_url`, else the Google Drive direct link, else `source_url` (the URL a
+fetch would have requested), and `metadata.content_type` is the media type of
+the declared or detected `source_format`. The source snapshot keeps the
+retained bytes and their sha256.
+
+`guard-ingested` rejects a new or changed inventory or provisions artifact whose
+`source_url` or metadata `url`/`*_url` field holds a `file:` URL, which would
+publish a path on the extracting machine. Body text is not checked: a scanned
+document can print a `file:` link itself.
+
+Scopes extracted before this rule record such paths.
+`scripts/audit_local_file_urls.py [--release <selector>]` lists the locked ones,
+and `scripts/repair_local_file_download_urls.py` writes a successor scope from a
+locked scope's own bytes, by re-extraction with the committed manifest or, for
+recovery-batch scopes, by rewriting only the leaked URL. It then checks that the
+successor differs only in those URLs, their media types and the version.
+
 ### Amended rule text in PDFs
 
 Register orders and agency letters often print amended rule text with deleted
@@ -439,10 +528,21 @@ such PDFs. Without them extraction is unchanged.
 
 `amendment_markup` and `sort_blocks` work only with the default per-page
 segmentation and reject `ocr`, `force_ocr`, `text_replacements` and
-`sort_text`. They read the page's character layer, and extraction stops with an
-error naming the page where that layer differs from the page's default text.
-PyMuPDF leaves zero-width glyphs (a combining mark, a zero-advance period) out of
-the character layer, so keep such a page out of the `amendment_markup` range.
+`sort_text`. They read the page's character layer, PyMuPDF's `rawdict`: the
+characters with their positions. `rawdict` leaves out some glyphs that
+PyMuPDF's plain-text printer prints: a line whose box has no area, and the last
+span of a line (a run in its own font, size or colour) when that span's box has
+no area. Glyphs drawn with no width, such as a combining mark or a zero-advance
+period, make such lines and spans. Where the `rawdict` reading differs from the
+page's default text, the page is read again: its text page is walked with the
+printer's test for each glyph, and the glyphs `rawdict` left out are added
+where the printer prints them; every character of a re-read page is given as
+the printer prints it, so a lone surrogate code point, which `rawdict` passes
+through, reads as U+FFFD. They never move a block whose text `rawdict` read or
+change how its other glyphs are classified. A page whose `rawdict` reading
+already matches the default text reads exactly as before. Extraction stops with
+an error naming the page if the walk and `rawdict` do not line up, or if the
+result still differs from the default text. This needs PyMuPDF 1.26.6 or later.
 `amendment_markup` also fails if a page's own text already contains one of the
 delimiters, if a character is both struck through and underlined, or if
 `start_page` is past the last page.

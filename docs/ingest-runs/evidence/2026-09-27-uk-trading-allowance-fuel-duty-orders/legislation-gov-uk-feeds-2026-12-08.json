@@ -1,0 +1,552 @@
+{
+  "fetched_utc": "2026-12-08",
+  "note": "Parsed from legislation.gov.uk Atom feeds; raw responses are not committed because their annotation ids (key-<hex>) trip GitHub push protection. Refetch the URL to re-check; the sha256 identifies the response this digest was parsed from. Effect ids have their key-<hex> segment elided for the same reason.",
+  "feeds": [
+    {
+      "url": "https://www.legislation.gov.uk/changes/affected/uksi/2026/164/data.feed",
+      "sha256": "64fbc404577014d247a57bba37c1e6c7bfbef49497734b83543b2e4e190abd76",
+      "bytes": 44775,
+      "entries": [
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 1",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 1(2)",
+          "AffectingProvisions": "art. 2(2)(a)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 1(3)",
+          "AffectingProvisions": "art. 2(2)(b)",
+          "Type": "omitted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 1(4)",
+          "AffectingProvisions": "art. 2(2)(c)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 2",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 3",
+          "AffectingProvisions": "art. 2(3)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 3",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 4-7",
+          "AffectingProvisions": "art. 2(4)",
+          "Type": "omitted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 4",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 5",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 6",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 7",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 8 heading",
+          "AffectingProvisions": "art. 2(5)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 8",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 9 heading",
+          "AffectingProvisions": "art. 2(5)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 9",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 10 heading",
+          "AffectingProvisions": "art. 2(5)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 10",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 11 heading",
+          "AffectingProvisions": "art. 2(5)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 11",
+          "AffectingProvisions": "art. 1(1)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        }
+      ]
+    },
+    {
+      "url": "https://www.legislation.gov.uk/changes/affected/uksi/2022/365/data.feed",
+      "sha256": "f52a52782f3ad6d3fafc10ab99994bb1a3d2662a73a7893ddb173b48fc5040eb",
+      "bytes": 27944,
+      "entries": [
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2022/365/key-…/modified/2023-05-11T21:55:15Z",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 1",
+          "AffectingProvisions": "art. 1(2)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2022/365/key-…/modified/2023-05-11T21:55:15Z",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 2",
+          "AffectingProvisions": "art. 1(2)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2022/365/key-…/modified/2023-05-11T21:55:15Z",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 3",
+          "AffectingProvisions": "art. 1(2)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2022/365/key-…/modified/2023-05-11T21:55:15Z",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 4",
+          "AffectingProvisions": "art. 1(2)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2022/365/key-…/modified/2023-05-11T21:55:15Z",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 5",
+          "AffectingProvisions": "art. 1(2)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2022/365/key-…/modified/2023-05-11T21:55:15Z",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 6",
+          "AffectingProvisions": "art. 1(2)",
+          "Type": "coming into force",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 (Continuation) Order 2023 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2023/329/key-…/modified/2023-03-17T16:19:01Z",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2023/329",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "Order",
+          "AffectingProvisions": "art. 2",
+          "Type": "continued (until 22.3.2024)",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "Order",
+          "AffectingProvisions": "art. 2(3)",
+          "Type": "amendment to earlier affecting provision S.I. 2026/164, art. 3",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2026/164/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "Order",
+          "AffectingProvisions": "art. 3",
+          "Type": "continued until the end of 31.8.2026",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 (Continuation) Order 2025 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2025/228/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2025/228",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "Order",
+          "AffectingProvisions": "art. 2",
+          "Type": "continued (until 22.3.2026)",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022 (Continuation) Order 2024 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2024/300/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2024/300",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "Order",
+          "AffectingProvisions": "art. 2",
+          "Type": "continued until the end of 22.3.2025",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 4 Table C",
+          "AffectingProvisions": "art. 3(a)",
+          "Type": "word substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 4 Table C",
+          "AffectingProvisions": "art. 3(b)",
+          "Type": "word substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        }
+      ]
+    },
+    {
+      "url": "https://www.legislation.gov.uk/changes/affecting/uksi/2026/555/data.feed",
+      "sha256": "3eb6e7daa9860268d57e776e45657b27eb530c641900a8b0fb974c0e6a8371ec",
+      "bytes": 28504,
+      "entries": [
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 1(2)",
+          "AffectingProvisions": "art. 2(2)(a)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 1(3)",
+          "AffectingProvisions": "art. 2(2)(b)",
+          "Type": "omitted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 1(4)",
+          "AffectingProvisions": "art. 2(2)(c)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 3",
+          "AffectingProvisions": "art. 2(3)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 4-7",
+          "AffectingProvisions": "art. 2(4)",
+          "Type": "omitted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 8 heading",
+          "AffectingProvisions": "art. 2(5)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 9 heading",
+          "AffectingProvisions": "art. 2(5)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 10 heading",
+          "AffectingProvisions": "art. 2(5)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2026/164/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2026/164",
+          "AffectedProvisions": "art. 11 heading",
+          "AffectingProvisions": "art. 2(5)",
+          "Type": "words substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "Order",
+          "AffectingProvisions": "art. 2(3)",
+          "Type": "amendment to earlier affecting provision S.I. 2026/164, art. 3",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 4 Table C",
+          "AffectingProvisions": "art. 3(a)",
+          "Type": "word substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026 effect on The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) Order 2022",
+          "id": "http://www.legislation.gov.uk/changes/affected/uksi/2022/365/affecting/uksi/2026/555/key-…/modified",
+          "AffectingURI": "http://www.legislation.gov.uk/id/uksi/2026/555",
+          "AffectedURI": "http://www.legislation.gov.uk/id/uksi/2022/365",
+          "AffectedProvisions": "art. 4 Table C",
+          "AffectingProvisions": "art. 3(b)",
+          "Type": "word substituted",
+          "Applied": "true",
+          "RequiresApplied": "true"
+        }
+      ]
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2026/data.feed?title=surcharges",
+      "sha256": "6e2e11d35567506ed5ff1b7187a18d5437c5068a721757c401af800e6645805b",
+      "bytes": 99684,
+      "entries": [
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026",
+          "id": "http://www.legislation.gov.uk/id/uksi/2026/555"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/id/uksi/2026/164"
+        }
+      ]
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2026/data.feed?title=hydrocarbon",
+      "sha256": "726ca0b54a4aa615162b4d9d11272deb10dbd04ceb40fb6c8faa350736816662",
+      "bytes": 101794,
+      "entries": [
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Amendment) Order 2026",
+          "id": "http://www.legislation.gov.uk/id/uksi/2026/555"
+        },
+        {
+          "title": "The Excise Duties (Surcharges or Rebates) (Hydrocarbon Oils etc.) (Temporary Continuation of 2022 Order and Adjustments) Order 2026",
+          "id": "http://www.legislation.gov.uk/id/uksi/2026/164"
+        }
+      ]
+    }
+  ]
+}

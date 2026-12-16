@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import tempfile
 from dataclasses import dataclass
@@ -31,16 +32,29 @@ from axiom_corpus.corpus.ingest_manifests import (
     default_ingest_manifest_path,
 )
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from axiom_corpus.corpus.usc import (
-    build_usc_inventory_from_xml,
+    _build_usc_inventory,
+    _iter_usc_provisions,
     decode_uslm_bytes,
-    iter_usc_title_provisions,
     parse_uslm_title,
 )
 
 PARSERS = {"uscode-olrc-xml", "ecfr-xml", "federal-register", "html-manual", "pdf"}
 PROVENANCE_KEYS = {"url", "fetched_at", "sha256", "file"}
+
+
+def names_a_file(value: str | Path) -> bool:
+    """Whether ``value`` can name a file: it holds no NUL and the filesystem can encode it.
+
+    The resolver, like the filesystem, rejects any other value (a NUL, a lone
+    surrogate) with a ``ValueError`` before it looks for a lock.
+    """
+    try:
+        return b"\0" not in os.fsencode(value)
+    except UnicodeEncodeError:
+        return False
 
 
 def assert_ecfr_recovery_supported(entry: dict[str, Any], *, base: Path | None = None) -> None:
@@ -49,8 +63,9 @@ def assert_ecfr_recovery_supported(entry: dict[str, Any], *, base: Path | None =
         return
 
     def appendix_path(value: object) -> bool:
+        # appendix-a, appendix, appendixes, and the collective "appendices" note.
         return any(
-            segment.lower().startswith("appendix")
+            segment.lower().startswith(("appendix", "appendices"))
             for segment in unquote(str(value)).split("/")
         )
 
@@ -64,6 +79,11 @@ def assert_ecfr_recovery_supported(entry: dict[str, Any], *, base: Path | None =
         inventory = CorpusArtifactStore(base).inventory_path(
             entry["jurisdiction"], entry["document_class"], entry[version_key]
         )
+        # A locked destination that is not fetched would pass this check. One
+        # that cannot name a file is absent, and the batch records the entry
+        # as unparsed rather than stopping here.
+        if names_a_file(inventory):
+            ensure_corpus_paths([inventory.absolute()])
         if inventory.exists():
             items = json.loads(inventory.read_text()).get("items", [])
             if any(
@@ -223,9 +243,8 @@ def _uscode_records(
         _assert_xml_kind(row, "uscode-olrc-xml")
         xml = decode_uslm_bytes(row.path.read_bytes())
         document = parse_uslm_title(xml, title=entry.get("title"))
-        inventory = build_usc_inventory_from_xml(
-            xml,
-            title=document.title,
+        inventory = _build_usc_inventory(
+            document,
             run_id=None,
             source_sha256=row.sha256,
             source_download_url=row.url,
@@ -236,11 +255,10 @@ def _uscode_records(
             mapping["source_path"] = key
             items.append(SourceInventoryItem.from_mapping(mapping))
         records.extend(
-            iter_usc_title_provisions(
-                xml,
+            _iter_usc_provisions(
+                document,
                 version=entry["version"],
                 source_path=key,
-                title=document.title,
                 source_as_of=entry.get("source_as_of"),
                 expression_date=entry.get("expression_date"),
                 source_download_url=row.url,
