@@ -65,7 +65,16 @@ selector_digests:
   us-rulespec-2026-10-25-mt-separate-filing: 642d9a8dcb84ad6cba16c75bb4adf005a99daac62d7805d6b9f29bd30dd8a9da
   us-rulespec-2026-10-25-nyc-ch127-title-52: 51c4f297bfcce6f4e54b74c47a07ff8d438076d21f94d2b4ea8a357f0567f755
   us-rulespec-2026-10-25-ssi-poms-public-laws: 4fce914c090b565ccc5eae0780050a04c299bb9dead043bc0f6edf0550ba9c92
+  us-rulespec-2026-10-27-ks-liheap: c8f901852f437b64175224913893c3e313ed29d969a323795de76779b395c4ff
   us-rulespec-2026-10-29-ecfr-section-text: 444c008bdf2afeb149d9f392f0ad64d86f460f2ba69aebc8861f37d87bd48bcb
+  us-rulespec-2026-11-11-cms-w6-federal-guidance: 811d8842d794697389198d187c15e4e05b683f4aa5d9b39d301b7709aa80ec8f
+  us-rulespec-2026-11-14-cms-smd-26-006: 599c335a2aa03b685cb4075e1403c7fe25fcd62666cf7ab911962d25f6e4848b
+  us-rulespec-2026-11-24-tier1-source-text: 5911edf2f757cf4776c019cbb1eeb350b9578c094af26158bbbaa4794b482bba
+  us-rulespec-2026-11-26-medicaid-ce-line-structure: db1d3ebae8b092185b74321318a8f2784a888c1b7d8dd0cf9d6cce7cbfd0859e
+  us-rulespec-2026-12-05-ecfr-273-paragraphs: ce7bc6514505d6e53aa3f42359c1d10ad556da9d990dd748d08af7c6f88c0572
+  us-rulespec-2026-12-08-az-des-ece-standards: 30b2f1aeed0393891e1c361582204f6992d817a61b3575f85f4126b7a7b92254
+  us-rulespec-2026-12-09-co-ccap-mn-msa: dc6dc4c4ba89c21c55cbbf0cc8b5366e6bb627ca53df35a51d6d5150f4d19e47
+  us-rulespec-2026-12-15-ecfr-273-4-stored-text: 8acb6c0ba6c3db52a2cb89b47a212c86817607ba2c3e3639bf22e2b79ac042d9
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
   us-rulespec-snap-2026-07-21: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
 scopes:
@@ -501,6 +510,86 @@ scopes:
           rulespec-us#1365, which re-points those modules' citations, has not landed. The
           first cut in the line after #1365 lands drops the scope and selects its
           replacement scopes.
+      - selector: us-rulespec-2026-10-27-ks-liheap
+        reason: >-
+          Kansas LIHEAP pin release decision recorded in
+          docs/ingest-runs/2026-10-27-ks-liheap-pin-successor.md: this successor of
+          us-rulespec-2026-10-29-ecfr-section-text keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed (checked 2026-10-27). The first cut in the line
+          after #1365 lands drops the scope and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-11-cms-w6-federal-guidance
+        reason: >-
+          CMS wave-6 guidance pin release decision recorded in
+          docs/ingest-runs/2026-11-11-us-rulespec-cms-w6-federal-guidance.md: this successor
+          of us-rulespec-2026-10-27-ks-liheap keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-11). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-24-tier1-source-text
+        reason: >-
+          Tier 1 source text pin release decision recorded in
+          docs/ingest-runs/2026-11-24-us-rulespec-tier1-source-text.md: this successor of
+          us-rulespec-2026-11-11-cms-w6-federal-guidance keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. The re-pointing of the rulespec-us
+          modules that cite it has not landed; rulespec-us#1365 is closed without a merge
+          (checked 2026-11-24). The first cut in the line after that re-pointing lands drops
+          the scope and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-14-cms-smd-26-006
+        reason: >-
+          CMS SMD #26-006 pin release decision recorded in
+          docs/ingest-runs/2026-11-14-us-rulespec-cms-smd-26-006.md: this successor of
+          us-rulespec-2026-11-24-tier1-source-text keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-26). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-26-medicaid-ce-line-structure
+        reason: >-
+          Medicaid community engagement line-structure pin release decision recorded in
+          docs/ingest-runs/2026-11-26-us-rulespec-medicaid-ce-line-structure.md: this successor
+          of us-rulespec-2026-11-14-cms-smd-26-006 keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-30). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-05-ecfr-273-paragraphs
+        reason: >-
+          7 CFR part 273 paragraph pin release decision recorded in
+          docs/ingest-runs/2026-12-05-us-rulespec-ecfr-273-paragraphs.md: this successor of
+          us-rulespec-2026-11-26-medicaid-ce-line-structure keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-05). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-09-co-ccap-mn-msa
+        reason: >-
+          Colorado CCAP and Minnesota MSA pin release decision recorded in
+          docs/ingest-runs/2026-12-09-us-rulespec-co-ccap-mn-msa.md: this successor of
+          us-rulespec-2026-12-08-az-des-ece-standards keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-09). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-15-ecfr-273-4-stored-text
+        reason: >-
+          7 CFR 273.4 stored-text pin release decision recorded in
+          docs/ingest-runs/2026-12-15-us-rulespec-ecfr-273-4-stored-text.md: this successor of
+          us-rulespec-2026-12-09-co-ccap-mn-msa keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-15). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
   - scope: us-mi/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -594,6 +683,86 @@ scopes:
           rulespec-us#1365, which re-points those modules' citations, has not landed. The
           first cut in the line after #1365 lands drops the scope and selects its
           replacement scopes.
+      - selector: us-rulespec-2026-10-27-ks-liheap
+        reason: >-
+          Kansas LIHEAP pin release decision recorded in
+          docs/ingest-runs/2026-10-27-ks-liheap-pin-successor.md: this successor of
+          us-rulespec-2026-10-29-ecfr-section-text keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed (checked 2026-10-27). The first cut in the line
+          after #1365 lands drops the scope and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-11-cms-w6-federal-guidance
+        reason: >-
+          CMS wave-6 guidance pin release decision recorded in
+          docs/ingest-runs/2026-11-11-us-rulespec-cms-w6-federal-guidance.md: this successor
+          of us-rulespec-2026-10-27-ks-liheap keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-11). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-24-tier1-source-text
+        reason: >-
+          Tier 1 source text pin release decision recorded in
+          docs/ingest-runs/2026-11-24-us-rulespec-tier1-source-text.md: this successor of
+          us-rulespec-2026-11-11-cms-w6-federal-guidance keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. The re-pointing of the rulespec-us
+          modules that cite it has not landed; rulespec-us#1365 is closed without a merge
+          (checked 2026-11-24). The first cut in the line after that re-pointing lands drops
+          the scope and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-14-cms-smd-26-006
+        reason: >-
+          CMS SMD #26-006 pin release decision recorded in
+          docs/ingest-runs/2026-11-14-us-rulespec-cms-smd-26-006.md: this successor of
+          us-rulespec-2026-11-24-tier1-source-text keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-26). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-26-medicaid-ce-line-structure
+        reason: >-
+          Medicaid community engagement line-structure pin release decision recorded in
+          docs/ingest-runs/2026-11-26-us-rulespec-medicaid-ce-line-structure.md: this successor
+          of us-rulespec-2026-11-14-cms-smd-26-006 keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-30). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-05-ecfr-273-paragraphs
+        reason: >-
+          7 CFR part 273 paragraph pin release decision recorded in
+          docs/ingest-runs/2026-12-05-us-rulespec-ecfr-273-paragraphs.md: this successor of
+          us-rulespec-2026-11-26-medicaid-ce-line-structure keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-05). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-09-co-ccap-mn-msa
+        reason: >-
+          Colorado CCAP and Minnesota MSA pin release decision recorded in
+          docs/ingest-runs/2026-12-09-us-rulespec-co-ccap-mn-msa.md: this successor of
+          us-rulespec-2026-12-08-az-des-ece-standards keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-09). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-15-ecfr-273-4-stored-text
+        reason: >-
+          7 CFR 273.4 stored-text pin release decision recorded in
+          docs/ingest-runs/2026-12-15-us-rulespec-ecfr-273-4-stored-text.md: this successor of
+          us-rulespec-2026-12-09-co-ccap-mn-msa keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-15). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
   - scope: us-mn/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -689,6 +858,86 @@ scopes:
           rulespec-us#1365, which re-points those modules' citations, has not landed. The
           first cut in the line after #1365 lands drops the scope and selects its
           replacement scopes.
+      - selector: us-rulespec-2026-10-27-ks-liheap
+        reason: >-
+          Kansas LIHEAP pin release decision recorded in
+          docs/ingest-runs/2026-10-27-ks-liheap-pin-successor.md: this successor of
+          us-rulespec-2026-10-29-ecfr-section-text keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed (checked 2026-10-27). The first cut in the line
+          after #1365 lands drops the scope and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-11-cms-w6-federal-guidance
+        reason: >-
+          CMS wave-6 guidance pin release decision recorded in
+          docs/ingest-runs/2026-11-11-us-rulespec-cms-w6-federal-guidance.md: this successor
+          of us-rulespec-2026-10-27-ks-liheap keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-11). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-24-tier1-source-text
+        reason: >-
+          Tier 1 source text pin release decision recorded in
+          docs/ingest-runs/2026-11-24-us-rulespec-tier1-source-text.md: this successor of
+          us-rulespec-2026-11-11-cms-w6-federal-guidance keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. The re-pointing of the rulespec-us
+          modules that cite it has not landed; rulespec-us#1365 is closed without a merge
+          (checked 2026-11-24). The first cut in the line after that re-pointing lands drops
+          the scope and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-14-cms-smd-26-006
+        reason: >-
+          CMS SMD #26-006 pin release decision recorded in
+          docs/ingest-runs/2026-11-14-us-rulespec-cms-smd-26-006.md: this successor of
+          us-rulespec-2026-11-24-tier1-source-text keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-26). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-11-26-medicaid-ce-line-structure
+        reason: >-
+          Medicaid community engagement line-structure pin release decision recorded in
+          docs/ingest-runs/2026-11-26-us-rulespec-medicaid-ce-line-structure.md: this successor
+          of us-rulespec-2026-11-14-cms-smd-26-006 keeps the scope for the same reason as
+          us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-11-30). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-05-ecfr-273-paragraphs
+        reason: >-
+          7 CFR part 273 paragraph pin release decision recorded in
+          docs/ingest-runs/2026-12-05-us-rulespec-ecfr-273-paragraphs.md: this successor of
+          us-rulespec-2026-11-26-medicaid-ce-line-structure keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-05). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-09-co-ccap-mn-msa
+        reason: >-
+          Colorado CCAP and Minnesota MSA pin release decision recorded in
+          docs/ingest-runs/2026-12-09-us-rulespec-co-ccap-mn-msa.md: this successor of
+          us-rulespec-2026-12-08-az-des-ece-standards keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-09). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-15-ecfr-273-4-stored-text
+        reason: >-
+          7 CFR 273.4 stored-text pin release decision recorded in
+          docs/ingest-runs/2026-12-15-us-rulespec-ecfr-273-4-stored-text.md: this successor of
+          us-rulespec-2026-12-09-co-ccap-mn-msa keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-15). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
   - scope: us-ny/statute/2026-07-06-ny-tax-article22-core-us-ny-sections-tax-601-tax-606-tax-614-tax-615-tax-616
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"

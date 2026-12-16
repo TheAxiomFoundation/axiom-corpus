@@ -184,16 +184,13 @@ references are source evidence, not OCR text or an executable formula.
 
 Appendix and section bodies keep table captions as a block before the table's
 rows (`Table No. 1—Residual Functional Capacity: ...` in appendix 2 to subpart P
-of part 404, `Table 1—For Employees` in 20 CFR 404.1592). Both body renderers wrap
+of part 404, `Table 1—For Employees` in 20 CFR 404.1592). The shared renderer wraps
 each caption in `[Table caption: …]`. The anchor scanner masks the complete
 marked line with equal-length spaces before finding paragraph heads, so caption
 labels never create paragraph anchors and offsets still refer to the original
 body. Plain body text gives the scanner no way to distinguish a caption's
 paragraph-like label from a paragraph head. A prefix alone cannot exclude labels after dashes or sentence
-punctuation inside a caption. The marker follows the bracketed evidence convention
-of `[Official formula image: …]`: apart from whitespace and `|` cell separators,
-rendering adds only caption blocks and their marker characters to ordinary
-body text and preserves every source character within each caption.
+punctuation inside a caption. The marker preserves the source text of the caption.
 
 An image caption, `TCAP` above an image or `BCAP` below one, becomes
 `[Image caption: …]`, and the scanner masks it the same way. 29 CFR 2530.210
@@ -201,37 +198,41 @@ captions a diagram `(i) Comprehensive diagram. (No. 6)` right after paragraph
 (h), where an unmarked `(i)` would read as paragraph (i). The image itself gets
 an `[Official source image: …]` marker in appendices only.
 
-Both body renderers read a `<br/>` as a word break, so `means<br/>less` becomes
+The renderer reads a `<br/>` as a word break, so `means<br/>less` becomes
 `means less`. A break directly after a hyphen preserves the join and the hyphen:
 `Occupa-<br/>tion` becomes `Occupa-tion`, and `1954-<br/>Apr.` becomes `1954-Apr.`.
 Adjacent block children (`P`, `FP`, any `FP-*`, `PSPACE`, `HED`, `HD1`–`HD3`, `LI`,
 `DIV` and every block element listed below) separate words, while inline markup
 still joins (`FEV<sub>1</sub>` becomes `FEV1`).
 
-Sections and appendices render each of these block elements as one block, in
-document order:
+Sections and appendices keep these blocks in document order.
 
-- paragraphs: `P`, `PSPACE`, `FP` and their indent and flush variants, such as
-  `FP-2`, `FP1-2`, `FP2-3`, `P-3`, `P1`, `P-DASH`, `FRP` and `FRP0`;
-- headings: `HED`, `HED1` and `HD1`–`HD5`, and the `SECHD`, `PARTHD` and
-  `DOCKETHD` headings of some appendices and forms;
-- notes codified with the section: section and paragraph authority citations
+- Paragraphs include `P`, `PSPACE`, `FP` and their indent and flush variants,
+  such as `FP-2`, `FP1-2`, `FP2-3`, `P-3`, `P1`, `P-DASH`, `FRP` and `FRP0`.
+- Headings include `HED`, `HED1` and `HD1`–`HD5`, plus `SECHD`, `PARTHD` and
+  `DOCKETHD` in some appendices and forms.
+- Codified notes include section and paragraph authority citations
   (`SECAUTH`, `PARAUTH`), OMB approval statements (`APPRO`) and the names that
-  sign an extract (`NAME`);
-- leader-dot worksheets (`LDRWK`): one line per entry, its label (`FL-2`) and
-  each figure (`LDRFIG`) separated by ` | ` as table cells are, so 26 CFR
-  1.661(c)-2 reads `Dividends | $10,000`;
-- two-column lists (`SCOL2`): one item (`LI`) per line;
-- image captions, marked as above.
+  sign an extract (`NAME`).
+- Leader-dot worksheets (`LDRWK`) put each entry on its own line and separate
+  the label (`FL-2`) and figures (`LDRFIG`) with ` | `. In 26 CFR 1.661(c)-2
+  one entry reads `Dividends | $10,000`.
+- Two-column lists (`SCOL2`) put each item (`LI`) on its own line.
+- Image captions use the markers above.
 
-Any other element is a container. Its children render in order, and text written
-directly in it, with any inline markup, renders as a block between theirs, so an
-unfamiliar element never hides text. An element first read this way that holds a
-block element (a paragraph, table, formula or image) renders as a container too,
-so the blocks inside it render as before: 7 CFR 58.148's approval note holds a
-footnote paragraph, which keeps its own block after the note's text. A caption
-inside a formula (`MATH`) renders as an image caption beside the formula's
-transcription or marker, as in 49 CFR 178.705.
+An unfamiliar element acts as a container. Its own text and inline markup
+form a block wherever a child block interrupts them. A newly supported element
+that contains a paragraph, table, formula or image also acts as a container.
+A caption inside a formula (`MATH`) appears beside the formula's transcription
+or marker, as in 49 CFR 178.705.
+
+A superscript followed by an empty footnote reference, `<SU>1</SU><FTREF/>`,
+prints as `[1]` even in a list or a run of bare text. Ordinary superscripts
+stay plain. A leading superscript in a footnote's first paragraph gets brackets
+only when its number matches a reference. Footnotes (`FTNT`) follow the last
+body block in source order, before trailing editorial notes (`EDNOTE`). In
+7 CFR 58.148 the approval statement keeps its `[1]` reference and the matching
+footnote gets its own block.
 
 The renderer leaves out the provision's heading (`HEAD`), its bracketed source
 note (`CITA`) and an `XREF`'s own text. An `XREF` is the eCFR's notice of a
@@ -243,12 +244,10 @@ they stay, as the editorial notes (`EDNOTE`, `EFFDNOT`) already did. These
 rendering rules also apply to part appendices and preserve their path, parent,
 level, ordinal and metadata.
 
-Sections took captions and word breaks after the appendices did, and the block
-elements above after both (#942). Locked scopes keep the exact text their
-extraction produced: earlier sections drop captions and join words across
-`<br/>`, the part 404 appendices from #828 keep plain captions, and every scope
-before #942 lacks the text of those block elements. Successor extractions pick
-up the current rules.
+Locked scopes retain the text of their original extraction. Older sections
+can lack captions or join words across `<br/>`. The part 404 appendices from
+#828 keep plain captions. Scopes missing blocks restored in #942 need
+successor extractions to include them.
 
 When an inventory lists a supported appendix absent from the retained XML,
 the existing structure-only fallback preserves its source identity with
@@ -267,12 +266,10 @@ ordinary section-only recovery. Preserve appendix artifacts and use an
 appendix-aware inventory/extraction workflow for a separate run instead; these
 recovery scripts do not certify an appendix replay as complete.
 
-Sections and appendices render the same body for content without images.
-Non-math image capture and its markers stay appendix-only, even in an
-appendix-enabled run, and sections keep formula-only image capture. A `MATH`
-element inside a paragraph, heading or table cell still renders no marker (none
-of the 2,566 `MATH` elements in the 2026-10-29 eCFR sits there); standalone
-`MATH` transcription and markers remain supported.
+Sections capture only formula images, even in an appendix-enabled run.
+Appendices also capture and mark non-math images. Standalone `MATH` elements
+keep their transcription or marker. A formula inside a flattened paragraph,
+heading or table cell still has no marker.
 
 The retained 20 CFR 416 source remains a 622-entry inventory by default, and its
 approved 14-record deeming slice reproduces the prior producer's bytes. The

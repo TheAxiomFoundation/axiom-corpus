@@ -74,11 +74,13 @@ _REPEALED_CLAUSE = re.compile(rf"\brepealed {_ON}{_DATE}", re.IGNORECASE)
 _OPERATIVE_CLAUSE = re.compile(rf"(?<![A-Za-z])operative {_ON}{_DATE}", re.IGNORECASE)
 PICKER_COMMAND_PREFIX = "selectFromMultiples:"
 VIEW_STATE_FIELD = "javax.faces.ViewState"
-# A submission field name, or a row-indexed picker command such as
-# ``selectFromMultiples:j_idt139:1:j_idt141`` (one per listed version). The picker's
-# navigation commands, such as ``selectFromMultiples:addMyFavTitle``, have no row index.
+# A whole submission field name (``op_section``, not the end of ``#top_section``), or
+# a row-indexed picker command such as ``selectFromMultiples:j_idt139:1:j_idt141`` (one
+# per listed version). The picker's navigation commands, such as
+# ``selectFromMultiples:addMyFavTitle``, have no row index.
 _VERSION_MARKER_RE = re.compile(
-    rf"op_(?:statues|chapter|section)|{re.escape(PICKER_COMMAND_PREFIX)}(?:[\w-]+:)+\d+:"
+    r"(?<!\w)op_(?:statues|chapter|section)(?!\w)"
+    rf"|{re.escape(PICKER_COMMAND_PREFIX)}(?:[\w-]+:)+\d+:"
 )
 
 

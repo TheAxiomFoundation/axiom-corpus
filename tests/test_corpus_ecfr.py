@@ -633,9 +633,9 @@ def test_extract_ecfr_preserves_ordinary_section_body_and_formula_only_capture(
     assert report.coverage.complete
     records = load_provisions(report.provisions_path)
     # The table keeps its caption and breaks the word at <br/>. Since #942 sections
-    # keep HD1-HD3 text, read as appendices read it; non-formula images stay out.
+    # keep HD1-HD3 text. The nested paragraph keeps its own block.
     assert records[1].body.split("\n\n") == [
-        "Retained HED", "Legacy omitted HD1 Nested paragraph", "Legacy omitted HD2",
+        "Retained HED", "Legacy omitted HD1", "Nested paragraph", "Legacy omitted HD2",
         "Legacy omitted HD3", "Paragraph text", "[Table caption: Table 1 [In dollars]]",
         "Table text", "[Official formula image: ecfr/graphics/ER07OC94.022.png]",
     ]

@@ -9,11 +9,11 @@ before the fix.
 Invariants checked here, for the fixtures and for generated units:
 
 - Completeness and document order: every text node of a unit reaches the body
-  exactly once, in document order, except text under HEAD (the heading field)
+  exactly once, in print order, except text under HEAD (the heading field)
   and CITA (the source note), and an XREF's own text (the eCFR's link to a
   pending amendment, correction or delay; a block element inside it renders).
 - Only gains: every block the previous renderer produced appears unchanged, in
-  the same order, in the new body (a differential against a frozen copy of it).
+  the same order, after accounting for the publisher’s footnote layout.
 - Model: the body's blocks equal those of an independent model of the rendering
   rules (paragraphs, headings, notes, worksheets, lists, captions, runs).
 - Conservation: remove caption markers, ``|`` separators and whitespace, and a body
@@ -214,10 +214,45 @@ def _sentinel_copy(elem: ET.Element) -> tuple[ET.Element, list[int], set[int]]:
     return clone, kept, excluded
 
 
+def _printed_footnotes(elem: ET.Element) -> ET.Element:
+    """Put the two live fixtures with notes in print order for the legacy checks.
+
+    Both end without an EDNOTE. Detached FTREFs do not label any note.
+    The list's ordinary superscripts in 1.613-2 must stay unbracketed.
+    """
+    if elem.find(".//FTNT") is None:
+        return elem
+    printed = copy.deepcopy(elem)
+    notes = list(printed.iter("FTNT"))
+    references = set()
+    for parent in printed.iter():
+        for index, child in enumerate(parent):
+            if child.tag == "FTREF" and index:
+                mark = parent[index - 1]
+                assert mark.tag == "SU"
+                references.add(mark.text)
+                mark.text = f"[{mark.text}]"
+    for note in notes:
+        label = note.find("P/SU")
+        if label is not None and label.text in references:
+            label.text = f"[{label.text}]"
+    for parent in list(printed.iter()):
+        for note in parent.findall("FTNT"):
+            assert not (note.tail or "").strip()
+            parent.remove(note)
+    printed.extend(notes)
+    return printed
+
+
 def _assert_complete(elem: ET.Element, *, appendix: bool) -> None:
     clone, kept, excluded = _sentinel_copy(elem)
     body = ecfr._section_body(clone, appendix=appendix)
     found = [int(match, 16) for match in _SENTINEL.findall(body)]
+    if clone.find(".//FTNT") is not None:
+        ordered = _source_text(_printed_footnotes(clone))
+        printed = [int(match, 16) for match in _SENTINEL.findall(ordered)]
+        assert sorted(printed) == kept
+        kept = printed
     assert not set(found) & excluded, "HEAD, CITA or XREF text reached the body"
     assert found == kept, "a text node is missing, repeated or out of document order"
 
@@ -232,7 +267,7 @@ def _blocks(body: str) -> list[str]:
 
 
 def _assert_only_gains(elem: ET.Element, *, appendix: bool) -> None:
-    before = _blocks(_legacy_section_body(elem, appendix=appendix))
+    before = _blocks(_legacy_section_body(_printed_footnotes(elem), appendix=appendix))
     after = _blocks(ecfr._section_body(elem, appendix=appendix))
     assert _is_subsequence(before, after), "a block of the previous body changed or moved"
 
@@ -545,8 +580,8 @@ def test_note_holding_a_paragraph_keeps_that_paragraph_as_its_own_block():
     elem = _fixture("7-cfr-58-148.xml")
 
     assert _blocks(ecfr._section_body(elem))[-2:] == [
-        "(Approved by the Office of Management and Budget under OMB control number 0583-0047) 1",
-        "1 Editorial Note: See table appearing in § 58.100 for correct OMB control number.",
+        "(Approved by the Office of Management and Budget under OMB control number 0583-0047) [1]",
+        "[1] Editorial Note: See table appearing in § 58.100 for correct OMB control number.",
     ]
     _assert_complete(elem, appendix=False)
     _assert_only_gains(elem, appendix=False)
@@ -916,3 +951,52 @@ def test_labeled_image_captions_preserve_paragraph_anchors(captions, appendix):
         (anchor_path, label, _without_caption_blocks(text))
         for anchor_path, label, text in _anchors(body, path)
     ] == _anchors(ecfr._section_body(stripped, appendix=appendix), path)
+
+
+@settings(max_examples=150, deadline=None)
+@given(
+    blocks=st.lists(
+        st.tuples(
+            st.sampled_from(["LI", "HD1", "HD5", "TCAP", "BCAP", "FL-2", "UNKNOWN", ""]),
+            _word, st.booleans(), st.sampled_from(["", " ", "\n"]),
+        ),
+        min_size=1, max_size=8,
+    ),
+    appendix=st.booleans(),
+)
+def test_mixed_footnote_blocks(blocks, appendix):
+    """A reference stays with its text. Only the notes move, in source order."""
+    source = ["<DIV8><HEAD>Heading</HEAD><XREF>Link</XREF>"]
+    expected = []
+    notes = []
+    for number, (tag, word, inside, gap) in enumerate(blocks, 1):
+        mark = f"<SU>{number}</SU>{gap}<FTREF/>"
+        text = f"{word}<SU>14</SU>C{mark}"
+        printed = f"{word}14C[{number}]"
+        note = f"<FTNT><P><SU>{number}</SU> note {word}</P></FTNT>"
+        notes.append(f"[{number}] note {word}")
+        if inside:
+            text += note + "tail"
+            printed += " tail" if gap else "tail"
+        if tag:
+            text = f"<{tag}>{text}</{tag}>"
+        if tag == "LI":
+            text = f"<SCOL2>{text}<LI>Last</LI></SCOL2>"
+            printed += "\nLast"
+        elif tag == "FL-2":
+            text = f"<LDRWK>{text}<LDRFIG>42</LDRFIG></LDRWK>"
+            printed += " | 42"
+        elif tag in {"TCAP", "BCAP"}:
+            printed = f"[Image caption: {printed}]"
+        source.append(text)
+        if not inside:
+            source.append(note)
+        # A paragraph ends each bare run and must precede even a nested note.
+        source.append("<P>After</P>")
+        expected.extend([printed, "After"])
+    source.append("<CITA>Source</CITA><EDNOTE><P>End</P></EDNOTE></DIV8>")
+    elem = ET.fromstring("".join(source))
+    before = ET.tostring(elem)
+    body = ecfr._section_body(elem, appendix=appendix)
+    assert _blocks(body) == [*expected, *notes, "End"]
+    assert ET.tostring(elem) == before

@@ -26,6 +26,7 @@ import yaml
 
 from axiom_corpus.corpus import documents
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.resolver import fetch_locked_file
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "manifests/us-mn-state-benefits-w7-manual.yaml"
@@ -49,6 +50,11 @@ def main() -> None:
         unknown = set(retained) - {d["source_id"] for d in data["documents"]}
         if unknown:
             raise SystemExit(f"unknown source ids: {sorted(unknown)}")
+        # A retained file may be a locked source (this scope's own or another's); fetch it
+        # before extract_official_documents reads its local_path. Only the file named is
+        # fetched, so a directory value fetches nothing.
+        for path in retained.values():
+            fetch_locked_file(Path(path).absolute())
         for entry in data["documents"]:
             if entry["source_id"] in retained:
                 entry["local_path"] = str(Path(retained[entry["source_id"]]).resolve())
