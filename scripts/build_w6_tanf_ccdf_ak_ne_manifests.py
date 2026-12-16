@@ -2052,7 +2052,7 @@ for _row, _sec in (
         "(extract-california-codes --only-title WIC, pubinfo_2025.zip of 2026-10-05)",
     )
 
-CORPUS_ROOT = Path("/Users/pavelmakarchuk/axiom-corpus/data/corpus")
+CORPUS_ROOT = REPO_ROOT / "data/corpus"
 
 
 def _scope_paths(scope: str, cache: dict[str, set[str]]) -> set[str]:

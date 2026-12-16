@@ -33,10 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_AS_OF = "2026-10-06"
 RUN_NOTE = "docs/ingest-runs/2026-10-06-w6-benefits.md"
 DECISIONS_CSV = ROOT / "docs/ingest-runs/2026-10-06-w6-benefits-decisions.csv"
-DEFAULT_WORK_ORDER = Path(
-    "/Users/pavelmakarchuk/axiom-corpus-worktrees/bundle-gaps/docs/coverage/"
-    "program-bundle-gaps-2026-10-06/wave6/benefits.csv"
-)
+DEFAULT_WORK_ORDER = ROOT / "docs/coverage/program-bundle-gaps-2026-10-06/wave6/benefits.csv"
 DISCOVERED_VIA = "axiom.org program-bundle gap list 2026-10-06 (wave 6, group benefits, row {rows})"
 
 

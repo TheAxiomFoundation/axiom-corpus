@@ -997,10 +997,7 @@ def main() -> None:
     parser.add_argument(
         "--rows-csv",
         type=Path,
-        default=Path(
-            "/Users/pavelmakarchuk/axiom-corpus-worktrees/bundle-gaps/docs/coverage/"
-            "program-bundle-gaps-2026-10-06/wave6/tanf-ccdf-nh-wy.csv"
-        ),
+        default=ROOT / "docs/coverage/program-bundle-gaps-2026-10-06/wave6/tanf-ccdf-nh-wy.csv",
     )
     parser.add_argument("--queue", action="store_true", help="write the queue families from the decisions file")
     args = parser.parse_args()
