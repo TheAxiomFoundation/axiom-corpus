@@ -3,8 +3,8 @@
 The 2026-09-13 Utah CMS state-plan approval documents include training slides scanned
 turned a quarter counter-clockwise. Tesseract read them as upside-down text: page 21 of
 UT-14-0007-MM came out "(uas)pjiy usoqun sjuerddy" for "Applicant's Unborn Child(ren)".
-With ``ocr_orientation`` (the default) such a page is turned upright before it is read,
-and a page Tesseract finds upright is read exactly as before.
+With ``ocr_orientation: true`` such a page is turned upright before it is read, and a
+page Tesseract finds upright is read exactly as before. The setting is off by default.
 
 Invariants (property tests below, real Tesseract where marked):
 - The page turn is an exact pixel permutation: turning by d then by 360-d gives back the
@@ -261,6 +261,7 @@ def _confident(words: int, junk: int = 20) -> tuple[float, ...]:
     return tuple([95.0] * words + [40.0] * junk)
 
 
+UPRIGHT = {"ocr": True, "ocr_orientation": True}
 GOOD = _confident(40)
 BAD = _confident(2, junk=30)
 
@@ -270,9 +271,10 @@ def _read(monkeypatch, fake, extraction):
     return _ocr_pixmap_text(_page_pixmap(), extraction=extraction)
 
 
-def test_without_the_setting_the_page_is_read_once_as_rendered(monkeypatch):
+@pytest.mark.parametrize("extraction", [{"ocr": True}, {"ocr": True, "ocr_orientation": False}])
+def test_without_the_setting_the_page_is_read_once_as_rendered(monkeypatch, extraction):
     fake = FakeTesseract(OSD_TURN_90, {"page.png": ("as rendered\n", BAD)})
-    assert _read(monkeypatch, fake, {"ocr": True, "ocr_orientation": False}) == "as rendered\n"
+    assert _read(monkeypatch, fake, extraction) == "as rendered\n"
     assert [command[2:] for command in fake.commands] == [["stdout", "-l", "eng"]]
 
 
@@ -282,9 +284,9 @@ def test_without_the_setting_the_page_is_read_once_as_rendered(monkeypatch):
 def test_an_upright_or_unjudged_page_gets_exactly_the_read_without_the_setting(monkeypatch, osd):
     extraction = {"ocr": True, "ocr_language": "deu", "ocr_psm": 6}
     off = FakeTesseract(osd, {"page.png": ("as rendered\n", BAD)})
-    without = _read(monkeypatch, off, {**extraction, "ocr_orientation": False})
+    without = _read(monkeypatch, off, extraction)
     on = FakeTesseract(osd, {"page.png": ("as rendered\n", BAD)})
-    assert _read(monkeypatch, on, extraction) == without == "as rendered\n"
+    assert _read(monkeypatch, on, {**extraction, "ocr_orientation": True}) == without == "as rendered\n"
     read_without = off.commands[0][2:]
     assert read_without == ["stdout", "-l", "deu", "--psm", "6"]
     assert on.commands[-1][2:] == read_without
@@ -298,7 +300,7 @@ def test_a_turned_page_is_read_upright_when_that_reads_better(monkeypatch, turn)
         OSD_TURN_90.replace("Rotate: 90", f"Rotate: {turn}"),
         {"page.png": ("upside down\n", BAD), f"turned-{turn}.png": ("upright\n", GOOD)},
     )
-    assert _read(monkeypatch, fake, {"ocr": True}) == "upright\n"
+    assert _read(monkeypatch, fake, UPRIGHT) == "upright\n"
     turned = _rotate_pixmap_clockwise(_page_pixmap(), turn).tobytes("png")
     assert fake.images[f"turned-{turn}.png"] == turned
     assert fake.read_images() == ["page.png", f"turned-{turn}.png"]
@@ -309,7 +311,7 @@ def test_a_turn_that_does_not_read_better_is_not_kept(monkeypatch):
         OSD_TURN_90.replace("Rotate: 90", "Rotate: 180"),
         {"page.png": ("as rendered\n", GOOD), "turned-180.png": ("turned\n", BAD)},
     )
-    assert _read(monkeypatch, fake, {"ocr": True}) == "as rendered\n"
+    assert _read(monkeypatch, fake, UPRIGHT) == "as rendered\n"
     assert fake.read_images() == ["page.png", "turned-180.png"]
 
 
@@ -325,7 +327,7 @@ def test_the_other_side_is_tried_when_detection_names_the_wrong_side(monkeypatch
             f"turned-{other}.png": ("upright\n", _confident(216)),
         },
     )
-    assert _read(monkeypatch, fake, {"ocr": True}) == "upright\n"
+    assert _read(monkeypatch, fake, UPRIGHT) == "upright\n"
     assert fake.read_images() == ["page.png", f"turned-{turn}.png", f"turned-{other}.png"]
 
 
@@ -345,7 +347,7 @@ def test_only_a_detected_quarter_clockwise_turn_wins_a_tie(monkeypatch, turn, ke
     for candidate in (90, 180, 270):
         reads[f"turned-{candidate}.png"] = ("turned\n", _confident(60))
     fake = FakeTesseract(OSD_TURN_90.replace("Rotate: 90", f"Rotate: {turn}"), reads)
-    assert _read(monkeypatch, fake, {"ocr": True}) == kept
+    assert _read(monkeypatch, fake, UPRIGHT) == kept
 
 
 def test_two_upside_down_reads_do_not_tie(monkeypatch):
@@ -360,7 +362,7 @@ def test_two_upside_down_reads_do_not_tie(monkeypatch):
             "turned-90.png": ("upright\n", _confident(88, junk=30)),
         },
     )
-    assert _read(monkeypatch, fake, {"ocr": True}) == "upright\n"
+    assert _read(monkeypatch, fake, UPRIGHT) == "upright\n"
     assert fake.read_images() == ["page.png", "turned-270.png", "turned-90.png"]
 
 
@@ -383,7 +385,7 @@ def test_recorded_reads_take_the_turn_the_sweep_chose(monkeypatch, page):
         for turn, confidences in page["reads"].items()
     }
     fake = FakeTesseract(osd, reads)
-    assert _read(monkeypatch, fake, {"ocr": True}) == f"turn {page['turn']}\n", page["why"]
+    assert _read(monkeypatch, fake, UPRIGHT) == f"turn {page['turn']}\n", page["why"]
 
 
 @pytest.mark.parametrize("value", ["yes", 1, None, "true"])
@@ -496,7 +498,7 @@ def upright_page(one_tesseract_thread):
     page = document.new_page(width=432, height=288)
     page.insert_textbox(fitz.Rect(36, 36, 396, 252), PARAGRAPH * 2, fontsize=11, fontname="tiro")
     pixmap = page.get_pixmap(dpi=200, alpha=False)
-    return pixmap, _ocr_pixmap_text(pixmap, extraction={"ocr": True, "ocr_orientation": False})
+    return pixmap, _ocr_pixmap_text(pixmap, extraction={"ocr": True})
 
 
 def _turn_of(pixmap) -> int:
@@ -510,7 +512,7 @@ def _turn_of(pixmap) -> int:
 def test_an_upright_page_reads_exactly_as_without_the_setting(upright_page):
     pixmap, without = upright_page
     assert _turn_of(pixmap) == 0
-    assert _ocr_pixmap_text(pixmap, extraction={"ocr": True}) == without
+    assert _ocr_pixmap_text(pixmap, extraction=UPRIGHT) == without
     assert "legally responsible relative" in " ".join(without.split())
 
 
@@ -520,11 +522,11 @@ def test_a_turned_page_reads_as_the_upright_page(upright_page, degrees):
     pixmap, without = upright_page
     turned = _rotate_pixmap_clockwise(pixmap, degrees)
     assert _turn_of(turned) == 360 - degrees
-    assert _ocr_pixmap_text(turned, extraction={"ocr": True}) == without
+    assert _ocr_pixmap_text(turned, extraction=UPRIGHT) == without
 
 
 
-# Pages of the 2026-09-13 CMS state-plan scopes (docs/ingest-runs/2026-10-13-ocr-page-orientation.md).
+# Pages of the 2026-09-13 CMS state-plan scopes.
 CMS_SOURCES = Path(__file__).resolve().parents[1] / "data/corpus/sources"
 
 
@@ -538,8 +540,8 @@ def _cms_page(state: str, plan: str, name: str, number: int) -> fitz.Pixmap:
 
 
 def _reads(pixmap) -> tuple[str, str]:
-    on = _ocr_pixmap_text(pixmap, extraction={"ocr": True})
-    off = _ocr_pixmap_text(pixmap, extraction={"ocr": True, "ocr_orientation": False})
+    on = _ocr_pixmap_text(pixmap, extraction=UPRIGHT)
+    off = _ocr_pixmap_text(pixmap, extraction={"ocr": True})
     return " ".join(on.split()), " ".join(off.split())
 
 

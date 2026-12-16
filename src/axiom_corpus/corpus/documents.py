@@ -5013,7 +5013,7 @@ def _pdf_ocr_dpi(extraction: dict[str, Any]) -> int:
 
 
 def _pdf_ocr_orientation(extraction: dict[str, Any]) -> bool:
-    value = extraction.get("ocr_orientation", True)
+    value = extraction.get("ocr_orientation", False)
     if not isinstance(value, bool):
         raise ValueError(f"ocr_orientation must be true or false, not {value!r}")
     return value
@@ -5035,14 +5035,14 @@ def _ocr_pdf_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
 
 
 def _ocr_pixmap_text(pixmap: Any, *, extraction: dict[str, Any]) -> str:
-    """OCR of a rendered page, read upright when it was scanned sideways or upside down.
+    """OCR of a rendered page, read upright on request when it was scanned turned.
 
     Tesseract's layout analysis reads a page turned a quarter clockwise (its vertical-text
     detection turns the lines back) but reads a page turned a quarter counter-clockwise,
     or upside down, as upside-down text: "(uas)pjiy usoqun sjuerddy" for "Applicant's
     Unborn Child(ren)" on a sideways slide in the Utah 14-0007-MM approval document.
 
-    With ``ocr_orientation`` (the default), Tesseract's orientation detection runs first
+    With ``ocr_orientation: true``, Tesseract's orientation detection runs first
     (_tesseract_page_turn). A page it finds upright, or cannot judge, is read with exactly
     the command and image used without the setting. Otherwise detection is only a
     proposal: it names upright CMS letterheads "Rotate: 180" at confidence 19, and the
@@ -5051,6 +5051,9 @@ def _ocr_pixmap_text(pixmap: Any, *, extraction: dict[str, Any]) -> str:
     the turned read replaces the read as rendered only when it reads better
     (_turned_read_is_better). Detection sometimes names the wrong side of a sideways page,
     so when a quarter turn is not kept the opposite quarter turn is tried too.
+
+    The setting is off by default. Its thresholds were measured on English pages only, and
+    detection needs Tesseract's ``osd`` model, whose absence stops the extraction.
     """
     language = str(extraction.get("ocr_language") or "eng")
     page_segmentation_mode = extraction.get("ocr_psm")
@@ -5178,7 +5181,7 @@ def _tesseract_osd_turn(image_path: Path, *, min_characters: int | None) -> int 
 
 
 # The read-quality gate, set from four-way reads of the 1,552 English pages the
-# 2026-10-13 orientation sweep picked (docs/ingest-runs/2026-10-13-ocr-page-orientation.md).
+# 2026-10-13 orientation sweep picked.
 # A word Tesseract reads at _OCR_CONFIDENT_WORD or more counts as read: upside-down text
 # yields many junk words at 50-60. A turned read must hold _OCR_TURN_MIN_RATIO times the
 # read words of the read as rendered and _OCR_TURN_MIN_GAIN more; the sideways Utah
