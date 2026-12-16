@@ -156,6 +156,31 @@ def build_ingest_manifest(
     return manifest
 
 
+# A path on one machine: a home, scratch or mounted-volume root, `~/...`,
+# `$HOME`, `$TMPDIR` or a `file:` URL. A root inside a longer path or a web
+# address (`data/tmp/x`, `https://example.org/home`) is not one.
+_LOCAL_PATH = re.compile(
+    r"(?<![\w./:>-])"
+    r"(?:/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media)\b"
+    r"|~[\w.-]*/|\$\{?(?:HOME|TMPDIR)\b|file:/)[^\s'\"]*"
+)
+
+
+def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
+    """Each (field, path) where a manifest names a path on one machine."""
+    if isinstance(value, dict):
+        return [
+            found
+            for key, item in value.items()
+            for found in manifest_local_paths(item, f"{field}.{key}" if field else str(key))
+        ]
+    if isinstance(value, list):
+        return [found for item in value for found in manifest_local_paths(item, field)]
+    if isinstance(value, str):
+        return [(field, match.group()) for match in _LOCAL_PATH.finditer(value)]
+    return []
+
+
 def sign_ingest_manifest(
     payload: dict[str, Any],
     *,
@@ -170,6 +195,14 @@ def sign_ingest_manifest(
         raise ValueError(
             "Cannot sign an ingest manifest with non-canonical generator state: "
             + " ".join(provenance_issues)
+        )
+    local_paths = manifest_local_paths(signed)
+    if local_paths:
+        raise ValueError(
+            "A signed manifest is public, so it can't name a path on this machine: "
+            + "; ".join(f"`{field}` has `{path}`" for field, path in local_paths)
+            + ". Write a repository file by its path in the repository, and anything"
+            " else as a placeholder such as `<scratch>`."
         )
     signed["signature"] = {
         "algorithm": INGEST_MANIFEST_SIGNATURE_ALGORITHM,

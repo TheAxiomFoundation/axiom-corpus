@@ -91,6 +91,9 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
 - After an ingest, `sign-ingest-manifest ... --lock --push` writes the scope's
   lock and uploads its new objects; commit the lock with the signed manifest.
   Never `git add -f` corpus files.
+- `--command` is public once signed. Write a repository file by its path in the
+  repository, and anything else as a placeholder such as `<scratch>`. The signer
+  refuses a path on your machine.
 - An ingest you were asked to do includes `corpus push` of its own new objects
   (Max, 2026-09-30). They are content-addressed and write-once under R2
   `objects/sha256/`: an upload never overwrites an object and publishes
