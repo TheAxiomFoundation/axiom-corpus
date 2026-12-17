@@ -6,18 +6,27 @@ was dropped. Each fixture under ``tests/fixtures/ecfr_section_text`` is a live e
 unit holding one such element type (see its README); each fixture test failed
 before the fix.
 
-Invariants checked here, for the fixtures and for generated units:
+Scope: the 34 fixtures and the generated grammar below, not arbitrary XML.
+The grammar combines runs, wrappers, simple lists, worksheets, formulas,
+captions and single-level tables. A separate generator puts mixed text and
+tails in flat paragraphs, headings, captions, cells and newly read containers.
+It checks character order, not block identity. For example,
+<P>One<P-2>Two</P-2>Three</P> intentionally changes OneTwoThree to One Two Three.
+As on main, non-cell content and tails in TABLE can disappear, nested cells
+can repeat, and XREF in a flattened paragraph can retain its link text.
+
+Invariants within that scope:
 
 - Completeness and document order: every text node of a unit reaches the body
   exactly once, in print order, except text under HEAD (the heading field)
   and CITA (the source note), and an XREF's own text (the eCFR's link to a
   pending amendment, correction or delay; a block element inside it renders).
-- Only gains: every block the previous renderer produced appears unchanged, in
-  the same order, after accounting for the publisher’s footnote layout.
+- Only gains: for the fixtures and _units grammar, the frozen renderer's
+  blocks are a subsequence after accounting for the publisher's footnote layout.
 - Model: the body's blocks equal those of an independent model of the rendering
   rules (paragraphs, headings, notes, worksheets, lists, captions, runs).
-- Conservation: remove caption markers, ``|`` separators and whitespace, and a body
-  equals the unit's source text in document order, less the same exclusions.
+- Conservation: for _units, remove image markers, caption markup, cell
+  separators and whitespace to recover the retained characters in order.
 - Agreement: sections and appendices render the same body for content without
   images.
 - Caption isolation: image captions never add, remove or change a paragraph anchor.
@@ -32,7 +41,7 @@ from collections.abc import Mapping
 from pathlib import Path
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 import axiom_corpus.corpus.ecfr as ecfr
@@ -573,6 +582,31 @@ def test_formula_captions_render_beside_their_formula_markers(name, expected):
         _assert_only_gains(elem, appendix=appendix)
 
 
+@settings(deadline=None)
+@given(
+    wrapper=st.sampled_from(["P", "HED", "FP-2", "PSPACE", "EDNOTE", "TABLE"]),
+    appendix=st.booleans(),
+    verified=st.booleans(),
+)
+@example(wrapper="P", appendix=False, verified=True)
+@example(wrapper="P", appendix=False, verified=False)
+@example(wrapper="P", appendix=True, verified=True)
+@example(wrapper="P", appendix=True, verified=False)
+def test_flattened_formula_images(wrapper, appendix, verified):
+    """A MATH image keeps its formula identity through every flattened descendant."""
+    image = '<img src="/graphics/er01ap04.000.gif"/>'
+    content = f"<TR><TD>{image}</TD></TR>" if wrapper == "TABLE" else image
+    wrapped = f"<{wrapper}>{content}</{wrapper}>"
+    transcriptions = {"ER01AP04.000": "A + B"} if verified else {}
+    expected = (
+        "Formula (ER01AP04.000, verified official image): A + B"
+        if verified else "[Official formula image: ecfr/graphics/ER01AP04.000.png]"
+    )
+    for nested in (wrapped, wrapped + image, image + wrapped):
+        elem = ET.fromstring(f"<DIV8><MATH>{nested}</MATH></DIV8>")
+        assert ecfr._section_body(elem, transcriptions, appendix=appendix) == expected
+
+
 def test_note_holding_a_paragraph_keeps_that_paragraph_as_its_own_block():
     # 7 CFR 58.148's approval note holds an editorial footnote paragraph, which the
     # previous renderer already gave a block of its own; the note now renders as a
@@ -652,6 +686,41 @@ def test_labeled_image_caption_adds_no_paragraph_anchor():
     ] == _anchors(ecfr._section_body(stripped), path)
 
 
+@settings(deadline=None)
+@given(
+    tag=st.sampled_from(["HD1", "HD5", "SECHD", "TCAP", "BCAP"]),
+    prefix=st.sampled_from(["", "Diagram—", "Part. "]),
+    nested=st.booleans(),
+    appendix=st.booleans(),
+)
+@example(tag="HD1", prefix="", nested=False, appendix=False)
+@example(tag="TCAP", prefix="", nested=True, appendix=False)
+def test_heading_and_caption_labels_do_not_create_anchors(tag, prefix, nested, appendix):
+    path = "us/regulation/1/1/1"
+    title = "Diagram." if tag in {"TCAP", "BCAP"} else "Heading."
+    key = "<P>Key.</P>" if nested else ""
+    label = f"{prefix}(1) {title}"
+    elem = ET.fromstring(
+        f"<DIV8><P>(a) First.</P><{tag}>{label}{key}</{tag}><P>(b) Next.</P></DIV8>"
+    )
+    body = ecfr._section_body(elem, appendix=appendix)
+    assert label in body
+    assert body.count("Key.") == int(nested)
+    # HD1 was already part of an appendix. Keep its original body and paths.
+    expected = [f"{path}/a", f"{path}/b"]
+    if appendix and tag == "HD1":
+        legacy = _legacy_section_body(elem, appendix=True)
+        assert body == legacy
+        expected = [p for p, _, _ in _anchors(legacy, path)]
+    assert [p for p, _, _ in _anchors(body, path)] == expected
+    if tag in {"TCAP", "BCAP"}:
+        elem[1].text = "Diagram."
+        ET.SubElement(elem[1], "P").text = "(1) Key."
+        body = ecfr._section_body(elem, appendix=appendix)
+        assert "(1) Key." in body
+        assert [p for p, _, _ in _anchors(body, path)] == expected
+
+
 def test_new_block_elements_separate_words_inside_flattened_text():
     # No live section nests these elements inside a paragraph or cell, but a block
     # boundary still separates the words on either side.
@@ -682,6 +751,49 @@ _NEW_TAGS = [
     "FP1-2", "FP2-3", "P-2", "P1", "FRP0", "HD5", "HED1", "SECHD", "SECAUTH", "APPRO",
     "NAME", "TCAP", "BCAP", "LDRWK", "SCOL2", "LI", "FL-2", "LDRFIG",
 ]
+
+
+@settings(deadline=None)
+@given(
+    outer=st.sampled_from(["P", "FP", "HED", "TH", "TD", "CAPTION", *_NEW_TAGS]),
+    inner=st.sampled_from(_NEW_TAGS),
+    words=st.tuples(_word, _word, _word),
+    appendix=st.booleans(),
+    formula=st.booleans(),
+)
+@example(outer="TD", inner="P-2", words=("One", "Two", "Three"), appendix=False, formula=True)
+def test_flattened_mixed_content(outer, inner, words, appendix, formula):
+    """Check mixed text and tails in flat blocks and single-level table cells."""
+    left, middle, right = words
+    image = '<img src="/graphics/er01ap04.000.gif"/>' if formula else ""
+    content = f"<{outer}>{left}<{inner}>{middle}{image}</{inner}>{right}</{outer}>"
+    if outer in {"TD", "TH"}:
+        content = f"<TABLE><TR>{content}</TR></TABLE>"
+    elif outer == "CAPTION":
+        content = f"<TABLE>{content}</TABLE>"
+    if formula:
+        content = f"<MATH>{content}</MATH>"
+    elem = ET.fromstring(f"<DIV8>{content}</DIV8>")
+    _assert_complete(elem, appendix=appendix)
+    blocks = _blocks(ecfr._section_body(elem, appendix=appendix))
+    if formula:
+        blocks.remove("[Official formula image: ecfr/graphics/ER01AP04.000.png]")
+    assert _no_ws(_unmark("\n\n".join(blocks))) == "".join(words)
+
+
+@settings(deadline=None)
+@given(tag=st.sampled_from(_PARAGRAPHS), number=st.integers(1, 99), appendix=st.booleans())
+@example(tag="P", number=1, appendix=False)
+@example(tag="FP1-2", number=1, appendix=False)
+def test_footnote_paragraph_variants(tag, number, appendix):
+    elem = ET.fromstring(
+        f"<DIV8><P>T<SU>{number}</SU><FTREF/></P>"
+        f"<FTNT><{tag}><SU>{number}</SU> Label.</{tag}>"
+        f"<P><SU>{number}</SU> Later.</P></FTNT></DIV8>"
+    )
+    assert _blocks(ecfr._section_body(elem, appendix=appendix)) == [
+        f"T[{number}]", f"[{number}] Label.", f"{number} Later."
+    ]
 
 
 def _leaf(images: bool):

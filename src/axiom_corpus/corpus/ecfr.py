@@ -297,11 +297,14 @@ _INLINE_TAGS = frozenset(
 )
 
 
+def _is_paragraph_tag(tag: str) -> bool:
+    return tag.startswith("FP-") or _PARAGRAPH_TAG.fullmatch(tag) is not None
+
+
 def _is_text_block_tag(tag: str) -> bool:
     """A block element the section renderer flattens into one text block."""
     return (
-        tag.startswith("FP-")
-        or _PARAGRAPH_TAG.fullmatch(tag) is not None
+        _is_paragraph_tag(tag)
         or _HEADING_TAG.fullmatch(tag) is not None
         or _WORKSHEET_LABEL_TAG.fullmatch(tag) is not None
         or tag in _SECTION_NOTE_TAGS
@@ -2154,6 +2157,17 @@ def _split_footnotes(elem: ET.Element) -> tuple[ET.Element, list[ET.Element]]:
     return body, notes
 
 
+def _heading_text(text: str, *, marker: str = "Heading") -> str:
+    """Distinguish label-like lines from paragraphs without changing plain titles."""
+    return "\n".join(
+        f"[{marker}: {line}]"
+        if not line.startswith(("[Image caption: ", "[Table caption: ", "[Heading: "))
+        and re.search(r"(?:^|[—–.:?])\s*\([A-Za-z0-9]{1,6}\)", line)
+        else line
+        for line in text.split("\n")
+    )
+
+
 def _section_body(
     elem: ET.Element,
     graphic_transcriptions: Mapping[str, str] | None = None,
@@ -2184,7 +2198,13 @@ def _section_body(
 
         def text_block(child: ET.Element, text: str) -> None:
             add(text)
-            if appendix:
+            if formulas is not None:
+                # Flattening consumes the text, but MATH still owns every
+                # descendant image, including those in paragraphs and cells.
+                for image in child.iter():
+                    if _local_name(image.tag) == "IMG":
+                        render(image, "IMG")
+            elif appendix:
                 for identifier in _non_math_graphic_identifiers(child):
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
 
@@ -2192,7 +2212,7 @@ def _section_body(
             if tag in _SECTION_SKIPPED_TAGS:
                 return
             if tag == "EDNOTE" and kind == "body":
-                visit(child, "note")
+                visit(child, "note", formulas=formulas)
             elif tag == "TABLE":
                 caption = _table_caption_text(child)
                 if caption:
@@ -2200,7 +2220,7 @@ def _section_body(
                 text_block(child, _table_text(child))
             elif tag == "MATH":
                 # Print each formula image once, in order with any captions.
-                visit(child, kind, label, formulas=set())
+                visit(child, kind, label, formulas=set() if formulas is None else formulas)
             elif tag == "IMG":
                 identifier = _graphic_identifier(child.get("src"))
                 if not identifier:
@@ -2258,7 +2278,16 @@ def _section_body(
                 run.append(child)
                 continue
             flush()
+            first = len(blocks)
             render(child, tag)
+            # A heading or caption can emit several blocks. Its own runs and
+            # its descendants are all outside the paragraph outline.
+            legacy_heading = tag == "HED" or (appendix and tag in {"HD1", "HD2", "HD3"})
+            if tag in _IMAGE_CAPTION_TAGS or (_HEADING_TAG.fullmatch(tag) and not legacy_heading):
+                marker = "Image caption" if tag in _IMAGE_CAPTION_TAGS else "Heading"
+                for index in range(first, len(blocks)):
+                    text, block_kind = blocks[index]
+                    blocks[index] = (_heading_text(text, marker=marker), block_kind)
             run_text = child.tail
         flush()
 
@@ -2292,8 +2321,7 @@ def _footnote_label(footnote: ET.Element, references: frozenset[str]) -> ET.Elem
         (
             child
             for child in footnote
-            if _local_name(child.tag) in {"P", "PSPACE", "FP"}
-            or _local_name(child.tag).startswith("FP-")
+            if _is_paragraph_tag(_local_name(child.tag))
         ),
         None,
     )

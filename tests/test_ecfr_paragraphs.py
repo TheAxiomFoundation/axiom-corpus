@@ -23,6 +23,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from hypothesis import example, given, settings
+from hypothesis import strategies as st
 
 from axiom_corpus.corpus.anchors import (
     CONFIDENCE_MACHINE_ASSERTED,
@@ -393,6 +395,27 @@ def test_rows_include_a_restored_list_and_start_after_the_heading() -> None:
     }
     assert (rows["a"].metadata or {})["char_start"] == len("Scope\n\n")
     assert "a" not in _rows(body, page.replace("First[1]", "First"))
+
+
+@settings(deadline=None)
+@given(level=st.integers(1, 6), title=st.sampled_from(["Scope", "(1) Heading.", "Rates—(1) A"]))
+@example(level=5, title="Scope")
+def test_rows_require_a_matching_intervening_heading(level: int, title: str) -> None:
+    """The page can verify a heading between rows, but cannot excuse extra text."""
+    body = _section_body(ET.fromstring(
+        f"<DIV8><P>(a) First.</P><HD1>{title}</HD1><P>(b) Next.</P></DIV8>"
+    ))
+    heading = f"<h{level}><em>{title}</em></h{level}>"
+    page = (
+        f'<div id="p-1.1(a)"><p>(a) First.</p></div>{heading}'
+        '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
+    )
+    rows = _rows(body, page)
+    assert {key: row.body for key, row in rows.items()} == {"a": "(a) First.", "b": "(b) Next."}
+    assert list(_rows(body, page.replace(heading, ""))) == ["b"]
+    assert list(_rows(body, page.replace(title, "Other"))) == ["b"]
+    extra = body.replace("(b)", "Unexplained.\n\n(b)")
+    assert list(_rows(extra, page)) == ["b"]
 
 
 def test_closing_text_after_a_child_belongs_to_the_parent() -> None:

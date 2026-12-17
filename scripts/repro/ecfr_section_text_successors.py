@@ -20,22 +20,19 @@ import argparse
 import ast
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from copy import deepcopy
+from functools import cache
 from pathlib import Path
+from types import ModuleType
 from typing import Any, cast
 from xml.etree import ElementTree as ET
 
-from axiom_corpus.corpus import ecfr
 from axiom_corpus.corpus.corpus_locks import LockEntry, parse_lock
-from axiom_corpus.corpus.ecfr import (
-    _section_body,
-    _section_citation_from_element,
-    _section_heading,
-)
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -43,6 +40,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 BASELINE_COMMIT = "de81c43afd87bacb828b193a59e98b0439561e50"
 BASELINE_SOURCE = "src/axiom_corpus/corpus/ecfr.py"
 BASELINE_SOURCE_SHA256 = "5439c5a61e2646be10f8a1c26b4423d370088a9fbcb9ca411090373ebb250fe2"
+# Both ingest manifests name the same ecfr.py bytes at their respective commits.
+SUCCESSOR_COMMITS = {
+    "recovery": "f9683b9d768eb0b5d6b0fc0cc25128bc55f39c15",
+    "26-1": "bbf2b0c95c79cba87da74c048ab154d7b6bab548",
+}
+SUCCESSOR_SOURCE_SHA256 = "29a60b35bf7be7519dee9507948dfc8657e1f59736ec079c74554667fe598025"
 REVISION = "r2026-10-29-ecfr-section-text"
 _RECOVERY = "2026-07-13-recovery-r2026-07-17-dedup"
 _TITLE_26 = (
@@ -115,14 +118,15 @@ def rewrite(value: Any, old: str, new: str) -> Any:
     return value
 
 
-def pre832_renderer() -> Callable[[ET.Element], str]:
-    """Extract exactly three renderer functions from hash-pinned git history.
+def _pinned_ecfr(commit: str, sha256: str) -> ModuleType:
+    """Load the renderer, section identity and their helpers from one verified blob.
 
-    All other dependencies come from the current ecfr module. A missing commit,
-    mismatched source digest or unexpected AST fails before any successor writes.
-    No historical package is imported and no network fallback runs.
+    The two versions differ in exactly three functions. Neither can borrow
+    newer helpers or constants from the installed adapter. Only the selected
+    definitions execute, without importing the historical package.
     """
-    reference = f"{BASELINE_COMMIT}:{BASELINE_SOURCE}"
+    reference = f"{commit}:{BASELINE_SOURCE}"
+    baseline = commit == BASELINE_COMMIT
     try:
         result = subprocess.run(
             ["git", "show", reference],
@@ -131,25 +135,52 @@ def pre832_renderer() -> Callable[[ET.Element], str]:
             check=True,
         )
     except (OSError, subprocess.CalledProcessError) as exc:
-        raise ValueError(f"cannot read pinned pre-#832 renderer from git: {reference}") from exc
+        name = "pre-#832" if baseline else "successor"
+        raise ValueError(f"cannot read pinned {name} renderer from git: {reference}") from exc
     _require(
-        hashlib.sha256(result.stdout).hexdigest() == BASELINE_SOURCE_SHA256,
-        "pre832 renderer source digest differs",
+        hashlib.sha256(result.stdout).hexdigest() == sha256,
+        "pre832 renderer source digest differs" if baseline else "successor renderer source digest differs",
     )
     names = {"_section_body", "_table_text", "_element_text_with_breaks"}
+    helpers = {
+        "_clean_text", "_element_text", "_local_name", "_table_caption_text",
+        "_graphic_identifier", "_math_graphic_identifiers", "_non_math_graphic_identifiers",
+        "_section_heading", "_section_citation_from_element", "_part_scoped_section",
+        "_section_citation_path", "_section_path_segment",
+    }
+    constants = {
+        "_WORD_BREAK_TAGS", "_PART_IDENTIFIER_PATTERN", "_SECTION_NUMBER_PATTERN",
+        "_SECTION_IDENTIFIER_PATTERN",
+    }
     tree = ast.parse(result.stdout.decode("utf-8"), filename=reference)
-    functions = [
-        node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name in names
-    ]
+    definitions: list[ast.stmt] = []
+    for node in tree.body:
+        if isinstance(node, ast.FunctionDef) and node.name in names | helpers:
+            definitions.append(node)
+        elif isinstance(node, ast.Assign) and len(node.targets) == 1:
+            target = node.targets[0]
+            if isinstance(target, ast.Name) and target.id in constants:
+                definitions.append(node)
+    found = [node.name for node in definitions if isinstance(node, ast.FunctionDef)]
     _require(
-        len(functions) == 3 and {node.name for node in functions} == names,
+        all(found.count(name) == 1 for name in names),
         "baseline renderer functions missing or duplicated",
     )
-    future = ast.ImportFrom(module="__future__", names=[ast.alias(name="annotations")], level=0)
-    module = ast.fix_missing_locations(ast.Module(body=[future, *functions], type_ignores=[]))
-    namespace = dict(vars(ecfr))
-    exec(compile(module, reference, "exec"), namespace)
-    return cast(Callable[[ET.Element], str], namespace["_section_body"])
+    module = ModuleType(reference)
+    namespace = vars(module)
+    namespace.update(re=re, ET=ET)
+    exec(compile(ast.Module(body=definitions, type_ignores=[]), reference, "exec"), namespace)
+    return module
+
+
+def pre832_renderer() -> Callable[[ET.Element], str]:
+    module = _pinned_ecfr(BASELINE_COMMIT, BASELINE_SOURCE_SHA256)
+    return cast(Callable[[ET.Element], str], module._section_body)
+
+
+@cache
+def _successor_renderer(key: str) -> ModuleType:
+    return _pinned_ecfr(SUCCESSOR_COMMITS[key], SUCCESSOR_SOURCE_SHA256)
 
 
 def _locked_files(base: Path, lock_dir: Path, old: str) -> dict[str, LockEntry]:
@@ -268,6 +299,7 @@ def reconstruct(
     inherited_drift = []
     rendering_delta: set[str] = set()
     baseline_renderer = pre832_renderer() if key == "recovery" else None
+    renderer = _successor_renderer(key)
     for (source, title, part), selected in sorted(groups.items()):
         allowed = {row["citation_path"] for row in selected}
         # Preserve each row's capture dates in scopes assembled from several XMLs.
@@ -278,14 +310,14 @@ def reconstruct(
         matched = {}
         # Direct rendering retains reserved rows current native inventory skips.
         for element in root.iter("DIV8"):
-            identity = _section_citation_from_element(title, element, part)
+            identity = renderer._section_citation_from_element(title, element, part)
             if identity is None or identity[0] not in allowed:
                 continue
             citation, actual_part, section = identity
             _require(citation not in matched, f"duplicate section in XML: {citation}")
             before = baseline_renderer(element) if baseline_renderer else None
             matched[citation] = (
-                _section_body(element), _section_heading(element, actual_part, section), before
+                renderer._section_body(element), renderer._section_heading(element, actual_part, section), before
             )
         _require(
             set(matched) == allowed,
@@ -408,7 +440,7 @@ def reconstruct(
         "key": key,
         "old": old,
         "new": new,
-        "recipe": "locked-byte section-body refresh with main _section_body and _section_citation_from_element",
+        "recipe": f"locked-byte section-body refresh with {BASELINE_SOURCE} at {SUCCESSOR_COMMITS[key]}",
         "row_count": len(updated),
         "rendered_section_rows": len(parsed),
         "body_changed_count": len(changed),

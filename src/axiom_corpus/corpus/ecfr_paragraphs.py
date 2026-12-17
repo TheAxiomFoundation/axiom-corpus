@@ -71,6 +71,7 @@ from axiom_corpus.corpus.anchors import (
     body_sha256,
     is_span_row,
 )
+from axiom_corpus.corpus.ecfr import _heading_text
 from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -119,9 +120,9 @@ _ID_PART = re.compile(r"\(([0-9A-Za-z]+)\)")
 #: (``TextRun.pipes_digest``). ``TextRun.table_cells`` records the page's table
 #: cells and rows; a top-level paragraph with any table text is refused.
 _PIPE = "|"
-# Elements whose text is not section text: headings, the source citation,
-# editorial notes and scripts.
-_SKIP_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6", "script", "style"})
+# Headings cannot own paragraphs. Those between blocks can verify section text.
+_HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
+_SKIP_TAGS = _HEADING_TAGS | {"script", "style"}
 _SKIP_CLASSES = frozenset({"citation", "editorial-note"})
 _VOID_TAGS = frozenset(
     {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -428,7 +429,7 @@ class RendererSection:
 @dataclass
 class _Element:
     tag: str
-    #: ``"section"``, ``"block"``, ``"skip"`` or ``None``.
+    #: ``"section"``, ``"block"``, ``"skip"``, ``"footnotes"`` or ``None``.
     role: str | None = None
     #: The paragraph id of a block (``c/1``), or a foreign block's marker.
     block: str | None = None
@@ -442,6 +443,7 @@ class _Element:
     #: depth below the section element there.
     in_skeleton: bool = False
     depth: int = 0
+    heading: list[str] | None = None
 
 
 class _RendererParser(HTMLParser):
@@ -551,11 +553,25 @@ class _RendererParser(HTMLParser):
             self.sections_seen += 1
         elif is_skip:
             element.role = "skip"
+            # Keep rejecting paragraph ids inside headings. Only a section-level
+            # heading after a paragraph can explain text following that row.
+            if (
+                tag in _HEADING_TAGS
+                and owner == ""
+                and self.ids
+                and not skipped
+                and not classes & _SKIP_CLASSES
+                and not any(parent.role == "footnotes" for parent in self.stack)
+            ):
+                element.heading = []
         elif block is not None:
             element.role = "block"
             element.block = block
             self.ids.append(block)
             self.parents.append(owner or "")
+        elif "footnotes" in classes:
+            # Keep note text, but not the renderer's "Footnotes - §" heading.
+            element.role = "footnotes"
         elif tag == "p" and "flush-paragraph" in classes and inside and not skipped and owner:
             if not self.flush or self.flush[-1] != owner:
                 self.flush.append(owner)
@@ -598,13 +614,22 @@ class _RendererParser(HTMLParser):
                         )
                         owner = self.tables[table][0] if table is not None else ""
                         element.cell[1] = self.owner_chars.get(owner, 0)
+                heading = self.stack[index].heading
                 self._closed(self.stack[index:])
                 del self.stack[index:]
+                if heading:
+                    # Inline markup can split a label across several data events.
+                    self.handle_data(_heading_text("".join(heading).strip()))
                 return
 
     def handle_data(self, data: str) -> None:
         inside, owner, skipped = self._context()
-        if not inside or skipped or owner is None:
+        if skipped:
+            parent = next(e for e in reversed(self.stack) if e.role == "skip")
+            if parent.heading is not None:
+                parent.heading.append(data)
+            return
+        if not inside or owner is None:
             return
         text = normalize_text(data, keep_pipes=True)
         if not text:
@@ -893,6 +918,11 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
             if following is not None
             else group.end == len(normal)
         )
+        if verified_end and following is not None and not following.key:
+            # A matching heading alone must not excuse a further unexplained
+            # gap before the next paragraph (or the end of the section).
+            boundary = groups[index + 2].start if index + 2 < len(groups) else len(normal)
+            verified_end = following.reason is None and following.end == boundary
         if not verified_end:
             refused[group.key] = REASON_TRAILING_TEXT
     for paragraph_id in top_level:

@@ -1,11 +1,12 @@
 # Live eCFR sections for section-text rendering
 
-Each fixture copies one section (`DIV8`) or appendix (`DIV9`) from the eCFR
-Versioner's full title XML for 2026-10-29
-(`https://www.ecfr.gov/api/versioner/v1/full/2026-10-29/title-N.xml`). A full
-fixture holds the unit's exact source bytes. An excerpt keeps the unit's start
-tag, its `HEAD` and the listed elements, each as its exact source bytes, joined by
-newlines; it omits the unit's other elements.
+The eCFR Versioner expression date is 2026-10-29. The repository does not
+record retrieval dates for these captures. The source for title N is
+`https://www.ecfr.gov/api/versioner/v1/full/2026-10-29/title-N.xml`.
+Check the full title XML against its SHA-256 below. Locate the `DIV8` section
+or `DIV9` appendix by its `N` and enclosing part or chapter in the table
+(`N="18"` for section 18 of part 241). For the 27 files without `-excerpt`,
+take the complete element including its opening and closing tags.
 
 Before #942, `_section_body` dropped the text of every element type listed below.
 `tests/test_corpus_ecfr_section_elements.py` renders each fixture and checks the
@@ -48,12 +49,20 @@ element's text.
 | `49-cfr-179-400-9.xml` | 49 CFR 179.400-9 | `FP2-3` |
 | `26-cfr-521-101-excerpt.xml` | 26 CFR 521.101 | `NAME` |
 
-The issue names 26 CFR 1.661(c)-2, 1.613-2 and 1.861-10. The other units are the
-smallest live sections or appendices that hold each element type, found by a
-census of all 49 titles; an excerpt cuts a unit over 10 KB down to the elements
-around the first instance.
+For the seven excerpts join the opening tag, `HEAD`, the children below in
+source order and the closing tag with newlines. Keep nested markup.
 
-Source title XML SHA-256 (2026-10-29):
+| Unit | Selected children |
+| --- | --- |
+| 16 CFR 436.5 | Item 19 paragraph (s), its `EXTRACT`, paragraph (2) and its `EXTRACT` |
+| 26 CFR 521.101 | `EXTRACT` with the Marshall and Kauffman signatures |
+| 28 CFR 50.14 | `EXTRACT` from the general principles heading through 2. Scope |
+| 29 CFR 2530.210 | Paragraph (h) and the `EXTRACT` with diagram No. 6 |
+| 40 CFR 63.365 | Image er05ap24.041, `EXTRACT`, paragraph (ii), image er05ap24.042 |
+| 40 CFR 73.82 | Paragraph (d), `MATH` with image ec10no91.005 and `BCAP`, `FP` “where”, paragraph (A) |
+| 48 CFR chapter 2 appendix F | `AUTH`, Part 1 `PARTHD`, F-101 `SECHD` and paragraph (a) |
+
+## Source title XML SHA-256 for the 2026-10-29 expression
 
 | Title | SHA-256 |
 | --- | --- |

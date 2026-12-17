@@ -225,6 +225,10 @@ form a block wherever a child block interrupts them. A newly supported element
 that contains a paragraph, table, formula or image also acts as a container.
 A caption inside a formula (`MATH`) appears beside the formula's transcription
 or marker, as in 49 CFR 178.705.
+Restored headings and compound image captions mark lines that could start
+paragraphs as `[Heading: …]` or `[Image caption: …]`. A section-level heading
+between publisher paragraphs can verify the intervening text without becoming
+part of either row.
 
 A superscript followed by an empty footnote reference, `<SU>1</SU><FTREF/>`,
 prints as `[1]` even in a list or a run of bare text. Ordinary superscripts
@@ -235,7 +239,8 @@ body block in source order, before trailing editorial notes (`EDNOTE`). In
 footnote gets its own block.
 
 The renderer leaves out the provision's heading (`HEAD`), its bracketed source
-note (`CITA`) and an `XREF`'s own text. An `XREF` is the eCFR's notice of a
+note (`CITA`) and a standalone `XREF`'s own text. A flattened paragraph can
+still retain nested link text. An `XREF` is the eCFR's notice of a
 pending amendment, correction or delay ("Link to an amendment published at 91 FR
 15772, Mar. 30, 2026."): it is not codified text and changes whenever an
 amendment is pending. Block elements inside an `XREF` still render. Authority
@@ -268,7 +273,8 @@ recovery scripts do not certify an appendix replay as complete.
 
 Sections capture only formula images, even in an appendix-enabled run.
 Appendices also capture and mark non-math images. Standalone `MATH` elements
-keep their transcription or marker. A formula inside a flattened paragraph,
+keep their transcription or marker even when a paragraph or cell inside
+`MATH` holds the image. A formula inside a flattened paragraph,
 heading or table cell still has no marker.
 
 The retained 20 CFR 416 source remains a 622-entry inventory by default, and its

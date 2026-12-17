@@ -208,6 +208,13 @@ def inventory(
         if not path.startswith(PROTECTED)
     }
     metadata.update(historical_policy_blobs(repo, main))
+    # The October 29 replay reads two historical ecfr.py blobs with lazy
+    # fetching disabled. Both successor commits have the same source.
+    if b"scripts/repro/ecfr_section_text_successors.py" in trees[head]:
+        metadata.update({
+            "66a53d4368dbb4a22861ef52ba0ff5a548d10654",  # de81c43a, before #832
+            "0d8963d84c8a00c8fcb33eed80f61ac1a452ab85",  # f9683b9d and bbf2b0c9
+        })
     changed = set()
     if base:
         changed = set(
