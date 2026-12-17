@@ -1,5 +1,6 @@
 from datetime import date
 from pathlib import Path
+from unittest.mock import Mock
 from urllib.parse import urljoin
 
 import pytest
@@ -285,6 +286,9 @@ def test_extract_oregon_ors_filters_title_and_reports_invalid_inputs(tmp_path):
         extract_oregon_ors(store, version="2026-05-05", source_dir=source_dir, only_title="title x")
 
 
+# Two pages, each tried twice with a 30-second limit, so an outage skips this
+# test rather than running into CI's 60 seconds.
+@pytest.mark.timeout(150)
 def test_extract_oregon_ors_real_source_smoke(tmp_path):
     store = CorpusArtifactStore(tmp_path / "corpus")
     try:
@@ -346,13 +350,11 @@ def test_oregon_live_discovery_and_helper_edges(monkeypatch, tmp_path):
     class FakeFetcher:
         def fetch_chapter(self, token: str):
             if token not in {"001", "001A"}:
-                raise ValueError(token)
+                raise oregon_adapter._OregonPageNotFoundError(token)
             return object()
 
     discovered = oregon_adapter._discover_live_chapters((title,), fetcher=FakeFetcher(), workers=1)
     assert [chapter.chapter for chapter in discovered] == ["001", "001A"]
-    assert oregon_adapter._live_chapter_exists(FakeFetcher(), "001") is True
-    assert oregon_adapter._live_chapter_exists(FakeFetcher(), "001B") is False
     with pytest.raises(ValueError, match="landing page"):
         oregon_adapter._discover_live_chapters((), fetcher=FakeFetcher(), workers=1)
 
@@ -468,6 +470,70 @@ def test_oregon_download_page_success_and_retry_failure(monkeypatch):
         oregon_adapter._download_oregon_page("https://example.test/ors091.html")
 
 
+@pytest.mark.parametrize(
+    ("first", "last", "absent"),
+    [
+        (404, 404, True),
+        (410, 410, True),
+        (403, 403, False),
+        (503, 503, False),
+        (404, 503, False),
+        (404, requests.Timeout(), False),
+        (requests.Timeout(), 404, True),
+        (requests.ConnectionError(), 410, True),
+    ],
+)
+def test_only_a_not_found_answer_means_the_page_is_absent(monkeypatch, first, last, absent):
+    def answer(status):
+        if isinstance(status, requests.RequestException):
+            return status
+        response = requests.Response()
+        response.status_code = status
+        return response
+
+    get = Mock(side_effect=[answer(first), answer(last)])
+    monkeypatch.setattr(oregon_adapter.requests, "get", get)
+    monkeypatch.setattr(oregon_adapter.time, "sleep", lambda seconds: None)
+    with pytest.raises(ValueError, match="failed to fetch Oregon source page") as caught:
+        oregon_adapter._download_oregon_page("https://example.test/ors001A.html")
+    assert get.call_count == 2
+    assert isinstance(caught.value, oregon_adapter._OregonPageNotFoundError) is absent
+
+
+def test_a_run_that_extracts_nothing_says_why(tmp_path, monkeypatch):
+    """The smoke test skips on the fetch failure this message carries."""
+
+    def download(url):
+        if url.endswith("ORS.aspx"):
+            return b"<html></html>"
+        raise ValueError(f"failed to fetch Oregon source page {url}: timed out")
+
+    monkeypatch.setattr(oregon_adapter, "_download_oregon_page", download)
+    with pytest.raises(
+        ValueError,
+        match="no Oregon ORS provisions extracted: chapter 316: failed to fetch Oregon source page",
+    ):
+        extract_oregon_ors(
+            CorpusArtifactStore(tmp_path / "corpus"), version="2026-05-05", only_chapter="316"
+        )
+
+
+def test_a_run_that_extracts_nothing_names_every_failed_chapter(tmp_path):
+    source_dir = tmp_path / "source"
+    source_dir.mkdir()
+    chapters = ("090", "091", "092", "093")
+    for chapter in chapters:
+        (source_dir / f"ors{chapter}.html").write_text(
+            f"<html><body><p>Chapter {chapter} - Example</p></body></html>", encoding="utf-8"
+        )
+    with pytest.raises(ValueError, match="no Oregon ORS provisions extracted: ") as caught:
+        extract_oregon_ors(
+            CorpusArtifactStore(tmp_path / "corpus"), version="2026-05-05", source_dir=source_dir
+        )
+    causes = str(caught.value).partition("extracted: ")[2].split("; ")
+    assert [cause.partition(":")[0] for cause in causes] == [f"chapter {c}" for c in chapters]
+
+
 def test_oregon_extract_without_landing_and_error_edges(tmp_path):
     source_dir = tmp_path / "source"
     source_dir.mkdir()
@@ -506,7 +572,7 @@ def test_oregon_extract_without_landing_and_error_edges(tmp_path):
     class FakeFetcher:
         def fetch_chapter(self, token: str):
             if token != "001":
-                raise ValueError(token)
+                raise oregon_adapter._OregonPageNotFoundError(token)
             return object()
 
     title = oregon_adapter.OregonOrsTitle(
