@@ -183,6 +183,10 @@ class _OregonFetcher:
         self.base_url = _base_url(base_url)
         self.source_dir = source_dir
         self.download_dir = download_dir
+        self.chapter_paths: dict[str, list[Path]] = {}
+        if source_dir is not None:
+            for token, path in _iter_source_dir_chapter_tokens(source_dir):
+                self.chapter_paths.setdefault(token, []).append(path.relative_to(source_dir))
 
     def fetch_landing(self) -> _OregonSourcePage:
         return self.fetch(
@@ -192,7 +196,15 @@ class _OregonFetcher:
 
     def fetch_chapter(self, chapter: str) -> _OregonSourcePage:
         token = _chapter_filter(chapter)
-        return self.fetch(_chapter_relative_path(token), _chapter_url(token, self.base_url))
+        url = _chapter_url(token, self.base_url)
+        if self.source_dir is not None and token in self.chapter_paths:
+            # In an ambiguous group, snapshot the first file as gap evidence only.
+            relative = self.chapter_paths[token][0]
+            path = self.source_dir / relative
+            if relative.parts[0] != OREGON_ORS_SOURCE_FORMAT:
+                relative = Path(OREGON_ORS_SOURCE_FORMAT) / relative
+            return _OregonSourcePage(relative.as_posix(), url, path.read_bytes())
+        return self.fetch(_chapter_relative_path(token), url)
 
     def fetch(self, relative_path: str, source_url: str) -> _OregonSourcePage:
         normalized = _normalize_relative_path(relative_path)
@@ -340,7 +352,12 @@ def extract_oregon_ors(
         source_key = _state_source_key(jurisdiction, run_id, page.relative_path)
 
         try:
+            paths = fetcher.chapter_paths.get(chapter.chapter, [])
+            if len(paths) > 1:
+                raise ValueError(f"duplicate chapter sources: {', '.join(map(str, paths))}")
             parsed = parse_oregon_chapter_html(page.data)
+            if parsed.chapter != chapter.chapter:
+                raise ValueError(f"page identifies chapter {parsed.chapter}")
         except ValueError as exc:
             errors.append(f"chapter {chapter.chapter}: {exc}")
             _append_inventory_gap(
@@ -710,7 +727,7 @@ def _selected_chapters(
     if source_root is not None:
         chapters = tuple(
             _chapter_from_title(token, _title_for_chapter(token, titles))
-            for token in _iter_source_dir_chapter_tokens(source_root)
+            for token in fetcher.chapter_paths
         )
     else:
         chapters = _discover_live_chapters(titles, fetcher=fetcher, workers=workers)
@@ -782,11 +799,11 @@ def _chapter_from_title(token: str, title: OregonOrsTitle | None) -> OregonOrsCh
     )
 
 
-def _iter_source_dir_chapter_tokens(source_root: Path) -> Iterator[str]:
+def _iter_source_dir_chapter_tokens(source_root: Path) -> Iterator[tuple[str, Path]]:
     for path in sorted(source_root.rglob("ors*.html")):
         match = re.fullmatch(r"ors(?P<chapter>\d{1,3}[A-Z]?)\.html", path.name, re.I)
         if match:
-            yield _chapter_filter(match.group("chapter"))
+            yield _chapter_filter(match.group("chapter")), path
 
 
 def _candidate_chapter_tokens(start: str, end: str) -> Iterator[str]:
@@ -851,6 +868,8 @@ def _append_inventory_gap(
     ``missing_from_provisions``. Its source is the page that shows the run
     expects the chapter: the landing page, or the chapter's own unusable page.
     """
+    if not item.source_path or not item.sha256:
+        raise ValueError(f"gap for {item.citation_path} requires a source path and sha256")
     if item.citation_path in seen:
         return
     seen.add(item.citation_path)
