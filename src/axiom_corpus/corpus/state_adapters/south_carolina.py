@@ -508,9 +508,8 @@ def extract_south_carolina_code(
                     for section in listed_sections
                     if section.section.lower() not in excluded_section_keys
                 )
-                chapter_body_lines = _chapter_note_lines(chapter_page.data) if not sections else []
-                chapter_status = _chapter_status(chapter, chapter_body_lines)
-                if not listed_sections and chapter_status is None:
+                notes = _chapter_note_lines(chapter_page.data) if not sections else []
+                if not listed_sections and _chapter_status(chapter, notes) is None:
                     raise ValueError("no sections parsed")
             except ValueError as exc:
                 errors.append(f"title {title.number} chapter {chapter.number}: {exc}")
@@ -527,7 +526,11 @@ def extract_south_carolina_code(
                 continue
 
             if chapter.citation_path not in seen:
+                # A CHAPTER line or late note may establish coverage. Keep the
+                # original body filter and status window for serialized records.
+                chapter_body_lines = [line for line in notes if not _chapter_noise(line)]
                 chapter_body = "\n".join(chapter_body_lines).strip() or None
+                chapter_status = _status(chapter.heading, chapter_body_lines)
                 seen.add(chapter.citation_path)
                 container_count += 1
                 _append_record(
@@ -741,8 +744,24 @@ def parse_south_carolina_chapter_html(
     chapter_number = str(int(str(chapter)))
     soup = BeautifulSoup(html, "lxml")
     _replace_tables_with_text(soup)
-    lines = [_clean_text(line) for line in soup.get_text("\n", strip=True).splitlines()]
-    lines = [line for line in lines if line]
+    # The Code sets section declarations in bold spans. A plain cross-reference
+    # can have exactly the same text, so retain the markup until we identify them.
+    lines: list[str] = []
+    declarations: set[int] = set()
+    bold = re.compile(r"\bfont-weight\s*:\s*bold\b", re.I)
+    for text in soup.strings:
+        for raw in text.splitlines():
+            line = _clean_text(raw)
+            if not line:
+                continue
+            match = _SECTION_RE.match(line)
+            if match and text.find_parent("span", style=bold):
+                number = match.group("section")
+                section_title, section_chapter, _ = number.split("-")
+                if int(section_title) != title or section_chapter.lstrip("0") != chapter_number:
+                    raise ValueError(f"page contains section {number}")
+                declarations.add(len(lines))
+            lines.append(line)
 
     sections: list[SouthCarolinaSection] = []
     current_section: str | None = None
@@ -808,7 +827,11 @@ def parse_south_carolina_chapter_html(
 
         section_match = _SECTION_RE.match(line)
         if section_match:
+            # Keep the existing body boundary without emitting a reference as a section.
             finish_current()
+            if i not in declarations:
+                i += 1
+                continue
             current_section = section_match.group("section")
             inline_heading = _clean_heading(section_match.group("heading"))
             if inline_heading:
@@ -837,14 +860,21 @@ def parse_south_carolina_chapter_html(
     finish_current()
     # Section metadata is populated from the request. Check the page itself
     # before filters or duplicate citations can hide an unexpected chapter.
-    for line in lines:
-        if match := re.match(r"^CHAPTER\s+(\d+[A-Z]?)\b", line, re.I):
+    for heading in soup.find_all(["title", "h1", "h2", "h3", "h4", "h5", "h6"]):
+        match = re.search(r"\bTITLE\s+(\d+)\b", heading.get_text(" ", strip=True), re.I)
+        if match and int(match[1]) != title:
+            raise ValueError(f"page identifies title {match[1]}")
+    chapter_seen = False
+    for line in lines[: min(declarations, default=len(lines))]:
+        match = re.match(r"^TITLE\s+(\d+)\b", line, re.I)
+        if match and int(match[1]) != title:
+            raise ValueError(f"page identifies title {match[1]}")
+        if not chapter_seen and (match := re.match(r"^CHAPTER\s+(\d+[A-Z]?)\b", line, re.I)):
             if match[1].lstrip("0") != chapter_number:
                 raise ValueError(f"page identifies chapter {match[1]}")
-            break
-    for section in sections:
-        if not section.section.startswith(f"{title}-{chapter_number}-"):
-            raise ValueError(f"page contains section {section.section}")
+            chapter_seen = True
+    if not chapter_seen and not sections:
+        raise ValueError("no chapter heading or sections parsed")
     return tuple(sections)
 
 
@@ -1394,6 +1424,7 @@ def _replace_tables_with_text(soup: BeautifulSoup) -> None:
 
 
 def _chapter_note_lines(html: str | bytes) -> list[str]:
+    """Read the full chapter note, including repeated CHAPTER lines, for validation."""
     soup = BeautifulSoup(html, "lxml")
     _replace_tables_with_text(soup)
     lines = [_clean_text(line) for line in soup.get_text("\n", strip=True).splitlines()]
@@ -1407,8 +1438,6 @@ def _chapter_note_lines(html: str | bytes) -> list[str]:
             continue
         if _footer_noise(line):
             break
-        if _chapter_noise(line) and not line.startswith("CHAPTER "):
-            continue
         body.append(line)
     return body
 
@@ -1434,21 +1463,35 @@ def _footer_noise(line: str) -> bool:
 
 def _chapter_status(chapter: SouthCarolinaChapter, body_lines: list[str]) -> str | None:
     """Recognize a repeal or reservation that applies to the chapter itself."""
-    heading = chapter.heading or ""
-    # The page can repeat the title listing's heading with an added [Repealed] tag.
-    if heading and body_lines and re.fullmatch(
-        rf"{re.escape(heading)}\s+\[(?:repealed|reserved)\]", body_lines[0], re.I
-    ):
-        heading = body_lines[0]
-    disposition = re.compile(r"\b(repealed|reserved)\b", re.I)
-    if match := disposition.search(heading):
+    if not body_lines:
+        return None
+    # Either copy of the chapter heading may carry the tag. A listing on
+    # its own is insufficient if the page did not repeat the chapter name.
+    tag = re.compile(r"\s+\[(repealed|reserved)\]$", re.I)
+    listing = chapter.heading or ""
+    page = body_lines[0]
+    match = tag.search(page) or tag.search(listing)
+    if match and tag.sub("", listing).casefold() == tag.sub("", page).casefold():
         return match[1].lower()
+
+    # Match whole markers or affirmative statements with a chapter subject.
+    # A section or article may itself have been repealed within this chapter.
+    statement = re.compile(
+        rf"(?:this chapter|chapter 0*{re.escape(chapter.number)})"
+        r"(?:, which included sections? [\d.-]+ to [\d.-]+,)?"
+        r" (?:was|is|has been) (?:hereby )?(repealed|reserved)(?: for future use)?"
+        r"(?: by Act (?:No\.? )?\d+)?\.?",
+        re.I,
+    )
     for line in body_lines:
-        match = disposition.search(line)
-        if match and (
-            line[: match.start()].strip() in {"", "[", "("}
-            or re.search(rf"\bchapter\s+{re.escape(chapter.number)}\b", line, re.I)
+        if match := statement.fullmatch(line):
+            return match[1].lower()
+        marker = line.removesuffix(".")
+        if (marker.startswith("[") and marker.endswith("]")) or (
+            marker.startswith("(") and marker.endswith(")")
         ):
+            marker = marker[1:-1].strip()
+        if match := re.fullmatch(r"(repealed|reserved)(?: for future use)?", marker, re.I):
             return match[1].lower()
     return None
 

@@ -177,9 +177,10 @@ class _OregonFetcher:
         self.base_url = _base_url(base_url)
         self.source_dir = source_dir
         self.download_dir = download_dir
-        self.chapter_paths = (
-            dict(_iter_source_dir_chapter_tokens(source_dir)) if source_dir is not None else {}
-        )
+        self.chapter_paths: dict[str, list[Path]] = {}
+        if source_dir is not None:
+            for token, path in _iter_source_dir_chapter_tokens(source_dir):
+                self.chapter_paths.setdefault(token, []).append(path.relative_to(source_dir))
 
     def fetch_landing(self) -> _OregonSourcePage:
         return self.fetch(
@@ -191,8 +192,9 @@ class _OregonFetcher:
         token = _chapter_filter(chapter)
         url = _chapter_url(token, self.base_url)
         if self.source_dir is not None and token in self.chapter_paths:
-            path = self.chapter_paths[token]
-            relative = path.relative_to(self.source_dir)
+            # In an ambiguous group, snapshot the first file as gap evidence only.
+            relative = self.chapter_paths[token][0]
+            path = self.source_dir / relative
             if relative.parts[0] != OREGON_ORS_SOURCE_FORMAT:
                 relative = Path(OREGON_ORS_SOURCE_FORMAT) / relative
             return _OregonSourcePage(relative.as_posix(), url, path.read_bytes())
@@ -342,6 +344,9 @@ def extract_oregon_ors(
         source_key = _state_source_key(jurisdiction, run_id, page.relative_path)
 
         try:
+            paths = fetcher.chapter_paths.get(chapter.chapter, [])
+            if len(paths) > 1:
+                raise ValueError(f"duplicate chapter sources: {', '.join(map(str, paths))}")
             parsed = parse_oregon_chapter_html(page.data)
             if parsed.chapter != chapter.chapter:
                 raise ValueError(f"page identifies chapter {parsed.chapter}")

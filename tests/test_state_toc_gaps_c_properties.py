@@ -23,7 +23,7 @@ from hypothesis import strategies as st
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
-from axiom_corpus.corpus.state_adapters import oregon
+from axiom_corpus.corpus.state_adapters import oregon, south_carolina
 from axiom_corpus.corpus.state_adapters.indiana import (
     INDIANA_CODE_SOURCE_FORMAT,
     extract_indiana_code,
@@ -110,6 +110,32 @@ def _indiana_title_page(title: int, outcome: str) -> str:
     return f"<html><body>{body}</body></html>"
 
 
+@_SETTINGS
+@example(number=6, padding=1, suffix="")
+@example(number=7, padding=0, suffix=".1")
+@given(
+    number=st.integers(1, 99),
+    padding=st.integers(0, 2),
+    suffix=st.sampled_from(["", ".1", ".12", ".x", ".1.2", "0.1"]),
+)
+def test_indiana_title_file_number(number, padding, suffix):
+    title = f"{number}{suffix}"
+    html = f'<div class="title" id="{title}"></div><div class="article" id="{title}-1"></div>'
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", {f"{'0' * padding}{number}.html": html})
+        store = CorpusArtifactStore(root / "corpus")
+        if suffix in ("", ".1", ".12"):
+            report = extract_indiana_code(
+                store, version=VERSION, source_dir=root / "source", only_title=number
+            )
+            assert report.coverage.complete
+            assert load_provisions(report.provisions_path)[0].citation_path == f"us-in/statute/{title}"
+        else:
+            with pytest.raises(ValueError, match="no Indiana Code provisions"):
+                extract_indiana_code(store, version=VERSION, source_dir=root / "source")
+
+
 @pytest.mark.parametrize("source", ["source_dir", "source_zip"])
 @_SETTINGS
 @example(title=5, padding=0)
@@ -136,6 +162,12 @@ def test_indiana_duplicate_sources_never_write_snapshots(source, title, padding)
             extract_indiana_code(store, version=VERSION, **{source: path})
         assert first in str(exc.value) and second in str(exc.value)
         assert not (store.root / "sources").exists()
+        with pytest.raises(ValueError, match="duplicate Indiana title"):
+            extract_indiana_code(store, version=VERSION, only_title=title, **{source: path})
+        assert not (store.root / "sources").exists()
+        report = extract_indiana_code(store, version=VERSION, only_title=1, **{source: path})
+        assert report.coverage.complete and report.errors == ()
+        assert report.title_count == report.section_count == 1
 
 
 @_SETTINGS
@@ -208,6 +240,37 @@ def _oregon_chapter_page(chapter: int, outcome: str) -> str:
             f"{chapter}.010 Definitions. As used in this chapter, words mean what they say.",
         ]
     return "<html><body>" + "".join(f"<p>{line}</p>" for line in lines) + "</body></html>"
+
+
+@_SETTINGS
+@example(chapter=91, nested=False, second="maintenance")
+@example(chapter=91, nested=False, second="good")
+@given(
+    chapter=st.integers(1, 99),
+    nested=st.booleans(),
+    second=st.sampled_from(["maintenance", "good"]),
+)
+def test_oregon_duplicate_chapter_sources(chapter, nested, second):
+    first = f"ors{chapter:03d}.html"
+    other = f"second/{first}" if nested else f"ors{chapter}.html"
+    pages = {
+        first: _oregon_chapter_page(chapter, "good"),
+        other: _oregon_chapter_page(chapter, second),
+        "ors100.html": _oregon_chapter_page(100, "good"),
+    }
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", pages)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_oregon_ors(store, version=VERSION, source_dir=root / "source")
+        missing = f"us-or/statute/chapter-{chapter:03d}"
+        _assert_gaps(
+            store,
+            report,
+            expected={missing, "us-or/statute/chapter-100", "us-or/statute/100.010"},
+            failed={missing: f"{OREGON_ORS_SOURCE_FORMAT}/{first}"},
+        )
+        assert first in report.errors[0] and other in report.errors[0]
 
 
 @_SETTINGS
@@ -346,20 +409,152 @@ def _sc_pages(titles: dict[int, tuple[str, dict[int, str]]]) -> dict[str, str]:
 
 
 @_SETTINGS
+@example(chapter=8, padding=2, reference="Section", declared=True)
+@example(chapter=8, padding=0, reference="SECTION", declared=False)
+@given(
+    chapter=st.integers(1, 99),
+    padding=st.integers(0, 3),
+    reference=st.sampled_from(["Section", "SECTION"]),
+    declared=st.booleans(),
+)
+def test_south_carolina_section_declarations(chapter, padding, reference, declared):
+    outcome = "good" if declared else "no-children"
+    pages = _sc_pages({1: ("good", {chapter: outcome})})
+    page = f"{_SC_ROOT}/title-1/chapter-{chapter}.html"
+    number = f"01-{'0' * padding}{chapter}-10"
+    pages[page] = pages[page].replace(f"1-{chapter}-10", number).replace(
+        "</body>", f"Cross References<br />{reference} 1-{chapter}-20.</body>"
+    )
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", pages)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_south_carolina_code(store, version=VERSION, source_dir=root / "source")
+        title = "us-sc/statute/title-1"
+        path = f"{title}/chapter-{chapter}"
+        expected = {title, path}
+        if declared:
+            expected.add(f"us-sc/statute/{number}")
+        _assert_gaps(store, report, expected=expected, failed={} if declared else {path: page})
+
+
+@_SETTINGS
+@example(actual=11, element="div", outcome="reserved")
+@example(actual=11, element="title", outcome="reserved")
+@example(actual=11, element="after", outcome="reserved")
+@given(
+    actual=st.integers(1, 15),
+    element=st.sampled_from(["title", "h1", "div", "after"]),
+    outcome=st.sampled_from(["reserved", "repealed", "good"]),
+)
+def test_south_carolina_page_title_must_match(actual, element, outcome):
+    pages = _sc_pages({12: ("good", {8: outcome})})
+    page = f"{_SC_ROOT}/title-12/chapter-8.html"
+    if element == "after":
+        pages[page] = pages[page].replace(
+            "CHAPTER 8</div>", f"CHAPTER 8</div><div>Title {actual} - Test Title</div>"
+        )
+    elif element == "title":
+        header = f"<head><title>Code of Laws - Title {actual} - Chapter 8</title></head><body>"
+        pages[page] = pages[page].replace("<body>", header)
+    else:
+        header = f"<body><{element}>Title {actual} - Test Title</{element}>"
+        pages[page] = pages[page].replace("<body>", header)
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", pages)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_south_carolina_code(store, version=VERSION, source_dir=root / "source")
+        title = "us-sc/statute/title-12"
+        chapter = f"{title}/chapter-8"
+        expected = {title, chapter}
+        if actual == 12 and outcome == "good":
+            expected.add("us-sc/statute/12-8-10")
+        failed = {} if actual == 12 else {chapter: page}
+        _assert_gaps(store, report, expected=expected, failed=failed)
+
+
+@_SETTINGS
+@example(chapter=8, status="REPEALED", failure="maintenance")
+@example(chapter=8, status="REPEALED", failure="empty")
+@given(
+    chapter=st.integers(1, 99),
+    status=st.sampled_from(["REPEALED", "RESERVED"]),
+    failure=st.sampled_from([*_UNUSABLE, "heading-only", "no-number"]),
+)
+def test_south_carolina_listing_needs_usable_page(chapter, status, failure):
+    pages = _sc_pages({12: ("good", {chapter: "no-children"})})
+    listing = f"{_SC_ROOT}/title-12.html"
+    pages[listing] = pages[listing].replace("</td>", f" [{status}]</td>", 1)
+    page = f"{_SC_ROOT}/title-12/chapter-{chapter}.html"
+    pages[page] = {
+        **_UNUSABLE,
+        "heading-only": f"<div>CHAPTER {chapter}</div>",
+        "no-number": f"<div>CHAPTER INDEX</div><div>Test Chapter {chapter}</div>",
+    }[failure]
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", pages)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_south_carolina_code(store, version=VERSION, source_dir=root / "source")
+        title = "us-sc/statute/title-12"
+        missing = f"{title}/chapter-{chapter}"
+        _assert_gaps(store, report, expected={title, missing}, failed={missing: page})
+
+
+# SHA-256 of the provisions and inventory written by main (06c6b6444).
+@pytest.mark.parametrize(
+    "note, provisions, inventory",
+    [
+        (
+            "Note<br />" * 4 + "CHAPTER 8 was reserved.",
+            "330f1344f68fdc623fd522906da0dd0c488dc9db7400e0c7c3b70062f61f947c",
+            "4b0bf1d4e9c65bc64326ba4689948dbf8ef2460b3b015c45741b0fd896b01629",
+        ),
+        (
+            "CHAPTER 8<br />(Reserved for Future Use)",
+            "659b2122a2cb71ad077426e212b6c8d7e3134db33d35324dfedcd771efe4ca36",
+            "686b086cae85a3f655827a085aa7a6d6150d8c3afb4a9fbd5482e88909c8d37c",
+        ),
+    ],
+    ids=["named-depth-4", "repeated-heading"],
+)
+def test_south_carolina_chapter_artifacts_match_main(tmp_path, note, provisions, inventory):
+    pages = _sc_pages({1: ("good", {8: "no-children"})})
+    page = f"{_SC_ROOT}/title-1/chapter-8.html"
+    pages[page] = pages[page].replace("</body>", note + "</body>")
+    _write_sources(tmp_path / "source", pages)
+    report = extract_south_carolina_code(
+        CorpusArtifactStore(tmp_path / "corpus"), version=VERSION, source_dir=tmp_path / "source"
+    )
+    assert report.coverage.complete and report.errors == ()
+    assert hashlib.sha256(report.provisions_path.read_bytes()).hexdigest() == provisions
+    assert hashlib.sha256(report.inventory_path.read_bytes()).hexdigest() == inventory
+
+
+@_SETTINGS
 @example(chapter=1, status="repealed", depth=0, form="other")
+@example(chapter=8, status="repealed", depth=0, form="negated")
+@example(chapter=8, status="reserved", depth=3, form="article")
+@example(chapter=8, status="repealed", depth=1, form="act")
 @example(chapter=8, status="reserved", depth=4, form="named")
 @example(chapter=8, status="reserved", depth=0, form="nested")
 @given(
     chapter=st.integers(1, 99),
     status=st.sampled_from(["repealed", "reserved"]),
     depth=st.integers(0, 10),
-    form=st.sampled_from(["other", "nested", "named", "leading", "[", "(", "heading"]),
+    form=st.sampled_from(
+        ["other", "nested", "named", "leading", "[", "(", "heading", "negated", "article", "act"]
+    ),
 )
 def test_south_carolina_disposition_requires_chapter_evidence(chapter, status, depth, form):
     pages = _sc_pages({1: ("good", {chapter: "no-children"})})
     page = f"{_SC_ROOT}/title-1/chapter-{chapter}.html"
     note = {
         "other": f"Chapter {chapter}0 was {status}.",
+        "negated": f"Chapter {chapter} has never been {status}.",
+        "article": f"Article 1 of Chapter {chapter} was {status}.",
+        "act": f"Chapter {chapter} was {status} by Act 123.",
         "nested": f"[[{status}]]",
         "named": f"CHAPTER {chapter} was {status}.",
         "leading": status.title(),
@@ -377,10 +572,23 @@ def test_south_carolina_disposition_requires_chapter_evidence(chapter, status, d
         report = extract_south_carolina_code(
             CorpusArtifactStore(root / "corpus"), version=VERSION, source_dir=root / "source"
         )
-        applies = form not in {"other", "nested"}
+        applies = form not in {"other", "nested", "negated", "article"}
         assert report.coverage.complete is applies
         if applies:
-            assert load_provisions(report.provisions_path)[1].metadata["status"] == status
+            listing = pages[f"{_SC_ROOT}/title-1.html"]
+            selected = south_carolina.parse_south_carolina_title_html(listing, title=1)[0]
+            lines = south_carolina._chapter_note_lines(pages[page])
+            assert south_carolina._chapter_status(selected, lines) == status
+            # Main omits CHAPTER lines and reads only the first three body lines for metadata.
+            record = load_provisions(report.provisions_path)[1]
+            body = [f"Test Chapter {chapter}", *(["Note"] * depth)]
+            if form not in {"named", "heading"}:
+                body.append(note)
+            assert record.body == "\n".join(body)
+            if form == "heading" or (form != "named" and depth < 2):
+                assert record.metadata["status"] == status
+            else:
+                assert "status" not in record.metadata
 
 
 @_SETTINGS

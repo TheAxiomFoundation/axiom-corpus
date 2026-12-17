@@ -15,6 +15,7 @@ A container empty by law stays complete: a repealed Indiana title, an Oregon
 chapter of former provisions, a repealed or reserved South Carolina chapter.
 """
 
+import hashlib
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -122,6 +123,35 @@ def test_indiana_duplicate_title_files(tmp_path):
         _extract_indiana(tmp_path, pages)
     assert "a/5.html" in str(exc.value) and "b/5.html" in str(exc.value)
     assert not (tmp_path / "corpus" / "sources").exists()
+
+
+def test_indiana_title_7_1_matches_main(tmp_path):
+    # First headings in 7.html, with styles and tables of contents removed.
+    # https://iga.in.gov/ic/2025/2025-Indiana-Code-html.zip (2026-07-16)
+    # ZIP SHA-256 6c3c4099381851a25428ac7da8828108fb4d8b3fa75d9fe217c0e69987c4dce0
+    html = (
+        '<div class="title" id="7.1"><span id="ic_number">IC 7.1</span>'
+        '<span id="shortdescription">TITLE 7.1. ALCOHOL AND TOBACCO</span><div></div></div>'
+        '<div class="article" id="7.1-1"><span id="ic_number">IC 7.1-1</span>'
+        '<span id="shortdescription">ARTICLE 1. GENERAL PROVISIONS</span><div></div></div>'
+        '<div class="chapter" id="7.1-1-1"><span id="ic_number">IC 7.1-1-1</span>'
+        '<span id="shortdescription">Chapter 1. General Purposes of Title</span><div></div></div>'
+        '<div class="section" id="7.1-1-1-1"><span id="ic_number">IC 7.1-1-1-1</span>'
+        '<span id="shortdescription">General purposes</span><div></div></div>'
+    )
+    _write_sources(tmp_path / "source", {"7.html": html, "17.html": IN_TITLE_17_REPEALED})
+    report = extract_indiana_code(
+        _store(tmp_path), version=VERSION, source_dir=tmp_path / "source", only_title=7
+    )
+    assert report.coverage.complete and report.errors == ()
+    assert load_provisions(report.provisions_path)[-1].citation_path == "us-in/statute/7.1-1-1-1"
+    # Serialized by main (06c6b6444) with the same version and title filter.
+    assert hashlib.sha256(report.provisions_path.read_bytes()).hexdigest() == (
+        "eb9ea0d239e5c8f58fa598c21a8f8fc1c37c00624001bf71adffdb56099a23a2"
+    )
+    assert hashlib.sha256(report.inventory_path.read_bytes()).hexdigest() == (
+        "2fa990f026ae70ae05d385b5695931b7fb074aa303797e6510c6d3d03a3ee415"
+    )
 
 
 def test_indiana_wrong_title(tmp_path):
@@ -445,6 +475,22 @@ def test_south_carolina_download_timeout(tmp_path, monkeypatch, timeouts):
     )
 
 
+@pytest.mark.parametrize("variant", ["reference", "padded"])
+def test_south_carolina_section_identity(tmp_path, variant):
+    pages = _south_carolina_pages()
+    if variant == "reference":
+        pages[SC_CHAPTER_8_PAGE] = SC_CHAPTER_8_HTML.replace(
+            "</body>", "Cross References<br />Section 12-6-10.<br /></body>"
+        )
+    else:
+        pages[SC_CHAPTER_8_PAGE] = SC_CHAPTER_8_HTML.replace("12-8-10", "12-008-10")
+    _, report = _extract_south_carolina(tmp_path, pages, only_title=12)
+    assert report.coverage.complete and report.errors == ()
+    assert report.section_count == 4
+    number = "12-008-10" if variant == "padded" else "12-8-10"
+    assert load_provisions(report.provisions_path)[-1].citation_path == f"us-sc/statute/{number}"
+
+
 def test_south_carolina_sample_titles_extract_complete(tmp_path):
     _store_, report = _extract_south_carolina(tmp_path, _south_carolina_pages())
     assert report.errors == ()
@@ -487,7 +533,16 @@ def test_south_carolina_failed_chapter_page_remains_inventory_gap(tmp_path, fail
 
 
 @pytest.mark.parametrize(
-    "note", ["All rights reserved.", "Records must be preserved.", "Section 12-8-25 was repealed."]
+    "note",
+    [
+        "All rights reserved.",
+        "Records must be preserved.",
+        "Section 12-8-25 was repealed.",
+        "Section 12-8-25 of Chapter 8 was repealed.",
+        "Chapter 8 was not repealed.",
+        "Chapter 8, Article 1 was repealed.",
+        "Repealed sections of Chapter 8.",
+    ],
 )
 def test_south_carolina_incidental_status_is_a_gap(tmp_path, note):
     pages = _south_carolina_pages()
@@ -512,7 +567,11 @@ def test_south_carolina_late_chapter_repeal(tmp_path):
     assert report.errors == ()
     assert report.coverage.complete
     records = {record.citation_path: record for record in load_provisions(report.provisions_path)}
-    assert records[SC_CHAPTER_8].metadata["status"] == "repealed"
+    chapter = south_carolina.parse_south_carolina_title_html(SC_TITLE_12, title=12)[1]
+    lines = south_carolina._chapter_note_lines(pages[SC_CHAPTER_8_PAGE])
+    assert south_carolina._chapter_status(chapter, lines) == "repealed"
+    assert records[SC_CHAPTER_8].body.endswith("Chapter 8 was repealed.")
+    assert "status" not in records[SC_CHAPTER_8].metadata  # Outside main's three-line window.
 
 
 @pytest.mark.parametrize("status", sorted(SC_CHAPTER_8_EMPTY_BY_LAW))
