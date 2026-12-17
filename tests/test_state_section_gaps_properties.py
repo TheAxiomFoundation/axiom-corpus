@@ -1,12 +1,13 @@
 """Section failures leave coverage incomplete for every mix of failures.
 
-For any set of sections and any assignment of failures to them, the run keeps
+For generated Maryland section lists with mixed outcomes, the run keeps
 every listed section in the inventory, writes a provision only for the sections
 it could read, logs one error per lost section, and reads complete exactly when
 nothing failed. Every gap points at a file the run wrote, with a matching hash:
 the listing when the page could not be fetched, otherwise the page itself. The
-run writes the same artifacts whether one worker or several fetch the pages. A
-run in which every section fails still raises, as it did before.
+inventory, provisions and coverage match with one and three workers. Strict
+validation rejects either run if a gap remains. A run with no readable
+sections still raises before it can write coverage.
 """
 
 import hashlib
@@ -18,8 +19,10 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
+from axiom_corpus.corpus import release_quality
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
+from axiom_corpus.corpus.releases import ReleaseManifest, ReleaseScope
 from axiom_corpus.corpus.state_adapters.maryland import extract_maryland_code
 from tests.test_corpus_maryland import SAMPLE_SECTION_HTML as MD_SECTION_HTML
 from tests.test_state_extraction_gaps import MAINTENANCE, _write_sources
@@ -97,6 +100,16 @@ def test_maryland_section_failures_keep_coverage_incomplete(outcomes):
             report = extract_maryland_code(
                 store, version="2026-05-09", source_dir=root / "source", workers=workers
             )
+            release = ReleaseManifest(
+                name="test-release",
+                scopes=(ReleaseScope(report.jurisdiction, "statute", report.coverage.version),),
+            )
+            validation = release_quality.validate_release(store.root, release, strict_warnings=True)
+            assert validation.ok is (not failed), validation.issues
+            if failed:
+                codes = {issue.code for issue in validation.issues}
+                assert {"coverage_incomplete", "persisted_coverage_incomplete"} <= codes
+                assert not {"missing_inventory_source_path", "source_sha256_mismatch"} & codes
             runs.append((store, report))
 
         # Differential: the parallel fetch path writes the same artifacts.

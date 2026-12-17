@@ -23,6 +23,7 @@ from bs4.element import Comment, NavigableString, Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -141,6 +142,11 @@ class _NewYorkQueueItem:
     parent_citation_path: str | None
     level: int
     ordinal: int
+
+    @property
+    def citation_path(self) -> str:
+        law = f"us-ny/statute/{self.law_id}"
+        return law if self.location_id is None else f"{law}/{self.location_id}"
 
 
 @dataclass(frozen=True)
@@ -355,6 +361,7 @@ def extract_new_york_consolidated_laws(
     skipped_source_count = 0
     errors: list[str] = []
     remaining_sections = limit
+    attempts = SectionAttempts[tuple[_NewYorkQueueItem, _NewYorkRecordedPage]]()
     recorded_pages: dict[str, _NewYorkRecordedPage] = {}
 
     def log_progress(message: str) -> None:
@@ -380,16 +387,17 @@ def extract_new_york_consolidated_laws(
             source_url=current.source_url,
             base_url=base_url,
         )
-        recorded_pages.setdefault(
-            parsed.citation_path,
-            _NewYorkRecordedPage(
+        # Traverse a shared part once. Its first snapshot and the children
+        # parsed from it must stay together, even if another parent links it.
+        if parsed.kind != "section" or parsed.child_links:
+            recorded_pages[parsed.citation_path] = _NewYorkRecordedPage(
                 source_url=fetched.source_url,
                 source_path=source_key,
                 sha256=sha256,
-            ),
-        )
+            )
         if parsed.citation_path not in seen:
             seen.add(parsed.citation_path)
+            attempts.record_success(parsed.citation_path)
             if parsed.kind == "law":
                 title_count += 1
             else:
@@ -466,7 +474,7 @@ def extract_new_york_consolidated_laws(
             if current.parent_citation_path is None
             else recorded_pages[current.parent_citation_path]
         )
-        _append_new_york_page_gap(items, seen, current, listing)
+        attempts.defer_gap(current.citation_path, (current, listing))
 
     def safe_fetch_page(
         current: _NewYorkQueueItem,
@@ -497,6 +505,8 @@ def extract_new_york_consolidated_laws(
             current = stack.pop()
             if remaining_sections is not None and remaining_sections <= 0:
                 break
+            if current.citation_path in recorded_pages:
+                continue
             current, fetched, fetch_error = safe_fetch_page(current)
             if fetch_error is not None or fetched is None:
                 record_unfetched_page(current, fetch_error)
@@ -516,7 +526,7 @@ def extract_new_york_consolidated_laws(
                 unexpected_children: list[_NewYorkQueueItem] = []
                 for child_item, child_fetched, child_error in executor.map(
                     safe_fetch_page,
-                    next_items,
+                    (item for item in next_items if item.citation_path not in recorded_pages),
                 ):
                     if child_error is not None or child_fetched is None:
                         record_unfetched_page(child_item, child_error)
@@ -530,6 +540,9 @@ def extract_new_york_consolidated_laws(
     finally:
         if executor is not None:
             executor.shutdown()
+
+    for current, listing in attempts.pending.values():
+        _append_new_york_page_gap(items, seen, current, listing)
 
     if not records:
         raise ValueError("no New York provisions extracted")
@@ -962,11 +975,19 @@ def extract_new_york_openleg_sections(
         if doc is None:
             record_unreadable_section(law_id, location_id, fetched, "no document result")
             continue
-        doc_location = str(doc.get("locationId") or location_id).strip()
         doc_type = str(doc.get("docType") or "section").strip().lower()
         if doc_type != "section":
             record_unreadable_section(
                 law_id, location_id, fetched, f"expected a section, got {doc_type!r}"
+            )
+            continue
+        # Compare the parsed request (including space and URL forms) before
+        # deduplication can hide a response for another section.
+        doc_law = str(doc.get("lawId") or law_id).strip().upper()
+        doc_location = str(doc.get("locationId") or doc.get("docLevelId") or location_id).strip()
+        if doc_law != law_id or doc_location.casefold() != location_id.casefold():
+            record_unreadable_section(
+                law_id, location_id, fetched, f"received section {doc_law} {doc_location}"
             )
             continue
         body = _api_document_text(doc)
@@ -1558,11 +1579,7 @@ def _append_new_york_page_gap(
     The parent page that linked to it (the consolidated-laws index for a law)
     is the recorded source, so coverage reports the page as missing.
     """
-    citation_path = (
-        f"us-ny/statute/{current.law_id}"
-        if current.location_id is None
-        else f"us-ny/statute/{current.law_id}/{current.location_id}"
-    )
+    citation_path = current.citation_path
     if citation_path in seen:
         return
     seen.add(citation_path)

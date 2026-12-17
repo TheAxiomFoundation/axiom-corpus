@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -20,6 +21,7 @@ from bs4 import BeautifulSoup
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -315,6 +317,7 @@ def extract_iowa_code(
     container_count = 0
     section_count = 0
     remaining_sections = limit
+    attempts = SectionAttempts[tuple[IowaSectionListing, _IowaSource | None, _RecordedSource]](limit)
 
     title_index = fetcher.fetch_title_index()
     title_index_path, title_index_recorded = _record_source(
@@ -486,37 +489,29 @@ def extract_iowa_code(
 
             selected_sections: list[IowaSectionListing] = []
             for section in sections:
-                if (
-                    remaining_sections is not None
-                    and len(selected_sections) >= remaining_sections
-                ):
-                    break
                 if section.citation_path in seen:
                     errors.append(f"duplicate citation path: {section.citation_path}")
                     continue
                 selected_sections.append(section)
-            for result in _fetch_iowa_section_pdf_results(
-                fetcher,
+            # Duplicate listings share a PDF path. Choose a single readable
+            # response before writing anything there, regardless of fetch order.
+            winners: dict[str, _IowaSectionFetchResult] = {}
+            for result in attempts.fetch_batches(
                 selected_sections,
-                source_year=source_year,
-                workers=workers,
+                partial(_fetch_iowa_section_pdf_results, fetcher, source_year=source_year, workers=workers),
             ):
                 section = result.section
-                # A section the chapter section index lists stays an inventory
-                # gap when its PDF cannot be fetched or read, so coverage reads
-                # incomplete instead of silently losing it. A PDF that could not
-                # be fetched is sourced from the section index; one that was
-                # fetched but is unusable from itself.
                 if result.error is not None:
                     errors.append(f"section {section.section}: {result.error}")
-                    gap_source = section_index_recorded
-                    if result.source is not None:
-                        gap_path, gap_source = _record_source(
-                            store, jurisdiction, run_id, result.source
-                        )
-                        source_paths.append(gap_path)
-                    _append_section_gap(items, seen, section, gap_source)
-                    continue
+                    attempts.defer_gap(
+                        section.citation_path, (section, result.source, section_index_recorded)
+                    )
+                else:
+                    attempts.record_success(section.citation_path)
+                    winners.setdefault(section.citation_path, result)
+
+            for result in winners.values():
+                section = result.section
                 assert result.source is not None
                 assert result.parsed_text is not None
                 pdf_path, pdf_recorded = _record_source(
@@ -578,6 +573,12 @@ def extract_iowa_code(
                 )
                 if remaining_sections is not None:
                     remaining_sections -= 1
+
+    for section, unreadable, gap_source in attempts.pending.values():
+        if unreadable is not None:
+            gap_path, gap_source = _record_source(store, jurisdiction, run_id, unreadable)
+            source_paths.append(gap_path)
+        _append_section_gap(items, seen, section, gap_source)
 
     if not records:
         raise ValueError("no Iowa provisions extracted")

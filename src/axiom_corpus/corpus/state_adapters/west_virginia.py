@@ -452,21 +452,25 @@ def extract_west_virginia_code(
             parsed = parsed_sections.get(section.section)
             if parsed is None and section.heading:
                 parsed = parsed_by_heading.get(_heading_key(section.heading))
-            section_source_url = article_page.source_url
-            section_source_path = article_source_key
-            section_source_format = article_page.source_format
-            section_sha = article_sha
-            if parsed is None and _status(section.heading, [section.heading or ""]) == "repealed":
-                parsed = WestVirginiaSectionBody(
-                    section=section.section,
-                    heading=section.heading,
-                    body=section.heading,
-                    status="repealed",
-                )
+            if parsed is not None:
+                section_source_url = article_page.source_url
+                section_source_path = article_source_key
+                section_source_format = article_page.source_format
+                section_sha = article_sha
+            else:
+                # Only the master index names this section until we fetch its page.
                 section_source_url = master_page.source_url
                 section_source_path = master_source_key
                 section_source_format = master_page.source_format
                 section_sha = master_sha
+                status = _status(section.heading, [])
+                if status is not None:
+                    parsed = WestVirginiaSectionBody(
+                        section=section.section,
+                        heading=section.heading,
+                        body=section.heading,
+                        status=status,
+                    )
             fetch_failed = False
             if parsed is None:
                 try:
@@ -501,7 +505,7 @@ def extract_west_virginia_code(
                     errors.append(
                         f"chapter {article.chapter} article {article.article}: missing body for {section.section}"
                     )
-                # The section page, or the article page when the section page
+                # The section page, or the master index when the section page
                 # could not be fetched, is the recorded source, so coverage
                 # reports the section as missing instead of writing it bodiless.
                 seen.add(section.citation_path)

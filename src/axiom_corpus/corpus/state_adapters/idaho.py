@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date, datetime
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -20,6 +21,7 @@ from bs4.element import Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -332,6 +334,7 @@ def extract_idaho_statutes(
     title_count = 0
     container_count = 0
     section_count = 0
+    attempts = SectionAttempts[tuple[IdahoSectionListing, _IdahoSource | None, _RecordedSource]](limit)
     remaining_sections = limit
 
     title_index_source = fetcher.fetch_title_index()
@@ -442,43 +445,27 @@ def extract_idaho_statutes(
             )
             selected_listings: list[IdahoSectionListing] = []
             for listing in listings:
-                if remaining_sections is not None and len(selected_listings) >= remaining_sections:
-                    break
                 if listing.citation_path in seen:
                     errors.append(f"duplicate citation path: {listing.citation_path}")
                     continue
                 selected_listings.append(listing)
-            # A section the chapter page lists stays an inventory gap when its
-            # page cannot be fetched or read, so coverage reads incomplete
-            # instead of silently losing it. A page that could not be fetched
-            # is sourced from the chapter page; a page that was fetched but is
-            # unusable from itself.
-            for result in _fetch_idaho_section_results(
-                fetcher,
+            for result in attempts.fetch_batches(
                 selected_listings,
-                source=chapter_recorded,
-                expression_date=expression_date_text,
-                workers=workers,
+                partial(
+                    _fetch_idaho_section_results,
+                    fetcher,
+                    source=chapter_recorded,
+                    expression_date=expression_date_text,
+                    workers=workers,
+                ),
             ):
                 if result.error is not None:
                     errors.append(f"section {result.listing.section}: {result.error}")
-                    gap_source = chapter_recorded
-                    if result.source is not None:
-                        gap_source = _record_source(
-                            store,
-                            jurisdiction=jurisdiction,
-                            run_id=run_id,
-                            source=result.source,
-                        )
-                        source_paths.append(
-                            store.source_path(
-                                jurisdiction,
-                                DocumentClass.STATUTE,
-                                run_id,
-                                result.source.relative_path,
-                            )
-                        )
-                    _append_section_gap(seen, items, result.listing, gap_source)
+                    attempts.defer_gap(
+                        result.listing.citation_path, (result.listing, result.source, chapter_recorded)
+                    )
+                    continue
+                if result.listing.citation_path in seen:
                     continue
                 assert result.source is not None
                 assert result.section is not None
@@ -509,9 +496,18 @@ def extract_idaho_statutes(
                         expression_date=expression_date_text,
                     ),
                 ):
+                    attempts.record_success(section.citation_path)
                     section_count += 1
                     if remaining_sections is not None:
                         remaining_sections -= 1
+
+    for listing, unreadable, gap_source in attempts.pending.values():
+        if unreadable is not None:
+            gap_source = _record_source(
+                store, jurisdiction=jurisdiction, run_id=run_id, source=unreadable
+            )
+            source_paths.append(store.root / gap_source.source_path)
+        _append_section_gap(seen, items, listing, gap_source)
 
     if not records:
         raise ValueError("no Idaho Statutes provisions extracted")

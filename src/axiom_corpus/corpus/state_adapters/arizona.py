@@ -8,6 +8,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -20,6 +21,7 @@ from bs4.element import Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -303,6 +305,7 @@ def extract_arizona_revised_statutes(
     title_count = 0
     container_count = 0
     section_count = 0
+    attempts = SectionAttempts[tuple[ArizonaSectionTarget, _ArizonaSource | None, _RecordedSource]](limit)
 
     title_index_source = fetcher.fetch_title_index()
     title_index_path, title_index_recorded = _record_source(
@@ -511,33 +514,13 @@ def extract_arizona_revised_statutes(
                 },
             )
 
-        selected_sections = [
-            section
-            for section in document.sections
-            if limit is None or section_count < limit
-        ]
-        if limit is not None:
-            selected_sections = selected_sections[: max(0, limit - section_count)]
-        # A section the title detail page names stays an inventory gap when its
-        # page cannot be fetched or read, so coverage reads incomplete instead
-        # of silently losing it. A page that could not be fetched is sourced
-        # from the title detail page; a page that was fetched but could not be
-        # read from itself.
-        for result in _fetch_arizona_section_results(
-            fetcher,
-            selected_sections,
-            workers=workers,
+        for result in attempts.fetch_batches(
+            document.sections, partial(_fetch_arizona_section_results, fetcher, workers=workers)
         ):
             target = result.target
             if result.error is not None:
                 errors.append(f"section {target.section}: {result.error}")
-                gap_source = title_recorded
-                if result.source is not None:
-                    gap_path, gap_source = _record_source(
-                        store, jurisdiction, run_id, result.source
-                    )
-                    source_paths.append(gap_path)
-                _append_section_gap(items, seen, target, gap_source)
+                attempts.defer_gap(target.citation_path, (target, result.source, title_recorded))
                 continue
             assert result.source is not None
             assert result.parsed is not None
@@ -552,6 +535,7 @@ def extract_arizona_revised_statutes(
             )
             source_paths.append(section_path)
             seen.add(target.citation_path)
+            attempts.record_success(target.citation_path)
             section_count += 1
             parent = (
                 target.article.citation_path
@@ -599,6 +583,12 @@ def extract_arizona_revised_statutes(
             )
         if limit is not None and section_count >= limit:
             break
+
+    for target, unreadable, gap_source in attempts.pending.values():
+        if unreadable is not None:
+            gap_path, gap_source = _record_source(store, jurisdiction, run_id, unreadable)
+            source_paths.append(gap_path)
+        _append_section_gap(items, seen, target, gap_source)
 
     if not records:
         raise ValueError("no Arizona provisions extracted")
