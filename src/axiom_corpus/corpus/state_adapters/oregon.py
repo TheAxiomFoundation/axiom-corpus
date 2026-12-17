@@ -487,7 +487,8 @@ def extract_oregon_ors(
                 container_count += 1
 
     if not records:
-        raise ValueError("; ".join(["no Oregon ORS provisions extracted", *errors[:3]]))
+        detail = f": {'; '.join(errors)}" if errors else ""
+        raise ValueError(f"no Oregon ORS provisions extracted{detail}")
 
     inventory_path = store.inventory_path(jurisdiction, DocumentClass.STATUTE, run_id)
     store.write_inventory(inventory_path, items)

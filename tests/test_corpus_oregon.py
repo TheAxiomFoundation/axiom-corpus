@@ -511,7 +511,7 @@ def test_a_run_that_extracts_nothing_says_why(tmp_path, monkeypatch):
     monkeypatch.setattr(oregon_adapter, "_download_oregon_page", download)
     with pytest.raises(
         ValueError,
-        match="no Oregon ORS provisions extracted; chapter 316: failed to fetch Oregon source page",
+        match="no Oregon ORS provisions extracted: chapter 316: failed to fetch Oregon source page",
     ):
         extract_oregon_ors(
             CorpusArtifactStore(tmp_path / "corpus"), version="2026-05-05", only_chapter="316"
