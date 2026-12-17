@@ -518,6 +518,22 @@ def test_a_run_that_extracts_nothing_says_why(tmp_path, monkeypatch):
         )
 
 
+def test_a_run_that_extracts_nothing_names_every_failed_chapter(tmp_path):
+    source_dir = tmp_path / "source"
+    source_dir.mkdir()
+    chapters = ("090", "091", "092", "093")
+    for chapter in chapters:
+        (source_dir / f"ors{chapter}.html").write_text(
+            f"<html><body><p>Chapter {chapter} - Example</p></body></html>", encoding="utf-8"
+        )
+    with pytest.raises(ValueError, match="no Oregon ORS provisions extracted: ") as caught:
+        extract_oregon_ors(
+            CorpusArtifactStore(tmp_path / "corpus"), version="2026-05-05", source_dir=source_dir
+        )
+    causes = str(caught.value).partition("extracted: ")[2].split("; ")
+    assert [cause.partition(":")[0] for cause in causes] == [f"chapter {c}" for c in chapters]
+
+
 def test_oregon_extract_without_landing_and_error_edges(tmp_path):
     source_dir = tmp_path / "source"
     source_dir.mkdir()
