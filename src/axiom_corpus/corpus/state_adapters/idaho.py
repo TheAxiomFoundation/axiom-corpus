@@ -206,7 +206,6 @@ class _IdahoRendition:
     effective_date: date | None
     until: bool
     note: str | None
-    marker_leads: bool = True
 
 
 @dataclass(frozen=True)
@@ -697,16 +696,10 @@ def parse_idaho_section_page(
     When the page prints several renditions this is the one in force on
     ``expression_date``; :func:`parse_idaho_section_versions` returns them all.
     """
-    divs, renditions, history_start, primary = _page_renditions(
-        html, section=listing.section, expression_date=expression_date
+    plain, _, _, _ = _page_renditions(
+        html, listing=listing, source=source, expression_date=expression_date
     )
-    if primary is None:
-        return _parse_section_divs(divs, listing=listing, source=source)
-    return _parse_section_divs(
-        _rendition_divs(divs, renditions, primary, suffix_start=history_start),
-        listing=listing,
-        source=source,
-    )
+    return plain
 
 
 class IdahoRenditionError(ValueError):
@@ -729,30 +722,28 @@ def parse_idaho_section_versions(
     source: _RecordedSource,
     expression_date: date | str | None = None,
 ) -> tuple[IdahoSection, ...]:
-    """Parse every rendition one official Idaho Statutes section page prints.
+    """Keep the plain row and split only the dated pair seen in §§63-3022E and 63-3025D.
 
-    The first section is :func:`parse_idaho_section_page`'s, at the plain
-    citation path. Each other rendition follows in printed order as a
-    same-number variant named by its bracketed marker:
-    ``effective-YYYY-MM-DD`` for "[effective <date>]",
-    ``effective-until-YYYY-MM-DD`` for "[effective until <date>]", and
-    ``variant-<n>`` (its 1-based printed position) when it has none. The shared
-    page prefix and the History and notes after the last rendition belong to
-    every rendition.
+    One div.pgbrk contains sibling Courier divs, separated only by whitespace
+    or empty p elements. The centered TITLE line may be followed by the title
+    name, CHAPTER line and chapter name. Two runs of justified paragraphs
+    follow. Each run opens with "section. Heading." and a
+    single [effective until Month D, YYYY] or [effective Month D, YYYY].
+    The marker must lead the body in that div or the next nonblank div.
+    Only whitespace and inline formatting may intervene. A marker cannot
+    cross paragraphs. Both runs must supply statutory text of their own
+    and describe opposite sides of the same day, consistent with the plain
+    selection. An optional History line and bracketed history paragraph,
+    then optional notes, are shared after the second run.
 
-    It raises :class:`IdahoRenditionError`, carrying the plain section, when a
-    rendition opens in a blockquote or after the page's History or notes begin,
-    when a marker is ambiguous or conflicts with the plain row, when a body
-    has no substantive text, or when two variants would share a name.
+    No q or blockquote is allowed anywhere in the section. Even quoted
+    bracketed prose such as "[effective date]" after a marker is refused
+    because it cannot safely be distinguished from another date. On an
+    unrecognized split, IdahoRenditionError carries the original plain row.
     """
-    plain = parse_idaho_section_page(
+    plain, divs, renditions, primary = _page_renditions(
         html, listing=listing, source=source, expression_date=expression_date
     )
-    divs, renditions, history_start, primary = _page_renditions(
-        html, section=listing.section, expression_date=expression_date
-    )
-    if primary is None:
-        return (plain,)
 
     def refuse(problem: str) -> IdahoRenditionError:
         return IdahoRenditionError(
@@ -760,73 +751,60 @@ def parse_idaho_section_versions(
             primary=plain,
         )
 
-    # The page's first History or notes marker, wherever it is: no rendition
-    # may open after it, and everything from it on is shared by every variant.
-    apparatus_start = _apparatus_start(divs)
-    for rendition in renditions:
-        if rendition.start > apparatus_start:
-            raise refuse(f"prints rendition {rendition.position} after its History or notes begin")
-        # The blockquote can wrap the content div or just the heading inside it.
-        first = next(node for node in divs[rendition.start].strings if node.strip())
-        if first.find_parent("blockquote") is not None:
-            raise refuse(f"prints rendition {rendition.position} in a blockquote")
-        if not rendition.marker_leads:
-            raise refuse(f"rendition {rendition.position} has a marker inside its text")
+    texts = tuple(_rendition_text(div) for div in divs)
+    try:
+        apparatus_start = _validated_renditions(divs, texts, renditions, listing)
+    except ValueError as exc:
+        raise refuse(str(exc)) from exc
+    if primary is None:
+        return (plain,)
 
-    sections = [plain]
+    dated: list[tuple[_IdahoRendition, IdahoSection]] = []
     names: set[str] = set()
     assert expression_date is not None
     as_of = _coerce_expression_date(expression_date)
     for original in renditions:
-        try:
-            rendition = _rendition_with_body_marker(
-                original,
-                divs[original.start : min(original.end, apparatus_start)],
-                section=listing.section,
-            )
-        except ValueError as exc:
-            raise refuse(
-                f"rendition {original.position} has an invalid or ambiguous marker"
-            ) from exc
-        is_primary = original is primary
-        if (
-            rendition.effective_date is not None
-            and _rendition_in_force(rendition, as_of) != is_primary
-        ):
-            raise refuse(f"rendition {original.position} conflicts with the rendition in force")
-        parsed = plain
-        if not is_primary:
-            parsed = _parse_section_divs(
-                _rendition_divs(divs, renditions, rendition, suffix_start=apparatus_start),
-                listing=listing,
-                source=source,
-            )
-        if not _RENDITION_EFFECTIVE_RE.sub("", parsed.body or "", count=1).strip():
-            raise refuse(f"rendition {rendition.position} has no substantive text")
-        if is_primary:
-            continue
-        variant = _rendition_variant(rendition)
-        if variant in names:
-            raise refuse(f"prints two renditions named {variant!r}")
-        names.add(variant)
-        sections.append(
-            replace(
-                parsed,
-                variant=variant,
-                effective_note=rendition.note,
-                status=parsed.status or _rendition_status(rendition),
-            )
+        own = slice(original.start, min(original.end, apparatus_start))
+        parsed = _parse_section_divs(
+            divs[own] + divs[apparatus_start:],
+            texts=texts[own] + texts[apparatus_start:],
+            listing=listing,
+            source=source,
         )
-    return tuple(sections)
+        try:
+            rendition = _rendition_with_body_marker(original, parsed.body or "")
+        except ValueError as exc:
+            raise refuse(f"rendition {original.position} {exc}") from exc
+        if _rendition_in_force(rendition, as_of) != (original is primary):
+            raise refuse(f"rendition {original.position} conflicts with the rendition in force")
+        name = _rendition_variant(rendition)
+        if name in names:
+            raise refuse(f"prints two renditions named {name!r}")
+        names.add(name)
+        dated.append((rendition, parsed))
+
+    if len(dated) != 2:
+        raise refuse("does not print exactly two renditions")
+    (first, _), (second, _) = dated
+    if first.effective_date != second.effective_date or first.until == second.until:
+        raise refuse("does not print complementary dates")
+    other, parsed = dated[1] if primary is renditions[0] else dated[0]
+    return plain, replace(
+        parsed,
+        variant=_rendition_variant(other),
+        effective_note=other.note,
+        status=parsed.status or _rendition_status(other),
+    )
 
 
 def _page_renditions(
     html: str | bytes,
     *,
-    section: str,
+    listing: IdahoSectionListing,
+    source: _RecordedSource,
     expression_date: date | str | None,
-) -> tuple[tuple[Tag, ...], tuple[_IdahoRendition, ...], int, _IdahoRendition | None]:
-    """A page's content divs, its renditions, its History index and the one in force.
+) -> tuple[IdahoSection, tuple[Tag, ...], tuple[_IdahoRendition, ...], _IdahoRendition | None]:
+    """Read the compatibility row from the original divs before variant normalization.
 
     A page with one rendition (or none) has no renditions here and no primary:
     it is read whole, and its markers are never parsed. Otherwise the checks
@@ -838,23 +816,27 @@ def _page_renditions(
     divs = _section_content_divs(soup)
     if not divs:
         raise ValueError("Idaho section page has no statute content divs")
+    section = listing.section
     starts, history_start = _rendition_starts(divs, section=section)
     if len(starts) <= 1:
-        return divs, (), history_start, None
+        return _parse_section_divs(divs, listing=listing, source=source), divs, (), None
     if expression_date is None:
         raise ValueError(
             f"Idaho section {section} publishes {len(starts)} renditions; "
             "expression_date is required"
         )
     as_of = _coerce_expression_date(expression_date)
-    renditions = _section_renditions(divs, starts, history_start=history_start, section=section)
+    renditions = _section_renditions(divs, starts, history_start=history_start)
     primary = _primary_rendition(renditions, section=section, as_of=as_of)
-    return divs, renditions, history_start, primary
+    selected = _rendition_divs(divs, renditions, primary, suffix_start=history_start)
+    plain = _parse_section_divs(selected, listing=listing, source=source)
+    return plain, divs, renditions, primary
 
 
 def _parse_section_divs(
     content_divs: tuple[Tag, ...],
     *,
+    texts: tuple[str, ...] | None = None,
     listing: IdahoSectionListing,
     source: _RecordedSource,
 ) -> IdahoSection:
@@ -866,8 +848,9 @@ def _parse_section_divs(
     in_notes = False
     found_section = False
 
-    for div in content_divs:
-        text = _clean_text(div)
+    if texts is None:
+        texts = tuple(map(_clean_text, content_divs))
+    for div, text in zip(content_divs, texts, strict=True):
         if not text:
             continue
         if _is_centered_header(div):
@@ -1326,20 +1309,17 @@ def _section_renditions(
     starts: tuple[int, ...],
     *,
     history_start: int,
-    section: str,
 ) -> tuple[_IdahoRendition, ...]:
     """The renditions a page prints, in printed order, with their markers.
 
     Each runs from its start to the next start or to the History marker,
-    whichever comes first. An impossible marker date raises. ``marker_leads``
-    is false when the marker is not the first thing after the heading.
+    whichever comes first. An impossible marker date raises.
     """
     renditions: list[_IdahoRendition] = []
     for position, start in enumerate(starts, 1):
         next_start = starts[position] if position < len(starts) else history_start
         text = _clean_text(divs[start])
         marker = _rendition_effective_marker(text)
-        body, _ = _strip_section_heading(text, section)
         renditions.append(
             _IdahoRendition(
                 position=position,
@@ -1348,39 +1328,134 @@ def _section_renditions(
                 effective_date=marker[0] if marker is not None else None,
                 until=marker[1] if marker is not None else False,
                 note=marker[2] if marker is not None else None,
-                marker_leads=marker is None or (body or "").startswith(f"[{marker[3]}]"),
             )
         )
     return tuple(renditions)
 
 
-def _rendition_with_body_marker(
-    rendition: _IdahoRendition, divs: tuple[Tag, ...], *, section: str
-) -> _IdahoRendition:
-    """Read a leading marker across divs without changing plain-row selection."""
-    first, _ = _strip_section_heading(_clean_text(divs[0]), section)
-    body = " ".join([first or "", *map(_clean_text, divs[1:])]).strip()
-    markers = re.findall(r"\[effective\b", body, re.I)
-    if not markers:
-        return rendition
-    if len(markers) != 1 or not _RENDITION_EFFECTIVE_RE.match(body):
-        raise ValueError("expected one leading effective marker")
-    if rendition.effective_date is not None:
-        return rendition
-    marker = _rendition_effective_marker(body)
-    assert marker is not None
-    return replace(rendition, effective_date=marker[0], until=marker[1], note=marker[2])
+def _rendition_text(div: Tag) -> str:
+    """Join inline formatting, retaining the corpus spacing around citation links."""
+    text = "".join(f" {node} " if node.parent.name == "a" else str(node) for node in div.strings)
+    text = _clean_text(text.translate(str.maketrans("‘’“”", "''\"\"")))
+    text = re.sub(r"\[\s+", "[", text)
+    return re.sub(r"(?<=\w)\s*'\s*(?=s\b)", "'", text)
 
 
-def _apparatus_start(divs: tuple[Tag, ...]) -> int:
-    """The page's first History or notes marker (``len(divs)`` if none)."""
+def _validated_renditions(
+    divs: tuple[Tag, ...],
+    texts: tuple[str, ...],
+    renditions: tuple[_IdahoRendition, ...],
+    listing: IdahoSectionListing,
+) -> int:
+    """Account for the entire section and return the start of its shared suffix."""
+    container = divs[0].find_parent("div", class_="pgbrk") or divs[0]
+    if container.find(["blockquote", "q"]) or container.find_parent(["blockquote", "q"]):
+        raise ValueError("contains a blockquote or q element")
+    if not renditions:
+        if re.search(r"\[\s*effective", " ".join(texts), re.I):
+            raise ValueError("has a date marker without a pair of headings")
+        return len(divs)
+
+    if any(div.parent is not container for div in divs):
+        raise ValueError("does not print its renditions as sibling divs")
+    content = {id(div) for div in divs}
+    for child in container.children:
+        if id(child) in content or (isinstance(child, str) and not child.strip()):
+            continue
+        if isinstance(child, Tag) and child.name == "p" and not child.contents:
+            continue
+        raise ValueError("has content outside its statute divs")
+    inline = {"a", "span", "b", "i", "em", "strong", "u"}
+    if any(tag.name not in inline for div in divs for tag in div.find_all(True)):
+        raise ValueError("has unsupported markup in a statute paragraph")
+
+    end = _apparatus_start(texts)
+    starts = {r.start: r.position for r in renditions}
+    for index, position in starts.items():
+        if index >= end:
+            raise ValueError(f"prints rendition {position} after its History or notes begin")
+    first = renditions[0].start
+    if (
+        first not in (1, 4)
+        or texts[0] != f"TITLE {listing.title_number}"
+        or (first == 4 and texts[2] != f"CHAPTER {listing.chapter}")
+    ):
+        raise ValueError("has an unrecognized title or chapter header")
+
     for index, div in enumerate(divs):
-        # Normalize decoded apostrophes here only. The plain parser keeps its
-        # original interpretation of the note and its text.
-        text = _clean_text(div).replace("’", "'")
+        style = str(div.get("style", "")).lower()
+        alignment = re.findall(r"(?:^|;)\s*text-align\s*:\s*([^;]*)", style)
+        if index < first:
+            if alignment != ["center"]:
+                raise ValueError("has text before its first heading")
+            continue
+        if alignment != ["justify"]:
+            if index in starts:
+                raise ValueError(f"rendition {starts[index]} has no substantive text")
+            raise ValueError("has a non-justified paragraph after its header")
+        text = texts[index]
+        if index in starts:
+            _, heading = _strip_section_heading(text, listing.section)
+            if not heading or not text.startswith(f"{listing.section}. {heading}."):
+                raise ValueError(f"rendition {starts[index]} lacks a section heading")
+            if re.search(r"""[\[\]"']""", heading):
+                raise ValueError("has a quoted or bracketed heading")
+        elif text.startswith(f"{listing.section}."):
+            raise ValueError("has an unexpected section heading")
+
+    suffix = texts[end:]
+    if suffix and _is_history_marker(suffix[0]):
+        if len(suffix) < 2 or not re.fullmatch(r"\[[^\[\]]+\]", suffix[1]):
+            raise ValueError("has an unrecognized History")
+        if re.match(r"\[effective", suffix[1], re.I):
+            raise ValueError("has a date marker in its History")
+        suffix = suffix[2:]
+    if suffix and (
+        not _is_note_marker(suffix[0])
+        or any(_is_history_marker(text) or _is_note_marker(text) for text in suffix[1:])
+    ):
+        raise ValueError("has an unrecognized notes section")
+    if any("[" in text or "]" in text for text in texts[:first] + suffix):
+        raise ValueError("has bracketed text outside its renditions or History")
+    return end
+
+
+def _rendition_with_body_marker(rendition: _IdahoRendition, body: str) -> _IdahoRendition:
+    """Read the date from exactly the body that would be published."""
+    if not body:
+        raise ValueError("has no substantive text")
+    match = _RENDITION_EFFECTIVE_RE.match(body)
+    if not match:
+        if "[" in body:
+            raise ValueError("has a marker inside its text or an invalid date")
+        raise ValueError("has no leading date marker")
+    if "\n" in match[0]:
+        raise ValueError("has a date marker across paragraphs")
+    rest = body[match.end() :]
+    if "[" in rest or "]" in rest:
+        raise ValueError("has bracketed text after its date")
+    if re.search(
+        r"""["']|\b(?:history|compiler'?s notes?|cross references?|effective date)\s*:""",
+        rest,
+        re.I,
+    ):
+        raise ValueError("has a quotation or inline note in its text")
+    if not re.search(r"[A-Za-z]|\$\d", rest):
+        raise ValueError("has no substantive text")
+    return replace(
+        rendition,
+        effective_date=datetime.strptime(match.group("date"), "%B %d, %Y").date(),
+        until=match.group("until") is not None,
+        note=match.group("note"),
+    )
+
+
+def _apparatus_start(texts: tuple[str, ...]) -> int:
+    """The page's first History or notes marker (``len(texts)`` if none)."""
+    for index, text in enumerate(texts):
         if _is_history_marker(text) or _is_note_marker(text):
             return index
-    return len(divs)
+    return len(texts)
 
 
 def _primary_rendition(
@@ -1417,12 +1492,7 @@ def _rendition_divs(
     *,
     suffix_start: int,
 ) -> tuple[Tag, ...]:
-    """The shared page prefix, one rendition, then the shared suffix.
-
-    The rendition in force uses the pre-variant suffix, the History marker
-    after the last rendition; variants use the first History or notes marker
-    on the page, so notes printed without a History are shared too.
-    """
+    """Keep the original prefix and History suffix for the plain row only."""
     return (
         *divs[: renditions[0].start],
         *divs[rendition.start : min(rendition.end, suffix_start)],
@@ -1431,22 +1501,19 @@ def _rendition_divs(
 
 
 def _rendition_variant(rendition: _IdahoRendition) -> str:
-    if rendition.effective_date is None:
-        return f"variant-{rendition.position}"
+    assert rendition.effective_date is not None
     prefix = "effective-until" if rendition.until else "effective"
     return f"{prefix}-{rendition.effective_date.isoformat()}"
 
 
-def _rendition_status(rendition: _IdahoRendition) -> str | None:
+def _rendition_status(rendition: _IdahoRendition) -> str:
     # A variant is never the rendition in force, so a dated one either ended
     # ("until") or has not begun; the vocabulary is the NM/DE/NV/RI adapters'.
-    if rendition.effective_date is None:
-        return None
     return "effective_until" if rendition.until else "future_or_conditional"
 
 
-def _rendition_effective_marker(text: str) -> tuple[date, bool, str, str] | None:
-    """The first "[effective (until) <date>]" in ``text``: date, until, note, raw text."""
+def _rendition_effective_marker(text: str) -> tuple[date, bool, str] | None:
+    """The first "[effective (until) <date>]" in ``text``: date, until, note."""
     match = _RENDITION_EFFECTIVE_RE.search(text)
     if match is None:
         return None
@@ -1455,7 +1522,6 @@ def _rendition_effective_marker(text: str) -> tuple[date, bool, str, str] | None
         effective_date,
         match.group("until") is not None,
         _clean_text(match.group("note")),
-        match.group("note"),
     )
 
 

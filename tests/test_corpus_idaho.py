@@ -372,7 +372,7 @@ def _section_page(section: str, renditions: list[tuple[str, list[str]]], history
     return f'<html><body><div class="pgbrk">{"".join(divs)}</div></body></html>'
 
 
-def test_parse_idaho_section_versions_names_an_unmarked_rendition_by_position():
+def test_parse_idaho_section_versions_refuses_an_unmarked_rendition():
     html = _section_page(
         "63-3022E",
         [
@@ -382,15 +382,12 @@ def test_parse_idaho_section_versions_names_an_unmarked_rendition_by_position():
         "[Added 2026.]",
     )
 
-    current, unmarked = parse_idaho_section_versions(
-        html, listing=RENDITIONED_LISTING, source=SAMPLE_RECORDED, expression_date="2026-09-14"
-    )
-
-    assert current.heading == "Current text"
-    assert unmarked.variant == "variant-2"
-    assert unmarked.citation_path == "us-id/statute/63-3022E--variant-2"
-    assert unmarked.status is None
-    assert unmarked.effective_note is None
+    error = _versions_error(html)
+    assert "rendition 2 has no leading date marker" in str(error)
+    assert error.primary.heading == "Current text"
+    assert error.primary.body == "[effective until January 1, 2027] (1) Old."
+    assert error.primary.citation_path == "us-id/statute/63-3022E"
+    assert error.primary.status is error.primary.effective_note is None
 
 
 def _versions_error(html: str, expression_date: str | None = "2026-09-14") -> IdahoRenditionError:
@@ -481,6 +478,29 @@ def test_blockquoted_headings_are_never_renditions(inside_div):
     assert error.primary.body == "[effective until January 1, 2027] Old."
 
 
+@pytest.mark.parametrize(
+    "extra",
+    [
+        _rendition_div("<q>63-3022E. Quotation. Commentary.</q>"),
+        _rendition_div("63-3022E. <blockquote>Quotation. Commentary.</blockquote>"),
+        _rendition_div("63-3022E. Other.")
+        + _rendition_div("<blockquote>[effective January 1, 2027] Commentary.</blockquote>"),
+        _rendition_div("63-3022E. Future. [effective January 1, 2027] New.") + "<q></q>",
+        "<q>63-3022E. Quotation. Commentary.</q>",
+    ],
+    ids=["q", "partial-heading", "quoted-date", "outside-content-divs", "unrecognized-heading"],
+)
+def test_rendition_shape_refuses_quotes(extra):
+    page = _section_page(
+        "63-3022E", [("Current. [effective until January 1, 2027] Old.", [])], ""
+    ).replace("</div></body>", extra + "</div></body>")
+
+    error = _versions_error(page)
+
+    assert "Idaho section 63-3022E" in str(error)
+    assert error.primary.body == "[effective until January 1, 2027] Old."
+
+
 def test_a_section_heading_quoted_after_a_bare_history_is_never_a_variant():
     page = _section_page(
         "63-3022E",
@@ -510,6 +530,31 @@ def test_history_or_notes_before_the_first_heading_refuse_every_variant(marker):
     error = _versions_error(page)
 
     assert "rendition 1 after its History or notes begin" in str(error)
+
+
+@pytest.mark.parametrize("text", [" New.", ""], ids=["earlier", "marker-only"])
+def test_typographic_notes_stay_out_of_rendition_bodies(text):
+    page = _section_page(
+        "63-3022E",
+        [
+            (f"Future. [effective January 1, 2027]{text}", []),
+            ("Current. [effective until January 1, 2027] Old.", []),
+        ],
+        "",
+    ).replace(
+        "</div></body>", _rendition_div("Compiler&rsquo;s notes: Commentary.") + "</div></body>"
+    )
+    if not text:
+        error = _versions_error(page)
+        assert "rendition 1 has no substantive text" in str(error)
+        return
+
+    plain, future = parse_idaho_section_versions(
+        page, listing=RENDITIONED_LISTING, source=SAMPLE_RECORDED, expression_date="2026-09-14"
+    )
+    assert plain.body == "[effective until January 1, 2027] Old.\nCompiler’s notes: Commentary."
+    assert future.body == "[effective January 1, 2027] New."
+    assert future.source_notes == ("Commentary.",)
 
 
 def test_notes_printed_without_a_history_are_shared_by_every_variant():
@@ -581,6 +626,28 @@ def test_ambiguous_split_marker_refuses_variants(lines):
     assert error.primary.body == "[effective until January 1, 2027] Old."
 
 
+@pytest.mark.parametrize(
+    "lines",
+    [
+        ["<b>[</b>effective January 1, 2025] Also in force."],
+        ["[", "effective January 1, 2025] Also in force."],
+        ["[effective January 1, 2027] New.", "<b>[</b>effective January 1, 2025] Conflict."],
+        ["<b>[</b>effective February 30, 2027] Invalid."],
+        ["[effective January 1, 2028] Gap."],
+        ["[effective January 1, 2027] New.", "Compiler’s notes: [eff", "ective January 1, 2025]"],
+    ],
+    ids=["inline", "div", "second", "invalid", "different-switch", "split-in-notes"],
+)
+def test_rendition_shape_refuses_split_dates(lines):
+    page = _section_page(
+        "63-3022E",
+        [("Current. [effective until January 1, 2027] Old.", []), ("Other.", lines)],
+        "",
+    )
+    error = _versions_error(page)
+    assert error.primary.body == "[effective until January 1, 2027] Old."
+
+
 @pytest.mark.parametrize("centered", [True, False], ids=["centered", "marker-only"])
 @settings(deadline=None)
 @given(as_of=st.sampled_from(("2026-09-14", "2027-01-01")), history=st.booleans())
@@ -598,6 +665,111 @@ def test_empty_rendition_refuses_variants(centered, as_of, history):
     error = _versions_error(page, expression_date=as_of)
 
     assert "rendition 2 has no substantive text" in str(error)
+
+
+@pytest.mark.parametrize(
+    ("alignment", "prefix"),
+    [("center", True), ("justify", True), ("justify; text-align:center", False)],
+    ids=["centered", "marker-only", "conflicting-alignment"],
+)
+def test_rendition_shape_refuses_empty_prefixed_text(alignment, prefix):
+    future = "Future. [effective January 1, 2027]" + ("" if alignment == "justify" else " New.")
+    page = _section_page(
+        "63-3022E",
+        [("Current. [effective until January 1, 2027] Old.", []), (future, [])],
+        "[Added 2026.]",
+    )
+    div = _rendition_div(f"63-3022E. {future}")
+    page = page.replace(div, div.replace("justify", alignment))
+    if prefix:
+        page = page.replace(
+            '<div class="pgbrk">', '<div class="pgbrk">' + _rendition_div("Prefix line.")
+        )
+    error = _versions_error(page)
+    if prefix:
+        assert error.primary.body.startswith("Prefix line.\n63-3022E.")
+    else:
+        assert error.primary.body == "[effective until January 1, 2027] Old."
+
+
+@pytest.mark.parametrize("opening", ["[", "<b>[</b>"], ids=["literal", "inline"])
+def test_rendition_shape_refuses_bracketed_prose(opening):
+    label = f'The label shall read "{opening}effective date]".'
+    page = _section_page(
+        "63-3022E",
+        [
+            ("Current. [effective until January 1, 2027] Old.", []),
+            (f"Future. [effective January 1, 2027] New. {label}", []),
+        ],
+        "[Added 2026.]",
+    )
+    error = _versions_error(page)
+    assert "Idaho section 63-3022E rendition 2 has bracketed text after its date" in str(error)
+
+
+@settings(max_examples=150, deadline=None)
+@given(
+    wrapper=st.sampled_from(("", "q", "blockquote")),
+    fragment=st.sampled_from(("Deduction.", "January", "Old.", "(2) Same.", "History:")),
+    split=st.sampled_from(("", "inline", "div")),
+    cut=st.integers(min_value=1, max_value=26),
+    prefix=st.sampled_from(("", "Prefix line.", "[effective January 1, 2028]")),
+    apostrophe=st.sampled_from(("'", "’", "&rsquo;", "<i>’</i>")),
+    note=st.sampled_from(("", "between", "inline", "trailer")),
+)
+def test_rendition_shape_mutations(wrapper, fragment, split, cut, prefix, apostrophe, note):
+    """A mutation can preserve the recorded variant or force explicit refusal, never alter it."""
+    marker = "[effective January 1, 2027]"
+    recorded = _section_page(
+        "63-3022E",
+        [
+            ("Deduction. [effective until January 1, 2027] (1) Old.", ["(2) Same."]),
+            (f"Deduction. {marker} (1) New.", ["(2) Same."]),
+        ],
+        "[Added 2026.]",
+    )
+    kwargs = {
+        "listing": RENDITIONED_LISTING,
+        "source": SAMPLE_RECORDED,
+        "expression_date": "2026-09-14",
+    }
+    _, expected = parse_idaho_section_versions(recorded, **kwargs)
+    assert expected.body == f"{marker} (1) New.\n(2) Same."
+    assert expected.variant == "effective-2027-01-01"
+
+    page = recorded
+    if split == "inline":
+        page = page.replace(marker, f"<b>{marker[:cut]}</b>{marker[cut:]}")
+    elif split == "div":
+        opening = "63-3022E. Deduction. "
+        page = page.replace(
+            _rendition_div(f"{opening}{marker} (1) New."),
+            _rendition_div(opening + marker[:cut]) + _rendition_div(marker[cut:] + " (1) New."),
+        )
+    if wrapper:
+        page = page.replace(fragment, f"<{wrapper}>{fragment}</{wrapper}>")
+    if prefix:
+        root = '<div class="pgbrk">'
+        page = page.replace(root, root + _rendition_div(prefix))
+    commentary = f"Compiler{apostrophe}s notes: Commentary."
+    if note == "between":
+        paragraph = _rendition_div("(2) Same.")
+        page = page.replace(paragraph, paragraph + _rendition_div(commentary), 1)
+    elif note == "inline":
+        page = page.replace("New.", "New. " + commentary)
+    elif note == "trailer":
+        page = page.replace(
+            "</div></body>", _rendition_div(commentary + " " + marker) + "</div></body>"
+        )
+
+    plain = _reference_parse_idaho_section_page(page, **kwargs)
+    try:
+        sections = parse_idaho_section_versions(page, **kwargs)
+    except IdahoRenditionError as exc:
+        assert exc.primary == plain
+        assert "Idaho section 63-3022E" in str(exc)
+    else:
+        assert sections == (plain, expected)
 
 
 def test_a_quoted_marker_never_names_a_variant():
@@ -832,9 +1004,8 @@ def test_extraction_keeps_the_plain_row_of_a_page_it_reports(tmp_path):
 #   2. the plain row never moves: ``parse_idaho_section_versions`` raises the
 #      same error, or returns that section first, or raises
 #      ``IdahoRenditionError`` carrying exactly that section;
-#   3. it refuses exactly when a rendition opens after the History or notes
-#      begin, a marker is not the first thing after its heading, or two
-#      variants would share a name;
+#   3. only a pair of leading markers for the same switch date may split,
+#      before the History or notes and without an unheaded prefix;
 #   4. selection: on well-formed pages the plain row is the one rendition a
 #      model of the markers says is in force (one rendition: the whole page);
 #   5. conservation: each printed rendition is exactly one section, variants
@@ -1130,16 +1301,22 @@ def test_idaho_rendition_invariants(renditions, expression_date, history, note, 
     # 8. determinism.
     assert parse_idaho_section_page(html, **kwargs) == compat
 
-    # 3. the refusals, modelled. Only a page main reads as several renditions
-    # (the note's quoted heading counts as one) can be refused.
+    # 3. A lone marker is unplaced. For multiple headings, require the pair.
     quoted = note in ("quotes heading", "quotes heading after history")
     starts = len(renditions) + quoted
     in_apparatus = starts > 1 and (quoted or note == "notes before the section")
     inside = starts > 1 and any(r[1] is not None and not r[2] for r in renditions)
-    if isinstance(versions, IdahoRenditionError):
-        # 2. the plain row is kept, unchanged.
+    markers = [r[1] for r in renditions]
+    pair = (
+        len(markers) == 2
+        and all(markers)
+        and markers[0][0] == markers[1][0]
+        and markers[0][1] != markers[1][1]
+    )
+    lone_marker = starts == 1 and markers[0] is not None
+    if lone_marker or (starts > 1 and (prefix or in_apparatus or inside or not pair)):
+        assert isinstance(versions, IdahoRenditionError)
         assert versions.primary == compat
-        assert in_apparatus or inside or "two renditions named" in str(versions)
         event("refused: plain row kept")
         return
     assert not isinstance(versions, ValueError)
@@ -1153,9 +1330,7 @@ def test_idaho_rendition_invariants(renditions, expression_date, history, note, 
         # Notes are shared by every variant; the plain row keeps main's reading,
         # which gives them to the last rendition when no History precedes them.
         assert all(s.source_notes == ("See the act.",) for s in variants)
-    if len(renditions) == 1 or prefix:
-        # An unheaded prefix line takes the heading slot in main's body parser
-        # (inherited); the differential above already covers those pages.
+    if len(renditions) == 1:
         assert len(variants) == len(renditions) - 1
         return
 
@@ -1272,16 +1447,23 @@ def _well_formed_marker(kind: str, when: date | None) -> tuple[date, bool] | Non
     return None if kind == "unmarked" or when is None else (when, kind == "until")
 
 
+@pytest.mark.parametrize("paired", [True, False], ids=["complementary", "arbitrary"])
 @settings(max_examples=300, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 @given(
     page=_well_formed_pages(),
     history=st.sampled_from(("", "[Added 2026.]")),
     notes=st.booleans(),
 )
-def test_well_formed_pages_keep_every_rendition(page, history, notes):
-    """Selection, conservation, naming and status on pages with one rendition in
-    force: every rendition becomes exactly one row."""
+def test_well_formed_pages_keep_every_rendition(paired, page, history, notes):
+    """Keep both halves of a switch and explicitly refuse other date layouts."""
     as_of, renditions, primary, lines, headings = page
+    if paired:
+        # Exercise an accepted pair for every arbitrary layout we generate.
+        other = next(item for i, item in enumerate(renditions) if i != primary)
+        kind, when = other
+        current = ("from" if kind == "until" else "until", when)
+        primary = int(primary != 0)
+        renditions = [other, current] if primary else [current, other]
     printed, bodies = [], []
     for index, (kind, when) in enumerate(renditions):
         marker = _well_formed_marker(kind, when)
@@ -1293,6 +1475,18 @@ def test_well_formed_pages_keep_every_rendition(page, history, notes):
         html = html.replace(
             "</div></body>", _rendition_div("Compiler's notes: Shared note.") + "</div></body>"
         )
+
+    if (
+        len(renditions) != 2
+        or {kind for kind, _ in renditions} != {"until", "from"}
+        or (renditions[0][1] != renditions[1][1])
+    ):
+        error = _versions_error(html, as_of.isoformat())
+        assert error.primary == _reference_parse_idaho_section_page(
+            html, listing=RENDITIONED_LISTING, source=SAMPLE_RECORDED, expression_date=as_of
+        )
+        assert (error.primary.heading, error.primary.body) == (headings[primary], bodies[primary])
+        return
 
     sections = parse_idaho_section_versions(
         html,
