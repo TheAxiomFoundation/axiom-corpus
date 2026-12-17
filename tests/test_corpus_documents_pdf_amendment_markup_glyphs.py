@@ -195,6 +195,33 @@ def test_the_glyphs_of_a_type3_font_without_a_name_do_not_mark_its_text() -> Non
     assert [block.body for block in _marked(content)] == ["aa-aa_a a"]
 
 
+@settings(deadline=None)
+@given(glyph=st.sampled_from(["-", "_"]), mark=st.sampled_from([None, D, I]), mixed=st.booleans())
+def test_property_graphics_state_font_matches_text_font(
+    glyph: str, mark: str | None, mixed: bool
+) -> None:
+    # gs can set a font that has no name in the page's /Font dictionary.
+    rules = [(mark, 0, 1)] if mark else []
+    ordinary = _type3_pdf("a" + glyph, rules=rules)
+    with fitz.open(stream=ordinary, filetype="pdf") as doc:
+        page = doc[0]
+        font = doc.xref_get_key(page.xref, "Resources/Font/T1")[1]
+        doc.xref_set_key(page.xref, "Resources/ExtGState", f"<< /G << /Font [{font} 12] >> >>")
+        if mixed:
+            # A second, listed Type 3 font must not mask the one selected by gs.
+            other = doc.get_new_xref()
+            doc.update_object(other, doc.xref_object(int(font.split()[0])))
+            doc.xref_set_key(page.xref, "Resources/Font/T1", f"{other} 0 R")
+        else:
+            doc.xref_set_key(page.xref, "Resources/Font", "null")
+        stream = page.read_contents().replace(b"/T1 12.0 Tf", b"/G gs")
+        assert b"/G gs" in stream
+        doc.update_stream(page.get_contents()[0], stream)
+        via_state = doc.tobytes()
+
+    assert [b.body for b in _marked(via_state)] == [b.body for b in _marked(ordinary)]
+
+
 def test_a_real_underline_still_marks_drawn_type3_text() -> None:
     content = _type3_pdf("aa-aa_a a", rules=[(I, 0, 4)])
 
@@ -534,6 +561,53 @@ def test_shared_glyph_stream() -> None:
     assert [block.body for block in _marked(content)] == ["[-a-]-"]
 
 
+@pytest.mark.parametrize(("y", "expected"), [(745, "[-Hi-]"), (740, "{+Hi+}")])
+@settings(deadline=None)
+@given(use_type3=st.booleans(), claim_font=st.booleans())
+def test_property_form_rule_survives_ambiguous_resources(
+    y: int, expected: str, use_type3: bool, claim_font: bool
+) -> None:
+    # /CharProcs is the name used by Do to paint a Form, even if the
+    # XObject resource dictionary also bears the keys of a Type 3 font.
+    stream = "BT /helv 12 Tf 72 742 Td (Hi) Tj ET /CharProcs Do"
+    if use_type3:
+        stream += " BT /T1 12 Tf 120 742 Td (a) Tj ET"
+        expected += " a"
+    with fitz.open(stream=_type3_document(stream), filetype="pdf") as doc:
+        page = doc[0]
+        page.insert_font(fontname="helv")
+        form = doc.get_new_xref()
+        doc.update_object(form, "<< /Type /XObject /Subtype /Form /BBox [0 0 595 842] >>")
+        doc.update_stream(form, f"0.6 w 72 {y} m 89 {y} l S".encode())
+        extra = "/Type /Font" if claim_font else ""
+        doc.xref_set_key(
+            page.xref, "Resources/XObject", f"<< /CharProcs {form} 0 R /Subtype /Type3 {extra} >>"
+        )
+        content = doc.tobytes()
+
+    with pytest.warns(PdfAmendmentMarkupWarning, match="CharProcs"):
+        blocks = documents_module._extract_pdf_blocks(content, extraction={"amendment_markup": True})
+        assert [block.body for block in blocks] == [expected]
+
+
+@pytest.mark.parametrize("stream", [False, True], ids=["wrong-type", "stream"])
+def test_ambiguous_font_declines_only_its_page(stream: bool) -> None:
+    with fitz.open(stream=_type3_pdf("a-", rules=[(D, 0, 0)]), filetype="pdf") as doc:
+        font = int(doc.xref_get_key(doc[0].xref, "Resources/Font/T1")[1].split()[0])
+        if stream:
+            procedures = doc.get_new_xref()
+            doc.update_object(procedures, doc.xref_get_key(font, "CharProcs")[1])
+            doc.update_stream(procedures, b"")
+            doc.xref_set_key(font, "CharProcs", f"{procedures} 0 R")
+        else:
+            doc.xref_set_key(font, "Type", "/XObject")
+        with fitz.open(stream=_type3_pdf("a-"), filetype="pdf") as other:
+            doc.insert_pdf(other)
+        content = doc.tobytes()
+
+    assert [b.body for b in _marked(content, fallback="CharProcs")] == ["[-a--]", "a-"]
+
+
 @pytest.mark.parametrize(("y", "expected"), [(190, "[-Hi-] a"), (-170, "{+Hi+} a")])
 @settings(max_examples=12, deadline=None)
 @given(width=st.integers(200, 250))
@@ -735,6 +809,32 @@ def test_property_enabled_layer_keeps_rule(right: int) -> None:
                 page_number=1,
             )
         assert text == "[-a-]"
+
+
+@pytest.mark.parametrize(("y", "expected"), [(97, "[-a-]"), (102, "{+a+}")])
+@settings(max_examples=6, deadline=None)
+@given(warm=st.booleans(), right=st.integers(80, 140))
+def test_property_shared_context_keeps_added_rule(
+    y: int, expected: str, warm: bool, right: int
+) -> None:
+    with (
+        fitz.open(stream=_type3_pdf("a"), filetype="pdf") as doc,
+        closing(documents_module._PdfGlyphs(doc)) as glyphs,
+    ):
+        page = doc[0]
+        if warm:
+            assert glyphs.drawings(page) == []
+        page.draw_line((72, y), (right, y))
+        extraction = {"amendment_markup": True}
+        with pytest.warns(PdfAmendmentMarkupWarning, match="edited document"):
+            text, _ = documents_module._pdf_page_layered_text(
+                page,
+                extraction=extraction,
+                markup=documents_module._pdf_amendment_markup_config(extraction),
+                page_number=1,
+                glyphs=glyphs,
+            )
+            assert text == expected
 
 
 def test_edited_document_keeps_every_rule() -> None:

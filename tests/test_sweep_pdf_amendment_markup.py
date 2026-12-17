@@ -54,6 +54,7 @@ from scripts.sweep_pdf_amendment_markup import (
     read_marked_text,
     state_signature,
 )
+from tests.test_corpus_documents_pdf_amendment_markup_glyphs import _type3_pdf
 from tests.test_corpus_documents_pdf_amendment_markup_reading import (
     _SWEPT_PAGES,
     SOURCES,
@@ -255,6 +256,51 @@ def test_property_sweep_counts_unreadable_font_lists(
     assert not details
     assert report["pages_with_a_type3_font"] == {}
     assert report["pages_with_unreadable_font_lists"] == {"identical": len(unreadable)}
+
+
+@pytest.mark.parametrize("refused", [True, False])
+@settings(deadline=None)
+@given(following=st.integers(1, 3))
+def test_property_sweep_keeps_comparison_warning(
+    tmp_path_factory: pytest.TempPathFactory, refused: bool, following: int
+) -> None:
+    from unittest.mock import patch
+
+    from scripts import sweep_pdf_amendment_markup as sweep
+
+    root = tmp_path_factory.mktemp("comparison")
+    path = root / "rules.pdf"
+    rules = [(D, 0, 0), (I, 0, 0)] if refused else [(D, 0, 0)]
+    with fitz.open(stream=_type3_pdf("a", rules=rules), filetype="pdf") as doc:
+        with fitz.open(stream=_type3_pdf("a-", rules=[(D, 0, 0)]), filetype="pdf") as other:
+            for _ in range(following):
+                doc.insert_pdf(other)
+        path.write_bytes(doc.tobytes())
+    plan = sweep.listed_pdfs(root, [str(path)])
+    task = dict(plan[0], src=str(REPO_ROOT / "src"), code="test")
+    with (
+        patch.object(sweep, "_quiet_mupdf"),
+        patch.object(documents_module, "_pdf_empty_glyphs", side_effect=RuntimeError("copy failed")),
+    ):
+        record = sweep.snapshot_markup(task, str(root))
+
+    first, *later = record["pages"]
+    assert first[OUTCOME] == ("error" if refused else "ok")
+    assert [page[STATES] for page in later] == ["D2"] * following
+    assert len(record.get("document_warnings", [])) == 1
+    assert "copy failed" in record["document_warnings"][0]
+    assert all(page[sweep.WARNINGS] == sweep.digest("") for page in later)
+    if not refused:
+        assert first[sweep.WARNINGS] == sweep.digest("")
+
+    old = record.copy()
+    del old["document_warnings"]
+    report, details = sweep.compare(plan, [old], [record])
+    assert report["pages"] == {"identical": following + 1}
+    assert report["failing"] == {"document_warnings_differ": 1}
+    assert details[0]["head"] == record["document_warnings"]
+    allowed, _ = sweep.compare(plan, [old], [record], allow=frozenset({"warnings_differ"}))
+    assert allowed["verdict"] == "pass"
 
 
 def test_the_sweep_compares_two_trees_over_fixture_pdfs(

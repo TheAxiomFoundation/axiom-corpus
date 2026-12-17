@@ -24,6 +24,10 @@ On each side, for each page, it records:
   The sweep reads the marked text back itself (``read_marked_text``) and keeps
   the state of each non-space character (plain, deleted or inserted).
 
+The comparison warning emitted once per PDF is stored in ``document_warnings``
+even if the emitting page is refused. Differences fail the sweep as
+``document_warnings_differ`` unless ``--allow warnings_differ`` is set.
+
 The comparison sorts every page into one outcome:
 
 ==========================  ===================================================
@@ -199,7 +203,7 @@ def _import_documents(src: str) -> Any:
 
 
 def _page_entry(
-    documents: Any, page: Any, number: int, markup: Any, **options: Any
+    documents: Any, page: Any, number: int, markup: Any, document_warnings: list[str], **options: Any
 ) -> list[Any]:
     default_text = documents._normalize_text(documents._pdf_page_text(page, extraction={}))
     # Font counts are diagnostic only. Page.xref is unsafe on non-PDF inputs.
@@ -208,15 +212,23 @@ def _page_entry(
         type3 = sum(1 for font in fonts if font[2] == "Type3")
     except Exception:
         type3 = None
-    try:
-        with warnings.catch_warnings(record=True) as caught:
-            warnings.simplefilter("always")
+    page_warnings = []
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        try:
             text, metadata = documents._pdf_page_layered_text(
                 page, extraction=EXTRACTION, markup=markup, page_number=number, **options
             )
-    except Exception as exc:  # noqa: BLE001 - recorded and compared, not hidden
-        message = f"{type(exc).__name__}: {exc}"[:ERROR_CHARS]
-        return [digest(default_text), len(default_text), "error", message, "", "", "", type3]
+        except Exception as exc:  # noqa: BLE001 - recorded and compared, not hidden
+            message = f"{type(exc).__name__}: {exc}"[:ERROR_CHARS]
+            return [digest(default_text), len(default_text), "error", message, "", "", "", type3]
+        finally:
+            for item in caught:
+                warning = str(item.message)
+                if warning.startswith("Type 3 glyph comparison was not applied"):
+                    document_warnings.append(warning)
+                else:
+                    page_warnings.append(warning)
     try:
         runs = read_marked_text(text)
     except ValueError:
@@ -231,7 +243,7 @@ def _page_entry(
         digest(text),
         digest(json.dumps(metadata, sort_keys=True, default=str)),
         states,
-        digest("\n".join(str(item.message) for item in caught)),
+        digest("\n".join(page_warnings)),
         type3,
     ]
 
@@ -265,8 +277,9 @@ def snapshot_markup(task: dict[str, Any], root: str) -> dict[str, Any]:
                 glyphs = documents._PdfGlyphs(document)
                 stack.callback(glyphs.close)
                 options["glyphs"] = glyphs
+            result["document_warnings"] = []
             result["pages"] = [
-                _page_entry(documents, page, number, markup, **options)
+                _page_entry(documents, page, number, markup, result["document_warnings"], **options)
                 for number, page in enumerate(document, start=1)
             ]
     except Exception as exc:  # noqa: BLE001 - recorded and compared, not hidden
@@ -445,6 +458,17 @@ def compare(
             )
             continue
         pdfs["compared"] += 1
+        before, after = a.get("document_warnings", []), b.get("document_warnings", [])
+        if before != after:
+            pdfs["document_warnings_differ"] += 1
+            details.append(
+                {
+                    "path": task["path"],
+                    "outcome": "document_warnings_differ",
+                    "base": before,
+                    "head": after,
+                }
+            )
         outcomes: Counter[str] = Counter()
         for number, (x, y) in enumerate(zip(a["pages"], b["pages"], strict=True), start=1):
             outcome = classify_page(x, y)
@@ -469,6 +493,8 @@ def compare(
         if set(outcomes) != {"identical"}:
             pdfs["with_a_page_not_identical"] += 1
     failing = {name: pages[name] for name in FAILING if pages[name] and name not in allow}
+    if pdfs["document_warnings_differ"] and "warnings_differ" not in allow:
+        failing["document_warnings_differ"] = pdfs["document_warnings_differ"]
     failing.update({name: pdfs[name] for name in PDF_FAILING if pdfs[name]})
     incomplete = {name: pdfs[name] for name in INCOMPLETE if pdfs[name]}
     if any(len(found) > 1 for found in codes.values()):

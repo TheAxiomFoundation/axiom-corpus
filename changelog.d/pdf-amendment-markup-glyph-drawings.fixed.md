@@ -1,1 +1,1 @@
-PDF `amendment_markup` checks which drawings disappear when Type 3 characters paint nothing, so hyphens and underscores no longer mark themselves as edits.
+PDF `amendment_markup` checks Type 3 fonts in page and Form resources, including extended graphics states, so a glyph’s own bar need not count as an edit. If comparison is unsafe, the reader keeps the rules and warns.

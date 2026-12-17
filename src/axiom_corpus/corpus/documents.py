@@ -1876,22 +1876,40 @@ def _pdf_path_rules(
     return rules, thick_rules
 
 
-def _pdf_dictionaries(obj: Any) -> Iterator[Any]:
-    """Visit inline dictionaries. Each indirect object gets its own visit by xref."""
+def _pdf_type3_fonts(document: Any, holders: set[int]) -> Iterator[Any]:
+    """Find Type 3 fonts selectable by Tf or gs in the page and its forms."""
     pdf = fitz.mupdf
-    if pdf.pdf_is_indirect(obj):
-        return
-    if pdf.pdf_is_dict(obj):
-        yield obj
-        for index in range(pdf.pdf_dict_len(obj)):
-            yield from _pdf_dictionaries(pdf.pdf_dict_get_val(obj, index))
-    elif pdf.pdf_is_array(obj):
-        for index in range(pdf.pdf_array_len(obj)):
-            yield from _pdf_dictionaries(pdf.pdf_array_get(obj, index))
+    doc = pdf.pdf_document_from_fz_document(document.this)
+    for number in holders:
+        holder = pdf.pdf_load_object(doc, number)
+        resources = pdf.pdf_dict_gets_inheritable(holder, "Resources")
+        # /CharProcs can be the name of a Form invoked by Do. A stray
+        # /Subtype /Type3 on its resource dictionary doesn't make it a font.
+        objects = pdf.pdf_dict_gets(resources, "XObject")
+        if (
+            pdf.pdf_to_name(pdf.pdf_dict_gets(objects, "Subtype")) == "Type3"
+            and not pdf.pdf_is_null(pdf.pdf_dict_gets(objects, "CharProcs"))
+        ):
+            raise ValueError("ambiguous CharProcs in XObject resources")
+        fonts = pdf.pdf_dict_gets(resources, "Font")
+        for index in range(pdf.pdf_dict_len(fonts)):
+            font = pdf.pdf_dict_get_val(fonts, index)
+            if pdf.pdf_to_name(pdf.pdf_dict_gets(font, "Subtype")) == "Type3":
+                yield font
+        # An extended graphics state selects [font size] directly, without
+        # an entry in Resources/Font or in Page.get_fonts().
+        states = pdf.pdf_dict_gets(resources, "ExtGState")
+        for index in range(pdf.pdf_dict_len(states)):
+            state = pdf.pdf_dict_get_val(states, index)
+            pair = pdf.pdf_dict_gets(state, "Font")
+            if pdf.pdf_array_len(pair) == 2:
+                font = pdf.pdf_array_get(pair, 0)
+                if pdf.pdf_to_name(pdf.pdf_dict_gets(font, "Subtype")) == "Type3":
+                    yield font
 
 
-def _pdf_empty_glyphs(document: Any, holders: list[int]) -> bool:
-    """Redirect only Type 3 glyphs to an empty procedure in the private copy.
+def _pdf_empty_glyphs(document: Any, holders: set[int], emptied: set[int]) -> None:
+    """Redirect only verified Type 3 glyphs to an empty procedure in the private copy.
 
     A page, form, pattern or annotation can run the very same stream. Leave
     every existing stream and even a shared CharProcs dictionary intact.
@@ -1899,25 +1917,35 @@ def _pdf_empty_glyphs(document: Any, holders: list[int]) -> bool:
     pdf = fitz.mupdf
     doc = pdf.pdf_document_from_fz_document(document.this)
     empty = None
-    for number in holders:
-        for font in _pdf_dictionaries(pdf.pdf_load_object(doc, number)):
-            if pdf.pdf_to_name(pdf.pdf_dict_gets(font, "Subtype")) != "Type3":
-                continue
-            procedures = pdf.pdf_dict_gets(font, "CharProcs")
-            if not pdf.pdf_is_dict(procedures):
-                continue
-            replacement = pdf.pdf_copy_dict(procedures)
-            for index in range(pdf.pdf_dict_len(procedures)):
-                if not pdf.pdf_is_stream(pdf.pdf_dict_get_val(procedures, index)):
-                    continue
-                if empty is None:
-                    xref = document.get_new_xref()
-                    document.update_object(xref, "<<>>")
-                    document.update_stream(xref, b"0 0 d0")
-                    empty = pdf.pdf_new_indirect(doc, xref, 0)
-                pdf.pdf_dict_put(replacement, pdf.pdf_dict_get_key(procedures, index), empty)
-            pdf.pdf_dict_puts(font, "CharProcs", replacement)
-    return empty is not None
+    fonts = list(_pdf_type3_fonts(document, holders))
+    if not fonts:
+        raise ValueError("could not locate Type 3 font resources")
+    for font in fonts:
+        number = pdf.pdf_to_num(font)
+        if number in emptied:
+            continue
+        procedures = pdf.pdf_dict_gets(font, "CharProcs")
+        if (
+            pdf.pdf_to_name(pdf.pdf_dict_gets(font, "Type")) != "Font"
+            or pdf.pdf_is_stream(font)
+            or pdf.pdf_is_stream(procedures)
+            or not pdf.pdf_is_dict(procedures)
+            or not pdf.pdf_dict_len(procedures)
+        ):
+            raise ValueError("ambiguous Type 3 font or CharProcs dictionary")
+        replacement = pdf.pdf_copy_dict(procedures)
+        for index in range(pdf.pdf_dict_len(procedures)):
+            if not pdf.pdf_is_stream(pdf.pdf_dict_get_val(procedures, index)):
+                raise ValueError("invalid CharProcs entry")
+            if empty is None:
+                xref = document.get_new_xref()
+                document.update_object(xref, "<<>>")
+                document.update_stream(xref, b"0 0 d0")
+                empty = pdf.pdf_new_indirect(doc, xref, 0)
+            pdf.pdf_dict_put(replacement, pdf.pdf_dict_get_key(procedures, index), empty)
+        pdf.pdf_dict_puts(font, "CharProcs", replacement)
+        if number:  # Inline fonts have no object number.
+            emptied.add(number)
 
 
 def _pdf_document_bytes(document: Any) -> bytes:
@@ -1934,20 +1962,27 @@ def _pdf_document_bytes(document: Any) -> bytes:
 
 
 class _PdfGlyphs:
-    """At most one lazy comparison copy per extraction, including failed attempts."""
+    """At most one lazy comparison copy per extraction, including failed attempts.
+
+    The caller owns the document and must leave it unmodified from construction
+    through close. The xref length catches added streams, such as a new strike,
+    but cannot detect in-place edits to existing objects.
+    """
 
     def __init__(self, document: Any) -> None:
         self.copy: Any = None
-        self.holders: list[int] | None = None
+        self.has_procedures: bool | None = None
+        self.emptied: set[int] = set()
         self.checked = False
         self.warned = False
         self.document = document
-        self.clean = False
+        self.original_xref_length: int | None = None
         # Only compare an unedited input. Loading a page can itself set
         # is_dirty, so check once, before the extraction loop. Even querying
         # Page.xref on a non-PDF can crash PyMuPDF 1.26.7.
         with suppress(Exception):
-            self.clean = document.is_pdf and not document.is_dirty
+            if document.is_pdf and not document.is_dirty:
+                self.original_xref_length = document.xref_length()
 
     def close(self) -> None:
         if self.copy is not None:
@@ -1962,22 +1997,24 @@ class _PdfGlyphs:
             return None
         if page.parent is not document:
             raise ValueError("different document")
-        if self.holders is None:
+        if self.has_procedures is None:
             # Cache the document-wide prefilter, even if the scan fails.
-            self.holders = []
+            self.has_procedures = False
             # Cross-reference tables can have unused slots between live objects.
             pdf = fitz.mupdf.pdf_document_from_fz_document(document.this)
-            self.holders = [
-                n
+            self.has_procedures = any(
+                pdf.pdf_object_exists(n) and "/CharProcs" in document.xref_object(n, compressed=True)
                 for n in range(1, document.xref_length())
-                if pdf.pdf_object_exists(n)
-                and "/CharProcs" in document.xref_object(n, compressed=True)
-            ]
+            )
         # A string can contain /CharProcs. Check each page separately so a
         # plain first page doesn't prevent comparison on a later Type 3 page.
-        if not self.holders or not any(font[2] == "Type3" for font in page.get_fonts()):
+        if not self.has_procedures:
             return None
-        if not self.clean:
+        listed = any(font[2] == "Type3" for font in page.get_fonts())
+        holders = {page.xref} | {form[0] for form in page.get_xobjects() if form[0]}
+        if not listed and next(_pdf_type3_fonts(document, holders), None) is None:
+            return None
+        if self.original_xref_length != document.xref_length():
             raise ValueError("edited document")
         if document.is_repaired:
             raise ValueError("repaired PDF")
@@ -1993,8 +2030,6 @@ class _PdfGlyphs:
             try:
                 if not other.is_pdf or other.is_repaired:
                     raise ValueError("invalid or repaired comparison copy")
-                if not _pdf_empty_glyphs(other, self.holders):
-                    raise ValueError("could not empty Type 3 glyph procedures")
                 self.copy = other
             finally:
                 if self.copy is None:
@@ -2003,6 +2038,7 @@ class _PdfGlyphs:
             return None
         if self.copy.is_repaired:
             raise ValueError("repaired comparison copy")
+        _pdf_empty_glyphs(self.copy, holders, self.emptied)
         paths: list[dict[str, Any]] = self.copy[page.number].get_drawings()
         if self.copy.is_repaired:
             raise ValueError("repaired comparison copy")
