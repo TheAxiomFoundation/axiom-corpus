@@ -568,13 +568,13 @@ def test_an_upright_letter_detection_calls_upside_down_reads_as_before():
 
 
 @real_tesseract
-def test_a_sideways_chart_with_uncovered_words_keeps_the_rendered_read():
+def test_a_sideways_chart_recovers_the_director():
     pixmap = _cms_page("ut", "medicaid-state-plan", "ut-14-0004-mm-approval-document", 24)
     on, off = _reads(pixmap)
     upright = _ocr_pixmap_text(_rotate_pixmap_clockwise(pixmap, 90), extraction={"ocr": True})
     assert "Executive Director" in upright and "David Patton" in upright
     assert "Executive Director" not in off
-    assert on == off
+    assert on == " ".join(upright.split())
 
 
 @real_tesseract
@@ -699,6 +699,53 @@ def test_only_one_isolated_short_fragment_may_go_uncovered(original, candidate, 
         _TesseractRead("", tuple(turned)), _TesseractRead("", rendered),
         degrees=180, width=100, height=60,
     ) is accepted
+
+
+@given(st.integers(70, 100), st.integers(0, 69))
+def test_a_turned_page_can_have_isolated_confident_junk(high, low):
+    word = documents_module._TesseractWord
+    # Two sideways lines. Each has one confident fragment in an otherwise
+    # unreadable name. The upright read gets the titles but misses the names.
+    rendered = []
+    turned = []
+    for i, fragment in enumerate(("ueoung", "wir")):
+        line = (1, 1, 1, i + 1)
+        x = 10 + 30 * i
+        rendered.extend([
+            word(fragment, high, line, (x, 10, x + 10, 50)),
+            word("Her", low, line, (x, 55, x + 10, 80)),
+        ])
+        for j, text in enumerate(("Office", "of", "Health")):
+            turned.append(word(text, 95, line, (j * 30, x, j * 30 + 25, x + 10)))
+    assert _turned_read_is_better(
+        _TesseractRead("", tuple(turned)), _TesseractRead("", tuple(rendered)),
+        degrees=90, width=60, height=180,
+    )
+
+
+@given(st.integers(70, 100), st.integers(0, 69))
+def test_numbers_need_local_support_to_change(high, low):
+    word = documents_module._TesseractWord
+    line = (1, 1, 1, 1)
+    number = word("696", high, line, (10, 10, 40, 20))
+    label = word("oN", low, line, (50, 10, 70, 20))
+    # On a 180° turn the number is ambiguous. The table elsewhere on
+    # the page clears both page gains, even with no gain on this line.
+    table = [word("row", 95, (1, 2, 1, i), (0, i * 10, 20, i * 10 + 8)) for i in range(1, 6)]
+    turned = [*table, word("969", high, line, (60, 80, 90, 90))]
+
+    def accepts(*original):
+        return _turned_read_is_better(
+            _TesseractRead("", tuple(turned)), _TesseractRead("", original),
+            degrees=180, width=100, height=100,
+        )
+
+    assert not accepts(number)
+    assert not accepts(number, label)
+    turned.append(word("No", high, line, (30, 80, 50, 90)))
+    assert not accepts(number)
+    assert not accepts(number, label._replace(confidence=high))
+    assert accepts(number, label)
 
 
 def test_overlapping_slivers_do_not_cover_a_word():

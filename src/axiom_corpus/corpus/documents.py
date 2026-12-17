@@ -5372,20 +5372,54 @@ def _word_is_covered(word: _TesseractWord, candidates: list[_TesseractWord]) -> 
     return False
 
 
+def _line_is_preserved(
+    line: list[_TesseractWord], mapped: list[_TesseractWord], degrees: int
+) -> bool:
+    """Check disputed words against the evidence on their own rendered line."""
+    hits = [w for w in line if w.confidence >= _OCR_CONFIDENT_WORD]
+    if all(_word_is_covered(w, mapped) for w in hits):
+        return True
+
+    if len(hits) == 1 and not any(c.isdigit() for c in hits[0].text):
+        # Decoration can produce several isolated fragments. On a sideways
+        # scan even a long vertical string can be the only hit among misses.
+        word = hits[0]
+        x0, y0, x1, y1 = word.box
+        if sum(c.isalpha() for c in word.text) <= 2 or (
+            degrees != 180 and len(line) > 1 and y1 - y0 > x1 - x0
+        ):
+            return True
+
+    # A well-read line keeps the original box and number protections. This
+    # includes a standalone number, even if a table elsewhere improves.
+    if 2 * len(hits) > len(line):
+        return False
+
+    # Use even the low-confidence words to locate the whole line. An inverted
+    # number can read confidently both ways, but its neighbours usually don't.
+    left = min(w.box[0] for w in line)
+    top = min(w.box[1] for w in line)
+    right = max(w.box[2] for w in line)
+    bottom = max(w.box[3] for w in line)
+    local = sum(
+        left <= (x0 + x1) / 2 < right and top <= (y0 + y1) / 2 < bottom
+        for x0, y0, x1, y1 in (w.box for w in mapped)
+    )
+    return local > len(hits)
+
+
 def _turned_read_is_better(
     turned: _TesseractRead, rendered: _TesseractRead, *, degrees: int, width: int, height: int
 ) -> bool:
-    """Require a gain in confident words and coverage of their original locations.
+    """Require a page-wide gain and check for losses on individual lines.
 
     At confidence >= 70, require at least 1.5 times as many words and at least
-    three more. Each original confident word needs a confident turned word
-    covering half its box (40% if fully contained). For tokens with three or
-    more digits the text must also match. One unmatched token of at most two
-    non-digit characters is allowed if it is the only confident word on its line.
+    three more. Normally require box coverage and exact matches for tokens
+    with at least three digits. On lines at most half confident, a local gain
+    can resolve a mismatch. Isolated nonnumeric fragments can be noise.
 
-    This protects locations, not spelling. Confident words can still be wrong
-    in the same place. Low-confidence text and the isolated token can be lost,
-    and uncovered junk can prevent an otherwise useful turn.
+    Confidence and location cannot establish spelling. Weak lines and isolated
+    fragments can still lose real text, and confident junk can block a turn.
     """
     original = [w for w in rendered.words if w.confidence >= _OCR_CONFIDENT_WORD]
     confident = [w for w in turned.words if w.confidence >= _OCR_CONFIDENT_WORD]
@@ -5398,22 +5432,10 @@ def _turned_read_is_better(
     mapped = [
         w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident
     ]
-    per_line = Counter(w.line for w in original)
-    unmatched = 0
-    for word in original:
-        if _word_is_covered(word, mapped):
-            continue
-        # UT-14-0007-MM p. 144 has a lone unmatched "EL". Allow one
-        # such fragment, never a digit or a word on a line with another hit.
-        unmatched += 1
-        if (
-            unmatched > 1
-            or per_line[word.line] > 1
-            or len(word.text) > 2
-            or any(c.isdigit() for c in word.text)
-        ):
-            return False
-    return True
+    lines: dict[tuple[int, int, int, int], list[_TesseractWord]] = {}
+    for word in rendered.words:
+        lines.setdefault(word.line, []).append(word)
+    return all(_line_is_preserved(line, mapped, degrees) for line in lines.values())
 
 
 def _rotate_pixmap_clockwise(pixmap: Any, degrees: int) -> Any:
