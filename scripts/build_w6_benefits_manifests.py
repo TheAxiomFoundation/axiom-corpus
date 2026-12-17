@@ -2,8 +2,9 @@
 unemployment insurance documents named by the program bundles and missing from the served corpus)
 and the per-row decisions file.
 
-Work order: docs/coverage/program-bundle-gaps-2026-10-06/wave6/benefits.csv (265 rows, on the
-bundle-gaps branch). Run note: docs/ingest-runs/2026-10-06-w6-benefits.md.
+Pass --work-order the file docs/coverage/program-bundle-gaps-2026-10-06/wave6/benefits.csv
+from commit f0dee2036638f1a0929963835e980393aa35cba3 on analysis/program-bundle-gaps-2026-10-06.
+The file is absent from main. See docs/ingest-runs/2026-10-06-w6-benefits.md.
 
 Every document below was fetched from its official publisher on 2026-10-06 with the extractor's
 own client (plain corpus user agent first, the extractor's built-in browser user agent retry on
@@ -15,7 +16,7 @@ version 2026-10-06-w6-benefits-<class>-<st> (the `w6-benefits` infix keeps every
 to this agent). Rows the corpus already holds, rows blocked at the publisher, and rows that are
 not rule documents are listed in DECISIONS with their evidence.
 
-    uv run python scripts/build_w6_benefits_manifests.py            # manifests + decisions CSV
+    uv run python scripts/build_w6_benefits_manifests.py --work-order <csv>
     uv run python scripts/build_w6_benefits_manifests.py --work-order <csv> --decisions-only
 """
 
@@ -1088,6 +1089,8 @@ def main() -> None:
     parser.add_argument("--work-order", type=Path, default=DEFAULT_WORK_ORDER)
     parser.add_argument("--decisions-only", action="store_true")
     args = parser.parse_args()
+    if not args.work_order.is_file():
+        parser.error(f"Missing work order {args.work_order}. Use --work-order to supply benefits.csv.")
     if not args.decisions_only:
         groups = build_manifests()
         for (jur, cls), entries in sorted(groups.items()):

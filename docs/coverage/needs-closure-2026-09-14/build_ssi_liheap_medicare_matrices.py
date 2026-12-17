@@ -8,9 +8,9 @@ the scope pointers are resolved against --selector (the sixth cut) and the
 cells whose carrying family that cut newly holds read the corpus instead of the
 2026-09-11 EXTRACTABLE/REVIEW literals.
 
-Reads corpus artifacts read-only from --base (default: the main checkout's
-data/corpus). Writes <program>-schema.yaml and <program>-matrix.csv to --out
-(default: next to this script) and prints the roll-ups used in <program>.md.
+Reads corpus artifacts from --base, which defaults to data/corpus in this checkout.
+Writes <program>-schema.yaml and <program>-matrix.csv next to this script and
+prints the roll-ups used in <program>.md.
 
 Status vocabulary (from the brief): PRESENT (a provision in a selected scope
 carries the element; cite scope version + citation_path, body opened),
@@ -74,7 +74,7 @@ SEL = {
 }
 
 CORPUS_ROWS: dict[str, list[dict]] = {}
-BASE = Path("data/corpus")
+BASE = HERE.parents[2] / "data/corpus"
 SELECTED: set[tuple[str, str, str]] = set()  # (jurisdiction, document_class, version) from --selector
 SEL_BY_JC: dict[tuple[str, str], list[str]] = {}
 
@@ -1235,8 +1235,8 @@ def rollup(m: Matrix):
 def main():
     global BASE
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="data/corpus")
-    ap.add_argument("--selector", default="manifests/releases/us-rulespec-2026-09-14-wave4-r2-union.json",
+    ap.add_argument("--base", default=BASE)
+    ap.add_argument("--selector", default=HERE.parents[2] / "manifests/releases/us-rulespec-2026-09-14-wave4-r2-union.json",
                     help="named-release selector; every SEL version and every PRESENT scope is resolved against it")
     a = ap.parse_args()
     base = Path(a.base)
