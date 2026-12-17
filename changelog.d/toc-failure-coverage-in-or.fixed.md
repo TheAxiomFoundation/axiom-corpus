@@ -1,0 +1,1 @@
+Keep failed Indiana titles and Oregon chapters visible as coverage gaps when other pages succeed. Indiana accepts decimal titles such as 7.1 in `7.html` and checks selected title files for duplicates. Oregon names conflicting chapter files even when no provisions are extracted.
