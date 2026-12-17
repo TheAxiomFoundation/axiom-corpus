@@ -5372,23 +5372,34 @@ def _word_is_covered(word: _TesseractWord, candidates: list[_TesseractWord]) -> 
     return False
 
 
+def _is_ocr_fragment(word: _TesseractWord, *, sideways: bool) -> bool:
+    if any(c.isdigit() for c in word.text):
+        return False
+    left, top, right, bottom = word.box
+    return sum(c.isalpha() for c in word.text) <= 2 or (
+        sideways and bottom - top > right - left
+    )
+
+
 def _line_is_preserved(
     line: list[_TesseractWord], mapped: list[_TesseractWord], degrees: int
 ) -> bool:
     """Check disputed words against the evidence on their own rendered line."""
     hits = [w for w in line if w.confidence >= _OCR_CONFIDENT_WORD]
-    if all(_word_is_covered(w, mapped) for w in hits):
+    missed = [w for w in hits if not _word_is_covered(w, mapped)]
+    if not missed:
         return True
 
-    if len(hits) == 1 and not any(c.isdigit() for c in hits[0].text):
-        # Decoration can produce several isolated fragments. On a sideways
-        # scan even a long vertical string can be the only hit among misses.
-        word = hits[0]
-        x0, y0, x1, y1 = word.box
-        if sum(c.isalpha() for c in word.text) <= 2 or (
-            degrees != 180 and len(line) > 1 and y1 - y0 > x1 - x0
-        ):
-            return True
+    # Tesseract can group upside-down fragments into a confident line down
+    # the page. The boxes share a column but no row. A second hit there
+    # doesn't corroborate horizontal text, even if it creates a majority.
+    sideways = degrees != 180 and len(line) > 1
+    stacked = False
+    if sideways:
+        x0, y0, x1, y1 = zip(*(w.box for w in line), strict=True)
+        stacked = max(x0) < min(x1) and max(y0) >= min(y1)
+    if (len(hits) == 1 or stacked) and all(_is_ocr_fragment(w, sideways=sideways) for w in missed):
+        return True
 
     # A well-read line keeps the original box and number protections. This
     # includes a standalone number, even if a table elsewhere improves.
@@ -5416,7 +5427,8 @@ def _turned_read_is_better(
     At confidence >= 70, require at least 1.5 times as many words and at least
     three more. Normally require box coverage and exact matches for tokens
     with at least three digits. On lines at most half confident, a local gain
-    can resolve a mismatch. Isolated nonnumeric fragments can be noise.
+    can resolve a mismatch. Isolated or vertically stacked nonnumeric
+    fragments can be noise on a sideways scan.
 
     Confidence and location cannot establish spelling. Weak lines and isolated
     fragments can still lose real text, and confident junk can block a turn.

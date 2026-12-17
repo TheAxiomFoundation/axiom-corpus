@@ -567,14 +567,57 @@ def test_an_upright_letter_detection_calls_upside_down_reads_as_before():
     assert "Dear Mr. Bremby" in on
 
 
+@pytest.fixture
+def turn_refusals(monkeypatch):
+    """Report the actual veto without running OCR again or changing its decision."""
+    refusals = []
+    preserved = documents_module._line_is_preserved
+    covered = documents_module._word_is_covered
+
+    def check_line(line, mapped, degrees):
+        if preserved(line, mapped, degrees):
+            return True
+        hits = [w for w in line if w.confidence >= documents_module._OCR_CONFIDENT_WORD]
+        missed = next(w for w in hits if not covered(w, mapped))
+        reason = "three-digit mismatch" if covered(missed._replace(text=""), mapped) else "box coverage"
+        veto = "majority confident" if 2 * len(hits) > len(line) else "no local gain"
+        words = " ".join(f"{w.text!r} {w.confidence:.2f} {w.box}" for w in line)
+        refusals.append(
+            f"{degrees}° line {missed.line}: {reason} for {missed.text!r}, "
+            f"no one-token allowance, {veto} ({len(hits)}/{len(line)}): {words}"
+        )
+        return False
+
+    monkeypatch.setattr(documents_module, "_line_is_preserved", check_line)
+    return refusals
+
+
 @real_tesseract
-def test_a_sideways_chart_recovers_the_director():
+def test_a_sideways_chart_recovers_the_director(turn_refusals):
     pixmap = _cms_page("ut", "medicaid-state-plan", "ut-14-0004-mm-approval-document", 24)
     on, off = _reads(pixmap)
     upright = _ocr_pixmap_text(_rotate_pixmap_clockwise(pixmap, 90), extraction={"ocr": True})
     assert "Executive Director" in upright and "David Patton" in upright
     assert "Executive Director" not in off
-    assert on == " ".join(upright.split())
+    assert on == " ".join(upright.split()), turn_refusals or "No line veto. Check OSD and page gains."
+
+
+@pytest.mark.parametrize("turned_shift", [-5, 0, 5])
+def test_recorded_chart_tolerates_confidence_changes(turn_refusals, turned_shift):
+    page = next(p for p in RECORDED if "ut-14-0004-mm" in p["document"] and p["page"] == 24)
+    width, height = page["size"]
+    reads = []
+    # This promotes both an isolated stroke and a second upside-down word
+    # above 70. Neither gives the chart a line of horizontal text.
+    for angle, shift in [("0", 5), ("90", turned_shift)]:
+        words = documents_module._tsv_words("\n".join([TSV_HEADER, *page["reads"][angle]]))
+        reads.append(_TesseractRead("", tuple(
+            w._replace(confidence=max(0, min(100, w.confidence + shift))) for w in words
+        )))
+    rendered, turned = reads
+    assert _turned_read_is_better(
+        turned, rendered, degrees=90, width=width, height=height
+    ), turn_refusals
 
 
 @real_tesseract
@@ -721,6 +764,21 @@ def test_a_turned_page_can_have_isolated_confident_junk(high, low):
         _TesseractRead("", tuple(turned)), _TesseractRead("", tuple(rendered)),
         degrees=90, width=60, height=180,
     )
+
+
+@given(st.sampled_from([90, 270]), st.integers(70, 100), st.integers(70, 100))
+def test_only_sideways_fragments_can_be_lost_together(degrees, first, second):
+    word = documents_module._TesseractWord
+    line = (1, 1, 1, 1)
+    a = word("Jog", first, line, (10, 10, 22, 31))
+    b = word("Wawesnqwisy", second, line, (10, 51, 22, 148))
+    preserved = documents_module._line_is_preserved
+    assert preserved([a, b], [], degrees)
+    assert not preserved([a, b], [], 180)
+    assert not preserved([a, b._replace(text="609")], [], degrees)
+    assert not preserved([a], [], degrees)
+    # The same two narrow boxes side by side can be upright text.
+    assert not preserved([a, b._replace(box=(35, 10, 47, 107))], [], degrees)
 
 
 @given(st.integers(70, 100), st.integers(0, 69))
