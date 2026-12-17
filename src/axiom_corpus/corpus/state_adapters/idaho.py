@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 import time
+import warnings
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
 from datetime import date, datetime
@@ -48,6 +50,12 @@ _RENDITION_EFFECTIVE_RE = re.compile(
     r"(?P<date>[A-Z][a-z]+\s+\d{1,2},\s+\d{4}))\]",
     re.I,
 )
+# September 14, 2026 chapter 30 pages used for the concurrent-versions ingest.
+# Pin every normalized paragraph in order, before header or body filtering.
+_REVIEWED_RENDITIONS = {
+    "63-3022E": "ea1d8fd55e10426e1368ca5f71b92fd97c90bfe2fa4f0abc2086c8d47a421209",
+    "63-3025D": "f42b2cf8a335f06f2d80c5aa61c94f45c93becdf3144bbe5f41a24be8e837f50",
+}
 
 
 @dataclass(frozen=True)
@@ -137,12 +145,9 @@ class IdahoSectionListing:
 class IdahoSection:
     """One Idaho Code section parsed from official section HTML.
 
-    A page can print several dated renditions of one section ("[effective until
-    January 1, 2027]" / "[effective January 1, 2027]"). The rendition in force
-    on the expression date has no ``variant`` and keeps the plain citation
-    path; every other rendition is a same-number variant at
-    ``<section>--<variant>`` (the NM/VT/DE ``citation_segment.variant_segment``
-    convention).
+    The rendition in force keeps the plain citation path. Only the two
+    reviewed section texts in ``_REVIEWED_RENDITIONS`` can also have a
+    same-number variant at ``<section>--<variant>``.
     """
 
     listing: IdahoSectionListing
@@ -694,10 +699,11 @@ def parse_idaho_section_page(
     """Parse one official Idaho Statutes section HTML page.
 
     When the page prints several renditions this is the one in force on
-    ``expression_date``; :func:`parse_idaho_section_versions` returns them all.
+    ``expression_date``. Only :func:`parse_idaho_section_versions` can add a variant.
     """
-    plain, _, _, _ = _page_renditions(
-        html, listing=listing, source=source, expression_date=expression_date
+    divs = _section_content_divs(BeautifulSoup(_decode(html), "lxml"))
+    plain, _, _ = _page_renditions(
+        divs, listing=listing, source=source, expression_date=expression_date
     )
     return plain
 
@@ -715,6 +721,11 @@ class IdahoRenditionError(ValueError):
         self.primary = primary
 
 
+def _rendition_digest(texts: tuple[str, ...]) -> str:
+    # _rendition_text collapses whitespace, so newlines preserve paragraph boundaries.
+    return hashlib.sha256("\n".join(texts).encode("utf-8")).hexdigest()
+
+
 def parse_idaho_section_versions(
     html: str | bytes,
     *,
@@ -722,7 +733,11 @@ def parse_idaho_section_versions(
     source: _RecordedSource,
     expression_date: date | str | None = None,
 ) -> tuple[IdahoSection, ...]:
-    """Keep the plain row and split only the dated pair seen in §§63-3022E and 63-3025D.
+    """Split only the reviewed texts of §§63-3022E and 63-3025D.
+
+    Other pages retain the plain parser's result. A literal "[eff" anywhere
+    in their HTML warns the operator even if the marker is outside the text.
+    The following shape checks apply only after the section and digest match.
 
     One div.pgbrk contains sibling Courier divs, separated only by whitespace
     or empty p elements. The centered TITLE line may be followed by the title
@@ -741,9 +756,22 @@ def parse_idaho_section_versions(
     because it cannot safely be distinguished from another date. On an
     unrecognized split, IdahoRenditionError carries the original plain row.
     """
-    plain, divs, renditions, primary = _page_renditions(
-        html, listing=listing, source=source, expression_date=expression_date
+    raw = _decode(html)
+    divs = _section_content_divs(BeautifulSoup(raw, "lxml"))
+    expected = _REVIEWED_RENDITIONS.get(listing.section)
+    texts = tuple(_rendition_text(div) for div in divs) if expected else ()
+    reviewed = expected is not None and _rendition_digest(texts) == expected
+    if not reviewed and "[eff" in raw.lower():
+        warnings.warn(
+            f"Idaho section {listing.section} contains '[eff' outside the reviewed texts. "
+            "No dated variant will be added.",
+            stacklevel=2,
+        )
+    plain, renditions, primary = _page_renditions(
+        divs, listing=listing, source=source, expression_date=expression_date
     )
+    if not reviewed:
+        return (plain,)
 
     def refuse(problem: str) -> IdahoRenditionError:
         return IdahoRenditionError(
@@ -751,7 +779,6 @@ def parse_idaho_section_versions(
             primary=plain,
         )
 
-    texts = tuple(_rendition_text(div) for div in divs)
     try:
         apparatus_start = _validated_renditions(divs, texts, renditions, listing)
     except ValueError as exc:
@@ -798,13 +825,13 @@ def parse_idaho_section_versions(
 
 
 def _page_renditions(
-    html: str | bytes,
+    divs: tuple[Tag, ...],
     *,
     listing: IdahoSectionListing,
     source: _RecordedSource,
     expression_date: date | str | None,
-) -> tuple[IdahoSection, tuple[Tag, ...], tuple[_IdahoRendition, ...], _IdahoRendition | None]:
-    """Read the compatibility row from the original divs before variant normalization.
+) -> tuple[IdahoSection, tuple[_IdahoRendition, ...], _IdahoRendition | None]:
+    """Read the compatibility row from the original divs without variant normalization.
 
     A page with one rendition (or none) has no renditions here and no primary:
     it is read whole, and its markers are never parsed. Otherwise the checks
@@ -812,14 +839,12 @@ def _page_renditions(
     and valid, then every marker must parse, then exactly one rendition must be
     in force.
     """
-    soup = BeautifulSoup(_decode(html), "lxml")
-    divs = _section_content_divs(soup)
     if not divs:
         raise ValueError("Idaho section page has no statute content divs")
     section = listing.section
     starts, history_start = _rendition_starts(divs, section=section)
     if len(starts) <= 1:
-        return _parse_section_divs(divs, listing=listing, source=source), divs, (), None
+        return _parse_section_divs(divs, listing=listing, source=source), (), None
     if expression_date is None:
         raise ValueError(
             f"Idaho section {section} publishes {len(starts)} renditions; "
@@ -830,7 +855,7 @@ def _page_renditions(
     primary = _primary_rendition(renditions, section=section, as_of=as_of)
     selected = _rendition_divs(divs, renditions, primary, suffix_start=history_start)
     plain = _parse_section_divs(selected, listing=listing, source=source)
-    return plain, divs, renditions, primary
+    return plain, renditions, primary
 
 
 def _parse_section_divs(
@@ -848,12 +873,15 @@ def _parse_section_divs(
     in_notes = False
     found_section = False
 
+    # Only the plain parser needs to discard centered headers. Variant paragraphs
+    # are already validated as justified, even if a CSS comment mentions center.
+    check_headers = texts is None
     if texts is None:
         texts = tuple(map(_clean_text, content_divs))
     for div, text in zip(content_divs, texts, strict=True):
         if not text:
             continue
-        if _is_centered_header(div):
+        if check_headers and _is_centered_header(div):
             continue
         if _is_history_marker(text):
             in_history = True

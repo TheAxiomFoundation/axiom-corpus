@@ -1,5 +1,8 @@
+import hashlib
 import json
 import re
+import warnings
+from dataclasses import replace
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -10,6 +13,7 @@ from hypothesis import strategies as st
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
+from axiom_corpus.corpus.state_adapters import idaho
 from axiom_corpus.corpus.state_adapters.idaho import (
     IDAHO_CHAPTER_SOURCE_FORMAT,
     IDAHO_SECTION_SOURCE_FORMAT,
@@ -281,6 +285,14 @@ RENDITIONED_LISTING = IdahoSectionListing(
 )
 
 
+@pytest.fixture
+def reviewed_renditions(monkeypatch):
+    """Exercise the shape checks on synthetic pages as if their text were reviewed."""
+    digest = idaho._REVIEWED_RENDITIONS["63-3022E"]
+    monkeypatch.setattr(idaho, "_rendition_digest", lambda texts: digest)
+
+
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_parse_idaho_section_versions_keeps_later_rendition_as_variant():
     current, future = parse_idaho_section_versions(
         SAMPLE_RENDITIONED_SECTION_HTML,
@@ -313,6 +325,7 @@ def test_parse_idaho_section_versions_keeps_later_rendition_as_variant():
     assert future.effective_note == "effective January 1, 2027"
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_parse_idaho_section_versions_after_the_switch_date():
     current, earlier = parse_idaho_section_versions(
         SAMPLE_RENDITIONED_SECTION_HTML,
@@ -372,6 +385,151 @@ def _section_page(section: str, renditions: list[tuple[str, list[str]]], history
     return f'<html><body><div class="pgbrk">{"".join(divs)}</div></body></html>'
 
 
+def _assert_main_rows(page, section, expression_date="2026-09-14"):
+    kwargs = {
+        "listing": replace(RENDITIONED_LISTING, section=section),
+        "source": SAMPLE_RECORDED,
+        "expression_date": expression_date,
+    }
+    expected = _outcome(_reference_parse_idaho_section_page, page, **kwargs)
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        actual = _outcome(parse_idaho_section_versions, page, **kwargs)
+    if isinstance(expected, ValueError):
+        assert type(actual) is type(expected)
+        assert str(actual) == str(expected)
+    else:
+        assert actual == (expected,)
+        assert actual[0].source_id == section
+        assert actual[0].citation_path == f"us-id/statute/{section}"
+    if "[eff" in _decode(page).lower():
+        assert len(caught) == 1
+        assert section in str(caught[0].message)
+        assert "[eff" in str(caught[0].message).lower()
+    else:
+        assert not caught
+
+
+@pytest.mark.parametrize("section", ["63-3002", "63-3022E", "63-3025D"])
+@pytest.mark.parametrize(
+    "body",
+    [
+        "(a)",
+        "History",
+        "Cross references. See section 63-3022D.",
+        "Compilers notes. Commentary.",
+        pytest.param(None, id="other-section"),
+    ],
+)
+def test_unreviewed_idaho_page(section, body):
+    other = "63-3025D" if section != "63-3025D" else "63-3022E"
+    lines = [] if body else [f"{other}. Different law. Text."]
+    page = _section_page(
+        section,
+        [
+            ("Current. [effective until January 1, 2027] Old.", []),
+            (f"Future. [effective January 1, 2027] {body or ''}", lines),
+        ],
+        "",
+    )
+    _assert_main_rows(page, section)
+
+
+@pytest.mark.parametrize("section", ["63-3002", "63-3022E", "63-3025D"])
+@pytest.mark.parametrize("after", ["Old.", "New."], ids=["css-current", "css-future"])
+def test_changed_idaho_page(section, after):
+    page = _section_page(
+        section,
+        [
+            ("Current. [effective until January 1, 2027] Old.", []),
+            ("Future. [effective January 1, 2027] New.", []),
+        ],
+        "",
+    )
+    conflict = _rendition_div("[effective January 1, 2025] Conflict.").replace(
+        "justify", "justify; /* text-align: center */"
+    )
+    end = f"{after}</span></div>"
+    _assert_main_rows(page.replace(end, end + conflict), section)
+
+
+@pytest.mark.parametrize("section", ["63-3002", "63-3022E", "63-3025D"])
+@pytest.mark.parametrize(
+    "extra",
+    [
+        _rendition_div("[eff") + _rendition_div("ective January 1, 2027] Text."),
+        "<div>[effective January 1, 2027] Text.</div>",
+        "<!-- [EfF -->",
+        '<span title="[EFF"></span>',
+    ],
+    ids=["split", "non-courier", "comment", "attribute"],
+)
+def test_idaho_raw_marker_warning(section, extra):
+    page = _section_page(section, [("Heading. Old.", [])], "")
+    page = page.replace("</div></body>", extra + "</div></body>")
+    _assert_main_rows(page.encode(), section)
+
+
+def test_idaho_warning_does_not_affect_extraction(tmp_path):
+    source_dir = _two_chapter_source_dir(tmp_path, SAMPLE_RENDITIONED_SECTION_HTML)
+    with pytest.warns(UserWarning, match="63-3022E"):
+        report = extract_idaho_statutes(
+            CorpusArtifactStore(tmp_path / "corpus"),
+            version="2026-09-27",
+            source_dir=source_dir,
+            source_as_of="2026-09-14",
+            expression_date="2026-09-14",
+            only_title="63",
+        )
+    assert report.errors == ()
+    assert report.coverage.complete
+    assert report.section_count == 2
+    paths = [row.citation_path for row in load_provisions(report.provisions_path)]
+    assert paths == [item.citation_path for item in load_source_inventory(report.inventory_path)]
+    assert paths == [
+        "us-id/statute/title-63",
+        "us-id/statute/title-63/chapter-30",
+        "us-id/statute/63-3022E",
+        "us-id/statute/title-63/chapter-31",
+        "us-id/statute/63-3101",
+    ]
+
+
+def test_idaho_digest_binds_section_and_text(monkeypatch):
+    section = RENDITIONED_LISTING.section
+    current = "Current. [effective until January 1, 2027] Old."
+    future = "Future. [effective January 1, 2027] New."
+    page = _section_page(section, [(current, []), (future, ["(2) More."])], "")
+    _assert_main_rows(page, section)
+
+    # Pin just this fixture using its known paragraph text, independent of the parser.
+    text = (
+        "TITLE 63\nREVENUE AND TAXATION\nCHAPTER 30\nINCOME TAX\n"
+        f"{section}. {current}\n{section}. {future}\n(2) More."
+    )
+    monkeypatch.setitem(
+        idaho._REVIEWED_RENDITIONS, section, hashlib.sha256(text.encode()).hexdigest()
+    )
+    plain, variant = parse_idaho_section_versions(
+        page.replace("] New.", "]   New."),
+        listing=RENDITIONED_LISTING,
+        source=SAMPLE_RECORDED,
+        expression_date="2026-09-14",
+    )
+    assert plain.body == "[effective until January 1, 2027] Old."
+    assert variant.body == "[effective January 1, 2027] New.\n(2) More."
+    # A CSS comment on an existing paragraph must not hide reviewed text.
+    last = _rendition_div("(2) More.")
+    commented = page.replace(last, last.replace("justify", "justify; /* text-align: center */"))
+    assert parse_idaho_section_versions(
+        commented, listing=RENDITIONED_LISTING, source=SAMPLE_RECORDED, expression_date="2026-09-14"
+    ) == (plain, variant)
+    for word in ("Old.", "New."):
+        _assert_main_rows(page.replace(word, "Changed."), section)
+    _assert_main_rows(page.replace(section, "63-3002"), "63-3002")
+
+
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_parse_idaho_section_versions_refuses_an_unmarked_rendition():
     html = _section_page(
         "63-3022E",
@@ -405,6 +563,7 @@ def _versions_error(html: str, expression_date: str | None = "2026-09-14") -> Id
     return raised.value
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_two_renditions_with_one_name_keep_the_plain_row_and_report_the_page():
     html = _section_page(
         "63-3022E",
@@ -423,6 +582,7 @@ def test_two_renditions_with_one_name_keep_the_plain_row_and_report_the_page():
     assert error.primary.body == "[effective until January 1, 2027] (1) Old."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_a_section_heading_quoted_in_a_note_is_never_a_variant():
     page = _section_page(
         "63-3022E",
@@ -441,6 +601,7 @@ def test_a_section_heading_quoted_in_a_note_is_never_a_variant():
     assert error.primary.body == "[effective until January 1, 2027] (1) Old."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @settings(deadline=None)
 @given(apostrophe=st.sampled_from(("’", "&rsquo;", "&#8217;", "&#x2019;")))
 def test_typographic_compiler_notes_refuse_quoted_headings(apostrophe):
@@ -460,6 +621,7 @@ def test_typographic_compiler_notes_refuse_quoted_headings(apostrophe):
     assert error.primary.body == "[effective until January 1, 2027] Old.\nCompiler’s notes:"
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize("inside_div", [False, True])
 def test_blockquoted_headings_are_never_renditions(inside_div):
     quote = "63-3022E. Quotation. Commentary."
@@ -478,6 +640,7 @@ def test_blockquoted_headings_are_never_renditions(inside_div):
     assert error.primary.body == "[effective until January 1, 2027] Old."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize(
     "extra",
     [
@@ -501,6 +664,7 @@ def test_rendition_shape_refuses_quotes(extra):
     assert error.primary.body == "[effective until January 1, 2027] Old."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_a_section_heading_quoted_after_a_bare_history_is_never_a_variant():
     page = _section_page(
         "63-3022E",
@@ -516,6 +680,7 @@ def test_a_section_heading_quoted_after_a_bare_history_is_never_a_variant():
     assert "rendition 2 after its History or notes begin" in str(error)
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize("marker", ["Compiler's notes:", "History:"])
 def test_history_or_notes_before_the_first_heading_refuse_every_variant(marker):
     page = _section_page(
@@ -532,6 +697,7 @@ def test_history_or_notes_before_the_first_heading_refuse_every_variant(marker):
     assert "rendition 1 after its History or notes begin" in str(error)
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize("text", [" New.", ""], ids=["earlier", "marker-only"])
 def test_typographic_notes_stay_out_of_rendition_bodies(text):
     page = _section_page(
@@ -557,6 +723,7 @@ def test_typographic_notes_stay_out_of_rendition_bodies(text):
     assert future.source_notes == ("Commentary.",)
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_notes_printed_without_a_history_are_shared_by_every_variant():
     page = _section_page(
         "63-3022E",
@@ -576,6 +743,7 @@ def test_notes_printed_without_a_history_are_shared_by_every_variant():
     assert future.body == "[effective January 1, 2027] Future."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @settings(deadline=None)
 @given(until=st.booleans(), blanks=st.lists(st.sampled_from(("", "&nbsp;")), max_size=2))
 def test_split_marker_dates_the_variant(until, blanks):
@@ -604,6 +772,7 @@ def test_split_marker_dates_the_variant(until, blanks):
     assert variant.body == f"[{note}] New."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize(
     "lines",
     [
@@ -626,6 +795,7 @@ def test_ambiguous_split_marker_refuses_variants(lines):
     assert error.primary.body == "[effective until January 1, 2027] Old."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize(
     "lines",
     [
@@ -648,6 +818,7 @@ def test_rendition_shape_refuses_split_dates(lines):
     assert error.primary.body == "[effective until January 1, 2027] Old."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize("centered", [True, False], ids=["centered", "marker-only"])
 @settings(deadline=None)
 @given(as_of=st.sampled_from(("2026-09-14", "2027-01-01")), history=st.booleans())
@@ -667,6 +838,7 @@ def test_empty_rendition_refuses_variants(centered, as_of, history):
     assert "rendition 2 has no substantive text" in str(error)
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize(
     ("alignment", "prefix"),
     [("center", True), ("justify", True), ("justify; text-align:center", False)],
@@ -692,6 +864,7 @@ def test_rendition_shape_refuses_empty_prefixed_text(alignment, prefix):
         assert error.primary.body == "[effective until January 1, 2027] Old."
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize("opening", ["[", "<b>[</b>"], ids=["literal", "inline"])
 def test_rendition_shape_refuses_bracketed_prose(opening):
     label = f'The label shall read "{opening}effective date]".'
@@ -707,6 +880,7 @@ def test_rendition_shape_refuses_bracketed_prose(opening):
     assert "Idaho section 63-3022E rendition 2 has bracketed text after its date" in str(error)
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @settings(max_examples=150, deadline=None)
 @given(
     wrapper=st.sampled_from(("", "q", "blockquote")),
@@ -772,6 +946,7 @@ def test_rendition_shape_mutations(wrapper, fragment, split, cut, prefix, apostr
         assert sections == (plain, expected)
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_a_quoted_marker_never_names_a_variant():
     html = _section_page(
         "63-3022E",
@@ -814,6 +989,7 @@ def test_date_checks_come_before_marker_parsing(expression_date, message):
             )
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_extract_idaho_statutes_writes_variant_rows_after_their_section(tmp_path):
     source_dir = tmp_path / "source"
     section_dir = source_dir / IDAHO_SECTION_SOURCE_FORMAT / "title-63" / "chapter-30"
@@ -932,6 +1108,7 @@ def _two_chapter_source_dir(root: Path, section_3022e_html: str) -> Path:
     return source_dir
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_limit_counts_sections_not_variant_rows(tmp_path):
     """With limit 2, the variant row of the first section must not use up the
     second section's slot in the next chapter."""
@@ -959,6 +1136,7 @@ def test_limit_counts_sections_not_variant_rows(tmp_path):
     ]
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 def test_extraction_keeps_the_plain_row_of_a_page_it_reports(tmp_path):
     clashing = _section_page(
         "63-3022E",
@@ -1236,6 +1414,7 @@ def _outcome(parse, html, **kwargs):
         return exc
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @settings(max_examples=500, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 @given(
     renditions=_RENDITIONS,
@@ -1378,6 +1557,27 @@ _GRID_MARKERS = (
 )
 
 
+@settings(max_examples=150, deadline=None)
+@given(
+    number=st.integers(min_value=3001, max_value=3099),
+    markers=st.one_of(
+        st.just(_GRID_MARKERS[1:3]),
+        st.lists(st.sampled_from(_GRID_MARKERS), min_size=1, max_size=4),
+    ),
+    lines=st.lists(_LINES, min_size=4, max_size=4),
+    history=st.sampled_from(("", "[Added 2026.]")),
+    expression_date=_EXPRESSION_DATES,
+)
+def test_unlisted_pages_match_main(number, markers, lines, history, expression_date):
+    """Even a complementary pair must give exactly main's rows on an unlisted page."""
+    section = f"63-{number}"
+    printed = [
+        (f"Heading {i}. {marker}{lines[i]}", ["See section 66-402."])
+        for i, marker in enumerate(markers)
+    ]
+    _assert_main_rows(_section_page(section, printed, history), section, expression_date)
+
+
 @pytest.mark.parametrize("expression_date", ["2026-09-14", "2027-01-01", None, "invalid"])
 def test_single_row_api_matches_main_on_every_small_page(expression_date):
     """Exhaustive differential over 1-3 renditions with five marker choices each
@@ -1447,6 +1647,7 @@ def _well_formed_marker(kind: str, when: date | None) -> tuple[date, bool] | Non
     return None if kind == "unmarked" or when is None else (when, kind == "until")
 
 
+@pytest.mark.usefixtures("reviewed_renditions")
 @pytest.mark.parametrize("paired", [True, False], ids=["complementary", "arbitrary"])
 @settings(max_examples=300, deadline=None, suppress_health_check=[HealthCheck.too_slow])
 @given(
