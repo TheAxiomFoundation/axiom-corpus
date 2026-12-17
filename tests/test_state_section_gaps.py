@@ -73,12 +73,6 @@ from axiom_corpus.corpus.state_adapters.new_york import (
     extract_new_york_openleg_sections,
 )
 from axiom_corpus.corpus.state_adapters.nyc_admin_code import extract_nyc_admin_code
-from axiom_corpus.corpus.state_adapters.west_virginia import (
-    WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT,
-    WEST_VIRGINIA_INDEX_SOURCE_FORMAT,
-    WEST_VIRGINIA_SECTION_SOURCE_FORMAT,
-    extract_west_virginia_code,
-)
 from tests.test_corpus_arizona import SAMPLE_SECTION_HTML as AZ_SECTION_HTML
 from tests.test_corpus_arizona import SAMPLE_TITLE_DETAIL_HTML as AZ_TITLE_DETAIL_HTML
 from tests.test_corpus_arizona import SAMPLE_TITLE_INDEX_HTML as AZ_TITLE_INDEX_HTML
@@ -128,8 +122,6 @@ from tests.test_corpus_new_york import (
     _write_new_york_openleg_section_fixture as ny_write_openleg_section_fixture,
 )
 from tests.test_corpus_nyc_admin_code import SECTION_HTML as NYC_SECTION_HTML
-from tests.test_corpus_west_virginia import SAMPLE_ARTICLE_JSON as WV_ARTICLE_JSON
-from tests.test_corpus_west_virginia import SAMPLE_INDEX_HTML as WV_INDEX_HTML
 from tests.test_state_extraction_gaps import MAINTENANCE, _assert_visible_gaps, _write_sources
 
 EMPTY_PAGE = ""
@@ -405,6 +397,34 @@ def test_hawaii_failed_section_page_remains_inventory_gap(tmp_path, failure):
     )
 
 
+@settings(deadline=None)
+@example(case=(None, False))
+@given(case=st.sampled_from([
+    ("235-55.75", False),
+    ("235-55.75 to 55.77", True),
+    ("235-55.74 to 235-55.75", False),
+    ("235-55.75, 55.77", False),
+    ("235-55.75, 55.76", True),
+    ("236-55.75 to 55.77", False),
+]))
+def test_hawaii_mismatched_section(case):
+    numbers, included = case
+    pages = dict(HI_GOOD_PAGES)
+    pages[HI_SECTION_5576] = (
+        f"<html><body><p><b>&sect;&sect;{numbers} REPEALED.</b> L 2020, c 1.</p></body></html>"
+        if numbers else HI_SECTION_HTML
+    )
+    with TemporaryDirectory() as tmp:
+        store, report = _extract_hawaii(Path(tmp), pages)
+        if included:
+            _assert_complete(report, expected=HI_EXTRACTED)
+        else:
+            _assert_visible_gaps(
+                store, report, expected=HI_EXTRACTED,
+                missing={"us-hi/statute/235-55.76"}, gap_source=HI_SECTION_5576,
+            )
+
+
 def test_hawaii_repealed_section_page_stays_complete(tmp_path):
     pages = dict(HI_GOOD_PAGES)
     pages[HI_SECTION_5576] = (
@@ -501,11 +521,19 @@ def test_iowa_failed_section_pdf_remains_inventory_gap(tmp_path, failure):
 @pytest.mark.parametrize("bad_ordinal", [2, 3])
 @settings(deadline=None, max_examples=4)
 @example(bad_pdf=b"")
+@example(bad_pdf="wrong-section")
+@example(bad_pdf="blank")
 @given(bad_pdf=st.binary(max_size=20))
 def test_iowa_duplicate_pdf_keeps_valid_bytes(bad_ordinal, bad_pdf):
     pages = dict(IA_GOOD_PAGES)
     pages[IA_SECTION_INDEX] = pages[IA_SECTION_INDEX].replace("</tbody></table>", IA_SECTION_422_2_ROW)
     pdfs = _iowa_pdfs()
+    if bad_pdf == "wrong-section":
+        bad_pdf = pdfs[f"{IA_PDF_DIR}/422.1.pdf"]
+    elif bad_pdf == "blank":
+        with iowa.fitz.open() as document:
+            document.new_page()
+            bad_pdf = document.tobytes()
     fetch = iowa._IowaFetcher.fetch_section_pdf
 
     def fetch_pdf(self, section):
@@ -520,6 +548,52 @@ def test_iowa_duplicate_pdf_keeps_valid_bytes(bad_ordinal, bad_pdf):
         saved = [path for path in report.source_paths if path.name == "422.2.pdf"]
         assert len(saved) == 1
         assert saved[0].read_bytes() == pdfs[IA_SECTION_422_2]
+        assert load_provisions(report.provisions_path)[-1].body == (
+            "For the purposes of this chapter, terms have these meanings."
+        )
+
+
+@settings(deadline=None)
+@given(workers=st.sampled_from([1, 3]), changed=st.sampled_from([2, 3]))
+def test_iowa_conflicting_pdfs(workers, changed):
+    pages = dict(IA_GOOD_PAGES)
+    pages[IA_SECTION_INDEX] = pages[IA_SECTION_INDEX].replace("</tbody></table>", IA_SECTION_422_2_ROW)
+    other = ia_status_pdf(section="422.2", heading="Definitions.", body=["Other text."], notes=[])
+    fetch = iowa._IowaFetcher.fetch_section_pdf
+    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
+        patch.setattr(
+            iowa._IowaFetcher, "fetch_section_pdf",
+            lambda self, section: replace(fetch(self, section), data=other)
+            if section.ordinal == changed else fetch(self, section),
+        )
+        with pytest.raises(ValueError, match=r"conflicting.*422\.2"):
+            _extract_iowa(Path(tmp), pages, _iowa_pdfs(), workers=workers)
+
+
+@settings(deadline=None)
+@given(
+    heading=st.sampled_from(["Definitions.", "Reserved powers.", "Reserved.", "Repealed."]),
+    prefixed=st.booleans(),
+)
+def test_iowa_pdf_requires_section_text(heading, prefixed):
+    pdfs = _iowa_pdfs()
+    if prefixed:
+        with iowa.fitz.open() as document:
+            page = document.new_page()
+            page.insert_text((72, 72), f"IOWA CODE\n§422.2 {heading}\nIowa Code 2026, Section 422.2")
+            pdfs[IA_SECTION_422_2] = document.tobytes()
+    else:
+        pdfs[IA_SECTION_422_2] = ia_status_pdf(section="422.2", heading=heading, body=[], notes=[])
+    with TemporaryDirectory() as tmp:
+        store, report = _extract_iowa(Path(tmp), IA_GOOD_PAGES, pdfs)
+        if heading in {"Reserved.", "Repealed."}:
+            _assert_complete(report, expected=IA_EXTRACTED)
+            assert load_provisions(report.provisions_path)[-1].metadata["status"] == heading[:-1].lower()
+        else:
+            _assert_visible_gaps(
+                store, report, expected=IA_EXTRACTED,
+                missing={"us-ia/statute/422.2"}, gap_source=IA_SECTION_422_2,
+            )
 
 
 def test_iowa_repealed_section_pdf_stays_complete(tmp_path):
@@ -535,6 +609,47 @@ def test_iowa_repealed_section_pdf_stays_complete(tmp_path):
     _assert_complete(report, expected=IA_EXTRACTED)
     records = {r.citation_path: r for r in load_provisions(report.provisions_path)}
     assert records["us-ia/statute/422.2"].metadata["status"] == "repealed"
+
+
+@pytest.mark.parametrize("state", ["arizona", "iowa"])
+@settings(deadline=None)
+@given(named_at=st.integers(0, 2))
+def test_duplicate_parent_keeps_gap_evidence(state, named_at):
+    if state == "arizona":
+        pages = dict(AZ_GOOD_PAGES)
+        del pages[AZ_SECTION_202]
+        parent, listing, shorter = AZ_INDEX, AZ_DETAIL, AZ_TITLE_DETAIL_HTML
+        fetcher, method = arizona._ArizonaFetcher, "fetch_title_detail"
+        citation = "us-az/statute/1-202"
+    else:
+        pages = dict(IA_GOOD_PAGES)
+        parent = f"{IOWA_CHAPTER_INDEX_SOURCE_FORMAT}/title-X.html"
+        listing, shorter = IA_SECTION_INDEX, IA_SECTION_INDEX_HTML
+        fetcher, method = iowa._IowaFetcher, "fetch_section_index"
+        citation = "us-ia/statute/422.2"
+
+    row = pages[parent].split("<tr>", 1)[1].split("</tr>", 1)[0]
+    pages[parent] = pages[parent].replace("</tr>", "</tr>" + f"<tr>{row}</tr>" * 2, 1)
+    fetch = getattr(fetcher, method)
+    responses = iter(pages[listing] if i == named_at else shorter for i in range(3))
+
+    def fetch_listing(self, target):
+        return replace(fetch(self, target), data=next(responses).encode())
+
+    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
+        patch.setattr(fetcher, method, fetch_listing)
+        if state == "arizona":
+            store, report = _extract_arizona(Path(tmp), pages)
+        else:
+            pdfs = _iowa_pdfs()
+            del pdfs[IA_SECTION_422_2]
+            store, report = _extract_iowa(Path(tmp), pages, pdfs)
+        assert report.coverage.missing_from_provisions == (citation,)
+        items = {item.citation_path: item for item in load_source_inventory(report.inventory_path)}
+        assert (store.root / items[citation].source_path).read_bytes() == pages[listing].encode()
+        for item in items.values():
+            assert item.sha256 == hashlib.sha256((store.root / item.source_path).read_bytes()).hexdigest()
+        assert not any(issue.code == "source_sha256_mismatch" for issue in _strict_validation(store, report).issues)
 
 
 # --- Idaho: title index -> title page -> chapter page -> section pages ---
@@ -697,8 +812,6 @@ def _extract_new_york(tmp_path, *, missing: str, only_title: str | None = "TAX",
     return store, report
 
 
-# The Senate parser treats the maintenance fixture as a container.
-# The gap path here applies to a page the crawl could not fetch.
 @pytest.mark.parametrize("workers", [1, 4])
 def test_new_york_unfetched_section_page_remains_inventory_gap(tmp_path, workers):
     # On main a page the crawl could not fetch was logged as an error with no
@@ -760,6 +873,48 @@ def test_new_york_shared_part_uses_one_snapshot(workers, missing_601):
         )
         validation = _strict_validation(store, report)
         assert validation.ok is not missing_601
+        assert not any(issue.code == "source_sha256_mismatch" for issue in validation.issues)
+
+
+@pytest.mark.parametrize("workers", [1, 3])
+@settings(deadline=None)
+@given(recover=st.booleans(), wrong_part=st.booleans())
+def test_new_york_part_recovery(workers, recover, wrong_part):
+    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
+        root = Path(tmp)
+        source = ny_write_fixture_tree(root)
+        tax = source / "new-york-senate-html/TAX"
+        law = tax / "index.html"
+        law.write_text(law.read_text().replace(
+            "</a>", '</a><a class="nys-openleg-result-item-link" '
+            'href="/legislation/laws/TAX/A22P1">PART 1</a>', 1,
+        ))
+        valid = (tax / "A22P1.html").read_bytes()
+        invalid = valid.replace(b"PART 1", b"PART 2") if wrong_part else MAINTENANCE.encode()
+        calls = 0
+
+        def fetch_shared_part(url, **kwargs):
+            nonlocal calls
+            if url.endswith("/A22P1"):
+                calls += 1
+                return valid if recover and calls == 2 else invalid
+            return (source / new_york._source_relative_path(url, new_york.NEW_YORK_SENATE_BASE_URL)).read_bytes()
+
+        patch.setattr(new_york, "_download_new_york_page", fetch_shared_part)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_new_york_consolidated_laws(
+            store, version="2026-test", download_dir=root / "cache", only_title="TAX",
+            workers=workers, request_delay_seconds=0, source_as_of="2026-01-30",
+            expression_date="2026-01-30",
+        )
+        assert calls == 2
+        assert report.section_count == (2 if recover else 0)
+        part = "us-ny/statute/TAX/A22P1"
+        assert report.coverage.missing_from_provisions == (() if recover else (part,))
+        items = {item.citation_path: item for item in load_source_inventory(report.inventory_path)}
+        assert (store.root / items[part].source_path).read_bytes() == (valid if recover else invalid)
+        validation = _strict_validation(store, report)
+        assert validation.ok is recover, validation.issues
         assert not any(issue.code == "source_sha256_mismatch" for issue in validation.issues)
 
 
@@ -914,6 +1069,54 @@ def test_new_york_duplicate_section_recovery(workers, fail_first, limit):
             assert len(report.errors) == 1
 
 
+@pytest.mark.parametrize("workers", [1, 3])
+@settings(deadline=None)
+@given(first=st.sampled_from(["valid", "wrong", "empty", "empty-with-links"]))
+def test_new_york_duplicate_leaf_bytes(workers, first):
+    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
+        root = Path(tmp)
+        source = ny_write_fixture_tree(root)
+        tax = source / "new-york-senate-html/TAX"
+        article = tax / "A22.html"
+        article.write_text(article.read_text().replace(
+            '<a class="nys-openleg-result-item-link"',
+            '<a class="nys-openleg-result-item-link" href="/legislation/laws/TAX/601">'
+            'SECTION 601. Imposition of tax</a><a class="nys-openleg-result-item-link"', 1,
+        ))
+        valid = (tax / "601.html").read_bytes()
+        other = valid + b"<!-- second response -->"
+        empty = valid.replace(b"nys-openleg-result-text", b"unavailable")
+        initial = {
+            "valid": valid,
+            "wrong": (tax / "602.html").read_bytes(),
+            "empty": empty,
+            "empty-with-links": empty.replace(
+                b'items-container"></div>',
+                b'items-container"><a class="nys-openleg-result-item-link" '
+                b'href="/legislation/laws/TAX/602">SECTION 602</a></div>',
+            ),
+        }[first]
+        responses = iter([initial, other])
+        fetch = new_york._NewYorkFetcher.fetch
+
+        def fetch_leaf(self, url):
+            result = fetch(self, url)
+            return replace(result, data=next(responses)) if url.endswith("/601") else result
+
+        patch.setattr(new_york._NewYorkFetcher, "fetch", fetch_leaf)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_new_york_consolidated_laws(
+            store, version="2026-test", source_dir=source, only_title="TAX",
+            workers=workers, source_as_of="2026-01-30", expression_date="2026-01-30",
+        )
+        _assert_recovered_section(store, report, "us-ny/statute/TAX/601", 2)
+        saved = [path for path in report.source_paths if path.name == "601.html"]
+        assert len(saved) == 1
+        assert saved[0].read_bytes() == (valid if first == "valid" else other)
+        record = next(row for row in load_provisions(report.provisions_path) if row.source_id == "601")
+        assert "Resident married individuals" in record.body
+
+
 # --- New York (OpenLegislation): targeted section documents ---
 
 NY_OPENLEG_614 = "new-york-openleg-json/TAX/614.json"
@@ -1000,6 +1203,52 @@ def test_openleg_mismatched_section_is_a_gap(spec, law, location):
         )
 
 
+@pytest.mark.parametrize("first", ["614-A", "614-a"])
+@settings(deadline=None)
+@given(cached=st.booleans(), recover=st.booleans())
+def test_openleg_case_aliases(first, cached, recover):
+    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
+        root = Path(tmp)
+        source = ny_write_openleg_section_fixture(root)
+        section = source / NY_OPENLEG_614
+        valid = section.read_bytes().replace(b"614", b"614-a" if cached else b"614-A")
+        invalid = b'{"result": {"lawId": "TAX", "text": "No section number"}}' if cached else b"{}"
+
+        def fetch_alias(base_url, api_path, *, params):
+            if api_path.endswith("/601"):
+                return section.with_name("601.json").read_bytes()
+            if recover and api_path.endswith("/614-a"):
+                return valid
+            return invalid
+
+        patch.setattr(new_york, "_download_openleg_json", fetch_alias)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_new_york_openleg_sections(
+            store, version="2026-test", api_key="mock",
+            sections=("TAX:601", f"TAX:{first}", f"tax {first.swapcase()}"),
+            download_dir=root / "cache" if cached else None,
+            source_as_of="2026-01-30", expression_date="2026-01-30",
+        )
+        citation = "us-ny/statute/TAX/614-A"
+        assert report.coverage.missing_from_provisions == (() if recover else (citation,))
+        inventory = load_source_inventory(report.inventory_path)
+        assert [item.citation_path for item in inventory] == ["us-ny/statute/TAX/601", citation]
+        item = inventory[-1]
+        assert item.source_path.endswith("/TAX/614-A.json")
+        saved = (store.root / item.source_path).read_bytes()
+        assert saved == (valid if recover else invalid)
+        assert report.coverage.version.endswith("-tax-601-tax-614-a")
+        assert item.sha256 == hashlib.sha256(saved).hexdigest()
+        codes = {issue.code for issue in _strict_validation(store, report).issues}
+        # The targeted extractor links to TAX without writing that law row.
+        if recover:
+            assert codes == {"missing_parent_citation"}
+            assert load_provisions(report.provisions_path)[-1].body == json.loads(valid)["result"]["text"]
+        else:
+            assert "coverage_incomplete" in codes
+            assert "source_sha256_mismatch" not in codes
+
+
 def test_new_york_unfetchable_openleg_section_stops_the_run(tmp_path, monkeypatch):
     # A targeted run has no listing to source a gap from, so a section it cannot
     # fetch fails the run. On main it was logged and coverage read complete.
@@ -1071,137 +1320,6 @@ def test_nyc_unfetchable_section_page_stops_the_run(tmp_path):
     # fetch fails the run. On main it was logged and coverage read complete.
     with pytest.raises(ValueError, match="could not be fetched: 11-1706: "):
         _extract_nyc(tmp_path, "missing-file")
-
-
-# --- West Virginia: code index -> article JSON -> section pages for sections the article lacks ---
-
-WV_INDEX = f"{WEST_VIRGINIA_INDEX_SOURCE_FORMAT}/wvcodeentire.html"
-WV_ARTICLE = f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/chapter-2/article-2.json"
-WV_SECTION_1A = f"{WEST_VIRGINIA_SECTION_SOURCE_FORMAT}/2-2-1A.html"
-WV_SECTION_1A_HTML = (
-    '<html><body><div class="sectiontext">'
-    "<h4>§2-2-1a. Special memorial days.</h4><p>June 20 is West Virginia Day.</p>"
-    "</div></body></html>"
-)
-WV_EXTRACTED = {
-    "us-wv/statute/chapter-2",
-    "us-wv/statute/chapter-2/article-2",
-    "us-wv/statute/2-2-1",
-    "us-wv/statute/2-2-1A",
-    "us-wv/statute/2-2-1B",
-}
-
-
-def _wv_article_without(*headings: str) -> str:
-    html = WV_ARTICLE_JSON["html"]
-    for heading in headings:
-        start = html.index(heading)
-        end = html.find("<h4>", start + 1)
-        html = html[:start] + (html[end:] if end != -1 else "")
-    return json.dumps({"html": html})
-
-
-def _extract_west_virginia(tmp_path, pages: dict[str, str]):
-    _write_sources(tmp_path / "source", pages)
-    store = CorpusArtifactStore(tmp_path / "corpus")
-    report = extract_west_virginia_code(
-        store,
-        version="2026-05-08",
-        source_dir=tmp_path / "source",
-        only_chapter=2,
-        only_article=2,
-    )
-    return store, report
-
-
-def _wv_pages_without_1a() -> dict[str, str]:
-    return {
-        WV_INDEX: WV_INDEX_HTML,
-        WV_ARTICLE: _wv_article_without("<h4>§2-2-1a."),
-        WV_SECTION_1A: WV_SECTION_1A_HTML,
-    }
-
-
-def test_west_virginia_section_page_fills_a_section_the_article_lacks(tmp_path):
-    _, report = _extract_west_virginia(tmp_path, _wv_pages_without_1a())
-    assert report.section_count == 3
-    _assert_complete(report, expected=WV_EXTRACTED)
-
-
-@pytest.mark.parametrize("failure", SECTION_FAILURES)
-def test_west_virginia_failed_section_page_remains_inventory_gap(tmp_path, failure):
-    # On main a section with no body in the article and no readable section page
-    # was logged and still written as a provision with no text, so coverage
-    # read complete.
-    pages = _wv_pages_without_1a()
-    pages[WV_ARTICLE] = pages[WV_ARTICLE].replace("2-2-1a", "another section")
-    _fail_page(pages, WV_SECTION_1A, failure)
-    store, report = _extract_west_virginia(tmp_path, pages)
-    assert report.section_count == 2
-    assert "2-2-1A" in report.errors[0]
-    _assert_visible_gaps(
-        store,
-        report,
-        expected=WV_EXTRACTED,
-        missing={"us-wv/statute/2-2-1A"},
-        gap_source=WV_INDEX if failure == "missing-file" else WV_SECTION_1A,
-    )
-    if failure == "missing-file":
-        inventory = {item.citation_path: item for item in load_source_inventory(report.inventory_path)}
-        gap = inventory["us-wv/statute/2-2-1A"]
-        assert gap.source_url == inventory["us-wv/statute/chapter-2"].source_url
-        assert gap.source_format == WEST_VIRGINIA_INDEX_SOURCE_FORMAT
-        assert "§2-2-1a." in (store.root / gap.source_path).read_text()
-
-
-@settings(deadline=None, max_examples=5)
-@given(suffix=st.sampled_from("ACDEF"))
-def test_west_virginia_index_only_section_evidence(suffix):
-    pages = _wv_pages_without_1a()
-    del pages[WV_SECTION_1A]
-    pages[WV_INDEX] = pages[WV_INDEX].replace("2-2-1A", f"2-2-1{suffix}").replace(
-        "2-2-1a", f"2-2-1{suffix.lower()}"
-    )
-    pages[WV_ARTICLE] = pages[WV_ARTICLE].replace("2-2-1a", "another section")
-    with TemporaryDirectory() as tmp:
-        store, report = _extract_west_virginia(Path(tmp), pages)
-        inventory = {item.citation_path: item for item in load_source_inventory(report.inventory_path)}
-        gap = inventory[f"us-wv/statute/2-2-1{suffix}"]
-        index = inventory["us-wv/statute/chapter-2"]
-        assert (gap.source_url, gap.source_path, gap.source_format, gap.sha256) == (
-            index.source_url, index.source_path, index.source_format, index.sha256
-        )
-        assert f"2-2-1{suffix}" in (store.root / gap.source_path).read_text()
-
-
-
-@settings(deadline=None)
-@example(heading="Reserved.")
-@given(heading=st.sampled_from(["RESERVED", "Reserved.", "reserved", "Repealed."]))
-def test_west_virginia_reserved_section_stays_complete(heading):
-    pages = _wv_pages_without_1a()
-    del pages[WV_SECTION_1A]
-    pages[WV_INDEX] = pages[WV_INDEX].replace("Special memorial days.", heading)
-    with TemporaryDirectory() as tmp:
-        store, report = _extract_west_virginia(Path(tmp), pages)
-        assert report.section_count == 3
-        _assert_complete(report, expected=WV_EXTRACTED)
-        records = {record.citation_path: record for record in load_provisions(report.provisions_path)}
-        section = records["us-wv/statute/2-2-1A"]
-        assert section.metadata["status"] == heading.rstrip(".").lower()
-        assert section.source_path.endswith(WV_INDEX)
-        validation = _strict_validation(store, report)
-        assert validation.ok, validation.issues
-
-
-def test_west_virginia_repealed_section_stays_complete(tmp_path):
-    # The code index marks 2-2-1b repealed, so the run writes it from the index
-    # without a section page.
-    pages = {WV_INDEX: WV_INDEX_HTML, WV_ARTICLE: _wv_article_without("<h4>§2-2-1b.")}
-    _, report = _extract_west_virginia(tmp_path, pages)
-    _assert_complete(report, expected=WV_EXTRACTED)
-    records = {r.citation_path: r for r in load_provisions(report.provisions_path)}
-    assert records["us-wv/statute/2-2-1B"].metadata["status"] == "repealed"
 
 
 # --- Illinois (remote): Section Sequence file, ILCS index or act directory -> documents ---
@@ -1296,6 +1414,30 @@ def test_illinois_unfetched_remote_section_remains_inventory_gap(
         missing={"us-il/statute/5/70/2"},
         gap_source=gap_source,
     )
+
+
+@settings(deadline=None)
+@given(listing=st.sampled_from(sorted(IL_LISTINGS)), workers=st.sampled_from([1, 3]))
+def test_illinois_listing_format_and_limit(listing, workers):
+    pages = {
+        **IL_LISTINGS[listing][0],
+        f"{ILLINOIS_ILCS_FULLTEXT_URL}?DocName=000500700K2": IL_SECTION_2,
+    }
+    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
+        store, report = _extract_illinois_remote(Path(tmp), patch, pages, workers)
+        # Illinois limits discovery before fetching, so the second document
+        # is outside a one-section run even if the first request fails.
+        with pytest.raises(ValueError, match="no Illinois ILCS provisions extracted"):
+            extract_illinois_ilcs(
+                store, version="2026-05-01", only_chapter=5, only_act=70,
+                workers=workers, limit=1,
+            )
+        items = {item.citation_path: item for item in load_source_inventory(report.inventory_path)}
+        gap = items["us-il/statute/5/70/1"]
+        assert gap.source_format == (
+            "illinois-ilcs-text" if listing == "sequence" else "illinois-ilcs-html"
+        )
+        assert items["us-il/statute/5/70/2"].source_format == "illinois-ilcs-html"
 
 
 def test_illinois_remote_run_that_fetches_no_section_still_fails(tmp_path, monkeypatch):

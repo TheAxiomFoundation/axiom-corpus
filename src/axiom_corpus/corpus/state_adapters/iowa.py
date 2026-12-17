@@ -313,6 +313,7 @@ def extract_iowa_code(
     records: list[ProvisionRecord] = []
     errors: list[str] = []
     seen: set[str] = set()
+    listing_counts: dict[str, int] = {}
     title_count = 0
     container_count = 0
     section_count = 0
@@ -370,6 +371,7 @@ def extract_iowa_code(
             jurisdiction,
             run_id,
             chapter_index,
+            listing_counts=listing_counts,
         )
         source_paths.append(chapter_index_path)
         chapters = parse_iowa_chapter_index(chapter_index.data, title=title, base_url=base_url)
@@ -442,6 +444,7 @@ def extract_iowa_code(
                 jurisdiction,
                 run_id,
                 section_index,
+                listing_counts=listing_counts,
             )
             source_paths.append(section_index_path)
             sections = parse_iowa_section_index(
@@ -493,8 +496,8 @@ def extract_iowa_code(
                     errors.append(f"duplicate citation path: {section.citation_path}")
                     continue
                 selected_sections.append(section)
-            # Duplicate listings share a PDF path. Choose a single readable
-            # response before writing anything there, regardless of fetch order.
+            # Duplicate listings share a PDF path. Never silently choose
+            # between conflicting usable snapshots.
             winners: dict[str, _IowaSectionFetchResult] = {}
             for result in attempts.fetch_batches(
                 selected_sections,
@@ -507,8 +510,10 @@ def extract_iowa_code(
                         section.citation_path, (section, result.source, section_index_recorded)
                     )
                 else:
+                    previous = winners.setdefault(section.citation_path, result)
+                    if previous.source != result.source or previous.parsed_text != result.parsed_text:
+                        raise ValueError(f"conflicting Iowa PDFs for section {section.section}")
                     attempts.record_success(section.citation_path)
-                    winners.setdefault(section.citation_path, result)
 
             for result in winners.values():
                 section = result.section
@@ -810,6 +815,24 @@ def parse_iowa_section_pdf(
 ) -> IowaParsedSectionText:
     """Extract section body text and official notes from one Iowa section PDF."""
     lines = _pdf_text_lines(data, section=section, source_year=source_year)
+    # A title can precede the numbered heading. Validate it separately so
+    # the existing body extraction keeps the exact text it previously wrote.
+    for index, line in enumerate(lines):
+        number = _SECTION_NUMBER_RE.match(line.lstrip("§ "))
+        if number:
+            text, _ = _split_body_and_notes(lines[index + 1:])
+            break
+    else:
+        raise ValueError(f"missing Iowa section {section} heading")
+    if number.group().upper() != section.upper():
+        raise ValueError(f"expected Iowa section {section} heading")
+    explicit_status = None
+    if not any(char.isalpha() for row in text for char in row):
+        designation = number.string[number.end():].strip()
+        explicit = re.fullmatch(r"(reserved|repealed)(?: by .+|\.?)", designation, re.I)
+        if not explicit:
+            raise ValueError(f"Iowa section {section} has no text or explicit status")
+        explicit_status = explicit.group(1).lower()
     content_lines = _drop_section_heading(lines, section=section)
     body_lines, note_lines = _split_body_and_notes(content_lines)
     body = _join_statute_lines(body_lines)
@@ -817,7 +840,7 @@ def parse_iowa_section_pdf(
     source_history, source_notes = _split_history_notes(notes)
     reference_text = "\n".join(line for line in [body, *source_notes] if line)
     references_to = _references_to(reference_text, current_section=section)
-    status = _section_status(section, heading, body, notes)
+    status = explicit_status or _section_status(section, heading, body, notes)
     return IowaParsedSectionText(
         body=body,
         source_history=source_history,
@@ -843,6 +866,9 @@ def _pdf_text_lines(data: bytes, *, section: str, source_year: int) -> list[str]
             line = _clean_text(raw_line)
             if not line:
                 continue
+            footer = re.match(r"Iowa Code \d{4}, Section (\S+)", line)
+            if footer and footer.group(1).upper() != section.upper():
+                raise ValueError(f"expected Iowa section {section}, got {footer.group(1)}")
             if _is_iowa_pdf_running_text(line, section=section, source_year=source_year):
                 continue
             lines.append(line)
@@ -1120,12 +1146,22 @@ def _record_source(
     jurisdiction: str,
     run_id: str,
     source: _IowaSource,
+    *,
+    listing_counts: dict[str, int] | None = None,
 ) -> tuple[Path, _RecordedSource]:
+    # Repeated parents can list different children. Keep the exact response
+    # each record or pending gap cites, including when a later fetch succeeds.
+    relative = source.relative_path
+    if listing_counts is not None:
+        count = listing_counts.get(relative, 0) + 1
+        listing_counts[relative] = count
+        if count > 1:
+            relative = f"listing-{count}/{relative}"
     path = store.source_path(
         jurisdiction,
         DocumentClass.STATUTE,
         run_id,
-        source.relative_path,
+        relative,
     )
     sha = store.write_bytes(path, source.data)
     return path, _RecordedSource(

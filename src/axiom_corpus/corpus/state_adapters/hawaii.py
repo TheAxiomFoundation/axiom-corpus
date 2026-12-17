@@ -830,11 +830,11 @@ def parse_hawaii_section_page(
                 heading=heading,
                 fallback_section=listing.fallback_section,
             )
-            if (
-                "REPEALED" in heading.upper()
-                and listing.fallback_section.upper() != section
-            ):
-                section = listing.fallback_section.upper()
+            expected = listing.fallback_section.upper()
+            if section != expected:
+                if "REPEALED" not in heading.upper() or not _repealed_range_includes(match, expected):
+                    raise ValueError(f"expected section {expected}, got {section}")
+                section = expected
             heading_index = index
             break
         if heading_index is not None:
@@ -894,6 +894,25 @@ def parse_hawaii_section_page(
         part_heading=part_heading,
         status=status,
     )
+
+
+def _repealed_range_includes(match: re.Match[str], expected: str) -> bool:
+    """Check the numbers before REPEALED, including short ranges like §§5-1 to 3."""
+    numbers = match.string[match.start("section"):match.start("heading")].strip().upper()
+    chapter, _, target = expected.partition("-")
+    current_chapter = ""
+    for group in numbers.split(","):
+        ends = []
+        for token in group.strip().split(" TO "):
+            if "-" in token:
+                current_chapter, token = token.split("-", 1)
+            if current_chapter == chapter and token == target:
+                return True
+            if current_chapter == chapter and re.fullmatch(r"\d+(?:\.\d+)?", token):
+                ends.append(tuple(map(int, token.split("."))))
+        if len(ends) == 2 and ends[0] <= tuple(map(int, target.split("."))) <= ends[1]:
+            return True
+    return False
 
 
 def _fetch_hawaii_section_results(

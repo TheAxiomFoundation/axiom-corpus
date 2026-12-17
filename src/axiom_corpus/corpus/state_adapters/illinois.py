@@ -466,6 +466,10 @@ def extract_illinois_ilcs(
                 citation_path=document.citation_path,
                 source_url=listing.source_url,
                 source_path=recorded[0],
+                source_format=(
+                    "illinois-ilcs-text" if listing.relative_name.endswith(".txt")
+                    else ILLINOIS_ILCS_SOURCE_FORMAT
+                ),
                 sha256=recorded[1],
                 metadata={
                     "kind": "section",
@@ -941,12 +945,13 @@ def _inventory_item(
     source_path: str,
     sha256: str,
     metadata: dict[str, Any],
+    source_format: str = ILLINOIS_ILCS_SOURCE_FORMAT,
 ) -> SourceInventoryItem:
     return SourceInventoryItem(
         citation_path=citation_path,
         source_url=_non_file_url(source_url),
         source_path=source_path,
-        source_format=ILLINOIS_ILCS_SOURCE_FORMAT,
+        source_format=source_format,
         sha256=sha256,
         metadata=metadata,
     )
