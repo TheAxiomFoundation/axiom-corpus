@@ -106,8 +106,11 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
     `~/`, `~name` with or without a suffix, `$HOME` and `$TMPDIR` (including
     braced forms), `file:/`, `git+file:/`, Windows drive paths and UNC shares.
   - Shell escapes, percent encoding, ambiguous option bundles, quoted prose
-    and other roots can hide paths. The check treats `<scratch>/...` as a
-    placeholder directory and leaves web queries inside their arguments.
+    and other roots can hide paths. So can a `PYTHONPATH` value containing
+    `://` or a Windows drive, `curl` or `tar` run by full path or through
+    `env`, and a path written directly after a directory-prefixed
+    placeholder. The check treats `<scratch>/...` as a placeholder directory
+    and leaves web queries inside their arguments.
 - An ingest you were asked to do includes `corpus push` of its own new objects
   (Max, 2026-09-30). They are content-addressed and write-once under R2
   `objects/sha256/`: an upload never overwrites an object and publishes
