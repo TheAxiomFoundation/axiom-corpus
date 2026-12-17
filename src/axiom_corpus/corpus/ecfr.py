@@ -2149,7 +2149,15 @@ def _split_footnotes(elem: ET.Element) -> tuple[ET.Element, list[ET.Element]]:
                         previous.tail = (previous.tail or "") + child.tail
                     child.tail = None
                 continue
-            if tag not in _SECTION_SKIPPED_TAGS:
+            # Keep the original renderer in charge of whole paragraphs and
+            # tables. Moving a note out of a flat block can reorder its text
+            # and expose a nested table to cell-only rendering. MATH owns
+            # every descendant image and deduplicates them together.
+            if (
+                tag not in _SECTION_SKIPPED_TAGS
+                and tag not in {"P", "PSPACE", "FP", "HED", "TABLE", "MATH"}
+                and not tag.startswith("FP-")
+            ):
                 detach(child)
             previous = child
 
@@ -2185,6 +2193,12 @@ def _section_body(
     transcriptions = graphic_transcriptions or {}
     references = _footnote_reference_numbers(elem)
 
+    def formula_text(identifier: str) -> str:
+        transcription = transcriptions.get(identifier)
+        if transcription:
+            return f"Formula ({identifier}, verified official image): {transcription}"
+        return f"[Official formula image: ecfr/graphics/{identifier}.png]"
+
     def visit(
         node: ET.Element,
         kind: str,
@@ -2219,8 +2233,20 @@ def _section_body(
                     add(f"[Table caption: {caption}]")
                 text_block(child, _table_text(child))
             elif tag == "MATH":
-                # Print each formula image once, in order with any captions.
-                visit(child, kind, label, formulas=set() if formulas is None else formulas)
+                if formulas is not None:
+                    visit(child, kind, label, formulas=formulas)
+                    return
+                # Equation numbers are not paragraph labels. Fall back to the
+                # original image-only rendering if new text looks like a head
+                # or the walk missed an image inside a skipped element.
+                start = len(blocks)
+                seen: set[str] = set()
+                visit(child, kind, label, formulas=seen)
+                identifiers = _math_graphic_identifiers(child)
+                if len(seen) != len(identifiers) or any(
+                    _heading_text(text) != text for text, _ in blocks[start:]
+                ):
+                    blocks[start:] = [(formula_text(key), kind) for key in identifiers]
             elif tag == "IMG":
                 identifier = _graphic_identifier(child.get("src"))
                 if not identifier:
@@ -2229,11 +2255,7 @@ def _section_body(
                     if identifier in formulas:
                         return
                     formulas.add(identifier)
-                    transcription = transcriptions.get(identifier)
-                    if transcription:
-                        add(f"Formula ({identifier}, verified official image): {transcription}")
-                    else:
-                        add(f"[Official formula image: ecfr/graphics/{identifier}.png]")
+                    add(formula_text(identifier))
                 elif appendix:
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
             elif tag in _IMAGE_CAPTION_TAGS and not _holds_block(child):
@@ -2267,7 +2289,9 @@ def _section_body(
                 holder = ET.Element("RUN")
                 holder.text = run_text
                 holder.extend(run)
-                add(_element_text_with_breaks(holder, label=label))
+                text = _element_text_with_breaks(holder, label=label)
+                # In a compound heading only its own runs are heading text.
+                add(_heading_text(text) if _HEADING_TAG.fullmatch(container) else text)
             run.clear()
 
         for child in node:
@@ -2280,10 +2304,12 @@ def _section_body(
             flush()
             first = len(blocks)
             render(child, tag)
-            # A heading or caption can emit several blocks. Its own runs and
-            # its descendants are all outside the paragraph outline.
+            # Compound headings already marked their own runs in flush().
+            # Leave descendant paragraphs and previously flat headings alone.
             legacy_heading = tag == "HED" or (appendix and tag in {"HD1", "HD2", "HD3"})
-            if tag in _IMAGE_CAPTION_TAGS or (_HEADING_TAG.fullmatch(tag) and not legacy_heading):
+            if tag in _IMAGE_CAPTION_TAGS or (
+                _HEADING_TAG.fullmatch(tag) and not legacy_heading and not _holds_block(child)
+            ):
                 marker = "Image caption" if tag in _IMAGE_CAPTION_TAGS else "Heading"
                 for index in range(first, len(blocks)):
                     text, block_kind = blocks[index]

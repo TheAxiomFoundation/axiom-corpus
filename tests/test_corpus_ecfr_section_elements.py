@@ -1,10 +1,9 @@
 """eCFR section and appendix text for the element types the renderer dropped (#942).
 
 Before #942, ``_section_body`` read only P, PSPACE, FP, FP-*, HED (and HD1-HD3 in
-appendices), tables, formulas and appendix images; every other element's own text
-was dropped. Each fixture under ``tests/fixtures/ecfr_section_text`` is a live eCFR
-unit holding one such element type (see its README); each fixture test failed
-before the fix.
+appendices), tables, formulas and appendix images. The live eCFR fixtures
+cover lost text and existing exclusions. In particular, the 12 CFR 4.92
+XREF exclusion already passes on main.
 
 Scope: the 34 fixtures and the generated grammar below, not arbitrary XML.
 The grammar combines runs, wrappers, simple lists, worksheets, formulas,
@@ -27,24 +26,33 @@ Invariants within that scope:
   rules (paragraphs, headings, notes, worksheets, lists, captions, runs).
 - Conservation: for _units, remove image markers, caption markup, cell
   separators and whitespace to recover the retained characters in order.
-- Agreement: sections and appendices render the same body for content without
-  images.
+- Agreement: the image-free _units grammar agrees across modes. Appendices
+  already flatten HD1–HD3 and keep label-like titles unmarked. Sections
+  mark those titles and retain nested paragraph boundaries.
+- The differential against 06c6b644 combines _units with synthetic headings,
+  notes and formulas. It checks raw character order and equality of publisher,
+  inferred and confirmed paragraph paths.
 - Caption isolation: image captions never add, remove or change a paragraph anchor.
 """
 
 from __future__ import annotations
 
 import copy
+import os
 import re
+import subprocess
+import sys
 import xml.etree.ElementTree as ET
 from collections.abc import Mapping
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 import axiom_corpus.corpus.ecfr as ecfr
+from axiom_corpus.corpus import anchors, ecfr_paragraphs
 from axiom_corpus.corpus.anchors import generate_anchors_for_provision
 from axiom_corpus.corpus.models import ProvisionRecord
 
@@ -1112,3 +1120,177 @@ def test_mixed_footnote_blocks(blocks, appendix):
     body = ecfr._section_body(elem, appendix=appendix)
     assert _blocks(body) == [*expected, *notes, "End"]
     assert ET.tostring(elem) == before
+
+
+@pytest.fixture(scope="module")
+def main_ecfr():
+    """Run the three readers from 06c6b644 without changing the installed modules.
+
+    CI prepares these immutable Git blobs in prefetch-git-blobs.py. Use distinct
+    module names so dataclasses can resolve annotations during the comparison.
+    """
+    modules = []
+    with pytest.MonkeyPatch.context() as patch:
+        for name, blob in (
+            ("ecfr", "ddaef9e2be2413e29fe1e36bdb9476b67c8144de"),
+            ("anchors", "98cfca26feebd30f450fdee9d1d9829dbc963174"),
+            ("ecfr_paragraphs", "0e9a26ddaaa54e9ebef2891ed6402a786c4c0e1e"),
+        ):
+            source = subprocess.check_output(
+                ["git", "cat-file", "blob", blob], cwd=FIXTURES,
+                env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"},
+            )
+            module = ModuleType(f"_main_{name}")
+            patch.setitem(sys.modules, module.__name__, module)
+            exec(compile(source, f"06c6b644:{name}.py", "exec"), vars(module))
+            modules.append(module)
+        yield tuple(modules)
+
+
+@pytest.mark.parametrize("appendix", [False, True])
+def test_main_formula_note(main_ecfr, appendix):
+    image = '<img src="/graphics/er01ap04.000.gif"/>'
+    formula = {"ER01AP04.000": "A + B"}
+    for repeat in ("", image):
+        elem = ET.fromstring(f"<DIV8><MATH><FTNT><P>{image}</P></FTNT>{repeat}</MATH></DIV8>")
+        before = main_ecfr[0]._section_body(elem, formula, appendix=appendix)
+        assert before == "Formula (ER01AP04.000, verified official image): A + B"
+        assert ecfr._section_body(elem, formula, appendix=appendix) == before
+
+
+@pytest.mark.parametrize("appendix", [False, True])
+def test_main_flat_note(main_ecfr, appendix):
+    elem = ET.fromstring(
+        "<DIV8><P>Term<SU>1</SU><FTREF/><FTNT><P><SU>1</SU> Note.</P>"
+        "<TABLE><TR><TD>Rate</TD></TR> applies monthly.</TABLE></FTNT>tail</P></DIV8>"
+    )
+    # 06c6b644 flattened the whole paragraph, including the text outside cells.
+    before = main_ecfr[0]._section_body(elem, appendix=appendix)
+    assert "Rate applies monthly." in before
+    assert ecfr._section_body(elem, appendix=appendix) == before
+
+
+def _paragraph_paths(body, inside="", between="", after="(b) Next.", *, leading="", readers=None):
+    scanner, publisher = readers[1:] if readers else (anchors, ecfr_paragraphs)
+    path = "us/regulation/1/1/1"
+    page = (
+        '<div class="section" id="1.1">'
+        f'<div id="p-1.1(a)"><p>(a) First.</p>{inside}</div>{between}'
+        f'<div id="p-1.1(b)">{leading}<p>{after}</p></div></div>'
+    )
+    evidence = publisher.section_evidence(
+        path, "2026-01-01", "https://example.invalid/renderer", "2026-01-02", page, "1.1"
+    )
+    assert type(evidence).from_mapping(evidence.to_mapping()) == evidence
+    record = ProvisionRecord(
+        jurisdiction="us", document_class="regulation", id="test", citation_path=path, body=body
+    )
+    inferred = tuple(
+        anchor.citation_path.removeprefix(path + "/")
+        for anchor in scanner.generate_anchors_for_provision(record)
+    )
+    confirmed = tuple(block.paragraph_id for block in publisher.align_section(body, evidence).blocks)
+    return evidence.paragraph_ids, inferred, confirmed
+
+
+@pytest.mark.parametrize(
+    "xml,inside,between,paths",
+    [
+        (
+            "<HD1>Scope<P>(1) First child.</P></HD1>",
+            '<h5>Scope</h5><div id="p-1.1(a)(1)"><p>(1) First child.</p></div>',
+            "",
+            ("a", "a/1", "b"),
+        ),
+        ("<HD1>Rates—\n(1) A</HD1>", "", "<h5>Rates—\n(1) A</h5>", ("a", "b")),
+        ("<HD1>Scope</HD1>", "<h5>Scope</h5>", "", ("a", "b")),
+        ("", "", "<h5>Scope</h5>", ("a", "b")),
+        ("", "<h5>Scope</h5>", "", ("a", "b")),
+        ("<P>Closing text.</P>", "", "<p>Closing text.</p>", ("a",)),
+        ("<MATH>(1) x = y</MATH>", "", "", ("a", "b")),
+    ],
+    ids=["child", "multiline", "owned", "html-only", "owned-html-only", "closing", "equation"],
+)
+def test_main_paragraph_paths(main_ecfr, xml, inside, between, paths):
+    elem = ET.fromstring(f"<DIV8><P>(a) First.</P>{xml}<P>(b) Next.</P></DIV8>")
+    before = main_ecfr[0]._section_body(elem)
+    body = ecfr._section_body(elem)
+    assert _is_subsequence(before, body)
+    after = "(b) Mismatch." if paths == ("a",) else "(b) Next."
+    published = ("a", "a/1", "b") if "a/1" in paths else ("a", "b")
+    expected = _paragraph_paths(before, inside, between, after, readers=main_ecfr)
+    assert expected == (published, published, paths)
+    assert _paragraph_paths(body, inside, between, after) == expected
+
+
+def test_main_note_label(main_ecfr):
+    elem = ET.fromstring(
+        "<DIV8><P>(a) First.</P><P>Term<SU>1</SU><FTREF/><FTNT>"
+        "<P><SU>1</SU> Note</P><P>(1) Condition.</P></FTNT>tail</P><P>(b) Next.</P></DIV8>"
+    )
+    before = main_ecfr[0]._section_body(elem)
+    inside = "<p>Term[1] 1 Note (1) Condition. tail</p>"
+    body = ecfr._section_body(elem)
+    expected = _paragraph_paths(before, inside, readers=main_ecfr)
+    assert expected == (("a", "b"),) * 3
+    assert _paragraph_paths(body, inside) == expected
+    assert _is_subsequence(before, body)
+
+
+@settings(max_examples=200, deadline=None)
+@given(
+    items=_units(images=True),
+    title=st.sampled_from(["Scope", "Rates—\n(1) A", "(1)\nHeading.", "Rates\n(1) A"]),
+    placement=st.sampled_from([
+        "section", "owned", "child", "html-only", "closing", "leading", "leading-html-only",
+    ]),
+    label=_label,
+    appendix=st.booleans(),
+    verified=st.booleans(),
+)
+@example(items=[], title="Scope", placement="child", label="1", appendix=False, verified=True)
+@example(items=[], title="Scope", placement="leading", label="1", appendix=False, verified=False)
+@example(items=[], title="Scope", placement="leading-html-only", label="1", appendix=False, verified=False)
+def test_only_adds_text(main_ecfr, items, title, placement, label, appendix, verified):
+    """Compare raw characters and all three ordered path lists with main."""
+    elem = _unit_xml(items)
+    image = '<img src="/graphics/er01ap04.000.gif"/>'
+    elem.append(ET.fromstring(f"<MATH><FTNT><P>{image}</P></FTNT></MATH>"))
+    elem.append(ET.fromstring("<P>(a) First.</P>"))
+    elem.append(ET.fromstring(
+        "<P>Term<SU>1</SU><FTREF/><FTNT><P><SU>1</SU> Note</P>"
+        f"<P>({label}) Condition.</P><TABLE><TR><TD>Rate</TD></TR> applies monthly.</TABLE>"
+        "</FTNT>tail</P>"
+    ))
+    inside = f"<p>Term[1] 1 Note ({label}) Condition. Rate applies monthly.tail</p>"
+    elem.append(ET.fromstring(f"<MATH>({label}) x = y</MATH>"))
+    heading = f"<h5><em>{title}</em></h5>"
+    between = leading = ""
+    after = "(b) Next."
+    if placement == "closing":
+        elem.append(ET.fromstring("<P>Closing text.</P>"))
+        between = "<p>Closing text.</p>"
+        after = "(b) Mismatch."
+    else:
+        if placement not in {"html-only", "leading-html-only"}:
+            node = ET.SubElement(elem, "HD5" if appendix else "HD1")
+            node.text = title
+            if placement == "child":
+                ET.SubElement(node, "P").text = "(1) First child."
+        if placement in {"section", "html-only"}:
+            between = heading
+        elif placement in {"leading", "leading-html-only"}:
+            leading = heading
+        else:
+            inside += heading
+            if placement == "child":
+                inside += '<div id="p-1.1(a)(1)"><p>(1) First child.</p></div>'
+    elem.append(ET.fromstring("<P>(b) Next.</P>"))
+    formula = {"ER01AP04.000": "A + B"} if verified else {}
+    before = main_ecfr[0]._section_body(elem, formula, appendix=appendix)
+    body = ecfr._section_body(elem, formula, appendix=appendix)
+    remaining = iter(body)
+    assert all(char in remaining for char in before)
+    assert _paragraph_paths(body, inside, between, after, leading=leading) == _paragraph_paths(
+        before, inside, between, after, leading=leading, readers=main_ecfr
+    )

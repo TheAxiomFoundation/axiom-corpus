@@ -71,7 +71,7 @@ from axiom_corpus.corpus.anchors import (
     body_sha256,
     is_span_row,
 )
-from axiom_corpus.corpus.ecfr import _heading_text
+from axiom_corpus.corpus.ecfr import _clean_text, _heading_text
 from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -206,21 +206,29 @@ class TextRun:
     #: reliably.
     table_cells: tuple[tuple[int, int, int, int], ...] = ()
 
+    # Headings can be absent from older bodies. Keep their digest separate
+    # so a page-only heading cannot invalidate an otherwise exact match.
+    heading: bool = False
+
     def to_list(self) -> list[Any]:
-        return [
+        fields: list[Any] = [
             self.owner,
             self.chars,
             self.digest,
             self.pipes_digest,
             [list(cell) for cell in self.table_cells],
         ]
+        if self.heading:
+            fields.append("heading")
+        return fields
 
     @classmethod
     def from_list(cls, data: Sequence[Any]) -> TextRun:
-        if len(data) != 5:
+        if len(data) != 5 and not (len(data) == 6 and data[5] == "heading"):
             raise ValueError(f"malformed text run: {data!r}")
         return cls(
             owner=str(data[0]),
+            heading=len(data) == 6,
             chars=int(data[1]),
             digest=str(data[2]),
             pipes_digest=None if data[3] is None else str(data[3]),
@@ -236,6 +244,7 @@ class TextRun:
         text_with_pipes: str,
         *,
         table_cells: Sequence[tuple[int, int, int, int]] = (),
+        heading: bool = False,
     ) -> TextRun:
         text = text_with_pipes.replace(_PIPE, "")
         return cls(
@@ -244,6 +253,7 @@ class TextRun:
             digest=run_digest(text),
             pipes_digest=run_digest(text_with_pipes) if _PIPE in text_with_pipes else None,
             table_cells=tuple(table_cells),
+            heading=heading,
         )
 
 
@@ -457,7 +467,7 @@ class _RendererParser(HTMLParser):
         self.flush: list[str] = []
         # [owner, normalized text with "|",
         #  [[start, end, table serial, row serial, cell serial], ...],
-        #  length of the text without "|"]
+        #  length of the text without "|", is heading]
         self.runs: list[list[Any]] = []
         self.id_errors: list[str] = []
         self.serial = 0
@@ -553,11 +563,11 @@ class _RendererParser(HTMLParser):
             self.sections_seen += 1
         elif is_skip:
             element.role = "skip"
-            # Keep rejecting paragraph ids inside headings. Only a section-level
-            # heading after a paragraph can explain text following that row.
+            # Keep rejecting paragraph ids inside headings. A heading may
+            # precede a child block within the publisher's parent paragraph.
             if (
                 tag in _HEADING_TAGS
-                and owner == ""
+                and owner is not None
                 and self.ids
                 and not skipped
                 and not classes & _SKIP_CLASSES
@@ -619,10 +629,10 @@ class _RendererParser(HTMLParser):
                 del self.stack[index:]
                 if heading:
                     # Inline markup can split a label across several data events.
-                    self.handle_data(_heading_text("".join(heading).strip()))
+                    self.handle_data(_heading_text(_clean_text("".join(heading))), heading=True)
                 return
 
-    def handle_data(self, data: str) -> None:
+    def handle_data(self, data: str, *, heading: bool = False) -> None:
         inside, owner, skipped = self._context()
         if skipped:
             parent = next(e for e in reversed(self.stack) if e.role == "skip")
@@ -645,8 +655,8 @@ class _RendererParser(HTMLParser):
             elif element.tag == "table" and cell is not None:
                 table = element.serial
                 break
-        if not (self.runs and self.runs[-1][0] == owner):
-            self.runs.append([owner, "", [], 0])
+        if heading or not self.runs or self.runs[-1][0] != owner or self.runs[-1][4]:
+            self.runs.append([owner, "", [], 0, heading])
         run = self.runs[-1]
         start = run[3]
         run[1] += text
@@ -693,8 +703,8 @@ def parse_renderer_section(page: str, section_number: str) -> RendererSection:
         paragraph_ids=tuple(parser.ids),
         block_parents=tuple(parser.parents),
         text_runs=tuple(
-            TextRun.from_text(owner, text, table_cells=_renumbered_cells(cells))
-            for owner, text, cells, _ in parser.runs
+            TextRun.from_text(owner, text, table_cells=_renumbered_cells(cells), heading=heading)
+            for owner, text, cells, _, heading in parser.runs
         ),
         flush_paragraph_ids=tuple(parser.flush),
         id_errors=tuple(parser.id_errors),
@@ -851,6 +861,10 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
     groups: list[_Group] = []
     for index, run in enumerate(evidence.text_runs):
         key = run.owner.split("/")[0] if run.owner else ""
+        if run.heading and (not key or not groups or groups[-1].key != key):
+            # A heading before the paragraph's first text can explain a gap,
+            # but must never replace the paragraph as the start to verify.
+            continue
         if groups and groups[-1].key == key:
             groups[-1].runs.append((index, run))
         else:
@@ -889,10 +903,14 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
             group.reason = REASON_START_NOT_FOUND
         if group.start is not None:
             cursor = group.start
-            for _, run in group.runs:
+            matched_runs = []
+            for run_index, run in group.runs:
                 if not matches(cursor, run):
+                    if run.heading:
+                        continue
                     group.reason = REASON_TEXT_DIFFERS
                     break
+                matched_runs.append((run_index, run))
                 if (
                     run.chars == 0  # a run of "|" only: no place in the body to map
                     or not faithful_pipes(cursor, cursor + run.chars, run)
@@ -901,6 +919,7 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
                     group.reason = REASON_UNFAITHFUL_EDGE
                 cursor += run.chars
             else:
+                group.runs = matched_runs
                 group.end = cursor
                 if not faithful_edge(cursor):
                     group.reason = REASON_UNFAITHFUL_EDGE
@@ -918,11 +937,22 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
             if following is not None
             else group.end == len(normal)
         )
-        if verified_end and following is not None and not following.key:
-            # A matching heading alone must not excuse a further unexplained
-            # gap before the next paragraph (or the end of the section).
-            boundary = groups[index + 2].start if index + 2 < len(groups) else len(normal)
-            verified_end = following.reason is None and following.end == boundary
+        if (
+            not verified_end and following is not None and following.key
+            and group.end is not None and following.start is not None
+            and group.end < following.start
+        ):
+            # Only publisher headings between these paragraphs can explain
+            # the gap. Require the entire gap, including pipes, to match.
+            cursor = group.end
+            for run in evidence.text_runs[group.runs[-1][0] + 1 : following.runs[0][0]]:
+                if not run.heading or not run.chars or not matches(cursor, run):
+                    break
+                if not faithful_pipes(cursor, cursor + run.chars, run):
+                    break
+                cursor += run.chars
+            else:
+                verified_end = cursor == following.start and faithful_edge(cursor)
         if not verified_end:
             refused[group.key] = REASON_TRAILING_TEXT
     for paragraph_id in top_level:
