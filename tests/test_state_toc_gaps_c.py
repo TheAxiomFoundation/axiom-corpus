@@ -239,7 +239,7 @@ def test_oregon_wrong_chapter(tmp_path, monkeypatch, workers):
     def download_wrong_chapter(url):
         name = url.rsplit("/", 1)[1]
         if name not in pages:
-            raise ValueError("404")
+            raise oregon._OregonPageNotFoundError(url)
         return pages[name].encode()
 
     monkeypatch.setattr(oregon, "_download_oregon_page", download_wrong_chapter)
@@ -267,7 +267,7 @@ def test_oregon_unfetchable_chapter_page_remains_inventory_gap(tmp_path, monkeyp
         name = url.rsplit("/", 1)[1]
         fetches[name] = fetches.get(name, 0) + 1
         if name not in live_pages:
-            raise ValueError(f"failed to fetch Oregon source page {url}: 404 Client Error")
+            raise oregon._OregonPageNotFoundError(url)
         if name == "ors091.html" and fetches[name] > 1:
             # Discovery saw the chapter; the extraction fetch then fails.
             raise ValueError(f"failed to fetch Oregon source page {url}: 503 Server Error")
@@ -292,6 +292,38 @@ def test_oregon_unfetchable_chapter_page_remains_inventory_gap(tmp_path, monkeyp
         if item.citation_path == OR_CHAPTER_91
     )
     assert gap.source_url == f"{oregon.OREGON_ORS_BASE_URL}ors/ors091.html"
+
+
+def test_oregon_chapter_discovery_could_not_check_remains_inventory_gap(tmp_path, monkeypatch):
+    live_pages = {"ORS.aspx": OR_LANDING, "ors090.html": OR_CHAPTER_90}
+    fetches: list[str] = []
+
+    def fake_download(url: str) -> bytes:
+        name = url.rsplit("/", 1)[1]
+        fetches.append(name)
+        if name == "ors091.html":
+            raise ValueError(f"failed to fetch Oregon source page {url}: timed out")
+        if name not in live_pages:
+            raise oregon._OregonPageNotFoundError(url)
+        return live_pages[name].encode()
+
+    monkeypatch.setattr(oregon, "_download_oregon_page", fake_download)
+    store = _store(tmp_path)
+    report = extract_oregon_ors(store, version=VERSION, workers=2)
+    # An outage can leave every candidate unchecked, so none is fetched twice.
+    assert fetches.count("ors091.html") == 1
+    assert report.skipped_source_count == 1
+    assert len(report.errors) == 1
+    assert report.errors[0].startswith(
+        "chapter 091: could not check whether it exists: failed to fetch"
+    )
+    _assert_visible_gaps(
+        store,
+        report,
+        expected=OR_GOOD | {OR_CHAPTER_91},
+        missing={OR_CHAPTER_91},
+        gap_source=OR_LANDING_PAGE,
+    )
 
 
 def test_oregon_former_provisions_chapter_listing_no_sections_stays_complete(tmp_path):
