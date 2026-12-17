@@ -325,6 +325,9 @@ def extract_oregon_ors(
             if chapter.unchecked is not None:
                 raise ValueError(chapter.unchecked)
             page = fetcher.fetch_chapter(chapter.chapter)
+        except _OregonPageNotFoundError:
+            # A final 404 or 410 establishes absence even after discovery.
+            continue
         except ValueError as exc:
             skipped_source_count += 1
             errors.append(f"chapter {chapter.chapter}: {exc}")
@@ -718,9 +721,16 @@ def _selected_chapters(
     fetcher: _OregonFetcher,
     workers: int,
 ) -> tuple[OregonOrsChapter, ...]:
+    # Overlapping ranges can both name a chapter. Apply the requested title
+    # before choosing which title supplies the chapter's metadata.
+    if title_filter is not None and titles:
+        titles = tuple(title for title in titles if title.number == title_filter)
+        if not titles:
+            return ()
+
     if chapter_filter is not None:
         title = _title_for_chapter(chapter_filter, titles)
-        if title_filter is not None and (title is None or title.number != title_filter):
+        if title_filter is not None and title is None:
             return ()
         return (_chapter_from_title(chapter_filter, title),)
 
@@ -729,11 +739,11 @@ def _selected_chapters(
             _chapter_from_title(token, _title_for_chapter(token, titles))
             for token in fetcher.chapter_paths
         )
+        if title_filter is not None:
+            chapters = tuple(chapter for chapter in chapters if chapter.title_number == title_filter)
     else:
         chapters = _discover_live_chapters(titles, fetcher=fetcher, workers=workers)
 
-    if title_filter is not None:
-        chapters = tuple(chapter for chapter in chapters if chapter.title_number == title_filter)
     return tuple(sorted(chapters, key=lambda chapter: _chapter_sort_key(chapter.chapter)))
 
 
@@ -745,13 +755,13 @@ def _discover_live_chapters(
 ) -> tuple[OregonOrsChapter, ...]:
     if not titles:
         raise ValueError("official ORS landing page did not expose title chapter ranges")
-    candidates = [
-        (token, title)
-        for title in titles
-        for token in _candidate_chapter_tokens(title.start_chapter, title.end_chapter)
-    ]
+    # One discovery result per chapter, using the first matching title.
+    candidates: dict[str, OregonOrsTitle] = {}
+    for title in titles:
+        for token in _candidate_chapter_tokens(title.start_chapter, title.end_chapter):
+            candidates.setdefault(_chapter_filter(token), title)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
-        found = executor.map(lambda candidate: _live_chapter(fetcher, *candidate), candidates)
+        found = executor.map(lambda candidate: _live_chapter(fetcher, *candidate), candidates.items())
         return tuple(chapter for chapter in found if chapter is not None)
 
 

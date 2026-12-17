@@ -257,7 +257,7 @@ def test_oregon_wrong_chapter(tmp_path, monkeypatch, workers):
     def download_wrong_chapter(url):
         name = url.rsplit("/", 1)[1]
         if name not in pages:
-            raise ValueError("404")
+            raise oregon._OregonPageNotFoundError(url)
         return pages[name].encode()
 
     monkeypatch.setattr(oregon, "_download_oregon_page", download_wrong_chapter)

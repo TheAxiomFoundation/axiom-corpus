@@ -16,8 +16,10 @@ import json
 import zipfile
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import Mock
 
 import pytest
+import requests
 from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
@@ -217,6 +219,7 @@ _OR_OUTCOMES = [
     "good",
     "former",
     "missing-file",
+    "gone",
     "maintenance",
     "empty",
     "wrong-shape",
@@ -297,6 +300,7 @@ def test_oregon_gap_keeps_discovered_path(chapter, folder):
 
 
 @_SETTINGS
+@example(outcomes=["good", "gone"])
 @given(outcomes=st.lists(st.sampled_from(_OR_OUTCOMES), min_size=1, max_size=6))
 def test_oregon_chapter_failures_keep_coverage_incomplete(outcomes):
     # Chapters 90 on lie inside the landing page's title 10 range (90-105).
@@ -306,6 +310,8 @@ def test_oregon_chapter_failures_keep_coverage_incomplete(outcomes):
     expected: set[str] = set()
     failed: dict[str, str] = {}
     for chapter, outcome in chapters.items():
+        if outcome == "gone":
+            continue
         path = f"us-or/statute/chapter-{chapter:03d}"
         expected.add(path)
         if outcome == "good":
@@ -314,7 +320,8 @@ def test_oregon_chapter_failures_keep_coverage_incomplete(outcomes):
             failed[path] = _OR_LANDING_PAGE
         elif outcome != "former":
             failed[path] = f"{OREGON_ORS_SOURCE_FORMAT}/ors{chapter:03d}.html"
-    if len(failed) < len(chapters):
+    has_provisions = any(outcome in {"good", "former"} for outcome in outcomes)
+    if has_provisions:
         expected.add("us-or/statute/title-10")
     with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
         root = Path(tmp)
@@ -325,14 +332,17 @@ def test_oregon_chapter_failures_keep_coverage_incomplete(outcomes):
             fetches[name] = fetches.get(name, 0) + 1
             if name not in pages:
                 raise oregon._OregonPageNotFoundError(url)
-            missing = name != "ORS.aspx" and chapters[int(name[3:6])] == "missing-file"
-            if missing and fetches[name] > 1:
-                # Discovery saw the chapter; the extraction fetch then fails.
-                raise ValueError(f"failed to fetch Oregon source page {url}: 503 Server Error")
+            if name != "ORS.aspx" and fetches[name] > 1:
+                # Discovery saw the chapter. The extraction fetch can still fail.
+                outcome = chapters[int(name[3:6])]
+                if outcome == "gone":
+                    raise oregon._OregonPageNotFoundError(url)
+                if outcome == "missing-file":
+                    raise ValueError(f"failed to fetch Oregon source page {url}: 503 Server Error")
             return pages[name].encode()
 
         patch.setattr(oregon, "_download_oregon_page", fake_download)
-        if len(failed) == len(chapters):
+        if not has_provisions:
             # Intended: a run that writes no provision at all fails outright.
             with pytest.raises(ValueError, match="no Oregon ORS provisions extracted"):
                 extract_oregon_ors(CorpusArtifactStore(root / "corpus"), version=VERSION, workers=1)
@@ -345,6 +355,78 @@ def test_oregon_chapter_failures_keep_coverage_incomplete(outcomes):
         # Differential: parallel chapter discovery writes the same artifacts.
         assert _artifacts(runs[0][1]) == _artifacts(runs[1][1])
         _assert_gaps(*runs[0], expected=expected, failed=failed)
+
+
+@pytest.mark.parametrize("cached", [False, True])
+@_SETTINGS
+@example(workers=1, outcome="late")
+@example(workers=1, outcome="timeout")
+@given(
+    workers=st.integers(1, 3),
+    outcome=st.sampled_from(["good", "absent", "timeout", "late"]),
+)
+def test_oregon_overlapping_chapter_candidates(cached, workers, outcome):
+    # The second group produces both title 11 and title 1 for chapter 091.
+    landing = (
+        '<tbody groupString="10. Control - Chapter 90"></tbody>'
+        '<tbody groupString="11. Example - Chapter 91"></tbody>'
+    )
+    attempts = []
+
+    def get_oregon_candidate(url, **kwargs):
+        if url.endswith("ORS.aspx"):
+            return Mock(content=landing.encode())
+        if url.endswith("ors090.html"):
+            return Mock(content=_oregon_chapter_page(90, "good").encode())
+        assert url.endswith("ors091.html")
+        attempts.append(url)
+        if outcome == "timeout" or (outcome == "late" and len(attempts) <= 2):
+            raise requests.Timeout("timed out")
+        if outcome == "absent":
+            response = requests.Response()
+            response.status_code = 404
+            return response
+        return Mock(content=_oregon_chapter_page(91, "good").encode())
+
+    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
+        patch.setattr(oregon.requests, "get", get_oregon_candidate)
+        patch.setattr(oregon.time, "sleep", lambda seconds: None)
+        root = Path(tmp)
+        store = CorpusArtifactStore(root / "corpus")
+        report = extract_oregon_ors(
+            store, version=VERSION, workers=workers, download_dir=root / "cache" if cached else None
+        )
+        records = load_provisions(report.provisions_path)
+        paths = {record.citation_path for record in records}
+        assert all(r.parent_citation_path in paths for r in records if r.kind == "section")
+        assert len(attempts) == (1 if cached and outcome == "good" else 2)
+        expected = {"us-or/statute/title-10", "us-or/statute/chapter-090", "us-or/statute/90.010"}
+        failed = {}
+        chapter = "us-or/statute/chapter-091"
+        if outcome == "good":
+            expected.update({"us-or/statute/title-11", chapter, "us-or/statute/91.010"})
+        elif outcome != "absent":
+            expected.add(chapter)
+            failed[chapter] = _OR_LANDING_PAGE
+        _assert_gaps(store, report, expected=expected, failed=failed)
+
+
+@pytest.mark.parametrize("title", ["11", "1"])
+@pytest.mark.parametrize("chapter", [None, "091"])
+def test_oregon_overlapping_title_filter(title, chapter):
+    titles = oregon.parse_oregon_ors_landing_html('<tbody groupString="11. Example - Chapter 91">')
+    fetcher = Mock()
+    selected = oregon._selected_chapters(
+        source_root=None,
+        titles=titles,
+        title_filter=title,
+        chapter_filter=chapter,
+        fetcher=fetcher,
+        workers=1,
+    )
+    assert [(c.chapter, c.title_number) for c in selected] == [("091", title)]
+    if chapter is None:
+        fetcher.fetch_chapter.assert_called_once_with("091")
 
 
 # --- South Carolina ---------------------------------------------------------

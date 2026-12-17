@@ -1,5 +1,6 @@
 from datetime import date
 from pathlib import Path
+from unittest.mock import Mock
 from urllib.parse import urljoin
 
 import pytest
@@ -469,17 +470,33 @@ def test_oregon_download_page_success_and_retry_failure(monkeypatch):
         oregon_adapter._download_oregon_page("https://example.test/ors091.html")
 
 
-@pytest.mark.parametrize(("status", "absent"), [(404, True), (410, True), (403, False), (503, False)])
-def test_only_a_not_found_answer_means_the_page_is_absent(monkeypatch, status, absent):
-    def answer(*args, **kwargs):
+@pytest.mark.parametrize(
+    ("first", "last", "absent"),
+    [
+        (404, 404, True),
+        (410, 410, True),
+        (403, 403, False),
+        (503, 503, False),
+        (404, 503, False),
+        (404, requests.Timeout(), False),
+        (requests.Timeout(), 404, True),
+        (requests.ConnectionError(), 410, True),
+    ],
+)
+def test_only_a_not_found_answer_means_the_page_is_absent(monkeypatch, first, last, absent):
+    def answer(status):
+        if isinstance(status, requests.RequestException):
+            return status
         response = requests.Response()
         response.status_code = status
         return response
 
-    monkeypatch.setattr(oregon_adapter.requests, "get", answer)
+    get = Mock(side_effect=[answer(first), answer(last)])
+    monkeypatch.setattr(oregon_adapter.requests, "get", get)
     monkeypatch.setattr(oregon_adapter.time, "sleep", lambda seconds: None)
     with pytest.raises(ValueError, match="failed to fetch Oregon source page") as caught:
         oregon_adapter._download_oregon_page("https://example.test/ors001A.html")
+    assert get.call_count == 2
     assert isinstance(caught.value, oregon_adapter._OregonPageNotFoundError) is absent
 
 
