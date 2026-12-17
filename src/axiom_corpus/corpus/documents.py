@@ -1938,14 +1938,16 @@ class _PdfGlyphs:
 
     def __init__(self, document: Any) -> None:
         self.copy: Any = None
+        self.holders: list[int] | None = None
         self.checked = False
-        self.document: Any = None
+        self.warned = False
+        self.document = document
+        self.clean = False
         # Only compare an unedited input. Loading a page can itself set
         # is_dirty, so check once, before the extraction loop. Even querying
         # Page.xref on a non-PDF can crash PyMuPDF 1.26.7.
         with suppress(Exception):
-            if document.is_pdf and not document.is_dirty:
-                self.document = document
+            self.clean = document.is_pdf and not document.is_dirty
 
     def close(self) -> None:
         if self.copy is not None:
@@ -1954,35 +1956,57 @@ class _PdfGlyphs:
             self.copy = None
 
     def drawings(self, page: Any) -> list[dict[str, Any]] | None:
+        """Return None without candidates, a list on success, or raise to decline."""
         document = self.document
-        if document is None or page.parent is not document or document.is_repaired:
+        if document is None or not document.is_pdf:
             return None
-        if not self.checked:
-            self.checked = True
-            if document.xref_get_key(-1, "Encrypt")[0] != "null":
-                return None
+        if page.parent is not document:
+            raise ValueError("different document")
+        if self.holders is None:
+            # Cache the document-wide prefilter, even if the scan fails.
+            self.holders = []
             # Cross-reference tables can have unused slots between live objects.
             pdf = fitz.mupdf.pdf_document_from_fz_document(document.this)
-            holders = [
+            self.holders = [
                 n
                 for n in range(1, document.xref_length())
                 if pdf.pdf_object_exists(n)
                 and "/CharProcs" in document.xref_object(n, compressed=True)
             ]
-            if not holders or document.is_repaired:
-                return None
+        # A string can contain /CharProcs. Check each page separately so a
+        # plain first page doesn't prevent comparison on a later Type 3 page.
+        if not self.holders or not any(font[2] == "Type3" for font in page.get_fonts()):
+            return None
+        if not self.clean:
+            raise ValueError("edited document")
+        if document.is_repaired:
+            raise ValueError("repaired PDF")
+        if not self.checked:
+            self.checked = True
+            if document.xref_get_key(-1, "Encrypt")[0] != "null":
+                raise ValueError("encrypted PDF")
+            # Reopening uses the default layer visibility, even if the caller
+            # enabled a group on a clean document. Never compare across layers.
+            if document.xref_get_key(document.pdf_catalog(), "OCProperties")[0] != "null":
+                raise ValueError("optional content may have different visibility")
             other = fitz.open(stream=_pdf_document_bytes(document), filetype="pdf")
             try:
-                if not other.is_pdf or other.is_repaired or not _pdf_empty_glyphs(other, holders):
-                    return None
+                if not other.is_pdf or other.is_repaired:
+                    raise ValueError("invalid or repaired comparison copy")
+                if not _pdf_empty_glyphs(other, self.holders):
+                    raise ValueError("could not empty Type 3 glyph procedures")
                 self.copy = other
             finally:
                 if self.copy is None:
                     other.close()
-        if self.copy is None or self.copy.is_repaired:
+        if self.copy is None:
             return None
+        if self.copy.is_repaired:
+            raise ValueError("repaired comparison copy")
         paths: list[dict[str, Any]] = self.copy[page.number].get_drawings()
-        return None if self.copy.is_repaired else paths
+        if self.copy.is_repaired:
+            raise ValueError("repaired comparison copy")
+        return paths
 
 
 def _pdf_drawing_key(path: dict[str, Any]) -> tuple[Any, ...]:
@@ -2001,23 +2025,37 @@ def _pdf_glyph_drawings(
 
     Compare the whole page, including non-rules. If even one drawing appears
     (e.g. a combined fill and stroke split), the comparison proves nothing.
-    If a duplicate survives, keep every occurrence, including any real rule.
+    Keep every path at surviving bounds. MuPDF can merge a page fill and
+    stroke when an intervening glyph disappears, or split a combined path.
+    That changes the paint key, but the coincident geometry still survives.
     """
     # Glyph recognition is optional. A failed comparison must keep the rules.
-    with suppress(Exception):
+    try:
         if glyphs is None:
-            with closing(_PdfGlyphs(page.parent)) as single:
-                remaining = single.drawings(page)
+            with closing(_PdfGlyphs(getattr(page, "parent", None))) as glyphs:
+                remaining = glyphs.drawings(page)
         else:
             remaining = glyphs.drawings(page)
-        if remaining == []:
+        if remaining is None:
+            return frozenset()
+        if not remaining:
             return frozenset(range(len(paths)))
-        if remaining is not None:
-            keys = list(map(_pdf_drawing_key, paths))
-            kept = Counter(map(_pdf_drawing_key, remaining))
-            if kept <= Counter(keys):
-                return frozenset(i for i, key in enumerate(keys) if key not in kept)
-    return frozenset()
+        kept = Counter(map(_pdf_drawing_key, remaining))
+        if not kept <= Counter(map(_pdf_drawing_key, paths)):
+            raise ValueError("comparison introduced drawings")
+        bounds = {path["rect"] for path in remaining}
+        return frozenset(i for i, path in enumerate(paths) if path["rect"] not in bounds)
+    except Exception as exc:
+        if glyphs is None or not glyphs.warned:
+            if glyphs is not None:
+                glyphs.warned = True
+            warnings.warn(
+                f"Type 3 glyph comparison was not applied ({type(exc).__name__}: {exc}). "
+                "All rules were retained. Check the amendment markup against a rendering.",
+                PdfAmendmentMarkupWarning,
+                stacklevel=3,
+            )
+        return frozenset()
 
 
 def _pdf_paint_is_visible(color: Any, opacity: Any) -> bool:

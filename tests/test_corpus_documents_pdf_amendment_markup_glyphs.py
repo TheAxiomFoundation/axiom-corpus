@@ -127,13 +127,22 @@ def _type3_pdf(
     return _type3_document(stream)
 
 
-def _marked(content: bytes) -> list[Any]:
-    """Extract with ``amendment_markup``; any markup warning is an error."""
-    with warnings.catch_warnings():
+def _marked(content: bytes, *, fallback: str | None = None) -> list[Any]:
+    """Fail on any unexpected markup warning, including a second fallback."""
+    with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("error", PdfAmendmentMarkupWarning)
-        return list(
+        if fallback:
+            warnings.filterwarnings(
+                "always", "Type 3 glyph comparison was not applied", PdfAmendmentMarkupWarning
+            )
+        blocks = list(
             documents_module._extract_pdf_blocks(content, extraction={"amendment_markup": True})
         )
+    if fallback:
+        messages = [str(w.message) for w in caught if w.category is PdfAmendmentMarkupWarning]
+        assert len(messages) == 1
+        assert fallback in messages[0]
+    return blocks
 
 
 def _plain(content: bytes) -> list[str]:
@@ -350,7 +359,8 @@ def test_unreadable_font_list_keeps_real_strike(
         raise RuntimeError("unreadable fonts")
 
     monkeypatch.setattr(fitz.Page, "get_fonts", unreadable)
-    assert _public_page(tmp_path, content) == "[-a-]"
+    with pytest.warns(PdfAmendmentMarkupWarning, match="unreadable fonts"):
+        assert _public_page(tmp_path, content) == "[-a-]"
 
 
 def test_coincident_rule_survives(tmp_path: Path) -> None:
@@ -524,6 +534,34 @@ def test_shared_glyph_stream() -> None:
     assert [block.body for block in _marked(content)] == ["[-a-]-"]
 
 
+@pytest.mark.parametrize(("y", "expected"), [(190, "[-Hi-] a"), (-170, "{+Hi+} a")])
+@settings(max_examples=12, deadline=None)
+@given(width=st.integers(200, 250))
+def test_property_clipped_paint_keeps_real_rule(y: int, expected: str, width: int) -> None:
+    # Only the separate fill is visible. Emptying the intervening "a" lets
+    # MuPDF combine that fill and the clipped stroke into the clipped glyph's key.
+    clip = "q 0 0 1 1 re W n "
+    rect = f"{width} w 0 {y} 1000 70 re"
+    paint = f"q .012 0 0 .012 72 742 cm {rect}"
+    stream = (
+        "BT /H 12 Tf 72 742 Td (Hi) Tj ET "
+        f"{clip}BT /T1 12 Tf 72 742 Td (-) Tj ET Q "
+        f"{paint} f Q BT /T1 12 Tf 120 742 Td (a) Tj ET "
+        f"{clip}{paint} S Q Q"
+    )
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setitem(_GLYPHS, "-", ("hyphen", 350, f"{rect} B"))
+        content = _type3_document(stream)
+    with fitz.open(stream=content, filetype="pdf") as doc:
+        page = doc[0]
+        helvetica = page.insert_font(fontname="helv")
+        doc.xref_set_key(page.xref, "Resources/Font/H", f"{helvetica} 0 R")
+        content = doc.tobytes()
+
+    blocks = documents_module._extract_pdf_blocks(content, extraction={"amendment_markup": True})
+    assert [block.body for block in blocks] == [expected]
+
+
 def test_appearing_drawing() -> None:
     # MuPDF combines a filled glyph and the page's stroke into one drawing.
     # Without that glyph a new stroke appears. Even the other hyphen must stay.
@@ -534,7 +572,8 @@ def test_appearing_drawing() -> None:
     content = _type3_document(stream)
     with fitz.open(stream=content, filetype="pdf") as doc:
         assert [path["type"] for path in doc[0].get_drawings()] == ["f", "fs"]
-    assert [block.body for block in _marked(content)] == ["[----]"]
+    blocks = _marked(content, fallback="introduced drawings")
+    assert [block.body for block in blocks] == ["[----]"]
 
 
 def test_duplicate_in_copy(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -548,7 +587,24 @@ def test_duplicate_in_copy(monkeypatch: pytest.MonkeyPatch) -> None:
         return paths + paths
 
     monkeypatch.setattr(documents_module._PdfGlyphs, "drawings", drawings)
-    assert [block.body for block in _marked(content)] == ["[---]"]
+    blocks = _marked(content, fallback="introduced drawings")
+    assert [block.body for block in blocks] == ["[---]"]
+
+
+@settings(max_examples=3, deadline=None)
+@given(pages=st.integers(2, 4))
+def test_property_glyph_comparison_warning(pages: int) -> None:
+    from unittest.mock import patch
+
+    with fitz.open(stream=_type3_pdf("a-", rules=[(D, 0, 0)]), filetype="pdf") as doc:
+        for _ in range(pages - 1):
+            doc.fullcopy_page(0)
+        content = doc.tobytes()
+
+    assert [block.body for block in _marked(content)] == ["[-a-]-"] * pages
+    with patch.object(documents_module, "_pdf_empty_glyphs", side_effect=RuntimeError("test")):
+        blocks = _marked(content, fallback="RuntimeError: test")
+    assert [block.body for block in blocks] == ["[-a--]"] * pages
 
 
 def test_no_candidates(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -584,6 +640,28 @@ def test_no_procedures(monkeypatch: pytest.MonkeyPatch) -> None:
     assert reads == [0]
 
 
+@settings(max_examples=8, deadline=None)
+@given(prefix=st.text(alphabet="text ", max_size=12))
+def test_property_charprocs_title_opens_once(prefix: str) -> None:
+    from unittest.mock import patch
+
+    with fitz.open() as doc:
+        page = doc.new_page()
+        page.insert_text((72, 100), "a", fontname="helv", fontsize=12)
+        page.draw_line((72, 97), (79, 97))
+        doc.set_metadata({"title": f"{prefix} /CharProcs"})
+        content = doc.tobytes()
+    with patch.object(fitz, "open", wraps=fitz.open) as opened:
+        assert [block.body for block in _marked(content)] == ["[-a-]"]
+        assert opened.call_count == 1
+
+    # The prefilter is document-wide, but the next page can use Type 3.
+    with fitz.open(stream=content, filetype="pdf") as doc:
+        with fitz.open(stream=_type3_pdf("-"), filetype="pdf") as other:
+            doc.insert_pdf(other)
+        assert [block.body for block in _marked(doc.tobytes())] == ["[-a-]", "-"]
+
+
 @pytest.mark.parametrize("sweep", [False, True])
 def test_copy_lifetime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sweep: bool) -> None:
     with fitz.open(stream=_type3_pdf("-"), filetype="pdf") as doc:
@@ -603,10 +681,16 @@ def test_copy_lifetime(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, sweep: b
         def unreadable(*args: Any, **kwargs: Any) -> None:
             raise RuntimeError("unreadable fonts")
 
-        monkeypatch.setattr(fitz.Page, "get_fonts", unreadable)
         monkeypatch.setattr(script, "_quiet_mupdf", lambda: None)
         (tmp_path / "two.pdf").write_bytes(content)
         task = {"src": str(REPO_ROOT / "src"), "key": "two", "path": "two.pdf", "code": "test"}
+        with monkeypatch.context() as patch:
+            patch.setattr(fitz.Page, "get_fonts", unreadable)
+            result = script.snapshot_markup(task, str(tmp_path))
+        assert [entry[script.STATES] for entry in result["pages"]] == ["D1", "D1"]
+        assert [entry[script.TYPE3_FONTS] for entry in result["pages"]] == [None, None]
+        assert len(opened) == 1 and opened[0].is_closed
+        opened.clear()
         result = script.snapshot_markup(task, str(tmp_path))
         assert [entry[script.STATES] for entry in result["pages"]] == ["P1", "P1"]
     else:
@@ -628,6 +712,29 @@ def test_two_documents(tmp_path: Path) -> None:
             assert _glyph_seqnos(page) == set()
         assert first[0].get_drawings() == original
         assert not first.is_dirty and not second.is_dirty
+
+
+@settings(max_examples=8, deadline=None)
+@given(right=st.integers(80, 140))
+def test_property_enabled_layer_keeps_rule(right: int) -> None:
+    with fitz.open(stream=_type3_pdf("a"), filetype="pdf") as doc:
+        group = doc.add_ocg("rule", on=False)
+        doc[0].draw_line((72, 97), (right, 97), oc=group)
+        content = doc.tobytes()
+
+    with fitz.open(stream=content, filetype="pdf") as doc:
+        page = doc[0]
+        doc.set_layer_ui_config(0, action=0)
+        assert not doc.is_dirty
+        extraction = {"amendment_markup": True}
+        with pytest.warns(PdfAmendmentMarkupWarning, match="optional content"):
+            text, _ = documents_module._pdf_page_layered_text(
+                page,
+                extraction=extraction,
+                markup=documents_module._pdf_amendment_markup_config(extraction),
+                page_number=1,
+            )
+        assert text == "[-a-]"
 
 
 def test_edited_document_keeps_every_rule() -> None:
@@ -664,7 +771,8 @@ def test_encrypted_or_repaired_pdf(encrypted: bool) -> None:
         content = content[: content.rindex(b"startxref")]
         with fitz.open(stream=content, filetype="pdf") as doc:
             assert doc.is_repaired
-    assert [block.body for block in _marked(content)] == ["[---]"]
+    blocks = _marked(content, fallback="encrypted PDF" if encrypted else "repaired PDF")
+    assert [block.body for block in blocks] == ["[---]"]
 
 
 @pytest.mark.parametrize(
@@ -703,7 +811,8 @@ def test_copy_failure(monkeypatch: pytest.MonkeyPatch, owner: Any, method: str) 
         raise RuntimeError("unreadable copy")
 
     monkeypatch.setattr(owner, method, unreadable)
-    assert [block.body for block in _marked(content)] == ["[-a--]a"]
+    blocks = _marked(content, fallback="RuntimeError: unreadable copy")
+    assert [block.body for block in blocks] == ["[-a--]a"]
     assert calls >= (2 if method in ("open", "load_page", "get_drawings") else 1)
 
 

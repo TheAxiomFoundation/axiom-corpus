@@ -231,6 +231,32 @@ def _fixture_pdfs(directory: Path) -> list[Path]:
     return paths
 
 
+@settings(deadline=None)
+@given(unreadable=st.sets(st.integers(0, 2), min_size=1))
+def test_property_sweep_counts_unreadable_font_lists(
+    tmp_path_factory: pytest.TempPathFactory, unreadable: set[int]
+) -> None:
+    from unittest.mock import patch
+
+    from scripts import sweep_pdf_amendment_markup as sweep
+
+    root = tmp_path_factory.mktemp("fonts")
+    plan = sweep.listed_pdfs(root, [str(path) for path in _fixture_pdfs(root)])
+    tasks = [dict(task, src=str(REPO_ROOT / "src"), code="test") for task in plan]
+    with patch.object(sweep, "_quiet_mupdf"):
+        base = [sweep.snapshot_markup(task, str(root)) for task in tasks]
+        head = list(base)
+        with patch.object(fitz.Page, "get_fonts", side_effect=RuntimeError("unreadable fonts")):
+            for index in unreadable:
+                head[index] = sweep.snapshot_markup(tasks[index], str(root))
+
+    report, details = sweep.compare(plan, base, head)
+    assert report["pages"] == {"identical": 3}
+    assert not details
+    assert report["pages_with_a_type3_font"] == {}
+    assert report["pages_with_unreadable_font_lists"] == {"identical": len(unreadable)}
+
+
 def test_the_sweep_compares_two_trees_over_fixture_pdfs(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

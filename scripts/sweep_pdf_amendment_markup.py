@@ -410,6 +410,7 @@ def compare(
     pdfs: Counter[str] = Counter()
     pages: Counter[str] = Counter()
     type3_pages: Counter[str] = Counter()
+    unreadable_fonts: Counter[str] = Counter()
     details: list[dict[str, Any]] = []
     codes: dict[str, set[str]] = {"base": set(), "head": set()}
     for task in plan:
@@ -449,7 +450,9 @@ def compare(
             outcome = classify_page(x, y)
             outcomes[outcome] += 1
             pages[outcome] += 1
-            if y[TYPE3_FONTS]:
+            if y[TYPE3_FONTS] is None:
+                unreadable_fonts[outcome] += 1
+            elif y[TYPE3_FONTS]:
                 type3_pages[outcome] += 1
             if outcome != "identical":
                 details.append(
@@ -479,6 +482,7 @@ def compare(
         "pdfs": dict(sorted(pdfs.items())),
         "pages": dict(sorted(pages.items())),
         "pages_with_a_type3_font": dict(sorted(type3_pages.items())),
+        "pages_with_unreadable_font_lists": dict(sorted(unreadable_fonts.items())),
         "code": {side: sorted(found) for side, found in codes.items()},
     }
     return report, details
