@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
 from axiom_corpus.corpus import ingest_manifests
@@ -199,12 +199,75 @@ def test_machine_root_spellings(root: str, segments: list[str]) -> None:
     assert manifest_local_paths(f"extract --dir=data/./{root}/cache") == []
 
 
-@given(st.from_regex(r"[a-zA-Z0-9]{2,10}", fullmatch=True))
-def test_bundled_short_options(options: str) -> None:
-    assert manifest_local_paths(f"tool -{options}/tmp/x") == [("", "/tmp/x")]
-    assert manifest_local_paths(f"tool '-{options}/tmp/x'") == [("", "/tmp/x")]
+@given(st.from_regex(r"[a-zA-Z_][a-zA-Z0-9_.-]{0,15}", fullmatch=True))
+def test_home_spellings(name: str) -> None:
+    for path in (f"~{name}", f"~{name}/", f"/System/Volumes/Data/Users/{name}"):
+        assert manifest_local_paths(f"cd {path} && extract") == [("", path)]
+        assert manifest_local_paths(f"extract data/{path}") == []
+        assert manifest_local_paths(f"curl https://x.gov/?path={path}") == []
+    assert manifest_local_paths("extract /System/Volumes/Database /tmp-files ~40") == []
+    assert manifest_local_paths("extract '/tmp files/doc' /tmp:archive") == []
+
+
+@pytest.mark.parametrize(
+    "command", ["cd ~jane && extract", "cd ~jane/", "extract /System/Volumes/Data/Users/jane/out"]
+)
+def test_repository_checks_home_spellings(tmp_path: Path, monkeypatch, command: str) -> None:
+    monkeypatch.setitem(globals(), "MANIFESTS", tmp_path)
+    monkeypatch.setitem(globals(), "SIGNED_BEFORE_THE_CHECK", {})
+    (tmp_path / "new.json").write_text(json.dumps({"command": {"text": command}}))
+    with pytest.raises(AssertionError, match="new.json"):
+        test_no_other_signed_manifest_names_a_local_path()
+
+
+@given(
+    st.from_regex(r"[a-zA-Z0-9]{2,10}", fullmatch=True),
+    st.text(alphabet="46fsSL", max_size=10),
+)
+def test_bundled_short_options(options: str, flags: str) -> None:
+    # Only split bundles whose value boundary is known.
+    assert manifest_local_paths(f"curl -{flags}o/tmp/x") == [("", "/tmp/x")]
+    assert manifest_local_paths(f"curl '-{flags}o/tmp/x'") == [("", "/tmp/x")]
+    assert manifest_local_paths(f"tool -{options}/tmp/x") == []
+    assert manifest_local_paths(f"tool '-{options}/tmp/x'") == []
     assert manifest_local_paths(f"tool -{options} -o data/tmp/x") == []
     assert manifest_local_paths(f"curl -{options}ehttps://agency.gov/?path=/media/a") == []
+
+
+@settings(derandomize=True, deadline=None)
+@given(
+    st.sampled_from(
+        [
+            "curl -o{relative} {url}",
+            "curl -4fsSLo{relative} {url}",
+            "curl -H 'Referer: {url}' {url}",
+            'curl -H"Link: <{url}>" --url={url}',
+            "curl -e{url} -o<output.pdf> {url}",
+            "curl -e{url}&next=/tmp/page --url={url}&path=/Users/doc",
+            "SOURCE_URL={url} extract --input=<input.xml> --dir={relative}",
+            "extract --note='see {url} or use {relative}' <scratch>",
+            "extract 'a label with /tmp in it' {relative}",
+            "tool -ab{relative} --url={url}",
+        ]
+    ),
+    st.sampled_from(["data", "repo.v1", "./files", "a+b", "dir-name"]),
+    st.sampled_from(["Users", "tmp", "home", "media"]),
+    st.from_regex(r"[a-z]{1,8}", fullmatch=True),
+)
+@example("curl -o{relative} https://x.gov/tmp/a.pdf", "data", "tmp", "a")
+@example("curl -H 'Referer: {url}' https://x.gov/doc", "data", "Users", "jane")
+@example("curl {url}&next=/tmp/page", "repo", "media", "form")
+def test_portable_commands_sign(template: str, directory: str, root: str, name: str) -> None:
+    command = template.format(
+        relative=f"{directory}/{root}/{name}.pdf", url=f"https://x.gov/?path=/{root}/{name}/doc"
+    )
+    payload = {
+        "axiom_corpus_git": {"root": ".", "dirty_tracked": False, "commit": "a" * 40},
+        "command": {"text": command},
+    }
+    signed = ingest_manifests.sign_ingest_manifest(payload, private_key=_keys()[1])
+    assert signed["command"]["text"] == command
+    assert signed["signature"]["value"]
 
 
 @given(st.from_regex(r"[fF][iI][lL][eE]", fullmatch=True))
@@ -303,6 +366,25 @@ def test_redirect_after_web_url(quote: str, option: str, operator: str) -> None:
 
 
 @given(
+    st.sampled_from(["cat", "curl https://x.gov/doc", "curl https://x.gov/?q=a&path=/home/b"]),
+    st.sampled_from(["", " <input.xml>", " --in=<input.xml>"]),
+    st.sampled_from(["<", ">", ">>", "2>"]),
+    st.sampled_from(["", " "]),
+    st.sampled_from(["", " "]),
+)
+def test_redirect_targets(command: str, placeholder: str, op: str, left: str, right: str) -> None:
+    prefix = f"{command}{placeholder}{left}{op}{right}"
+    assert manifest_local_paths(prefix + "/tmp/out") == [("", "/tmp/out")]
+    assert manifest_local_paths(prefix + "data/tmp/out") == []
+    # The closing bracket itself can be the output redirect.
+    prefix = f"{command} <input.xml{left}>{right}"
+    assert manifest_local_paths(prefix + "/tmp/out") == [("", "/tmp/out")]
+    assert manifest_local_paths(prefix + "data/tmp/out") == []
+    assert manifest_local_paths(f"{command} <input.xml> -o<output.xml>") == []
+    assert manifest_local_paths(f"{command} '<input.xml>/tmp/out'") == []
+
+
+@given(
     st.sampled_from(["C:", "d:", "Z:"]),
     st.sampled_from(["\\", "/"]),
     st.sampled_from(["Users", "USERS", "users"]),
@@ -322,10 +404,20 @@ _LOCAL_ARGUMENTS = [
     ("--command", "curl 'https://agency.gov/doc'>/Users/jane/out.xml", "command.text"),
     ("--command", "curl --url=https://agency.gov/doc>>/private/tmp/out.xml", "command.text"),
     ("--command", "curl https://agency.gov/doc<input.xml>/tmp/out", "command.text"),
+    ("--command", "cat <input.xml>/tmp/out", "command.text"),
+    ("--command", "extract <input.xml>/Users/jane/out.xml", "command.text"),
+    (
+        "--command",
+        "curl https://x.gov/doc <input.xml>/private/var/folders/ab/cd/T/out",
+        "command.text",
+    ),
     ("--command", "curl -4fsSLo/Users/jane/source.pdf https://agency.gov/doc", "command.text"),
     ("--command", "curl -sS4o/tmp/x https://agency.gov/doc", "command.text"),
     ("--command", "extract --dir /./Users/jane/cache", "command.text"),
     ("--command", "extract --dir /users/jane/cache", "command.text"),
+    ("--command", "cd ~jane && extract", "command.text"),
+    ("--command", "cd ~jane/", "command.text"),
+    ("--command", "extract /System/Volumes/Data/Users/jane/out", "command.text"),
     ("--command", "extract --dir //opt/.././uSeRs//jane/cache", "command.text"),
     ("--command", r"extract --dir C:\Users\jane\cache", "command.text"),
     ("--key-id", r"C:\Users\jane\signing.key", "signature.key_id"),

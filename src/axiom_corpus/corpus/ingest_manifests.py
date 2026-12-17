@@ -158,21 +158,73 @@ def build_ingest_manifest(
     return manifest
 
 
-# A path on one machine: a home, scratch or mounted-volume root, `~/...`,
-# `$HOME`, `$TMPDIR` or a `file:` URL. A root inside a longer path or a web
-# address (`data/tmp/x`, `https://example.org/home`) is not one.
+# Match only at the start of a candidate value. Searching within it would
+# mistake relative paths, web queries and quoted prose for machine paths.
 _LOCAL_PATH = re.compile(
-    r"(?:(?<![^\s'\"<>|;&])-\w+|(?<![\w./-]))"
-    r"((?:/|~[\w.-]*/|\$\{?(?:HOME|TMPDIR)\b|(?i:file):/"
-    r"|[a-zA-Z]:[\\/]|\\\\[^\\/\s'\"]+[\\/])[^\s'\"<>|;&:=,]*)"
+    r"(?:/|~[\w.-]*/|~[a-zA-Z_][\w.-]*\Z|\$(?:HOME|TMPDIR)\b|\$\{(?:HOME|TMPDIR)\}|(?i:file):/"
+    r"|[a-zA-Z]:[\\/]|\\\\[^\\/\s'\"]+[\\/])[^\s'\"|;&:=,]*"
 )
-_MACHINE_ROOT = re.compile(r"/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media)\b", re.I)
-_PLACEHOLDER = re.compile(r"<[\w.-]+>")
-_WEB_ARGUMENT = re.compile(r"(?:(?:--[\w.-]+|[a-z_]\w*)=|-\w+)?https?://", re.I)
+_MACHINE_ROOT = re.compile(
+    r"/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media|System/Volumes/Data)(?:/|$)", re.I
+)
+# A file placeholder must fill its argument or attached value. Keep the
+# directory forms <scratch>/... and /tmp/<run>/... intact for diagnostics.
+_PLACEHOLDER = re.compile(
+    r"(?<!\S)(?:(?:[\w.-]+=|-[46fsSL]*o|-xf|@)?"
+    r"(?:<[\w.-]+>(?!\S)|<scratch>(?=/))|/[\w./-]+/<[\w-]+>(?=/))"
+)
+
+
+def _command_paths(value: str) -> Iterator[str]:
+    """Yield candidate values without guessing where an arbitrary option ends."""
+    if not re.search(r"""[\s'"<>|;&]""", value):
+        tokens = [value]
+    else:
+        # Leave adjacent redirections like <input.xml>/tmp/out to the lexer.
+        command = _PLACEHOLDER.sub(r"'\g<0>'", value)
+        # An adjacent &name=value may continue a URL query. Keep it together
+        # without swallowing a following redirect or a separate argument.
+        command = re.sub(
+            r"""https?://[^\s'"<>|;&]+(?:&[\w.-]+=[^\s'"<>|;&]*)+""",
+            "url",
+            command,
+            flags=re.I,
+        )
+        lexer = shlex.shlex(command, posix=True, punctuation_chars="<>|;&")
+        lexer.whitespace_split = True
+        lexer.commenters = ""  # URL fragments are not shell comments.
+        if re.search(r"[a-zA-Z]:\\|\\\\", value):
+            lexer.escape = ""  # Preserve Windows drive and UNC separators.
+        try:
+            tokens = list(lexer)
+        except ValueError:
+            tokens = value.split()  # Keep explicit assignments after a broken quote.
+
+    program = ""
+    for token in tokens:
+        if token in ("|", "||", ";", "&", "&&"):
+            program = ""
+            continue
+        if re.match(r"(?:--[\w.-]+|[a-zA-Z_]\w*)=", token):
+            name, _, token = token.partition("=")
+            if name == "PYTHONPATH" and "://" not in token:
+                yield from token.split(":")
+                continue
+        elif not program:
+            program = token
+        elif program == "curl":
+            token = re.sub(r"^-[46fsSL]*o", "", token)
+        elif program == "tar" and token.startswith("-xf"):
+            token = token[3:]
+        else:
+            token = token.removeprefix("-o")
+        if token.lower().startswith("git+file:"):
+            token = token[4:]
+        yield token.removeprefix("@")
 
 
 def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
-    """Each (field, path) where a manifest names a path on one machine."""
+    """Best-effort check for machine paths in manifest keys and values."""
     if isinstance(value, dict):
         found = []
         for key, item in value.items():
@@ -182,32 +234,20 @@ def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
     if isinstance(value, (list, tuple)):
         return [found for item in value for found in manifest_local_paths(item, field)]
     if isinstance(value, str):
-        # Protect placeholders at argument boundaries before splitting shell
-        # operators. In URL<input>/tmp/out the angle brackets are redirects.
-        if "://" in value:
-            command = re.sub(
-                r"(?:(?<!\S)-\w+|(?<![^\s=:@]))" + _PLACEHOLDER.pattern, "placeholder", value
-            )
-            tokens = shlex.shlex(command, posix=True, punctuation_chars="<>|;&")
-            tokens.whitespace_split = True
-            tokens.commenters = ""  # URL fragments are not shell comments.
-            if re.search(r"[a-zA-Z]:\\|\\\\", value):
-                tokens.escape = ""  # Preserve Windows drive and UNC separators.
-            # Broken quoting leaves the original text for the scan.
-            with contextlib.suppress(ValueError):
-                value = " ".join(token for token in tokens if not _WEB_ARGUMENT.match(token))
-        # `<scratch>/tmp/x` is a placeholder's path, and `>/tmp/x` is a local one.
-        text = _PLACEHOLDER.sub(lambda match: "x" * len(match.group()), value)
+        if not any(char in value for char in "/\\$~"):
+            return []
         found = []
-        for match in _LOCAL_PATH.finditer(text):
-            path = value[slice(*match.span(1))]
-            # Check both the named root and the one reached after resolving
-            # dot segments, without consulting the signing machine's filesystem.
-            if path.startswith("/") and not (
-                _MACHINE_ROOT.match(path) or _MACHINE_ROOT.match(posixpath.normpath(path))
+        for candidate in _command_paths(value):
+            match = _LOCAL_PATH.match(candidate)
+            if not match:
+                continue
+            # Check the full component before shortening it for the diagnostic.
+            # Resolve dot segments without consulting the signing machine.
+            if candidate.startswith("/") and not (
+                _MACHINE_ROOT.match(candidate) or _MACHINE_ROOT.match(posixpath.normpath(candidate))
             ):
                 continue
-            found.append((field, path))
+            found.append((field, match.group()))
         return found
     return []
 

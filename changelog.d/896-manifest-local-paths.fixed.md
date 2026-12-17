@@ -1,1 +1,4 @@
-`sign-ingest-manifest` checks the destination and scans JSON keys and values for common home, temporary, mounted-volume and Windows paths before signing. HTTP(S) arguments and assignments can contain path-like queries. Shell escapes and percent encoding can still hide paths.
+Before signing, `sign-ingest-manifest` checks the destination and makes a best-effort check of recorded commands and other manifest keys and values.
+It checks argument starts, redirect targets (`<`, `>`, `>>`, `2>`), `NAME=` and `--option=` values, `PYTHONPATH` entries, and paths attached to `@`, `-o`, curl bundles ending in `o` after flags from `46fsSL`, or tar `-xf`.
+It flags `/Users`, `/home`, `/root`, `/private`, `/tmp`, `/var`, `/Volumes`, `/mnt`, `/media`, `/System/Volumes/Data`, `~/`, `~name`, `$HOME`, `$TMPDIR`, `file:/`, `git+file:/`, Windows drive paths and UNC shares.
+Shell escapes, percent encoding, other roots, ambiguous options, quoted prose and the `<scratch>/` directory convention can hide paths.
