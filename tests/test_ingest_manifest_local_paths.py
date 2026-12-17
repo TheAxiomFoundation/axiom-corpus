@@ -18,7 +18,7 @@ from axiom_corpus.corpus.ingest_manifests import (
     manifest_local_paths,
     write_signed_ingest_manifest,
 )
-from tests.test_ingest_manifest_provenance import _artifact, _init_repo, _keys, _manifest
+from tests.test_ingest_manifest_provenance import _artifact, _git, _init_repo, _keys, _manifest
 
 MANIFESTS = Path(__file__).resolve().parents[1] / ".axiom/ingest-manifests"
 
@@ -46,11 +46,70 @@ def test_no_other_signed_manifest_names_a_local_path() -> None:
     found = {}
     for path in MANIFESTS.rglob("*.json"):
         data = path.read_bytes()
-        manifest = json.loads(data)
+        manifest = ingest_manifests._scan_loads(data.decode("utf-8"), str(path))
         manifest.get("signature", {}).pop("value", None)
         if manifest_local_paths(manifest):
             found[path.relative_to(MANIFESTS).as_posix()] = hashlib.sha256(data).hexdigest()
     assert found == SIGNED_BEFORE_THE_CHECK
+
+
+@settings(max_examples=12, deadline=None)
+@given(st.sampled_from(["text", "key_id", "value"]), st.integers(min_value=0, max_value=4))
+def test_repository_rejects_duplicate_keys(
+    tmp_path_factory: pytest.TempPathFactory, key: str, depth: int
+) -> None:
+    isolated = tmp_path_factory.mktemp("duplicates")
+    pair = f'{{"{key}":"tool /Users/jane/new.xml","{key}":"clean"}}'
+    (isolated / "new.json").write_text('{"command":' + "[" * depth + pair + "]" * depth + "}")
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        monkeypatch.setitem(globals(), "MANIFESTS", isolated)
+        monkeypatch.setitem(globals(), "SIGNED_BEFORE_THE_CHECK", {})
+        with pytest.raises(ValueError, match="repeats"):
+            test_no_other_signed_manifest_names_a_local_path()
+
+
+@pytest.mark.parametrize("committed", [False, True])
+def test_duplicate_manifest_keys(tmp_path: Path, committed: bool) -> None:
+    repo = _init_repo(tmp_path / "repo")
+    _, private, public = _keys()
+    signed = ingest_manifests.sign_ingest_manifest(
+        _manifest(repo, _artifact(repo)), private_key=private
+    )
+    # A last-key-wins parser sees the original signed command.
+    data = json.dumps(signed).replace('"text":', '"text":"tool /Users/jane/new.xml","text":', 1)
+    path = repo / ingest_manifests.INGEST_MANIFEST_ROOT / "new.json"
+    path.parent.mkdir(parents=True)
+    path.write_text(data)
+    _git(repo, "add", str(path))
+    if committed:
+        _git(repo, "commit", "-m", "Synthetic duplicate key")
+    result = ingest_manifests.guard_ingested_artifacts(
+        repo=repo, base_ref="HEAD^" if committed else None, public_key=public
+    )
+    assert any("repeats the key 'text'" in issue for issue in result.issues)
+
+
+def test_repository_checks_mapping_keys(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setitem(globals(), "MANIFESTS", tmp_path)
+    monkeypatch.setitem(globals(), "SIGNED_BEFORE_THE_CHECK", {})
+    (tmp_path / "new.json").write_text('{"checksums":{"/Users/jane/file.xml":"abc"}}')
+    with pytest.raises(AssertionError, match="new.json"):
+        test_no_other_signed_manifest_names_a_local_path()
+
+
+@pytest.mark.parametrize("write", [False, True])
+@pytest.mark.parametrize("as_key", [False, True])
+@settings(max_examples=8, deadline=None)
+@given(st.integers(min_value=0, max_value=4))
+def test_signer_checks_serialized_metadata(
+    tmp_path_factory: pytest.TempPathFactory, write: bool, as_key: bool, depth: int
+) -> None:
+    metadata = {"/Users/jane/file.xml": "abc"} if as_key else ("/tmp/file",)
+    for _ in range(depth):
+        metadata = [{"nested": metadata}]
+    repo = tmp_path_factory.mktemp("metadata")
+    _assert_signer_refuses(repo, write, "checksums", checksums=metadata)
+    assert manifest_local_paths(metadata) == manifest_local_paths(json.loads(json.dumps(metadata)))
 
 
 def test_repository_check_includes_key_id(tmp_path: Path, monkeypatch) -> None:
@@ -62,23 +121,20 @@ def test_repository_check_includes_key_id(tmp_path: Path, monkeypatch) -> None:
         test_no_other_signed_manifest_names_a_local_path()
 
 
-@settings(deadline=None)
-@given(st.sampled_from(sorted(SIGNED_BEFORE_THE_CHECK)))
-def test_edited_exception_fails(tmp_path_factory: pytest.TempPathFactory, edited: str) -> None:
-    isolated = tmp_path_factory.mktemp("exceptions")
+@pytest.mark.parametrize("edited", sorted(SIGNED_BEFORE_THE_CHECK))
+def test_edited_exception_fails(tmp_path: Path, monkeypatch, edited: str) -> None:
     for name in SIGNED_BEFORE_THE_CHECK:
         data = (MANIFESTS / name).read_bytes()
         if name == edited:
-            manifest = json.loads(data)
+            manifest = ingest_manifests._scan_loads(data.decode("utf-8"), name)
             manifest["command"]["text"] = "extract --source-xml /Users/jane/new.xml"
             data = json.dumps(manifest).encode()
-        path = isolated / name
+        path = tmp_path / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
-    with pytest.MonkeyPatch.context() as monkeypatch:
-        monkeypatch.setitem(globals(), "MANIFESTS", isolated)
-        with pytest.raises(AssertionError):
-            test_no_other_signed_manifest_names_a_local_path()
+    monkeypatch.setitem(globals(), "MANIFESTS", tmp_path)
+    with pytest.raises(AssertionError):
+        test_no_other_signed_manifest_names_a_local_path()
 
 
 @settings(max_examples=20, deadline=None)
@@ -133,10 +189,22 @@ def test_every_machine_root_is_found(root: str) -> None:
     assert manifest_local_paths(f"extract /{root}/a.pdf") == [("", f"/{root}/a.pdf")]
 
 
-@given(st.from_regex(r"[a-zA-Z]{2,10}", fullmatch=True))
+@given(
+    st.sampled_from(["Users", "HOME", "Root", "PRIVATE", "Tmp", "VAR", "volumes", "Mnt", "Media"]),
+    st.lists(st.sampled_from(["", ".", "..", "opt/..", "a/b/../.."]), max_size=5),
+)
+def test_machine_root_spellings(root: str, segments: list[str]) -> None:
+    path = "/" + "/".join([*segments, root, "jane", "cache"])
+    assert manifest_local_paths(f"extract --dir={path}") == [("", path)]
+    assert manifest_local_paths(f"extract --dir=data/./{root}/cache") == []
+
+
+@given(st.from_regex(r"[a-zA-Z0-9]{2,10}", fullmatch=True))
 def test_bundled_short_options(options: str) -> None:
     assert manifest_local_paths(f"tool -{options}/tmp/x") == [("", "/tmp/x")]
+    assert manifest_local_paths(f"tool '-{options}/tmp/x'") == [("", "/tmp/x")]
     assert manifest_local_paths(f"tool -{options} -o data/tmp/x") == []
+    assert manifest_local_paths(f"curl -{options}ehttps://agency.gov/?path=/media/a") == []
 
 
 @given(st.from_regex(r"[fF][iI][lL][eE]", fullmatch=True))
@@ -147,11 +215,31 @@ def test_file_scheme_case(scheme: str) -> None:
 
 @pytest.mark.parametrize("suffix", ["download?path=/media/forms/a.pdf", "#/home"])
 @pytest.mark.parametrize("quote", ["", "'", '"'])
-@given(st.sampled_from(["https", "HTTP", "hTtPs"]), st.sampled_from(["--source-url ", "--opt="]))
+@given(
+    st.sampled_from(["https", "HTTP", "hTtPs"]),
+    st.sampled_from(["--source-url ", "--opt=", "SOURCE_URL=", "_url2="]),
+)
 def test_web_url_arguments(suffix: str, quote: str, scheme: str, option: str) -> None:
     command = f"extract {option}{quote}{scheme}://agency.gov/{suffix}{quote}"
     assert manifest_local_paths(command) == []
     assert manifest_local_paths(f"{command} --output=/tmp/x") == [("", "/tmp/x")]
+
+
+def test_cli_signs_web_assignment(tmp_path: Path, monkeypatch) -> None:
+    repo = _init_repo(tmp_path / "repo")
+    _, private, public = _keys()
+    artifact = _artifact(repo)
+    monkeypatch.setenv("AXIOM_CORPUS_INGEST_PRIVATE_KEY", private)
+    arguments = ["sign-ingest-manifest", "--repo", str(repo), "--jurisdiction", "nz"]
+    arguments += ["--document-class", "statute", "--version", artifact.stem, "--file", str(artifact)]
+    command = "SOURCE_URL='https://agency.gov/download?path=/media/forms/a.pdf' extract"
+    output = repo / "signed.json"
+    assert main([*arguments, "--command", command, "--output", str(output)]) == 0
+    signed = ingest_manifests._scan_loads(output.read_text(), str(output))
+    assert signed["command"]["text"] == command
+    assert not ingest_manifests.verify_ingest_manifest(
+        signed, public_key=public, repo=repo, head_ref="HEAD"
+    )
 
 
 @pytest.mark.parametrize(
@@ -199,12 +287,95 @@ def test_the_command_line_reports_the_refusal(tmp_path: Path, monkeypatch, capsy
     assert output.exists()
 
 
+@given(
+    st.sampled_from(["", "'", '"']),
+    st.sampled_from(["", "--url="]),
+    st.sampled_from([">", ">>", "<", "|", ";", "&", "2>", "<input.xml>"]),
+)
+def test_redirect_after_web_url(quote: str, option: str, operator: str) -> None:
+    command = f"curl {option}{quote}https://agency.gov/doc{quote}{operator}"
+    assert manifest_local_paths(command + "/tmp/out") == [("", "/tmp/out")]
+    assert manifest_local_paths(command + "data/tmp/out") == []
+    quoted = "curl 'https://agency.gov/doc?a=b&path=/media/a' -o <scratch>/tmp/x"
+    assert manifest_local_paths(quoted) == []
+    escaped = r"curl https://agency.gov/doc?a=b\&path=/media/a -o data/tmp/x"
+    assert manifest_local_paths(escaped) == []
+
+
+@given(
+    st.sampled_from(["C:", "d:", "Z:"]),
+    st.sampled_from(["\\", "/"]),
+    st.sampled_from(["Users", "USERS", "users"]),
+    st.sampled_from(["", "curl https://agency.gov/doc -o", "extract --dir="]),
+)
+def test_windows_paths(drive: str, sep: str, root: str, prefix: str) -> None:
+    profile = sep.join([drive, root, "jane", "cache"])
+    for path in (profile, r"\\host\share\folder"):
+        assert manifest_local_paths(prefix + path) == [("", path)]
+    clean = "extract data/Users/jane/cache https://agency.gov/C:/Users/jane"
+    assert manifest_local_paths(clean) == []
+
+
+_LOCAL_ARGUMENTS = [
+    ("--key-id", "/Users/jane/signing.key", "signature.key_id"),
+    ("--command", "curl https://agency.gov/doc>/tmp/out.xml", "command.text"),
+    ("--command", "curl 'https://agency.gov/doc'>/Users/jane/out.xml", "command.text"),
+    ("--command", "curl --url=https://agency.gov/doc>>/private/tmp/out.xml", "command.text"),
+    ("--command", "curl https://agency.gov/doc<input.xml>/tmp/out", "command.text"),
+    ("--command", "curl -4fsSLo/Users/jane/source.pdf https://agency.gov/doc", "command.text"),
+    ("--command", "curl -sS4o/tmp/x https://agency.gov/doc", "command.text"),
+    ("--command", "extract --dir /./Users/jane/cache", "command.text"),
+    ("--command", "extract --dir /users/jane/cache", "command.text"),
+    ("--command", "extract --dir //opt/.././uSeRs//jane/cache", "command.text"),
+    ("--command", r"extract --dir C:\Users\jane\cache", "command.text"),
+    ("--key-id", r"C:\Users\jane\signing.key", "signature.key_id"),
+    ("--command", r"curl https://agency.gov/doc -o \\server\share\file", "command.text"),
+    ("--key-id", r"\\server\share", "signature.key_id"),
+]
+
+
+@pytest.mark.parametrize(("option", "value", "reason"), _LOCAL_ARGUMENTS)
+@pytest.mark.parametrize("write", [False, True])
+def test_signers_refuse_local_argument(
+    tmp_path: Path, option: str, value: str, reason: str, write: bool
+) -> None:
+    command = {"text": value if option == "--command" else "extract"}
+    key_id = value if option == "--key-id" else "test"
+    _assert_signer_refuses(tmp_path, write, reason, key_id=key_id, command=command)
+
+
+def _assert_signer_refuses(
+    tmp_path: Path, write: bool, reason: str, *, key_id: str = "test", **metadata: object
+) -> None:
+    manifest = {
+        "axiom_corpus_git": {"root": ".", "dirty_tracked": False, "commit": "a" * 40},
+        **metadata,
+    }
+    private = _keys()[1]
+    output = tmp_path / "signed.json"
+    with patch.object(
+        ingest_manifests,
+        "_manifest_ed25519_signature",
+        wraps=ingest_manifests._manifest_ed25519_signature,
+    ) as sign:
+        with pytest.raises(ValueError, match=reason):
+            if write:
+                write_signed_ingest_manifest(
+                    repo=tmp_path,
+                    manifest=manifest,
+                    private_key=private,
+                    key_id=key_id,
+                    output=output,
+                )
+            else:
+                ingest_manifests.sign_ingest_manifest(manifest, private_key=private, key_id=key_id)
+        sign.assert_not_called()
+    assert not output.exists()
+
+
 @pytest.mark.parametrize(
     ("option", "value", "reason"),
-    [
-        ("--key-id", "/Users/jane/signing.key", "signature.key_id"),
-        ("--output", "../outside.json", "outside.json"),
-    ],
+    [*_LOCAL_ARGUMENTS, ("--output", "../outside.json", "outside.json")],
 )
 def test_cli_refuses_before_signing(
     tmp_path: Path, monkeypatch, capsys, option: str, value: str, reason: str
@@ -215,7 +386,9 @@ def test_cli_refuses_before_signing(
     monkeypatch.setenv("AXIOM_CORPUS_INGEST_PRIVATE_KEY", private)
     arguments = ["sign-ingest-manifest", "--repo", str(repo), "--jurisdiction", "nz"]
     arguments += ["--document-class", "statute", "--version", artifact.stem, "--file", str(artifact)]
-    arguments += ["--command", "extract <scratch>/a.xml", option, value]
+    if option != "--command":
+        arguments += ["--command", "extract <scratch>/a.xml"]
+    arguments += [option, value]
     with patch.object(
         ingest_manifests,
         "_manifest_ed25519_signature",

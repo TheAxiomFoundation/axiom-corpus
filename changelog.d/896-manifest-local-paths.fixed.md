@@ -1,1 +1,1 @@
-`sign-ingest-manifest` rejects common local paths in recorded commands and key IDs, accepts HTTP(S) arguments with path-like queries or fragments, and checks that the output stays inside the repository before signing.
+`sign-ingest-manifest` checks the destination and scans JSON keys and values for common home, temporary, mounted-volume and Windows paths before signing. HTTP(S) arguments and assignments can contain path-like queries. Shell escapes and percent encoding can still hide paths.
