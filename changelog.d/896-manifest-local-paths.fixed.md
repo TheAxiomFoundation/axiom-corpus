@@ -1,1 +1,1 @@
-`sign-ingest-manifest` refuses a manifest that names a path on the operator's machine, and a test keeps new ones out of the repository.
+`sign-ingest-manifest` rejects common local paths in recorded commands and key IDs, accepts HTTP(S) arguments with path-like queries or fragments, and checks that the output stays inside the repository before signing.

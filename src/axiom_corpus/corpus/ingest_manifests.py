@@ -10,6 +10,7 @@ import io
 import json
 import os
 import re
+import shlex
 import subprocess
 import tempfile
 from base64 import b64decode, b64encode
@@ -160,9 +161,9 @@ def build_ingest_manifest(
 # `$HOME`, `$TMPDIR` or a `file:` URL. A root inside a longer path or a web
 # address (`data/tmp/x`, `https://example.org/home`) is not one.
 _LOCAL_PATH = re.compile(
-    r"(?:(?<![\w./-])|(?<=\s-\w))(?!(?<=:)//)"
-    r"(?:/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media)\b"
-    r"|~[\w.-]*/|\$\{?(?:HOME|TMPDIR)\b|file:/)[^\s'\"]*"
+    r"(?:(?<!\S)-(?:[a-zA-Z]+|\w)|(?<![\w./-]))(?!(?<=:)//)"
+    r"((?:/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media)\b"
+    r"|~[\w.-]*/|\$\{?(?:HOME|TMPDIR)\b|(?i:file):/)[^\s'\"]*)"
 )
 _PLACEHOLDER = re.compile(r"<[\w.-]+>")
 
@@ -178,9 +179,20 @@ def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
     if isinstance(value, list):
         return [found for item in value for found in manifest_local_paths(item, field)]
     if isinstance(value, str):
+        # A query or fragment can look like a local path. Ignore just the web
+        # argument, retaining the original scan if the command has broken quoting.
+        if "://" in value:
+            try:
+                tokens = shlex.split(value)
+            except ValueError:
+                pass
+            else:
+                value = " ".join(
+                    token for token in tokens if not re.match(r"(?i)(?:--[\w.-]+=)?https?://", token)
+                )
         # `<scratch>/tmp/x` is a placeholder's path, and `>/tmp/x` is a local one.
         text = _PLACEHOLDER.sub(lambda match: "x" * len(match.group()), value)
-        return [(field, value[slice(*match.span())]) for match in _LOCAL_PATH.finditer(text)]
+        return [(field, value[slice(*match.span(1))]) for match in _LOCAL_PATH.finditer(text)]
     return []
 
 
@@ -200,6 +212,7 @@ def sign_ingest_manifest(
             + " ".join(provenance_issues)
         )
     local_paths = manifest_local_paths(signed)
+    local_paths.extend(manifest_local_paths(key_id, "signature.key_id"))
     if local_paths:
         raise ValueError(
             "A signed manifest is public, so it can't name a path on this machine: "
@@ -270,13 +283,13 @@ def write_signed_ingest_manifest(
     committed on the next run.
     """
     repo = repo.resolve()
-    signed = sign_ingest_manifest(manifest, private_key=private_key, key_id=key_id)
     manifest_path = output or default_ingest_manifest_path(
-        jurisdiction=str(signed["jurisdiction"]),
-        document_class=str(signed["document_class"]),
-        version=str(signed["version"]),
+        jurisdiction=str(manifest["jurisdiction"]),
+        document_class=str(manifest["document_class"]),
+        version=str(manifest["version"]),
     )
     manifest_path = _resolve_under_repo(repo, manifest_path)
+    signed = sign_ingest_manifest(manifest, private_key=private_key, key_id=key_id)
     payload = json.dumps(signed, indent=2, sort_keys=True) + "\n"
     write_bytes_atomically(manifest_path, payload.encode("utf-8"))
     return manifest_path
