@@ -133,6 +133,8 @@ raises `uppercase_segments` from 20235 to 20772. `scripts/validate_citation_path
 on the fetched locked tree of `main` 5745f40f6 plus these scopes: OK (66 non-US files
 were absent locally; R2 does not hold them).
 
+The block_n and page_n baselines also rise: block_n 105504 → 105506 and page_n 179727 → 179776 (the SPA, Federal Register and ACF page and block paths). A local run on a partial fetch undercounts: 66 locked files of other jurisdictions hold 6 block-N, 1,034 page-N and 15 uppercase paths, so each baseline here is the local count plus that gap.
+
 ## Federal batch (`2026-12-18-hhapi-federal-docs`)
 
 Six scopes from the second round: `us/statute` (15 public laws from govinfo, 3,723 rows), `us/rulemaking` (Federal Register 2026-00755, 2024-18279, 2026-18219; 136 rows), `us/form` (IRS i8889, p4801, f4835, f8814, i1041, p503, p525, iw2w3, p54 for tax year 2025; 618 rows), `us/guidance` (CMS, FNS, HUD, ACF documents; 238 rows), `us-tx/policy` (SPA TX-23-0028) and `us-sc/policy` (SPA SC 22-0004).
@@ -141,7 +143,7 @@ Six scopes from the second round: `us/statute` (15 public laws from govinfo, 3,7
 - The Head Start ERSEA FAQ page returned only page chrome (194 characters), so it is left out.
 - `content-check` records one `navigation_body` finding in `us/form` (`iw2w3/block-127`, a one-line cross-reference that the IRS page gives under its own heading); the baseline records it.
 - Publisher refusals (HTTP 403 or 404 to the corpus fetcher): the FNS OBBB alien-eligibility memo, the Head Start answer page, SSA `oact/cola/examplemax.html`, the FCC Lifeline and ACP pages. These stay on the outreach list.
-- Citation-path ratchet: block_n 105504 → 105752, page_n 179727 → 183147.
+- Citation-path ratchet: block_n 105506 → 105758, page_n 179776 → 184181.
 
 ## State batch (`2026-12-18-hhapi-state-docs`)
 
@@ -151,4 +153,4 @@ Six scopes from the second round: `us/statute` (15 public laws from govinfo, 3,7
 - `content-check` records five `navigation_body` findings: breadcrumb blocks at the top of two IDHS manual pages and two DTA pages, and a "Printer-friendly version" block in the Texas family planning manual. The document text follows in the next blocks.
 - Fetch failures that stay out: `leginfo.legislature.ca.gov` (bills and code sections) and `www.nysenate.gov` (Tax Law 863 and 870, budget bill S9009-C) refuse the corpus fetcher; `www.ilga.gov` fails TLS verification; `content.leg.colorado.gov`, `tax.colorado.gov`, `leg.colorado.gov` (HB19-1171), `www.mass.gov` (TIR 21-6), the DTA BEACON page, three TWC WD letters, one HHSC bulletin and the CDSS May Revision reference return 403 or 404, or redirect to an error page.
 - The official copies that replace secondary-site citations (mass.gov 106 CMR 701 to 705, tax.ny.gov, nj.gov StayNJ, TWC WD 24-23, dssmanuals.mo.gov, the CDE bulletin) returned 403, 404, a bot check or a password page, so no secondary-source replacement is in this batch.
-- Citation-path ratchet: block_n 105752 → 106046, page_n 183147 → 189277.
+- Citation-path ratchet: block_n 105758 → 106052, page_n 184181 → 190311.
