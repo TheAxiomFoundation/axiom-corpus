@@ -9,7 +9,9 @@ import importlib.metadata
 import io
 import json
 import os
+import posixpath
 import re
+import shlex
 import subprocess
 import tempfile
 from base64 import b64decode, b64encode
@@ -156,31 +158,97 @@ def build_ingest_manifest(
     return manifest
 
 
-# A path on one machine: a home, scratch or mounted-volume root, `~/...`,
-# `$HOME`, `$TMPDIR` or a `file:` URL. A root inside a longer path or a web
-# address (`data/tmp/x`, `https://example.org/home`) is not one.
+# Match only at the start of a candidate value. Searching within it would
+# mistake relative paths, web queries and quoted prose for machine paths.
 _LOCAL_PATH = re.compile(
-    r"(?:(?<![\w./-])|(?<=\s-\w))(?!(?<=:)//)"
-    r"(?:/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media)\b"
-    r"|~[\w.-]*/|\$\{?(?:HOME|TMPDIR)\b|file:/)[^\s'\"]*"
+    r"(?:/|~[\w.-]*/|~[a-zA-Z_][\w.-]*\Z|\$(?:HOME|TMPDIR)\b|\$\{(?:HOME|TMPDIR)\}|(?i:file):/"
+    r"|[a-zA-Z]:[\\/]|\\\\[^\\/\s'\"]+[\\/])[^\s'\"|;&:=,]*"
 )
-_PLACEHOLDER = re.compile(r"<[\w.-]+>")
+_MACHINE_ROOT = re.compile(
+    r"/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media|System/Volumes/Data)(?:/|$)", re.I
+)
+# A file placeholder must fill its argument or attached value. Keep the
+# directory forms <scratch>/... and /tmp/<run>/... intact for diagnostics.
+_PLACEHOLDER = re.compile(
+    r"(?<!\S)(?:(?:[\w.-]+=|-[46fsSL]*o|-xf|@)?"
+    r"(?:<[\w.-]+>(?!\S)|<scratch>(?=/))|/[\w./-]+/<[\w-]+>(?=/))"
+)
+
+
+def _command_paths(value: str) -> Iterator[str]:
+    """Yield candidate values without guessing where an arbitrary option ends."""
+    if not re.search(r"""[\s'"<>|;&]""", value):
+        tokens = [value]
+    else:
+        # Leave adjacent redirections like <input.xml>/tmp/out to the lexer.
+        command = _PLACEHOLDER.sub(r"'\g<0>'", value)
+        # An adjacent &name=value may continue a URL query. Keep it together
+        # without swallowing a following redirect or a separate argument.
+        command = re.sub(
+            r"""https?://[^\s'"<>|;&]+(?:&[\w.-]+=[^\s'"<>|;&]*)+""",
+            "url",
+            command,
+            flags=re.I,
+        )
+        lexer = shlex.shlex(command, posix=True, punctuation_chars="<>|;&")
+        lexer.whitespace_split = True
+        lexer.commenters = ""  # URL fragments are not shell comments.
+        if re.search(r"[a-zA-Z]:\\|\\\\", value):
+            lexer.escape = ""  # Preserve Windows drive and UNC separators.
+        try:
+            tokens = list(lexer)
+        except ValueError:
+            tokens = value.split()  # Keep explicit assignments after a broken quote.
+
+    program = ""
+    for token in tokens:
+        if token in ("|", "||", ";", "&", "&&"):
+            program = ""
+            continue
+        if re.match(r"(?:--[\w.-]+|[a-zA-Z_]\w*)=", token):
+            name, _, token = token.partition("=")
+            if name == "PYTHONPATH" and "://" not in token:
+                yield from token.split(":")
+                continue
+        elif not program:
+            program = token
+        elif program == "curl":
+            token = re.sub(r"^-[46fsSL]*o", "", token)
+        elif program == "tar" and token.startswith("-xf"):
+            token = token[3:]
+        else:
+            token = token.removeprefix("-o")
+        if token.lower().startswith("git+file:"):
+            token = token[4:]
+        yield token.removeprefix("@")
 
 
 def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
-    """Each (field, path) where a manifest names a path on one machine."""
+    """Best-effort check for machine paths in manifest keys and values."""
     if isinstance(value, dict):
-        return [
-            found
-            for key, item in value.items()
-            for found in manifest_local_paths(item, f"{field}.{key}" if field else str(key))
-        ]
-    if isinstance(value, list):
+        found = []
+        for key, item in value.items():
+            found.extend(manifest_local_paths(key, field or "<key>"))
+            found.extend(manifest_local_paths(item, f"{field}.{key}" if field else str(key)))
+        return found
+    if isinstance(value, (list, tuple)):
         return [found for item in value for found in manifest_local_paths(item, field)]
     if isinstance(value, str):
-        # `<scratch>/tmp/x` is a placeholder's path, and `>/tmp/x` is a local one.
-        text = _PLACEHOLDER.sub(lambda match: "x" * len(match.group()), value)
-        return [(field, value[slice(*match.span())]) for match in _LOCAL_PATH.finditer(text)]
+        if not any(char in value for char in "/\\$~"):
+            return []
+        found = []
+        for candidate in _command_paths(value):
+            match = _LOCAL_PATH.match(candidate)
+            if not match:
+                continue
+            # Check the full component before shortening it for the diagnostic.
+            # Resolve dot segments without consulting the signing machine.
+            if candidate.startswith("/") and not (
+                _MACHINE_ROOT.match(candidate) or _MACHINE_ROOT.match(posixpath.normpath(candidate))
+            ):
+                continue
+            found.append((field, match.group()))
+        return found
     return []
 
 
@@ -191,8 +259,12 @@ def sign_ingest_manifest(
     key_id: str = INGEST_MANIFEST_KEY_ID,
 ) -> dict[str, Any]:
     """Return a copy of an ingest manifest with an Ed25519 signature."""
-    signed = copy.deepcopy(payload)
-    signed.pop("signature", None)
+    # Inspect the JSON we will publish, including keys, arrays and signature
+    # metadata. Only the signature bytes themselves are still missing.
+    signature = {"algorithm": INGEST_MANIFEST_SIGNATURE_ALGORITHM, "key_id": key_id}
+    signed: dict[str, Any] = _scan_loads(
+        json.dumps({**payload, "signature": signature}), "ingest manifest"
+    )
     provenance_issues = _manifest_git_provenance_issues(signed)
     if provenance_issues:
         raise ValueError(
@@ -207,11 +279,7 @@ def sign_ingest_manifest(
             + ". Write a repository file by its path in the repository, and anything"
             " else as a placeholder such as `<scratch>`."
         )
-    signed["signature"] = {
-        "algorithm": INGEST_MANIFEST_SIGNATURE_ALGORITHM,
-        "key_id": key_id,
-        "value": _manifest_ed25519_signature(signed, private_key),
-    }
+    signed["signature"]["value"] = _manifest_ed25519_signature(signed, private_key)
     return signed
 
 
@@ -270,13 +338,13 @@ def write_signed_ingest_manifest(
     committed on the next run.
     """
     repo = repo.resolve()
-    signed = sign_ingest_manifest(manifest, private_key=private_key, key_id=key_id)
     manifest_path = output or default_ingest_manifest_path(
-        jurisdiction=str(signed["jurisdiction"]),
-        document_class=str(signed["document_class"]),
-        version=str(signed["version"]),
+        jurisdiction=str(manifest["jurisdiction"]),
+        document_class=str(manifest["document_class"]),
+        version=str(manifest["version"]),
     )
     manifest_path = _resolve_under_repo(repo, manifest_path)
+    signed = sign_ingest_manifest(manifest, private_key=private_key, key_id=key_id)
     payload = json.dumps(signed, indent=2, sort_keys=True) + "\n"
     write_bytes_atomically(manifest_path, payload.encode("utf-8"))
     return manifest_path
@@ -1152,7 +1220,7 @@ def _load_ingest_manifests(repo: Path, *, ref: str | None = None) -> dict[Path, 
         return manifests
     for path in sorted(manifest_root.rglob("*.json")):
         try:
-            payload = json.loads(path.read_text())
+            payload = json.loads(path.read_text(), object_pairs_hook=_unique_keys)
         except (OSError, json.JSONDecodeError):
             manifests[path.relative_to(repo)] = {}
             continue
@@ -1223,7 +1291,7 @@ def _load_ingest_manifests_from_ref(repo: Path, *, ref: str) -> dict[Path, dict[
         if len(blob) != size or output.read(1) != b"\n":
             raise ValueError(f"Truncated Git object for ingest manifest `{path}`.")
         try:
-            payload = json.loads(blob.decode("utf-8"))
+            payload = json.loads(blob.decode("utf-8"), object_pairs_hook=_unique_keys)
         except (UnicodeDecodeError, json.JSONDecodeError):
             manifests[path] = {}
             continue

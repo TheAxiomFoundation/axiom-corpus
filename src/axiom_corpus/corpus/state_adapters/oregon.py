@@ -5,8 +5,8 @@ from __future__ import annotations
 import re
 import time
 from collections.abc import Iterable, Iterator
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Any
@@ -91,6 +91,8 @@ class OregonOrsChapter:
     title_heading: str | None = None
     title_ordinal: int | None = None
     ordinal: int | None = None
+    # Why discovery couldn't tell whether the chapter exists, if it couldn't.
+    unchecked: str | None = None
 
     @property
     def source_id(self) -> str:
@@ -149,6 +151,7 @@ class OregonOrsChapterParse:
     heading: str | None
     source_year: int | None
     provisions: tuple[OregonOrsProvision, ...]
+    former_provisions: bool = False
 
 
 @dataclass(frozen=True)
@@ -156,6 +159,10 @@ class _OregonSourcePage:
     relative_path: str
     source_url: str
     data: bytes
+
+
+class _OregonPageNotFoundError(ValueError):
+    """The site answers that the page does not exist."""
 
 
 @dataclass(frozen=True)
@@ -176,6 +183,10 @@ class _OregonFetcher:
         self.base_url = _base_url(base_url)
         self.source_dir = source_dir
         self.download_dir = download_dir
+        self.chapter_paths: dict[str, list[Path]] = {}
+        if source_dir is not None:
+            for token, path in _iter_source_dir_chapter_tokens(source_dir):
+                self.chapter_paths.setdefault(token, []).append(path.relative_to(source_dir))
 
     def fetch_landing(self) -> _OregonSourcePage:
         return self.fetch(
@@ -185,7 +196,15 @@ class _OregonFetcher:
 
     def fetch_chapter(self, chapter: str) -> _OregonSourcePage:
         token = _chapter_filter(chapter)
-        return self.fetch(_chapter_relative_path(token), _chapter_url(token, self.base_url))
+        url = _chapter_url(token, self.base_url)
+        if self.source_dir is not None and token in self.chapter_paths:
+            # In an ambiguous group, snapshot the first file as gap evidence only.
+            relative = self.chapter_paths[token][0]
+            path = self.source_dir / relative
+            if relative.parts[0] != OREGON_ORS_SOURCE_FORMAT:
+                relative = Path(OREGON_ORS_SOURCE_FORMAT) / relative
+            return _OregonSourcePage(relative.as_posix(), url, path.read_bytes())
+        return self.fetch(_chapter_relative_path(token), url)
 
     def fetch(self, relative_path: str, source_url: str) -> _OregonSourcePage:
         normalized = _normalize_relative_path(relative_path)
@@ -291,14 +310,38 @@ def extract_oregon_ors(
         raise ValueError(f"no Oregon ORS chapters selected for filters: {only_title!r}, {only_chapter!r}")
 
     title_by_number = {title.number: title for title in titles}
+    # The run writes a chapter as a provision only once its page lists a
+    # section under it. A chapter whose page the run cannot fetch stays an
+    # inventory gap whose source is the landing page, whose title ranges name
+    # the chapter; a page the run fetched that has no chapter heading or lists
+    # no section stays a gap whose source is that page. Either way coverage
+    # reads incomplete instead of silently losing the chapter. A chapter of
+    # former provisions may list no section (ORS chapter 27), and the run
+    # writes it as before.
     for chapter in chapters:
         if remaining_sections is not None and remaining_sections <= 0:
             break
         try:
+            if chapter.unchecked is not None:
+                raise ValueError(chapter.unchecked)
             page = fetcher.fetch_chapter(chapter.chapter)
+        except _OregonPageNotFoundError:
+            # A final 404 or 410 establishes absence even after discovery.
+            continue
         except ValueError as exc:
             skipped_source_count += 1
             errors.append(f"chapter {chapter.chapter}: {exc}")
+            _append_inventory_gap(
+                seen,
+                items,
+                _chapter_gap_item(
+                    chapter,
+                    source_url=_chapter_url(chapter.chapter, fetcher.base_url),
+                    source_path=landing_source_key,
+                    sha256=landing_sha,
+                    source_year=source_year,
+                ),
+            )
             continue
 
         artifact_path = store.source_path(
@@ -311,8 +354,42 @@ def extract_oregon_ors(
         source_paths.append(artifact_path)
         source_key = _state_source_key(jurisdiction, run_id, page.relative_path)
 
-        parsed = parse_oregon_chapter_html(page.data)
+        try:
+            paths = fetcher.chapter_paths.get(chapter.chapter, [])
+            if len(paths) > 1:
+                raise ValueError(f"duplicate chapter sources: {', '.join(map(str, paths))}")
+            parsed = parse_oregon_chapter_html(page.data)
+            if parsed.chapter != chapter.chapter:
+                raise ValueError(f"page identifies chapter {parsed.chapter}")
+        except ValueError as exc:
+            errors.append(f"chapter {chapter.chapter}: {exc}")
+            _append_inventory_gap(
+                seen,
+                items,
+                _chapter_gap_item(
+                    chapter,
+                    source_url=page.source_url,
+                    source_path=source_key,
+                    sha256=sha256,
+                    source_year=source_year,
+                ),
+            )
+            continue
         selected_chapter = _chapter_with_parse_metadata(chapter, parsed, titles)
+        if not parsed.provisions and not parsed.former_provisions:
+            errors.append(f"chapter {selected_chapter.chapter}: no sections listed in chapter page")
+            _append_inventory_gap(
+                seen,
+                items,
+                _chapter_gap_item(
+                    selected_chapter,
+                    source_url=page.source_url,
+                    source_path=source_key,
+                    sha256=sha256,
+                    source_year=parsed.source_year or source_year,
+                ),
+            )
+            continue
 
         title = title_by_number.get(selected_chapter.title_number or "")
         if title is not None and title.citation_path not in seen:
@@ -409,8 +486,9 @@ def extract_oregon_ors(
             else:
                 container_count += 1
 
-    if not items:
-        raise ValueError("no Oregon ORS provisions extracted")
+    if not records:
+        detail = f": {'; '.join(errors)}" if errors else ""
+        raise ValueError(f"no Oregon ORS provisions extracted{detail}")
 
     inventory_path = store.inventory_path(jurisdiction, DocumentClass.STATUTE, run_id)
     store.write_inventory(inventory_path, items)
@@ -631,6 +709,7 @@ def parse_oregon_chapter_html(html: str | bytes) -> OregonOrsChapterParse:
         heading=chapter_heading,
         source_year=source_year,
         provisions=tuple(provisions),
+        former_provisions=_is_former_provisions_chapter(texts),
     )
 
 
@@ -643,22 +722,29 @@ def _selected_chapters(
     fetcher: _OregonFetcher,
     workers: int,
 ) -> tuple[OregonOrsChapter, ...]:
+    # Overlapping ranges can both name a chapter. Apply the requested title
+    # before choosing which title supplies the chapter's metadata.
+    if title_filter is not None and titles:
+        titles = tuple(title for title in titles if title.number == title_filter)
+        if not titles:
+            return ()
+
     if chapter_filter is not None:
         title = _title_for_chapter(chapter_filter, titles)
-        if title_filter is not None and (title is None or title.number != title_filter):
+        if title_filter is not None and title is None:
             return ()
         return (_chapter_from_title(chapter_filter, title),)
 
     if source_root is not None:
         chapters = tuple(
             _chapter_from_title(token, _title_for_chapter(token, titles))
-            for token in _iter_source_dir_chapter_tokens(source_root)
+            for token in fetcher.chapter_paths
         )
+        if title_filter is not None:
+            chapters = tuple(chapter for chapter in chapters if chapter.title_number == title_filter)
     else:
         chapters = _discover_live_chapters(titles, fetcher=fetcher, workers=workers)
 
-    if title_filter is not None:
-        chapters = tuple(chapter for chapter in chapters if chapter.title_number == title_filter)
     return tuple(sorted(chapters, key=lambda chapter: _chapter_sort_key(chapter.chapter)))
 
 
@@ -670,30 +756,32 @@ def _discover_live_chapters(
 ) -> tuple[OregonOrsChapter, ...]:
     if not titles:
         raise ValueError("official ORS landing page did not expose title chapter ranges")
-    candidates = [
-        (token, title)
-        for title in titles
-        for token in _candidate_chapter_tokens(title.start_chapter, title.end_chapter)
-    ]
-    found: list[OregonOrsChapter] = []
+    # One discovery result per chapter, using the first matching title.
+    candidates: dict[str, OregonOrsTitle] = {}
+    for title in titles:
+        for token in _candidate_chapter_tokens(title.start_chapter, title.end_chapter):
+            candidates.setdefault(_chapter_filter(token), title)
     with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
-        future_to_candidate = {
-            executor.submit(_live_chapter_exists, fetcher, token): (token, title)
-            for token, title in candidates
-        }
-        for future in as_completed(future_to_candidate):
-            token, title = future_to_candidate[future]
-            if future.result():
-                found.append(_chapter_from_title(token, title))
-    return tuple(found)
+        found = executor.map(lambda candidate: _live_chapter(fetcher, *candidate), candidates.items())
+        return tuple(chapter for chapter in found if chapter is not None)
 
 
-def _live_chapter_exists(fetcher: _OregonFetcher, token: str) -> bool:
+def _live_chapter(
+    fetcher: _OregonFetcher, token: str, title: OregonOrsTitle
+) -> OregonOrsChapter | None:
+    """The chapter, or ``None`` when the site answers that it does not exist.
+
+    Any other failure leaves the chapter unchecked, so the run records a gap
+    rather than reading an outage as a chapter that is not there.
+    """
+    chapter = _chapter_from_title(token, title)
     try:
         fetcher.fetch_chapter(token)
-    except ValueError:
-        return False
-    return True
+    except _OregonPageNotFoundError:
+        return None
+    except ValueError as exc:
+        return replace(chapter, unchecked=f"could not check whether it exists: {exc}")
+    return chapter
 
 
 def _chapter_with_parse_metadata(
@@ -722,11 +810,11 @@ def _chapter_from_title(token: str, title: OregonOrsTitle | None) -> OregonOrsCh
     )
 
 
-def _iter_source_dir_chapter_tokens(source_root: Path) -> Iterator[str]:
+def _iter_source_dir_chapter_tokens(source_root: Path) -> Iterator[tuple[str, Path]]:
     for path in sorted(source_root.rglob("ors*.html")):
         match = re.fullmatch(r"ors(?P<chapter>\d{1,3}[A-Z]?)\.html", path.name, re.I)
         if match:
-            yield _chapter_filter(match.group("chapter"))
+            yield _chapter_filter(match.group("chapter")), path
 
 
 def _candidate_chapter_tokens(start: str, end: str) -> Iterator[str]:
@@ -778,6 +866,57 @@ def _title_for_chapter(
         if _chapter_in_range(token, title.start_chapter, title.end_chapter):
             return title
     return None
+
+
+def _append_inventory_gap(
+    seen: set[str],
+    items: list[SourceInventoryItem],
+    item: SourceInventoryItem,
+) -> None:
+    """Record an expected provision whose page yielded nothing.
+
+    The inventory item has no matching provision, so coverage lists it in
+    ``missing_from_provisions``. Its source is the page that shows the run
+    expects the chapter: the landing page, or the chapter's own unusable page.
+    """
+    if not item.source_path or not item.sha256:
+        raise ValueError(f"gap for {item.citation_path} requires a source path and sha256")
+    if item.citation_path in seen:
+        return
+    seen.add(item.citation_path)
+    items.append(item)
+
+
+def _chapter_gap_item(
+    chapter: OregonOrsChapter,
+    *,
+    source_url: str,
+    source_path: str | None,
+    sha256: str | None,
+    source_year: int,
+) -> SourceInventoryItem:
+    """A chapter the run selected but could not read from its page."""
+    parent_citation_path = (
+        _canonical_citation_path(chapter.parent_citation_path)
+        if chapter.parent_citation_path is not None
+        else None
+    )
+    return SourceInventoryItem(
+        citation_path=_canonical_citation_path(chapter.citation_path),
+        source_url=source_url,
+        source_path=source_path,
+        source_format=OREGON_ORS_SOURCE_FORMAT,
+        sha256=sha256,
+        metadata={
+            "kind": "chapter",
+            "chapter": chapter.chapter,
+            "title": chapter.title_number,
+            "source_year": source_year,
+            "parent_citation_path": parent_citation_path,
+            "heading": chapter.heading,
+            "source_id": chapter.source_id,
+        },
+    )
 
 
 def _append_record(
@@ -941,6 +1080,22 @@ def _parse_chapter_heading(texts: Iterable[str]) -> tuple[str, str | None]:
                 text_list[index + 1 :]
             )
     raise ValueError("Oregon ORS chapter page is missing a chapter heading")
+
+
+def _is_former_provisions_chapter(texts: Iterable[str]) -> bool:
+    """Whether the page's own chapter heading marks a chapter of former provisions.
+
+    Reads the same heading line as ``_parse_chapter_heading``: the first line
+    in any of the four heading forms.
+    """
+    for text in texts:
+        if _CHAPTER_RE.match(text) or _CHAPTER_DASH_ONLY_RE.match(text):
+            return False
+        if _FORMER_CHAPTER_RE.match(text):
+            return True
+        if _CHAPTER_NUMBER_ONLY_RE.match(text):
+            return False
+    return False
 
 
 def _next_heading_text(texts: Iterable[str]) -> str | None:
@@ -1128,7 +1283,7 @@ def _references_to(text: str, self_section: str) -> tuple[str, ...]:
 
 
 def _download_oregon_page(url: str) -> bytes:
-    last_error: Exception | None = None
+    last_error: requests.RequestException | None = None
     for attempt in range(2):
         try:
             response = requests.get(
@@ -1142,7 +1297,11 @@ def _download_oregon_page(url: str) -> bytes:
             last_error = exc
             if attempt == 0:
                 time.sleep(0.5)
-    raise ValueError(f"failed to fetch Oregon source page {url}: {last_error}")
+    message = f"failed to fetch Oregon source page {url}: {last_error}"
+    answer = last_error.response if last_error is not None else None
+    if answer is not None and answer.status_code in (404, 410):
+        raise _OregonPageNotFoundError(message)
+    raise ValueError(message)
 
 
 def _source_dir_file(source_root: Path, relative_path: str) -> Path | None:
