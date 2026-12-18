@@ -1,0 +1,20 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-ny-guidance-governor-governor-hochul-announces-inflation-refund-checks-400-coming-fall-82-million-hou
+  jurisdiction: us-ny
+  document_class: guidance
+  title: NY 2025 inflation refund checks
+  source_url: https://www.governor.ny.gov/news/governor-hochul-announces-inflation-refund-checks-400-coming-fall-82-million-households-across
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ny/guidance/governor/governor-hochul-announces-inflation-refund-checks-400-coming-fall-82-million-hou
+  metadata:
+    primary_source: true
+    source_authority: Office of the Governor of New York
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://www.tax.ny.gov/pit/inflation-refund-checks.htm
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

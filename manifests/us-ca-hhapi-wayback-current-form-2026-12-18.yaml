@@ -1,0 +1,22 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-ca-form-san-francisco-hsa-form-wfc-ty24-english-1.24.25
+  jurisdiction: us-ca
+  document_class: form
+  title: TY2024
+  source_url: https://sfhsa.org/sites/default/files/media/document/2025-01/form_wfc_ty24_english_1.24.25.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/form/san-francisco-hsa/form-wfc-ty24-english-1.24.25
+  metadata:
+    primary_source: true
+    source_authority: San Francisco Human Services Agency
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://www.sfhsa.org/sites/default/files/media/document/2023-01/form_wfc_ty22_eng_code41.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

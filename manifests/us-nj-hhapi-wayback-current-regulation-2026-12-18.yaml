@@ -1,0 +1,22 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-nj-regulation-dhs-njac-10-70-medically-needy-program
+  jurisdiction: us-nj
+  document_class: regulation
+  title: N.J.A.C. 10:70 Medically Needy Program rule
+  source_url: https://nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_70%20MEDICALLY%20NEEDY%20PROGRAM.PDF
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/regulation/dhs/njac-10-70-medically-needy-program
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Department of Human Services (official rule text, N.J.A.C. 10:70)
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://www.nj.gov/humanservices/dmahs/clients/medicaid/medically_needy_fact_sheet.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
