@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/guidance/2026-12-18-hhapi-allstates.json", "sha256": "79fc404658ecdb75e86ceca34f818574b55f475639415e6d3abec005d0e5f9cc", "size": 326},
+    {"path": "data/corpus/inventory/us-sc/guidance/2026-12-18-hhapi-allstates.json", "sha256": "03606745bcf9ffa5212f1b5e586944c5300c009032f909f4fdbb45588d63dd87", "size": 3391},
+    {"path": "data/corpus/provisions/us-sc/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "99be5ee3b8fadce3f41a0f850529d6a04627bf200461b9106eec8a9e034cae01", "size": 19374},
+    {"path": "data/corpus/sources/us-sc/guidance/2026-12-18-hhapi-allstates/official-documents/us-sc-guidance-sde-proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo.html", "sha256": "73ed785739871ff277b058f1b86db8049e486aac5aeb12ed26f173e97ed5a73f", "size": 122830}
+  ]
+}

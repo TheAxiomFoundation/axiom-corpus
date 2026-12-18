@@ -175,3 +175,27 @@ Four scopes: `us-co/guidance` (General Assembly bill pages HB22-1414, HB24-1134,
 
 - The CA and TX local locks were dropped and signed again after these additions (the two San Mateo documents now have the paths `media-153295` and `media-156974`).
 - Citation-path ratchet for the local, archive-live and state-extra batches: block_n 106052 → 106243, page_n 190311 → 191528.
+
+
+## All-states batch (2026-12-18-hhapi-allstates)
+
+Scope rule: a state-prefixed output keeps its own state; a federal or federal-state program output (Medicaid, SNAP, TANF, SSI, school meals) takes every state whose sources PolicyEngine-US cites for it. This rule added 354 missing documents to the round-2 count.
+
+- Ingested: 261 documents in 116 scopes (25,319 provisions), signed, locked and uploaded to R2. Medicaid SPAs and 1115 documents go to `us-XX/policy/cms/...`, FNS ABAWD waiver responses to `us/guidance/usda/fns/...`, state documents to `us-XX/{statute,regulation,manual,guidance,form,rulemaking,policy}/<agency>/<document>`.
+- Five scanned PDFs (four SPAs and the LACDA utility allowance schedule) use `force_ocr`.
+- Not ingested: 93 documents.
+  - archive copy only: 24
+  - publisher blocks the fetcher: 17
+  - secondary copy: 14
+  - same live page as another archive snapshot in this list: 6
+  - covered by open PR #763: 3
+  - data series: 2
+  - secondary publisher: 1
+  - publisher does not answer: 1
+  - official page not found: 1
+  - publisher unknown: 1
+  - too broad: 1
+  - JavaScript-only or navigation-only page with no document text: 7
+  - TLS certificate chain the fetcher cannot verify (ilga.gov JCAR, cga.ct.gov, cn.nysed.gov): 7 documents in three scopes, dropped; publisher timeouts (medicaid.ms.gov, dhr.state.md.us) and a dead host (dpw.state.pa.us): 8 documents; the extraction was not retried with TLS verification turned off.
+- Content check: 17 navigation blocks in 8 HTML scopes, recorded in `manifests/release-content-baseline.json`; each of those documents also holds its text.
+- Ratchet: block_n 106243 -> 109967, page_n 191528 -> 212843 (local count plus the 6 block-N and 1,034 page-N paths of the 66 locked files that are absent on this machine).

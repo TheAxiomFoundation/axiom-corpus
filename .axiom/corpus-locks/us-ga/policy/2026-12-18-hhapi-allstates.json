@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ga",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ga/policy/2026-12-18-hhapi-allstates.json", "sha256": "c7a7ce647d9d4dea776f47a3b6121a80eef9912bca84ece3e64478321d30cdf4", "size": 324},
+    {"path": "data/corpus/inventory/us-ga/policy/2026-12-18-hhapi-allstates.json", "sha256": "e5c3052b195f368c41381e2348a205e5bb73b6b57fe93ab3f0f3d8605bfd2f7e", "size": 9498},
+    {"path": "data/corpus/provisions/us-ga/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "678ead41398f64484b4f5b5519ee9f4fb64c6640a58f93ea6f0520748f4b34f0", "size": 21742},
+    {"path": "data/corpus/sources/us-ga/policy/2026-12-18-hhapi-allstates/official-documents/us-ga-policy-cms-medicaid-state-plan-spa-ga-22-005-approval-document.pdf", "sha256": "4f87b61062b1eeeff8c733763aa169114817d2ed8d766384491e053f42185ce7", "size": 982969}
+  ]
+}

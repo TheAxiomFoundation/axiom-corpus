@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "4845fc8dc2b77b13eccf35c33e68fb876c8e6f0bf21408ffc2694f94fe769e3c"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "e648f83f118028c023b29f1922e0cb569cfa1a193047f2727a829986c8a015b9"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "1f0a51060a50fabd7f6c6d816464918ef13701d00a555320f3a55f9c9a40a90e"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/statute/2026-12-18-hhapi-allstates/official-documents/us-ne-statute-legislature-lb966.pdf",
+      "sha256": "1c3be5b6dd2ca63812a0c03a5cb661857e579d30baab93eb4b0e998bc09d238b"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/statute/2026-12-18-hhapi-allstates/official-documents/us-ne-statute-legislature-statutes-79-10-139.03.html",
+      "sha256": "8ee345993ee460f982a41063e86d3775b410f9b753217b092710dbd1deff6989"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ne-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:29:31.187900+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "rWAK3BGoFHp7Y7TxEKDdBqojtosleuxCZC7YLsd735brWUzeTfNMZitIt7SXcZaMAq3YmltWAEyvUjtbGS2PBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

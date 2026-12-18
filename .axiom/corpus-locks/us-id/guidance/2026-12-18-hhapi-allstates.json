@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-id",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-id/guidance/2026-12-18-hhapi-allstates.json", "sha256": "46c6f19b17dbb6c2f3c8d4024fa4a8d3bb07ee346af192b223da459942ea5f6c", "size": 326},
+    {"path": "data/corpus/inventory/us-id/guidance/2026-12-18-hhapi-allstates.json", "sha256": "82d8542c1f47ba7774da3edd2bb8b5dc59a144db2a4e7a635bef5bfe66c6367d", "size": 8084},
+    {"path": "data/corpus/provisions/us-id/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "84db4950ac8ab51fc18d5e77d47859499b291f032afe2ef234c27cfd357640ff", "size": 14285},
+    {"path": "data/corpus/sources/us-id/guidance/2026-12-18-hhapi-allstates/official-documents/us-id-guidance-dhw-medicaid-program-income-limits.html", "sha256": "b4de9462242c3f2751e7351b55a5c5e9bbaa834910d9dbdbbc1ffb5d5d1109ec", "size": 182774}
+  ]
+}

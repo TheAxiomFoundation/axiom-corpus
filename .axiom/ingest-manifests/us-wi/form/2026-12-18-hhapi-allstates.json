@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/form/2026-12-18-hhapi-allstates.json",
+      "sha256": "41932e120f6172ccde45fbbd49bc2dd46267a196feefbb883d646fc6fdf4f24d"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/form/2026-12-18-hhapi-allstates.json",
+      "sha256": "2508dbf68d2c091a9926f5560969047e42629d6c681dbf595f50f7c519bdd30c"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/form/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "dcbad3ad7402eb19404156b4dd1a0a96ff309d2e96db5cd256b287c2ebe3d32d"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/form/2026-12-18-hhapi-allstates/official-documents/us-wi-form-dor-2024-schedule2440wf.pdf",
+      "sha256": "053c8a8e3d74d0c46f7514153f550123f91014e6c1cf85b65ed0eb625b2eaa7b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-wi-hhapi-allstates-form-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-18T19:34:18.879570+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "F2JMRsEC0zqOLAkpMfqHFCcrpDRoYUy4B74CzmEz1ocOqbLsvu8Ja8h6fJVm5FoSUMkoapvJ/foWxa+FsfDgAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/policy/2026-12-18-hhapi-allstates.json", "sha256": "8c9e05aa16f1ef893522b4339e09c53e1e6d67688e0a9f78e9e52db57ce9a588", "size": 324},
+    {"path": "data/corpus/inventory/us-mt/policy/2026-12-18-hhapi-allstates.json", "sha256": "e5dfae0328e56588c6194ef2fae2eb53f1dab09fbf6886baa79ee7e6619d5e49", "size": 10826},
+    {"path": "data/corpus/provisions/us-mt/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "2bf7ad10e4fe58ff204a2ce952611d3b5ecee434f40fd660208ec156cdefabaa", "size": 50656},
+    {"path": "data/corpus/sources/us-mt/policy/2026-12-18-hhapi-allstates/official-documents/us-mt-policy-cms-medicaid-state-plan-spa-mt-23-0018-approval-document.pdf", "sha256": "06dc9e6e77b0b53f976a30c449ce788f3286b3290d229d8c0cf54e5130fb22b0", "size": 376915}
+  ]
+}

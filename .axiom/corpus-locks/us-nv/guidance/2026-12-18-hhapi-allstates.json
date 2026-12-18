@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nv",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nv/guidance/2026-12-18-hhapi-allstates.json", "sha256": "5b2a37f77a79efc0c0aa4ac0b657e4a26ac5e46b9d8f8d79f3b7137039ff12a4", "size": 329},
+    {"path": "data/corpus/inventory/us-nv/guidance/2026-12-18-hhapi-allstates.json", "sha256": "6c5fafa36fbe83abd23947685298c3452135673eb151f45af07a68c325ef81d4", "size": 14510},
+    {"path": "data/corpus/provisions/us-nv/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "d1b593e0e907ef95caaac16228b22d7d2eca18f82790a85f13ec3e437ffd0de7", "size": 33819},
+    {"path": "data/corpus/sources/us-nv/guidance/2026-12-18-hhapi-allstates/official-documents/us-nv-guidance-nda-food-and-nutrition-board-report-06-04-2024.pdf", "sha256": "c96b4e9d7b6b140914ae0e2b26a8914a9056e091b2e5615bb17d6b98a4974c21", "size": 280510},
+    {"path": "data/corpus/sources/us-nv/guidance/2026-12-18-hhapi-allstates/official-documents/us-nv-guidance-nda-food-and-nutrition-board-report-20230831.pdf", "sha256": "b40c21bc5b2c235a6f28226da21a3524d41ae3141b77d287c66ddec8d4ac2378", "size": 264910},
+    {"path": "data/corpus/sources/us-nv/guidance/2026-12-18-hhapi-allstates/official-documents/us-nv-guidance-nda-students-in-nevada-won-t-worry-about-school-meals-next-year.html", "sha256": "a1ea9c7086b118c9e411815689270168ef2a54342bbdff889e97f7b3ff53b9a2", "size": 86812}
+  ]
+}

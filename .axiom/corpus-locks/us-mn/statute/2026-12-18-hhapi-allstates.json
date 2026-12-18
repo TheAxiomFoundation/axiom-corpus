@@ -1,0 +1,23 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mn",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-mn/statute/2026-12-18-hhapi-allstates.json", "sha256": "be56752be090751bb89b5241e31afd69736d970ea47c937f70b82da7f531b9d2", "size": 334},
+    {"path": "data/corpus/inventory/us-mn/statute/2026-12-18-hhapi-allstates.json", "sha256": "53dbe065e8295eaa06db44e0fa1912d7555bfa00a653248b8240501497e9b8e5", "size": 4304878},
+    {"path": "data/corpus/provisions/us-mn/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "744d0e6b7b4b6457109d68a5715e6f4d21039b087c7cfc59d380190b1656e11f", "size": 11400192},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-2000-0-488.html", "sha256": "bf5660245c810b1693653afa058b420a6a768a4a07429e6273d0860f8708fff2", "size": 680072},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-2003-1-session-law-chapter-9.html", "sha256": "9fdbae312d0ad215c7ce5517df61a55544f353b7e4c9a4234282356893889d48", "size": 571269},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-2014-0-session-law-chapter-312.html", "sha256": "05cd19473f0531afc9bbdc6b1eef0bf4aa414bfc828f33c17a9dfc4b2d06c666", "size": 3194080},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-2014-cite-124d.111.html", "sha256": "87d23012bdde033b442fff973778a50df549805e0b3fdd20460ca9f1cdd36c6a", "size": 76094},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-2014-cite-124d.1158.html", "sha256": "0feab0e7f8d00226d65e0860faebc59ec7686f2c13b8feac7a40fa81c3cc0e95", "size": 66593},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-2017-1-session-law-chapter-6.html", "sha256": "3886d38071947f6e0d69f71d2c157ca4309e6a10a7dac04b3e500ba2e621498f", "size": 3474626},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-2019-1-session-law-chapter-9.html", "sha256": "bf03ca16e1e1dada0f366ebd8f49cc44ad921c29797104b612b82736846f3f9f", "size": 3307191},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-2023-0-session-law-chapter-18.html", "sha256": "abf6c689582213265a9f87b85fec47d2e0fcf8c524f2a946f8ab03f05b6828eb", "size": 101251},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-cite-124d.111.html", "sha256": "829c32708acd8e8022059a8adba4cec1471ad8d1ece93f43aa7f72852186538a", "size": 88954},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-cite-256b.056.html", "sha256": "dc9493bff8727ba7d569f0a6b3fed59093acdfc505f544cb83a2cce8e9151b53", "size": 150059},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-cite-256b.057.html", "sha256": "6a6d5e29589e897ee0c2bd9edfef8f4701925dc04710ee5bb1f8cc8e4465dbdf", "size": 101396},
+    {"path": "data/corpus/sources/us-mn/statute/2026-12-18-hhapi-allstates/official-documents/us-mn-statute-revisor-cite-645.02.html", "sha256": "2125b422d452389c93bda0354ba1537067919a94cd836bf7d047cc6ae8fe071b", "size": 62571}
+  ]
+}

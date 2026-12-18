@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-dc/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "e381f09a545ec25c5aa3ef6be29b20bbf9f0662ec7c940d230ab7a35e23a30b4"
+    },
+    {
+      "path": "data/corpus/inventory/us-dc/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "b015a2ad97a3a3dcca4f5097d40d44db432cbcd614de2b4dc1088b87a2746289"
+    },
+    {
+      "path": "data/corpus/provisions/us-dc/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "a7f178bcd44ff61996090494ec200168e52f228318ee10caeae235aa914c8ebb"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/guidance/2026-12-18-hhapi-allstates/official-documents/us-dc-guidance-dhcf-16-non-magi-spend-down-notice.pdf",
+      "sha256": "adafb7f65cd63f15066467ee655f1b129a64da2a9523c0fa462e65f0250cc8a9"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/guidance/2026-12-18-hhapi-allstates/official-documents/us-dc-guidance-dhcf-spend-down-fact-sheet.pdf",
+      "sha256": "768fb8abf9f908da7443a2419aaa984ea83ed3ac294d6b232de63e481f5cf242"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-dc-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:24:06.427826+00:00",
+  "jurisdiction": "us-dc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "J5EgZXGP7zC8TmHDQAvPvVL3GjANFT7UQdcim6JFU0zk53rX+7N9TpbydX2Rx1Wz6eCLzKW4sOXsNfNCJuy3BQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

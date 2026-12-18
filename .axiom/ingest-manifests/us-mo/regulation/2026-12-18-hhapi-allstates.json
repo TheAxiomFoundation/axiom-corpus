@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "e29ad1bfbcd6f41ecd4c17782f9218cbd5a33ac5c5d64c13307d669e9138ca73"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "fa8121f48eb5a4916b581ef7082b19aff9a372c887de67751b23ae6c6ebb9915"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/regulation/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "d35dc4b2302525555dff74dcd0896a5a6645026895d4e282d1f8f1c8a7fb70ef"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/regulation/2026-12-18-hhapi-allstates/official-documents/us-mo-regulation-csr-13c40-2.pdf",
+      "sha256": "16c970b314df26b0c3b2efe152b8ef4c1f96d4f711421b2bdf6c435245e55bdc"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/regulation/2026-12-18-hhapi-allstates/official-documents/us-mo-regulation-csr-13c40-8.pdf",
+      "sha256": "31a93cdd0c239154ce1ad324f0533b6c22e5448d596d9bb622508d37b435736b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-mo-hhapi-allstates-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 54,
+    "missing_count": 0,
+    "provision_count": 54,
+    "source_count": 54
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T19:28:16.145426+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "L9zJusfy7asKLkiZGzZQo36y52bL2WYM0dqCikKhGTOz8g7tcsQVJZ40Mp1V2elhKVVQrXzlH+qyvnVUm4MOCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

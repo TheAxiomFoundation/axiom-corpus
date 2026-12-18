@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ia/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "5264ea17de9bcf178dbcc875272d0dd31f9c89afcbfdb820fbf9227c62e7da45"
+    },
+    {
+      "path": "data/corpus/inventory/us-ia/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "1269bbb3c2c0c658542b6f400368408f8bccf9abb38fd39863979a4df03fd8f1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ia/regulation/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "a61753483c758ab8e1a1d854531c5084d11212b55f3a346f303aa078fbcb60e9"
+    },
+    {
+      "path": "data/corpus/sources/us-ia/regulation/2026-12-18-hhapi-allstates/official-documents/us-ia-regulation-iac-441.75.pdf",
+      "sha256": "c5a9f3142429c556bd3029dd9b40d4e20e41364259aeecffc37af2dca29b376f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ia-hhapi-allstates-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 87,
+    "missing_count": 0,
+    "provision_count": 87,
+    "source_count": 87
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T19:25:39.858970+00:00",
+  "jurisdiction": "us-ia",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "tdn84wtehaX7vo0wjED+xBoPkGEHLlDE395C7EhZTz/0eHuOD0JQuJbNWKX3ZzQdot6lNe2oCn0ntGFUIFZcBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nd",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nd/guidance/2026-12-18-hhapi-allstates.json", "sha256": "8bce916448b3a8e7a956bcae08fd5329ec609295342a2d6efca238687a40d53e", "size": 329},
+    {"path": "data/corpus/inventory/us-nd/guidance/2026-12-18-hhapi-allstates.json", "sha256": "0496e4f40aa1a14bd0da3f1e7dc1de1c49fc16e63f254aaa10f82d96dd66dff6", "size": 30314},
+    {"path": "data/corpus/provisions/us-nd/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "d7748bf81fa33e63bc7ff3104909453ba39310045aa5712810eab64949170835", "size": 49207},
+    {"path": "data/corpus/sources/us-nd/guidance/2026-12-18-hhapi-allstates/official-documents/us-nd-guidance-dpi-applicationdeterminationvisual2526.pdf", "sha256": "597eebbefa030fd123e40bee256ee8277c65be51e619311a774d558f4d448714", "size": 248345},
+    {"path": "data/corpus/sources/us-nd/guidance/2026-12-18-hhapi-allstates/official-documents/us-nd-guidance-dpi-state-free-webinar-6152023.pdf", "sha256": "fc9fcf4b3abffce69c8a3a2df7ae63389e1200af0d6de7bfe127b9e62659ddff", "size": 699957}
+  ]
+}
