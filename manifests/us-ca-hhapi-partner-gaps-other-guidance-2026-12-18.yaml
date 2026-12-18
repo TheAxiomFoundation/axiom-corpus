@@ -1,0 +1,105 @@
+# Household-API partner demand gaps, state batch other (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-ca-guidance-cdss-ssp-ssi-ssp-monthly-payment-amounts-2026
+  jurisdiction: us-ca
+  document_class: guidance
+  title: SSI/SSP monthly payment amounts, 2026 (CDSS)
+  source_url: https://www.cdss.ca.gov/Portals/13/SHD/ParaRegIndex/SSI%20Monthly%20Payment%20Amounts%202026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ca/guidance/cdss/ssp/ssi-ssp-monthly-payment-amounts-2026
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-cdss-acin-2019-i-23-19
+  jurisdiction: us-ca
+  document_class: guidance
+  title: CDSS All County Information Notice I-23-19
+  source_url: https://www.cdss.ca.gov/Portals/9/ACIN/2019/I-23_19.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2019-04-01'
+  citation_path: us-ca/guidance/cdss/acin-2019-i-23-19
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-cdss-acin-2022-i-71-22
+  jurisdiction: us-ca
+  document_class: guidance
+  title: CDSS All County Information Notice I-71-22
+  source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2022/I-71_22.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-10-01'
+  citation_path: us-ca/guidance/cdss/acin-2022-i-71-22
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-cdss-acin-2025-i-59-25
+  jurisdiction: us-ca
+  document_class: guidance
+  title: CDSS All County Information Notice I-59-25
+  source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2025/I-59_25.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-09-01'
+  citation_path: us-ca/guidance/cdss/acin-2025-i-59-25
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-cdss-acl-2021-21-123
+  jurisdiction: us-ca
+  document_class: guidance
+  title: CDSS All County Letter 21-123
+  source_url: https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2021/21-123.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-10-01'
+  citation_path: us-ca/guidance/cdss/acl-2021-21-123
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-edd-de-231eb
+  jurisdiction: us-ca
+  document_class: guidance
+  title: EDD DE 231EB information sheet
+  source_url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de231eb.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/edd/de-231eb
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Employment Development Department
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

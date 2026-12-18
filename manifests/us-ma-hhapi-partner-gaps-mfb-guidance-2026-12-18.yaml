@@ -1,0 +1,276 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-ma-guidance-budget-fy25-outside-section-44
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'FY2025 budget outside section 44: repeal of deduction of interest from savings in Massachusetts banks'
+  source_url: https://budget.digital.mass.gov/govbudget/fy25/outside-section/section-44-repeal-deduction-of-interest-from-savings-in-massachusetts-banks-1
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2024-07-01'
+  citation_path: us-ma/guidance/budget/fy25-outside-section-44
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Executive Office for Administration and Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-budget-fy25-tax-expenditure-1-624
+  jurisdiction: us-ma
+  document_class: guidance
+  title: FY2025 tax expenditure budget item 1.624 (personal income tax credit)
+  source_url: https://budget.digital.mass.gov/govbudget/fy25/tax-expenditure-budget/personal-income-tax/credits-against-tax/1-624
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2024-07-01'
+  citation_path: us-ma/guidance/budget/fy25-tax-expenditure-1-624
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Executive Office for Administration and Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-december-2025-ccfa-policy-and-procedure-slides
+  jurisdiction: us-ma
+  document_class: guidance
+  title: EEC CCFA policy and procedure slides, December 2025
+  source_url: https://www.mass.gov/doc/december-2025-ccfa-policy-and-procedure-slides/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-12-01'
+  citation_path: us-ma/guidance/mass-gov/december-2025-ccfa-policy-and-procedure-slides
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-eecccfa-26-02center-based-fy26-rate-increaseadvisory
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'EEC CCFA 26-02: center-based FY26 rate increase advisory'
+  source_url: https://www.mass.gov/doc/eecccfa-26-02center-based-fy26-rate-increaseadvisory/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-07-01'
+  citation_path: us-ma/guidance/mass-gov/eecccfa-26-02center-based-fy26-rate-increaseadvisory
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-eecccfa-26-03fcc-fy26-rate-increaseadvisory
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'EEC CCFA 26-03: family child care FY26 rate increase advisory'
+  source_url: https://www.mass.gov/doc/eecccfa-26-03fcc-fy26-rate-increaseadvisory/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-07-01'
+  citation_path: us-ma/guidance/mass-gov/eecccfa-26-03fcc-fy26-rate-increaseadvisory
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-eecfy26-rate-increase-chart
+  jurisdiction: us-ma
+  document_class: guidance
+  title: EEC FY26 rate increase chart
+  source_url: https://www.mass.gov/doc/eecfy26-rate-increase-chart/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-07-01'
+  citation_path: us-ma/guidance/mass-gov/eecfy26-rate-increase-chart
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-eecfy26-rate-increase-rate-chart
+  jurisdiction: us-ma
+  document_class: guidance
+  title: EEC FY26 rate increase rate chart
+  source_url: https://www.mass.gov/doc/eecfy26-rate-increase-rate-chart/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-07-01'
+  citation_path: us-ma/guidance/mass-gov/eecfy26-rate-increase-rate-chart
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates
+  jurisdiction: us-ma
+  document_class: guidance
+  title: EEC motion to approve FY27 rate increases to informal child care rates
+  source_url: https://www.mass.gov/doc/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-07-01'
+  citation_path: us-ma/guidance/mass-gov/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-parent-fee-chart-fy2026
+  jurisdiction: us-ma
+  document_class: guidance
+  title: EEC parent fee chart FY2026
+  source_url: https://www.mass.gov/doc/parent-fee-chart-fy2026/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-07-01'
+  citation_path: us-ma/guidance/mass-gov/parent-fee-chart-fy2026
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-tafdc-and-eaedc-benefit-increase-report
+  jurisdiction: us-ma
+  document_class: guidance
+  title: DTA TAFDC and EAEDC benefit increase report
+  source_url: https://www.mass.gov/doc/tafdc-and-eaedc-benefit-increase-report/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mass-gov/tafdc-and-eaedc-benefit-increase-report
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-tafdc-consolidated-report-march-2022
+  jurisdiction: us-ma
+  document_class: guidance
+  title: DTA TAFDC consolidated report, March 2022
+  source_url: https://www.mass.gov/doc/tafdc-consolidated-report-march-2022/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-03-01'
+  citation_path: us-ma/guidance/mass-gov/tafdc-consolidated-report-march-2022
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-transitional-aid-to-families-with-dependent-children-tafdc
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Transitional Aid to Families with Dependent Children (TAFDC)
+  source_url: https://www.mass.gov/how-to/transitional-aid-to-families-with-dependent-children-tafdc
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mass-gov/transitional-aid-to-families-with-dependent-children-tafdc
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-emergency-aid-to-the-elderly-disabled-and-children-eaedc-grant-calculation
+  jurisdiction: us-ma
+  document_class: guidance
+  title: EAEDC grant calculation
+  source_url: https://www.mass.gov/lists/emergency-aid-to-the-elderly-disabled-and-children-eaedc-grant-calculation
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mass-gov/emergency-aid-to-the-elderly-disabled-and-children-eaedc-grant-calculation
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mass-gov-emergency-aid-to-the-elderly-disabled-and-children-eaedc-living-arrangement
+  jurisdiction: us-ma
+  document_class: guidance
+  title: EAEDC living arrangement
+  source_url: https://www.mass.gov/lists/emergency-aid-to-the-elderly-disabled-and-children-eaedc-living-arrangement
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mass-gov/emergency-aid-to-the-elderly-disabled-and-children-eaedc-living-arrangement
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-dor-tir-23-5
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'TIR 23-5: Chapter 62 conformity to the 2022 Internal Revenue Code'
+  source_url: https://www.mass.gov/technical-information-release/tir-23-5-chapter-62-conformity-to-select-provisions-of-the-2022-internal-revenue-code
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2023-04-01'
+  citation_path: us-ma/guidance/dor/tir-23-5
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-dor-tir-24-14
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'TIR 24-14: tax provisions in the FY2025 budget'
+  source_url: https://www.mass.gov/technical-information-release/tir-24-14-tax-provisions-in-the-fiscal-year-2025-budget
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us-ma/guidance/dor/tir-24-14
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-dor-tir-26-4
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'TIR 26-4: Massachusetts conformity to provisions of Public Law 119-21'
+  source_url: https://www.mass.gov/technical-information-release/tir-26-4-massachusetts-conformity-to-certain-provisions-in-public-law-no-119-21
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-03-01'
+  citation_path: us-ma/guidance/dor/tir-26-4
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

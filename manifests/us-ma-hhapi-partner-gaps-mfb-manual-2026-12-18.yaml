@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-ma-manual-dta-olg-transmittal-2025-10
+  jurisdiction: us-ma
+  document_class: manual
+  title: DTA Online Guide transmittal 2025-10
+  source_url: https://eohhs.ehs.state.ma.us/DTA/PolicyOnline/olg%20docs/OLGTM/2025/10.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-10-01'
+  citation_path: us-ma/manual/dta/olg/transmittal-2025-10
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
