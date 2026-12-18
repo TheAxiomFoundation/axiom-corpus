@@ -224,12 +224,11 @@ _OCR_STATS = OcrStats()
 
 
 def install_ocr_cache(cache_dir: Path) -> None:
-    """Cache Tesseract output by the exact rendered page image, language and mode.
+    """Cache OCR by the exact rendered page image and recognition settings.
 
     The key is the SHA-256 of the pixmap the OCR step renders (its size, channel
-    count and samples) together with the dpi, language and page segmentation
-    mode, so a cached text is only ever reused for byte-identical input to
-    Tesseract. It only saves time across the control and successor builds.
+    count and samples) together with DPI, language, segmentation mode and
+    orientation correction. It only saves time across the control and successor builds.
     """
     import axiom_corpus.corpus.documents as documents
 
@@ -240,9 +239,12 @@ def install_ocr_cache(cache_dir: Path) -> None:
         dpi = documents._pdf_ocr_dpi(extraction)
         language = str(extraction.get("ocr_language") or "eng")
         psm = extraction.get("ocr_psm")
+        orientation = documents._pdf_ocr_orientation(extraction)
         pixmap = page.get_pixmap(dpi=dpi, alpha=False)
         digest = hashlib.sha256()
-        digest.update(f"{pixmap.width}x{pixmap.height}x{pixmap.n}|{dpi}|{language}|{psm}|".encode())
+        digest.update(
+            f"{pixmap.width}x{pixmap.height}x{pixmap.n}|{dpi}|{language}|{psm}|{orientation}|".encode()
+        )
         digest.update(pixmap.samples)
         name = digest.hexdigest()
         path = cache_dir / name[:2] / f"{name}.txt"
