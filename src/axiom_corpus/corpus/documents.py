@@ -6078,6 +6078,7 @@ def _extract_html_blocks(
             heading,
             _join_html_text_parts(parts),
             declared=declared.drops(heading_node, nodes),
+            source_heading=heading_node is not None,
         )
         parts = []
         nodes = []
@@ -6116,7 +6117,7 @@ def _extract_html_blocks(
         nodes.append(node)
     flush()
     if blocks.position and read_text_outside_pre:
-        return blocks.kept()
+        return blocks.kept(page_region)
     page_region.read_whole_root(root, extraction=extraction)
     # The root fallback numbers its one block afresh: the ``pre`` blocks the walk
     # numbered are replaced, not kept.
@@ -6128,7 +6129,7 @@ def _extract_html_blocks(
         _html_root_text(root),
         declared=declared.drops(None, [root]),
     )
-    return blocks.kept()
+    return blocks.kept(page_region)
 
 
 class _DeclaredNavigation:
@@ -6228,21 +6229,34 @@ class _PositionalBlocks:
         self.label_title = label_title
         self.position = 0
         self._kept: list[_DocumentBlock] = []
+        self._navigation_text: list[str] = []
 
-    def add(self, heading: str | None, body: str, *, declared: bool = False) -> None:
+    def add(
+        self,
+        heading: str | None,
+        body: str,
+        *,
+        declared: bool = False,
+        source_heading: bool = False,
+    ) -> None:
         """Number a non-empty block; drop it when ``declared`` (the manifest names it
         navigation, ``_DeclaredNavigation``) or when it is the page's navigation."""
         if not body:
             return
         self.position += 1
-        if declared:
-            return
-        if self.navigation and is_navigation_block(
-            body,
-            self.navigation,
-            heading=heading,
-            label=f"{self.label_title} {self.position}",
+        if declared or (
+            self.navigation
+            and is_navigation_block(
+                body,
+                self.navigation,
+                heading=heading,
+                label=f"{self.label_title} {self.position}",
+            )
         ):
+            # A page or manifest title is a label, not text from the region.
+            if source_heading and heading:
+                self._navigation_text.append(heading)
+            self._navigation_text.append(body)
             return
         self._kept.append(
             _DocumentBlock(
@@ -6254,7 +6268,12 @@ class _PositionalBlocks:
             )
         )
 
-    def kept(self) -> tuple[_DocumentBlock, ...]:
+    def kept(self, page_region: _HtmlRegion | None) -> tuple[_DocumentBlock, ...]:
+        # Only the final walk owns these drops. A pre-only walk may be replaced
+        # by the root fallback, and WebWorks records its region after the walk.
+        if page_region is not None and page_region.region is not None:
+            for text in self._navigation_text:
+                page_region.region.drop(text, read=True)
         return tuple(self._kept)
 
 
@@ -7137,6 +7156,7 @@ def _extract_webworks_html_blocks(
             heading,
             _normalize_text("\n\n".join(parts)),
             declared=declared is not None and declared.drops(heading_node, nodes),
+            source_heading=heading_node is not None,
         )
         parts = []
         nodes = []
@@ -7155,7 +7175,7 @@ def _extract_webworks_html_blocks(
     flush()
     if blocks.position and page_region is not None:
         page_region.read_nodes(_REGION_HTML_WEBWORKS_PAGE, (page,))
-    return blocks.kept() if blocks.position else None
+    return blocks.kept(page_region) if blocks.position else None
 
 
 def _is_webworks_content_node(node: Tag) -> bool:

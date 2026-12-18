@@ -327,6 +327,68 @@ def test_html_br_breaks_page_keeps_all_of_its_selected_text() -> None:
     ]
 
 
+@pytest.mark.parametrize(
+    "selectors",
+    [
+        {"html_navigation_heading_selectors": ["h2.related"]},
+        {"html_navigation_selectors": ["p.related"]},
+    ],
+)
+def test_html_declared_navigation_is_deliberate(selectors: dict[str, Any]) -> None:
+    page = (
+        b"<html><body><main><h2>Eligibility</h2><p>Count wages.</p>"
+        b"<h2 class='related'>Related Policy</h2><p class='related'>See verification rules.</p>"
+        b"<h2>Payments</h2><p>Pay monthly.</p></main></body></html>"
+    )
+    blocks, _, figures = _measure(page, "html", selectors)
+    assert [b.ordinal for b in blocks] == [1, 3]
+    assert figures.deliberately_dropped_words == 5
+    assert figures.region_words == figures.kept_words == 6
+    assert not figures.longest_missing_runs
+
+
+def test_webworks_navigation_is_deliberate() -> None:
+    page = (
+        b"<html><body><div id='page_content'><div class='WebWorks_MiniTOC'>Contents</div>"
+        b"<p class='Heading_1'>608 Hearings</p>"
+        b"<p class='Body_Text'><a href='/a'>Previous Section</a></p>"
+        b"<p class='Body_Text'><a href='/b'>Next Section</a></p>"
+        b"<p class='Body_Text'><a href='/c'>Print</a></p>"
+        b"<p class='Heading_2'>Requests</p><p class='Body_Text'>File promptly.</p>"
+        b"</div></body></html>"
+    )
+    blocks, _, figures = _measure(page, "html")
+    assert [b.ordinal for b in blocks] == [2]
+    assert figures.deliberately_dropped_words == 8
+    assert figures.region_words == figures.kept_words == 3
+
+
+def test_pre_fallback_uses_only_final_navigation_decision() -> None:
+    page = b"<html><body><main><h2>Policy</h2><pre>Count earned income.</pre></main></body></html>"
+    blocks, _, figures = _measure(page, "html", {"html_navigation_heading_selectors": ["h2"]})
+    assert len(blocks) == 1
+    assert figures.deliberately_dropped_words == 0
+    assert figures.region_words == figures.kept_words == 4
+
+
+def test_fallback_navigation_does_not_use_title() -> None:
+    page = (
+        b"<html><head><title>Income</title></head><body><main>"
+        b"<p class='menu'>Home</p><div>Income rules apply.</div></main></body></html>"
+    )
+    blocks, _, figures = _measure(page, "html", {"html_navigation_selectors": [".menu"]})
+    assert blocks == ()
+    assert figures.deliberately_dropped_words == 1
+    assert figures.missing_words == 3
+    assert figures.longest_missing_runs[0].text == "Income rules apply."
+
+    fallback = b"<html><body><main><div><a href='/'>Home</a> <a href='/f'>Forms</a></div></main></body></html>"
+    blocks, _, figures = _measure(fallback, "html")
+    assert blocks == ()
+    assert figures.region_words == 0
+    assert figures.deliberately_dropped_words == 2
+
+
 def test_html_default_tags_beside_bare_statute_text_lose_the_statute() -> None:
     page = (
         b'<html><body><ul><li><a href="/">Statutes</a></li><li><a href="/x">Counties</a></li></ul>'
@@ -338,8 +400,9 @@ def test_html_default_tags_beside_bare_statute_text_lose_the_statute() -> None:
     # Current main discards the link-only navigation block. The bare statute
     # outside the text tags is still missing and must remain visible.
     assert blocks == ()
-    assert (figures.region_words, figures.kept_words) == (14, 0)
-    assert figures.longest_missing_runs[0].words == 14
+    assert figures.deliberately_dropped_words == 2
+    assert (figures.region_words, figures.kept_words) == (12, 0)
+    assert figures.longest_missing_runs[0].words == 12
     assert figures.longest_missing_runs[0].text.endswith("not intended to create an incentive.")
 
 
@@ -944,9 +1007,10 @@ def test_html_figures_are_bounded_and_match_the_parts(parts: list[tuple[str, str
 
     read = [text for tag, text in parts if tag not in {"aside", "nav"}]
     assert region.kind == "html_main_content"
-    assert figures.region_words == sum(_count(text) for text in read)
-    assert figures.deliberately_dropped_words == sum(
-        _count(text) for tag, text in parts if tag in {"aside", "nav"}
+    # A rejected navigation block leaves the region even when it uses a normal tag.
+    assert figures.region_words <= sum(_count(text) for text in read)
+    assert figures.region_words + figures.deliberately_dropped_words == sum(
+        _count(text) for _, text in parts
     )
     assert 0 <= figures.kept_words <= figures.region_words
     assert 0.0 <= figures.coverage <= 1.0
