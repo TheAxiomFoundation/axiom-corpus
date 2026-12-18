@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/manual/2026-12-18-hhapi-state-docs.json",
+      "sha256": "3d61aedbc115af705c7de0591e7d2ab4bfdb7ffa7783cec9d87eda066ff048d6"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/manual/2026-12-18-hhapi-state-docs.json",
+      "sha256": "28d230545464161edda86baf565c336ea02605cf1adf29f834a2f3e150517b8b"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/manual/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "7cb8971d91bcec0570aebba46483228d1d17e2fa79c8fc23a87c2eb5c7552d72"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/manual/2026-12-18-hhapi-state-docs/official-documents/us-nc-manual-dhhs-work-first-efs-wf-06-2025a2.pdf",
+      "sha256": "0846ccfa9bc6c090f9358920f9f8e57fb6f968ec580ea45a75343bd5b9ad4dc6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-nc-hhapi-partner-gaps-mfb-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 76,
+    "missing_count": 0,
+    "provision_count": 76,
+    "source_count": 76
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T18:23:38.013818+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "kDyqNvHs2C8I127/5c0GMGcZq5BxXC48IpLqvFi5Q9uNrhG6xj2SZXDyHL9Pn1gn5EP8VkiMI5j36i+2mrfnDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

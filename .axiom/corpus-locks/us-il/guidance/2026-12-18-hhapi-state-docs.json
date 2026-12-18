@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/guidance/2026-12-18-hhapi-state-docs.json", "sha256": "e618315f0407fdb11bfb0de05f79d926139f2a2fe67ac44e9310cd2e1b00e270", "size": 330},
+    {"path": "data/corpus/inventory/us-il/guidance/2026-12-18-hhapi-state-docs.json", "sha256": "f8748bd211de3f476478bc382f20e3b6db02b8652d607e6ed4da47d76bc51bda", "size": 92722},
+    {"path": "data/corpus/provisions/us-il/guidance/2026-12-18-hhapi-state-docs.jsonl", "sha256": "5f339224411fdf809391d3cb0167e81b578e97719d49d6d474fbec469495a7b9", "size": 264858},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-dhs-page-146077.html", "sha256": "c7e668d0717ad98625b8cff23373724ff97168e75e237f01b54e0c284bac8b68", "size": 39409},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-dhs-page-14876.html", "sha256": "3eae9447da2a1c5cf51080f441b83b2d144aaad5410f6a10755643f4fd08cf39", "size": 9934},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-hfs-demonstration-apps-tci-ccaas.pdf", "sha256": "ac63dfec69efcbb37e07f9dc412aa484dcd12cfae1a1c192ec7eac89c702c891", "size": 620689},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-hfs-family-planning.html", "sha256": "5b9cafdff3dd81ec166f96672da282d3ce36e9a6db5d505eabf1e0e74ddfc06a", "size": 85683},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-hfs-hfsweb004-health-benefits-workers-disabilities.pdf", "sha256": "948b9e9ee5066c9cfa11878b41d011bbb7c7e28f0ed7e1c42a55b1a93e7e9f6b", "size": 75555}
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "505eb51143c803c484fc92ee18420f2d3ba31e4fcace711d49e7d909c13c27c7"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "e350cbb9b6f2378e7bf503a01b92db3d1ae8085c9b8afb78fa52596a1397a362"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/statute/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "2c581e6efa0842504f00ff45459f806d04ac89cfd66747992a14a0a1944072c3"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2006-sb-6386.pdf",
+      "sha256": "c1a5a42b9bd24965f84d7935f68080551af3c56d399e8bff56bf1fbfd4f7f603"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2017-sb-5883.pdf",
+      "sha256": "f6b779dc0a1d2e5611fac7452deba2c37c1c3bdf903f25caafb102967ba8b748"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2021-sb-5092.pdf",
+      "sha256": "192eaaef67dfa3eff0b8fe207bd30b02d8fbd2e8f513518613f19ca2c737ae19"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2022-sb-5693.pdf",
+      "sha256": "1560d5747d13c1fb9fc5f1e717b6ce48f2f14844321fd58851ae0e2952571eff"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2025-sb-5167.pdf",
+      "sha256": "a96cd9da3eb33d653494dd01085fd50348c1ac15167b710c65e2ce8010efa752"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2026-sb-5998.pdf",
+      "sha256": "641dc5ae6dd4c35be44fda0644a871c82489fdc0323f9cfea06172412a89eaf6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-wa-hhapi-partner-gaps-mfb-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4905,
+    "missing_count": 0,
+    "provision_count": 4905,
+    "source_count": 4905
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T18:24:16.838247+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "OdiemU3fE0rbN6pIXYrvExajD+qPp7IIqXnDB32+OF8e/5/YWgdIAnTVdqPfY66B4TYIuotPMLGfLU4ics7GBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

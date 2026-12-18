@@ -142,3 +142,13 @@ Six scopes from the second round: `us/statute` (15 public laws from govinfo, 3,7
 - `content-check` records one `navigation_body` finding in `us/form` (`iw2w3/block-127`, a one-line cross-reference that the IRS page gives under its own heading); the baseline records it.
 - Publisher refusals (HTTP 403 or 404 to the corpus fetcher): the FNS OBBB alien-eligibility memo, the Head Start answer page, SSA `oact/cola/examplemax.html`, the FCC Lifeline and ACP pages. These stay on the outreach list.
 - Citation-path ratchet: block_n 105504 → 105752, page_n 179727 → 183147.
+
+## State batch (`2026-12-18-hhapi-state-docs`)
+
+24 scopes: CO, IL, MA, MO, NC, NJ, TX and WA documents for the MyFriendBen screener first, then California (CDSS, EDD, FTB 2025 forms, the 2016 ballot text) and New York (2025 forms, budget bills). The largest scope is `us-wa/statute` (six session laws, 4,905 rows).
+
+- The FCC ACP document DOC-399712A1 is a news release, so it is in `us/guidance/fcc/news-release/`, not in `us/rulemaking`.
+- `content-check` records five `navigation_body` findings: breadcrumb blocks at the top of two IDHS manual pages and two DTA pages, and a "Printer-friendly version" block in the Texas family planning manual. The document text follows in the next blocks.
+- Fetch failures that stay out: `leginfo.legislature.ca.gov` (bills and code sections) and `www.nysenate.gov` (Tax Law 863 and 870, budget bill S9009-C) refuse the corpus fetcher; `www.ilga.gov` fails TLS verification; `content.leg.colorado.gov`, `tax.colorado.gov`, `leg.colorado.gov` (HB19-1171), `www.mass.gov` (TIR 21-6), the DTA BEACON page, three TWC WD letters, one HHSC bulletin and the CDSS May Revision reference return 403 or 404, or redirect to an error page.
+- The official copies that replace secondary-site citations (mass.gov 106 CMR 701 to 705, tax.ny.gov, nj.gov StayNJ, TWC WD 24-23, dssmanuals.mo.gov, the CDE bulletin) returned 403, 404, a bot check or a password page, so no secondary-source replacement is in this batch.
+- Citation-path ratchet: block_n 105752 → 106046, page_n 183147 → 189277.
