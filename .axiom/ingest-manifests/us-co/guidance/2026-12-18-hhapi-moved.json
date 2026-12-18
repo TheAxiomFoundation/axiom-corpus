@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/guidance/2026-12-18-hhapi-moved.json",
+      "sha256": "d0a11aed152c74bf43393493d62e06c879c07f345a5b52a8efbb4cbf34b8f64a"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/guidance/2026-12-18-hhapi-moved.json",
+      "sha256": "86082e3196ae605f526205c688023c366d8b73dbcce60ce6e439e00830b93473"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/guidance/2026-12-18-hhapi-moved.jsonl",
+      "sha256": "f4739243c82009cc130a41601404082400780a379c413508d6b9cdcbbfedabd5"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-moved/official-documents/us-co-guidance-legislative-council-r26-322-tax-credit-triggers.pdf",
+      "sha256": "7c9d514cab8c790364497015872b6e59e4a4f46b69a0394cb820f6481e6207d7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "174d92805924a1a5a6681e7986d00def51f7eebb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-moved --manifest manifests/us-co-hhapi-moved-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:37:58.202951+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xRKRcsRnxoUzDLkr0N53qyJarGcgSvOUjNi1pJqmKTW1HIziM2td05VYqGeBXhUm0SjMYjQe1RpdPyvXgbQ8Aw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-moved"
+}

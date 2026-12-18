@@ -220,3 +220,10 @@ Scope rule: a state-prefixed output keeps its own state; a federal or federal-st
 - Ingested: 32 documents in 12 scopes (leginfo.legislature.ca.gov code sections and bills, mass.gov 106 CMR 363 and EEC documents, health.ny.gov GIS charts, nysenate budget bills, azed.gov memos, the Arkansas SNAP manual, Tennessee 1200-13-20, Illinois 89 IAC 120.74 and 120.335, FCC Lifeline and ACP pages, Head Start pages, Colorado CTC/EITC FAQs, Marin County General Relief pages).
 - Not ingested: 44 addresses that now return 404 (the files moved: TWC letters, Orange and Santa Clara County SSA handbooks, PG&E tariffs, LADWP, San Bernardino, Alameda, Wichita, LA County, Colorado legislature files and others), 2 still refused (smcgov.org, dhr.maryland.gov), 2 hosts that do not connect (cdss.ca.gov redirect, dhr.state.md.us), and 5 pages with no document text (NY Tax Law 863 and 870 on nysenate.gov; three California bill pages that serve only navigation).
 - Content check: 10 navigation blocks in 4 scopes, recorded. Ratchet: block_n 110040 -> 110134, page_n 213642 -> 213882.
+
+## Moved-file batch (2026-12-18-hhapi-moved)
+
+- 42 cited addresses returned 404. Most had not moved: the cited address had lost its letter case, and the hosts match paths by exact case. With the original case restored, the same file loads.
+- Ingested: 37 documents in 7 scopes. 33 are the same document at the case-correct address. 4 are current editions: TWC WD 12-26 (rescinds WD 02-20), the Workforce Solutions Alamo BCY2027 parent share of cost chart, the revised FNS OBBB alien eligibility memo (2026-11-19), and the DTA TAFDC dependent care deduction page (probable successor of the cited extended dependent care page).
+- Not ingested: WD 19-24 change 1 and WD 20-24 (their successors WD 16-26 and WD 15-26 are already held), Texas Works bulletin 19-08 (HHSC no longer publishes pre-2022 bulletins), Wichita 2025 utility allowances (host refuses; no other copy), and the Massachusetts FY2026 LIHEAP chart (404, no successor found).
+- Content check: 1 navigation block, recorded. Ratchet: block_n 110134 -> 110306, page_n 213882 -> 214571.
