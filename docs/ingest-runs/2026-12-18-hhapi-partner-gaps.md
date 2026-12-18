@@ -122,3 +122,13 @@ outreach or another documented fetch path:
   ACWDL 20-18, 20-24, 21-31, 22-25, 25-27, and c00-57.
 - SSA OACT pages: SSI amounts (`SSIamts`), student earned income exclusion
   (`studentEIE`), and the 2027 COLA fact sheet.
+
+## Citation-path ratchet
+
+The scopes add 537 paths with an uppercase segment and no member of another irregular
+family: 526 U.S. Code paragraph designators (for example `us/statute/42/1758/a/1/A`),
+8 eCFR subpart containers and 3 26 CFR section numbers (`1.25A-1`, `1.25E-1`,
+`1.30D-4`). None of them is in another locked scope. `schema/citation-path.v1.json`
+raises `uppercase_segments` from 20235 to 20772. `scripts/validate_citation_paths.py`
+on the fetched locked tree of `main` 5745f40f6 plus these scopes: OK (66 non-US files
+were absent locally; R2 does not hold them).
