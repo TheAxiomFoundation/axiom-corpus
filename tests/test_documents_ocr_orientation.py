@@ -377,6 +377,37 @@ RECORDED = json.loads(
     (Path(__file__).parent / "fixtures/ocr_orientation/recorded_reads.json").read_text()
 )["pages"]
 
+# The recorder's "turn" is an observation. Regenerating the TSV rows must
+# never change which orientation the replay requires.
+EXPECTED_TURNS = {
+    # Six reviewed corrections.
+    ("us-ut-cms-medicaid-state-plan-spa-ut-14-0004-mm-approval-document.pdf", 24): 90,
+    ("us-ct-cms-medicaid-state-plan-spa-ct-12-009-approval-document.pdf", 6): 180,
+    ("us-oh-cms-medicaid-state-plan-spa-oh-09-027-attachment.pdf", 48): 90,
+    ("us-oh-cms-medicaid-state-plan-spa-oh-10-006-attachment.pdf", 48): 90,
+    ("us-ga-cms-chip-state-plan-spa-ga-13-0016-mc1-approval-package.pdf", 12): 90,
+    ("us-dc-cms-medicaid-state-plan-spa-dc-14-0001-mm-approval-document.pdf", 14): 90,
+    # Three ties keep the rendered read.
+    ("us-ca-cms-medicaid-state-plan-spa-ca-13-004-approval-document.pdf", 31): 0,
+    ("us-ky-cms-chip-state-plan-spa-ky-13-0013-approval-package.pdf", 10): 0,
+    ("us-vt-cms-medicaid-state-plan-spa-vt-14-0006-mm7-approval-document.pdf", 15): 0,
+    # Keep the remaining replay controls independent of the recorder too.
+    ("us-ut-cms-medicaid-state-plan-spa-ut-14-0007-mm-approval-document.pdf", 21): 90,
+    ("us-ut-cms-medicaid-state-plan-spa-ut-14-0007-mm-approval-document.pdf", 144): 90,
+    ("us-ut-cms-medicaid-state-plan-spa-ut-14-0007-mm-approval-document.pdf", 8): 0,
+    ("us-ct-cms-medicaid-state-plan-spa-ct-12-009-approval-document.pdf", 2): 0,
+    ("us-ct-cms-medicaid-state-plan-spa-ct-12-009-approval-document.pdf", 4): 0,
+    ("us-ky-cms-chip-state-plan-spa-ky-13-0013-approval-package.pdf", 12): 0,
+    ("us-nj-cms-medicaid-state-plan-spa-nj-13-0025-mm4-approval-document.pdf", 14): 0,
+    ("us-de-cms-medicaid-state-plan-spa-de-14-0006-approval-document.pdf", 11): 270,
+    ("us-sd-cms-chip-state-plan-spa-sd-17-0009-approval-package.pdf", 87): 0,
+    ("ca-cdss-mpp-calfresh-fsman11c.pdf", 30): 0,
+}
+
+
+def test_reviewed_pages_are_recorded():
+    assert {(p["document"], p["page"]) for p in RECORDED} == EXPECTED_TURNS.keys()
+
 
 def test_recorded_words_have_text_and_boxes():
     for page in RECORDED:
@@ -406,7 +437,8 @@ def test_recorded_reads_replay_orientation_and_word_boxes(monkeypatch, page):
     width, height = page["size"]
     pixmap = fitz.Pixmap(fitz.csGRAY, width, height, bytes(width * height), False)
     pixmap.clear_with(255)
-    assert _ocr_pixmap_text(pixmap, extraction=UPRIGHT) == f"turn {page['turn']}\n"
+    expected = EXPECTED_TURNS[page["document"], page["page"]]
+    assert _ocr_pixmap_text(pixmap, extraction=UPRIGHT) == f"turn {expected}\n"
 
 
 @pytest.mark.parametrize("value", ["yes", 1, None, "true"])
@@ -578,13 +610,22 @@ def turn_refusals(monkeypatch):
         if preserved(line, mapped, degrees):
             return True
         hits = [w for w in line if w.confidence >= documents_module._OCR_CONFIDENT_WORD]
-        missed = next(w for w in hits if not covered(w, mapped))
-        reason = "three-digit mismatch" if covered(missed._replace(text=""), mapped) else "box coverage"
+        misses = []
+        for word in hits:
+            if covered(word, mapped):
+                continue
+            left, top, right, bottom = word.box
+            overlaps = [
+                f"{w.text!r} {w.confidence:.2f} {w.box}" for w in mapped
+                if w.box[0] < right and w.box[2] > left and w.box[1] < bottom and w.box[3] > top
+            ]
+            reason = "digit mismatch" if covered(word._replace(text=""), mapped) else "box coverage"
+            misses.append(f"{reason} for {word.text!r} {word.box}, overlaps {overlaps}")
         veto = "majority confident" if 2 * len(hits) > len(line) else "no local gain"
         words = " ".join(f"{w.text!r} {w.confidence:.2f} {w.box}" for w in line)
         refusals.append(
-            f"{degrees}° line {missed.line}: {reason} for {missed.text!r}, "
-            f"no one-token allowance, {veto} ({len(hits)}/{len(line)}): {words}"
+            f"{degrees}° line {line[0].line}: {veto} ({len(hits)}/{len(line)}): {words}. "
+            f"Misses: {misses}"
         )
         return False
 
@@ -620,6 +661,24 @@ def test_recorded_chart_tolerates_confidence_changes(turn_refusals, turned_shift
     ), turn_refusals
 
 
+def test_utah_chart_tesseract_550_line(turn_refusals):
+    # CI run 50038383665 logged this rendered line and no coverage for
+    # ":0". It didn't log candidate boxes. Give the turn its page gain
+    # away from the line so neither confident fragment has coverage.
+    word = documents_module._TesseractWord
+    line = (1, 13, 1, 2)
+    rendered = (
+        word("UowezuouIny", 1.56, line, (948, 122, 960, 233)),
+        word(":0", 70.63, line, (941, 218, 969, 233)),
+        word("neaing", 82.24, line, (947, 239, 959, 288)),
+    )
+    turned = tuple(word("other", 95, line, (i, 0, i + 8, 10)) for i in range(0, 50, 10))
+    assert _turned_read_is_better(
+        _TesseractRead("", turned), _TesseractRead("", rendered),
+        degrees=90, width=1707, height=2200,
+    ), turn_refusals
+
+
 @real_tesseract
 def test_a_sideways_slide_recovers_spouse_of_applicant():
     on, off = _reads(_cms_page("ut", "medicaid-state-plan", "ut-14-0007-mm-approval-document", 21))
@@ -643,6 +702,30 @@ def test_upright_numbers_survive_a_confidence_tie():
     expected = " ".join([row] * 7)
     assert _extract_text(pdf) == expected
     assert _extract_text(pdf, ocr_orientation=True) == expected
+
+
+@real_tesseract
+def test_a_turn_preserves_standalone_66():
+    with fitz.open() as document:
+        page = document.new_page(width=432, height=288)
+        page.insert_textbox(
+            fitz.Rect(36, 55, 396, 270), PARAGRAPH * 2, fontsize=11, fontname="tiro", rotate=180
+        )
+        page.insert_text((95, 33), "66", fontsize=22, fontname="helv")
+        pdf = document.tobytes()
+    off = _extract_text(pdf)
+    assert "66" in off.split()
+    assert _extract_text(pdf, ocr_orientation=True) == off
+
+
+@given(st.text(alphabet="ABC$.,0123456789", max_size=8), st.integers(0, 9), st.integers(70, 100))
+def test_coverage_requires_exact_text_for_digits(prefix, digit, confidence):
+    text = f"{prefix}{digit}"
+    word = documents_module._TesseractWord(text, confidence, (1, 1, 1, 1), (0, 0, 30, 10))
+    covered = documents_module._word_is_covered
+    assert covered(word, [word])
+    assert not covered(word, [word._replace(text=f"{prefix}{(digit + 1) % 10}")])
+    assert not covered(word, [word._replace(text=f"A{text}")])
 
 
 ELIGIBILITY = (
@@ -766,6 +849,24 @@ def test_a_turned_page_can_have_isolated_confident_junk(high, low):
     )
 
 
+@pytest.mark.parametrize("degrees", [90, 180, 270])
+@pytest.mark.parametrize(
+    "labels", [("CA", "UT"), ("NO", "OR"), ("6", "9"), ("609", "696"), ("Income", "Limit")]
+)
+def test_stacked_horizontal_labels_block_a_turn(degrees, labels):
+    word = documents_module._TesseractWord
+    line = (1, 1, 1, 1)
+    rendered = (
+        word(labels[0], 96, line, (10, 10, 40, 20)),
+        word(labels[1], 96, line, (10, 40, 40, 50)),
+    )
+    turned = tuple(word("other", 95, line, (i, 0, i + 8, 10)) for i in range(0, 50, 10))
+    assert not _turned_read_is_better(
+        _TesseractRead("", turned), _TesseractRead("", rendered),
+        degrees=degrees, width=100, height=100,
+    )
+
+
 @given(st.sampled_from([90, 270]), st.integers(70, 100), st.integers(70, 100))
 def test_only_sideways_fragments_can_be_lost_together(degrees, first, second):
     word = documents_module._TesseractWord
@@ -779,6 +880,14 @@ def test_only_sideways_fragments_can_be_lost_together(degrees, first, second):
     assert not preserved([a], [], degrees)
     # The same two narrow boxes side by side can be upright text.
     assert not preserved([a, b._replace(box=(35, 10, 47, 107))], [], degrees)
+    # A column alone is insufficient, even when half the boxes are tall.
+    ca = word("CA", first, line, (10, 10, 40, 20))
+    ut = word("UT", second, line, (10, 40, 40, 50))
+    assert not preserved([ca, ut], [], degrees)
+    assert not preserved([ca, b], [], degrees)
+    # Count low-confidence words too, in both directions.
+    assert preserved([ca, b, a._replace(box=(10, 150, 22, 175), confidence=0)], [], degrees)
+    assert not preserved([a, b, ca._replace(confidence=0), ut._replace(confidence=0)], [], degrees)
 
 
 @given(st.integers(70, 100), st.integers(0, 69))

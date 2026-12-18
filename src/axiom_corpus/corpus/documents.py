@@ -5356,7 +5356,7 @@ def _rendered_box(
 def _word_is_covered(word: _TesseractWord, candidates: list[_TesseractWord]) -> bool:
     left, top, right, bottom = word.box
     area = (right - left) * (bottom - top)
-    numeric = sum(c.isdigit() for c in word.text) >= 3
+    numeric = any(c.isdigit() for c in word.text)
     for candidate in candidates:
         x0, y0, x1, y1 = candidate.box
         dx = min(right, x1) - max(left, x0)
@@ -5372,13 +5372,18 @@ def _word_is_covered(word: _TesseractWord, candidates: list[_TesseractWord]) -> 
     return False
 
 
-def _is_ocr_fragment(word: _TesseractWord, *, sideways: bool) -> bool:
-    if any(c.isdigit() for c in word.text):
-        return False
+def _box_is_tall(word: _TesseractWord) -> bool:
     left, top, right, bottom = word.box
-    return sum(c.isalpha() for c in word.text) <= 2 or (
-        sideways and bottom - top > right - left
-    )
+    return bottom - top > right - left
+
+
+def _is_ocr_fragment(word: _TesseractWord) -> bool:
+    """A possible misread on a line already identified as sideways."""
+    digits = sum(c.isdigit() for c in word.text)
+    if _box_is_tall(word):
+        # A sideways "(96" can be "98)" but keep the three-digit safeguard.
+        return digits < 3
+    return digits <= 1 and sum(c.isalpha() for c in word.text) <= 2
 
 
 def _line_is_preserved(
@@ -5390,16 +5395,29 @@ def _line_is_preserved(
     if not missed:
         return True
 
-    # Tesseract can group upside-down fragments into a confident line down
-    # the page. The boxes share a column but no row. A second hit there
-    # doesn't corroborate horizontal text, even if it creates a majority.
-    sideways = degrees != 180 and len(line) > 1
-    stacked = False
-    if sideways:
+    quarter_turn = degrees != 180 and len(line) > 1
+    if len(hits) == 1:
+        word = hits[0]
+        if not any(c.isdigit() for c in word.text) and (
+            sum(c.isalpha() for c in word.text) <= 2 or (quarter_turn and _box_is_tall(word))
+        ):
+            return True
+
+    # A column of upright labels can also share an x-coordinate but no
+    # row. Require a tall majority across the entire line, including words
+    # below the confidence threshold, before discounting multiple labels.
+    if quarter_turn:
         x0, y0, x1, y1 = zip(*(w.box for w in line), strict=True)
         stacked = max(x0) < min(x1) and max(y0) >= min(y1)
-    if (len(hits) == 1 or stacked) and all(_is_ocr_fragment(w, sideways=sideways) for w in missed):
-        return True
+        if stacked:
+            # Chart borders can produce a single letter plus punctuation
+            # ("J" and a backslash). Those still form one isolated fragment.
+            text = "".join(w.text for w in line)
+            if not any(c.isdigit() for c in text) and sum(c.isalpha() for c in text) <= 1:
+                return True
+            sideways = 2 * sum(_box_is_tall(w) for w in line) > len(line)
+            if sideways and all(_is_ocr_fragment(w) for w in missed):
+                return True
 
     # A well-read line keeps the original box and number protections. This
     # includes a standalone number, even if a table elsewhere improves.
@@ -5425,10 +5443,14 @@ def _turned_read_is_better(
     """Require a page-wide gain and check for losses on individual lines.
 
     At confidence >= 70, require at least 1.5 times as many words and at least
-    three more. Normally require box coverage and exact matches for tokens
-    with at least three digits. On lines at most half confident, a local gain
-    can resolve a mismatch. Isolated or vertically stacked nonnumeric
-    fragments can be noise on a sideways scan.
+    three more. Coverage of a token containing any digit requires identical
+    text. On lines at most half confident, a local gain can resolve a miss.
+
+    Allow an isolated nonnumeric fragment, including a single letter among
+    punctuation in a stack. For a quarter turn to discard multiple words,
+    their line must share a column but no row, and a strict majority of all
+    its boxes must be taller than wide. Each miss must have at most one digit
+    and two letters, or be tall with fewer than three digits.
 
     Confidence and location cannot establish spelling. Weak lines and isolated
     fragments can still lose real text, and confident junk can block a turn.
