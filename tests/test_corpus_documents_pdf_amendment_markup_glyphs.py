@@ -222,6 +222,24 @@ def test_property_graphics_state_font_matches_text_font(
     assert [b.body for b in _marked(via_state)] == [b.body for b in _marked(ordinary)]
 
 
+@pytest.mark.parametrize(("y", "expected"), [(746, "[-Hi-] {+___+}"), (742, "{+Hi ___+}")])
+@settings(deadline=None)
+@given(same_font=st.booleans())
+def test_property_glyph_bars_over_separate_text(y: int, expected: str, same_font: bool) -> None:
+    font, word = ("T1", "aa") if same_font else ("helv", "Hi")
+    stream = (
+        f"BT /{font} 12 Tf 72 742 Td ({word}) Tj ET "
+        f"1 0 0 rg BT /T1 12 Tf 72 {y} Td (___) Tj ET"
+    )
+    with fitz.open(stream=_type3_document(stream), filetype="pdf") as doc:
+        doc[0].insert_font(fontname="helv")
+        content = doc.tobytes()
+
+    assert [b.body for b in _marked(content, fallback="separate text")] == [
+        expected.replace("Hi", word)
+    ]
+
+
 def test_a_real_underline_still_marks_drawn_type3_text() -> None:
     content = _type3_pdf("aa-aa_a a", rules=[(I, 0, 4)])
 
@@ -547,6 +565,38 @@ def test_ligature() -> None:
     assert [block.body for block in _marked(content)] == ["fi"]
 
 
+@pytest.mark.parametrize("separator", ["200B", "FEFF"])
+@settings(deadline=None)
+@given(separate=st.booleans())
+def test_property_glyph_exclusion_preserves_readable_delimiters(
+    separator: str, separate: bool
+) -> None:
+    # Removing the hyphen's strike joins "[" and "-" after normalization.
+    # The original mark splits that literal opener and still strips correctly.
+    if separate:
+        text = "a -"
+        mapping = f"3 beginbfchar <61> <005B> <20> <{separator}>"
+    else:
+        text = "a-"
+        mapping = f"2 beginbfchar <61> <005B{separator}>"
+    with fitz.open(stream=_type3_pdf(text), filetype="pdf") as doc:
+        cmap = doc.get_new_xref()
+        doc.update_object(cmap, "<<>>")
+        doc.update_stream(
+            cmap,
+            b"begincmap 1 begincodespacerange <00> <FF> endcodespacerange "
+            + f"{mapping} <2D> <002D> endbfchar endcmap".encode(),
+        )
+        font = int(doc.xref_get_key(doc[0].xref, "Resources/Font/T1")[1].split()[0])
+        doc.xref_set_key(font, "ToUnicode", f"{cmap} 0 R")
+        content = doc.tobytes()
+
+    (block,) = _marked(content, fallback="Type 3 glyph comparison was not applied")
+    assert block.body == "[[---]"
+    assert _strip_amendment_markup(block.body) == "[-"
+    assert block.metadata["amendment_markup"]["deleted_runs"] == 1
+
+
 def test_shared_glyph_stream() -> None:
     # The form uses the hyphen procedure to paint a real strike through "a".
     stream = "BT /T1 12 Tf 72 742 Td (a-) Tj ET q .012 0 0 .012 73 742 cm /Bar Do Q"
@@ -588,6 +638,60 @@ def test_property_form_rule_survives_ambiguous_resources(
     with pytest.warns(PdfAmendmentMarkupWarning, match="CharProcs"):
         blocks = documents_module._extract_pdf_blocks(content, extraction={"amendment_markup": True})
         assert [block.body for block in blocks] == [expected]
+
+
+@pytest.mark.parametrize(("y", "expected"), [(745, "[-Hi-]"), (740, "{+Hi+}")])
+@settings(deadline=None)
+@given(use_type3=st.booleans())
+def test_property_shared_font_map_keeps_rules(y: int, expected: str, use_type3: bool) -> None:
+    # /CharProcs gs paints through a soft mask. Rewriting the font's
+    # CharProcs would also remove the Form that draws the line over Hi.
+    stream = "BT /helv 12 Tf 72 742 Td (Hi) Tj ET q /CharProcs gs 0 0 595 842 re f Q"
+    if use_type3:
+        stream += " BT /T1 12 Tf 120 742 Td (a) Tj ET"
+        expected += " a"
+    with fitz.open(stream=_type3_document(stream), filetype="pdf") as doc:
+        page = doc[0]
+        page.insert_font(fontname="helv")
+        bar = doc.get_new_xref()
+        doc.update_object(
+            bar,
+            "<< /Type /XObject /Subtype /Form /Group << /S /Transparency /CS /DeviceGray >> "
+            "/BBox [0 0 595 842] /Resources <<>> >>",
+        )
+        doc.update_stream(bar, f"0.6 w 72 {y} m 89 {y} l S".encode())
+        mask = doc.get_new_xref()
+        doc.update_object(mask, f"<< /S /Alpha /G {bar} 0 R >>")
+        doc.update_stream(mask, b" ")
+        font = doc.xref_get_key(page.xref, "Resources/Font/T1")[1]
+        doc.xref_set_key(int(font.split()[0]), "CharProcs/SMask", f"{mask} 0 R")
+        doc.xref_set_key(page.xref, "Resources/ExtGState", font)
+        content = doc.tobytes()
+
+    assert [b.body for b in _marked(content, fallback="shared")] == [expected]
+
+
+@settings(deadline=None)
+@given(
+    alias=st.sampled_from(
+        ["/Pattern << /P {} >>", "/ExtGState << /S << /SMask {} >> >>", "/Font << /Other {} >>"]
+    ),
+    form=st.booleans(),
+)
+def test_property_font_alias_declines_comparison(alias: str, form: bool) -> None:
+    # Even a later page can see a change to the first page's font.
+    with fitz.open(stream=_type3_pdf("-"), filetype="pdf") as doc:
+        font = doc.xref_get_key(doc[0].xref, "Resources/Font/T1")[1]
+        resources = f"<< {alias.format(font)} >>"
+        if form:
+            xref = doc.get_new_xref()
+            doc.update_object(xref, f"<< /Subtype /Form /Resources {resources} >>")
+            doc.update_stream(xref, b" ")
+            resources = f"<< /XObject << /F {xref} 0 R >> >>"
+        doc.xref_set_key(doc.new_page().xref, "Resources", resources)
+        content = doc.tobytes()
+
+    assert [b.body for b in _marked(content, fallback="shared")] == ["[---]"]
 
 
 @pytest.mark.parametrize("stream", [False, True], ids=["wrong-type", "stream"])
@@ -1154,6 +1258,31 @@ def test_the_type3_text_of_the_cms_pages_does_not_mark_itself(
     assert [run for run in _amendment_markup_runs(text) if run[1] is not None] == expected_runs
     assert metadata["deleted_runs"] == 0
     assert metadata["inserted_runs"] == len(expected_runs)
+
+
+def test_alaska_type3_strike(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Box 8 uses 23 Type 3 bars to strike 22 non-space characters in another run.
+    relative = (
+        _MEDICAID.format(state="ak")
+        + "us-ak-cms-medicaid-state-plan-spa-ak-22-0005-approval-document.pdf"
+    )
+    markup = documents_module._pdf_amendment_markup_config({"amendment_markup": True})
+    with fitz.open(stream=(SOURCES / relative).read_bytes(), filetype="pdf") as doc:
+        page = doc[2]
+        read = documents_module._pdf_page_layered_text
+        with monkeypatch.context() as patch, warnings.catch_warnings(record=True) as original:
+            warnings.simplefilter("always")
+            patch.setattr(documents_module, "_pdf_glyph_drawings", _no_glyph_drawings)
+            expected = read(page, extraction={}, markup=markup, page_number=3)
+        assert ("p" * 23, I) in list(_amendment_markup_runs(expected[0]))
+        assert sum(state == D for _, state in _states(expected[0])) == 22
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            assert read(page, extraction={}, markup=markup, page_number=3) == expected
+    assert len(caught) == len(original) + 1
+    assert caught[0].category is PdfAmendmentMarkupWarning
+    assert "Type 3 glyph comparison was not applied" in str(caught[0].message)
+    assert [str(w.message) for w in caught[1:]] == [str(w.message) for w in original]
 
 
 def test_the_real_underlines_of_a_type3_page_keep_their_marks() -> None:

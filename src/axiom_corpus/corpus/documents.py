@@ -1187,9 +1187,9 @@ def _extract_pdf_blocks(
 # rendering of the pages or the publisher's HTML
 # (``scripts/compare_pdf_amendment_markup_with_html.py``).
 #
-# A drawing that is a glyph is not a rule (``_pdf_glyph_drawings``). MuPDF
-# draws some Type 3 glyphs as vector paths, and the bar of such a hyphen lies at
-# a strike offset from its own line, an underscore at an underline offset.
+# MuPDF draws some Type 3 glyphs as vector paths. The bar of such a hyphen
+# lies at a strike offset from its own line, an underscore at an underline
+# offset. Those same bars can also mark a separate text run.
 _AMENDMENT_DELETED = "deleted"
 _AMENDMENT_INSERTED = "inserted"
 _AMENDMENT_MARKUP_DELIMITERS = {
@@ -1340,7 +1340,11 @@ def _pdf_page_layered_text(
     sort_blocks = extraction.get("sort_blocks") is True
     flags = _pdf_text_flags(extraction, default=fitz.TEXTFLAGS_TEXT)
     default_text = _normalize_text(_pdf_page_text(page, extraction=extraction))
-    rules, thick_rules = _pdf_horizontal_rules(page, glyphs) if markup is not None else ((), ())
+    raw = page.get_text("rawdict", flags=flags, sort=sort_blocks)
+    blocks = raw.get("blocks", ())
+    rules, thick_rules = (
+        _pdf_horizontal_rules(page, glyphs, blocks) if markup is not None else ((), ())
+    )
     near_threshold: list[list[float]] = []
     thick_rule_hits: list[list[float]] = []
 
@@ -1399,22 +1403,67 @@ def _pdf_page_layered_text(
                     states.append(None)
         return "".join(chars), states
 
-    raw = page.get_text("rawdict", flags=flags, sort=sort_blocks)
-    raw_text, states = read(raw.get("blocks", ()))
+    raw_text, states = read(blocks)
     plain_text = _normalize_text(raw_text)
     if _pdf_layered_text_difference(plain_text, default_text, sort_blocks=sort_blocks):
-        raw_text, states = read(
-            _pdf_page_character_blocks(page, flags=flags, sort=sort_blocks, page_number=page_number)
+        blocks = _pdf_page_character_blocks(
+            page, flags=flags, sort=sort_blocks, page_number=page_number
         )
+        raw_text, states = read(blocks)
         plain_text = _normalize_text(raw_text)
     _pdf_check_layered_page_text(
         plain_text, default_text, sort_blocks=sort_blocks, page_number=page_number
     )
     if markup is None:
         return plain_text, None
-    _pdf_warn_about_rules(
-        page_number, near_threshold=near_threshold, thick_rule_hits=thick_rule_hits
-    )
+    try:
+        rendered = _pdf_page_with_rules(raw_text, states, plain_text, markup, page_number)
+    except (ValueError, RuntimeError) as error:
+        # Removing a glyph mark can join two literal delimiter characters.
+        # Retry the same characters and checks with every original rule.
+        original = _pdf_horizontal_rules(page, keep_glyphs=True)
+        if original == (rules, thick_rules):
+            raise
+        rules, thick_rules = original
+        raw_text, states = read(blocks)
+        rendered = _pdf_page_with_rules(raw_text, states, plain_text, markup, page_number)
+        _pdf_warn_glyph_comparison(glyphs, error)
+    finally:
+        # read() resets both lists. Only report the selected reading's warnings.
+        _pdf_warn_about_rules(
+            page_number, near_threshold=near_threshold, thick_rule_hits=thick_rule_hits
+        )
+    for phrase, count in rendered.typographic_underlines_kept.items():
+        if count:
+            warnings.warn(
+                f"PDF page {page_number}: amendment_markup typographic_underlines phrase "
+                f"{phrase!r} occurs {count} time(s) partly underlined, inside a longer "
+                "underlined stretch or inside a longer word; those occurrences keep their "
+                "insertion delimiters",
+                PdfAmendmentMarkupWarning,
+                stacklevel=2,
+            )
+    metadata: dict[str, Any] = {
+        **_AMENDMENT_MARKUP_NOTATION,
+        "deleted_runs": rendered.deleted_runs,
+        "inserted_runs": rendered.inserted_runs,
+    }
+    typographic = {
+        phrase: count for phrase, count in rendered.typographic_underlines.items() if count
+    }
+    if typographic:
+        metadata["typographic_underlines"] = typographic
+    return rendered.text, metadata
+
+
+def _pdf_page_with_rules(
+    raw_text: str,
+    states: list[str | None],
+    plain_text: str,
+    markup: _PdfAmendmentMarkupConfig,
+    page_number: int,
+) -> _RenderedAmendmentMarkup:
+    """Accept only unambiguous markup that strips to the page's plain text."""
     present = [token for token in _AMENDMENT_MARKUP_TOKENS if token in raw_text]
     if present:
         raise ValueError(
@@ -1440,27 +1489,7 @@ def _pdf_page_layered_text(
         ) from error
     if stripped != plain_text:
         raise RuntimeError(f"amendment markup changed the text of PDF page {page_number}")
-    for phrase, count in rendered.typographic_underlines_kept.items():
-        if count:
-            warnings.warn(
-                f"PDF page {page_number}: amendment_markup typographic_underlines phrase "
-                f"{phrase!r} occurs {count} time(s) partly underlined, inside a longer "
-                "underlined stretch or inside a longer word; those occurrences keep their "
-                "insertion delimiters",
-                PdfAmendmentMarkupWarning,
-                stacklevel=2,
-            )
-    metadata: dict[str, Any] = {
-        **_AMENDMENT_MARKUP_NOTATION,
-        "deleted_runs": rendered.deleted_runs,
-        "inserted_runs": rendered.inserted_runs,
-    }
-    typographic = {
-        phrase: count for phrase, count in rendered.typographic_underlines.items() if count
-    }
-    if typographic:
-        metadata["typographic_underlines"] = typographic
-    return rendered.text, metadata
+    return rendered
 
 
 # MuPDF's rectangle conventions (fitz/geometry.h), on (x0, y0, x1, y1) tuples. A
@@ -1807,6 +1836,9 @@ def _pdf_warn_about_rules(
 def _pdf_horizontal_rules(
     page: Any,
     glyphs: _PdfGlyphs | None = None,
+    blocks: Any = None,
+    *,
+    keep_glyphs: bool = False,
 ) -> tuple[tuple[_PdfHorizontalRule, ...], tuple[_PdfHorizontalRule, ...]]:
     """Return the page's visible horizontal vector rules.
 
@@ -1815,8 +1847,8 @@ def _pdf_horizontal_rules(
     ``_PDF_RULE_WARNING_MAX_THICKNESS``, used only for warnings. A rectangle's
     thickness is its height plus, when it is stroked, the stroke width; a line's
     is its stroke width. White paint and paint with zero opacity are invisible and
-    never make a rule, and neither does a drawing that is a glyph
-    (``_pdf_glyph_drawings``). Only pages with candidates need a comparison.
+    never make a rule. Ignore glyph drawings only if they don't also mark
+    separate text. Only pages with candidates need a comparison.
     """
     paths = page.get_drawings()
     found = {}
@@ -1826,7 +1858,14 @@ def _pdf_horizontal_rules(
             found[index] = (thin, thick)
     if not found:
         return (), ()
-    excluded = _pdf_glyph_drawings(page, paths, glyphs)
+    excluded = frozenset() if keep_glyphs else _pdf_glyph_drawings(page, paths, glyphs)
+    if excluded:
+        if blocks is None:
+            blocks = page.get_text("rawdict", flags=fitz.TEXTFLAGS_TEXT)["blocks"]
+        removed = (rule for i in excluded if i in found for group in found[i] for rule in group)
+        if _pdf_glyph_overlaps_text(blocks, removed):
+            _pdf_warn_glyph_comparison(glyphs, ValueError("glyph bar touches separate text"))
+            excluded = frozenset()
     rules: list[_PdfHorizontalRule] = []
     thick_rules: list[_PdfHorizontalRule] = []
     for index, (thin, thick) in found.items():
@@ -1834,6 +1873,39 @@ def _pdf_horizontal_rules(
             rules.extend(thin)
             thick_rules.extend(thick)
     return tuple(rules), tuple(thick_rules)
+
+
+def _pdf_glyph_overlaps_text(blocks: Any, rules: Iterator[_PdfHorizontalRule]) -> bool:
+    """A bar touching two text runs cannot safely be treated as self-marking.
+
+    A line can be split into overlapping spans of the same font, size and
+    baseline. Conversely, Alaska AK-22-0005 p. 3 uses the same font on two
+    different lines to strike text with a row of Type 3 bars.
+    """
+    lines = (line for block in blocks for line in block.get("lines", ()))
+    spans = [
+        (number, span)
+        for number, line in enumerate(lines)
+        for span in line["spans"]
+        if span["size"] > 0 and any(not c["c"].isspace() for c in span["chars"])
+    ]
+    for rule in rules:
+        touched = None
+        for number, span in spans:
+            left, _, right, _ = span["bbox"]
+            if (
+                left > rule.x1 + _PDF_RULE_HORIZONTAL_TOLERANCE
+                or right < rule.x0 - _PDF_RULE_HORIZONTAL_TOLERANCE
+            ):
+                continue
+            baseline = span["origin"][1]
+            offset = (rule.y - baseline) / span["size"]
+            if _PDF_STRIKE_OFFSET_RANGE[0] <= offset <= _PDF_UNDERLINE_OFFSET_RANGE[1]:
+                run = (number, span["font"], span["size"], baseline)
+                if touched is not None and run != touched:
+                    return True
+                touched = run
+    return False
 
 
 def _pdf_path_rules(
@@ -1908,7 +1980,49 @@ def _pdf_type3_fonts(document: Any, holders: set[int]) -> Iterator[Any]:
                     yield font
 
 
-def _pdf_empty_glyphs(document: Any, holders: set[int], emptied: set[int]) -> None:
+def _pdf_font_aliases(document: Any) -> set[int]:
+    """Find objects reached in more than one role before editing the shared copy.
+
+    Follow the whole document, including later pages. A shared resource map
+    can give even an inline font a second role. Visit each container once per
+    role so cycles terminate without losing such paths.
+    """
+    pdf = fitz.mupdf
+    doc = pdf.pdf_document_from_fz_document(document.this)
+    pending = [(pdf.pdf_trailer(doc), "")]
+    seen: dict[int, set[str]] = {}
+    while pending:
+        obj, role = pending.pop()
+        obj = pdf.pdf_resolve_indirect_chain(obj)
+        if not (pdf.pdf_is_dict(obj) or pdf.pdf_is_array(obj)):
+            continue
+        roles = seen.setdefault(obj.m_internal_value(), set())
+        if role in roles:
+            continue
+        roles.add(role)
+        for index in range(pdf.pdf_array_len(obj)):
+            child = "gs font" if role == "font pair" and index == 0 else ""
+            pending.append((pdf.pdf_array_get(obj, index), child))
+        for index in range(pdf.pdf_dict_len(obj)):
+            key = pdf.pdf_to_name(pdf.pdf_dict_get_key(obj, index))
+            child = ""
+            if role == "Font":
+                child = f"font/{key}"
+            elif role == "ExtGState":
+                child = "state"
+            elif role == "state" and key == "Font":
+                child = "font pair"
+            elif role == "Resources" and key in ("Font", "ExtGState"):
+                child = key
+            elif key == "Resources":
+                child = "Resources"
+            pending.append((pdf.pdf_dict_get_val(obj, index), child))
+    return {identity for identity, roles in seen.items() if len(roles) > 1}
+
+
+def _pdf_empty_glyphs(
+    document: Any, holders: set[int], emptied: set[int], aliases: set[int]
+) -> None:
     """Redirect only verified Type 3 glyphs to an empty procedure in the private copy.
 
     A page, form, pattern or annotation can run the very same stream. Leave
@@ -1920,6 +2034,8 @@ def _pdf_empty_glyphs(document: Any, holders: set[int], emptied: set[int]) -> No
     fonts = list(_pdf_type3_fonts(document, holders))
     if not fonts:
         raise ValueError("could not locate Type 3 font resources")
+    if any(pdf.pdf_resolve_indirect_chain(font).m_internal_value() in aliases for font in fonts):
+        raise ValueError("shared Type 3 font dictionary")
     for font in fonts:
         number = pdf.pdf_to_num(font)
         if number in emptied:
@@ -2030,6 +2146,7 @@ class _PdfGlyphs:
             try:
                 if not other.is_pdf or other.is_repaired:
                     raise ValueError("invalid or repaired comparison copy")
+                self.aliases = _pdf_font_aliases(other)
                 self.copy = other
             finally:
                 if self.copy is None:
@@ -2038,7 +2155,7 @@ class _PdfGlyphs:
             return None
         if self.copy.is_repaired:
             raise ValueError("repaired comparison copy")
-        _pdf_empty_glyphs(self.copy, holders, self.emptied)
+        _pdf_empty_glyphs(self.copy, holders, self.emptied, self.aliases)
         paths: list[dict[str, Any]] = self.copy[page.number].get_drawings()
         if self.copy.is_repaired:
             raise ValueError("repaired comparison copy")
@@ -2082,16 +2199,20 @@ def _pdf_glyph_drawings(
         bounds = {path["rect"] for path in remaining}
         return frozenset(i for i, path in enumerate(paths) if path["rect"] not in bounds)
     except Exception as exc:
-        if glyphs is None or not glyphs.warned:
-            if glyphs is not None:
-                glyphs.warned = True
-            warnings.warn(
-                f"Type 3 glyph comparison was not applied ({type(exc).__name__}: {exc}). "
-                "All rules were retained. Check the amendment markup against a rendering.",
-                PdfAmendmentMarkupWarning,
-                stacklevel=3,
-            )
+        _pdf_warn_glyph_comparison(glyphs, exc)
         return frozenset()
+
+
+def _pdf_warn_glyph_comparison(glyphs: _PdfGlyphs | None, exc: Exception) -> None:
+    if glyphs is None or not glyphs.warned:
+        if glyphs is not None:
+            glyphs.warned = True
+        warnings.warn(
+            f"Type 3 glyph comparison was not applied ({type(exc).__name__}: {exc}). "
+            "All rules were retained. Check the amendment markup against a rendering.",
+            PdfAmendmentMarkupWarning,
+            stacklevel=4,
+        )
 
 
 def _pdf_paint_is_visible(color: Any, opacity: Any) -> bool:
