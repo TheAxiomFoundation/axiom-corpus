@@ -364,13 +364,17 @@ def _cmd_sign_ingest_manifest(args: argparse.Namespace) -> int:
         deleted_files=deleted_files,
         reasoning_logs=reasoning_logs,
     )
-    manifest_path = write_signed_ingest_manifest(
-        repo=repo,
-        manifest=manifest,
-        private_key=private_key,
-        output=args.output,
-        key_id=args.key_id,
-    )
+    try:
+        manifest_path = write_signed_ingest_manifest(
+            repo=repo,
+            manifest=manifest,
+            private_key=private_key,
+            output=args.output,
+            key_id=args.key_id,
+        )
+    except ValueError as exc:
+        print(f"sign-ingest-manifest: {exc} (nothing was signed)", file=sys.stderr)
+        return 2
     summary: dict[str, Any] = {
         "manifest": str(manifest_path),
         "applied_files": len(manifest["applied_files"]),
