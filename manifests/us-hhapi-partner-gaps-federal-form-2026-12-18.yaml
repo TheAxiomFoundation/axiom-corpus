@@ -1,0 +1,156 @@
+# Household-API partner demand gaps, federal batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-federal-docs
+documents:
+- source_id: irs-i8889-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Form 8889, Health Savings Accounts (2025)
+  source_url: https://www.irs.gov/pub/irs-pdf/i8889.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i8889
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i8889
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: irs-p4801-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Publication 4801, Individual Income Tax Returns Line Item Estimates
+  source_url: https://www.irs.gov/pub/irs-pdf/p4801.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/p4801
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: p4801
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: irs-f4835-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Form 4835, Farm Rental Income and Expenses (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/f4835--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/f4835
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: f4835
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: irs-f8814-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Form 8814, Parents' Election To Report Child's Interest and Dividends (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/f8814--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/f8814
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: f8814
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: irs-i1041-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Instructions for Form 1041 and Schedules A, B, G, J, and K-1 (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/i1041--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/i1041
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: i1041
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: irs-p503-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Publication 503, Child and Dependent Care Expenses (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/p503--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/p503
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: p503
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: irs-p525-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Publication 525, Taxable and Nontaxable Income (2025)
+  source_url: https://www.irs.gov/pub/irs-prior/p525--2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/p525
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: p525
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: irs-iw2w3-ty2025
+  jurisdiction: us
+  document_class: form
+  title: General Instructions for Forms W-2 and W-3 (2025)
+  source_url: https://www.irs.gov/instructions/iw2w3
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/iw2w3
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: iw2w3
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: irs-p54-ty2025
+  jurisdiction: us
+  document_class: form
+  title: Publication 54, Tax Guide for U.S. Citizens and Resident Aliens Abroad (2025)
+  source_url: https://www.irs.gov/publications/p54
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/form/irs/ty2025/p54
+  metadata:
+    primary_source: true
+    source_authority: Internal Revenue Service
+    irs_product_id: p54
+    tax_year: '2025'
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
