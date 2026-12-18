@@ -22,9 +22,16 @@ from axiom_corpus.corpus.ingest_manifests import manifest_local_paths
 from scripts import build_ccdf_state_plan_manifests as ccdf
 from scripts import build_w6_benefits_manifests as benefits
 from scripts import build_w6_tanf_ccdf_nh_wy_manifests as tanf
+from tests.corpus_scan import corpus_scan_timeout
 from tests.test_docs_no_local_paths import home_path_hits
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+SOURCE_MANIFESTS = ("manifests/*.yaml", "manifests/*.yml")
+# The scan runs each manifest's whole text through a pure-Python shell
+# tokenizer: 22 s for 72 MB without coverage on a laptop, and past CI's flat
+# 60 s under coverage (axiom-corpus#1067). Budget it by manifest size, as
+# corpus_scan budgets provision scans, at a floor rate well below CI's.
+MIN_MANIFEST_SCAN_BYTES_PER_SECOND = 250_000
 
 
 def _tracked(*patterns: str) -> list[Path]:
@@ -37,6 +44,21 @@ def _tracked(*patterns: str) -> list[Path]:
     ).stdout
     # A sparse checkout tracks files it does not hold.
     return [path for name in listed.split("\0") if name and (path := REPO_ROOT / name).is_file()]
+
+
+def _tracked_bytes(*patterns: str) -> int:
+    """Size of the tracked files present. Collection sizes it, so never raise."""
+    try:
+        paths = _tracked(*patterns)
+    except (OSError, subprocess.SubprocessError):
+        return 0  # The scan itself reports a checkout it cannot list.
+    total = 0
+    for path in paths:
+        try:
+            total += path.stat().st_size
+        except OSError:
+            continue
+    return total
 
 
 def _source_manifest_local_paths(text: str) -> list[str]:
@@ -57,8 +79,11 @@ def _source_manifest_local_paths(text: str) -> list[str]:
     return sorted(found.elements())
 
 
+@pytest.mark.timeout(
+    corpus_scan_timeout(_tracked_bytes(*SOURCE_MANIFESTS), MIN_MANIFEST_SCAN_BYTES_PER_SECOND)
+)
 def test_no_source_manifest_names_a_path_on_one_machine() -> None:
-    paths = _tracked("manifests/*.yaml", "manifests/*.yml")
+    paths = _tracked(*SOURCE_MANIFESTS)
     assert paths
     found = {
         path.relative_to(REPO_ROOT).as_posix(): hits
@@ -66,6 +91,25 @@ def test_no_source_manifest_names_a_path_on_one_machine() -> None:
         if (hits := _source_manifest_local_paths(path.read_text()))
     }
     assert not found
+
+
+def test_the_manifest_scan_carries_the_budget_of_this_checkout() -> None:
+    (mark,) = [
+        mark
+        for mark in test_no_source_manifest_names_a_path_on_one_machine.pytestmark
+        if mark.name == "timeout"
+    ]
+    assert mark.args == (
+        corpus_scan_timeout(_tracked_bytes(*SOURCE_MANIFESTS), MIN_MANIFEST_SCAN_BYTES_PER_SECOND),
+    )
+
+
+def test_sizing_the_manifests_never_raises_at_collection(monkeypatch) -> None:
+    def no_git(*args, **kwargs):
+        raise subprocess.CalledProcessError(128, args[0])
+
+    monkeypatch.setattr(subprocess, "run", no_git)
+    assert _tracked_bytes(*SOURCE_MANIFESTS) == 0
 
 
 def test_an_extraction_pattern_is_not_a_path_but_other_fields_and_comments_are() -> None:
