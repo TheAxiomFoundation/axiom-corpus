@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-partner-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/policy/2026-12-18-hhapi-partner-gaps.json", "sha256": "d63ec0aa35f7a269084f650b5480902db6861d9151c2d48ccf84310438a0961d", "size": 327},
+    {"path": "data/corpus/inventory/us-ca/policy/2026-12-18-hhapi-partner-gaps.json", "sha256": "339a3e0984d921549a81aadb972cb7c1baea25ea8c99971d38bd16c94d965ad9", "size": 10395},
+    {"path": "data/corpus/provisions/us-ca/policy/2026-12-18-hhapi-partner-gaps.jsonl", "sha256": "f452c1be11fd2cf29133e7455e09bb6c8d0f1dddfd62d08a038c69bccaa00dec", "size": 23290},
+    {"path": "data/corpus/sources/us-ca/policy/2026-12-18-hhapi-partner-gaps/official-documents/us-ca-cms-medicaid-state-plan-spa-ca-22-0030-approval-document.pdf", "sha256": "f76df164d726433c76a018a472bb625aae321c47b1881156680551661612d64e", "size": 414720}
+  ]
+}
