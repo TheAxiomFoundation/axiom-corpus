@@ -1,0 +1,389 @@
+# Household-API partner demand gaps, county, transit and utility batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-local-docs
+documents:
+- source_id: us-ca-guidance-alameda-county-ssa-general-assistance
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Alameda County Social Services Agency: general assistance'
+  source_url: https://www.alamedacountysocialservices.org/our-services/work-and-money/general-assistance/index
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/alameda-county-ssa/general-assistance
+  metadata:
+    primary_source: true
+    source_authority: Alameda County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-cpuc-care-fera-program
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Public Utilities Commission: care fera program'
+  source_url: https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-costs/care-fera-program
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/cpuc/care-fera-program
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-los-angeles-county-dcfs-teen-parenting
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles County DCFS: teen parenting'
+  source_url: https://dcfs.lacounty.gov/youth/teen-parenting
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/los-angeles-county-dcfs/teen-parenting
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles County DCFS
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-cpuc-596024420
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Public Utilities Commission: 596024420'
+  source_url: https://docs.cpuc.ca.gov/publisheddocs/published/g000/m596/k024/596024420.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/cpuc/596024420
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-cpuc-7673
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Public Utilities Commission: 7673'
+  source_url: https://docs.cpuc.ca.gov/word_pdf/final_decision/7673.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/cpuc/7673
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-cpuc-93648
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Public Utilities Commission: 93648'
+  source_url: https://docs.cpuc.ca.gov/word_pdf/final_decision/93648.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/cpuc/93648
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-los-angeles-county-dpss-housing
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles County DPSS: housing'
+  source_url: https://dpss.lacounty.gov/en/cash/gr/housing.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/los-angeles-county-dpss/housing
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles County DPSS
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-cpuc-e-3375
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Public Utilities Commission: e 3375'
+  source_url: https://files.cpuc.ca.gov/gopher-data/energy_division/bandh/scanned%20resolutions/e-3375.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/cpuc/e-3375
+  metadata:
+    primary_source: true
+    source_authority: California Public Utilities Commission
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-ladwp-residential-rates
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles Department of Water and Power: residential rates'
+  source_url: https://www.ladwp.com/account/customer-service/electric-rates/residential-rates
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/ladwp/residential-rates
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles Department of Water and Power
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-ladwp-ez-save-program
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles Department of Water and Power: ez save program'
+  source_url: https://www.ladwp.com/residential-services/assistance-programs/ez-save-program
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/ladwp/ez-save-program
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles Department of Water and Power
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-los-angeles-county-dpss-housing-subsidy-management-program
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles County DPSS: housing subsidy management program'
+  source_url: https://my.dpss.lacounty.gov/public/en/home/epolicy/program/gr/homelessness/housing-subsidy-management-program.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/los-angeles-county-dpss/housing-subsidy-management-program
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles County DPSS
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-los-angeles-county-dpss-immigrant-eligibility-chart
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles County DPSS: immigrant eligibility chart'
+  source_url: https://my.dpss.lacounty.gov/public/en/home/epolicy/program/gr/residence/immigrant-eligibility-chart.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/los-angeles-county-dpss/immigrant-eligibility-chart
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles County DPSS
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-pge-care-fera-application
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Pacific Gas and Electric Company (CPUC-approved tariff): care fera application'
+  source_url: https://www.pge.com/assets/pge/localized/en/docs/account/billing-and-assistance/care-fera-application.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/pge/care-fera-application
+  metadata:
+    primary_source: true
+    source_authority: Pacific Gas and Electric Company (CPUC-approved tariff)
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-riverside-county-board-300efb3d-113f-4526-b919-4fb3e9be3891
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Riverside County Board of Supervisors: 300efb3d 113f 4526 b919 4fb3e9be3891'
+  source_url: https://riversideca.legistar1.com/riversideca/attachments/300efb3d-113f-4526-b919-4fb3e9be3891.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/riverside-county-board/300efb3d-113f-4526-b919-4fb3e9be3891
+  metadata:
+    primary_source: true
+    source_authority: Riverside County Board of Supervisors
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-riverside-county-board-97b4b324-e4f0-4c84-8452-856eb39fb404
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Riverside County Board of Supervisors: 97b4b324 e4f0 4c84 8452 856eb39fb404'
+  source_url: https://riversideca.legistar1.com/riversideca/attachments/97b4b324-e4f0-4c84-8452-856eb39fb404.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/riverside-county-board/97b4b324-e4f0-4c84-8452-856eb39fb404
+  metadata:
+    primary_source: true
+    source_authority: Riverside County Board of Supervisors
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-san-bernardino-county-board-39fc00fa-7256-4849-9f07-7710402996f1
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Bernardino County Board of Supervisors: 39fc00fa 7256 4849 9f07 7710402996f1'
+  source_url: https://sanbernardino.legistar1.com/sanbernardino/attachments/39fc00fa-7256-4849-9f07-7710402996f1.docx
+  source_format: docx
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/san-bernardino-county-board/39fc00fa-7256-4849-9f07-7710402996f1
+  metadata:
+    primary_source: true
+    source_authority: San Bernardino County Board of Supervisors
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-san-bernardino-county-board-9e5e1b1a-e577-4f84-92c4-86574a9ff0cf
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Bernardino County Board of Supervisors: 9e5e1b1a e577 4f84 92c4 86574a9ff0cf'
+  source_url: https://sanbernardino.legistar1.com/sanbernardino/attachments/9e5e1b1a-e577-4f84-92c4-86574a9ff0cf.docx
+  source_format: docx
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/san-bernardino-county-board/9e5e1b1a-e577-4f84-92c4-86574a9ff0cf
+  metadata:
+    primary_source: true
+    source_authority: San Bernardino County Board of Supervisors
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-san-bernardino-county-board-eae80072-cef4-49e5-b04e-a9b442290034
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Bernardino County Board of Supervisors: eae80072 cef4 49e5 b04e a9b442290034'
+  source_url: https://sanbernardino.legistar1.com/sanbernardino/attachments/eae80072-cef4-49e5-b04e-a9b442290034.docx
+  source_format: docx
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/san-bernardino-county-board/eae80072-cef4-49e5-b04e-a9b442290034
+  metadata:
+    primary_source: true
+    source_authority: San Bernardino County Board of Supervisors
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-san-francisco-hsa-manual-caap-eligibility-7-6-2026
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Francisco Human Services Agency: manual caap eligibility 7 6 2026'
+  source_url: https://www.sfhsa.org/sites/default/files/media/document/2026-07/manual_caap_eligibility_7_6_2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ca/guidance/san-francisco-hsa/manual-caap-eligibility-7-6-2026
+  metadata:
+    primary_source: true
+    source_authority: San Francisco Human Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-san-mateo-county-hsa-download
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Mateo County Human Services Agency: download'
+  source_url: https://www.smcgov.org/media/153295/download
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/san-mateo-county-hsa/download
+  metadata:
+    primary_source: true
+    source_authority: San Mateo County Human Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-san-mateo-county-hsa-download-2
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Mateo County Human Services Agency: download'
+  source_url: https://www.smcgov.org/media/156974/download
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/san-mateo-county-hsa/download-2
+  metadata:
+    primary_source: true
+    source_authority: San Mateo County Human Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-orange-county-ssa-general-relief-regulations
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Social Services Agency: general relief regulations'
+  source_url: https://ssa.ocgov.com/page/general-relief-regulations
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/orange-county-ssa/general-relief-regulations
+  metadata:
+    primary_source: true
+    source_authority: Orange County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-san-bernardino-county-tad-gr000101-4
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Bernardino County Transitional Assistance Department: gr000101 4'
+  source_url: https://wp.sbcounty.gov/tad/wp-content/uploads/sites/25/2025/06/gr000101-4.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/guidance/san-bernardino-county-tad/gr000101-4
+  metadata:
+    primary_source: true
+    source_authority: San Bernardino County Transitional Assistance Department
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
