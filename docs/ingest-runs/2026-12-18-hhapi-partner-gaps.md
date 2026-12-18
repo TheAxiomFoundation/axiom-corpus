@@ -1,0 +1,124 @@
+# 2026-12-18: household-API partner demand gaps
+
+Date: 2026-12-18, from `main` 5745f40f6.
+
+## Why
+
+axiom-api's encoding queue (`docs/encoding-queue.md` and `data/encoding-queue.json`,
+2026-11-10) ranks 25 work packages from partner demand on the PolicyEngine
+household API (`data/pe-partner-demand.json`, generated 2026-11-07). The PolicyEngine-US
+files behind each queued output (PolicyEngine-US commit 6eac550480) cite their legal
+sources. This run matched those references to the corpus and ingested the ones the
+corpus did not hold and that an existing adapter covers. The inventory and the counts
+are in a separate report; this note records the ingest.
+
+## Scopes
+
+22 scopes, all coverage-complete.
+
+| Adapter | Version | Scope contents | Rows |
+| --- | --- | --- | --- |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-7-part-245` | 7 CFR part 245 (free and reduced-price meals), whole part | 17 |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-45-part-1301` | 45 CFR part 1301 (Head Start program; see the finding below), whole part | 21 |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-45-part-155` | 45 CFR 155.305 | 3 |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-45-part-156` | 45 CFR 156.140 | 3 |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-24-part-5` | 24 CFR 5.403, 5.603, 5.609, 5.611, 5.628, 5.630 | 9 |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-24-part-982` | 24 CFR 982.503, 982.517, 982.604 | 6 |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-24-part-81` | 24 CFR 81.17 | 3 |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-26-part-1` | 26 CFR 1.6011-8, 1.1341-1, 1.25E-1, 1.30D-4, 1.25A-1 | 6 |
+| `extract-ecfr` | `2026-12-18-hhapi-federal-gaps-title-45-part-400` | 45 CFR 400.211 | 3 |
+| `extract-usc` + `self_contain_usc_scope.py` | `2026-12-18-hhapi-federal-usc-title-42` | 42 U.S.C. 1758, 1773, 18051 | 449 |
+| same | `2026-12-18-hhapi-federal-usc-title-26` | 26 U.S.C. 1341 | 19 |
+| same | `2026-12-18-hhapi-federal-usc-title-20` | 20 U.S.C. 1087mm | 4 |
+| same | `2026-12-18-hhapi-federal-usc-title-47` | 47 U.S.C. 1752 | 117 |
+| same | `2026-12-18-hhapi-federal-usc-title-8` | 8 U.S.C. 1522 | 142 |
+| `extract-federal-register` | `2026-12-18-hhapi-nslp-payments-sy2026-27-…` | FR 2026-14252 (2026-07-16), NSLP/SBP national average payments, SY 2026-27 | 3 |
+| `extract-federal-register` | `2026-12-18-hhapi-cn-income-eligibility-2026-27-…` | FR 2026-06842 (2026-04-09), Child Nutrition income eligibility guidelines, 2026-27 | 3 |
+| `extract-official-documents` | `us/guidance/2026-12-18-hhapi-partner-gaps` | ACF-IM-HS-22-03 (Head Start categorical eligibility for SNAP households) | 3 |
+| `extract-official-documents` | `us-ca/policy/2026-12-18-hhapi-partner-gaps` | Medicaid SPA CA-22-0030 approval document | 9 |
+| `extract-official-documents` | `us-co/policy/2026-12-18-hhapi-partner-gaps` | Medicaid SPA CO-22-0009 approval document | 9 |
+| `extract-official-documents` | `us-ma/policy/2026-12-18-hhapi-partner-gaps` | Medicaid SPA MA-22-0014 approval document | 9 |
+| `extract-official-documents` | `us-nc/policy/2026-12-18-hhapi-partner-gaps` | Medicaid SPA NC-22-0012 approval document | 16 |
+| `extract-official-documents` | `us-wa/policy/2026-12-18-hhapi-partner-gaps` | Medicaid SPA WA-22-0012 approval document | 11 |
+
+## Commands
+
+eCFR, point in time 2026-12-16 (`--as-of` and `--expression-date`), per title and part:
+
+```bash
+uv run axiom-corpus-ingest inventory-ecfr --base data/corpus \
+  --version 2026-12-18-hhapi-federal-gaps --as-of 2026-12-16 \
+  --only-title <title> --only-part <part> [--section <section> ...]
+uv run axiom-corpus-ingest extract-ecfr --base data/corpus \
+  --version 2026-12-18-hhapi-federal-gaps --as-of 2026-12-16 --expression-date 2026-12-16 \
+  --only-title <title> --only-part <part> [--section <section> ...] [--include-appendices] --workers 2
+```
+
+United States Code, OLRC release point 119-154 (current through 2026-12-02), per title:
+
+```bash
+uv run axiom-corpus-ingest extract-usc --base data/corpus \
+  --version 2026-12-18-hhapi-federal-usc --title <title> \
+  --source-zip <scratch>/xml_usc<NN>@119-154.zip \
+  --source-as-of 2026-12-18 --expression-date 2026-12-02 \
+  --source-url https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc<NN>@119-154.zip \
+  --section <section> [--section <section> ...]
+uv run python scripts/self_contain_usc_scope.py --base data/corpus \
+  --version 2026-12-18-hhapi-federal-usc-title-<title>
+```
+
+Release-point zip sha256: title 8 `3df673c2…857f`, title 20 `e9369aec…c02a`,
+title 26 `c34378ca…a605`, title 42 `0727cf35…423f`, title 47 `578d5b69…0d82`.
+
+Federal Register:
+
+```bash
+uv run axiom-corpus-ingest extract-federal-register --base data/corpus \
+  --version 2026-12-18-hhapi-nslp-payments-sy2026-27 --start-date 2026-07-16 \
+  --document-type NOTICE --term "National Average Payments/Maximum Reimbursement Rate" \
+  --source-as-of 2026-12-18 --expression-date 2026-07-01 --request-delay-seconds 1
+uv run axiom-corpus-ingest extract-federal-register --base data/corpus \
+  --version 2026-12-18-hhapi-cn-income-eligibility-2026-27 --start-date 2026-04-09 \
+  --document-type NOTICE --term "Child Nutrition Programs: Income Eligibility Guidelines" \
+  --source-as-of 2026-12-18 --expression-date 2026-07-01 --request-delay-seconds 1
+```
+
+Official documents, one manifest per scope:
+
+```bash
+uv run axiom-corpus-ingest extract-official-documents --base data/corpus \
+  --version 2026-12-18-hhapi-partner-gaps \
+  --manifest manifests/<jurisdiction>-hhapi-partner-gaps-<class>-2026-12-18.yaml
+```
+
+## Decisions
+
+- Not ingested again: 42 U.S.C. 1395i-2 and 1395w-101. The corpus holds them as
+  `us/statute/42/1395i–2` (94 rows) and `us/statute/42/1395w–101` (64 rows), with an en
+  dash, in `2026-09-13-medicare-statute-eligibility-premiums-title-42`.
+- SPA PDFs: the CA text layer was garbled, so every SPA manifest sets
+  `extraction.force_ocr: true`. `expression_date` is the CMS approval date that the
+  submission summary prints (CA 2022-05-25, CO 2023-03-14, MA 2022-07-26,
+  NC 2022-09-22, WA 2022-06-30).
+- The NSLP payments and income eligibility notices take effect 2026-07-01, the start of
+  school year 2026-27; that is the expression date.
+
+## Finding: 45 CFR part 1305 is reserved
+
+PolicyEngine-US cites 45 CFR 1305 for Head Start definitions. The eCFR structure at
+2026-12-16 shows parts 1302 to 1306 as "[Reserved]", and the Head Start program rules,
+eligibility (1301.01) and definitions (1301.20) included, now sit in part 1301. An
+extract of part 1305 returned no parts; this run deleted its own empty part-1305
+output and ingested part 1301. The corpus still holds the earlier 45 CFR part 1302
+(`2026-06-24-title-45-part-1302` and its section-text successor), and rulespec-us
+encodes `us:regulations/45-cfr/1302/12` against it.
+
+## Not ingested: publisher blocks
+
+The repository's plain fetcher received access-block pages for these, so they need
+outreach or another documented fetch path:
+
+- California DHCS all-county welfare director letters (`dhcs.ca.gov/.../wp-content/uploads/...`):
+  ACWDL 20-18, 20-24, 21-31, 22-25, 25-27, and c00-57.
+- SSA OACT pages: SSI amounts (`SSIamts`), student earned income exclusion
+  (`studentEIE`), and the 2027 COLA fact sheet.
