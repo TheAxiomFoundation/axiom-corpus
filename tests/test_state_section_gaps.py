@@ -10,6 +10,7 @@ import json
 from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest import mock
 
 import pytest
 import requests
@@ -29,6 +30,7 @@ from axiom_corpus.corpus.state_adapters import (
     maryland,
     massachusetts,
     new_york,
+    west_virginia,
 )
 from axiom_corpus.corpus.state_adapters.arizona import (
     ARIZONA_SECTION_SOURCE_FORMAT,
@@ -122,6 +124,8 @@ from tests.test_corpus_new_york import (
     _write_new_york_openleg_section_fixture as ny_write_openleg_section_fixture,
 )
 from tests.test_corpus_nyc_admin_code import SECTION_HTML as NYC_SECTION_HTML
+from tests.test_corpus_west_virginia import SAMPLE_ARTICLE_JSON as WV_ARTICLE_JSON
+from tests.test_corpus_west_virginia import SAMPLE_INDEX_HTML as WV_INDEX_HTML
 from tests.test_state_extraction_gaps import MAINTENANCE, _assert_visible_gaps, _write_sources
 
 EMPTY_PAGE = ""
@@ -1427,3 +1431,141 @@ def test_illinois_remote_run_that_fetches_no_section_still_fails(tmp_path, monke
     # still fails outright, as on main.
     with pytest.raises(ValueError, match="no Illinois ILCS provisions extracted"):
         _extract_illinois_remote(tmp_path, monkeypatch, dict(IL_LISTINGS["index"][0]), workers=1)
+
+
+# --- West Virginia: master index -> article JSON -> optional section pages ---
+
+
+def _extract_west_virginia(tmp_path, article, *, first_page=None, limit=None):
+    pages = {
+        "west-virginia-code-html/wvcodeentire.html": WV_INDEX_HTML,
+        "west-virginia-code-article-json/chapter-2/article-2.json": json.dumps(article),
+    }
+    if first_page is not None:
+        pages["west-virginia-code-section-html/2-2-1.html"] = first_page
+    _write_sources(tmp_path / "source", pages)
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    fetcher = west_virginia._WestVirginiaFetcher
+    with mock.patch.object(
+        fetcher, "fetch_section", autospec=True, side_effect=fetcher.fetch_section
+    ) as fetch:
+        report = west_virginia.extract_west_virginia_code(
+            store, version="2026-05-08", source_dir=tmp_path / "source",
+            only_chapter=2, only_article=2, limit=limit,
+        )
+    return store, report, [call.args[1] for call in fetch.call_args_list]
+
+
+def test_west_virginia_article_gap_preserves_parsed_sections(tmp_path):
+    _, report, fetched = _extract_west_virginia(tmp_path, WV_ARTICLE_JSON)
+    records = load_provisions(report.provisions_path)
+    inventory = load_source_inventory(report.inventory_path)
+
+    # Recorded by running the same fixtures through a scratch import of
+    # git show origin/main:src/axiom_corpus/corpus/state_adapters/west_virginia.py (637f7ce4).
+    assert fetched == []
+    assert report.errors == ()
+    first = records[2]
+    assert first.citation_path == "us-wv/statute/2-2-1"
+    assert first.heading == "Legal holidays; official acts or court proceedings"
+    assert first.body == (
+        "(a) The following days are legal holidays.\n"
+        "(b) See §2-2-1a for special memorial days."
+    )
+    assert first.metadata == {
+        "kind": "section", "chapter": "2", "article": "2", "section": "2-2-1",
+        "references_to": ["us-wv/statute/2-2-1A"],
+    }
+    assert first.version == report.coverage.version == "2026-05-08-us-wv-chapter-2-article-2"
+    assert first.source_url == (
+        "https://code.wvlegislature.gov/wp-admin/admin-ajax.php?"
+        "action=get_all_sections&chp=2&art=2"
+    )
+    assert first.source_format == "west-virginia-code-article-json"
+    assert first.source_path == (
+        "sources/us-wv/statute/2026-05-08-us-wv-chapter-2-article-2/"
+        "west-virginia-code-article-json/chapter-2/article-2.json"
+    )
+    assert inventory[2].sha256 == "c7091ac1e61d4e33b400da5b292186cfca5e988021a561c884661f5cdfb00448"
+
+    # The article already matched 1B, so its bare heading neither triggers
+    # the index repeal fallback nor causes a section fetch or an error.
+    assert report.coverage.missing_from_provisions == ("us-wv/statute/2-2-1B",)
+    assert report.section_count == 2
+    assert [r.citation_path for r in records[2:]] == ["us-wv/statute/2-2-1", "us-wv/statute/2-2-1A"]
+    assert len(inventory) == 5
+    gap = inventory[4]
+    assert gap.citation_path == "us-wv/statute/2-2-1B"
+    assert gap.source_url == first.source_url
+    assert gap.source_path == first.source_path
+    assert gap.source_format == first.source_format
+    assert gap.sha256 == inventory[2].sha256
+    assert gap.metadata["status"] == "repealed"
+
+
+@pytest.mark.parametrize(
+    "first_page", [WRONG_SHAPE_HTML, '<div class="sectiontext"><h4>§2-2-1. Holidays.</h4></div>'],
+    ids=["unparsed", "heading-only"],
+)
+def test_west_virginia_section_gap_sources(tmp_path, first_page):
+    _, report, fetched = _extract_west_virginia(tmp_path, {"html": ""}, first_page=first_page)
+    assert fetched == ["2-2-1", "2-2-1A"]
+    missing_file = tmp_path / "source/west-virginia-code-section-html/2-2-1A.html"
+    errors = (
+        "chapter 2 article 2: section fetch failed for 2-2-1A: "
+        f"West Virginia source file does not exist: {missing_file}",
+        "chapter 2 article 2: missing body for 2-2-1A",
+    )
+    if first_page == WRONG_SHAPE_HTML:
+        errors = ("chapter 2 article 2: missing body for 2-2-1", *errors)
+    assert report.errors == errors
+    assert report.coverage.missing_from_provisions == ("us-wv/statute/2-2-1", "us-wv/statute/2-2-1A")
+    assert report.section_count == 1
+    assert report.provisions_written == 3
+    chapter, _, saved, failed, repeal = load_source_inventory(report.inventory_path)
+    assert saved.citation_path == "us-wv/statute/2-2-1"
+    assert saved.source_url == "https://code.wvlegislature.gov/2-2-1/"
+    assert saved.source_format == "west-virginia-code-section-html"
+    assert saved.source_path == (
+        f"sources/us-wv/statute/{report.coverage.version}/west-virginia-code-section-html/2-2-1.html"
+    )
+    assert saved.sha256 == hashlib.sha256(first_page.encode()).hexdigest()
+    assert failed.citation_path == "us-wv/statute/2-2-1A"
+    assert failed.source_url == chapter.source_url == "https://code.wvlegislature.gov/wvcodeentire.htm"
+    assert failed.source_format == chapter.source_format == "west-virginia-code-html"
+    assert failed.source_path == chapter.source_path
+    assert failed.sha256 == chapter.sha256 == hashlib.sha256(WV_INDEX_HTML.encode()).hexdigest()
+
+    # With no article match the repealed index heading still supplies a body.
+    _, _, record = load_provisions(report.provisions_path)
+    assert record.citation_path == repeal.citation_path == "us-wv/statute/2-2-1B"
+    assert record.body == record.heading == "Repealed. Acts, 1982 Reg. Sess., Ch. 76"
+    assert record.metadata["status"] == "repealed"
+    assert record.source_path == chapter.source_path
+
+
+def test_west_virginia_limit_counts_written_sections(tmp_path):
+    # Main spent limit=1 on the bodiless 2-2-1. Now 2-2-1A is tried, matches by
+    # heading despite the different number, and fills the limit before 2-2-1B.
+    article = {"html": "<h4>§2-2-9. Special memorial days.</h4><p>June 20 is West Virginia Day.</p>"}
+    store, report, fetched = _extract_west_virginia(
+        tmp_path, article, first_page=WRONG_SHAPE_HTML, limit=1
+    )
+    assert fetched == ["2-2-1"]
+    assert report.errors == ("chapter 2 article 2: missing body for 2-2-1",)
+    assert report.section_count == 1
+    _, _, record = load_provisions(report.provisions_path)
+    assert record.citation_path == "us-wv/statute/2-2-1A"
+    assert record.body == "June 20 is West Virginia Day."
+    assert record.source_format == "west-virginia-code-article-json"
+    assert record.version == "2026-05-08-us-wv-chapter-2-article-2-limit-1"
+    _assert_visible_gaps(
+        store,
+        report,
+        expected={
+            "us-wv/statute/chapter-2", "us-wv/statute/chapter-2/article-2",
+            "us-wv/statute/2-2-1", "us-wv/statute/2-2-1A",
+        },
+        missing={"us-wv/statute/2-2-1"},
+        gap_source="west-virginia-code-section-html/2-2-1.html",
+    )
