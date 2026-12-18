@@ -1,0 +1,22 @@
+# Household-API partner demand gaps: documents whose cited address returned 404, at their current official address (most cited addresses had lost their letter case). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-moved
+documents:
+- source_id: us-ma-guidance-dor-tir-21-6
+  jurisdiction: us-ma
+  document_class: guidance
+  title: TIR 21-6 (Nov 30 2021)
+  source_url: https://www.mass.gov/technical-information-release/tir-21-6-recent-legislation-on-the-taxation-of-unemployment-compensation-forgiven-paycheck-protection-program-loans-and-other-covid-related-relief-payments
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2021-05-01'
+  citation_path: us-ma/guidance/dor/tir-21-6
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.mass.gov/technical-information-release/tir-21-6-recent-legislation-on-the-taxation-of-unemployment-compensation-forgiven-paycheck-protection-program-loans-and-other-covid-19-relief
+    address_note: 'found-unverified: Slug now ends covid-related-relief-payments; mass.gov 403 to fetch'
+  request:
+    browser_impersonation: true
