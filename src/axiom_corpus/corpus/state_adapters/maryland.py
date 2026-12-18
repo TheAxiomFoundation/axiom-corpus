@@ -9,6 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -22,6 +23,7 @@ from bs4.element import Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -337,9 +339,11 @@ def extract_maryland_code(
     if not articles:
         raise ValueError(f"no Maryland article sources selected for filter: {only_article!r}")
 
-    section_targets: list[MarylandSectionTarget] = []
+    attempts = SectionAttempts[tuple[MarylandSectionTarget, _MarylandSource | None, _RecordedSource]](limit)
+    fetched_sections: list[tuple[MarylandSectionTarget, _MarylandSource, MarylandParsedSection]] = []
+    fetch_sections = partial(_fetch_section_pages, fetcher, workers=max(1, workers))
     for article in articles:
-        if limit is not None and len(section_targets) >= limit:
+        if limit is not None and len(attempts.written) >= limit:
             break
         # An article is written as a provision only once its own section list
         # names sections. Otherwise it stays an inventory gap, so coverage reads
@@ -372,8 +376,6 @@ def extract_maryland_code(
                 _article_provision(article), sections_recorded, items=items, seen=seen
             )
             continue
-        if limit is not None:
-            targets = targets[: max(0, limit - len(section_targets))]
 
         added = _append_provision(
             _article_provision(article),
@@ -388,7 +390,16 @@ def extract_maryland_code(
         if added:
             title_count += 1
 
-        for title in _titles_from_targets(article, targets):
+        selected_targets = []
+        for target, source, parsed, error in attempts.fetch_batches(targets, fetch_sections):
+            selected_targets.append(target)
+            if error is not None:
+                errors.append(f"{target.article_code} {target.section}: {error}")
+                attempts.defer_gap(target.citation_path, (target, source, sections_recorded))
+            elif source is not None and parsed is not None:
+                attempts.record_success(target.citation_path)
+                fetched_sections.append((target, source, parsed))
+        for title in _titles_from_targets(article, selected_targets):
             added = _append_provision(
                 _title_provision(title),
                 sections_recorded,
@@ -402,19 +413,7 @@ def extract_maryland_code(
             if added:
                 container_count += 1
 
-        section_targets.extend(targets)
-
-    fetched_sections = _fetch_section_pages(
-        fetcher,
-        section_targets,
-        workers=max(1, workers),
-    )
-    for target, source, parsed, error in fetched_sections:
-        if error is not None:
-            errors.append(f"{target.article_code} {target.section}: {error}")
-            continue
-        if source is None or parsed is None:
-            continue
+    for target, source, parsed in fetched_sections:
         section_recorded = _record_source(
             store,
             jurisdiction=jurisdiction,
@@ -435,6 +434,26 @@ def extract_maryland_code(
         )
         if added:
             section_count += 1
+
+    for target, source, listing in attempts.pending.values():
+        gap_source = (
+            listing
+            if source is None
+            else _record_source(
+                store,
+                jurisdiction=jurisdiction,
+                run_id=run_id,
+                source=source,
+                source_by_relative=source_by_relative,
+                source_paths=source_paths,
+            )
+        )
+        _append_inventory_gap(
+            _section_provision(target, MarylandParsedSection(body=None, references_to=())),
+            gap_source,
+            items=items,
+            seen=seen,
+        )
 
     if not records:
         raise ValueError("no Maryland provisions extracted")
@@ -555,9 +574,12 @@ def _fetch_section_pages(
     ]:
         try:
             source = fetcher.fetch_section(target)
-            return target, source, parse_maryland_section(source.data, target=target), None
         except Exception as exc:  # noqa: BLE001
             return target, None, None, exc
+        try:
+            return target, source, parse_maryland_section(source.data, target=target), None
+        except Exception as exc:  # noqa: BLE001
+            return target, source, None, exc
 
     if workers <= 1:
         return [fetch_one(target) for target in targets]
@@ -614,11 +636,11 @@ def _append_inventory_gap(
     items: list[SourceInventoryItem],
     seen: set[str],
 ) -> None:
-    """Record an expected container whose listing yielded nothing.
+    """Record an expected container or section whose page yielded nothing.
 
     The inventory item has no matching provision, so coverage lists it in
     ``missing_from_provisions``. ``source`` is the page that shows the
-    container is expected: its parent listing, or its own unusable page.
+    provision is expected: its parent listing, or its own unusable page.
     """
     if provision.citation_path in seen:
         return
