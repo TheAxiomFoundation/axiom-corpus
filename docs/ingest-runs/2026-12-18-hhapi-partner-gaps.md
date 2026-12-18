@@ -183,11 +183,10 @@ Scope rule: a state-prefixed output keeps its own state; a federal or federal-st
 
 - Ingested: 261 documents in 116 scopes (25,319 provisions), signed, locked and uploaded to R2. Medicaid SPAs and 1115 documents go to `us-XX/policy/cms/...`, FNS ABAWD waiver responses to `us/guidance/usda/fns/...`, state documents to `us-XX/{statute,regulation,manual,guidance,form,rulemaking,policy}/<agency>/<document>`.
 - Five scanned PDFs (four SPAs and the LACDA utility allowance schedule) use `force_ocr`.
-- Not ingested: 93 documents.
+- Not ingested: 87 documents (6 more citations are archive snapshots of a live page that this batch ingests).
   - archive copy only: 24
   - publisher blocks the fetcher: 17
   - secondary copy: 14
-  - same live page as another archive snapshot in this list: 6
   - covered by open PR #763: 3
   - data series: 2
   - secondary publisher: 1
