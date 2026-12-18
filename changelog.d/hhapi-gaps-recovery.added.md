@@ -1,1 +1,2 @@
 Recover 10 household-API source documents that earlier batches could not fetch: publishers with an incomplete TLS certificate chain (fetched with a CA bundle that adds the missing intermediate certificate, verification on) and official PDF copies of JavaScript-only statute and rule pages.
+Ingest 20 current official editions of documents that PolicyEngine-US cites only through Wayback Machine snapshots (TWC BCY2027 child care letters and charts, Maryland and Iowa SNAP manual sections, N.J.A.C. 10:70, CDE MB 26-03 and others).

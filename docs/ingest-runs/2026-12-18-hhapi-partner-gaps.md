@@ -206,3 +206,10 @@ Scope rule: a state-prefixed output keeps its own state; a federal or federal-st
 - Ingested: 10 documents in 9 scopes (CT session laws, NY child-nutrition pages, PA SNAP manual appendix A, TN TennCare notice, and the five PDF copies).
 - Not recovered: the South Dakota rules API page (served as mislabeled UTF-16), the Marin County news release (access-blocked), and the publishers that refuse the fetcher (403). The browser-impersonation fetch option was refused by the session's permission check, so the 403 publishers stay on the outreach list.
 - Content check: 1 navigation block (NY child nutrition page), recorded. Ratchet: block_n 109967 -> 110005, page_n 212843 -> 213475.
+
+## Current editions of Wayback-cited documents (2026-12-18-hhapi-wayback-current)
+
+- 62 dead official URLs that PolicyEngine-US cites through web.archive.org were mapped to their current official edition or successor (4 current, 40 successor, 17 no successor, 1 not found).
+- Ingested: 20 documents in 14 scopes, from the official publisher only. Each row's `metadata.cited_archive_originals` lists the dead URLs it replaces. Examples: TWC WD 15-26 and 16-26 (BCY2027 income limits and payment rates) for the old TWC rate letters; Maryland SNAP manual 409 and 212; Iowa Employees' Manual 7-F; N.J.A.C. 10:70 (agency copy) for the NJ medically needy fact sheet; CDE MB 26-03 for MB 25-05; PA SNAP 560.6; OHCA 317:35-7-40.
+- Not ingested: successors on hosts that refuse the fetcher (mass.gov 106 CMR 363 and EEC documents, texreg 10 TAC ch. 6, Arkansas SNAP manual, wfsdallas.com); the Vermont 3SquaresVT manual (JavaScript help system); the 2,265-page West Virginia IM manual (too broad); Mississippi Medicaid manual chapters (timeout); the Missouri 1010.000.00 page (password-protected), the Missouri 0865 page (memo list only) and the FNS CSFP 2026 income page (no table in the served HTML). 17 citations have no successor (one-time memos, expired COVID emergency allotment guidance, old Texas Register issues, board meeting records).
+- Content check: 1 navigation block (ADPH ALL Babies page), recorded. Ratchet: block_n 110005 -> 110040, page_n 213475 -> 213642.

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "c41ae0b7064ab74fa1be8bd3e9f1b483f64a973836b30e44b4b36d285e6bd7dc", "size": 335},
+    {"path": "data/corpus/inventory/us-nj/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "409a9b08ef3fa3556d976f1b8f187352c5823b13570472fe28f573b6052e754d", "size": 12074},
+    {"path": "data/corpus/provisions/us-nj/guidance/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "1385c70bfdd71fe0d90af3990297f5ba95cd79a812d275671afe0260eb30c662", "size": 17998},
+    {"path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-nj-guidance-treasury-staynj.html", "sha256": "4e49997419d7c8c06cddcd6cbe7676b4a65e3c0a020bb5e730c365b7754c43f7", "size": 64959}
+  ]
+}
