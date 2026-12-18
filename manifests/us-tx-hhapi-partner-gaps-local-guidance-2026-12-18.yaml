@@ -123,3 +123,21 @@ documents:
     - https://web.archive.org/web/2025/https://www.workforcesolutionsalamo.org/apply-for-child-care
     run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
     document_subtype: local_or_utility_document
+- source_id: us-tx-guidance-panhandle-regional-planning-commission-workforce-board-packet-2023-12-07
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Panhandle Regional Planning Commission: workforce development board agenda packet, December 7, 2023'
+  source_url: https://www.theprpc.org/Programs/WorkforceDevelopment/Documents/12-7-2023%20WFDCGB%20Agenda%20Packet.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-12-07'
+  citation_path: us-tx/guidance/panhandle-regional-planning-commission/workforce-board-packet-2023-12-07
+  metadata:
+    primary_source: true
+    source_authority: Panhandle Regional Planning Commission
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

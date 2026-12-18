@@ -321,15 +321,15 @@ documents:
     run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
   extraction:
     page_citation_prefix: page
-- source_id: us-ca-guidance-san-mateo-county-hsa-download
+- source_id: us-ca-guidance-san-mateo-county-hsa-media-153295
   jurisdiction: us-ca
   document_class: guidance
-  title: 'San Mateo County Human Services Agency: download'
+  title: 'San Mateo County Human Services Agency: media 153295'
   source_url: https://www.smcgov.org/media/153295/download
   source_format: html
   source_as_of: '2026-12-18'
   expression_date: '2026-12-18'
-  citation_path: us-ca/guidance/san-mateo-county-hsa/download
+  citation_path: us-ca/guidance/san-mateo-county-hsa/media-153295
   metadata:
     primary_source: true
     source_authority: San Mateo County Human Services Agency
@@ -337,15 +337,15 @@ documents:
     source_family: hhapi-partner-gaps
     discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
     run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
-- source_id: us-ca-guidance-san-mateo-county-hsa-download-2
+- source_id: us-ca-guidance-san-mateo-county-hsa-media-156974
   jurisdiction: us-ca
   document_class: guidance
-  title: 'San Mateo County Human Services Agency: download'
+  title: 'San Mateo County Human Services Agency: media 156974'
   source_url: https://www.smcgov.org/media/156974/download
   source_format: html
   source_as_of: '2026-12-18'
   expression_date: '2026-12-18'
-  citation_path: us-ca/guidance/san-mateo-county-hsa/download-2
+  citation_path: us-ca/guidance/san-mateo-county-hsa/media-156974
   metadata:
     primary_source: true
     source_authority: San Mateo County Human Services Agency
@@ -387,3 +387,141 @@ documents:
     run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
   extraction:
     page_citation_prefix: page
+- source_id: us-ca-guidance-contra-costa-county-ehsd-general-assistance
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Contra Costa County EHSD: General Assistance'
+  source_url: https://ehsd.org/aging-and-adult-services/general-assistance/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/contra-costa-county-ehsd/general-assistance
+  metadata:
+    primary_source: true
+    source_authority: Contra Costa County Employment and Human Services Department
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-orange-county-hca-dui-program-standards-2021-07
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Health Care Agency: DUI program standards (July 2021)'
+  source_url: https://www.ochealthinfo.com/sites/hca/files/2021-07/DUI%20Program%20Standards%20%28FINAL%29%207.2021.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-07-01'
+  citation_path: us-ca/guidance/orange-county-hca/dui-program-standards-2021-07
+  metadata:
+    primary_source: true
+    source_authority: Orange County Health Care Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-orange-county-hca-73607
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Health Care Agency: document 73607'
+  source_url: https://www.ochealthinfo.com/sites/hca/files/import/data/files/73607.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/orange-county-hca/73607
+  metadata:
+    primary_source: true
+    source_authority: Orange County Health Care Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-riverside-public-utilities-share
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Riverside Public Utilities: SHARE program'
+  source_url: https://riversideca.gov/utilities/residents/assistance-programs/share-english
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/riverside-public-utilities/share
+  metadata:
+    primary_source: true
+    source_authority: Riverside Public Utilities
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-guidance-riverside-public-utilities-share-application
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Riverside Public Utilities: SHARE program application'
+  source_url: https://riversideca.gov/utilities/sites/riversideca.gov.utilities/files/images/RPU%20SHARE%20Program%20Applications_ENG_7-26_Fillable.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/riverside-public-utilities/share-application
+  metadata:
+    primary_source: true
+    source_authority: Riverside Public Utilities
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-sdge-schedule-e-care
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Diego Gas & Electric: Schedule E-CARE (CPUC tariff)'
+  source_url: https://www.sdge.com/sites/default/files/elec_elec-scheds_e-care.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/sdge/schedule-e-care
+  metadata:
+    primary_source: true
+    source_authority: San Diego Gas & Electric Company (CPUC-approved tariff)
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-marin-county-hhs-general-relief-brochure-2025-06
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Marin County HHS: General Relief brochure (June 2025)'
+  source_url: https://www.marinhhs.org/sites/default/files/files/servicepages/2025_06/hhs_gr_brochure_6.9.25.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-06-09'
+  citation_path: us-ca/guidance/marin-county-hhs/general-relief-brochure-2025-06
+  metadata:
+    primary_source: true
+    source_authority: Marin County Health and Human Services
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-san-francisco-free-tax-preparation-and-local-tax-credit
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Francisco: free tax preparation and local tax credit program'
+  source_url: https://www.sf.gov/news--san-francisco-launches-free-tax-preparation-assistance-and-local-tax-credit-program-and
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/san-francisco/free-tax-preparation-and-local-tax-credit
+  metadata:
+    primary_source: true
+    source_authority: City and County of San Francisco
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

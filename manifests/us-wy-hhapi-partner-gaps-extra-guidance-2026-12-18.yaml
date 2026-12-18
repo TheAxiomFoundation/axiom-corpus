@@ -1,0 +1,19 @@
+# Household-API partner demand gaps: state documents that round one filed under another group (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-extra
+documents:
+- source_id: us-wy-guidance-dfs-cash-assistance-income-and-resource-requirements
+  jurisdiction: us-wy
+  document_class: guidance
+  title: 'Wyoming DFS: cash assistance income and resource requirements'
+  source_url: https://dfs.wyo.gov/assistance-programs/cash-assistance/cash-assistance-income-and-resource-requirements/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wy/guidance/dfs/cash-assistance-income-and-resource-requirements
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Department of Family Services
+    document_subtype: program_page
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
