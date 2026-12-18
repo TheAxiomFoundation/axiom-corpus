@@ -41,6 +41,7 @@ from axiom_corpus.ingest.rule_uploader import (  # noqa: E402
     RuleUploader,
 )
 from axiom_corpus.sources.uslm import US_CODE_TITLES  # noqa: E402
+from axiom_corpus.supabase_auth import legacy_bearer_headers  # noqa: E402
 
 USER_AGENT = "axiom-corpus-backfill/0.1"
 TIMEOUT = httpx.Timeout(180.0, connect=30.0, read=180.0, write=180.0)
@@ -65,7 +66,7 @@ def headers(service_key: str, *, write: bool = False) -> dict[str, str]:
     profile_header = "Content-Profile" if write else "Accept-Profile"
     return {
         "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
+        **legacy_bearer_headers(service_key),
         "Content-Type": "application/json",
         profile_header: "corpus",
         "User-Agent": USER_AGENT,

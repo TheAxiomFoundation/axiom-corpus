@@ -3,7 +3,7 @@
 
     uv run python scripts/build_w6_federal_decisions.py \
         --work-order <bundle-gaps worktree>/docs/coverage/program-bundle-gaps-2026-10-06/wave6/federal.csv \
-        --base /Users/pavelmakarchuk/axiom-corpus/data/corpus
+        --base data/corpus
 
 Every PRESENT and ALREADY-HELD row is verified before it is written: the cited citation path must be a
 row of the cited scope, read from the local provisions file or, for a locked scope that is not on

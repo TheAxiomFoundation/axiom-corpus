@@ -9,6 +9,10 @@ streamed rows, a slow runner pushed it past that flat 60 s (axiom-corpus#736).
 provision JSONL, never below the suite's 60 s and never above 20 minutes. The
 10 MB/s floor sits far below the rates CI scans at, so the budget tracks growth
 while a genuine hang still fails.
+
+A scan of other tracked files can pass its own floor rate to
+``corpus_scan_timeout``, as the source-manifest portability scan does: it runs
+every manifest's text through a pure-Python tokenizer, far slower than a parse.
 """
 
 from __future__ import annotations
@@ -45,9 +49,11 @@ def provision_jsonl_bytes(provisions_dir: Path = PROVISIONS_DIR) -> int:
     return total
 
 
-def corpus_scan_timeout(corpus_bytes: int) -> int:
-    """Seconds allowed for one full parse of ``corpus_bytes`` of provision JSONL."""
-    scaled = math.ceil(corpus_bytes / MIN_SCAN_BYTES_PER_SECOND)
+def corpus_scan_timeout(
+    corpus_bytes: int, bytes_per_second: int = MIN_SCAN_BYTES_PER_SECOND
+) -> int:
+    """Seconds allowed for one full scan of ``corpus_bytes`` at the floor rate."""
+    scaled = math.ceil(corpus_bytes / bytes_per_second)
     return min(MAX_TIMEOUT_SECONDS, max(SUITE_TIMEOUT_SECONDS, scaled))
 
 

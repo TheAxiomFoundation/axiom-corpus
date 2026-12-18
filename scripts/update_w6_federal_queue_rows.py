@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Wave 6, group `federal`: record the new federal-layer scopes on each program queue's first `us` row.
 
-    uv run python scripts/update_w6_federal_queue_rows.py --base /Users/pavelmakarchuk/axiom-corpus/data/corpus
+    uv run python scripts/update_w6_federal_queue_rows.py --base data/corpus
 
 Reads `docs/ingest-runs/2026-10-06-w6-federal-decisions.csv`, groups the PRESENT rows by program and
 scope, and writes a `wave6_federal_scopes` record (scope, documents, provision rows, coverage) on the

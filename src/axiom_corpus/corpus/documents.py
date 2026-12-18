@@ -1070,9 +1070,11 @@ def _extract_pdf_blocks(
         value = extraction_config.get(key)
         if value is not None and not isinstance(value, bool):
             raise ValueError(f"{key} must be true or false, not {value!r}")
-    # ocr_dpi is read only when OCR runs (force_ocr, or ocr on a page with no text
-    # layer); check it up front so a bad value fails every PDF extraction.
+    # ocr_dpi and ocr_orientation are read only when OCR runs (force_ocr, or ocr on a
+    # page with no text layer); check them up front so a bad value fails every PDF
+    # extraction.
     _pdf_ocr_dpi(extraction_config)
+    _pdf_ocr_orientation(extraction_config)
     markup = _pdf_amendment_markup_config(extraction_config)
     sort_blocks = extraction_config.get("sort_blocks") is True
     layered = markup is not None or sort_blocks
@@ -5528,39 +5530,360 @@ def _pdf_ocr_dpi(extraction: dict[str, Any]) -> int:
     return _positive_int(extraction.get("ocr_dpi"), key="ocr_dpi", default=200, noun="DPI")
 
 
+def _pdf_ocr_orientation(extraction: dict[str, Any]) -> bool:
+    value = extraction.get("ocr_orientation", False)
+    if not isinstance(value, bool):
+        raise ValueError(f"ocr_orientation must be true or false, not {value!r}")
+    return value
+
+
 def _ocr_pdf_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
     """Extract text from an image-only PDF page using the local Tesseract CLI."""
     if not shutil.which("tesseract"):
         raise RuntimeError("PDF OCR extraction requires tesseract on PATH")
 
     dpi = _pdf_ocr_dpi(extraction)
+    # Render with PyMuPDF's target-DPI rasterizer rather than an
+    # equivalent zoom matrix. On some scanned legal PDFs the matrix path
+    # anti-aliases faint interior table cells into illegibility (e.g. the
+    # Ghana Act 1111 rate table dropped its 10%/17.5% band cells), while
+    # the dpi= rasterizer preserves them, yielding faithful OCR.
+    pixmap = page.get_pixmap(dpi=dpi, alpha=False)
+    return _ocr_pixmap_text(pixmap, extraction=extraction)
+
+
+def _ocr_pixmap_text(pixmap: Any, *, extraction: dict[str, Any]) -> str:
+    """Read a rendered page, optionally trying Tesseract's proposed orientation.
+
+    With orientation off (the default), upright, or undecided, use the original
+    image and command. Otherwise try the proposed turn, then the opposite if a
+    quarter turn was rejected. Detection requires the osd model. See
+    _turned_read_is_better for the limits of the comparison.
+    """
     language = str(extraction.get("ocr_language") or "eng")
     page_segmentation_mode = extraction.get("ocr_psm")
-
     with tempfile.TemporaryDirectory(prefix="axiom-pdf-ocr-") as temp_dir:
         image_path = Path(temp_dir) / "page.png"
-        # Render with PyMuPDF's target-DPI rasterizer rather than an
-        # equivalent zoom matrix. On some scanned legal PDFs the matrix path
-        # anti-aliases faint interior table cells into illegibility (e.g. the
-        # Ghana Act 1111 rate table dropped its 10%/17.5% band cells), while
-        # the dpi= rasterizer preserves them, yielding faithful OCR.
-        pixmap = page.get_pixmap(dpi=dpi, alpha=False)
         pixmap.save(str(image_path))
+        turn = _tesseract_page_turn(image_path) if _pdf_ocr_orientation(extraction) else 0
+        if not turn:
+            return _tesseract_text(image_path, language, page_segmentation_mode)
+        rendered = _tesseract_read(image_path, language, page_segmentation_mode)
+        candidates = (turn, (turn + 180) % 360) if turn in (90, 270) else (turn,)
+        for candidate in candidates:
+            turned_path = Path(temp_dir) / f"turned-{candidate}.png"
+            _rotate_pixmap_clockwise(pixmap, candidate).save(str(turned_path))
+            turned = _tesseract_read(turned_path, language, page_segmentation_mode)
+            if _turned_read_is_better(
+                turned, rendered, degrees=candidate, width=pixmap.width, height=pixmap.height
+            ):
+                return turned.text
+        return rendered.text
 
-        command = ["tesseract", str(image_path), "stdout", "-l", language]
-        if page_segmentation_mode is not None:
-            command.extend(["--psm", str(page_segmentation_mode)])
-        result = subprocess.run(
-            command,
-            check=False,
-            capture_output=True,
-            encoding="utf-8",
-            errors="replace",
-        )
-        if result.returncode != 0:
-            message = result.stderr.strip() or result.stdout.strip()
-            raise RuntimeError(f"PDF OCR extraction failed: {message}")
-        return result.stdout
+
+def _tesseract_command(
+    image_path: Path, output: str, language: str, page_segmentation_mode: Any
+) -> list[str]:
+    command = ["tesseract", str(image_path), output, "-l", language]
+    if page_segmentation_mode is not None:
+        command.extend(["--psm", str(page_segmentation_mode)])
+    return command
+
+
+def _run_tesseract(command: list[str]) -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        command,
+        check=False,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if result.returncode != 0:
+        message = result.stderr.strip() or result.stdout.strip()
+        raise RuntimeError(f"PDF OCR extraction failed: {message}")
+    return result
+
+
+def _tesseract_text(image_path: Path, language: str, page_segmentation_mode: Any) -> str:
+    command = _tesseract_command(image_path, "stdout", language, page_segmentation_mode)
+    return _run_tesseract(command).stdout
+
+
+class _TesseractWord(NamedTuple):
+    text: str
+    confidence: float
+    line: tuple[int, int, int, int]  # page, block, paragraph, line
+    box: tuple[int, int, int, int]  # left, top, right, bottom (exclusive)
+
+
+@dataclass(frozen=True)
+class _TesseractRead:
+    text: str
+    words: tuple[_TesseractWord, ...]
+
+
+def _tesseract_read(
+    image_path: Path, language: str, page_segmentation_mode: Any
+) -> _TesseractRead:
+    """The page's text, as ``_tesseract_text`` reads it, with word locations and confidence.
+
+    One Tesseract run writes the ``txt`` and ``tsv`` outputs of a single recognition; the
+    ``txt`` output is the text the ``stdout`` read prints.
+    """
+    base = image_path.with_suffix("")
+    command = _tesseract_command(image_path, str(base), language, page_segmentation_mode)
+    _run_tesseract([*command, "txt", "tsv"])
+    text = base.with_suffix(".txt").read_bytes().decode("utf-8", errors="replace")
+    tsv = base.with_suffix(".tsv").read_bytes().decode("utf-8", errors="replace")
+    return _TesseractRead(text=text, words=_tsv_words(tsv))
+
+
+def _tsv_words(tsv: str) -> tuple[_TesseractWord, ...]:
+    """Keep only Tesseract's level 5 rows with text."""
+    words = []
+    for row in tsv.splitlines()[1:]:
+        cells = row.split("\t", 11)
+        if len(cells) == 12 and cells[0] == "5" and cells[11].strip():
+            page, block, paragraph, line = map(int, cells[1:5])
+            x, y, width, height = map(int, cells[6:10])
+            words.append(
+                _TesseractWord(
+                    cells[11], float(cells[10]), (page, block, paragraph, line),
+                    (x, y, x + width, y + height),
+                )
+            )
+    return tuple(words)
+
+
+# Orientation detection reports "Rotate: R", the clockwise turn in degrees that makes the
+# page upright. It declines a page with fewer characters than it samples by default ("Too
+# few characters"); such a page is judged again from as few as
+# _OSD_SPARSE_MIN_CHARACTERS characters (a sideways slide holds a few dozen), and read as
+# rendered if detection still declines. Any other failure (osd.traineddata missing) stops
+# extraction.
+_TESSERACT_TURN_RE = re.compile(r"^Rotate:\s*(\d+)\s*$", re.MULTILINE)
+# Tesseract 5.5.3 prints the first line once on a blank page and sometimes
+# twice on a sparse page. Any other diagnostic must stop extraction.
+_TESSERACT_TOO_FEW_CHARACTERS = (
+    "Too few characters. Skipping this page\nError during processing.\n",
+    "Too few characters. Skipping this page\n"
+    "Too few characters. Skipping this page\nError during processing.\n",
+)
+_OSD_SPARSE_MIN_CHARACTERS = 10
+
+
+def _tesseract_page_turn(image_path: Path) -> int:
+    """The clockwise turn (0, 90, 180 or 270) Tesseract's OSD proposes for the page image."""
+    turn = _tesseract_osd_turn(image_path, min_characters=None)
+    if turn is None:
+        turn = _tesseract_osd_turn(image_path, min_characters=_OSD_SPARSE_MIN_CHARACTERS)
+    return turn or 0
+
+
+def _tesseract_osd_turn(image_path: Path, *, min_characters: int | None) -> int | None:
+    """One OSD run: the proposed clockwise turn, or None when detection declines the page."""
+    command = ["tesseract", str(image_path), "stdout", "--psm", "0"]
+    if min_characters is not None:
+        command.extend(["-c", f"min_characters_to_try={min_characters}"])
+    result = subprocess.run(
+        command,
+        check=False,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    match = _TESSERACT_TURN_RE.search(result.stdout)
+    if result.returncode == 0 and match:
+        turn = int(match.group(1))
+        if turn not in (0, 90, 180, 270):
+            raise RuntimeError(f"PDF OCR orientation detection gave Rotate: {turn}")
+        return turn
+    if result.returncode == 1 and not result.stdout and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS:
+        return None
+    message = result.stderr.strip() or result.stdout.strip()
+    raise RuntimeError(f"PDF OCR orientation detection failed: {message}")
+
+
+_OCR_CONFIDENT_WORD = 70.0
+_OCR_TURN_MIN_RATIO = 1.5
+_OCR_TURN_MIN_GAIN = 3
+
+
+def _rendered_box(
+    box: tuple[int, int, int, int], degrees: int, width: int, height: int
+) -> tuple[int, int, int, int]:
+    """Undo the clockwise turn on pixel edges, using the original page dimensions."""
+    left, top, right, bottom = box
+    if degrees == 90:
+        return top, height - right, bottom, height - left
+    if degrees == 180:
+        return width - right, height - bottom, width - left, height - top
+    if degrees == 270:
+        return width - bottom, left, width - top, right
+    raise ValueError(f"Unexpected page turn: {degrees}")
+
+
+def _word_is_covered(word: _TesseractWord, candidates: list[_TesseractWord]) -> bool:
+    left, top, right, bottom = word.box
+    area = (right - left) * (bottom - top)
+    numeric = any(c.isdigit() for c in word.text)
+    for candidate in candidates:
+        x0, y0, x1, y1 = candidate.box
+        dx = min(right, x1) - max(left, x0)
+        dy = min(bottom, y1) - max(top, y0)
+        if dx <= 0 or dy <= 0 or (numeric and candidate.text != word.text):
+            continue
+        # Count a single box, never a sum of overlapping slivers. Normally
+        # require half the area. Even a wholly contained word can be narrower
+        # after a turn (the paragraph test's 20x20 "Y" becomes an 8x20 "A").
+        contained = dx == x1 - x0 and dy == y1 - y0
+        if dx * dy >= area * (0.4 if contained else 0.5):
+            return True
+    return False
+
+
+def _box_is_tall(word: _TesseractWord) -> bool:
+    left, top, right, bottom = word.box
+    return bottom - top > right - left
+
+
+def _is_ocr_fragment(word: _TesseractWord) -> bool:
+    """A possible misread on a line already identified as sideways."""
+    digits = sum(c.isdigit() for c in word.text)
+    if _box_is_tall(word):
+        # A sideways "(96" can be "98)" but keep the three-digit safeguard.
+        return digits < 3
+    return digits <= 1 and sum(c.isalpha() for c in word.text) <= 2
+
+
+def _line_is_preserved(
+    line: list[_TesseractWord], mapped: list[_TesseractWord], degrees: int
+) -> bool:
+    """Check disputed words against the evidence on their own rendered line."""
+    hits = [w for w in line if w.confidence >= _OCR_CONFIDENT_WORD]
+    missed = [w for w in hits if not _word_is_covered(w, mapped)]
+    if not missed:
+        return True
+
+    quarter_turn = degrees != 180 and len(line) > 1
+    if len(hits) == 1:
+        word = hits[0]
+        if not any(c.isdigit() for c in word.text) and (
+            sum(c.isalpha() for c in word.text) <= 2 or (quarter_turn and _box_is_tall(word))
+        ):
+            return True
+
+    # A column of upright labels can also share an x-coordinate but no
+    # row. Require a tall majority across the entire line, including words
+    # below the confidence threshold, before discounting multiple labels.
+    if quarter_turn:
+        x0, y0, x1, y1 = zip(*(w.box for w in line), strict=True)
+        stacked = max(x0) < min(x1) and max(y0) >= min(y1)
+        if stacked:
+            # Chart borders can produce a single letter plus punctuation
+            # ("J" and a backslash). Those still form one isolated fragment.
+            text = "".join(w.text for w in line)
+            if not any(c.isdigit() for c in text) and sum(c.isalpha() for c in text) <= 1:
+                return True
+            sideways = 2 * sum(_box_is_tall(w) for w in line) > len(line)
+            if sideways and all(_is_ocr_fragment(w) for w in missed):
+                return True
+
+    # A well-read line keeps the original box and number protections. This
+    # includes a standalone number, even if a table elsewhere improves.
+    if 2 * len(hits) > len(line):
+        return False
+
+    # Use even the low-confidence words to locate the whole line. An inverted
+    # number can read confidently both ways, but its neighbours usually don't.
+    left = min(w.box[0] for w in line)
+    top = min(w.box[1] for w in line)
+    right = max(w.box[2] for w in line)
+    bottom = max(w.box[3] for w in line)
+    local = sum(
+        left <= (x0 + x1) / 2 < right and top <= (y0 + y1) / 2 < bottom
+        for x0, y0, x1, y1 in (w.box for w in mapped)
+    )
+    return local > len(hits)
+
+
+def _turned_read_is_better(
+    turned: _TesseractRead, rendered: _TesseractRead, *, degrees: int, width: int, height: int
+) -> bool:
+    """Require a page-wide gain and check for losses on individual lines.
+
+    At confidence >= 70, require at least 1.5 times as many words and at least
+    three more. Coverage of a token containing any digit requires identical
+    text. On lines at most half confident, a local gain can resolve a miss.
+
+    Allow an isolated nonnumeric fragment, including a single letter among
+    punctuation in a stack. For a quarter turn to discard multiple words,
+    their line must share a column but no row, and a strict majority of all
+    its boxes must be taller than wide. Each miss must have at most one digit
+    and two letters, or be tall with fewer than three digits.
+
+    Confidence and location cannot establish spelling. Weak lines and isolated
+    fragments can still lose real text, and confident junk can block a turn.
+    """
+    original = [w for w in rendered.words if w.confidence >= _OCR_CONFIDENT_WORD]
+    confident = [w for w in turned.words if w.confidence >= _OCR_CONFIDENT_WORD]
+    if (
+        len(confident) < _OCR_TURN_MIN_RATIO * len(original)
+        or len(confident) < len(original) + _OCR_TURN_MIN_GAIN
+    ):
+        return False
+
+    mapped = [
+        w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident
+    ]
+    lines: dict[tuple[int, int, int, int], list[_TesseractWord]] = {}
+    for word in rendered.words:
+        lines.setdefault(word.line, []).append(word)
+    return all(_line_is_preserved(line, mapped, degrees) for line in lines.values())
+
+
+def _rotate_pixmap_clockwise(pixmap: Any, degrees: int) -> Any:
+    """The pixmap turned clockwise by 90, 180 or 270 degrees: an exact pixel permutation.
+
+    Output pixel (x, y) is input pixel (y, height-1-x) for 90 degrees, (width-1-x,
+    height-1-y) for 180 and (width-1-y, x) for 270, with every channel byte carried over
+    unchanged and the resolution kept, so turning by 360 degrees less the angle undoes the
+    turn and Tesseract sees exactly the pixels of the page scanned upright.
+    """
+    if degrees not in (90, 180, 270):
+        raise ValueError(f"page turn must be 90, 180 or 270 degrees, not {degrees!r}")
+    if pixmap.alpha:
+        raise ValueError("page turn needs a pixmap without alpha")
+    channels, width, height, stride = pixmap.n, pixmap.width, pixmap.height, pixmap.stride
+    samples = pixmap.samples
+    out = bytearray(width * height * channels)
+    if degrees == 180:
+        row_bytes = width * channels
+        for row in range(height):
+            source = samples[(height - 1 - row) * stride : (height - 1 - row) * stride + row_bytes]
+            for channel in range(channels):
+                out[row * row_bytes + channel : (row + 1) * row_bytes : channels] = source[
+                    channel::channels
+                ][::-1]
+        new_width, new_height = width, height
+    else:
+        new_width, new_height = height, width
+        row_bytes = new_width * channels
+        for row in range(new_height):
+            # 90: output row r is input column r read bottom to top; 270: output row r is
+            # input column width-1-r read top to bottom.
+            column = row if degrees == 90 else width - 1 - row
+            for channel in range(channels):
+                values = samples[column * channels + channel :: stride][:height]
+                out[row * row_bytes + channel : (row + 1) * row_bytes : channels] = (
+                    values[::-1] if degrees == 90 else values
+                )
+    turned = fitz.Pixmap(pixmap.colorspace, new_width, new_height, bytes(out), False)
+    if degrees == 180:
+        turned.set_dpi(pixmap.xres, pixmap.yres)
+    else:
+        turned.set_dpi(pixmap.yres, pixmap.xres)
+    return turned
 
 
 _NUMBERED_SECTION_START_RE = re.compile(

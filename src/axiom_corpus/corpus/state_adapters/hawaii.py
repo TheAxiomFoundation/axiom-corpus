@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
 from datetime import date
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -17,9 +18,10 @@ import requests
 from bs4 import BeautifulSoup
 from bs4.element import Tag
 
-from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -387,6 +389,7 @@ def extract_hawaii_revised_statutes(
     title_count = 0
     container_count = 0
     section_count = 0
+    attempts = SectionAttempts[tuple[HawaiiSectionListing, _HawaiiSource | None, _RecordedSource]](limit)
     remaining_sections = limit
 
     root_source = fetcher.fetch_root_index()
@@ -562,54 +565,42 @@ def extract_hawaii_revised_statutes(
             ):
                 container_count += 1
 
-            selected_listings: list[HawaiiSectionListing] = []
-            for listing in listings:
-                if (
-                    remaining_sections is not None
-                    and len(selected_listings) >= remaining_sections
-                ):
-                    break
-                selected_listings.append(listing)
-
-            for result in _fetch_hawaii_section_results(
-                fetcher,
-                selected_listings,
-                workers=workers,
+            for result in attempts.fetch_batches(
+                listings, partial(_fetch_hawaii_section_results, fetcher, workers=workers)
             ):
+                listing = result.listing
+                citation = f"us-hi/statute/{listing.fallback_section.upper()}"
                 if result.error is not None:
-                    errors.append(
-                        f"section {result.listing.fallback_section}: {result.error}"
-                    )
+                    errors.append(f"section {listing.fallback_section}: {result.error}")
+                    attempts.defer_gap(citation, (listing, None, chapter_directory_recorded))
                     continue
-                assert result.source is not None
-                section_recorded = _record_source(
-                    store,
-                    jurisdiction=jurisdiction,
-                    run_id=run_id,
-                    source=result.source,
+                source = result.source
+                assert source is not None
+                path = store.source_path(
+                    jurisdiction, DocumentClass.STATUTE, run_id, source.relative_path
                 )
-                source_paths.append(
-                    store.source_path(
-                        jurisdiction,
-                        DocumentClass.STATUTE,
-                        run_id,
-                        result.source.relative_path,
-                    )
-                )
+                # Parse before saving so a rejected duplicate cannot replace
+                # the bytes cited by a provision or by the first failure.
                 try:
                     section = parse_hawaii_section_page(
-                        result.source.data,
-                        listing=result.listing,
-                        source=section_recorded,
+                        source.data,
+                        listing=listing,
+                        source=_RecordedSource(
+                            source_url=source.source_url,
+                            source_path=_store_relative_path(store, path),
+                            source_format=source.source_format,
+                            sha256=sha256_bytes(source.data),
+                        ),
                     )
                 except ValueError as exc:
-                    errors.append(
-                        f"section {result.listing.fallback_section}: {exc}"
-                    )
+                    errors.append(f"section {listing.fallback_section}: {exc}")
+                    attempts.defer_gap(citation, (listing, source, chapter_directory_recorded))
                     continue
                 if section.citation_path in seen:
                     errors.append(f"duplicate citation path: {section.citation_path}")
                     continue
+                store.write_bytes(path, source.data)
+                source_paths.append(path)
                 if _append_unique(
                     seen,
                     items,
@@ -622,9 +613,18 @@ def extract_hawaii_revised_statutes(
                         expression_date=expression_date_text,
                     ),
                 ):
+                    attempts.record_success(section.citation_path)
                     section_count += 1
                     if remaining_sections is not None:
                         remaining_sections -= 1
+
+    for listing, unreadable, gap_source in attempts.pending.values():
+        if unreadable is not None:
+            gap_source = _record_source(
+                store, jurisdiction=jurisdiction, run_id=run_id, source=unreadable
+            )
+            source_paths.append(store.root / gap_source.source_path)
+        _append_section_gap(seen, items, listing, gap_source)
 
     if not records:
         raise ValueError("no Hawaii Revised Statutes provisions extracted")
@@ -932,7 +932,7 @@ def _fetch_hawaii_section_result(
             listing=listing,
             source=fetcher.fetch_section(listing),
         )
-    except BaseException as exc:  # pragma: no cover
+    except Exception as exc:  # noqa: BLE001
         return _HawaiiSectionFetchResult(listing=listing, error=exc)
 
 
@@ -1164,6 +1164,42 @@ def _section_metadata(section: HawaiiSection) -> dict[str, Any]:
     if section.status:
         metadata["status"] = section.status
     return metadata
+
+
+def _append_section_gap(
+    seen: set[str],
+    items: list[SourceInventoryItem],
+    listing: HawaiiSectionListing,
+    source: _RecordedSource,
+) -> None:
+    """Record a listed section file whose page yielded no provision.
+
+    The inventory item has no matching provision, so coverage lists it in
+    ``missing_from_provisions``. ``source`` is the page that shows the section
+    is expected: the chapter directory, or the section's own unusable page.
+    The section number is the one its file name gives, as when a page parses.
+    """
+    citation_path = f"us-hi/statute/{listing.fallback_section.upper()}"
+    if citation_path in seen:
+        return
+    seen.add(citation_path)
+    items.append(
+        SourceInventoryItem(
+            citation_path=citation_path,
+            source_url=source.source_url,
+            source_path=source.source_path,
+            source_format=source.source_format,
+            sha256=source.sha256,
+            metadata={
+                "kind": "section",
+                "volume": listing.volume_number,
+                "chapter": listing.chapter,
+                "section": listing.fallback_section.upper(),
+                "source_filename": listing.filename,
+                "target_source_url": listing.source_url,
+            },
+        )
+    )
 
 
 def _append_unique(

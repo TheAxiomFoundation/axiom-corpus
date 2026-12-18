@@ -2,8 +2,9 @@
 """Ingest US Code Titles 27-40 into Supabase."""
 
 import sys
+from pathlib import Path
 
-sys.path.insert(0, "/Users/maxghenis/TheAxiomFoundation/axiom-corpus/src")
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from axiom_corpus.ingest.supabase import SupabaseIngestor
 

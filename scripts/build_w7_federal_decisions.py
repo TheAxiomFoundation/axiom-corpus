@@ -7,7 +7,7 @@ with no missing, extra or duplicate rows. The run fails closed otherwise.
 
     uv run python scripts/build_w7_federal_decisions.py \\
       --work-order docs/coverage/program-bundle-gaps-2026-10-12/wave7/federal.csv \\
-      --base /Users/pavelmakarchuk/axiom-corpus/data/corpus
+      --base data/corpus
 """
 
 from __future__ import annotations

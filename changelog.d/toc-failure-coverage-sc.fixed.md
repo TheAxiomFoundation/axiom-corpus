@@ -1,0 +1,1 @@
+Keep South Carolina titles and chapters that fail to load visible as coverage gaps. Flag titles that list no chapters when no chapter filter is set. Include the collected errors when no provisions are extracted.

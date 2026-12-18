@@ -721,3 +721,33 @@ def test_free_disk_is_read_at_the_nearest_existing_parent(tmp_path: Path) -> Non
     free = script._free_gb(tmp_path / "checkout/data/corpus")
 
     assert abs(free - shutil.disk_usage(tmp_path).free / 1e9) < 1.0
+
+
+@settings(deadline=None)
+@given(st.permutations([None, False, True]))
+def test_ocr_cache_separates_orientation_settings(order):
+    import tempfile
+
+    import fitz
+
+    import axiom_corpus.corpus.documents as documents
+    from scripts.repro import hollow_root_successors as successors
+
+    calls = []
+
+    def recognize(page, *, extraction):
+        enabled = extraction.get("ocr_orientation", False)
+        calls.append(enabled)
+        return "turned" if enabled else "rendered"
+
+    with pytest.MonkeyPatch.context() as patch, tempfile.TemporaryDirectory() as cache_dir:
+        patch.setattr(documents, "_ocr_pdf_page_text", recognize)
+        patch.setattr(successors, "_OCR_STATS", successors.OcrStats())
+        successors.install_ocr_cache(Path(cache_dir))
+        with fitz.open() as document:
+            page = document.new_page(width=10, height=10)
+            for enabled in [*order, *order]:
+                config = {} if enabled is None else {"ocr_orientation": enabled}
+                text = documents._ocr_pdf_page_text(page, extraction=config)
+                assert text == ("turned" if enabled else "rendered")
+        assert sorted(calls) == [False, True]

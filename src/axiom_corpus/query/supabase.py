@@ -26,6 +26,7 @@ from typing import Any
 import httpx
 
 from axiom_corpus.corpus.anchors import ECFR_PARAGRAPH_UNIT_RULES_VERSIONS
+from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
 DEFAULT_AXIOM_SUPABASE_ANON_KEY = (
@@ -206,7 +207,7 @@ class SupabaseQuery:
         )
         self.headers = {
             "apikey": self.anon_key,
-            "Authorization": f"Bearer {self.anon_key}",
+            **legacy_bearer_headers(self.anon_key),
             "Accept-Profile": "corpus",  # Query corpus schema
         }
 
