@@ -1,0 +1,37 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-ny-statute-bills-2025-s9009c
+  jurisdiction: us-ny
+  document_class: statute
+  title: New York 2025 budget bill S9009C
+  source_url: https://www.nysenate.gov/legislation/bills/2025/S9009/amendment/C
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-04-01'
+  citation_path: us-ny/statute/bills/2025/s9009c
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ny-statute-bills-2025-s3006c
+  jurisdiction: us-ny
+  document_class: statute
+  title: 'New York State Senate: C'
+  source_url: https://www.nysenate.gov/legislation/bills/2025/S3006/amendment/C
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ny/statute/bills/2025-s3006c
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
