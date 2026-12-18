@@ -79,6 +79,7 @@ UNIT_RULES_VERSION = f"{ECFR_PARAGRAPH_UNIT_RULES_PREFIX}1.0.0"
 if UNIT_RULES_VERSION not in ECFR_PARAGRAPH_UNIT_RULES_VERSIONS:  # pragma: no cover
     raise RuntimeError(f"{UNIT_RULES_VERSION} is not a known paragraph-unit rule version")
 EVIDENCE_SCHEMA = "axiom-corpus/ecfr-paragraph-ids/v2"
+HEADING_EVIDENCE_SCHEMA = "axiom-corpus/ecfr-paragraph-ids/v3"
 EVIDENCE_KIND = "ecfr-renderer-paragraph-blocks"
 NORMALIZATION = "nfkc-per-char-no-whitespace-no-pipe/2"
 RUN_DIGEST = "sha256-128"
@@ -364,8 +365,9 @@ class ParagraphIdEvidence:
     sections: Mapping[str, SectionParagraphIds]
 
     def to_mapping(self) -> dict[str, Any]:
+        headings = any(run.heading for section in self.sections.values() for run in section.text_runs)
         return {
-            "schema": EVIDENCE_SCHEMA,
+            "schema": HEADING_EVIDENCE_SCHEMA if headings else EVIDENCE_SCHEMA,
             "kind": EVIDENCE_KIND,
             "normalization": NORMALIZATION,
             "run_digest": RUN_DIGEST,
@@ -377,7 +379,7 @@ class ParagraphIdEvidence:
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> ParagraphIdEvidence:
-        if data.get("schema") != EVIDENCE_SCHEMA:
+        if data.get("schema") not in (EVIDENCE_SCHEMA, HEADING_EVIDENCE_SCHEMA):
             raise ValueError(f"unknown paragraph-id evidence schema: {data.get('schema')!r}")
         if data.get("normalization") != NORMALIZATION or data.get("run_digest") != RUN_DIGEST:
             raise ValueError("paragraph-id evidence uses another normalization or digest")
@@ -932,27 +934,23 @@ def align_section(body: str, evidence: SectionParagraphIds) -> SectionAlignment:
             refused[group.key] = group.reason
             continue
         following = groups[index + 1] if index + 1 < len(groups) else None
-        verified_end = (
-            following.start == group.end
-            if following is not None
-            else group.end == len(normal)
-        )
-        if (
-            not verified_end and following is not None and following.key
-            and group.end is not None and following.start is not None
-            and group.end < following.start
-        ):
-            # Only publisher headings between these paragraphs can explain
-            # the gap. Require the entire gap, including pipes, to match.
+        boundary = following.start if following else len(normal)
+        verified_end = group.end == boundary
+        if not verified_end and group.end is not None:
+            # Publisher headings must explain the whole gap, including pipes.
             cursor = group.end
-            for run in evidence.text_runs[group.runs[-1][0] + 1 : following.runs[0][0]]:
+            stop = following.runs[0][0] if following else None
+            for run in evidence.text_runs[group.runs[-1][0] + 1 : stop]:
                 if not run.heading or not run.chars or not matches(cursor, run):
                     break
-                if not faithful_pipes(cursor, cursor + run.chars, run):
+                if not faithful_edge(cursor) or not faithful_pipes(cursor, cursor + run.chars, run):
                     break
                 cursor += run.chars
             else:
-                verified_end = cursor == following.start and faithful_edge(cursor)
+                # Section-owned text has no label to locate it across a gap.
+                if following and not following.key and matches(cursor, following.runs[0][1]):
+                    boundary = cursor
+                verified_end = cursor == boundary and faithful_edge(cursor)
         if not verified_end:
             refused[group.key] = REASON_TRAILING_TEXT
     for paragraph_id in top_level:

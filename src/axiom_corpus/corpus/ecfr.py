@@ -2123,7 +2123,13 @@ def _is_plain_group(elem: ET.Element, item_tag: Callable[[str], bool]) -> bool:
     )
 
 
-def _split_footnotes(elem: ET.Element) -> tuple[ET.Element, list[ET.Element]]:
+def _is_flat_block(tag: str, appendix: bool) -> bool:
+    return tag in {"P", "PSPACE", "FP", "HED"} or tag.startswith("FP-") or (
+        appendix and tag in {"HD1", "HD2", "HD3"}
+    )
+
+
+def _split_footnotes(elem: ET.Element, *, appendix: bool) -> tuple[ET.Element, list[ET.Element]]:
     """Lift notes out before a list item, caption or other block consumes them.
 
     Their tails are still body text. Copy only units with notes, leaving the
@@ -2155,8 +2161,8 @@ def _split_footnotes(elem: ET.Element) -> tuple[ET.Element, list[ET.Element]]:
             # every descendant image and deduplicates them together.
             if (
                 tag not in _SECTION_SKIPPED_TAGS
-                and tag not in {"P", "PSPACE", "FP", "HED", "TABLE", "MATH"}
-                and not tag.startswith("FP-")
+                and tag not in {"TABLE", "MATH"}
+                and not _is_flat_block(tag, appendix)
             ):
                 detach(child)
             previous = child
@@ -2204,7 +2210,7 @@ def _section_body(
         kind: str,
         label: ET.Element | None = None,
         *,
-        formulas: set[str] | None = None,
+        formulas: dict[str, None] | None = None,
     ) -> None:
         def add(text: str) -> None:
             if text:
@@ -2238,12 +2244,12 @@ def _section_body(
                     return
                 # Equation numbers are not paragraph labels. Fall back to the
                 # original image-only rendering if new text looks like a head
-                # or the walk missed an image inside a skipped element.
+                # or skipping an element changed the image sequence.
                 start = len(blocks)
-                seen: set[str] = set()
+                seen: dict[str, None] = {}
                 visit(child, kind, label, formulas=seen)
                 identifiers = _math_graphic_identifiers(child)
-                if len(seen) != len(identifiers) or any(
+                if tuple(seen) != identifiers or any(
                     _heading_text(text) != text for text, _ in blocks[start:]
                 ):
                     blocks[start:] = [(formula_text(key), kind) for key in identifiers]
@@ -2254,7 +2260,7 @@ def _section_body(
                 if formulas is not None:
                     if identifier in formulas:
                         return
-                    formulas.add(identifier)
+                    formulas[identifier] = None
                     add(formula_text(identifier))
                 elif appendix:
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
@@ -2269,9 +2275,7 @@ def _section_body(
             elif _LIST_TAG.fullmatch(tag) and _is_plain_group(child, lambda item: item == "LI"):
                 add(_list_text(child))
             elif (
-                tag in {"P", "PSPACE", "FP", "HED"}
-                or tag.startswith("FP-")
-                or (appendix and tag in {"HD1", "HD2", "HD3"})
+                _is_flat_block(tag, appendix)
                 or (_is_text_block_tag(tag) and not _holds_block(child))
             ):
                 # Preserve existing flat blocks. A newly read heading that
@@ -2306,9 +2310,8 @@ def _section_body(
             render(child, tag)
             # Compound headings already marked their own runs in flush().
             # Leave descendant paragraphs and previously flat headings alone.
-            legacy_heading = tag == "HED" or (appendix and tag in {"HD1", "HD2", "HD3"})
             if tag in _IMAGE_CAPTION_TAGS or (
-                _HEADING_TAG.fullmatch(tag) and not legacy_heading and not _holds_block(child)
+                _HEADING_TAG.fullmatch(tag) and not _is_flat_block(tag, appendix) and not _holds_block(child)
             ):
                 marker = "Image caption" if tag in _IMAGE_CAPTION_TAGS else "Heading"
                 for index in range(first, len(blocks)):
@@ -2317,7 +2320,7 @@ def _section_body(
             run_text = child.tail
         flush()
 
-    body, footnotes = _split_footnotes(elem)
+    body, footnotes = _split_footnotes(elem, appendix=appendix)
     visit(body, "body")
     for note in footnotes:
         visit(note, "footnote", _footnote_label(note, references))

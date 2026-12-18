@@ -1077,15 +1077,16 @@ def test_labeled_image_captions_preserve_paragraph_anchors(captions, appendix):
 @given(
     blocks=st.lists(
         st.tuples(
-            st.sampled_from(["LI", "HD1", "HD5", "TCAP", "BCAP", "FL-2", "UNKNOWN", ""]),
+            st.sampled_from(["LI", "HD1", "HD2", "HD3", "HD5", "TCAP", "BCAP", "FL-2", "UNKNOWN", ""]),
             _word, st.booleans(), st.sampled_from(["", " ", "\n"]),
         ),
         min_size=1, max_size=8,
     ),
     appendix=st.booleans(),
 )
+@example(blocks=[("HD1", "Rate", True, ""), ("HD5", "Term", True, " ")], appendix=True)
 def test_mixed_footnote_blocks(blocks, appendix):
-    """A reference stays with its text. Only the notes move, in source order."""
+    """References and flattened notes stay in place. Other notes move in source order."""
     source = ["<DIV8><HEAD>Heading</HEAD><XREF>Link</XREF>"]
     expected = []
     notes = []
@@ -1094,10 +1095,15 @@ def test_mixed_footnote_blocks(blocks, appendix):
         text = f"{word}<SU>14</SU>C{mark}"
         printed = f"{word}14C[{number}]"
         note = f"<FTNT><P><SU>{number}</SU> note {word}</P></FTNT>"
-        notes.append(f"[{number}] note {word}")
+        flat = inside and appendix and tag in {"HD1", "HD2", "HD3"}
+        if not flat:
+            notes.append(f"[{number}] note {word}")
         if inside:
             text += note + "tail"
-            printed += " tail" if gap else "tail"
+            if flat:
+                printed += f" {number} note {word} tail"
+            else:
+                printed += " tail" if gap else "tail"
         if tag:
             text = f"<{tag}>{text}</{tag}>"
         if tag == "LI":
@@ -1111,7 +1117,7 @@ def test_mixed_footnote_blocks(blocks, appendix):
         source.append(text)
         if not inside:
             source.append(note)
-        # A paragraph ends each bare run and must precede even a nested note.
+        # A paragraph ends each bare run and precedes any detached notes.
         source.append("<P>After</P>")
         expected.extend([printed, "After"])
     source.append("<CITA>Source</CITA><EDNOTE><P>End</P></EDNOTE></DIV8>")
@@ -1294,3 +1300,98 @@ def test_only_adds_text(main_ecfr, items, title, placement, label, appendix, ver
     assert _paragraph_paths(body, inside, between, after, leading=leading) == _paragraph_paths(
         before, inside, between, after, leading=leading, readers=main_ecfr
     )
+
+
+@settings(deadline=None)
+@given(
+    tag=st.sampled_from(["P", "PSPACE", "FP", "FP-2", "HED", "HD1", "HD2", "HD3", "TABLE", "MATH"]),
+    appendix=st.booleans(),
+    tail=st.sampled_from(["", "tail"]),
+)
+def test_main_flat_block_footnotes(main_ecfr, tag, appendix, tail):
+    text = (
+        "Term<SU>1</SU><FTREF/><FTNT><P><SU>1</SU> Note.</P>"
+        "<TABLE><TR><TD>Rate</TD></TR> applies monthly.</TABLE>"
+        f"</FTNT>{tail}"
+    )
+    if tag == "TABLE":
+        text = f"<TR><TD>{text}</TD></TR>"
+    if tag == "MATH":
+        text = text.replace("</FTNT>", '<img src="/graphics/er01ap04.000.gif"/></FTNT>')
+    elem = ET.fromstring(f"<DIV8><{tag}>{text}</{tag}><P>Last.</P></DIV8>")
+    before = main_ecfr[0]._section_body(elem, appendix=appendix)
+    remaining = iter(ecfr._section_body(elem, appendix=appendix))
+    assert all(char in remaining for char in before)
+
+
+def _confirmed_paths(blocks, markup, readers=None):
+    renderer, publisher = (readers[0], readers[2]) if readers else (ecfr, ecfr_paragraphs)
+    body = renderer._section_body(ET.fromstring(f"<DIV8>{''.join(blocks)}</DIV8>"))
+    html = f'<div class="section" id="1.1">{"".join(markup)}</div>'
+    evidence = publisher.section_evidence(
+        "us/regulation/1/1/1", "2026-01-01", "https://example.invalid", "2026-01-02", html, "1.1"
+    )
+    return tuple(block.paragraph_id for block in publisher.align_section(body, evidence).blocks)
+
+
+@settings(deadline=None)
+@given(titles=st.lists(st.sampled_from(["Scope", "Rates | limits", "(1) Example"]), min_size=1, max_size=3))
+@example(titles=["Scope", "Rates | limits", "(1) Example"])
+def test_main_heading_positions(main_ecfr, titles):
+    paragraphs = ["(a) First.", "(b) Next."]
+    page = [f'<div id="p-1.1({p[1]})"><p>{p}</p></div>' for p in paragraphs]
+    xml = [f"<P>{p}</P>" for p in paragraphs]
+    headings = [f"<h5>{title}</h5>" for title in titles]
+    tags = [f"<HD1>{title}</HD1>" for title in titles]
+
+    for position, closing in [(0, False), (1, False), (2, False), (2, True)]:
+        blocks = xml + (["<P>Closing text.</P>"] if closing else [])
+        markup = page + (["<p>Closing text.</p>"] if closing else [])
+        expected = _confirmed_paths(blocks, markup, main_ecfr)
+        assert expected == ("a", "b")
+        blocks[position:position] = tags
+        markup[position:position] = headings
+        assert _confirmed_paths(blocks, markup) == expected
+        if position:
+            for extra in ["|", "Unexplained."]:
+                bad = blocks.copy()
+                bad.insert(position + len(tags), f"<P>{extra}</P>")
+                assert expected[position - 1] not in _confirmed_paths(bad, markup)
+            for wrong in ["<h5>Other</h5>", f"<h5>{titles[-1]} extra</h5>"]:
+                markup[position + len(headings) - 1] = wrong
+                assert expected[position - 1] not in _confirmed_paths(blocks, markup)
+
+
+@settings(deadline=None)
+@given(appendix=st.booleans(), verified=st.booleans(), skipped=st.sampled_from(["HEAD", "CITA"]))
+def test_main_formula_order(main_ecfr, appendix, verified, skipped):
+    first = '<img src="/graphics/er01ap04.000.gif"/>'
+    second = '<img src="/graphics/er01ap04.001.gif"/>'
+    elem = ET.fromstring(f"<DIV8><MATH><{skipped}>{first}</{skipped}>{second}{first}</MATH></DIV8>")
+    formulas = {"ER01AP04.000": "A + B", "ER01AP04.001": "C + D"} if verified else {}
+    before = main_ecfr[0]._section_body(elem, formulas, appendix=appendix)
+    assert ecfr._section_body(elem, formulas, appendix=appendix) == before
+
+
+@settings(deadline=None)
+@given(level=st.integers(1, 6))
+def test_main_evidence_schemas(main_ecfr, level):
+    path = "us/regulation/1/1/1"
+    old = main_ecfr[2].ParagraphIdEvidence
+    current = ecfr_paragraphs.ParagraphIdEvidence
+    for heading in ("", f"<h{level}>Scope</h{level}>"):
+        page = f'<div class="section" id="1.1"><div id="p-1.1(a)">(a) First.</div>{heading}</div>'
+        args = path, "2026-01-01", "https://example.invalid", "2026-01-02", page, "1.1"
+        legacy = old({path: main_ecfr[2].section_evidence(*args)}).to_mapping()
+        assert current.from_mapping(legacy).to_mapping() == legacy
+        section = ecfr_paragraphs.section_evidence(*args)
+        evidence = current({path: section})
+        payload = evidence.to_mapping()
+        assert current.from_mapping(payload) == evidence
+        if heading:
+            assert payload["schema"] == "axiom-corpus/ecfr-paragraph-ids/v3"
+            with pytest.raises(ValueError, match="unknown paragraph-id evidence schema"):
+                old.from_mapping(payload)
+        else:
+            assert payload["schema"] == "axiom-corpus/ecfr-paragraph-ids/v2"
+            assert old.from_mapping(payload).to_mapping() == legacy == payload

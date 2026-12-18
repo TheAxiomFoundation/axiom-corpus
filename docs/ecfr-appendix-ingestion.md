@@ -234,7 +234,8 @@ A superscript followed by an empty footnote reference, `<SU>1</SU><FTREF/>`,
 prints as `[1]` even in a list or a run of bare text. Ordinary superscripts
 stay plain. A leading superscript in a footnote's first paragraph gets brackets
 only when its number matches a reference. Footnotes (`FTNT`) follow the last
-body block in source order, before trailing editorial notes (`EDNOTE`). In
+body block in source order, before trailing editorial notes (`EDNOTE`).
+Footnotes inside flattened blocks stay in place. In
 7 CFR 58.148 the approval statement keeps its `[1]` reference and the matching
 footnote gets its own block.
 
