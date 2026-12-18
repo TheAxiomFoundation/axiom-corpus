@@ -1,1 +1,1 @@
-Preserve amounts and words split across formatting runs in Word tables while keeping adjacent paragraphs and nested cells separate.
+Add an opt-in exact Word run join for split words, amounts, breaks and symbols while preserving existing manifest output.
