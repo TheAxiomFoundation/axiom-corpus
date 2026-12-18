@@ -1,0 +1,105 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-vt-guidance-dvha-2020-mabd-pil-chart-final
+  jurisdiction: us-vt
+  document_class: guidance
+  title: 'Department of Vermont Health Access: 2020 MABD PIL Chart FINAL.pdf'
+  source_url: https://dvha.vermont.gov/sites/dvha/files/doc_library/2020%20MABD%20PIL%20Chart%20FINAL.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2020-01-01'
+  citation_path: us-vt/guidance/dvha/2020-mabd-pil-chart-final
+  metadata:
+    primary_source: true
+    source_authority: Department of Vermont Health Access
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-guidance-dvha-2021-standards-change-for-healthcare-updated-1.14.21
+  jurisdiction: us-vt
+  document_class: guidance
+  title: 'Department of Vermont Health Access: 2021 Standards Change for Healthcare Updated 1.14.21.pdf'
+  source_url: https://dvha.vermont.gov/sites/dvha/files/doc_library/2021%20Standards%20Change%20for%20Healthcare%20Updated%201.14.21.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-01-01'
+  citation_path: us-vt/guidance/dvha/2021-standards-change-for-healthcare-updated-1.14.21
+  metadata:
+    primary_source: true
+    source_authority: Department of Vermont Health Access
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-guidance-dvha-2022-standards-change-for-healthcare-draft-final-v.2-corrected
+  jurisdiction: us-vt
+  document_class: guidance
+  title: 'Department of Vermont Health Access: 2022 Standards Change for Healthcare Draft FINAL V.2 corrected.pdf'
+  source_url: https://dvha.vermont.gov/sites/dvha/files/doc_library/2022%20Standards%20Change%20for%20Healthcare%20Draft%20FINAL%20V.2%20corrected.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-vt/guidance/dvha/2022-standards-change-for-healthcare-draft-final-v.2-corrected
+  metadata:
+    primary_source: true
+    source_authority: Department of Vermont Health Access
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-guidance-dvha-2023-standards-change-for-healthcare-final-with-10-1-23-dr-numbers-003
+  jurisdiction: us-vt
+  document_class: guidance
+  title: 'Department of Vermont Health Access: 2023 Standards Change for Healthcare FINAL (with 10-1-23 DR Numbers) (003).pdf'
+  source_url: https://dvha.vermont.gov/sites/dvha/files/documents/2023%20Standards%20Change%20for%20Healthcare%20FINAL%20%28with%2010-1-23%20DR%20Numbers%29%20%28003%29.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-vt/guidance/dvha/2023-standards-change-for-healthcare-final-with-10-1-23-dr-numbers-003
+  metadata:
+    primary_source: true
+    source_authority: Department of Vermont Health Access
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-guidance-dvha-2024-standards-change-for-healthcare-final-corrected-12.19
+  jurisdiction: us-vt
+  document_class: guidance
+  title: 'Department of Vermont Health Access: 2024 Standards Change for Healthcare FINAL Corrected 12.19.pdf'
+  source_url: https://dvha.vermont.gov/sites/dvha/files/documents/2024%20Standards%20Change%20for%20Healthcare%20FINAL%20Corrected%2012.19.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-vt/guidance/dvha/2024-standards-change-for-healthcare-final-corrected-12.19
+  metadata:
+    primary_source: true
+    source_authority: Department of Vermont Health Access
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-guidance-dvha-2025-standards-change-for-healthcare-final
+  jurisdiction: us-vt
+  document_class: guidance
+  title: 'Department of Vermont Health Access: 2025 Standards Change for Healthcare FINAL.pdf'
+  source_url: https://dvha.vermont.gov/sites/dvha/files/documents/2025%20Standards%20Change%20for%20Healthcare%20FINAL.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-vt/guidance/dvha/2025-standards-change-for-healthcare-final
+  metadata:
+    primary_source: true
+    source_authority: Department of Vermont Health Access
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

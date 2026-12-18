@@ -1,0 +1,71 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ri-policy-cms-section-1115-global-consumer-choice-compact-expnditure-auth-12232013-12312018
+  jurisdiction: us-ri
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (RI): ri-global-consumer-choice-compact-expnditure-auth-12232013-12312018'
+  source_url: https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/ri/Comprehensive-Demonstration/ri-global-consumer-choice-compact-expnditure-auth-12232013-12312018.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ri/policy/cms/section-1115/global-consumer-choice-compact-expnditure-auth-12232013-12312018
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ri-policy-cms-section-1115-comp-demo-appvl-11282025
+  jurisdiction: us-ri
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (RI): ri-comp-demo-appvl-11282025'
+  source_url: https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/ri-comp-demo-appvl-11282025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ri/policy/cms/section-1115/comp-demo-appvl-11282025
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ri-policy-cms-section-1115-comphnsve-dmnstrtn-aprvl
+  jurisdiction: us-ri
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (RI): ri-comphnsve-dmnstrtn-aprvl'
+  source_url: https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/ri-comphnsve-dmnstrtn-aprvl.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ri/policy/cms/section-1115/comphnsve-dmnstrtn-aprvl
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ri-policy-cms-section-1115-comphnsve-dmnstrtn-tmp-extn-amndmnt
+  jurisdiction: us-ri
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (RI): ri-comphnsve-dmnstrtn-tmp-extn-amndmnt'
+  source_url: https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/ri-comphnsve-dmnstrtn-tmp-extn-amndmnt.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ri/policy/cms/section-1115/comphnsve-dmnstrtn-tmp-extn-amndmnt
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

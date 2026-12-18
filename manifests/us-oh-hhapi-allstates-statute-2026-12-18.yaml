@@ -1,0 +1,33 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-oh-statute-orc-section-3301.91
+  jurisdiction: us-oh
+  document_class: statute
+  title: 'Ohio Legislative Service Commission: section-3301.91'
+  source_url: https://codes.ohio.gov/ohio-revised-code/section-3301.91
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-oh/statute/orc/section-3301.91
+  metadata:
+    primary_source: true
+    source_authority: Ohio Legislative Service Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-oh-statute-orc-section-3313.819
+  jurisdiction: us-oh
+  document_class: statute
+  title: 'Ohio Legislative Service Commission: section-3313.819'
+  source_url: https://codes.ohio.gov/ohio-revised-code/section-3313.819
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-oh/statute/orc/section-3313.819
+  metadata:
+    primary_source: true
+    source_authority: Ohio Legislative Service Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

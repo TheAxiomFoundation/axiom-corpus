@@ -1,0 +1,48 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ri-statute-legislature-42-12.3-3
+  jurisdiction: us-ri
+  document_class: statute
+  title: 'Rhode Island General Assembly: 42-12.3-3.htm'
+  source_url: https://webserver.rilegislature.gov/Statutes/TITLE42/42-12.3/42-12.3-3.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ri/statute/legislature/42-12.3-3
+  metadata:
+    primary_source: true
+    source_authority: Rhode Island General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ri-statute-legislature-16-8-10.1
+  jurisdiction: us-ri
+  document_class: statute
+  title: 'Rhode Island General Assembly: 16-8-10.1.htm'
+  source_url: https://webserver.rilegislature.gov/Statutes/TITLE16/16-8/16-8-10.1.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ri/statute/legislature/16-8-10.1
+  metadata:
+    primary_source: true
+    source_authority: Rhode Island General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ri-statute-legislature-16-8-10
+  jurisdiction: us-ri
+  document_class: statute
+  title: 'Rhode Island General Assembly: 16-8-10.htm'
+  source_url: https://webserver.rilegislature.gov/Statutes/TITLE16/16-8/16-8-10.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ri/statute/legislature/16-8-10
+  metadata:
+    primary_source: true
+    source_authority: Rhode Island General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
