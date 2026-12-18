@@ -6,6 +6,7 @@ import argparse
 import re
 import runpy
 import subprocess
+from collections import Counter
 from contextlib import chdir, redirect_stderr
 from io import StringIO
 from pathlib import Path
@@ -13,6 +14,7 @@ from types import ModuleType
 from unittest.mock import patch
 
 import pytest
+import yaml
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 
@@ -37,15 +39,41 @@ def _tracked(*patterns: str) -> list[Path]:
     return [path for name in listed.split("\0") if name and (path := REPO_ROOT / name).is_file()]
 
 
+def _source_manifest_local_paths(text: str) -> list[str]:
+    """Machine paths in a source manifest's text, comments included.
+
+    Extraction patterns are regular expressions matched against document
+    text, so ``Appendix\\ B:\\ Laws`` there is an escaped space, not a drive.
+    """
+    found = Counter(hit for _, hit in manifest_local_paths(text))
+    found -= Counter(
+        hit
+        for field, hit in manifest_local_paths(yaml.safe_load(text))
+        if field.rsplit(".", 1)[-1].endswith("pattern")
+    )
+    return sorted(found.elements())
+
+
 def test_no_source_manifest_names_a_path_on_one_machine() -> None:
     paths = _tracked("manifests/*.yaml", "manifests/*.yml")
     assert paths
     found = {
         path.relative_to(REPO_ROOT).as_posix(): hits
         for path in paths
-        if (hits := [hit for _, hit in manifest_local_paths(path.read_text())])
+        if (hits := _source_manifest_local_paths(path.read_text()))
     }
     assert not found
+
+
+def test_an_extraction_pattern_is_not_a_path_but_other_fields_and_comments_are() -> None:
+    pattern = "documents:\n- extraction:\n    start_after_pattern: ^Appendix\\ B:\\ Laws$\n"
+    assert _source_manifest_local_paths(pattern) == []
+    assert _source_manifest_local_paths(pattern + "  source_path: C:\\Users\\a\\b.pdf\n") == [
+        "C:\\Users\\a\\b.pdf"
+    ]
+    assert _source_manifest_local_paths(pattern + "# fetched to /Users/a/b.pdf\n") == [
+        "/Users/a/b.pdf"
+    ]
 
 
 # Tilde paths already present when the script check was extended. Remove
