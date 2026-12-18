@@ -1,0 +1,29 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-federal-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-federal-docs.json", "sha256": "557b400ad1636429ea6ba62c3b4a32059ab881d2c0bdc497ab748233b1587bb9", "size": 332},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-federal-docs.json", "sha256": "38959d48332c555990d87785ff0ebffbd9e112118dacbcee6e92ac7971196656", "size": 269419},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-federal-docs.jsonl", "sha256": "23e4f71730909b006f22b07c2ff8ba02f48a873e80fd04e20d0f243d0c3c43d9", "size": 1129331},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/cms-medicare-trustees-report-2026.html", "sha256": "ffa56b9137006872300b0346149eae1613d09a172b6ba118aad48e66dfc48fa8", "size": 2844621},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/cms-original-medicare-part-a-b.html", "sha256": "ffedc30a3f218e86daa13bcbafb2456eb42c3fa88e436d8eb04727cd0e21ad6b", "size": 219311},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-csfp-caseload-assignments-2026.html", "sha256": "6eae63683cb7f39d7bcaaf4b864254efb526ad53ad9abb49165019dd07082075", "size": 42523},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-az-fy2026.pdf", "sha256": "4b8b26b365b20c3acc08d58e891c916bc21747efd1f5b58b0e7f00c5ca59b8aa", "size": 240488},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-ca-fy2026-a.pdf", "sha256": "079d9569e9e0809c33174b1a8f58790164595921abd488bfe1fd250389e36a61", "size": 231132},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-ca-fy2026-b.pdf", "sha256": "b28f58bff41663e804dfcb6cd4e36dff192e3e875409f66c85c3a2946d7c4f11", "size": 239948},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-co-fy2025.pdf", "sha256": "d61cbc98de131120383035cbb7d5c73f46e764f18befa43f6a20bdd2b0b6a30d", "size": 277902},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-il-fy2025-b.pdf", "sha256": "956d99021b99b49645bd6e5039137acbb87f7d25862028ad61dd4c0379189870", "size": 291152},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-il-fy2025.pdf", "sha256": "bc6734b781c6984b8389d7e7911e6427d063bd660028fb1c550d870a386b6b4f", "size": 260630},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-ny-fy2026.pdf", "sha256": "413b811f3adc05910783c211b81f30796ed37780125854f9db4011d5458ad416", "size": 263582},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-wa-fy2025.pdf", "sha256": "6e95ae9ad30eae3ac60409ebbdf1f10225bf644330d65e7f64849a31edd4b5a9", "size": 289706},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-allotment-cola.html", "sha256": "74983d29549b5866d088061385f78fc04718ecabb51354dda45cbedd259825e7", "size": 111287},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/hud-cy2026-hotma-inflation-passbook.pdf", "sha256": "dc0d21b467ab83f0a91dbcbeaa10e5077924abcd9bd82c652656b7b024332986", "size": 183637},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/hud-hcv-guidebook-rent-hap.pdf", "sha256": "2e7553325272f4cfdcea66afb5ffc7f91d63de670d9f206fbe3e2797d34bd05b", "size": 190813},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/hud-pih-2023-27.pdf", "sha256": "a99d4b6dc4765fd4d90cb9d75f4cf6951a36d75df0e2f72b2d5fcb4a47639cf4", "size": 1042155},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/ocs-liheap-im-2025-02-att2.pdf", "sha256": "8b53ceb30ffda91801cf2821810fb053282b4cf4b225a8b46d189da5e2d61b46", "size": 154219},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/ocs-liheap-im-2025-02-att4.pdf", "sha256": "c1f38e56d95ed0b3cd0d720a30fe97863a441cddffc6a50af53523d4b503f764", "size": 197505},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-federal-docs/official-documents/ohs-ersea-snap-public-assistance-faq.html", "sha256": "6ae8b9ef808badf58dc1096be236f3087d3357848a5a22cb52a5c0a99b3a641c", "size": 2399}
+  ]
+}
