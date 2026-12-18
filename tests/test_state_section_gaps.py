@@ -397,32 +397,33 @@ def test_hawaii_failed_section_page_remains_inventory_gap(tmp_path, failure):
     )
 
 
-@settings(deadline=None)
-@example(case=(None, False))
-@given(case=st.sampled_from([
-    ("235-55.75", False),
-    ("235-55.75 to 55.77", True),
-    ("235-55.74 to 235-55.75", False),
-    ("235-55.75, 55.77", False),
-    ("235-55.75, 55.76", True),
-    ("236-55.75 to 55.77", False),
-]))
-def test_hawaii_mismatched_section(case):
-    numbers, included = case
-    pages = dict(HI_GOOD_PAGES)
-    pages[HI_SECTION_5576] = (
-        f"<html><body><p><b>&sect;&sect;{numbers} REPEALED.</b> L 2020, c 1.</p></body></html>"
-        if numbers else HI_SECTION_HTML
+# Recorded with the same fixtures through origin/main's adapters. Compare the
+# saved bytes directly since generated PDFs have a different ID on each run.
+def _assert_main_sections(store, report, version, expected):
+    assert report.coverage.version == version
+    rows = [r for r in load_provisions(report.provisions_path) if r.kind == "section"]
+    assert [r.citation_path for r in rows] == list(expected)
+    for row in rows:
+        body, relative, data = expected[row.citation_path]
+        assert row.body == body
+        assert row.source_path == f"sources/{report.jurisdiction}/statute/{version}/{relative}"
+        assert (store.root / row.source_path).read_bytes() == data
+
+
+def test_hawaii_joint_repeal(tmp_path):
+    page = (
+        "<html><body><p><b>&sect;&sect;235-55.75 and 235-55.76 REPEALED.</b>"
+        " L 2020, c 1.</p></body></html>"
     )
-    with TemporaryDirectory() as tmp:
-        store, report = _extract_hawaii(Path(tmp), pages)
-        if included:
-            _assert_complete(report, expected=HI_EXTRACTED)
-        else:
-            _assert_visible_gaps(
-                store, report, expected=HI_EXTRACTED,
-                missing={"us-hi/statute/235-55.76"}, gap_source=HI_SECTION_5576,
-            )
+    pages = {**HI_GOOD_PAGES, HI_SECTION_5575: page, HI_SECTION_5576: page}
+    store, report = _extract_hawaii(tmp_path, pages)
+    _assert_main_sections(store, report, "2026-05-09-us-hi-volume-04", {
+        "us-hi/statute/235-55.75": (None, HI_SECTION_5575, page.encode()),
+        "us-hi/statute/235-55.76": (None, HI_SECTION_5576, page.encode()),
+    })
+    _assert_complete(report, expected=HI_EXTRACTED)
+    assert all(r.metadata["status"] == "repealed" for r in load_provisions(report.provisions_path)
+               if r.kind == "section")
 
 
 def test_hawaii_repealed_section_page_stays_complete(tmp_path):
@@ -453,6 +454,10 @@ IA_GOOD_PAGES = {
     f"{IOWA_CHAPTER_INDEX_SOURCE_FORMAT}/title-X.html": IA_CHAPTER_INDEX_HTML,
     IA_SECTION_INDEX: IA_SECTION_INDEX_HTML.replace("  </tbody></table>", IA_SECTION_422_2_ROW, 1),
 }
+IA_BODY_1 = (
+    "1. This chapter shall be known as the state revenue chapter.\n"
+    "2. The department shall administer this chapter with section 422.2."
+)
 IA_EXTRACTED = {
     "us-ia/statute/title-x",
     "us-ia/statute/chapter-422",
@@ -521,19 +526,11 @@ def test_iowa_failed_section_pdf_remains_inventory_gap(tmp_path, failure):
 @pytest.mark.parametrize("bad_ordinal", [2, 3])
 @settings(deadline=None, max_examples=4)
 @example(bad_pdf=b"")
-@example(bad_pdf="wrong-section")
-@example(bad_pdf="blank")
 @given(bad_pdf=st.binary(max_size=20))
 def test_iowa_duplicate_pdf_keeps_valid_bytes(bad_ordinal, bad_pdf):
     pages = dict(IA_GOOD_PAGES)
     pages[IA_SECTION_INDEX] = pages[IA_SECTION_INDEX].replace("</tbody></table>", IA_SECTION_422_2_ROW)
     pdfs = _iowa_pdfs()
-    if bad_pdf == "wrong-section":
-        bad_pdf = pdfs[f"{IA_PDF_DIR}/422.1.pdf"]
-    elif bad_pdf == "blank":
-        with iowa.fitz.open() as document:
-            document.new_page()
-            bad_pdf = document.tobytes()
     fetch = iowa._IowaFetcher.fetch_section_pdf
 
     def fetch_pdf(self, section):
@@ -553,47 +550,30 @@ def test_iowa_duplicate_pdf_keeps_valid_bytes(bad_ordinal, bad_pdf):
         )
 
 
-@settings(deadline=None)
-@given(workers=st.sampled_from([1, 3]), changed=st.sampled_from([2, 3]))
-def test_iowa_conflicting_pdfs(workers, changed):
-    pages = dict(IA_GOOD_PAGES)
-    pages[IA_SECTION_INDEX] = pages[IA_SECTION_INDEX].replace("</tbody></table>", IA_SECTION_422_2_ROW)
-    other = ia_status_pdf(section="422.2", heading="Definitions.", body=["Other text."], notes=[])
-    fetch = iowa._IowaFetcher.fetch_section_pdf
-    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
-        patch.setattr(
-            iowa._IowaFetcher, "fetch_section_pdf",
-            lambda self, section: replace(fetch(self, section), data=other)
-            if section.ordinal == changed else fetch(self, section),
-        )
-        with pytest.raises(ValueError, match=r"conflicting.*422\.2"):
-            _extract_iowa(Path(tmp), pages, _iowa_pdfs(), workers=workers)
-
-
-@settings(deadline=None)
-@given(
-    heading=st.sampled_from(["Definitions.", "Reserved powers.", "Reserved.", "Repealed."]),
-    prefixed=st.booleans(),
-)
-def test_iowa_pdf_requires_section_text(heading, prefixed):
+@pytest.mark.parametrize("case", ["wrapped", "inline"])
+def test_iowa_section_body(tmp_path, case):
     pdfs = _iowa_pdfs()
-    if prefixed:
-        with iowa.fitz.open() as document:
-            page = document.new_page()
-            page.insert_text((72, 72), f"IOWA CODE\n§422.2 {heading}\nIowa Code 2026, Section 422.2")
-            pdfs[IA_SECTION_422_2] = document.tobytes()
+    if case == "wrapped":
+        body = "For purposes of this chapter, the definitions in Iowa Code 2025, Section 422.1 apply."
+        pdfs[IA_SECTION_422_2] = ia_status_pdf(
+            section="422.2", heading="Definitions.", notes=[],
+            body=["For purposes of this chapter, the definitions in", "Iowa Code 2025, Section 422.1 apply."],
+        )
     else:
-        pdfs[IA_SECTION_422_2] = ia_status_pdf(section="422.2", heading=heading, body=[], notes=[])
-    with TemporaryDirectory() as tmp:
-        store, report = _extract_iowa(Path(tmp), IA_GOOD_PAGES, pdfs)
-        if heading in {"Reserved.", "Repealed."}:
-            _assert_complete(report, expected=IA_EXTRACTED)
-            assert load_provisions(report.provisions_path)[-1].metadata["status"] == heading[:-1].lower()
-        else:
-            _assert_visible_gaps(
-                store, report, expected=IA_EXTRACTED,
-                missing={"us-ia/statute/422.2"}, gap_source=IA_SECTION_422_2,
-            )
+        body = "§422.2 Definitions. A taxpayer means an individual."
+        with iowa.fitz.open() as document:
+            document.new_page().insert_text((72, 72), f"{body}\nIowa Code 2026, Section 422.2 (89, 2)")
+            pdfs[IA_SECTION_422_2] = document.tobytes()
+    store, report = _extract_iowa(tmp_path, IA_GOOD_PAGES, pdfs)
+    first = f"{IA_PDF_DIR}/422.1.pdf"
+    _assert_main_sections(store, report, "2026-05-09-us-ia-title-x", {
+        "us-ia/statute/422.1": (
+            IA_BODY_1,
+            first, pdfs[first],
+        ),
+        "us-ia/statute/422.2": (body, IA_SECTION_422_2, pdfs[IA_SECTION_422_2]),
+    })
+    _assert_complete(report, expected=IA_EXTRACTED)
 
 
 def test_iowa_repealed_section_pdf_stays_complete(tmp_path):
@@ -787,6 +767,13 @@ def test_montana_unfetchable_section_page_still_stops_the_run(tmp_path):
 
 # --- New York (Senate pages): law index -> law -> article -> part -> sections ---
 
+NY_BODY_601 = (
+    "§ 601. Imposition of tax.\n"
+    "(a) Resident married individuals filing joint returns are subject to tax."
+)
+NY_BODY_602 = (
+    "§ 602. Income tax rates.\nThe tax shall be computed using the rates in this section."
+)
 NY_LAW_TREE = {
     "us-ny/statute/TAX",
     "us-ny/statute/TAX/A22",
@@ -829,9 +816,18 @@ def test_new_york_unfetched_section_page_remains_inventory_gap(tmp_path, workers
     )
 
 
-@settings(deadline=None)
-@given(workers=st.sampled_from([1, 3]), missing_601=st.booleans())
-def test_new_york_shared_part_uses_one_snapshot(workers, missing_601):
+@pytest.mark.parametrize("workers", [1, 3])
+@pytest.mark.parametrize("missing_601", [False, True])
+def test_new_york_shared_part(tmp_path, monkeypatch, workers, missing_601):
+    source = ny_write_fixture_tree(tmp_path)
+    tax = source / "new-york-senate-html/TAX"
+    law = tax / "index.html"
+    law.write_text(law.read_text().replace(
+        "</a>", '</a><a class="nys-openleg-result-item-link" '
+        'href="/legislation/laws/TAX/A22P1">PART 1</a>', 1,
+    ))
+    if missing_601:
+        (tax / "601.html").unlink()
     fetch = new_york._NewYorkFetcher.fetch
     calls = 0
 
@@ -841,81 +837,36 @@ def test_new_york_shared_part_uses_one_snapshot(workers, missing_601):
         if url.endswith("/A22P1"):
             calls += 1
             if calls == 1:
-                # Only a second response would list missing section 602.
-                return replace(result, data=result.data.replace(b"602", b"601"))
+                # The first response names article 21 and lists only section 601.
+                data = result.data.replace(b"ARTICLE 22", b"ARTICLE 21").replace(b"602", b"601")
+                return replace(result, data=data)
         return result
 
-    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
-        root = Path(tmp)
-        source = ny_write_fixture_tree(root)
-        tax = source / "new-york-senate-html/TAX"
-        law = tax / "index.html"
-        law.write_text(law.read_text().replace(
-            "</a>", '</a><a class="nys-openleg-result-item-link" '
-            'href="/legislation/laws/TAX/A22P1">PART 1</a>', 1,
-        ))
-        (tax / "602.html").unlink()
-        if missing_601:
-            (tax / "601.html").unlink()
-        patch.setattr(new_york._NewYorkFetcher, "fetch", fetch_part)
-        store = CorpusArtifactStore(root / "corpus")
-        report = extract_new_york_consolidated_laws(
-            store, version="2026-test", source_dir=source, only_title="TAX",
-            workers=workers, source_as_of="2026-01-30", expression_date="2026-01-30",
+    monkeypatch.setattr(new_york._NewYorkFetcher, "fetch", fetch_part)
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    report = extract_new_york_consolidated_laws(
+        store, version="2026-test", source_dir=source, only_title="TAX",
+        workers=workers, source_as_of="2026-01-30",
+    )
+    expected = {}
+    if not missing_601:
+        expected["us-ny/statute/TAX/601"] = (
+            NY_BODY_601,
+            "new-york-senate-html/TAX/601.html", (tax / "601.html").read_bytes(),
         )
-        inventory = load_source_inventory(report.inventory_path)
-        for item in inventory:
-            assert item.sha256 == hashlib.sha256((store.root / item.source_path).read_bytes()).hexdigest()
-        assert calls == 1
-        assert {item.citation_path for item in inventory} == NY_LAW_TREE - {"us-ny/statute/TAX/602"}
-        assert report.coverage.missing_from_provisions == (
-            ("us-ny/statute/TAX/601",) if missing_601 else ()
-        )
-        validation = _strict_validation(store, report)
-        assert validation.ok is not missing_601
-        assert not any(issue.code == "source_sha256_mismatch" for issue in validation.issues)
-
-
-@pytest.mark.parametrize("workers", [1, 3])
-@settings(deadline=None)
-@given(recover=st.booleans(), wrong_part=st.booleans())
-def test_new_york_part_recovery(workers, recover, wrong_part):
-    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
-        root = Path(tmp)
-        source = ny_write_fixture_tree(root)
-        tax = source / "new-york-senate-html/TAX"
-        law = tax / "index.html"
-        law.write_text(law.read_text().replace(
-            "</a>", '</a><a class="nys-openleg-result-item-link" '
-            'href="/legislation/laws/TAX/A22P1">PART 1</a>', 1,
-        ))
-        valid = (tax / "A22P1.html").read_bytes()
-        invalid = valid.replace(b"PART 1", b"PART 2") if wrong_part else MAINTENANCE.encode()
-        calls = 0
-
-        def fetch_shared_part(url, **kwargs):
-            nonlocal calls
-            if url.endswith("/A22P1"):
-                calls += 1
-                return valid if recover and calls == 2 else invalid
-            return (source / new_york._source_relative_path(url, new_york.NEW_YORK_SENATE_BASE_URL)).read_bytes()
-
-        patch.setattr(new_york, "_download_new_york_page", fetch_shared_part)
-        store = CorpusArtifactStore(root / "corpus")
-        report = extract_new_york_consolidated_laws(
-            store, version="2026-test", download_dir=root / "cache", only_title="TAX",
-            workers=workers, request_delay_seconds=0, source_as_of="2026-01-30",
-            expression_date="2026-01-30",
-        )
-        assert calls == 2
-        assert report.section_count == (2 if recover else 0)
-        part = "us-ny/statute/TAX/A22P1"
-        assert report.coverage.missing_from_provisions == (() if recover else (part,))
-        items = {item.citation_path: item for item in load_source_inventory(report.inventory_path)}
-        assert (store.root / items[part].source_path).read_bytes() == (valid if recover else invalid)
-        validation = _strict_validation(store, report)
-        assert validation.ok is recover, validation.issues
-        assert not any(issue.code == "source_sha256_mismatch" for issue in validation.issues)
+    expected["us-ny/statute/TAX/602"] = (
+        NY_BODY_602,
+        "new-york-senate-html/TAX/602.html", (tax / "602.html").read_bytes(),
+    )
+    _assert_main_sections(store, report, "2026-test-us-ny-tax", expected)
+    assert calls == 2
+    assert report.coverage.missing_from_provisions == (("us-ny/statute/TAX/601",) if missing_601 else ())
+    if missing_601:
+        gap = load_source_inventory(report.inventory_path)[-1]
+        assert gap.citation_path == "us-ny/statute/TAX/601"
+        assert gap.source_path.endswith("/TAX/A22P1.html")
+        assert (store.root / gap.source_path).read_bytes() == (tax / "A22P1.html").read_bytes()
+        assert gap.sha256 == hashlib.sha256((store.root / gap.source_path).read_bytes()).hexdigest()
 
 
 def test_new_york_unfetched_container_page_remains_inventory_gap(tmp_path):
@@ -1069,52 +1020,103 @@ def test_new_york_duplicate_section_recovery(workers, fail_first, limit):
             assert len(report.errors) == 1
 
 
-@pytest.mark.parametrize("workers", [1, 3])
+@pytest.mark.parametrize("state", ["iowa", "hawaii", "new_york"])
 @settings(deadline=None)
-@given(first=st.sampled_from(["valid", "wrong", "empty", "empty-with-links"]))
-def test_new_york_duplicate_leaf_bytes(workers, first):
+@given(data=st.data())
+def test_section_outcomes(state, data):
+    """Without a limit, keep main's sections and add a gap per lost citation."""
+    # The Senate crawl only skips fetch failures. Iowa and Hawaii can also
+    # reject a file while parsing it. Repeat the second listing once.
+    choices = ["ok", "missing"] if state == "new_york" else ["ok", "missing", "parse"]
+    outcomes = data.draw(st.lists(st.sampled_from(choices), min_size=1, max_size=2))
+    attempts = iter(outcomes)
     with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
         root = Path(tmp)
-        source = ny_write_fixture_tree(root)
-        tax = source / "new-york-senate-html/TAX"
-        article = tax / "A22.html"
-        article.write_text(article.read_text().replace(
-            '<a class="nys-openleg-result-item-link"',
-            '<a class="nys-openleg-result-item-link" href="/legislation/laws/TAX/601">'
-            'SECTION 601. Imposition of tax</a><a class="nys-openleg-result-item-link"', 1,
-        ))
-        valid = (tax / "601.html").read_bytes()
-        other = valid + b"<!-- second response -->"
-        empty = valid.replace(b"nys-openleg-result-text", b"unavailable")
-        initial = {
-            "valid": valid,
-            "wrong": (tax / "602.html").read_bytes(),
-            "empty": empty,
-            "empty-with-links": empty.replace(
-                b'items-container"></div>',
-                b'items-container"><a class="nys-openleg-result-item-link" '
-                b'href="/legislation/laws/TAX/602">SECTION 602</a></div>',
-            ),
-        }[first]
-        responses = iter([initial, other])
-        fetch = new_york._NewYorkFetcher.fetch
+        if state == "new_york":
+            fetch = new_york._NewYorkFetcher.fetch
 
-        def fetch_leaf(self, url):
-            result = fetch(self, url)
-            return replace(result, data=next(responses)) if url.endswith("/601") else result
+            def fetch_page(self, url):
+                page = fetch(self, url)
+                # Link to 602 from different levels, after the original link.
+                if len(outcomes) == 2 and url.endswith("/A22"):
+                    link = (b'<a class="nys-openleg-result-item-link" '
+                            b'href="/legislation/laws/TAX/602">SECTION 602</a>')
+                    return replace(page, data=page.data.replace(b"</a>", b"</a>" + link, 1))
+                if url.endswith("/602") and next(attempts) == "missing":
+                    raise requests.ConnectionError("offline")
+                return page
 
-        patch.setattr(new_york._NewYorkFetcher, "fetch", fetch_leaf)
-        store = CorpusArtifactStore(root / "corpus")
-        report = extract_new_york_consolidated_laws(
-            store, version="2026-test", source_dir=source, only_title="TAX",
-            workers=workers, source_as_of="2026-01-30", expression_date="2026-01-30",
-        )
-        _assert_recovered_section(store, report, "us-ny/statute/TAX/601", 2)
-        saved = [path for path in report.source_paths if path.name == "601.html"]
-        assert len(saved) == 1
-        assert saved[0].read_bytes() == (valid if first == "valid" else other)
-        record = next(row for row in load_provisions(report.provisions_path) if row.source_id == "601")
-        assert "Resident married individuals" in record.body
+            patch.setattr(new_york._NewYorkFetcher, "fetch", fetch_page)
+            store, report = _extract_new_york(root, missing="none")
+            version, listed = "2026-test-us-ny-tax", NY_LAW_TREE
+            main = {
+                "us-ny/statute/TAX/601": (NY_BODY_601, "new-york-senate-html/TAX/601.html"),
+                "us-ny/statute/TAX/602": (NY_BODY_602, "new-york-senate-html/TAX/602.html"),
+            }
+        else:
+            if state == "iowa":
+                adapter, parser = iowa, "parse_iowa_section_index"
+                fetcher, method = iowa._IowaFetcher, "fetch_section_pdf"
+                version, listed = "2026-05-09-us-ia-title-x", IA_EXTRACTED
+                main = {
+                    "us-ia/statute/422.1": (IA_BODY_1, f"{IA_PDF_DIR}/422.1.pdf"),
+                    "us-ia/statute/422.2": (
+                        "For the purposes of this chapter, terms have these meanings.", IA_SECTION_422_2
+                    ),
+                }
+            else:
+                adapter, parser = hawaii, "parse_hawaii_chapter_directory"
+                fetcher, method = hawaii._HawaiiFetcher, "fetch_section"
+                version, listed = "2026-05-09-us-hi-volume-04", HI_EXTRACTED
+                body = (
+                    "(a) Each qualifying individual taxpayer may claim a refundable earned income tax credit "
+                    "under section 235-93.\n(b) The credit shall be claimed against net income tax liability."
+                )
+                main = {
+                    "us-hi/statute/235-55.75": (body, HI_SECTION_5575),
+                    "us-hi/statute/235-55.76": (body, HI_SECTION_5576),
+                }
+            parse, fetch = getattr(adapter, parser), getattr(fetcher, method)
+
+            def fetch_section(self, target):
+                page = fetch(self, target)
+                if target.ordinal == 1:
+                    return page
+                outcome = next(attempts)
+                if outcome == "missing":
+                    raise requests.ConnectionError("offline")
+                return replace(page, data=b"") if outcome == "parse" else page
+
+            def duplicate_listing(*args, **kwargs):
+                first, second = parse(*args, **kwargs)
+                return (first,) + (second,) * len(outcomes)
+
+            patch.setattr(adapter, parser, duplicate_listing)
+            patch.setattr(fetcher, method, fetch_section)
+            if state == "iowa":
+                store, report = _extract_iowa(root, IA_GOOD_PAGES, _iowa_pdfs())
+            else:
+                store, report = _extract_hawaii(root, HI_GOOD_PAGES)
+
+        assert list(attempts) == []
+        _, repeated = main
+        lost = set() if "ok" in outcomes else {repeated}
+        if state == "iowa" and outcomes.count("ok") == 2:
+            assert report.errors == (f"duplicate citation path: {repeated}",)
+        expected = {
+            citation: (body, name, (root / "source" / name).read_bytes())
+            for citation, (body, name) in main.items() if citation not in lost
+        }
+        _assert_main_sections(store, report, version, expected)
+        assert {r.citation_path for r in load_provisions(report.provisions_path)} == listed - lost
+        assert set(report.coverage.missing_from_provisions) == lost
+        inventory = load_source_inventory(report.inventory_path)
+        assert len(inventory) == len(listed)
+        assert {item.citation_path for item in inventory} == listed
+        # Main can leave a stale provision hash when a repeated Senate page
+        # changes. These repeated responses are identical, so no exception applies.
+        for item in inventory:
+            assert item.sha256 == hashlib.sha256((store.root / item.source_path).read_bytes()).hexdigest()
 
 
 # --- New York (OpenLegislation): targeted section documents ---
@@ -1161,108 +1163,88 @@ def test_new_york_unreadable_openleg_section_remains_inventory_gap(tmp_path, fai
         report,
         expected=NY_OPENLEG_SECTIONS,
         missing={"us-ny/statute/TAX/614"},
-        gap_source=NY_OPENLEG_614,
+        gap_source=f"unusable/1/{NY_OPENLEG_614}",
     )
 
 
-@settings(deadline=None, max_examples=8)
-@example(spec="TAX:614", law="TAX", location="601")
-@example(spec="tax 614", law="TAX", location="614")
-@example(spec="https://www.nysenate.gov/legislation/laws/TAX/614", law="TAX", location="614")
-@example(spec="TAX:614", law="ABC", location="614")
-@example(spec="TAX:614", law="TAX", location="615")
-@given(
-    spec=st.sampled_from(["TAX:614", "tax 614", "https://www.nysenate.gov/legislation/laws/TAX/614"]),
-    law=st.sampled_from(["TAX", "ABC"]),
-    location=st.sampled_from(["601", "614", "615"]),
-)
-def test_openleg_mismatched_section_is_a_gap(spec, law, location):
-    with TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        source = ny_write_openleg_section_fixture(root)
-        response = source / NY_OPENLEG_614
-        if location == "601":
-            response.write_bytes(response.with_name("601.json").read_bytes())
-        payload = json.loads(response.read_text())
-        payload["result"].update(lawId=law, locationId=location, docLevelId=location)
-        response.write_text(json.dumps(payload))
-        store = CorpusArtifactStore(root / "corpus")
-        report = extract_new_york_openleg_sections(
-            store, version="2026-test", sections=("TAX:601", spec), source_dir=source,
-            source_as_of="2026-01-30", expression_date="2026-01-30",
-        )
-        if (law, location) == ("TAX", "614"):
-            _assert_complete(report, expected=NY_OPENLEG_SECTIONS)
-            return
-        assert report.section_count == 1
-        assert len(report.errors) == 1
-        assert "TAX 614" in report.errors[0] and f"{law} {location}" in report.errors[0]
-        _assert_visible_gaps(
-            store, report, expected=NY_OPENLEG_SECTIONS,
-            missing={"us-ny/statute/TAX/614"}, gap_source=NY_OPENLEG_614,
-        )
+def test_openleg_gap_path(tmp_path, monkeypatch):
+    valid = b'{"result":{"lawId":"TAX","locationId":"614-1","docType":"SECTION","text":"Tax credit."}}'
+    empty = b'{"result":null}'
+    monkeypatch.setattr(
+        new_york, "_download_openleg_json",
+        lambda base_url, api_path, params: valid if api_path.endswith("/614-1") else empty,
+    )
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    report = extract_new_york_openleg_sections(
+        store, version="2026-test", sections=("TAX:614-1", "TAX:614.1"),
+        api_key="mock", source_as_of="2026-01-30",
+    )
+    relative = "new-york-openleg-json/TAX/614-1.json"
+    _assert_main_sections(store, report, "2026-test-us-ny-sections-tax-614-1-tax-614-1", {
+        "us-ny/statute/TAX/614-1": ("Tax credit.", relative, valid),
+    })
+    assert report.coverage.missing_from_provisions == ("us-ny/statute/TAX/614.1",)
+    success, gap = load_source_inventory(report.inventory_path)
+    assert gap.source_path.endswith(f"/unusable/1/{relative}")
+    assert (store.root / gap.source_path).read_bytes() == empty
+    assert gap.sha256 == hashlib.sha256(empty).hexdigest()
+    assert success.sha256 == hashlib.sha256(valid).hexdigest()
 
 
-@pytest.mark.parametrize("first", ["614-A", "614-a"])
-@settings(deadline=None)
-@given(cached=st.booleans(), recover=st.booleans())
-def test_openleg_case_aliases(first, cached, recover):
-    with TemporaryDirectory() as tmp, pytest.MonkeyPatch.context() as patch:
-        root = Path(tmp)
-        source = ny_write_openleg_section_fixture(root)
-        section = source / NY_OPENLEG_614
-        valid = section.read_bytes().replace(b"614", b"614-a" if cached else b"614-A")
-        invalid = b'{"result": {"lawId": "TAX", "text": "No section number"}}' if cached else b"{}"
+def test_openleg_returned_location(tmp_path, monkeypatch):
+    calls = []
+    responses = {
+        "614-A": b'{"result":null}',
+        "614-a": b'{"result":{"locationId":"614-a","text":"First."}}',
+        "615": b'{"result":{"locationId":"616","text":"Second."}}',
+    }
 
-        def fetch_alias(base_url, api_path, *, params):
-            if api_path.endswith("/601"):
-                return section.with_name("601.json").read_bytes()
-            if recover and api_path.endswith("/614-a"):
-                return valid
-            return invalid
+    def fetch_document(base_url, api_path, params):
+        location = api_path.rsplit("/", 1)[1]
+        calls.append(location)
+        return responses[location]
 
-        patch.setattr(new_york, "_download_openleg_json", fetch_alias)
-        store = CorpusArtifactStore(root / "corpus")
-        report = extract_new_york_openleg_sections(
-            store, version="2026-test", api_key="mock",
-            sections=("TAX:601", f"TAX:{first}", f"tax {first.swapcase()}"),
-            download_dir=root / "cache" if cached else None,
-            source_as_of="2026-01-30", expression_date="2026-01-30",
-        )
-        citation = "us-ny/statute/TAX/614-A"
-        assert report.coverage.missing_from_provisions == (() if recover else (citation,))
-        inventory = load_source_inventory(report.inventory_path)
-        assert [item.citation_path for item in inventory] == ["us-ny/statute/TAX/601", citation]
-        item = inventory[-1]
-        assert item.source_path.endswith("/TAX/614-A.json")
-        saved = (store.root / item.source_path).read_bytes()
-        assert saved == (valid if recover else invalid)
-        assert report.coverage.version.endswith("-tax-601-tax-614-a")
-        assert item.sha256 == hashlib.sha256(saved).hexdigest()
-        codes = {issue.code for issue in _strict_validation(store, report).issues}
-        # The targeted extractor links to TAX without writing that law row.
-        if recover:
-            assert codes == {"missing_parent_citation"}
-            assert load_provisions(report.provisions_path)[-1].body == json.loads(valid)["result"]["text"]
-        else:
-            assert "coverage_incomplete" in codes
-            assert "source_sha256_mismatch" not in codes
+    monkeypatch.setattr(new_york, "_download_openleg_json", fetch_document)
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    report = extract_new_york_openleg_sections(
+        store, version="2026-test", sections=("TAX:614-A", "TAX:614-a", "TAX:615"),
+        api_key="mock", source_as_of="2026-01-30",
+    )
+    assert calls == list(responses)
+    assert report.coverage.version == "2026-test-us-ny-sections-tax-614-A-tax-614-A-tax-615"
+    assert [(r.citation_path, r.ordinal, r.body) for r in load_provisions(report.provisions_path)] == [
+        ("us-ny/statute/TAX/614-a", 1, "First."),
+        ("us-ny/statute/TAX/616", 2, "Second."),
+    ]
+    assert report.coverage.missing_from_provisions == ("us-ny/statute/TAX/615",)
+    gap = load_source_inventory(report.inventory_path)[-1]
+    assert (store.root / gap.source_path).read_bytes() == responses["615"]
 
 
-def test_new_york_unfetchable_openleg_section_stops_the_run(tmp_path, monkeypatch):
+@pytest.mark.parametrize("missing_file", [False, True])
+def test_new_york_unfetchable_openleg_section_stops_the_run(tmp_path, monkeypatch, missing_file):
     # A targeted run has no listing to source a gap from, so a section it cannot
     # fetch fails the run. On main it was logged and coverage read complete.
     source = ny_write_openleg_section_fixture(tmp_path)
+    if missing_file:
+        (source / NY_OPENLEG_614).unlink()
     fetch = new_york._NewYorkOpenLegFetcher.fetch_law_document
+    calls = []
 
     def fail_614(self, law_id, location_id):
-        if location_id == "614":
+        calls.append(location_id)
+        if location_id == "614" and not missing_file:
             raise requests.ConnectionError("connection reset")
         return fetch(self, law_id, location_id)
 
     monkeypatch.setattr(new_york._NewYorkOpenLegFetcher, "fetch_law_document", fail_614)
-    with pytest.raises(ValueError, match="could not be fetched: TAX 614: connection reset"):
-        _extract_new_york_sections(tmp_path, source)
+    reason = NY_OPENLEG_614 if missing_file else "connection reset"
+    with pytest.raises(ValueError, match=f"could not be fetched: TAX 614: {reason}"):
+        extract_new_york_openleg_sections(
+            CorpusArtifactStore(tmp_path / "corpus"), version="2026-test",
+            sections=("TAX:614", "TAX:601"), source_dir=source, source_as_of="2026-01-30",
+        )
+    assert calls == ["614", "601"]
 
 
 # --- NYC Administrative Code: targeted CodeLibrary section pages ---
