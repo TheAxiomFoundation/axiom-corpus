@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-local-docs.json",
+      "sha256": "b2b4f6f1185366dbe907510a77939740530b011d9abb4d2036b6bd144b7e39c3"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-local-docs.json",
+      "sha256": "51c65adeb795af9641ccaf6d17fcfce3234ec633c9d5aa6ae9182368dbdb9178"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-local-docs.jsonl",
+      "sha256": "aa494c194695d907425775757a775f0991e104ccf3ce607c0c283f254322c2b9"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-dart-ask-dart-what-is-the-discount-gopass-tap-card.html",
+      "sha256": "d08b0176d381869d450c70da8732b8ea344b4df4e77aca94427476a8e82090bd"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-harris-county-rides-registration-information.html",
+      "sha256": "e3cc21a9f02b0f6b23ce753aff7b67971e36546e128268069afb86eb0ee6bdff"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-alamo-apply-for-child-care.html",
+      "sha256": "3af9f1f0ffa68fa9894a2b12da6b65f89a4e2f9a7136808e6b09ed4843f2a54e"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-borderplex-care-force.html",
+      "sha256": "934c9da959e43067e2bddc9cbe9f687c88875a9d868463776b677555b427a258"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-brazos-valley-childcare.html",
+      "sha256": "733bd7eb37b6128f40765e4add80967d5326e0ea165999910e73212fde04eea4"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-dallas-system-policies.html",
+      "sha256": "cde23b19b45fe4e8050e4db5489e78239f3f93b3baecb907d9ddc2ae0df0fed0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-south-texas-child-care-parents.html",
+      "sha256": "3608ad798925ca1492f098273bd19e2a359b039dc88ade0dee4e3aa7bb7d1ed6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "970d300efe4d034dda64cee409b6772524ec6313",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-local-docs --manifest manifests/us-tx-hhapi-partner-gaps-local-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 48,
+    "missing_count": 0,
+    "provision_count": 48,
+    "source_count": 48
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:33:04.329379+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "rfJoxYd4PMyux9eylN4UMXtLAW6shbiaoNt7nXkmIdgXBeygG9E8PR9ssz2UBkp7XeN7l1ifJac8Nfe/66zmDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-local-docs"
+}

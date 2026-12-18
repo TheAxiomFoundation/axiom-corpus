@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-archive-live",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/form/2026-12-18-hhapi-archive-live.json", "sha256": "6494a27a9726f78bc69b9affb3026755ac5b32f1cc2191773c6b22ab0a273b07", "size": 328},
+    {"path": "data/corpus/inventory/us-ca/form/2026-12-18-hhapi-archive-live.json", "sha256": "e9792674ab45e55caaea98ce8f539eca34d57005188d242584101569587a62eb", "size": 15420},
+    {"path": "data/corpus/provisions/us-ca/form/2026-12-18-hhapi-archive-live.jsonl", "sha256": "241bad953f9ff631162c6bde275ee0008615fd5e80a6939c2144d2c024634df9", "size": 56883},
+    {"path": "data/corpus/sources/us-ca/form/2026-12-18-hhapi-archive-live/official-documents/us-ca-form-ftb-misc-1034.pdf", "sha256": "0a9bdce03db4164c230efb4a8208e53337f638abeadc5726d93e4c7937b16d64", "size": 621435}
+  ]
+}

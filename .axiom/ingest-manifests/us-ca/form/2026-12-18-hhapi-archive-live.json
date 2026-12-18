@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/form/2026-12-18-hhapi-archive-live.json",
+      "sha256": "6494a27a9726f78bc69b9affb3026755ac5b32f1cc2191773c6b22ab0a273b07"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/form/2026-12-18-hhapi-archive-live.json",
+      "sha256": "e9792674ab45e55caaea98ce8f539eca34d57005188d242584101569587a62eb"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/form/2026-12-18-hhapi-archive-live.jsonl",
+      "sha256": "241bad953f9ff631162c6bde275ee0008615fd5e80a6939c2144d2c024634df9"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-18-hhapi-archive-live/official-documents/us-ca-form-ftb-misc-1034.pdf",
+      "sha256": "0a9bdce03db4164c230efb4a8208e53337f638abeadc5726d93e4c7937b16d64"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "970d300efe4d034dda64cee409b6772524ec6313",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-archive-live --manifest manifests/us-ca-hhapi-partner-gaps-archive-live-form-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 13,
+    "missing_count": 0,
+    "provision_count": 13,
+    "source_count": 13
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-18T18:33:10.622950+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "w9/+vfxHQKIavTpmaTl8BCZEtLzyk41ja18cgamvepXF0+iyU/nJPSFKP6XLTjL9i51U/Q6l64WOFWeZ1OFEAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-archive-live"
+}
