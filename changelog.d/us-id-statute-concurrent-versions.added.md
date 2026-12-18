@@ -1,0 +1,1 @@
+Idaho Title 63, chapter 30 now includes the January 1, 2027 versions of §§63-3022E and 63-3025D alongside the 164 existing rows. Only those two sections with matching reviewed text can split. Other pages keep the original result and warn by section if the raw HTML contains `[eff` in any letter case. Splitting other pages is tracked in #1064.

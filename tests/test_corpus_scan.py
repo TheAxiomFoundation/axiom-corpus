@@ -63,6 +63,20 @@ def test_budget_never_shrinks_as_the_corpus_grows(first, second):
     assert corpus_scan_timeout(smaller) <= corpus_scan_timeout(larger)
 
 
+def test_a_slower_floor_rate_buys_a_longer_budget():
+    # The source-manifest scan's size and floor rate on 2026-12-18.
+    assert corpus_scan_timeout(71_700_000, 250_000) == 287
+    assert corpus_scan_timeout(71_700_000) == SUITE_TIMEOUT_SECONDS
+
+
+@given(corpus_sizes, st.integers(min_value=1, max_value=10**9))
+def test_budget_below_the_cap_covers_a_scan_at_any_floor_rate(corpus_bytes, rate):
+    budget = corpus_scan_timeout(corpus_bytes, rate)
+    assert SUITE_TIMEOUT_SECONDS <= budget <= MAX_TIMEOUT_SECONDS
+    if budget < MAX_TIMEOUT_SECONDS:
+        assert budget * rate >= corpus_bytes
+
+
 @given(corpus_sizes)
 def test_budget_below_the_cap_covers_a_scan_at_the_floor_rate(corpus_bytes):
     budget = corpus_scan_timeout(corpus_bytes)

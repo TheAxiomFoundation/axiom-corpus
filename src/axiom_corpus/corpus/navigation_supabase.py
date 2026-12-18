@@ -26,6 +26,7 @@ from axiom_corpus.corpus.supabase import (
     _postgrest_in_value,
     _rest_url,
 )
+from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 NavigationScope = tuple[str, str, str | None]
 
@@ -225,7 +226,7 @@ def _fetch_scope_paths(
             f"{rest_url}/navigation_nodes?{query}",
             headers={
                 "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
+                **legacy_bearer_headers(service_key),
                 "Accept": "application/json",
                 "Accept-Profile": "corpus",
                 "User-Agent": USER_AGENT,
@@ -267,7 +268,7 @@ def _delete_navigation_paths(
         f"{rest_url}/navigation_nodes?{query}",
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Accept-Profile": "corpus",
             "Content-Profile": "corpus",
             "Prefer": "return=minimal",
@@ -292,7 +293,7 @@ def _upsert_navigation_rows(
         data=json.dumps(rows).encode("utf-8"),
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates,return=minimal",
             "Content-Profile": "corpus",
@@ -304,7 +305,7 @@ def _upsert_navigation_rows(
         with urllib.request.urlopen(req, timeout=180) as resp:
             resp.read()
     except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")[:500]
+        body = exc.read().decode("utf-8", errors="replace").replace(service_key, "[redacted]")[:500]
         raise RuntimeError(f"navigation upsert failed {exc.code}: {body}") from exc
 
 
@@ -346,7 +347,7 @@ def fetch_provisions_for_navigation(
             f"{rest_url}/provisions?{query}",
             headers={
                 "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
+                **legacy_bearer_headers(service_key),
                 "Accept": "application/json",
                 "Accept-Profile": "corpus",
                 "User-Agent": USER_AGENT,
@@ -429,7 +430,7 @@ def fetch_navigation_statuses(
             f"{rest_url}/navigation_nodes?{query}",
             headers={
                 "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
+                **legacy_bearer_headers(service_key),
                 "Accept": "application/json",
                 "Accept-Profile": "corpus",
                 "User-Agent": USER_AGENT,
