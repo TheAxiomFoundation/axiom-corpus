@@ -12,10 +12,14 @@ sections. The existing Tax Reform Code Article III and HB 416 scopes stay intact
 
 ## Reproduce from a clean checkout
 
+The signed manifest identifies generator commit `4f2f628ccefe93c4e568b08363ddefd70e13a7e5`.
+Use a disposable checkout at that commit for the extraction below. Keep the
+generated files in place when switching back to the signed branch head. If
+the publisher changes the bytes, stop and review the differences.
+
 ```bash
 version=2026-12-18-fiscal-code-article-xvi-w2
 scope=us-pa/statute/$version
-cmd="uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version $version --manifest manifests/us-pa-fiscal-code-working-pennsylvanians-tax-credit.yaml"
 uv run axiom-corpus-ingest extract-official-documents --base data/corpus \
   --version "$version" --manifest manifests/us-pa-fiscal-code-working-pennsylvanians-tax-credit.yaml
 uv run axiom-corpus-ingest coverage --base data/corpus \
@@ -54,20 +58,26 @@ print("All six Fiscal Code sections match the source and include their history n
 PY
 ```
 
-## Finish the ingest
+## Upload the signed objects
 
-Only after review of the source and generated files, run in the same shell
-with the authorized ingest signer and R2 writer configured.
+The ingest is already signed. On the signed branch head, use the same shell
+with the four generated files in place. If using the exact original files,
+restore them under `data/corpus` and set `scope=us-pa/statute/2026-12-18-fiscal-code-article-xvi-w2`
+before these checks. Use the trusted ingest public key for the guard.
 
-```sh
-uv run axiom-corpus-ingest sign-ingest-manifest --base data/corpus \
-  --jurisdiction us-pa --document-class statute --version "$version" \
-  --command "$cmd" --lock --push
-uv run axiom-corpus-ingest corpus verify --remote --changed-since 5745f40f6
+```bash
+uv run axiom-corpus-ingest guard-ingested --base-ref 5745f40f6 --head-ref HEAD
+uv run axiom-corpus-ingest corpus verify --changed-since 5745f40f6 --json
 ```
 
-Expect four objects under this scope (source, inventory, provisions and
-coverage). Commit the signed manifest and lock together, then run
-`guard-ingested` against the branch base with the trusted public key.
-Confirm the guard covers the new files. Release selection, publication and
+Confirm that all four entries (source, inventory, provisions and coverage)
+match the committed lock. An authorized R2 writer can then run the following.
+
+```bash
+uv run axiom-corpus-ingest corpus push "$scope"
+uv run axiom-corpus-ingest corpus verify --remote --changed-since 5745f40f6 --json
+```
+
+Check that remote verification covers four entries with none missing. Preserve
+the generator commit in Git history. Release selection, publication and
 activation are separate operations.
