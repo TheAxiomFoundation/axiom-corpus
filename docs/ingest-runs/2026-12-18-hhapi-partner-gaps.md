@@ -157,9 +157,9 @@ Six scopes from the second round: `us/statute` (15 public laws from govinfo, 3,7
 
 Three scopes, filed under `guidance` with the issuing body as the agency segment (`us-ca/guidance/orange-county-ssa/...`, `us-ma/guidance/mbta/...`, `us-tx/guidance/workforce-solutions-dallas/...`):
 
-- `us-ca/guidance`: 23 documents, 960 rows (Alameda, Los Angeles, Orange, San Bernardino, San Mateo and San Francisco general-assistance documents, CPUC decisions and resolutions, PG&E and LADWP tariffs and program pages, Riverside and San Bernardino board attachments).
+- `us-ca/guidance`: 31 documents, 1,077 rows (Alameda, Contra Costa, Los Angeles, Marin, Orange, San Bernardino, San Mateo and San Francisco general-assistance documents, CPUC decisions and resolutions, PG&E, LADWP and SDG&E tariffs and program pages, Riverside Public Utilities SHARE, Riverside and San Bernardino board attachments).
 - `us-ma/guidance`: 3 MBTA reduced-fare pages, 31 rows.
-- `us-tx/guidance`: 7 documents, 48 rows (DART, Workforce Solutions board pages and packets, including five live pages that the queue cites through the Wayback Machine).
+- `us-tx/guidance`: 8 documents, 208 rows (DART, Workforce Solutions board pages and packets, including five live pages that the queue cites through the Wayback Machine, and a Panhandle Regional Planning Commission board packet).
 - Left out: images (`.png`) and a legacy `.doc` file; three Legistar and Harris County RIDES URLs that lost their query string; two older board packets and an older San Bernardino GR form when the newer edition is cited; three DART fare pages whose body JavaScript renders (no text in the served HTML); Santa Clara SSA handbook pages, Orange County SSA GR regulation PDFs, two LADWP PDFs, four PG&E tariff PDFs, the Marin pages, one LA DPSS PDF, the Alameda GA regulations, the San Mateo GA page and three Workforce Solutions files, which refused the corpus fetcher (HTTP 403) or returned 404.
 - `content-check` records three `navigation_body` findings (two MBTA blocks and one Brazos Valley block made of link lists).
 
@@ -167,4 +167,9 @@ Three scopes, filed under `guidance` with the issuing body as the agency segment
 
 The queue cites 77 documents only through `web.archive.org`. A check of each live address found 15 that still answer 200. Seven of them were already in the corpus (the MO MHABD appendices, M.G.L. c. 62 § 6, the Panhandle child-care page). This batch adds the live official copies of TWC's Chapter 809 rules (September 2022 revision), TWC WD letter 06-24 change 2, and FTB Publication 1034 (2025); the five live Workforce Solutions pages are in the local batch above. The other 62 live addresses return 403 or 404, so no official copy can be fetched.
 
-- Citation-path ratchet for both batches: block_n 106046 → 106190, page_n 189277 → 190245.
+## State documents that round one filed under another group (`2026-12-18-hhapi-state-extra`)
+
+Four scopes: `us-co/guidance` (General Assembly bill pages HB22-1414, HB24-1134, HB24-1311), `us-co/rulemaking` (HCPF notice of proposed rules 2022-00181), `us-ma/guidance` (DTA Operations Memo 2025-10, the DOR working-draft TIR on the FY2023 budget) and `us-wy/guidance` (DFS cash assistance income and resource requirements). The Contra Costa GA brochure and both Community Action Partnership of Riverside documents refused the corpus fetcher; the State Library of Massachusetts repository answered 429 (rate limit).
+
+- The CA and TX local locks were dropped and signed again after these additions (the two San Mateo documents now have the paths `media-153295` and `media-156974`).
+- Citation-path ratchet for the local, archive-live and state-extra batches: block_n 106046 → 106237, page_n 189277 → 190494.

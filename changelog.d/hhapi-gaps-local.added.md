@@ -1,1 +1,1 @@
-Add the household-API county, transit and utility scopes (`2026-12-18-hhapi-local-docs`, 33 documents in CA, MA and TX) and the live official copies of three documents that the queue cites through the Wayback Machine (`2026-12-18-hhapi-archive-live`).
+Add the household-API county, transit and utility scopes (`2026-12-18-hhapi-local-docs`, 42 documents in CA, MA and TX), the live official copies of three documents that the queue cites through the Wayback Machine (`2026-12-18-hhapi-archive-live`), and seven CO, MA and WY state documents (`2026-12-18-hhapi-state-extra`).
