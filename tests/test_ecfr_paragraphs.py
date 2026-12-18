@@ -17,11 +17,14 @@ from __future__ import annotations
 import json
 import re
 import shutil
+import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 from typing import Any
 
 import pytest
+from hypothesis import example, given, settings
+from hypothesis import strategies as st
 
 from axiom_corpus.corpus.anchors import (
     CONFIDENCE_MACHINE_ASSERTED,
@@ -30,6 +33,7 @@ from axiom_corpus.corpus.anchors import (
     generate_asserted_descendant_anchors,
     load_anchors,
 )
+from axiom_corpus.corpus.ecfr import _section_body
 from axiom_corpus.corpus.ecfr_paragraphs import (
     REASON_INVALID_ID,
     REASON_NESTING,
@@ -371,6 +375,47 @@ def test_rows_follow_the_publisher_blocks() -> None:
     )
     assert metadata["confidence"] == CONFIDENCE_MACHINE_ASSERTED
     assert metadata["paragraph_unit_rules"] == UNIT_RULES_VERSION
+
+
+def test_rows_include_a_restored_list_and_start_after_the_heading() -> None:
+    body = _section_body(ET.fromstring(
+        "<DIV8><HD1>Scope</HD1><P>(a) Items.</P>"
+        "<SCOL2><LI>First<SU>1</SU><FTREF/></LI><LI>Second</LI></SCOL2>"
+        "<FTNT><P><SU>1</SU> Note.</P></FTNT><P>(b) Next.</P></DIV8>"
+    ))
+    page = (
+        '<h5>Scope</h5><div id="p-1.1(a)"><p>(a) Items.</p>'
+        '<ul><li>First[1]</li><li>Second</li></ul></div>'
+        '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
+        '<div class="footnotes"><p>[1] Note.</p></div>'
+    )
+    rows = _rows(body, page)
+    assert {key: row.body for key, row in rows.items()} == {
+        "a": "(a) Items.\n\nFirst[1]\nSecond", "b": "(b) Next."
+    }
+    assert (rows["a"].metadata or {})["char_start"] == len("Scope\n\n")
+    assert "a" not in _rows(body, page.replace("First[1]", "First"))
+
+
+@settings(deadline=None)
+@given(level=st.integers(1, 6), title=st.sampled_from(["Scope", "(1) Heading.", "Rates—(1) A"]))
+@example(level=5, title="Scope")
+def test_rows_require_a_matching_intervening_heading(level: int, title: str) -> None:
+    """The page can verify a heading between rows, but cannot excuse extra text."""
+    body = _section_body(ET.fromstring(
+        f"<DIV8><P>(a) First.</P><HD1>{title}</HD1><P>(b) Next.</P></DIV8>"
+    ))
+    heading = f"<h{level}><em>{title}</em></h{level}>"
+    page = (
+        f'<div id="p-1.1(a)"><p>(a) First.</p></div>{heading}'
+        '<div id="p-1.1(b)"><p>(b) Next.</p></div>'
+    )
+    rows = _rows(body, page)
+    assert {key: row.body for key, row in rows.items()} == {"a": "(a) First.", "b": "(b) Next."}
+    assert list(_rows(body, page.replace(heading, ""))) == ["b"]
+    assert list(_rows(body, page.replace(title, "Other"))) == ["b"]
+    extra = body.replace("(b)", "Unexplained.\n\n(b)")
+    assert list(_rows(extra, page)) == ["b"]
 
 
 def test_closing_text_after_a_child_belongs_to_the_parent() -> None:

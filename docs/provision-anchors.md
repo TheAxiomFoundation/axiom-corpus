@@ -216,6 +216,9 @@ version)`:
   Under 1.0.x that paragraph was filed as `…/c/1/vii/C/5/ii/B/17`; the 2.0.0
   artifact has `…/c/17`. That ingest record is attested by signed ingest
   manifests, so it stays as written and the correction is recorded here.
+- `provision-anchors/2.0.1` extends the 2.0.0 caption mask to complete
+  `[Image caption: …]` and `[Heading: …]` lines. Replacing them with equal-length
+  spaces preserves offsets and excludes labels in those lines.
 - CI regenerates the 7 CFR 273.9 and us-ma 106 CMR 365.180 artifacts and
   checks they equal the committed JSONL
   (`test_committed_*_anchors_match_generator`). Every committed artifact must
