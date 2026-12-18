@@ -24,7 +24,8 @@ the viewer prefers.
 
 Environment
 -----------
-* ``SUPABASE_ACCESS_TOKEN`` — personal access token used to retrieve the
+* ``SUPABASE_SERVICE_ROLE_KEY`` — configured service key, if available.
+* ``SUPABASE_ACCESS_TOKEN`` — fallback personal access token used to retrieve the
   project's ``service_role`` API key via the Management API. The script does
   not persist credentials; the ``service_role`` key is held only for the
   lifetime of the process.
@@ -55,6 +56,8 @@ import urllib.request
 from collections.abc import Iterable, Iterator
 from uuid import NAMESPACE_URL, uuid5
 from xml.etree import ElementTree as ET
+
+from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
 SUPABASE_URL = os.environ.get("AXIOM_SUPABASE_URL", DEFAULT_AXIOM_SUPABASE_URL)
@@ -281,7 +284,7 @@ def upsert_rows(rows: list[dict], service_key: str) -> None:
         data=payload,
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates,return=minimal",
             "Content-Profile": "corpus",
@@ -296,7 +299,7 @@ def upsert_rows(rows: list[dict], service_key: str) -> None:
                 file=sys.stderr,
             )
     except urllib.error.HTTPError as exc:
-        body = exc.read().decode()[:500]
+        body = exc.read().decode().replace(service_key, "[redacted]")[:500]
         raise RuntimeError(f"upsert failed {exc.code}: {body}") from exc
 
 
@@ -304,9 +307,11 @@ def upsert_rows(rows: list[dict], service_key: str) -> None:
 
 
 def get_service_key() -> str:
+    if service_key := os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
+        return service_key
     token = os.environ.get("SUPABASE_ACCESS_TOKEN")
     if not token:
-        raise SystemExit("SUPABASE_ACCESS_TOKEN env var required")
+        raise SystemExit("SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ACCESS_TOKEN required")
     project_ref = SUPABASE_URL.split("//", 1)[1].split(".", 1)[0]
     req = urllib.request.Request(
         f"https://api.supabase.com/v1/projects/{project_ref}/api-keys",
@@ -320,7 +325,7 @@ def get_service_key() -> str:
     for entry in keys:
         if entry.get("name") == "service_role" and entry.get("api_key"):
             return entry["api_key"]
-    raise SystemExit("service_role key not found")
+    raise SystemExit("service_role key not found. Set SUPABASE_SERVICE_ROLE_KEY")
 
 
 def _post_refresh_rpc(service_key: str, rpc_name: str) -> None:
@@ -329,7 +334,7 @@ def _post_refresh_rpc(service_key: str, rpc_name: str) -> None:
         data=b"{}",
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Content-Type": "application/json",
             "Content-Profile": "corpus",
             "User-Agent": USER_AGENT,

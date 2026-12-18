@@ -22,6 +22,7 @@ from axiom_corpus.corpus.supabase import (
     USER_AGENT,
     _rest_url,
 )
+from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 _ANCHORS_ENDPOINT = "provision_anchors"
 
@@ -69,7 +70,7 @@ def upsert_anchor_rows(
         data=json.dumps(rows).encode("utf-8"),
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Content-Type": "application/json",
             "Prefer": "resolution=merge-duplicates,return=minimal",
             "Content-Profile": "corpus",
@@ -81,7 +82,7 @@ def upsert_anchor_rows(
         with urllib.request.urlopen(req, timeout=180) as resp:
             resp.read()
     except urllib.error.HTTPError as exc:  # pragma: no cover - network path
-        body = exc.read().decode("utf-8", errors="replace")[:500]
+        body = exc.read().decode("utf-8", errors="replace").replace(service_key, "[redacted]")[:500]
         raise RuntimeError(f"anchor upsert failed {exc.code}: {body}") from exc
 
 

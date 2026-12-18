@@ -1,0 +1,1 @@
+Support Supabase publishable and secret API keys alongside legacy JWT keys, which Supabase is deprecating in early 2027. Ingestion and publication prefer a configured `SUPABASE_SERVICE_ROLE_KEY` before looking up the legacy key.
