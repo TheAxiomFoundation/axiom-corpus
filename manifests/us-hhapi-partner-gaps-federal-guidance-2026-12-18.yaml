@@ -31,6 +31,8 @@ documents:
     source_family: hhapi-partner-gaps
     discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
     run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    html_content_selector: .field--name-body
 - source_id: fns-csfp-caseload-assignments-2026
   jurisdiction: us
   document_class: guidance
@@ -109,21 +111,6 @@ documents:
   metadata:
     primary_source: true
     source_authority: U.S. Department of Housing and Urban Development
-    source_family: hhapi-partner-gaps
-    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
-    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
-- source_id: ohs-ersea-snap-public-assistance-faq
-  jurisdiction: us
-  document_class: guidance
-  title: SNAP, public assistance, and Head Start eligibility FAQs
-  source_url: https://headstart.gov/ersea/article/snap-public-assistance-head-start-eligibility-faqs
-  source_format: html
-  source_as_of: '2026-12-18'
-  expression_date: '2026-12-18'
-  citation_path: us/guidance/acf/ohs/ersea-snap-public-assistance-faq
-  metadata:
-    primary_source: true
-    source_authority: Office of Head Start
     source_family: hhapi-partner-gaps
     discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
     run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

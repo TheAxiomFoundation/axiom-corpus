@@ -137,6 +137,8 @@ documents:
     source_family: hhapi-partner-gaps
     discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
     run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    html_content_selector: .book
 - source_id: irs-p54-ty2025
   jurisdiction: us
   document_class: form
@@ -154,3 +156,5 @@ documents:
     source_family: hhapi-partner-gaps
     discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
     run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    html_content_selector: .book
