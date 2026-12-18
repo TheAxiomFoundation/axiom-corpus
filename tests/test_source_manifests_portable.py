@@ -46,6 +46,9 @@ def _source_manifest_local_paths(text: str) -> list[str]:
     text, so ``Appendix\\ B:\\ Laws`` there is an escaped space, not a drive.
     """
     found = Counter(hit for _, hit in manifest_local_paths(text))
+    if not found:
+        # Parsing every manifest is slow under coverage; only a raw hit needs it.
+        return []
     found -= Counter(
         hit
         for field, hit in manifest_local_paths(yaml.safe_load(text))
