@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ct/statute/2026-12-18-hhapi-recovery.json",
+      "sha256": "3577374d3e71edf3cd92db69f83dd11b81e97399aef2755a4688cfad025cc364"
+    },
+    {
+      "path": "data/corpus/inventory/us-ct/statute/2026-12-18-hhapi-recovery.json",
+      "sha256": "191a8b7587d06eb1adfeffca778c4e73e9e54554ca0a749157926b398589d58a"
+    },
+    {
+      "path": "data/corpus/provisions/us-ct/statute/2026-12-18-hhapi-recovery.jsonl",
+      "sha256": "03563dc55983a6e23fea088b5a06fffa6fb50b66a55f173b6e3d5e5250038b2f"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/statute/2026-12-18-hhapi-recovery/official-documents/us-ct-statute-session-laws-2023pa-00001-r00hb-06671-pa.pdf",
+      "sha256": "e51fece8cb64bdd552c208528b5f579f74a17f5d128cb34a5ad0623772b9af33"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/statute/2026-12-18-hhapi-recovery/official-documents/us-ct-statute-session-laws-2024pa-00081-r00hb-05523-pa.pdf",
+      "sha256": "475f708a0fbf0cb20c602ba3ef0b29c78ff4d62232e203b9805c70bc02249111"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6dd952deef4eae42a23328dd48654a6f92878092",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-recovery --manifest manifests/us-ct-hhapi-recovery-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 416,
+    "missing_count": 0,
+    "provision_count": 416,
+    "source_count": 416
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T20:42:05.101706+00:00",
+  "jurisdiction": "us-ct",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hA1sl/NeWTIhgEv/Lhpn0hzxyNn0Z2i3dmW4XXxAm30+q2X0nAABCGO6FUiCpBgiMKtigy6XWA2Pjs2vsJglBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-recovery"
+}

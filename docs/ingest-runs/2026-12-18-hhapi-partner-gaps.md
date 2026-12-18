@@ -198,3 +198,11 @@ Scope rule: a state-prefixed output keeps its own state; a federal or federal-st
   - TLS certificate chain the fetcher cannot verify (ilga.gov JCAR, cga.ct.gov, cn.nysed.gov): 7 documents in three scopes, dropped; publisher timeouts (medicaid.ms.gov, dhr.state.md.us) and a dead host (dpw.state.pa.us): 8 documents; the extraction was not retried with TLS verification turned off.
 - Content check: 17 navigation blocks in 8 HTML scopes, recorded in `manifests/release-content-baseline.json`; each of those documents also holds its text.
 - Ratchet: block_n 106243 -> 109967, page_n 191528 -> 212843 (local count plus the 6 block-N and 1,034 page-N paths of the 66 locked files that are absent on this machine).
+
+## Recovery batch (2026-12-18-hhapi-recovery)
+
+- TLS: www.twc.texas.gov, www.ilga.gov, www.cga.ct.gov and www.cn.nysed.gov serve no intermediate certificate. The extraction ran with `REQUESTS_CA_BUNDLE` set to the certifi bundle plus each host's intermediate (downloaded from the leaf certificate's AIA "CA Issuers" URL). TLS verification stayed on. ilga.gov then answered 403; the TWC letters answered 404 (moved).
+- JavaScript-only pages replaced by the publisher's own PDF copy: Utah Code 26B-3-108 (current version), 20-A M.R.S. 6602, Wis. Stat. ch. 49, Wis. Admin. Code DHS 103, 907 KAR 20:005.
+- Ingested: 10 documents in 9 scopes (CT session laws, NY child-nutrition pages, PA SNAP manual appendix A, TN TennCare notice, and the five PDF copies).
+- Not recovered: the South Dakota rules API page (served as mislabeled UTF-16), the Marin County news release (access-blocked), and the publishers that refuse the fetcher (403). The browser-impersonation fetch option was refused by the session's permission check, so the 403 publishers stay on the outreach list.
+- Content check: 1 navigation block (NY child nutrition page), recorded. Ratchet: block_n 109967 -> 110005, page_n 212843 -> 213475.

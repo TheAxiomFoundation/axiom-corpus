@@ -1,0 +1,1 @@
+Recover 10 household-API source documents that earlier batches could not fetch: publishers with an incomplete TLS certificate chain (fetched with a CA bundle that adds the missing intermediate certificate, verification on) and official PDF copies of JavaScript-only statute and rule pages.
