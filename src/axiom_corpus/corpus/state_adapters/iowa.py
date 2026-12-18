@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -20,6 +21,7 @@ from bs4 import BeautifulSoup
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -311,10 +313,12 @@ def extract_iowa_code(
     records: list[ProvisionRecord] = []
     errors: list[str] = []
     seen: set[str] = set()
+    listing_counts: dict[str, int] = {}
     title_count = 0
     container_count = 0
     section_count = 0
     remaining_sections = limit
+    attempts = SectionAttempts[tuple[IowaSectionListing, _IowaSource | None, _RecordedSource]](limit)
 
     title_index = fetcher.fetch_title_index()
     title_index_path, title_index_recorded = _record_source(
@@ -367,6 +371,7 @@ def extract_iowa_code(
             jurisdiction,
             run_id,
             chapter_index,
+            listing_counts=listing_counts,
         )
         source_paths.append(chapter_index_path)
         chapters = parse_iowa_chapter_index(chapter_index.data, title=title, base_url=base_url)
@@ -439,6 +444,7 @@ def extract_iowa_code(
                 jurisdiction,
                 run_id,
                 section_index,
+                listing_counts=listing_counts,
             )
             source_paths.append(section_index_path)
             sections = parse_iowa_section_index(
@@ -486,24 +492,23 @@ def extract_iowa_code(
 
             selected_sections: list[IowaSectionListing] = []
             for section in sections:
-                if (
-                    remaining_sections is not None
-                    and len(selected_sections) >= remaining_sections
-                ):
-                    break
                 if section.citation_path in seen:
                     errors.append(f"duplicate citation path: {section.citation_path}")
                     continue
                 selected_sections.append(section)
-            for result in _fetch_iowa_section_pdf_results(
-                fetcher,
+            for result in attempts.fetch_batches(
                 selected_sections,
-                source_year=source_year,
-                workers=workers,
+                partial(_fetch_iowa_section_pdf_results, fetcher, source_year=source_year, workers=workers),
             ):
                 section = result.section
                 if result.error is not None:
                     errors.append(f"section {section.section}: {result.error}")
+                    attempts.defer_gap(
+                        section.citation_path, (section, result.source, section_index_recorded)
+                    )
+                    continue
+                if section.citation_path in seen:
+                    errors.append(f"duplicate citation path: {section.citation_path}")
                     continue
                 assert result.source is not None
                 assert result.parsed_text is not None
@@ -517,6 +522,7 @@ def extract_iowa_code(
                 parsed_text = result.parsed_text
 
                 seen.add(section.citation_path)
+                attempts.record_success(section.citation_path)
                 section_count += 1
                 metadata: dict[str, Any] = {
                     "kind": "section",
@@ -566,6 +572,12 @@ def extract_iowa_code(
                 )
                 if remaining_sections is not None:
                     remaining_sections -= 1
+
+    for section, unreadable, gap_source in attempts.pending.values():
+        if unreadable is not None:
+            gap_path, gap_source = _record_source(store, jurisdiction, run_id, unreadable)
+            source_paths.append(gap_path)
+        _append_section_gap(items, seen, section, gap_source)
 
     if not records:
         raise ValueError("no Iowa provisions extracted")
@@ -636,15 +648,18 @@ def _fetch_one_iowa_section_pdf(
 ) -> _IowaSectionFetchResult:
     try:
         source = fetcher.fetch_section_pdf(section)
+    except (requests.RequestException, OSError, ValueError) as exc:
+        return _IowaSectionFetchResult(section=section, error=exc)
+    try:
         parsed_text = parse_iowa_section_pdf(
             source.data,
             section=section.section,
             heading=section.heading,
             source_year=source_year,
         )
-        return _IowaSectionFetchResult(section=section, source=source, parsed_text=parsed_text)
-    except (requests.RequestException, OSError, ValueError) as exc:
-        return _IowaSectionFetchResult(section=section, error=exc)
+    except ValueError as exc:
+        return _IowaSectionFetchResult(section=section, source=source, error=exc)
+    return _IowaSectionFetchResult(section=section, source=source, parsed_text=parsed_text)
 
 
 def parse_iowa_title_index(
@@ -812,6 +827,11 @@ def parse_iowa_section_pdf(
 
 
 def _pdf_text_lines(data: bytes, *, section: str, source_year: int) -> list[str]:
+    # PyMuPDF reads an HTML page (a maintenance or error page served in place
+    # of the PDF) as text, so require the PDF header the file format puts in
+    # its first 1024 bytes.
+    if b"%PDF-" not in data[:1024]:
+        raise ValueError("invalid Iowa section PDF: no PDF header")
     try:
         document = fitz.open(stream=data, filetype="pdf")
     except Exception as exc:  # pragma: no cover - PyMuPDF exception classes vary.
@@ -965,6 +985,39 @@ def _section_status(
     return None
 
 
+def _append_section_gap(
+    items: list[SourceInventoryItem],
+    seen: set[str],
+    section: IowaSectionListing,
+    source: _RecordedSource,
+) -> None:
+    """Record a listed section whose PDF yielded no provision.
+
+    The inventory item has no matching provision, so coverage lists it in
+    ``missing_from_provisions``. ``source`` is the page that shows the section
+    is expected: the chapter section index, or the section's own unusable PDF.
+    """
+    if section.citation_path in seen:
+        return
+    seen.add(section.citation_path)
+    items.append(
+        SourceInventoryItem(
+            citation_path=section.citation_path,
+            source_url=source.source_url,
+            source_path=source.source_path,
+            source_format=source.source_format,
+            sha256=source.sha256,
+            metadata={
+                "kind": "section",
+                "title": section.title_roman,
+                "chapter": section.chapter,
+                "section": section.section,
+                "target_source_url": section.pdf_url,
+            },
+        )
+    )
+
+
 def _append_record(
     items: list[SourceInventoryItem],
     records: list[ProvisionRecord],
@@ -1066,12 +1119,22 @@ def _record_source(
     jurisdiction: str,
     run_id: str,
     source: _IowaSource,
+    *,
+    listing_counts: dict[str, int] | None = None,
 ) -> tuple[Path, _RecordedSource]:
+    # Repeated parents can list different children. Keep the exact response
+    # each record or pending gap cites, including when a later fetch succeeds.
+    relative = source.relative_path
+    if listing_counts is not None:
+        count = listing_counts.get(relative, 0) + 1
+        listing_counts[relative] = count
+        if count > 1:
+            relative = f"listing-{count}/{relative}"
     path = store.source_path(
         jurisdiction,
         DocumentClass.STATUTE,
         run_id,
-        source.relative_path,
+        relative,
     )
     sha = store.write_bytes(path, source.data)
     return path, _RecordedSource(

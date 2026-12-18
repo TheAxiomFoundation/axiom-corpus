@@ -8,6 +8,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -20,6 +21,7 @@ from bs4.element import Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -300,9 +302,11 @@ def extract_arizona_revised_statutes(
     source_paths: list[Path] = []
     errors: list[str] = []
     seen: set[str] = set()
+    listing_counts: dict[str, int] = {}
     title_count = 0
     container_count = 0
     section_count = 0
+    attempts = SectionAttempts[tuple[ArizonaSectionTarget, _ArizonaSource | None, _RecordedSource]](limit)
 
     title_index_source = fetcher.fetch_title_index()
     title_index_path, title_index_recorded = _record_source(
@@ -346,7 +350,9 @@ def extract_arizona_revised_statutes(
                     metadata=title_metadata,
                 )
                 continue
-            title_path, title_recorded = _record_source(store, jurisdiction, run_id, title_source)
+            title_path, title_recorded = _record_source(
+                store, jurisdiction, run_id, title_source, listing_counts=listing_counts
+            )
             source_paths.append(title_path)
             document = parse_arizona_title_detail(
                 title_source.data, title=title, base_url=base_url
@@ -511,21 +517,13 @@ def extract_arizona_revised_statutes(
                 },
             )
 
-        selected_sections = [
-            section
-            for section in document.sections
-            if limit is None or section_count < limit
-        ]
-        if limit is not None:
-            selected_sections = selected_sections[: max(0, limit - section_count)]
-        for result in _fetch_arizona_section_results(
-            fetcher,
-            selected_sections,
-            workers=workers,
+        for result in attempts.fetch_batches(
+            document.sections, partial(_fetch_arizona_section_results, fetcher, workers=workers)
         ):
             target = result.target
             if result.error is not None:
                 errors.append(f"section {target.section}: {result.error}")
+                attempts.defer_gap(target.citation_path, (target, result.source, title_recorded))
                 continue
             assert result.source is not None
             assert result.parsed is not None
@@ -540,6 +538,7 @@ def extract_arizona_revised_statutes(
             )
             source_paths.append(section_path)
             seen.add(target.citation_path)
+            attempts.record_success(target.citation_path)
             section_count += 1
             parent = (
                 target.article.citation_path
@@ -587,6 +586,12 @@ def extract_arizona_revised_statutes(
             )
         if limit is not None and section_count >= limit:
             break
+
+    for target, unreadable, gap_source in attempts.pending.values():
+        if unreadable is not None:
+            gap_path, gap_source = _record_source(store, jurisdiction, run_id, unreadable)
+            source_paths.append(gap_path)
+        _append_section_gap(items, seen, target, gap_source)
 
     if not records:
         raise ValueError("no Arizona provisions extracted")
@@ -813,10 +818,47 @@ def _fetch_arizona_section_result(
 ) -> _ArizonaSectionFetchResult:
     try:
         source = fetcher.fetch_section(section)
-        parsed = parse_arizona_section(source.data, fallback_heading=section.heading)
-        return _ArizonaSectionFetchResult(target=section, source=source, parsed=parsed)
-    except BaseException as exc:  # pragma: no cover
+    except Exception as exc:  # noqa: BLE001
         return _ArizonaSectionFetchResult(target=section, error=exc)
+    try:
+        parsed = parse_arizona_section(source.data, fallback_heading=section.heading)
+    except Exception as exc:  # noqa: BLE001
+        return _ArizonaSectionFetchResult(target=section, source=source, error=exc)
+    return _ArizonaSectionFetchResult(target=section, source=source, parsed=parsed)
+
+
+def _append_section_gap(
+    items: list[SourceInventoryItem],
+    seen: set[str],
+    target: ArizonaSectionTarget,
+    source: _RecordedSource,
+) -> None:
+    """Record a listed section whose page yielded no provision.
+
+    The inventory item has no matching provision, so coverage lists it in
+    ``missing_from_provisions``. ``source`` is the page that shows the section
+    is expected: the title detail page, or the section's own unreadable page.
+    """
+    if target.citation_path in seen:
+        return
+    seen.add(target.citation_path)
+    items.append(
+        SourceInventoryItem(
+            citation_path=target.citation_path,
+            source_url=source.source_url,
+            source_path=source.source_path,
+            source_format=source.source_format,
+            sha256=source.sha256,
+            metadata={
+                "kind": "section",
+                "title": target.title_number,
+                "chapter": target.chapter,
+                "section": target.section,
+                **({"article": target.article.article} if target.article is not None else {}),
+                "target_source_url": target.source_url,
+            },
+        )
+    )
 
 
 def _append_record(
@@ -920,12 +962,22 @@ def _record_source(
     jurisdiction: str,
     run_id: str,
     source: _ArizonaSource,
+    *,
+    listing_counts: dict[str, int] | None = None,
 ) -> tuple[Path, _RecordedSource]:
+    # Repeated parents can list different children. Keep the exact response
+    # each record or pending gap cites, including when a later fetch succeeds.
+    relative = source.relative_path
+    if listing_counts is not None:
+        count = listing_counts.get(relative, 0) + 1
+        listing_counts[relative] = count
+        if count > 1:
+            relative = f"listing-{count}/{relative}"
     path = store.source_path(
         jurisdiction,
         DocumentClass.STATUTE,
         run_id,
-        source.relative_path,
+        relative,
     )
     sha = store.write_bytes(path, source.data)
     return path, _RecordedSource(
