@@ -602,7 +602,7 @@ def recover(
     artifacts = tuple(staged + [inventory_path, provisions_path, coverage_path])
     manifest_path: Path | None = None
     if not dry_run:
-        command = f"scripts/recover_ingest.py --fetched-dir {fetched_dir} --plan <plan>"
+        command = "scripts/recover_ingest.py --fetched-dir <fetched-dir> --plan <plan>"
         manifest = build_ingest_manifest(
             repo=repo,
             base=base,
