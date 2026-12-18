@@ -133,6 +133,8 @@ raises `uppercase_segments` from 20235 to 20772. `scripts/validate_citation_path
 on the fetched locked tree of `main` 5745f40f6 plus these scopes: OK (66 non-US files
 were absent locally; R2 does not hold them).
 
+The block_n and page_n baselines also rise: block_n 105504 → 105506 and page_n 179727 → 179776 (the SPA, Federal Register and ACF page and block paths). A local run on a partial fetch undercounts: 66 locked files of other jurisdictions hold 6 block-N, 1,034 page-N and 15 uppercase paths, so each baseline here is the local count plus that gap.
+
 ## Federal batch (`2026-12-18-hhapi-federal-docs`)
 
 Six scopes from the second round: `us/statute` (15 public laws from govinfo, 3,723 rows), `us/rulemaking` (Federal Register 2026-00755, 2024-18279, 2026-18219; 136 rows), `us/form` (IRS i8889, p4801, f4835, f8814, i1041, p503, p525, iw2w3, p54 for tax year 2025; 618 rows), `us/guidance` (CMS, FNS, HUD, ACF documents; 238 rows), `us-tx/policy` (SPA TX-23-0028) and `us-sc/policy` (SPA SC 22-0004).
@@ -141,4 +143,4 @@ Six scopes from the second round: `us/statute` (15 public laws from govinfo, 3,7
 - The Head Start ERSEA FAQ page returned only page chrome (194 characters), so it is left out.
 - `content-check` records one `navigation_body` finding in `us/form` (`iw2w3/block-127`, a one-line cross-reference that the IRS page gives under its own heading); the baseline records it.
 - Publisher refusals (HTTP 403 or 404 to the corpus fetcher): the FNS OBBB alien-eligibility memo, the Head Start answer page, SSA `oact/cola/examplemax.html`, the FCC Lifeline and ACP pages. These stay on the outreach list.
-- Citation-path ratchet: block_n 105504 → 105752, page_n 179727 → 183147.
+- Citation-path ratchet: block_n 105506 → 105758, page_n 179776 → 184181.
