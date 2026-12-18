@@ -3807,6 +3807,17 @@ def test_extract_official_documents_reads_docx_sections(tmp_path: Path) -> None:
         <w:tc><w:p><w:r><w:t>Household</w:t></w:r></w:p></w:tc>
         <w:tc><w:p><w:r><w:t>Treatment</w:t></w:r></w:p></w:tc>
       </w:tr>
+      <w:tr>
+        <w:tc><w:p><w:r><w:t>In</w:t></w:r><w:r><w:t>come</w:t></w:r></w:p></w:tc>
+        <w:tc>
+          <w:p><w:r><w:t>Annual limit</w:t></w:r></w:p>
+          <w:tbl><w:tr>
+            <w:tc><w:p><w:r><w:t>$6</w:t></w:r><w:r><w:t>3,024</w:t></w:r></w:p></w:tc>
+            <w:tc><w:p><w:r><w:t>per</w:t><w:tab/><w:t>household</w:t></w:r></w:p></w:tc>
+          </w:tr></w:tbl>
+          <w:p><w:r><w:t>FY</w:t><w:br/><w:t>202</w:t></w:r><w:r><w:t>7</w:t></w:r></w:p>
+        </w:tc>
+      </w:tr>
     </w:tbl>
     <w:p>
       <w:pPr><w:pStyle w:val="Heading2"/></w:pPr>
@@ -3845,6 +3856,7 @@ documents:
     assert first_block.heading == "365.100 Special Situation Households"
     assert "SNAP households may include special living arrangements" in (first_block.body or "")
     assert "Household | Treatment" in (first_block.body or "")
+    assert "Income | Annual limit $63,024 per household FY 2027" in (first_block.body or "")
     second_block = records[2]
     assert second_block.heading == "365.110 Residents of Institutions"
 

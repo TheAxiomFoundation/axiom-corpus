@@ -3271,7 +3271,7 @@ def _docx_table_text(table: ElementTree.Element) -> str:
     rows: list[str] = []
     for row in table.findall("w:tr", _WORD_NS):
         cells = [
-            _normalize_text(" ".join(_docx_text_chunks(cell)))
+            _normalize_text("".join(_docx_text_chunks(cell)))
             for cell in row.findall("w:tc", _WORD_NS)
         ]
         cells = [cell for cell in cells if cell]
@@ -3285,6 +3285,10 @@ def _docx_text_chunks(node: ElementTree.Element) -> tuple[str, ...]:
     for descendant in node.iter():
         if descendant.tag == _word_tag("t") and descendant.text:
             chunks.append(descendant.text)
+        elif descendant.tag == _word_tag("p") and chunks:
+            # Runs can split a word or amount. Only separate paragraphs, including
+            # those in adjacent cells of a nested table.
+            chunks.append(" ")
         elif descendant.tag == _word_tag("tab"):
             chunks.append("\t")
         elif descendant.tag == _word_tag("br"):
