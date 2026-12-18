@@ -132,3 +132,5 @@ family: 526 U.S. Code paragraph designators (for example `us/statute/42/1758/a/1
 raises `uppercase_segments` from 20235 to 20772. `scripts/validate_citation_paths.py`
 on the fetched locked tree of `main` 5745f40f6 plus these scopes: OK (66 non-US files
 were absent locally; R2 does not hold them).
+
+The block_n and page_n baselines also rise: block_n 105504 → 105506 and page_n 179727 → 179776 (the SPA, Federal Register and ACF page and block paths). A local run on a partial fetch undercounts: 66 locked files of other jurisdictions hold 6 block-N, 1,034 page-N and 15 uppercase paths, so each baseline here is the local count plus that gap.
