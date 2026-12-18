@@ -227,3 +227,13 @@ Scope rule: a state-prefixed output keeps its own state; a federal or federal-st
 - Ingested: 37 documents in 7 scopes. 33 are the same document at the case-correct address. 4 are current editions: TWC WD 12-26 (rescinds WD 02-20), the Workforce Solutions Alamo BCY2027 parent share of cost chart, the revised FNS OBBB alien eligibility memo (2026-11-19), and the DTA TAFDC dependent care deduction page (probable successor of the cited extended dependent care page).
 - Not ingested: WD 19-24 change 1 and WD 20-24 (their successors WD 16-26 and WD 15-26 are already held), Texas Works bulletin 19-08 (HHSC no longer publishes pre-2022 bulletins), Wichita 2025 utility allowances (host refuses; no other copy), and the Massachusetts FY2026 LIHEAP chart (404, no successor found).
 - Content check: 1 navigation block, recorded. Ratchet: block_n 110134 -> 110306, page_n 213882 -> 214571.
+
+## Official-route batch (2026-12-18-hhapi-official-routes)
+
+The outreach list (120 documents) was checked for free official copies before any outreach.
+
+- Massachusetts 106 CMR (40 entries): 106 CMR 701, 703, 704 and 705 are already held section by section (`us-ma/regulation/dta/106-cmr/...`, version 2026-06-27-ma-tafdc-regulations), and so is the HEAP income page. The Cornell and legal-aid entries were listed as missing because the recount did not match them to the held sections. One new document: the current TAFDC Table of Need and Payment Standards PDF (September 2026).
+- Texas TAC (26 entries): the Secretary of State moved the TAC to texas-sos.appianportalsgov.com. 24 sections were found there, but the viewer is a JavaScript application whose data endpoint refuses non-browser clients, so none could be ingested. 1 TAC 372.307 and 372.605 are not in the current TAC.
+- California CCR: five sections ingested from govt.westlaw.com/calregs, the OAL-designated free public copy that the corpus already uses for 18 CCR. Cal. Fam. Code 6500 and Rev. & Tax. Code 24344 ingested from leginfo.
+- Other states: four 7 AAC sections (akleg.gov print view), the Arkansas Register Medicare Savings Programs rule and the DHS Medical Services Policy Manual ingested. Already held: Ala. Admin. Code 560-X-25, 10-144 C.M.R. ch. 332, N.J.A.C. 10:70, C.R.S. 39-22-2003, Cal. W&I Code 17000. Not ingested: 23 Miss. Admin. Code Part 103 (medicaid.ms.gov times out), Utah R414-304-9 (JavaScript application), the San Francisco Administrative Code (publisher refuses), N.J.A.C. 18:35-4.3 and Miss. Code 27-35-4 (Lexis only), and summaries with no single official equivalent.
+- Content check: 2 navigation blocks, recorded. Ratchet: block_n 110306 -> 110329, page_n 214571 -> 215042.

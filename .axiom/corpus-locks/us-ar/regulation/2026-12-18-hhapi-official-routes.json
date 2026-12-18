@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-official-routes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/regulation/2026-12-18-hhapi-official-routes.json", "sha256": "ca1219ca4083879b4aa92f4dbbea5c69a51f89fe453f3a6dec57cd906ac93375", "size": 334},
+    {"path": "data/corpus/inventory/us-ar/regulation/2026-12-18-hhapi-official-routes.json", "sha256": "dad4dcd6616f654382ce1be5d9e17619ea1c12158d969d9010676ade434f41bd", "size": 9243},
+    {"path": "data/corpus/provisions/us-ar/regulation/2026-12-18-hhapi-official-routes.jsonl", "sha256": "b790dc147320d7d023c87d0aefa155f9ba984eac08cefa0be6499b86aafca337", "size": 24333},
+    {"path": "data/corpus/sources/us-ar/regulation/2026-12-18-hhapi-official-routes/official-documents/us-ar-regulation-register-016.20.10-001.pdf", "sha256": "b985681398c15b70f923a0a03892b702cf8ada369e0ebda48c39babaefac94c9", "size": 58949}
+  ]
+}
