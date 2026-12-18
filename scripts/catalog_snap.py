@@ -13,6 +13,8 @@ from pathlib import Path
 
 import requests
 
+from axiom_corpus.supabase_auth import legacy_bearer_headers
+
 
 def compute_file_hash(filepath: Path) -> str:
     """Compute SHA-256 hash of file."""
@@ -61,7 +63,7 @@ def catalog_document(
     """
     headers = {
         "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
+        **legacy_bearer_headers(service_key),
         "Content-Type": "application/json",
         "Prefer": "return=representation",
     }
@@ -97,7 +99,7 @@ def catalog_document(
         source = response.json()[0]
         print(f"Source already exists: {path} (ID: {source['id']})")
     else:
-        print(f"Error creating source: {response.status_code} {response.text}")
+        print(f"Error creating source: {response.status_code}")
         return None
 
     source_id = source["id"]
@@ -143,7 +145,7 @@ def catalog_document(
         version = response.json()[0]
         print(f"  Version already exists: {content_hash[:8]}... (ID: {version['id']})")
     else:
-        print(f"Error creating version: {response.status_code} {response.text}")
+        print(f"Error creating version: {response.status_code}")
         return {"source_id": source_id}
 
     return {"source_id": source_id, "version_id": version["id"]}

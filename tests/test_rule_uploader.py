@@ -176,7 +176,8 @@ class TestNoRetryOnClientError:
 
 
 class TestGetServiceKey:
-    def test_get_service_key_from_env(self):
+    def test_get_service_key_from_env(self, monkeypatch):
+        monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
         with patch.dict("os.environ", {"SUPABASE_ACCESS_TOKEN": "test-token"}):
             with patch("httpx.Client") as MockClient:
                 mock_client = MagicMock()
@@ -193,13 +194,8 @@ class TestGetServiceKey:
                 uploader = RuleUploader(url="https://test.supabase.co")
                 assert uploader.key == "service-key-123"
 
-    def test_raises_without_access_token(self):
-        import os
-
-        old = os.environ.pop("SUPABASE_ACCESS_TOKEN", None)
-        try:
-            with pytest.raises(ValueError, match="SUPABASE_ACCESS_TOKEN"):
-                RuleUploader(url="https://test.supabase.co")
-        finally:
-            if old:
-                os.environ["SUPABASE_ACCESS_TOKEN"] = old
+    def test_raises_without_access_token(self, monkeypatch):
+        monkeypatch.delenv("SUPABASE_SERVICE_ROLE_KEY", raising=False)
+        monkeypatch.delenv("SUPABASE_ACCESS_TOKEN", raising=False)
+        with pytest.raises(ValueError, match="SUPABASE_ACCESS_TOKEN"):
+            RuleUploader(url="https://test.supabase.co")
