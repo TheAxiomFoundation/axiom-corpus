@@ -14,7 +14,7 @@ import urllib.parse
 import urllib.request
 import zlib
 from collections import Counter
-from collections.abc import Callable, Iterable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
 from dataclasses import dataclass
@@ -274,8 +274,87 @@ def _local_name(tag: str) -> str:
 
 _WORD_BREAK_TAGS = frozenset({"BR", "P", "FP", "PSPACE", "HED", "HD1", "HD2", "HD3", "LI", "DIV"})
 
+# Block elements whose text the section renderer reads as one block each. eCFR
+# writes paragraphs as P, PSPACE and FP with indent and flush variants (FP-2,
+# FP1-2, FP2-3, P-3, P1, P-DASH, FRP, FRP0) and headings as HED, HED1 and HD1-HD5,
+# plus section, part and docket headings in some appendices and forms.
+_PARAGRAPH_TAG = re.compile(r"PSPACE|(?:P|FP|FRP)\d*(?:-(?:\d+|DASH))?")
+_HEADING_TAG = re.compile(r"HED\d*|HD\d+|SECHD|PARTHD|DOCKETHD")
+# Notes codified with the section text: section and paragraph authority
+# citations, OMB approval statements and the names that sign an extract.
+_SECTION_NOTE_TAGS = frozenset({"SECAUTH", "PARAUTH", "APPRO", "NAME"})
+# Captions printed above (TCAP) or below (BCAP) an image.
+_IMAGE_CAPTION_TAGS = frozenset({"TCAP", "BCAP"})
+# A leader-dot worksheet (LDRWK) pairs each label (FL-2) with the figures
+# (LDRFIG) its leader dots point to; a two-column list (SCOL2) holds items (LI).
+_WORKSHEET_LABEL_TAG = re.compile(r"FL-\d+")
+_LIST_TAG = re.compile(r"SCOL\d*")
+# Not section text: HEAD is the provision's heading and CITA its source note.
+# XREF's own text is the eCFR's link to a pending amendment, correction or delay,
+# so only block elements inside an XREF render.
+_SECTION_SKIPPED_TAGS = frozenset({"HEAD", "CITA"})
+# Inline markup inside running text.
+_INLINE_TAGS = frozenset(
+    {"E", "I", "B", "SU", "SUB", "SUP", "FR", "AC", "BR", "FTREF", "STRONG", "EM"}
+)
 
-def _element_text_with_breaks(elem: ET.Element) -> str:
+
+def _is_paragraph_tag(tag: str) -> bool:
+    return tag.startswith("FP-") or _PARAGRAPH_TAG.fullmatch(tag) is not None
+
+
+def _is_text_block_tag(tag: str) -> bool:
+    """A block element the section renderer flattens into one text block."""
+    return (
+        _is_paragraph_tag(tag)
+        or _HEADING_TAG.fullmatch(tag) is not None
+        or _WORKSHEET_LABEL_TAG.fullmatch(tag) is not None
+        or tag in _SECTION_NOTE_TAGS
+        or tag in {"LI", "LDRFIG"}
+    )
+
+
+def _is_block_tag(tag: str) -> bool:
+    """An element the section renderer turns into blocks of its own."""
+    return (
+        _is_text_block_tag(tag)
+        or tag in {"TABLE", "MATH", "IMG", "LDRWK", "EDNOTE", "HEAD", "CITA", "XREF"}
+        or tag in _IMAGE_CAPTION_TAGS
+        or _LIST_TAG.fullmatch(tag) is not None
+    )
+
+
+def _holds_block(elem: ET.Element) -> bool:
+    return any(_is_block_tag(_local_name(node.tag)) for node in elem.iter() if node is not elem)
+
+
+def _is_word_break_tag(tag: str) -> bool:
+    return (
+        tag in _WORD_BREAK_TAGS
+        or _is_text_block_tag(tag)
+        or tag in _IMAGE_CAPTION_TAGS
+        or tag == "LDRWK"
+        or _LIST_TAG.fullmatch(tag) is not None
+    )
+
+
+def _is_footnote_reference(children: Sequence[ET.Element], index: int) -> bool:
+    """Whether ``children[index]`` is a footnote reference mark.
+
+    GPO XML marks a footnote reference as ``<SU>1</SU><FTREF/>``: a superscript
+    followed, with only white space between, by an empty ``FTREF``. A ``SU``
+    without ``FTREF`` is an ordinary superscript.
+    """
+    child = children[index]
+    return (
+        _local_name(child.tag) == "SU"
+        and index + 1 < len(children)
+        and _local_name(children[index + 1].tag) == "FTREF"
+        and not (child.tail or "").strip()
+    )
+
+
+def _element_text_with_breaks(elem: ET.Element, *, label: ET.Element | None = None) -> str:
     """Like ``_element_text``, but line breaks and block children separate words.
 
     eCFR breaks table headings with ``<br/>`` ("means<br/>less") and writes a
@@ -283,17 +362,25 @@ def _element_text_with_breaks(elem: ET.Element) -> str:
     joining ``itertext()`` would glue the words on either side. Inline markup
     (``<E>``, ``<sub>``, ``<sup>``) still joins: ``FEV<sub>1</sub>`` is ``FEV1``.
     A ``<br/>`` directly after a hyphen preserves the source join and hyphen.
+    Every block element the section renderer reads also separates words.
+
+    A footnote reference (``<SU>1</SU><FTREF/>``) is written ``[1]``, as eCFR
+    prints it. ``label`` is a footnote's own number (see
+    ``_footnote_label``), also written ``[1]``; every other ``SU`` is plain text.
     """
     parts: list[str] = []
 
     def visit(node: ET.Element) -> None:
         if node.text:
             parts.append(node.text)
-        for child in node:
+        children = list(node)
+        for index, child in enumerate(children):
             name = _local_name(child.tag)
-            if name == "BR" and parts and parts[-1].endswith("-"):
+            if _is_footnote_reference(children, index) or child is label:
+                parts.append(f"[{_element_text(child)}]")
+            elif name == "BR" and parts and parts[-1].endswith("-"):
                 visit(child)
-            elif name.startswith("FP-") or name in _WORD_BREAK_TAGS:
+            elif _is_word_break_tag(name):
                 parts.append(" ")
                 visit(child)
                 parts.append(" ")
@@ -2014,79 +2101,297 @@ def _enclosing_part_by_appendix(root: ET.Element) -> dict[ET.Element, str]:
     }
 
 
+def _worksheet_text(elem: ET.Element) -> str:
+    """One line per worksheet entry: its label, then each figure, as table cells."""
+    lines: list[list[str]] = []
+    for item in elem:
+        text = _element_text_with_breaks(item)
+        if _local_name(item.tag) == "LDRFIG" and lines:
+            lines[-1].append(text)
+        else:
+            lines.append([text])
+    rows = (" | ".join(cell for cell in cells if cell) for cells in lines)
+    return "\n".join(row for row in rows if row)
+
+
+def _list_text(elem: ET.Element) -> str:
+    """One line per list item."""
+    return "\n".join(text for item in elem if (text := _element_text_with_breaks(item)))
+
+
+def _is_plain_group(elem: ET.Element, item_tag: Callable[[str], bool]) -> bool:
+    """A worksheet or list made only of plain items, with no text between them."""
+    return not (elem.text or "").strip() and all(
+        item_tag(_local_name(item.tag))
+        and not _holds_block(item)
+        and not (item.tail or "").strip()
+        for item in elem
+    )
+
+
+def _is_flat_block(tag: str, appendix: bool) -> bool:
+    return tag in {"P", "PSPACE", "FP", "HED"} or tag.startswith("FP-") or (
+        appendix and tag in {"HD1", "HD2", "HD3"}
+    )
+
+
+def _split_footnotes(elem: ET.Element, *, appendix: bool) -> tuple[ET.Element, list[ET.Element]]:
+    """Lift notes out before a list item, caption or other block consumes them.
+
+    Their tails are still body text. Copy only units with notes, leaving the
+    publisher's XML intact for the other consumers of this element.
+    """
+    if not any(_local_name(node.tag) == "FTNT" for node in elem.iter()):
+        return elem, []
+
+    body = deepcopy(elem)
+    notes: list[ET.Element] = []
+
+    def detach(parent: ET.Element) -> None:
+        previous = None
+        for child in list(parent):
+            tag = _local_name(child.tag)
+            if tag == "FTNT":
+                notes.append(child)
+                parent.remove(child)
+                if child.tail:
+                    if previous is None:
+                        parent.text = (parent.text or "") + child.tail
+                    else:
+                        previous.tail = (previous.tail or "") + child.tail
+                    child.tail = None
+                continue
+            # Keep the original renderer in charge of whole paragraphs and
+            # tables. Moving a note out of a flat block can reorder its text
+            # and expose a nested table to cell-only rendering. MATH owns
+            # every descendant image and deduplicates them together.
+            if (
+                tag not in _SECTION_SKIPPED_TAGS
+                and tag not in {"TABLE", "MATH"}
+                and not _is_flat_block(tag, appendix)
+            ):
+                detach(child)
+            previous = child
+
+    detach(body)
+    return body, notes
+
+
+def _heading_text(text: str, *, marker: str = "Heading") -> str:
+    """Distinguish label-like lines from paragraphs without changing plain titles."""
+    return "\n".join(
+        f"[{marker}: {line}]"
+        if not line.startswith(("[Image caption: ", "[Table caption: ", "[Heading: "))
+        and re.search(r"(?:^|[—–.:?])\s*\([A-Za-z0-9]{1,6}\)", line)
+        else line
+        for line in text.split("\n")
+    )
+
+
 def _section_body(
     elem: ET.Element,
     graphic_transcriptions: Mapping[str, str] | None = None,
     *,
     appendix: bool = False,
 ) -> str:
-    blocks: list[str] = []
-    transcriptions = graphic_transcriptions or {}
-    # Sections and appendices both keep table captions and break words at <br/>
-    # and block boundaries. Appendix rendering also keeps HD1-HD3 headings and
-    # marks non-formula images.
+    """Render section and appendix blocks, keeping footnotes outside the body.
 
-    def visit(node: ET.Element) -> None:
-        for child in node:
-            tag = _local_name(child.tag)
-            if tag in {"HEAD", "CITA"}:
-                continue
-            if tag == "HED" or (appendix and tag in {"HD1", "HD2", "HD3"}):
-                text = _element_text_with_breaks(child)
-                if text:
-                    blocks.append(text)
-                for identifier in _non_math_graphic_identifiers(child) if appendix else ():
-                    blocks.append(
-                        f"[Official source image: ecfr/graphics/{identifier}.png]"
-                    )
-                continue
-            if tag in {"P", "PSPACE"} or tag == "FP" or tag.startswith("FP-"):
-                text = _element_text_with_breaks(child)
-                if text:
-                    blocks.append(text)
-                for identifier in _non_math_graphic_identifiers(child) if appendix else ():
-                    blocks.append(
-                        f"[Official source image: ecfr/graphics/{identifier}.png]"
-                    )
-                continue
-            if tag == "TABLE":
+    Text directly in a container forms a run with its inline children. Other
+    children end the run and render in place. In particular, a new block type
+    containing existing blocks must not swallow them. Only appendices mark
+    non-formula images.
+    """
+    blocks: list[tuple[str, str]] = []
+    transcriptions = graphic_transcriptions or {}
+    references = _footnote_reference_numbers(elem)
+
+    def formula_text(identifier: str) -> str:
+        transcription = transcriptions.get(identifier)
+        if transcription:
+            return f"Formula ({identifier}, verified official image): {transcription}"
+        return f"[Official formula image: ecfr/graphics/{identifier}.png]"
+
+    def visit(
+        node: ET.Element,
+        kind: str,
+        label: ET.Element | None = None,
+        *,
+        formulas: dict[str, None] | None = None,
+    ) -> None:
+        def add(text: str) -> None:
+            if text:
+                blocks.append((text, kind))
+
+        def text_block(child: ET.Element, text: str) -> None:
+            add(text)
+            if formulas is not None:
+                # Flattening consumes the text, but MATH still owns every
+                # descendant image, including those in paragraphs and cells.
+                for image in child.iter():
+                    if _local_name(image.tag) == "IMG":
+                        render(image, "IMG")
+            elif appendix:
+                for identifier in _non_math_graphic_identifiers(child):
+                    add(f"[Official source image: ecfr/graphics/{identifier}.png]")
+
+        def render(child: ET.Element, tag: str) -> None:
+            if tag in _SECTION_SKIPPED_TAGS:
+                return
+            if tag == "EDNOTE" and kind == "body":
+                visit(child, "note", formulas=formulas)
+            elif tag == "TABLE":
                 caption = _table_caption_text(child)
                 if caption:
-                    # Distinguish captions from paragraph labels during anchor inference.
-                    blocks.append(f"[Table caption: {caption}]")
-                text = _table_text(child)
-                if text:
-                    blocks.append(text)
-                for identifier in _non_math_graphic_identifiers(child) if appendix else ():
-                    blocks.append(
-                        f"[Official source image: ecfr/graphics/{identifier}.png]"
-                    )
-                continue
-            if tag == "MATH":
-                for identifier in _math_graphic_identifiers(child):
-                    transcription = transcriptions.get(identifier)
-                    if transcription:
-                        blocks.append(
-                            f"Formula ({identifier}, verified official image): {transcription}"
-                        )
-                    else:
-                        blocks.append(
-                            f"[Official formula image: ecfr/graphics/{identifier}.png]"
-                        )
-                continue
-            if appendix and tag == "IMG":
-                graphic_identifier = _graphic_identifier(child.get("src"))
-                if graphic_identifier:
-                    blocks.append(
-                        "[Official source image: "
-                        f"ecfr/graphics/{graphic_identifier}.png]"
-                    )
-                continue
-            visit(child)
+                    add(f"[Table caption: {caption}]")
+                text_block(child, _table_text(child))
+            elif tag == "MATH":
+                if formulas is not None:
+                    visit(child, kind, label, formulas=formulas)
+                    return
+                # Equation numbers are not paragraph labels. Fall back to the
+                # original image-only rendering if new text looks like a head
+                # or skipping an element changed the image sequence.
+                start = len(blocks)
+                seen: dict[str, None] = {}
+                visit(child, kind, label, formulas=seen)
+                identifiers = _math_graphic_identifiers(child)
+                if tuple(seen) != identifiers or any(
+                    _heading_text(text) != text for text, _ in blocks[start:]
+                ):
+                    blocks[start:] = [(formula_text(key), kind) for key in identifiers]
+            elif tag == "IMG":
+                identifier = _graphic_identifier(child.get("src"))
+                if not identifier:
+                    return
+                if formulas is not None:
+                    if identifier in formulas:
+                        return
+                    formulas[identifier] = None
+                    add(formula_text(identifier))
+                elif appendix:
+                    add(f"[Official source image: ecfr/graphics/{identifier}.png]")
+            elif tag in _IMAGE_CAPTION_TAGS and not _holds_block(child):
+                caption = _element_text_with_breaks(child)
+                if caption:
+                    add(f"[Image caption: {caption}]")
+            elif tag == "LDRWK" and _is_plain_group(
+                child, lambda item: item == "LDRFIG" or bool(_WORKSHEET_LABEL_TAG.fullmatch(item))
+            ):
+                add(_worksheet_text(child))
+            elif _LIST_TAG.fullmatch(tag) and _is_plain_group(child, lambda item: item == "LI"):
+                add(_list_text(child))
+            elif (
+                _is_flat_block(tag, appendix)
+                or (_is_text_block_tag(tag) and not _holds_block(child))
+            ):
+                # Preserve existing flat blocks. A newly read heading that
+                # contains a paragraph must leave that paragraph a block.
+                text_block(child, _element_text_with_breaks(child, label=label))
+            else:
+                visit(child, kind, label, formulas=formulas)
 
-    visit(elem)
-    return "\n\n".join(blocks)
+        run: list[ET.Element] = []
+        run_text = node.text
+        container = _local_name(node.tag)
 
+        def flush() -> None:
+            if container != "XREF" and (run or (run_text and run_text.strip())):
+                holder = ET.Element("RUN")
+                holder.text = run_text
+                holder.extend(run)
+                text = _element_text_with_breaks(holder, label=label)
+                # In a compound heading only its own runs are heading text.
+                add(_heading_text(text) if _HEADING_TAG.fullmatch(container) else text)
+            run.clear()
+
+        for child in node:
+            tag = _local_name(child.tag)
+            # SU and its empty FTREF stay in the same run, including whitespace
+            # in the SU's tail. A plain superscript needs no special handling.
+            if tag in _INLINE_TAGS and not _holds_block(child):
+                run.append(child)
+                continue
+            flush()
+            first = len(blocks)
+            render(child, tag)
+            # Compound headings already marked their own runs in flush().
+            # Leave descendant paragraphs and previously flat headings alone.
+            if tag in _IMAGE_CAPTION_TAGS or (
+                _HEADING_TAG.fullmatch(tag) and not _is_flat_block(tag, appendix) and not _holds_block(child)
+            ):
+                marker = "Image caption" if tag in _IMAGE_CAPTION_TAGS else "Heading"
+                for index in range(first, len(blocks)):
+                    text, block_kind = blocks[index]
+                    blocks[index] = (_heading_text(text, marker=marker), block_kind)
+            run_text = child.tail
+        flush()
+
+    body, footnotes = _split_footnotes(elem, appendix=appendix)
+    visit(body, "body")
+    for note in footnotes:
+        visit(note, "footnote", _footnote_label(note, references))
+    return "\n\n".join(_place_footnotes(blocks))
+
+
+def _footnote_reference_numbers(elem: ET.Element) -> frozenset[str]:
+    """The numbers of the footnote references (``<SU>n</SU><FTREF/>``) in ``elem``."""
+    numbers = set()
+    for node in elem.iter():
+        children = list(node)
+        for index, child in enumerate(children):
+            if _is_footnote_reference(children, index):
+                numbers.add(_element_text(child))
+    return frozenset(numbers)
+
+
+def _footnote_label(footnote: ET.Element, references: frozenset[str]) -> ET.Element | None:
+    """The ``SU`` that is a footnote's own number, or ``None``.
+
+    It is the first ``SU`` of the footnote's first paragraph, with no text
+    before it, and only when its number is that of a footnote reference in the
+    same section or appendix. Any other superscript in a footnote (``<SU>14</SU>C``
+    in a later paragraph, say) stays plain text.
+    """
+    first = next(
+        (
+            child
+            for child in footnote
+            if _is_paragraph_tag(_local_name(child.tag))
+        ),
+        None,
+    )
+    if first is None or (first.text or "").strip() or not len(first):
+        return None
+    label = first[0]
+    if _local_name(label.tag) == "SU" and _element_text(label) in references:
+        return label
+    return None
+
+
+def _place_footnotes(blocks: Sequence[tuple[str, str]]) -> list[str]:
+    """Order a body's blocks so that footnotes stand where eCFR prints them.
+
+    GPO XML puts a footnote (``FTNT``) right after the paragraph that cites it.
+    eCFR prints the footnotes outside every paragraph, in a box after the
+    section text. The rule:
+
+    1. Body blocks keep their order. Source citations (``CITA``) are not body
+       text, so where they stand does not matter.
+    2. All footnote blocks follow the last body block, in document order.
+    3. Editorial-note blocks (from an ``EDNOTE`` at any depth, an ``EXTRACT``
+       included) keep their place among the body blocks, except that notes
+       after the last body block follow the footnotes.
+
+    So no footnote text lies between two body blocks, and the footnotes stand
+    before every editorial note that ends the body.
+    """
+    footnotes = [text for text, kind in blocks if kind == "footnote"]
+    rest = [(text, kind) for text, kind in blocks if kind != "footnote"]
+    last_body = max((index for index, (_, kind) in enumerate(rest) if kind == "body"), default=-1)
+    ordered = [text for text, _ in rest[: last_body + 1]]
+    ordered.extend(footnotes)
+    ordered.extend(text for text, _ in rest[last_body + 1 :])
+    return ordered
 
 
 def _ecfr_identifiers(

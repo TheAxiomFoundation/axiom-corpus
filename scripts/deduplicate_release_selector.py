@@ -45,7 +45,7 @@ from pathlib import Path
 from typing import Any
 
 from axiom_corpus.corpus.releases import ReleaseScope, parse_release_scope
-from axiom_corpus.corpus.resolver import cli_repo
+from axiom_corpus.corpus.resolver import cli_repo, ensure_corpus_paths
 from axiom_corpus.corpus.successors import (
     guard_scope_artifacts,
     refuse_links_into_bases,
@@ -121,6 +121,10 @@ def _refresh_scope(
     provisions_path = _artifact_path(corpus, "provisions", scope, ".jsonl")
     inventory_path = _artifact_path(corpus, "inventory", scope, ".json")
     coverage_path = _artifact_path(corpus, "coverage", scope, ".json")
+    # Inventory and coverage are read only for scopes that lose rows. The
+    # preflight pass reaches every such scope before --apply writes, so the
+    # fetch (a no-op without locks) always precedes the rewrite.
+    ensure_corpus_paths([inventory_path.absolute(), coverage_path.absolute()])
 
     provision_lines = _read_provision_lines(provisions_path)
     inventory = json.loads(inventory_path.read_text())
@@ -273,6 +277,16 @@ def deduplicate(
         )
         known |= extra
     refuse_links_into_bases(corpus=corpus, bases=known, rewritten=rewritten)
+    # Every refusal above runs first, so a refused run fetches nothing. Then
+    # fetch the provisions read below, those of the primary scopes; base
+    # scopes are never opened. Does nothing without locks.
+    ensure_corpus_paths(
+        [
+            _artifact_path(corpus, "provisions", scope, ".jsonl").absolute()
+            for scope in target_scopes
+            if not scope.is_base
+        ]
+    )
 
     base_scopes = sorted((scope for scope in target_scopes if scope.is_base), key=_scope_order)
     carriers: dict[str, list[tuple[ReleaseScope, bool]]] = defaultdict(list)

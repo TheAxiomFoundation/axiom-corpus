@@ -1,0 +1,1 @@
+Added the immutable `us-rulespec-2026-12-15-ecfr-273-4-stored-text` release selector: `us-rulespec-2026-12-09-co-ccap-mn-msa` with the 7 CFR part 273 paragraph scope swapped for the successor in which 7 CFR 273.4 keeps its stored section body and has no paragraph rows. Publish it only as a pin release for rulespec-us; do not activate it.

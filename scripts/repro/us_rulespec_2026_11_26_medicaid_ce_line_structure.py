@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Print the US RuleSpec pin release that swaps in the line-structure Medicaid CE successors.
 
-It writes no file. In a checkout's ``manifests/releases``, the composer refuses a cut that is not the
-committed selector byte for byte.
+The reproducer takes no arguments and opens no output file. In a checkout's
+``manifests/releases``, the composer requires a byte-for-byte match with the committed selector.
 """
 
 from __future__ import annotations
@@ -60,8 +60,17 @@ def render_release(*, release_dir: Path = RELEASE_DIR) -> str:
 
 
 def main() -> None:
-    sys.stdout.buffer.write(render_release().encode("utf-8"))
+    remaining = memoryview(render_release().encode("utf-8"))
+    # With python -u, a single write can accept just part of the selector.
+    while remaining:
+        written = sys.stdout.buffer.write(remaining)
+        if written is None or written <= 0:
+            raise OSError("stdout made no progress")
+        remaining = remaining[written:]
 
 
 if __name__ == "__main__":
+    if len(sys.argv) != 1:
+        print(f"usage: {Path(__file__).name}", file=sys.stderr)
+        raise SystemExit(2)
     main()

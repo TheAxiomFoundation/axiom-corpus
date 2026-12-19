@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import zipfile
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from datetime import date
 from io import BytesIO
@@ -92,6 +92,7 @@ def extract_indiana_code(
             source_dir=Path(source_dir) if source_dir is not None else None,
             source_zip=Path(source_zip) if source_zip is not None else None,
             source_year=source_year,
+            title_filter=title_filter,
             download_dir=Path(download_dir) if download_dir is not None else None,
             base_url=base_url,
             store=store,
@@ -100,8 +101,6 @@ def extract_indiana_code(
             source_paths=source_paths,
         )
     )
-    if title_filter is not None:
-        title_sources = tuple(source for source in title_sources if source.title == title_filter)
     if not title_sources:
         raise ValueError(f"no Indiana Code title sources selected for filter: {only_title!r}")
 
@@ -114,6 +113,12 @@ def extract_indiana_code(
     errors: list[str] = []
     remaining = limit
 
+    # The run writes a title as a provision only once its page lists an
+    # article, chapter or section under it. A title page that fails to parse,
+    # parses to nothing or lists nothing under the title stays an inventory
+    # gap whose source is that page, so coverage reads incomplete instead of
+    # silently losing the title. A repealed title (IC 17, 18 and 19) lists
+    # nothing, and the run writes it as before.
     for source in title_sources:
         if remaining is not None and remaining <= 0:
             break
@@ -128,20 +133,49 @@ def extract_indiana_code(
         source_paths.append(artifact_path)
         source_key = _state_source_key(jurisdiction, run_id, title_relative)
         source_url = _indiana_title_url(source.title, source_year, base_url)
+        title_gap = _title_gap_item(
+            source.title,
+            source_url=source_url,
+            source_path=source_key,
+            sha256=sha256,
+            source_year=source_year,
+        )
 
         try:
             provisions = parse_indiana_title_html(source.data)
+            # The Code groups decimal titles by whole number (IC 7.1 is in 7.html).
+            title_pattern = re.compile(rf"0*{int(source.title)}(?:\.\d+)?")
+            for provision in provisions:
+                if not title_pattern.fullmatch(provision.title):
+                    raise ValueError(f"page contains title {provision.title}")
         except ValueError as exc:
             errors.append(f"title {source.title}: {exc}")
+            _append_inventory_gap(seen, items, title_gap)
             continue
         if not provisions:
             errors.append(f"title {source.title}: no provisions parsed")
+            _append_inventory_gap(seen, items, title_gap)
             continue
+        lists_children = any(provision.kind != "title" for provision in provisions)
 
         for provision in provisions:
             if remaining is not None and remaining <= 0:
                 break
             if provision.citation_path in seen:
+                continue
+            if not lists_children and _status(provision) != "repealed":
+                errors.append(f"title {source.title}: no articles, chapters or sections listed")
+                _append_inventory_gap(
+                    seen,
+                    items,
+                    _inventory_item(
+                        provision,
+                        source_url=source_url,
+                        source_path=source_key,
+                        sha256=sha256,
+                        source_year=source_year,
+                    ),
+                )
                 continue
             seen.add(provision.citation_path)
             items.append(
@@ -173,7 +207,7 @@ def extract_indiana_code(
             if remaining is not None:
                 remaining -= 1
 
-    if not items:
+    if not records:
         raise ValueError("no Indiana Code provisions extracted")
 
     inventory_path = store.inventory_path(jurisdiction, DocumentClass.STATUTE, run_id)
@@ -286,6 +320,7 @@ def _iter_indiana_title_sources(
     source_dir: Path | None,
     source_zip: Path | None,
     source_year: int,
+    title_filter: str | None,
     download_dir: Path | None,
     base_url: str,
     store: CorpusArtifactStore,
@@ -294,7 +329,7 @@ def _iter_indiana_title_sources(
     source_paths: list[Path],
 ) -> Iterator[_IndianaTitleSource]:
     if source_dir is not None:
-        yield from _iter_indiana_title_sources_from_dir(source_dir)
+        yield from _iter_indiana_title_sources_from_dir(source_dir, title_filter=title_filter)
         return
 
     zip_bytes = _indiana_source_zip_bytes(
@@ -310,16 +345,35 @@ def _iter_indiana_title_sources(
         run_id,
         zip_relative,
     )
-    store.write_bytes(zip_artifact_path, zip_bytes)
-    source_paths.append(zip_artifact_path)
-
     with zipfile.ZipFile(BytesIO(zip_bytes)) as archive:
-        for member in _indiana_zip_title_members(archive, source_year):
+        members = _check_unique_title_sources(
+            _indiana_zip_title_members(archive, source_year), title_filter
+        )
+        store.write_bytes(zip_artifact_path, zip_bytes)
+        source_paths.append(zip_artifact_path)
+        for member in members:
             title = _title_from_html_name(member)
             yield _IndianaTitleSource(title=title, data=archive.read(member))
 
 
-def _iter_indiana_title_sources_from_dir(source_dir: Path) -> Iterator[_IndianaTitleSource]:
+def _check_unique_title_sources[T: (str, Path)](
+    paths: Iterable[T], title_filter: str | None
+) -> tuple[T, ...]:
+    """Select paths by numeric title and reject ambiguity before saving snapshots."""
+    by_title: dict[int, T] = {}
+    for path in paths:
+        title = int(Path(path).stem)
+        if title_filter is not None and str(title) != title_filter:
+            continue
+        if title in by_title:
+            raise ValueError(f"duplicate Indiana title {title}: {by_title[title]} and {path}")
+        by_title[title] = path
+    return tuple(by_title.values())
+
+
+def _iter_indiana_title_sources_from_dir(
+    source_dir: Path, *, title_filter: str | None = None
+) -> Iterator[_IndianaTitleSource]:
     if not source_dir.exists():
         raise ValueError(f"Indiana source directory does not exist: {source_dir}")
     paths = [
@@ -327,7 +381,8 @@ def _iter_indiana_title_sources_from_dir(source_dir: Path) -> Iterator[_IndianaT
         for path in source_dir.rglob("*.html")
         if path.is_file() and re.fullmatch(r"\d+\.html", path.name)
     ]
-    for path in sorted(paths, key=lambda item: int(item.stem)):
+    selected = _check_unique_title_sources(paths, title_filter)
+    for path in sorted(selected, key=lambda item: int(item.stem)):
         yield _IndianaTitleSource(title=path.stem, data=path.read_bytes())
 
 
@@ -392,6 +447,43 @@ def _indiana_zip_title_members(
             if re.fullmatch(r"\d+\.html", Path(name).name)
         ]
     return tuple(sorted(members, key=lambda name: int(Path(name).stem)))
+
+
+def _append_inventory_gap(
+    seen: set[str],
+    items: list[SourceInventoryItem],
+    item: SourceInventoryItem,
+) -> None:
+    """Record an expected provision whose page yielded nothing.
+
+    The inventory item has no matching provision, so coverage lists it in
+    ``missing_from_provisions``. Its source is the title page the run read.
+    """
+    if not item.source_path or not item.sha256:
+        raise ValueError(f"gap for {item.citation_path} requires a source path and sha256")
+    if item.citation_path in seen:
+        return
+    seen.add(item.citation_path)
+    items.append(item)
+
+
+def _title_gap_item(
+    title: str,
+    *,
+    source_url: str,
+    source_path: str,
+    sha256: str,
+    source_year: int,
+) -> SourceInventoryItem:
+    """A title known only from the name of its unusable title page."""
+    return SourceInventoryItem(
+        citation_path=f"us-in/statute/{title}",
+        source_url=source_url,
+        source_path=source_path,
+        source_format=INDIANA_CODE_SOURCE_FORMAT,
+        sha256=sha256,
+        metadata={"kind": "title", "title": title, "source_year": source_year},
+    )
 
 
 def _inventory_item(
