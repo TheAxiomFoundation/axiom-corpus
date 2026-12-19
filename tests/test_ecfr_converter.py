@@ -21,6 +21,7 @@ from axiom_corpus.corpus.ecfr import (
     _reject_repeated_citation_paths,
     _scoped_structure_from_part_xml,
     iter_ecfr_title_provisions,
+    iter_ecfr_xml_sections,
 )
 from axiom_corpus.models_regulation import CFRCitation
 from axiom_corpus.storage.regulation import RegulationStorage
@@ -1231,16 +1232,14 @@ class TestEcfrWrappedProvenance:
           </DIV5>
         </ECFR>"""
 
-        assert _corpus_sections(xml, 36, "52") == []
+        assert list(iter_ecfr_xml_sections(ET.fromstring(xml), 36)) == []
         with pytest.raises(ValueError, match="names more than one section"):
             _scoped_structure_from_part_xml(
                 xml, title=36, part="52", only_sections=("52.36",)
             )
         provisions = tuple(
             iter_ecfr_title_provisions(
-                xml,
-                title=36,
-                targets=(EcfrPartTarget(part="52", name="Part 52"),),
+                xml, (EcfrPartTarget(title=36, part="52"),), "2026-12-02", "fixture.xml"
             )
         )
         section_rows = tuple(

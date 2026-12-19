@@ -136,6 +136,16 @@ def test_from_string_preserves_alphanumeric_section_and_rejects_trailing_text() 
     with pytest.raises(ValueError, match="Invalid CFR citation"):
         CFRCitation.from_string("7 CFR 246.16a trailing")
 
+    for invalid in (
+        "7 CFR 246.12(a)-(f)",
+        "26 CFR 1.32-1(a)(1)-(3)",
+        "7 CFR 246.16a.",
+        "26 CFR 1.401(k)-",
+        "7 CFR 246.16a.(c)",
+    ):
+        with pytest.raises(ValueError, match="Invalid CFR citation"):
+            CFRCitation.from_string(invalid)
+
 
 class TestRegulationSubsection:
     def test_create(self):

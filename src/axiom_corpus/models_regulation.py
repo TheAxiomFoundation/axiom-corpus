@@ -7,9 +7,10 @@ from pydantic import BaseModel, Field
 
 # Section identifier matching eCFR's section grammar while leaving trailing
 # parenthetical groups (e.g. (a)(1)) as the subsection path unless followed by
-# a section continuation (e.g. .401(k)-1 or .401(a)(9)-1).
+# an alphanumeric section continuation (e.g. .401(k)-1 or .401(a)(9)-1).
 CFR_SECTION_NUMBER_PATTERN = (
-    r"[0-9A-Za-z][0-9A-Za-z.-]*(?:(?:\([0-9A-Za-z]+\))+[0-9A-Za-z.-]+)*"
+    r"[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*"
+    r"(?:(?:\([0-9A-Za-z]+\))+[.-]?[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)*"
 )
 
 # Regex pattern for CFR citations - defined outside class to avoid Pydantic issues
@@ -21,7 +22,7 @@ CFR_CITATION_PATTERN = re.compile(
     r"(\d+)"  # Part number
     rf"(?:\.({CFR_SECTION_NUMBER_PATTERN}))?"  # Optional section identifier
     r"((?:\([a-zA-Z0-9]+\))*)?",  # Optional subsections like (a)(1)(i)
-    re.IGNORECASE,
+    re.IGNORECASE | re.ASCII,
 )
 
 
