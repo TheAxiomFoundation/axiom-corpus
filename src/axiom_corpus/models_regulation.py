@@ -5,16 +5,24 @@ from datetime import date
 
 from pydantic import BaseModel, Field
 
+# Section identifier matching eCFR's section grammar while leaving trailing
+# parenthetical groups (e.g. (a)(1)) as the subsection path unless followed by
+# an alphanumeric section continuation (e.g. .401(k)-1 or .401(a)(9)-1).
+CFR_SECTION_NUMBER_PATTERN = (
+    r"[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*"
+    r"(?:(?:\([0-9A-Za-z]+\))+[.-]?[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)*"
+)
+
 # Regex pattern for CFR citations - defined outside class to avoid Pydantic issues
-# Matches: "26 CFR 1.32-1(a)(1)" or "26 C.F.R. § 1.32-1" etc.
+# Matches: "26 CFR 1.32-1(a)(1)", "7 CFR 246.16a", or "26 C.F.R. § 1.401(k)-1"
 CFR_CITATION_PATTERN = re.compile(
     r"(\d+)\s*"  # Title number
     r"C\.?F\.?R\.?\s*"  # CFR or C.F.R.
     r"§?\s*"  # Optional section symbol
     r"(\d+)"  # Part number
-    r"(?:\.(\d+(?:-\d+)?))?"  # Optional section (e.g., .32 or .32-1)
+    rf"(?:\.({CFR_SECTION_NUMBER_PATTERN}))?"  # Optional section identifier
     r"((?:\([a-zA-Z0-9]+\))*)?",  # Optional subsections like (a)(1)(i)
-    re.IGNORECASE,
+    re.IGNORECASE | re.ASCII,
 )
 
 
@@ -47,7 +55,7 @@ class CFRCitation(BaseModel):
         Raises:
             ValueError: If the citation cannot be parsed
         """
-        match = CFR_CITATION_PATTERN.match(citation_str.strip())
+        match = CFR_CITATION_PATTERN.fullmatch(citation_str.strip())
         if not match:
             raise ValueError(f"Invalid CFR citation: {citation_str}")
 
@@ -164,6 +172,9 @@ class Regulation(BaseModel):
     )
 
     # Source tracking
+    parent_citation_path: str | None = Field(
+        default=None, description="Corpus citation path of the enclosing source part or subpart"
+    )
     source_url: str | None = Field(None, description="URL to eCFR or govinfo source")
     retrieved_at: date | None = Field(None, description="Date this version was retrieved")
 
