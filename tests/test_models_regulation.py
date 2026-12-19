@@ -3,6 +3,8 @@
 from datetime import date
 
 import pytest
+from hypothesis import example, given
+from hypothesis import strategies as st
 
 from axiom_corpus.models_regulation import (
     CFR_CITATION_PATTERN,
@@ -100,6 +102,49 @@ class TestCFRCitation:
     def test_path_with_subsection(self):
         cite = CFRCitation(title=26, part=1, section="32-1", subsection="a/1")
         assert cite.path == "regulation/26/1/32-1/a/1"
+
+
+@given(
+    section_number=st.integers(min_value=1, max_value=9999),
+    section_groups=st.lists(st.sampled_from(["a", "A", "1", "k", "10"]), min_size=1, max_size=3),
+    suffix=st.sampled_from(["1", "2", "10", "1T"]),
+    subsections=st.lists(st.sampled_from(["a", "1", "i"]), max_size=3),
+)
+@example(section_number=401, section_groups=["k"], suffix="1", subsections=[])
+def test_parenthetical_section_round_trips(
+    section_number: int, section_groups: list[str], suffix: str, subsections: list[str]
+) -> None:
+    groups = "".join(f"({group})" for group in section_groups)
+    citation = CFRCitation(
+        title=26,
+        part=1,
+        section=f"{section_number}{groups}-{suffix}",
+        subsection="/".join(subsections) or None,
+    )
+
+    assert CFRCitation.from_string(citation.cfr_cite) == citation
+
+
+def test_from_string_preserves_alphanumeric_section_and_rejects_trailing_text() -> None:
+    cite = CFRCitation.from_string("7 CFR 246.16a")
+    assert cite == CFRCitation(title=7, part=246, section="16a")
+    assert cite.cfr_cite == "7 CFR 246.16a"
+
+    with_sub = CFRCitation.from_string("7 CFR 246.16a(c)(1)")
+    assert with_sub == CFRCitation(title=7, part=246, section="16a", subsection="c/1")
+
+    with pytest.raises(ValueError, match="Invalid CFR citation"):
+        CFRCitation.from_string("7 CFR 246.16a trailing")
+
+    for invalid in (
+        "7 CFR 246.12(a)-(f)",
+        "26 CFR 1.32-1(a)(1)-(3)",
+        "7 CFR 246.16a.",
+        "26 CFR 1.401(k)-",
+        "7 CFR 246.16a.(c)",
+    ):
+        with pytest.raises(ValueError, match="Invalid CFR citation"):
+            CFRCitation.from_string(invalid)
 
 
 class TestRegulationSubsection:
