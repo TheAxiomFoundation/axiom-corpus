@@ -1,0 +1,183 @@
+"""Same-name-swap and checksum enforcement tests for locked corpus loaders."""
+
+from __future__ import annotations
+
+import hashlib
+import os
+import subprocess
+from collections.abc import Iterator
+from pathlib import Path
+
+import pytest
+from axiom_corpus.corpus import corpus_cli
+from axiom_corpus.corpus import resolver as resolver_module
+from axiom_corpus.corpus.cli import main as cli_main
+from axiom_corpus.corpus.content_store import (
+    ContentCache,
+    materialize_entry,
+)
+from axiom_corpus.corpus.corpus_locks import (
+    CorpusLock,
+    LockEntry,
+    write_lock,
+)
+from axiom_corpus.corpus.resolver import (
+    CorpusNotMaterializedError,
+    CorpusResolver,
+    ensure_corpus_paths,
+    fetch_locked_file,
+    require_materialized,
+    resolve_corpus_path,
+)
+
+PROV = "data/corpus/provisions/nz/statute/2026-07-10.jsonl"
+ACT = "data/corpus/sources/nz/statute/2026-07-10/official/act.html"
+SIBLING = "data/corpus/sources/nz/statute/2026-07-10/official/notes.html"
+
+PROV_ORIG = b'{"citation_path":"nz/statute/1","body":"v1"}\n'
+PROV_SWAP = b'{"citation_path":"nz/statute/1","body":"v9"}\n'
+ACT_ORIG = b"<html><body>official act v1</body></html>\n"
+ACT_SWAP = b"<html><body>official act v9</body></html>\n"
+SIBLING_ORIG = b"<html><body>notes v1</body></html>\n"
+SIBLING_SWAP = b"<html><body>notes v9</body></html>\n"
+
+
+class _MemorySource:
+    name = "memory"
+
+    def __init__(self, blobs: dict[str, bytes]) -> None:
+        self._blobs = dict(blobs)
+        self.calls: list[str] = []
+
+    def open(self, entry: LockEntry) -> Iterator[bytes] | None:
+        self.calls.append(entry.path)
+        data = self._blobs.get(entry.sha256)
+        if data is None:
+            return None
+        return iter([data])
+
+
+def _sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _swap_preserving_size_and_mtime(path: Path, replacement: bytes) -> None:
+    st = path.lstat()
+    assert len(replacement) == st.st_size
+    assert hashlib.sha256(replacement).hexdigest() != hashlib.sha256(path.read_bytes()).hexdigest()
+    os.chmod(path, 0o644)
+    path.write_bytes(replacement)
+    os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
+
+
+def _init_locked_repo(tmp_path: Path, monkeypatch) -> tuple[Path, CorpusLock, _MemorySource]:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
+    subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True)
+    (repo / ".gitignore").write_text("data/\n")
+    subprocess.run(["git", "add", ".gitignore"], cwd=repo, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "seed"], cwd=repo, check=True)
+
+    files = {PROV: PROV_ORIG, ACT: ACT_ORIG, SIBLING: SIBLING_ORIG}
+    entries = tuple(
+        LockEntry(path=rel, sha256=_sha(body), size=len(body))
+        for rel, body in sorted(files.items())
+    )
+    lock = CorpusLock(
+        jurisdiction="nz",
+        doc_class="statute",
+        version="2026-07-10",
+        entries=entries,
+    )
+    write_lock(repo, lock)
+    for rel, body in files.items():
+        target = repo / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+
+    source = _MemorySource({_sha(body): body for body in files.values()})
+    cache = ContentCache(tmp_path / "cache")
+    resolver_module.clear_resolver_cache()
+    monkeypatch.setattr(resolver_module, "_default_sources", lambda _repo: [source])
+    monkeypatch.setattr(resolver_module, "_default_cache", lambda: cache)
+    return repo, lock, source
+
+
+def test_rejects_same_name_swap_in_resolve_require_and_fetch_locked(
+    tmp_path: Path, monkeypatch
+) -> None:
+    repo, _lock, _source = _init_locked_repo(tmp_path, monkeypatch)
+
+    # Clean locked files pass resolve, resolve_corpus_path, require_materialized, fetch_locked_file.
+    assert resolve_corpus_path(repo / PROV) == repo / PROV
+    assert resolve_corpus_path(repo / ACT) == repo / ACT
+    require_materialized([repo / "data/corpus/provisions/nz"])
+    assert fetch_locked_file(repo / PROV) is True
+
+    # Equal-length same-name swap with preserved mtime on a provision file fails closed everywhere.
+    _swap_preserving_size_and_mtime(repo / PROV, PROV_SWAP)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        resolve_corpus_path(repo / PROV)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        CorpusResolver(repo, cache=ContentCache(tmp_path / "cache"), sources=[]).resolve(repo / PROV)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        require_materialized([repo / "data/corpus/provisions/nz"])
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        fetch_locked_file(repo / PROV)
+
+    # ensure_corpus_paths reports the equal-length swap in report.modified by default.
+    report = ensure_corpus_paths([repo / PROV], repo=repo)
+    assert report.modified == [PROV]
+
+    # Restore provision; swap a sibling source file and verify resolving ACT still catches it.
+    (repo / PROV).write_bytes(PROV_ORIG)
+    _swap_preserving_size_and_mtime(repo / SIBLING, SIBLING_SWAP)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        resolve_corpus_path(repo / ACT)
+
+
+def test_rejects_same_name_swap_of_reused_content_cache_object(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    cache = ContentCache(tmp_path / "cache")
+    entry = LockEntry(path=PROV, sha256=_sha(PROV_ORIG), size=len(PROV_ORIG))
+    source = _MemorySource({entry.sha256: PROV_ORIG})
+
+    # First materialize populates the cache and verifies it.
+    state, used_source, _ = materialize_entry(repo, entry, cache, [source], verify=True)
+    assert state == "materialized"
+    assert used_source == "memory"
+    assert len(source.calls) == 1
+
+    # Swap the cached object in place with equal-length bytes and preserved mtime.
+    cached_obj = cache.object_path(entry.sha256)
+    _swap_preserving_size_and_mtime(cached_obj, PROV_SWAP)
+
+    # Remove worktree copy and materialize again in the same process:
+    # the swapped cache object must be detected, discarded, and refetched.
+    (repo / PROV).unlink()
+    state2, used_source2, _ = materialize_entry(repo, entry, cache, [source], verify=True)
+    assert state2 == "materialized"
+    assert used_source2 == "memory"
+    assert len(source.calls) == 2
+    assert (repo / PROV).read_bytes() == PROV_ORIG
+
+
+def test_corpus_fetch_verify_fails_on_modified_equal_length_file(
+    tmp_path: Path, monkeypatch
+) -> None:
+    repo, _lock, source = _init_locked_repo(tmp_path, monkeypatch)
+    cache = ContentCache(tmp_path / "cache")
+    monkeypatch.setattr(corpus_cli, "_sources", lambda *_a, **_kw: [source])
+    monkeypatch.setattr(corpus_cli, "_cache", lambda _args: cache)
+
+    assert cli_main(["corpus", "fetch", "--repo", str(repo), "--all", "--verify"]) == 0
+
+    _swap_preserving_size_and_mtime(repo / PROV, PROV_SWAP)
+    assert cli_main(["corpus", "fetch", "--repo", str(repo), "--all", "--verify"]) == 1
+
+    # --force --verify restores the locked bytes and exits 0.
+    assert cli_main(["corpus", "fetch", "--repo", str(repo), "--all", "--force", "--verify"]) == 0
+    assert (repo / PROV).read_bytes() == PROV_ORIG

@@ -62,6 +62,22 @@ class InvalidCorpusLocksError(CorpusNotMaterializedError):
     """Lock files failed to parse, so no lock-based guarantee can be given."""
 
 
+def _has_lock_root_above(path: Path) -> bool:
+    """True when any ancestor directory holds ``.axiom/corpus-locks`` (no git call)."""
+    current = path if path.is_dir() else path.parent
+    return any((directory / LOCK_ROOT).is_dir() for directory in (current, *current.parents))
+
+
+def _verify_locked_file(target: Path, entry: LockEntry) -> None:
+    """Refuse a placed locked file whose bytes do not match its lock SHA-256 and size."""
+    if destination_state(target, entry, verify=True) != "present":
+        raise CorpusNotMaterializedError(
+            f"locked corpus file {entry.path} does not match its lock "
+            f"(expected sha256 {entry.sha256}, {entry.size} bytes): {target}. "
+            "Run `axiom-corpus-ingest corpus fetch --force --verify` to restore it."
+        )
+
+
 def _existing_ancestor(path: Path) -> Path:
     probe = path if path.is_absolute() else Path.cwd() / path
     while not probe.exists() and probe != probe.parent:
@@ -562,7 +578,7 @@ class CorpusResolver:
                 return physical.relative_to(ancestor).as_posix()
         return None
 
-    def ensure(self, entries: Sequence[LockEntry], *, verify: bool = False) -> FetchReport:
+    def ensure(self, entries: Sequence[LockEntry], *, verify: bool = True) -> FetchReport:
         """Fetch the entries this checkout lacks; raise if any cannot be placed.
 
         Only entries without a regular file at their own path go to fetch. A
@@ -637,14 +653,15 @@ class CorpusResolver:
             f"(first: {pending[0].path}); another process may be removing them."
         )
 
-    def ensure_paths(self, paths: Iterable[str | Path], *, verify: bool = False) -> FetchReport:
+    def ensure_paths(self, paths: Iterable[str | Path], *, verify: bool = True) -> FetchReport:
         return self.ensure(self.entries_for_paths(paths), verify=verify)
 
-    def ensure_scopes(self, scopes: Iterable[ScopeKey], *, verify: bool = False) -> FetchReport:
+    def ensure_scopes(self, scopes: Iterable[ScopeKey], *, verify: bool = True) -> FetchReport:
         return self.ensure(self.entries_for_scopes(scopes), verify=verify)
 
     def resolve(self, path: str | Path) -> Path:
-        """A regular file for one corpus path, fetched if it is locked and absent.
+        """A regular file for one corpus path, fetched if it is locked and absent,
+        and verified against its lock SHA-256 before returning.
 
         A source file comes with every locked source of its scope, even when it
         is itself already present: callers list the directory next. A spelling
@@ -656,8 +673,6 @@ class CorpusResolver:
             raise ValueError(f"{path} is not inside {self.repo}")
         target = self.repo / rel
         present = _placed(target)
-        if present and not fold_path(rel).startswith(f"{CORPUS_BASE}/sources/"):
-            return target
         self.require_valid_locks()
         entry = self.locks.by_path.get(self.locks.locked_spelling(self.repo, rel))
         if entry is None:
@@ -673,12 +688,10 @@ class CorpusResolver:
             )
         if target.is_symlink():
             raise _symlinked_error(rel, target)
-        scope = scope_for_path(entry.path)
-        if present and scope in self._complete_source_scopes:
-            return target
+        required_entries = self.locks.with_whole_source_dirs([entry])
         missing = [
             item
-            for item in self.locks.with_whole_source_dirs([entry])
+            for item in required_entries
             if not _placed(self.repo / item.path)
         ]
         if missing:
@@ -688,7 +701,7 @@ class CorpusResolver:
                     f"fetching is off ({NO_FETCH_ENV}); first: {missing[0].path}"
                     + _link_note(self.repo, missing[0].path)
                 )
-            self.ensure(missing)
+            self.ensure(missing, verify=True)
         if entry.path != rel and not _placed(target):
             # Taken for the locked file, the spelling must now reach it; a
             # filesystem that keeps the two apart makes it another, absent file.
@@ -696,6 +709,9 @@ class CorpusResolver:
                 f"{rel} is neither present nor locked; this filesystem keeps it apart "
                 f"from the locked {entry.path}."
             )
+        for item in required_entries:
+            _verify_locked_file(self.repo / item.path, item)
+        scope = scope_for_path(entry.path)
         if scope is not None and entry.path.startswith(f"{CORPUS_BASE}/sources/"):
             self._complete_source_scopes.add(scope)
         return target
@@ -1454,21 +1470,26 @@ def _require(plan: _Plan, *, fetch: bool) -> None:
     if unfetchable:
         raise _unfetchable_error(unfetchable)
     absent = _absent_owned(plan)
-    if not absent:
-        return
-    if fetch and not fetch_disabled():
-        _place_owned(plan, _whole_sources(plan, absent, only_absent=True))
-        return
-    resolver, missing = absent[0]
-    rels = list(plan.names.get(resolver.repo, {})) or [missing[0].path]
-    # Name at most a few paths: callers may pass thousands of exact files.
-    named = rels if len(rels) <= 3 else [*rels[:3], f"and {len(rels) - 3} more"]
-    raise CorpusNotMaterializedError(
-        f"{len(missing)} locked corpus file(s) under {', '.join(named)} are not in this "
-        f"checkout (first: {missing[0].path}); results would cover only part of the "
-        f"corpus. Run {_fetch_command(resolver, rels)} first."
-        + _link_note(resolver.repo, missing[0].path)
-    )
+    if absent:
+        if fetch and not fetch_disabled():
+            _place_owned(plan, _whole_sources(plan, absent, only_absent=True))
+        else:
+            resolver, missing = absent[0]
+            rels = list(plan.names.get(resolver.repo, {})) or [missing[0].path]
+            # Name at most a few paths: callers may pass thousands of exact files.
+            named = rels if len(rels) <= 3 else [*rels[:3], f"and {len(rels) - 3} more"]
+            raise CorpusNotMaterializedError(
+                f"{len(missing)} locked corpus file(s) under {', '.join(named)} are not in this "
+                f"checkout (first: {missing[0].path}); results would cover only part of the "
+                f"corpus. Run {_fetch_command(resolver, rels)} first."
+                + _link_note(resolver.repo, missing[0].path)
+            )
+    for resolver, entries in plan.owned.values():
+        for entry in entries.values():
+            _verify_locked_file(resolver.repo / entry.path, entry)
+    for places in plan.witnessed.values():
+        first = places[0]
+        _verify_locked_file(first.holder.repo / first.entry.path, first.entry)
 
 
 def fetch_locked_file(path: str | Path) -> bool:
@@ -1479,16 +1500,21 @@ def fetch_locked_file(path: str | Path) -> bool:
     ``data/corpus/...``, fetched or not. Returns False (and does nothing) for
     paths no lock names, outside any checkout, or with fetching disabled.
     Raises ``CorpusNotMaterializedError``
-    when a locked file cannot be fetched, when a symlink stands where it
+    when a locked file cannot be fetched, when its placed bytes fail lock
+    SHA-256 verification, when a symlink stands where it
     belongs, or when another applicable lock (through a symlink or enclosing a
     nested checkout) names it and no fetch will place it: silently
     reading nothing, or bytes no lock checked, would be worse.
     """
     candidate = Path(path)
     anchor = candidate if candidate.is_absolute() else Path.cwd() / candidate
-    # A present path is read as it is, save a symlinked file at a protected
-    # path, which stands where a locked file belongs.
-    if candidate.exists() and _link_holder(anchor) is None:
+    # A present path outside any lock root is read as it is, save a symlinked
+    # file at a protected path, which stands where a locked file belongs.
+    if (
+        candidate.exists()
+        and _link_holder(anchor) is None
+        and not _has_lock_root_above(Path(os.path.abspath(anchor)))
+    ):
         return True
     plan = _plan([anchor], repo=None, exact=True, widen=not fetch_disabled())
     unfetchable = _unfetchable(plan)
@@ -1501,19 +1527,23 @@ def fetch_locked_file(path: str | Path) -> bool:
         return False
     if (resolver.repo / rel).is_symlink():
         raise _symlinked_error(rel, resolver.repo / rel)
-    if fetch_disabled():
-        raise CorpusNotMaterializedError(
-            f"{rel} is locked but absent, and fetching is off ({NO_FETCH_ENV}); reading it "
-            "as empty would be wrong. Fetch it first." + _link_note(resolver.repo, rel)
-        )
-    _place_owned(plan, _whole_sources(plan, [(resolver, [resolver.locks.by_path[rel]])], only_absent=True))
+    entry = resolver.locks.by_path[rel]
+    if not _placed(resolver.repo / rel):
+        if fetch_disabled():
+            raise CorpusNotMaterializedError(
+                f"{rel} is locked but absent, and fetching is off ({NO_FETCH_ENV}); reading it "
+                "as empty would be wrong. Fetch it first." + _link_note(resolver.repo, rel)
+            )
+        _place_owned(plan, _whole_sources(plan, [(resolver, [entry])], only_absent=True))
+    _verify_locked_file(resolver.repo / entry.path, entry)
     # A spelling taken for the locked file (``DATA/corpus/...`` on APFS) must
     # now reach it; on a filesystem misjudged as merging the two, it does not.
     return anchor.exists()
 
 
 def resolve_corpus_path(path: str | Path, *, repo: Path | None = None) -> Path:
-    """Return a regular file for ``path``, fetching it if it is locked and absent.
+    """Return a regular file for ``path``, fetching it if it is locked and absent,
+    and verifying its bytes against any applicable lock before returning.
 
     The checkout that names the path fetches it; a bare ``data/corpus/...``
     path lies in ``repo``. Another lock that applies (see the selections
@@ -1529,11 +1559,12 @@ def resolve_corpus_path(path: str | Path, *, repo: Path | None = None) -> Path:
         probe.is_file()
         and not probe.is_symlink()
         # Spelled through no symlink, so it stands nowhere but where it is,
-        # and no source file, so there are no siblings to bring.
+        # no lock root encloses it, and no source file with siblings to bring.
         and os.path.realpath(probe) == absolute
         and f"/{CORPUS_BASE}/sources/" not in fold_path(absolute)
+        and not _has_lock_root_above(Path(absolute))
     ):
-        return probe  # nothing to widen, no git call
+        return probe  # no locks above, nothing to widen, no git call
     # A bare data/corpus path lies in ``repo``; the checkout that names the
     # path, which ``repo`` may not be (a link to another checkout), decides.
     spelled = _spelled(candidate, repo)

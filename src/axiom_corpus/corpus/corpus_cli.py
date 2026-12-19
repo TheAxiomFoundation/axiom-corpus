@@ -345,12 +345,13 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
         # again. Leave a full-disk failure for the caller to resolve.
         retriable=lambda failed: not any(reports_disk_full(reason) for reason in failed.values()),
     )
+    ok = report.ok and not (args.verify and report.modified)
     _emit(
         args,
-        {"selected": len(entries), **report.to_mapping()},
+        {"selected": len(entries), **report.to_mapping(), "ok": ok},
         _fetch_lines(len(entries), report),
     )
-    return 0 if report.ok else 1
+    return 0 if ok else 1
 
 
 def _fetch_lines(selected: int, report: FetchReport) -> list[str]:
