@@ -295,3 +295,91 @@ def test_require_materialized_and_fetch_locked_reject_distinct_inode(
         require_materialized([repo / PROV])
     with pytest.raises(CorpusNotMaterializedError, match="keeps it apart"):
         fetch_locked_file(repo / PROV)
+
+
+def test_two_hop_symlink_chain_enforces_middle_checkout_witness_lock(
+    tmp_path: Path, monkeypatch
+) -> None:
+    """When repo/data/corpus/sources -> middle/data/corpus/sources -> outside/data/corpus/sources
+    and only middle holds locks, fetch_locked_file() must still verify middle's witness lock."""
+    outer_repo = _init_git_repo(tmp_path / "outer_repo")
+    middle_repo = _init_git_repo(tmp_path / "middle_repo")
+    outside_dir = tmp_path / "outside"
+
+    write_lock(
+        middle_repo,
+        CorpusLock(
+            jurisdiction="nz",
+            document_class="statute",
+            version="2026-07-10",
+            files=(
+                LockEntry(path=ACT, sha256=_sha(ACT_ORIG), size=len(ACT_ORIG)),
+                LockEntry(path=SIBLING, sha256=_sha(SIBLING_ORIG), size=len(SIBLING_ORIG)),
+            ),
+        ),
+    )
+
+    for rel, body in ((ACT, ACT_ORIG), (SIBLING, SIBLING_ORIG)):
+        target = outside_dir / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+
+    (middle_repo / "data/corpus").mkdir(parents=True, exist_ok=True)
+    (middle_repo / "data/corpus/sources").symlink_to(
+        outside_dir / "data/corpus/sources", target_is_directory=True
+    )
+    (outer_repo / "data/corpus").mkdir(parents=True, exist_ok=True)
+    (outer_repo / "data/corpus/sources").symlink_to(
+        middle_repo / "data/corpus/sources", target_is_directory=True
+    )
+
+    source = _MemorySource({_sha(ACT_ORIG): ACT_ORIG, _sha(SIBLING_ORIG): SIBLING_ORIG})
+    _reset_resolver_state(tmp_path, monkeypatch, source)
+
+    assert fetch_locked_file(outer_repo / ACT) is True
+
+    # Equal-length swap at the final target outside both repos must still fail closed.
+    _swap_preserving_size_and_mtime(outside_dir / ACT, ACT_SWAP)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        fetch_locked_file(outer_repo / ACT)
+
+    # Restore ACT; removing SIBLING refuses to fetch through the symlink into outside_dir.
+    (outside_dir / ACT).write_bytes(ACT_ORIG)
+    (outside_dir / SIBLING).unlink()
+    with pytest.raises(CorpusNotMaterializedError, match="refusing to write through a symlink"):
+        fetch_locked_file(outer_repo / ACT)
+
+    # Witnessed-only source file (worktree locks ACT + SIBLING, shared repo locks neither):
+    # removing SIBLING fails closed with `_unfetchable_error` ("no fetch will place them").
+    shared_repo = _init_git_repo(tmp_path / "shared_repo")
+    worktree_repo = _init_git_repo(tmp_path / "worktree_repo")
+    write_lock(
+        shared_repo,
+        CorpusLock(
+            jurisdiction="nz",
+            document_class="statute",
+            version="2026-07-10",
+            files=(LockEntry(path=PROV, sha256=_sha(PROV_ORIG), size=len(PROV_ORIG)),),
+        ),
+    )
+    write_lock(
+        worktree_repo,
+        CorpusLock(
+            jurisdiction="nz",
+            document_class="statute",
+            version="2026-07-10",
+            files=(
+                LockEntry(path=ACT, sha256=_sha(ACT_ORIG), size=len(ACT_ORIG)),
+                LockEntry(path=SIBLING, sha256=_sha(SIBLING_ORIG), size=len(SIBLING_ORIG)),
+            ),
+        ),
+    )
+    (shared_repo / ACT).parent.mkdir(parents=True, exist_ok=True)
+    (shared_repo / ACT).write_bytes(ACT_ORIG)
+    (worktree_repo / "data/corpus").mkdir(parents=True, exist_ok=True)
+    (worktree_repo / "data/corpus/sources").symlink_to(
+        shared_repo / "data/corpus/sources", target_is_directory=True
+    )
+    _reset_resolver_state(tmp_path, monkeypatch, source)
+    with pytest.raises(CorpusNotMaterializedError, match="no fetch will place them"):
+        fetch_locked_file(worktree_repo / ACT)

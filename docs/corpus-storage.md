@@ -404,8 +404,8 @@ separate command (`axiom_corpus.corpus.resolver`):
   Two conventions stay as they were. `fetch_locked_file`
   (behind the `io` readers) takes a relative path from the working
   directory, as the reader opens it. `resolve_corpus_path` without `repo`
-  returns a present file at a relative path, spelled through no link and
-  not a source, as given, with no lock consulted.
+  returns a present file outside any protected corpus tree or lock root,
+  spelled through no link and not a source, as given, with no lock consulted.
 
 A checkout is a git top level that holds `src/axiom_corpus` or the lock
 directory, so a sparse checkout of the data and locks alone is guarded too.
