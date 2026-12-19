@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "007976f70765ed6a7f690a0ed7d2cb1e6a92356ef7dceb2691b061d709ec5005"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "ddb9d624a9d51e8aa3cb3d26fff412aed13555d7b33d4508287e0fa6f07afaf9"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "0038396952c06fca29070018fcc85259cb2b33e591de225b999ef053de94cd22"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-gs-115c-264.html",
+      "sha256": "37afb2893e6471b76d013eeee37881821c838d4eb8168cfef26646ef5cb0ed41"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2011-342.html",
+      "sha256": "e97fd8d934dbf4a3c87ec18ed2750c2546565f4edcefc1e633972d53027ad1a2"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2020-80.pdf",
+      "sha256": "f1fcfe63bdacf1bc9314b146c97844c105aaa69fbca5943ed63d8f4c389022f2"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2021-180.pdf",
+      "sha256": "f07e03752d8afc7019a86f485ee000c0b1103e78e78cbf093c77206c39387051"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2022-74.pdf",
+      "sha256": "b010effb87f7fdffdedcefa393bb7f6e21e699cfaef745dce71a73a291d88393"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2023-134.pdf",
+      "sha256": "411f3b1dd7027b2a75d14f248e411b2a64740073c380085597f633ed6105b3b3"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2025-89.pdf",
+      "sha256": "9ebb69fb4c6038dc517687b3a5d61a266bbba5636853e19d584f92c1e8d0dbed"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nc-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1506,
+    "missing_count": 0,
+    "provision_count": 1506,
+    "source_count": 1506
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:28:47.778903+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "TmBPuQwezpOZoR7XbQro+x6b7rzPjZxuRPH3RHnm9jVCQZXT075VfnG9dQ30c3KMoDvYsFWe5EQtwxifltnlCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

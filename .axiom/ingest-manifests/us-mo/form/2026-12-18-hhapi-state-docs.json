@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/form/2026-12-18-hhapi-state-docs.json",
+      "sha256": "d8c55b9eb213ec28b9844e33ef6cadcfb0e57e0fb904f025068a6eb4c5d89c36"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/form/2026-12-18-hhapi-state-docs.json",
+      "sha256": "60d3d7ee749ab6a64b6107bd11dc698e7cd35c55e3384cb30183c3f49e61ae6b"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/form/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "bec29d99d9ecda1cb7aad6d0580fec3b8cfee621ab5d6dc72f8ff04f69d01703"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/form/2026-12-18-hhapi-state-docs/official-documents/us-mo-form-dor-ty2025-form-mo-a.pdf",
+      "sha256": "2d52de8d4b29c28f0b9f2228a22ae644fb3b23bc1117e23e154f7090c61a481a"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/form/2026-12-18-hhapi-state-docs/official-documents/us-mo-form-dor-ty2026-withholding-formula.pdf",
+      "sha256": "943ce02894aefe7bdc2bf4cf08fe6428266607ee95a5f1816a1fbffa103b0777"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-mo-hhapi-partner-gaps-mfb-form-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-18T18:23:32.663987+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "his7kcKVWvbw295wl9JT3xhYgYsm0hMg28H/zDWPpLmnOM/ZoLc42MotpMbWNkw7/p2YBrY1L8q35fzIlyuUAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

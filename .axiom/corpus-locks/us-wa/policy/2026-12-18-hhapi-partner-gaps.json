@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-partner-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/policy/2026-12-18-hhapi-partner-gaps.json", "sha256": "0997734c297e1676512f55b000b3559c1931aa58a1867f34cd8f930b35a47180", "size": 330},
+    {"path": "data/corpus/inventory/us-wa/policy/2026-12-18-hhapi-partner-gaps.json", "sha256": "ce6b94aa6df6da569c709b557ed1bdb94b9f3572f9ea4d067d9b8d22f56eb6af", "size": 12720},
+    {"path": "data/corpus/provisions/us-wa/policy/2026-12-18-hhapi-partner-gaps.jsonl", "sha256": "f3e23e65eba139a0582026add80dc316cf11ac1d21de9d0c3331201e29c10e0b", "size": 32615},
+    {"path": "data/corpus/sources/us-wa/policy/2026-12-18-hhapi-partner-gaps/official-documents/us-wa-cms-medicaid-state-plan-spa-wa-22-0012-approval-document.pdf", "sha256": "a5cb72a2e2ec6dd43a38353896a6f0aa48ad7374f22ebfef64179602491d0a3b", "size": 514014}
+  ]
+}

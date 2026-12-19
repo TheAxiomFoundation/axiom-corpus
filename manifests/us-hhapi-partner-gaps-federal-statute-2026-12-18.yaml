@@ -1,0 +1,309 @@
+# Household-API partner demand gaps, federal batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-federal-docs
+documents:
+- source_id: public-law-105-33
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 105-33 (Balanced Budget Act of 1997), 1997-08-05
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-105publ33/pdf/PLAW-105publ33.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '1997-08-05'
+  citation_path: us/statute/public-law/105-33
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 105-33
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/105/plaws/publ33/PLAW-105publ33.pdf
+- source_id: public-law-107-171
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 107-171 (Farm Security and Rural Investment Act of 2002), 2002-05-13
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-107publ171/pdf/PLAW-107publ171.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2002-05-13'
+  citation_path: us/statute/public-law/107-171
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 107-171
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: public-law-111-3
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 111-3 (Children's Health Insurance Program Reauthorization Act of 2009), 2009-02-04
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-111publ3/pdf/PLAW-111publ3.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2009-02-04'
+  citation_path: us/statute/public-law/111-3
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 111-3
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: public-law-111-148
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 111-148 (Patient Protection and Affordable Care Act), 2010-03-23
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-111publ148/pdf/PLAW-111publ148.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2010-03-23'
+  citation_path: us/statute/public-law/111-148
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 111-148
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/bill/111th-congress/house-bill/3590/text
+- source_id: public-law-111-312
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 111-312 (Tax Relief, Unemployment Insurance Reauthorization, and Job Creation Act of 2010), 2010-12-17
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-111publ312/pdf/PLAW-111publ312.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2010-12-17'
+  citation_path: us/statute/public-law/111-312
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 111-312
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: public-law-112-240
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 112-240 (American Taxpayer Relief Act of 2012), 2013-01-02
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-112publ240/pdf/PLAW-112publ240.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2013-01-02'
+  citation_path: us/statute/public-law/112-240
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 112-240
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: public-law-113-79
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 113-79 (Agricultural Act of 2014), 2014-02-07
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-113publ79/pdf/PLAW-113publ79.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2014-02-07'
+  citation_path: us/statute/public-law/113-79
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 113-79
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/113/plaws/publ79/PLAW-113publ79.pdf
+- source_id: public-law-114-27
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 114-27 (Trade Preferences Extension Act of 2015), 2015-06-29
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-114publ27/pdf/PLAW-114publ27.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2015-06-29'
+  citation_path: us/statute/public-law/114-27
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 114-27
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: public-law-115-334
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 115-334 (Agriculture Improvement Act of 2018), 2018-12-20
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-115publ334/pdf/PLAW-115publ334.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2018-12-20'
+  citation_path: us/statute/public-law/115-334
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 115-334
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/115/plaws/publ334/PLAW-115publ334.pdf
+- source_id: public-law-116-127
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 116-127 (Families First Coronavirus Response Act), 2020-03-18
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-116publ127/pdf/PLAW-116publ127.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2020-03-18'
+  citation_path: us/statute/public-law/116-127
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 116-127
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/bill/116th-congress/house-bill/6201/text
+- source_id: public-law-116-136
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 116-136 (Coronavirus Aid, Relief, and Economic Security Act), 2020-03-27
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-116publ136/pdf/PLAW-116publ136.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2020-03-27'
+  citation_path: us/statute/public-law/116-136
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 116-136
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/116/plaws/publ136/PLAW-116publ136.pdf
+- source_id: public-law-117-2
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 117-2 (American Rescue Plan Act of 2021), 2021-03-11
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-117publ2/pdf/PLAW-117publ2.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-03-11'
+  citation_path: us/statute/public-law/117-2
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 117-2
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/117/plaws/publ2/PLAW-117publ2.pdf
+    - https://www.congress.gov/117/bills/hr1319/BILLS-117hr1319enr.pdf
+- source_id: public-law-117-43
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 117-43 (Extending Government Funding and Delivering Emergency Assistance Act), 2021-09-30
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-117publ43/pdf/PLAW-117publ43.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-09-30'
+  citation_path: us/statute/public-law/117-43
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 117-43
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/117/plaws/publ43/PLAW-117publ43.pdf
+- source_id: public-law-117-128
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 117-128 (RESTART Act), 2022-06-21
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-117publ128/pdf/PLAW-117publ128.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-06-21'
+  citation_path: us/statute/public-law/117-128
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 117-128
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/117/plaws/publ128/PLAW-117publ128.pdf
+- source_id: public-law-118-5
+  jurisdiction: us
+  document_class: statute
+  title: Public Law 118-5 (Fiscal Responsibility Act of 2023), 2023-06-03
+  source_url: https://www.govinfo.gov/content/pkg/PLAW-118publ5/pdf/PLAW-118publ5.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-06-03'
+  citation_path: us/statute/public-law/118-5
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: United States Congress (enrolled public law)
+    document_subtype: public_law
+    public_law: Pub. L. 118-5
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.congress.gov/118/plaws/publ5/PLAW-118publ5.pdf

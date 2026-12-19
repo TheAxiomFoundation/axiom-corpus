@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mn",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-mn/policy/2026-12-18-hhapi-allstates.json", "sha256": "c38e4e77fcbb526ad74edac39b215bbf262552c6fed6807c490b6a7e0c7b029e", "size": 324},
+    {"path": "data/corpus/inventory/us-mn/policy/2026-12-18-hhapi-allstates.json", "sha256": "b97e017729d9b02f4b7682b4674001071bc186d33a3d2ea006c40db7f5e47bca", "size": 10826},
+    {"path": "data/corpus/provisions/us-mn/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "568f56617bce0be20ff8882ff0d40062250515215620b77a4c3633e98d7f6804", "size": 47216},
+    {"path": "data/corpus/sources/us-mn/policy/2026-12-18-hhapi-allstates/official-documents/us-mn-policy-cms-medicaid-state-plan-spa-mn-22-0008-approval-document.pdf", "sha256": "81c94de1320474a9ea52be91a3a089c51e235a7a79f44bab1dbe754ea6ae96f1", "size": 422070}
+  ]
+}

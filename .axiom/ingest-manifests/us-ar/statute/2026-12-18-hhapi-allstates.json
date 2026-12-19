@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "2c8d95eb3a6c7d909ba5f4bc4753e264227868144503b7c9685e678f774eb18b"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "c6d4f291972ccfd8afafb4d1192ebb65956b302326482b85a5f4517ddcf0d514"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "a22c4e76ba9d69d945bff006a7b6d0cb72cd3abcd31e704636bea71cad46d866"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/statute/2026-12-18-hhapi-allstates/official-documents/us-ar-statute-session-laws-ftpdocument-acts-2023r-public-act656.pdf.pdf",
+      "sha256": "06bdf6a44dfa9118b2dfbc92ec82f564143cacd59f71adb8e9f3401990627494"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ar-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:23:30.343523+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "dwQQANRVsmgu1mh8R+k/J6LPyawBApv5mVEpXY+YuVye5m1w+bqttBINoviDD4dfHBC87UVXFYdEz5FTvK8NDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

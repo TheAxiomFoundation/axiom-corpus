@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-fl/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "4289090196fdd42481bb0645c7a3d7d9eb73751d95b94cb7b1d5b0a8a1d80d82"
+    },
+    {
+      "path": "data/corpus/inventory/us-fl/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "20cdab0037433005bc9ddd7be8c46718f5b54233d1deac39e7e4f46f07792635"
+    },
+    {
+      "path": "data/corpus/provisions/us-fl/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "7410aa50f8ac9ce35b18e0c464571020b14d3e3a58a5df9e0968b056aece3aab"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/policy/2026-12-18-hhapi-allstates/official-documents/us-fl-policy-cms-section-1115-mma-ca1.pdf",
+      "sha256": "d0b2aa13ffc9afab7198827569e224d73369d11c238e466522f71ac821e6a026"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-fl-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 106,
+    "missing_count": 0,
+    "provision_count": 106,
+    "source_count": 106
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:24:54.776770+00:00",
+  "jurisdiction": "us-fl",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "BDnjKxUbYAGYmXm9BTanDWxxthaUvVKuNR7Q2n05aGxnAtiWzNDdhaPXXIizmo4dI0snnhOV0HFKWJITPR2nCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nd/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "8bce916448b3a8e7a956bcae08fd5329ec609295342a2d6efca238687a40d53e"
+    },
+    {
+      "path": "data/corpus/inventory/us-nd/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "0496e4f40aa1a14bd0da3f1e7dc1de1c49fc16e63f254aaa10f82d96dd66dff6"
+    },
+    {
+      "path": "data/corpus/provisions/us-nd/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "d7748bf81fa33e63bc7ff3104909453ba39310045aa5712810eab64949170835"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/guidance/2026-12-18-hhapi-allstates/official-documents/us-nd-guidance-dpi-applicationdeterminationvisual2526.pdf",
+      "sha256": "597eebbefa030fd123e40bee256ee8277c65be51e619311a774d558f4d448714"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/guidance/2026-12-18-hhapi-allstates/official-documents/us-nd-guidance-dpi-state-free-webinar-6152023.pdf",
+      "sha256": "fc9fcf4b3abffce69c8a3a2df7ae63389e1200af0d6de7bfe127b9e62659ddff"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nd-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 24,
+    "missing_count": 0,
+    "provision_count": 24,
+    "source_count": 24
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:28:55.063118+00:00",
+  "jurisdiction": "us-nd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xvcAbG9ETT0D6DJZnaT78eSt53IOLp6KK/GZ3STC/cdQEiL2D0vrN2zz4AYuQ2xXUJKn0frqit9Epr+ECapqDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

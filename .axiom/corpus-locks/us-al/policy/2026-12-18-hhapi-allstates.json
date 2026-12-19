@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-al",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-al/policy/2026-12-18-hhapi-allstates.json", "sha256": "78fdd4a234750f457d390453406f5019f788ec4cfebb60aaa4714f42feec2cbe", "size": 324},
+    {"path": "data/corpus/inventory/us-al/policy/2026-12-18-hhapi-allstates.json", "sha256": "877a05f03a61a0e6d8c1d4bb8db2df53e23e8b060c315d60927de3bac0fd6aa6", "size": 9538},
+    {"path": "data/corpus/provisions/us-al/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "41e585c9d3a7b088143f66430637f8527fd88e180456d1de8ead7cbbc0bbdd8e", "size": 45138},
+    {"path": "data/corpus/sources/us-al/policy/2026-12-18-hhapi-allstates/official-documents/us-al-policy-cms-medicaid-state-plan-spa-al-22-0007-approval-document.pdf", "sha256": "184de1a589f56437510923b28ac8e4ea1e020dcb6b36e0d088c2870f3c80c80f", "size": 321898}
+  ]
+}

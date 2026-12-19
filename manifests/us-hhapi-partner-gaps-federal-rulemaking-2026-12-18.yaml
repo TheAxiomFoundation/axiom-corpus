@@ -1,0 +1,69 @@
+# Household-API partner demand gaps, federal batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-federal-docs
+documents:
+- source_id: fr-2026-00755
+  jurisdiction: us
+  document_class: rulemaking
+  title: Annual Update of the HHS Poverty Guidelines (2026)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-01-15/pdf/2026-00755.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-13'
+  citation_path: us/rulemaking/federal-register/2026-01-15/2026-00755
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Office of the Federal Register (GPO govinfo edition)
+    document_subtype: notice
+    federal_register_citation: 91 FR 1797
+    federal_register_document_number: 2026-00755
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.federalregister.gov/documents/2026/01/15/2026-00755/annual-update-of-the-hhs-poverty-guidelines
+- source_id: fr-2024-18279
+  jurisdiction: us
+  document_class: rulemaking
+  title: Supporting the Head Start Workforce and Consistent Quality Programming (final rule)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2024-08-21/pdf/2024-18279.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-08-21'
+  citation_path: us/rulemaking/federal-register/2024-08-21/2024-18279
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Office of the Federal Register (GPO govinfo edition)
+    document_subtype: final_rule
+    federal_register_citation: 89 FR 67720
+    federal_register_document_number: 2024-18279
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.federalregister.gov/documents/2024/08/21/2024-18279/supporting-the-head-start-workforce-and-consistent-quality-programming
+- source_id: fr-2026-18219
+  jurisdiction: us
+  document_class: rulemaking
+  title: Car Loan Interest Deduction (final rule)
+  source_url: https://www.govinfo.gov/content/pkg/FR-2026-09-08/pdf/2026-18219.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-11-09'
+  citation_path: us/rulemaking/federal-register/2026-09-08/2026-18219
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Office of the Federal Register (GPO govinfo edition)
+    document_subtype: final_rule
+    federal_register_citation: 91 FR 57214
+    federal_register_document_number: 2026-18219
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    bundle_addresses:
+    - https://www.govinfo.gov/content/pkg/FR-2026-09-08/pdf/2026-18219.pdf

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-hi",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-hi/guidance/2026-12-18-hhapi-allstates.json", "sha256": "6aa60973df56a8578c617e7cfeb691e6a077ae7179f79409d7e2e0d2fd8cb3a0", "size": 329},
+    {"path": "data/corpus/inventory/us-hi/guidance/2026-12-18-hhapi-allstates.json", "sha256": "076afa2fba0458a19577e12c4d859f7d9ba7476c6fea6a008038ba18a015caf0", "size": 22718},
+    {"path": "data/corpus/provisions/us-hi/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "e9e91096f93a9413deaab8cae796d332c542b982a244e6a77bbb6d831639f38c", "size": 40960},
+    {"path": "data/corpus/sources/us-hi/guidance/2026-12-18-hhapi-allstates/official-documents/us-hi-guidance-hidoe-2026-expanded-free-school-meals.html", "sha256": "f2be6b3acafc8980ecc77c0cde44327b85f4bd208835bfa60485d091f29968b9", "size": 228241},
+    {"path": "data/corpus/sources/us-hi/guidance/2026-12-18-hhapi-allstates/official-documents/us-hi-guidance-hidoe-free-and-reduced-priced-meals-program.html", "sha256": "344b3286f6b145e791b5e76ab70ffddf997239476499d71d77a978e00f51e8c7", "size": 262788}
+  ]
+}

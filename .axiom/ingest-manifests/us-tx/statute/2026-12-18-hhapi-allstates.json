@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "80dc47316c6d5d0ee2597dc823148dd3ab2589578686befd4f765de6f3f82d16"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "f770c1f0b729466d2447ad385a8011929ea21d0224c4b1fa7050d85a6b3590f7"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "145d7ee3ba133ce39b0c023decfad31c0a66da8cdfae227fcc2f23238f1af75c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-18-hhapi-allstates/official-documents/us-tx-statute-gaa-general-appropriations-act-2024-2025.pdf",
+      "sha256": "a5e2c8b27fd2e58181f565b9b944286a250e23acdccf3969ec30de359580a5b2"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-18-hhapi-allstates/official-documents/us-tx-statute-gaa-general-appropriations-act-2026-2027.pdf",
+      "sha256": "15945890a16a820f1d44e6e1fd7bd76b6983fbbda731a833988035586b27dfcd"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-tx-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2108,
+    "missing_count": 0,
+    "provision_count": 2108,
+    "source_count": 2108
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:33:18.247365+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "fdg3QqLJfMZjYHyUSx112cG6rSgZ1mw5zGEmuV+sYDlLsCngDM2UAlW0Kxpyc65PlXBdyMz+I69WKFCpPu+kCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

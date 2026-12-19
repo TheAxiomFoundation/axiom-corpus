@@ -1,0 +1,21 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ok-form-okdhs-c-1
+  jurisdiction: us-ok
+  document_class: form
+  title: 'Oklahoma Human Services: c-1.pdf'
+  source_url: https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ok/form/okdhs/c-1
+  metadata:
+    primary_source: true
+    source_authority: Oklahoma Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_archive_copy: https://web.archive.org/web/20230420231329/https://oklahoma.gov/content/dam/ok/en/okdhs/documents/searchcenter/okdhsformresults/c-1.pdf
+  extraction:
+    page_citation_prefix: page

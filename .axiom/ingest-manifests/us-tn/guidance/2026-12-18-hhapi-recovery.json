@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tn/guidance/2026-12-18-hhapi-recovery.json",
+      "sha256": "78975320111baa4c11a7de4e57597d99a571f003491b2c3b89a3ed29e4400f13"
+    },
+    {
+      "path": "data/corpus/inventory/us-tn/guidance/2026-12-18-hhapi-recovery.json",
+      "sha256": "bbfac96333ee268e49de6596aec6af8ea42592c74709a383c805d37a86bece55"
+    },
+    {
+      "path": "data/corpus/provisions/us-tn/guidance/2026-12-18-hhapi-recovery.jsonl",
+      "sha256": "14c371dec892df4dfcad675abf0793c85da44d5a34c565a8a15e99eab39421ad"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/guidance/2026-12-18-hhapi-recovery/official-documents/us-tn-guidance-tenncare-changetenncareiiiprogrammaternalhealthenhancements.pdf",
+      "sha256": "6d91763bf4fb7febf37580b20c25cf5af219ea4a122fe1fd62c6d4a4654535c4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6dd952deef4eae42a23328dd48654a6f92878092",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-recovery --manifest manifests/us-tn-hhapi-recovery-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T20:42:31.513523+00:00",
+  "jurisdiction": "us-tn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "n34Zb+jOOOtgHvkFAMDwiY2MdOL3Maxu82/mjNIIskn0O2SwBzCn5b5swpTnxVhrQ7kTQdEMnynXPcuRP0DUCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-recovery"
+}

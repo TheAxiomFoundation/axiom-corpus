@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-federal-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/policy/2026-12-18-hhapi-federal-docs.json", "sha256": "8f593e89c22434971222f40d3dccb8e958e27ae8d55c420230514722818350dc", "size": 330},
+    {"path": "data/corpus/inventory/us-sc/policy/2026-12-18-hhapi-federal-docs.json", "sha256": "6dafed43fec30b1bdfc1017ade8952fe5c74d3075119c6ee3ba6cfd3311acbc1", "size": 16921},
+    {"path": "data/corpus/provisions/us-sc/policy/2026-12-18-hhapi-federal-docs.jsonl", "sha256": "a6571737759de90dcf0b0b2a7f82b6fba684fbc55e8719c2e3ff5c298d0363ac", "size": 40213},
+    {"path": "data/corpus/sources/us-sc/policy/2026-12-18-hhapi-federal-docs/official-documents/us-sc-cms-medicaid-state-plan-spa-sc-22-0004.pdf", "sha256": "bb5034e7cccb4c7494ad031997bb101dca7caba0891ea3861fa33e9425545b4e", "size": 2043587}
+  ]
+}

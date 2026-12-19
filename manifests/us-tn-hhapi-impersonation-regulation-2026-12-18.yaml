@@ -1,0 +1,22 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-tn-regulation-rules-1200-13-20.20260423
+  jurisdiction: us-tn
+  document_class: regulation
+  title: 'Tennessee Secretary of State: 1200-13-20.20260423.pdf'
+  source_url: https://publications.tnsosfiles.com/rules/1200/1200-13/1200-13-20.20260423.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tn/regulation/rules/1200-13-20.20260423
+  metadata:
+    primary_source: true
+    source_authority: Tennessee Secretary of State
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true

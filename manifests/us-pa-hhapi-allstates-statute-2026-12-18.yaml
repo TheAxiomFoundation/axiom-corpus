@@ -1,0 +1,18 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-pa-statute-session-laws-0033
+  jurisdiction: us-pa
+  document_class: statute
+  title: 'Pennsylvania General Assembly: 0033..HTM'
+  source_url: https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2023/0/0033..HTM
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-pa/statute/session-laws/0033
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

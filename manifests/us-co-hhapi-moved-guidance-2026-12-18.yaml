@@ -1,0 +1,24 @@
+# Household-API partner demand gaps: documents whose cited address returned 404, at their current official address (most cited addresses had lost their letter case). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-moved
+documents:
+- source_id: us-co-guidance-legislative-council-r26-322-tax-credit-triggers
+  jurisdiction: us-co
+  document_class: guidance
+  title: Treatment of Tax Credit Triggers in Fiscal Notes (memo R26-322), March 2026
+  source_url: https://content.leg.colorado.gov/sites/default/files/R26-322_Treatment%20of%20Tax%20Credit%20Triggers%20in%20Fiscal%20Notes%20March%202026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-03-01'
+  citation_path: us-co/guidance/legislative-council/r26-322-tax-credit-triggers
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Colorado Legislative Council Staff
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://content.leg.colorado.gov/sites/default/files/r26-322_treatment%20of%20tax%20credit%20triggers%20in%20fiscal%20notes%20march%202026.pdf
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true

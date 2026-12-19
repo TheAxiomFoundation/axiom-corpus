@@ -1,0 +1,79 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-az-guidance-ade-hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027
+  jurisdiction: us-az
+  document_class: guidance
+  title: 'Arizona Department of Education: HNS 08-2026 Reduced-Price Meals - State-funded Reimbursements in SY 2026-2027.pdf'
+  source_url: https://cms.azed.gov/sites/default/files/2026/06/HNS%2008-2026%20Reduced-Price%20Meals%20-%20State-funded%20Reimbursements%20in%20SY%202026-2027.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-az/guidance/ade/hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-az-guidance-ade-hns-10-2022-reduced-price-meal-subsidy
+  jurisdiction: us-az
+  document_class: guidance
+  title: 'Arizona Department of Education: HNS 10- 2022 Reduced-price Meal Subsidy.pdf'
+  source_url: https://www.azed.gov/sites/default/files/2022/12/HNS%2010-%202022%20Reduced-price%20Meal%20Subsidy.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-az/guidance/ade/hns-10-2022-reduced-price-meal-subsidy
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-az-guidance-ade-hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas
+  jurisdiction: us-az
+  document_class: guidance
+  title: 'Arizona Department of Education: HNS  06- 2024 School Year 2024-2025 Updates and Reminders for SFAs.pdf'
+  source_url: https://www.azed.gov/sites/default/files/2024/07/HNS%20%2006-%202024%20School%20Year%202024-2025%20Updates%20and%20Reminders%20for%20SFAs.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-az/guidance/ade/hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-az-guidance-ade-hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026
+  jurisdiction: us-az
+  document_class: guidance
+  title: 'Arizona Department of Education: HNS 07- 2025 Reduced-Price Meals - State-funded Reimbursements in SY 2025-2026.pdf'
+  source_url: https://www.azed.gov/sites/default/files/2025/07/HNS%2007-%202025%20Reduced-Price%20Meals%20-%20State-funded%20Reimbursements%20in%20SY%202025-2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-az/guidance/ade/hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true

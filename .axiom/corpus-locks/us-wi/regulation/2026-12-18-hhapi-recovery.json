@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-recovery",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/regulation/2026-12-18-hhapi-recovery.json", "sha256": "dc7d1fae0873f192eeecb7d3d69d07254217b46e10057f9758e4e025fe599afd", "size": 330},
+    {"path": "data/corpus/inventory/us-wi/regulation/2026-12-18-hhapi-recovery.json", "sha256": "083934e4d22c3328f9d250430ef274774ce8e2dd5cea44940a2254c09ebafd87", "size": 23764},
+    {"path": "data/corpus/provisions/us-wi/regulation/2026-12-18-hhapi-recovery.jsonl", "sha256": "0ab2c52d04af6a931d7b53cc3d70c0be409eff96f3ddd6de385552e419673783", "size": 167464},
+    {"path": "data/corpus/sources/us-wi/regulation/2026-12-18-hhapi-recovery/official-documents/us-wi-regulation-legis-dhs-103.pdf", "sha256": "aaf81fcf631e88d1d38b95b04f67735c576c1402860909315c8c083959e03d6c", "size": 326720}
+  ]
+}

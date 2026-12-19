@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-hi/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "e570a892fe7fe0692f1685a1f5122e7a9c714b46bd498732fd6d352406e86f5c"
+    },
+    {
+      "path": "data/corpus/inventory/us-hi/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "c96daed3d43120df6bd95a48ea85819e95fe3c38ebe7fe44e28cd3c1d0cd1d62"
+    },
+    {
+      "path": "data/corpus/provisions/us-hi/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "e523ecc95cd693c20bcf001fb02f30df6c574088330a67ed0c63b483fff7e753"
+    },
+    {
+      "path": "data/corpus/sources/us-hi/statute/2026-12-18-hhapi-allstates/official-documents/us-hi-statute-bills-sb1300-cd1.html",
+      "sha256": "a8c85164f05b8c1f2636e53dce90432c599190f355575f8eb0b3c8430818bb9d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-hi-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:25:29.520886+00:00",
+  "jurisdiction": "us-hi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "7WEPP2vcdYnbe/To66D8q8q706hxq5hUMHPw/tOhOYSKEZD5JINr9qLXIsIycPPhuFZBr3UXt+M2MZopHjE5DA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

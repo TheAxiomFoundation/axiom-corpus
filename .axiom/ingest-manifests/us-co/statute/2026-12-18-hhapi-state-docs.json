@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "569ac63b66cfdc0c67b4cc7530f975b4e0e517cc77d0798678c8e25ef0c557e7"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "f190c5e6c434f6c9d0c2738a7a1389d312ca567cee0b8fae54dd77b53567f72c"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/statute/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "8a7099265eab7188b2bec82a4c0a9c50625b51abbd6dfac223f2d0cd8b0d95f3"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-18-hhapi-state-docs/official-documents/us-co-statute-session-laws-2007-chapter-229.pdf",
+      "sha256": "033d59507813c65e71cdcbf87bef86fc27e140b6df7e02593a2e2148eef9a05c"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-18-hhapi-state-docs/official-documents/us-co-statute-session-laws-2022-sb22-233.pdf",
+      "sha256": "1b5b371973484776e64a4fb441cb59df8cd1d3bc6de0121ca2a978f1d23e3388"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-co-hhapi-partner-gaps-mfb-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 13,
+    "missing_count": 0,
+    "provision_count": 13,
+    "source_count": 13
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T18:22:57.710048+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "F22x1l5H35IsPuSal74E2weRYrtnDidR5igSrWNY5odlxBkB55F5ouwhwWYnWpohyTOgTZiRz/mST45y/qVPCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

@@ -1,0 +1,286 @@
+# Household-API partner demand gaps, federal batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-federal-docs
+documents:
+- source_id: cms-medicare-trustees-report-2026
+  jurisdiction: us
+  document_class: guidance
+  title: 2026 Medicare Trustees Report (CMS OACT page)
+  source_url: https://www.cms.gov/oact/tr/2026
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-06-18'
+  citation_path: us/guidance/cms/oact/trustees-report-2026
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: cms-original-medicare-part-a-b
+  jurisdiction: us
+  document_class: guidance
+  title: Original Medicare (Part A and B) eligibility and enrollment
+  source_url: https://www.cms.gov/medicare/enrollment-renewal/health-plans/original-part-a-b
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/cms/original-medicare-part-a-b
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    html_content_selector: .field--name-body
+- source_id: fns-csfp-caseload-assignments-2026
+  jurisdiction: us
+  document_class: guidance
+  title: CSFP caseload assignments, 2026 caseload cycle
+  source_url: https://www.fns.usda.gov/csfp/caseload-assignments-2026
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/csfp-caseload-assignments-2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-allotment-cola
+  jurisdiction: us
+  document_class: guidance
+  title: SNAP cost-of-living adjustment (COLA) information
+  source_url: https://www.fns.usda.gov/snap/allotment/cola
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/usda/fns/snap-allotment-cola
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: hud-pih-2023-27
+  jurisdiction: us
+  document_class: guidance
+  title: 'PIH Notice 2023-27: HOTMA income and assets implementation'
+  source_url: https://www.hud.gov/sites/dfiles/OCHCO/documents/2023-27pihn.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-09-29'
+  citation_path: us/guidance/hud/pih/2023-27
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: U.S. Department of Housing and Urban Development
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: hud-hcv-guidebook-rent-hap
+  jurisdiction: us
+  document_class: guidance
+  title: 'Housing Choice Voucher Program Guidebook: Calculating Rent and HAP Payments'
+  source_url: https://www.hud.gov/sites/dfiles/PIH/documents/HCV_Guidebook_Calculating_Rent_and_HAP_Payments.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/hud/hcv-guidebook/calculating-rent-and-hap-payments
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: U.S. Department of Housing and Urban Development
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: hud-cy2026-hotma-inflation-passbook
+  jurisdiction: us
+  document_class: guidance
+  title: CY 2026 HOTMA inflationary adjustments and passbook rate
+  source_url: https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-and-Passbook-Rate.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/hud/hotma-inflationary-adjustments-cy2026
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: U.S. Department of Housing and Urban Development
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: ocs-liheap-im-2025-02-att2
+  jurisdiction: us
+  document_class: guidance
+  title: 'LIHEAP IM 2025-02 Attachment 2: FFY 2025 federal poverty guideline table by state'
+  source_url: https://www.acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_FPGSte-Table_Att2.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us/guidance/acf/ocs/liheap-im/2025-02/attachment-2
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: HHS Administration for Children and Families, Office of Community Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: ocs-liheap-im-2025-02-att4
+  jurisdiction: us
+  document_class: guidance
+  title: 'LIHEAP IM 2025-02 Attachment 4: FFY 2025 state median income table'
+  source_url: https://www.acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us/guidance/acf/ocs/liheap-im/2025-02/attachment-4
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: HHS Administration for Children and Families, Office of Community Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-abawd-response-az-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: 'SNAP ABAWD waiver response: AZ FY2026'
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/az-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-10-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-az-fy2026
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-abawd-response-ca-fy2026-a
+  jurisdiction: us
+  document_class: guidance
+  title: 'SNAP ABAWD waiver response: CA FY2026 A'
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-a.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-10-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-ca-fy2026-a
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-abawd-response-ca-fy2026-b
+  jurisdiction: us
+  document_class: guidance
+  title: 'SNAP ABAWD waiver response: CA FY2026 B'
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-b.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-10-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-ca-fy2026-b
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-abawd-response-ny-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: 'SNAP ABAWD waiver response: NY FY2026'
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ny-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-10-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-ny-fy2026
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-abawd-response-co-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: 'SNAP ABAWD waiver response: CO FY2025'
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/co-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-co-fy2025
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-abawd-response-il-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: 'SNAP ABAWD waiver response: IL FY2025'
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/il-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-il-fy2025
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-abawd-response-il-fy2025-b
+  jurisdiction: us
+  document_class: guidance
+  title: 'SNAP ABAWD waiver response: IL FY2025 B'
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/il-abawd-response-fy2025-b.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-il-fy2025-b
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: fns-snap-abawd-response-wa-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: 'SNAP ABAWD waiver response: WA FY2025'
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/wa-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-wa-fy2025
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

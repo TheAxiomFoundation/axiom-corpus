@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/guidance/2026-12-18-hhapi-allstates.json", "sha256": "acce9ea6a4fd5a9456c8c1f85d40bb5570be56e53e37bdd6f25a055a9fb2cba2", "size": 326},
+    {"path": "data/corpus/inventory/us-de/guidance/2026-12-18-hhapi-allstates.json", "sha256": "a35f27ae0e5ac7cb47d3e68cbfe9ecedb4c65f3d3a26c0ad751d5c934e8311c6", "size": 4133},
+    {"path": "data/corpus/provisions/us-de/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "eb2295b8829cce5d7f22c89882300c137dbe259e52537f5db2ab9c42a4d8abda", "size": 9029},
+    {"path": "data/corpus/sources/us-de/guidance/2026-12-18-hhapi-allstates/official-documents/us-de-guidance-doe-snp-sy25-26-operational-memo-4-school-breakfast-program-outreach.pdf", "sha256": "5b8cde8349da91646e2794b312cccc0caf87272f989f1643102ada92e85da086", "size": 337164}
+  ]
+}

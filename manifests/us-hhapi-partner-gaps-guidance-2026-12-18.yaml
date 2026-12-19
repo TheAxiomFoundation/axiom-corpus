@@ -1,0 +1,22 @@
+# Household-API partner demand gaps (2026-12-18): official documents that the
+# PolicyEngine-US files behind the axiom-api encoding queue (2026-11-10) cite and
+# that the corpus did not hold. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-partner-gaps
+documents:
+- source_id: us-acf-ohs-im-hs-22-03
+  jurisdiction: us
+  document_class: guidance
+  title: 'ACF-IM-HS-22-03: Head Start Categorical Eligibility for Families Eligible for the Supplemental Nutrition Assistance
+    Program'
+  source_url: https://www.headstart.gov/policy/im/acf-im-hs-22-03
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2022-03-03'
+  citation_path: us/guidance/acf/ohs/im/acf-im-hs-22-03
+  metadata:
+    primary_source: true
+    source_authority: Administration for Children and Families, Office of Head Start
+    program: HEAD_START
+    document_subtype: information_memorandum
+    source_discovery_group: us/guidance/acf/ohs
+    discovered_via: policyengine-us 6eac550480 gov/hhs/head_start reference; axiom-api encoding queue package head-start

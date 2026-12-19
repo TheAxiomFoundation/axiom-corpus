@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/statute/2026-12-18-hhapi-impersonation.json",
+      "sha256": "b21c0a8cdd666e8635916d92f8cebec4eeabbf8f7fb0fb1fe7b5735fcbd44b9a"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/statute/2026-12-18-hhapi-impersonation.json",
+      "sha256": "6d52d699c176e2a8fc6e7eb39935f27f8372d1bbdaa22f930658090af04cfca7"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/statute/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "168b35be4ecbb511238c9a34195351559bcc4a41e291e574b0c91ef2180f363c"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-impersonation/official-documents/us-ny-statute-bills-2025-s3006c.html",
+      "sha256": "0cc85fefcab0e3107a2d56a4344688e4099972e77fba7ab01dafc12731fd3172"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-impersonation/official-documents/us-ny-statute-bills-2025-s9009c.html",
+      "sha256": "e8581a13eb23f1d1999862fa7c63aed3acd4915fab35eb760a2894fc83435c62"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-ny-hhapi-impersonation-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 30,
+    "missing_count": 0,
+    "provision_count": 30,
+    "source_count": 30
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T21:18:58.200785+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nnotJjfpWBpr1AL0HYkDob43RTbqiOLmZZLGRRSTZJNSsvS4dIjFut6Sd82oyRi+OyHGzh4tl8N5bdLZFnTzBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

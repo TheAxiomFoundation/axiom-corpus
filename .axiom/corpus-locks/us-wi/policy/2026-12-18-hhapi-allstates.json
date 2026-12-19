@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/policy/2026-12-18-hhapi-allstates.json", "sha256": "c3831bfeb438c3e869003828cde6e4d83bb8efc7d44134110cf49629b44c8cac", "size": 327},
+    {"path": "data/corpus/inventory/us-wi/policy/2026-12-18-hhapi-allstates.json", "sha256": "dcbfae94c7eff83c771047791ae39d19077e0739e185f46c03e32686a97bb900", "size": 20358},
+    {"path": "data/corpus/provisions/us-wi/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "16f743d20241a25ae169e93f8a8bddfd29ea80e43732b4a4e3596dd4e5158c39", "size": 55300},
+    {"path": "data/corpus/sources/us-wi/policy/2026-12-18-hhapi-allstates/official-documents/us-wi-policy-cms-medicaid-state-plan-spa-wi-26-0014-approval-document.pdf", "sha256": "3fe1b52bfc0fcf3b8e59b00855a1d8e7db8d02f1ec4141dafabf5b119185e337", "size": 4919820}
+  ]
+}

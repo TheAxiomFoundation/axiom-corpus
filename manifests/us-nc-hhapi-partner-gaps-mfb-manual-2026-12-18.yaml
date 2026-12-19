@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-nc-manual-dhhs-work-first-efs-wf-06-2025a2
+  jurisdiction: us-nc
+  document_class: manual
+  title: NC DHHS Work First change notice EFS-WF-06-2025 A2
+  source_url: https://www.ncdhhs.gov/efs-wf-06-2025a2/open
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-nc/manual/dhhs/work-first/efs-wf-06-2025a2
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Department of Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

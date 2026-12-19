@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/regulation/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "29bbb9c9872dde638b7f6c3f3e1fce3ddd8a990aeb70d1ea43ad49dd6e3e3ac7"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/regulation/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "75a2ed1ae85c05bed348851e048a9168b5ebf575f1126f6b7e3357fec97e6d5b"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/regulation/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "d21bebc4b39b61269cd1d537c6eb368ed32180f4f9997b249582e9d81dca3e73"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/regulation/2026-12-18-hhapi-wayback-current/official-documents/us-nj-regulation-dhs-njac-10-70-medically-needy-program.pdf",
+      "sha256": "ec0f03694722f58c76f4454b662fd91714fd80474c3fefb8912be81c47b427f6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-nj-hhapi-wayback-current-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 81,
+    "missing_count": 0,
+    "provision_count": 81,
+    "source_count": 81
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T21:02:41.543611+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6RCxwZSJuQLvGKRwitIe1kr13pw8kP4Kpwu+n7h8ekbcR2byVZ48rj+z5GV2J8gtss4Ee/DyQWy5XA46NJqIDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

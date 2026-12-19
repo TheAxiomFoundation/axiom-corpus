@@ -1,0 +1,1 @@
+Ingest 261 official documents (116 scopes, 25,319 provisions) that the household-API encoding queue cites when federal-state programs are scoped to every state: Medicaid state plan amendments and section 1115 documents, FNS SNAP ABAWD waiver responses, and state statutes, session laws, rules, manuals and school-meal guidance.

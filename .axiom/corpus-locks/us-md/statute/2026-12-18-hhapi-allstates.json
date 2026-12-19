@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-md",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-md/statute/2026-12-18-hhapi-allstates.json", "sha256": "a0ed334465b7bd46e8e0236c09a473aa54763efed3166713e0592a1e045b48e2", "size": 325},
+    {"path": "data/corpus/inventory/us-md/statute/2026-12-18-hhapi-allstates.json", "sha256": "c64073d808a31ab007ad903a712ac49cc9d9c9792fd928f1c52e7d9586f1d285", "size": 3161},
+    {"path": "data/corpus/provisions/us-md/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "d27ad1121545028e1c920047c6078b3710652c0bce1d7b5bd7a2288fb032abee", "size": 6390},
+    {"path": "data/corpus/sources/us-md/statute/2026-12-18-hhapi-allstates/official-documents/us-md-statute-code-7-602.pdf", "sha256": "61e7779447dbfd066deff45abc358d94ca763cd8af9f732406c0e6015fbbfaf5", "size": 232944}
+  ]
+}

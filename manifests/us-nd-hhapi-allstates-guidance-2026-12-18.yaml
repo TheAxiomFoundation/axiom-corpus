@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nd-guidance-dpi-applicationdeterminationvisual2526
+  jurisdiction: us-nd
+  document_class: guidance
+  title: 'North Dakota Department of Public Instruction: ApplicationDeterminationVisual2526.pdf'
+  source_url: https://www.nd.gov/dpi/sites/www/files/documents/ChildNutrition/SNP/FR%20Packet/ApplicationDeterminationVisual2526.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nd/guidance/dpi/applicationdeterminationvisual2526
+  metadata:
+    primary_source: true
+    source_authority: North Dakota Department of Public Instruction
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nd-guidance-dpi-state-free-webinar-6152023
+  jurisdiction: us-nd
+  document_class: guidance
+  title: 'North Dakota Department of Public Instruction: State Free Webinar 6152023.pdf'
+  source_url: https://www.nd.gov/dpi/sites/www/files/documents/ChildNutrition/SNP/State%20Free%20Webinar%206152023.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nd/guidance/dpi/state-free-webinar-6152023
+  metadata:
+    primary_source: true
+    source_authority: North Dakota Department of Public Instruction
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

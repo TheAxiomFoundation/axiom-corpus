@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ia/manual/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "9fa9f8d63a28ec5eaa0709058b9fe8f09b57d2ef44d987d7b4267735bd0b94e5"
+    },
+    {
+      "path": "data/corpus/inventory/us-ia/manual/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "c2753cc88d4a0506483bab82d1c7274de7a9cfe26d1737b7abb152a96231c8bf"
+    },
+    {
+      "path": "data/corpus/provisions/us-ia/manual/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "23e710efe4b55b6ddbb9452f73ce1888ceb6b062dbee6b7b2b50abdfc8f8f5ff"
+    },
+    {
+      "path": "data/corpus/sources/us-ia/manual/2026-12-18-hhapi-wayback-current/official-documents/us-ia-manual-hhs-employees-manual-7-f.pdf",
+      "sha256": "8363be34c1e7d586350c9ea675c451fbae31beb8ddfd8b84bde1a2296d5ed8a7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-ia-hhapi-wayback-current-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T21:02:27.852387+00:00",
+  "jurisdiction": "us-ia",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xH74kCtNZ3aMv4GabL7Hz5YhD1BM4r3gG+F5GZmQ2Zan/BZ/2H0/N/BoTaPIHrmmrQMj+4ZTGOafVhPafy8PBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

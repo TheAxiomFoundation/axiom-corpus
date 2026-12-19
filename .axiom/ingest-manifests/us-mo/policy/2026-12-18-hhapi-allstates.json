@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "2224051345faa98b609eed58f2134057681a70074fcc2efdc76c2ba564f2b137"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "c83cfbe9dc1ec4c0c3a0d9c046164e0ec7b55c8dc5917ac594408ebe734bac00"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "0ec9f867c7649a9f0bc8c5dfde77663a3665fc5a23bbf47c541f1f35bad27bd8"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/policy/2026-12-18-hhapi-allstates/official-documents/us-mo-policy-cms-medicaid-state-plan-spa-mo-23-0022-approval-document.pdf",
+      "sha256": "cd4bcd53c5afd8083ad86a390e64fc307915efc9521d1f0efc03d5378b461c99"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-mo-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:28:10.758871+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "/esogivD1pKTPJ4eAnJLnjKdLpjKn7waX6ZdOUBxohHnCuXcFJeuuVdDSfZiEJCGTxwnzYf/ciauUNKOpTh0CQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

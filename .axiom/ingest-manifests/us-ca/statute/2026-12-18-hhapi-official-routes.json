@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/statute/2026-12-18-hhapi-official-routes.json",
+      "sha256": "e7a25f4b1e86a10cdc237ab5b12a7c58ebeea05f3bb896060b371d29461fd331"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/statute/2026-12-18-hhapi-official-routes.json",
+      "sha256": "83fe0f460aed5858934de3c5c21b7b5752caa44906341227515269b1ac0ddc7e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/statute/2026-12-18-hhapi-official-routes.jsonl",
+      "sha256": "d6063ffeb84963507cbc34010b43ccac2d26da822e50f5cffa5b5be58cc313d1"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-official-routes/official-documents/us-ca-statute-fam-6500.html",
+      "sha256": "68d1882147d2f40d315464a7efbe8bd4c49af30850d956319e0a4659abae3bba"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-official-routes/official-documents/us-ca-statute-rtc-24344.html",
+      "sha256": "642d23022968ad442995bfa92d94a5e0813a28557241bdfe3390677c53c4f893"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "84031de3edf09b7b234015943b87a40168728070",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-official-routes --manifest manifests/us-ca-hhapi-official-routes-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T23:40:31.279182+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "oHNdw/9LBRM9lEoRgihGLkgFew5Z8B41pHmrYzXJOcGM23Kf/ms3A3+a6H86uuSLtG+voWOUgpVB4GqVoXNcBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-official-routes"
+}

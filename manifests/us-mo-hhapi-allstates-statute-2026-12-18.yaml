@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-mo-statute-bills-hb1565t
+  jurisdiction: us-mo
+  document_class: statute
+  title: 'Missouri House of Representatives: HB1565T.PDF'
+  source_url: https://house.mo.gov/billtracking/bills161/billpdf/truly/HB1565T.PDF
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mo/statute/bills/hb1565t
+  metadata:
+    primary_source: true
+    source_authority: Missouri House of Representatives
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

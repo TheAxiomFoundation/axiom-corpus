@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/form/2026-12-18-hhapi-state-docs.json",
+      "sha256": "76b6f4fcc329711300d6c90dd1e2cd7ca9efca33ce138e01b518cba7eac197c4"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/form/2026-12-18-hhapi-state-docs.json",
+      "sha256": "e4e4354521d8d732e9e31d19a38b96612650d8937fcee0976f31e2dfb288ef29"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/form/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "dee7e9b5ac573f496390c9417322f8165732324fa9b3b064c18171e2db7043cb"
+    },
+    {
+      "path": "data/corpus/sources/us-il/form/2026-12-18-hhapi-state-docs/official-documents/us-il-form-idor-ty2025-schedule-m-instructions.pdf",
+      "sha256": "e3ad7eb4649eb2ebcc0c1e7dde0bc8c8e924ca2111afc5b06a71d8c68d6bc375"
+    },
+    {
+      "path": "data/corpus/sources/us-il/form/2026-12-18-hhapi-state-docs/official-documents/us-il-form-idor-ty2025-schedule-m.pdf",
+      "sha256": "831d8b38496ecf9f7697b85cd6c9aa172d6bb5a10d679b998ec0a5088161abfb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-il-hhapi-partner-gaps-mfb-form-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-18T18:23:02.719181+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "25fzcrunAiDykRb2BEbDgqYf+HRiTNG3eBgBiqMtUJ4TxcLLAOgbEGpKU9/MJjIPRk8B9JhfqgZQjqysS1seAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

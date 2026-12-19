@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ri-regulation-eohhs-reg-9690-20180806185730
+  jurisdiction: us-ri
+  document_class: regulation
+  title: 'Rhode Island EOHHS (Secretary of State rules filing): REG_9690_20180806185730.pdf'
+  source_url: https://risos-apa-production-public.s3.amazonaws.com/EOHHS/REG_9690_20180806185730.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ri/regulation/eohhs/reg-9690-20180806185730
+  metadata:
+    primary_source: true
+    source_authority: Rhode Island EOHHS (Secretary of State rules filing)
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

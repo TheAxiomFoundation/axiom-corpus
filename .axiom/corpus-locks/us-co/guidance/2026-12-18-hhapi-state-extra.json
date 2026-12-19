@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-state-extra",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/guidance/2026-12-18-hhapi-state-extra.json", "sha256": "1e6c13d74837793f20ec4bd5a309908b02a53f4cbdb537ba371da49c3737fdc4", "size": 331},
+    {"path": "data/corpus/inventory/us-co/guidance/2026-12-18-hhapi-state-extra.json", "sha256": "cc8213ced3631c6b79e9260450f8432370ca392681612b1e6ee3a9e133a65ed6", "size": 19949},
+    {"path": "data/corpus/provisions/us-co/guidance/2026-12-18-hhapi-state-extra.jsonl", "sha256": "faf45d365e88dbd1cce17b4e18845fcf2dd3e584946c3090c6c8eab332f64b2e", "size": 54172},
+    {"path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-extra/official-documents/us-co-guidance-general-assembly-bill-hb22-1414.html", "sha256": "83b73b2b7c6712db28261db2b477727db076709442868c4de5143ea1fcdeb00b", "size": 114523},
+    {"path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-extra/official-documents/us-co-guidance-general-assembly-bill-hb24-1134.html", "sha256": "bdcd61ab03c7af019b5bfd6b5a348a9f31dfd53eb102639c45837e369bb34213", "size": 135275},
+    {"path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-extra/official-documents/us-co-guidance-general-assembly-bill-hb24-1311.html", "sha256": "73379655d6d52b0376ed31f6b829a24a1a9fdf346eaa3b4044c5b5114297e9c0", "size": 143814}
+  ]
+}

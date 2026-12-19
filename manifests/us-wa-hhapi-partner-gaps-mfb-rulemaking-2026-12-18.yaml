@@ -1,0 +1,35 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-wa-rulemaking-wsr-12-20-001
+  jurisdiction: us-wa
+  document_class: rulemaking
+  title: Washington State Register WSR 12-20-001
+  source_url: https://lawfilesext.leg.wa.gov/law/wsr/2012/20/12-20-001.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2012-10-17'
+  citation_path: us-wa/rulemaking/wsr/12-20-001
+  metadata:
+    primary_source: true
+    source_authority: Washington State Code Reviser
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wa-rulemaking-wsr-22-21-043
+  jurisdiction: us-wa
+  document_class: rulemaking
+  title: Washington State Register WSR 22-21-043
+  source_url: https://lawfilesext.leg.wa.gov/law/wsrpdf/2022/21/22-21-043.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-11-02'
+  citation_path: us-wa/rulemaking/wsr/22-21-043
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Washington State Code Reviser
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

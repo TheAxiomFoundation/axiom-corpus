@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/statute/2026-12-18-hhapi-moved.json",
+      "sha256": "059e4824ad6848d075b07cdc6c66d92ca0acfbd3909e0be7a42dab2aa0c0e8d2"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/statute/2026-12-18-hhapi-moved.json",
+      "sha256": "53b1c14a98f06c3a77a348bc52adee43f1000c1bd143c42eafdeef1a1dc1264b"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/statute/2026-12-18-hhapi-moved.jsonl",
+      "sha256": "4d1421ed72302eaca481ae1494f4f7556ff42684ff8a11868febfda9f5d7362c"
+    },
+    {
+      "path": "data/corpus/sources/us-co/statute/2026-12-18-hhapi-moved/official-documents/us-co-statute-session-laws-2019-hb19-1171.pdf",
+      "sha256": "0a66739f4d891707418927e12db2512940fda18659115bd2c6647a771981bdd5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "174d92805924a1a5a6681e7986d00def51f7eebb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-moved --manifest manifests/us-co-hhapi-moved-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T21:38:03.084862+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nilImcpH7a69l7YxqgkfJ/g9jt6P0DqdliFQ0+dIhvF/lwzVhIaeG37rHtIBnGh4Sefu3pFlwovEtSUlcKiSCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-moved"
+}
