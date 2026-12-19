@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/guidance/2026-12-18-hhapi-allstates.json", "sha256": "a125e5cfff9849a6fc4f17611251fd1ca051046209c820d028359e67e0cd09e1", "size": 329},
+    {"path": "data/corpus/inventory/us-ca/guidance/2026-12-18-hhapi-allstates.json", "sha256": "dfd717b1f7b92a97b33d45fd25caedbe8bb831457a4851995754e76bdbbf6c53", "size": 70228},
+    {"path": "data/corpus/provisions/us-ca/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "2d4d32debd4eb1174338860e28175dd18a0d131a115683d44e6c68c052013821", "size": 211960},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-cdss-11-11.pdf", "sha256": "f1b4619dcf827d093298371a90e5e290b8c28a082132743c1ba636336db3755d", "size": 621850},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-cdss-12-62.pdf", "sha256": "025e74ef1873d29e0d1b6759126dcff2608be14e7f53c200e7176d14de9c082d", "size": 193988},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-cdss-calfreshmodifiedcategoricaleligibility.pdf", "sha256": "892134cce9b9d3806b478f8cda0ee1d4ed7c70f254720552a1191832b7c23fda", "size": 273661},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-cdss-fsman04b.pdf", "sha256": "ee45870c0294718f7eb65213ef8bbf22acab8c684fdb43b5e02041e81b7dd383", "size": 189114},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-lacda-lacda-utility-allowance-schedule-7-1-2025.pdf", "sha256": "4a77c5a61c19d6e23db46deb55643d07566393b3ba9321d16bba5535362d9763", "size": 198943}
+  ]
+}

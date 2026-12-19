@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "157c857a2d4065801b56482638dc1cb581137295a5c48e5aedd4512878d1974f"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "31c5a68d326bc32e8fedad19f5e10913324a07ce45455622a48de23c6f09cb5f"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "6a27ba43109057bf96700a9567d8eed2adc94f2a9770309781906a9e99d4d1ec"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-12-18-hhapi-allstates/official-documents/us-ma-statute-legislature-chapter126.html",
+      "sha256": "21281811393d681c83b6ef8c544f4830a1df18b1db2c95e378b2c001452fb235"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-12-18-hhapi-allstates/official-documents/us-ma-statute-legislature-chapter28.html",
+      "sha256": "54f9238c8b73112ee412b52dc22244de21d0b1fa2d04eadf7af0dbbabe2b718f"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-12-18-hhapi-allstates/official-documents/us-ma-statute-legislature-section1c.html",
+      "sha256": "b5e529282df25ff466922fdcc26ffcf9e304eee8a382decbfe0d72abfaa2073b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ma-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:26:55.259595+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Y1j+io2WM8avhArfijtPqwRpgkQiUTo8yGtdrBN4yZARXot/L+6yUl0fvKeVagpQYlDKRhoYwKNim7hWS9SCDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-impersonation",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "ae221e76482506c894b2d35a76b427b1ae368122113732e8c5812d29280497a2", "size": 333},
+    {"path": "data/corpus/inventory/us-ny/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "db0eaf8e6aa6aa856f6f06ef157b5b2cf79783a8616c86e498d046bdc0ea9273", "size": 30935},
+    {"path": "data/corpus/provisions/us-ny/guidance/2026-12-18-hhapi-impersonation.jsonl", "sha256": "4909d169617f8ba5f7a6a6dfc82943f7c03aac3c0badd0526ba33f462b88b163", "size": 82858},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-22ma01-att1.pdf", "sha256": "6b7a97a5c6c48c9342fadbd40ad6a82126ca09dabf0b16f46025a8e542dec27c", "size": 523525},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-22ma11.pdf", "sha256": "eb82aa01729ed555e3b466b77ef165b75f83198d3cc98aaaa46daaa33f070ae2", "size": 87110},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-23ma02-att1.pdf", "sha256": "8fad84912e68be060580c45586c15ac14aa97670f7a9bcd019ad5e39b4506810", "size": 447066},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-24ma01-att1.pdf", "sha256": "db96c52e4b1aa26637fe58aaf42c7f51d24e2c9d8b9bf9ead45d23875bd077fe", "size": 625219},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-25ma03-att1.pdf", "sha256": "789527c02307d38189373d02c8c80fc1d73d73e135a6042f72fc4616cd890dba", "size": 232819}
+  ]
+}

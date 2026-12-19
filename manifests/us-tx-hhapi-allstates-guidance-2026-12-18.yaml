@@ -1,0 +1,48 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-tx-guidance-tdhca-housing-choice-voucher-section8-housing
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Department of Housing and Community Affairs: housing-choice-voucher-section8-housing'
+  source_url: https://www.tdhca.texas.gov/programs/housing-choice-voucher-section8-housing
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/tdhca/housing-choice-voucher-section8-housing
+  metadata:
+    primary_source: true
+    source_authority: Texas Department of Housing and Community Affairs
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-tdhca-section-8-resources
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Department of Housing and Community Affairs: section-8-resources'
+  source_url: https://www.tdhca.texas.gov/section-8-resources
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/tdhca/section-8-resources
+  metadata:
+    primary_source: true
+    source_authority: Texas Department of Housing and Community Affairs
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-tda-reduced-price-school-meals-now-free
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Department of Agriculture: Reduced-Price-School-Meals-Now-Free'
+  source_url: https://squaremeals.org/Programs/School-Breakfast-Program/Reduced-Price-School-Meals-Now-Free
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/tda/reduced-price-school-meals-now-free
+  metadata:
+    primary_source: true
+    source_authority: Texas Department of Agriculture
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

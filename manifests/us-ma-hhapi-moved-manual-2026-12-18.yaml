@@ -1,0 +1,22 @@
+# Household-API partner demand gaps: documents whose cited address returned 404, at their current official address (most cited addresses had lost their letter case). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-moved
+documents:
+- source_id: us-ma-manual-dta-tafdc-employment-dependent-care-deduction
+  jurisdiction: us-ma
+  document_class: manual
+  title: 'DTA Online Guide: Dependent Care Deduction (TAFDC), updated Mar 8 2024'
+  source_url: https://eohhs.ehs.state.ma.us/DTA/PolicyOnline/BEACON5/assets/TAFDC/Employment/Dependent_Care_Deduction.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/manual/dta/tafdc/employment/dependent-care-deduction
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://eohhs.ehs.state.ma.us/DTA/PolicyOnline/BEACON5/!SSL!/WebHelp/TAFDC/Employment/emp_DepCareExtTAFDC.htm
+    address_note: 'same-doc: Probable match; Online Guide moved to RoboHelp assets/ paths'
+  request:
+    browser_impersonation: true

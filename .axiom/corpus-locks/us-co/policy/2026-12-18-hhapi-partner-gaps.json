@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-partner-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/policy/2026-12-18-hhapi-partner-gaps.json", "sha256": "b3619a1d4c7c2d900b30d3c30fe650ca53770f526e828b15c15375d1297b172d", "size": 327},
+    {"path": "data/corpus/inventory/us-co/policy/2026-12-18-hhapi-partner-gaps.json", "sha256": "6ef60671a4e2a1efb49140dd544c1319d5327480c40622ed6bffd3065e5745fa", "size": 10377},
+    {"path": "data/corpus/provisions/us-co/policy/2026-12-18-hhapi-partner-gaps.jsonl", "sha256": "8ba5b87c5708ce9a997e823083011f60d1db8901c276e5dbd150d0836f7dabe2", "size": 25129},
+    {"path": "data/corpus/sources/us-co/policy/2026-12-18-hhapi-partner-gaps/official-documents/us-co-cms-medicaid-state-plan-spa-co-22-0009-approval-document.pdf", "sha256": "2db1df4c6bb0a23f767683b41756977b1a16fca9ef92c0834728aea19d829a27", "size": 416435}
+  ]
+}

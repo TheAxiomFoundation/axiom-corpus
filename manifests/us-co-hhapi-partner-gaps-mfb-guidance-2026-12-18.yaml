@@ -1,0 +1,54 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-co-guidance-legislative-council-economic-forecast-2026-09
+  jurisdiction: us-co
+  document_class: guidance
+  title: Colorado Legislative Council Staff Economic and Revenue Forecast, September 2026
+  source_url: https://content.leg.colorado.gov/sites/default/files/2026-09/sept2026-forecast-with-cover-for-remediation-and-posting-accessible.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-09-19'
+  citation_path: us-co/guidance/legislative-council/economic-forecast-2026-09
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Colorado Legislative Council Staff
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-co-guidance-legislative-council-fiscal-notes-2022a-sb22-233-f1
+  jurisdiction: us-co
+  document_class: guidance
+  title: Fiscal Note, SB 22-233 (final)
+  source_url: https://leg.colorado.gov/sites/default/files/documents/2022A/bills/fn/2022a_sb233_f1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-06-01'
+  citation_path: us-co/guidance/legislative-council/fiscal-notes/2022a-sb22-233-f1
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Colorado Legislative Council Staff
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-co-guidance-cde-school-nutrition-91bb5d24
+  jurisdiction: us-co
+  document_class: guidance
+  title: Colorado Department of Education school nutrition resource 91bb5d24
+  source_url: https://ed.cde.state.co.us/fs/resource-manager/view/91bb5d24-b496-4bd6-a525-ee2fb2d34658
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-co/guidance/cde/school-nutrition-91bb5d24
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Colorado Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

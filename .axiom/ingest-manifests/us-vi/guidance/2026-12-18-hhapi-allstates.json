@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vi/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "325d8373d0284484c57a64d53911dd95d1f94d013cbac624153902b88c958119"
+    },
+    {
+      "path": "data/corpus/inventory/us-vi/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "d6984cd7af51e3f7b0eb2ad614020ebcd6e9fae9101155180a28c6615bbd8502"
+    },
+    {
+      "path": "data/corpus/provisions/us-vi/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "bab14309b7c6441dd41d4d01a7c761cc350f7698987600ad92f752aeed6755db"
+    },
+    {
+      "path": "data/corpus/sources/us-vi/guidance/2026-12-18-hhapi-allstates/official-documents/us-vi-guidance-dhs-department-of-human-services-announces-change-to-snap-income-guidelines.html",
+      "sha256": "d582ca01e9644510faa6d71bdf79544b9ff7f115f0d33455b373e3ca89e2f302"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-vi-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:33:50.303226+00:00",
+  "jurisdiction": "us-vi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "rGVYGea07RQeI9HUk/COrSnv6QQR7vY2PQXRDY4M3waG/qQPRHVZ7Elpk4y7mMjoUEmJwGIfQPjx/f57JSd+CA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

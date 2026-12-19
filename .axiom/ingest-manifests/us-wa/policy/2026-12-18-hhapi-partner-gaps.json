@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/policy/2026-12-18-hhapi-partner-gaps.json",
+      "sha256": "0997734c297e1676512f55b000b3559c1931aa58a1867f34cd8f930b35a47180"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/policy/2026-12-18-hhapi-partner-gaps.json",
+      "sha256": "ce6b94aa6df6da569c709b557ed1bdb94b9f3572f9ea4d067d9b8d22f56eb6af"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/policy/2026-12-18-hhapi-partner-gaps.jsonl",
+      "sha256": "f3e23e65eba139a0582026add80dc316cf11ac1d21de9d0c3331201e29c10e0b"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/policy/2026-12-18-hhapi-partner-gaps/official-documents/us-wa-cms-medicaid-state-plan-spa-wa-22-0012-approval-document.pdf",
+      "sha256": "a5cb72a2e2ec6dd43a38353896a6f0aa48ad7374f22ebfef64179602491d0a3b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e4898c685c3290577914ebc3e62f02d1ba02ed48",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-partner-gaps --manifest manifests/us-wa-hhapi-partner-gaps-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 11,
+    "missing_count": 0,
+    "provision_count": 11,
+    "source_count": 11
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T17:43:55.895432+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ZL0Bk677aO2XkL5Ck5Ig9POltTVhXPqP8hxmealWSYPiJ03q+Q3VSyvqhkbX5F1ipAJPEdud78qy9inL/xW0Dw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-partner-gaps"
+}

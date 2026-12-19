@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/manual/2026-12-18-hhapi-allstates.json",
+      "sha256": "39efbeb5b95d00a3c0dc79d585f8858602d1d71ac7f4f316e50a3b496660e76c"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/manual/2026-12-18-hhapi-allstates.json",
+      "sha256": "634c95d90fad6428a8c73832ea30d0b4097c2070aad31db6aea9dab69d615a40"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/manual/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "864fb8c3347e4567227773523d51d54e550541ca17254aa9131fb8988f38886a"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-18-hhapi-allstates/official-documents/us-wi-manual-dhs-meh-history-18-01-18-01-39.4.html",
+      "sha256": "e1a68629b4ae18b3e56d37cf98d49946de1bdcd476f8e086aa7722854bc3249d"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-18-hhapi-allstates/official-documents/us-wi-manual-dhs-meh-history-19-02-19-02-39.4.html",
+      "sha256": "39bd155c0ab4acfd1da209a047922322de9b5e5f4a1f4ba4bf8a25c7ac489b29"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-18-hhapi-allstates/official-documents/us-wi-manual-dhs-meh-policy-files-24-24.1.html",
+      "sha256": "a4690b291b4d4a60e359fa70a38ba123527b46d5500db7ce5d94bb3e5c8a9f3b"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/manual/2026-12-18-hhapi-allstates/official-documents/us-wi-manual-dhs-meh-policy-files-39-39.4.html",
+      "sha256": "dfcd1039e0030fcfb74222707a3b002486b117e3f6edb7f305a3955b751672ea"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-wi-hhapi-allstates-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 25,
+    "missing_count": 0,
+    "provision_count": 25,
+    "source_count": 25
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T19:34:29.864858+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "pG4SuflxLAffSv0xf8KIlF9EUFCXThjaOGuHSVUAhy09s11q0lkektLSaBAgA3JTWgert8IHsY3VjDtBJIYTDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

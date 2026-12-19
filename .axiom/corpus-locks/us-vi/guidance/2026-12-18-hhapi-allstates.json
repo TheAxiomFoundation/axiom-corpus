@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-vi",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-vi/guidance/2026-12-18-hhapi-allstates.json", "sha256": "325d8373d0284484c57a64d53911dd95d1f94d013cbac624153902b88c958119", "size": 326},
+    {"path": "data/corpus/inventory/us-vi/guidance/2026-12-18-hhapi-allstates.json", "sha256": "d6984cd7af51e3f7b0eb2ad614020ebcd6e9fae9101155180a28c6615bbd8502", "size": 4215},
+    {"path": "data/corpus/provisions/us-vi/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "bab14309b7c6441dd41d4d01a7c761cc350f7698987600ad92f752aeed6755db", "size": 11701},
+    {"path": "data/corpus/sources/us-vi/guidance/2026-12-18-hhapi-allstates/official-documents/us-vi-guidance-dhs-department-of-human-services-announces-change-to-snap-income-guidelines.html", "sha256": "d582ca01e9644510faa6d71bdf79544b9ff7f115f0d33455b373e3ca89e2f302", "size": 154981}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mo",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-mo/form/2026-12-18-hhapi-state-docs.json", "sha256": "d8c55b9eb213ec28b9844e33ef6cadcfb0e57e0fb904f025068a6eb4c5d89c36", "size": 323},
+    {"path": "data/corpus/inventory/us-mo/form/2026-12-18-hhapi-state-docs.json", "sha256": "60d3d7ee749ab6a64b6107bd11dc698e7cd35c55e3384cb30183c3f49e61ae6b", "size": 7240},
+    {"path": "data/corpus/provisions/us-mo/form/2026-12-18-hhapi-state-docs.jsonl", "sha256": "bec29d99d9ecda1cb7aad6d0580fec3b8cfee621ab5d6dc72f8ff04f69d01703", "size": 25697},
+    {"path": "data/corpus/sources/us-mo/form/2026-12-18-hhapi-state-docs/official-documents/us-mo-form-dor-ty2025-form-mo-a.pdf", "sha256": "2d52de8d4b29c28f0b9f2228a22ae644fb3b23bc1117e23e154f7090c61a481a", "size": 1232623},
+    {"path": "data/corpus/sources/us-mo/form/2026-12-18-hhapi-state-docs/official-documents/us-mo-form-dor-ty2026-withholding-formula.pdf", "sha256": "943ce02894aefe7bdc2bf4cf08fe6428266607ee95a5f1816a1fbffa103b0777", "size": 122613}
+  ]
+}

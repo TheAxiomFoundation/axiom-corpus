@@ -1,0 +1,33 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nh-statute-gc-sb0082
+  jurisdiction: us-nh
+  document_class: statute
+  title: 'New Hampshire General Court: SB0082.html'
+  source_url: https://gc.nh.gov/legislation/2019/SB0082.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2019-01-01'
+  citation_path: us-nh/statute/gc/sb0082
+  metadata:
+    primary_source: true
+    source_authority: New Hampshire General Court
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-nh-statute-gc-189-11-a
+  jurisdiction: us-nh
+  document_class: statute
+  title: 'New Hampshire General Court: 189-11-a.htm'
+  source_url: https://gc.nh.gov/rsa/html/XV/189/189-11-a.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nh/statute/gc/189-11-a
+  metadata:
+    primary_source: true
+    source_authority: New Hampshire General Court
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

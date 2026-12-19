@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "rulemaking",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/rulemaking/2026-12-18-hhapi-state-docs.json", "sha256": "c6a1aedee2f49fd70620d3848783cb6571a0c3f80c5ed1a3f849c49f53e526d4", "size": 332},
+    {"path": "data/corpus/inventory/us-co/rulemaking/2026-12-18-hhapi-state-docs.json", "sha256": "56b1ba250d6c9feddfc902a373199d7006b0e2bf2499c80cef989d00079a81e0", "size": 26405},
+    {"path": "data/corpus/provisions/us-co/rulemaking/2026-12-18-hhapi-state-docs.jsonl", "sha256": "76fdb33b90bd2895799951475387c469e2220eea8467bcd7daa082dc402b5dad", "size": 69042},
+    {"path": "data/corpus/sources/us-co/rulemaking/2026-12-18-hhapi-state-docs/official-documents/us-co-rulemaking-sos-2025-00596-regulatory-analysis.pdf", "sha256": "56fb1ef0aab83e2f71526733e34032ba268de69b7d8f8b6c002dafcb7c080e8f", "size": 317873}
+  ]
+}

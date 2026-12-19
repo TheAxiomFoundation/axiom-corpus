@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ky/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "36972f8ecfc735816852596e8d1d5404ee2e07a329d832b632ed1fe9b4cc35df"
+    },
+    {
+      "path": "data/corpus/inventory/us-ky/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "7dc11c039bb3768865c770b3bff9d9a69c17da327272e664d11adf7626e3bb8c"
+    },
+    {
+      "path": "data/corpus/provisions/us-ky/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "6831a85fcf6443a5e61ee6ee4b7f0df4eb4dd8b008a267bde38996a76fedfddb"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/policy/2026-12-18-hhapi-allstates/official-documents/us-ky-policy-cms-medicaid-state-plan-spa-ky-22-0002-approval-document.pdf",
+      "sha256": "abd83ddaaf571cb5d65c9dcf2938534b1fb8f21326dad4d39bb30433208798d7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ky-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 14,
+    "missing_count": 0,
+    "provision_count": 14,
+    "source_count": 14
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:26:19.672616+00:00",
+  "jurisdiction": "us-ky",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "JJ1cocWYcBh8c4gXKPauW+o+LyaykzIFthqSbT/P4WCt5APnGrhzWXEjWHF/qFVQKNrmfP5oE9I4z7ybAHQMAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

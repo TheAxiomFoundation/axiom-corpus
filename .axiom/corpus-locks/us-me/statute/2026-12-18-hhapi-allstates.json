@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-me",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-me/statute/2026-12-18-hhapi-allstates.json", "sha256": "12ef738fb63d029b91cc9902f2f7bda77307d5e690ebe66fe7c85ccfa4eee268", "size": 331},
+    {"path": "data/corpus/inventory/us-me/statute/2026-12-18-hhapi-allstates.json", "sha256": "f60de59d24d98aa7a0809d1e09ac26b3e2e5d90aabbf7cb3799c1d64643ba455", "size": 885005},
+    {"path": "data/corpus/provisions/us-me/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "215ae3bcba18babdab30ecb629de29e949f5045d931bd2f6a1ca73dfc07dccaa", "size": 3233642},
+    {"path": "data/corpus/sources/us-me/statute/2026-12-18-hhapi-allstates/official-documents/us-me-statute-legislature-getpdf-hp0156-7-130.pdf", "sha256": "a9824f645f05c742bfdf7cc85aa3c989906d927a86a87bc19cd20d404c105687", "size": 902259},
+    {"path": "data/corpus/sources/us-me/statute/2026-12-18-hhapi-allstates/official-documents/us-me-statute-session-laws-2007-pl-c539.pdf", "sha256": "71f739e25b6fe6c858a754d71f2374e01140c2bc9fe32ff87b7f4703475a2068", "size": 2519879},
+    {"path": "data/corpus/sources/us-me/statute/2026-12-18-hhapi-allstates/official-documents/us-me-statute-session-laws-2019-pl-c343.pdf", "sha256": "6ae5fd57fb6acb3b8f8a4abcbb6d3ad00d0325398c983952bc3f801f95609949", "size": 1761195}
+  ]
+}

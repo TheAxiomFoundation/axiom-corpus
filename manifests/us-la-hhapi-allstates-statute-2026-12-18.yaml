@@ -1,0 +1,35 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-la-statute-legislature-lawprint-80035
+  jurisdiction: us-la
+  document_class: statute
+  title: 'Louisiana State Legislature: LawPrint.aspx (d=80035)'
+  source_url: https://legis.la.gov/Legis/LawPrint.aspx?d=80035
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-la/statute/legislature/lawprint-80035
+  metadata:
+    primary_source: true
+    source_authority: Louisiana State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-la-statute-legislature-viewdocument-1331562
+  jurisdiction: us-la
+  document_class: statute
+  title: 'Louisiana State Legislature: ViewDocument.aspx (d=1331562)'
+  source_url: https://legis.la.gov/legis/ViewDocument.aspx?d=1331562
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-la/statute/legislature/viewdocument-1331562
+  metadata:
+    primary_source: true
+    source_authority: Louisiana State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

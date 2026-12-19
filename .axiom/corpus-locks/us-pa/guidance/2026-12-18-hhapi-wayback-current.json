@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "8218486aabd9c315467977630e882741f6c935697177ba825586856c0458dd65", "size": 332},
+    {"path": "data/corpus/inventory/us-pa/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "0b350a7fafa180a81f83e9dcfdbc31da2c5b252a5525d0888af781ec58b29c59", "size": 3112},
+    {"path": "data/corpus/provisions/us-pa/guidance/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "31bccadb754492a754a05377bb59e51aaca2b16bae376dcad5861648f153ebff", "size": 14482},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-pa-guidance-governor-a-game-changer-for-students-across-our-state-2023-24-budget-p.html", "sha256": "8c88937b72954d54dbca7d8090687a6200384f12b1a3f00c85826a2e4eff1b82", "size": 179106}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-impersonation",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "3c791455cef54304e0f2566c8d203ada31b198315e220edfe99f4305ee69287e", "size": 330},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "204e5896e042bc05128ded742c80366d7a914be76e98a23aa0affe02c8dd5c81", "size": 43625},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-impersonation.jsonl", "sha256": "a469ea3b767c1a85335c33a2824729540e05e80814749b613c64e1c0a7e2d383", "size": 270959},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-impersonation/official-documents/fcc-affordable-connectivity-program.html", "sha256": "2fae8e8aaa31e29e09f47179ff15255ddc2ab2870368aec2faf08d230d86264e", "size": 61012},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-impersonation/official-documents/fcc-lifeline-program.html", "sha256": "6c841986da7b61d5c871c7c6d181d0df9bffbabfc9a78b15cbb2636cbceb2e48", "size": 393585},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-impersonation/official-documents/hhs-head-start-how-to-enroll.html", "sha256": "ccf77740587700dc64f99106be300005d42fde44c1a0baf9071775e0d63f350d", "size": 175312},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-impersonation/official-documents/ohs-ersea-snap-public-assistance-faq.html", "sha256": "f7c0e9d84d43c13a2121ef04497c9caebe8f0dbf167fbcac30dd311b9f97efee", "size": 83547}
+  ]
+}

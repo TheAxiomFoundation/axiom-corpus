@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ne",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ne/guidance/2026-12-18-hhapi-allstates.json", "sha256": "6f78a55a7491615534075f060e9ac632b874c8cf3b41e2e8d4786c29d0b1fb05", "size": 329},
+    {"path": "data/corpus/inventory/us-ne/guidance/2026-12-18-hhapi-allstates.json", "sha256": "2b29ec3814cd84a9aed216008f0a342fb1d975c068fec3f1259d3f171ab49c34", "size": 13506},
+    {"path": "data/corpus/provisions/us-ne/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "0a10b4171156214d336c1e07d3364113e4f3cad14d06abf6962bc4c1ef8185e9", "size": 21663},
+    {"path": "data/corpus/sources/us-ne/guidance/2026-12-18-hhapi-allstates/official-documents/us-ne-guidance-nde-charge-policy.html", "sha256": "443f20c7adaf477728d2a0786c80ea609121a1a0cd97dbeff227336a6a3719fe", "size": 90808}
+  ]
+}

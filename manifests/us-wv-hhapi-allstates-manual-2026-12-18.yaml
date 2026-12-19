@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-wv-manual-dohs-ch10-23
+  jurisdiction: us-wv
+  document_class: manual
+  title: 'West Virginia Department of Human Services: ch10_23.pdf'
+  source_url: https://www.wvdhhr.org/bcf/policy/imm/new_manual/immanual/manual_pdf_files/chapter_10/ch10_23.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wv/manual/dohs/ch10-23
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wv-manual-dohs-ch16-7
+  jurisdiction: us-wv
+  document_class: manual
+  title: 'West Virginia Department of Human Services: ch16_7.pdf'
+  source_url: https://www.wvdhhr.org/bcf/policy/imm/new_manual/immanual/manual_pdf_files/chapter_16/ch16_7.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wv/manual/dohs/ch16-7
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

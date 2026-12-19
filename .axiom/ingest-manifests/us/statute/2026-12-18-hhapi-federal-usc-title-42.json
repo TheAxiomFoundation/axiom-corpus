@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-18-hhapi-federal-usc-title-42.json",
+      "sha256": "590d734dec63edda14a8d1819387c645c3bb94314f277de4e7a0561ed0df275f"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-18-hhapi-federal-usc-title-42.json",
+      "sha256": "4430fffef2234020652ad1a44b7158cbfea5f18142bb6f8b892f15d79d440322"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-18-hhapi-federal-usc-title-42.jsonl",
+      "sha256": "2996b23e1c0745879f3193eed85bfaa2d9c5d912a2ce80974bc5780808fe87f1"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-usc-title-42/olrc/xml_usc42@119-154.zip",
+      "sha256": "0727cf35d5ef5f6520b1c15f3bdb70c9feb9b17eb12f37b36be67c566948423f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e4898c685c3290577914ebc3e62f02d1ba02ed48",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-usc --base data/corpus --version 2026-12-18-hhapi-federal-usc --title 42 --source-zip <scratch>/xml_usc42@119-154.zip --source-as-of 2026-12-18 --expression-date 2026-12-02 --source-url https://uscode.house.gov/download/releasepoints/us/pl/119/154/xml_usc42@119-154.zip --section 1758 --section 1773 --section 18051 && uv run python scripts/self_contain_usc_scope.py --base data/corpus --version 2026-12-18-hhapi-federal-usc-title-42"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 449,
+    "missing_count": 0,
+    "provision_count": 449,
+    "source_count": 449
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T17:44:59.716272+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "uUSlGGddoRjidaJDjWE1I+uo2M/6cujVztrWtLg4AR9+jegRkMAIQZvxJ7TKHYASNo6zjVSaGd7wTsqn7g+DCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-federal-usc-title-42"
+}

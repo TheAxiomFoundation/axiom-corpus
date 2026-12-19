@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mo",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-mo/regulation/2026-12-18-hhapi-allstates.json", "sha256": "e29ad1bfbcd6f41ecd4c17782f9218cbd5a33ac5c5d64c13307d669e9138ca73", "size": 331},
+    {"path": "data/corpus/inventory/us-mo/regulation/2026-12-18-hhapi-allstates.json", "sha256": "fa8121f48eb5a4916b581ef7082b19aff9a372c887de67751b23ae6c6ebb9915", "size": 67028},
+    {"path": "data/corpus/provisions/us-mo/regulation/2026-12-18-hhapi-allstates.jsonl", "sha256": "d35dc4b2302525555dff74dcd0896a5a6645026895d4e282d1f8f1c8a7fb70ef", "size": 418945},
+    {"path": "data/corpus/sources/us-mo/regulation/2026-12-18-hhapi-allstates/official-documents/us-mo-regulation-csr-13c40-2.pdf", "sha256": "16c970b314df26b0c3b2efe152b8ef4c1f96d4f711421b2bdf6c435245e55bdc", "size": 316293},
+    {"path": "data/corpus/sources/us-mo/regulation/2026-12-18-hhapi-allstates/official-documents/us-mo-regulation-csr-13c40-8.pdf", "sha256": "31a93cdd0c239154ce1ad324f0533b6c22e5448d596d9bb622508d37b435736b", "size": 53659}
+  ]
+}

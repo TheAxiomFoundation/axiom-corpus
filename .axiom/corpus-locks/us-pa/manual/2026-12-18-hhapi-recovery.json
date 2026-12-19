@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-recovery",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/manual/2026-12-18-hhapi-recovery.json", "sha256": "39d2182a089ece0bcc09e259c88939da6b36cef28deceba8e16eba0c13769f5c", "size": 326},
+    {"path": "data/corpus/inventory/us-pa/manual/2026-12-18-hhapi-recovery.json", "sha256": "159c51d0374aa5e7e29d5689791c8dfdf6bf40d91e4fe64565a0bef8c1360eec", "size": 19902},
+    {"path": "data/corpus/provisions/us-pa/manual/2026-12-18-hhapi-recovery.jsonl", "sha256": "a54299fad6e3bdfd7538c5de610f5d4f61afce447681ff85bf01c6aafe13811b", "size": 38280},
+    {"path": "data/corpus/sources/us-pa/manual/2026-12-18-hhapi-recovery/official-documents/us-pa-manual-dhs-560-appendix-a.html", "sha256": "2f7f2f9f4765701e42710635096c63d425b6ebe368c0c807be7e0f7a9c2a9890", "size": 120433}
+  ]
+}

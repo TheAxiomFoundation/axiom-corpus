@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ia",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ia/regulation/2026-12-18-hhapi-allstates.json", "sha256": "5264ea17de9bcf178dbcc875272d0dd31f9c89afcbfdb820fbf9227c62e7da45", "size": 331},
+    {"path": "data/corpus/inventory/us-ia/regulation/2026-12-18-hhapi-allstates.json", "sha256": "1269bbb3c2c0c658542b6f400368408f8bccf9abb38fd39863979a4df03fd8f1", "size": 94319},
+    {"path": "data/corpus/provisions/us-ia/regulation/2026-12-18-hhapi-allstates.jsonl", "sha256": "a61753483c758ab8e1a1d854531c5084d11212b55f3a346f303aa078fbcb60e9", "size": 478261},
+    {"path": "data/corpus/sources/us-ia/regulation/2026-12-18-hhapi-allstates/official-documents/us-ia-regulation-iac-441.75.pdf", "sha256": "c5a9f3142429c556bd3029dd9b40d4e20e41364259aeecffc37af2dca29b376f", "size": 908678}
+  ]
+}

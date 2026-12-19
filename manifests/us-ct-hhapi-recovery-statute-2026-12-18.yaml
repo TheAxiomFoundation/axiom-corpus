@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, recovery batch (2026-12-18): publishers with an incomplete TLS chain (fetched with a CA bundle that adds the missing intermediate certificate; verification stays on) and official PDF copies of JavaScript-only pages. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-recovery
+documents:
+- source_id: us-ct-statute-session-laws-2024pa-00081-r00hb-05523-pa
+  jurisdiction: us-ct
+  document_class: statute
+  title: 'Connecticut General Assembly: 2024PA-00081-R00HB-05523-PA.PDF'
+  source_url: https://www.cga.ct.gov/2024/ACT/PA/PDF/2024PA-00081-R00HB-05523-PA.PDF
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-ct/statute/session-laws/2024pa-00081-r00hb-05523-pa
+  metadata:
+    primary_source: true
+    source_authority: Connecticut General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ct-statute-session-laws-2023pa-00001-r00hb-06671-pa
+  jurisdiction: us-ct
+  document_class: statute
+  title: 'Connecticut General Assembly: 2023PA-00001-R00HB-06671-PA.PDF'
+  source_url: https://www.cga.ct.gov/2023/ACT/PA/PDF/2023PA-00001-R00HB-06671-PA.PDF
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-ct/statute/session-laws/2023pa-00001-r00hb-06671-pa
+  metadata:
+    primary_source: true
+    source_authority: Connecticut General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

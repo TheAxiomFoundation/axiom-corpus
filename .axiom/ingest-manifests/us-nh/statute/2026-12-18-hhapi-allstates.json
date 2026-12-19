@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nh/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "68adade00d5d0983afd5b1e1f2b160ebfb088075550c8b67eba0fe25c6354af7"
+    },
+    {
+      "path": "data/corpus/inventory/us-nh/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "513b6b5ba9e8ade2daafb5bdf0fec8ef5d7aea20126b48ba801af74c33e33897"
+    },
+    {
+      "path": "data/corpus/provisions/us-nh/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "183d571c540e9f98d4ae970c230079f01f4521262bb541baf1daa314fbd32aff"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/statute/2026-12-18-hhapi-allstates/official-documents/us-nh-statute-gc-189-11-a.html",
+      "sha256": "7a25b2180ed33ef72b04da9f64da2572db0b63e76ca28d32cf907c327c4cf71e"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/statute/2026-12-18-hhapi-allstates/official-documents/us-nh-statute-gc-sb0082.html",
+      "sha256": "79bfa9c10b0656b7766ae3ca2bc3669d0f9dd9fe40b068eebd41e10dc694e46c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nh-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:29:43.713160+00:00",
+  "jurisdiction": "us-nh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "vb5cc1LciPt8S3fLwZhEZjJBhDNC2jcXhmVRm1UwP3BuE2LOFEl/deTuVFXHC1Rn+zgNV51ePtJwXlUmY39EAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

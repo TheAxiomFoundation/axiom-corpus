@@ -1,0 +1,41 @@
+# Household-API partner demand gaps: live official copies of documents the queue cites through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-archive-live
+documents:
+- source_id: us-tx-guidance-twc-fr-809-ch-rev-09-22
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: Chapter 809 Child Care Services rules, September 2022 revision (TWC copy)'
+  source_url: https://www.twc.texas.gov/sites/default/files/ogc/docs/fr-809-ch-rev-09-22-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-09-01'
+  citation_path: us-tx/guidance/twc/fr-809-ch-rev-09-22
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited there as a Wayback Machine copy
+    bundle_addresses:
+    - https://web.archive.org/web/2024/https://www.twc.texas.gov/sites/default/files/ogc/docs/fr-809-ch-rev-09-22-twc.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tx-guidance-twc-wd-06-24-ch2
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: WD letter 06-24, change 2'
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/06-24-ch2-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-tx/guidance/twc/wd-06-24-ch2
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited there as a Wayback Machine copy
+    bundle_addresses:
+    - https://web.archive.org/web/2025/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/06-24-ch2-twc.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

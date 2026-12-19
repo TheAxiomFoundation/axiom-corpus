@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-state-docs.json", "sha256": "41cb6b6891d0c7b02f14bf835c965127d03de1f5103bc7cfd1dff20a5ee4d608", "size": 324},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-state-docs.json", "sha256": "29f8f19776bec71dc33ef1612ea16bd17565dbbaa6722b4676c55d6445073f5b", "size": 3203},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-state-docs.jsonl", "sha256": "7ca700fb7832a0edbbbe3f403e2680abc27acd224f2d2d9ddc5149871341822d", "size": 7185},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-state-docs/official-documents/us-guidance-fcc-news-release-doc-399712a1.pdf", "sha256": "43559959531f2a3c2ca352ea9aa3709b36b4bee2a2c8aa59fa61e9c45077733f", "size": 164691}
+  ]
+}

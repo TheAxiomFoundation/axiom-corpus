@@ -1,0 +1,122 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-ca-statute-bills-2019-20-ab-1876
+  jurisdiction: us-ca
+  document_class: statute
+  title: California AB 1876 (2019-2020), bill text
+  source_url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201920200AB1876
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2020-09-01'
+  citation_path: us-ca/statute/bills/2019-20/ab-1876
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ca-statute-bills-2021-22-ab-130
+  jurisdiction: us-ca
+  document_class: statute
+  title: California AB 130 (2021-2022), bill text
+  source_url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202120220AB130
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2021-07-09'
+  citation_path: us-ca/statute/bills/2021-22/ab-130
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ca-statute-cons-xiii-36
+  jurisdiction: us-ca
+  document_class: statute
+  title: California CONS section xiii-36
+  source_url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CONS&sectionNum=SEC.%2036.&article=XIII
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/statute/cons/xiii-36
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ca-statute-edc-49501.5
+  jurisdiction: us-ca
+  document_class: statute
+  title: California EDC section 49501.5
+  source_url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=EDC&sectionNum=49501.5
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/statute/edc/49501.5
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ca-statute-puc-739.1
+  jurisdiction: us-ca
+  document_class: statute
+  title: California PUC section 739.1
+  source_url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=739.1
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/statute/puc/739.1
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ca-statute-puc-739.12
+  jurisdiction: us-ca
+  document_class: statute
+  title: California PUC section 739.12
+  source_url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=739.12
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/statute/puc/739.12
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ca-statute-puc-739.5
+  jurisdiction: us-ca
+  document_class: statute
+  title: California PUC section 739.5
+  source_url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=739.5
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/statute/puc/739.5
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true

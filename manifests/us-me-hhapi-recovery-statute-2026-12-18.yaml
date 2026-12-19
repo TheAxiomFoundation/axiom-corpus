@@ -1,0 +1,21 @@
+# Household-API partner demand gaps, recovery batch (2026-12-18): publishers with an incomplete TLS chain (fetched with a CA bundle that adds the missing intermediate certificate; verification stays on) and official PDF copies of JavaScript-only pages. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-recovery
+documents:
+- source_id: us-me-statute-legislature-title20-asec6602
+  jurisdiction: us-me
+  document_class: statute
+  title: 20-A M.R.S. section 6602 (official PDF)
+  source_url: https://legislature.maine.gov/statutes/20-A/title20-Asec6602.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-me/statute/legislature/title20-asec6602
+  metadata:
+    primary_source: true
+    source_authority: Maine Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue; official PDF copy of a JavaScript-only page
+    cited_url: https://legislature.maine.gov/statutes/20-A/title20-Asec6602.html
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/policy/2026-12-18-hhapi-allstates.json", "sha256": "9cce70f535d0480b37fdc3d177f271343fb19d2025efc091a1a82456fe25f7bf", "size": 324},
+    {"path": "data/corpus/inventory/us-ny/policy/2026-12-18-hhapi-allstates.json", "sha256": "e1f0bf1fe100a3bd2c794bfba6e19153a1f210bb94590d213ac877967a84e20d", "size": 10736},
+    {"path": "data/corpus/provisions/us-ny/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "35a4d4d419eab3672a4c516355897ce9368b134fdd401216257a9f6db1a1863d", "size": 49712},
+    {"path": "data/corpus/sources/us-ny/policy/2026-12-18-hhapi-allstates/official-documents/us-ny-policy-cms-medicaid-state-plan-spa-ny-23-0006-approval-document.pdf", "sha256": "d4e5cdba4294eae9eb5525bf337d0ec409e4e08391a54984a1143df5b87681d8", "size": 432662}
+  ]
+}

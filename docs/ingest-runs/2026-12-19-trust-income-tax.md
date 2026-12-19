@@ -20,7 +20,7 @@ Authorization: Max ruling `d4451` (`68de45b3`, 2026-12-19T14:36:50Z)
 
 ## Citation-path grammar ratchet
 
-`schema/citation-path.v1.json` raises `page_n` by +32 (`179727 -> 179759`, `us/guidance/irs/rev-proc-2026-35/page-1` through `page-32`) and `uppercase_segments` by +68 net new (`20235 -> 20303`, 70 USLM subparagraph paths under 26 U.S.C. §§ 641–643/651/661–662 minus 2 already held in locked scope `us/statute/2026-09-23-tax-statute-policybench-title-26`). All other irregular families and identity-drift counts are unchanged (+0).
+`schema/citation-path.v1.json` raises `page_n` by +32 (`215042 -> 215074`, `us/guidance/irs/rev-proc-2026-35/page-1` through `page-32`) and `uppercase_segments` by +68 net new (`20772 -> 20840`, 70 USLM subparagraph paths under 26 U.S.C. §§ 641–643/651/661–662 minus 2 already held in locked scope `us/statute/2026-09-23-tax-statute-policybench-title-26`). All other irregular families and identity-drift counts are unchanged (+0).
 
 ## Release selector
 

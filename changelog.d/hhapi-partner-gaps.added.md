@@ -1,0 +1,1 @@
+Ingest 22 federal and state source scopes that the household-API encoding queue cites and the corpus lacked: 7 CFR 245, 45 CFR 1301, sections of 24, 26 and 45 CFR, 42 U.S.C. 1758, 1773 and 18051 with four other U.S. Code sections, two 2026-27 child nutrition Federal Register notices, a Head Start information memorandum, and five Medicaid state plan amendments.

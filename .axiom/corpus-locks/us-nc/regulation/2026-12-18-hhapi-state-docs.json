@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/regulation/2026-12-18-hhapi-state-docs.json", "sha256": "ac0eb872a38bba5d29231b9b0621bec22b8e52393efc6a27568cfb05f723e77d", "size": 332},
+    {"path": "data/corpus/inventory/us-nc/regulation/2026-12-18-hhapi-state-docs.json", "sha256": "b1dcd4922fb3ac709279cbbdd6a9ff13b212723f1e3cf47c0713b56c77159c43", "size": 20980},
+    {"path": "data/corpus/provisions/us-nc/regulation/2026-12-18-hhapi-state-docs.jsonl", "sha256": "9196e76547c88039b7d005d24430b3f67a84bfcad9a4ff18b882cd8ffada0e75", "size": 72146},
+    {"path": "data/corpus/sources/us-nc/regulation/2026-12-18-hhapi-state-docs/official-documents/us-nc-regulation-10a-ncac-71w.pdf", "sha256": "0bbe56577c126f38b2be307f344be6bec70e5c2691991dc7e74d4c354d8fc013", "size": 187799}
+  ]
+}

@@ -1,0 +1,38 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-mo-regulation-csr-13c40-2
+  jurisdiction: us-mo
+  document_class: regulation
+  title: 'Missouri Secretary of State: 13c40-2.pdf'
+  source_url: http://s1.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mo/regulation/csr/13c40-2
+  metadata:
+    primary_source: true
+    source_authority: Missouri Secretary of State
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_archive_copy: https://web.archive.org/web/20170107023023/http://s1.sos.mo.gov/cmsimages/adrules/csr/current/13csr/13c40-2.pdf
+  extraction:
+    page_citation_prefix: page
+- source_id: us-mo-regulation-csr-13c40-8
+  jurisdiction: us-mo
+  document_class: regulation
+  title: 'Missouri Secretary of State: 13c40-8.pdf'
+  source_url: https://www.sos.mo.gov/CMSImages/AdRules/csr/current/13csr/13c40-8.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mo/regulation/csr/13c40-8
+  metadata:
+    primary_source: true
+    source_authority: Missouri Secretary of State
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

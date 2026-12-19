@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wv/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "0ce9a697a77da3522cb8012fc0cc9774c3dfc415b0055966714a3ced25cced48"
+    },
+    {
+      "path": "data/corpus/inventory/us-wv/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "932ff2525f6884f72652cfd967f8b249115430d645f15c5188dd7380fe30565d"
+    },
+    {
+      "path": "data/corpus/provisions/us-wv/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "f38ba166d658f7806c2deb4c6d1991ff502bc8c07689ec697b5918a7f74061bf"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/statute/2026-12-18-hhapi-allstates/official-documents/us-wv-statute-code-11-3-1.html",
+      "sha256": "6f587dd96a35554001828c6686ce67ed5d4798eaae2b64af93507a7de283dcc0"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-wv-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:34:50.691351+00:00",
+  "jurisdiction": "us-wv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "n2qBdjmxSYI6q4M0vyqJCdTnZ/I9LG/jCkJ7MVYodwDW7XwLjhTIbR2XN875fiaXjEsc8SZP7R0LR8dE4guxAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/regulation/2026-12-18-hhapi-official-routes.json",
+      "sha256": "b63306a189f22b139ef035ee3b3fa3e623cdd6378f62853556c28d00d2bdace1"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/regulation/2026-12-18-hhapi-official-routes.json",
+      "sha256": "1a36232f70c7688b61f989be5593d7f7232d4e227a3543adc6aaee003c77c030"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/regulation/2026-12-18-hhapi-official-routes.jsonl",
+      "sha256": "d411cbb101bd9928d4b7c1c0f5fb0b17c5eef66886afbfc2ce5fc4b86d604d32"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-10-2699.200.html",
+      "sha256": "597baf4f8fcd9f710669ec209ff3fae5a9698a302b4e685012500b30f3ca8426"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-22-50420.html",
+      "sha256": "569f1ddd78ea257e9c6c5b13746e8b132684d4e15cbe476df309e56661fafe14"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-22-50511.html",
+      "sha256": "5a022ce45ddc7e97d1b1d6273b386c492362f0d083d5aa385087e63c7c116d24"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-22-50555.2.html",
+      "sha256": "5aa0b025b72f325ad3cd203f534bfeb7edfd135b05620a059fa75388a45bc222"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-5-18078.html",
+      "sha256": "fa742ed293a4926a332cde7ae15dc03bade7515dd67a62115d42381a363dcea6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "84031de3edf09b7b234015943b87a40168728070",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-official-routes --manifest manifests/us-ca-hhapi-official-routes-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 20,
+    "missing_count": 0,
+    "provision_count": 20,
+    "source_count": 20
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T23:40:21.969739+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "iOl0K0Nm/ena2uOf3k9peL6QKfclqy500pnoOLMRsTQuNITpiO/ZqtdfGgwcThFBlmnxcVqlNBna3aUaEf02Cg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-official-routes"
+}

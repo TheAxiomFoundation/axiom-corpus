@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/manual/2026-12-18-hhapi-state-docs.json", "sha256": "b3f59895c3f114d1a20f366fb1f3f1b5f47fdba919936c1b9abe35e2d97f6e9b", "size": 325},
+    {"path": "data/corpus/inventory/us-ma/manual/2026-12-18-hhapi-state-docs.json", "sha256": "6cdb9d48a924ec02f6f522504b9b808ef826638ccf3581ccf761ac315ebedc83", "size": 4490},
+    {"path": "data/corpus/provisions/us-ma/manual/2026-12-18-hhapi-state-docs.jsonl", "sha256": "7dcdbdc4dc54461aa03bf93a50493fa2f268628a1c35dd155bdd71076afeae94", "size": 8964},
+    {"path": "data/corpus/sources/us-ma/manual/2026-12-18-hhapi-state-docs/official-documents/us-ma-manual-dta-olg-transmittal-2025-10.pdf", "sha256": "f667cd2ffd28e043ce128f78247e74c9dd831d95b92a858f4fa8e133918893ab", "size": 252073}
+  ]
+}

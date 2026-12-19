@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "0fc59374d9c0274608a194dce145a29b9641bab60a3d8b4f095942e067421d94"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "96a100d86a75156e4e6860fa66096774136783c3ff5e96454d31baf9d30d6898"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "9cb8f5d63c41e6ac367e82258bb958d8c5c45648506394441906ee74b06ef11d"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/guidance/2026-12-18-hhapi-allstates/official-documents/us-pa-guidance-budget-budget-book-2023-24-web-v.5.04182023.pdf",
+      "sha256": "cec8142074b81c0cbb9c6b1267cb3d01ab2d4b45abb8caa2e88cb17ec4093aa9"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/guidance/2026-12-18-hhapi-allstates/official-documents/us-pa-guidance-governor-governor-shapiro-signs-ceremonial-budget-bill-creating-universal.html",
+      "sha256": "fd10021f3c144040e18e141470cf39960cb79869567159a8fa3b0624a5a66f86"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-pa-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 813,
+    "missing_count": 0,
+    "provision_count": 813,
+    "source_count": 813
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:31:54.840785+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "OgBD1ked+J4Fesi7l/+Bh5ww47TYZUgyp46aQ1QHcqlIFImpme9UIi4cQyqhzMLV8ASP6decKtDNuJJdny3PDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

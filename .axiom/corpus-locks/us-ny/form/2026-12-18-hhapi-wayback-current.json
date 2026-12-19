@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/form/2026-12-18-hhapi-wayback-current.json", "sha256": "2362a93185c402587335f20e0d1450aa7e07c7996673c8cf75ec89fbddc9ea4d", "size": 331},
+    {"path": "data/corpus/inventory/us-ny/form/2026-12-18-hhapi-wayback-current.json", "sha256": "5050f09e8eccb439083b37000e1cd15c0cb2d6ac5116a6ffa5646a299cdadfa1", "size": 25466},
+    {"path": "data/corpus/provisions/us-ny/form/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "cf8110eee688b365b74d181cc4da7826a2457880025d3bd26d889456b39865dd", "size": 141745},
+    {"path": "data/corpus/sources/us-ny/form/2026-12-18-hhapi-wayback-current/official-documents/us-ny-form-dtf-it196i-2025.pdf", "sha256": "f8e773dda17e48a5a2e51f2fe63285c62a71b92bec9c9e14bc3928091d206b2a", "size": 384860}
+  ]
+}
