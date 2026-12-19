@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ut",
+  "document_class": "regulation",
+  "version": "2026-12-19-hhapi-ut",
+  "files": [
+    {"path": "data/corpus/coverage/us-ut/regulation/2026-12-19-hhapi-ut.json", "sha256": "370282d88089b8f2e37875fd34512dbafc377aa669011b8c2d08c48d4c7775b9", "size": 321},
+    {"path": "data/corpus/inventory/us-ut/regulation/2026-12-19-hhapi-ut.json", "sha256": "da6ead013f2329ec4479d797283f37e4aa82fe688227aecf36c59a2af30f306e", "size": 4195},
+    {"path": "data/corpus/provisions/us-ut/regulation/2026-12-19-hhapi-ut.jsonl", "sha256": "fac21fb8197f2135039a6b84c861941c2e4dbffb884a416d8259f53d52708507", "size": 10855},
+    {"path": "data/corpus/sources/us-ut/regulation/2026-12-19-hhapi-ut/official-documents/ut-admin-rules-r414-304-9-current.html", "sha256": "b06e27c1f655057bcbf0c71a0ea2104751753fa54c5e2415611fd6a2b92b547e", "size": 691608}
+  ]
+}
