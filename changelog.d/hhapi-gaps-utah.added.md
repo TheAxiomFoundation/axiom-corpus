@@ -1,1 +1,1 @@
-Ingest Utah Administrative Code R414-304-9 (Medicaid income deductions), which the household-API encoding queue cites through a Cornell LII copy, from the Office of Administrative Rules eRules rule page.
+Ingest two household-API source documents that the encoding queue cites through Cornell LII copies: Utah Administrative Code R414-304-9 (Medicaid income deductions) from the Office of Administrative Rules eRules rule page, and Mississippi Administrative Code Title 23, Part 103 (Medicaid resources) from the Secretary of State Administrative Code search.

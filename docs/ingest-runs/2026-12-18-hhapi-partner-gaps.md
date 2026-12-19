@@ -242,3 +242,8 @@ The outreach list (120 documents) was checked for free official copies before an
 
 - Utah R414-304-9 was listed as not ingested because the eRules site is a JavaScript application. The rule page `https://adminrules.utah.gov/Rule/975/51/7246/undefined` server-renders the publisher's converted rule HTML, as `us-ut-ssi-state-supplement-rules.yaml` already uses for R414-306-6, so the plain fetcher reads it. The `/api/storage/<file>` download still answers HTTP 500.
 - Ingested: section 9 of R414-304 (Date of Last Change June 19, 2025) as `us-ut/regulation/admin-rules/r414/304/9`, with an anchor range from the section 9 heading to the section 10 heading.
+
+## Mississippi Medicaid rule (2026-12-19-hhapi-ms)
+
+- 23 Miss. Admin. Code Part 103 was listed as not ingested because medicaid.ms.gov timed out. The timeouts came from IPv6; over IPv4 the site answers, and the Division of Medicaid now links its rules to the Secretary of State Administrative Code search.
+- Ingested: Title 23, Part 103 (Resources, last amended 10/29/2025, system number 226) from `https://www.sos.ms.gov/adminsearch/ACCode/00000226c.pdf`, 155 page rows, as `us-ms/regulation/admin-code/00000226c`, the same pattern as Part 104 in the all-states batch. The cited Rule 1.8 is in this file.
