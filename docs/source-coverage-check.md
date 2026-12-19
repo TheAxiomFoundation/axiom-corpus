@@ -1,10 +1,41 @@
 # Design note: a source-coverage check for partial text loss
 
-Status: proposal (2026-10-13). No code. It follows the
+The original proposal (2026-10-13) follows the
 [hollow-root audit](ingest-runs/2026-10-13-hollow-document-root-audit.md), which
 found losses that the release content check
 ([release gate policy](release-gate-policy.md#content-check)) cannot see, and the
 measurements in the [content-check v2 run note](ingest-runs/2026-10-13-content-check-v2.md).
+
+## Run the optional report
+
+Run the usual official document extraction with the additional flag below.
+Use an empty scratch base for a replay. Extraction writes the normal artifacts
+there. The diagnostic appears only in the JSON printed to standard output.
+
+```sh
+uv run axiom-corpus-ingest extract-official-documents \
+  --manifest manifests/us-ma-tafdc-regulations.yaml --version 2026-06-27-ma-tafdc-regulations \
+  --base out/replay --source-coverage > out-report.json
+```
+
+The report uses the measure and source regions from [#863](https://github.com/TheAxiomFoundation/axiom-corpus/pull/863),
+adapted for [#1052](https://github.com/TheAxiomFoundation/axiom-corpus/issues/1052).
+Read `source_coverage.sources` for the region, retained and deliberately dropped
+word counts and up to ten missing passages per source. Unmeasured sources
+are listed separately. For each nonempty region divide `kept_words` by
+`region_words` to get recall. A zero-word region gives no evidence of fidelity.
+
+HTML selectors and anchors, PDF ranges and DOCX markers define the region.
+A wrong selector can exclude an entire passage before measurement. Declared
+PDF headers are excluded. A bare number removed by a generic line filter stays
+in the region because it may be table data. This can also surface page numbers.
+Word table runs are read together for comparison. A difference in word counts
+can reveal a split amount, but equal counts cannot prove correct order,
+punctuation, table associations or the accuracy of a publisher's own number.
+
+Only the optional diagnostic uses these figures. They do not change the CLI
+exit status, locked artifacts, signing or release gates. The thresholds below
+are proposals. The optional report does not trigger them.
 
 ## The gap
 
