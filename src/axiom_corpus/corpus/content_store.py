@@ -283,9 +283,9 @@ def _publish_locked_rename(tmp: Path, target: Path, lock_dir: Path) -> bool:
 class ContentCache:
     """A directory of read-only, write-once objects named by their sha256.
 
-    Objects are verified when written and again the first time this process
-    uses them, so a corrupted object is dropped rather than copied into every
-    checkout.
+    Objects are verified when written and again on every use (before cloning
+    into a checkout), so a corrupted object is dropped rather than copied into
+    every checkout.
     """
 
     def __init__(self, root: Path | None = None):

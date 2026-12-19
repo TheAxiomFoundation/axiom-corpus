@@ -68,6 +68,16 @@ def _has_lock_root_above(path: Path) -> bool:
     return any((directory / LOCK_ROOT).is_dir() for directory in (current, *current.parents))
 
 
+def _mentions_corpus_path(path: Path) -> bool:
+    """True when ``path`` (lexically, via readlink, or after symlink resolution) touches ``data/corpus/``."""
+    marker = f"/{CORPUS_BASE}/"
+    candidates = [os.path.abspath(path), os.path.realpath(path)]
+    if os.path.islink(path):
+        with contextlib.suppress(OSError):
+            candidates.append(os.readlink(path))
+    return any(marker in fold_path(item) for item in candidates)
+
+
 def _verify_locked_file(target: Path, entry: LockEntry) -> None:
     """Refuse a placed locked file whose bytes do not match its lock SHA-256 and size."""
     if destination_state(target, entry, verify=True) != "present":
@@ -1541,41 +1551,53 @@ def fetch_locked_file(path: str | Path) -> bool:
     """
     candidate = Path(path)
     anchor = candidate if candidate.is_absolute() else Path.cwd() / candidate
-    # A present path outside any lock root (both lexically and after symlink
-    # resolution) is read as it is, save a symlinked file at a protected path.
+    # A present path outside any lock root or protected corpus tree (both
+    # lexically and after symlink resolution) is read as it is without spawning git.
     if (
         candidate.exists()
         and _link_holder(anchor) is None
-        and not _has_lock_root_above(Path(os.path.abspath(anchor)))
-        and not _has_lock_root_above(Path(os.path.realpath(anchor)))
+        and (
+            not _mentions_corpus_path(anchor)
+            or (
+                not _has_lock_root_above(Path(os.path.abspath(anchor)))
+                and not _has_lock_root_above(Path(os.path.realpath(anchor)))
+            )
+        )
     ):
         return True
-    plan = _plan([anchor], repo=None, exact=True, widen=not fetch_disabled())
+    plan = _plan([anchor], repo=None, exact=True, spell=True, widen=True)
     unfetchable = _unfetchable(plan)
     if unfetchable:
         raise _unfetchable_error(unfetchable)
     if not plan.tops:
         _verify_witnessed(plan)
-        return False
+        return bool(anchor.exists() and _link_holder(anchor) is None)
     resolver, rel = plan.tops[0].resolver, plan.tops[0].name
     if not _owns(plan, resolver, rel):
         _verify_witnessed(plan)
-        return False
+        return bool(anchor.exists() and _link_holder(anchor) is None)
     if (resolver.repo / rel).is_symlink():
         raise _symlinked_error(rel, resolver.repo / rel)
     entry = resolver.locks.by_path[rel]
-    required_entries = resolver.locks.with_whole_source_dirs([entry])
-    missing = [item for item in required_entries if not _placed(resolver.repo / item.path)]
+    selected = _whole_sources(plan, [(resolver, [entry])], only_absent=False)
+    missing = [
+        (owner, absent_entries)
+        for owner, entries in selected
+        if (absent_entries := [item for item in entries if not _placed(owner.repo / item.path)])
+    ]
     if missing:
         if fetch_disabled():
+            owner, absent_entries = missing[0]
+            first = absent_entries[0].path
             raise CorpusNotMaterializedError(
-                f"{missing[0].path} is locked but absent, and fetching is off ({NO_FETCH_ENV}); "
+                f"{first} is locked but absent, and fetching is off ({NO_FETCH_ENV}); "
                 "reading it as empty would be wrong. Fetch it first."
-                + _link_note(resolver.repo, missing[0].path)
+                + _link_note(owner.repo, first)
             )
-        _place_owned(plan, [(resolver, missing)])
-    for item in required_entries:
-        _verify_locked_file(resolver.repo / item.path, item)
+        _place_owned(plan, missing)
+    for owner, entries in selected:
+        for item in owner.locks.with_whole_source_dirs(entries):
+            _verify_locked_file(owner.repo / item.path, item)
     _verify_witnessed(plan)
     if anchor.exists():
         _verify_same_inode(anchor, resolver.repo / entry.path, str(anchor), entry)
@@ -1602,10 +1624,13 @@ def resolve_corpus_path(path: str | Path, *, repo: Path | None = None) -> Path:
         probe.is_file()
         and not probe.is_symlink()
         # Spelled through no symlink, so it stands nowhere but where it is,
-        # no lock root encloses it, and no source file with siblings to bring.
+        # outside any protected corpus tree or enclosing lock root.
         and os.path.realpath(probe) == absolute
         and f"/{CORPUS_BASE}/sources/" not in fold_path(absolute)
-        and not _has_lock_root_above(Path(absolute))
+        and (
+            f"/{CORPUS_BASE}/" not in fold_path(absolute)
+            or not _has_lock_root_above(Path(absolute))
+        )
     ):
         return probe  # no locks above, nothing to widen, no git call
     # A bare data/corpus path lies in ``repo``; the checkout that names the
@@ -1660,7 +1685,7 @@ def _read_witnesses(
         selection, exact = _scope_directory(anchor, rel, depth), False
     if exact and str(physical) == os.path.normpath(anchor) and not _places_above(anchor, physical):
         return None  # no symlink or enclosing protected place: only its own lock applies
-    plan = _plan([selection], repo=resolver.repo, exact=exact)
+    plan = _plan([selection], repo=resolver.repo, exact=exact, spell=True)
     unfetchable = _unfetchable(plan)
     if unfetchable:
         raise _unfetchable_error(unfetchable)
@@ -1835,19 +1860,25 @@ def materialize_cli_inputs(
     plan = _plan(
         [resolver.repo / path for path in paths] + _scope_paths(resolver.repo, scopes),
         repo=resolver.repo,
+        spell=True,
         widen=True,
     )
     unfetchable = _unfetchable(plan)
     if unfetchable:
         raise _unfetchable_error(unfetchable)
+    selected = _whole_sources(
+        plan, [(owner, list(entries.values())) for owner, entries in plan.owned.values()], only_absent=False
+    )
     missing = [
         (owner, found)
-        for owner, entries in _whole_sources(
-            plan, [(owner, list(entries.values())) for owner, entries in plan.owned.values()], only_absent=False
-        )
+        for owner, entries in selected
         if (found := [entry for entry in entries if not _placed(owner.repo / entry.path)])
     ]
     if not missing:
+        for owner, entries in selected:
+            for entry in owner.locks.with_whole_source_dirs(entries):
+                _verify_locked_file(owner.repo / entry.path, entry)
+        _verify_witnessed(plan)
         return None
     count = sum(len(found) for _owner, found in missing)
     if fetch_disabled():
@@ -1863,9 +1894,14 @@ def materialize_cli_inputs(
         file=sys.stderr,
     )
     try:
-        return _merged(_place_owned(plan, missing))
+        report = _merged(_place_owned(plan, missing))
     except ContentStoreError as exc:
         raise CorpusNotMaterializedError(str(exc)) from exc
+    for owner, entries in selected:
+        for entry in owner.locks.with_whole_source_dirs(entries):
+            _verify_locked_file(owner.repo / entry.path, entry)
+    _verify_witnessed(plan)
+    return report
 
 
 def _selector_scopes(repo: Path, selector: Path) -> list[ScopeKey]:

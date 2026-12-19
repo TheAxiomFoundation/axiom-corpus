@@ -89,14 +89,13 @@ final name in one step, so no reader ever sees partial bytes under an object's
 name, and objects are write-once: no writer replaces an object another
 process is cloning.
 
-A reader hashes each object the first time a process uses it and deletes one
-whose bytes do not match its name; the next fetch replaces it with verified
+A reader hashes each cached object before cloning it into a checkout and deletes
+one whose bytes do not match its name; the next fetch replaces it with verified
 bytes. An object whose size differs from a lock entry's is deleted only if
 its bytes are wrong: a good object stays even when one lock entry is wrong. A writer that
 loses the race to publish checks the object that won, and replaces it if it is
-corrupt. Placing files from a warm cache into a fresh checkout therefore reads
-each object once per process. For a full fetch that is about 15 GB of reads.
-Files already in place are skipped without reading the cache.
+corrupt. Files already in place are also verified against their lock SHA-256
+before being served to loaders.
 
 ### Remote store
 
@@ -414,10 +413,10 @@ directory, so a sparse checkout of the data and locks alone is guarded too.
 With no lock files every one of these does nothing, so the same code runs
 before and after the switch. Once one of them consults the locks, lock files
 that fail to parse make it raise: an invalid lock must not read as "no
-locks". Reading a file that is already present does not consult the locks, so
-`load_provisions` on a present file does not notice a broken lock; source
-files are the exception, since they check their siblings, and so is a
-symlinked file at a protected path (below). `corpus`
+locks". Reading a present file under a protected corpus path in a locked
+checkout verifies its bytes against every applicable lock SHA-256 before
+returning; paths outside any protected corpus tree or lock root still return
+immediately with no git call. `corpus`
 commands, the test session and CI read every lock first. Paths resolve
 through every spelling of a checkout (a symlink to it, `/tmp` for
 `/private/tmp`, a case variant on APFS, the `/System/Volumes/Data` firmlink),

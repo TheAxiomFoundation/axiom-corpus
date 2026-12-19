@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+
 from axiom_corpus.corpus import corpus_cli
 from axiom_corpus.corpus import resolver as resolver_module
 from axiom_corpus.corpus.cli import main as cli_main
@@ -21,6 +23,7 @@ from axiom_corpus.corpus.corpus_locks import (
     LockEntry,
     write_lock,
 )
+from axiom_corpus.corpus.io import load_provisions
 from axiom_corpus.corpus.resolver import (
     CorpusNotMaterializedError,
     CorpusResolver,
@@ -34,8 +37,8 @@ PROV = "data/corpus/provisions/nz/statute/2026-07-10.jsonl"
 ACT = "data/corpus/sources/nz/statute/2026-07-10/official/act.html"
 SIBLING = "data/corpus/sources/nz/statute/2026-07-10/official/notes.html"
 
-PROV_ORIG = b'{"citation_path":"nz/statute/1","body":"v1"}\n'
-PROV_SWAP = b'{"citation_path":"nz/statute/1","body":"v9"}\n'
+PROV_ORIG = b'{"jurisdiction":"nz","document_class":"statute","citation_path":"nz/statute/1","body":"v1"}\n'
+PROV_SWAP = b'{"jurisdiction":"nz","document_class":"statute","citation_path":"nz/statute/1","body":"v9"}\n'
 ACT_ORIG = b"<html><body>official act v1</body></html>\n"
 ACT_SWAP = b"<html><body>official act v9</body></html>\n"
 SIBLING_ORIG = b"<html><body>notes v1</body></html>\n"
@@ -70,16 +73,27 @@ def _swap_preserving_size_and_mtime(path: Path, replacement: bytes) -> None:
     os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
 
 
-def _init_locked_repo(tmp_path: Path, monkeypatch) -> tuple[Path, CorpusLock, _MemorySource]:
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=repo, check=True)
-    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=repo, check=True)
-    subprocess.run(["git", "config", "user.name", "Test User"], cwd=repo, check=True)
-    (repo / ".gitignore").write_text("data/\n")
-    subprocess.run(["git", "add", ".gitignore"], cwd=repo, check=True)
-    subprocess.run(["git", "commit", "-q", "-m", "seed"], cwd=repo, check=True)
+def _reset_resolver_state(tmp_path: Path, monkeypatch, source: _MemorySource) -> None:
+    monkeypatch.setattr(resolver_module, "_RESOLVERS", {})
+    resolver_module._repo_root_for_dir.cache_clear()
+    resolver_module._holds_git.cache_clear()
+    monkeypatch.setenv("AXIOM_CORPUS_CACHE", str(tmp_path / "cache"))
+    monkeypatch.setattr(CorpusResolver, "sources", property(lambda _self: [source]))
 
+
+def _init_git_repo(path: Path) -> Path:
+    path.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.name", "Test User"], cwd=path, check=True)
+    (path / ".gitignore").write_text("data/\n")
+    subprocess.run(["git", "add", ".gitignore"], cwd=path, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "seed"], cwd=path, check=True)
+    return path
+
+
+def _init_locked_repo(tmp_path: Path, monkeypatch) -> tuple[Path, CorpusLock, _MemorySource]:
+    repo = _init_git_repo(tmp_path / "repo")
     files = {PROV: PROV_ORIG, ACT: ACT_ORIG, SIBLING: SIBLING_ORIG}
     entries = tuple(
         LockEntry(path=rel, sha256=_sha(body), size=len(body))
@@ -87,9 +101,9 @@ def _init_locked_repo(tmp_path: Path, monkeypatch) -> tuple[Path, CorpusLock, _M
     )
     lock = CorpusLock(
         jurisdiction="nz",
-        doc_class="statute",
+        document_class="statute",
         version="2026-07-10",
-        entries=entries,
+        files=entries,
     )
     write_lock(repo, lock)
     for rel, body in files.items():
@@ -98,23 +112,21 @@ def _init_locked_repo(tmp_path: Path, monkeypatch) -> tuple[Path, CorpusLock, _M
         target.write_bytes(body)
 
     source = _MemorySource({_sha(body): body for body in files.values()})
-    cache = ContentCache(tmp_path / "cache")
-    resolver_module.clear_resolver_cache()
-    monkeypatch.setattr(resolver_module, "_default_sources", lambda _repo: [source])
-    monkeypatch.setattr(resolver_module, "_default_cache", lambda: cache)
+    _reset_resolver_state(tmp_path, monkeypatch, source)
     return repo, lock, source
 
 
-def test_rejects_same_name_swap_in_resolve_require_and_fetch_locked(
+def test_rejects_same_name_swap_in_resolve_require_io_and_fetch_locked(
     tmp_path: Path, monkeypatch
 ) -> None:
     repo, _lock, _source = _init_locked_repo(tmp_path, monkeypatch)
 
-    # Clean locked files pass resolve, resolve_corpus_path, require_materialized, fetch_locked_file.
+    # Clean locked files pass resolve, resolve_corpus_path, require_materialized, fetch_locked_file, and io.load_provisions.
     assert resolve_corpus_path(repo / PROV) == repo / PROV
     assert resolve_corpus_path(repo / ACT) == repo / ACT
     require_materialized([repo / "data/corpus/provisions/nz"])
     assert fetch_locked_file(repo / PROV) is True
+    assert load_provisions(repo / PROV)[0].citation_path == "nz/statute/1"
 
     # Equal-length same-name swap with preserved mtime on a provision file fails closed everywhere.
     _swap_preserving_size_and_mtime(repo / PROV, PROV_SWAP)
@@ -126,6 +138,8 @@ def test_rejects_same_name_swap_in_resolve_require_and_fetch_locked(
         require_materialized([repo / "data/corpus/provisions/nz"])
     with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
         fetch_locked_file(repo / PROV)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        load_provisions(repo / PROV)
 
     # ensure_corpus_paths reports the equal-length swap in report.modified by default.
     report = ensure_corpus_paths([repo / PROV], repo=repo)
@@ -181,8 +195,6 @@ def test_rejects_same_name_swap_of_reused_content_cache_object(tmp_path: Path) -
 def test_corpus_fetch_verify_fails_on_modified_equal_length_file(
     tmp_path: Path, monkeypatch, capsys
 ) -> None:
-    import json
-
     repo, _lock, source = _init_locked_repo(tmp_path, monkeypatch)
     cache = ContentCache(tmp_path / "cache")
     monkeypatch.setattr(corpus_cli, "_sources", lambda *_a, **_kw: [source])
@@ -206,17 +218,6 @@ def test_corpus_fetch_verify_fails_on_modified_equal_length_file(
     assert (repo / PROV).read_bytes() == PROV_ORIG
 
 
-def _init_git_repo(path: Path) -> Path:
-    path.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=path, check=True)
-    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=path, check=True)
-    subprocess.run(["git", "config", "user.name", "Test User"], cwd=path, check=True)
-    (path / ".gitignore").write_text("data/\n")
-    subprocess.run(["git", "add", ".gitignore"], cwd=path, check=True)
-    subprocess.run(["git", "commit", "-q", "-m", "seed"], cwd=path, check=True)
-    return path
-
-
 def test_witnessed_symlinked_checkout_lazy_fetch_and_sibling_tamper(
     tmp_path: Path, monkeypatch
 ) -> None:
@@ -230,9 +231,9 @@ def test_witnessed_symlinked_checkout_lazy_fetch_and_sibling_tamper(
         donor,
         CorpusLock(
             jurisdiction="nz",
-            doc_class="statute",
+            document_class="statute",
             version="2026-07-10",
-            entries=tuple(
+            files=tuple(
                 LockEntry(path=rel, sha256=_sha(body), size=len(body))
                 for rel, body in sorted(donor_files.items())
             ),
@@ -242,9 +243,9 @@ def test_witnessed_symlinked_checkout_lazy_fetch_and_sibling_tamper(
         witness,
         CorpusLock(
             jurisdiction="nz",
-            doc_class="statute",
+            document_class="statute",
             version="2026-07-10",
-            entries=tuple(
+            files=tuple(
                 LockEntry(path=rel, sha256=_sha(body), size=len(body))
                 for rel, body in sorted(witness_files.items())
             ),
@@ -256,10 +257,7 @@ def test_witnessed_symlinked_checkout_lazy_fetch_and_sibling_tamper(
     (witness / "data/corpus").symlink_to(donor / "data/corpus", target_is_directory=True)
 
     source = _MemorySource({_sha(body): body for body in witness_files.values()})
-    cache = ContentCache(tmp_path / "cache")
-    resolver_module.clear_resolver_cache()
-    monkeypatch.setattr(resolver_module, "_default_sources", lambda _repo: [source])
-    monkeypatch.setattr(resolver_module, "_default_cache", lambda: cache)
+    _reset_resolver_state(tmp_path, monkeypatch, source)
 
     # 1. Lazy fetch through a witnessing symlinked checkout must materialize into donor
     #    before verifying witnessed locks (rather than failing on the not-yet-placed file).
@@ -273,7 +271,7 @@ def test_witnessed_symlinked_checkout_lazy_fetch_and_sibling_tamper(
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(body)
 
-    assert resolve_corpus_path(witness / ACT) == witness / ACT
+    assert resolve_corpus_path(witness / ACT) == donor / ACT
     assert fetch_locked_file(witness / ACT) is True
     require_materialized([witness / ACT])
 
@@ -288,10 +286,12 @@ def test_witnessed_symlinked_checkout_lazy_fetch_and_sibling_tamper(
         resolve_corpus_path(witness / ACT)
 
 
-def test_require_materialized_rejects_distinct_inode_on_spelled_path(
+def test_require_materialized_and_fetch_locked_reject_distinct_inode(
     tmp_path: Path, monkeypatch
 ) -> None:
     repo, _lock, _source = _init_locked_repo(tmp_path, monkeypatch)
     monkeypatch.setattr(os.path, "samefile", lambda _a, _b: False)
     with pytest.raises(CorpusNotMaterializedError, match="keeps it apart"):
         require_materialized([repo / PROV])
+    with pytest.raises(CorpusNotMaterializedError, match="keeps it apart"):
+        fetch_locked_file(repo / PROV)
