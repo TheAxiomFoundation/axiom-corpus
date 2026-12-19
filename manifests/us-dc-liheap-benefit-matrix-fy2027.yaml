@@ -1,0 +1,24 @@
+version: 2026-12-18-liheap-benefit-matrix-fy2027
+documents:
+- source_id: us-dc-liheap-doee-liheap-benefit-matrix-fy2027
+  jurisdiction: us-dc
+  document_class: policy
+  title: District of Columbia DOEE FY 2027 LIHEAP Benefit Matrix (Regular Benefits Table)
+  source_url: https://doee.dc.gov/sites/default/files/dc/sites/doee/documents/DC%20DOEE%20-%20FY27%20LIHEAP%20Benefit%20Matrix_9.29.26.docx
+  source_format: docx
+  source_as_of: '2026-12-18'
+  expression_date: '2026-09-29'
+  citation_path: us-dc/policy/doee/liheap-benefit-matrix/fy2027
+  extraction:
+    docx_run_join: exact
+  metadata:
+    primary_source: true
+    source_authority: District of Columbia Department of Energy and Environment
+    document_subtype: plan_attachment_benefit_matrix_docx
+    program: LIHEAP
+    state: DC
+    fiscal_year: '2027'
+    publisher_index_url: https://doee.dc.gov/liheap
+    discovered_via: rulespec-us issue 1278, checked against DOEE's LIHEAP attachments
+    extraction_granularity: null
+    expression_date_note: Date on the DOEE attachment link. No determination of legal effect.
