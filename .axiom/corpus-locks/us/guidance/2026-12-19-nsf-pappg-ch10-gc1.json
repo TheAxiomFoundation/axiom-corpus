@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-19-nsf-pappg-ch10-gc1",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-19-nsf-pappg-ch10-gc1.json", "sha256": "226aebaf80316244bce28009a9f1a39289c93a6f8daaad030d8d9dc85a5150bb", "size": 329},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-19-nsf-pappg-ch10-gc1.json", "sha256": "8d2827358df5d54681e766bafc29d71e6b3353a0ad04103aa482a4ae0a90aebb", "size": 62855},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-19-nsf-pappg-ch10-gc1.jsonl", "sha256": "998bc3e296ff46e7b52e035865f33d1e4386c67b7d9ff756706eb41f9988c16a", "size": 248594},
+    {"path": "data/corpus/sources/us/guidance/2026-12-19-nsf-pappg-ch10-gc1/official-documents/nsf-gc-1-2026-07-31.pdf", "sha256": "75e1f12ea35f58776046c14aa2044d823a00c559c5af510b0e478ea48a8d4652", "size": 501892},
+    {"path": "data/corpus/sources/us/guidance/2026-12-19-nsf-pappg-ch10-gc1/official-documents/nsf-pappg-24-1-chapter-x.html", "sha256": "6bcfc5cbdc03112be102ed5858c14580a4c44e64cc074c7bc3b02ccfd0cf07f7", "size": 92663}
+  ]
+}
