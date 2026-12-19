@@ -79,15 +79,23 @@ def _verify_locked_file(target: Path, entry: LockEntry) -> None:
 
 
 def _verify_witnessed(plan: _Plan) -> None:
-    """Verify every witnessed lock entry (deduplicating identical hashes on the same file)."""
-    checked: set[tuple[Path, str, str, int]] = set()
+    """Verify every witnessed lock entry (and source-directory siblings) per holder."""
+    by_holder: dict[Path, tuple[CorpusResolver, list[LockEntry]]] = {}
     for places in plan.witnessed.values():
         for place in places:
-            key = (place.holder.repo, place.entry.path, place.entry.sha256, place.entry.size)
+            by_holder.setdefault(place.holder.repo, (place.holder, []))[1].append(place.entry)
+    checked: set[tuple[Path, str, str, int]] = set()
+    for holder, entries in by_holder.values():
+        for entry in holder.locks.with_whole_source_dirs(entries):
+            key = (holder.repo, entry.path, entry.sha256, entry.size)
             if key in checked:
                 continue
             checked.add(key)
-            _verify_locked_file(place.holder.repo / place.entry.path, place.entry)
+            locked_path = holder.repo / entry.path
+            _verify_locked_file(locked_path, entry)
+            for here in plan.spelled.get((holder.repo, entry.path), ()):
+                if here.exists():
+                    _verify_same_inode(here, locked_path, str(here), entry)
 
 
 def _verify_same_inode(target: Path, locked_path: Path, rel: str, entry: LockEntry) -> None:
@@ -487,7 +495,6 @@ class CorpusResolver:
         self.workers = workers
         self._locks: LockSet | None = None
         self._lock = threading.Lock()
-        self._complete_source_scopes: set[ScopeKey] = set()
 
     @property
     def locks(self) -> LockSet:
@@ -1414,7 +1421,7 @@ def ensure_corpus_paths(paths: Iterable[str | Path], *, repo: Path | None = None
     name goes to the checkout that does. With fetching disabled, locked files
     that are absent raise instead.
     """
-    plan = _plan(list(paths), repo=repo, widen=not fetch_disabled())
+    plan = _plan(list(paths), repo=repo, spell=True, widen=not fetch_disabled())
     if fetch_disabled():
         _require(plan, fetch=False)
         return FetchReport()
@@ -1486,7 +1493,7 @@ def require_materialized(
     that applies to a path counts (see the selections above), and ``repo``
     is taken as ``ensure_corpus_paths`` takes it. No-op without lock files.
     """
-    _require(_plan(list(paths), repo=repo, widen=fetch and not fetch_disabled()), fetch=fetch)
+    _require(_plan(list(paths), repo=repo, spell=True, widen=fetch and not fetch_disabled()), fetch=fetch)
 
 
 def _require(plan: _Plan, *, fetch: bool) -> None:
@@ -1510,7 +1517,11 @@ def _require(plan: _Plan, *, fetch: bool) -> None:
             )
     for resolver, entries in plan.owned.values():
         for entry in resolver.locks.with_whole_source_dirs(list(entries.values())):
-            _verify_locked_file(resolver.repo / entry.path, entry)
+            locked_path = resolver.repo / entry.path
+            _verify_locked_file(locked_path, entry)
+            for here in plan.spelled.get((resolver.repo, entry.path), ()):
+                if here.exists():
+                    _verify_same_inode(here, locked_path, str(here), entry)
     _verify_witnessed(plan)
 
 
@@ -1543,11 +1554,12 @@ def fetch_locked_file(path: str | Path) -> bool:
     unfetchable = _unfetchable(plan)
     if unfetchable:
         raise _unfetchable_error(unfetchable)
-    _verify_witnessed(plan)
     if not plan.tops:
+        _verify_witnessed(plan)
         return False
     resolver, rel = plan.tops[0].resolver, plan.tops[0].name
     if not _owns(plan, resolver, rel):
+        _verify_witnessed(plan)
         return False
     if (resolver.repo / rel).is_symlink():
         raise _symlinked_error(rel, resolver.repo / rel)
@@ -1564,8 +1576,9 @@ def fetch_locked_file(path: str | Path) -> bool:
         _place_owned(plan, [(resolver, missing)])
     for item in required_entries:
         _verify_locked_file(resolver.repo / item.path, item)
-    if entry.path != rel and anchor.exists():
-        _verify_same_inode(anchor, resolver.repo / entry.path, rel, entry)
+    _verify_witnessed(plan)
+    if anchor.exists():
+        _verify_same_inode(anchor, resolver.repo / entry.path, str(anchor), entry)
     # A spelling taken for the locked file (``DATA/corpus/...`` on APFS) must
     # now reach it; on a filesystem misjudged as merging the two, it does not.
     return anchor.exists()
@@ -1612,44 +1625,39 @@ def resolve_corpus_path(path: str | Path, *, repo: Path | None = None) -> Path:
     else:
         found = resolver.resolve(spelled)
     if witnesses is not None:
-        unplaced = _unfetchable(witnesses[0], recheck=True)
+        unplaced = _unfetchable(witnesses, recheck=True)
         if unplaced:
             raise _unfetchable_error(unplaced)
-        if witnesses[1] is not None:
-            _WITNESSED_SOURCE_DIRS.add(witnesses[1])
+        for other_owner, entries in witnesses.owned.values():
+            if other_owner is resolver:
+                continue
+            for item in other_owner.locks.with_whole_source_dirs(list(entries.values())):
+                _verify_locked_file(other_owner.repo / item.path, item)
+        _verify_witnessed(witnesses)
     if found is None:
         raise CorpusNotMaterializedError(f"{path} does not exist")
     return found
 
 
-# Spelled sources directories whose every applicable lock was found satisfied
-# once; like ``CorpusResolver._complete_source_scopes``, checked once per process.
-_WITNESSED_SOURCE_DIRS: set[str] = set()
-
-
 def _read_witnesses(
     anchor: Path, physical: Path, resolver: CorpusResolver | None, rel: str | None
-) -> tuple[_Plan, str | None] | None:
+) -> _Plan | None:
     """Refuse a read of the absolute ``anchor`` (realpath ``physical``, ``rel`` in
     ``resolver``'s checkout) that a lock that applies says no fetch completes.
 
     A source file counts with its scope's whole sources directory, as
-    ``CorpusResolver.resolve`` fetches it. Returns the plan, and the directory
-    to remember once the read succeeds, for a check after the read; None
-    when there is nothing to check.
+    ``CorpusResolver.resolve`` fetches it. Returns the plan for verification
+    after the read, or None when no other lock applies.
     """
     if resolver is None or rel is None:
         return None  # no checkout names it, so it stands at no protected place
-    selection, exact, remember = anchor, True, None
+    selection, exact = anchor, True
     depth = len(rel.split("/")) - 6  # below data/corpus/sources/<j>/<dc>/<v>
     # Folded, so a scope spelled in another case (``.../NZ/...``) is still a
     # scope: its directory is planned below, under every lock that applies.
     folded = fold_path(rel)
     if scope_for_path(folded) is not None and folded.startswith(f"{CORPUS_BASE}/sources/") and depth >= 1:
         selection, exact = _scope_directory(anchor, rel, depth), False
-        remember = str(selection)
-        if remember in _WITNESSED_SOURCE_DIRS:
-            return None
     if exact and str(physical) == os.path.normpath(anchor) and not _places_above(anchor, physical):
         return None  # no symlink or enclosing protected place: only its own lock applies
     plan = _plan([selection], repo=resolver.repo, exact=exact)
@@ -1668,10 +1676,9 @@ def _read_witnesses(
                 + _link_note(owner.repo, found[0].path)
             )
         _place_owned(plan, others)
-    if plan.witnessed:
-        return plan, remember
-    if remember is not None:
-        _WITNESSED_SOURCE_DIRS.add(remember)  # no other lock applies: nothing to recheck
+    has_other_owned = any(owner is not resolver for owner, _entries in plan.owned.values())
+    if plan.witnessed or has_other_owned:
+        return plan
     return None
 
 

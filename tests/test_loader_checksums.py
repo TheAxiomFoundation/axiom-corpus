@@ -204,3 +204,94 @@ def test_corpus_fetch_verify_fails_on_modified_equal_length_file(
     # --force --verify restores the locked bytes and exits 0.
     assert cli_main(["corpus", "fetch", "--repo", str(repo), "--all", "--force", "--verify"]) == 0
     assert (repo / PROV).read_bytes() == PROV_ORIG
+
+
+def _init_git_repo(path: Path) -> Path:
+    path.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["git", "init", "-q", "-b", "main"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=path, check=True)
+    subprocess.run(["git", "config", "user.name", "Test User"], cwd=path, check=True)
+    (path / ".gitignore").write_text("data/\n")
+    subprocess.run(["git", "add", ".gitignore"], cwd=path, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "seed"], cwd=path, check=True)
+    return path
+
+
+def test_witnessed_symlinked_checkout_lazy_fetch_and_sibling_tamper(
+    tmp_path: Path, monkeypatch
+) -> None:
+    donor = _init_git_repo(tmp_path / "donor")
+    witness = _init_git_repo(tmp_path / "witness")
+
+    donor_files = {PROV: PROV_ORIG, ACT: ACT_ORIG}
+    witness_files = {PROV: PROV_ORIG, ACT: ACT_ORIG, SIBLING: SIBLING_ORIG}
+
+    write_lock(
+        donor,
+        CorpusLock(
+            jurisdiction="nz",
+            doc_class="statute",
+            version="2026-07-10",
+            entries=tuple(
+                LockEntry(path=rel, sha256=_sha(body), size=len(body))
+                for rel, body in sorted(donor_files.items())
+            ),
+        ),
+    )
+    write_lock(
+        witness,
+        CorpusLock(
+            jurisdiction="nz",
+            doc_class="statute",
+            version="2026-07-10",
+            entries=tuple(
+                LockEntry(path=rel, sha256=_sha(body), size=len(body))
+                for rel, body in sorted(witness_files.items())
+            ),
+        ),
+    )
+
+    (donor / "data/corpus").mkdir(parents=True, exist_ok=True)
+    (witness / "data").mkdir(parents=True, exist_ok=True)
+    (witness / "data/corpus").symlink_to(donor / "data/corpus", target_is_directory=True)
+
+    source = _MemorySource({_sha(body): body for body in witness_files.values()})
+    cache = ContentCache(tmp_path / "cache")
+    resolver_module.clear_resolver_cache()
+    monkeypatch.setattr(resolver_module, "_default_sources", lambda _repo: [source])
+    monkeypatch.setattr(resolver_module, "_default_cache", lambda: cache)
+
+    # 1. Lazy fetch through a witnessing symlinked checkout must materialize into donor
+    #    before verifying witnessed locks (rather than failing on the not-yet-placed file).
+    assert not (donor / PROV).exists()
+    assert fetch_locked_file(witness / PROV) is True
+    assert (donor / PROV).read_bytes() == PROV_ORIG
+
+    # 2. Place ACT and SIBLING in donor; witness locks both while donor locks only ACT.
+    for rel, body in ((ACT, ACT_ORIG), (SIBLING, SIBLING_ORIG)):
+        target = donor / rel
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(body)
+
+    assert resolve_corpus_path(witness / ACT) == witness / ACT
+    assert fetch_locked_file(witness / ACT) is True
+    require_materialized([witness / ACT])
+
+    # Equal-length swap on the witnessed sibling must fail closed across all entrypoints,
+    # including a repeated resolve_corpus_path() call in the same process.
+    _swap_preserving_size_and_mtime(donor / SIBLING, SIBLING_SWAP)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        fetch_locked_file(witness / ACT)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        require_materialized([witness / ACT])
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        resolve_corpus_path(witness / ACT)
+
+
+def test_require_materialized_rejects_distinct_inode_on_spelled_path(
+    tmp_path: Path, monkeypatch
+) -> None:
+    repo, _lock, _source = _init_locked_repo(tmp_path, monkeypatch)
+    monkeypatch.setattr(os.path, "samefile", lambda _a, _b: False)
+    with pytest.raises(CorpusNotMaterializedError, match="keeps it apart"):
+        require_materialized([repo / PROV])
