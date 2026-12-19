@@ -1,0 +1,38 @@
+# Household-API partner demand gaps: Utah Admin. Code R414-304-9, which the encoding queue cites through a Cornell LII copy. Taken from the Office of Administrative Rules eRules rule page, as us-ut-ssi-state-supplement-rules.yaml does for R414-306-6. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-19-hhapi-ut
+documents:
+- source_id: ut-admin-rules-r414-304-9-current
+  jurisdiction: us-ut
+  document_class: regulation
+  title: 'Utah Administrative Code R414-304-9: Aged, Blind and Disabled Non-Institutional Medicaid and Medically Needy Family, Pregnant Woman and Child Non-Institutional Medicaid Income Deductions'
+  source_url: https://adminrules.utah.gov/Rule/975/51/7246/undefined
+  source_format: html
+  source_as_of: '2026-12-19'
+  expression_date: '2025-06-19'
+  citation_path: us-ut/regulation/admin-rules/r414/304
+  extraction:
+    segmentation: anchor_range
+    html_content_selector: div[class$='_ruleHtml']
+    html_start_selector: div.awdiv:has(> span.awtext1:-soup-contains("R414-304-9."))
+    html_stop_selector: div.awdiv:has(> span.awtext1:-soup-contains("R414-304-10."))
+    section_label: '9'
+    section_heading: R414-304-9. Aged, Blind and Disabled Non-Institutional Medicaid and Medically Needy Family, Pregnant Woman and Child Non-Institutional Medicaid Income Deductions.
+  metadata:
+    primary_source: true
+    source_authority: Utah Office of Administrative Rules
+    document_subtype: administrative_code_rule_section
+    state: UT
+    rule_id: 975
+    rule_version_id: 7246
+    rule_type_id: 51
+    reference_number: R414-304
+    rule_title: Income and Budgeting
+    effective_date: '2025-06-19'
+    agency: Health and Human Services
+    program_name: Integrated Healthcare
+    official_rule_route: https://adminrules.utah.gov/Rule/975/51/7246/undefined
+    source_family: hhapi-partner-gaps
+    cited_url: https://law.cornell.edu/regulations/utah/utah-admin-code-r414-304-9
+    discovered_via: official replacement for a secondary copy on the household-API outreach list
+    route_note: The rule page server-renders the publisher's converted rule HTML (Aspose div.awdiv / span.awtext1); the trailing /undefined segment is required. The /api/storage/<file> download answers HTTP 500, so no file route is used. Date of Last Change on the page is June 19, 2025.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

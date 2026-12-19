@@ -1,0 +1,1 @@
+Ingest Utah Administrative Code R414-304-9 (Medicaid income deductions), which the household-API encoding queue cites through a Cornell LII copy, from the Office of Administrative Rules eRules rule page.
