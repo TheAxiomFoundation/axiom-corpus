@@ -2617,15 +2617,21 @@ def _extract_labeled_pdf_section_blocks(
 def _extract_docx_blocks(
     content: bytes, *, extraction: dict[str, Any] | None
 ) -> tuple[_DocumentBlock, ...]:
+    join = (extraction or {}).get("docx_run_join", "spaced")
+    if join not in ("spaced", "exact"):
+        raise ValueError("docx_run_join must be 'spaced' or 'exact'")
+    exact = join == "exact"
     if (extraction or {}).get("segmentation") == "styled_labeled_sections":
         return _extract_styled_labeled_docx_section_blocks(
             content,
             extraction=extraction or {},
+            exact=exact,
         )
     if (extraction or {}).get("segmentation") == "labeled_sections":
         return _extract_labeled_docx_section_blocks(
             content,
             extraction=extraction or {},
+            exact=exact,
         )
     with zipfile.ZipFile(BytesIO(content)) as document:
         xml = document.read("word/document.xml")
@@ -2655,7 +2661,7 @@ def _extract_docx_blocks(
 
     for child in body:
         if child.tag == _word_tag("p"):
-            text = _docx_paragraph_text(child)
+            text = _docx_paragraph_text(child, exact=exact)
             if not text:
                 continue
             if _docx_paragraph_is_heading(child):
@@ -2664,7 +2670,7 @@ def _extract_docx_blocks(
             else:
                 parts.append(text)
         elif child.tag == _word_tag("tbl"):
-            table_text = _docx_table_text(child)
+            table_text = _docx_table_text(child, exact=exact)
             if table_text:
                 parts.append(table_text)
     flush()
@@ -2991,7 +2997,7 @@ def _require_start_marker(started: bool, pattern: object, *, context: str) -> No
 
 
 def _extract_labeled_docx_section_blocks(
-    content: bytes, *, extraction: dict[str, Any]
+    content: bytes, *, extraction: dict[str, Any], exact: bool
 ) -> tuple[_DocumentBlock, ...]:
     """Extract DOCX documents whose provisions begin with stable labels."""
     heading_pattern = extraction.get("section_heading_pattern")
@@ -3042,7 +3048,7 @@ def _extract_labeled_docx_section_blocks(
         current_heading = None
         current_body = []
 
-    for line in _docx_lines(content):
+    for line in _docx_lines(content, exact=exact):
         if not started:
             if start_after_re is not None and start_after_re.search(line):
                 started = True
@@ -3077,7 +3083,7 @@ _STYLED_LABELED_CONTINUATION_SUFFIX = r"\s*\((?:Continued|Cont\.)\)\s*$"
 
 
 def _extract_styled_labeled_docx_section_blocks(
-    content: bytes, *, extraction: dict[str, Any]
+    content: bytes, *, extraction: dict[str, Any], exact: bool
 ) -> tuple[_DocumentBlock, ...]:
     """Extract DOCX sections that start at Word heading-styled paragraphs.
 
@@ -3150,7 +3156,7 @@ def _extract_styled_labeled_docx_section_blocks(
         if stopped:
             break
         if child.tag == _word_tag("p"):
-            text = _docx_paragraph_text(child)
+            text = _docx_paragraph_text(child, exact=exact)
             if not text:
                 continue
             if not started:
@@ -3197,7 +3203,7 @@ def _extract_styled_labeled_docx_section_blocks(
         elif child.tag == _word_tag("tbl"):
             if not started or current_label is None:
                 continue
-            table_text = _docx_table_text(child)
+            table_text = _docx_table_text(child, exact=exact)
             rows = [row for row in table_text.splitlines() if row and keep_line(row)]
             if rows:
                 sections[current_label]["body"].append("\n".join(rows))
@@ -3222,7 +3228,7 @@ def _extract_styled_labeled_docx_section_blocks(
     return tuple(blocks)
 
 
-def _docx_lines(content: bytes) -> tuple[str, ...]:
+def _docx_lines(content: bytes, *, exact: bool) -> tuple[str, ...]:
     with zipfile.ZipFile(BytesIO(content)) as document:
         xml = document.read("word/document.xml")
     root = ElementTree.fromstring(xml)
@@ -3232,11 +3238,11 @@ def _docx_lines(content: bytes) -> tuple[str, ...]:
     lines: list[str] = []
     for child in body:
         if child.tag == _word_tag("p"):
-            text = _docx_paragraph_text(child)
+            text = _docx_paragraph_text(child, exact=exact)
             if text:
                 lines.append(text)
         elif child.tag == _word_tag("tbl"):
-            table_text = _docx_table_text(child)
+            table_text = _docx_table_text(child, exact=exact)
             if table_text:
                 lines.extend(line for line in table_text.splitlines() if line)
     return tuple(lines)
@@ -3263,15 +3269,17 @@ def _docx_paragraph_is_heading(paragraph: ElementTree.Element) -> bool:
     return normalized.startswith("heading") or normalized in {"title", "subtitle"}
 
 
-def _docx_paragraph_text(paragraph: ElementTree.Element) -> str:
-    return _normalize_text("".join(_docx_text_chunks(paragraph)))
+def _docx_paragraph_text(paragraph: ElementTree.Element, *, exact: bool) -> str:
+    return _normalize_text("".join(_docx_text_chunks(paragraph, exact=exact)))
 
 
-def _docx_table_text(table: ElementTree.Element) -> str:
+def _docx_table_text(table: ElementTree.Element, *, exact: bool) -> str:
+    # Older manifests and their signed rebuilds expect a space between runs.
+    separator = "" if exact else " "
     rows: list[str] = []
     for row in table.findall("w:tr", _WORD_NS):
         cells = [
-            _normalize_text("".join(_docx_text_chunks(cell)))
+            _normalize_text(separator.join(_docx_text_chunks(cell, exact=exact)))
             for cell in row.findall("w:tc", _WORD_NS)
         ]
         cells = [cell for cell in cells if cell]
@@ -3280,19 +3288,47 @@ def _docx_table_text(table: ElementTree.Element) -> str:
     return "\n".join(rows)
 
 
-def _docx_text_chunks(node: ElementTree.Element) -> tuple[str, ...]:
+# Word can store legacy glyph positions with the F000 offset. Decode only
+# known font/code pairs. https://www.unicode.org/Public/MAPPINGS/VENDORS/ADOBE/symbol.txt
+_DOCX_SYMBOLS = {
+    "symbol": {0x2D: "−", 0xA3: "≤", 0xB3: "≥", 0xB7: "•", 0xB9: "≠"},
+    "wingdings": {0xFC: "✓", 0xFE: "☑"},
+}
+
+
+def _docx_symbol(node: ElementTree.Element) -> str:
+    font = node.get(_word_tag("font"), "").strip()
+    code = node.get(_word_tag("char"), "").strip()
+    if re.fullmatch("[0-9a-fA-F]{2,4}", code):
+        value = int(code, 16)
+        if 0xF000 <= value <= 0xF0FF:
+            value -= 0xF000
+        glyph = _DOCX_SYMBOLS.get(font.casefold(), {}).get(value)
+        if glyph is not None:
+            return glyph
+    # An unresolved private-use glyph must not silently join the numbers around it.
+    marker = f"[w:sym font={font!r} char={code!r}]"
+    warnings.warn(f"Unmapped Word symbol {marker}", stacklevel=2)
+    return marker
+
+
+def _docx_text_chunks(node: ElementTree.Element, *, exact: bool) -> tuple[str, ...]:
     chunks: list[str] = []
     for descendant in node.iter():
-        if descendant.tag == _word_tag("t") and descendant.text:
+        tag = descendant.tag
+        if tag == _word_tag("t") and descendant.text:
             chunks.append(descendant.text)
-        elif descendant.tag == _word_tag("p") and chunks:
-            # Runs can split a word or amount. Only separate paragraphs, including
-            # those in adjacent cells of a nested table.
-            chunks.append(" ")
-        elif descendant.tag == _word_tag("tab"):
+        elif tag == _word_tag("tab") or (exact and tag == _word_tag("ptab")):
             chunks.append("\t")
-        elif descendant.tag == _word_tag("br"):
+        elif tag == _word_tag("br") or (exact and tag == _word_tag("cr")):
             chunks.append("\n")
+        elif exact and tag == _word_tag("p") and chunks:
+            # Includes adjacent cells of a nested table.
+            chunks.append(" ")
+        elif exact and tag == _word_tag("noBreakHyphen"):
+            chunks.append("‑")
+        elif exact and tag == _word_tag("sym"):
+            chunks.append(_docx_symbol(descendant))
     return tuple(chunks)
 
 

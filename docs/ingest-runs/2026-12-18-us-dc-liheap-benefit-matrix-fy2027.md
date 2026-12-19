@@ -3,8 +3,10 @@
 [DOEE](https://doee.dc.gov/liheap) links the [September 29, 2026 attachment](https://doee.dc.gov/sites/default/files/dc/sites/doee/documents/DC%20DOEE%20-%20FY27%20LIHEAP%20Benefit%20Matrix_9.29.26.docx).
 The attachment date identifies the document revision. Keep FY2026 separately.
 The FY2027 document and its one text block give two inventory records.
-Use a checkout that includes the Word table fix in #1071. Without it the
-Step 1 amounts have extra spaces even when record coverage is complete.
+The FY2027 manifest opts into `extraction.docx_run_join: exact` from #1071.
+This preserves amounts split across formatting runs in the Word tables.
+Default spacing breaks all six Step 1 limits even when citation coverage
+is complete. Other documents keep their existing join mode.
 
 The source prints `$140.592` with a period. Preserve that punctuation in the
 corpus and confirm the amount with the publisher before numerical use.

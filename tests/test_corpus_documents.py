@@ -3791,6 +3791,64 @@ documents:
     assert "04-26" not in (block.body or "")
 
 
+@pytest.mark.parametrize("segmentation", [None, "labeled_sections", "styled_labeled_sections"])
+def test_docx_join_modes(tmp_path: Path, segmentation: str | None) -> None:
+    path = tmp_path / "matrix.docx"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr(
+            "word/document.xml",
+            """<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+            <w:body><w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr>
+            <w:r><w:t>123 LIMITS</w:t></w:r></w:p>
+            <w:tbl><w:tr><w:tc><w:p><w:r><w:t>$6</w:t></w:r><w:r><w:t>3,024</w:t>
+            <w:ptab/><w:t>for</w:t><w:cr/><w:t>two</w:t><w:noBreakHyphen/><w:t>person</w:t>
+            <w:tab/><w:sym w:font="Symbol" w:char="F0A3"/><w:t>2</w:t></w:r></w:p></w:tc>
+            </w:tr></w:tbl></w:body></w:document>""",
+        )
+    extraction = {}
+    if segmentation:
+        extraction = {
+            "segmentation": segmentation,
+            "section_heading_pattern": r"^(?P<label>[0-9]+) (?P<heading>.+)$",
+        }
+    content = path.read_bytes()
+    legacy = documents_module._extract_docx_blocks(content, extraction=extraction)
+    assert "$6 3,024" in legacy[0].body
+    exact = documents_module._extract_docx_blocks(
+        content, extraction={**extraction, "docx_run_join": "exact"}
+    )
+    assert exact[0].body == "$63,024 for two‑person ≤2"
+    assert documents_module._extract_docx_blocks(content, extraction=extraction) == legacy
+
+
+@pytest.mark.parametrize(
+    ("font", "code", "expected"),
+    [("Symbol", "F0B7", "•"), ("symbol", "b3", "≥"), ("Wingdings", "F0FC", "✓")],
+)
+def test_docx_symbols(font: str, code: str, expected: str) -> None:
+    node = documents_module.ElementTree.fromstring(
+        f'<w:sym xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+        f'w:font="{font}" w:char="{code}"/>'
+    )
+    assert documents_module._docx_text_chunks(node, exact=True) == (expected,)
+
+
+@pytest.mark.parametrize(("font", "code"), [("Other", "F0B7"), ("Symbol", "F0FF"), ("", "xyz")])
+def test_docx_unknown_symbol(font: str, code: str) -> None:
+    node = documents_module.ElementTree.fromstring(
+        '<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        f'<w:r><w:t>1</w:t><w:sym w:font="{font}" w:char="{code}"/><w:t>2</w:t></w:r></w:p>'
+    )
+    with pytest.warns(UserWarning, match="Unmapped Word symbol"):
+        text = documents_module._docx_paragraph_text(node, exact=True)
+    assert text == f"1[w:sym font={font!r} char={code!r}]2"
+
+
+def test_docx_invalid_join() -> None:
+    with pytest.raises(ValueError, match="docx_run_join"):
+        documents_module._extract_docx_blocks(b"", extraction={"docx_run_join": "typo"})
+
+
 def test_extract_official_documents_reads_docx_sections(tmp_path: Path) -> None:
     docx_path = tmp_path / "chapter-365.docx"
     document_xml = """\
@@ -3839,6 +3897,8 @@ documents:
     title: "Massachusetts DTA Chapter 365"
     source_url: https://www.mass.gov/doc/chapter-365-special-situation-households/download
     source_format: docx
+    extraction:
+      docx_run_join: exact
     local_path: {json.dumps(str(docx_path))}
 """
     )
