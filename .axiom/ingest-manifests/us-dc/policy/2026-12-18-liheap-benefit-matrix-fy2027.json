@@ -18,7 +18,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "7bc52a5aef7d637ed75018f9e6048d8df2a07de7",
+    "commit": "b2f3cde7a4f9f675f3acc68c3859ab6fde45248f",
     "dirty_tracked": false,
     "root": "."
   },
@@ -35,14 +35,14 @@
     "source_count": 2
   },
   "document_class": "policy",
-  "generated_at": "2026-12-18T16:56:25.040901+00:00",
+  "generated_at": "2026-12-19T03:25:19.056421+00:00",
   "jurisdiction": "us-dc",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "vIo1uoo1N85mEF74l75BBsM9ja3L4Bru97oU7DaSTc+wpS67ddapYEvxt3jC2ZECbVckQugfkSQJtGRKFbNGDQ=="
+    "value": "xYiWbcljBjM7saQUbutAYzIDkCC8GAYizgbAHysw6L5lY2ftbWFT0cMDBF854OENItaoI1CF1UYmRHEbeiWABg=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-12-18-liheap-benefit-matrix-fy2027"

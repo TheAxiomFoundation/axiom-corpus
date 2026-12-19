@@ -13,7 +13,7 @@ corpus and confirm the amount with the publisher before numerical use.
 
 ## Reproduce from a clean checkout
 
-The signed manifest identifies generator commit `7bc52a5aef7d637ed75018f9e6048d8df2a07de7`.
+The signed manifest identifies generator commit `b2f3cde7a4f9f675f3acc68c3859ab6fde45248f`.
 Use a disposable checkout at that commit for the extraction below. Keep the
 generated files in place when switching back to the signed branch head. If
 the publisher changes the bytes, stop and review the differences.
@@ -73,8 +73,8 @@ restore them under `data/corpus` and set `scope=us-dc/policy/2026-12-18-liheap-b
 before these checks. Use the trusted ingest public key for the guard.
 
 ```bash
-uv run axiom-corpus-ingest guard-ingested --base-ref d2de2150f --head-ref HEAD
-uv run axiom-corpus-ingest corpus verify --changed-since d2de2150f --json
+uv run axiom-corpus-ingest guard-ingested --base-ref 43671050c --head-ref HEAD
+uv run axiom-corpus-ingest corpus verify --attest --changed-since 43671050c --json
 ```
 
 Confirm that all four entries (source, inventory, provisions and coverage)
@@ -82,7 +82,7 @@ match the committed lock. An authorized R2 writer can then run the following.
 
 ```bash
 uv run axiom-corpus-ingest corpus push "$scope"
-uv run axiom-corpus-ingest corpus verify --remote --changed-since d2de2150f --json
+uv run axiom-corpus-ingest corpus verify --remote --changed-since 43671050c --json
 ```
 
 Check that remote verification covers four entries with none missing. Preserve
