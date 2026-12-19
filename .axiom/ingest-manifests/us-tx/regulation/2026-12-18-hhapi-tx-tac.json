@@ -1,0 +1,137 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/regulation/2026-12-18-hhapi-tx-tac.json",
+      "sha256": "1e3b29eb6627a9fed1fe6deb96c414369be764a24158f94c889d4073e7f0bd72"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/regulation/2026-12-18-hhapi-tx-tac.json",
+      "sha256": "7c6289008ace0c0023778b7674cecef1a775bcd145286078e533e796a28fc28e"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/regulation/2026-12-18-hhapi-tx-tac.jsonl",
+      "sha256": "00f7652fc959928730ba5a8bfb37a10288e5b436b3496a492c95f49552bb6903"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-102.html",
+      "sha256": "123d050124052d924ae503417e4a67bb96c50e47aee8b9756129e3111ea22684"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-104.html",
+      "sha256": "fa3cf5e3d507e757c8287ae9a512dcc376e4ed31998e9f81424bd7255431358f"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-1503.html",
+      "sha256": "020de6962157fca7cda049b57883a613bf2239f9207611191f5f578c29eb7479"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-1505.html",
+      "sha256": "ea2c75b2830d3db0b65d81e0f1720767b85c68562d7eb02433994ed0e0ea404d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-2.html",
+      "sha256": "fbb44f2ed4b92f603bcb4623052938e9c3a00cdb1bb6c275716be10abc34e1db"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-201.html",
+      "sha256": "b86e85c85639786ed88de79c95621f22d6c529e10efc429c1fa8e5afc04814f2"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-354.html",
+      "sha256": "b4cda768d0dd3c16bf7882f3d3f53bba97ec0e13b323a5a57e771cdcfb0e5be0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-401.html",
+      "sha256": "3bd8f97c2733fe7a12adeca1e61a4cabae401704445083f417fe3874d61ec32d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-404.html",
+      "sha256": "de30ee96963de7e9162362e6fc8e2850596bb415f25e74840bc9d67c255c0c5e"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-408.html",
+      "sha256": "25222c44069694ade7d6cb00b7470672a2c8c02c72817a83c7486fab8a751822"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-409.html",
+      "sha256": "4427841a4f96d201acf95c0ad31a6cfa6f67b874192bd3b29a616ca6c1c5775b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-601.html",
+      "sha256": "85fdd00069b42296bc042a50a5c82d4e5eca79f8805c93a6647d4aac2f64e12f"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-801.html",
+      "sha256": "0b8e35c7c742f6d1c9fbb020150a438dcc3fdbc12866e9ce844f72e113b91e3a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-372-802.html",
+      "sha256": "5ef85fff8e74f230ba3a780661f74d243e4fa7f03b577a404cb25b36677ee084"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-1-382-109.html",
+      "sha256": "9d4428d3d3850d3bffb004736a4eeaf59bb0ace72a2532fd924ab12307a6a212"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-10-6-4.html",
+      "sha256": "c88ccbdf0e45a39f6cb3ae6ab717e2f908f003c00b213ff96d8d46aa37ff7091"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-26-746-1601.html",
+      "sha256": "ffbbb836b4811737f00fa47eb06963d49dbffeb627e18a327fe965a41534d7c0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-40-809-19.html",
+      "sha256": "c3e79b03504aa7164e55f2e1937fc64824863eba42564c9e4eeeb1b45a985f2d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-40-809-20.html",
+      "sha256": "fc1ab196828e12043bbc5083d2756953eebe5fa013ba9c45ae90bec92bc7ca2a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-40-809-41.html",
+      "sha256": "873998b72de2357baeb1140aa40135bf42cc7964fb2870ad3ddf414dd347eb33"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-40-809-44.html",
+      "sha256": "268cb0347a70ede1971593cb9d0b81a5591a81844ee54ef05f0effad405fdd7a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-40-809-50.html",
+      "sha256": "764994527a6fd2ff3955154c2341b799dbaac4c714e70212904ddfaade7af658"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-12-18-hhapi-tx-tac/official-documents/us-tx-regulation-tac-40-809-56.html",
+      "sha256": "96d034e9ae3cce9f9b27cc4b283f7f065efde8b184e38acc05e5e9f53df01df3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "1d801e0d924f57b7ce61af3968ecaddcacc0e93e",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-tx-tac --manifest manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 46,
+    "missing_count": 0,
+    "provision_count": 46,
+    "source_count": 46
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-19T00:00:31.792792+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "CXFwvgGtPOrgbUhiRFzTypwFdSYekYE6L2sbHaX6qFYiuVeIa5zmTW+BG7DzMxopOFWXshFEuj9Kj7a+9zlfCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-tx-tac"
+}
