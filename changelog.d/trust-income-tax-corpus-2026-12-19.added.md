@@ -1,0 +1,1 @@
+Ingest federal nongrantor trust income tax corpus sources (Rev. Proc. 2026-35, 26 U.S.C. §§ 641–643/651/661–662, 26 C.F.R. §§ 1.643(a)-3/1.652(c)-4/1.661(c)-2) and cut publish-only pin-line selector `us-rulespec-2026-12-19-trust-income-tax`.
