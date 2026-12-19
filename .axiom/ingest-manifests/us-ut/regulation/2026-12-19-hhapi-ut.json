@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ut/regulation/2026-12-19-hhapi-ut.json",
+      "sha256": "370282d88089b8f2e37875fd34512dbafc377aa669011b8c2d08c48d4c7775b9"
+    },
+    {
+      "path": "data/corpus/inventory/us-ut/regulation/2026-12-19-hhapi-ut.json",
+      "sha256": "da6ead013f2329ec4479d797283f37e4aa82fe688227aecf36c59a2af30f306e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ut/regulation/2026-12-19-hhapi-ut.jsonl",
+      "sha256": "fac21fb8197f2135039a6b84c861941c2e4dbffb884a416d8259f53d52708507"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/regulation/2026-12-19-hhapi-ut/official-documents/ut-admin-rules-r414-304-9-current.html",
+      "sha256": "b06e27c1f655057bcbf0c71a0ea2104751753fa54c5e2415611fd6a2b92b547e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "14d4aed82f448c39f2c20f7584c47a830704f5ee",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-19-hhapi-ut --manifest manifests/us-ut-hhapi-ut-regulation-2026-12-19.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-19T14:19:09.383215+00:00",
+  "jurisdiction": "us-ut",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "X2P3GQxYlP9mgsdD8qjQwg4u+B5au9qzQYcQlGr5dxji0NYMqdHwTRvX7cnz2hCwt1NkBYpnHKmy8uQIJpqdAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-19-hhapi-ut"
+}

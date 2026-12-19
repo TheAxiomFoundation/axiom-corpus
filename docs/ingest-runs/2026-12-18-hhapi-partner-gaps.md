@@ -237,3 +237,13 @@ The outreach list (120 documents) was checked for free official copies before an
 - California CCR: five sections ingested from govt.westlaw.com/calregs, the OAL-designated free public copy that the corpus already uses for 18 CCR. Cal. Fam. Code 6500 and Rev. & Tax. Code 24344 ingested from leginfo.
 - Other states: four 7 AAC sections (akleg.gov print view), the Arkansas Register Medicare Savings Programs rule and the DHS Medical Services Policy Manual ingested. Already held: Ala. Admin. Code 560-X-25, 10-144 C.M.R. ch. 332, N.J.A.C. 10:70, C.R.S. 39-22-2003, Cal. W&I Code 17000. Not ingested: 23 Miss. Admin. Code Part 103 (medicaid.ms.gov times out), Utah R414-304-9 (JavaScript application), the San Francisco Administrative Code (publisher refuses), N.J.A.C. 18:35-4.3 and Miss. Code 27-35-4 (Lexis only), and summaries with no single official equivalent.
 - Content check: 2 navigation blocks, recorded. Ratchet: block_n 110306 -> 110329, page_n 214571 -> 215042.
+
+## Utah rule (2026-12-19-hhapi-ut)
+
+- Utah R414-304-9 was listed as not ingested because the eRules site is a JavaScript application. The rule page `https://adminrules.utah.gov/Rule/975/51/7246/undefined` server-renders the publisher's converted rule HTML, as `us-ut-ssi-state-supplement-rules.yaml` already uses for R414-306-6, so the plain fetcher reads it. The `/api/storage/<file>` download still answers HTTP 500.
+- Ingested: section 9 of R414-304 (Date of Last Change June 19, 2025) as `us-ut/regulation/admin-rules/r414/304/9`, with an anchor range from the section 9 heading to the section 10 heading.
+
+## Mississippi Medicaid rule (2026-12-19-hhapi-ms)
+
+- 23 Miss. Admin. Code Part 103 was listed as not ingested because medicaid.ms.gov timed out. The timeouts came from IPv6; over IPv4 the site answers, and the Division of Medicaid now links its rules to the Secretary of State Administrative Code search.
+- Ingested: Title 23, Part 103 (Resources, last amended 10/29/2025, system number 226) from `https://www.sos.ms.gov/adminsearch/ACCode/00000226c.pdf`, 155 page rows, as `us-ms/regulation/admin-code/00000226c`, the same pattern as Part 104 in the all-states batch. The cited Rule 1.8 is in this file.
