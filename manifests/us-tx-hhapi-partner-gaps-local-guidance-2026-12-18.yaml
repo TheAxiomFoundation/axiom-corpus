@@ -1,0 +1,143 @@
+# Household-API partner demand gaps, county, transit and utility batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-local-docs
+documents:
+- source_id: us-tx-guidance-dart-ask-dart-what-is-the-discount-gopass-tap-card
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Dallas Area Rapid Transit: ask dart what is the discount gopass tap card'
+  source_url: https://dartdaily.dart.org/home/ask-dart-what-is-the-discount-gopass-tap-card
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/dart/ask-dart-what-is-the-discount-gopass-tap-card
+  metadata:
+    primary_source: true
+    source_authority: Dallas Area Rapid Transit
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-harris-county-rides-registration-information
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Harris County RIDES: registration information'
+  source_url: https://rides.harriscountytx.gov/registration/registration-information
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/harris-county-rides/registration-information
+  metadata:
+    primary_source: true
+    source_authority: Harris County RIDES
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-workforce-solutions-borderplex-care-force
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Workforce Solutions Borderplex: care force'
+  source_url: https://borderplexjobs.com/care-force
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-borderplex/care-force
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Borderplex
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited there as a Wayback Machine copy
+    bundle_addresses:
+    - https://web.archive.org/web/2025/https://borderplexjobs.com/care-force
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    document_subtype: local_or_utility_document
+- source_id: us-tx-guidance-workforce-solutions-brazos-valley-childcare
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Workforce Solutions Brazos Valley: childcare'
+  source_url: https://bvjobs.org/programs/childcare
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-brazos-valley/childcare
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Brazos Valley
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited there as a Wayback Machine copy
+    bundle_addresses:
+    - https://web.archive.org/web/2025/https://bvjobs.org/programs/childcare
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    document_subtype: local_or_utility_document
+- source_id: us-tx-guidance-workforce-solutions-south-texas-child-care-parents
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Workforce Solutions for South Texas: child care parents'
+  source_url: https://southtexasworkforce.org/child-care/parents
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-south-texas/child-care-parents
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions for South Texas
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited there as a Wayback Machine copy
+    bundle_addresses:
+    - https://web.archive.org/web/2025/https://southtexasworkforce.org/child-care/parents
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    document_subtype: local_or_utility_document
+- source_id: us-tx-guidance-workforce-solutions-dallas-system-policies
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Workforce Solutions Greater Dallas: system policies'
+  source_url: https://www.wfsdallas.com/about/system-policies
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-dallas/system-policies
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Greater Dallas
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited there as a Wayback Machine copy
+    bundle_addresses:
+    - https://web.archive.org/web/2025/https://www.wfsdallas.com/about/system-policies
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    document_subtype: local_or_utility_document
+- source_id: us-tx-guidance-workforce-solutions-alamo-apply-for-child-care
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Workforce Solutions Alamo: apply for child care'
+  source_url: https://www.workforcesolutionsalamo.org/apply-for-child-care
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-alamo/apply-for-child-care
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Alamo
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited there as a Wayback Machine copy
+    bundle_addresses:
+    - https://web.archive.org/web/2025/https://www.workforcesolutionsalamo.org/apply-for-child-care
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    document_subtype: local_or_utility_document
+- source_id: us-tx-guidance-panhandle-regional-planning-commission-workforce-board-packet-2023-12-07
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Panhandle Regional Planning Commission: workforce development board agenda packet, December 7, 2023'
+  source_url: https://www.theprpc.org/Programs/WorkforceDevelopment/Documents/12-7-2023%20WFDCGB%20Agenda%20Packet.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-12-07'
+  citation_path: us-tx/guidance/panhandle-regional-planning-commission/workforce-board-packet-2023-12-07
+  metadata:
+    primary_source: true
+    source_authority: Panhandle Regional Planning Commission
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nd/manual/2026-12-18-hhapi-allstates.json",
+      "sha256": "0f9df97fb7af78593e56820fa1aeb7a45cebb0cd991b85fddec41d067b136947"
+    },
+    {
+      "path": "data/corpus/inventory/us-nd/manual/2026-12-18-hhapi-allstates.json",
+      "sha256": "725f3b22f27af48f128e1a446fa0bc0e01ff89ff712462ac7fc79740025561af"
+    },
+    {
+      "path": "data/corpus/provisions/us-nd/manual/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "312accafce770724ce090a35857818975e92e6d43cabc9b6e8e970333007deac"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/manual/2026-12-18-hhapi-allstates/official-documents/us-nd-manual-dhhs-510-05-85-40.html",
+      "sha256": "3ab7a4d7e7721e31bf9c1137d09e95faf8b036fa3a17fcca1a82a625d642ca28"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/manual/2026-12-18-hhapi-allstates/official-documents/us-nd-manual-dhhs-archived-3896-510-05-85-40.html",
+      "sha256": "ce3bd62fb8592dbfa969f23e973e2cf438f64b4376fc803dafe9882b96bd38c1"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/manual/2026-12-18-hhapi-allstates/official-documents/us-nd-manual-dhhs-ml-3702-federal-poverty-level-updates-04-01-2023.pdf",
+      "sha256": "f85e10e16d76796fa92fd8f8423463bf4642bed7a21dfed152b7b8c606a83cd6"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/manual/2026-12-18-hhapi-allstates/official-documents/us-nd-manual-dhhs-ml-3776-aca-med-needy.pdf",
+      "sha256": "1d8b55630c5f0b52e89af7914281c122b4a11968e526b04a255c6069e8ada2bb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nd-hhapi-allstates-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 23,
+    "missing_count": 0,
+    "provision_count": 23,
+    "source_count": 23
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T19:29:01.355789+00:00",
+  "jurisdiction": "us-nd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6xiCVUlsU2G7yVZNZab2e7iMUbflxdk4qvQmtl9CI2NrUySlfe88x1mM3ocTMPVHL6W+o9YQzw/sTgyUOa9aAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

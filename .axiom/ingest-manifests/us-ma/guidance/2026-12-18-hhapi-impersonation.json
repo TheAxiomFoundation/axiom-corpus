@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "70531421ae6d76d3c5d83752e74340d8fa320e153473ceb8da33c976ae0d4923"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "287638ddf9a2dd785d58e0adaab3066b45b8c8820180f72e03a0de70dc2e579a"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/guidance/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "8bf80406adfa4ae45e00f9ee6c04796fbf5c05065e08f8bb917a6e8efb4f2856"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ma-guidance-mass-gov-eec-ccfa-income-eligible-consolidated-policies-2026-05-06.pdf",
+      "sha256": "4f8c05b82d62be27971ea6b4cce526d4982dad642f26731d6fdd18b7b3b9909a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ma-guidance-mass-gov-eec-parent-fee-chart-fy2026.xlsx",
+      "sha256": "ee654a58c9831ee2f5be905a53c8d668cc8301089d224d5eb863d205d03379e7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-ma-hhapi-impersonation-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 59,
+    "missing_count": 0,
+    "provision_count": 59,
+    "source_count": 59
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:18:42.499642+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "vzNWy9nqSORwSq/5izCnNt8uApu4n+tBLkTiGFWXn5TizaLZ3Qq+dsS22uhbT1vshlc4xrbpYPBwerbHnpTmAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

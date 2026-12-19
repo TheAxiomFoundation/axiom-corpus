@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/guidance/2026-12-18-hhapi-allstates.json", "sha256": "a37be82ecd080b54051d64e3880a4f96e87ce2b3bd2c05301d256d5b3c2eba9d", "size": 326},
+    {"path": "data/corpus/inventory/us-or/guidance/2026-12-18-hhapi-allstates.json", "sha256": "510154947235de10e0f1886142a7ace5d9a315d7d8dee7f174e8ea60a923d493", "size": 4133},
+    {"path": "data/corpus/provisions/us-or/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "40cec0d00056c284f32a03484ba0e89c5d21cec396654e3014f07f004ec108cd", "size": 8471},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-18-hhapi-allstates/official-documents/us-or-guidance-ode-at-a-glance-oregon-expanded-income-group-eligibility.pdf", "sha256": "160a675d43081ff90b97194191308a11cd2494870322508bb8c710c60f3a80a6", "size": 202597}
+  ]
+}

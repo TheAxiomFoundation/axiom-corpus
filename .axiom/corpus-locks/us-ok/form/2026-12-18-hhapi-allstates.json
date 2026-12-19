@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/form/2026-12-18-hhapi-allstates.json", "sha256": "be92166954dedc3728a42307031a52c664f5d1e53bac77a28da1b07771150cd5", "size": 322},
+    {"path": "data/corpus/inventory/us-ok/form/2026-12-18-hhapi-allstates.json", "sha256": "26360dcd2711cb52f0530bfa1c9dfd2cbd13a04fe8db5db7016a3dccd6191bc4", "size": 11519},
+    {"path": "data/corpus/provisions/us-ok/form/2026-12-18-hhapi-allstates.jsonl", "sha256": "47efc3af3977c638ad602af09ba6b33d4bdc7de1c55bf56521deca2953c2ef8e", "size": 28227},
+    {"path": "data/corpus/sources/us-ok/form/2026-12-18-hhapi-allstates/official-documents/us-ok-form-okdhs-c-1.pdf", "sha256": "6758fc74d2270805501c645e81fd6084e5838d9f731d3c4ee8785b3868b866ed", "size": 343296}
+  ]
+}

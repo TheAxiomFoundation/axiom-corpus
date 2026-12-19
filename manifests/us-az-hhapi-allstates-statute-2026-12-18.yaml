@@ -1,0 +1,54 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-az-statute-session-laws-56leg-2r-laws-0209
+  jurisdiction: us-az
+  document_class: statute
+  title: 'Arizona Legislature: 0209.pdf'
+  source_url: https://www.azleg.gov/legtext/56leg/2R/laws/0209.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-az/statute/session-laws/56leg-2r-laws-0209
+  metadata:
+    primary_source: true
+    source_authority: Arizona Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-az-statute-session-laws-57leg-1r-laws-0233
+  jurisdiction: us-az
+  document_class: statute
+  title: 'Arizona Legislature: 0233.pdf'
+  source_url: https://www.azleg.gov/legtext/57leg/1R/laws/0233.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-az/statute/session-laws/57leg-1r-laws-0233
+  metadata:
+    primary_source: true
+    source_authority: Arizona Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-az-statute-session-laws-57leg-2r-laws-0126
+  jurisdiction: us-az
+  document_class: statute
+  title: 'Arizona Legislature: 0126.pdf'
+  source_url: https://www.azleg.gov/legtext/57leg/2R/laws/0126.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-az/statute/session-laws/57leg-2r-laws-0126
+  metadata:
+    primary_source: true
+    source_authority: Arizona Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

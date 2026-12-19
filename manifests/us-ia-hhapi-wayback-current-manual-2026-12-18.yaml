@@ -1,0 +1,22 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-ia-manual-hhs-employees-manual-7-f
+  jurisdiction: us-ia
+  document_class: manual
+  title: Iowa Employees' Manual Title 7 Chapter F SNAP Budgeting
+  source_url: https://hhs.iowa.gov/media/3998/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ia/manual/hhs/employees-manual-7-f
+  metadata:
+    primary_source: true
+    source_authority: Iowa Department of Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - http://www.dhs.state.ia.us:80/policyanalysis/policymanualpages/manual_documents/master/7-f.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

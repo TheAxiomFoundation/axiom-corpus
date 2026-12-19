@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ri/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "c63fe52b4cc52a7c837c4f1e04bfc5f36c7bda47b78d87ffa5656fbe16b3f92c"
+    },
+    {
+      "path": "data/corpus/inventory/us-ri/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "6499845d0528a05022226e7af238ca07faf19ebc32af428a1ab67b4a3f4c98b1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ri/regulation/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "72835ec7cab67129c4169bd31cab9a54039fa62a889df5b8025eea292e361fff"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/regulation/2026-12-18-hhapi-allstates/official-documents/us-ri-regulation-eohhs-reg-9690-20180806185730.pdf",
+      "sha256": "ef7edf6b5e5036748275cfabb329d668a1d2bb192a7590f72c4dd90859d92360"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ri-hhapi-allstates-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 25,
+    "missing_count": 0,
+    "provision_count": 25,
+    "source_count": 25
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T19:32:21.665437+00:00",
+  "jurisdiction": "us-ri",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "5hmqICbY8H+Wwm3X/VLtCJeF51WRi4pi9LMtF3MC9pdgY+amuwStHvrEOL6HAuKCLHYr4irGz/ubivHDRBgJDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

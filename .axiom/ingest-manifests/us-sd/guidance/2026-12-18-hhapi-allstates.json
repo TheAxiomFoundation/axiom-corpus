@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sd/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "fec6b45d5a4d286a50b9ed2b1f665c3161ca1075be8fbadbf3569fe4ce9855b5"
+    },
+    {
+      "path": "data/corpus/inventory/us-sd/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "e8c9c96348f20a241c0173c60d067dc85e9ecd075d1ff1b5aaf82dc898a255b4"
+    },
+    {
+      "path": "data/corpus/provisions/us-sd/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "a73ca61c51854405b6d219d6da87f4938b8f002f8064fdeef9718aa145200c19"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/guidance/2026-12-18-hhapi-allstates/official-documents/us-sd-guidance-doe-hb1082-faqs.pdf",
+      "sha256": "f6fd2e5b5e6f7d75a294e03bca6af7616a0cabee080295ad99b21284135db603"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-sd-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:32:51.522749+00:00",
+  "jurisdiction": "us-sd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HbphlmI6dZ+eEmZKbKxdXHCZ6Ik2iqsLxiJXXoYMVUEHA72Gq2JS9aoMvIwq46AHUK/rq7ym+BPLdrzSA3AIBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,21 @@
+# Household-API partner demand gaps, recovery batch (2026-12-18): publishers with an incomplete TLS chain (fetched with a CA bundle that adds the missing intermediate certificate; verification stays on) and official PDF copies of JavaScript-only pages. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-recovery
+documents:
+- source_id: us-wi-statute-legis-chapter-49
+  jurisdiction: us-wi
+  document_class: statute
+  title: Wisconsin Statutes chapter 49 (official PDF; cited for s. 49.47(4)(c))
+  source_url: https://docs.legis.wisconsin.gov/statutes/statutes/49.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wi/statute/legis/chapter-49
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Legislative Reference Bureau
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue; official PDF copy of a JavaScript-only page
+    cited_url: https://docs.legis.wisconsin.gov/statutes/statutes/49/iv/47/4/c
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

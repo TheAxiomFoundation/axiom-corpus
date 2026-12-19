@@ -1,0 +1,122 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nj-policy-cms-section-1115-1115-request-ca
+  jurisdiction: us-nj
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (NJ): nj-1115-request-ca'
+  source_url: https://www.medicaid.gov/Medicaid-CHIP-Program-Information/By-Topics/Waivers/1115/downloads/nj/nj-1115-request-ca.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/policy/cms/section-1115/1115-request-ca
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-policy-cms-section-1115-1115-cms-exten-demnstr-aprvl-03302023
+  jurisdiction: us-nj
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (NJ): nj-1115-cms-exten-demnstr-aprvl-03302023'
+  source_url: https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/nj-1115-cms-exten-demnstr-aprvl-03302023.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/policy/cms/section-1115/1115-cms-exten-demnstr-aprvl-03302023
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-policy-cms-section-1115-1115-request-ca1
+  jurisdiction: us-nj
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (NJ): nj-1115-request-ca1'
+  source_url: https://www.medicaid.gov/sites/default/files/2022-06/nj-1115-request-ca1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-nj/policy/cms/section-1115/1115-request-ca1
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-policy-cms-section-1115-1115-request-ca2
+  jurisdiction: us-nj
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (NJ): nj-1115-request-ca2'
+  source_url: https://www.medicaid.gov/sites/default/files/2023-01/nj-1115-request-ca2.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-nj/policy/cms/section-1115/1115-request-ca2
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-policy-cms-section-1115-1115-request-ca3
+  jurisdiction: us-nj
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (NJ): nj-1115-request-ca3'
+  source_url: https://www.medicaid.gov/sites/default/files/2023-01/nj-1115-request-ca3.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-nj/policy/cms/section-1115/1115-request-ca3
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-policy-cms-medicaid-state-plan-spa-nj-13-0018-mc1-approval-document
+  jurisdiction: us-nj
+  document_class: policy
+  title: NJ state plan amendment NJ-13-0018-MC1 (CMS approval package)
+  source_url: https://www.medicaid.gov/CHIP/Downloads/NJ/NJ-13-0018-MC1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/policy/cms/medicaid-state-plan/spa/nj-13-0018-mc1/approval-document
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-policy-cms-section-1115-1115-request-pa
+  jurisdiction: us-nj
+  document_class: policy
+  title: 'CMS section 1115 demonstration document (NJ): nj-1115-request-pa'
+  source_url: https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/nj-1115-request-pa.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/policy/cms/section-1115/1115-request-pa
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

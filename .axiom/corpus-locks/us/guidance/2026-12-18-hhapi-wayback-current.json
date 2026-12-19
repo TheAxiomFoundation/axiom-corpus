@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "33e3a467cda006071106680e8377a459d8ec4369ae010dde6b4dc266b8dab620", "size": 329},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "23a7b0d77de989a5b233159a81eec886a20976e00e599fd0cac538dee74854e8", "size": 8343},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "e8349c62950f51f90cdf4c286be92f1cfcad830fa4e69ba180719c8ddf1f7db4", "size": 13506},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-guidance-usda-fns-csfp-factsheet.html", "sha256": "ed0ed368aa7268609dff0f53a3e5d6952f5c7d9a262460026e760ead7eaafa89", "size": 48632}
+  ]
+}

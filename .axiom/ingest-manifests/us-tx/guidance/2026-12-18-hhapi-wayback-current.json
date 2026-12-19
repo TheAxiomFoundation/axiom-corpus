@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "ed67eda867268a8c92f11669d37a1ae055463d59bd0410f29fbbe8a59c3483ec"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "9bccc9983dd80f43789b86eeef734ae5e5a1d2c0b92d444d442c12ef94f58756"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "8caae9d92e0ad01f6f1edc2c3319c38469c1cbde6fef56c0aabfa8ce56b6fee0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-15-26-twc.pdf",
+      "sha256": "2537f4e905feefce61214ab646f4db910a9314faad13ab9609fd79eb83d7218e"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-16-26-att1-twc.pdf",
+      "sha256": "6b80e01234843bc11424e6a898d81505eaf5b8523831f14674fff20cad1e635f"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-16-26-twc.pdf",
+      "sha256": "1379f01a66f482abea7cd0965e69d6cf1853e6ef05984ae6c09f6f1a14a7c627"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-bcy27-income-eligibility-and-maximum-psoc.pdf",
+      "sha256": "f08244c814c6b20e56dc92e5e76f7cae505262172851ac554b28c73883577ac5"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-bcy27-psoc-chart.pdf",
+      "sha256": "3e8adc31c34515dad696da009c7cf36afc2b39de1940d4adee44043422b57e34"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-workforce-solutions-borderplex-parent-share-of-cost-methodology-fy2025.pdf",
+      "sha256": "73aefe084280a3c568845a1ae57349b52a0f3ccf175fd21d92632edcd6404514"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-tx-hhapi-wayback-current-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 43,
+    "missing_count": 0,
+    "provision_count": 43,
+    "source_count": 43
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:03:13.901349+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "mpXdK3cZa2UmLrMKRSURA4aWQDWLHlWQZMPh5pR1mvDgmsO6Tznp92RQe8MBHypO2OnIe6fd7mqGRnHkNJuyDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

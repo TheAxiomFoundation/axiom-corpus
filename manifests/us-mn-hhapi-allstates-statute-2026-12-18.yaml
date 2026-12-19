@@ -1,0 +1,183 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-mn-statute-revisor-2017-1-session-law-chapter-6
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 6'
+  source_url: https://www.revisor.mn.gov/laws/2017/1/Session+Law/Chapter/6/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2017-01-01'
+  citation_path: us-mn/statute/revisor/2017-1-session-law-chapter-6
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-2019-1-session-law-chapter-9
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 9'
+  source_url: https://www.revisor.mn.gov/laws/2019/1/Session+Law/Chapter/9/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2019-01-01'
+  citation_path: us-mn/statute/revisor/2019-1-session-law-chapter-9
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-cite-256b.056
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 256B.056'
+  source_url: https://www.revisor.mn.gov/statutes/cite/256B.056
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mn/statute/revisor/cite-256b.056
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-2000-0-488
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 488'
+  source_url: https://www.revisor.mn.gov/laws/2000/0/488/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2000-01-01'
+  citation_path: us-mn/statute/revisor/2000-0-488
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-cite-256b.057
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 256B.057'
+  source_url: https://www.revisor.mn.gov/statutes/cite/256B.057
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mn/statute/revisor/cite-256b.057
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-2003-1-session-law-chapter-9
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 9'
+  source_url: https://www.revisor.mn.gov/laws/2003/1/Session+Law/Chapter/9/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2003-01-01'
+  citation_path: us-mn/statute/revisor/2003-1-session-law-chapter-9
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-2014-0-session-law-chapter-312
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 312'
+  source_url: https://www.revisor.mn.gov/laws/2014/0/Session+Law/Chapter/312/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2014-01-01'
+  citation_path: us-mn/statute/revisor/2014-0-session-law-chapter-312
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-2023-0-session-law-chapter-18
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 18'
+  source_url: https://www.revisor.mn.gov/laws/2023/0/Session+Law/Chapter/18/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-mn/statute/revisor/2023-0-session-law-chapter-18
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-2014-cite-124d.111
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 124D.111'
+  source_url: https://www.revisor.mn.gov/statutes/2014/cite/124D.111
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2014-01-01'
+  citation_path: us-mn/statute/revisor/2014-cite-124d.111
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-2014-cite-124d.1158
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 124D.1158'
+  source_url: https://www.revisor.mn.gov/statutes/2014/cite/124D.1158
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2014-01-01'
+  citation_path: us-mn/statute/revisor/2014-cite-124d.1158
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-cite-124d.111
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 124D.111'
+  source_url: https://www.revisor.mn.gov/statutes/cite/124D.111
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mn/statute/revisor/cite-124d.111
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mn-statute-revisor-cite-645.02
+  jurisdiction: us-mn
+  document_class: statute
+  title: 'Minnesota Office of the Revisor of Statutes: 645.02'
+  source_url: https://www.revisor.mn.gov/statutes/cite/645.02
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mn/statute/revisor/cite-645.02
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Office of the Revisor of Statutes
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

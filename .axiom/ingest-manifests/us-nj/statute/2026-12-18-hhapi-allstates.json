@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "61475820cc2311b6923b0e90a2fe56a190c747c391837e3a92150f4342e549d1"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "111efaf33944b72e6656b692a3a8fc800fcb93b25e0a22741a0bf31fe9377487"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "c4a05ebbdff2a778740e4a4b1f07f1c92ef2727d5cd59a8055f115b6b021d9c7"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2018-pl19-445.html",
+      "sha256": "ee9458e6e9c88a515f898a84f99f456f279d63ab0bc3c67c73fa46e22f03a9c4"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2022-al23-336.html",
+      "sha256": "709a28d885ce4d85694ba675eddaad89b052be86d2ccab46aaddf2366fbd9f82"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2022-pl22-104.html",
+      "sha256": "13e2319f2d064d70f22f7b7a942228cfdac3de28a681a4cb6e7c6d29c0adf262"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2024-al25-74.pdf",
+      "sha256": "5f8bb20e65f72bc2d231c0e65f3dea71918806f2359ba5f0978c4570e7251766"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2026-al26-27.pdf",
+      "sha256": "a76c70a004724ad713e094dc8e47b8b48fa6d28e46dd71045bf211479adbac5e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nj-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 747,
+    "missing_count": 0,
+    "provision_count": 747,
+    "source_count": 747
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:30:10.907900+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "RbgeotGnVjsoWyUJlddjiv2Cp/2+aicnhYOBRr0vQ/p01TDH1Jg+f5X7bilBpjT1Ug7ramZKxawDxes9GZnACw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

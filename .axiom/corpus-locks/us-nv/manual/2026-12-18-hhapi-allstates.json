@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nv",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nv/manual/2026-12-18-hhapi-allstates.json", "sha256": "2a5324459c7d191d20eec697f156a336669dab3b00e467c4b47cc1974b936901", "size": 327},
+    {"path": "data/corpus/inventory/us-nv/manual/2026-12-18-hhapi-allstates.json", "sha256": "5754ed70ca995e666cba6296bd8a6950b1d1bbe4da121ad986af40052adbfe77", "size": 22194},
+    {"path": "data/corpus/provisions/us-nv/manual/2026-12-18-hhapi-allstates.jsonl", "sha256": "dd0bda60ec5f179a3959cd3afb5c85e173dc819f5b63059b61fd7ba333db8230", "size": 68104},
+    {"path": "data/corpus/sources/us-nv/manual/2026-12-18-hhapi-allstates/official-documents/us-nv-manual-dwss-b-300-maabd-medical-categories-mar-17.pdf", "sha256": "753dfcc1ca4edfa0f1508b345db5ef4268807795a10ccb6868b6d4941378edfd", "size": 372531}
+  ]
+}

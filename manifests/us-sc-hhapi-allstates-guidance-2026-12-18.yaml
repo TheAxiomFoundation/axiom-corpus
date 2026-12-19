@@ -1,0 +1,18 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-sc-guidance-sde-proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo
+  jurisdiction: us-sc
+  document_class: guidance
+  title: 'South Carolina Department of Education: proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo'
+  source_url: https://www.ed.sc.gov/newsroom/school-district-memoranda-archive/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-sc/guidance/sde/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo
+  metadata:
+    primary_source: true
+    source_authority: South Carolina Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

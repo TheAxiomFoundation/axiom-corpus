@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-moved",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/manual/2026-12-18-hhapi-moved.json", "sha256": "640bd423c78e002cd7cccce773e354d20ed3c49c52970e3256281601d9eb686b", "size": 320},
+    {"path": "data/corpus/inventory/us-ma/manual/2026-12-18-hhapi-moved.json", "sha256": "90708218c4fdd707d24922c91bde0197d13d32ea00dc9a70e8bc4192550bd604", "size": 3008},
+    {"path": "data/corpus/provisions/us-ma/manual/2026-12-18-hhapi-moved.jsonl", "sha256": "b80bf5f1ba64a8e97c16d6fdf8dcb08361d453cd3474c894bb3f9d1742c7b9a3", "size": 5165},
+    {"path": "data/corpus/sources/us-ma/manual/2026-12-18-hhapi-moved/official-documents/us-ma-manual-dta-tafdc-employment-dependent-care-deduction.html", "sha256": "9bf4fadb48e0b4aa298b29d79ad013429dd007926e9d0d5148273708c2f463ac", "size": 20933}
+  ]
+}

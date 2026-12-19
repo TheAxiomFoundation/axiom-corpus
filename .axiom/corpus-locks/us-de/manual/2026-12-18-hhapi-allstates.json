@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/manual/2026-12-18-hhapi-allstates.json", "sha256": "2986f9b3aa301e7b490103e68b2f656e7007968f7eecc4b6b79018a0e6253a45", "size": 324},
+    {"path": "data/corpus/inventory/us-de/manual/2026-12-18-hhapi-allstates.json", "sha256": "9b4f9d72dae248c2aecf8ea74d77df78d093c18523da19798af049af57b6bee3", "size": 4365},
+    {"path": "data/corpus/provisions/us-de/manual/2026-12-18-hhapi-allstates.jsonl", "sha256": "5bc80c857c40ad6a05674cf7d60d4ad7bf2c8b49b6ce3851858e6e060eb28180", "size": 50881},
+    {"path": "data/corpus/sources/us-de/manual/2026-12-18-hhapi-allstates/official-documents/us-de-manual-dss-17000.html", "sha256": "db3a6f7ee549090a2e4a85a6a5dee1f97a4e9e2764fcd936640914e35bb074c3", "size": 234163}
+  ]
+}

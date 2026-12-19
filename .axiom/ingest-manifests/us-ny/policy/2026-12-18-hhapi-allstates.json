@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "9cce70f535d0480b37fdc3d177f271343fb19d2025efc091a1a82456fe25f7bf"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "e1f0bf1fe100a3bd2c794bfba6e19153a1f210bb94590d213ac877967a84e20d"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "35a4d4d419eab3672a4c516355897ce9368b134fdd401216257a9f6db1a1863d"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/policy/2026-12-18-hhapi-allstates/official-documents/us-ny-policy-cms-medicaid-state-plan-spa-ny-23-0006-approval-document.pdf",
+      "sha256": "d4e5cdba4294eae9eb5525bf337d0ec409e4e08391a54984a1143df5b87681d8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ny-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:30:52.316266+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "JDpVLx4YcBrEOrqg90mDRkR6LODps/1mbtxf638wv3AAA2cg1e+wo7rvmwjkS6A9LpO06I9Cxx6mwFYn//hECQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,24 @@
+# Household-API partner demand gaps: documents whose cited address returned 404, at their current official address (most cited addresses had lost their letter case). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-moved
+documents:
+- source_id: us-co-statute-session-laws-2019-hb19-1171
+  jurisdiction: us-co
+  document_class: statute
+  title: Colorado Session Laws 2019, HB 19-1171
+  source_url: https://leg.colorado.gov/laws/session-laws/HB19-1171/148/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2019-05-01'
+  citation_path: us-co/statute/session-laws/2019/hb19-1171
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Colorado General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://leg.colorado.gov/laws/session-laws/hb19-1171/148/download
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true

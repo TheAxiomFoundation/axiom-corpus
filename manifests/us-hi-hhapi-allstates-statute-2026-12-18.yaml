@@ -1,0 +1,18 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-hi-statute-bills-sb1300-cd1
+  jurisdiction: us-hi
+  document_class: statute
+  title: 'Hawaii State Legislature: SB1300_CD1_.HTM'
+  source_url: https://data.capitol.hawaii.gov/sessions/session2025/bills/SB1300_CD1_.HTM
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-hi/statute/bills/sb1300-cd1
+  metadata:
+    primary_source: true
+    source_authority: Hawaii State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

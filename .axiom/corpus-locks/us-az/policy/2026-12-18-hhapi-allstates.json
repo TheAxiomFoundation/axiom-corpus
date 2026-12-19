@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/policy/2026-12-18-hhapi-allstates.json", "sha256": "371a5d75abaeba83e38a582a06981cd188fa4c045c36df2a2631ee010d0b13da", "size": 324},
+    {"path": "data/corpus/inventory/us-az/policy/2026-12-18-hhapi-allstates.json", "sha256": "f74daacaeadcfd4470a7d7640305089c3c4576051ca92c8e41a86a32afcfd851", "size": 10736},
+    {"path": "data/corpus/provisions/us-az/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "a0258662f5672ba4c940861c69fc3b3edcb6a030a64d32bd7758329a7a4a82bb", "size": 48344},
+    {"path": "data/corpus/sources/us-az/policy/2026-12-18-hhapi-allstates/official-documents/us-az-policy-cms-medicaid-state-plan-spa-az-22-0009-approval-document.pdf", "sha256": "e1f63f4b6440ce9dbc313e36c2877fa22b10eb1621bdb5f16b9e45b0bbc7d11f", "size": 410838}
+  ]
+}

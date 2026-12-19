@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-allstates.json", "sha256": "0be0e99cbb92af2202e40accb2021ff0de4e294a4e737e525615f630e8bd669b", "size": 326},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-allstates.json", "sha256": "6d669821d8d0017ff45a92ab77df037853a0a89d3f7a50d013d9f4d1e3ea18e0", "size": 11004},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "8d71d6b2040538d44b7eb5e06b2495567a58aa8223a9f022235c7cdb0b0d7a23", "size": 21928},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-allstates/official-documents/us-tx-guidance-tda-reduced-price-school-meals-now-free.html", "sha256": "5a5af3a053ed085e19db4a77dbd09ba54905882276b05205b6c12042dd5128c3", "size": 63600},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-allstates/official-documents/us-tx-guidance-tdhca-housing-choice-voucher-section8-housing.html", "sha256": "de346dd708634eb84a163052c2c8be85b1bc19a24528a3db1a640f1a7f8122a5", "size": 87899},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-allstates/official-documents/us-tx-guidance-tdhca-section-8-resources.html", "sha256": "d488ffce265bec443fc4cc07b4efdc4c42e27c907d07e2e02b68653e8a9f10f6", "size": 95458}
+  ]
+}

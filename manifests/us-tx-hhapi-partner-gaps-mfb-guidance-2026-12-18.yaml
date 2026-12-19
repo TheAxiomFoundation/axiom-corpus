@@ -1,0 +1,188 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-tx-guidance-twc-govdelivery-bulletin-3cf24fc
+  jurisdiction: us-tx
+  document_class: guidance
+  title: Texas Workforce Commission bulletin 3cf24fc
+  source_url: https://content.govdelivery.com/accounts/TXWC/bulletins/3cf24fc
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/twc/govdelivery-bulletin-3cf24fc
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-bcy25-board-max-provider-payment-rates-8-age-groups
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: BCY25 board maximum provider payment rates (8 age groups)'
+  source_url: https://www.twc.texas.gov/sites/default/files/ccel/docs/bcy25-board-max-provider-payment-rates-8-age-groups-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us-tx/guidance/twc/bcy25-board-max-provider-payment-rates-8-age-groups
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-bvy25-income-ranges-for-parent-share-of-cost-assessment
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: BCY25 income ranges for parent share of cost assessment'
+  source_url: https://www.twc.texas.gov/sites/default/files/ccel/docs/bvy25-income-ranges-for-parent-share-of-cost-assessment-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-10-01'
+  citation_path: us-tx/guidance/twc/bvy25-income-ranges-for-parent-share-of-cost-assessment
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-fr-809-trs-updates-7-24
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: Chapter 809 rule updates for Texas Rising Star (July 2024)'
+  source_url: https://www.twc.texas.gov/sites/default/files/ogc/docs/fr-809-trs-updates-7-24-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-07-01'
+  citation_path: us-tx/guidance/twc/fr-809-trs-updates-7-24
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-commission-meeting-materials-09-13-22-item8-fr-ch809-child-care-services
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: Commission meeting materials 2022-09-13, item 8: chapter 809 child care services'
+  source_url: https://www.twc.texas.gov/sites/default/files/ogc/mtg22/commission-meeting-materials-09.13.22-item8-fr-ch809-child-care-services-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-09-13'
+  citation_path: us-tx/guidance/twc/commission-meeting-materials-09-13-22-item8-fr-ch809-child-care-services
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-commission-meeting-material-121724-item10-dp-ccdf-waiver-request
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: Commission meeting material 2024-12-17, item 10: CCDF waiver request'
+  source_url: https://www.twc.texas.gov/sites/default/files/ogc/mtg24/commission-meeting-material-121724-item10-dp-ccdf-waiver-request-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-12-17'
+  citation_path: us-tx/guidance/twc/commission-meeting-material-121724-item10-dp-ccdf-waiver-request
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-20-23-att1
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: WD letter 20-23 attachment 1'
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/docs/20-23-att1-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-tx/guidance/twc/20-23-att1
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-06-24-ch2-att2
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: WD letter 06-24 change 2 attachment 2'
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/06-24-ch2-att2-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-tx/guidance/twc/06-24-ch2-att2
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-06-24-ch2-att3
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: WD letter 06-24 change 2 attachment 3'
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/06-24-ch2-att3-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-tx/guidance/twc/06-24-ch2-att3
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-06-24-ch2
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: WD letter 06-24 change 2'
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/06-24-ch2-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-tx/guidance/twc/06-24-ch2
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-guidance-twc-22-22-att1
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Texas Workforce Commission: WD letter 22-22 attachment 1'
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/22-22-att1-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-tx/guidance/twc/22-22-att1
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

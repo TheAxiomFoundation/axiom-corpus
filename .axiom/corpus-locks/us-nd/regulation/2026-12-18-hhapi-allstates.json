@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nd",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nd/regulation/2026-12-18-hhapi-allstates.json", "sha256": "df297f772bf4a821be343c5800da42a87b26ad8406e55e625f20f08d927da4e9", "size": 334},
+    {"path": "data/corpus/inventory/us-nd/regulation/2026-12-18-hhapi-allstates.json", "sha256": "6400ffbac6b9f2194405d638551be9680bf67556a085e56583d436ed979680e9", "size": 111224},
+    {"path": "data/corpus/provisions/us-nd/regulation/2026-12-18-hhapi-allstates.jsonl", "sha256": "019ab166eeb0d50233684d8d50bbab4f8594becd5c7dfc513288d13eb132f48d", "size": 437501},
+    {"path": "data/corpus/sources/us-nd/regulation/2026-12-18-hhapi-allstates/official-documents/us-nd-regulation-ndac-ndac-75-02-02.1.pdf", "sha256": "4321adabe83546575b2afb21c11c0febce9f38681cc93084cc662c9609ab7663", "size": 523050}
+  ]
+}

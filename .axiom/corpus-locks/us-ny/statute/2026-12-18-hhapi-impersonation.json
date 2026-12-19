@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-impersonation",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/statute/2026-12-18-hhapi-impersonation.json", "sha256": "b21c0a8cdd666e8635916d92f8cebec4eeabbf8f7fb0fb1fe7b5735fcbd44b9a", "size": 332},
+    {"path": "data/corpus/inventory/us-ny/statute/2026-12-18-hhapi-impersonation.json", "sha256": "6d52d699c176e2a8fc6e7eb39935f27f8372d1bbdaa22f930658090af04cfca7", "size": 33305},
+    {"path": "data/corpus/provisions/us-ny/statute/2026-12-18-hhapi-impersonation.jsonl", "sha256": "168b35be4ecbb511238c9a34195351559bcc4a41e291e574b0c91ef2180f363c", "size": 3323776},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-impersonation/official-documents/us-ny-statute-bills-2025-s3006c.html", "sha256": "0cc85fefcab0e3107a2d56a4344688e4099972e77fba7ab01dafc12731fd3172", "size": 1928274},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-impersonation/official-documents/us-ny-statute-bills-2025-s9009c.html", "sha256": "e8581a13eb23f1d1999862fa7c63aed3acd4915fab35eb760a2894fc83435c62", "size": 1775984}
+  ]
+}

@@ -1,0 +1,20 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-ok-regulation-ohca-eligibility-as-qualified-medicare-beneficiary-plus
+  jurisdiction: us-ok
+  document_class: regulation
+  title: OAC 317:35-7-40 Eligibility as Qualified Medicare Beneficiary Plus
+  source_url: https://oklahoma.gov/ohca/policies-and-rules/xpolicy/medical-assistance-for-adults-and-children-eligibility/medical-services/determination-of-eligibility-for-medical-services/eligibility-as-qualified-medicare-beneficiary-plus.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ok/regulation/ohca/eligibility-as-qualified-medicare-beneficiary-plus
+  metadata:
+    primary_source: true
+    source_authority: Oklahoma Health Care Authority
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - http://www.okdhs.org/library/policy/oac317/035/07/0040000.htm
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

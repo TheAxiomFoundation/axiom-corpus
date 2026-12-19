@@ -1,0 +1,54 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-me-statute-legislature-getpdf-hp0156-7-130
+  jurisdiction: us-me
+  document_class: statute
+  title: 'Maine Legislature: getPDF.asp (paper=HP0156&item=7&snum=130)'
+  source_url: https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0156&item=7&snum=130
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-me/statute/legislature/getpdf-hp0156-7-130
+  metadata:
+    primary_source: true
+    source_authority: Maine Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-me-statute-session-laws-2007-pl-c539
+  jurisdiction: us-me
+  document_class: statute
+  title: 'Maine Law and Legislative Reference Library: 2007_PL_c539.pdf'
+  source_url: https://lldc.mainelegislature.org/Open/Laws/2007/2007_PL_c539.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2007-01-01'
+  citation_path: us-me/statute/session-laws/2007-pl-c539
+  metadata:
+    primary_source: true
+    source_authority: Maine Law and Legislative Reference Library
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-me-statute-session-laws-2019-pl-c343
+  jurisdiction: us-me
+  document_class: statute
+  title: 'Maine Law and Legislative Reference Library: 2019_PL_c343.pdf'
+  source_url: https://lldc.mainelegislature.org/Open/Laws/2019/2019_PL_c343.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2019-01-01'
+  citation_path: us-me/statute/session-laws/2019-pl-c343
+  metadata:
+    primary_source: true
+    source_authority: Maine Law and Legislative Reference Library
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

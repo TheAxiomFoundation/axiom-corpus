@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-federal-gaps-title-45-part-156",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-156.json", "sha256": "8617e3f9735e70143d6857f3699a23c653dec9c00baa5af7b44a4cd16a712d71", "size": 346},
+    {"path": "data/corpus/inventory/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-156.json", "sha256": "3472eecc1214657e2399131abd86f5422cd19458b1b8ac043be3e449a75a9cf2", "size": 2358},
+    {"path": "data/corpus/provisions/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-156.jsonl", "sha256": "d22137565d5ae440fe1d90a9bbc7fa98e2ccbd117ffcd499bf602f1496c3a2c4", "size": 4193},
+    {"path": "data/corpus/sources/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-156/ecfr/title-45-part-156.xml", "sha256": "e53531f2cf950a5212c44a2d73806719877d36617544bb0b55ca28cb04c45179", "size": 392668}
+  ]
+}

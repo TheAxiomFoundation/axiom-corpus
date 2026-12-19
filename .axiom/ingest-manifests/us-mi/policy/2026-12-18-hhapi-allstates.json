@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "4acf297309e6626d97a56e501ccf202dba05eb14ea9304ef622cea758c77663c"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "db0e20045822e55e8f24eb3142ff040fa1ece368c53f48810a42ba795f9c047a"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "cf1979c3e21b755a155c9b3956dd5475d3c4b39dedb2c77844458bdf0c68c26f"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/policy/2026-12-18-hhapi-allstates/official-documents/us-mi-policy-cms-medicaid-state-plan-spa-mi-22-0100-approval-document.pdf",
+      "sha256": "14a5a498e32ab8aa45ba81c1fd6b354748981b78732a7562914560674491f0ad"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-mi-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:27:31.101676+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DRplbqEUiKAmG1EYVJEDQgPXykgNJOMfmg0+T8xiyFl78KcLJx6bYY77tZdXGJB/DGErnCN++O8rvTCGzOKOAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

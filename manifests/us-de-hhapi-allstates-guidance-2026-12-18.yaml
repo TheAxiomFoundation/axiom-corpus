@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-de-guidance-doe-snp-sy25-26-operational-memo-4-school-breakfast-program-outreach
+  jurisdiction: us-de
+  document_class: guidance
+  title: 'Delaware Department of Education: SNP-SY25-26-Operational-Memo-4-School-Breakfast-Program-Outreach.pdf'
+  source_url: https://education.delaware.gov/wp-content/uploads/2025/09/SNP-SY25-26-Operational-Memo-4-School-Breakfast-Program-Outreach.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-de/guidance/doe/snp-sy25-26-operational-memo-4-school-breakfast-program-outreach
+  metadata:
+    primary_source: true
+    source_authority: Delaware Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

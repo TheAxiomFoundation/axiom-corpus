@@ -1,0 +1,82 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nj-statute-legislature-2018-pl19-445
+  jurisdiction: us-nj
+  document_class: statute
+  title: 'New Jersey Legislature: 445_.HTM'
+  source_url: https://pub.njleg.gov/Bills/2018/PL19/445_.HTM
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2018-01-01'
+  citation_path: us-nj/statute/legislature/2018-pl19-445
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-nj-statute-legislature-2022-pl22-104
+  jurisdiction: us-nj
+  document_class: statute
+  title: 'New Jersey Legislature: 104_.HTM'
+  source_url: https://pub.njleg.gov/Bills/2022/PL22/104_.HTM
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-nj/statute/legislature/2022-pl22-104
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-nj-statute-legislature-2024-al25-74
+  jurisdiction: us-nj
+  document_class: statute
+  title: 'New Jersey Legislature: 74_.PDF'
+  source_url: https://pub.njleg.gov/Bills/2024/AL25/74_.PDF
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-nj/statute/legislature/2024-al25-74
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-statute-legislature-2026-al26-27
+  jurisdiction: us-nj
+  document_class: statute
+  title: 'New Jersey Legislature: 27_.PDF'
+  source_url: https://pub.njleg.gov/Bills/2026/AL26/27_.PDF
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-nj/statute/legislature/2026-al26-27
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-statute-legislature-2022-al23-336
+  jurisdiction: us-nj
+  document_class: statute
+  title: 'New Jersey Legislature: 336_.HTM'
+  source_url: https://pub.njleg.state.nj.us/Bills/2022/AL23/336_.HTM
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-nj/statute/legislature/2022-al23-336
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

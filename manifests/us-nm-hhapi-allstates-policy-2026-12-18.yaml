@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nm-policy-cms-medicaid-state-plan-spa-nm-22-0013-approval-document
+  jurisdiction: us-nm
+  document_class: policy
+  title: NM state plan amendment NM-22-0013 (CMS approval package)
+  source_url: https://www.medicaid.gov/medicaid/spa/downloads/NM-22-0013.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nm/policy/cms/medicaid-state-plan/spa/nm-22-0013/approval-document
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

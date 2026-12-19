@@ -1,0 +1,23 @@
+# Household-API partner demand gaps: official free copies that replace secondary or blocked copies on the outreach list. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-official-routes
+documents:
+- source_id: us-ma-guidance-dta-table-of-need-payment-standards
+  jurisdiction: us-ma
+  document_class: guidance
+  title: TAFDC Table of Need and Payment Standards (106 CMR 704.410 and 704.420), September 2026
+  source_url: https://www.mass.gov/doc/table-of-need-payment-standards/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/dta/table-of-need-payment-standards
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance
+    source_family: hhapi-partner-gaps
+    discovered_via: official replacement for a secondary or blocked copy on the household-API outreach list
+    cited_url: https://mlri.org/2024/08/08/massachusetts-fy25-budget-includes-10-cash-assistance-increase-starting-april-2025
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ms/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "31ff0f4cd7f7feb2cb284179fd150ab665af8d7f1559c08d202467f69da4820b"
+    },
+    {
+      "path": "data/corpus/inventory/us-ms/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "f6813eee3e46f0c192a635c52f8cdb388782c099c7c4f4a477dbd73bdeaf3c1e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ms/regulation/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "6fa0a6f0ec4dee4620c6273e5dce8f4ca8551136d4059f7e060b06969628065b"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/regulation/2026-12-18-hhapi-allstates/official-documents/us-ms-regulation-admin-code-00000278c.pdf",
+      "sha256": "128c3cced975f7b0acc9347da3a12e9a899e6a723edbcad46bc444388d8d5597"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ms-hhapi-allstates-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 100,
+    "missing_count": 0,
+    "provision_count": 100,
+    "source_count": 100
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T19:28:32.526455+00:00",
+  "jurisdiction": "us-ms",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "06VzHBfsLeNVdT98OZzHc9V495RE9iL6kYGB1VUILF2NZgVDBBPlPDzVzxifQmYJ5rDk/XfrnmfqkLCtv+0HDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

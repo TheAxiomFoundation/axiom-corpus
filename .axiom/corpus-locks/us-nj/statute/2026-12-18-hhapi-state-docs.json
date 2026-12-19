@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/statute/2026-12-18-hhapi-state-docs.json", "sha256": "e923634e639ad65405d18e51093848b86dd62234f6cb82e7ecd4c9eecd204bf6", "size": 326},
+    {"path": "data/corpus/inventory/us-nj/statute/2026-12-18-hhapi-state-docs.json", "sha256": "57a43152993391923427cc18a81df6f69e1b79de759e1703b94c5654e6c49f74", "size": 5124},
+    {"path": "data/corpus/provisions/us-nj/statute/2026-12-18-hhapi-state-docs.jsonl", "sha256": "0ade659925bf5ece39d25fcc861f932ab8fcdd982f6b71602c209910f57c9a54", "size": 15329},
+    {"path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-state-docs/official-documents/us-nj-statute-session-laws-1999-chapter-222.html", "sha256": "4794b2d526f4d3521a4dd904206a6625e7f7fe52a4d40dc9fdc13bacff707cbf", "size": 4068},
+    {"path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-state-docs/official-documents/us-nj-statute-session-laws-2022-chapter-90.pdf", "sha256": "a5da1515f96b4bea0addabd61ee72c8ba805b079d6317413fb5d3a906d4323ab", "size": 123392}
+  ]
+}

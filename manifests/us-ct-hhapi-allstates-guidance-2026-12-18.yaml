@@ -1,0 +1,154 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ct-guidance-dss-dss-program-standards-chart-effective-010126
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut Department of Social Services: dss-program-standards-chart-effective-010126.pdf'
+  source_url: https://portal.ct.gov/-/media/departments-and-agencies/dss/fact-sheets-and-issue-briefs/fact-sheets/dss-program-standards-chart-effective-010126.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ct/guidance/dss/dss-program-standards-chart-effective-010126
+  metadata:
+    primary_source: true
+    source_authority: Connecticut Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ct-guidance-dss-dss-program-standards-chart-effective-030126
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut Department of Social Services: dss-program-standards-chart-effective-030126.pdf'
+  source_url: https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/fact-sheets-and-issue-briefs/fact-sheets/dss-program-standards-chart-effective-030126.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ct/guidance/dss/dss-program-standards-chart-effective-030126
+  metadata:
+    primary_source: true
+    source_authority: Connecticut Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ct-guidance-dss-information-about-the-2024-husky-a-parents-and-caretaker-relatives-transition
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut Department of Social Services: information-about-the-2024-husky-a-parents-and-caretaker-relatives-transition'
+  source_url: https://portal.ct.gov/dss/health-and-home-care/information-about-the-2024-husky-a-parents-and-caretaker-relatives-transition
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-ct/guidance/dss/information-about-the-2024-husky-a-parents-and-caretaker-relatives-transition
+  metadata:
+    primary_source: true
+    source_authority: Connecticut Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ct-guidance-sde-om14-22
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut State Department of Education: om14-22.pdf'
+  source_url: https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2022/om14-22.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-ct/guidance/sde/om14-22
+  metadata:
+    primary_source: true
+    source_authority: Connecticut State Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ct-guidance-sde-om06-23
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut State Department of Education: om06-23.pdf'
+  source_url: https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2023/om06-23.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-ct/guidance/sde/om06-23
+  metadata:
+    primary_source: true
+    source_authority: Connecticut State Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ct-guidance-sde-om18-23
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut State Department of Education: om18-23.pdf'
+  source_url: https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2023/om18-23.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-ct/guidance/sde/om18-23
+  metadata:
+    primary_source: true
+    source_authority: Connecticut State Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ct-guidance-sde-om16-24
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut State Department of Education: om16-24.pdf'
+  source_url: https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2024/om16-24.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-ct/guidance/sde/om16-24
+  metadata:
+    primary_source: true
+    source_authority: Connecticut State Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ct-guidance-sde-om13-26
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut State Department of Education: om13-26.pdf'
+  source_url: https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2026/om13-26.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ct/guidance/sde/om13-26
+  metadata:
+    primary_source: true
+    source_authority: Connecticut State Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ct-guidance-sde-slt-08-20-2025
+  jurisdiction: us-ct
+  document_class: guidance
+  title: 'Connecticut State Department of Education: slt_08_20_2025.pdf'
+  source_url: https://portal.ct.gov/-/media/sde/nutrition/slt/2025/slt_08_20_2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ct/guidance/sde/slt-08-20-2025
+  metadata:
+    primary_source: true
+    source_authority: Connecticut State Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
