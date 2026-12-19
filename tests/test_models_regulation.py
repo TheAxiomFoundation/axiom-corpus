@@ -125,6 +125,18 @@ def test_parenthetical_section_round_trips(
     assert CFRCitation.from_string(citation.cfr_cite) == citation
 
 
+def test_from_string_preserves_alphanumeric_section_and_rejects_trailing_text() -> None:
+    cite = CFRCitation.from_string("7 CFR 246.16a")
+    assert cite == CFRCitation(title=7, part=246, section="16a")
+    assert cite.cfr_cite == "7 CFR 246.16a"
+
+    with_sub = CFRCitation.from_string("7 CFR 246.16a(c)(1)")
+    assert with_sub == CFRCitation(title=7, part=246, section="16a", subsection="c/1")
+
+    with pytest.raises(ValueError, match="Invalid CFR citation"):
+        CFRCitation.from_string("7 CFR 246.16a trailing")
+
+
 class TestRegulationSubsection:
     def test_create(self):
         sub = RegulationSubsection(id="a", text="General rule.")

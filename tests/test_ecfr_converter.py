@@ -16,8 +16,14 @@ from axiom_corpus.converters.ecfr import (
     FetchResult,
     fetch_regulation,
 )
-from axiom_corpus.corpus.ecfr import EcfrPartTarget, iter_ecfr_title_provisions
+from axiom_corpus.corpus.ecfr import (
+    EcfrPartTarget,
+    _reject_repeated_citation_paths,
+    _scoped_structure_from_part_xml,
+    iter_ecfr_title_provisions,
+)
 from axiom_corpus.models_regulation import CFRCitation
+from axiom_corpus.storage.regulation import RegulationStorage
 
 # Sample XML fragments for testing
 SAMPLE_SECTION_XML = """<?xml version="1.0" encoding="UTF-8"?>
@@ -1173,3 +1179,73 @@ class TestEcfrWrappedProvenance:
         expected = [f"us/regulation/36/52/subpart-{parent}" for parent in parents]
         assert [record.parent_citation_path for record in records] == expected
         assert [record.parent_citation_path for record in _corpus_sections(xml, 36, "52")] == expected
+
+    def test_alphanumeric_section_round_trips_through_storage_lookup(self, tmp_path):
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <ECFR>
+          <DIV5 N="246" TYPE="PART">
+            <HEAD>PART 246—WIC</HEAD>
+            <DIV8 N="§ 246.16" TYPE="SECTION">
+              <HEAD>§ 246.16 Distribution of funds.</HEAD>
+              <P>Section 16.</P>
+            </DIV8>
+            <DIV8 N="§ 246.16a" TYPE="SECTION">
+              <HEAD>§ 246.16a Infant formula cost containment.</HEAD>
+              <P>Section 16a.</P>
+            </DIV8>
+          </DIV5>
+        </ECFR>"""
+        converter = ECFRConverter()
+        converter._client = Mock()
+        converter._client.get.return_value.text = xml
+
+        result = converter.fetch_part(7, 246)
+        assert result.success
+        assert [reg.cfr_cite for reg in result.regulations] == ["7 CFR 246.16", "7 CFR 246.16a"]
+
+        storage = RegulationStorage(tmp_path / "regs.db")
+        for reg in result.regulations:
+            storage.store_regulation(reg)
+
+        parsed = CFRCitation.from_string("7 CFR 246.16a")
+        loaded = storage.get_regulation(parsed.title, parsed.part, parsed.section)
+        assert loaded is not None
+        assert loaded.cfr_cite == "7 CFR 246.16a"
+        assert "Section 16a." in loaded.full_text
+
+    def test_conflicting_rendered_cita_reaches_corpus_rejection_paths(self):
+        xml = """<?xml version="1.0" encoding="UTF-8"?>
+        <ECFR>
+          <DIV5 N="52" NODE="36:1.0.1.1.52" TYPE="PART">
+            <HEAD>PART 52</HEAD>
+            <DIV8 N="52.36" NODE="36:1.0.1.1.52.0.1.1" TYPE="SECTION">
+              <HEAD>§ 52.36 Rule.</HEAD>
+              <P>Same body.</P>
+              <CITA>Non-<BR/>tax</CITA>
+            </DIV8>
+            <DIV8 N="52.36" NODE="36:1.0.1.1.52.0.1.1" TYPE="SECTION">
+              <HEAD>§ 52.36 Rule.</HEAD>
+              <P>Same body.</P>
+              <CITA>Non- <BR/>tax</CITA>
+            </DIV8>
+          </DIV5>
+        </ECFR>"""
+
+        assert _corpus_sections(xml, 36, "52") == []
+        with pytest.raises(ValueError, match="names more than one section"):
+            _scoped_structure_from_part_xml(
+                xml, title=36, part="52", only_sections=("52.36",)
+            )
+        provisions = tuple(
+            iter_ecfr_title_provisions(
+                xml,
+                title=36,
+                targets=(EcfrPartTarget(part="52", name="Part 52"),),
+            )
+        )
+        section_rows = tuple(
+            row for row in provisions if row.citation_path == "us/regulation/36/52/36"
+        )
+        assert len(section_rows) == 2
+        with pytest.raises(ValueError, match="us/regulation/36/52/36"):
+            _reject_repeated_citation_paths(provisions)

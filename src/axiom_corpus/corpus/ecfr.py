@@ -3017,7 +3017,7 @@ def iter_ecfr_title_provisions(
         if any(
             other == record
             and section_placements[copy].authority == section_placements[elem].authority
-            and _canonical_section_xml(copy) == _canonical_section_xml(elem)
+            and _section_fingerprint(copy) == _section_fingerprint(elem)
             for copy, other in copies
         ):
             return False
@@ -3757,11 +3757,7 @@ class EcfrXmlSection:
 
     @property
     def source_citation(self) -> str:
-        citation = self.element.find(".//CITA")
-        if citation is None:
-            return ""
-        source = _element_text_with_breaks(citation)
-        return re.sub(r"^\[?TYPE=[^]]*\]?\s*", "", source).strip("[] \n")
+        return _section_source_citation(self.element)
 
     @property
     def subsections(self) -> tuple[tuple[str, str | None, str], ...]:
@@ -3850,14 +3846,24 @@ def _canonical_section_xml(elem: ET.Element) -> str:
     return ET.canonicalize(ET.tostring(section, encoding="unicode"))
 
 
-def _section_fingerprint(elem: ET.Element) -> tuple[str, str, str]:
-    # The rendered heading and body preserve spacing with a meaning specific
-    # to the reader, such as a hyphen immediately before a line break.
+def _section_source_citation(elem: ET.Element) -> str:
+    citation = elem.find(".//CITA")
+    if citation is None:
+        return ""
+    source = _element_text_with_breaks(citation)
+    return re.sub(r"^\[?TYPE=[^]]*\]?\s*", "", source).strip("[] \n")
+
+
+def _section_fingerprint(elem: ET.Element) -> tuple[str, str, str, str]:
+    # The rendered heading, body, and source citation preserve spacing with a
+    # meaning specific to the reader, such as a hyphen immediately before a
+    # line break.
     head = elem.find("HEAD")
     return (
         _canonical_section_xml(elem),
         _element_text_with_breaks(head) if head is not None else "",
         _section_body(elem),
+        _section_source_citation(elem),
     )
 
 
