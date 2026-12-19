@@ -394,6 +394,12 @@ def _download_document(
     request_config = source.request or {}
     verify = bool(request_config.get("verify_tls", True))
     request_headers = _request_headers_from_config(request_config)
+    if request_config.get("browser_render"):
+        return _download_document_by_browser_render(
+            source,
+            download_url,
+            config=_browser_render_config(request_config["browser_render"]),
+        )
     if request_config.get("browser_impersonation_direct"):
         impersonation_config = request_config.get("browser_impersonation")
         impersonate = (
@@ -539,6 +545,200 @@ def _download_document_by_browser_impersonation(
                 raise
             _sleep_before_retry(attempt)
     raise RuntimeError(f"failed to fetch official document with browser impersonation: {download_url}")
+
+
+_BROWSER_RENDER_FRAME_ATTRIBUTE = "data-axiom-frame-index"
+_BROWSER_RENDER_INLINED_FRAME_ATTRIBUTE = "data-axiom-rendered-frame"
+_BROWSER_RENDER_SNAPSHOT_META_NAME = "axiom-corpus-snapshot"
+_BROWSER_RENDER_SNAPSHOT_KIND = "rendered-dom"
+_BROWSER_RENDER_CONFIG_KEYS = frozenset(
+    {"channel", "wait_for_selector", "frame_wait_selector", "timeout_ms", "settle_ms"}
+)
+
+
+@dataclass(frozen=True)
+class _BrowserRenderConfig:
+    """How ``request.browser_render`` renders a JavaScript-only official page.
+
+    ``channel`` names the installed browser Playwright drives (``chrome`` by
+    default, so no browser download is needed); ``null`` uses Playwright's own
+    Chromium build. ``wait_for_selector`` waits for an element in the page and
+    ``frame_wait_selector`` for a non-empty element in every child frame
+    before the DOM is captured.
+    """
+
+    channel: str | None = "chrome"
+    wait_for_selector: str | None = None
+    frame_wait_selector: str | None = None
+    timeout_ms: int = 90_000
+    settle_ms: int = 1_000
+
+
+@dataclass(frozen=True)
+class _RenderedFrame:
+    """One child frame of a rendered page: its iframe index, URL and body markup."""
+
+    index: str | None
+    url: str
+    body_html: str
+
+
+def _browser_render_config(value: Any) -> _BrowserRenderConfig:
+    if value is True:
+        return _BrowserRenderConfig()
+    if not isinstance(value, dict):
+        raise ValueError("official document request.browser_render must be true or a mapping")
+    unknown = sorted(set(value) - _BROWSER_RENDER_CONFIG_KEYS)
+    if unknown:
+        raise ValueError(f"unknown request.browser_render keys: {', '.join(unknown)}")
+
+    def optional_text(key: str) -> str | None:
+        text = value.get(key)
+        if text is None:
+            return None
+        if not isinstance(text, str) or not text:
+            raise ValueError(f"request.browser_render.{key} must be a non-empty string")
+        return text
+
+    def positive_int(key: str, default: int) -> int:
+        number = value.get(key, default)
+        if isinstance(number, bool) or not isinstance(number, int) or number < 0:
+            raise ValueError(f"request.browser_render.{key} must be a non-negative integer")
+        return int(number)
+
+    return _BrowserRenderConfig(
+        channel=optional_text("channel") if "channel" in value else "chrome",
+        wait_for_selector=optional_text("wait_for_selector"),
+        frame_wait_selector=optional_text("frame_wait_selector"),
+        timeout_ms=positive_int("timeout_ms", _BrowserRenderConfig.timeout_ms),
+        settle_ms=positive_int("settle_ms", _BrowserRenderConfig.settle_ms),
+    )
+
+
+def _download_document_by_browser_render(
+    source: OfficialDocumentSource,
+    download_url: str,
+    *,
+    config: _BrowserRenderConfig,
+) -> _DownloadedDocument:
+    """Render a JavaScript-only official page in headless Chrome and keep its DOM.
+
+    The snapshot is the rendered DOM, not bytes the server sent: each child
+    frame's body is inlined in place of its iframe, and a
+    ``<meta name="axiom-corpus-snapshot">`` element says so. The recorded URL is
+    the official page the browser ended on.
+    """
+    for attempt in range(1, _REQUEST_RETRY_ATTEMPTS + 1):
+        try:
+            final_url, main_html, frames = _render_page_in_browser(download_url, config=config)
+            break
+        except ImportError:
+            raise
+        except Exception:
+            if attempt >= _REQUEST_RETRY_ATTEMPTS:
+                raise
+            _sleep_before_retry(attempt)
+    html = _flatten_rendered_frames(main_html, frames)
+    return _DownloadedDocument(
+        source=source,
+        content=html.encode("utf-8"),
+        content_type="text/html; charset=utf-8",
+        final_url=final_url,
+    )
+
+
+def _render_page_in_browser(
+    url: str,
+    *,
+    config: _BrowserRenderConfig,
+) -> tuple[str, str, tuple[_RenderedFrame, ...]]:  # pragma: no cover - needs a browser
+    """Return the final URL, rendered main-frame HTML and child frames of ``url``."""
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        if config.channel:
+            browser = playwright.chromium.launch(channel=config.channel, headless=True)
+        else:
+            browser = playwright.chromium.launch(headless=True)
+        try:
+            page = browser.new_page()
+            page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
+            if config.wait_for_selector:
+                page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
+                # Single-page apps fetch more content once the element appears.
+                page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
+            child_frames = page.main_frame.child_frames
+            if config.frame_wait_selector:
+                for frame in child_frames:
+                    frame.wait_for_function(
+                        "selector => { const node = document.querySelector(selector);"
+                        " return !!node && node.textContent.trim().length > 0; }",
+                        arg=config.frame_wait_selector,
+                        timeout=config.timeout_ms,
+                    )
+            page.wait_for_timeout(config.settle_ms)
+            page.main_frame.evaluate(
+                "attribute => document.querySelectorAll('iframe')"
+                ".forEach((element, index) => element.setAttribute(attribute, String(index)))",
+                _BROWSER_RENDER_FRAME_ATTRIBUTE,
+            )
+            frames = tuple(
+                _RenderedFrame(
+                    index=frame.frame_element().get_attribute(_BROWSER_RENDER_FRAME_ATTRIBUTE),
+                    url=frame.url,
+                    body_html=frame.evaluate("() => document.body ? document.body.innerHTML : ''"),
+                )
+                for frame in page.main_frame.child_frames
+            )
+            return page.url, page.content(), frames
+        finally:
+            browser.close()
+
+
+def _flatten_rendered_frames(main_html: str, frames: Sequence[_RenderedFrame]) -> str:
+    """Inline each rendered child frame's body in place of its ``<iframe>``.
+
+    Frames are matched to iframes by the index attribute the renderer set; a
+    frame with no matching iframe is an error, never dropped silently.
+    """
+    soup = BeautifulSoup(main_html, "html.parser")
+    iframes: dict[str, Tag] = {}
+    for element in soup.find_all("iframe"):
+        index = element.get(_BROWSER_RENDER_FRAME_ATTRIBUTE)
+        if isinstance(index, str):
+            iframes[index] = element
+    for frame in frames:
+        target = iframes.pop(frame.index, None) if frame.index is not None else None
+        if target is None:
+            raise ValueError(f"rendered frame has no matching iframe element: {frame.url}")
+        replacement = soup.new_tag(
+            "div", attrs={_BROWSER_RENDER_INLINED_FRAME_ATTRIBUTE: frame.url}
+        )
+        fragment = BeautifulSoup(frame.body_html, "html.parser")
+        for child in list(fragment.contents):
+            replacement.append(child.extract())
+        target.replace_with(replacement)
+    for element in iframes.values():
+        del element[_BROWSER_RENDER_FRAME_ATTRIBUTE]
+    head = soup.find("head")
+    if not isinstance(head, Tag):
+        head = soup.new_tag("head")
+        html_element = soup.find("html")
+        if isinstance(html_element, Tag):
+            html_element.insert(0, head)
+        else:
+            soup.insert(0, head)
+    head.insert(
+        0,
+        soup.new_tag(
+            "meta",
+            attrs={
+                "name": _BROWSER_RENDER_SNAPSHOT_META_NAME,
+                "content": f"{_BROWSER_RENDER_SNAPSHOT_KIND}; frames-inlined",
+            },
+        ),
+    )
+    return str(soup)
 
 
 def _download_document_by_ranges(
@@ -5787,6 +5987,9 @@ def _extract_html_blocks(
             node.decompose()
     root = _html_content_root(soup, extraction=extraction)
     title = _document_title(soup) or fallback_title
+    if (extraction or {}).get("html_use_manifest_title") and fallback_title:
+        # Pages whose <title> and h1 are site chrome (for example a portal name).
+        title = fallback_title
     if (extraction or {}).get("segmentation") == "anchor_range":
         return _extract_anchor_range_html_blocks(
             root,
@@ -6631,12 +6834,45 @@ def _html_content_root(soup: BeautifulSoup, *, extraction: dict[str, Any] | None
     selector = (extraction or {}).get("html_content_selector") or (extraction or {}).get(
         "content_selector"
     )
+    listed = (extraction or {}).get("html_content_selector")
+    if isinstance(listed, list):
+        return _html_joined_content_root(soup, tuple(str(item) for item in listed))
     if selector is not None:
         root = soup.select_one(str(selector))
         if isinstance(root, Tag):
             return root
         raise ValueError(f"html content selector did not match: {selector!r}")
     return _main_content(soup)
+
+
+def _html_joined_content_root(soup: BeautifulSoup, selectors: tuple[str, ...]) -> Tag:
+    """Join every element a list of content selectors matches into one root.
+
+    A list ``html_content_selector`` names content that sits in separate parts
+    of a page (for example the rule text and source note frames a rendered
+    snapshot inlines). Each selector must match; matches keep document order,
+    and a match inside another match is not added twice.
+    """
+    if not selectors:
+        raise ValueError("html content selector list must not be empty")
+    matched: set[int] = set()
+    for selector in selectors:
+        nodes = soup.select(selector)
+        if not nodes:
+            raise ValueError(f"html content selector did not match: {selector!r}")
+        matched.update(id(node) for node in nodes)
+    ordered: list[Tag] = []
+    for node in soup.descendants:
+        if not isinstance(node, Tag) or id(node) not in matched:
+            continue
+        if any(_html_node_contains(outer, node) for outer in ordered):
+            continue
+        ordered.append(node)
+    # Copies leave the page itself whole, so the document title still reads it.
+    root = soup.new_tag("div")
+    for node in ordered:
+        root.append(copy(node))
+    return root
 
 
 _HTML_DEFAULT_DROP_SELECTORS = (
@@ -7092,6 +7328,9 @@ def _source_metadata(
             "block_count": block_count,
         }
     )
+    if (source.request or {}).get("browser_render"):
+        # The snapshot is the DOM a headless browser rendered, not served bytes.
+        metadata["snapshot_kind"] = _BROWSER_RENDER_SNAPSHOT_KIND
     return metadata
 
 
