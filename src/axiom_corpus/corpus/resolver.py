@@ -78,6 +78,31 @@ def _verify_locked_file(target: Path, entry: LockEntry) -> None:
         )
 
 
+def _verify_witnessed(plan: _Plan) -> None:
+    """Verify every witnessed lock entry (deduplicating identical hashes on the same file)."""
+    checked: set[tuple[Path, str, str, int]] = set()
+    for places in plan.witnessed.values():
+        for place in places:
+            key = (place.holder.repo, place.entry.path, place.entry.sha256, place.entry.size)
+            if key in checked:
+                continue
+            checked.add(key)
+            _verify_locked_file(place.holder.repo / place.entry.path, place.entry)
+
+
+def _verify_same_inode(target: Path, locked_path: Path, rel: str, entry: LockEntry) -> None:
+    """On case-sensitive filesystems, refuse a distinct inode at a case-variant spelling."""
+    try:
+        same = os.path.samefile(target, locked_path)
+    except OSError:
+        same = False
+    if not same:
+        raise CorpusNotMaterializedError(
+            f"{rel} is neither present nor locked; this filesystem keeps it apart "
+            f"from the locked {entry.path}."
+        )
+
+
 def _existing_ancestor(path: Path) -> Path:
     probe = path if path.is_absolute() else Path.cwd() / path
     while not probe.exists() and probe != probe.parent:
@@ -702,18 +727,17 @@ class CorpusResolver:
                     + _link_note(self.repo, missing[0].path)
                 )
             self.ensure(missing, verify=True)
-        if entry.path != rel and not _placed(target):
-            # Taken for the locked file, the spelling must now reach it; a
-            # filesystem that keeps the two apart makes it another, absent file.
-            raise CorpusNotMaterializedError(
-                f"{rel} is neither present nor locked; this filesystem keeps it apart "
-                f"from the locked {entry.path}."
-            )
+        if entry.path != rel:
+            if not _placed(target):
+                # Taken for the locked file, the spelling must now reach it; a
+                # filesystem that keeps the two apart makes it another, absent file.
+                raise CorpusNotMaterializedError(
+                    f"{rel} is neither present nor locked; this filesystem keeps it apart "
+                    f"from the locked {entry.path}."
+                )
+            _verify_same_inode(target, self.repo / entry.path, rel, entry)
         for item in required_entries:
             _verify_locked_file(self.repo / item.path, item)
-        scope = scope_for_path(entry.path)
-        if scope is not None and entry.path.startswith(f"{CORPUS_BASE}/sources/"):
-            self._complete_source_scopes.add(scope)
         return target
 
 
@@ -1485,11 +1509,9 @@ def _require(plan: _Plan, *, fetch: bool) -> None:
                 + _link_note(resolver.repo, missing[0].path)
             )
     for resolver, entries in plan.owned.values():
-        for entry in entries.values():
+        for entry in resolver.locks.with_whole_source_dirs(list(entries.values())):
             _verify_locked_file(resolver.repo / entry.path, entry)
-    for places in plan.witnessed.values():
-        first = places[0]
-        _verify_locked_file(first.holder.repo / first.entry.path, first.entry)
+    _verify_witnessed(plan)
 
 
 def fetch_locked_file(path: str | Path) -> bool:
@@ -1508,18 +1530,20 @@ def fetch_locked_file(path: str | Path) -> bool:
     """
     candidate = Path(path)
     anchor = candidate if candidate.is_absolute() else Path.cwd() / candidate
-    # A present path outside any lock root is read as it is, save a symlinked
-    # file at a protected path, which stands where a locked file belongs.
+    # A present path outside any lock root (both lexically and after symlink
+    # resolution) is read as it is, save a symlinked file at a protected path.
     if (
         candidate.exists()
         and _link_holder(anchor) is None
         and not _has_lock_root_above(Path(os.path.abspath(anchor)))
+        and not _has_lock_root_above(Path(os.path.realpath(anchor)))
     ):
         return True
     plan = _plan([anchor], repo=None, exact=True, widen=not fetch_disabled())
     unfetchable = _unfetchable(plan)
     if unfetchable:
         raise _unfetchable_error(unfetchable)
+    _verify_witnessed(plan)
     if not plan.tops:
         return False
     resolver, rel = plan.tops[0].resolver, plan.tops[0].name
@@ -1528,14 +1552,20 @@ def fetch_locked_file(path: str | Path) -> bool:
     if (resolver.repo / rel).is_symlink():
         raise _symlinked_error(rel, resolver.repo / rel)
     entry = resolver.locks.by_path[rel]
-    if not _placed(resolver.repo / rel):
+    required_entries = resolver.locks.with_whole_source_dirs([entry])
+    missing = [item for item in required_entries if not _placed(resolver.repo / item.path)]
+    if missing:
         if fetch_disabled():
             raise CorpusNotMaterializedError(
-                f"{rel} is locked but absent, and fetching is off ({NO_FETCH_ENV}); reading it "
-                "as empty would be wrong. Fetch it first." + _link_note(resolver.repo, rel)
+                f"{missing[0].path} is locked but absent, and fetching is off ({NO_FETCH_ENV}); "
+                "reading it as empty would be wrong. Fetch it first."
+                + _link_note(resolver.repo, missing[0].path)
             )
-        _place_owned(plan, _whole_sources(plan, [(resolver, [entry])], only_absent=True))
-    _verify_locked_file(resolver.repo / entry.path, entry)
+        _place_owned(plan, [(resolver, missing)])
+    for item in required_entries:
+        _verify_locked_file(resolver.repo / item.path, item)
+    if entry.path != rel and anchor.exists():
+        _verify_same_inode(anchor, resolver.repo / entry.path, rel, entry)
     # A spelling taken for the locked file (``DATA/corpus/...`` on APFS) must
     # now reach it; on a filesystem misjudged as merging the two, it does not.
     return anchor.exists()

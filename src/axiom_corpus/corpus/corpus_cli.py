@@ -349,12 +349,12 @@ def _cmd_fetch(args: argparse.Namespace) -> int:
     _emit(
         args,
         {"selected": len(entries), **report.to_mapping(), "ok": ok},
-        _fetch_lines(len(entries), report),
+        _fetch_lines(len(entries), report, verify=args.verify),
     )
     return 0 if ok else 1
 
 
-def _fetch_lines(selected: int, report: FetchReport) -> list[str]:
+def _fetch_lines(selected: int, report: FetchReport, *, verify: bool = False) -> list[str]:
     lines = [
         f"{selected} locked file(s) selected: {len(report.materialized)} fetched "
         f"({report.bytes_materialized:,} bytes), {len(report.present)} already present, "
@@ -368,6 +368,11 @@ def _fetch_lines(selected: int, report: FetchReport) -> list[str]:
     if report.methods:
         lines.append(
             "placement: " + ", ".join(f"{k} {v}" for k, v in sorted(report.methods.items()))
+        )
+    if verify and report.modified:
+        lines.append(
+            f"VERIFICATION FAILED: {len(report.modified)} locked file(s) modified "
+            "(pass --force --verify to restore from locked bytes)."
         )
     lines.extend(f"modified (left as is; --force replaces): {p}" for p in sorted(report.modified)[:20])
     lines.extend(f"FAILED {p}: {why}" for p, why in sorted(report.failed.items())[:20])

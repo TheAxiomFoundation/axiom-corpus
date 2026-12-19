@@ -290,8 +290,6 @@ class ContentCache:
 
     def __init__(self, root: Path | None = None):
         self.root = (root or default_cache_root()).expanduser()
-        self._verified: set[str] = set()
-        self._verified_lock = threading.Lock()
 
     def object_path(self, sha256: str) -> Path:
         return self.root / content_key(sha256)
@@ -382,8 +380,6 @@ class ContentCache:
         target.parent.mkdir(parents=True, exist_ok=True)
         for _attempt in range(3):
             if publish_no_replace(tmp, target):
-                with self._verified_lock:
-                    self._verified.add(sha256)
                 return target
             if self.usable(sha256, size):  # discards a corrupt winner
                 return target
@@ -1194,8 +1190,8 @@ def _materialize_one(
         else:
             cached, source = ensure_cached(entry, cache, sources)
             method = clone_file(cached, tmp)
-        if hash_path(tmp) != (entry.sha256, entry.size):
-            raise ContentStoreError(f"placed copy of {entry.path} does not match its lock")
+            if hash_path(tmp) != (entry.sha256, entry.size):
+                raise ContentStoreError(f"placed copy of {entry.path} does not match its lock")
         if not _place(tmp, target, replace=replace):
             return "modified", None, None, None
         placed = _identity(target)

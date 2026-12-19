@@ -131,11 +131,24 @@ def test_rejects_same_name_swap_in_resolve_require_and_fetch_locked(
     report = ensure_corpus_paths([repo / PROV], repo=repo)
     assert report.modified == [PROV]
 
-    # Restore provision; swap a sibling source file and verify resolving ACT still catches it.
+    # Restore provision; swap a sibling source file and verify both
+    # resolve_corpus_path(ACT) and fetch_locked_file(ACT) catch the sibling swap.
     (repo / PROV).write_bytes(PROV_ORIG)
     _swap_preserving_size_and_mtime(repo / SIBLING, SIBLING_SWAP)
     with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
         resolve_corpus_path(repo / ACT)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        fetch_locked_file(repo / ACT)
+
+    # Restore sibling; symlink outside any lock root pointing to a swapped locked file
+    # must still fail closed under fetch_locked_file().
+    (repo / SIBLING).write_bytes(SIBLING_ORIG)
+    outside_link = tmp_path / "external-link.jsonl"
+    outside_link.symlink_to(repo / PROV)
+    assert fetch_locked_file(outside_link) is True
+    _swap_preserving_size_and_mtime(repo / PROV, PROV_SWAP)
+    with pytest.raises(CorpusNotMaterializedError, match="does not match its lock"):
+        fetch_locked_file(outside_link)
 
 
 def test_rejects_same_name_swap_of_reused_content_cache_object(tmp_path: Path) -> None:
@@ -166,17 +179,27 @@ def test_rejects_same_name_swap_of_reused_content_cache_object(tmp_path: Path) -
 
 
 def test_corpus_fetch_verify_fails_on_modified_equal_length_file(
-    tmp_path: Path, monkeypatch
+    tmp_path: Path, monkeypatch, capsys
 ) -> None:
+    import json
+
     repo, _lock, source = _init_locked_repo(tmp_path, monkeypatch)
     cache = ContentCache(tmp_path / "cache")
     monkeypatch.setattr(corpus_cli, "_sources", lambda *_a, **_kw: [source])
     monkeypatch.setattr(corpus_cli, "_cache", lambda _args: cache)
 
     assert cli_main(["corpus", "fetch", "--repo", str(repo), "--all", "--verify"]) == 0
+    capsys.readouterr()
 
     _swap_preserving_size_and_mtime(repo / PROV, PROV_SWAP)
     assert cli_main(["corpus", "fetch", "--repo", str(repo), "--all", "--verify"]) == 1
+    human_out = capsys.readouterr().out
+    assert "VERIFICATION FAILED" in human_out
+
+    assert cli_main(["corpus", "fetch", "--repo", str(repo), "--all", "--verify", "--json"]) == 1
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["ok"] is False
+    assert payload["modified"] == [PROV]
 
     # --force --verify restores the locked bytes and exits 0.
     assert cli_main(["corpus", "fetch", "--repo", str(repo), "--all", "--force", "--verify"]) == 0
