@@ -1,0 +1,143 @@
+name: Source watch
+
+# Checks every program in manifests/source-watch/ for official releases newer
+# than the corpus copy (docs/source-watch.md). Report only: it reads public
+# publisher pages, this repository and (read only) the locked HTML pages in
+# R2, writes a JSON report and a Markdown status table as an artifact and the
+# job summary, and never ingests, signs, uploads to R2, writes Supabase, opens
+# issues or posts comments.
+on:
+  schedule:
+    # 13:17 UTC on the 1st of each month (8:17am EST). LIHEAP's 60-day update
+    # duty leaves 30 days to act on a release this run finds.
+    - cron: "17 13 1 * *"
+  workflow_dispatch:
+    inputs:
+      registry:
+        description: "One registry under manifests/source-watch/ (blank: all)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  # Read the previous run's report artifact, to compare watched URLs with it.
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: Watch program sources
+    runs-on: ubuntu-latest
+    # all-sources.yaml checks about 37,000 URLs, one request at a time per
+    # host; its largest publisher (about 4,800 HTML pages) sets the run time:
+    # about 2 hours, and up to about 4 hours on the first run, which reads
+    # each HTML page's text once with a HEAD and a GET request.
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v6.2.0
+        with:
+          python-version: "3.14"
+
+      - name: Install package
+        run: bash .github/scripts/install-locked.sh --editable
+
+      - name: Download the previous report
+        # The newest successful run's artifact, if any. A first run has none.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p previous
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow source-watch.yml \
+            --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$run_id" ]; then
+            gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name source-watch-reports --dir previous \
+              || echo "No report artifact in run $run_id."
+          else
+            echo "No earlier successful run."
+          fi
+
+      - name: Check out policyengine-us parameters
+        # Public, read only. A finding then names the parameter files whose
+        # references cite its URL, or another edition of it.
+        uses: actions/checkout@v6.0.2
+        with:
+          repository: PolicyEngine/policyengine-us
+          path: consumers/policyengine-us
+          sparse-checkout: policyengine_us/parameters
+          persist-credentials: false
+
+      - name: Fetch the locked HTML pages (read only)
+        # The watcher compares each HTML page's text with its locked copy. This
+        # reads only those files from R2 with the read-only corpus token that CI
+        # already uses (docs/corpus-storage.md); --no-git and --no-cache stream
+        # verified bytes into data/corpus. Without the token, or if the fetch
+        # fails, the watcher compares pages with last month's report instead.
+        continue-on-error: true
+        env:
+          REGISTRY_INPUT: ${{ inputs.registry }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_CORPUS_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_CORPUS_READ_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -n "$REGISTRY_INPUT" ]; then
+            registries="manifests/source-watch/$(basename "$REGISTRY_INPUT")"
+          else
+            registries=$(ls manifests/source-watch/*.yaml)
+          fi
+          : > locked-html.txt
+          for registry in $registries; do
+            python -m axiom_corpus.corpus.source_watch --registry "$registry" \
+              --list-locked-html "locked-html-$(basename "$registry" .yaml).txt"
+            cat "locked-html-$(basename "$registry" .yaml).txt" >> locked-html.txt
+          done
+          sort -u -o locked-html.txt locked-html.txt
+          echo "Locked HTML pages to fetch: $(wc -l < locked-html.txt)"
+          if [ -z "$R2_ACCESS_KEY_ID" ]; then
+            echo "No read-only R2 token; pages are compared with last month's report."
+            exit 0
+          fi
+          axiom-corpus-ingest corpus fetch --paths-from locked-html.txt --no-git --no-cache --workers 32
+
+      - name: Run the watcher
+        env:
+          REGISTRY_INPUT: ${{ inputs.registry }}
+        run: |
+          mkdir -p reports
+          if [ -n "$REGISTRY_INPUT" ]; then
+            registries="manifests/source-watch/$(basename "$REGISTRY_INPUT")"
+          else
+            registries=$(ls manifests/source-watch/*.yaml)
+          fi
+          for registry in $registries; do
+            name=$(basename "$registry" .yaml)
+            previous_args=()
+            if [ -f "previous/$name.json" ]; then
+              previous_args=(--previous "previous/$name.json")
+            fi
+            python -m axiom_corpus.corpus.source_watch \
+              --registry "$registry" \
+              "${previous_args[@]}" \
+              --workers 48 \
+              --cited-by consumers/policyengine-us/policyengine_us/parameters \
+              --output "reports/$name.json" \
+              --markdown "reports/$name.md"
+            cat "reports/$name.md" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v7
+        with:
+          name: source-watch-reports
+          path: reports/
+          retention-days: 90
+          if-no-files-found: error
