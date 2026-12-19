@@ -715,7 +715,7 @@ def test_lock_pinned_base_scope_must_match_its_lock(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     release = _locked_base_tree(repo, tamper=True)
 
-    with pytest.raises(ReleaseManifestError, match="pinned by a committed corpus lock"):
+    with pytest.raises(ReleaseManifestError, match="does not match its lock"):
         _content(repo, release)
 
 
