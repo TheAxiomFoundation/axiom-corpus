@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import datetime as dt
 
+import pytest
 import yaml
 
 import scripts.build_program_bundle as bundle
@@ -914,9 +915,7 @@ def test_build_reads_the_addresses_file_after_the_joins(tmp_path, monkeypatch):
 
     monkeypatch.setattr(bundle, "build_program", fake_build_program)
     monkeypatch.setattr(bundle, "load_manifests", lambda: {})
-    try:
+    with pytest.raises(RuntimeError, match="stop"):
         bundle.build(tmp_path / "programs.config.yaml")
-    except RuntimeError:
-        pass
     assert seen["document_paths"]["https://a.example/x"] == "us/statute/1/2"
     assert seen["container_sections"] == {"us/statute/1/chapter-1": ["us/statute/1/2"]}

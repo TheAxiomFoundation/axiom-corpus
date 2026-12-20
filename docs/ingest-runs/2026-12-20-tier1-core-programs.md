@@ -1,0 +1,215 @@
+# Tier 1 documents of the core programs (2026-12-20)
+
+Date: 2026-12-20
+
+Goal: every in-scope Tier 1 (screener) document of the 13 core programs is in
+the corpus, or is excluded with a recorded reason, or is on a dated list with
+its blocker. Head Start and housing assistance get a program bundle.
+
+The programs: federal income tax, state income tax, SNAP, Medicaid, CHIP, WIC,
+TANF, CCDF, LIHEAP, unemployment insurance (UI), Head Start, Medicare and
+housing assistance.
+
+## How "missing" is counted
+
+`econ planning documents` (axiom-encode-economics) counts a Tier 1 document as
+missing by axiom-encode's `delivery.scope.bundle_scope` rule:
+
+- an in-scope screener document with no `citation_path` is not ingested;
+- a document with a path is ingested only if the corpus has rows with body
+  text under that path.
+
+The planning refresh of 2026-12-20 reads the corpus of the encode pin, release
+`us-rulespec-2026-12-15` (`bb80d145`). Documents that main holds but that
+release does not are counted as missing. Most of the starting gap is that:
+
+| Program | Pin release, main bundles | Main corpus, main bundles | This change |
+|---|---:|---:|---:|
+| federal-income-tax | 119 | 2 | 0 |
+| state-income-tax | 1,445 | 244 | 112 |
+| snap | 3 | 3 | 2 |
+| medicaid | 13 | 12 | 6 |
+| chip | 14 | 13 | 7 |
+| wic | 2 | 0 | 0 |
+| tanf | 363 | 85 | 55 |
+| ccdf | 316 | 31 | 24 |
+| liheap | 18 | 0 | 0 |
+| ui | 3 | 3 | 3 |
+| medicare | 7 | 0 | 0 |
+| head-start | no bundle | no bundle | 0 |
+| housing-assistance | no bundle | no bundle | 4 |
+
+The counts were measured with `bundle_scope` from the planning tool's own
+axiom-encode export, on the bundles and the fetched locked provisions. At the
+pin the measurement gives the planning tool's numbers exactly.
+
+Corpus units in the Tier 1 scope of each program (`len(scope.units)`):
+
+| Program | Pin release, main bundles | Main corpus, main bundles | This change |
+|---|---:|---:|---:|
+| federal-income-tax | 5,206 | 9,126 | 9,126 |
+| state-income-tax | 774 | 14,704 | 16,491 |
+| snap | 6,747 | 6,920 | 6,938 |
+| medicaid | 8,212 | 8,471 | 8,519 |
+| chip | 5,893 | 5,976 | 6,028 |
+| wic | 234 | 857 | 857 |
+| tanf | 7,730 | 15,139 | 15,346 |
+| ccdf | 3,108 | 14,447 | 14,529 |
+| liheap | 107 | 415 | 422 |
+| ui | 1,562 | 1,832 | 1,832 |
+| head-start | no bundle | no bundle | 107 |
+| medicare | 221 | 582 | 582 |
+| housing-assistance | no bundle | no bundle | 340 |
+
+To see these numbers in `econ planning documents`, the planning pin must move
+to a release cut from main after this change.
+
+## Program bundles
+
+- `manifests/program-bundles/head_start.yaml` and `housing_assistance.yaml`
+  are new. Their references come from policyengine-us 2.239.12
+  (`sources/policyengine-us/head_start-references.json`,
+  `housing_assistance-references.json`). Head Start: 6 federal screener
+  documents. Housing assistance: 20 federal and 8 state screener documents.
+- The other programs keep their reference exports. Their bundles are rebuilt
+  on main's manifests.
+- axiom-encode's `delivery_targets.yaml` lists `head-start` and
+  `housing-assistance` with `bundle: null`. To use the new bundles it needs
+  `bundle: head_start` and `bundle: housing_assistance` (an axiom-encode change,
+  not in this change).
+
+### Builder changes (`scripts/build_program_bundle.py`)
+
+- `container_sections`: a container path (a chapter, subchapter or article)
+  that a reference cites stands for its sections. The container rows hold no
+  body text, so the bundle names the sections instead.
+- `addresses`: the config names `manifests/program-bundles/addresses.yaml`,
+  read after the joins, with the fields `same_document`, `document_paths`,
+  `not_sources`, `path_moves` and `container_sections`.
+
+### `addresses.yaml`
+
+- 155 `document_paths`: mirror and moved addresses (Justia, legislature pages,
+  older annual editions, eclkc and headstart.gov, uscode.house.gov, govinfo
+  annual CFR) joined to the section that the corpus holds at the same number
+  in the official code, and the documents of this change.
+- 4 `not_sources`, each repealed: 26 U.S.C. 199 (Cornell), 26 U.S.C. 222
+  (Bloomberg Tax), La. R.S. 47:298 (Justia) and La. R.S. 47:79 (legis.la.gov).
+- 1 `path_move`: 45 CFR 1305.2 to 45 CFR 1301.20 (part 1305 is reserved).
+- 18 `container_sections` (1,568 sections in all): 42 CFR 435 subpart D;
+  California WIC code nodes 16.7.2 and 16.7.3; Connecticut chapter 319t; DC
+  4/chapter-2/subchapter-i and 47/chapter-18/subchapter-iii; Delaware 30/11
+  subchapters I and II; Indiana 4-10-22; Michigan chapter 206; Missouri
+  chapter 143; Oregon chapters 315 and 316; Rhode Island 40-5.2; South Carolina
+  12/6 and 59/2; West Virginia 11/21 and 9/9.
+- Whole titles are not expanded: Indiana titles 6 and 12, New Mexico chapter 7
+  and Oklahoma title 68. They stay on the remaining list until the cited
+  sections are named.
+
+Note for review: the container expansion raises the screener document counts
+of the bundles that cite those chapters (income_tax state 1,620 to 2,962; eitc
+195 to 561; ctc 85 to 284), because chapters such as ORS 316 are cited by the
+EITC and CTC references too.
+
+Note for review: the Head Start bundle names 45 CFR 1302.12 as PolicyEngine-US
+cites it. The corpus and the rulespec use that section too.
+
+## Scopes added
+
+| Scope | Provisions | Source |
+|---|---:|---|
+| `us-wa/rulemaking/2026-12-20-tier1-core-programs` | 2 | WSR 26-19-077 (emergency rules, chapters 182-525, 182-525A and 182-525B WAC); the WAC 182-525-0300 reference redirects to the Title 182 disposition page |
+| `us-de/guidance/2026-12-20-tier1-core-programs` | 5 | Delaware Healthy Children Program page (DMMA), with the cited flyer address as an archive original |
+| `us/guidance/2026-12-20-tier1-core-programs` | 107 | DOE Home Energy Rebates program requirements and application instructions (December 2024) |
+| `us-ny/guidance/2026-12-20-tier1-core-programs` | 6 | `manifests/us-ny-medicaid-income-levels-2026.yaml` (merged earlier, never ingested) |
+| `us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-5` | 3 | 24 CFR 5.632 |
+| `us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-888` | 3 | 24 CFR 888.113 |
+| `us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-982` | 3 | 24 CFR 982.514 |
+| `us-dc/statute/2026-12-20-tier1-core-programs-title-47` | 2,174 | DC Code title 47 from the DC Council codified XML; 154 sections are new to the corpus, among them subchapter III of chapter 18 |
+| `us-va/regulation/2026-12-20-tier1-core-programs` | 2 | 8VAC20-790-30 (child care subsidy program categories); sections 20 and 40 are in wave 6 |
+
+The DC title 47 coverage reports 2 source items without a provision:
+`47-4683` and `47-4684`, which the source carries as bracketed placeholders.
+
+Commands (the signed ingest manifests under `.axiom/ingest-manifests/` record
+each one):
+
+- `uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs --manifest <manifest>` for the WA, DE, US guidance, NY and VA manifests.
+- `uv run axiom-corpus-ingest inventory-ecfr --base data/corpus --version 2026-12-20-tier1-core-programs-ecfr --as-of 2026-12-16 --only-title 24 --only-part <part> --section <section>`, then `extract-ecfr` with the same selectors, `--expression-date 2026-12-16 --workers 2`.
+- `git clone --depth 1 https://github.com/DCCouncil/law-xml-codified.git` (commit `6231fae42de60c3c498548c489b0ca84ef60353a`, 2026-05-19), then `uv run axiom-corpus-ingest extract-dc-code --base data/corpus --version 2026-12-20-tier1-core-programs --source-dir <clone>/us/dc/council/code/titles --only-title 47 --source-as-of 2026-12-20 --expression-date 2026-05-19`.
+
+Checks: `content-check` on the nine scopes gives 0 findings. `corpus push`
+uploaded the new objects to R2 (0 failed).
+
+## Citation-path grammar ratchet
+
+`schema/citation-path.v1.json` raises `block_n` 110367 to 110373 (the five
+Delaware page blocks and the Virginia section block), `page_n` 215279 to
+215388 (the pages of the New York and DOE PDFs) and `uppercase_segments` 20843
+to 20844 (`us/regulation/24/888/subpart-A`). The counts are the paths of these
+scopes that no other fetched locked scope holds, measured with the
+validator's predicates. The merged-tree scan runs in PR CI. Grammar,
+jurisdiction, document-class and identity-drift checks on these scopes give 0
+failures.
+
+## Remaining documents
+
+`2026-12-20-tier1-core-programs-remaining.csv` lists the 213 documents that
+stay missing, with program, jurisdiction, status, blocker and decision date:
+
+| Status | Count | Meaning |
+|---|---:|---|
+| OUTREACH | 135 | The publisher blocks the fetcher or publishes only through a paid service; wave 6 decision (2026-10-06) |
+| ABSENT | 64 | The document is gone at the publisher (404 or removed); wave 6 decision (2026-10-06) |
+| BLOCKED | 4 | Housing: PIH-2026-15 (HTTP 520), Topeka utility allowances (404, moved), Wichita utility allowances (403), Houston payment standards (no connection) |
+| WHOLE-TITLE | 4 | Indiana titles 6 and 12, New Mexico chapter 7, Oklahoma title 68 |
+| FORMS-DECISION | 4 | DC D-40 booklets ty2022 and ty2023, Maine 1040ME schedule 1S ty2025 and 1040ES-ME ty2026 |
+| TO-INGEST | 1 | Oregon 2026 SB 1507 (bill overview page) |
+| UI-SESSION | 1 | Alabama title 25 chapter 4 |
+
+SNAP, Medicaid and CHIP:
+
+- SNAP (2): the FNS simplified homeless Q&A is gone (ABSENT); NY OTDA
+  16-ADM-06 refuses the connection (OUTREACH; a Wayback copy of 2025-10-31
+  exists).
+- Medicaid and CHIP: six California DHCS pages behind an Incapsula challenge
+  (OUTREACH; a Wayback copy exists for the working-disabled program page), and
+  for CHIP also the Louisiana LDH FAQ page (403 behind Cloudflare).
+- These need a decision: a browser fetch or Wayback copies, or outreach to the
+  publisher. No browser impersonation or Wayback copy was used in this change.
+
+UI: the UI corpus session owns the three UI documents (Alabama title 25
+chapter 4 and two Oklahoma OSCN pages) and `ui.yaml`. This change does not
+touch them.
+
+## Forms: decision needed
+
+PolicyEngine-US cites many tax forms and instructions. In the income_tax
+bundle on main, 933 form documents are in scope for Tier 1, and the corpus
+holds all but 4 of them (about 5,881 units):
+
+| Tax year | Documents | Units |
+|---|---:|---:|
+| 2023 or older | 588 | 3,130 |
+| 2024 | 134 | 591 |
+| 2025 or later | 172 | 2,069 |
+| No year | 39 | 91 |
+
+Federal: 94 documents (2,610 units). State: 839 documents (3,271 units).
+Instructions and booklets: 285; forms, schedules and worksheets: 648.
+
+Options:
+
+- A. Keep every form in Tier 1.
+- B. Keep the current-year forms in Tier 1. Exclude the back-year editions with
+  the existing reason "Back-year table: not current law".
+- C. Exclude all forms from Tier 1 with a reason, and keep them in the full tier.
+
+This change does not change the scope of any form.
+
+## Not in this change
+
+- No release cut, no Supabase load, no activation.
+- The other programs' references stay on their policyengine-us releases; only
+  the two new programs use 2.239.12.
+- The axiom-encode `delivery_targets.yaml` change and a new planning pin.
