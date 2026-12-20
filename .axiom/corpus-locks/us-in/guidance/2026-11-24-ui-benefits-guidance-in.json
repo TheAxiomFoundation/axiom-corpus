@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-in",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-in",
+  "files": [
+    {"path": "data/corpus/coverage/us-in/guidance/2026-11-24-ui-benefits-guidance-in.json", "sha256": "8a64bf5b87a068d40252731bdea0bed1cd9e6bb9cf3c3e588552b5326d87f88a", "size": 337},
+    {"path": "data/corpus/inventory/us-in/guidance/2026-11-24-ui-benefits-guidance-in.json", "sha256": "21a2aa0b995dab56055646321ba569db62fb4b29731824cb008b455095d39e8f", "size": 34126},
+    {"path": "data/corpus/provisions/us-in/guidance/2026-11-24-ui-benefits-guidance-in.jsonl", "sha256": "5f0a7a2523680bef6ba028033c2ba26b258f76e2608173d5abcd9160458e67fc", "size": 135858},
+    {"path": "data/corpus/sources/us-in/guidance/2026-11-24-ui-benefits-guidance-in/official-documents/us-in-guidance-dwd-claimant-handbook.pdf", "sha256": "b94e4c5def89970cbea7193296fd160a9c3b4198a974c79d44942d76e7e10dfd", "size": 1577239}
+  ]
+}

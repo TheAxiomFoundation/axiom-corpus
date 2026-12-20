@@ -117,3 +117,7 @@ done
 ```
 
 Impact analysis: the GitNexus tools were not available in this session; no library code changed in this run.
+
+## Signed 2026-12-20
+
+The 28 ready scopes of `docs/ingest-runs/2026-11-24-ui-benefits-wave3-unsigned-scopes.tsv` are signed and locked (recorded command `rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md`), and their 3,013 new objects are in R2. The bytes are the unchanged 2026-11-24 artifacts. `content-check`: 3 navigation-body findings (one link block each in the Colorado, Connecticut and West Virginia agency documents), recorded in `manifests/release-content-baseline.json`. The scopes add 90 block-N and 151 page-N paths; `schema/citation-path.v1.json` records the measurement. No selector is cut and nothing is published or loaded.

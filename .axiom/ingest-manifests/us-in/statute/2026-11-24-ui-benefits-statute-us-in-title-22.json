@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22.json",
+      "sha256": "aa033d5bd76db0f0725ff5416643e40990807349e819ed8bd4f68ee0ff9014b7"
+    },
+    {
+      "path": "data/corpus/inventory/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22.json",
+      "sha256": "d1be84313976db692750e1cba1459c4ac9cfd2fc893e3ca4215968493a16db2c"
+    },
+    {
+      "path": "data/corpus/provisions/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22.jsonl",
+      "sha256": "1e193ef0e48514c7d990a27ef7506dbaea36c59664befe634a905839c988ccb5"
+    },
+    {
+      "path": "data/corpus/sources/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22/indiana-code-html/2026-Indiana-Code-html.zip",
+      "sha256": "bfbc5948f79e3b8c30cb8b49b8f96a5aca2c135682114af9904e92f8f34fb5c3"
+    },
+    {
+      "path": "data/corpus/sources/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22/indiana-code-html/2026_Indiana_Code_HTML/22.html",
+      "sha256": "f19b6b20ef9eb3eeca218b2a1bb2b9765dcaafac42a359d613a06e4d9b1a7aed"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2184,
+    "missing_count": 0,
+    "provision_count": 2184,
+    "source_count": 2184
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:23:14.722527+00:00",
+  "jurisdiction": "us-in",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "CQWia1mFuadow5JxMzVb9xn672l4+Pl2KEsKZVQxrmuB8BwxHskFZGkW4dPoCoOS7DuvWT3EqPVTsE3paKkJAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-in-title-22"
+}

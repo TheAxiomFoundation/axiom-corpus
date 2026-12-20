@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-la",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-la",
+  "files": [
+    {"path": "data/corpus/coverage/us-la/guidance/2026-11-24-ui-benefits-guidance-la.json", "sha256": "13f8404d0e4599fedff83eb96b22b66e0d98fa9497bae5b965b3e469c56504c1", "size": 334},
+    {"path": "data/corpus/inventory/us-la/guidance/2026-11-24-ui-benefits-guidance-la.json", "sha256": "e4337093a653efa80535e30a5a8750c3b8e0756aadc2cbf50ada1e15a12c558a", "size": 10017},
+    {"path": "data/corpus/provisions/us-la/guidance/2026-11-24-ui-benefits-guidance-la.jsonl", "sha256": "300cf2d4b47d1e41e560a9c9e6764372fe61cebf6c1e22e46f38ae5a3993a0c3", "size": 30662},
+    {"path": "data/corpus/sources/us-la/guidance/2026-11-24-ui-benefits-guidance-la/official-documents/us-la-guidance-lwc-ui-benefit-rights-information.pdf", "sha256": "517f014047807df747ae32fe9e2767977b2fc39b4f6a1f352af435ba1996afc9", "size": 247229}
+  ]
+}

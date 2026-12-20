@@ -1,0 +1,757 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a.json",
+      "sha256": "8db569d6f1584d0313262e53e579abcb7baad8b1b8597041d7a57f99c4a4b902"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a.json",
+      "sha256": "2f763e064e644c7d4260f5463dc7f19a2b515275eecf75c76c564b7ab04bb0d1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a.jsonl",
+      "sha256": "bea61cc99fdfdcfc77ebaa752e81df5053be3b3694712cee3781bef97913c9d0"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-1-I.html",
+      "sha256": "20e681c6c13ef0e35b496e97f691458eb8eb090e0554d739d3a2edd006033717"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-10-X.html",
+      "sha256": "6e7395dfeda902acfc0b32378fac9f104159010d6e7e5459ad6621ea42e1cf5e"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-11-XI.html",
+      "sha256": "3a1366d7b2ff108897f4cff52b4a81841923cb58ed58d91d2080384f1af3b0f4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-12-XII.html",
+      "sha256": "24ce82a867d326c2ac2f763f9a8a8a831384bd0375536f770ddb0d18ac44a162"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-13-XIII.html",
+      "sha256": "87858ddc14b875db58f6d6b1cb768d117e2a451a3e6aaca9460d0a02be9e94f3"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-14-XIV.html",
+      "sha256": "af8a91f7674eecf66fb8c3fcb562d62ffab51575e0d09b2a89208c15b458964c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-15-XV.html",
+      "sha256": "836dbf144a91ab3b92e799925ca66904abce9a0dfb71d82567f39f1288350d77"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-16-XVI.html",
+      "sha256": "27a105d84424efc2f5579491140558aa671ec4af8f04b96d688ddd666cc65e58"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-17-XVII.html",
+      "sha256": "a982b7e5cf86091d29d78be638ffa901dbe0c71b28828e2ea65ee52e8c624fd6"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-18-XVIII.html",
+      "sha256": "0394bd2355f0ae4744a2f77d77a0007567098cc1f1ef08a53e03823cf3f6676f"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-19-XIX.html",
+      "sha256": "d67a46a88adf0c2ea38de83899b3e7415f2dbb75ae1fbfd8f0d05336b133eec0"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-2-II.html",
+      "sha256": "f49c331f703d3969a78f6956452c83bcf3dd843bcbbfc850fc09b26fff92d613"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-20-XX.html",
+      "sha256": "637d6c04057b726d5b4606af0757a256b9be8551508d50e4175ca52b74c4a2ca"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-21-XXI.html",
+      "sha256": "3298c02dc6313b37bf6b98ad8a6cb8eaef766efdeaab344019c70ad92b5c291b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-22-XXII.html",
+      "sha256": "6bd5d619bd4c742c826c0273ee9726403c95278b33cbef81c45de15a48e6c9c4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-3-III.html",
+      "sha256": "6fc47511699a67069ed90c7773586299c836f0bbed8dd3b6ea06fab853377424"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-4-IV.html",
+      "sha256": "5076497731152f2179ca5d79c1241f8d7c1568f26764e2abd99d73e01dafd416"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-5-V.html",
+      "sha256": "67fb6b6e2d46e5ccc108aba050514a9a76c435324205dbeaa94f89fa1ec97afb"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-6-VI.html",
+      "sha256": "ab3fa171a1a6b7557cf9a574aa4ab7668e376df1c9a35fa86491f88ddb1faf23"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-7-VII.html",
+      "sha256": "d59e73a082355f981f8f6f82a0521dfca08a7bcce4984538625d742861282f9c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-8-VIII.html",
+      "sha256": "851e254097185667b82fb75bbd632df3e968c80c80d66019d9e7586765a860f4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-1-title-9-IX.html",
+      "sha256": "97841d3fc35db5ccbe77603f1f3d21f0129266d4c2316ccde3e2e9efe1bba4c8"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-2-title-23-I.html",
+      "sha256": "5039049d9aa72699c39112723d5b7bf1b45af3e90a2c36f0ccebd38711e88f92"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-2-title-24-II.html",
+      "sha256": "3506aa905fbb6d46fd7f20078d3a8a27a953c5c5ebe9e4d9220057cd2a876767"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-2-title-25-III.html",
+      "sha256": "9d3281f7d41fd2f49d628a17334a0ca230d6b94f180d9594fc8b32d5ca1bf441"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-3-title-26-I.html",
+      "sha256": "51ced30a4c340fe6ac32b1aba0f24ed46b0beee7e8b85113b78564caa02890b4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-3-title-27-II.html",
+      "sha256": "d26b0749b795d413d62eb43cfbbf86ba9550ff08ff48e49573dfb2214b29076c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-3-title-28-III.html",
+      "sha256": "9fd28869a40312c014d58920bb392eccf0d2f4215cbd4e64b01ff287794bf881"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-3-title-29-IV.html",
+      "sha256": "88a2cfb68985bddfdb595a6a1f57d5de334d8296e412be6bcac571101c7fa9e2"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-3-title-30-V.html",
+      "sha256": "4f6c6dae0f6defb005555ca4aa21ff63249d40340d1c367f35828bd2ab905278"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-3-title-31-VI.html",
+      "sha256": "a83a722f2f32f2f4552e1950bfa3af4bade39d60ad629f440a2ab3d6cb886a5d"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-4-title-32-I.html",
+      "sha256": "c65013a1b7bc98ab75d282cd52e4f5adf445d2b01d5fcc3ed95ed619b6339046"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-4-title-33-II.html",
+      "sha256": "867ba22c8daf62777d36047fd478f96e785ebf01617129b893afec01ec09001c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/ajax/GetChaptersForTitle/part-5-title-34-I.html",
+      "sha256": "880a896ce563a997d35d7433fe8c26a10377e96bee8d75f53a9a6fcff8d3f1e8"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section1.html",
+      "sha256": "f61c42ea4c947201a39481a94f27b51a45d4e5fc8572282c24fbe109ed36cf52"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section10.html",
+      "sha256": "113bd678c64d2a782e17393062e63d08b141ab01487ba10f3bf2fb1e89616e49"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section11.html",
+      "sha256": "341d8e195f443d79bed0288621113fc4ac8c62655286e2596fe98ee6820da6c7"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section12.html",
+      "sha256": "0278fa8e135b8cffb550f87a033eb1293e14a26d5baa45d770160b00d32f64a7"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section13.html",
+      "sha256": "7c003c976a746e441fa5ce50d9a224cfd647c3930dced89295efa868e2bb6b21"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14.html",
+      "sha256": "1e728ac79d091930f25caf024c1e821fff2827be37744e0eb6a51a7cb567382a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14A.html",
+      "sha256": "b544ef33f4deb24b5b4148aacb0069fc1203444379f1c33e61ca2cb44d0ad678"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14B.html",
+      "sha256": "64eeafe7b1ca8d96fffc815dfe4d357f79fb9b2f91cf9d66945c4e40fdc30343"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14C.html",
+      "sha256": "abafe26c64ab3824de113fdf4fc4af6d4621719c9250c1ca3f2b042eca35e33b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14D.html",
+      "sha256": "08f1bca7a8d80dd0b449e401af597452f14ff025a58989a6ddf4ae7d7d5b0c21"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14E.html",
+      "sha256": "f3d617add385a974ad40becbb733ac407381ddeddaae1c660d6c9b9283b46bc5"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14F.html",
+      "sha256": "c4cb331cf98ee2b78b1771980bbdf35ca8125c79f3b2cbbb9ae8e32bf57733b2"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14G.html",
+      "sha256": "3452283e2492fc63e048c3f01a6e0758b5b27a7237315a092ff7dd1c8defb20a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14H.html",
+      "sha256": "18d81d91ebbd98e5091e45d9c776ba5001035f0c24d2529739c49e737f14e928"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14I.html",
+      "sha256": "c44e7f981cf3e63a22a7db1a3e8dc1c190e26eb66a673f1d23c1a22468af721b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14J.html",
+      "sha256": "69923481694b9f80e2028da4f1ec5064f59a555ff5ab6f12f63b480fe46c7ae9"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14J1~2.html",
+      "sha256": "fd39e670f8072d17452110f231b26668fbe3e4fabbc81e30315e13966d9ad5f5"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14K.html",
+      "sha256": "4bdc4f5e4939e1fe4d7775d459480780161ae3d989df2c134b189de3f6c0de02"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14L.html",
+      "sha256": "6d608d22b361de26e79aa9ed761d38431bffae067f3278ef1016627547a218c1"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14M.html",
+      "sha256": "7d64a193f8adc3d4f7cc028261f7cb2fc379fb5e817d4261b0021de18b4f8fe5"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14N.html",
+      "sha256": "d599225ef1d36db4e95103efc8de5c4139f75ac0a54d946d258d8d0bcdd6c1c5"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14O.html",
+      "sha256": "3eb98573b670eef794ee177b6d535dd5b901a51e3505374d920de73a60e2acc4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14P.html",
+      "sha256": "95bbd0c9e855a1831597ae674ac26748b57f492746e8c493d93a2f40409a6c87"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section14Q.html",
+      "sha256": "0618722b3415f1e5297ae484b0463b153dca48f9898f603648d6783686b3f7e2"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section15.html",
+      "sha256": "4a546478134e5bd5873083e4ecdf246ff4fec696c9e456e6dd50551f9143090a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section15A.html",
+      "sha256": "a59c98dd50debeec1e3d526e5b224282839119f961e4dcb2dd6ead4981731e66"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section15B.html",
+      "sha256": "b303afec1219783204a59e593ea5c870c3acd6a9a77f5e72bd26b6e66dd99063"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section16.html",
+      "sha256": "4823feec93cd3ae844b9fd83a0284096b19ccd514027f32b2de99504ba1fa373"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section17.html",
+      "sha256": "94827cc7d005ede4fa0f8bee34053fb127cf8c2d76359ad8e4ce8af774602b29"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section18.html",
+      "sha256": "dc599f33d39ed8551033c67ef18fae435d1b5f42e695a4334bd6b7d99978087f"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section19.html",
+      "sha256": "6a5d376c22634b76837ed8b4c0491c1a00b865404a4c9b1ae8d571c8328a1f7d"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section19A.html",
+      "sha256": "5237befb4b98f4231d4b2f8f0c5a0d14be9c28ba41e5af413bcf7401366154f0"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section2.html",
+      "sha256": "18dd6d88b5068b7a72d0de3fca802a0a00a1ec1c9aa7153dfd701b43fdb02699"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section20.html",
+      "sha256": "66e414a73679737469fdbffff21524dfc4eea6514d8518fd98357ef29b84bd09"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section20A.html",
+      "sha256": "b7dff35858312937c142ee82f77253fd1d49f408c56f46761dad365c616ac49a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section21.html",
+      "sha256": "43a126160ccdee4d2ce8335a85ba50e51a10d6c6846a65ece04d4deb5210ae56"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section22.html",
+      "sha256": "20ac2778c63928e1b808c4d5ef8b5fce2f80934b078e6be8b6eb753e4c7008db"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section23.html",
+      "sha256": "bf8a7fc47a9c5ee47aa365ff751514948a165830d8e9fd865e1c68f338854711"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section24.html",
+      "sha256": "08768e3cec61178a6e6894ab99ddbb53dc8ec3e96937aa45b794ae69d668f3cf"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section24A.html",
+      "sha256": "f0e7d2bfbdb0ed3965efd2d155d02d769504db9cf771991c02356c6f1606d5a5"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section25.html",
+      "sha256": "21a1b7411de944336e877676ef3032fcecfe3cc5a38c29bba63800c564a877db"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section26.html",
+      "sha256": "142423ecffa12ee787b6217ec4c2e7f1cb23e83aee0c437e6abdbc1072fed599"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section27.html",
+      "sha256": "c5c31db26d0ec33ce42287a61f2121a29c96f59089283576f0d5367a4915d40d"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section28.html",
+      "sha256": "77d39f5def7572a35c58b8948d9719ea1d855f2bdc5bdb5978f461ab3fdad88b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section28A.html",
+      "sha256": "4888006251289384d452d840e16eec05f09cb465368feeae90302a84d4acd911"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section28B.html",
+      "sha256": "72172c221bda578078f01dbe2123ca1d90bf05ca9cc1e227ae0b98bafc6d0869"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29.html",
+      "sha256": "e7f70cf098af815ca861e3a70df326bd70f4bc18a6e3bc74b98ed66c25ed2da5"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29A.html",
+      "sha256": "355f774dbf4c971bf30d878f45bd75e4c73b560f10cc0030fbcfcf6b8f38bab1"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29B.html",
+      "sha256": "67df9398abe9fc9ed413bb314ff3e4f200203b320af6170ab1c852f454d6ca96"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29C.html",
+      "sha256": "b8fa23adc1b8ca6984f07213e19adc2d851cf2438bd17a9d9b6c73d18e451097"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29D.html",
+      "sha256": "a4a03dbbc5e9668023a25adfe62b79784c3fee7b6bbd6048b6947c1342753550"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29E.html",
+      "sha256": "db908d91f50bed5ad14c77ba330dd16ef944ddf0153f80c1c128822170b2989e"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section29F.html",
+      "sha256": "c8b21295ab39418e5eaa7bbb7792b9bd59d7f03b5fb9a87f80635121a8e53f99"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section3.html",
+      "sha256": "a0efdc57aadf3db855e55e48711bd819d9be1f21b6d758d3013265c03868c657"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section30.html",
+      "sha256": "900a558c589d504ed7eff72de174d96e7cec6b1f3b533dbf0b2206638087cabd"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section30A.html",
+      "sha256": "33cce9d40e1502fd254b0a48931ae89a38bfd8c5086b50808aff117310ab92f4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section30B.html",
+      "sha256": "eb2594c6ef3e7f0c20cef3c13419a1f65bdb4867b63239ce1d5e3bb9809ed8a1"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section30C.html",
+      "sha256": "5ec74eb334f7d1cab975c6ca6ea9b4e19beb39227f1c8f9bdad02404ea210f32"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section31.html",
+      "sha256": "ef1a7a7ead3278af4a69500c628a0812eac1bdbe0bdc96f0f6a754a5e83a658c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section32.html",
+      "sha256": "b64bd839814788806cfcc749ebebfba8f2e9fdc775cd0fe129c52bf7a110c9bb"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section33.html",
+      "sha256": "1df8b6fd9ec986ef3a687da8ce49b400ad030d803645599365788837264f4823"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section34.html",
+      "sha256": "3ba46da9095e90c274c1bff1cad250617e99764ba65312c1df7fc169ce6217df"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section35.html",
+      "sha256": "2309b3b115c2bbea56cb526735b1299ec566f4229bba131552eccb47d8d11cdf"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section36.html",
+      "sha256": "d4969089b5cfc4bfb9076dc5e912bc067166fb0212afb2e12fc9047355bee9db"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section37.html",
+      "sha256": "c31c3abcd8baadc47e0e80e389ea7c9255bb38317f4aa951b41b4d380e12b948"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section38.html",
+      "sha256": "9b40c17b8d415a9741fa7683f2b060d36834d212cde603a009306435f8a24351"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section38A.html",
+      "sha256": "af26e81804c42aecbc6dc0c73ea601ff615d476f9013b0eadfbbe58c58593ecd"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section39.html",
+      "sha256": "0d2f7d5ee7bb4c8e29877514a14abb85a73fca6c30ef8aa05c5eb34a955e578a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section4.html",
+      "sha256": "5c1fe424de323afd102ab88d5461c02853236d9c785dbd823594618a7061c496"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section40.html",
+      "sha256": "3a5bbacf1c798f6a02d202ce23f1c7ef820c1e761a0fc6fdc1d79f9cf2594b0a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section41.html",
+      "sha256": "6ab45aacda10aa2a89c113295b15396619cf635f8f4b2c86b73cefdd41655991"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section42.html",
+      "sha256": "3b8da10e6d7c3df3071ec4ba35fc45e579962f37f02efacd4cd64905e9815c35"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section42A.html",
+      "sha256": "d8997f0fd59b1f0df455bdeaf3a5e755d75801e84780480f0ca580120906858c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section42B.html",
+      "sha256": "3107522bd7cb30d4af83f7489c868f7556abd982b4d8fc72047189be614f35b4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section43.html",
+      "sha256": "d20a6bfb67f4827ca9b052d92f05bfe0aa7b81cd6fbf70643dca756cdb9b6397"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section44.html",
+      "sha256": "ea6df85783fa406254555ec876eb8deb8f98d4880825e6e126fa2a0c374b84f8"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section45.html",
+      "sha256": "42f09dbc15d149d54241d6830c4aa286333eac81db938fcb9b8b1d0b2641cc9a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section45A.html",
+      "sha256": "f17133f923b254dc8776cfb7b1fbf67e9e315cf45a2984c9fccb5374bbaea327"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section46.html",
+      "sha256": "90aa9dd70e71e6d7ca690c31893dcd505519fcdfa6a49b93efead3edd8d53c51"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section47.html",
+      "sha256": "98dfd126cc189734bc8c9885b6f6d005b28129d761d66bc668b3390e570797b7"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section47A.html",
+      "sha256": "1631b8e58c8cf7a2efd4b07e99a2368f6f998e47baf0da347aba9d9a34218f6b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section48.html",
+      "sha256": "c37368d24d9f6b5fecedd27eefe77e4b4af8a5e32f7191693cc048effd87c81c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section49.html",
+      "sha256": "ba007743339b3aed271429c1ff769bb181186bf93b39312b404cbc3bb5a51449"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section4A.html",
+      "sha256": "ce564b7b70c7e90223a4b6c4d0d734b9c86ca99172e0b547b8bf6a90bfce49b4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section4B.html",
+      "sha256": "0ca79116056139669aed2544bd61b4c07e0e3ed404e1c13842873e3db39238d0"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section5.html",
+      "sha256": "4f93b9067c140657434695c37accb2ae5e48f7e93985a4d17bc22a682b9e065a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section50.html",
+      "sha256": "0ace50bc1c4a7521089d23a8522134f378ef92741811f7ad0bfecc9ed3d130e7"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section51.html",
+      "sha256": "3227341f65c62a558900ecaa3060294f348e05a8fd954f35b5560ebcf3ffecd0"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section52.html",
+      "sha256": "e7f75f2c7ae5fc59f7f4bb22c3f4a6ce5888dcdd33c5cb87ab28a05a9aafd921"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section53.html",
+      "sha256": "d61269e7afdbb2b31ef70bd939601e0a84f99ae8fc0da7dde1239c8a369cd374"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section53A.html",
+      "sha256": "6d8d2bb076bc80e7405f0889397fa5ba37abf0b059060e4240c689246beec925"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section54.html",
+      "sha256": "cba81701086c8136632b9ca588dbaa986dbc5e33bb9db5a3a180b3bbb54432c4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section55.html",
+      "sha256": "4327b31949d6215e62e18008954b72260eefcf45a52b186911dbe675663f17da"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section56.html",
+      "sha256": "74107b30b186bbda4560d0ca561812b7ef3f58f6bcc129ad636872bdc7e93b4c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section57.html",
+      "sha256": "868a957537ffe76c6f41a71eb41ddd8c435bee54d251056ac2f654f3383c8cbe"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section58.html",
+      "sha256": "4c8099230d43d92ad219ff742ebbc37891604a8315dc33a1d12633ad2a6f3b0c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section58A.html",
+      "sha256": "18576913480fd0b01f7c58c3674056e5d56ad3bc95a87326013dbf941487b60b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section59.html",
+      "sha256": "d73d0e4fc2748bb51c20cb4917921fc3981c731649a0ae3525ef64c3a5b6bfa9"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section6.html",
+      "sha256": "98c6520bfcfc3c559ef21d7ad1daa49e91c1d9c519aeab576e7d7a0d78567a69"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section60.html",
+      "sha256": "d09f1d63fa0e0bb1a9e2de2ea56e79f1478198b9fbab8381ab5e797f922838f3"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section61.html",
+      "sha256": "62a422f974bc5caf79d377d657bbbd33a2f0c329083e6769ed49be885ef602fa"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section62.html",
+      "sha256": "81b4a62a4684096f52d52ddd69263f057afeb472425f89a5e40f7646187ab6ac"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section62A.html",
+      "sha256": "c9dbcf162bd5afe4a1e7522d543891b19c9314c729ea68bf6ef8774e8d2bc660"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section63.html",
+      "sha256": "b308eb8a7afc80be5b6f533a8488234d579b1d1c6da4ebcea590d0f7b46063f1"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section64.html",
+      "sha256": "388c53a7b37bb232e5b89f688b7fa2cdd6e6752d570b02df177c01922b865c11"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section64A.html",
+      "sha256": "f7d0b1605e14ab16e2240e8a864e7ac2d7b6b0d25088cd9a295d470eb7029181"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section65.html",
+      "sha256": "306f955d6e06d4eb09e51173d61166f64ff7f81578e6f1581bb55c78343d0b2c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section66.html",
+      "sha256": "9771347616ececba774fda79d706761c2ff008acdb0e0608d54bd84e8cca4163"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section66A.html",
+      "sha256": "4b07f1959feeb745d8b7f9b25b63f2c281c8a302d16f68a6c33bb6a56c609cd3"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section67.html",
+      "sha256": "aa7e932a6f49e175607a5716a1abf9af877e3a8870312e979b5373d615e09fde"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section68.html",
+      "sha256": "a7694b2379cf9f6339bcbc14afb509a422380c7cc0586f1db82954cc1efab136"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section69.html",
+      "sha256": "55334aa5e5ec2a22b9a266f842be52f973db0daa23da6ee71fdc6a2e934ef119"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section69A.html",
+      "sha256": "d4a6b91afe5c47b6cbb340d989b58f14426cc7dbe4a92d7bb0ff6e186b00e6a3"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section69B.html",
+      "sha256": "be0ec435b27bea504dd0cb5f81ba00927b61785539ff2c35ece8b1fc9e89dd5f"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section69C.html",
+      "sha256": "ca78ecebb7a9021f7446e9b9f522359e66519fe2ab14b014f76ad3c5c25b8876"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section69D.html",
+      "sha256": "7f197bba72fe3f628ec71752adc2b7fa6d39759faa371e0b4e79ceed18fbf5b5"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section6A.html",
+      "sha256": "827e97140eddd3192bac443341c74e63367ee614df928085a9cb7210d09f8381"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section7.html",
+      "sha256": "6d6e607916fa82264008d89e45be3f4d40543e6c9cd75bcafa752d3888e48cb8"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section70.html",
+      "sha256": "704b8a55375a34164ec80a04cc41117ccac688036dee2d31b395caa83fa8eec4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71.html",
+      "sha256": "fde02b57e1cebaea8bc09ee15c5aebc356a711092dbfa641fb704f30d5a2641b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71A.html",
+      "sha256": "e9aff2f12294511ecb13aa1e0e79d24fa89e94e8a8bf0042286e35769b959c4c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71B.html",
+      "sha256": "5f5976e364bdbeb87cac77af142f200227b918d05198904f0390ab15a66cac0e"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71C.html",
+      "sha256": "33ebba83fd89ee6cc4f0dee4fe52f356d659787b99b3f50662d3c46988432b90"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71D.html",
+      "sha256": "0d4ccf932027a245263bee2d27c72b47a820a0fccbe9deff35343f398494befd"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71E.html",
+      "sha256": "b48860b36461f2a76b35c0cfb732257b04360a5fc26c6e4ec28f2e2ba508fbf3"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71F.html",
+      "sha256": "78013f8a766db920804689f3ee14c1238b2597829a9df2451eaa92db1290dfc9"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71G.html",
+      "sha256": "85df99d1703f535932212e6ac5569f02ed66f80a7f294575c8eee2440743dd94"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71H.html",
+      "sha256": "331dd719a3db3837af28e81de85375af5ff8ea8812781760842cc591425f0039"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section71I.html",
+      "sha256": "76377f6999dcddc4c182e169f413e9840ffe56a7e30508ff34bacef247a1d8ca"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section72.html",
+      "sha256": "3651403e5eb91fef7ad6d24b8196ff6cf2dd10d949b3193e306c1a3fbc982ce1"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section73.html",
+      "sha256": "dceac867a7ded3704e81d00eb1108bd769b1d1487ce90a8b43a89f424eec2018"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section74.html",
+      "sha256": "fbd55f29361c0353ee7ceb737bd8b50ef4a9da0e9e1611e35225e68f576ff744"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section8.html",
+      "sha256": "335bd51600969e3f9dd36401b20e48a53c80d4917535d70c5f27f3e8b22a1e47"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section8A.html",
+      "sha256": "ba949e701787b85c6ecb07e8eeefcf7ab7d5bd8b0e4f54508d6b014e487be75e"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section8B.html",
+      "sha256": "b0008290c8b0637ec2a0b09e49263020efd484f6d023c8d5de6a6cebd54de153"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section8C.html",
+      "sha256": "6eaa9e8b950949f005cd3649dea4d79c1c23f4ca5443ee79226ab501c6967609"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section9.html",
+      "sha256": "1b87a80338c73cc0d51540bf48b6fe1df90e9ad0d0a54cf4442c67e8cc33f53c"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A.html",
+      "sha256": "64eec975d5b3b89a5dfc1378d640ab63be7a178e0e2eb22f45af54491fc2095d"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartI.html",
+      "sha256": "37d437f0c627d8f6906db6fa2cde37e51a6e5e554aa3eb3d355a33db7d8f889b"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartII.html",
+      "sha256": "7ac640687f1c7c3108456f9663daf3f32566ec6a14e4f74d39f768b61da97100"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartIII.html",
+      "sha256": "8eb976b2dcf59f8734ce5fa351146ea9514ddc60e5b3d2efcc7c3ddf4a92fd2e"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartIV.html",
+      "sha256": "a84c267e03a20f51031cfc2ccfbc472a7398cdaa488651bc1d11eb44742c49d1"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/PartV.html",
+      "sha256": "3972ac4099e94e854b0fe5d0046a225d02855bd12f4a759f061d6fe2704f4998"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-11-24-ui-benefits-statute-us-ma-chapter-151a/massachusetts-general-laws-html/pages/Laws/GeneralLaws/index.html",
+      "sha256": "420439cfa9dc41db9cb0a5f2a1a5ff101e15ab1009dd7e3d3c5b045abfb0a4de"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 177,
+    "missing_count": 0,
+    "provision_count": 177,
+    "source_count": 177
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:23:38.510679+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hqCC5lwn/aOgzv0H+/aoHeCG/Ja47oc34TmfHYDoiFICVYsRm6PbtL4iVZUjF1ig3Tawk/hv4mEcdp7Bm7y5AA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-ma-chapter-151a"
+}
