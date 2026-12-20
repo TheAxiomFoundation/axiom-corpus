@@ -88,6 +88,14 @@ exclusions:
   # U.S.C. 1397aa-1397mm). It leaves Tier 1 with this reason and stays in the
   # full bundle. Delete the line to count those sections in Tier 1 again.
   plan_sections: "Plan-only: definitions or household inputs from another program; not cited by the reference model; counted in the full bundle (Tier 2)"
+# Tax forms in Tier 1 (Pavel's decision, 2026-12-20, option B): only the
+# current editions. A form edition (a path under form/) of a tax year before
+# the as-of year's last form_tax_years years is excluded with the back_year
+# reason. Like any back_year exclusion it also leaves the full tier, unless the
+# program's manifests bring it in (the state form manifests do). With as_of
+# 2026 and 2, the tax years 2025 and 2026 stay. An undated form page is the
+# current edition.
+form_tax_years: 2
 secondary_hosts: "(?i)snapscreener|docs\\.google\\.com|benefitswiki|website-files\\.com|policyengine\\.org|github\\.com|state[-_ ]?options|ballotpedia|frac\\.org|liheapch\\.acf\\.gov|cbo\\.gov/publication|taxfoundation|taxpolicycenter|wikipedia|investopedia|nolo\\.com|smartasset|kff\\.org|cbpp\\.org"
 data_series_hosts: "(?i)snapqcdata\\.net|headstart\\.gov/program-data/|huduser\\.gov/portal/datasets/(fmr|il)\\.html|data\\.census\\.gov|data\\.bls\\.gov|fred\\.stlouisfed|cbo\\.gov/data|ers\\.usda\\.gov/data-products|ssa\\.gov/oact/cola|bls\\.gov/cpi"
 # Hosts of federal publishers: a page there is federal, whichever state's

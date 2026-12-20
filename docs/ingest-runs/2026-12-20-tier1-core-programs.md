@@ -26,7 +26,7 @@ release does not are counted as missing. Most of the starting gap is that:
 | Program | Pin release, main bundles | Main corpus, main bundles | This change |
 |---|---:|---:|---:|
 | federal-income-tax | 119 | 2 | 0 |
-| state-income-tax | 1,445 | 244 | 112 |
+| state-income-tax | 1,445 | 244 | 110 |
 | snap | 3 | 3 | 2 |
 | medicaid | 13 | 12 | 6 |
 | chip | 14 | 13 | 7 |
@@ -43,12 +43,14 @@ The counts were measured with `bundle_scope` from the planning tool's own
 axiom-encode export, on the bundles and the fetched locked provisions. At the
 pin the measurement gives the planning tool's numbers exactly.
 
-Corpus units in the Tier 1 scope of each program (`len(scope.units)`):
+Corpus units in the Tier 1 scope of each program (`len(scope.units)`). The
+last column has the forms rule (decision B, below): without it, federal income
+tax has 9,126 units and state income tax 16,491.
 
 | Program | Pin release, main bundles | Main corpus, main bundles | This change |
 |---|---:|---:|---:|
-| federal-income-tax | 5,206 | 9,126 | 9,126 |
-| state-income-tax | 774 | 14,704 | 16,491 |
+| federal-income-tax | 5,206 | 9,126 | 7,949 |
+| state-income-tax | 774 | 14,704 | 13,920 |
 | snap | 6,747 | 6,920 | 6,938 |
 | medicaid | 8,212 | 8,471 | 8,519 |
 | chip | 5,893 | 5,976 | 6,028 |
@@ -107,9 +109,10 @@ to a release cut from main after this change.
   sections are named.
 
 Note for review: the container expansion raises the screener document counts
-of the bundles that cite those chapters (income_tax state 1,620 to 2,962; eitc
-195 to 561; ctc 85 to 284), because chapters such as ORS 316 are cited by the
-EITC and CTC references too.
+of the bundles that cite those chapters (before the forms rule: income_tax
+state 1,620 to 2,962; eitc 195 to 561; ctc 85 to 284), because chapters such as
+ORS 316 are cited by the EITC and CTC references too. With the forms rule the
+counts are income_tax state 2,270, eitc 460 and ctc 247.
 
 Note for review: the Head Start bundle names 45 CFR 1302.12 as PolicyEngine-US
 cites it. The corpus and the rulespec use that section too.
@@ -154,7 +157,7 @@ failures.
 
 ## Remaining documents
 
-`2026-12-20-tier1-core-programs-remaining.csv` lists the 213 documents that
+`2026-12-20-tier1-core-programs-remaining.csv` lists the 211 documents that
 stay missing, with program, jurisdiction, status, blocker and decision date:
 
 | Status | Count | Meaning |
@@ -163,7 +166,7 @@ stay missing, with program, jurisdiction, status, blocker and decision date:
 | ABSENT | 64 | The document is gone at the publisher (404 or removed); wave 6 decision (2026-10-06) |
 | BLOCKED | 4 | Housing: PIH-2026-15 (HTTP 520), Topeka utility allowances (404, moved), Wichita utility allowances (403), Houston payment standards (no connection) |
 | WHOLE-TITLE | 4 | Indiana titles 6 and 12, New Mexico chapter 7, Oklahoma title 68 |
-| FORMS-DECISION | 4 | DC D-40 booklets ty2022 and ty2023, Maine 1040ME schedule 1S ty2025 and 1040ES-ME ty2026 |
+| OPEN-PR | 2 | Maine 1040ME schedule 1S ty2025 and 1040ES-ME ty2026: held in the scope of open PR #754; maine.gov answers 403 to the plain fetcher |
 | TO-INGEST | 1 | Oregon 2026 SB 1507 (bill overview page) |
 | DROPPED-IN-1088 | 3 | UI documents that PolicyEngine-US 2.239.12 no longer cites; the ui.yaml of axiom-corpus#1088 drops them |
 
@@ -189,10 +192,10 @@ documents that cannot be fetched (publisher challenges, LexisNexis-only codes,
 access-blocked hosts) and 12 rows that wait on adapter fixes, listed in
 `docs/ingest-runs/2026-12-20-ui-tier1-gaps.md` on that PR.
 
-## Forms: decision needed
+## Forms: decision B (2026-12-20)
 
 PolicyEngine-US cites many tax forms and instructions. In the income_tax
-bundle on main, 933 form documents are in scope for Tier 1, and the corpus
+bundle on main, 933 form documents were in scope for Tier 1, and the corpus
 holds all but 4 of them (about 5,881 units):
 
 | Tax year | Documents | Units |
@@ -202,17 +205,35 @@ holds all but 4 of them (about 5,881 units):
 | 2025 or later | 172 | 2,069 |
 | No year | 39 | 91 |
 
-Federal: 94 documents (2,610 units). State: 839 documents (3,271 units).
-Instructions and booklets: 285; forms, schedules and worksheets: 648.
+The options were: A, keep every form in Tier 1; B, keep the current-year forms
+and exclude the back-year editions with the existing reason "Back-year table:
+not current law"; C, exclude all forms from Tier 1 and keep them in the full
+tier. Pavel chose B on 2026-12-20.
 
-Options:
+Rule (`form_tax_years: 2` in `programs.config.yaml`, `form_back_year` in the
+builder): a document under a `form/` path whose tax year is before the as-of
+year's last two years (so before 2025) is excluded with the back_year reason.
+The tax year is the path's `tyYYYY` segment, else the latest year that the
+document's title names. A form page with neither is the current edition and
+stays in. Like any back_year exclusion, the excluded editions also leave the
+full tier, unless the program's manifests bring them in (the state form
+manifests do; the federal back-year forms leave the full tier).
 
-- A. Keep every form in Tier 1.
-- B. Keep the current-year forms in Tier 1. Exclude the back-year editions with
-  the existing reason "Back-year table: not current law".
-- C. Exclude all forms from Tier 1 with a reason, and keep them in the full tier.
+Result in Tier 1:
 
-This change does not change the scope of any form.
+| Bundle | Form editions excluded (federal / state) | Form documents kept (federal / state) |
+|---|---:|---:|
+| income_tax | 57 / 692 | 37 / 147 |
+| eitc | 0 / 101 | 0 / 29 |
+| ctc | 5 / 37 | 1 / 14 |
+
+The DC D-40 booklets of tax years 2022 and 2023 leave the remaining list. The
+Maine 2025 Schedule 1S and 2026 Form 1040ES-ME are current editions and stay
+in Tier 1; open PR #754 holds them.
+
+Note for review: a state whose newest held edition of a form is from 2024 or
+before keeps no edition of that form in Tier 1. The rule is by tax year, not by
+the newest edition of each form.
 
 ## Not in this change
 

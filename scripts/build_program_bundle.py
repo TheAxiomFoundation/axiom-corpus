@@ -23,7 +23,9 @@ one layer per state):
   it, no plan row names it on its own, and the program's own schema does not
   name it) is excluded with that reason. A path the config's
   ``container_sections`` names (a CFR subpart, a code chapter node with no
-  text of its own) stands for its sections, wherever it is cited.
+  text of its own) stands for its sections, wherever it is cited. With
+  ``form_tax_years`` (N), a tax form edition of a tax year before the as-of
+  year's last N years is excluded with the back-year reason.
 - ``full``: the full document bundle. Every in-scope screener document of the
   layer, and the sections the ``plan_sections`` rule excludes from it; in the
   federal layer, the program's federal law section by section
@@ -354,6 +356,23 @@ def back_year(text: str, day: dt.date) -> bool:
     return False
 
 
+FORM_TAX_YEAR = re.compile(r"/ty(\d{4})(?:/|$)")
+NAMED_YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
+
+
+def form_back_year(key: str, name: str, day: dt.date, years: int | None) -> bool:
+    """A tax form edition (a path under form/) of a tax year before the
+    current ones: the as-of year and the ``years - 1`` years before it. The
+    year is the path's tyYYYY segment, else the latest year the title names;
+    a form with neither (an undated form page) is the current edition."""
+    if not years or "/form/" not in key:
+        return False
+    m = FORM_TAX_YEAR.search(key)
+    named = [int(y) for y in NAMED_YEAR.findall(name or "")]
+    year = int(m.group(1)) if m else max(named, default=None)
+    return year is not None and year <= day.year - years
+
+
 def document_key(citation: str, registered: list[str]) -> str:
     """The document that holds a cited provision."""
     seg = citation.split("/")
@@ -571,6 +590,7 @@ def build_program(
     # A container path (a CFR subpart, a code chapter node) whose rows hold no
     # text: its sections are the documents.
     containers = cfg.get("container_sections") or {}
+    form_years = cfg.get("form_tax_years")
     rules = _rules(prog.get("part_rules"))
     overrides = prog.get("states") or {}
     layers = {j: Layer(j) for j in ["us", *jurisdictions]}
@@ -617,6 +637,13 @@ def build_program(
         elif url and reason is None and back_year(text, day):
             reason = reasons["back_year"]
         key = document_key(citation, registered) if citation else normalize_url(url or "")
+        if reason is None and form_back_year(
+            key,
+            (layer.docs.get(key) or {}).get("name") or name or document_name(key, titles),
+            day,
+            form_years,
+        ):
+            reason = reasons["back_year"]
         doc = layer.docs.setdefault(
             key,
             {

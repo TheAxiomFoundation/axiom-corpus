@@ -919,3 +919,39 @@ def test_build_reads_the_addresses_file_after_the_joins(tmp_path, monkeypatch):
         bundle.build(tmp_path / "programs.config.yaml")
     assert seen["document_paths"]["https://a.example/x"] == "us/statute/1/2"
     assert seen["container_sections"] == {"us/statute/1/chapter-1": ["us/statute/1/2"]}
+
+
+def test_form_back_year_keeps_the_current_tax_years():
+    day = dt.date(2026, 10, 6)
+    assert bundle.form_back_year("us/form/irs/ty2024/f1040", "", day, 2)
+    assert not bundle.form_back_year("us/form/irs/ty2025/f1040", "", day, 2)
+    assert not bundle.form_back_year("us/form/irs/ty2026/f1040", "", day, 2)
+    # No tyYYYY segment: the latest year the title names.
+    assert bundle.form_back_year(
+        "us-az/form/x/forms-individual-2022-140", "Form 140 (2022)", day, 2
+    )
+    assert not bundle.form_back_year("us-az/form/x/140", "Form 140 (2023, rev. 2025)", day, 2)
+    # An undated form page, a non-form path, or no setting: never back year.
+    assert not bundle.form_back_year("us-ny/form/tax/it-201-instructions", "IT-201", day, 2)
+    assert not bundle.form_back_year("us/statute/26/32", "Section 32 (2017)", day, 2)
+    assert not bundle.form_back_year("us/form/irs/ty2009/i1040gi", "", day, None)
+
+
+def test_build_program_excludes_back_year_form_editions(tmp_path, monkeypatch):
+    cfg = config(tmp_path, monkeypatch)
+    cfg["form_tax_years"] = 2
+    references = {
+        "references": [
+            {
+                "url": f"https://www.irs.gov/pub/irs-prior/f1040--{year}.pdf",
+                "citation": f"us/form/irs/ty{year}/f1040",
+                "files": ["parameters/gov/usda/snap/x.yaml"],
+            }
+            for year in (2023, 2025)
+        ]
+    }
+    out = bundle.build_program(cfg, "snap", references, None, {}, bundle.index_manifests({}, {}))
+    federal = {d["key"]: d for d in out["layers"][0]["screener"]}
+    old, current = federal["us/form/irs/ty2023/f1040"], federal["us/form/irs/ty2025/f1040"]
+    assert (old["scope"], old["reason"]) == ("excluded", cfg["exclusions"]["back_year"])
+    assert current["scope"] == "in"

@@ -40,7 +40,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 12
-      state: 561
+      state: 460
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -56,7 +56,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 61
-      state: 565
+      state: 464
 layers:
 - jurisdiction: us
   screener:
@@ -925,62 +925,6 @@ layers:
     references: 1
     scope: in
     part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
-    name: 2021 Instructions for Form FTB 3514
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
-    name: 2022 Instructions for Form FTB 3514
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
-    name: 2023 California Earned Income Tax Credit Booklet (Instructions for Form FTB 3514)
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514-booklet
-    name: 2024 California Earned Income Tax Credit Booklet
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514-booklet
-      references: 1
-      part: Credits
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2025/2025-3514-booklet
     name: 2025 California Earned Income Tax Credit Booklet (HTML)
     layer: state
@@ -1052,48 +996,56 @@ layers:
     - path: us-ca/statute/rtc/17052
       references: 2
       part: Credits
+  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
+    name: 2021 Instructions for Form FTB 3514
+    layer: state
+    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
+    name: 2022 Instructions for Form FTB 3514
+    layer: state
+    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
+    name: 2023 California Earned Income Tax Credit Booklet (Instructions for Form FTB 3514)
+    layer: state
+    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514-booklet
+    name: 2024 California Earned Income Tax Credit Booklet
+    layer: state
+    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514-booklet
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   full:
   - key: https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202120220AB178&version=20210AB17895CHP
     name: leginfo.legislature.ca.gov/faces/billPdf.xhtml
     layer: state
     citation_path: null
     source_url: https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202120220AB178&version=20210AB17895CHP
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
-    name: 2021 Instructions for Form FTB 3514
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
-    name: 2022 Instructions for Form FTB 3514
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
-    name: 2023 California Earned Income Tax Credit Booklet (Instructions for Form FTB 3514)
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514-booklet
-    name: 2024 California Earned Income Tax Credit Booklet
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514-booklet
-    source_url: null
     part: Credits
     sources:
     - screener
@@ -1146,62 +1098,6 @@ layers:
     scope: in
 - jurisdiction: us-co
   screener:
-  - key: us-co/form/cdor/ty2022/dr-0104-book
-    name: 2022 Colorado Individual Income Tax Filing Guide (104 Book)
-    layer: state
-    citation_path: us-co/form/cdor/ty2022/dr-0104-book
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2022/dr-0104-book
-      references: 1
-      part: Credits
-  - key: us-co/form/cdor/ty2022/dr-0104ep
-    name: 2022 DR 0104EP Colorado Individual Estimated Income Tax Payment Form
-    layer: state
-    citation_path: us-co/form/cdor/ty2022/dr-0104ep
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2022/dr-0104ep
-      references: 1
-      part: Credits
-  - key: us-co/form/cdor/ty2023/dr-0104-book
-    name: 2023 Colorado Individual Income Tax Filing Guide (104 Book)
-    layer: state
-    citation_path: us-co/form/cdor/ty2023/dr-0104-book
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2023/dr-0104-book
-      references: 1
-      part: Credits
-  - key: us-co/form/cdor/ty2024/dr-0104-book
-    name: 2024 Colorado Individual Income Tax Filing Guide (104 Book)
-    layer: state
-    citation_path: us-co/form/cdor/ty2024/dr-0104-book
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2024/dr-0104-book
-      references: 1
-      part: Credits
   - key: us-co/form/cdor/ty2025/dr-0104-book
     name: DR 0104 Book, Colorado Individual Income Tax Filing Guide (2025)
     layer: state
@@ -1300,43 +1196,51 @@ layers:
     - path: us-co/statute/crs-2024/title-39
       references: 1
       part: Credits
-  full:
   - key: us-co/form/cdor/ty2022/dr-0104-book
     name: 2022 Colorado Individual Income Tax Filing Guide (104 Book)
     layer: state
     citation_path: us-co/form/cdor/ty2022/dr-0104-book
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-co/form/cdor/ty2022/dr-0104ep
     name: 2022 DR 0104EP Colorado Individual Estimated Income Tax Payment Form
     layer: state
     citation_path: us-co/form/cdor/ty2022/dr-0104ep
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-co/form/cdor/ty2023/dr-0104-book
     name: 2023 Colorado Individual Income Tax Filing Guide (104 Book)
     layer: state
     citation_path: us-co/form/cdor/ty2023/dr-0104-book
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-co/form/cdor/ty2024/dr-0104-book
     name: 2024 Colorado Individual Income Tax Filing Guide (104 Book)
     layer: state
     citation_path: us-co/form/cdor/ty2024/dr-0104-book
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-co/form/cdor/ty2025/dr-0104-book
     name: DR 0104 Book, Colorado Individual Income Tax Filing Guide (2025)
     layer: state
@@ -1412,62 +1316,6 @@ layers:
     part: Credits
 - jurisdiction: us-ct
   screener:
-  - key: us-ct/form/drs/ty2020/schedule-ct-eitc
-    name: 2020 Schedule CT-EITC, Connecticut Earned Income Tax Credit (Rev. 01/21)
-    layer: state
-    citation_path: us-ct/form/drs/ty2020/schedule-ct-eitc
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ct/form/drs/ty2020/schedule-ct-eitc
-      references: 1
-      part: Credits
-  - key: us-ct/form/drs/ty2021/schedule-ct-eitc
-    name: 2021 Schedule CT-EITC, Connecticut Earned Income Tax Credit (Rev. 12/21)
-    layer: state
-    citation_path: us-ct/form/drs/ty2021/schedule-ct-eitc
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ct/form/drs/ty2021/schedule-ct-eitc
-      references: 1
-      part: Credits
-  - key: us-ct/form/drs/ty2022/schedule-ct-eitc
-    name: 2022 Schedule CT-EITC, Connecticut Earned Income Tax Credit (Rev. 12/22)
-    layer: state
-    citation_path: us-ct/form/drs/ty2022/schedule-ct-eitc
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ct/form/drs/ty2022/schedule-ct-eitc
-      references: 1
-      part: Credits
-  - key: us-ct/form/drs/ty2023/schedule-ct-eitc
-    name: 2023 Schedule CT-EITC, Connecticut Earned Income Tax Credit (Rev. 12/23)
-    layer: state
-    citation_path: us-ct/form/drs/ty2023/schedule-ct-eitc
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ct/form/drs/ty2023/schedule-ct-eitc
-      references: 1
-      part: Credits
   - key: us-ct/form/drs/ty2025/ct-1040-instructions
     name: 2025 Form CT-1040 Connecticut Resident Income Tax Return Instructions (Rev. 12/25)
     layer: state
@@ -1480,20 +1328,6 @@ layers:
     part: Credits
     cited:
     - path: us-ct/form/drs/ty2025/ct-1040-instructions
-      references: 1
-      part: Credits
-  - key: us-ct/form/individual-income-tax-forms/portal.ct.gov/source/media/drs/forms/2024/income/2024-ct-1040-instructions-1224
-    name: 2024 Form CT-1040 Connecticut Resident Income Tax Return Instructions (Rev. 01/25)
-    layer: state
-    citation_path: us-ct/form/individual-income-tax-forms/portal.ct.gov/source/media/drs/forms/2024/income/2024-ct-1040-instructions-1224
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ct/form/individual-income-tax-forms/portal.ct.gov/source/media/drs/forms/2024/income/2024-ct-1040-instructions-1224
       references: 1
       part: Credits
   - key: us-ct/guidance/drs/state-tax-developments/2025/income-tax
@@ -1525,56 +1359,66 @@ layers:
     - path: us-ct/statute/12-700-a-10
       references: 1
       part: Credits
-  full:
   - key: us-ct/form/drs/ty2020/schedule-ct-eitc
     name: 2020 Schedule CT-EITC, Connecticut Earned Income Tax Credit (Rev. 01/21)
     layer: state
     citation_path: us-ct/form/drs/ty2020/schedule-ct-eitc
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ct/form/drs/ty2021/schedule-ct-eitc
     name: 2021 Schedule CT-EITC, Connecticut Earned Income Tax Credit (Rev. 12/21)
     layer: state
     citation_path: us-ct/form/drs/ty2021/schedule-ct-eitc
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ct/form/drs/ty2022/schedule-ct-eitc
     name: 2022 Schedule CT-EITC, Connecticut Earned Income Tax Credit (Rev. 12/22)
     layer: state
     citation_path: us-ct/form/drs/ty2022/schedule-ct-eitc
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ct/form/drs/ty2023/schedule-ct-eitc
     name: 2023 Schedule CT-EITC, Connecticut Earned Income Tax Credit (Rev. 12/23)
     layer: state
     citation_path: us-ct/form/drs/ty2023/schedule-ct-eitc
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
-  - key: us-ct/form/drs/ty2025/ct-1040-instructions
-    name: 2025 Form CT-1040 Connecticut Resident Income Tax Return Instructions (Rev. 12/25)
-    layer: state
-    citation_path: us-ct/form/drs/ty2025/ct-1040-instructions
-    source_url: null
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
     part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-ct/form/individual-income-tax-forms/portal.ct.gov/source/media/drs/forms/2024/income/2024-ct-1040-instructions-1224
     name: 2024 Form CT-1040 Connecticut Resident Income Tax Return Instructions (Rev. 01/25)
     layer: state
     citation_path: us-ct/form/individual-income-tax-forms/portal.ct.gov/source/media/drs/forms/2024/income/2024-ct-1040-instructions-1224
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
+  - key: us-ct/form/drs/ty2025/ct-1040-instructions
+    name: 2025 Form CT-1040 Connecticut Resident Income Tax Return Instructions (Rev. 12/25)
+    layer: state
+    citation_path: us-ct/form/drs/ty2025/ct-1040-instructions
     source_url: null
     part: Credits
     sources:
@@ -1611,48 +1455,6 @@ layers:
     part: Credits
 - jurisdiction: us-de
   screener:
-  - key: us-de/form/dor/ty2022/pit-res-instructions
-    name: 2022 Delaware Resident Individual Income Tax Return Instructions (PIT-RES)
-    layer: state
-    citation_path: us-de/form/dor/ty2022/pit-res-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-de/form/dor/ty2022/pit-res-instructions
-      references: 1
-      part: Credits
-  - key: us-de/form/dor/ty2023/pit-res-instructions
-    name: 2023 Delaware Resident Individual Income Tax Return Instructions (PIT-RES)
-    layer: state
-    citation_path: us-de/form/dor/ty2023/pit-res-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-de/form/dor/ty2023/pit-res-instructions
-      references: 1
-      part: Credits
-  - key: us-de/form/dor/ty2024/pit-res-instructions
-    name: 2024 Delaware Resident Individual Income Tax Return and Instructions (PIT-RES)
-    layer: state
-    citation_path: us-de/form/dor/ty2024/pit-res-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-de/form/dor/ty2024/pit-res-instructions
-      references: 1
-      part: Credits
   - key: us-de/form/dor/ty2025/pit-res-instructions
     name: Form PIT-RES Instructions, Delaware Individual Resident Income Tax Return (2025)
     layer: state
@@ -1849,34 +1651,40 @@ layers:
     - path: us-de/statute/30/1118
       references: 1
       part: Credits
-  full:
   - key: us-de/form/dor/ty2022/pit-res-instructions
     name: 2022 Delaware Resident Individual Income Tax Return Instructions (PIT-RES)
     layer: state
     citation_path: us-de/form/dor/ty2022/pit-res-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-de/form/dor/ty2023/pit-res-instructions
     name: 2023 Delaware Resident Individual Income Tax Return Instructions (PIT-RES)
     layer: state
     citation_path: us-de/form/dor/ty2023/pit-res-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-de/form/dor/ty2024/pit-res-instructions
     name: 2024 Delaware Resident Individual Income Tax Return and Instructions (PIT-RES)
     layer: state
     citation_path: us-de/form/dor/ty2024/pit-res-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-de/form/dor/ty2025/pit-res-instructions
     name: Form PIT-RES Instructions, Delaware Individual Resident Income Tax Return (2025)
     layer: state
@@ -2015,62 +1823,6 @@ layers:
     references: 3
     scope: in
     part: Credits
-  - key: us-dc/form/otr/ty2021/d-40-booklet
-    name: 2021 DC Individual Income Tax Forms and Instructions (D-40 Booklet, Revised 07/2021)
-    layer: state
-    citation_path: us-dc/form/otr/ty2021/d-40-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-dc/form/otr/ty2021/d-40-booklet
-      references: 1
-      part: Credits
-  - key: us-dc/form/otr/ty2022/d-40-booklet
-    name: us-dc/form/otr/ty2022/d-40-booklet
-    layer: state
-    citation_path: us-dc/form/otr/ty2022/d-40-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-dc/form/otr/ty2022/d-40-booklet
-      references: 1
-      part: Credits
-  - key: us-dc/form/otr/ty2023/d-40-booklet
-    name: us-dc/form/otr/ty2023/d-40-booklet
-    layer: state
-    citation_path: us-dc/form/otr/ty2023/d-40-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-dc/form/otr/ty2023/d-40-booklet
-      references: 2
-      part: Credits
-  - key: us-dc/form/otr/ty2024/d-40-booklet
-    name: 2024 DC Individual Income Tax Forms and Instructions (D-40 Booklet, Revised 09/2024)
-    layer: state
-    citation_path: us-dc/form/otr/ty2024/d-40-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-dc/form/otr/ty2024/d-40-booklet
-      references: 2
-      part: Credits
   - key: us-dc/form/otr/ty2025/d-40-booklet
     name: 2025 D-40 Booklet, District of Columbia Individual Income Tax Forms and Instructions
     layer: state
@@ -2113,48 +1865,56 @@ layers:
     - path: us-dc/statute/session-laws/laws/23-149
       references: 1
       part: Credits
+  - key: us-dc/form/otr/ty2021/d-40-booklet
+    name: 2021 DC Individual Income Tax Forms and Instructions (D-40 Booklet, Revised 07/2021)
+    layer: state
+    citation_path: us-dc/form/otr/ty2021/d-40-booklet
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-dc/form/otr/ty2022/d-40-booklet
+    name: us-dc/form/otr/ty2022/d-40-booklet
+    layer: state
+    citation_path: us-dc/form/otr/ty2022/d-40-booklet
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-dc/form/otr/ty2023/d-40-booklet
+    name: us-dc/form/otr/ty2023/d-40-booklet
+    layer: state
+    citation_path: us-dc/form/otr/ty2023/d-40-booklet
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-dc/form/otr/ty2024/d-40-booklet
+    name: 2024 DC Individual Income Tax Forms and Instructions (D-40 Booklet, Revised 09/2024)
+    layer: state
+    citation_path: us-dc/form/otr/ty2024/d-40-booklet
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   full:
   - key: https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04
     name: code.dccouncil.gov/us/dc/council/code/sections/47-1806.04
     layer: state
     citation_path: null
     source_url: https://code.dccouncil.gov/us/dc/council/code/sections/47-1806.04
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-dc/form/otr/ty2021/d-40-booklet
-    name: 2021 DC Individual Income Tax Forms and Instructions (D-40 Booklet, Revised 07/2021)
-    layer: state
-    citation_path: us-dc/form/otr/ty2021/d-40-booklet
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-dc/form/otr/ty2022/d-40-booklet
-    name: us-dc/form/otr/ty2022/d-40-booklet
-    layer: state
-    citation_path: us-dc/form/otr/ty2022/d-40-booklet
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-dc/form/otr/ty2023/d-40-booklet
-    name: us-dc/form/otr/ty2023/d-40-booklet
-    layer: state
-    citation_path: us-dc/form/otr/ty2023/d-40-booklet
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-dc/form/otr/ty2024/d-40-booklet
-    name: 2024 DC Individual Income Tax Forms and Instructions (D-40 Booklet, Revised 09/2024)
-    layer: state
-    citation_path: us-dc/form/otr/ty2024/d-40-booklet
-    source_url: null
     part: Credits
     sources:
     - screener
@@ -2194,34 +1954,6 @@ layers:
   full: []
 - jurisdiction: us-hi
   screener:
-  - key: us-hi/form/dotax/ty2022/n-356
-    name: Form N-356 Earned Income Tax Credit (Rev. 2022)
-    layer: state
-    citation_path: us-hi/form/dotax/ty2022/n-356
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-hi/form/dotax/ty2022/n-356
-      references: 1
-      part: Credits
-  - key: us-hi/form/dotax/ty2023/n-356
-    name: Form N-356 Earned Income Tax Credit (Rev. 2023)
-    layer: state
-    citation_path: us-hi/form/dotax/ty2023/n-356
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-hi/form/dotax/ty2023/n-356
-      references: 1
-      part: Credits
   - key: us-hi/form/dotax/ty2025/n-356
     name: Form N-356 Earned Income Tax Credit (Rev. 2025, current)
     layer: state
@@ -2278,25 +2010,29 @@ layers:
     - path: us-hi/statute/session-laws/2023/act-163
       references: 1
       part: Credits
-  full:
   - key: us-hi/form/dotax/ty2022/n-356
     name: Form N-356 Earned Income Tax Credit (Rev. 2022)
     layer: state
     citation_path: us-hi/form/dotax/ty2022/n-356
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-hi/form/dotax/ty2023/n-356
     name: Form N-356 Earned Income Tax Credit (Rev. 2023)
     layer: state
     citation_path: us-hi/form/dotax/ty2023/n-356
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-hi/form/dotax/ty2025/n-356
     name: Form N-356 Earned Income Tax Credit (Rev. 2025, current)
     layer: state
@@ -2348,62 +2084,6 @@ layers:
     references: 1
     scope: in
     part: Credits
-  - key: us-il/form/idor/ty2021/schedule-il-e-eic
-    name: 2021 Schedule IL-E/EIC Illinois Exemption and Earned Income Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2021/schedule-il-e-eic
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-il/form/idor/ty2021/schedule-il-e-eic
-      references: 1
-      part: Credits
-  - key: us-il/form/idor/ty2022/schedule-il-e-eic
-    name: 2022 Schedule IL-E/EIC Illinois Exemption and Earned Income Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2022/schedule-il-e-eic
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-il/form/idor/ty2022/schedule-il-e-eic
-      references: 1
-      part: Credits
-  - key: us-il/form/idor/ty2023/schedule-il-e-eitc
-    name: 2023 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2023/schedule-il-e-eitc
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-il/form/idor/ty2023/schedule-il-e-eitc
-      references: 1
-      part: Credits
-  - key: us-il/form/idor/ty2024/schedule-il-e-eitc
-    name: 2024 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2024/schedule-il-e-eitc
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-il/form/idor/ty2024/schedule-il-e-eitc
-      references: 1
-      part: Credits
   - key: us-il/form/idor/ty2025/schedule-il-e-eitc
     name: 2025 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
     layer: state
@@ -2446,48 +2126,56 @@ layers:
     - path: us-il/statute/35/5/212-current
       references: 1
       part: Credits
+  - key: us-il/form/idor/ty2021/schedule-il-e-eic
+    name: 2021 Schedule IL-E/EIC Illinois Exemption and Earned Income Credit
+    layer: state
+    citation_path: us-il/form/idor/ty2021/schedule-il-e-eic
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-il/form/idor/ty2022/schedule-il-e-eic
+    name: 2022 Schedule IL-E/EIC Illinois Exemption and Earned Income Credit
+    layer: state
+    citation_path: us-il/form/idor/ty2022/schedule-il-e-eic
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-il/form/idor/ty2023/schedule-il-e-eitc
+    name: 2023 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
+    layer: state
+    citation_path: us-il/form/idor/ty2023/schedule-il-e-eitc
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-il/form/idor/ty2024/schedule-il-e-eitc
+    name: 2024 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
+    layer: state
+    citation_path: us-il/form/idor/ty2024/schedule-il-e-eitc
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   full:
   - key: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
     name: ilga.gov/Legislation/PublicActs/Fulltext.asp
     layer: state
     citation_path: null
     source_url: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-il/form/idor/ty2021/schedule-il-e-eic
-    name: 2021 Schedule IL-E/EIC Illinois Exemption and Earned Income Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2021/schedule-il-e-eic
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-il/form/idor/ty2022/schedule-il-e-eic
-    name: 2022 Schedule IL-E/EIC Illinois Exemption and Earned Income Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2022/schedule-il-e-eic
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-il/form/idor/ty2023/schedule-il-e-eitc
-    name: 2023 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2023/schedule-il-e-eitc
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-il/form/idor/ty2024/schedule-il-e-eitc
-    name: 2024 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2024/schedule-il-e-eitc
-    source_url: null
     part: Credits
     sources:
     - screener
@@ -2531,34 +2219,6 @@ layers:
     references: 1
     scope: in
     part: Credits
-  - key: us-in/form/dor/ty2023/it-40-booklet
-    name: 2023 IT-40 Booklet, Indiana Full-Year Resident Individual Income Tax Booklet (12-23)
-    layer: state
-    citation_path: us-in/form/dor/ty2023/it-40-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-in/form/dor/ty2023/it-40-booklet
-      references: 1
-      part: Credits
-  - key: us-in/form/dor/ty2023/schedule-in-eic
-    name: 2023 Schedule IN-EIC, Indiana's Earned Income Credit (State Form 49469, R23 / 9-23)
-    layer: state
-    citation_path: us-in/form/dor/ty2023/schedule-in-eic
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-in/form/dor/ty2023/schedule-in-eic
-      references: 1
-      part: Credits
   - key: us-in/form/dor/ty2025/it-40-booklet
     name: IT-40 Booklet, Indiana Full-Year Resident Individual Income Tax Booklet (2025)
     layer: state
@@ -2587,30 +2247,34 @@ layers:
     - path: us-in/statute/6
       references: 3
       part: Credits
+  - key: us-in/form/dor/ty2023/it-40-booklet
+    name: 2023 IT-40 Booklet, Indiana Full-Year Resident Individual Income Tax Booklet (12-23)
+    layer: state
+    citation_path: us-in/form/dor/ty2023/it-40-booklet
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-in/form/dor/ty2023/schedule-in-eic
+    name: 2023 Schedule IN-EIC, Indiana's Earned Income Credit (State Form 49469, R23 / 9-23)
+    layer: state
+    citation_path: us-in/form/dor/ty2023/schedule-in-eic
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   full:
   - key: https://iga.in.gov/legislative/2025/bills/senate/243
     name: iga.in.gov/legislative/2025/bills/senate/243
     layer: state
     citation_path: null
     source_url: https://iga.in.gov/legislative/2025/bills/senate/243
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-in/form/dor/ty2023/it-40-booklet
-    name: 2023 IT-40 Booklet, Indiana Full-Year Resident Individual Income Tax Booklet (12-23)
-    layer: state
-    citation_path: us-in/form/dor/ty2023/it-40-booklet
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-in/form/dor/ty2023/schedule-in-eic
-    name: 2023 Schedule IN-EIC, Indiana's Earned Income Credit (State Form 49469, R23 / 9-23)
-    layer: state
-    citation_path: us-in/form/dor/ty2023/schedule-in-eic
-    source_url: null
     part: Credits
     sources:
     - screener
@@ -2635,76 +2299,6 @@ layers:
     scope: in
 - jurisdiction: us-ia
   screener:
-  - key: us-ia/form/idr/ty2021/ia-1040
-    name: 2021 IA 1040 Iowa Individual Income Tax Return (41-001, 10/08/2021)
-    layer: state
-    citation_path: us-ia/form/idr/ty2021/ia-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ia/form/idr/ty2021/ia-1040
-      references: 1
-      part: Credits
-  - key: us-ia/form/idr/ty2021/ia-1040-instructions-rev-2023-01-03
-    name: 2021 IA 1040 Instructions (revised 01/03/2023; 'New for 2021')
-    layer: state
-    citation_path: us-ia/form/idr/ty2021/ia-1040-instructions-rev-2023-01-03
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ia/form/idr/ty2021/ia-1040-instructions-rev-2023-01-03
-      references: 1
-      part: Credits
-  - key: us-ia/form/idr/ty2022/ia-1040
-    name: 2022 IA 1040 Iowa Individual Income Tax Return (41-001, 06/29/2022)
-    layer: state
-    citation_path: us-ia/form/idr/ty2022/ia-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ia/form/idr/ty2022/ia-1040
-      references: 1
-      part: Credits
-  - key: us-ia/form/idr/ty2022/ia-1040-instructions-rev-2023-02-20
-    name: 2022 IA 1040 Instructions (revised 02/20/2023; 'New for 2022')
-    layer: state
-    citation_path: us-ia/form/idr/ty2022/ia-1040-instructions-rev-2023-02-20
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ia/form/idr/ty2022/ia-1040-instructions-rev-2023-02-20
-      references: 1
-      part: Credits
-  - key: us-ia/form/idr/ty2024/ia-1040-instructions
-    name: 2024 IA 1040 Instructions
-    layer: state
-    citation_path: us-ia/form/idr/ty2024/ia-1040-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ia/form/idr/ty2024/ia-1040-instructions
-      references: 1
-      part: Credits
   - key: us-ia/guidance/revenue/individual-income-tax/iowa-earned-income-tax-credit
     name: 'IA 1040 Expanded Instructions, Line 25: Iowa Earned Income Tax Credit (instruction year 2025)'
     layer: state
@@ -2719,52 +2313,62 @@ layers:
     - path: us-ia/guidance/revenue/individual-income-tax/iowa-earned-income-tax-credit
       references: 1
       part: Credits
-  full:
   - key: us-ia/form/idr/ty2021/ia-1040
     name: 2021 IA 1040 Iowa Individual Income Tax Return (41-001, 10/08/2021)
     layer: state
     citation_path: us-ia/form/idr/ty2021/ia-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ia/form/idr/ty2021/ia-1040-instructions-rev-2023-01-03
     name: 2021 IA 1040 Instructions (revised 01/03/2023; 'New for 2021')
     layer: state
     citation_path: us-ia/form/idr/ty2021/ia-1040-instructions-rev-2023-01-03
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ia/form/idr/ty2022/ia-1040
     name: 2022 IA 1040 Iowa Individual Income Tax Return (41-001, 06/29/2022)
     layer: state
     citation_path: us-ia/form/idr/ty2022/ia-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ia/form/idr/ty2022/ia-1040-instructions-rev-2023-02-20
     name: 2022 IA 1040 Instructions (revised 02/20/2023; 'New for 2022')
     layer: state
     citation_path: us-ia/form/idr/ty2022/ia-1040-instructions-rev-2023-02-20
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ia/form/idr/ty2024/ia-1040-instructions
     name: 2024 IA 1040 Instructions
     layer: state
     citation_path: us-ia/form/idr/ty2024/ia-1040-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ia/guidance/revenue/individual-income-tax/iowa-earned-income-tax-credit
     name: 'IA 1040 Expanded Instructions, Line 25: Iowa Earned Income Tax Credit (instruction year 2025)'
     layer: state
@@ -2776,62 +2380,6 @@ layers:
     scope: in
 - jurisdiction: us-ks
   screener:
-  - key: us-ks/form/kdor/ty2021/individual-income-tax-instruction-booklet
-    name: 2021 Kansas Individual Income Tax booklet (Form K-40 and instructions)
-    layer: state
-    citation_path: us-ks/form/kdor/ty2021/individual-income-tax-instruction-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ks/form/kdor/ty2021/individual-income-tax-instruction-booklet
-      references: 1
-      part: Credits
-  - key: us-ks/form/kdor/ty2022/individual-income-tax-instruction-booklet
-    name: 2022 Kansas Individual Income Tax booklet (Form K-40 and instructions)
-    layer: state
-    citation_path: us-ks/form/kdor/ty2022/individual-income-tax-instruction-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ks/form/kdor/ty2022/individual-income-tax-instruction-booklet
-      references: 1
-      part: Credits
-  - key: us-ks/form/kdor/ty2023/individual-income-tax-instruction-booklet
-    name: 2023 Kansas Individual Income Tax booklet (Form K-40 and instructions)
-    layer: state
-    citation_path: us-ks/form/kdor/ty2023/individual-income-tax-instruction-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ks/form/kdor/ty2023/individual-income-tax-instruction-booklet
-      references: 1
-      part: Credits
-  - key: us-ks/form/kdor/ty2024/individual-income-tax-instruction-booklet
-    name: 2024 Kansas Individual Income Tax booklet (Form K-40 and instructions)
-    layer: state
-    citation_path: us-ks/form/kdor/ty2024/individual-income-tax-instruction-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ks/form/kdor/ty2024/individual-income-tax-instruction-booklet
-      references: 1
-      part: Credits
   - key: us-ks/form/kdor/ty2025/individual-income-tax-instruction-booklet
     name: 2025 Individual Income Tax Instruction Booklet (K-40 instructions and tax tables)
     layer: state
@@ -2860,43 +2408,51 @@ layers:
     - path: us-ks/statute/79-32-205
       references: 1
       part: Credits
-  full:
   - key: us-ks/form/kdor/ty2021/individual-income-tax-instruction-booklet
     name: 2021 Kansas Individual Income Tax booklet (Form K-40 and instructions)
     layer: state
     citation_path: us-ks/form/kdor/ty2021/individual-income-tax-instruction-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ks/form/kdor/ty2022/individual-income-tax-instruction-booklet
     name: 2022 Kansas Individual Income Tax booklet (Form K-40 and instructions)
     layer: state
     citation_path: us-ks/form/kdor/ty2022/individual-income-tax-instruction-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ks/form/kdor/ty2023/individual-income-tax-instruction-booklet
     name: 2023 Kansas Individual Income Tax booklet (Form K-40 and instructions)
     layer: state
     citation_path: us-ks/form/kdor/ty2023/individual-income-tax-instruction-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ks/form/kdor/ty2024/individual-income-tax-instruction-booklet
     name: 2024 Kansas Individual Income Tax booklet (Form K-40 and instructions)
     layer: state
     citation_path: us-ks/form/kdor/ty2024/individual-income-tax-instruction-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ks/form/kdor/ty2025/individual-income-tax-instruction-booklet
     name: 2025 Individual Income Tax Instruction Booklet (K-40 instructions and tax tables)
     layer: state
@@ -2920,48 +2476,6 @@ layers:
   full: []
 - jurisdiction: us-la
   screener:
-  - key: us-la/form/ldr/ty2022/form-it-540-instructions
-    name: 2022 Form IT-540 Instructions (D1)
-    layer: state
-    citation_path: us-la/form/ldr/ty2022/form-it-540-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-la/form/ldr/ty2022/form-it-540-instructions
-      references: 1
-      part: Credits
-  - key: us-la/form/ldr/ty2023/form-it-540
-    name: 2023 Form IT-540 Louisiana Resident Income Tax Return
-    layer: state
-    citation_path: us-la/form/ldr/ty2023/form-it-540
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-la/form/ldr/ty2023/form-it-540
-      references: 1
-      part: Credits
-  - key: us-la/form/ldr/ty2024/form-it-540-instructions
-    name: 2024 Form IT-540 Instructions (D18)
-    layer: state
-    citation_path: us-la/form/ldr/ty2024/form-it-540-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-la/form/ldr/ty2024/form-it-540-instructions
-      references: 1
-      part: Credits
   - key: us-la/form/ldr/ty2025/form-it-540-instructions-d11
     name: 2025 Form IT-540 Instructions (D11)
     layer: state
@@ -2990,34 +2504,40 @@ layers:
     - path: us-la/statute/47:297.8
       references: 1
       part: Credits
-  full:
   - key: us-la/form/ldr/ty2022/form-it-540-instructions
     name: 2022 Form IT-540 Instructions (D1)
     layer: state
     citation_path: us-la/form/ldr/ty2022/form-it-540-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-la/form/ldr/ty2023/form-it-540
     name: 2023 Form IT-540 Louisiana Resident Income Tax Return
     layer: state
     citation_path: us-la/form/ldr/ty2023/form-it-540
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-la/form/ldr/ty2024/form-it-540-instructions
     name: 2024 Form IT-540 Instructions (D18)
     layer: state
     citation_path: us-la/form/ldr/ty2024/form-it-540-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-la/form/ldr/ty2025/form-it-540-instructions-d11
     name: 2025 Form IT-540 Instructions (D11)
     layer: state
@@ -3038,48 +2558,6 @@ layers:
     scope: in
 - jurisdiction: us-me
   screener:
-  - key: us-me/form/mrs/ty2022/earned-income-tax-credit-worksheet
-    name: 2022 Earned Income Tax Credit Worksheet
-    layer: state
-    citation_path: us-me/form/mrs/ty2022/earned-income-tax-credit-worksheet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-me/form/mrs/ty2022/earned-income-tax-credit-worksheet
-      references: 1
-      part: Credits
-  - key: us-me/form/mrs/ty2023/earned-income-tax-credit-worksheet
-    name: 2023 Earned Income Tax Credit Worksheet
-    layer: state
-    citation_path: us-me/form/mrs/ty2023/earned-income-tax-credit-worksheet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-me/form/mrs/ty2023/earned-income-tax-credit-worksheet
-      references: 1
-      part: Credits
-  - key: us-me/form/mrs/ty2024/earned-income-tax-credit-worksheet
-    name: 2024 Earned Income Tax Credit Worksheet
-    layer: state
-    citation_path: us-me/form/mrs/ty2024/earned-income-tax-credit-worksheet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-me/form/mrs/ty2024/earned-income-tax-credit-worksheet
-      references: 1
-      part: Credits
   - key: us-me/form/mrs/ty2025/form-1040me-general-instructions
     name: 2025 Form 1040ME General Instructions (with cover page)
     layer: state
@@ -3108,34 +2586,40 @@ layers:
     - path: us-me/statute/36/5219-S
       references: 2
       part: Credits
-  full:
   - key: us-me/form/mrs/ty2022/earned-income-tax-credit-worksheet
     name: 2022 Earned Income Tax Credit Worksheet
     layer: state
     citation_path: us-me/form/mrs/ty2022/earned-income-tax-credit-worksheet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-me/form/mrs/ty2023/earned-income-tax-credit-worksheet
     name: 2023 Earned Income Tax Credit Worksheet
     layer: state
     citation_path: us-me/form/mrs/ty2023/earned-income-tax-credit-worksheet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-me/form/mrs/ty2024/earned-income-tax-credit-worksheet
     name: 2024 Earned Income Tax Credit Worksheet
     layer: state
     citation_path: us-me/form/mrs/ty2024/earned-income-tax-credit-worksheet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-me/form/mrs/ty2025/form-1040me-general-instructions
     name: 2025 Form 1040ME General Instructions (with cover page)
     layer: state
@@ -3156,48 +2640,6 @@ layers:
     scope: in
 - jurisdiction: us-md
   screener:
-  - key: us-md/form/comptroller/ty2021/resident-booklet
-    name: 2021 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
-    layer: state
-    citation_path: us-md/form/comptroller/ty2021/resident-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-md/form/comptroller/ty2021/resident-booklet
-      references: 2
-      part: Credits
-  - key: us-md/form/comptroller/ty2023/resident-booklet
-    name: Resident-Booklet
-    layer: state
-    citation_path: us-md/form/comptroller/ty2023/resident-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 3
-    scope: in
-    part: Credits
-    cited:
-    - path: us-md/form/comptroller/ty2023/resident-booklet
-      references: 3
-      part: Credits
-  - key: us-md/form/comptroller/ty2024/resident-booklet
-    name: Resident-Booklet
-    layer: state
-    citation_path: us-md/form/comptroller/ty2024/resident-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-md/form/comptroller/ty2024/resident-booklet
-      references: 1
-      part: Credits
   - key: us-md/form/comptroller/ty2025/resident-booklet
     name: 2025 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
     layer: state
@@ -3240,34 +2682,40 @@ layers:
     - path: us-md/statute/gtg/10-704
       references: 1
       part: Credits
-  full:
   - key: us-md/form/comptroller/ty2021/resident-booklet
     name: 2021 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
     layer: state
     citation_path: us-md/form/comptroller/ty2021/resident-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-md/form/comptroller/ty2023/resident-booklet
     name: Resident-Booklet
     layer: state
     citation_path: us-md/form/comptroller/ty2023/resident-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-md/form/comptroller/ty2024/resident-booklet
     name: Resident-Booklet
     layer: state
     citation_path: us-md/form/comptroller/ty2024/resident-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-md/form/comptroller/ty2025/resident-booklet
     name: 2025 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
     layer: state
@@ -3307,34 +2755,6 @@ layers:
     references: 1
     scope: in
     part: Credits
-  - key: us-ma/form/dor/ty2023/form-1-instructions
-    name: 2023 Massachusetts Form 1 Resident Income Tax Return Instructions
-    layer: state
-    citation_path: us-ma/form/dor/ty2023/form-1-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ma/form/dor/ty2023/form-1-instructions
-      references: 1
-      part: Credits
-  - key: us-ma/form/dor/ty2024/form-1-instructions
-    name: 2024 Massachusetts Form 1 Resident Income Tax Return Instructions
-    layer: state
-    citation_path: us-ma/form/dor/ty2024/form-1-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ma/form/dor/ty2024/form-1-instructions
-      references: 1
-      part: Credits
   - key: us-ma/statute/62/6
     name: us-ma/statute/62/6
     layer: state
@@ -3349,30 +2769,34 @@ layers:
     - path: us-ma/statute/62/6
       references: 1
       part: Credits
+  - key: us-ma/form/dor/ty2023/form-1-instructions
+    name: 2023 Massachusetts Form 1 Resident Income Tax Return Instructions
+    layer: state
+    citation_path: us-ma/form/dor/ty2023/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-ma/form/dor/ty2024/form-1-instructions
+    name: 2024 Massachusetts Form 1 Resident Income Tax Return Instructions
+    layer: state
+    citation_path: us-ma/form/dor/ty2024/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   full:
   - key: https://www.mass.gov/doc/2022-form-1-instructions/download
     name: mass.gov/doc/2022-form-1-instructions/download
     layer: state
     citation_path: null
     source_url: https://www.mass.gov/doc/2022-form-1-instructions/download
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-ma/form/dor/ty2023/form-1-instructions
-    name: 2023 Massachusetts Form 1 Resident Income Tax Return Instructions
-    layer: state
-    citation_path: us-ma/form/dor/ty2023/form-1-instructions
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-ma/form/dor/ty2024/form-1-instructions
-    name: 2024 Massachusetts Form 1 Resident Income Tax Return Instructions
-    layer: state
-    citation_path: us-ma/form/dor/ty2024/form-1-instructions
-    source_url: null
     part: Credits
     sources:
     - screener
@@ -3388,48 +2812,6 @@ layers:
     scope: in
 - jurisdiction: us-mi
   screener:
-  - key: us-mi/form/treasury/ty2022/form-mi-1040
-    name: MI-1040
-    layer: state
-    citation_path: us-mi/form/treasury/ty2022/form-mi-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-mi/form/treasury/ty2022/form-mi-1040
-      references: 1
-      part: Credits
-  - key: us-mi/form/treasury/ty2023/form-mi-1040
-    name: MI-1040
-    layer: state
-    citation_path: us-mi/form/treasury/ty2023/form-mi-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-mi/form/treasury/ty2023/form-mi-1040
-      references: 1
-      part: Credits
-  - key: us-mi/form/treasury/ty2024/mi-1040-instructions
-    name: MI-1040-Instructions
-    layer: state
-    citation_path: us-mi/form/treasury/ty2024/mi-1040-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-mi/form/treasury/ty2024/mi-1040-instructions
-      references: 1
-      part: Credits
   - key: us-mi/form/treasury/ty2025/mi-1040-book
     name: 2025 Michigan Individual Income Tax Forms and Instructions (MI-1040 Book)
     layer: state
@@ -3458,34 +2840,40 @@ layers:
     - path: us-mi/statute/206.272
       references: 1
       part: Credits
-  full:
   - key: us-mi/form/treasury/ty2022/form-mi-1040
     name: MI-1040
     layer: state
     citation_path: us-mi/form/treasury/ty2022/form-mi-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-mi/form/treasury/ty2023/form-mi-1040
     name: MI-1040
     layer: state
     citation_path: us-mi/form/treasury/ty2023/form-mi-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-mi/form/treasury/ty2024/mi-1040-instructions
     name: MI-1040-Instructions
     layer: state
     citation_path: us-mi/form/treasury/ty2024/mi-1040-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-mi/form/treasury/ty2025/mi-1040-book
     name: 2025 Michigan Individual Income Tax Forms and Instructions (MI-1040 Book)
     layer: state
@@ -3515,34 +2903,6 @@ layers:
   full: []
 - jurisdiction: us-mt
   screener:
-  - key: us-mt/form/mtdor/ty2023/form-2
-    name: 2023 Montana Individual Income Tax Return (Form 2)
-    layer: state
-    citation_path: us-mt/form/mtdor/ty2023/form-2
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-mt/form/mtdor/ty2023/form-2
-      references: 1
-      part: Credits
-  - key: us-mt/form/mtdor/ty2024/form-2-instructions
-    name: 2024 Montana Form 2 Individual Income Tax Instructions
-    layer: state
-    citation_path: us-mt/form/mtdor/ty2024/form-2-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-mt/form/mtdor/ty2024/form-2-instructions
-      references: 1
-      part: Credits
   - key: us-mt/form/mtdor/ty2025/form-2-instructions
     name: Montana Individual Income Tax Return, Form 2 Instructions (2025)
     layer: state
@@ -3571,25 +2931,29 @@ layers:
     - path: us-mt/statute/15-30-2318
       references: 3
       part: Credits
-  full:
   - key: us-mt/form/mtdor/ty2023/form-2
     name: 2023 Montana Individual Income Tax Return (Form 2)
     layer: state
     citation_path: us-mt/form/mtdor/ty2023/form-2
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-mt/form/mtdor/ty2024/form-2-instructions
     name: 2024 Montana Form 2 Individual Income Tax Instructions
     layer: state
     citation_path: us-mt/form/mtdor/ty2024/form-2-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-mt/form/mtdor/ty2025/form-2-instructions
     name: Montana Individual Income Tax Return, Form 2 Instructions (2025)
     layer: state
@@ -3610,62 +2974,6 @@ layers:
     scope: in
 - jurisdiction: us-ne
   screener:
-  - key: us-ne/form/dor/ty2021/individual-income-tax-booklet
-    name: 2021 Nebraska Individual Income Tax Booklet
-    layer: state
-    citation_path: us-ne/form/dor/ty2021/individual-income-tax-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ne/form/dor/ty2021/individual-income-tax-booklet
-      references: 1
-      part: Credits
-  - key: us-ne/form/dor/ty2022/individual-income-tax-booklet
-    name: 2022 Nebraska Individual Income Tax Booklet
-    layer: state
-    citation_path: us-ne/form/dor/ty2022/individual-income-tax-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ne/form/dor/ty2022/individual-income-tax-booklet
-      references: 1
-      part: Credits
-  - key: us-ne/form/dor/ty2023/individual-income-tax-booklet
-    name: 2023 Nebraska Individual Income Tax Booklet
-    layer: state
-    citation_path: us-ne/form/dor/ty2023/individual-income-tax-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ne/form/dor/ty2023/individual-income-tax-booklet
-      references: 1
-      part: Credits
-  - key: us-ne/form/dor/ty2024/individual-income-tax-booklet
-    name: 2024 Nebraska Individual Income Tax Booklet
-    layer: state
-    citation_path: us-ne/form/dor/ty2024/individual-income-tax-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ne/form/dor/ty2024/individual-income-tax-booklet
-      references: 1
-      part: Credits
   - key: us-ne/form/dor/ty2025/individual-income-tax-booklet
     name: 2025 Nebraska Individual Income Tax and Amended Return Booklet
     layer: state
@@ -3694,43 +3002,51 @@ layers:
     - path: us-ne/regulation/revenue/chapter-22
       references: 1
       part: Credits
-  full:
   - key: us-ne/form/dor/ty2021/individual-income-tax-booklet
     name: 2021 Nebraska Individual Income Tax Booklet
     layer: state
     citation_path: us-ne/form/dor/ty2021/individual-income-tax-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ne/form/dor/ty2022/individual-income-tax-booklet
     name: 2022 Nebraska Individual Income Tax Booklet
     layer: state
     citation_path: us-ne/form/dor/ty2022/individual-income-tax-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ne/form/dor/ty2023/individual-income-tax-booklet
     name: 2023 Nebraska Individual Income Tax Booklet
     layer: state
     citation_path: us-ne/form/dor/ty2023/individual-income-tax-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ne/form/dor/ty2024/individual-income-tax-booklet
     name: 2024 Nebraska Individual Income Tax Booklet
     layer: state
     citation_path: us-ne/form/dor/ty2024/individual-income-tax-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ne/form/dor/ty2025/individual-income-tax-booklet
     name: 2025 Nebraska Individual Income Tax and Amended Return Booklet
     layer: state
@@ -3757,48 +3073,6 @@ layers:
   full: []
 - jurisdiction: us-nj
   screener:
-  - key: us-nj/form/taxation/ty2021/nj-1040-instructions
-    name: 2021 NJ-1040 Resident Return Instructions booklet
-    layer: state
-    citation_path: us-nj/form/taxation/ty2021/nj-1040-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nj/form/taxation/ty2021/nj-1040-instructions
-      references: 1
-      part: Credits
-  - key: us-nj/form/taxation/ty2022/nj-1040-instructions
-    name: 2022 NJ-1040 Resident Return Instructions booklet
-    layer: state
-    citation_path: us-nj/form/taxation/ty2022/nj-1040-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nj/form/taxation/ty2022/nj-1040-instructions
-      references: 1
-      part: Credits
-  - key: us-nj/form/taxation/ty2024/nj-1040-instructions
-    name: 2024 NJ-1040 Resident Return Instructions booklet
-    layer: state
-    citation_path: us-nj/form/taxation/ty2024/nj-1040-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nj/form/taxation/ty2024/nj-1040-instructions
-      references: 1
-      part: Credits
   - key: us-nj/form/taxation/ty2025/nj-1040-instructions
     name: Form NJ-1040, New Jersey Resident Return Instructions (2025)
     layer: state
@@ -3841,34 +3115,40 @@ layers:
     - path: us-nj/statute/session-laws/2021/pl-2021-c130
       references: 1
       part: Credits
-  full:
   - key: us-nj/form/taxation/ty2021/nj-1040-instructions
     name: 2021 NJ-1040 Resident Return Instructions booklet
     layer: state
     citation_path: us-nj/form/taxation/ty2021/nj-1040-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-nj/form/taxation/ty2022/nj-1040-instructions
     name: 2022 NJ-1040 Resident Return Instructions booklet
     layer: state
     citation_path: us-nj/form/taxation/ty2022/nj-1040-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-nj/form/taxation/ty2024/nj-1040-instructions
     name: 2024 NJ-1040 Resident Return Instructions booklet
     layer: state
     citation_path: us-nj/form/taxation/ty2024/nj-1040-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-nj/form/taxation/ty2025/nj-1040-instructions
     name: Form NJ-1040, New Jersey Resident Return Instructions (2025)
     layer: state
@@ -3898,48 +3178,6 @@ layers:
     scope: in
 - jurisdiction: us-nm
   screener:
-  - key: us-nm/form/trd/ty2022/pit-packet
-    name: 2022 Personal Income Tax Form Packet
-    layer: state
-    citation_path: us-nm/form/trd/ty2022/pit-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nm/form/trd/ty2022/pit-packet
-      references: 1
-      part: Credits
-  - key: us-nm/form/trd/ty2023/pit-packet
-    name: 2023 Personal Income Tax Form Packet
-    layer: state
-    citation_path: us-nm/form/trd/ty2023/pit-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nm/form/trd/ty2023/pit-packet
-      references: 1
-      part: Credits
-  - key: us-nm/form/trd/ty2024/pit-packet
-    name: 2024 Personal Income Tax Form Packet
-    layer: state
-    citation_path: us-nm/form/trd/ty2024/pit-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nm/form/trd/ty2024/pit-packet
-      references: 1
-      part: Credits
   - key: us-nm/form/trd/ty2025/pit-packet
     name: 2025 Personal Income Tax Form Packet
     layer: state
@@ -3983,34 +3221,40 @@ layers:
     - path: us-nm/statute/chapter-7
       references: 1
       part: Credits
-  full:
   - key: us-nm/form/trd/ty2022/pit-packet
     name: 2022 Personal Income Tax Form Packet
     layer: state
     citation_path: us-nm/form/trd/ty2022/pit-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-nm/form/trd/ty2023/pit-packet
     name: 2023 Personal Income Tax Form Packet
     layer: state
     citation_path: us-nm/form/trd/ty2023/pit-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-nm/form/trd/ty2024/pit-packet
     name: 2024 Personal Income Tax Form Packet
     layer: state
     citation_path: us-nm/form/trd/ty2024/pit-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-nm/form/trd/ty2025/pit-packet
     name: 2025 Personal Income Tax Form Packet
     layer: state
@@ -4053,34 +3297,6 @@ layers:
     part: Credits
     cited:
     - path: us-ny/form/tax/it-201-instructions
-      references: 1
-      part: Credits
-  - key: us-ny/form/tax/ty2021/it-215-i
-    name: 2021 Instructions for Form IT-215, Claim for Earned Income Credit
-    layer: state
-    citation_path: us-ny/form/tax/ty2021/it-215-i
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ny/form/tax/ty2021/it-215-i
-      references: 1
-      part: Credits
-  - key: us-ny/form/tax/ty2023/it-201-i
-    name: 2023 Instructions for Form IT-201, Full-Year Resident Income Tax Return (HTML edition)
-    layer: state
-    citation_path: us-ny/form/tax/ty2023/it-201-i
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ny/form/tax/ty2023/it-201-i
       references: 1
       part: Credits
   - key: us-ny/form/tax/ty2025/it-215
@@ -4139,29 +3355,33 @@ layers:
     - path: us-ny/statute/TAX/606
       references: 1
       part: Credits
-  full:
-  - key: us-ny/form/tax/it-201-instructions
-    name: New York State IT-201 Instructions
-    layer: state
-    citation_path: us-ny/form/tax/it-201-instructions
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-ny/form/tax/ty2021/it-215-i
     name: 2021 Instructions for Form IT-215, Claim for Earned Income Credit
     layer: state
     citation_path: us-ny/form/tax/ty2021/it-215-i
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ny/form/tax/ty2023/it-201-i
     name: 2023 Instructions for Form IT-201, Full-Year Resident Income Tax Return (HTML edition)
     layer: state
     citation_path: us-ny/form/tax/ty2023/it-201-i
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
+  - key: us-ny/form/tax/it-201-instructions
+    name: New York State IT-201 Instructions
+    layer: state
+    citation_path: us-ny/form/tax/it-201-instructions
     source_url: null
     part: Credits
     sources:
@@ -4211,48 +3431,6 @@ layers:
   full: []
 - jurisdiction: us-oh
   screener:
-  - key: us-oh/form/odt/ty2022/it-1040-sd-100-instructions
-    name: 2022 Ohio IT 1040 / SD 100 Instructions
-    layer: state
-    citation_path: us-oh/form/odt/ty2022/it-1040-sd-100-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-oh/form/odt/ty2022/it-1040-sd-100-instructions
-      references: 1
-      part: Credits
-  - key: us-oh/form/odt/ty2023/it-1040-sd-100-instructions
-    name: Tax Year 2023 Ohio IT 1040 / SD 100 Instructions
-    layer: state
-    citation_path: us-oh/form/odt/ty2023/it-1040-sd-100-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-oh/form/odt/ty2023/it-1040-sd-100-instructions
-      references: 1
-      part: Credits
-  - key: us-oh/form/odt/ty2024/it-1040-sd-100-instructions
-    name: Tax Year 2024 Ohio IT 1040 / SD 100 Instructions
-    layer: state
-    citation_path: us-oh/form/odt/ty2024/it-1040-sd-100-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-oh/form/odt/ty2024/it-1040-sd-100-instructions
-      references: 1
-      part: Credits
   - key: us-oh/form/odt/ty2025/it-1040-sd-100-instructions
     name: Tax Year 2025 Instructions for Filing Original and Amended Individual Income Tax (IT 1040) and School
       District Income Tax (SD 100)
@@ -4282,34 +3460,40 @@ layers:
     - path: us-oh/statute/5747.71
       references: 1
       part: Credits
-  full:
   - key: us-oh/form/odt/ty2022/it-1040-sd-100-instructions
     name: 2022 Ohio IT 1040 / SD 100 Instructions
     layer: state
     citation_path: us-oh/form/odt/ty2022/it-1040-sd-100-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-oh/form/odt/ty2023/it-1040-sd-100-instructions
     name: Tax Year 2023 Ohio IT 1040 / SD 100 Instructions
     layer: state
     citation_path: us-oh/form/odt/ty2023/it-1040-sd-100-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-oh/form/odt/ty2024/it-1040-sd-100-instructions
     name: Tax Year 2024 Ohio IT 1040 / SD 100 Instructions
     layer: state
     citation_path: us-oh/form/odt/ty2024/it-1040-sd-100-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-oh/form/odt/ty2025/it-1040-sd-100-instructions
     name: Tax Year 2025 Instructions for Filing Original and Amended Individual Income Tax (IT 1040) and School
       District Income Tax (SD 100)
@@ -4331,62 +3515,6 @@ layers:
     scope: in
 - jurisdiction: us-ok
   screener:
-  - key: us-ok/form/otc/ty2021/form-511-packet
-    name: 2021 Form 511, Oklahoma Resident Individual Income Tax Forms and Instructions
-    layer: state
-    citation_path: us-ok/form/otc/ty2021/form-511-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ok/form/otc/ty2021/form-511-packet
-      references: 1
-      part: Credits
-  - key: us-ok/form/otc/ty2022/form-511-packet
-    name: 2022 Form 511, Oklahoma Resident Individual Income Tax Forms and Instructions
-    layer: state
-    citation_path: us-ok/form/otc/ty2022/form-511-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ok/form/otc/ty2022/form-511-packet
-      references: 1
-      part: Credits
-  - key: us-ok/form/otc/ty2023/form-511-packet
-    name: 2023 Form 511, Oklahoma Resident Individual Income Tax Forms and Instructions
-    layer: state
-    citation_path: us-ok/form/otc/ty2023/form-511-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ok/form/otc/ty2023/form-511-packet
-      references: 1
-      part: Credits
-  - key: us-ok/form/otc/ty2024/form-511-packet
-    name: 2024 Form 511, Oklahoma Resident Individual Income Tax Forms and Instructions
-    layer: state
-    citation_path: us-ok/form/otc/ty2024/form-511-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ok/form/otc/ty2024/form-511-packet
-      references: 1
-      part: Credits
   - key: us-ok/form/otc/ty2025/form-511-eic
     name: 2025 Form 511-EIC, Oklahoma Earned Income Credit Worksheet
     layer: state
@@ -4443,43 +3571,51 @@ layers:
     - path: us-ok/statute/bills/2021-2022/hb2962-enrolled
       references: 1
       part: Credits
-  full:
   - key: us-ok/form/otc/ty2021/form-511-packet
     name: 2021 Form 511, Oklahoma Resident Individual Income Tax Forms and Instructions
     layer: state
     citation_path: us-ok/form/otc/ty2021/form-511-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ok/form/otc/ty2022/form-511-packet
     name: 2022 Form 511, Oklahoma Resident Individual Income Tax Forms and Instructions
     layer: state
     citation_path: us-ok/form/otc/ty2022/form-511-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ok/form/otc/ty2023/form-511-packet
     name: 2023 Form 511, Oklahoma Resident Individual Income Tax Forms and Instructions
     layer: state
     citation_path: us-ok/form/otc/ty2023/form-511-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ok/form/otc/ty2024/form-511-packet
     name: 2024 Form 511, Oklahoma Resident Individual Income Tax Forms and Instructions
     layer: state
     citation_path: us-ok/form/otc/ty2024/form-511-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ok/form/otc/ty2025/form-511-eic
     name: 2025 Form 511-EIC, Oklahoma Earned Income Credit Worksheet
     layer: state
@@ -4540,62 +3676,6 @@ layers:
     part: Credits
     cited:
     - path: us-or/form/dor/ty2025/form-or-40-instructions
-      references: 1
-      part: Credits
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2021
-    name: 2021 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated April 20, 2022)
-    layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2021
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2021
-      references: 1
-      part: Credits
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2022
-    name: 2022 Oregon Income Tax Form OR-40 Instructions (full-year resident)
-    layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2022
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2022
-      references: 1
-      part: Credits
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
-    name: 2023 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated March 14, 2024)
-    layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
-      references: 1
-      part: Credits
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
-    name: 2024 Oregon Income Tax Form OR-40 Instructions (full-year resident)
-    layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
       references: 1
       part: Credits
   - key: us-or/statute/315.004
@@ -7426,6 +6506,50 @@ layers:
     - path: us-or/statute/session-laws/2026/sb1507
       references: 1
       part: Credits
+  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2021
+    name: 2021 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated April 20, 2022)
+    layer: state
+    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2021
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2022
+    name: 2022 Oregon Income Tax Form OR-40 Instructions (full-year resident)
+    layer: state
+    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2022
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
+    name: 2023 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated March 14, 2024)
+    layer: state
+    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
+    name: 2024 Oregon Income Tax Form OR-40 Instructions (full-year resident)
+    layer: state
+    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   full:
   - key: https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1507
     name: olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1507
@@ -7440,42 +6564,6 @@ layers:
     name: 2025 Form OR-40 Instructions, Oregon Individual Income Tax Full-year Resident (updated January 29, 2026)
     layer: state
     citation_path: us-or/form/dor/ty2025/form-or-40-instructions
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2021
-    name: 2021 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated April 20, 2022)
-    layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2021
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2022
-    name: 2022 Oregon Income Tax Form OR-40 Instructions (full-year resident)
-    layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2022
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
-    name: 2023 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated March 14, 2024)
-    layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
-    name: 2024 Oregon Income Tax Form OR-40 Instructions (full-year resident)
-    layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
     source_url: null
     part: Credits
     sources:
@@ -9327,76 +8415,6 @@ layers:
     scope: in
 - jurisdiction: us-ri
   screener:
-  - key: us-ri/form/tax/ty2014/ri-1040
-    name: 2014 Form RI-1040, Resident Individual Income Tax Return
-    layer: state
-    citation_path: us-ri/form/tax/ty2014/ri-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ri/form/tax/ty2014/ri-1040
-      references: 1
-      part: Credits
-  - key: us-ri/form/tax/ty2015/ri-1040
-    name: 2015 Form RI-1040, Resident Individual Income Tax Return
-    layer: state
-    citation_path: us-ri/form/tax/ty2015/ri-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ri/form/tax/ty2015/ri-1040
-      references: 1
-      part: Credits
-  - key: us-ri/form/tax/ty2021/ri-1040
-    name: 2021 Form RI-1040, Resident Individual Income Tax Return
-    layer: state
-    citation_path: us-ri/form/tax/ty2021/ri-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ri/form/tax/ty2021/ri-1040
-      references: 1
-      part: Credits
-  - key: us-ri/form/tax/ty2022/ri-1040
-    name: 2022 Form RI-1040, Resident Individual Income Tax Return
-    layer: state
-    citation_path: us-ri/form/tax/ty2022/ri-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ri/form/tax/ty2022/ri-1040
-      references: 1
-      part: Credits
-  - key: us-ri/form/tax/ty2024/ri-1040
-    name: 2024 Form RI-1040, Resident Individual Income Tax Return
-    layer: state
-    citation_path: us-ri/form/tax/ty2024/ri-1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ri/form/tax/ty2024/ri-1040
-      references: 1
-      part: Credits
   - key: us-ri/form/tax/ty2025/ri-1040-instructions
     name: 2025 Instructions for Filing RI-1040 (full year Rhode Island residents)
     layer: state
@@ -9439,52 +8457,62 @@ layers:
     - path: us-ri/statute/44-30-2.6
       references: 1
       part: Credits
-  full:
   - key: us-ri/form/tax/ty2014/ri-1040
     name: 2014 Form RI-1040, Resident Individual Income Tax Return
     layer: state
     citation_path: us-ri/form/tax/ty2014/ri-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ri/form/tax/ty2015/ri-1040
     name: 2015 Form RI-1040, Resident Individual Income Tax Return
     layer: state
     citation_path: us-ri/form/tax/ty2015/ri-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ri/form/tax/ty2021/ri-1040
     name: 2021 Form RI-1040, Resident Individual Income Tax Return
     layer: state
     citation_path: us-ri/form/tax/ty2021/ri-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ri/form/tax/ty2022/ri-1040
     name: 2022 Form RI-1040, Resident Individual Income Tax Return
     layer: state
     citation_path: us-ri/form/tax/ty2022/ri-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ri/form/tax/ty2024/ri-1040
     name: 2024 Form RI-1040, Resident Individual Income Tax Return
     layer: state
     citation_path: us-ri/form/tax/ty2024/ri-1040
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ri/form/tax/ty2025/ri-1040-instructions
     name: 2025 Instructions for Filing RI-1040 (full year Rhode Island residents)
     layer: state
@@ -9514,48 +8542,6 @@ layers:
     scope: in
 - jurisdiction: us-sc
   screener:
-  - key: us-sc/form/dor/ty2021/sc-schedule-tc-60
-    name: SC Schedule TC-60, South Carolina Earned Income Tax Credit 2021
-    layer: state
-    citation_path: us-sc/form/dor/ty2021/sc-schedule-tc-60
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-sc/form/dor/ty2021/sc-schedule-tc-60
-      references: 1
-      part: Credits
-  - key: us-sc/form/dor/ty2022/sc-schedule-tc-60
-    name: SC Schedule TC-60, South Carolina Earned Income Tax Credit 2022 (Rev. 3/21/22)
-    layer: state
-    citation_path: us-sc/form/dor/ty2022/sc-schedule-tc-60
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-sc/form/dor/ty2022/sc-schedule-tc-60
-      references: 1
-      part: Credits
-  - key: us-sc/form/dor/ty2023/sc-schedule-tc-60
-    name: SC Schedule TC-60, South Carolina Earned Income Tax Credit (Rev. 5/8/23)
-    layer: state
-    citation_path: us-sc/form/dor/ty2023/sc-schedule-tc-60
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-sc/form/dor/ty2023/sc-schedule-tc-60
-      references: 1
-      part: Credits
   - key: us-sc/form/dor/ty2025/sc1040-instructions
     name: SC1040 Instructions 2025, Individual Income Tax Instructions (August 2025)
     layer: state
@@ -11782,34 +10768,40 @@ layers:
     - path: us-sc/statute/bills/2025-2026/4216
       references: 1
       part: Credits
-  full:
   - key: us-sc/form/dor/ty2021/sc-schedule-tc-60
     name: SC Schedule TC-60, South Carolina Earned Income Tax Credit 2021
     layer: state
     citation_path: us-sc/form/dor/ty2021/sc-schedule-tc-60
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-sc/form/dor/ty2022/sc-schedule-tc-60
     name: SC Schedule TC-60, South Carolina Earned Income Tax Credit 2022 (Rev. 3/21/22)
     layer: state
     citation_path: us-sc/form/dor/ty2022/sc-schedule-tc-60
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-sc/form/dor/ty2023/sc-schedule-tc-60
     name: SC Schedule TC-60, South Carolina Earned Income Tax Credit (Rev. 5/8/23)
     layer: state
     citation_path: us-sc/form/dor/ty2023/sc-schedule-tc-60
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-sc/form/dor/ty2025/sc1040-instructions
     name: SC1040 Instructions 2025, Individual Income Tax Instructions (August 2025)
     layer: state
@@ -13252,48 +12244,6 @@ layers:
   full: []
 - jurisdiction: us-ut
   screener:
-  - key: us-ut/form/ustc/ty2021/tc-40-instructions
-    name: 2021 TC-40 Utah Individual Income Tax Forms and Instructions
-    layer: state
-    citation_path: us-ut/form/ustc/ty2021/tc-40-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ut/form/ustc/ty2021/tc-40-instructions
-      references: 1
-      part: Credits
-  - key: us-ut/form/ustc/ty2022/tc-40-instructions
-    name: 2022 TC-40 Utah Individual Income Tax Forms and Instructions
-    layer: state
-    citation_path: us-ut/form/ustc/ty2022/tc-40-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ut/form/ustc/ty2022/tc-40-instructions
-      references: 1
-      part: Credits
-  - key: us-ut/form/ustc/ty2023/tc-40-instructions
-    name: 2023 TC-40 Utah Individual Income Tax Forms and Instructions
-    layer: state
-    citation_path: us-ut/form/ustc/ty2023/tc-40-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ut/form/ustc/ty2023/tc-40-instructions
-      references: 1
-      part: Credits
   - key: us-ut/form/ustc/ty2025/tc-40-instructions
     name: TC-40 Forms and Instructions, Utah Individual Income Tax Return Instructions (2025)
     layer: state
@@ -13336,34 +12286,40 @@ layers:
     - path: us-ut/statute/59-10-1044
       references: 2
       part: Credits
-  full:
   - key: us-ut/form/ustc/ty2021/tc-40-instructions
     name: 2021 TC-40 Utah Individual Income Tax Forms and Instructions
     layer: state
     citation_path: us-ut/form/ustc/ty2021/tc-40-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ut/form/ustc/ty2022/tc-40-instructions
     name: 2022 TC-40 Utah Individual Income Tax Forms and Instructions
     layer: state
     citation_path: us-ut/form/ustc/ty2022/tc-40-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ut/form/ustc/ty2023/tc-40-instructions
     name: 2023 TC-40 Utah Individual Income Tax Forms and Instructions
     layer: state
     citation_path: us-ut/form/ustc/ty2023/tc-40-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ut/form/ustc/ty2025/tc-40-instructions
     name: TC-40 Forms and Instructions, Utah Individual Income Tax Return Instructions (2025)
     layer: state
@@ -13414,62 +12370,6 @@ layers:
     part: Credits
 - jurisdiction: us-vt
   screener:
-  - key: us-vt/form/vdt/ty2021/in-112
-    name: 2021 Schedule IN-112, Vermont Tax Adjustments and Credits
-    layer: state
-    citation_path: us-vt/form/vdt/ty2021/in-112
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-vt/form/vdt/ty2021/in-112
-      references: 1
-      part: Credits
-  - key: us-vt/form/vdt/ty2022/in-112
-    name: 2022 Schedule IN-112, Vermont Tax Adjustments and Credits
-    layer: state
-    citation_path: us-vt/form/vdt/ty2022/in-112
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-vt/form/vdt/ty2022/in-112
-      references: 1
-      part: Credits
-  - key: us-vt/form/vdt/ty2023/in-112
-    name: 2023 Schedule IN-112, Vermont Tax Adjustments and Credits
-    layer: state
-    citation_path: us-vt/form/vdt/ty2023/in-112
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-vt/form/vdt/ty2023/in-112
-      references: 1
-      part: Credits
-  - key: us-vt/form/vdt/ty2024/in-112
-    name: 2024 Schedule IN-112, Vermont Tax Adjustments and Credits
-    layer: state
-    citation_path: us-vt/form/vdt/ty2024/in-112
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-vt/form/vdt/ty2024/in-112
-      references: 1
-      part: Credits
   - key: us-vt/form/vdt/ty2025/income-tax-return-booklet
     name: Vermont Income Tax Return Booklet, 2025 Forms and Instructions
     layer: state
@@ -13524,43 +12424,51 @@ layers:
     reason: 'Not a source of rules: bill status record (actions and dates), not a source of rules; the S.51 text
       as passed (Act 71) is taken in us-vt/statute'
     part: Credits
-  full:
   - key: us-vt/form/vdt/ty2021/in-112
     name: 2021 Schedule IN-112, Vermont Tax Adjustments and Credits
     layer: state
     citation_path: us-vt/form/vdt/ty2021/in-112
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-vt/form/vdt/ty2022/in-112
     name: 2022 Schedule IN-112, Vermont Tax Adjustments and Credits
     layer: state
     citation_path: us-vt/form/vdt/ty2022/in-112
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-vt/form/vdt/ty2023/in-112
     name: 2023 Schedule IN-112, Vermont Tax Adjustments and Credits
     layer: state
     citation_path: us-vt/form/vdt/ty2023/in-112
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-vt/form/vdt/ty2024/in-112
     name: 2024 Schedule IN-112, Vermont Tax Adjustments and Credits
     layer: state
     citation_path: us-vt/form/vdt/ty2024/in-112
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-vt/form/vdt/ty2025/income-tax-return-booklet
     name: Vermont Income Tax Return Booklet, 2025 Forms and Instructions
     layer: state
@@ -13590,62 +12498,6 @@ layers:
     scope: in
 - jurisdiction: us-va
   screener:
-  - key: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2021-760-instructions
-    name: 2021 Virginia Form 760 Resident Individual Income Tax Booklet
-    layer: state
-    citation_path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2021-760-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2021-760-instructions
-      references: 2
-      part: Credits
-  - key: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2022-760-instructions
-    name: 2022 Virginia Form 760 Resident Individual Income Tax Booklet
-    layer: state
-    citation_path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2022-760-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2022-760-instructions
-      references: 2
-      part: Credits
-  - key: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2023-760-instructions
-    name: 2023 Virginia Form 760 Resident Individual Income Tax Instructions
-    layer: state
-    citation_path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2023-760-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2023-760-instructions
-      references: 2
-      part: Credits
-  - key: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2024-760-instructions
-    name: 2024 Virginia Form 760 Resident Individual Income Tax Instructions
-    layer: state
-    citation_path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2024-760-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2024-760-instructions
-      references: 2
-      part: Credits
   - key: us-va/form/tax/ty2025/form-760-instructions
     name: 2025 Form 760 Resident Individual Income Tax Instructions
     layer: state
@@ -13716,43 +12568,51 @@ layers:
     - path: us-va/statute/budget/2026/hb30/conference-report/4-14-1c
       references: 1
       part: Credits
-  full:
   - key: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2021-760-instructions
     name: 2021 Virginia Form 760 Resident Individual Income Tax Booklet
     layer: state
     citation_path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2021-760-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2022-760-instructions
     name: 2022 Virginia Form 760 Resident Individual Income Tax Booklet
     layer: state
     citation_path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2022-760-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2023-760-instructions
     name: 2023 Virginia Form 760 Resident Individual Income Tax Instructions
     layer: state
     citation_path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2023-760-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2024-760-instructions
     name: 2024 Virginia Form 760 Resident Individual Income Tax Instructions
     layer: state
     citation_path: us-va/form/tax-forms/tax.virginia.gov/sites/default/files/vatax-pdf/2024-760-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-va/form/tax/ty2025/form-760-instructions
     name: 2025 Form 760 Resident Individual Income Tax Instructions
     layer: state
@@ -13820,90 +12680,6 @@ layers:
     - path: us-wi/form/dor/ty2025/form-1-instructions
       references: 1
       part: Credits
-  - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1-inst
-    name: 2021 Form 1 Instructions, Wisconsin Income Tax
-    layer: state
-    citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1-inst
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1-inst
-      references: 2
-      part: Credits
-  - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1f
-    name: 2021 Form 1, Wisconsin Income Tax (fillable)
-    layer: state
-    citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1f
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1f
-      references: 1
-      part: Credits
-  - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1-inst
-    name: 2022 Form 1 Instructions, Wisconsin Income Tax
-    layer: state
-    citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1-inst
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1-inst
-      references: 2
-      part: Credits
-  - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1f
-    name: 2022 Form 1, Wisconsin Income Tax (fillable)
-    layer: state
-    citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1f
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1f
-      references: 1
-      part: Credits
-  - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2023/2023-form1-inst
-    name: 2023 Form 1 Instructions, Wisconsin Income Tax
-    layer: state
-    citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2023/2023-form1-inst
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2023/2023-form1-inst
-      references: 2
-      part: Credits
-  - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2024/2024-form1-inst
-    name: 2024 Form 1 Instructions, Wisconsin Income Tax
-    layer: state
-    citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2024/2024-form1-inst
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2024/2024-form1-inst
-      references: 1
-      part: Credits
   - key: us-wi/guidance/lfb/informational-paper-2-individual-income-tax-2023
     name: Informational Paper 2, Individual Income Tax (Legislative Fiscal Bureau, January 2023)
     layer: state
@@ -13918,65 +12694,77 @@ layers:
     - path: us-wi/guidance/lfb/informational-paper-2-individual-income-tax-2023
       references: 1
       part: Credits
-  full:
-  - key: us-wi/form/dor/ty2025/form-1-instructions
-    name: 2025 Form 1 Instructions, Wisconsin Income Tax
-    layer: state
-    citation_path: us-wi/form/dor/ty2025/form-1-instructions
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1-inst
     name: 2021 Form 1 Instructions, Wisconsin Income Tax
     layer: state
     citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1-inst
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1f
     name: 2021 Form 1, Wisconsin Income Tax (fillable)
     layer: state
     citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2021/2021-form1f
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1-inst
     name: 2022 Form 1 Instructions, Wisconsin Income Tax
     layer: state
     citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1-inst
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1f
     name: 2022 Form 1, Wisconsin Income Tax (fillable)
     layer: state
     citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2022/2022-form1f
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2023/2023-form1-inst
     name: 2023 Form 1 Instructions, Wisconsin Income Tax
     layer: state
     citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2023/2023-form1-inst
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-wi/form/tax-forms/revenue.wi.gov/taxforms2024/2024-form1-inst
     name: 2024 Form 1 Instructions, Wisconsin Income Tax
     layer: state
     citation_path: us-wi/form/tax-forms/revenue.wi.gov/taxforms2024/2024-form1-inst
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
+  - key: us-wi/form/dor/ty2025/form-1-instructions
+    name: 2025 Form 1 Instructions, Wisconsin Income Tax
+    layer: state
+    citation_path: us-wi/form/dor/ty2025/form-1-instructions
     source_url: null
     part: Credits
     sources:
