@@ -183,8 +183,11 @@ The three UI documents (Alabama title 25 chapter 4 and two Oklahoma OSCN
 pages) come from the older PolicyEngine-US references. PolicyEngine-US
 2.239.12 no longer cites them: it cites Alabama sections 25-4-1, 25-4-3,
 25-4-16 and 25-4-71 to 25-4-77, which main holds, and Oklahoma through the
-held title 40 PDF. The rebuilt `ui.yaml` in axiom-corpus#1088 drops all three,
-so UI has 0 missing documents once that PR merges.
+held title 40 PDF. The rebuilt `ui.yaml` in axiom-corpus#1088 drops all three.
+That bundle has its own gaps against PolicyEngine-US 2.239.12: 32 cited
+documents that cannot be fetched (publisher challenges, LexisNexis-only codes,
+access-blocked hosts) and 12 rows that wait on adapter fixes, listed in
+`docs/ingest-runs/2026-12-20-ui-tier1-gaps.md` on that PR.
 
 ## Forms: decision needed
 
