@@ -233,7 +233,9 @@ in Tier 1; open PR #754 holds them.
 
 Note for review: a state whose newest held edition of a form is from 2024 or
 before keeps no edition of that form in Tier 1. The rule is by tax year, not by
-the newest edition of each form.
+the newest edition of each form. In income_tax, three states keep no form in
+Tier 1 after the rule: Iowa (12 editions excluded), New Hampshire (8) and
+Washington (2).
 
 ## Not in this change
 
