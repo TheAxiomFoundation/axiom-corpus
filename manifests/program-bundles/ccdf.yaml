@@ -44,7 +44,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 9
-      state: 389
+      state: 387
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -60,20 +60,10 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 74
-      state: 1027
+      state: 1023
 layers:
 - jurisdiction: us
   screener:
-  - key: https://www.congress.gov/bill/101st-congress/senate-bill/3209/text
-    name: congress.gov/bill/101st-congress/senate-bill/3209/text
-    layer: federal
-    citation_path: null
-    source_url: https://www.congress.gov/bill/101st-congress/senate-bill/3209/text
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Assets
   - key: us/guidance/acf/occ/approved-ccdf-plans-fy-2025-2027
     name: FY 2025-2027 State/Territory CCDF Plans
     layer: federal
@@ -191,6 +181,20 @@ layers:
     - path: us/statute/8/1641
       references: 1
       part: Household and eligibility
+  - key: us/statute/bills/101
+    name: bills USC 101
+    layer: federal
+    citation_path: us/statute/bills/101
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us/statute/bills/101/s-3209
+      references: 1
+      part: Assets
   - key: us/statute/public-law/113-186
     name: public-law USC 113-186
     layer: federal
@@ -382,15 +386,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Income
   full:
-  - key: https://www.congress.gov/bill/101st-congress/senate-bill/3209/text
-    name: congress.gov/bill/101st-congress/senate-bill/3209/text
-    layer: federal
-    citation_path: null
-    source_url: https://www.congress.gov/bill/101st-congress/senate-bill/3209/text
-    part: Assets
-    sources:
-    - screener
-    scope: in
   - key: us/guidance/acf/occ/approved-ccdf-plans-fy-2025-2027
     name: FY 2025-2027 State/Territory CCDF Plans
     layer: federal
@@ -455,6 +450,15 @@ layers:
     citation_path: us/statute/8/1641
     source_url: null
     part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/statute/bills/101
+    name: bills USC 101
+    layer: federal
+    citation_path: us/statute/bills/101
+    source_url: null
+    part: Assets
     sources:
     - screener
     scope: in
@@ -1333,16 +1337,20 @@ layers:
     part: Other
 - jurisdiction: us-az
   screener:
-  - key: https://des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resources
-    name: des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resourc
+  - key: us-az/manual/des/ccap/contracted-provider-resources
+    name: DES Contracted Child Care Provider Resources
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resources
+    citation_path: us-az/manual/des/ccap/contracted-provider-resources
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Benefit amount
+    cited:
+    - path: us-az/manual/des/ccap/contracted-provider-resources
+      references: 1
+      part: Benefit amount
   - key: us-az/manual/des/ccap/how-to-apply
     name: Arizona DES Child Care Assistance - How to Apply
     layer: state
@@ -1411,14 +1419,15 @@ layers:
     reason: 'Back-year table: not current law'
     part: Income
   full:
-  - key: https://des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resources
-    name: des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resourc
+  - key: us-az/manual/des/ccap/contracted-provider-resources
+    name: DES Contracted Child Care Provider Resources
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resources
+    citation_path: us-az/manual/des/ccap/contracted-provider-resources
+    source_url: null
     part: Benefit amount
     sources:
     - screener
+    - manifests/us-az-tier1-core-programs-archive-outreach-manual-2026-12-20.yaml
     scope: in
   - key: us-az/manual/des/ccap/how-to-apply
     name: Arizona DES Child Care Assistance - How to Apply
@@ -1557,16 +1566,6 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB99
-    name: leginfo.legislature.ca.gov/faces/billTextClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB99
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: us-ca/guidance/cde/mb2603
     name: MB 26-03 FY2026-27
     layer: state
@@ -1593,6 +1592,20 @@ layers:
     part: Income
     cited:
     - path: us-ca/regulation/5-ccr/18078
+      references: 1
+      part: Income
+  - key: us-ca/statute/bills/2017-18
+    name: us-ca/statute/bills/2017-18
+    layer: state
+    citation_path: us-ca/statute/bills/2017-18
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/bills/2017-18/ab-99
       references: 1
       part: Income
   - key: us-ca/statute/wic/10271
@@ -1675,15 +1688,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB99
-    name: leginfo.legislature.ca.gov/faces/billTextClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB99
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: us-ca/guidance/cde/mb2603
     name: MB 26-03 FY2026-27
     layer: state
@@ -1697,6 +1701,15 @@ layers:
     name: 5 CCR § 18078. Definitions.
     layer: state
     citation_path: us-ca/regulation/5-ccr/18078
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/bills/2017-18
+    name: us-ca/statute/bills/2017-18
+    layer: state
+    citation_path: us-ca/statute/bills/2017-18
     source_url: null
     part: Income
     sources:
@@ -6432,16 +6445,6 @@ layers:
     part: Assets
 - jurisdiction: us-md
   screener:
-  - key: https://earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-care-scholarship-rates
-    name: earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-car
-    layer: state
-    citation_path: null
-    source_url: https://earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-care-scholarship-rates
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Benefit amount
   - key: https://earlychildhood.marylandpublicschools.org/system/files/filedepot/2/scholarship-brochure-4.pdf
     name: earlychildhood.marylandpublicschools.org/system/files/filedepot/2/scholarship-brochure-4.p
     layer: state
@@ -6462,6 +6465,20 @@ layers:
     references: 1
     scope: in
     part: Income
+  - key: us-md/guidance/msde/child-care-scholarship-rates
+    name: Child Care Scholarship Rates (as of 2026-03-01)
+    layer: state
+    citation_path: us-md/guidance/msde/child-care-scholarship-rates
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-md/guidance/msde/child-care-scholarship-rates
+      references: 2
+      part: Benefit amount
   - key: us-md/policy/acf/ccdf-plan/fy2025-2027
     name: Maryland CCDF Plan FFY 2025-2027, Amendment 1 (approved 2025-06-24)
     layer: state
@@ -6624,15 +6641,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Household and eligibility
   full:
-  - key: https://earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-care-scholarship-rates
-    name: earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-car
-    layer: state
-    citation_path: null
-    source_url: https://earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-care-scholarship-rates
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
   - key: https://earlychildhood.marylandpublicschools.org/system/files/filedepot/2/scholarship-brochure-4.pdf
     name: earlychildhood.marylandpublicschools.org/system/files/filedepot/2/scholarship-brochure-4.p
     layer: state
@@ -6650,6 +6658,16 @@ layers:
     part: Income
     sources:
     - screener
+    scope: in
+  - key: us-md/guidance/msde/child-care-scholarship-rates
+    name: Child Care Scholarship Rates (as of 2026-03-01)
+    layer: state
+    citation_path: us-md/guidance/msde/child-care-scholarship-rates
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-md-tier1-core-programs-archive-outreach-2026-12-20.yaml
     scope: in
   - key: us-md/policy/acf/ccdf-plan/fy2025-2027
     name: Maryland CCDF Plan FFY 2025-2027, Amendment 1 (approved 2025-06-24)
@@ -10088,76 +10106,104 @@ layers:
     part: Other
 - jurisdiction: us-ny
   screener:
-  - key: https://ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
-    name: ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
+  - key: us-ny/guidance/ocfs/adm/22-ocfs-adm-18
+    name: OCFS Administrative Directive 22-OCFS-ADM-18
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
+    citation_path: us-ny/guidance/ocfs/adm/22-ocfs-adm-18
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Income
-  - key: https://ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
-    name: ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
+    cited:
+    - path: us-ny/guidance/ocfs/adm/22-ocfs-adm-18
+      references: 1
+      part: Income
+  - key: us-ny/guidance/ocfs/adm/23-ocfs-adm-18
+    name: OCFS Administrative Directive 23-OCFS-ADM-18
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
+    citation_path: us-ny/guidance/ocfs/adm/23-ocfs-adm-18
+    source_url: null
     sources:
     - policyengine-references
     references: 3
     scope: in
     part: Income
-  - key: https://ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
-    name: ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
+    cited:
+    - path: us-ny/guidance/ocfs/adm/23-ocfs-adm-18
+      references: 3
+      part: Income
+  - key: us-ny/guidance/ocfs/lcm/19-ocfs-lcm-23
+    name: OCFS Local Commissioners Memorandum 19-OCFS-LCM-23
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
+    citation_path: us-ny/guidance/ocfs/lcm/19-ocfs-lcm-23
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ny/guidance/ocfs/lcm/19-ocfs-lcm-23
+      references: 1
+      part: Household and eligibility
+  - key: us-ny/guidance/ocfs/lcm/24-ocfs-lcm-22
+    name: OCFS Local Commissioners Memorandum 24-OCFS-LCM-22
+    layer: state
+    citation_path: us-ny/guidance/ocfs/lcm/24-ocfs-lcm-22
+    source_url: null
     sources:
     - policyengine-references
     references: 6
     scope: in
     part: Benefit amount
-  - key: https://ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
-    name: ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
+    cited:
+    - path: us-ny/guidance/ocfs/lcm/24-ocfs-lcm-22
+      references: 6
+      part: Benefit amount
+  - key: us-ny/guidance/otda/adm/97-adm-17
+    name: OTDA Administrative Directive 97 ADM-17
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
+    citation_path: us-ny/guidance/otda/adm/97-adm-17
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Household and eligibility
-  - key: https://ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
-    name: ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
+    cited:
+    - path: us-ny/guidance/otda/adm/97-adm-17
+      references: 1
+      part: Household and eligibility
+  - key: us-ny/regulation/18-nycrr/404
+    name: 18 NYCRR Part 404, Eligibility for child care services (OCFS publication)
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
+    citation_path: us-ny/regulation/18-nycrr/404
+    source_url: null
     sources:
     - policyengine-references
     references: 2
     scope: in
     part: Income
-  - key: https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
-    name: ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
+    cited:
+    - path: us-ny/regulation/18-nycrr/404
+      references: 2
+      part: Income
+  - key: us-ny/regulation/18-nycrr/415
+    name: 18 NYCRR Part 415, Child care services (OCFS publication)
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
+    citation_path: us-ny/regulation/18-nycrr/415
+    source_url: null
     sources:
     - policyengine-references
     references: 7
     scope: in
     part: Household and eligibility
-  - key: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
-    name: otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
+    cited:
+    - path: us-ny/regulation/18-nycrr/415
+      references: 7
+      part: Household and eligibility
   - key: us-ny/rulemaking/dos/state-register-2024-05-01
     name: New York State Register, Vol. XLVI Issue 18 (May 1, 2024)
     layer: state
@@ -10223,68 +10269,70 @@ layers:
     reason: 'Back-year table: not current law'
     part: Household and eligibility
   full:
-  - key: https://ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
-    name: ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
+  - key: us-ny/guidance/ocfs/adm/22-ocfs-adm-18
+    name: OCFS Administrative Directive 22-OCFS-ADM-18
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
+    citation_path: us-ny/guidance/ocfs/adm/22-ocfs-adm-18
+    source_url: null
     part: Income
     sources:
     - screener
     scope: in
-  - key: https://ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
-    name: ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
+  - key: us-ny/guidance/ocfs/adm/23-ocfs-adm-18
+    name: OCFS Administrative Directive 23-OCFS-ADM-18
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
+    citation_path: us-ny/guidance/ocfs/adm/23-ocfs-adm-18
+    source_url: null
     part: Income
     sources:
     - screener
     scope: in
-  - key: https://ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
-    name: ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
+  - key: us-ny/guidance/ocfs/lcm/19-ocfs-lcm-23
+    name: OCFS Local Commissioners Memorandum 19-OCFS-LCM-23
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
+    citation_path: us-ny/guidance/ocfs/lcm/19-ocfs-lcm-23
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/ocfs/lcm/24-ocfs-lcm-22
+    name: OCFS Local Commissioners Memorandum 24-OCFS-LCM-22
+    layer: state
+    citation_path: us-ny/guidance/ocfs/lcm/24-ocfs-lcm-22
+    source_url: null
     part: Benefit amount
     sources:
     - screener
     scope: in
-  - key: https://ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
-    name: ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
+  - key: us-ny/guidance/otda/adm/97-adm-17
+    name: OTDA Administrative Directive 97 ADM-17
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
+    citation_path: us-ny/guidance/otda/adm/97-adm-17
+    source_url: null
     part: Household and eligibility
     sources:
     - screener
     scope: in
-  - key: https://ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
-    name: ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
+  - key: us-ny/regulation/18-nycrr/404
+    name: 18 NYCRR Part 404, Eligibility for child care services (OCFS publication)
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
+    citation_path: us-ny/regulation/18-nycrr/404
+    source_url: null
     part: Income
     sources:
     - screener
+    - manifests/us-ny-tier1-core-programs-archive-outreach-regulation-2026-12-20.yaml
     scope: in
-  - key: https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
-    name: ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
+  - key: us-ny/regulation/18-nycrr/415
+    name: 18 NYCRR Part 415, Child care services (OCFS publication)
     layer: state
-    citation_path: null
-    source_url: https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
+    citation_path: us-ny/regulation/18-nycrr/415
+    source_url: null
     part: Household and eligibility
     sources:
     - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
-    name: otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
-    part: Household and eligibility
-    sources:
-    - screener
+    - manifests/us-ny-tier1-core-programs-archive-outreach-regulation-2026-12-20.yaml
     scope: in
   - key: us-ny/rulemaking/dos/state-register-2024-05-01
     name: New York State Register, Vol. XLVI Issue 18 (May 1, 2024)
@@ -14224,76 +14272,6 @@ layers:
     part: Household and eligibility
 - jurisdiction: us-tx
   screener:
-  - key: https://regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-20/
-    name: regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-
-    layer: state
-    citation_path: null
-    source_url: https://regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-20/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601
-    name: law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-19
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-19
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-19
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-41
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-41
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-41
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-44
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-44
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-44
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-50
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-50
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-50
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-56
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-56
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-56
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Work requirements
   - key: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/19-24-ch1-twc.pdf
     name: twc.texas.gov/sites/default/files/wf/policy-letter/wd/19-24-ch1-twc.pdf
     layer: state
@@ -14403,6 +14381,48 @@ layers:
     - path: us-tx/policy/ccdf/rate-schedules/psoc-sliding-fee-scale-bcy2026
       references: 1
       part: Benefit amount
+  - key: us-tx/regulation/tac/26/746.1601
+    name: 26 TAC §746.1601. How many children may one caregiver supervise?
+    layer: state
+    citation_path: us-tx/regulation/tac/26/746.1601
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/26/746.1601
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/40/809.19
+    name: 40 TAC §809.19. Assessing the Parent Share of Cost
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.19
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/40/809.19
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/40/809.20
+    name: 40 TAC §809.20. Maximum Provider Reimbursement Rates
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.20
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-tx/regulation/tac/40/809.20
+      references: 1
+      part: Household and eligibility
   - key: us-tx/regulation/tac/40/809.41
     name: 40 TAC §809.41. A Child's General Eligibility for Child Care Services
     layer: state
@@ -14410,13 +14430,13 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
-    part: Assets
+    part: Household and eligibility
     cited:
     - path: us-tx/regulation/tac/40/809.41
-      references: 1
-      part: Assets
+      references: 2
+      part: Household and eligibility
   - key: us-tx/regulation/tac/40/809.44
     name: 40 TAC §809.44. Calculating Family Income
     layer: state
@@ -14424,77 +14444,42 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Income
     cited:
     - path: us-tx/regulation/tac/40/809.44
-      references: 1
+      references: 2
       part: Income
-  full:
-  - key: https://regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-20/
-    name: regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-
+  - key: us-tx/regulation/tac/40/809.50
+    name: 40 TAC §809.50. At-Risk Child Care
     layer: state
-    citation_path: null
-    source_url: https://regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-20/
+    citation_path: us-tx/regulation/tac/40/809.50
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
     part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601
-    name: law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601
+    cited:
+    - path: us-tx/regulation/tac/40/809.50
+      references: 1
+      part: Household and eligibility
+  - key: us-tx/regulation/tac/40/809.56
+    name: 40 TAC §809.56. Child Care during Initial Job Search
     layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601
-    part: Benefit amount
+    citation_path: us-tx/regulation/tac/40/809.56
+    source_url: null
     sources:
-    - screener
+    - policyengine-references
+    references: 1
     scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-19
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-19
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-19
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-41
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-41
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-41
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-44
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-44
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-44
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-50
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-50
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-50
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-56
-    name: law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-56
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-56
     part: Work requirements
-    sources:
-    - screener
-    scope: in
+    cited:
+    - path: us-tx/regulation/tac/40/809.56
+      references: 1
+      part: Work requirements
+  full:
   - key: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/19-24-ch1-twc.pdf
     name: twc.texas.gov/sites/default/files/wf/policy-letter/wd/19-24-ch1-twc.pdf
     layer: state
@@ -14575,12 +14560,39 @@ layers:
     - screener
     - manifests/us-tx-tanf-ccdf-w6-policy.yaml
     scope: in
+  - key: us-tx/regulation/tac/26/746.1601
+    name: 26 TAC §746.1601. How many children may one caregiver supervise?
+    layer: state
+    citation_path: us-tx/regulation/tac/26/746.1601
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/40/809.19
+    name: 40 TAC §809.19. Assessing the Parent Share of Cost
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.19
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/40/809.20
+    name: 40 TAC §809.20. Maximum Provider Reimbursement Rates
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.20
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
   - key: us-tx/regulation/tac/40/809.41
     name: 40 TAC §809.41. A Child's General Eligibility for Child Care Services
     layer: state
     citation_path: us-tx/regulation/tac/40/809.41
     source_url: null
-    part: Assets
+    part: Household and eligibility
     sources:
     - screener
     - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
@@ -14593,6 +14605,26 @@ layers:
     part: Income
     sources:
     - screener
+    scope: in
+  - key: us-tx/regulation/tac/40/809.50
+    name: 40 TAC §809.50. At-Risk Child Care
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.50
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/40/809.56
+    name: 40 TAC §809.56. Child Care during Initial Job Search
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.56
+    source_url: null
+    part: Work requirements
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
     scope: in
   - key: us-tx/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Texas CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
@@ -14692,26 +14724,6 @@ layers:
     sources:
     - manifests/us-tx-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
     manifest: manifests/us-tx-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
-    scope: in
-    part: Other
-  - key: us-tx/regulation/tac/40/809.50
-    name: 40 TAC §809.50. At-Risk Child Care
-    layer: state
-    citation_path: us-tx/regulation/tac/40/809.50
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=210292
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    scope: in
-    part: Other
-  - key: us-tx/regulation/tac/40/809.56
-    name: 40 TAC §809.56. Child Care during Initial Job Search
-    layer: state
-    citation_path: us-tx/regulation/tac/40/809.56
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229543
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
     scope: in
     part: Other
   - key: us-tx/guidance/hhsc/mepd-and-tw-bulletin-24-12

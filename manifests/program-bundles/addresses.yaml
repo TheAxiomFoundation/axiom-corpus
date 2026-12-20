@@ -169,6 +169,36 @@ document_paths:
   "https://www.revisor.mn.gov/statutes/cite/290.091": "us-mn/statute/290.091"
 
 # Address -> reason: the reference is not a current source of rules.
+  # Copy-site addresses (wave 6 OUTREACH rows) of sections that the corpus holds
+  # from the official publisher (checked 2026-12-20), and other addresses of
+  # documents in the 2026-12-20-tier1-core-programs-archive-outreach scopes.
+  "https://regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-20/": "us-tx/regulation/tac/40/809.20"
+  "https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601": "us-tx/regulation/tac/26/746.1601"
+  "https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-19": "us-tx/regulation/tac/40/809.19"
+  "https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-41": "us-tx/regulation/tac/40/809.41"
+  "https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-44": "us-tx/regulation/tac/40/809.44"
+  "https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-50": "us-tx/regulation/tac/40/809.50"
+  "https://www.law.cornell.edu/regulations/texas/40-Tex-Admin-Code-SS-809-56": "us-tx/regulation/tac/40/809.56"
+  "https://law.justia.com/codes/california/2022/code-rtc/division-2/part-11/chapter-7/article-1/section-24344/": "us-ca/statute/rtc/24344"
+  "https://www.law.cornell.edu/regulations/texas/1-TAC-372-601": "us-tx/regulation/tac/1/372.601"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102": "us-tx/regulation/tac/1/372.102"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104": "us-tx/regulation/tac/1/372.104"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503": "us-tx/regulation/tac/1/372.1503"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505": "us-tx/regulation/tac/1/372.1505"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2": "us-tx/regulation/tac/1/372.2"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201": "us-tx/regulation/tac/1/372.201"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354": "us-tx/regulation/tac/1/372.354"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401": "us-tx/regulation/tac/1/372.401"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404": "us-tx/regulation/tac/1/372.404"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408": "us-tx/regulation/tac/1/372.408"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409": "us-tx/regulation/tac/1/372.409"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801": "us-tx/regulation/tac/1/372.801"
+  "https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802": "us-tx/regulation/tac/1/372.802"
+  "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92565": "us-ok/statute/68-2355"
+  "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92568": "us-ok/statute/68-2357"
+  "https://www.ilga.gov/Documents/legislation/publicacts/102/PDF/102-0700.pdf": "us-il/statute/public-act/102-0700"
+  "https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102": "us-il/statute/public-act/102-0700"
+
 not_sources:
   "https://www.law.cornell.edu/uscode/text/26/199": "Repealed: 26 U.S.C. 199 (domestic production activities) was repealed for tax years after 2017 (Pub. L. 115-97, sec. 13305); not current law"
   "https://irc.bloombergtax.com/public/uscode/doc/irc/section_222": "Repealed: 26 U.S.C. 222 (tuition and fees) was repealed for tax years after 2020 (Pub. L. 116-260, div. EE, sec. 104); not current law"

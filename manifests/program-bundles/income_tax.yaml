@@ -40,7 +40,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 157
-      state: 2270
+      state: 2268
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -56,7 +56,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 253
-      state: 4772
+      state: 4770
 layers:
 - jurisdiction: us
   screener:
@@ -13258,16 +13258,6 @@ layers:
     references: 1
     scope: in
     part: Credits
-  - key: https://law.justia.com/codes/california/2022/code-rtc/division-2/part-11/chapter-7/article-1/section-24344/
-    name: law.justia.com/codes/california/2022/code-rtc/division-2/part-11/chapter-7/article-1/secti
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/california/2022/code-rtc/division-2/part-11/chapter-7/article-1/section-24344/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202120220AB178&version=20210AB17895CHP
     name: leginfo.legislature.ca.gov/faces/billPdf.xhtml
     layer: state
@@ -13669,6 +13659,20 @@ layers:
     part: Deductions
     cited:
     - path: us-ca/statute/rtc/17077
+      references: 1
+      part: Deductions
+  - key: us-ca/statute/rtc/24344
+    name: California Revenue and Taxation Code section 24344
+    layer: state
+    citation_path: us-ca/statute/rtc/24344
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ca/statute/rtc/24344
       references: 1
       part: Deductions
   - key: https://www.ftb.ca.gov/forms/Search/Home/Confirmation
@@ -14100,15 +14104,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://law.justia.com/codes/california/2022/code-rtc/division-2/part-11/chapter-7/article-1/section-24344/
-    name: law.justia.com/codes/california/2022/code-rtc/division-2/part-11/chapter-7/article-1/secti
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/california/2022/code-rtc/division-2/part-11/chapter-7/article-1/section-24344/
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: https://leginfo.legislature.ca.gov/faces/billPdf.xhtml?bill_id=202120220AB178&version=20210AB17895CHP
     name: leginfo.legislature.ca.gov/faces/billPdf.xhtml
     layer: state
@@ -14381,6 +14376,15 @@ layers:
     name: us-ca/statute/rtc/17077
     layer: state
     citation_path: us-ca/statute/rtc/17077
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/rtc/24344
+    name: California Revenue and Taxation Code section 24344
+    layer: state
+    citation_path: us-ca/statute/rtc/24344
     source_url: null
     part: Deductions
     sources:
@@ -21779,16 +21783,6 @@ layers:
     part: Other
 - jurisdiction: us-il
   screener:
-  - key: https://ilga.gov/documents/legislation/publicacts/102/102-0700.htm
-    name: ilga.gov/documents/legislation/publicacts/102/102-0700.htm
-    layer: state
-    citation_path: null
-    source_url: https://ilga.gov/documents/legislation/publicacts/102/102-0700.htm
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: https://witnessslips.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=577&ChapterID=8
     name: witnessslips.ilga.gov/legislation/ilcs/ilcs5.asp
     layer: state
@@ -21799,36 +21793,6 @@ layers:
     references: 1
     scope: in
     part: Deductions
-  - key: https://www.ilga.gov/Documents/legislation/103/HB/10300HB4917.htm
-    name: ilga.gov/Documents/legislation/103/HB/10300HB4917.htm
-    layer: state
-    citation_path: null
-    source_url: https://www.ilga.gov/Documents/legislation/103/HB/10300HB4917.htm
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://www.ilga.gov/Documents/legislation/publicacts/102/PDF/102-0700.pdf
-    name: ilga.gov/Documents/legislation/publicacts/102/PDF/102-0700.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.ilga.gov/Documents/legislation/publicacts/102/PDF/102-0700.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    name: ilga.gov/Legislation/PublicActs/Fulltext.asp
-    layer: state
-    citation_path: null
-    source_url: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: https://www.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=577&ChapterID=8
     name: ilga.gov/legislation/ilcs/ilcs5.asp
     layer: state
@@ -21987,6 +21951,34 @@ layers:
       part: Credits
     - path: us-il/statute/35/5/244-current
       references: 1
+      part: Credits
+  - key: us-il/statute/bills/103
+    name: us-il/statute/bills/103
+    layer: state
+    citation_path: us-il/statute/bills/103
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-il/statute/bills/103/hb-4917
+      references: 1
+      part: Credits
+  - key: us-il/statute/public-act/102-0700
+    name: Public Act 102-0700 (SB 157, 102nd General Assembly)
+    layer: state
+    citation_path: us-il/statute/public-act/102-0700
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Credits
+    cited:
+    - path: us-il/statute/public-act/102-0700
+      references: 3
       part: Credits
   - key: us-il/form/idor/ty2019/schedule-m
     name: 2019 Schedule M Other Additions and Subtractions for Individuals
@@ -22176,48 +22168,12 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://ilga.gov/documents/legislation/publicacts/102/102-0700.htm
-    name: ilga.gov/documents/legislation/publicacts/102/102-0700.htm
-    layer: state
-    citation_path: null
-    source_url: https://ilga.gov/documents/legislation/publicacts/102/102-0700.htm
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: https://witnessslips.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=577&ChapterID=8
     name: witnessslips.ilga.gov/legislation/ilcs/ilcs5.asp
     layer: state
     citation_path: null
     source_url: https://witnessslips.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=577&ChapterID=8
     part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.ilga.gov/Documents/legislation/103/HB/10300HB4917.htm
-    name: ilga.gov/Documents/legislation/103/HB/10300HB4917.htm
-    layer: state
-    citation_path: null
-    source_url: https://www.ilga.gov/Documents/legislation/103/HB/10300HB4917.htm
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.ilga.gov/Documents/legislation/publicacts/102/PDF/102-0700.pdf
-    name: ilga.gov/Documents/legislation/publicacts/102/PDF/102-0700.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.ilga.gov/Documents/legislation/publicacts/102/PDF/102-0700.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    name: ilga.gov/Legislation/PublicActs/Fulltext.asp
-    layer: state
-    citation_path: null
-    source_url: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    part: Credits
     sources:
     - screener
     scope: in
@@ -22324,6 +22280,24 @@ layers:
     name: us-il/statute/35/5
     layer: state
     citation_path: us-il/statute/35/5
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-il/statute/bills/103
+    name: us-il/statute/bills/103
+    layer: state
+    citation_path: us-il/statute/bills/103
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-il/statute/public-act/102-0700
+    name: Public Act 102-0700 (SB 157, 102nd General Assembly)
+    layer: state
+    citation_path: us-il/statute/public-act/102-0700
     source_url: null
     part: Credits
     sources:
@@ -30723,16 +30697,6 @@ layers:
     references: 2
     scope: in
     part: Credits
-  - key: https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sysparm_article=KB0010012
-    name: services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion
-    layer: state
-    citation_path: null
-    source_url: https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sysparm_article=KB0010012
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
     name: marylandtaxes.gov/forms/20_forms/502CR.pdf
     layer: state
@@ -30763,16 +30727,6 @@ layers:
     references: 1
     scope: in
     part: Rates
-  - key: https://www.marylandtaxes.gov/new-tax-year-update.php
-    name: marylandtaxes.gov/new-tax-year-update.php
-    layer: state
-    citation_path: null
-    source_url: https://www.marylandtaxes.gov/new-tax-year-update.php
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: us-md/form/comptroller/ty2025/502cr
     name: 2025 Maryland Form 502CR Income Tax Credits for Individuals
     layer: state
@@ -30801,6 +30755,34 @@ layers:
     - path: us-md/form/comptroller/ty2025/resident-booklet
       references: 13
       part: Income
+  - key: us-md/guidance/comptroller/maryland-pension-exclusion
+    name: 'Tax Guidance: Maryland Pension Exclusion'
+    layer: state
+    citation_path: us-md/guidance/comptroller/maryland-pension-exclusion
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-md/guidance/comptroller/maryland-pension-exclusion
+      references: 1
+      part: Income
+  - key: us-md/guidance/comptroller/new-tax-year-update
+    name: What's New for the Tax Year
+    layer: state
+    citation_path: us-md/guidance/comptroller/new-tax-year-update
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-md/guidance/comptroller/new-tax-year-update
+      references: 1
+      part: Deductions
   - key: us-md/guidance/dls/fiscal-notes/2023/hb0547
     name: Fiscal and Policy Note, House Bill 547 (2023 Session), Department of Legislative Services
     layer: state
@@ -31180,15 +31162,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sysparm_article=KB0010012
-    name: services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion
-    layer: state
-    citation_path: null
-    source_url: https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sysparm_article=KB0010012
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
     name: marylandtaxes.gov/forms/20_forms/502CR.pdf
     layer: state
@@ -31216,15 +31189,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.marylandtaxes.gov/new-tax-year-update.php
-    name: marylandtaxes.gov/new-tax-year-update.php
-    layer: state
-    citation_path: null
-    source_url: https://www.marylandtaxes.gov/new-tax-year-update.php
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: us-md/form/comptroller/ty2025/502cr
     name: 2025 Maryland Form 502CR Income Tax Credits for Individuals
     layer: state
@@ -31244,6 +31208,24 @@ layers:
     sources:
     - screener
     - manifests/us-md-w6-income-tax-forms.yaml
+    scope: in
+  - key: us-md/guidance/comptroller/maryland-pension-exclusion
+    name: 'Tax Guidance: Maryland Pension Exclusion'
+    layer: state
+    citation_path: us-md/guidance/comptroller/maryland-pension-exclusion
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-md/guidance/comptroller/new-tax-year-update
+    name: What's New for the Tax Year
+    layer: state
+    citation_path: us-md/guidance/comptroller/new-tax-year-update
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
     scope: in
   - key: us-md/guidance/dls/fiscal-notes/2023/hb0547
     name: Fiscal and Policy Note, House Bill 547 (2023 Session), Department of Legislative Services
@@ -56789,26 +56771,6 @@ layers:
     part: Rates
 - jurisdiction: us-ok
   screener:
-  - key: https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92565
-    name: oscn.net/applications/oscn/DeliverDocument.asp
-    layer: state
-    citation_path: null
-    source_url: https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92565
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
-  - key: https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92568
-    name: oscn.net/applications/oscn/DeliverDocument.asp
-    layer: state
-    citation_path: null
-    source_url: https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92568
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-ok/form/otc/ty2025/form-511-eic
     name: 2025 Form 511-EIC, Oklahoma Earned Income Credit Worksheet
     layer: state
@@ -56907,6 +56869,34 @@ layers:
     - path: us-ok/regulation/oac/710/50/710-50-15-49
       references: 1
       part: Income
+  - key: us-ok/statute/68-2355
+    name: us-ok/statute/68-2355
+    layer: state
+    citation_path: us-ok/statute/68-2355
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Rates
+    cited:
+    - path: us-ok/statute/68-2355
+      references: 1
+      part: Rates
+  - key: us-ok/statute/68-2357
+    name: us-ok/statute/68-2357
+    layer: state
+    citation_path: us-ok/statute/68-2357
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ok/statute/68-2357
+      references: 1
+      part: Credits
   - key: us-ok/statute/68-2357-43
     name: us-ok/statute/68-2357-43
     layer: state
@@ -57074,24 +57064,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92565
-    name: oscn.net/applications/oscn/DeliverDocument.asp
-    layer: state
-    citation_path: null
-    source_url: https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92565
-    part: Rates
-    sources:
-    - screener
-    scope: in
-  - key: https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92568
-    name: oscn.net/applications/oscn/DeliverDocument.asp
-    layer: state
-    citation_path: null
-    source_url: https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92568
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-ok/form/otc/ty2025/form-511-eic
     name: 2025 Form 511-EIC, Oklahoma Earned Income Credit Worksheet
     layer: state
@@ -57161,6 +57133,24 @@ layers:
     sources:
     - screener
     - manifests/us-ok-income-tax-regulations.yaml
+    scope: in
+  - key: us-ok/statute/68-2355
+    name: us-ok/statute/68-2355
+    layer: state
+    citation_path: us-ok/statute/68-2355
+    source_url: null
+    part: Rates
+    sources:
+    - screener
+    scope: in
+  - key: us-ok/statute/68-2357
+    name: us-ok/statute/68-2357
+    layer: state
+    citation_path: us-ok/statute/68-2357
+    source_url: null
+    part: Credits
+    sources:
+    - screener
     scope: in
   - key: us-ok/statute/68-2357-43
     name: us-ok/statute/68-2357-43
@@ -73504,16 +73494,6 @@ layers:
     part: Income
 - jurisdiction: us-pa
   screener:
-  - key: https://revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
-    name: revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
-    layer: state
-    citation_path: null
-    source_url: https://revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: https://revenue-pa.custhelp.com/app/answers/detail/a_id/2208/~/what-is-the-limit-on-a-deduction-to-a-529-plan
     name: revenue-pa.custhelp.com/app/answers/detail/a_id/2208/~/what-is-the-limit-on-a-deduction-to
     layer: state
@@ -73524,16 +73504,6 @@ layers:
     references: 1
     scope: in
     part: Deductions
-  - key: https://revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to-pa-income-tax-rules
-    name: revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to
-    layer: state
-    citation_path: null
-    source_url: https://revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to-pa-income-tax-rules
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: us-pa/form/department-of-revenue/ty2025/pa-40-instructions
     name: 2025 PA-40 IN, Pennsylvania Personal Income Tax Return Instructions Booklet
     layer: state
@@ -73562,6 +73532,34 @@ layers:
     - path: us-pa/form/department-of-revenue/ty2025/pa-40-schedule-dc
       references: 1
       part: Credits
+  - key: us-pa/guidance/department-of-revenue/answers/1470
+    name: How do I know if the amount on my 1099-R is taxable on my PA Personal Income Tax return?
+    layer: state
+    citation_path: us-pa/guidance/department-of-revenue/answers/1470
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-pa/guidance/department-of-revenue/answers/1470
+      references: 1
+      part: Income
+  - key: us-pa/guidance/department-of-revenue/answers/274
+    name: Taxability of Roth IRAs according to PA income tax rules
+    layer: state
+    citation_path: us-pa/guidance/department-of-revenue/answers/274
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-pa/guidance/department-of-revenue/answers/274
+      references: 1
+      part: Income
   - key: us-pa/guidance/department-of-revenue/child-and-dependent-care-credit
     name: 'Pennsylvania Department of Revenue: Child and Dependent Care Enhancement Tax Credit'
     layer: state
@@ -73778,30 +73776,12 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
-    name: revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
-    layer: state
-    citation_path: null
-    source_url: https://revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: https://revenue-pa.custhelp.com/app/answers/detail/a_id/2208/~/what-is-the-limit-on-a-deduction-to-a-529-plan
     name: revenue-pa.custhelp.com/app/answers/detail/a_id/2208/~/what-is-the-limit-on-a-deduction-to
     layer: state
     citation_path: null
     source_url: https://revenue-pa.custhelp.com/app/answers/detail/a_id/2208/~/what-is-the-limit-on-a-deduction-to-a-529-plan
     part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to-pa-income-tax-rules
-    name: revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to
-    layer: state
-    citation_path: null
-    source_url: https://revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to-pa-income-tax-rules
-    part: Income
     sources:
     - screener
     scope: in
@@ -73824,6 +73804,26 @@ layers:
     sources:
     - screener
     - manifests/us-pa-income-tax-w6-forms.yaml
+    scope: in
+  - key: us-pa/guidance/department-of-revenue/answers/1470
+    name: How do I know if the amount on my 1099-R is taxable on my PA Personal Income Tax return?
+    layer: state
+    citation_path: us-pa/guidance/department-of-revenue/answers/1470
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    - manifests/us-pa-tier1-core-programs-archive-outreach-2026-12-20.yaml
+    scope: in
+  - key: us-pa/guidance/department-of-revenue/answers/274
+    name: Taxability of Roth IRAs according to PA income tax rules
+    layer: state
+    citation_path: us-pa/guidance/department-of-revenue/answers/274
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    - manifests/us-pa-tier1-core-programs-archive-outreach-2026-12-20.yaml
     scope: in
   - key: us-pa/guidance/department-of-revenue/child-and-dependent-care-credit
     name: 'Pennsylvania Department of Revenue: Child and Dependent Care Enhancement Tax Credit'
@@ -80929,16 +80929,6 @@ layers:
     part: Credits
 - jurisdiction: us-vt
   screener:
-  - key: https://vt529.org/benefits
-    name: vt529.org/benefits
-    layer: state
-    citation_path: null
-    source_url: https://vt529.org/benefits
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-vt/form/vdt/ty2025/in-111
     name: Form IN-111, Vermont Income Tax Return (2025)
     layer: state
@@ -81021,6 +81011,20 @@ layers:
     part: Credits
     cited:
     - path: us-vt/guidance/vdt/tax-credits-and-adjustments-for-individuals
+      references: 1
+      part: Credits
+  - key: us-vt/guidance/vsac/vt529-benefits
+    name: VT529 Benefits
+    layer: state
+    citation_path: us-vt/guidance/vsac/vt529-benefits
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-vt/guidance/vsac/vt529-benefits
       references: 1
       part: Credits
   - key: us-vt/statute/32-5811
@@ -81632,15 +81636,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Rates
   full:
-  - key: https://vt529.org/benefits
-    name: vt529.org/benefits
-    layer: state
-    citation_path: null
-    source_url: https://vt529.org/benefits
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-vt/form/vdt/ty2025/in-111
     name: Form IN-111, Vermont Income Tax Return (2025)
     layer: state
@@ -81700,6 +81695,15 @@ layers:
     sources:
     - screener
     - manifests/us-vt-income-tax-w6-guidance.yaml
+    scope: in
+  - key: us-vt/guidance/vsac/vt529-benefits
+    name: VT529 Benefits
+    layer: state
+    citation_path: us-vt/guidance/vsac/vt529-benefits
+    source_url: null
+    part: Credits
+    sources:
+    - screener
     scope: in
   - key: us-vt/statute/32-5811
     name: us-vt/statute/32-5811

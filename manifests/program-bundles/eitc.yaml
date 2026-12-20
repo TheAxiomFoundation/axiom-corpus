@@ -2074,16 +2074,6 @@ layers:
   full: []
 - jurisdiction: us-il
   screener:
-  - key: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    name: ilga.gov/Legislation/PublicActs/Fulltext.asp
-    layer: state
-    citation_path: null
-    source_url: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-il/form/idor/ty2025/schedule-il-e-eitc
     name: 2025 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
     layer: state
@@ -2124,6 +2114,20 @@ layers:
     part: Credits
     cited:
     - path: us-il/statute/35/5/212-current
+      references: 1
+      part: Credits
+  - key: us-il/statute/public-act/102-0700
+    name: Public Act 102-0700 (SB 157, 102nd General Assembly)
+    layer: state
+    citation_path: us-il/statute/public-act/102-0700
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-il/statute/public-act/102-0700
       references: 1
       part: Credits
   - key: us-il/form/idor/ty2021/schedule-il-e-eic
@@ -2171,15 +2175,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    name: ilga.gov/Legislation/PublicActs/Fulltext.asp
-    layer: state
-    citation_path: null
-    source_url: https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-il/form/idor/ty2025/schedule-il-e-eitc
     name: 2025 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
     layer: state
@@ -2202,6 +2197,15 @@ layers:
     name: us-il/statute/35/5
     layer: state
     citation_path: us-il/statute/35/5
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-il/statute/public-act/102-0700
+    name: Public Act 102-0700 (SB 157, 102nd General Assembly)
+    layer: state
+    citation_path: us-il/statute/public-act/102-0700
     source_url: null
     part: Credits
     sources:

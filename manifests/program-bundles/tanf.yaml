@@ -45,7 +45,7 @@ tiers:
       us-vi: 1
     in_scope_by_layer:
       federal: 15
-      state: 526
+      state: 525
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -61,7 +61,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 161
-      state: 5450
+      state: 5442
 layers:
 - jurisdiction: us
   screener:
@@ -2154,26 +2154,34 @@ layers:
     references: 1
     scope: in
     part: Benefit amount
-  - key: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
-    name: des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+  - key: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+    name: Cash Assistance (CA) Income Eligibility Guidelines
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+    citation_path: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Income
-  - key: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
-    name: des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+    cited:
+    - path: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+      references: 1
+      part: Income
+  - key: us-az/policy/des/tanf/state-plan-2023-10
+    name: Arizona TANF State Plan, effective 2023-10-01
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+    citation_path: us-az/policy/des/tanf/state-plan-2023-10
+    source_url: null
     sources:
     - policyengine-references
     references: 3
     scope: in
     part: Deductions
+    cited:
+    - path: us-az/policy/des/tanf/state-plan-2023-10
+      references: 3
+      part: Deductions
   - key: us-az/statute/46-207
     name: 'Arizona State Legislature: 46-207 - Grant plus income; uniform assistance plan; amount of assistance'
     layer: state
@@ -2248,23 +2256,25 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
-    name: des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+  - key: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+    name: Cash Assistance (CA) Income Eligibility Guidelines
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+    citation_path: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+    source_url: null
     part: Income
     sources:
     - screener
+    - manifests/us-az-tier1-core-programs-archive-outreach-manual-2026-12-20.yaml
     scope: in
-  - key: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
-    name: des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+  - key: us-az/policy/des/tanf/state-plan-2023-10
+    name: Arizona TANF State Plan, effective 2023-10-01
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+    citation_path: us-az/policy/des/tanf/state-plan-2023-10
+    source_url: null
     part: Deductions
     sources:
     - screener
+    - manifests/us-az-tier1-core-programs-archive-outreach-policy-2026-12-20.yaml
     scope: in
   - key: us-az/statute/46-207
     name: 'Arizona State Legislature: 46-207 - Grant plus income; uniform assistance plan; amount of assistance'
@@ -2443,26 +2453,6 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
-    name: leginfo.legislature.ca.gov/faces/billNavClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
-    name: leginfo.legislature.ca.gov/faces/billNavClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: us-ca/form/official-forms/cdss.ca.gov/cdssweb/entres/forms/english/temp2250
     name: TEMP2250
     layer: state
@@ -3000,6 +2990,34 @@ layers:
     - path: us-ca/regulation/cdss/mpp-eas-pdf/4eas
       references: 2
       part: Household and eligibility
+  - key: us-ca/statute/bills/2019-20
+    name: us-ca/statute/bills/2019-20
+    layer: state
+    citation_path: us-ca/statute/bills/2019-20
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ca/statute/bills/2019-20/sb-80
+      references: 1
+      part: Deductions
+  - key: us-ca/statute/bills/2021-22
+    name: us-ca/statute/bills/2021-22
+    layer: state
+    citation_path: us-ca/statute/bills/2021-22
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ca/statute/bills/2021-22/ab-135
+      references: 1
+      part: Deductions
   - key: us-ca/statute/wic/11322.6
     name: us-ca/statute/wic/11322.6
     layer: state
@@ -3049,24 +3067,6 @@ layers:
     citation_path: null
     source_url: http://epolicy.dpss.lacounty.gov/epolicy/epolicy/server/general/projects_responsive/ePolicyMaster/index.htm?&area=general&type=responsivehelp&ctxid=&project=ePolicyMaster
     part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
-    name: leginfo.legislature.ca.gov/faces/billNavClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
-    name: leginfo.legislature.ca.gov/faces/billNavClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
-    part: Deductions
     sources:
     - screener
     scope: in
@@ -3454,6 +3454,24 @@ layers:
     sources:
     - screener
     - manifests/us-ca-tanf-ccdf-w6-rules.yaml
+    scope: in
+  - key: us-ca/statute/bills/2019-20
+    name: us-ca/statute/bills/2019-20
+    layer: state
+    citation_path: us-ca/statute/bills/2019-20
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/bills/2021-22
+    name: us-ca/statute/bills/2021-22
+    layer: state
+    citation_path: us-ca/statute/bills/2021-22
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
     scope: in
   - key: us-ca/statute/wic/11322.6
     name: us-ca/statute/wic/11322.6
@@ -28432,16 +28450,6 @@ layers:
     part: Other
 - jurisdiction: us-mn
   screener:
-  - key: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
-    name: dhs.state.mn.us/main/idcplg
-    layer: state
-    citation_path: null
-    source_url: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_002009
     name: dhs.state.mn.us/main/idcplg
     layer: state
@@ -28606,6 +28614,20 @@ layers:
     part: Deductions
     cited:
     - path: us-mn/manual/dhs/combined-manual/0018.09
+      references: 1
+      part: Deductions
+  - key: us-mn/manual/dhs/combined-manual/cm-001818
+    name: Combined Manual 0018.18, Earned income disregards
+    layer: state
+    citation_path: us-mn/manual/dhs/combined-manual/cm-001818
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-mn/manual/dhs/combined-manual/cm-001818
       references: 1
       part: Deductions
   - key: us-mn/manual/dhs/mfip-employment-services-manual/3.9
@@ -28792,15 +28814,6 @@ layers:
       references: 1
       part: Benefit amount
   full:
-  - key: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
-    name: dhs.state.mn.us/main/idcplg
-    layer: state
-    citation_path: null
-    source_url: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_002009
     name: dhs.state.mn.us/main/idcplg
     layer: state
@@ -28932,6 +28945,15 @@ layers:
     name: Combined Manual 0018.09 Dependent Care Deduction
     layer: state
     citation_path: us-mn/manual/dhs/combined-manual/0018.09
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/manual/dhs/combined-manual/cm-001818
+    name: Combined Manual 0018.18, Earned income disregards
+    layer: state
+    citation_path: us-mn/manual/dhs/combined-manual/cm-001818
     source_url: null
     part: Deductions
     sources:
@@ -44848,66 +44870,6 @@ layers:
     part: Other
 - jurisdiction: us-ny
   screener:
-  - key: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    name: otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Deductions
-  - key: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    name: otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    sources:
-    - policyengine-references
-    references: 3
-    scope: in
-    part: Household and eligibility
-  - key: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
-    name: otda.ny.gov/policy/gis/2022/22DC052.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://www.law.cornell.edu/regulations/new-york/18-NYCRR-352
     name: law.cornell.edu/regulations/new-york/18-NYCRR-352
     layer: state
@@ -44962,6 +44924,90 @@ layers:
     - path: us-ny/guidance/otda/adm/16-adm-06
       references: 1
       part: Income
+  - key: us-ny/guidance/otda/adm/22-adm-11
+    name: OTDA Administrative Directive 22-ADM-11
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/22-adm-11
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ny/guidance/otda/adm/22-adm-11
+      references: 3
+      part: Household and eligibility
+  - key: us-ny/guidance/otda/adm/23-adm-04
+    name: OTDA Administrative Directive 23-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/23-adm-04
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/adm/23-adm-04
+      references: 1
+      part: Deductions
+  - key: us-ny/guidance/otda/adm/24-adm-04
+    name: OTDA Administrative Directive 24-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/24-adm-04
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/adm/24-adm-04
+      references: 1
+      part: Deductions
+  - key: us-ny/guidance/otda/adm/25-adm-04
+    name: OTDA Administrative Directive 25-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/25-adm-04
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/adm/25-adm-04
+      references: 1
+      part: Deductions
+  - key: us-ny/guidance/otda/adm/97-adm-23
+    name: OTDA Administrative Directive 97 ADM-23
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/97-adm-23
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/adm/97-adm-23
+      references: 2
+      part: Deductions
+  - key: us-ny/guidance/otda/gis/22-dc-052
+    name: OTDA General Information System message 22 DC052
+    layer: state
+    citation_path: us-ny/guidance/otda/gis/22-dc-052
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/gis/22-dc-052
+      references: 1
+      part: Deductions
   - key: us-ny/policy/otda/tanf-state-plan-2024-2026
     name: New York Temporary Assistance for Needy Families State Plan 2024-2026
     layer: state
@@ -44977,60 +45023,6 @@ layers:
       references: 3
       part: Benefit amount
   full:
-  - key: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    name: otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    name: otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
-    name: otda.ny.gov/policy/gis/2022/22DC052.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: https://www.law.cornell.edu/regulations/new-york/18-NYCRR-352
     name: law.cornell.edu/regulations/new-york/18-NYCRR-352
     layer: state
@@ -45073,6 +45065,60 @@ layers:
     citation_path: us-ny/guidance/otda/adm/16-adm-06
     source_url: null
     part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/22-adm-11
+    name: OTDA Administrative Directive 22-ADM-11
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/22-adm-11
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/23-adm-04
+    name: OTDA Administrative Directive 23-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/23-adm-04
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/24-adm-04
+    name: OTDA Administrative Directive 24-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/24-adm-04
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/25-adm-04
+    name: OTDA Administrative Directive 25-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/25-adm-04
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/97-adm-23
+    name: OTDA Administrative Directive 97 ADM-23
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/97-adm-23
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/gis/22-dc-052
+    name: OTDA General Information System message 22 DC052
+    layer: state
+    citation_path: us-ny/guidance/otda/gis/22-dc-052
+    source_url: null
+    part: Deductions
     sources:
     - screener
     scope: in
@@ -50133,26 +50179,6 @@ layers:
     part: Other
 - jurisdiction: us-oh
   screener:
-  - key: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    name: emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    layer: state
-    citation_path: null
-    source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    name: emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    layer: state
-    citation_path: null
-    source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: us-oh/guidance/odjfs/cash-assistance-manual-actl-297
     name: 'ODJFS Cash Assistance Manual Action Change Transmittal Letter No. 297: January 1, 2026 Ohio Works First
       and Refugee Cash Assistance Cost-of-Living Increase (November 25, 2025)'
@@ -50166,6 +50192,35 @@ layers:
     part: Benefit amount
     cited:
     - path: us-oh/guidance/odjfs/cash-assistance-manual-actl-297
+      references: 1
+      part: Benefit amount
+  - key: us-oh/manual/odjfs/cash-assistance-manual/act
+    name: 'Cash Assistance Manual: Action Change Transmittal Letters (index)'
+    layer: state
+    citation_path: us-oh/manual/odjfs/cash-assistance-manual/act
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-oh/manual/odjfs/cash-assistance-manual/act
+      references: 1
+      part: Benefit amount
+  - key: us-oh/manual/odjfs/cash-assistance-manual/act-262
+    name: 'Cash Assistance Manual ACT 262 (2017-01-01: Ohio Works First and Refugee Cash Assistance cost-of-living
+      increase)'
+    layer: state
+    citation_path: us-oh/manual/odjfs/cash-assistance-manual/act-262
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-oh/manual/odjfs/cash-assistance-manual/act-262
       references: 1
       part: Benefit amount
   - key: us-oh/policy/acf/tanf-plan/2024
@@ -50228,24 +50283,6 @@ layers:
       references: 1
       part: Income
   full:
-  - key: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    name: emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    layer: state
-    citation_path: null
-    source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    name: emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    layer: state
-    citation_path: null
-    source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
   - key: us-oh/guidance/odjfs/cash-assistance-manual-actl-297
     name: 'ODJFS Cash Assistance Manual Action Change Transmittal Letter No. 297: January 1, 2026 Ohio Works First
       and Refugee Cash Assistance Cost-of-Living Increase (November 25, 2025)'
@@ -50256,6 +50293,27 @@ layers:
     sources:
     - screener
     - manifests/us-oh-tanf-ccdf-w6-guidance.yaml
+    scope: in
+  - key: us-oh/manual/odjfs/cash-assistance-manual/act
+    name: 'Cash Assistance Manual: Action Change Transmittal Letters (index)'
+    layer: state
+    citation_path: us-oh/manual/odjfs/cash-assistance-manual/act
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-oh-tier1-core-programs-archive-outreach-2026-12-20.yaml
+    scope: in
+  - key: us-oh/manual/odjfs/cash-assistance-manual/act-262
+    name: 'Cash Assistance Manual ACT 262 (2017-01-01: Ohio Works First and Refugee Cash Assistance cost-of-living
+      increase)'
+    layer: state
+    citation_path: us-oh/manual/odjfs/cash-assistance-manual/act-262
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-oh-tier1-core-programs-archive-outreach-2026-12-20.yaml
     scope: in
   - key: us-oh/policy/acf/tanf-plan/2024
     name: Ohio TANF State Title IV-A Plan, 2024 combined print
@@ -57646,16 +57704,6 @@ layers:
     references: 1
     scope: in
     part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/1-TAC-372-601
-    name: law.cornell.edu/regulations/texas/1-TAC-372-601
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-TAC-372-601
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: https://www.law.cornell.edu/regulations/texas/1-TAC-372-605
     name: law.cornell.edu/regulations/texas/1-TAC-372-605
     layer: state
@@ -57666,136 +57714,6 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: https://www.law.cornell.edu/regulations/texas/title-1/part-15/chapter-372/subchapter-B
     name: law.cornell.edu/regulations/texas/title-1/part-15/chapter-372/subchapter-B
     layer: state
@@ -58002,10 +57920,38 @@ layers:
     - path: us-tx/manual/hhsc/medicaid/twh-a-2420
       references: 1
       part: Household and eligibility
-  - key: us-tx/regulation/tac/1/372.408
-    name: 1 TAC §372.408. Determining Income Eligibility
+  - key: us-tx/regulation/tac/1/372.102
+    name: 1 TAC §372.102. Caretaker
     layer: state
-    citation_path: us-tx/regulation/tac/1/372.408
+    citation_path: us-tx/regulation/tac/1/372.102
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-tx/regulation/tac/1/372.102
+      references: 1
+      part: Household and eligibility
+  - key: us-tx/regulation/tac/1/372.104
+    name: 1 TAC §372.104. Required TANF Certified Group Members
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.104
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-tx/regulation/tac/1/372.104
+      references: 1
+      part: Household and eligibility
+  - key: us-tx/regulation/tac/1/372.1503
+    name: 1 TAC §372.1503. Minimum Benefit Amounts
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.1503
     source_url: null
     sources:
     - policyengine-references
@@ -58013,7 +57959,161 @@ layers:
     scope: in
     part: Benefit amount
     cited:
+    - path: us-tx/regulation/tac/1/372.1503
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/1/372.1505
+    name: 1 TAC §372.1505. Determining Monthly Benefits
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.1505
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.1505
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/1/372.2
+    name: 1 TAC §372.2. Definitions
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.2
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.2
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/1/372.201
+    name: 1 TAC §372.201. TANF Citizenship Requirements
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.201
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-tx/regulation/tac/1/372.201
+      references: 1
+      part: Household and eligibility
+  - key: us-tx/regulation/tac/1/372.354
+    name: 1 TAC §372.354. Treatment of Resources in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.354
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-tx/regulation/tac/1/372.354
+      references: 1
+      part: Assets
+  - key: us-tx/regulation/tac/1/372.401
+    name: 1 TAC §372.401. Overview of Income
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.401
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-tx/regulation/tac/1/372.401
+      references: 1
+      part: Income
+  - key: us-tx/regulation/tac/1/372.404
+    name: 1 TAC §372.404. Countable and Excluded Income in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.404
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-tx/regulation/tac/1/372.404
+      references: 1
+      part: Deductions
+  - key: us-tx/regulation/tac/1/372.408
+    name: 1 TAC §372.408. Determining Income Eligibility
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.408
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Income
+    cited:
     - path: us-tx/regulation/tac/1/372.408
+      references: 2
+      part: Income
+  - key: us-tx/regulation/tac/1/372.409
+    name: 1 TAC §372.409. Allowable Deductions from Countable Income in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.409
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-tx/regulation/tac/1/372.409
+      references: 1
+      part: Deductions
+  - key: us-tx/regulation/tac/1/372.601
+    name: 1 TAC §372.601. SNAP Benefits for Disaster Victims
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.601
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-tx/regulation/tac/1/372.601
+      references: 1
+      part: Income
+  - key: us-tx/regulation/tac/1/372.801
+    name: 1 TAC §372.801. Overview of One-Time TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.801
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.801
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/1/372.802
+    name: 1 TAC §372.802. One-Time TANF Eligibility Requirements
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.802
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.802
       references: 1
       part: Benefit amount
   - key: us-tx/statute/session-laws/88r
@@ -58049,138 +58149,12 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-TAC-372-601
-    name: law.cornell.edu/regulations/texas/1-TAC-372-601
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-TAC-372-601
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: https://www.law.cornell.edu/regulations/texas/1-TAC-372-605
     name: law.cornell.edu/regulations/texas/1-TAC-372-605
     layer: state
     citation_path: null
     source_url: https://www.law.cornell.edu/regulations/texas/1-TAC-372-605
     part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    part: Benefit amount
     sources:
     - screener
     scope: in
@@ -58322,14 +58296,138 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-tx/regulation/tac/1/372.102
+    name: 1 TAC §372.102. Caretaker
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.102
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.104
+    name: 1 TAC §372.104. Required TANF Certified Group Members
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.104
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.1503
+    name: 1 TAC §372.1503. Minimum Benefit Amounts
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.1503
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.1505
+    name: 1 TAC §372.1505. Determining Monthly Benefits
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.1505
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.2
+    name: 1 TAC §372.2. Definitions
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.2
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.201
+    name: 1 TAC §372.201. TANF Citizenship Requirements
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.201
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.354
+    name: 1 TAC §372.354. Treatment of Resources in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.354
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.401
+    name: 1 TAC §372.401. Overview of Income
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.401
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.404
+    name: 1 TAC §372.404. Countable and Excluded Income in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.404
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
   - key: us-tx/regulation/tac/1/372.408
     name: 1 TAC §372.408. Determining Income Eligibility
     layer: state
     citation_path: us-tx/regulation/tac/1/372.408
     source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.409
+    name: 1 TAC §372.409. Allowable Deductions from Countable Income in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.409
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.601
+    name: 1 TAC §372.601. SNAP Benefits for Disaster Victims
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.601
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.801
+    name: 1 TAC §372.801. Overview of One-Time TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.801
+    source_url: null
     part: Benefit amount
     sources:
     - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.802
+    name: 1 TAC §372.802. One-Time TANF Eligibility Requirements
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.802
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
     scope: in
   - key: us-tx/statute/session-laws/88r
     name: us-tx/statute/session-laws/88r
@@ -58340,76 +58438,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-tx/regulation/tac/1/372.104
-    name: 1 TAC §372.104. Required TANF Certified Group Members
-    layer: state
-    citation_path: us-tx/regulation/tac/1/372.104
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141468
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    scope: in
-    part: Household and eligibility
-  - key: us-tx/regulation/tac/1/372.201
-    name: 1 TAC §372.201. TANF Citizenship Requirements
-    layer: state
-    citation_path: us-tx/regulation/tac/1/372.201
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141476
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    scope: in
-    part: Household and eligibility
-  - key: us-tx/regulation/tac/1/372.354
-    name: 1 TAC §372.354. Treatment of Resources in TANF
-    layer: state
-    citation_path: us-tx/regulation/tac/1/372.354
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=212486
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    scope: in
-    part: Assets
-  - key: us-tx/regulation/tac/1/372.404
-    name: 1 TAC §372.404. Countable and Excluded Income in TANF
-    layer: state
-    citation_path: us-tx/regulation/tac/1/372.404
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=180943
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    scope: in
-    part: Income
-  - key: us-tx/regulation/tac/1/372.409
-    name: 1 TAC §372.409. Allowable Deductions from Countable Income in TANF
-    layer: state
-    citation_path: us-tx/regulation/tac/1/372.409
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141499
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    scope: in
-    part: Deductions
-  - key: us-tx/regulation/tac/1/372.801
-    name: 1 TAC §372.801. Overview of One-Time TANF
-    layer: state
-    citation_path: us-tx/regulation/tac/1/372.801
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141519
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    scope: in
-    part: Other
-  - key: us-tx/regulation/tac/1/372.802
-    name: 1 TAC §372.802. One-Time TANF Eligibility Requirements
-    layer: state
-    citation_path: us-tx/regulation/tac/1/372.802
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=180945
-    sources:
-    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
-    scope: in
-    part: Household and eligibility
   - key: us-tx/guidance/twc/workforce-development-board-directory
     name: TWC Workforce Development Board Directory (as of July 16, 2026)
     layer: state
