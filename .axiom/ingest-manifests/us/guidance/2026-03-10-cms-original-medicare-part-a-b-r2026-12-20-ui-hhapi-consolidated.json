@@ -1,0 +1,121 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated.json",
+      "sha256": "bdb44dead140c5097da037cfec09f45c3efaf5cbefedd34e91a9c842f9c3dfe6"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated.json",
+      "sha256": "b535e3e90b9ae2718e62d83b0fc90ed520fef8caa0723135a3c74dab09ed04c6"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated.jsonl",
+      "sha256": "87cad92796d799e3a5a602d7a75754b091ea327097e0a308fe84b28d1053cf61"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-03-10-cms-original-medicare-part-a-b/official-documents/cms-original-medicare-part-a-b.html",
+      "sha256": "d6803031e0298d8482059e5bceccb8307cc96680e434263a7c97756aa69dd507"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/cms-medicare-trustees-report-2026.html",
+      "sha256": "ffa56b9137006872300b0346149eae1613d09a172b6ba118aad48e66dfc48fa8"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/cms-original-medicare-part-a-b.html",
+      "sha256": "ffedc30a3f218e86daa13bcbafb2456eb42c3fa88e436d8eb04727cd0e21ad6b"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-csfp-caseload-assignments-2026.html",
+      "sha256": "6eae63683cb7f39d7bcaaf4b864254efb526ad53ad9abb49165019dd07082075"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-az-fy2026.pdf",
+      "sha256": "4b8b26b365b20c3acc08d58e891c916bc21747efd1f5b58b0e7f00c5ca59b8aa"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-ca-fy2026-a.pdf",
+      "sha256": "079d9569e9e0809c33174b1a8f58790164595921abd488bfe1fd250389e36a61"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-ca-fy2026-b.pdf",
+      "sha256": "b28f58bff41663e804dfcb6cd4e36dff192e3e875409f66c85c3a2946d7c4f11"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-co-fy2025.pdf",
+      "sha256": "d61cbc98de131120383035cbb7d5c73f46e764f18befa43f6a20bdd2b0b6a30d"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-il-fy2025-b.pdf",
+      "sha256": "956d99021b99b49645bd6e5039137acbb87f7d25862028ad61dd4c0379189870"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-il-fy2025.pdf",
+      "sha256": "bc6734b781c6984b8389d7e7911e6427d063bd660028fb1c550d870a386b6b4f"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-ny-fy2026.pdf",
+      "sha256": "413b811f3adc05910783c211b81f30796ed37780125854f9db4011d5458ad416"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-abawd-response-wa-fy2025.pdf",
+      "sha256": "6e95ae9ad30eae3ac60409ebbdf1f10225bf644330d65e7f64849a31edd4b5a9"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/fns-snap-allotment-cola.html",
+      "sha256": "74983d29549b5866d088061385f78fc04718ecabb51354dda45cbedd259825e7"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/hud-cy2026-hotma-inflation-passbook.pdf",
+      "sha256": "dc0d21b467ab83f0a91dbcbeaa10e5077924abcd9bd82c652656b7b024332986"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/hud-hcv-guidebook-rent-hap.pdf",
+      "sha256": "2e7553325272f4cfdcea66afb5ffc7f91d63de670d9f206fbe3e2797d34bd05b"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/hud-pih-2023-27.pdf",
+      "sha256": "a99d4b6dc4765fd4d90cb9d75f4cf6951a36d75df0e2f72b2d5fcb4a47639cf4"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/ocs-liheap-im-2025-02-att2.pdf",
+      "sha256": "8b53ceb30ffda91801cf2821810fb053282b4cf4b225a8b46d189da5e2d61b46"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/ocs-liheap-im-2025-02-att4.pdf",
+      "sha256": "c1f38e56d95ed0b3cd0d720a30fe97863a441cddffc6a50af53523d4b503f764"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-docs/official-documents/ohs-ersea-snap-public-assistance-faq.html",
+      "sha256": "6ae8b9ef808badf58dc1096be236f3087d3357848a5a22cb52a5c0a99b3a641c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7babf8e95e668bd17b140059ce928eb23f57ad42",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-us-rulespec-ui-hhapi.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 240,
+    "missing_count": 0,
+    "provision_count": 240,
+    "source_count": 240
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T23:00:03.130233+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "zwpO23yTJX3NrX8Td6wDXC45PFi0CzG/VCVFVSVPdbNZHdsHnDQg/prQpS3iWjvhseJdY3trCWpWFKWomjvdCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-03-10-cms-original-medicare-part-a-b-r2026-12-20-ui-hhapi-consolidated"
+}
