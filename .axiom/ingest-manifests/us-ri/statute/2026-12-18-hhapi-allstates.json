@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ri/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "60260dfed9d73a32ea29892bc27adc302eba589a5f8860b9e3bb1b98dca9caf6"
+    },
+    {
+      "path": "data/corpus/inventory/us-ri/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "9c31dbdf25d22305b751c0b84a7f37a10faf864cf714ef01dddcc254549ddf89"
+    },
+    {
+      "path": "data/corpus/provisions/us-ri/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "a4bd7a3ff981888279ac58f49e1782f5c6049e88fa6dc9683a012fcf21922e3a"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-12-18-hhapi-allstates/official-documents/us-ri-statute-legislature-16-8-10.1.html",
+      "sha256": "141f832582d1efd7ef1b70e254339d712028a1589ba82ba0b9b6b1a1213833ad"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-12-18-hhapi-allstates/official-documents/us-ri-statute-legislature-16-8-10.html",
+      "sha256": "8454f8f7616ce939fc6647756a51b71762a508f7b55b13e4592a047386bb7f6d"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-12-18-hhapi-allstates/official-documents/us-ri-statute-legislature-42-12.3-3.html",
+      "sha256": "3cf50b85281f480e08a26d531af1c83f98442976f68c45389b60dbccdabd4ed1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ri-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:32:26.814647+00:00",
+  "jurisdiction": "us-ri",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "a066A2vVtWDXWT8Jtlzs/zD1zt+oico4xX/sUhYqOnRPgm8+PdaZ779Qq6aiq5HbUWXW7dCd/CKXcqJjuFDrCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

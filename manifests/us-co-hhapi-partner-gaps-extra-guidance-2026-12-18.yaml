@@ -1,0 +1,51 @@
+# Household-API partner demand gaps: state documents that round one filed under another group (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-extra
+documents:
+- source_id: us-co-guidance-general-assembly-bill-hb22-1414
+  jurisdiction: us-co
+  document_class: guidance
+  title: Colorado General Assembly bill page HB22-1414
+  source_url: https://leg.colorado.gov/bills/hb22-1414
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-co/guidance/general-assembly/bill-hb22-1414
+  metadata:
+    primary_source: true
+    source_authority: Colorado General Assembly
+    document_subtype: bill_page
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-co-guidance-general-assembly-bill-hb24-1134
+  jurisdiction: us-co
+  document_class: guidance
+  title: Colorado General Assembly bill page HB24-1134
+  source_url: https://leg.colorado.gov/bills/hb24-1134
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-co/guidance/general-assembly/bill-hb24-1134
+  metadata:
+    primary_source: true
+    source_authority: Colorado General Assembly
+    document_subtype: bill_page
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-co-guidance-general-assembly-bill-hb24-1311
+  jurisdiction: us-co
+  document_class: guidance
+  title: Colorado General Assembly bill page HB24-1311
+  source_url: https://leg.colorado.gov/bills/hb24-1311
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-co/guidance/general-assembly/bill-hb24-1311
+  metadata:
+    primary_source: true
+    source_authority: Colorado General Assembly
+    document_subtype: bill_page
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

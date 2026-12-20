@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "rulemaking",
+  "version": "2026-12-18-hhapi-cn-income-eligibility-2026-27-types-notice-term-child-nutrition-programs-income-eligibility-guid",
+  "files": [
+    {"path": "data/corpus/coverage/us/rulemaking/2026-12-18-hhapi-cn-income-eligibility-2026-27-types-notice-term-child-nutrition-programs-income-eligibility-guid.json", "sha256": "72b3961f303e7b933e61fd4f86eace1cc92f9c8ea21248bb1862c69328e212f7", "size": 412},
+    {"path": "data/corpus/inventory/us/rulemaking/2026-12-18-hhapi-cn-income-eligibility-2026-27-types-notice-term-child-nutrition-programs-income-eligibility-guid.json", "sha256": "0cd6fac985018467246fe4f977a1ce7bf9295bf77b633b1b27518779ec7a423b", "size": 6326},
+    {"path": "data/corpus/provisions/us/rulemaking/2026-12-18-hhapi-cn-income-eligibility-2026-27-types-notice-term-child-nutrition-programs-income-eligibility-guid.jsonl", "sha256": "fbef4f035542d723564f1d34da2beddf8b1c237f704cd61434556a8d7247f1a8", "size": 14556},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-cn-income-eligibility-2026-27-types-notice-term-child-nutrition-programs-income-eligibility-guid/federal-register/api/documents-page-1.json", "sha256": "0bbc1077912b10230cd6475e0259cc1b33c9a93592984039d146eacdfb46e7a8", "size": 5328},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-cn-income-eligibility-2026-27-types-notice-term-child-nutrition-programs-income-eligibility-guid/federal-register/documents/2026-06842.json", "sha256": "76001d5a85fa908dab4c25e21853c918bcb1662aac87d6418469d30e5e7fff1e", "size": 4825},
+    {"path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-cn-income-eligibility-2026-27-types-notice-term-child-nutrition-programs-income-eligibility-guid/federal-register/documents/2026-06842.txt", "sha256": "309026df81219ce6f1c218bdab5229c8c4863f769507c26e15d1d4ec72e832b7", "size": 7441}
+  ]
+}

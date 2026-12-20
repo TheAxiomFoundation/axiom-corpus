@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/form/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "2362a93185c402587335f20e0d1450aa7e07c7996673c8cf75ec89fbddc9ea4d"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/form/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "5050f09e8eccb439083b37000e1cd15c0cb2d6ac5116a6ffa5646a299cdadfa1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/form/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "cf8110eee688b365b74d181cc4da7826a2457880025d3bd26d889456b39865dd"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/form/2026-12-18-hhapi-wayback-current/official-documents/us-ny-form-dtf-it196i-2025.pdf",
+      "sha256": "f8e773dda17e48a5a2e51f2fe63285c62a71b92bec9c9e14bc3928091d206b2a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-ny-hhapi-wayback-current-form-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 22,
+    "missing_count": 0,
+    "provision_count": 22,
+    "source_count": 22
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-18T21:02:46.418054+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "19Kc8FjEmcTWhvWI3g3rxSm1AY26A5vOTU3CALrB8P2B5pM7o4TWbw9NBYhwDx/dpa01i5vmpIkpaxS4gG/EDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

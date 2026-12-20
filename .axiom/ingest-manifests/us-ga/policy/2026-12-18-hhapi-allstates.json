@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ga/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "c7a7ce647d9d4dea776f47a3b6121a80eef9912bca84ece3e64478321d30cdf4"
+    },
+    {
+      "path": "data/corpus/inventory/us-ga/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "e5c3052b195f368c41381e2348a205e5bb73b6b57fe93ab3f0f3d8605bfd2f7e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ga/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "678ead41398f64484b4f5b5519ee9f4fb64c6640a58f93ea6f0520748f4b34f0"
+    },
+    {
+      "path": "data/corpus/sources/us-ga/policy/2026-12-18-hhapi-allstates/official-documents/us-ga-policy-cms-medicaid-state-plan-spa-ga-22-005-approval-document.pdf",
+      "sha256": "4f87b61062b1eeeff8c733763aa169114817d2ed8d766384491e053f42185ce7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ga-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:25:05.509287+00:00",
+  "jurisdiction": "us-ga",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "B+UHQJ/9uHoYFkYKo5BNASrOeGkj6uzadXsm/MtCLZG/OqHf8s2m5AVBAFZPFyETVK92RDT6M6SSwyQTAmTmAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

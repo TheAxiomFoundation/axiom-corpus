@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/guidance/2026-12-18-hhapi-allstates.json", "sha256": "285614f799eb769618980b3ad75d69cc53b32e94fe9bfbdc7179228f5acb30b6", "size": 329},
+    {"path": "data/corpus/inventory/us-ma/guidance/2026-12-18-hhapi-allstates.json", "sha256": "a5b3034cf4da472fa5298047adfac93760a0a985e564330ed2f69037e88455c2", "size": 25460},
+    {"path": "data/corpus/provisions/us-ma/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "cc8566d3c8011c4c9d6f8d776a7d2859a447fa7a650ab33cce4e8c99f1d0b268", "size": 69877},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-allstates/official-documents/us-ma-guidance-dese-universal-free-school-meals.pdf", "sha256": "172a7ae47b683aa8bb0d4f5639b2f80c42958825e91c05324162be27f2864112", "size": 557834}
+  ]
+}

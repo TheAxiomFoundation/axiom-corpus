@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/rulemaking/2026-12-18-hhapi-nslp-payments-sy2026-27-types-notice-term-national-average-payments-maximum-reimbursement-.json",
+      "sha256": "850a360a4183a9cc7c0db584165fb7e0e98bff831a94020d3b78abb67eb20ae6"
+    },
+    {
+      "path": "data/corpus/inventory/us/rulemaking/2026-12-18-hhapi-nslp-payments-sy2026-27-types-notice-term-national-average-payments-maximum-reimbursement-.json",
+      "sha256": "c9318269e73da8d635b0d5fcf4fcca45ee91a034b691f70379c07fee3c07d5bd"
+    },
+    {
+      "path": "data/corpus/provisions/us/rulemaking/2026-12-18-hhapi-nslp-payments-sy2026-27-types-notice-term-national-average-payments-maximum-reimbursement-.jsonl",
+      "sha256": "ca56343b16c1a8fb324678e1c050c286c917f29d946cba78d0e7c312c628cd96"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-nslp-payments-sy2026-27-types-notice-term-national-average-payments-maximum-reimbursement-/federal-register/api/documents-page-1.json",
+      "sha256": "f4e24382f938e8245726f2b01c152fb94d14f1ce23ae55be1bb96f1061d9312a"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-nslp-payments-sy2026-27-types-notice-term-national-average-payments-maximum-reimbursement-/federal-register/documents/2026-14252.json",
+      "sha256": "6cc9291fa6881edd8b8508d836706055be75b46867f8cce2490b7d9fefb2ed73"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-nslp-payments-sy2026-27-types-notice-term-national-average-payments-maximum-reimbursement-/federal-register/documents/2026-14252.txt",
+      "sha256": "5a9bc7efa41c509b5c61aded6ea035d7111460c65e4975825c54e546f5552ef8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e4898c685c3290577914ebc3e62f02d1ba02ed48",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-federal-register --base data/corpus --version 2026-12-18-hhapi-nslp-payments-sy2026-27 --start-date 2026-07-16 --document-type NOTICE --term \"National Average Payments/Maximum Reimbursement Rate\" --source-as-of 2026-12-18 --expression-date 2026-07-01 --request-delay-seconds 1"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-18T17:45:34.155918+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "49+QjIXC00TE1wxNQkGsw+j6QTtXNICSQAz78gZHLywEm+OZUR3wLGmsvJhAySel4zmOu3PzI8VnWBB8tYEGCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-nslp-payments-sy2026-27-types-notice-term-national-average-payments-maximum-reimbursement-"
+}

@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/guidance/2026-12-18-hhapi-state-extra.json",
+      "sha256": "1e6c13d74837793f20ec4bd5a309908b02a53f4cbdb537ba371da49c3737fdc4"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/guidance/2026-12-18-hhapi-state-extra.json",
+      "sha256": "cc8213ced3631c6b79e9260450f8432370ca392681612b1e6ee3a9e133a65ed6"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/guidance/2026-12-18-hhapi-state-extra.jsonl",
+      "sha256": "faf45d365e88dbd1cce17b4e18845fcf2dd3e584946c3090c6c8eab332f64b2e"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-extra/official-documents/us-co-guidance-general-assembly-bill-hb22-1414.html",
+      "sha256": "83b73b2b7c6712db28261db2b477727db076709442868c4de5143ea1fcdeb00b"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-extra/official-documents/us-co-guidance-general-assembly-bill-hb24-1134.html",
+      "sha256": "bdcd61ab03c7af019b5bfd6b5a348a9f31dfd53eb102639c45837e369bb34213"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-extra/official-documents/us-co-guidance-general-assembly-bill-hb24-1311.html",
+      "sha256": "73379655d6d52b0376ed31f6b829a24a1a9fdf346eaa3b4044c5b5114297e9c0"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f1bb6e030cb9c66f40a7c9dc8612326c56d91e18",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-extra --manifest manifests/us-co-hhapi-partner-gaps-extra-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 18,
+    "missing_count": 0,
+    "provision_count": 18,
+    "source_count": 18
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:41:33.795409+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "SuZUgTE6xoLkQkzI8uIh4+LK+0r9VTcr796q3bFodgRo5DJAKnFPZFi2NtO1uu+lF58aKiifrsvQWpZItSXeAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-extra"
+}

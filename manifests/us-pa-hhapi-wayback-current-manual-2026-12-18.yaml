@@ -1,0 +1,21 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-pa-manual-dhs-560-6-child-support-deduction
+  jurisdiction: us-pa
+  document_class: manual
+  title: PA SNAP Handbook 560.6 child support deduction
+  source_url: http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_income_deductions/560_6_child_support_deduction.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-pa/manual/dhs/560-6-child-support-deduction
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - http://services.dpw.state.pa.us:80/oimpolicymanuals/manuals/bop/fs/560/560-05.htm
+    - http://www.dpw.state.pa.us:80/oimpolicymanuals/manuals/bop/fs/560/560-05.htm
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

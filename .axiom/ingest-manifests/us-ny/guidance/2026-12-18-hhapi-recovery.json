@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/guidance/2026-12-18-hhapi-recovery.json",
+      "sha256": "86a1c646c6509de7fd9166ae7242518ab8b0d03652c8895c77a3a6a298add47a"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/guidance/2026-12-18-hhapi-recovery.json",
+      "sha256": "ef8d70157a235d72a88c939b0a296c14566e0fe84d702f8ddad7ea42ce316933"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/guidance/2026-12-18-hhapi-recovery.jsonl",
+      "sha256": "d885c8d7894701191a710595fb418eeb0b50ade976787dd5a70e0ccc7575b083"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-recovery/official-documents/us-ny-guidance-nysed-cn-2019-2020-adultstudent-selling-prices.html",
+      "sha256": "399c5ea83689799984bef147e54192e4a133f1c3a4ee5de6d84fbd1a6b0059cf"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-recovery/official-documents/us-ny-guidance-nysed-cn-new-york-state-universal-free-meals.html",
+      "sha256": "a320f0006a4acb7cc8a81f1a2ba6dd1059b9aa18e704ef118ddc33326bfd7c4a"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-recovery/official-documents/us-ny-guidance-nysed-cn-student-meal-prices-and-school-food-service-funds.html",
+      "sha256": "3448b64ea01b05fd6166146c9d5a4d22de3c54e40e5811a784fee3ee58677569"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6dd952deef4eae42a23328dd48654a6f92878092",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-recovery --manifest manifests/us-ny-hhapi-recovery-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 28,
+    "missing_count": 0,
+    "provision_count": 28,
+    "source_count": 28
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T20:42:21.586972+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "4Wfm4AtPJsytTneSz95Jwxa8nIQ7Bpeg8yXe6VrgkxSyuCkK1qvfqa7U6r1/Uztv3wXJyAo+3w/dyh1Qv32WBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-recovery"
+}

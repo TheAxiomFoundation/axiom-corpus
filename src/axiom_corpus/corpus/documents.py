@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import csv
+import math
 import re
 import shutil
 import subprocess
@@ -14,7 +15,7 @@ import unicodedata
 import warnings
 import zipfile
 from collections import Counter
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
@@ -22,7 +23,7 @@ from io import BytesIO, StringIO
 from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
-from typing import Any, Self, TextIO, cast
+from typing import Any, NamedTuple, Self, TextIO, cast
 from xml.etree import ElementTree
 
 import fitz
@@ -393,6 +394,12 @@ def _download_document(
     request_config = source.request or {}
     verify = bool(request_config.get("verify_tls", True))
     request_headers = _request_headers_from_config(request_config)
+    if request_config.get("browser_render"):
+        return _download_document_by_browser_render(
+            source,
+            download_url,
+            config=_browser_render_config(request_config["browser_render"]),
+        )
     if request_config.get("browser_impersonation_direct"):
         impersonation_config = request_config.get("browser_impersonation")
         impersonate = (
@@ -538,6 +545,200 @@ def _download_document_by_browser_impersonation(
                 raise
             _sleep_before_retry(attempt)
     raise RuntimeError(f"failed to fetch official document with browser impersonation: {download_url}")
+
+
+_BROWSER_RENDER_FRAME_ATTRIBUTE = "data-axiom-frame-index"
+_BROWSER_RENDER_INLINED_FRAME_ATTRIBUTE = "data-axiom-rendered-frame"
+_BROWSER_RENDER_SNAPSHOT_META_NAME = "axiom-corpus-snapshot"
+_BROWSER_RENDER_SNAPSHOT_KIND = "rendered-dom"
+_BROWSER_RENDER_CONFIG_KEYS = frozenset(
+    {"channel", "wait_for_selector", "frame_wait_selector", "timeout_ms", "settle_ms"}
+)
+
+
+@dataclass(frozen=True)
+class _BrowserRenderConfig:
+    """How ``request.browser_render`` renders a JavaScript-only official page.
+
+    ``channel`` names the installed browser Playwright drives (``chrome`` by
+    default, so no browser download is needed); ``null`` uses Playwright's own
+    Chromium build. ``wait_for_selector`` waits for an element in the page and
+    ``frame_wait_selector`` for a non-empty element in every child frame
+    before the DOM is captured.
+    """
+
+    channel: str | None = "chrome"
+    wait_for_selector: str | None = None
+    frame_wait_selector: str | None = None
+    timeout_ms: int = 90_000
+    settle_ms: int = 1_000
+
+
+@dataclass(frozen=True)
+class _RenderedFrame:
+    """One child frame of a rendered page: its iframe index, URL and body markup."""
+
+    index: str | None
+    url: str
+    body_html: str
+
+
+def _browser_render_config(value: Any) -> _BrowserRenderConfig:
+    if value is True:
+        return _BrowserRenderConfig()
+    if not isinstance(value, dict):
+        raise ValueError("official document request.browser_render must be true or a mapping")
+    unknown = sorted(set(value) - _BROWSER_RENDER_CONFIG_KEYS)
+    if unknown:
+        raise ValueError(f"unknown request.browser_render keys: {', '.join(unknown)}")
+
+    def optional_text(key: str) -> str | None:
+        text = value.get(key)
+        if text is None:
+            return None
+        if not isinstance(text, str) or not text:
+            raise ValueError(f"request.browser_render.{key} must be a non-empty string")
+        return text
+
+    def positive_int(key: str, default: int) -> int:
+        number = value.get(key, default)
+        if isinstance(number, bool) or not isinstance(number, int) or number < 0:
+            raise ValueError(f"request.browser_render.{key} must be a non-negative integer")
+        return int(number)
+
+    return _BrowserRenderConfig(
+        channel=optional_text("channel") if "channel" in value else "chrome",
+        wait_for_selector=optional_text("wait_for_selector"),
+        frame_wait_selector=optional_text("frame_wait_selector"),
+        timeout_ms=positive_int("timeout_ms", _BrowserRenderConfig.timeout_ms),
+        settle_ms=positive_int("settle_ms", _BrowserRenderConfig.settle_ms),
+    )
+
+
+def _download_document_by_browser_render(
+    source: OfficialDocumentSource,
+    download_url: str,
+    *,
+    config: _BrowserRenderConfig,
+) -> _DownloadedDocument:
+    """Render a JavaScript-only official page in headless Chrome and keep its DOM.
+
+    The snapshot is the rendered DOM, not bytes the server sent: each child
+    frame's body is inlined in place of its iframe, and a
+    ``<meta name="axiom-corpus-snapshot">`` element says so. The recorded URL is
+    the official page the browser ended on.
+    """
+    for attempt in range(1, _REQUEST_RETRY_ATTEMPTS + 1):
+        try:
+            final_url, main_html, frames = _render_page_in_browser(download_url, config=config)
+            break
+        except ImportError:
+            raise
+        except Exception:
+            if attempt >= _REQUEST_RETRY_ATTEMPTS:
+                raise
+            _sleep_before_retry(attempt)
+    html = _flatten_rendered_frames(main_html, frames)
+    return _DownloadedDocument(
+        source=source,
+        content=html.encode("utf-8"),
+        content_type="text/html; charset=utf-8",
+        final_url=final_url,
+    )
+
+
+def _render_page_in_browser(
+    url: str,
+    *,
+    config: _BrowserRenderConfig,
+) -> tuple[str, str, tuple[_RenderedFrame, ...]]:  # pragma: no cover - needs a browser
+    """Return the final URL, rendered main-frame HTML and child frames of ``url``."""
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as playwright:
+        if config.channel:
+            browser = playwright.chromium.launch(channel=config.channel, headless=True)
+        else:
+            browser = playwright.chromium.launch(headless=True)
+        try:
+            page = browser.new_page()
+            page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
+            if config.wait_for_selector:
+                page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
+                # Single-page apps fetch more content once the element appears.
+                page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
+            child_frames = page.main_frame.child_frames
+            if config.frame_wait_selector:
+                for frame in child_frames:
+                    frame.wait_for_function(
+                        "selector => { const node = document.querySelector(selector);"
+                        " return !!node && node.textContent.trim().length > 0; }",
+                        arg=config.frame_wait_selector,
+                        timeout=config.timeout_ms,
+                    )
+            page.wait_for_timeout(config.settle_ms)
+            page.main_frame.evaluate(
+                "attribute => document.querySelectorAll('iframe')"
+                ".forEach((element, index) => element.setAttribute(attribute, String(index)))",
+                _BROWSER_RENDER_FRAME_ATTRIBUTE,
+            )
+            frames = tuple(
+                _RenderedFrame(
+                    index=frame.frame_element().get_attribute(_BROWSER_RENDER_FRAME_ATTRIBUTE),
+                    url=frame.url,
+                    body_html=frame.evaluate("() => document.body ? document.body.innerHTML : ''"),
+                )
+                for frame in page.main_frame.child_frames
+            )
+            return page.url, page.content(), frames
+        finally:
+            browser.close()
+
+
+def _flatten_rendered_frames(main_html: str, frames: Sequence[_RenderedFrame]) -> str:
+    """Inline each rendered child frame's body in place of its ``<iframe>``.
+
+    Frames are matched to iframes by the index attribute the renderer set; a
+    frame with no matching iframe is an error, never dropped silently.
+    """
+    soup = BeautifulSoup(main_html, "html.parser")
+    iframes: dict[str, Tag] = {}
+    for element in soup.find_all("iframe"):
+        index = element.get(_BROWSER_RENDER_FRAME_ATTRIBUTE)
+        if isinstance(index, str):
+            iframes[index] = element
+    for frame in frames:
+        target = iframes.pop(frame.index, None) if frame.index is not None else None
+        if target is None:
+            raise ValueError(f"rendered frame has no matching iframe element: {frame.url}")
+        replacement = soup.new_tag(
+            "div", attrs={_BROWSER_RENDER_INLINED_FRAME_ATTRIBUTE: frame.url}
+        )
+        fragment = BeautifulSoup(frame.body_html, "html.parser")
+        for child in list(fragment.contents):
+            replacement.append(child.extract())
+        target.replace_with(replacement)
+    for element in iframes.values():
+        del element[_BROWSER_RENDER_FRAME_ATTRIBUTE]
+    head = soup.find("head")
+    if not isinstance(head, Tag):
+        head = soup.new_tag("head")
+        html_element = soup.find("html")
+        if isinstance(html_element, Tag):
+            html_element.insert(0, head)
+        else:
+            soup.insert(0, head)
+    head.insert(
+        0,
+        soup.new_tag(
+            "meta",
+            attrs={
+                "name": _BROWSER_RENDER_SNAPSHOT_META_NAME,
+                "content": f"{_BROWSER_RENDER_SNAPSHOT_KIND}; frames-inlined",
+            },
+        ),
+    )
+    return str(soup)
 
 
 def _download_document_by_ranges(
@@ -1068,9 +1269,11 @@ def _extract_pdf_blocks(
         value = extraction_config.get(key)
         if value is not None and not isinstance(value, bool):
             raise ValueError(f"{key} must be true or false, not {value!r}")
-    # ocr_dpi is read only when OCR runs (force_ocr, or ocr on a page with no text
-    # layer); check it up front so a bad value fails every PDF extraction.
+    # ocr_dpi and ocr_orientation are read only when OCR runs (force_ocr, or ocr on a
+    # page with no text layer); check them up front so a bad value fails every PDF
+    # extraction.
     _pdf_ocr_dpi(extraction_config)
+    _pdf_ocr_orientation(extraction_config)
     markup = _pdf_amendment_markup_config(extraction_config)
     sort_blocks = extraction_config.get("sort_blocks") is True
     layered = markup is not None or sort_blocks
@@ -1169,7 +1372,11 @@ def _extract_pdf_blocks(
 # the page's thin horizontal rules and written with the GNU wdiff delimiters:
 # ``[-deleted text-]`` and ``{+inserted text+}``. Removing the delimiters gives
 # back exactly the page text that extraction without the markup would produce;
-# ``_pdf_check_layered_page_text`` checks that on every layered page.
+# ``_pdf_page_layered_text`` checks that on every marked page. The delimiters
+# are read left to right (``_amendment_markup_runs``): outside a run only an
+# opener is a delimiter, and inside a run only that run's closer is. Replacing
+# every occurrence of the four tokens is not the same: a struck run that ends
+# in a literal "[" reads ``[-[-]``.
 #
 # The classification is geometric: any thin horizontal rule at a strike or
 # underline offset from a text line marks it, so a table rule drawn just under a
@@ -1183,6 +1390,10 @@ _AMENDMENT_MARKUP_DELIMITERS = {
     _AMENDMENT_INSERTED: ("{+", "+}"),
 }
 _AMENDMENT_MARKUP_TOKENS = ("[-", "-]", "{+", "+}")
+_AMENDMENT_MARKUP_OPENERS = {
+    opener: state for state, (opener, _closer) in _AMENDMENT_MARKUP_DELIMITERS.items()
+}
+_AMENDMENT_MARKUP_OPENER = re.compile("|".join(map(re.escape, _AMENDMENT_MARKUP_OPENERS)))
 _AMENDMENT_MARKUP_NOTATION = {
     "notation": "wdiff",
     "deleted": "[-text-]",
@@ -1405,7 +1616,21 @@ def _pdf_page_layered_text(
     rendered = _render_amendment_markup(
         raw_text, states, typographic_underlines=markup.typographic_underlines
     )
-    if _strip_amendment_markup(rendered.text) != plain_text:
+    if rendered.delimiters_in_text:
+        # The raw text holds no delimiter, so the two characters were apart in it:
+        # normalizing drops the zero-width characters between them.
+        raise ValueError(
+            f"PDF page {page_number} text contains amendment markup delimiters "
+            f"{list(rendered.delimiters_in_text)} once its zero-width characters are "
+            "dropped; amendment_markup output would be ambiguous"
+        )
+    try:
+        stripped = _strip_amendment_markup(rendered.text)
+    except ValueError as error:
+        raise RuntimeError(
+            f"amendment markup of PDF page {page_number} cannot be read back: {error}"
+        ) from error
+    if stripped != plain_text:
         raise RuntimeError(f"amendment markup changed the text of PDF page {page_number}")
     for phrase, count in rendered.typographic_underlines_kept.items():
         if count:
@@ -1933,9 +2158,15 @@ class _RenderedAmendmentMarkup:
     inserted_runs: int
     typographic_underlines: dict[str, int]
     typographic_underlines_kept: dict[str, int]
+    # Delimiter tokens that the text itself spells inside one run or inside one
+    # stretch of plain text between runs. With any, the markup cannot be read back.
+    delimiters_in_text: tuple[str, ...] = ()
 
 
 _WORD_SEPARATOR = "separator"
+# Stands where a delimiter was written, in the copy of the output that is
+# searched for delimiters the text spells. It is in none of the four tokens.
+_AMENDMENT_MARKUP_BREAK = "\n"
 
 
 def _render_amendment_markup(
@@ -1957,6 +2188,11 @@ def _render_amendment_markup(
     name followed by a footnote digit. Every occurrence, overlapping ones
     included, is judged on the states before any phrase is
     applied, so the result does not depend on the order of the phrases.
+
+    ``delimiters_in_text`` lists the delimiter tokens that the text itself
+    spells inside one run or inside one stretch of plain text between runs.
+    Two characters with a delimiter written between them, such as an underlined
+    "[" before a plain "-" (``{+[+}-``), spell none.
     """
     kept = [
         (character, state)
@@ -1997,6 +2233,7 @@ def _render_amendment_markup(
     typographic_kept = dict.fromkeys(typographic_underlines, 0)
     counts = {_AMENDMENT_DELETED: 0, _AMENDMENT_INSERTED: 0}
     rendered: list[str] = []
+    rendered_stretches: list[str] = []
     for paragraph in paragraphs:
         paragraph_text = "".join(character for character, _state in paragraph)
         cleared: set[int] = set()
@@ -2017,14 +2254,18 @@ def _render_amendment_markup(
             if state == _AMENDMENT_INSERTED:
                 paragraph[position] = (character, None)
         out: list[str] = []
+        # The same characters with a break where each delimiter is written.
+        stretches: list[str] = []
         open_state: str | None = None
         for position, (character, state) in enumerate(paragraph):
             if state == _WORD_SEPARATOR:
                 next_state = paragraph[position + 1][1]
                 if open_state is not None and open_state != next_state:
                     out.append(_AMENDMENT_MARKUP_DELIMITERS[open_state][1])
+                    stretches.append(_AMENDMENT_MARKUP_BREAK)
                     open_state = None
                 out.append(character)
+                stretches.append(character)
                 continue
             if state != open_state:
                 if open_state is not None:
@@ -2032,17 +2273,24 @@ def _render_amendment_markup(
                 if state is not None:
                     out.append(_AMENDMENT_MARKUP_DELIMITERS[state][0])
                     counts[state] += 1
+                stretches.append(_AMENDMENT_MARKUP_BREAK)
                 open_state = state
             out.append(character)
+            stretches.append(character)
         if open_state is not None:
             out.append(_AMENDMENT_MARKUP_DELIMITERS[open_state][1])
         rendered.append("".join(out))
+        rendered_stretches.append("".join(stretches))
+    text_without_delimiters = _AMENDMENT_MARKUP_BREAK.join(rendered_stretches)
     return _RenderedAmendmentMarkup(
         text="\n\n".join(rendered),
         deleted_runs=counts[_AMENDMENT_DELETED],
         inserted_runs=counts[_AMENDMENT_INSERTED],
         typographic_underlines=typographic_counts,
         typographic_underlines_kept=typographic_kept,
+        delimiters_in_text=tuple(
+            token for token in _AMENDMENT_MARKUP_TOKENS if token in text_without_delimiters
+        ),
     )
 
 
@@ -2083,10 +2331,63 @@ def _typographic_underline_occurrence(
     return _AMENDMENT_INSERTED not in (before, after)
 
 
+def _amendment_markup_runs(text: str) -> list[tuple[str, str | None]]:
+    """Split text that ``_render_amendment_markup`` wrote into (text, state) runs.
+
+    The delimiters are read left to right. Outside a run only an opener, ``[-``
+    or ``{+``, is a delimiter; inside a run only that run's closer, ``-]`` or
+    ``+}``, is, and the first one ends the run. Removing every occurrence of
+    the four tokens instead misreads a run whose last character and its closer
+    make a token: a struck run ending in "[" is written ``[-[-]``, and an
+    underlined run ending in "{" is written ``{+{+}``. Maryland prints a
+    deletion in brackets and strikes the brackets where an amendment struck it
+    (2025 ch. 604, page 87: ``the budget bill [-[-]shall[-] MAY-] specify``).
+
+    In the markup of a page ``_pdf_page_layered_text`` accepts, plain text
+    between runs and the text of a run hold none of the four tokens: it refuses
+    a page whose markup has one there
+    (``_RenderedAmendmentMarkup.delimiters_in_text``). So this reads only such
+    text, and raises ``ValueError`` for a token there, a run left open or an
+    empty run. A page outside the marked range is plain text, not markup.
+    """
+    runs: list[tuple[str, str | None]] = []
+    position = 0
+    while True:
+        opener = _AMENDMENT_MARKUP_OPENER.search(text, position)
+        plain_end = len(text) if opener is None else opener.start()
+        _check_amendment_markup_run(text, position, plain_end, state=None)
+        if plain_end > position:
+            runs.append((text[position:plain_end], None))
+        if opener is None:
+            return runs
+        state = _AMENDMENT_MARKUP_OPENERS[opener.group()]
+        closer = _AMENDMENT_MARKUP_DELIMITERS[state][1]
+        end = text.find(closer, opener.end())
+        if end < 0:
+            raise ValueError(
+                f"amendment markup run opened at offset {opener.start()} is never closed"
+            )
+        if end == opener.end():
+            raise ValueError(f"amendment markup run at offset {opener.start()} is empty")
+        _check_amendment_markup_run(text, opener.end(), end, state=state)
+        runs.append((text[opener.end() : end], state))
+        position = end + len(closer)
+
+
+def _check_amendment_markup_run(text: str, start: int, end: int, *, state: str | None) -> None:
+    run = text[start:end]
+    found = [token for token in _AMENDMENT_MARKUP_TOKENS if token in run]
+    if found:
+        where = "outside a run" if state is None else f"inside a {state} run"
+        raise ValueError(
+            f"amendment markup has {found} {where} (offsets {start} to {end}); "
+            "markup that amendment_markup accepts has no delimiter there"
+        )
+
+
 def _strip_amendment_markup(text: str) -> str:
-    for token in _AMENDMENT_MARKUP_TOKENS:
-        text = text.replace(token, "")
-    return text
+    """Remove the delimiters ``_render_amendment_markup`` wrote (``_amendment_markup_runs``)."""
+    return "".join(run for run, _state in _amendment_markup_runs(text))
 
 
 _SINGLE_BLOCK_PDF_FILTER_KEYS = (
@@ -2259,6 +2560,9 @@ def _extract_labeled_pdf_section_blocks(
     normalize_parentheticals = bool(
         extraction.get("normalize_parenthetical_label_components", False)
     )
+    join_hyphens = extraction.get("join_line_end_hyphens", False)
+    if not isinstance(join_hyphens, bool):
+        raise ValueError("join_line_end_hyphens must be true or false")
     if heading_requires_bold:
         styled_lines = _filtered_pdf_styled_lines(content, extraction=extraction)
         lines = tuple((line, page) for line, page, _style in styled_lines)
@@ -2316,7 +2620,9 @@ def _extract_labeled_pdf_section_blocks(
         ):
             return
         pages = current_body_pages or [current_start_page]
-        body = _normalize_text("\n".join(current_body))
+        body = _normalize_text(
+            _join_line_end_hyphens(current_body) if join_hyphens else "\n".join(current_body)
+        )
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -3254,6 +3560,7 @@ def _filtered_pdf_styled_lines(
     page_header_patterns = _page_header_patterns(extraction)
     started = start_after_re is None
     lines: list[tuple[str, int, int]] = []
+    pages: list[tuple[int, tuple[_PdfLine, ...]]] = []
     with fitz.open(stream=content, filetype="pdf") as document:
         page_count = document.page_count
         for page_index, page in enumerate(document, start=1):
@@ -3261,16 +3568,21 @@ def _filtered_pdf_styled_lines(
                 continue
             if parsed_end_page is not None and page_index > parsed_end_page:
                 break
-            for line, style in _without_page_header(
-                _pdf_page_styled_lines(page, extraction=extraction), page_header_patterns
-            ):
-                if not line or _drop_pdf_line(line, drop_lines, drop_line_patterns):
-                    continue
-                if not started:
-                    if start_after_re is not None and start_after_re.search(line):
-                        started = True
-                    continue
-                lines.append((line, page_index, style))
+            pages.append(
+                (
+                    page_index,
+                    _without_page_header(
+                        _pdf_page_styled_lines(page, extraction=extraction), page_header_patterns
+                    ),
+                )
+            )
+    for page_index, kept in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
+        for line, style in kept:
+            if not started:
+                if start_after_re is not None and start_after_re.search(line):
+                    started = True
+                continue
+            lines.append((line, page_index, style))
     last_page = min(parsed_end_page or page_count, page_count)
     context = (
         f"PDF start_page {start_page} is beyond its {page_count} pages"
@@ -3366,30 +3678,36 @@ def _windowed_pdf_styled_lines(
     started: dict[int, bool] = {id(window): window.start_at_re is None for window in windows}
     stopped: dict[int, bool] = {id(window): False for window in windows}
     lines: list[tuple[str, int, int]] = []
+    pages: list[tuple[int, tuple[_PdfLine, ...]]] = []
     with fitz.open(stream=content, filetype="pdf") as document:
         page_count = document.page_count
         for page_index, page in enumerate(document, start=1):
             if page_index > last_page:
                 break
-            page_window = window_by_page.get(page_index)
-            if page_window is None or stopped[id(page_window)]:
+            if page_index in window_by_page:
+                pages.append(
+                    (
+                        page_index,
+                        _without_page_header(
+                            _pdf_page_styled_lines(page, extraction=extraction),
+                            page_header_patterns,
+                        ),
+                    )
+                )
+    for page_index, kept in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
+        page_window = window_by_page[page_index]
+        if stopped[id(page_window)]:
+            continue
+        for line, style in kept:
+            if not started[id(page_window)]:
+                if page_window.start_at_re is not None and page_window.start_at_re.search(line):
+                    started[id(page_window)] = True
+                    lines.append((line, page_index, style))
                 continue
-            for line, style in _without_page_header(
-                _pdf_page_styled_lines(page, extraction=extraction), page_header_patterns
-            ):
-                if not line or _drop_pdf_line(line, drop_lines, drop_line_patterns):
-                    continue
-                if not started[id(page_window)]:
-                    if page_window.start_at_re is not None and page_window.start_at_re.search(
-                        line
-                    ):
-                        started[id(page_window)] = True
-                        lines.append((line, page_index, style))
-                    continue
-                if page_window.stop_at_re is not None and page_window.stop_at_re.search(line):
-                    stopped[id(page_window)] = True
-                    break
-                lines.append((line, page_index, style))
+            if page_window.stop_at_re is not None and page_window.stop_at_re.search(line):
+                stopped[id(page_window)] = True
+                break
+            lines.append((line, page_index, style))
     for window in windows:
         if window.start_at_re is not None and not started[id(window)]:
             raise ValueError(
@@ -3399,12 +3717,27 @@ def _windowed_pdf_styled_lines(
     return tuple(lines)
 
 
-def _pdf_page_styled_lines(
-    page: Any, *, extraction: dict[str, Any]
-) -> tuple[tuple[str, int], ...]:
-    """Pair the normal PDF text stream with first-span font flags by occurrence."""
+class _PdfLine(NamedTuple):
+    """One line of a PDF page's text stream, with its font flags and its place on the page."""
+
+    text: str
+    style: int
+    # Top and bottom of the line on the page. None when the page's dict output
+    # has no left-to-right line with this text: OCR text, or rotated text.
+    extent: tuple[float, float] | None
+
+
+def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_PdfLine, ...]:
+    """Pair the normal PDF text stream with the dict output's lines by occurrence.
+
+    A text-stream line takes the first-span font flags and the vertical extent
+    of the dict output's line with the same text and occurrence. The extent is
+    left unknown for every line of a text that the two outputs hold a different
+    number of times: their lines are split differently there, so the k-th
+    occurrences need not be the same line.
+    """
     text_replacements = _text_replacements(extraction)
-    styles: dict[str, list[int]] = {}
+    placements: dict[str, list[tuple[int, tuple[float, float] | None]]] = {}
     if not extraction.get("force_ocr"):
         page_dict = page.get_text(
             "dict",
@@ -3423,22 +3756,44 @@ def _pdf_page_styled_lines(
                 text = "".join(str(span.get("text", "")) for span in spans)
                 text = _normalize_text(_replace_text(text, text_replacements))
                 if text:
-                    styles.setdefault(text, []).append(
-                        int(first_span.get("flags", 0))
+                    placements.setdefault(text, []).append(
+                        (int(first_span.get("flags", 0)), _pdf_line_extent(line))
                     )
 
+    stream = [
+        line
+        for line in (
+            _normalize_text(raw_line)
+            for raw_line in _pdf_page_text(page, extraction=extraction).splitlines()
+        )
+        if line
+    ]
+    counts = Counter(stream)
     occurrences: dict[str, int] = {}
-    lines: list[tuple[str, int]] = []
-    for raw_line in _pdf_page_text(page, extraction=extraction).splitlines():
-        line = _normalize_text(raw_line)
-        if not line:
-            continue
+    lines: list[_PdfLine] = []
+    for line in stream:
         occurrence = occurrences.get(line, 0)
         occurrences[line] = occurrence + 1
-        line_styles = styles.get(line, ())
-        style = line_styles[occurrence] if occurrence < len(line_styles) else 0
-        lines.append((line, style))
+        line_placements = placements.get(line, ())
+        style, extent = (
+            line_placements[occurrence] if occurrence < len(line_placements) else (0, None)
+        )
+        if len(line_placements) != counts[line]:
+            extent = None
+        lines.append(_PdfLine(line, style, extent))
     return tuple(lines)
+
+
+def _pdf_line_extent(line: dict[str, Any]) -> tuple[float, float] | None:
+    """The top and bottom of a dict-output line that runs left to right, else None.
+
+    Rows and margins are horizontal bands, which mean nothing for rotated text.
+    """
+    direction = line.get("dir") or (1.0, 0.0)
+    bbox = line.get("bbox")
+    if bbox is None or float(direction[0]) <= 0 or abs(float(direction[1])) > 0.02:
+        return None
+    return (float(bbox[1]), float(bbox[3]))
 
 
 def _pdf_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
@@ -5005,39 +5360,360 @@ def _pdf_ocr_dpi(extraction: dict[str, Any]) -> int:
     return _positive_int(extraction.get("ocr_dpi"), key="ocr_dpi", default=200, noun="DPI")
 
 
+def _pdf_ocr_orientation(extraction: dict[str, Any]) -> bool:
+    value = extraction.get("ocr_orientation", False)
+    if not isinstance(value, bool):
+        raise ValueError(f"ocr_orientation must be true or false, not {value!r}")
+    return value
+
+
 def _ocr_pdf_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
     """Extract text from an image-only PDF page using the local Tesseract CLI."""
     if not shutil.which("tesseract"):
         raise RuntimeError("PDF OCR extraction requires tesseract on PATH")
 
     dpi = _pdf_ocr_dpi(extraction)
+    # Render with PyMuPDF's target-DPI rasterizer rather than an
+    # equivalent zoom matrix. On some scanned legal PDFs the matrix path
+    # anti-aliases faint interior table cells into illegibility (e.g. the
+    # Ghana Act 1111 rate table dropped its 10%/17.5% band cells), while
+    # the dpi= rasterizer preserves them, yielding faithful OCR.
+    pixmap = page.get_pixmap(dpi=dpi, alpha=False)
+    return _ocr_pixmap_text(pixmap, extraction=extraction)
+
+
+def _ocr_pixmap_text(pixmap: Any, *, extraction: dict[str, Any]) -> str:
+    """Read a rendered page, optionally trying Tesseract's proposed orientation.
+
+    With orientation off (the default), upright, or undecided, use the original
+    image and command. Otherwise try the proposed turn, then the opposite if a
+    quarter turn was rejected. Detection requires the osd model. See
+    _turned_read_is_better for the limits of the comparison.
+    """
     language = str(extraction.get("ocr_language") or "eng")
     page_segmentation_mode = extraction.get("ocr_psm")
-
     with tempfile.TemporaryDirectory(prefix="axiom-pdf-ocr-") as temp_dir:
         image_path = Path(temp_dir) / "page.png"
-        # Render with PyMuPDF's target-DPI rasterizer rather than an
-        # equivalent zoom matrix. On some scanned legal PDFs the matrix path
-        # anti-aliases faint interior table cells into illegibility (e.g. the
-        # Ghana Act 1111 rate table dropped its 10%/17.5% band cells), while
-        # the dpi= rasterizer preserves them, yielding faithful OCR.
-        pixmap = page.get_pixmap(dpi=dpi, alpha=False)
         pixmap.save(str(image_path))
+        turn = _tesseract_page_turn(image_path) if _pdf_ocr_orientation(extraction) else 0
+        if not turn:
+            return _tesseract_text(image_path, language, page_segmentation_mode)
+        rendered = _tesseract_read(image_path, language, page_segmentation_mode)
+        candidates = (turn, (turn + 180) % 360) if turn in (90, 270) else (turn,)
+        for candidate in candidates:
+            turned_path = Path(temp_dir) / f"turned-{candidate}.png"
+            _rotate_pixmap_clockwise(pixmap, candidate).save(str(turned_path))
+            turned = _tesseract_read(turned_path, language, page_segmentation_mode)
+            if _turned_read_is_better(
+                turned, rendered, degrees=candidate, width=pixmap.width, height=pixmap.height
+            ):
+                return turned.text
+        return rendered.text
 
-        command = ["tesseract", str(image_path), "stdout", "-l", language]
-        if page_segmentation_mode is not None:
-            command.extend(["--psm", str(page_segmentation_mode)])
-        result = subprocess.run(
-            command,
-            check=False,
-            capture_output=True,
-            encoding="utf-8",
-            errors="replace",
-        )
-        if result.returncode != 0:
-            message = result.stderr.strip() or result.stdout.strip()
-            raise RuntimeError(f"PDF OCR extraction failed: {message}")
-        return result.stdout
+
+def _tesseract_command(
+    image_path: Path, output: str, language: str, page_segmentation_mode: Any
+) -> list[str]:
+    command = ["tesseract", str(image_path), output, "-l", language]
+    if page_segmentation_mode is not None:
+        command.extend(["--psm", str(page_segmentation_mode)])
+    return command
+
+
+def _run_tesseract(command: list[str]) -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        command,
+        check=False,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    if result.returncode != 0:
+        message = result.stderr.strip() or result.stdout.strip()
+        raise RuntimeError(f"PDF OCR extraction failed: {message}")
+    return result
+
+
+def _tesseract_text(image_path: Path, language: str, page_segmentation_mode: Any) -> str:
+    command = _tesseract_command(image_path, "stdout", language, page_segmentation_mode)
+    return _run_tesseract(command).stdout
+
+
+class _TesseractWord(NamedTuple):
+    text: str
+    confidence: float
+    line: tuple[int, int, int, int]  # page, block, paragraph, line
+    box: tuple[int, int, int, int]  # left, top, right, bottom (exclusive)
+
+
+@dataclass(frozen=True)
+class _TesseractRead:
+    text: str
+    words: tuple[_TesseractWord, ...]
+
+
+def _tesseract_read(
+    image_path: Path, language: str, page_segmentation_mode: Any
+) -> _TesseractRead:
+    """The page's text, as ``_tesseract_text`` reads it, with word locations and confidence.
+
+    One Tesseract run writes the ``txt`` and ``tsv`` outputs of a single recognition; the
+    ``txt`` output is the text the ``stdout`` read prints.
+    """
+    base = image_path.with_suffix("")
+    command = _tesseract_command(image_path, str(base), language, page_segmentation_mode)
+    _run_tesseract([*command, "txt", "tsv"])
+    text = base.with_suffix(".txt").read_bytes().decode("utf-8", errors="replace")
+    tsv = base.with_suffix(".tsv").read_bytes().decode("utf-8", errors="replace")
+    return _TesseractRead(text=text, words=_tsv_words(tsv))
+
+
+def _tsv_words(tsv: str) -> tuple[_TesseractWord, ...]:
+    """Keep only Tesseract's level 5 rows with text."""
+    words = []
+    for row in tsv.splitlines()[1:]:
+        cells = row.split("\t", 11)
+        if len(cells) == 12 and cells[0] == "5" and cells[11].strip():
+            page, block, paragraph, line = map(int, cells[1:5])
+            x, y, width, height = map(int, cells[6:10])
+            words.append(
+                _TesseractWord(
+                    cells[11], float(cells[10]), (page, block, paragraph, line),
+                    (x, y, x + width, y + height),
+                )
+            )
+    return tuple(words)
+
+
+# Orientation detection reports "Rotate: R", the clockwise turn in degrees that makes the
+# page upright. It declines a page with fewer characters than it samples by default ("Too
+# few characters"); such a page is judged again from as few as
+# _OSD_SPARSE_MIN_CHARACTERS characters (a sideways slide holds a few dozen), and read as
+# rendered if detection still declines. Any other failure (osd.traineddata missing) stops
+# extraction.
+_TESSERACT_TURN_RE = re.compile(r"^Rotate:\s*(\d+)\s*$", re.MULTILINE)
+# Tesseract 5.5.3 prints the first line once on a blank page and sometimes
+# twice on a sparse page. Any other diagnostic must stop extraction.
+_TESSERACT_TOO_FEW_CHARACTERS = (
+    "Too few characters. Skipping this page\nError during processing.\n",
+    "Too few characters. Skipping this page\n"
+    "Too few characters. Skipping this page\nError during processing.\n",
+)
+_OSD_SPARSE_MIN_CHARACTERS = 10
+
+
+def _tesseract_page_turn(image_path: Path) -> int:
+    """The clockwise turn (0, 90, 180 or 270) Tesseract's OSD proposes for the page image."""
+    turn = _tesseract_osd_turn(image_path, min_characters=None)
+    if turn is None:
+        turn = _tesseract_osd_turn(image_path, min_characters=_OSD_SPARSE_MIN_CHARACTERS)
+    return turn or 0
+
+
+def _tesseract_osd_turn(image_path: Path, *, min_characters: int | None) -> int | None:
+    """One OSD run: the proposed clockwise turn, or None when detection declines the page."""
+    command = ["tesseract", str(image_path), "stdout", "--psm", "0"]
+    if min_characters is not None:
+        command.extend(["-c", f"min_characters_to_try={min_characters}"])
+    result = subprocess.run(
+        command,
+        check=False,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    )
+    match = _TESSERACT_TURN_RE.search(result.stdout)
+    if result.returncode == 0 and match:
+        turn = int(match.group(1))
+        if turn not in (0, 90, 180, 270):
+            raise RuntimeError(f"PDF OCR orientation detection gave Rotate: {turn}")
+        return turn
+    if result.returncode == 1 and not result.stdout and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS:
+        return None
+    message = result.stderr.strip() or result.stdout.strip()
+    raise RuntimeError(f"PDF OCR orientation detection failed: {message}")
+
+
+_OCR_CONFIDENT_WORD = 70.0
+_OCR_TURN_MIN_RATIO = 1.5
+_OCR_TURN_MIN_GAIN = 3
+
+
+def _rendered_box(
+    box: tuple[int, int, int, int], degrees: int, width: int, height: int
+) -> tuple[int, int, int, int]:
+    """Undo the clockwise turn on pixel edges, using the original page dimensions."""
+    left, top, right, bottom = box
+    if degrees == 90:
+        return top, height - right, bottom, height - left
+    if degrees == 180:
+        return width - right, height - bottom, width - left, height - top
+    if degrees == 270:
+        return width - bottom, left, width - top, right
+    raise ValueError(f"Unexpected page turn: {degrees}")
+
+
+def _word_is_covered(word: _TesseractWord, candidates: list[_TesseractWord]) -> bool:
+    left, top, right, bottom = word.box
+    area = (right - left) * (bottom - top)
+    numeric = any(c.isdigit() for c in word.text)
+    for candidate in candidates:
+        x0, y0, x1, y1 = candidate.box
+        dx = min(right, x1) - max(left, x0)
+        dy = min(bottom, y1) - max(top, y0)
+        if dx <= 0 or dy <= 0 or (numeric and candidate.text != word.text):
+            continue
+        # Count a single box, never a sum of overlapping slivers. Normally
+        # require half the area. Even a wholly contained word can be narrower
+        # after a turn (the paragraph test's 20x20 "Y" becomes an 8x20 "A").
+        contained = dx == x1 - x0 and dy == y1 - y0
+        if dx * dy >= area * (0.4 if contained else 0.5):
+            return True
+    return False
+
+
+def _box_is_tall(word: _TesseractWord) -> bool:
+    left, top, right, bottom = word.box
+    return bottom - top > right - left
+
+
+def _is_ocr_fragment(word: _TesseractWord) -> bool:
+    """A possible misread on a line already identified as sideways."""
+    digits = sum(c.isdigit() for c in word.text)
+    if _box_is_tall(word):
+        # A sideways "(96" can be "98)" but keep the three-digit safeguard.
+        return digits < 3
+    return digits <= 1 and sum(c.isalpha() for c in word.text) <= 2
+
+
+def _line_is_preserved(
+    line: list[_TesseractWord], mapped: list[_TesseractWord], degrees: int
+) -> bool:
+    """Check disputed words against the evidence on their own rendered line."""
+    hits = [w for w in line if w.confidence >= _OCR_CONFIDENT_WORD]
+    missed = [w for w in hits if not _word_is_covered(w, mapped)]
+    if not missed:
+        return True
+
+    quarter_turn = degrees != 180 and len(line) > 1
+    if len(hits) == 1:
+        word = hits[0]
+        if not any(c.isdigit() for c in word.text) and (
+            sum(c.isalpha() for c in word.text) <= 2 or (quarter_turn and _box_is_tall(word))
+        ):
+            return True
+
+    # A column of upright labels can also share an x-coordinate but no
+    # row. Require a tall majority across the entire line, including words
+    # below the confidence threshold, before discounting multiple labels.
+    if quarter_turn:
+        x0, y0, x1, y1 = zip(*(w.box for w in line), strict=True)
+        stacked = max(x0) < min(x1) and max(y0) >= min(y1)
+        if stacked:
+            # Chart borders can produce a single letter plus punctuation
+            # ("J" and a backslash). Those still form one isolated fragment.
+            text = "".join(w.text for w in line)
+            if not any(c.isdigit() for c in text) and sum(c.isalpha() for c in text) <= 1:
+                return True
+            sideways = 2 * sum(_box_is_tall(w) for w in line) > len(line)
+            if sideways and all(_is_ocr_fragment(w) for w in missed):
+                return True
+
+    # A well-read line keeps the original box and number protections. This
+    # includes a standalone number, even if a table elsewhere improves.
+    if 2 * len(hits) > len(line):
+        return False
+
+    # Use even the low-confidence words to locate the whole line. An inverted
+    # number can read confidently both ways, but its neighbours usually don't.
+    left = min(w.box[0] for w in line)
+    top = min(w.box[1] for w in line)
+    right = max(w.box[2] for w in line)
+    bottom = max(w.box[3] for w in line)
+    local = sum(
+        left <= (x0 + x1) / 2 < right and top <= (y0 + y1) / 2 < bottom
+        for x0, y0, x1, y1 in (w.box for w in mapped)
+    )
+    return local > len(hits)
+
+
+def _turned_read_is_better(
+    turned: _TesseractRead, rendered: _TesseractRead, *, degrees: int, width: int, height: int
+) -> bool:
+    """Require a page-wide gain and check for losses on individual lines.
+
+    At confidence >= 70, require at least 1.5 times as many words and at least
+    three more. Coverage of a token containing any digit requires identical
+    text. On lines at most half confident, a local gain can resolve a miss.
+
+    Allow an isolated nonnumeric fragment, including a single letter among
+    punctuation in a stack. For a quarter turn to discard multiple words,
+    their line must share a column but no row, and a strict majority of all
+    its boxes must be taller than wide. Each miss must have at most one digit
+    and two letters, or be tall with fewer than three digits.
+
+    Confidence and location cannot establish spelling. Weak lines and isolated
+    fragments can still lose real text, and confident junk can block a turn.
+    """
+    original = [w for w in rendered.words if w.confidence >= _OCR_CONFIDENT_WORD]
+    confident = [w for w in turned.words if w.confidence >= _OCR_CONFIDENT_WORD]
+    if (
+        len(confident) < _OCR_TURN_MIN_RATIO * len(original)
+        or len(confident) < len(original) + _OCR_TURN_MIN_GAIN
+    ):
+        return False
+
+    mapped = [
+        w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident
+    ]
+    lines: dict[tuple[int, int, int, int], list[_TesseractWord]] = {}
+    for word in rendered.words:
+        lines.setdefault(word.line, []).append(word)
+    return all(_line_is_preserved(line, mapped, degrees) for line in lines.values())
+
+
+def _rotate_pixmap_clockwise(pixmap: Any, degrees: int) -> Any:
+    """The pixmap turned clockwise by 90, 180 or 270 degrees: an exact pixel permutation.
+
+    Output pixel (x, y) is input pixel (y, height-1-x) for 90 degrees, (width-1-x,
+    height-1-y) for 180 and (width-1-y, x) for 270, with every channel byte carried over
+    unchanged and the resolution kept, so turning by 360 degrees less the angle undoes the
+    turn and Tesseract sees exactly the pixels of the page scanned upright.
+    """
+    if degrees not in (90, 180, 270):
+        raise ValueError(f"page turn must be 90, 180 or 270 degrees, not {degrees!r}")
+    if pixmap.alpha:
+        raise ValueError("page turn needs a pixmap without alpha")
+    channels, width, height, stride = pixmap.n, pixmap.width, pixmap.height, pixmap.stride
+    samples = pixmap.samples
+    out = bytearray(width * height * channels)
+    if degrees == 180:
+        row_bytes = width * channels
+        for row in range(height):
+            source = samples[(height - 1 - row) * stride : (height - 1 - row) * stride + row_bytes]
+            for channel in range(channels):
+                out[row * row_bytes + channel : (row + 1) * row_bytes : channels] = source[
+                    channel::channels
+                ][::-1]
+        new_width, new_height = width, height
+    else:
+        new_width, new_height = height, width
+        row_bytes = new_width * channels
+        for row in range(new_height):
+            # 90: output row r is input column r read bottom to top; 270: output row r is
+            # input column width-1-r read top to bottom.
+            column = row if degrees == 90 else width - 1 - row
+            for channel in range(channels):
+                values = samples[column * channels + channel :: stride][:height]
+                out[row * row_bytes + channel : (row + 1) * row_bytes : channels] = (
+                    values[::-1] if degrees == 90 else values
+                )
+    turned = fitz.Pixmap(pixmap.colorspace, new_width, new_height, bytes(out), False)
+    if degrees == 180:
+        turned.set_dpi(pixmap.xres, pixmap.yres)
+    else:
+        turned.set_dpi(pixmap.yres, pixmap.xres)
+    return turned
 
 
 _NUMBERED_SECTION_START_RE = re.compile(
@@ -5072,31 +5748,140 @@ def _page_header_patterns(extraction: dict[str, Any]) -> tuple[re.Pattern[str], 
     return tuple(re.compile(pattern) for pattern in raw)
 
 
-def _without_page_header(
-    page_lines: tuple[tuple[str, int], ...], patterns: tuple[re.Pattern[str], ...]
-) -> tuple[tuple[str, int], ...]:
+def _without_page_header[PageLine: tuple[Any, ...]](
+    page_lines: tuple[PageLine, ...], patterns: tuple[re.Pattern[str], ...]
+) -> tuple[PageLine, ...]:
     """Drop one page's running header, by position rather than by content.
 
     ``page_header_patterns`` lists the header's lines in order: the page's
     k-th line is dropped when it fully matches the k-th pattern and every
     line above it was dropped. The first mismatch ends the header, so a page
-    whose top does not look like the header loses nothing. Unlike
-    ``drop_line_patterns``, which drops a matching line anywhere, this can
-    remove a bare page number without removing the same number printed as a
-    table cell further down the page.
+    whose top does not look like the header loses nothing. Position here is
+    the line's place in the text stream, not on the page: it removes a page
+    number the stream emits with the header even where nothing else marks it
+    as one (``drop_line_patterns`` drops a bare number only where a page
+    number prints; see ``_kept_pdf_lines_by_page``).
 
     The header is matched on the page's lines as extracted, before
     ``drop_lines`` and ``drop_line_patterns`` run: a line those filters would
     remove still counts as a line, so list it here if it sits inside the
     header. Each pattern must match its whole line (``fullmatch``), where
-    ``drop_line_patterns`` uses ``search``.
+    ``drop_line_patterns`` uses ``search``. Each page line is a tuple whose
+    first item is its text.
     """
     header_length = 0
-    for (line, _style), pattern in zip(page_lines, patterns, strict=False):
-        if pattern.fullmatch(line) is None:
+    for page_line, pattern in zip(page_lines, patterns, strict=False):
+        if pattern.fullmatch(page_line[0]) is None:
             break
         header_length += 1
     return page_lines[header_length:]
+
+
+# A line that is only digits, as a page number prints.
+_BARE_NUMBER_LINE = re.compile(r"\d+")
+
+
+# A page number prints in the same place page after page. A matched bare
+# number lies in that place when matched bare numbers sit within this many
+# points of its vertical centre on at least this share of the document's pages
+# with text, and on at least two of them.
+_PAGE_NUMBER_SLOT_TOLERANCE = 3.0
+_PAGE_NUMBER_SLOT_SHARE = 0.3
+
+
+def _kept_pdf_lines_by_page(
+    pages: Sequence[tuple[int, tuple[_PdfLine, ...]]],
+    drop_lines: set[str],
+    drop_line_patterns: tuple[re.Pattern[str], ...],
+) -> list[tuple[int, tuple[tuple[str, int], ...]]]:
+    """Apply ``drop_lines`` and ``drop_line_patterns`` to a document's pages.
+
+    A line either filter matches is dropped, except a bare number (a line of
+    digits only): that is dropped only where a page number prints, so a table
+    cell, list number or citation title that a page-number pattern matches
+    stays. A bare number prints where a page number does when either
+
+    - it lies in its page's margin: no line the filters keep shares its row,
+      and every kept line lies below it, or every one lies above it (two lines
+      share a row when either one's vertical centre falls within the other's
+      height); or
+    - it lies in the document's page-number slot: matched bare numbers sit at
+      the same height (within ``_PAGE_NUMBER_SLOT_TOLERANCE`` points) on at
+      least ``_PAGE_NUMBER_SLOT_SHARE`` of the pages with text, and on two or
+      more. This catches a page number printed beside running-header text the
+      filters keep, which the margin test reads as body text.
+
+    Position decides, not the value, so a bare number with no kept text above
+    it (or below it) and none on its row still goes, as a page number would;
+    ``page_header_patterns`` can drop header lines by their place in the text
+    stream instead. A bare number the page cannot place (OCR text, text that
+    does not run left to right) is dropped as before.
+    """
+    matched_pages: list[tuple[int, tuple[_PdfLine, ...], tuple[bool, ...]]] = []
+    bare_centres: list[tuple[int, float]] = []
+    for page_index, page_lines in pages:
+        matched = tuple(
+            not line.text or _drop_pdf_line(line.text, drop_lines, drop_line_patterns)
+            for line in page_lines
+        )
+        matched_pages.append((page_index, page_lines, matched))
+        bare_centres.extend(
+            (page_index, (line.extent[0] + line.extent[1]) / 2)
+            for line, dropped in zip(page_lines, matched, strict=True)
+            if dropped and line.extent is not None and _BARE_NUMBER_LINE.fullmatch(line.text)
+        )
+    pages_with_text = sum(1 for _page_index, page_lines in pages if page_lines)
+    slot_pages = max(2, math.ceil(_PAGE_NUMBER_SLOT_SHARE * pages_with_text))
+
+    def in_page_number_slot(extent: tuple[float, float]) -> bool:
+        centre = (extent[0] + extent[1]) / 2
+        nearby = {
+            page_index
+            for page_index, other in bare_centres
+            if abs(other - centre) <= _PAGE_NUMBER_SLOT_TOLERANCE
+        }
+        return len(nearby) >= slot_pages
+
+    kept_pages: list[tuple[int, tuple[tuple[str, int], ...]]] = []
+    for page_index, page_lines, matched in matched_pages:
+        body = tuple(
+            line.extent
+            for line, dropped in zip(page_lines, matched, strict=True)
+            if not dropped and line.extent is not None
+        )
+        kept = tuple(
+            (line.text, line.style)
+            for line, dropped in zip(page_lines, matched, strict=True)
+            if not dropped
+            or (
+                line.extent is not None
+                and _BARE_NUMBER_LINE.fullmatch(line.text) is not None
+                and not _in_pdf_page_margin(line.extent, body)
+                and not in_page_number_slot(line.extent)
+            )
+        )
+        kept_pages.append((page_index, kept))
+    return kept_pages
+
+
+def _in_pdf_page_margin(extent: tuple[float, float], body: tuple[tuple[float, float], ...]) -> bool:
+    """Whether a line shares no row with the body lines and has all of them on one side."""
+    centre = (extent[0] + extent[1]) / 2
+    above = below = False
+    for other in body:
+        if _same_pdf_row(extent, other):
+            return False
+        if (other[0] + other[1]) / 2 < centre:
+            above = True
+        else:
+            below = True
+    return not (above and below)
+
+
+def _same_pdf_row(first: tuple[float, float], second: tuple[float, float]) -> bool:
+    first_centre = (first[0] + first[1]) / 2
+    second_centre = (second[0] + second[1]) / 2
+    return first[0] <= second_centre <= first[1] or second[0] <= first_centre <= second[1]
 
 
 def _drop_pdf_line(
@@ -5202,6 +5987,9 @@ def _extract_html_blocks(
             node.decompose()
     root = _html_content_root(soup, extraction=extraction)
     title = _document_title(soup) or fallback_title
+    if (extraction or {}).get("html_use_manifest_title") and fallback_title:
+        # Pages whose <title> and h1 are site chrome (for example a portal name).
+        title = fallback_title
     if (extraction or {}).get("segmentation") == "anchor_range":
         return _extract_anchor_range_html_blocks(
             root,
@@ -6046,12 +6834,45 @@ def _html_content_root(soup: BeautifulSoup, *, extraction: dict[str, Any] | None
     selector = (extraction or {}).get("html_content_selector") or (extraction or {}).get(
         "content_selector"
     )
+    listed = (extraction or {}).get("html_content_selector")
+    if isinstance(listed, list):
+        return _html_joined_content_root(soup, tuple(str(item) for item in listed))
     if selector is not None:
         root = soup.select_one(str(selector))
         if isinstance(root, Tag):
             return root
         raise ValueError(f"html content selector did not match: {selector!r}")
     return _main_content(soup)
+
+
+def _html_joined_content_root(soup: BeautifulSoup, selectors: tuple[str, ...]) -> Tag:
+    """Join every element a list of content selectors matches into one root.
+
+    A list ``html_content_selector`` names content that sits in separate parts
+    of a page (for example the rule text and source note frames a rendered
+    snapshot inlines). Each selector must match; matches keep document order,
+    and a match inside another match is not added twice.
+    """
+    if not selectors:
+        raise ValueError("html content selector list must not be empty")
+    matched: set[int] = set()
+    for selector in selectors:
+        nodes = soup.select(selector)
+        if not nodes:
+            raise ValueError(f"html content selector did not match: {selector!r}")
+        matched.update(id(node) for node in nodes)
+    ordered: list[Tag] = []
+    for node in soup.descendants:
+        if not isinstance(node, Tag) or id(node) not in matched:
+            continue
+        if any(_html_node_contains(outer, node) for outer in ordered):
+            continue
+        ordered.append(node)
+    # Copies leave the page itself whole, so the document title still reads it.
+    root = soup.new_tag("div")
+    for node in ordered:
+        root.append(copy(node))
+    return root
 
 
 _HTML_DEFAULT_DROP_SELECTORS = (
@@ -6507,6 +7328,9 @@ def _source_metadata(
             "block_count": block_count,
         }
     )
+    if (source.request or {}).get("browser_render"):
+        # The snapshot is the DOM a headless browser rendered, not served bytes.
+        metadata["snapshot_kind"] = _BROWSER_RENDER_SNAPSHOT_KIND
     return metadata
 
 
@@ -6578,6 +7402,36 @@ def _date_text(value: date | str | None, fallback: str) -> str:
     if isinstance(value, date):
         return value.isoformat()
     return value
+
+
+_LINE_END_HYPHEN_RE = re.compile(r"[A-Za-z0-9]-$")
+_LINE_START_WORD_RE = re.compile(r"^[A-Za-z0-9]")
+
+
+def _join_line_end_hyphens(lines: list[str]) -> str:
+    """Join PDF lines, closing up a hyphen that ends a line before the next word.
+
+    Opt-in (``join_line_end_hyphens: true``, PDF ``labeled_sections``). A
+    line that ends in a letter or digit and an ASCII hyphen-minus, followed by
+    a line that starts with a letter or digit, joins the next line with no
+    space and keeps the hyphen ("eighty-" + "five" -> "eighty-five"). The
+    hyphen is kept because a text layer that prints U+002D does not tell a
+    soft hyphen from a hard one, and the compounds these documents break
+    ("re-determination", "26.5-4-102") need it. A hyphen-space inside a line,
+    and every other line break, are left as they are.
+    """
+    joined: list[str] = []
+    for line in lines:
+        stripped = line.rstrip()
+        if (
+            joined
+            and _LINE_END_HYPHEN_RE.search(joined[-1])
+            and _LINE_START_WORD_RE.match(stripped.lstrip())
+        ):
+            joined[-1] = joined[-1] + stripped.lstrip()
+        else:
+            joined.append(stripped)
+    return "\n".join(joined)
 
 
 def _normalize_text(text: str) -> str:

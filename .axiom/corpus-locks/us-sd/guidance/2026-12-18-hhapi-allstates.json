@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sd",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-sd/guidance/2026-12-18-hhapi-allstates.json", "sha256": "fec6b45d5a4d286a50b9ed2b1f665c3161ca1075be8fbadbf3569fe4ce9855b5", "size": 326},
+    {"path": "data/corpus/inventory/us-sd/guidance/2026-12-18-hhapi-allstates.json", "sha256": "e8c9c96348f20a241c0173c60d067dc85e9ecd075d1ff1b5aaf82dc898a255b4", "size": 2130},
+    {"path": "data/corpus/provisions/us-sd/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "a73ca61c51854405b6d219d6da87f4938b8f002f8064fdeef9718aa145200c19", "size": 5593},
+    {"path": "data/corpus/sources/us-sd/guidance/2026-12-18-hhapi-allstates/official-documents/us-sd-guidance-doe-hb1082-faqs.pdf", "sha256": "f6fd2e5b5e6f7d75a294e03bca6af7616a0cabee080295ad99b21284135db603", "size": 249128}
+  ]
+}

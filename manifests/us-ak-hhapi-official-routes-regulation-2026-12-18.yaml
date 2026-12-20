@@ -1,0 +1,83 @@
+# Household-API partner demand gaps: official free copies that replace secondary or blocked copies on the outreach list. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-official-routes
+documents:
+- source_id: us-ak-regulation-aac-7-aac-100.400
+  jurisdiction: us-ak
+  document_class: regulation
+  title: '7 AAC 100.400: Income limits (Adult Public Assistance)'
+  source_url: https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.100.400&secEnd=7.100.400
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ak/regulation/aac/7-aac-100.400
+  metadata:
+    primary_source: true
+    source_authority: Alaska State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: official replacement for a secondary or blocked copy on the household-API outreach list
+    cited_url: https://law.cornell.edu/regulations/alaska/7-aac-100.400
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+  extraction:
+    html_content_selector: .statute
+- source_id: us-ak-regulation-aac-7-aac-100.410
+  jurisdiction: us-ak
+  document_class: regulation
+  title: '7 AAC 100.410: Countable income'
+  source_url: https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.100.410&secEnd=7.100.410
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ak/regulation/aac/7-aac-100.410
+  metadata:
+    primary_source: true
+    source_authority: Alaska State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: official replacement for a secondary or blocked copy on the household-API outreach list
+    cited_url: https://law.cornell.edu/regulations/alaska/7-aac-100.410
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+  extraction:
+    html_content_selector: .statute
+- source_id: us-ak-regulation-aac-7-aac-40.230
+  jurisdiction: us-ak
+  document_class: regulation
+  title: '7 AAC 40.230: Need standards'
+  source_url: https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.40.230&secEnd=7.40.230
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ak/regulation/aac/7-aac-40.230
+  metadata:
+    primary_source: true
+    source_authority: Alaska State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: official replacement for a secondary or blocked copy on the household-API outreach list
+    cited_url: https://law.cornell.edu/regulations/alaska/7-aac-40.230
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+  extraction:
+    html_content_selector: .statute
+- source_id: us-ak-regulation-aac-7-aac-40.310
+  jurisdiction: us-ak
+  document_class: regulation
+  title: '7 AAC 40.310: Income'
+  source_url: https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.40.310&secEnd=7.40.310
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ak/regulation/aac/7-aac-40.310
+  metadata:
+    primary_source: true
+    source_authority: Alaska State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: official replacement for a secondary or blocked copy on the household-API outreach list
+    cited_url: https://law.cornell.edu/regulations/alaska/7-aac-40.310
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+  extraction:
+    html_content_selector: .statute

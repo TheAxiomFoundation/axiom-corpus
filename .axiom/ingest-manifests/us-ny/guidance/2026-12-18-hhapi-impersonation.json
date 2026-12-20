@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "ae221e76482506c894b2d35a76b427b1ae368122113732e8c5812d29280497a2"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "db0eaf8e6aa6aa856f6f06ef157b5b2cf79783a8616c86e498d046bdc0ea9273"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/guidance/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "4909d169617f8ba5f7a6a6dfc82943f7c03aac3c0badd0526ba33f462b88b163"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-22ma01-att1.pdf",
+      "sha256": "6b7a97a5c6c48c9342fadbd40ad6a82126ca09dabf0b16f46025a8e542dec27c"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-22ma11.pdf",
+      "sha256": "eb82aa01729ed555e3b466b77ef165b75f83198d3cc98aaaa46daaa33f070ae2"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-23ma02-att1.pdf",
+      "sha256": "8fad84912e68be060580c45586c15ac14aa97670f7a9bcd019ad5e39b4506810"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-24ma01-att1.pdf",
+      "sha256": "db96c52e4b1aa26637fe58aaf42c7f51d24e2c9d8b9bf9ead45d23875bd077fe"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ny-guidance-doh-25ma03-att1.pdf",
+      "sha256": "789527c02307d38189373d02c8c80fc1d73d73e135a6042f72fc4616cd890dba"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-ny-hhapi-impersonation-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 27,
+    "missing_count": 0,
+    "provision_count": 27,
+    "source_count": 27
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:18:53.590559+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "AfoGHmq7VVytTd3BUuCj6fwN6mSTUde8mXRWK1iJw4fCeTXAbInMHdCeSTH0xdfdKuU81ZfaoV/YodyKEWUAAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

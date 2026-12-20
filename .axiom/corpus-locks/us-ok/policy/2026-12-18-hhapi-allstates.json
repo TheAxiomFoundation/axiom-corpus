@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/policy/2026-12-18-hhapi-allstates.json", "sha256": "35f1504472d369cd6f2a2e6c483ce31261fb318943bb438b479bfc32309bc90d", "size": 327},
+    {"path": "data/corpus/inventory/us-ok/policy/2026-12-18-hhapi-allstates.json", "sha256": "51cf4ef7285fa7d2ff0f898b2c43fa9f1ac72823fe0d2439b0e4358e64dc1e84", "size": 17954},
+    {"path": "data/corpus/provisions/us-ok/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "3f302797018f704d76042d7778119a30c69d22405f4327bf3ea91e84f2f2107f", "size": 86492},
+    {"path": "data/corpus/sources/us-ok/policy/2026-12-18-hhapi-allstates/official-documents/us-ok-policy-cms-medicaid-state-plan-spa-ok-22-0042-approval-document.pdf", "sha256": "e1d631456e610889013486891c788debd277601f81852a8abf36c3563049c558", "size": 753959}
+  ]
+}

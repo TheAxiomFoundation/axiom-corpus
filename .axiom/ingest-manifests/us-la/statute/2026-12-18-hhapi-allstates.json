@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-la/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "7f0702a97564c49fd5efaf5eb4300109d7d5376afe20407a0c5edb3b41b58cb5"
+    },
+    {
+      "path": "data/corpus/inventory/us-la/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "7a55adc27703f4cc895bc12ec3da2a2c0de129f1c146afa629243035364a5d41"
+    },
+    {
+      "path": "data/corpus/provisions/us-la/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "48bc96a900602ec24af96ca99a4655f1669c41105b40640d9cfd21f6f938c67c"
+    },
+    {
+      "path": "data/corpus/sources/us-la/statute/2026-12-18-hhapi-allstates/official-documents/us-la-statute-legislature-lawprint-80035.html",
+      "sha256": "249bf79c114ad6ca34dffde0bc8c408a5d3ab59cc7e6a4c4e1a9a6f703e285f9"
+    },
+    {
+      "path": "data/corpus/sources/us-la/statute/2026-12-18-hhapi-allstates/official-documents/us-la-statute-legislature-viewdocument-1331562.pdf",
+      "sha256": "964f39efb4859ea45741457fdd355920b6eeafa32cf8fd80d9a4395a319a3359"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-la-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:26:44.045508+00:00",
+  "jurisdiction": "us-la",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "FQLY/pBU74Xf9+0tqKeWBkrWDzVZwVGtmWsL61vk3Tw9e3ZpUabvJcsPmWxTsqKyanAaMibrq1E5UIUwqGKuDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-co-statute-session-laws-2022-sb22-233
+  jurisdiction: us-co
+  document_class: statute
+  title: Colorado Session Laws 2022, SB 22-233 (signed act)
+  source_url: https://leg.colorado.gov/sites/default/files/2022a_233_signed.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-06-06'
+  citation_path: us-co/statute/session-laws/2022/sb22-233
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Colorado General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-co-statute-session-laws-2007-chapter-229
+  jurisdiction: us-co
+  document_class: statute
+  title: Colorado Session Laws 2007, chapter 229
+  source_url: https://leg.colorado.gov/sites/default/files/images/olls/2007a_sl_229.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2007-05-01'
+  citation_path: us-co/statute/session-laws/2007/chapter-229
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Colorado General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

@@ -1,0 +1,37 @@
+# Household-API partner demand gaps: state documents that round one filed under another group (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-extra
+documents:
+- source_id: us-ma-guidance-dta-olg-tm-2025-10
+  jurisdiction: us-ma
+  document_class: guidance
+  title: DTA Operations Memo 2025-10
+  source_url: https://eohhs.ehs.state.ma.us/DTA/PolicyOnline/olg%20docs/olgtm/2025/10.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ma/guidance/dta/olg-tm-2025-10
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance
+    document_subtype: operations_memo
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ma-guidance-dor-tir-fy2023-budget-working-draft
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'Working draft TIR: tax provisions in the fiscal year 2023 budget'
+  source_url: https://www.mass.gov/technical-information-release/working-draft-tir-tax-provisions-in-the-fiscal-year-2023-budget-including-massachusetts-personal-income-tax-code-update
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2022-11-01'
+  citation_path: us-ma/guidance/dor/tir-fy2023-budget-working-draft
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    document_subtype: technical_information_release
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

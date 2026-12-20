@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "e618315f0407fdb11bfb0de05f79d926139f2a2fe67ac44e9310cd2e1b00e270"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "f8748bd211de3f476478bc382f20e3b6db02b8652d607e6ed4da47d76bc51bda"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/guidance/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "5f339224411fdf809391d3cb0167e81b578e97719d49d6d474fbec469495a7b9"
+    },
+    {
+      "path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-dhs-page-146077.html",
+      "sha256": "c7e668d0717ad98625b8cff23373724ff97168e75e237f01b54e0c284bac8b68"
+    },
+    {
+      "path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-dhs-page-14876.html",
+      "sha256": "3eae9447da2a1c5cf51080f441b83b2d144aaad5410f6a10755643f4fd08cf39"
+    },
+    {
+      "path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-hfs-demonstration-apps-tci-ccaas.pdf",
+      "sha256": "ac63dfec69efcbb37e07f9dc412aa484dcd12cfae1a1c192ec7eac89c702c891"
+    },
+    {
+      "path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-hfs-family-planning.html",
+      "sha256": "5b9cafdff3dd81ec166f96672da282d3ce36e9a6db5d505eabf1e0e74ddfc06a"
+    },
+    {
+      "path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-state-docs/official-documents/us-il-guidance-hfs-hfsweb004-health-benefits-workers-disabilities.pdf",
+      "sha256": "948b9e9ee5066c9cfa11878b41d011bbb7c7e28f0ed7e1c42a55b1a93e7e9f6b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-il-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 80,
+    "missing_count": 0,
+    "provision_count": 80,
+    "source_count": 80
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:23:09.809571+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "F9F3lEJDzYV56Ua1iPV4yHb7WDUAyUrT3lEKQoyxIS5quIM5pWhxD9I5028QZ6UW/dhTJ6fYmxQLms8zUQF/Ag=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

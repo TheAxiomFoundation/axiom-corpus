@@ -31,6 +31,15 @@ mapping approach follows
 preserve every field the locked rows contain, then permit only the explicitly
 reviewed changes.
 
+**Replay update, 2026-12-17.** The loader described below reflects the
+October run. Replays now read `ecfr.py` from Git at `de81c43a` for the
+pre-#832 comparison and at each successor's ingest commit (`f9683b9d` for
+recovery, `bbf2b0c9` for `26-1`). Both successor commits contain the same
+source bytes. After checking each SHA-256, the loader evaluates the selected
+renderer, section identity and heading functions with their own helpers and
+constants in isolated modules. Later changes to the installed renderer
+therefore leave both successor bodies reproducible.
+
 For recovery, the reproducer compares the locked body with both renderers.
 It obtains the pre-#832 source through
 `git show de81c43afd87bacb828b193a59e98b0439561e50:src/axiom_corpus/corpus/ecfr.py`

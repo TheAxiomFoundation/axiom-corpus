@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/form/2026-12-18-hhapi-state-docs.json",
+      "sha256": "71b4016e78c419dd754339d525c290f94e5184faa813afef8443d4fffb914c16"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/form/2026-12-18-hhapi-state-docs.json",
+      "sha256": "7149f461b5c9cca5b7de1aa3e91c3feedad98bfb97193ba7f24f2bcc8efe6b4e"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/form/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "d101dcb8975ad13322ecd9c210448701bfde9e680c1fc6001e48af989f8e82d3"
+    },
+    {
+      "path": "data/corpus/sources/us-co/form/2026-12-18-hhapi-state-docs/official-documents/us-co-form-cdor-ty2025-dr-0104cn.pdf",
+      "sha256": "b8ac7e78bb08f77be1b1491980a55dea11c88acdb5c9ead6035d1f33adee0060"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-co-hhapi-partner-gaps-mfb-form-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-18T18:22:37.416479+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "a/JWgIA3n015eVj3ByNFGN8EPIIhNW2ibMjfD97eCnywgLutyGV8kcF9/2PG4k/iZ3jwmRGCyD4nWTiP+1DvAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

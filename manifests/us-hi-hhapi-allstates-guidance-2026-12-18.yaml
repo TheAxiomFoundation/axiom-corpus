@@ -1,0 +1,33 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-hi-guidance-hidoe-2026-expanded-free-school-meals
+  jurisdiction: us-hi
+  document_class: guidance
+  title: 'Hawaii State Department of Education: 2026-expanded-free-school-meals'
+  source_url: https://hawaiipublicschools.org/2026-expanded-free-school-meals/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-hi/guidance/hidoe/2026-expanded-free-school-meals
+  metadata:
+    primary_source: true
+    source_authority: Hawaii State Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-hi-guidance-hidoe-free-and-reduced-priced-meals-program
+  jurisdiction: us-hi
+  document_class: guidance
+  title: 'Hawaii State Department of Education: free-and-reduced-priced-meals-program'
+  source_url: https://hawaiipublicschools.org/school-services/school-food-services/free-and-reduced-priced-meals-program/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-hi/guidance/hidoe/free-and-reduced-priced-meals-program
+  metadata:
+    primary_source: true
+    source_authority: Hawaii State Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

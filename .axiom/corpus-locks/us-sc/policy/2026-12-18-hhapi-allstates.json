@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/policy/2026-12-18-hhapi-allstates.json", "sha256": "ebc4a0f78bc1c019339b205f3e980eb822071d367c8e4923194121aa4380fe36", "size": 330},
+    {"path": "data/corpus/inventory/us-sc/policy/2026-12-18-hhapi-allstates.json", "sha256": "5bd7483b1acc3e18160b0ed974aeeec135c4fb15f70a673f595bb9c97fad897b", "size": 119624},
+    {"path": "data/corpus/provisions/us-sc/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "35c48f0fb8ad1efea5ceea6b84ee5c60e093e43ea7727886198f2dfb01b05176", "size": 278302},
+    {"path": "data/corpus/sources/us-sc/policy/2026-12-18-hhapi-allstates/official-documents/us-sc-policy-scdhhs-attachment-2.6-a.pdf", "sha256": "7b9ea9509f17247aa4a2a63a10570d2607a3f60ea4ad8aa9673679a76c5f51cc", "size": 439929}
+  ]
+}

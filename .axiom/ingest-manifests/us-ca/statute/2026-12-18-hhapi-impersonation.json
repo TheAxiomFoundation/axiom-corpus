@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/statute/2026-12-18-hhapi-impersonation.json",
+      "sha256": "798c7481ca28eb2345dffe4f424b279b1da89add641c6982edd54b585892e407"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/statute/2026-12-18-hhapi-impersonation.json",
+      "sha256": "fd08d507f8883bcb0f7b3e9045414dcb8c5806be8104f92723c44b49fe6d8036"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/statute/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "b6451eba5a9a2d0669c03de2e5bd301cd91ff34d7520524ebaccfa5ad4f0f236"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-impersonation/official-documents/us-ca-statute-bills-2019-20-ab-1876.html",
+      "sha256": "fc1450ab3c631925def15e489710d51e0e1848947a5eb9ff8135c00f9ff0235e"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-impersonation/official-documents/us-ca-statute-bills-2021-22-ab-130.html",
+      "sha256": "1b2434955ab5dff3c5afe5aa04cc4d17cb381c863c0c00aaf0c5556d2f14768d"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-impersonation/official-documents/us-ca-statute-cons-xiii-36.html",
+      "sha256": "a143780259fbb8bffdb1abb661930eea25232e2638371aa2dba84042c5d12593"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-impersonation/official-documents/us-ca-statute-edc-49501.5.html",
+      "sha256": "a8e5573243914ea6b20817dd33449d8cc9928604661f6611312f1f9999ddab91"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-impersonation/official-documents/us-ca-statute-puc-739.1.html",
+      "sha256": "44d41f29cb31aa956aedf54c668cf620af9b5e2aa95f464d96b72dd25c9c6e16"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-impersonation/official-documents/us-ca-statute-puc-739.12.html",
+      "sha256": "509711a13c2cbe94204223db372d6fa494582196c18dbe5157d8e1f558cbf4e2"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-impersonation/official-documents/us-ca-statute-puc-739.5.html",
+      "sha256": "c6fbfb37faca58556d8bdb42c6e58efabf54a8e268ea36fe142a0e3e3f69a291"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-ca-hhapi-impersonation-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 22,
+    "missing_count": 0,
+    "provision_count": 22,
+    "source_count": 22
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T21:18:22.406167+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "KNz/fUC5UHcqmLFNv3l0VwnslmruFeCVGj//x3QCSAZagHMk0XZlwKnLIxADVM2RRr88xYRO2aQPRtkrhbcdBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

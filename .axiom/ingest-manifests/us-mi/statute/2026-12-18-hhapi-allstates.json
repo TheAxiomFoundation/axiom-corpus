@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "5eda61cd750018e03edfda73cebc5d0e306ba99296b3f0291f557364998713e1"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "18451a4d428568c3c38130b6c5cc08a4e01da0bef9bb66440bcc3d64e3f47ecd"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "b507aa9ebf4dc1135b37fb0cd2162d60dfd4765432f4b55e84be2f07ee9b5e9f"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/statute/2026-12-18-hhapi-allstates/official-documents/us-mi-statute-legislature-2023-pa-0103.html",
+      "sha256": "0fb294673df479a77b94ff19f3b792a6266a4c51a1463319140cab9b9bea4f39"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/statute/2026-12-18-hhapi-allstates/official-documents/us-mi-statute-legislature-2026-pa-0025.html",
+      "sha256": "fe3f0cfd99d2a9e248d2092796c309fc5d90fcfc5ba848b055afae5bd1a8b468"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/statute/2026-12-18-hhapi-allstates/official-documents/us-mi-statute-legislature-mcl-mcl-388-1630d.html",
+      "sha256": "8ae5772de174f738d88df8e49ac45be5312f4f64d3924e11740f8a109f5fa9df"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-mi-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:27:36.837397+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "i8COMVKUfmihGAH1KagA1y2H4xHehKcYZpQ3l4pWdu9ECvaQ4D18wMHZKf41g55v84kvtPIjTPHTgsANH+X3Aw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "8218486aabd9c315467977630e882741f6c935697177ba825586856c0458dd65"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "0b350a7fafa180a81f83e9dcfdbc31da2c5b252a5525d0888af781ec58b29c59"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/guidance/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "31bccadb754492a754a05377bb59e51aaca2b16bae376dcad5861648f153ebff"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-pa-guidance-governor-a-game-changer-for-students-across-our-state-2023-24-budget-p.html",
+      "sha256": "8c88937b72954d54dbca7d8090687a6200384f12b1a3f00c85826a2e4eff1b82"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-pa-hhapi-wayback-current-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:03:02.522904+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "QEo16hvX5UnS8Z5BwCeZI0RuOjI7eKddTrnseGqO/vuB+eSu40hHRMff7eCOK6rH6W84SWVJSdWNfHOIJRu6Cw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

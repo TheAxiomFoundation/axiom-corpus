@@ -1,0 +1,122 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ny-statute-bills-2019-s1503d
+  jurisdiction: us-ny
+  document_class: statute
+  title: 'New York State Senate: S1503D'
+  source_url: https://legislation.nysenate.gov/pdf/bills/2019/S1503D
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2019-01-01'
+  citation_path: us-ny/statute/bills/2019-s1503d
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ny-statute-bills-2020-s7503c
+  jurisdiction: us-ny
+  document_class: statute
+  title: 'New York State Senate: S7503C'
+  source_url: https://legislation.nysenate.gov/pdf/bills/2020/S7503C
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2020-01-01'
+  citation_path: us-ny/statute/bills/2020-s7503c
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ny-statute-bills-2021-s2503c
+  jurisdiction: us-ny
+  document_class: statute
+  title: 'New York State Senate: S2503C'
+  source_url: https://legislation.nysenate.gov/pdf/bills/2021/S2503C
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-01-01'
+  citation_path: us-ny/statute/bills/2021-s2503c
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ny-statute-bills-2022-s8003d
+  jurisdiction: us-ny
+  document_class: statute
+  title: 'New York State Senate: S8003D'
+  source_url: https://legislation.nysenate.gov/pdf/bills/2022/S8003D
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-ny/statute/bills/2022-s8003d
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ny-statute-bills-2023-s4003d
+  jurisdiction: us-ny
+  document_class: statute
+  title: 'New York State Senate: S4003D'
+  source_url: https://legislation.nysenate.gov/pdf/bills/2023/S4003D
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-ny/statute/bills/2023-s4003d
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ny-statute-bills-2024-s8303d
+  jurisdiction: us-ny
+  document_class: statute
+  title: 'New York State Senate: S8303D'
+  source_url: https://legislation.nysenate.gov/pdf/bills/2024/S8303D
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-ny/statute/bills/2024-s8303d
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ny-statute-bills-2025-s3003d
+  jurisdiction: us-ny
+  document_class: statute
+  title: 'New York State Senate: S3003D'
+  source_url: https://legislation.nysenate.gov/pdf/bills/2025/S3003D
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ny/statute/bills/2025-s3003d
+  metadata:
+    primary_source: true
+    source_authority: New York State Senate
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

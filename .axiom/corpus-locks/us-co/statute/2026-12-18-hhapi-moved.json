@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-moved",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/statute/2026-12-18-hhapi-moved.json", "sha256": "059e4824ad6848d075b07cdc6c66d92ca0acfbd3909e0be7a42dab2aa0c0e8d2", "size": 321},
+    {"path": "data/corpus/inventory/us-co/statute/2026-12-18-hhapi-moved.json", "sha256": "53b1c14a98f06c3a77a348bc52adee43f1000c1bd143c42eafdeef1a1dc1264b", "size": 3686},
+    {"path": "data/corpus/provisions/us-co/statute/2026-12-18-hhapi-moved.jsonl", "sha256": "4d1421ed72302eaca481ae1494f4f7556ff42684ff8a11868febfda9f5d7362c", "size": 9728},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-18-hhapi-moved/official-documents/us-co-statute-session-laws-2019-hb19-1171.pdf", "sha256": "0a66739f4d891707418927e12db2512940fda18659115bd2c6647a771981bdd5", "size": 70475}
+  ]
+}

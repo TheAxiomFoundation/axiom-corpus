@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ar-statute-session-laws-ftpdocument-acts-2023r-public-act656.pdf
+  jurisdiction: us-ar
+  document_class: statute
+  title: 'Arkansas General Assembly: FTPDocument (path=/ACTS/2023R/Public/ACT656.pdf)'
+  source_url: https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2FACT656.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-ar/statute/session-laws/ftpdocument-acts-2023r-public-act656.pdf
+  metadata:
+    primary_source: true
+    source_authority: Arkansas General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

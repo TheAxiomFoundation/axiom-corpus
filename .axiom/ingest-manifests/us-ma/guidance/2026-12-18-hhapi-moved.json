@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/guidance/2026-12-18-hhapi-moved.json",
+      "sha256": "941c0e78a8a1978912b03cdea64eaf272e7cdad005bfe39bb94bf231e4644554"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/guidance/2026-12-18-hhapi-moved.json",
+      "sha256": "2940a7cf01edfea655eca0be9348c408a823169a53f0a69c9685a5edfa4fb580"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/guidance/2026-12-18-hhapi-moved.jsonl",
+      "sha256": "a593d7f5125b49273f00e8066eadca161bcbbb1e02cd400a96645ff493ac620d"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-moved/official-documents/us-ma-guidance-dor-tir-21-6.html",
+      "sha256": "79d457cdd4b756df83bb4ec1720b2a9bf0d89905f677ed0a4bde5dec6f4c6d09"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "174d92805924a1a5a6681e7986d00def51f7eebb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-moved --manifest manifests/us-ma-hhapi-moved-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:38:14.271580+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "8RQkMU4zSSi7RuL33/sRdonF+MWSvWi9nwhGzGRT4oFAQWq16QgmuafMNE1yynZD5X1Qa1e+RrqJAvSmOBLwCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-moved"
+}

@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import Any, TextIO
 from uuid import NAMESPACE_URL, UUID, uuid5
 
+from axiom_corpus.corpus.anchors import is_span_row
 from axiom_corpus.corpus.deferred import DeferredError
 from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.projection_digest import (
@@ -34,6 +35,7 @@ from axiom_corpus.corpus.projection_digest import (
 )
 from axiom_corpus.corpus.releases import ReleaseManifest, ReleaseScope, validate_release_name
 from axiom_corpus.release.manifest import canonical_json_bytes, verify_release_object
+from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
 DEFAULT_SERVICE_KEY_ENV = "SUPABASE_SERVICE_ROLE_KEY"
@@ -224,7 +226,7 @@ def verify_release_coverage(
     rest_url = _rest_url(supabase_url)
     headers = {
         "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
+        **legacy_bearer_headers(service_key),
         "Accept": "application/json",
         "Accept-Profile": "corpus",
         "User-Agent": USER_AGENT,
@@ -436,6 +438,36 @@ def _sanitize_supabase_value(value: object) -> object:
     return value
 
 
+def _span_row_identifiers(record: ProvisionRecord) -> dict[str, str]:
+    """Span facts of an eCFR paragraph row, for readers of ``corpus.provisions``.
+
+    The table has no metadata column, so a reader would not otherwise know that
+    the row's body is a slice of its section row's body, nor where its own text
+    ends. Rows of other kinds get nothing.
+    """
+    metadata = record.metadata or {}
+    if not is_span_row(record):
+        return {}
+    out = {
+        "corpus:span_of": str(metadata["assertion_frontier"]),
+        "corpus:char_start": str(metadata["char_start"]),
+        "corpus:char_end": str(metadata["char_end"]),
+        "corpus:own_char_spans": json.dumps(metadata.get("own_char_spans") or []),
+        "corpus:confidence": str(metadata.get("confidence")),
+        "corpus:paragraph_unit_rules": str(metadata["paragraph_unit_rules"]),
+    }
+    if metadata.get("own_char_end") is not None:
+        out["corpus:own_char_end"] = str(metadata["own_char_end"])
+    if metadata.get("contains_flush_paragraph"):
+        out["corpus:contains_flush_paragraph"] = "true"
+    evidence = metadata.get("paragraph_evidence")
+    if isinstance(evidence, dict):
+        for key in ("renderer_url", "retrieved", "content_sha256"):
+            if evidence.get(key) is not None:
+                out[f"corpus:paragraph_evidence_{key}"] = str(evidence[key])
+    return out
+
+
 def provision_to_supabase_row(
     record: ProvisionRecord,
     *,
@@ -471,6 +503,8 @@ def provision_to_supabase_row(
     identifiers = dict(record.identifiers or {})
     if record.source_document_id is not None and source_document_id is None:
         identifiers.setdefault("source:document_id", record.source_document_id)
+
+    identifiers.update(_span_row_identifiers(record))
 
     # Coerce date columns so a malformed metadata value (the version-slug ingest
     # bug) can never fail the upsert; keep the original in identifiers so the
@@ -599,7 +633,7 @@ def fetch_provision_counts(
         f"{_rest_url(supabase_url)}/{table_name}?{query}",
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Accept": "application/json",
             "Accept-Profile": "corpus",
             "User-Agent": USER_AGENT,
@@ -697,7 +731,7 @@ def _fetch_staged_scope_evidence_rows(
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Accept": "application/json",
             "Accept-Profile": "corpus",
             "Content-Type": "application/json",
@@ -846,7 +880,7 @@ def _released_scope_get(
     """
     headers = {
         "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
+        **legacy_bearer_headers(service_key),
         "Accept": "application/json",
         "Accept-Profile": "corpus",
         "User-Agent": USER_AGENT,
@@ -1820,7 +1854,7 @@ def _fetch_release_provision_counts_rpc(
         data=json.dumps(payload).encode("utf-8"),
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Accept": "application/json",
             "Accept-Profile": "corpus",
             "Content-Type": "application/json",
@@ -1936,7 +1970,7 @@ def _count_provisions_scope(
         f"{rest_url}/provisions?{query}",
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Accept": "application/json",
             "Accept-Profile": "corpus",
             "Prefer": "count=exact",
@@ -1996,7 +2030,7 @@ def _count_provisions_scope_by_pages(
             f"{rest_url}/provisions?{query}",
             headers={
                 "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
+                **legacy_bearer_headers(service_key),
                 "Accept": "application/json",
                 "Accept-Profile": "corpus",
                 "User-Agent": USER_AGENT,
@@ -2078,7 +2112,7 @@ def resolve_service_key(
     for entry in keys:
         if entry.get("name") == "service_role" and entry.get("api_key"):
             return str(entry["api_key"])
-    raise RuntimeError("service_role key not found")
+    raise RuntimeError(f"service_role key not found. Set {service_key_env}")
 
 
 def load_provisions_to_supabase(
@@ -2393,7 +2427,7 @@ def fetch_provision_ids_for_scope(
             f"{rest_url}/provisions?{query}",
             headers={
                 "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
+                **legacy_bearer_headers(service_key),
                 "Accept": "application/json",
                 "Accept-Profile": "corpus",
                 "User-Agent": USER_AGENT,
@@ -2434,7 +2468,7 @@ def delete_supabase_provision_ids(
         f"{rest_url}/provisions?{query}",
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Accept-Profile": "corpus",
             "Content-Profile": "corpus",
             "Prefer": "return=minimal",
@@ -2831,7 +2865,7 @@ def iter_staged_scope_rows(
             f"{rest_url}/provisions?{query}",
             headers={
                 "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
+                **legacy_bearer_headers(service_key),
                 "Accept": "application/json",
                 "Accept-Profile": "corpus",
                 "User-Agent": USER_AGENT,
@@ -2895,7 +2929,7 @@ def fetch_provision_rows_with_parents(
                 f"{rest_url}/provisions?{query}",
                 headers={
                     "apikey": service_key,
-                    "Authorization": f"Bearer {service_key}",
+                    **legacy_bearer_headers(service_key),
                     "Accept": "application/json",
                     "Accept-Profile": "corpus",
                     "User-Agent": USER_AGENT,
@@ -2933,7 +2967,7 @@ def insert_supabase_rows(
         data=json.dumps(rows).encode("utf-8"),
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Content-Type": "application/json",
             "Prefer": "return=minimal",
             "Content-Profile": "corpus",
@@ -2945,7 +2979,7 @@ def insert_supabase_rows(
         with urllib.request.urlopen(req, timeout=180) as resp:
             resp.read()
     except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")[:500]
+        body = exc.read().decode("utf-8", errors="replace").replace(service_key, "[redacted]")[:500]
         raise RuntimeError(f"insert failed {exc.code}: {body}") from exc
 
 
@@ -2979,7 +3013,7 @@ def update_supabase_provision_parent(
         data=json.dumps({"parent_id": new_parent_id}).encode("utf-8"),
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Content-Type": "application/json",
             "Accept": "application/json",
             "Prefer": "return=representation",
@@ -2993,7 +3027,7 @@ def update_supabase_provision_parent(
         with urllib.request.urlopen(req, timeout=180) as resp:
             payload = json.loads(resp.read())
     except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")[:500]
+        body = exc.read().decode("utf-8", errors="replace").replace(service_key, "[redacted]")[:500]
         raise RuntimeError(f"in-place converge failed {exc.code}: {body}") from exc
     affected = len(payload) if isinstance(payload, list) else None
     if affected != 1:
@@ -3024,7 +3058,7 @@ def list_single_active_release_scopes(
         method="POST",
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Content-Type": "application/json",
             "Content-Profile": "corpus",
             "User-Agent": USER_AGENT,
@@ -3092,7 +3126,7 @@ def backfill_version_chunk(
             method="POST",
             headers={
                 "apikey": service_key,
-                "Authorization": f"Bearer {service_key}",
+                **legacy_bearer_headers(service_key),
                 "Content-Type": "application/json",
                 "Content-Profile": "corpus",
                 "User-Agent": USER_AGENT,
@@ -3105,13 +3139,13 @@ def backfill_version_chunk(
                 return result
             if isinstance(result, str):
                 return int(result)
-            raise RuntimeError(f"unexpected backfill_version_chunk response: {result!r}")
+            raise RuntimeError("unexpected backfill_version_chunk response")
         except urllib.error.HTTPError as exc:
             # 4xx is a real error (bad input, permissions); don't retry.
             if 400 <= exc.code < 500:
                 raise
             last_error = exc
-            body = exc.read()[:300].decode("utf-8", errors="replace")
+            body = exc.read().decode("utf-8", errors="replace").replace(service_key, "[redacted]")[:300]
             if progress_stream is not None:
                 print(
                     f"    transient HTTP {exc.code} on attempt {attempt + 1}/"
@@ -3151,7 +3185,7 @@ def _post_refresh_rpc(*, service_key: str, rest_url: str, rpc_name: str) -> None
         data=b"{}",
         headers={
             "apikey": service_key,
-            "Authorization": f"Bearer {service_key}",
+            **legacy_bearer_headers(service_key),
             "Content-Type": "application/json",
             "Content-Profile": "corpus",
             "User-Agent": USER_AGENT,

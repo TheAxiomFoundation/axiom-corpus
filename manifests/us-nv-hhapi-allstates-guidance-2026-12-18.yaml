@@ -1,0 +1,52 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nv-guidance-nda-students-in-nevada-won-t-worry-about-school-meals-next-year
+  jurisdiction: us-nv
+  document_class: guidance
+  title: 'Nevada Department of Agriculture: Students_in_Nevada_won’t_worry_about_school_meals_next_year'
+  source_url: https://agri.nv.gov/News/2022/Students_in_Nevada_won%E2%80%99t_worry_about_school_meals_next_year/
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-nv/guidance/nda/students-in-nevada-won-t-worry-about-school-meals-next-year
+  metadata:
+    primary_source: true
+    source_authority: Nevada Department of Agriculture
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-nv-guidance-nda-food-and-nutrition-board-report-20230831
+  jurisdiction: us-nv
+  document_class: guidance
+  title: 'Nevada Department of Agriculture: Food_and_Nutrition_Board_Report-20230831.pdf'
+  source_url: https://agri.nv.gov/uploadedFiles/agrinvgov/Content/About/Board_of_Agriculture/Food_and_Nutrition_Board_Report-20230831.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nv/guidance/nda/food-and-nutrition-board-report-20230831
+  metadata:
+    primary_source: true
+    source_authority: Nevada Department of Agriculture
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nv-guidance-nda-food-and-nutrition-board-report-06-04-2024
+  jurisdiction: us-nv
+  document_class: guidance
+  title: 'Nevada Department of Agriculture: Food_and_Nutrition_Board_Report_06-04-2024.pdf'
+  source_url: https://agri.nv.gov/uploadedFiles/agrinvgov/Content/About/Board_of_Agriculture/Food_and_Nutrition_Board_Report_06-04-2024.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-nv/guidance/nda/food-and-nutrition-board-report-06-04-2024
+  metadata:
+    primary_source: true
+    source_authority: Nevada Department of Agriculture
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,37 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-il-regulation-iac-089001200d00740r
+  jurisdiction: us-il
+  document_class: regulation
+  title: 'Illinois General Assembly (JCAR): 089001200D00740R.html'
+  source_url: https://www.ilga.gov/ftp/JCAR/AdminCode/089/089001200D00740R.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-il/regulation/iac/089001200d00740r
+  metadata:
+    primary_source: true
+    source_authority: Illinois General Assembly (JCAR)
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-il-regulation-iac-089001200h03350r
+  jurisdiction: us-il
+  document_class: regulation
+  title: 'Illinois General Assembly (JCAR): 089001200H03350R.html'
+  source_url: https://www.ilga.gov/ftp/JCAR/AdminCode/089/089001200H03350R.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-il/regulation/iac/089001200h03350r
+  metadata:
+    primary_source: true
+    source_authority: Illinois General Assembly (JCAR)
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true

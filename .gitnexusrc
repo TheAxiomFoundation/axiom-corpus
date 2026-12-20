@@ -2,5 +2,6 @@
   "name": "axiom-corpus",
   "stats": false,
   "skipSkills": true,
+  "skipAgentsMd": true,
   "defaultBranch": "main"
 }

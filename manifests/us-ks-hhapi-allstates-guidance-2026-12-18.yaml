@@ -1,0 +1,54 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ks-guidance-kdhe-639013856776770000
+  jurisdiction: us-ks
+  document_class: guidance
+  title: 'KanCare (Kansas Department of Health and Environment): 639013856776770000'
+  source_url: https://www.kancare.ks.gov/home/showpublisheddocument/6204/639013856776770000
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ks/guidance/kdhe/639013856776770000
+  metadata:
+    primary_source: true
+    source_authority: KanCare (Kansas Department of Health and Environment)
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ks-guidance-johnson-county-housing-2026-utility-allowances-r
+  jurisdiction: us-ks
+  document_class: guidance
+  title: 'Johnson County Housing Authority: 2026 Utility Allowances-R.pdf'
+  source_url: https://www.jocogov.org/sites/default/files/files/2026-03/2026%20Utility%20Allowances-R.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ks/guidance/johnson-county-housing/2026-utility-allowances-r
+  metadata:
+    primary_source: true
+    source_authority: Johnson County Housing Authority
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ks-guidance-kckha-2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
+  jurisdiction: us-ks
+  document_class: guidance
+  title: 'Kansas City Kansas Housing Authority: 2026 Utility Schedules-Kansas City KS-HUD 52667-2026 (0-5 BR).pdf'
+  source_url: https://www.kckha.org/Documents/Housing/HCV/2026%20Utility%20Schedules-Kansas%20City%20KS-HUD%2052667-2026%20(0-5%20BR).pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ks/guidance/kckha/2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
+  metadata:
+    primary_source: true
+    source_authority: Kansas City Kansas Housing Authority
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

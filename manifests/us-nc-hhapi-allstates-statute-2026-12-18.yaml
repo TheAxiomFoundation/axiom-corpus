@@ -1,0 +1,118 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nc-statute-legislature-sl2011-342
+  jurisdiction: us-nc
+  document_class: statute
+  title: 'North Carolina General Assembly: SL2011-342.html'
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2011-2012/SL2011-342.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2011-01-01'
+  citation_path: us-nc/statute/legislature/sl2011-342
+  metadata:
+    primary_source: true
+    source_authority: North Carolina General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-nc-statute-legislature-sl2020-80
+  jurisdiction: us-nc
+  document_class: statute
+  title: 'North Carolina General Assembly: SL2020-80.pdf'
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2019-2020/SL2020-80.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2019-01-01'
+  citation_path: us-nc/statute/legislature/sl2020-80
+  metadata:
+    primary_source: true
+    source_authority: North Carolina General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nc-statute-legislature-sl2021-180
+  jurisdiction: us-nc
+  document_class: statute
+  title: 'North Carolina General Assembly: SL2021-180.pdf'
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2021-2022/SL2021-180.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-01-01'
+  citation_path: us-nc/statute/legislature/sl2021-180
+  metadata:
+    primary_source: true
+    source_authority: North Carolina General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nc-statute-legislature-sl2022-74
+  jurisdiction: us-nc
+  document_class: statute
+  title: 'North Carolina General Assembly: SL2022-74.pdf'
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2021-2022/SL2022-74.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-01-01'
+  citation_path: us-nc/statute/legislature/sl2022-74
+  metadata:
+    primary_source: true
+    source_authority: North Carolina General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nc-statute-legislature-sl2023-134
+  jurisdiction: us-nc
+  document_class: statute
+  title: 'North Carolina General Assembly: SL2023-134.pdf'
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2023-2024/SL2023-134.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-nc/statute/legislature/sl2023-134
+  metadata:
+    primary_source: true
+    source_authority: North Carolina General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nc-statute-legislature-sl2025-89
+  jurisdiction: us-nc
+  document_class: statute
+  title: 'North Carolina General Assembly: SL2025-89.pdf'
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2025-2026/SL2025-89.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-nc/statute/legislature/sl2025-89
+  metadata:
+    primary_source: true
+    source_authority: North Carolina General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nc-statute-legislature-gs-115c-264
+  jurisdiction: us-nc
+  document_class: statute
+  title: 'North Carolina General Assembly: GS_115C-264.html'
+  source_url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_115C/GS_115C-264.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nc/statute/legislature/gs-115c-264
+  metadata:
+    primary_source: true
+    source_authority: North Carolina General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

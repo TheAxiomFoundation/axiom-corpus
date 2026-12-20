@@ -1,0 +1,43 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-ma-guidance-mass-gov-eec-ccfa-income-eligible-consolidated-policies-2026-05-06
+  jurisdiction: us-ma
+  document_class: guidance
+  title: consolidated policies 5/6/2026
+  source_url: https://www.mass.gov/doc/eec-ccfa-2026-04-income-eligible-consolidated-policies-may-6-2026/download
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of a document cited through the Wayback Machine
+    cited_archive_originals:
+    - https://www.mass.gov/doc/interim-income-eligible-child-care-financial-assistance-program-policies-october-1-2023/download
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ma-guidance-mass-gov-eec-parent-fee-chart-fy2026
+  jurisdiction: us-ma
+  document_class: guidance
+  title: MA EEC parent fee chart (same slug now titled FY2026, updated 10/1/2025)
+  source_url: https://www.mass.gov/doc/parent-fee-chart-fy2025/download
+  source_format: xlsx
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mass-gov/eec-parent-fee-chart-fy2026
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Massachusetts
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of a document cited through the Wayback Machine
+    cited_archive_originals:
+    - https://www.mass.gov/doc/parent-fee-chart-fy2025/download
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true

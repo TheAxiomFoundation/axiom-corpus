@@ -158,10 +158,72 @@ class TestHTMLSourceParsing:
         content = soup.find("div")
         source = HTMLSource(_make_config())
         subs = source._parse_subsections(content)
-        assert len(subs) >= 2
+        assert [(sub.identifier, sub.text) for sub in subs] == [
+            ("a", "First subsection text here."),
+            ("b", "Second subsection text here."),
+            ("1", "Numbered paragraph."),
+        ]
+
+    @pytest.mark.parametrize(
+        "markers",
+        [
+            "i ii iii iv xi xl xlix lii",
+            "I II III IV XI XL",
+            "h z aa bbb H Z AA",
+            "a a-1 c3 d-7.1 e.1 D-20.5 III.5",
+            "1 1-a 2.5 5b 1A",
+        ],
+    )
+    def test_parse_subsections_markers(self, markers):
+        from bs4 import BeautifulSoup
+
+        expected = [(marker, f"Text {marker}.") for marker in markers.split()]
+        text = " ".join(f"({marker}) {content}" for marker, content in expected)
+        content = BeautifulSoup(text, "html.parser")
+        subs = HTMLSource(_make_config())._parse_subsections(content)
+        assert [(sub.identifier, sub.text) for sub in subs] == expected
 
 
 class TestHTMLSourceFetching:
+    @pytest.mark.parametrize(
+        ("text", "expected"),
+        [
+            (
+                "(a) The amount is 250 dollars. (1) First numbered rule. (2) Second numbered rule.",
+                [
+                    ("a", "The amount is 250 dollars."),
+                    ("1", "First numbered rule."),
+                    ("2", "Second numbered rule."),
+                ],
+            ),
+            (
+                "(11) 250 dollars per month. (12) Pay within 30 days.",
+                [("11", "250 dollars per month."), ("12", "Pay within 30 days.")],
+            ),
+            ("(a) First. (b) Last.", [("a", "First."), ("b", "Last.")]),
+            (
+                "(a) Pay (including wages) counts. (b) Sick (ill) or (if) absent.",
+                [
+                    ("a", "Pay (including wages) counts."),
+                    ("b", "Sick (ill) or (if) absent."),
+                ],
+            ),
+            ("(a)(1) Nested text. (2) Second.", [("1", "Nested text."), ("2", "Second.")]),
+            ("(A) First\nline. (iv) Last.", [("A", "First\nline."), ("iv", "Last.")]),
+            ("No subsection markers.", []),
+        ],
+    )
+    @patch.object(HTMLSource, "_get")
+    def test_get_section_subsections(self, mock_get, text, expected):
+        mock_get.return_value.text = f'<div class="section-content">{text}</div>'
+        source = HTMLSource(_make_config())
+
+        result = source.get_section("orc", "5747.02")
+
+        assert result is not None
+        assert result.text == text
+        assert [(sub.identifier, sub.text) for sub in result.subsections] == expected
+
     @patch.object(HTMLSource, "_get")
     def test_get_section_success(self, mock_get):
         mock_response = MagicMock()

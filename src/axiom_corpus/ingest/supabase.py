@@ -27,6 +27,7 @@ from axiom_corpus.models_uk import UKSection, UKSubsection
 from axiom_corpus.parsers.canada import CanadaStatuteParser
 from axiom_corpus.parsers.clml import parse_act_metadata, parse_section
 from axiom_corpus.parsers.us.statutes import USLMParser
+from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
 
@@ -48,18 +49,19 @@ class SupabaseIngestor:
 
         Args:
             url: Supabase project URL (or AXIOM_SUPABASE_URL env var)
-            key: Supabase service role key (or from Management API)
+            key: Supabase service key (defaults to SUPABASE_SERVICE_ROLE_KEY or legacy lookup)
         """
         self.url = url or os.environ.get("AXIOM_SUPABASE_URL", DEFAULT_AXIOM_SUPABASE_URL)
-        # Get service role key from Management API if not provided
         self.key = key or self._get_service_key()
         self.rest_url = f"{self.url}/rest/v1"
 
     def _get_service_key(self) -> str:
-        """Get service role key from Supabase Management API."""
+        """Prefer the configured service key before the legacy Management API lookup."""
+        if service_key := os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
+            return service_key
         access_token = os.environ.get("SUPABASE_ACCESS_TOKEN")
         if not access_token:
-            raise ValueError("SUPABASE_ACCESS_TOKEN env var required to get service key")
+            raise ValueError("SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ACCESS_TOKEN required")
 
         # Extract project ref from URL
         project_ref = self.url.split("//")[1].split(".")[0]
@@ -77,7 +79,7 @@ class SupabaseIngestor:
                 if key.get("name") == "service_role" and key.get("api_key"):
                     return key["api_key"]
 
-        raise ValueError("Could not find service_role key")
+        raise ValueError("service_role key not found. Set SUPABASE_SERVICE_ROLE_KEY")
 
     def _upsert_rules(self, rules: list[dict], max_retries: int = 5) -> int:
         """Upsert rules into Supabase (insert or update on citation_path conflict).
@@ -114,7 +116,7 @@ class SupabaseIngestor:
                         f"{self.rest_url}/provisions",
                         headers={
                             "apikey": self.key,
-                            "Authorization": f"Bearer {self.key}",
+                            **legacy_bearer_headers(self.key),
                             "Content-Type": "application/json",
                             "Content-Profile": "corpus",  # Write to corpus schema
                             # Upsert: on conflict with citation_path, update

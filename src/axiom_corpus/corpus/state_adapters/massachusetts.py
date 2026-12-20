@@ -10,6 +10,7 @@ from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -23,6 +24,7 @@ from bs4.element import Comment, NavigableString, Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -448,7 +450,9 @@ def extract_massachusetts_general_laws(
         raise ValueError(f"no Massachusetts part sources selected for filter: {only_part!r}")
 
     chapter_targets: list[MassachusettsChapter] = []
-    section_targets: list[MassachusettsSectionTarget] = []
+    attempts = SectionAttempts[tuple[MassachusettsSectionTarget, _MassachusettsSource | None, _RecordedSource]](limit)
+    fetched_sections: list[tuple[MassachusettsSectionTarget, _MassachusettsSource, MassachusettsParsedSection]] = []
+    fetch_sections = partial(_fetch_section_pages, fetcher, workers=max(1, workers))
     # The title chapter list that names each chapter: the source of a chapter
     # gap when the chapter page itself could not be fetched.
     chapter_listing_sources: dict[str, _RecordedSource] = {}
@@ -597,16 +601,22 @@ def extract_massachusetts_general_laws(
         if added:
             container_count += 1
 
+        selected_targets = []
         for target in targets:
             if section_filters:
                 matched = _matching_section_filter(target.section, section_filters)
                 if matched is None:
                     continue
                 matched_section_filters.add(matched)
-            if section_budget is not None and len(section_targets) >= section_budget:
-                break
-            section_targets.append(target)
-        if section_budget is not None and len(section_targets) >= section_budget:
+            selected_targets.append(target)
+        for target, source, parsed, error in attempts.fetch_batches(selected_targets, fetch_sections):
+            if error is not None:
+                errors.append(f"{target.chapter_number} {target.section}: {error}")
+                attempts.defer_gap(target.citation_path, (target, source, chapter_recorded))
+            elif source is not None and parsed is not None:
+                attempts.record_success(target.citation_path)
+                fetched_sections.append((target, source, parsed))
+        if section_budget is not None and len(attempts.written) >= section_budget:
             break
 
     missing_sections = [
@@ -618,17 +628,7 @@ def extract_massachusetts_general_laws(
             f"pages: {missing_sections}; chapter errors: {errors[:5]}"
         )
 
-    fetched_sections = _fetch_section_pages(
-        fetcher,
-        section_targets,
-        workers=max(1, workers),
-    )
-    for target, source, parsed, error in fetched_sections:
-        if error is not None:
-            errors.append(f"{target.chapter_number} {target.section}: {error}")
-            continue
-        if source is None or parsed is None:
-            continue
+    for target, source, parsed in fetched_sections:
         section_recorded = _record_source(
             store,
             jurisdiction=jurisdiction,
@@ -649,6 +649,29 @@ def extract_massachusetts_general_laws(
         )
         if added:
             section_count += 1
+
+    for target, source, listing in attempts.pending.values():
+        gap_source = (
+            listing
+            if source is None
+            else _record_source(
+                store,
+                jurisdiction=jurisdiction,
+                run_id=run_id,
+                source=source,
+                source_by_relative=source_by_relative,
+                source_paths=source_paths,
+            )
+        )
+        placeholder = MassachusettsParsedSection(
+            heading=target.heading, body=None, references_to=()
+        )
+        _append_inventory_gap(
+            _section_provision(target, placeholder),
+            gap_source,
+            items=items,
+            seen=seen,
+        )
 
     if not records:
         raise ValueError("no Massachusetts provisions extracted")
@@ -936,9 +959,12 @@ def _fetch_section_pages(
     ]:
         try:
             source = fetcher.fetch_section(target)
-            return target, source, parse_massachusetts_section(source.data, target=target), None
         except Exception as exc:  # noqa: BLE001
             return target, None, None, exc
+        try:
+            return target, source, parse_massachusetts_section(source.data, target=target), None
+        except Exception as exc:  # noqa: BLE001
+            return target, source, None, exc
 
     if workers <= 1:
         return [fetch_one(target) for target in targets]
@@ -995,11 +1021,11 @@ def _append_inventory_gap(
     items: list[SourceInventoryItem],
     seen: set[str],
 ) -> None:
-    """Record an expected container whose listing yielded nothing.
+    """Record an expected container or section whose page yielded nothing.
 
     The inventory item has no matching provision, so coverage lists it in
     ``missing_from_provisions``. ``source`` is the page that shows the
-    container is expected: its parent listing, or its own unusable page.
+    provision is expected: its parent listing, or its own unusable page.
     """
     if provision.citation_path in seen:
         return

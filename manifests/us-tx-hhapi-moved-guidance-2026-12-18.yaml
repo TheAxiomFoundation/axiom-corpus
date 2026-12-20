@@ -1,0 +1,90 @@
+# Household-API partner demand gaps: documents whose cited address returned 404, at their current official address (most cited addresses had lost their letter case). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-moved
+documents:
+- source_id: us-tx-guidance-workforce-solutions-dallas-finaloctpacket2024
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Workforce Solutions Greater Dallas: finaloctpacket2024'
+  source_url: https://www.wfsdallas.com/wp-content/uploads/FinalOctPacket2024.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-dallas/finaloctpacket2024
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Greater Dallas
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.wfsdallas.com/wp-content/uploads/finaloctpacket2024.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-tx-guidance-workforce-solutions-alamo-final-agenda-packet-child-care-committee-01-11-21-v3
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Workforce Solutions Alamo: final agenda packet child care committee 01 11 21 v3'
+  source_url: https://www.workforcesolutionsalamo.org/wp-content/uploads/FINAL-Agenda-Packet-Child-Care-Committee-01.11.21-v3.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-alamo/final-agenda-packet-child-care-committee-01-11-21-v3
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Alamo
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.workforcesolutionsalamo.org/wp-content/uploads/final-agenda-packet-child-care-committee-01.11.21-v3.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-tx-guidance-workforce-solutions-alamo-bcy27-psoc-chart
+  jurisdiction: us-tx
+  document_class: guidance
+  title: Parent Share of Cost Sliding Fee Scale (BCY2027)
+  source_url: https://www.workforcesolutionsalamo.org/wp-content/uploads/bcy27-psoc-chart.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-alamo/bcy27-psoc-chart
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Alamo
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.workforcesolutionsalamo.org/wp-content/uploads/sliding-fee-scale-bcy24-website-2-trs.docx
+    address_note: 'current-edition: BCY24 docx still at Sliding-Fee-Scale-BCY24-Website-2-TRS.docx (case)'
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-tx-guidance-twc-wd-12-26
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'WD 12-26 Wraparound Child Care: Public-Private Pre-K Partnerships and TEFA (2026)'
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/12-26-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2020-01-01'
+  citation_path: us-tx/guidance/twc/wd-12-26
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/02-20-twc.pdf
+    address_note: 'current-edition: Rescinds WD 02-20'
+  request:
+    browser_impersonation: true

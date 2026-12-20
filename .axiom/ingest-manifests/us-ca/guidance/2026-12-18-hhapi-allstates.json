@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "a125e5cfff9849a6fc4f17611251fd1ca051046209c820d028359e67e0cd09e1"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "dfd717b1f7b92a97b33d45fd25caedbe8bb831457a4851995754e76bdbbf6c53"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "2d4d32debd4eb1174338860e28175dd18a0d131a115683d44e6c68c052013821"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-cdss-11-11.pdf",
+      "sha256": "f1b4619dcf827d093298371a90e5e290b8c28a082132743c1ba636336db3755d"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-cdss-12-62.pdf",
+      "sha256": "025e74ef1873d29e0d1b6759126dcff2608be14e7f53c200e7176d14de9c082d"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-cdss-calfreshmodifiedcategoricaleligibility.pdf",
+      "sha256": "892134cce9b9d3806b478f8cda0ee1d4ed7c70f254720552a1191832b7c23fda"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-cdss-fsman04b.pdf",
+      "sha256": "ee45870c0294718f7eb65213ef8bbf22acab8c684fdb43b5e02041e81b7dd383"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-allstates/official-documents/us-ca-guidance-lacda-lacda-utility-allowance-schedule-7-1-2025.pdf",
+      "sha256": "4a77c5a61c19d6e23db46deb55643d07566393b3ba9321d16bba5535362d9763"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ca-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 62,
+    "missing_count": 0,
+    "provision_count": 62,
+    "source_count": 62
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:23:48.174406+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "/aWNP/XAE0yjAHORQpwBfi+7hRqgP14UaSiCVtPD9XU9o9g0YPWfsTL+vuCWAjWMHk0npZssZlMWV34GgIS2DA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

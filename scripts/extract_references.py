@@ -50,6 +50,7 @@ from ingest_cfr_parts import (  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 from axiom_corpus.citations import extract_all  # noqa: E402
+from axiom_corpus.supabase_auth import legacy_bearer_headers  # noqa: E402
 
 PAGE_SIZE = 500
 
@@ -57,7 +58,7 @@ PAGE_SIZE = 500
 def _auth_headers(service_key: str) -> dict[str, str]:
     return {
         "apikey": service_key,
-        "Authorization": f"Bearer {service_key}",
+        **legacy_bearer_headers(service_key),
         "User-Agent": USER_AGENT,
     }
 
@@ -180,7 +181,7 @@ def _retrying_urlopen(req: urllib.request.Request, timeout: int = 60) -> bytes:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return resp.read()
         except urllib.error.HTTPError as exc:
-            body = exc.read().decode()[:300]
+            body = exc.read().decode().replace(req.get_header("Apikey"), "[redacted]")[:300]
             if exc.code in (500, 502, 503, 504, 429) and attempt < max_attempts:
                 sleep_s = min(30.0, 2.0**attempt)
                 print(
@@ -395,7 +396,7 @@ def _dry_run_page(args: argparse.Namespace) -> list[dict]:
         url,
         headers={
             "apikey": anon_key,
-            "Authorization": f"Bearer {anon_key}",
+            **legacy_bearer_headers(anon_key),
             "User-Agent": USER_AGENT,
             "Accept-Profile": "corpus",
         },

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/manual/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "9d7524e5e67083a375ecb0e4bd39edc76199c886933552ba607e1a08733b65bc"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/manual/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "2dde12e63666372bb5766a1afa593f401a6d3aa4a19193053e28db9f88e5a914"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/manual/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "03fc0d4e8cec960115c1c5c7210c0ec4f5628ee0a522343686bb18dc27d272d7"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-18-hhapi-wayback-current/official-documents/us-md-manual-dhs-212-deductions-rev.july.2023.mw.docx",
+      "sha256": "cae874f4a81ca6d8ed4f3c8aa5d6aea90b0c1e93ea8f9cc0874cdece0b2e1a0e"
+    },
+    {
+      "path": "data/corpus/sources/us-md/manual/2026-12-18-hhapi-wayback-current/official-documents/us-md-manual-dhs-409-income-standard-rev-september-2026.pdf",
+      "sha256": "c02bb13d9b374af9cbc9f2c4cebf3ab1086ccb0c08f611f8986cdd2d544c0c91"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-md-hhapi-wayback-current-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T21:02:32.592001+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wa5B4tc7nEiryE6jNCE5R0io78jNxZGRspgpsAxM3670kattciDOiY9bH8xJGMZ+snDtDaHHlXss81Lut/pmCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

@@ -1,0 +1,24 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-ar-manual-dhs-snap-policy-manual
+  jurisdiction: us-ar
+  document_class: manual
+  title: AR SNAP Certification Manual 6100 Deductions summary
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/Supplemental-Nutrition-Assistance-Program-Policy-Manual4.11.22.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ar/manual/dhs/snap-policy-manual
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of a document cited through the Wayback Machine
+    cited_archive_originals:
+    - http://www.arkansas.gov/dhs/webpolicy/food stamp certification/fsc6100_new.htm
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true

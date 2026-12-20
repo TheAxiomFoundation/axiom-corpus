@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "ed67eda867268a8c92f11669d37a1ae055463d59bd0410f29fbbe8a59c3483ec", "size": 335},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "9bccc9983dd80f43789b86eeef734ae5e5a1d2c0b92d444d442c12ef94f58756", "size": 68279},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "8caae9d92e0ad01f6f1edc2c3319c38469c1cbde6fef56c0aabfa8ce56b6fee0", "size": 182030},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-15-26-twc.pdf", "sha256": "2537f4e905feefce61214ab646f4db910a9314faad13ab9609fd79eb83d7218e", "size": 148417},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-16-26-att1-twc.pdf", "sha256": "6b80e01234843bc11424e6a898d81505eaf5b8523831f14674fff20cad1e635f", "size": 909611},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-16-26-twc.pdf", "sha256": "1379f01a66f482abea7cd0965e69d6cf1853e6ef05984ae6c09f6f1a14a7c627", "size": 159346},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-bcy27-income-eligibility-and-maximum-psoc.pdf", "sha256": "f08244c814c6b20e56dc92e5e76f7cae505262172851ac554b28c73883577ac5", "size": 128877},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-twc-bcy27-psoc-chart.pdf", "sha256": "3e8adc31c34515dad696da009c7cf36afc2b39de1940d4adee44043422b57e34", "size": 168723},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-tx-guidance-workforce-solutions-borderplex-parent-share-of-cost-methodology-fy2025.pdf", "sha256": "73aefe084280a3c568845a1ae57349b52a0f3ccf175fd21d92632edcd6404514", "size": 292011}
+  ]
+}

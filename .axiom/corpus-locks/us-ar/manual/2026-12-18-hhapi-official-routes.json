@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-official-routes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/manual/2026-12-18-hhapi-official-routes.json", "sha256": "bf45815caaeea84181ab3d876163df5875c3ce472cd4e499287fe0be59349385", "size": 336},
+    {"path": "data/corpus/inventory/us-ar/manual/2026-12-18-hhapi-official-routes.json", "sha256": "08ff686a9a818958ca7d92c8bdd33466958aa563930ea5aab057ddd273abeb59", "size": 597149},
+    {"path": "data/corpus/provisions/us-ar/manual/2026-12-18-hhapi-official-routes.jsonl", "sha256": "1cd385e5950dceffd2e3ebcc3af80f9e021898c02ff0bbf8a1398b6bd3099697", "size": 1687219},
+    {"path": "data/corpus/sources/us-ar/manual/2026-12-18-hhapi-official-routes/official-documents/us-ar-manual-dhs-medical-services-policy-manual.pdf", "sha256": "0561e4b42af987ecd46904c138f01ca22d58a01ba0d3848da7941baeb1af5c15", "size": 10623229}
+  ]
+}

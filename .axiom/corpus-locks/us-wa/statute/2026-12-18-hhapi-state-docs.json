@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/statute/2026-12-18-hhapi-state-docs.json", "sha256": "505eb51143c803c484fc92ee18420f2d3ba31e4fcace711d49e7d909c13c27c7", "size": 335},
+    {"path": "data/corpus/inventory/us-wa/statute/2026-12-18-hhapi-state-docs.json", "sha256": "e350cbb9b6f2378e7bf503a01b92db3d1ae8085c9b8afb78fa52596a1397a362", "size": 5779690},
+    {"path": "data/corpus/provisions/us-wa/statute/2026-12-18-hhapi-state-docs.jsonl", "sha256": "2c581e6efa0842504f00ff45459f806d04ac89cfd66747992a14a0a1944072c3", "size": 19159410},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2006-sb-6386.pdf", "sha256": "c1a5a42b9bd24965f84d7935f68080551af3c56d399e8bff56bf1fbfd4f7f603", "size": 1159675},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2017-sb-5883.pdf", "sha256": "f6b779dc0a1d2e5611fac7452deba2c37c1c3bdf903f25caafb102967ba8b748", "size": 6853553},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2021-sb-5092.pdf", "sha256": "192eaaef67dfa3eff0b8fe207bd30b02d8fbd2e8f513518613f19ca2c737ae19", "size": 5295644},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2022-sb-5693.pdf", "sha256": "1560d5747d13c1fb9fc5f1e717b6ce48f2f14844321fd58851ae0e2952571eff", "size": 5199635},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2025-sb-5167.pdf", "sha256": "a96cd9da3eb33d653494dd01085fd50348c1ac15167b710c65e2ce8010efa752", "size": 6529322},
+    {"path": "data/corpus/sources/us-wa/statute/2026-12-18-hhapi-state-docs/official-documents/us-wa-statute-session-laws-2026-sb-5998.pdf", "sha256": "641dc5ae6dd4c35be44fda0644a871c82489fdc0323f9cfea06172412a89eaf6", "size": 3649686}
+  ]
+}

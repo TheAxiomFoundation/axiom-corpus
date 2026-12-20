@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wy",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-state-extra",
+  "files": [
+    {"path": "data/corpus/coverage/us-wy/guidance/2026-12-18-hhapi-state-extra.json", "sha256": "4f7dd0a8715f5a737171c398d4b76e9558fd48975ed1de0efb675af8c57ac719", "size": 328},
+    {"path": "data/corpus/inventory/us-wy/guidance/2026-12-18-hhapi-state-extra.json", "sha256": "6eb479bbbbe2c10ae8a9a05f62a0549b4347da8a305922979ea95124d9752501", "size": 2658},
+    {"path": "data/corpus/provisions/us-wy/guidance/2026-12-18-hhapi-state-extra.jsonl", "sha256": "678d36703fd9fa015e3365653db58c1f377e9c3a15b3cf78e14a02fafc4c88f8", "size": 4252},
+    {"path": "data/corpus/sources/us-wy/guidance/2026-12-18-hhapi-state-extra/official-documents/us-wy-guidance-dfs-cash-assistance-income-and-resource-requirements.html", "sha256": "b5d3da22a678f971469a918e4ce6bb2f2d94df03acf9da8818c1c77883d06135", "size": 119237}
+  ]
+}

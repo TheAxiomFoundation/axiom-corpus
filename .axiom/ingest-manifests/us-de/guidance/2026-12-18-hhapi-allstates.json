@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-de/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "acce9ea6a4fd5a9456c8c1f85d40bb5570be56e53e37bdd6f25a055a9fb2cba2"
+    },
+    {
+      "path": "data/corpus/inventory/us-de/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "a35f27ae0e5ac7cb47d3e68cbfe9ecedb4c65f3d3a26c0ad751d5c934e8311c6"
+    },
+    {
+      "path": "data/corpus/provisions/us-de/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "eb2295b8829cce5d7f22c89882300c137dbe259e52537f5db2ab9c42a4d8abda"
+    },
+    {
+      "path": "data/corpus/sources/us-de/guidance/2026-12-18-hhapi-allstates/official-documents/us-de-guidance-doe-snp-sy25-26-operational-memo-4-school-breakfast-program-outreach.pdf",
+      "sha256": "5b8cde8349da91646e2794b312cccc0caf87272f989f1643102ada92e85da086"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-de-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:24:32.538480+00:00",
+  "jurisdiction": "us-de",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "sPXfUzXcADJCk4BclYM7WoSOPN8iJwxrT7aBe7Ncxff/zB3VFkypUId+SQEysPeV3frS++Nm9GQcc+1j5MYTDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}
