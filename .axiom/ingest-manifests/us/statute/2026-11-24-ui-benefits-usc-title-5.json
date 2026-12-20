@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-11-24-ui-benefits-usc-title-5.json",
+      "sha256": "d7fb66119f4f43e28136ea300c7242c9640c12e50f648872c9fd4a37120b79d7"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-11-24-ui-benefits-usc-title-5.json",
+      "sha256": "c8150934ebe629e3c925a5787e805692fbf4e60474a5f28bdcca2ed055669cc7"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-11-24-ui-benefits-usc-title-5.jsonl",
+      "sha256": "7350a13bf8484a8a2bde909a95696cc37127ad35d1d0074c39a7da81d8af7f86"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-11-24-ui-benefits-usc-title-5/olrc/xml_usc05@119-142.zip",
+      "sha256": "75bc9334ea0d1723398e4ca5568d45ebc1bb7b14726714db1ac6be1fd7885b64"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0870a9100cd3a663f07cad57387635f2ff061d60",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 114,
+    "missing_count": 0,
+    "provision_count": 114,
+    "source_count": 114
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:11:22.440238+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "FcR8XZYq6kGd360HQJZPT9Av21lLRg3Ferb3swMDfit8zRC5FzWri/0GJEPCYAF9fXIo8W3frIdJT4niUYP7CQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-usc-title-5"
+}

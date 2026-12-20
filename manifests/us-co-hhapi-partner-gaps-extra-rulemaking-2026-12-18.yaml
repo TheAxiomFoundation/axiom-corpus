@@ -1,0 +1,21 @@
+# Household-API partner demand gaps: state documents that round one filed under another group (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-extra
+documents:
+- source_id: us-co-rulemaking-hcpf-proposed-rule-2022-00181
+  jurisdiction: us-co
+  document_class: rulemaking
+  title: HCPF notice of proposed rules, tracking number 2022-00181
+  source_url: https://www.coloradosos.gov/CCR/Upload/NoticeOfRulemaking/ProposedRuleAttach2022-00181.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-04-01'
+  citation_path: us-co/rulemaking/hcpf/proposed-rule-2022-00181
+  metadata:
+    primary_source: true
+    source_authority: Colorado Department of Health Care Policy and Financing
+    document_subtype: proposed_rule
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

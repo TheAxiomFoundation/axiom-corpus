@@ -1,0 +1,20 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-nj-guidance-treasury-staynj
+  jurisdiction: us-nj
+  document_class: guidance
+  title: Stay NJ program page (benefit amounts by income)
+  source_url: https://www.nj.gov/treasury/taxation/staynj/index.shtml
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/guidance/treasury/staynj
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Division of Taxation
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://www.nj.gov/treasury/taxation/staynj/calculation.shtml
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

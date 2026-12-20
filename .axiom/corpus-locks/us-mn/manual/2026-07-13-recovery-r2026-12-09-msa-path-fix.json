@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mn",
+  "document_class": "manual",
+  "version": "2026-07-13-recovery-r2026-12-09-msa-path-fix",
+  "files": [
+    {"path": "data/corpus/coverage/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix.json", "sha256": "09777130c06c3e08c25b08296a0bec85109a9c4525305a454d9eb73c99bd8e52", "size": 351},
+    {"path": "data/corpus/inventory/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix.json", "sha256": "2e1c5579d83463a8a7dee9b749a662e0211870286c26b057a3449f1e54aed322", "size": 1258347},
+    {"path": "data/corpus/provisions/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix.jsonl", "sha256": "60e63290e5a1d9a8b5713318ee7e3f6dd1d25a4913371ecf528d72f6398747a7", "size": 3638251},
+    {"path": "data/corpus/sources/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix/official-documents/release-scope-us-mn-manual-2026-05-27-mn-combined-manual", "sha256": "3f70f7b53567aaf0ff32c870ac65101bbbae777e921246b4553403939aca61b5", "size": 6389130},
+    {"path": "data/corpus/sources/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix/official-documents/us-mn-combined-manual", "sha256": "3f70f7b53567aaf0ff32c870ac65101bbbae777e921246b4553403939aca61b5", "size": 6389130},
+    {"path": "data/corpus/sources/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix/provenance/release-scope-us-mn-manual-2026-05-27-mn-combined-manual.json", "sha256": "243f5ac48b3c92e6b4a3c8d6743e0324920f7111ef54962e6ed02902a1026f70", "size": 373},
+    {"path": "data/corpus/sources/us-mn/manual/2026-07-13-recovery-r2026-12-09-msa-path-fix/provenance/us-mn-combined-manual.json", "sha256": "ec58896e0f359148a7f9eaeb16cd45eb913bfa406e51939df5c7cfac5f3235db", "size": 307}
+  ]
+}

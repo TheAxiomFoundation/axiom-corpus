@@ -15,9 +15,14 @@ bundle generator joins the document to its manifest by URL; the decisions file
 Statute chapters (WI 49 and 990, WV 9-9, RI 40-5.2) run through ``extract-state-statutes`` with
 ``manifests/state-statutes-tanf-ccdf-w6-nh-wy.yaml``; WAC 110-15 through ``extract-washington-wac``.
 
+For manifest builds, pass --rows-csv the file
+docs/coverage/program-bundle-gaps-2026-10-06/wave6/tanf-ccdf-nh-wy.csv from commit
+f0dee2036638f1a0929963835e980393aa35cba3 on analysis/program-bundle-gaps-2026-10-06.
+The file is absent from main.
+
 Usage::
 
-    uv run python scripts/build_w6_tanf_ccdf_nh_wy_manifests.py [--only us-nj,us-vt]
+    uv run python scripts/build_w6_tanf_ccdf_nh_wy_manifests.py --rows-csv <csv> [--only us-nj,us-vt]
     uv run python scripts/build_w6_tanf_ccdf_nh_wy_manifests.py --queue   # after the decisions file exists
 
 ``--queue`` records one ``program_bundle_gaps_w6`` family on each of the 21 states' rows of
@@ -997,16 +1002,15 @@ def main() -> None:
     parser.add_argument(
         "--rows-csv",
         type=Path,
-        default=Path(
-            "/Users/pavelmakarchuk/axiom-corpus-worktrees/bundle-gaps/docs/coverage/"
-            "program-bundle-gaps-2026-10-06/wave6/tanf-ccdf-nh-wy.csv"
-        ),
+        default=ROOT / "docs/coverage/program-bundle-gaps-2026-10-06/wave6/tanf-ccdf-nh-wy.csv",
     )
     parser.add_argument("--queue", action="store_true", help="write the queue families from the decisions file")
     args = parser.parse_args()
     if args.queue:
         write_queue_families()
         return
+    if not args.rows_csv.is_file():
+        parser.error(f"Missing work order {args.rows_csv}. Use --rows-csv to supply tanf-ccdf-nh-wy.csv.")
     only = {item.strip() for item in args.only.split(",") if item.strip()}
     placeholders = {
         "PLACEHOLDER_OH_PL21": "https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2025",

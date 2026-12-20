@@ -11,13 +11,16 @@ its document was parsed.
 
 from __future__ import annotations
 
+import hashlib
 import json
+import os
 from pathlib import Path
 
 import pytest
 
 import scripts.recover_ingest_batch as batch
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
+from scripts.recover_ingest import assert_ecfr_recovery_supported
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 OWN = ("us-xx", "statute", "2026-07-13-recovery")
@@ -395,6 +398,165 @@ def test_a_failed_reparse_answers_the_same_in_every_run(
     assert answers[0]["resolution_class"] == "unrecoverable-parse"
     assert answers[0]["remaining"] == {"count": 1, "documents": ["doc-b"]}
     assert answers[0]["provenance_ok"] is False
+
+
+def test_the_fetch_preflight_skips_only_entries_the_loop_cannot_place(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Before any write, the batch fetches each scope its documents write into, as the loop names it.
+
+    doc-x's jurisdiction is not a safe path segment, doc-y has no version,
+    doc-w's jurisdiction holds a NUL and doc-v's a lone surrogate, so none can
+    be placed: each carries a valid sidecar, fails where the loop places its
+    scope and is recorded as unparsed, and the preflight skips it rather than
+    aborting the batch (the resolver, like the filesystem, rejects a NUL or a
+    value it cannot encode). The parses of doc-v and doc-w are stubbed to
+    succeed, as a real snapshot's would, so the loop reaches their writes,
+    which fail. doc-z's version is a
+    number, which the loop writes under its string form, so that scope is
+    fetched too. doc-b counts here as an assembled replacement of its scope:
+    whether the merge then reads the scope's inventory and provisions depends
+    on what parses, which is known only after the first write, so they are
+    fetched anyway. The corpus-wide read of the final reconciliation is
+    fetched before the first write as well.
+    """
+    report = _batch_run(monkeypatch, tmp_path)
+    monkeypatch.setattr(batch, "ASSEMBLED_SCOPE_REPLACEMENTS", {"doc-b"})
+    plan = json.loads(batch.PLAN.read_text())
+    template = plan["documents"][0]
+    plan["documents"] += [
+        {**template, "document_id": "doc-x", "jurisdiction": "a/b"},
+        {
+            key: value
+            for key, value in {**template, "document_id": "doc-y"}.items()
+            if key != "proposed_version"
+        },
+        {**template, "document_id": "doc-z", "proposed_version": 7},
+        {**template, "document_id": "doc-w", "jurisdiction": "us-\0xx"},
+        {**template, "document_id": "doc-v", "jurisdiction": "us-\ud800"},
+    ]
+    batch.PLAN.write_text(json.dumps(plan))
+    for document_id in ("doc-v", "doc-w", "doc-x", "doc-y", "doc-z"):
+        (batch.FETCHED / f"{document_id}.xml").write_text("<law/>", encoding="utf-8")
+    for document_id in ("doc-v", "doc-w", "doc-x", "doc-y"):
+        snapshot = batch.FETCHED / f"{document_id}.xml"
+        sidecar = {
+            "url": f"https://example.gov/{document_id}",
+            "fetched_at": "2026-12-08T00:00:00Z",
+            "sha256": hashlib.sha256(snapshot.read_bytes()).hexdigest(),
+        }
+        snapshot.with_name(snapshot.name + ".provenance.json").write_text(json.dumps(sidecar))
+    events: list[str] = []
+    fetched: list[list[Path]] = []
+    required: list[tuple[list[Path], dict[str, object]]] = []
+
+    def ensure(paths, repo=None):  # type: ignore[no-untyped-def]
+        for path in paths:
+            os.path.realpath(path)  # as the resolver does: ValueError on a NUL or a surrogate
+        events.append("fetch")
+        fetched.append(list(paths))
+
+    def require(paths, **kwargs):  # type: ignore[no-untyped-def]
+        events.append("fetch corpus")
+        required.append((list(paths), kwargs))
+
+    write_bytes = batch.CorpusArtifactStore.write_bytes
+
+    def write(self, path, data):  # type: ignore[no-untyped-def]
+        events.append("write")
+        return write_bytes(self, path, data)
+
+    parse = batch._parse
+
+    def parse_unplaceable(entry, path, data, provenance, source_key):  # type: ignore[no-untyped-def]
+        if entry["document_id"] in {"doc-v", "doc-w"}:
+            return [], []
+        return parse(entry, path, data, provenance, source_key)
+
+    monkeypatch.setattr(batch, "ensure_corpus_paths", ensure)
+    monkeypatch.setattr(batch, "require_materialized", require)
+    monkeypatch.setattr(batch.CorpusArtifactStore, "write_bytes", write)
+    monkeypatch.setattr(batch, "_parse", parse_unplaceable)
+
+    assert batch.main() == 0
+
+    base = batch.BASE.absolute()
+    assert fetched[0] == [
+        base / "sources" / "us-xx" / "statute" / version
+        if kind == "sources"
+        else base / kind / "us-xx" / "statute" / f"{version}{suffix}"
+        for version in (OWN[2], "7")
+        for kind, suffix in (("sources", ""), ("inventory", ".json"), ("provisions", ".jsonl"))
+    ]
+    # doc-v's write is the first; both fetches come before it.
+    assert events[: events.index("write")] == ["fetch", "fetch corpus"]
+    assert required[0] == (
+        [batch.BASE / "provisions", batch.BASE / "sources"],
+        {"fetch": True, "repo": batch.REPO},
+    )
+    results = json.loads(report.read_text())
+    for document_id in ("doc-b", "doc-v", "doc-w", "doc-x", "doc-y", "doc-z"):
+        assert results[document_id]["parsed"] is False
+        assert results[document_id]["resolution_class"] == "unrecoverable-parse"
+    # "embedded null byte" on macOS, "embedded null character in path" on Linux.
+    assert "embedded null" in " ".join(results["doc-w"]["issues"])
+    assert "surrogates not allowed" in " ".join(results["doc-v"]["issues"])
+    assert "unsafe path segment" in " ".join(results["doc-x"]["issues"])
+    assert "proposed_version" in " ".join(results["doc-y"]["issues"])
+
+
+@pytest.mark.parametrize("version", ["2026-\0xx", "2026-\ud800"])
+def test_the_ecfr_appendix_check_leaves_an_unnameable_destination_to_the_batch(
+    tmp_path: Path, version: str
+) -> None:
+    """The batch's appendix check runs first, so it must not stop the batch on a NUL.
+
+    No file can be named with a NUL or a lone surrogate, so the destination
+    inventory is absent and nothing is fetched for it; the resolver, like the
+    filesystem, rejects either. The batch then records the entry as unparsed
+    at its first write.
+    """
+    entry = {
+        "parser": "ecfr-xml",
+        "jurisdiction": "us",
+        "document_class": "regulation",
+        "version": version,
+    }
+
+    assert_ecfr_recovery_supported(entry, base=tmp_path / "data/corpus")
+
+
+def test_the_ecfr_appendix_check_fetches_a_locked_destination_inventory(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """The check fetches the destination inventory before it reads it.
+
+    A locked inventory that is not fetched would look absent, and the check
+    would then pass a scope that already holds appendices.
+    """
+    import scripts.recover_ingest as recover
+    from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+
+    base = tmp_path / "data/corpus"
+    inventory = CorpusArtifactStore(base).inventory_path("us", "regulation", "2026-01-01")
+    fetched: list[list[Path]] = []
+
+    def place(paths: list[Path]) -> None:
+        fetched.append(list(paths))
+        inventory.parent.mkdir(parents=True)
+        items = [{"citation_path": "us/regulation/7/273/appendix-a"}]
+        inventory.write_text(json.dumps({"items": items}))
+
+    monkeypatch.setattr(recover, "ensure_corpus_paths", place)
+    entry = {
+        "parser": "ecfr-xml",
+        "jurisdiction": "us",
+        "document_class": "regulation",
+        "version": "2026-01-01",
+    }
+    with pytest.raises(ValueError, match="destination inventory already contains appendices"):
+        recover.assert_ecfr_recovery_supported(entry, base=base)
+    assert fetched == [[inventory]]
 
 
 def test_a_class_counts_only_its_unresolved_citations(

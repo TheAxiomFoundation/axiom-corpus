@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "fb0636c2b05eac169d01acda16b89ad2750ed1bd1958d3fad11bc74cf6348295"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "bf5d97d01378e8e22cf08bf95ea0b36ab48b54c532aaba3bfe09c056c2cba453"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "25de8c986b91168554040d7e005f28acbbb3b1a71607adb83afd8d0dbd14946a"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-18-hhapi-allstates/official-documents/us-mo-guidance-dhss-medicaid-resource-limitspenddown-amount.html",
+      "sha256": "c37906ce4b4460bd38aecb40185f3f9c1aac4d9b2ce020a8908b17730fcda490"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-18-hhapi-allstates/official-documents/us-mo-guidance-dhss-medicaid-spend-down-limit-changes.html",
+      "sha256": "c01b8e865f097f0c45527a905804a8c7cb4b8bd575036ec40506663e91fccd45"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-18-hhapi-allstates/official-documents/us-mo-guidance-dhss-resource-limitspenddown-amount.html",
+      "sha256": "480cde4d78b8de23dbc80fd83b42df4ce3722a3263a06c1e4d7c4ff14d483a89"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-mo-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:27:58.949538+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "NUx77G9begVSjRzYDzuIpaXiV+qVEBx6VRAdp2H/GlkbB8FvmcsVXx+LnpkWwYQgH3B8b2WYJ9PN503nNRDoBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

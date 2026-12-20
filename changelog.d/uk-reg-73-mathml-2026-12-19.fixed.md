@@ -1,0 +1,1 @@
+Re-extract Universal Credit Regulations 2013 regulation 73(2A) from stored CLML captures with the MathML renderer (`uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml`), restoring `N × ( (M × 12)/365 )` (#1061).

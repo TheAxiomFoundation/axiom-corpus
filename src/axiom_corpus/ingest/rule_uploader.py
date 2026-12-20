@@ -7,6 +7,8 @@ from collections.abc import Iterable
 
 import httpx
 
+from axiom_corpus.supabase_auth import legacy_bearer_headers
+
 _TIMEOUT = httpx.Timeout(180.0, connect=30.0, read=180.0, write=180.0)
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
 
@@ -18,10 +20,12 @@ class RuleUploader:
         self.rest_url = f"{self.url}/rest/v1"
 
     def _get_service_key(self) -> str:
-        """Get service role key from Supabase Management API."""
+        """Prefer the configured service key before the legacy Management API lookup."""
+        if service_key := os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
+            return service_key
         access_token = os.environ.get("SUPABASE_ACCESS_TOKEN")
         if not access_token:
-            raise ValueError("SUPABASE_ACCESS_TOKEN env var required to get service key")
+            raise ValueError("SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ACCESS_TOKEN required")
         project_ref = self.url.split("//")[1].split(".")[0]
         with httpx.Client() as client:
             response = client.get(
@@ -32,7 +36,7 @@ class RuleUploader:
             for key in response.json():
                 if key.get("name") == "service_role" and key.get("api_key"):
                     return key["api_key"]
-        raise ValueError("Could not find service_role key")
+        raise ValueError("service_role key not found. Set SUPABASE_SERVICE_ROLE_KEY")
 
     def upsert_batch(
         self,
@@ -76,7 +80,7 @@ class RuleUploader:
                         f"{self.rest_url}/provisions",
                         headers={
                             "apikey": self.key,
-                            "Authorization": f"Bearer {self.key}",
+                            **legacy_bearer_headers(self.key),
                             "Content-Type": "application/json",
                             "Content-Profile": "corpus",
                             "Prefer": "resolution=merge-duplicates,return=minimal",
@@ -97,7 +101,7 @@ class RuleUploader:
                     # Surface the response body so triage doesn't need a
                     # repro. Supabase returns JSON with code/message.
                     if isinstance(e, httpx.HTTPStatusError):
-                        body = e.response.text[:500]
+                        body = e.response.text.replace(self.key, "[redacted]")[:500]
                         print(
                             f"  upsert failed {e.response.status_code}: {body}",
                             file=sys.stderr,

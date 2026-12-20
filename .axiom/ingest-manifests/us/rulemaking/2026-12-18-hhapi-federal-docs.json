@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/rulemaking/2026-12-18-hhapi-federal-docs.json",
+      "sha256": "92c148759271a8d00df60ddd25706416bb7d4d367bdb07f84b256b4198651d9e"
+    },
+    {
+      "path": "data/corpus/inventory/us/rulemaking/2026-12-18-hhapi-federal-docs.json",
+      "sha256": "2beebb5537c090400a348e7fe94d4515abc3821a07725ec3b3c270ff9c9ea7bf"
+    },
+    {
+      "path": "data/corpus/provisions/us/rulemaking/2026-12-18-hhapi-federal-docs.jsonl",
+      "sha256": "c5b32be725782386dd1d9046e1c2b0ead267b85381815d2adcb02e8e227ded29"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-federal-docs/official-documents/fr-2024-18279.pdf",
+      "sha256": "7c7f923af62c650006585dcd5c370564c46a6e4e33a12b1c71d85d53283c09ab"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-federal-docs/official-documents/fr-2026-00755.pdf",
+      "sha256": "67f71197b8df72f2200478f0ec5a68db2619f4554bef6f0ce4057164d2d0f339"
+    },
+    {
+      "path": "data/corpus/sources/us/rulemaking/2026-12-18-hhapi-federal-docs/official-documents/fr-2026-18219.pdf",
+      "sha256": "9b819aa6520ea701c2f9ba3ff88d4e1abb23698be71d0d1552e2d4be1626a321"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "046512d06efa6e39bc0e1939ab0e340cedebbf8a",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-federal-docs --manifest manifests/us-hhapi-partner-gaps-federal-rulemaking-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 136,
+    "missing_count": 0,
+    "provision_count": 136,
+    "source_count": 136
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-18T18:16:23.383469+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "XnnfknXKBm/TfJUgJ51SDzJglHt4e4ZRmPVGnk/pMq2KXbSN3lkJHTprfOrbdjt30keRSuxftXF0y0ERUIk2Dw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-federal-docs"
+}

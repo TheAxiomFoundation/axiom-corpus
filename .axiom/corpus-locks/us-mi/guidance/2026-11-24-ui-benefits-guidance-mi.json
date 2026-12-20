@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-mi",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/guidance/2026-11-24-ui-benefits-guidance-mi.json", "sha256": "7e1755c8690392963465cfc44dd17490ca86532c2b36fee90ac386af60da0d74", "size": 337},
+    {"path": "data/corpus/inventory/us-mi/guidance/2026-11-24-ui-benefits-guidance-mi.json", "sha256": "c8c6edf41d185abefe7a3f7bec8930a474bcb4d3fe79c23b82e617f3c2b29a9d", "size": 35188},
+    {"path": "data/corpus/provisions/us-mi/guidance/2026-11-24-ui-benefits-guidance-mi.jsonl", "sha256": "361b503bad0e8addb54163390f875e18b0343855d1ae498f6a39f3e161f7cd38", "size": 105983},
+    {"path": "data/corpus/sources/us-mi/guidance/2026-11-24-ui-benefits-guidance-mi/official-documents/us-mi-guidance-uia-uia-1901.pdf", "sha256": "5068f065320773b9e5a89e31b39a166fca15bdcee64aca22dbb90261cc29ff19", "size": 2084668}
+  ]
+}

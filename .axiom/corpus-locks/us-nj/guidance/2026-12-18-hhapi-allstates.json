@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/guidance/2026-12-18-hhapi-allstates.json", "sha256": "dbd7c19a5005bcab991df9299818765c6020e533bcd2c2d7222c9033f58f239c", "size": 326},
+    {"path": "data/corpus/inventory/us-nj/guidance/2026-12-18-hhapi-allstates.json", "sha256": "942f7bea4125fad25325db556fd8d165ef963ac9b639ee76766c40911678ec23", "size": 8930},
+    {"path": "data/corpus/provisions/us-nj/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "5ccf0d3a0e5c67d5cb39d5afaf2e90aecccfcc536fa29429c3fd0823fe3e3906", "size": 20599},
+    {"path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-allstates/official-documents/us-nj-guidance-njda-form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027.pdf", "sha256": "4f85db27dc3a01641f89ad506682f62f9892b8bf337627aa0ecd2bda7cae7384", "size": 372092},
+    {"path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-allstates/official-documents/us-nj-guidance-njda-fy26-public-school-rates.pdf", "sha256": "b8a403a15ca05acc683190f04a7278bff2e77f5a4b770dc7b30760ad538a807b", "size": 70711},
+    {"path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-allstates/official-documents/us-nj-guidance-njda-fy27-public-school-rates.pdf", "sha256": "63f7cf340494b6b99aa5e821a12d49ba0d0f36989030df52a6fe3e425548820e", "size": 64371}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-archive-live.json",
+      "sha256": "6209e74bcfa6b2a54cfb4c363d2d69b5a33be4b1e327e62a994d12ec776a2552"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-archive-live.json",
+      "sha256": "26c90d234319a3d88a99b90647da7c49788c46ca38a56de93213665dc8d1e088"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-archive-live.jsonl",
+      "sha256": "ac87f6587a22b06ee7890e942c1e4b0c2e9d74b95e387661b70a948ff5cd3cf6"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-archive-live/official-documents/us-tx-guidance-twc-fr-809-ch-rev-09-22.pdf",
+      "sha256": "af0f62fb7374b8c29e5ea188c50f374e5da5bf4ec2a35a8e13ace14fc3f457b6"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-archive-live/official-documents/us-tx-guidance-twc-wd-06-24-ch2.pdf",
+      "sha256": "a1c2de03a282113843785ca9d99879ac00307748571d05b1df9bef32626c1bfc"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "970d300efe4d034dda64cee409b6772524ec6313",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-archive-live --manifest manifests/us-tx-hhapi-partner-gaps-archive-live-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 108,
+    "missing_count": 0,
+    "provision_count": 108,
+    "source_count": 108
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:33:15.912156+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "CAAeg2LG5N83WVzrvmyrXZZvMV04wyZgKl3wO8+6xvfn82ADETAX3q77nw7onpmEgZgw0+OYoBdCGXs55PWuCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-archive-live"
+}

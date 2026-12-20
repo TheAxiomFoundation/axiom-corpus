@@ -1,0 +1,1 @@
+Add the household-API state gap scopes (`2026-12-18-hhapi-state-docs`): 24 scopes with MyFriendBen-state documents (CO, IL, MA, MO, NC, NJ, TX, WA), California and New York tax and benefit documents, and one FCC news release.

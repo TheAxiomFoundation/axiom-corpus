@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "371a5d75abaeba83e38a582a06981cd188fa4c045c36df2a2631ee010d0b13da"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "f74daacaeadcfd4470a7d7640305089c3c4576051ca92c8e41a86a32afcfd851"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "a0258662f5672ba4c940861c69fc3b3edcb6a030a64d32bd7758329a7a4a82bb"
+    },
+    {
+      "path": "data/corpus/sources/us-az/policy/2026-12-18-hhapi-allstates/official-documents/us-az-policy-cms-medicaid-state-plan-spa-az-22-0009-approval-document.pdf",
+      "sha256": "e1f63f4b6440ce9dbc313e36c2877fa22b10eb1621bdb5f16b9e45b0bbc7d11f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-az-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:23:35.225628+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "w85zhovEi214jIzbkRpmPNTDGc01zhMh52ErbbxJ4pKY9c0A/OSuytF6/dV+RFkprVYJs1hslZ/FdeCOgyXfDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

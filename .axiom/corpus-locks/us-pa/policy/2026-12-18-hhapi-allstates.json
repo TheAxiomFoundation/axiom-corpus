@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/policy/2026-12-18-hhapi-allstates.json", "sha256": "bc9a6a20141f2828ba902a3d28202a14cb21364973b1da7101ac75150de0a450", "size": 324},
+    {"path": "data/corpus/inventory/us-pa/policy/2026-12-18-hhapi-allstates.json", "sha256": "50415b55c122f10764a865ebc3cc465276564db9b83fbc9110da14c498a446e9", "size": 9538},
+    {"path": "data/corpus/provisions/us-pa/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "29259d245ef1cd6bb84da1fa61173287acb6b61f93bc34c71e5bca4cb6c56a3f", "size": 23558},
+    {"path": "data/corpus/sources/us-pa/policy/2026-12-18-hhapi-allstates/official-documents/us-pa-policy-cms-medicaid-state-plan-spa-pa-22-0016-approval-document.pdf", "sha256": "bcd13dfafdb51eb1fe8e9f53c28db84a495742cf1ec9b04a4521abd901fe1c5d", "size": 1174684}
+  ]
+}

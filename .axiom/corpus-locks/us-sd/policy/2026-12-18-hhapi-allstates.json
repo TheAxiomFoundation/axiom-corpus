@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sd",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-sd/policy/2026-12-18-hhapi-allstates.json", "sha256": "291a36f5edaa0515d6917572ec10514cbdf9b90674cd2c8f87ba72ddb65ce474", "size": 327},
+    {"path": "data/corpus/inventory/us-sd/policy/2026-12-18-hhapi-allstates.json", "sha256": "1d3aeb6f56746ec31d55ae2a72d5a2b8e64f38813d720239c32e38c841f2c8b0", "size": 13300},
+    {"path": "data/corpus/provisions/us-sd/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "4f7ec0cddac28d90b0f663c964b99e8ad6723f89f4fab079d8ecd851ccb41c73", "size": 31850},
+    {"path": "data/corpus/sources/us-sd/policy/2026-12-18-hhapi-allstates/official-documents/us-sd-policy-cms-medicaid-state-plan-spa-sd-23-0008-approval-document.pdf", "sha256": "0e067c0e5a9183f00e0cb2e7c3ea7eed6b5774b1717291d5f793490c80581fdb", "size": 387998}
+  ]
+}

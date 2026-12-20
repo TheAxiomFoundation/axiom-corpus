@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ri/regulation/2026-11-24-ui-benefits-regulation-ri.json",
+      "sha256": "363a3805ee2d52d6db4912e39cf78307d59f3c9694bd09a3d38ea83301bd4f3a"
+    },
+    {
+      "path": "data/corpus/inventory/us-ri/regulation/2026-11-24-ui-benefits-regulation-ri.json",
+      "sha256": "956e1824e9b648bc18433fd53444106812fcb01e39192d9ee5f1870191b636cf"
+    },
+    {
+      "path": "data/corpus/provisions/us-ri/regulation/2026-11-24-ui-benefits-regulation-ri.jsonl",
+      "sha256": "8f85e76f627cf40dfcdff1b5c589136dff45483ac0261ba2192421ba45e8a4af"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/regulation/2026-11-24-ui-benefits-regulation-ri/official-documents/us-ri-regulation-260-ricr-40-05-1.html",
+      "sha256": "e6bed1bda3820b312900e4bd9092ba98f20f2e8d34cee83b58949040437671f6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:19:20.804098+00:00",
+  "jurisdiction": "us-ri",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "5BQf8dtEN20snr6VAhBtRPpviLCedC5yYCj3yn7HmL81W8DfE6MFOa8Xfk9v6akn+KIIGR45vlLSqtt+hUCsDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-ri"
+}

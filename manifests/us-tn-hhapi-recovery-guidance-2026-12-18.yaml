@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, recovery batch (2026-12-18): publishers with an incomplete TLS chain (fetched with a CA bundle that adds the missing intermediate certificate; verification stays on) and official PDF copies of JavaScript-only pages. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-recovery
+documents:
+- source_id: us-tn-guidance-tenncare-changetenncareiiiprogrammaternalhealthenhancements
+  jurisdiction: us-tn
+  document_class: guidance
+  title: 'TennCare: ChangeTennCareIIIProgramMaternalHealthEnhancements.pdf'
+  source_url: https://www.tn.gov/content/dam/tn/tenncare/archive/ChangeTennCareIIIProgramMaternalHealthEnhancements.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tn/guidance/tenncare/changetenncareiiiprogrammaternalhealthenhancements
+  metadata:
+    primary_source: true
+    source_authority: TennCare
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "33e3a467cda006071106680e8377a459d8ec4369ae010dde6b4dc266b8dab620"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "23a7b0d77de989a5b233159a81eec886a20976e00e599fd0cac538dee74854e8"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "e8349c62950f51f90cdf4c286be92f1cfcad830fa4e69ba180719c8ddf1f7db4"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-guidance-usda-fns-csfp-factsheet.html",
+      "sha256": "ed0ed368aa7268609dff0f53a3e5d6952f5c7d9a262460026e760ead7eaafa89"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-hhapi-wayback-current-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:02:23.274930+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Ls5g3Pt4+/9+v1JE6dYDALMFRMq/3UlOD1lPVjKpCRn+oB/8ls1jwMPblr7LV1xggQB7EJOsmopknzHG10dPBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

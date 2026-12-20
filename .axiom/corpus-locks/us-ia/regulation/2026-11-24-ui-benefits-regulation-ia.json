@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ia",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-ia",
+  "files": [
+    {"path": "data/corpus/coverage/us-ia/regulation/2026-11-24-ui-benefits-regulation-ia.json", "sha256": "4d94042b69dcac5dfb8f9e1c9ac2108cc7a1a199cb1dad38343f04b54f7a2b80", "size": 341},
+    {"path": "data/corpus/inventory/us-ia/regulation/2026-11-24-ui-benefits-regulation-ia.json", "sha256": "c6a3c4c34d542e007ed5c9727797b9eefd81fedf967efdb7198f2112e5c3fcfd", "size": 50147},
+    {"path": "data/corpus/provisions/us-ia/regulation/2026-11-24-ui-benefits-regulation-ia.jsonl", "sha256": "c7df2630f78f8a342cc21e5cc183c8b33920e45568835974a6c2bc0d3fde13d0", "size": 267046},
+    {"path": "data/corpus/sources/us-ia/regulation/2026-11-24-ui-benefits-regulation-ia/official-documents/us-ia-regulation-iac-871-24.pdf", "sha256": "ceacf9e69f4ba58737213155bb3007603dd446f2baf51e63e020aed0478d4f5f", "size": 535453}
+  ]
+}

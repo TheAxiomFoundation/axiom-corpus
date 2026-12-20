@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/manual/2026-12-18-hhapi-official-routes.json",
+      "sha256": "bf45815caaeea84181ab3d876163df5875c3ce472cd4e499287fe0be59349385"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/manual/2026-12-18-hhapi-official-routes.json",
+      "sha256": "08ff686a9a818958ca7d92c8bdd33466958aa563930ea5aab057ddd273abeb59"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/manual/2026-12-18-hhapi-official-routes.jsonl",
+      "sha256": "1cd385e5950dceffd2e3ebcc3af80f9e021898c02ff0bbf8a1398b6bd3099697"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/manual/2026-12-18-hhapi-official-routes/official-documents/us-ar-manual-dhs-medical-services-policy-manual.pdf",
+      "sha256": "0561e4b42af987ecd46904c138f01ca22d58a01ba0d3848da7941baeb1af5c15"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "84031de3edf09b7b234015943b87a40168728070",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-official-routes --manifest manifests/us-ar-hhapi-official-routes-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 465,
+    "missing_count": 0,
+    "provision_count": 465,
+    "source_count": 465
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T23:39:54.155986+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "IJ/nsT+wpWAKREBUl19l3sM/zLCgW0OK4BQ3b6xuHxom5YN6Ajc1+AEMSsFDW8mo8MWVTLnYuWkL1gsiM0AxBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-official-routes"
+}

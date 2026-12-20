@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ne",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-us-ne-title-48",
+  "files": [
+    {"path": "data/corpus/coverage/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48.json", "sha256": "bce1784c3ccc19d601a285fb8639a2c78fc8479fbcdb12f584ccf6430a1a5a6e", "size": 350},
+    {"path": "data/corpus/inventory/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48.json", "sha256": "110ea53d9dc9c61414fb38a622f5bb628fa4dd0ea1e26c1e94fb4302dc7b7de0", "size": 947154},
+    {"path": "data/corpus/provisions/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48.jsonl", "sha256": "d2b2940c027139022b0ffd5f00c44c3d44acc1293d424c6202fc3ca1f898a407", "size": 2261290},
+    {"path": "data/corpus/sources/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48/nebraska-revised-statutes-html/chapters/chapter-48-full.html", "sha256": "2bcf2f09ff68f040d30958c4dd76b81056f1801415336b8f4ef43b61308cf99d", "size": 2408097},
+    {"path": "data/corpus/sources/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48/nebraska-revised-statutes-html/index.html", "sha256": "10d75cb6d56afaef0008c4a3a801670d462d81c2720dff108dc359eb18b11705", "size": 74833}
+  ]
+}

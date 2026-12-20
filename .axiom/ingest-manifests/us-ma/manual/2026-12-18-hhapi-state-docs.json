@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/manual/2026-12-18-hhapi-state-docs.json",
+      "sha256": "b3f59895c3f114d1a20f366fb1f3f1b5f47fdba919936c1b9abe35e2d97f6e9b"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/manual/2026-12-18-hhapi-state-docs.json",
+      "sha256": "6cdb9d48a924ec02f6f522504b9b808ef826638ccf3581ccf761ac315ebedc83"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/manual/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "7dcdbdc4dc54461aa03bf93a50493fa2f268628a1c35dd155bdd71076afeae94"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/manual/2026-12-18-hhapi-state-docs/official-documents/us-ma-manual-dta-olg-transmittal-2025-10.pdf",
+      "sha256": "f667cd2ffd28e043ce128f78247e74c9dd831d95b92a858f4fa8e133918893ab"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-ma-hhapi-partner-gaps-mfb-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T18:23:21.697550+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "/XEcuEFs5t/HPXVIbzAso5sHjZPyspjEU7Jc0R3q3728cpdPhb5HWgDHPdGbEWd5BQiQOUXIYfpbaBGEZa1aBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

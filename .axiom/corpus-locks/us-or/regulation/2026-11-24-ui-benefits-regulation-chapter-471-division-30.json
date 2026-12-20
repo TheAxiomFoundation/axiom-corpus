@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-chapter-471-division-30",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/regulation/2026-11-24-ui-benefits-regulation-chapter-471-division-30.json", "sha256": "af3144a43df05c320e6670ab7e20545f723a2d2aa92a20c37d142d85b40ad9fe", "size": 362},
+    {"path": "data/corpus/inventory/us-or/regulation/2026-11-24-ui-benefits-regulation-chapter-471-division-30.json", "sha256": "09f5a0b556411be9de503584fd2b2589f8d0c41d79b6c4d76155f8327ef31b45", "size": 72740},
+    {"path": "data/corpus/provisions/us-or/regulation/2026-11-24-ui-benefits-regulation-chapter-471-division-30.jsonl", "sha256": "7ca99bde31eaf7621891a22fe3a251bd9663948d495faed2dc8ed42983c812dd", "size": 223938},
+    {"path": "data/corpus/sources/us-or/regulation/2026-11-24-ui-benefits-regulation-chapter-471-division-30/oregon-administrative-rules/chapters/chapter-471.html", "sha256": "c1b4c1d6f845695d7a52e03baed12611ffef3ebae7596526f4d200f9a3a62ec8", "size": 85735},
+    {"path": "data/corpus/sources/us-or/regulation/2026-11-24-ui-benefits-regulation-chapter-471-division-30/oregon-administrative-rules/divisions/chapter-471-division-30.html", "sha256": "4510a56e78c5820f3e982a2b478ca9b41ebeeb7f67f9845ef85c9af5554f3bfd", "size": 248072},
+    {"path": "data/corpus/sources/us-or/regulation/2026-11-24-ui-benefits-regulation-chapter-471-division-30/oregon-administrative-rules/rule-search.html", "sha256": "75b0862215de5d5dc43e9fc7a443eb5aa787c84b22de871ab6244e4b627de214", "size": 46090}
+  ]
+}

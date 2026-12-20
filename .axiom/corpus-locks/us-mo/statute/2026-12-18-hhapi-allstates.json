@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mo",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-mo/statute/2026-12-18-hhapi-allstates.json", "sha256": "4b5373141b0548be7acfd97fcdb0f2024503e1bae1f638828f1a70c601645ee5", "size": 325},
+    {"path": "data/corpus/inventory/us-mo/statute/2026-12-18-hhapi-allstates.json", "sha256": "78a5d26aae4a4b674b027763a6b5fa2d3f03a22e5e76b46a8725f5705ea2340b", "size": 8826},
+    {"path": "data/corpus/provisions/us-mo/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "80a9ba213a2eccff3c4b9f681fa0e7d31e32a0abddbc1ea7c58b1bc9a88ef75d", "size": 30652},
+    {"path": "data/corpus/sources/us-mo/statute/2026-12-18-hhapi-allstates/official-documents/us-mo-statute-bills-hb1565t.pdf", "sha256": "26962e9ec2b3a066cec528f03bc55ef93e3006982ac023a221d4c638992ccdfa", "size": 93083}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/regulation/2026-12-18-hhapi-impersonation.json",
+      "sha256": "3d515f91a678002710e48dd0fa9de3f05067f9982a00e85339ce18ab574e9425"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/regulation/2026-12-18-hhapi-impersonation.json",
+      "sha256": "cfc2efe9e2534f15b4cb048cbeaae3e95bb1bd9e10975aa0971ac8ffc141d62f"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/regulation/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "99e4cc3b76701bce5de7a82d9618c35ae042b2a4067948f73aee60730ed17181"
+    },
+    {
+      "path": "data/corpus/sources/us-il/regulation/2026-12-18-hhapi-impersonation/official-documents/us-il-regulation-iac-089001200d00740r.html",
+      "sha256": "947152db94c3092ac3f9b60a8102d7e83c49c0021cf0df548004e8954450c44c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/regulation/2026-12-18-hhapi-impersonation/official-documents/us-il-regulation-iac-089001200h03350r.html",
+      "sha256": "6ccd59e04bf9133ed104e7571e67318e7d946e9e765106bea4a2b612efb55371"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-il-hhapi-impersonation-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T21:18:37.667468+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "IrNIYR9/niRMF8uexMgQMwY1LfZFOBxdkWJK6Nr0dcPv0ng7UAaxgC8sfGtSmKjkPgfY3WDstTjbhPJSMqhABA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

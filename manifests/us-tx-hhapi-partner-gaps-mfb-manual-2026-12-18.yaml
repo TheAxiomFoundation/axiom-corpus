@@ -1,0 +1,35 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-tx-manual-hhs-fpppm-9000-definitions-of-income
+  jurisdiction: us-tx
+  document_class: manual
+  title: 'Texas HHS Family Planning Program Policy Manual 9000: definitions of income'
+  source_url: https://fhb.hhs.texas.gov/sites/default/files/documents/fpppm-9000-definitions-of-income.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/manual/hhs/fpppm/9000-definitions-of-income
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-tx-manual-hhs-family-planning-program-policy-manual-4100
+  jurisdiction: us-tx
+  document_class: manual
+  title: 'Texas HHS Family Planning Program Policy Manual 4100: client eligibility screening'
+  source_url: https://www.hhs.texas.gov/handbooks/family-planning-program-policy-manual/4100-client-eligibility-screening-process
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/manual/hhs/family-planning-program-policy-manual/4100
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

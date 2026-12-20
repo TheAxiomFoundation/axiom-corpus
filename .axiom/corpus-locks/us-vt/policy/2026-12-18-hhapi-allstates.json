@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-vt",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-vt/policy/2026-12-18-hhapi-allstates.json", "sha256": "e0bd9bfb59891e827c1e5c9c718eebb82ff0d5a21b886db8fa84aaf415096408", "size": 324},
+    {"path": "data/corpus/inventory/us-vt/policy/2026-12-18-hhapi-allstates.json", "sha256": "fbf54867a376d59cb833f75fb6659a8a27b0f989b62e83f751b7faae41c726e9", "size": 10826},
+    {"path": "data/corpus/provisions/us-vt/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "19dcfbb2c032f1f48ec355ba476d0be306005780c69f149f086c308a415228ef", "size": 25221},
+    {"path": "data/corpus/sources/us-vt/policy/2026-12-18-hhapi-allstates/official-documents/us-vt-policy-cms-medicaid-state-plan-spa-vt-23-0004-approval-document.pdf", "sha256": "fe72ce9d57a5f4326a6fefa84d9f3f0c2699266c11fea12c096a225539627f54", "size": 220236}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ut/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "6a28c8f34611ee5c5eb3a3c5a712f54925f074769dee5523f4abe9c4347f5bcf"
+    },
+    {
+      "path": "data/corpus/inventory/us-ut/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "ecbdc14eaf88ed599b5ef81e60b17296016961fbf9e3dd1a65820797eaef71dd"
+    },
+    {
+      "path": "data/corpus/provisions/us-ut/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "af8b93c54c94a04d34214f1b99cd8d02451e46ad18083f84a218c045430c29fb"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/policy/2026-12-18-hhapi-allstates/official-documents/us-ut-policy-cms-medicaid-state-plan-spa-ut-23-0017-approval-document.pdf",
+      "sha256": "486dfe9824c44a171b90f26a3888997a3b341d216a539b64b9e3ffce84eea0dc"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/policy/2026-12-18-hhapi-allstates/official-documents/us-ut-policy-cms-section-1115-medicaid-reform-appvl-11132025.pdf",
+      "sha256": "f57275ccc78830870e67db855aff15e3912dc88399883f5e1cae22ff33a6a3b8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ut-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 315,
+    "missing_count": 0,
+    "provision_count": 315,
+    "source_count": 315
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:33:33.490552+00:00",
+  "jurisdiction": "us-ut",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wUsdyEinBYO+JIwa6puod+wxWCZtsPGu2RPJY15Cgo6wLXbBXqkvDlGwBn1NylfFBudXSCaW72mMCBZaBKthAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

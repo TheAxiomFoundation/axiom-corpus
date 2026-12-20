@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nm/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "0b5f94cfb7cb4fc6ae982b974d8feba82d16ebb98c87dc462cdbcfaabd5c714e"
+    },
+    {
+      "path": "data/corpus/inventory/us-nm/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "f8841cc42c474a29bfc7062d265785bc6896b1d0e9ab68fdd7a3a3d2f4b27be4"
+    },
+    {
+      "path": "data/corpus/provisions/us-nm/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "51eec3ed8de7dbb4b2ee0795f5d66b9079d0142199878a69cc1240cbc9f6a103"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/statute/2026-12-18-hhapi-allstates/official-documents/us-nm-statute-bills-hb0010.pdf",
+      "sha256": "df140f769d02eda146cde231ce831527476769067d92176dbf3006f25b3ee899"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/statute/2026-12-18-hhapi-allstates/official-documents/us-nm-statute-bills-sb0004.pdf",
+      "sha256": "d0be3a270172ae49fc17c35164945f96be8f40fdc373fa128cfcf66354641465"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nm-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 13,
+    "missing_count": 0,
+    "provision_count": 13,
+    "source_count": 13
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:30:27.501476+00:00",
+  "jurisdiction": "us-nm",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "bxtIXNp/Q3/yPGTmTs/scwlhTCEXKurwOEzewr5j/olDfo6bMISbhbLokt6+qomSi2qY64QpQR2gO145egw4DA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

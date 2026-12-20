@@ -283,15 +283,13 @@ def _publish_locked_rename(tmp: Path, target: Path, lock_dir: Path) -> bool:
 class ContentCache:
     """A directory of read-only, write-once objects named by their sha256.
 
-    Objects are verified when written and again the first time this process
-    uses them, so a corrupted object is dropped rather than copied into every
-    checkout.
+    Objects are verified when written and again on every use (before cloning
+    into a checkout), so a corrupted object is dropped rather than copied into
+    every checkout.
     """
 
     def __init__(self, root: Path | None = None):
         self.root = (root or default_cache_root()).expanduser()
-        self._verified: set[str] = set()
-        self._verified_lock = threading.Lock()
 
     def object_path(self, sha256: str) -> Path:
         return self.root / content_key(sha256)
@@ -307,8 +305,8 @@ class ContentCache:
     def usable(self, sha256: str, size: int) -> bool:
         """True when a complete object with bytes hashing to ``sha256`` is present.
 
-        The first use in this process hashes the object; a corrupt object is
-        removed so the caller refetches it.
+        Always verifies the object on disk so a same-name swap of a previously
+        verified cache file is discarded and refetched rather than reused.
         """
         path = self.object_path(sha256)
         if not path.exists():
@@ -319,12 +317,7 @@ class ContentCache:
             if not self.verify_object(sha256):
                 self._discard(sha256)
             return False
-        with self._verified_lock:
-            if sha256 in self._verified:
-                return True
         if self.verify_object(sha256):
-            with self._verified_lock:
-                self._verified.add(sha256)
             return True
         self._discard(sha256)
         return False
@@ -387,8 +380,6 @@ class ContentCache:
         target.parent.mkdir(parents=True, exist_ok=True)
         for _attempt in range(3):
             if publish_no_replace(tmp, target):
-                with self._verified_lock:
-                    self._verified.add(sha256)
                 return target
             if self.usable(sha256, size):  # discards a corrupt winner
                 return target
@@ -1081,7 +1072,7 @@ def destination_for(repo: Path, entry: LockEntry) -> Path:
     return target
 
 
-def destination_state(target: Path, entry: LockEntry, *, verify: bool) -> str:
+def destination_state(target: Path, entry: LockEntry, *, verify: bool = True) -> str:
     """``missing``, ``present`` or ``modified`` for one worktree file."""
     try:
         stat = target.lstat()
@@ -1157,7 +1148,7 @@ def materialize_entry(
     sources: Iterable[ObjectSource],
     *,
     force: bool = False,
-    verify: bool = False,
+    verify: bool = True,
 ) -> tuple[str, str | None, str | None]:
     """Place one locked file in the worktree (see ``_materialize_one``)."""
     state, source, method, _placed = _materialize_one(
@@ -1173,7 +1164,7 @@ def _materialize_one(
     sources: Iterable[ObjectSource],
     *,
     force: bool = False,
-    verify: bool = False,
+    verify: bool = True,
 ) -> tuple[str, str | None, str | None, _Placed | None]:
     """Place one locked file in the worktree.
 
@@ -1199,8 +1190,8 @@ def _materialize_one(
         else:
             cached, source = ensure_cached(entry, cache, sources)
             method = clone_file(cached, tmp)
-        if verify and hash_path(tmp) != (entry.sha256, entry.size):
-            raise ContentStoreError(f"placed copy of {entry.path} does not match its lock")
+            if hash_path(tmp) != (entry.sha256, entry.size):
+                raise ContentStoreError(f"placed copy of {entry.path} does not match its lock")
         if not _place(tmp, target, replace=replace):
             return "modified", None, None, None
         placed = _identity(target)
@@ -1322,7 +1313,7 @@ def materialize_resilient(
     sources: Iterable[ObjectSource],
     *,
     force: bool = False,
-    verify: bool = False,
+    verify: bool = True,
     workers: int = 8,
     progress: Callable[[int, int], None] | None = None,
     delays: Sequence[float] = FETCH_RETRY_DELAYS,
@@ -1401,7 +1392,7 @@ def materialize(
     sources: Iterable[ObjectSource],
     *,
     force: bool = False,
-    verify: bool = False,
+    verify: bool = True,
     workers: int = 8,
     progress: Callable[[int, int], None] | None = None,
 ) -> FetchReport:

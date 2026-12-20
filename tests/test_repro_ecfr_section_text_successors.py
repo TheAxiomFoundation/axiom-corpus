@@ -1,4 +1,4 @@
-"""Synthetic locked-scope checks for the assembled eCFR section-text successors."""
+"""Locked and synthetic checks for the assembled eCFR section-text successors."""
 
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from axiom_corpus.corpus.corpus_locks import CorpusLock, LockEntry, serialize_lo
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from scripts.repro import ecfr_section_text_successors as repro
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
 OLD = "2026-07-01-synthetic"
 NEW = f"{OLD}-r2026-10-29-ecfr-section-text"
 PREFIX = f"sources/us/regulation/{OLD}/"
@@ -185,6 +186,41 @@ def _fixture(
     monkeypatch.setattr(repro, "pre832_renderer", lambda: _legacy_body)
     fixture.save()
     return fixture
+
+
+@pytest.mark.parametrize(("key", "count"), [("recovery", 2), ("26-1", 21)])
+def test_locked_section_text_successor(tmp_path: Path, key: str, count: int) -> None:
+    """Replay the actual predecessor, then verify every successor byte against its lock."""
+    versions = repro.SCOPES[key]
+    locks = REPO_ROOT / ".axiom/corpus-locks"
+    base = tmp_path / "corpus"
+    for kind, suffix in (("sources", ""), ("inventory", ".json"), ("coverage", ".json"),
+                         ("provisions", ".jsonl")):
+        relative = Path(kind) / "us/regulation" / (versions["old"] + suffix)
+        target = base / relative
+        target.parent.mkdir(parents=True)
+        target.symlink_to(REPO_ROOT / "data/corpus" / relative)
+
+    report = repro.reconstruct(key, base=base, lock_dir=locks)
+    assert report["body_changed_count"] == count
+    assert report["body_changed_paths"] == sorted(repro.EXPECTED[key])
+    repro._locked_files(base, locks, versions["new"])
+
+
+@settings(deadline=None, suppress_health_check=[HealthCheck.function_scoped_fixture])
+@given(tag=st.sampled_from(["HD1", "FP1-2", "APPRO", "LI", "TCAP"]))
+def test_section_replay_ignores_later_block_types(tmp_path: Path, tag: str) -> None:
+    """Neither newly visible blocks nor new word breaks belong to the October replay."""
+    with pytest.MonkeyPatch.context() as patch:
+        fixture = _fixture(tmp_path / tag, patch, key="26-1", kinds=("stable",))
+        root = ET.fromstring(fixture.source_payloads[SOURCE])
+        root[0].append(ET.fromstring(f"<{tag}>Later.</{tag}>"))
+        root[0].append(ET.fromstring("<P>One<P-2>Two</P-2>Three</P>"))
+        fixture.records[0]["body"] += "\n\nOneTwoThree"
+        fixture.source_payloads[SOURCE] = ET.tostring(root)
+        fixture.inventory["items"][0]["sha256"] = _sha(fixture.source_payloads[SOURCE])
+        fixture.save()
+        assert fixture.run()["body_changed_paths"] == []
 
 
 def test_delta_set_mismatch_refuses_before_writing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

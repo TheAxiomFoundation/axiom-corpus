@@ -1,0 +1,89 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ca-guidance-cdss-11-11
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Department of Social Services: 11-11.pdf'
+  source_url: https://www.cdss.ca.gov/lettersnotices/entres/getinfo/acl/2011/11-11.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2011-01-01'
+  citation_path: us-ca/guidance/cdss/11-11
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-cdss-12-62
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Department of Social Services: 12-62.pdf'
+  source_url: https://www.cdss.ca.gov/lettersnotices/entres/getinfo/acl/2012/12-62.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2012-01-01'
+  citation_path: us-ca/guidance/cdss/12-62
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-cdss-calfreshmodifiedcategoricaleligibility
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Department of Social Services: calfreshmodifiedcategoricaleligibility.pdf'
+  source_url: https://www.cdss.ca.gov/lettersnotices/entres/getinfo/coletters/calfreshmodifiedcategoricaleligibility.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/cdss/calfreshmodifiedcategoricaleligibility
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-cdss-fsman04b
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'California Department of Social Services: fsman04b.pdf'
+  source_url: https://www.cdss.ca.gov/ord/entres/getinfo/pdf/fsman04b.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/cdss/fsman04b
+  metadata:
+    primary_source: true
+    source_authority: California Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-lacda-lacda-utility-allowance-schedule-7-1-2025
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles County Development Authority: lacda-utility-allowance-schedule-7-1-2025.pdf'
+  source_url: https://www.lacda.org/docs/librariesprovider25/shared-content---documents/utility-allowance/lacda-utility-allowance-schedule-7-1-2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/guidance/lacda/lacda-utility-allowance-schedule-7-1-2025
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles County Development Authority
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+    force_ocr: true

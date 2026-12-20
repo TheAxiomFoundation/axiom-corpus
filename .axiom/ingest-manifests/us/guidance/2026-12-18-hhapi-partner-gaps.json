@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-partner-gaps.json",
+      "sha256": "d64a1990b5ee22a0f6ff0c52351f0cc10a726f28f75062807a15cc6142f1eb12"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-partner-gaps.json",
+      "sha256": "ea6e825bfc955c5c12595263894e55e5f6fc1a9cece500e6931ae11e27551706"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-partner-gaps.jsonl",
+      "sha256": "1116727d715661d996f9f0443203fa33a14ff4000754ef9b6c969cb83cc48277"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-partner-gaps/official-documents/us-acf-ohs-im-hs-22-03.html",
+      "sha256": "b1ba4b38b1e72eb6a14a1e58a65099a3567d1f1355300a487b754f97e9a86b03"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e4898c685c3290577914ebc3e62f02d1ba02ed48",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-partner-gaps --manifest manifests/us-hhapi-partner-gaps-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T17:42:44.320467+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "mrFqHeYnobGAG4MQU9YVkLEjHURsWqWVVwEVpMz5KgJDPANR4WocgwdSim+b3QE2f5N5grNIPoZsOOP+mIyTDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-partner-gaps"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/manual/2026-12-18-hhapi-state-docs.json", "sha256": "ccc8de5272a8534f2a3d691a26ce8da8d6bfeefaa31d6875266e5190803ef580", "size": 328},
+    {"path": "data/corpus/inventory/us-tx/manual/2026-12-18-hhapi-state-docs.json", "sha256": "1c8ba565d2a71fe31b0bba8c74eb915dc13368f5f847c57a0170c56e6ccbb4e7", "size": 30501},
+    {"path": "data/corpus/provisions/us-tx/manual/2026-12-18-hhapi-state-docs.jsonl", "sha256": "cceef1b8a29ef2db9f6114d5def08e6d693ee9492286327bebe8749fc8b48f65", "size": 61134},
+    {"path": "data/corpus/sources/us-tx/manual/2026-12-18-hhapi-state-docs/official-documents/us-tx-manual-hhs-family-planning-program-policy-manual-4100.html", "sha256": "230bcc2bd6bdd120729f77c4a60f193e2fb493d0c031cf50d4a5fcda46c8253f", "size": 46978},
+    {"path": "data/corpus/sources/us-tx/manual/2026-12-18-hhapi-state-docs/official-documents/us-tx-manual-hhs-fpppm-9000-definitions-of-income.pdf", "sha256": "0326be85bb63123e548f20489c8df40a59eda983de41326828d7e2935992131c", "size": 143956}
+  ]
+}

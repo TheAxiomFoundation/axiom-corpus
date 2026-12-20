@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "205cd27bc87ae933603cb5939be093d6907f62570479b1ba14349a7bd908b0ef"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "813d4363f4d2fe1461032099bc1dbae7266830f5ef739b4fa3dc58b089c32203"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "39e77ee6a4a508547816abffc7cdff625eb61f62e9c341d16c4147b97129715d"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/policy/2026-12-18-hhapi-allstates/official-documents/us-nj-policy-cms-medicaid-state-plan-spa-nj-13-0018-mc1-approval-document.pdf",
+      "sha256": "e55961078e5f7d1e64492577891dd1043b2175ad62457bc84907cb2e107ebdb6"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/policy/2026-12-18-hhapi-allstates/official-documents/us-nj-policy-cms-section-1115-1115-cms-exten-demnstr-aprvl-03302023.pdf",
+      "sha256": "f074e60cab295d5391968c2aec71841c2dfb397c671b28955bd981801db492ca"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/policy/2026-12-18-hhapi-allstates/official-documents/us-nj-policy-cms-section-1115-1115-request-ca.pdf",
+      "sha256": "439e1af1a699957bab74333fb149174cb5f38585f11b4a0784447aeab0917841"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/policy/2026-12-18-hhapi-allstates/official-documents/us-nj-policy-cms-section-1115-1115-request-ca1.pdf",
+      "sha256": "8502d53896ab57b3a22eab605889de812adad70d6337280d3d90e9d91be6ef4e"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/policy/2026-12-18-hhapi-allstates/official-documents/us-nj-policy-cms-section-1115-1115-request-ca2.pdf",
+      "sha256": "064bac535bf6e93054d19812151b28201e172371452b4334631880e918ff559b"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/policy/2026-12-18-hhapi-allstates/official-documents/us-nj-policy-cms-section-1115-1115-request-ca3.pdf",
+      "sha256": "5ba7488eb8972673430f7537ef284ca80e9bf5c8255c9866510e6ab9a8d2e8d7"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/policy/2026-12-18-hhapi-allstates/official-documents/us-nj-policy-cms-section-1115-1115-request-pa.pdf",
+      "sha256": "ba12a584a533f2ebd8c6ffb9e9e156d637be0a2b094afacea6dad57d703420a8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nj-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2145,
+    "missing_count": 0,
+    "provision_count": 2145,
+    "source_count": 2145
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:29:54.931464+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "v4esg2l0KI6EFC6+g3Mu1Su7k/NrO3RW3xqD0VQ6D1gtmixd8K3YL/C0FsIaB/TRwaZ0d8NGOvibWi5P/1W8Aw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/form/2026-12-18-hhapi-wayback-current.json", "sha256": "be2690dd24b295cda77d0a3519d459faeda3478681269a8b82ecc90b7947d293", "size": 328},
+    {"path": "data/corpus/inventory/us-ca/form/2026-12-18-hhapi-wayback-current.json", "sha256": "2b7e54eb10d4cc862e501b74d0f394d3abafedb17b9ca1ec43b64bbeecf1a9ae", "size": 6584},
+    {"path": "data/corpus/provisions/us-ca/form/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "afaa22b79ddc71c2cc670a07ebd59c08b2a8b2ad345b2fc51818e6f91751e792", "size": 13301},
+    {"path": "data/corpus/sources/us-ca/form/2026-12-18-hhapi-wayback-current/official-documents/us-ca-form-san-francisco-hsa-form-wfc-ty24-english-1.24.25.pdf", "sha256": "cc4f8bb60573ffd6f9f67b418a2cd7c36876bd9a14f5a3498ba3334a1a07649d", "size": 1539010}
+  ]
+}

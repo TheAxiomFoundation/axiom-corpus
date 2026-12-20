@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-impersonation",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/regulation/2026-12-18-hhapi-impersonation.json", "sha256": "3d515f91a678002710e48dd0fa9de3f05067f9982a00e85339ce18ab574e9425", "size": 332},
+    {"path": "data/corpus/inventory/us-il/regulation/2026-12-18-hhapi-impersonation.json", "sha256": "cfc2efe9e2534f15b4cb048cbeaae3e95bb1bd9e10975aa0971ac8ffc141d62f", "size": 4484},
+    {"path": "data/corpus/provisions/us-il/regulation/2026-12-18-hhapi-impersonation.jsonl", "sha256": "99e4cc3b76701bce5de7a82d9618c35ae042b2a4067948f73aee60730ed17181", "size": 12800},
+    {"path": "data/corpus/sources/us-il/regulation/2026-12-18-hhapi-impersonation/official-documents/us-il-regulation-iac-089001200d00740r.html", "sha256": "947152db94c3092ac3f9b60a8102d7e83c49c0021cf0df548004e8954450c44c", "size": 2881},
+    {"path": "data/corpus/sources/us-il/regulation/2026-12-18-hhapi-impersonation/official-documents/us-il-regulation-iac-089001200h03350r.html", "sha256": "6ccd59e04bf9133ed104e7571e67318e7d946e9e765106bea4a2b612efb55371", "size": 12752}
+  ]
+}

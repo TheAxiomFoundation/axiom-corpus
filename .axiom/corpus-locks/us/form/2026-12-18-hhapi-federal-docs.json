@@ -1,0 +1,20 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-federal-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us/form/2026-12-18-hhapi-federal-docs.json", "sha256": "b35d9273afea59789136895125d98f77e420c42af4ebecbff96ee241effc45d1", "size": 328},
+    {"path": "data/corpus/inventory/us/form/2026-12-18-hhapi-federal-docs.json", "sha256": "be815e24b095019db045e99c92f8de39c9f4335652f430dc20100a3a1ebf0451", "size": 661578},
+    {"path": "data/corpus/provisions/us/form/2026-12-18-hhapi-federal-docs.jsonl", "sha256": "fd0c4de5ef7bfa3ff008b2a35e8a126f60876fc78472e62b13ae8010ac4e5df2", "size": 2988298},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-f4835-ty2025.pdf", "sha256": "8ecc6172e79daf0224b596a4a3f7cc03f481203a71a764544ecd178a939b7b5c", "size": 111345},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-f8814-ty2025.pdf", "sha256": "d88849a33a390cee07375ec41d9e6936607a45e387e5e56b5017e9e6c5a0ba9f", "size": 76850},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-i1041-ty2025.pdf", "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb", "size": 661748},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-i8889-ty2025.pdf", "sha256": "da6f2f588b06f3f44cc7177883ce6496dc1bb247d84bc068a79277822410cb0f", "size": 216817},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-iw2w3-ty2025.html", "sha256": "c7f6b915b040ee4c79b4e61f508c995841d6f22f0e95c46ddc2ce3fd96f1a883", "size": 511025},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-p4801-ty2025.pdf", "sha256": "49686f6c909452bc775bed40f10a633629e8ce486d7f47ee131cb093d1d04d81", "size": 4228018},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-p503-ty2025.pdf", "sha256": "3a00d0c1a1d6d3a88afdf418b79873f95f6d2de584c330ec67647139c09c5532", "size": 1326038},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-p525-ty2025.pdf", "sha256": "39b0fa5e04c5d159a34583da12a91326f396f69286f4b7a6f399d34cebc2c25b", "size": 1783977},
+    {"path": "data/corpus/sources/us/form/2026-12-18-hhapi-federal-docs/official-documents/irs-p54-ty2025.html", "sha256": "575797bd2d7ddba96379cc009099289322da3919d422dae40b296a8ef4b19905", "size": 601733}
+  ]
+}

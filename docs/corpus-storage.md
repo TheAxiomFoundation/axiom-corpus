@@ -89,14 +89,13 @@ final name in one step, so no reader ever sees partial bytes under an object's
 name, and objects are write-once: no writer replaces an object another
 process is cloning.
 
-A reader hashes each object the first time a process uses it and deletes one
-whose bytes do not match its name; the next fetch replaces it with verified
+A reader hashes each cached object before cloning it into a checkout and deletes
+one whose bytes do not match its name; the next fetch replaces it with verified
 bytes. An object whose size differs from a lock entry's is deleted only if
 its bytes are wrong: a good object stays even when one lock entry is wrong. A writer that
 loses the race to publish checks the object that won, and replaces it if it is
-corrupt. Placing files from a warm cache into a fresh checkout therefore reads
-each object once per process. For a full fetch that is about 15 GB of reads.
-Files already in place are skipped without reading the cache.
+corrupt. Files already in place are also verified against their lock SHA-256
+before being served to loaders.
 
 ### Remote store
 
@@ -112,7 +111,7 @@ All live under `axiom-corpus-ingest corpus`:
 
 | Command | Effect |
 | --- | --- |
-| `corpus fetch [SCOPE…] [--all] [--release SELECTOR] [--path PATH] [--paths-from FILE]` | Place locked files in `data/corpus` |
+| `corpus fetch [SCOPE…] [--all] [--release SELECTOR] [--path PATH] [--paths-from FILE] [--verify] [--force]` | Place locked files in `data/corpus` |
 | `corpus status [SCOPE…] [--verify]` | Count present, missing, modified and unlocked files (hidden files included) |
 | `corpus lock SCOPE… [--push] [--drop-missing]` | Hash scopes' files into their locks and cache the bytes; refuses hidden files such as `.DS_Store` |
 | `corpus push [SCOPE…\|--all\|--changed-since REF] [--dry-run]` | Upload locked objects R2 lacks |
@@ -263,7 +262,18 @@ separate command (`axiom_corpus.corpus.resolver`):
 - Commands and scripts that list whole artifact directories (`analytics`,
   `artifact-report`, `snapshot-provision-counts`,
   `scripts/validate_citation_paths.py`) refuse a partly fetched tree and name
-  the fetch command. `analytics` requires only the versions its `--version`
+  the fetch command. `validate_citation_paths.py` checks the tree against the
+  locks of every checkout it reaches: the directory it is given, as spelled
+  and after each symlink on the way is followed in turn, and every symlinked
+  directory below it, since its scan follows links (it never enters a hidden
+  directory, so none of those counts). So a provisions directory in another
+  checkout, named there, linked to it directly or through a third checkout,
+  or linked in below, is checked against each of their locks. A link below it
+  that leads nowhere (not hidden) is refused first, since neither the scan nor
+  the lock check can follow it. The hint names a `corpus fetch --path` command
+  per checkout and path prefix, with the path relative to that checkout and
+  `--repo` when it is not the working directory.
+  `analytics` requires only the versions its `--version`
   glob and `<version>-*` parts match, limited to its `--jurisdiction` and
   `--document-class` filters, in every lock that applies to its class
   directories (`locked_entries_under`). `scripts/audit_us_release_publishability.py
@@ -281,10 +291,91 @@ separate command (`axiom_corpus.corpus.resolver`):
   `ensure_corpus_inputs()` first in `main()`, which fetches the locked files
   the script reads: its retained sources and any other scope it compares
   against. `scripts/repro/us_hts_rev15_chapter50_edition.py`, added later,
-  still reads its retained source directly, without the helper. An
-  input-root override outside the checkout skips fetching the overridden
-  source files, but the CalFresh and full-schedule scripts still fetch the
-  repository comparison inputs they read from the checkout.
+  does the same. An input-root override outside the checkout skips fetching
+  the overridden source files, but the CalFresh and full-schedule scripts
+  still fetch the repository comparison inputs they read from the checkout.
+- The other tracked scripts that read protected files directly fetch the
+  locked files they read before reading them, and before writing into a
+  scope they also read
+  ([axiom-corpus#993](https://github.com/TheAxiomFoundation/axiom-corpus/pull/993)
+  audited `scripts/` at 2026-11-13 and again at 2026-12-07).
+  - Where the files a script reads are known once its arguments are parsed,
+    a fetch call in `main()` (often an `ensure_corpus_inputs()` helper)
+    fetches them.
+  - Where they depend on the data (a work order, a queue, the tasks a snapshot
+    selects, the scope a batch merges into), the fetch sits next to the read.
+    `recover_ingest_batch.py` also fetches every provisions file and source
+    before its first write, because its final reconciliation reads them all,
+    so a fetch that fails stops the run before it rewrites any scope or
+    tracked ingest manifest.
+  - A script that calls `release_quality.validate_release` directly fetches
+    the release's scopes first, because validation reads with `exists()` and
+    would report an unfetched scope as missing.
+  - Scripts that only write corpus files, or read through the fetching loaders
+    above, are unchanged. So are scripts that read only tracked manifests,
+    caches outside `data/corpus`, R2 by key or the network.
+  - An input flag is fetched when the script reads the file it names and
+    some locked file would pass the flag's own checks (a pinned digest, a
+    file name, a format). Checks that need no bytes, such as whether the
+    chosen key takes the flag at all, run before the fetch, so a value they
+    refuse fetches nothing. A flag that no locked file could pass, such as a
+    cache directory, a work order or a release object outside `data/corpus`,
+    fetches nothing. A flag's value is fetched as one file
+    (`fetch_locked_file`), so a directory value fetches nothing below it; a
+    file in a scope's sources brings that scope's whole sources directory.
+  - A new script that reads protected files follows the same pattern.
+- Three kinds of script are exceptions:
+  - `check_ccdf_plan_held.py` fetches nothing. It answers from the locks and
+    ingest manifests, scans only the provisions already fetched, and lists
+    each locked `policy` scope it did not scan, whatever its version name
+    says. With `--exit-code` it exits 1 when the plan text is held, and
+    otherwise 3, not 0, while any such scope is left.
+  - `resolve_recovery_sibling_citations.py`, and
+    `repro/resolve_us_co_8_ccr_1403_1.py`, which shares its check, run in
+    axiom-encode's environment, which cannot import the resolver. They stop
+    and print a `corpus fetch --paths-from` command for the provisions they
+    lack.
+  - Reproductions and successor builders regenerate a successor at its own
+    locked paths. They fetch their inputs, not the successor they write,
+    and their check that a successor already exists looks only at the files
+    present. So a locked successor that is not fetched is rebuilt.
+    `hollow_root_successors.py build --resume` counts it as absent, and one
+    with some of its four artifacts not fetched as partial, which it removes
+    and rebuilds (below `--min-free-gb`, removes and defers). One with all
+    four present and its sources directory partly fetched counts as
+    complete: the run tops those sources up from the lock and keeps the
+    successor once they match the retained bytes. A later
+    `corpus fetch --verify` or `corpus status --verify` reports any rebuilt
+    file whose bytes differ from the lock as modified; without `--verify`,
+    only a file whose size differs is reported (see Fetch above).
+    `hollow_root_successors.py build` fetches before any worker starts,
+    through `--base` as given rather than resolved. Below `--min-free-gb`
+    when the run starts, it fetches only for a successor `--resume` keeps,
+    and every other worker whose successor it can classify defers its scope
+    unread, even if removing a partial successor frees enough disk. It
+    fetches nothing for a successor `--resume` cannot classify (coverage that
+    parses as JSON but not as an object, or cannot be read), whose worker
+    reports that as the scope's error. When `--base` and `--source-base` name
+    one directory spelled two ways, the composite builder's original scope is
+    fetched under both spellings, since each carries its own checkout's locks.
+    A fetch of a flag's file would place that file, or for a source file its
+    scope's whole sources directory, so the eCFR part 273 text and paragraph
+    successor builders
+    (`ecfr_273_section_text_successors.py`, `ecfr_paragraph_successors.py`)
+    refuse a flag value that names an output of the successor they write (its
+    provisions, inventory, coverage or a file in its sources): as `--base`
+    spells it, through a link or another mount of its directory (compared by
+    identity), or in another case where the filesystem stores the two
+    spellings in one place. They ask where the value lies, not which lock
+    names it: the same successor's file in another checkout is no output of
+    the run, and a fetch places it there, unless that checkout's corpus is
+    this one's through a link. They make that check and the
+    others on their arguments (an existing successor, a flag the key does not
+    take or requires, a bad policy value) before fetching the predecessor or
+    the flag's file; their checks of the
+    predecessor's lock come after.
+    `ecfr_section_text_successors.py`, which takes no input flag, likewise
+    refuses an existing successor before it fetches the predecessor.
 - `ensure_corpus_paths`, `ensure_corpus_scopes`, `resolve_corpus_path` and
   `require_materialized` are the building blocks. Each checks each path in
   the checkout that names it (below), whatever the working directory, and
@@ -313,8 +404,8 @@ separate command (`axiom_corpus.corpus.resolver`):
   Two conventions stay as they were. `fetch_locked_file`
   (behind the `io` readers) takes a relative path from the working
   directory, as the reader opens it. `resolve_corpus_path` without `repo`
-  returns a present file at a relative path, spelled through no link and
-  not a source, as given, with no lock consulted.
+  returns a present file outside any protected corpus tree or lock root,
+  spelled through no link and not a source, as given, with no lock consulted.
 
 A checkout is a git top level that holds `src/axiom_corpus` or the lock
 directory, so a sparse checkout of the data and locks alone is guarded too.
@@ -322,10 +413,10 @@ directory, so a sparse checkout of the data and locks alone is guarded too.
 With no lock files every one of these does nothing, so the same code runs
 before and after the switch. Once one of them consults the locks, lock files
 that fail to parse make it raise: an invalid lock must not read as "no
-locks". Reading a file that is already present does not consult the locks, so
-`load_provisions` on a present file does not notice a broken lock; source
-files are the exception, since they check their siblings, and so is a
-symlinked file at a protected path (below). `corpus`
+locks". Reading a present file under a protected corpus path in a locked
+checkout verifies its bytes against every applicable lock SHA-256 before
+returning; paths outside any protected corpus tree or lock root still return
+immediately with no git call. `corpus`
 commands, the test session and CI read every lock first. Paths resolve
 through every spelling of a checkout (a symlink to it, `/tmp` for
 `/private/tmp`, a case variant on APFS, the `/System/Volumes/Data` firmlink),
@@ -578,6 +669,16 @@ Preconditions for the switch:
 - the one-off `scripts/repro/*` reproductions fetch their input scopes
   ([axiom-corpus#770](https://github.com/TheAxiomFoundation/axiom-corpus/pull/770));
 - axiom-encode fetches after checking out a corpus ref (below).
+
+The other scripts under `scripts/` were not a precondition. The switch merged
+on 2026-09-30 ([axiom-corpus#774](https://github.com/TheAxiomFoundation/axiom-corpus/pull/774)),
+and the 43 scripts that still read protected files without fetching them,
+or without refusing a partly fetched tree, changed afterwards
+([axiom-corpus#993](https://github.com/TheAxiomFoundation/axiom-corpus/pull/993)).
+Of them, CI runs only `validate_citation_paths.py` as a step, after fetching
+every provisions file, and neither `src/` nor any script a workflow runs
+imports them. CI's test suite imports some of them, but it runs after
+`corpus fetch --all`, so a missing fetch never showed there.
 
 Open branches that add corpus files merge `main` after the switch and run
 `corpus migrate`, which moves their added files into locks.

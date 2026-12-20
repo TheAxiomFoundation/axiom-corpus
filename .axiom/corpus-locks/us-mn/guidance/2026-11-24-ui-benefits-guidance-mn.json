@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mn",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-mn",
+  "files": [
+    {"path": "data/corpus/coverage/us-mn/guidance/2026-11-24-ui-benefits-guidance-mn.json", "sha256": "0af2b80b890c13abc800355bef61071a3f5ae49a98df6717e36aba36d9444e40", "size": 337},
+    {"path": "data/corpus/inventory/us-mn/guidance/2026-11-24-ui-benefits-guidance-mn.json", "sha256": "9438f5a638072e179302c6ae31a615fe5371a1045fc072a2e59b06779de27050", "size": 31639},
+    {"path": "data/corpus/provisions/us-mn/guidance/2026-11-24-ui-benefits-guidance-mn.jsonl", "sha256": "dbed44ca2b818ae2d348d695365bf11e1676bb2451a9447b62f844141cc51b06", "size": 77447},
+    {"path": "data/corpus/sources/us-mn/guidance/2026-11-24-ui-benefits-guidance-mn/official-documents/us-mn-guidance-deed-ui-information-handbook-deed-22a.pdf", "sha256": "aa782e135595162d717ebe44181309166b9f86d68962e15b795a450a0ab056f5", "size": 2183703}
+  ]
+}

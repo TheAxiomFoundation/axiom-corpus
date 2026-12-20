@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ri",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ri",
+  "files": [
+    {"path": "data/corpus/coverage/us-ri/guidance/2026-11-24-ui-benefits-guidance-ri.json", "sha256": "19a78149f5e5c8c9e56bd7c2e33acc4d5ac9230d5044347b4c3ba45196ca7d04", "size": 334},
+    {"path": "data/corpus/inventory/us-ri/guidance/2026-11-24-ui-benefits-guidance-ri.json", "sha256": "bffcb9c37b24011e7cb5422da410ddcbe84e179c8980a4e817357351e14d4f15", "size": 8195},
+    {"path": "data/corpus/provisions/us-ri/guidance/2026-11-24-ui-benefits-guidance-ri.jsonl", "sha256": "f82b52843c6d9105f896e7b3fb871454942506113bffb363d42728e5f0d07e64", "size": 23194},
+    {"path": "data/corpus/sources/us-ri/guidance/2026-11-24-ui-benefits-guidance-ri/official-documents/us-ri-guidance-dlt-press-maximum-weekly-benefit-amounts-ui-tdi.html", "sha256": "db2f0a9c24dc1f454131d2c41a24d17f8463f2c18b20faeb5188f54673a6bdd1", "size": 790239},
+    {"path": "data/corpus/sources/us-ri/guidance/2026-11-24-ui-benefits-guidance-ri/official-documents/us-ri-guidance-dlt-ui-guide.pdf", "sha256": "91dcdfb942130a84b12c88cb7c6c65aabe6ca14b0cfbb6560a7cc62ec600c768", "size": 342289},
+    {"path": "data/corpus/sources/us-ri/guidance/2026-11-24-ui-benefits-guidance-ri/official-documents/us-ri-guidance-dlt-ui-tdi-quick-reference-2026-07-01.pdf", "sha256": "a039b2aeedc21b2cce214eec6ef2bc93cf0d7b514787c99878e21879a0cb62b1", "size": 366086}
+  ]
+}

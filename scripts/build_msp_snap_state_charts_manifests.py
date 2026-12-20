@@ -43,7 +43,7 @@ import yaml
 from axiom_corpus.corpus.resolver import require_materialized
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_CORPUS_BASE = Path("/Users/pavelmakarchuk/axiom-corpus/data/corpus")
+DEFAULT_CORPUS_BASE = ROOT / "data/corpus"
 SOURCE_AS_OF = "2026-09-14"
 RUN_NOTE = "docs/ingest-runs/2026-09-14-msp-charts-snap-fy2026.md"
 RUN_LABEL = "2026-09-14"

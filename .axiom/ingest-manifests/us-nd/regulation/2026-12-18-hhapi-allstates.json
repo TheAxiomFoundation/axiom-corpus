@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nd/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "df297f772bf4a821be343c5800da42a87b26ad8406e55e625f20f08d927da4e9"
+    },
+    {
+      "path": "data/corpus/inventory/us-nd/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "6400ffbac6b9f2194405d638551be9680bf67556a085e56583d436ed979680e9"
+    },
+    {
+      "path": "data/corpus/provisions/us-nd/regulation/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "019ab166eeb0d50233684d8d50bbab4f8594becd5c7dfc513288d13eb132f48d"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/regulation/2026-12-18-hhapi-allstates/official-documents/us-nd-regulation-ndac-ndac-75-02-02.1.pdf",
+      "sha256": "4321adabe83546575b2afb21c11c0febce9f38681cc93084cc662c9609ab7663"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nd-hhapi-allstates-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 100,
+    "missing_count": 0,
+    "provision_count": 100,
+    "source_count": 100
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T19:29:11.198179+00:00",
+  "jurisdiction": "us-nd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "dAGdO6Tq0XxJHUI0WHCw/Wg4YPu7kURNyN5cPwhgeY0o0Q5Ck9Owg0PpV+B9se5CD0P5XpUa6ye9foct8i9KAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

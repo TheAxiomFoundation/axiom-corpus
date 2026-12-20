@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nv",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nv/policy/2026-12-18-hhapi-allstates.json", "sha256": "5fe7b69e36129332df9cf6d082a08ad550baf02c8888452a6fee1b8c4ce7c250", "size": 324},
+    {"path": "data/corpus/inventory/us-nv/policy/2026-12-18-hhapi-allstates.json", "sha256": "fb9e711eb519709252a16b793dd56c8e6c0b8e3d03b6dd88f01679b83b3cdbdc", "size": 10862},
+    {"path": "data/corpus/provisions/us-nv/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "afff2663b49027f83b1b962a9ae0e103bef5a4ff568542bd5bac092b7b645f15", "size": 25415},
+    {"path": "data/corpus/sources/us-nv/policy/2026-12-18-hhapi-allstates/official-documents/us-nv-policy-cms-medicaid-state-plan-spa-nv-23-0033-approval-document.pdf", "sha256": "c070a3c46a8d290ac7099efe55f7bd65f25249744a5fd52676483b1b47e432a9", "size": 214224}
+  ]
+}

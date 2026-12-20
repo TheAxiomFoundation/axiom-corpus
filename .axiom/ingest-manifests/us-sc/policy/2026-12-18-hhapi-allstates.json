@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "ebc4a0f78bc1c019339b205f3e980eb822071d367c8e4923194121aa4380fe36"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "5bd7483b1acc3e18160b0ed974aeeec135c4fb15f70a673f595bb9c97fad897b"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "35c48f0fb8ad1efea5ceea6b84ee5c60e093e43ea7727886198f2dfb01b05176"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/policy/2026-12-18-hhapi-allstates/official-documents/us-sc-policy-scdhhs-attachment-2.6-a.pdf",
+      "sha256": "7b9ea9509f17247aa4a2a63a10570d2607a3f60ea4ad8aa9673679a76c5f51cc"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-sc-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 100,
+    "missing_count": 0,
+    "provision_count": 100,
+    "source_count": 100
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:32:38.725786+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "b9m2S6ZYpKUGBzAFtSMEsKg44sR5tA/ZD2ytGaciY+ZmNY1hjNv8IrSiowCfb8poZt09rX5PScubXe1QP+09AA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

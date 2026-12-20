@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ky-regulation-kar-13741-document.engrossed
+  jurisdiction: us-ky
+  document_class: regulation
+  title: 'Kentucky Legislative Research Commission: document.engrossed.pdf'
+  source_url: https://apps.legislature.ky.gov/law/kar/downloads/docs/13741/document.engrossed.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ky/regulation/kar/13741-document.engrossed
+  metadata:
+    primary_source: true
+    source_authority: Kentucky Legislative Research Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/statute/2026-11-24-ui-benefits-statute-us-wa-title-50.04.json",
+      "sha256": "c01da30c9c132448ad7348a5007e827b8ce2c9db66ced63b70a80b1de30fc2fb"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/statute/2026-11-24-ui-benefits-statute-us-wa-title-50.04.json",
+      "sha256": "f875ea2dfb57066c0ea1fff8393078fb96470911b4c8dfff7736f2e864c1430d"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/statute/2026-11-24-ui-benefits-statute-us-wa-title-50.04.jsonl",
+      "sha256": "c067cf94c8d46e221f641ff17a9433f6c66caff394b6a63ff93a10746a026267"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-11-24-ui-benefits-statute-us-wa-title-50.04/washington-rcw-html/chapters/chapter-50.04-full.html",
+      "sha256": "7ee2de82bf362472eb39d2fe2a25bc48e89647842d9aeafb028972937c996b15"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-11-24-ui-benefits-statute-us-wa-title-50.04/washington-rcw-html/index.html",
+      "sha256": "67612eff28ce6df394d1e935c23953c500d7eb9f78fec559c8829bf80e79edfd"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-11-24-ui-benefits-statute-us-wa-title-50.04/washington-rcw-html/titles/title-50.html",
+      "sha256": "ed36f60550744dd15aacf05e7c412f7fc43fe434cc0d013a79afa68d38c5dd2c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0870a9100cd3a663f07cad57387635f2ff061d60",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 68,
+    "missing_count": 0,
+    "provision_count": 68,
+    "source_count": 68
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:10:49.450412+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "uIM+pExFVUb2nLY9C+mprEkHppr2j429s6msMo7MCw6daf4DjLDe1Q+UeAL8QmoBQPUD0WYFMNSAWg0WyEP0Aw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-wa-title-50.04"
+}

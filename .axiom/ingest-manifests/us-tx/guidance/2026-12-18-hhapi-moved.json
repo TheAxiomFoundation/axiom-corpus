@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-moved.json",
+      "sha256": "a29491f9fe3a862f0dddbf51c306fa47c84021d2fd6f73d20d42407c1a628b6a"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-moved.json",
+      "sha256": "32818d0a429dee5ecfe0f6216d4442f0f617f4b8fa23a0ce536d57270c6e0e60"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-moved.jsonl",
+      "sha256": "a98997ee440bd08cefcfeaca09d2de9c1eb9dcdd99c77103db34bf563b66b9b0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-moved/official-documents/us-tx-guidance-twc-wd-12-26.pdf",
+      "sha256": "18fa8cfd9d48d367c0a1e3994b53d32769b56bdb0f9e2f70ec27d07ddbc47807"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-moved/official-documents/us-tx-guidance-workforce-solutions-alamo-bcy27-psoc-chart.pdf",
+      "sha256": "3e8adc31c34515dad696da009c7cf36afc2b39de1940d4adee44043422b57e34"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-moved/official-documents/us-tx-guidance-workforce-solutions-alamo-final-agenda-packet-child-care-committee-01-11-21-v3.pdf",
+      "sha256": "2b3e3e07cb36d9ab1bae73105ac348d43b4600758b4c4bed067c4300d5023e06"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-moved/official-documents/us-tx-guidance-workforce-solutions-dallas-finaloctpacket2024.pdf",
+      "sha256": "9ba4037e7aa944228f2dfd9292d000df4e42e5c9e5f4b88b7d417d189db0c935"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "174d92805924a1a5a6681e7986d00def51f7eebb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-moved --manifest manifests/us-tx-hhapi-moved-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 139,
+    "missing_count": 0,
+    "provision_count": 139,
+    "source_count": 139
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:38:25.389233+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "MYuCwaZpsqGyKuw2HCkjcz/BENIYgMr1oCBMUZIcHYmk+5Hlw0jCeJLnoYBcP6ZsOaB0Uaa7DssHbipo9ph4Cg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-moved"
+}

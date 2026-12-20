@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ut/statute/2026-12-18-hhapi-recovery.json",
+      "sha256": "55fcfaa54f38e464c910751ae944b1ca967547809033a93e0b29afa0c1c9faba"
+    },
+    {
+      "path": "data/corpus/inventory/us-ut/statute/2026-12-18-hhapi-recovery.json",
+      "sha256": "1dcb7ffd5e1c11e8264f8a18fe27a82d3cbd7aee81bfbc19a3b6c3923297112a"
+    },
+    {
+      "path": "data/corpus/provisions/us-ut/statute/2026-12-18-hhapi-recovery.jsonl",
+      "sha256": "1eb72b080f5d079bf1ecbdd935a0b64772dc9e7bdcfba8f43ddda83ac19f7a22"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/statute/2026-12-18-hhapi-recovery/official-documents/us-ut-statute-legislature-26b-3-s108.pdf",
+      "sha256": "aa90898882b81866267c434cc44e1ff61baa1fcecdfa75331eb0c1bace07779d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6dd952deef4eae42a23328dd48654a6f92878092",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-recovery --manifest manifests/us-ut-hhapi-recovery-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T20:42:37.499783+00:00",
+  "jurisdiction": "us-ut",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "J/hEPG4+GSlSJeMNX/P+PDbdKdXV6bQopcgnMmU8oqfCfixJJBnikL+x+RJhAsJmLpacYMkT+omyUrvcVCJbCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-recovery"
+}

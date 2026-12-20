@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-federal-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/policy/2026-12-18-hhapi-federal-docs.json", "sha256": "26b15a5077ff6f3bd54a064b19c339739cf82fd7c90355c78b9c352c3c5af546", "size": 327},
+    {"path": "data/corpus/inventory/us-tx/policy/2026-12-18-hhapi-federal-docs.json", "sha256": "6c41224102ae9cf57ea98fd2716d1afcfd2857fe89b2ec94c35ddf935230b9d9", "size": 10134},
+    {"path": "data/corpus/provisions/us-tx/policy/2026-12-18-hhapi-federal-docs.jsonl", "sha256": "446ac5ab157445dcd3cde42b35210ccf129e0710f85d4766037f92657f677da4", "size": 27130},
+    {"path": "data/corpus/sources/us-tx/policy/2026-12-18-hhapi-federal-docs/official-documents/us-tx-cms-medicaid-state-plan-spa-tx-23-0028.pdf", "sha256": "3486051d0a6ec6d6c0dfe600fd2fccb8d92dfaba1cbac09af436b0e51930f523", "size": 424182}
+  ]
+}

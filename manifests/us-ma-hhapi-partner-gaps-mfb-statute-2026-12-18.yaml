@@ -1,0 +1,63 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-ma-statute-62c-6
+  jurisdiction: us-ma
+  document_class: statute
+  title: M.G.L. c. 62C, section 6
+  source_url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62C/Section6
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/statute/62c/6
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts General Court
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-statute-62f-6
+  jurisdiction: us-ma
+  document_class: statute
+  title: M.G.L. c. 62F, section 6
+  source_url: https://malegislature.gov/Laws/GeneralLaws/PartI/TitleIX/Chapter62F/Section6
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/statute/62f/6
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts General Court
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-statute-session-laws-2021-chapter-24
+  jurisdiction: us-ma
+  document_class: statute
+  title: Acts of 2021, chapter 24
+  source_url: https://malegislature.gov/Laws/SessionLaws/Acts/2021/Chapter24
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2021-01-01'
+  citation_path: us-ma/statute/session-laws/2021/chapter-24
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts General Court
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-statute-session-laws-2021-chapter-9
+  jurisdiction: us-ma
+  document_class: statute
+  title: Acts of 2021, chapter 9
+  source_url: https://malegislature.gov/Laws/SessionLaws/Acts/2021/Chapter9
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2021-01-01'
+  citation_path: us-ma/statute/session-laws/2021/chapter-9
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts General Court
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

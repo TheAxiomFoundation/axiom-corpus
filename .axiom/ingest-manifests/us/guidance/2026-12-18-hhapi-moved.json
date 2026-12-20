@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-moved.json",
+      "sha256": "c84e33c7fcecc0edd34a5910c364f0ef9e4de84c621d574922c3fe75cce51fbf"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-moved.json",
+      "sha256": "9b30b1552b23ea1c827562fab861d55f194a8b80d1f1d5ba75b1ec5b7b4f62c7"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-moved.jsonl",
+      "sha256": "56c29f297001e7a2e1ff80cb8bee28d4b511041116e8f244c25bd40060422b2b"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-moved/official-documents/us-guidance-usda-fns-snap-obbb-alien-eligibility-2026-11-19.pdf",
+      "sha256": "6dd2ff59ba2476adc2eec9d62c760c7f00de4b3c759705711d677377ef7c12be"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "174d92805924a1a5a6681e7986d00def51f7eebb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-moved --manifest manifests/us-hhapi-moved-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 17,
+    "missing_count": 0,
+    "provision_count": 17,
+    "source_count": 17
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:38:07.976064+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "eypoRdoNUdqG5cy0ElYDIyYKeuxSL+mAHJxWKRIw5MDpZc6FmvpU3ZrDWB/m9s00PPUozGq7eMWD0mloHAHGDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-moved"
+}

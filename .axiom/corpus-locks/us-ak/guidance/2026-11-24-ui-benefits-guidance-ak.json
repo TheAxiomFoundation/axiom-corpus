@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ak",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ak",
+  "files": [
+    {"path": "data/corpus/coverage/us-ak/guidance/2026-11-24-ui-benefits-guidance-ak.json", "sha256": "2ef10a6bcd74b07bb9793708daeb1c3bf329a4a6fbbd78863574aab158c06540", "size": 337},
+    {"path": "data/corpus/inventory/us-ak/guidance/2026-11-24-ui-benefits-guidance-ak.json", "sha256": "0a01312ae93318e683f36d269fe330ff05fac5b03512c1a5bf70d36f2a1d6969", "size": 73928},
+    {"path": "data/corpus/provisions/us-ak/guidance/2026-11-24-ui-benefits-guidance-ak.jsonl", "sha256": "24c6f91448c70e62e56e1a629b7343ddf20a181fb8521b65e4a8c4affd528825", "size": 133079},
+    {"path": "data/corpus/sources/us-ak/guidance/2026-11-24-ui-benefits-guidance-ak/official-documents/us-ak-guidance-dolwd-ui-claimant-handbook.html", "sha256": "788d8d27abd1176307a9c467efba305acddd64049141407ee870fb97755335c7", "size": 76690},
+    {"path": "data/corpus/sources/us-ak/guidance/2026-11-24-ui-benefits-guidance-ak/official-documents/us-ak-guidance-dolwd-unemployment-insurance.html", "sha256": "bf3483adb141234e4a190a42b02115a2b02b8e4d621a6e31b9e7848be162787c", "size": 21141}
+  ]
+}

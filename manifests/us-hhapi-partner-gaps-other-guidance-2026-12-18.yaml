@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, state batch other (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-guidance-fcc-news-release-doc-399712a1
+  jurisdiction: us
+  document_class: guidance
+  title: FCC document DOC-399712A1
+  source_url: https://docs.fcc.gov/public/attachments/DOC-399712A1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us/guidance/fcc/news-release/doc-399712a1
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Federal Communications Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

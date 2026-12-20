@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "1c783e978217b4e133f49cbe498798de565274aa96df05c0f9fb940b1d663a18"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "44ea952bea2263010f8e9450e459be22032b923baa60026fe257fe504de5ef58"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "92a0d9d2a27c25ba79df007136cfa4c50b0683ed905557e1d8f5bc89b4317fdb"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-18-hhapi-allstates/official-documents/us-md-guidance-mdh-coverage-group-guide.pdf",
+      "sha256": "758e39098e28166db2f44cf68df9ee648a34b4aa15c22aa416c4a1058084d101"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-md-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 25,
+    "missing_count": 0,
+    "provision_count": 25,
+    "source_count": 25
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:27:01.657072+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "1rQIEr59UAl4HvFeiN/guhkbWVq9fRfJWAEc5IDQQJ10feA8+TNd985g0TuJEgWAl0AUtpyhYZZmNPbiKvm7BA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

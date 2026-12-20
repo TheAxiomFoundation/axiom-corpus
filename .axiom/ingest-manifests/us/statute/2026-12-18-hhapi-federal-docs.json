@@ -1,0 +1,105 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-18-hhapi-federal-docs.json",
+      "sha256": "013211fc3b213af23e9e6e1a96dcae4af7995d2167c0b3f96bed227b323204f6"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-18-hhapi-federal-docs.json",
+      "sha256": "79d34c2ac5be27c874a95a6b16a07cf69dfe0d3a5834aaab9dd4558a28f8443c"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-18-hhapi-federal-docs.jsonl",
+      "sha256": "55f242f74d53ab75069532cbe0b591f62fb2d7bffaa6d8205912047b192e9362"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-105-33.pdf",
+      "sha256": "2e2e81d4fe8cfcbdcfd70254aae3dcb4ed819fcb0135a2e5f70e016cb181a1ef"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-107-171.pdf",
+      "sha256": "099012c3f32c7fe8d6039aad22fe81e8de5eff2cefb4aaa3e06f8b8bff7c103f"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-111-148.pdf",
+      "sha256": "f5112f582ef4e15808cbcf5cb37ae21b6d7b66ee0166158898a7ce6b4562ac50"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-111-3.pdf",
+      "sha256": "8156717a8e8e04a8c7994b57a63f7ca97024c6b3a074234b1b5378710440c0b3"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-111-312.pdf",
+      "sha256": "fe0e2540f38d2fee26312bf773925a42e6fd20c39233f46730303408369adc94"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-112-240.pdf",
+      "sha256": "ca3309b04022661cceca1066b0f031da577d0a772bc99418fe393b7bb8a8258a"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-113-79.pdf",
+      "sha256": "93e343f0da4d787fabfce3a7fff282d119a05048780579e3865c0c607691e375"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-114-27.pdf",
+      "sha256": "23a502ecf2c41cca033102f441f53120f7416d1c3be739bf679d0dd1adcb7f80"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-115-334.pdf",
+      "sha256": "998fdac04c8b8678619adc007f5b1746809aef1b639fd1b55ec89935a7a6a0c4"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-116-127.pdf",
+      "sha256": "48e3c496d51f3c9a63b7da58e4469c928396b58960c36beaf188d2b41529d0f9"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-116-136.pdf",
+      "sha256": "67f5deb7607b8a4d09301cbdaf6d15402f632eb1ff74f5192d17d68eba0ece5d"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-117-128.pdf",
+      "sha256": "e77a3f104f56d46844ab5db6852ae9be4790c8e32d3e62230cbaeafb52ca96ca"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-117-2.pdf",
+      "sha256": "d86676ff491d31691b4d18e428e59632586704fd35c6d7752ba1019351e3671b"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-117-43.pdf",
+      "sha256": "4827709deb2c2b5f05cd5fe97257937b48767029f76975e3e310081f2cc50201"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-18-hhapi-federal-docs/official-documents/public-law-118-5.pdf",
+      "sha256": "10744eeb112c588510e6420b9c8b6aad93204c9f6acf15a77bc67d328adcd55e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "046512d06efa6e39bc0e1939ab0e340cedebbf8a",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-federal-docs --manifest manifests/us-hhapi-partner-gaps-federal-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3723,
+    "missing_count": 0,
+    "provision_count": 3723,
+    "source_count": 3723
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T18:16:12.732080+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "RAjUyvO6VV1HJlAOuQF4iGfTcCzH9UR4MF479K+4RXaaEeUfe60x9CcwNo9hQq8Ta5pxdGND84eGTWe3oEKKBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-federal-docs"
+}
