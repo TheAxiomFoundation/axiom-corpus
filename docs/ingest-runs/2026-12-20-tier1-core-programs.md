@@ -159,13 +159,13 @@ stay missing, with program, jurisdiction, status, blocker and decision date:
 
 | Status | Count | Meaning |
 |---|---:|---|
-| OUTREACH | 135 | The publisher blocks the fetcher or publishes only through a paid service; wave 6 decision (2026-10-06) |
+| OUTREACH | 133 | The publisher blocks the fetcher or publishes only through a paid service; wave 6 decision (2026-10-06) |
 | ABSENT | 64 | The document is gone at the publisher (404 or removed); wave 6 decision (2026-10-06) |
 | BLOCKED | 4 | Housing: PIH-2026-15 (HTTP 520), Topeka utility allowances (404, moved), Wichita utility allowances (403), Houston payment standards (no connection) |
 | WHOLE-TITLE | 4 | Indiana titles 6 and 12, New Mexico chapter 7, Oklahoma title 68 |
 | FORMS-DECISION | 4 | DC D-40 booklets ty2022 and ty2023, Maine 1040ME schedule 1S ty2025 and 1040ES-ME ty2026 |
 | TO-INGEST | 1 | Oregon 2026 SB 1507 (bill overview page) |
-| UI-SESSION | 1 | Alabama title 25 chapter 4 |
+| DROPPED-IN-1088 | 3 | UI documents that PolicyEngine-US 2.239.12 no longer cites; the ui.yaml of axiom-corpus#1088 drops them |
 
 SNAP, Medicaid and CHIP:
 
@@ -178,9 +178,13 @@ SNAP, Medicaid and CHIP:
 - These need a decision: a browser fetch or Wayback copies, or outreach to the
   publisher. No browser impersonation or Wayback copy was used in this change.
 
-UI: the UI corpus session owns the three UI documents (Alabama title 25
-chapter 4 and two Oklahoma OSCN pages) and `ui.yaml`. This change does not
-touch them.
+UI: the UI corpus work owns `ui.yaml` and this change does not touch it.
+The three UI documents (Alabama title 25 chapter 4 and two Oklahoma OSCN
+pages) come from the older PolicyEngine-US references. PolicyEngine-US
+2.239.12 no longer cites them: it cites Alabama sections 25-4-1, 25-4-3,
+25-4-16 and 25-4-71 to 25-4-77, which main holds, and Oklahoma through the
+held title 40 PDF. The rebuilt `ui.yaml` in axiom-corpus#1088 drops all three,
+so UI has 0 missing documents once that PR merges.
 
 ## Forms: decision needed
 
