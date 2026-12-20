@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-wi",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi.json", "sha256": "e4923cdba4005fba1af169e9e553244cf4fd7e533680e9a016b54110c312fc57", "size": 341},
+    {"path": "data/corpus/inventory/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi.json", "sha256": "71b98cad137537a7aa5c435b791fea04cd0dfbbbe679f13607a861817980ffc5", "size": 10279},
+    {"path": "data/corpus/provisions/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi.jsonl", "sha256": "959bb43f87e92105336ec44d6bae9b6a0549a315c82b5e83abcee89aec3e1df1", "size": 59839},
+    {"path": "data/corpus/sources/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi/official-documents/us-wi-regulation-dwd-127.pdf", "sha256": "5aea475f18293d1ce63d1e9618dbeb1ad603d0a42f7ff05692af0db1d3447dc7", "size": 78541},
+    {"path": "data/corpus/sources/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi/official-documents/us-wi-regulation-dwd-128.pdf", "sha256": "d45f1494282820a25625084227490c78fa68a337f31ef928579e8f3062321d0e", "size": 68446},
+    {"path": "data/corpus/sources/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi/official-documents/us-wi-regulation-dwd-129.pdf", "sha256": "15d512baf0b06c3c91566b6f751b8c24b7da4bbf80f1d14eb2266b33a8ad53a7", "size": 68459}
+  ]
+}

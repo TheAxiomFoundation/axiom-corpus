@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/statute/2026-12-20-ui-tier1-gaps-statute-ma.json",
+      "sha256": "4efd980f2073ba36fa71c6eb2c81ddce582001c8f3a8c0ee2b870fa666cf65d0"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/statute/2026-12-20-ui-tier1-gaps-statute-ma.json",
+      "sha256": "62cbe1910c592771370ffa60f69567c9246ab7705e7f6625a23fb632c7b89a8b"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/statute/2026-12-20-ui-tier1-gaps-statute-ma.jsonl",
+      "sha256": "8a74c21c06e3baddf7e1ec81b3d31ec4147e521cb95b84515092a6f64e491a9d"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-12-20-ui-tier1-gaps-statute-ma/official-documents/us-ma-statute-session-laws-2020-ch-81.html",
+      "sha256": "4f864e45d5b01565dd3e05f9d05b5c38d0e8088a9ba72400d008821a8a4d76d9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:54:54.369228+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "WATO8aGXs4bDoISYyd2bked4uV5zzWpJsg43Narina8xZLkZx8QKyDnZpF2PGqPQpjRJe4FpgDpFGB+9aPD6CQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-ma"
+}

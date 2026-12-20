@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-va",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va.json", "sha256": "d917d505c8f988c9e652b735fc7a8c2689a334af56e062ab4043932ada733aff", "size": 339},
+    {"path": "data/corpus/inventory/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va.json", "sha256": "dc7b2568ed256b9040e06c51b7fef420d0e72eeacbba84bdfdc66b5ebcbf74e3", "size": 102758},
+    {"path": "data/corpus/provisions/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va.jsonl", "sha256": "dda98dec0d054e64fb33f4f456e23f0f01bb5d681a4fc01812e5b829c2d35dd6", "size": 314223},
+    {"path": "data/corpus/sources/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va/official-documents/us-va-guidance-vec-benefits-information.html", "sha256": "64050b6ce744ba0e42cf63a43badc8d1cf35e4a45c369b00395951994d0ef17f", "size": 74203},
+    {"path": "data/corpus/sources/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va/official-documents/us-va-guidance-vec-bentable.pdf", "sha256": "f25e298f75a96fd2544b856ed543278998ed56413c1f3614f8d2466dce1d2260", "size": 878420},
+    {"path": "data/corpus/sources/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va/official-documents/us-va-guidance-vec-commission-on-unemployment-compensation-2026-07-09.pdf", "sha256": "b003c48f4ab93ee1b28a40df8a38af73a28fe4862708e58bbf88e2ae070f6691", "size": 1350130},
+    {"path": "data/corpus/sources/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va/official-documents/us-va-guidance-vec-how-are-my-benefits-computed.html", "sha256": "a02315cda21f0b48a0df98fee66d3142425e7ba7bfbb7d06b731685f3211b7e4", "size": 34855},
+    {"path": "data/corpus/sources/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va/official-documents/us-va-guidance-vec-major-legislative-changes-1991-to-2019.pdf", "sha256": "91db1e85eb7988aaf640ca0f7972fdc2d3fab8776fb5776db54625175b1a3304", "size": 177382},
+    {"path": "data/corpus/sources/us-va/guidance/2026-12-20-ui-tier1-gaps-guidance-va/official-documents/us-va-guidance-vec-vec-claimant-handbook.pdf", "sha256": "d6cfed31075bcbee2b8203775a71a1a4a1780630bb111747f8012d8dcd9a60d3", "size": 853690}
+  ]
+}

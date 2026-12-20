@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ms/regulation/2026-11-24-ui-benefits-regulation-ms.json",
+      "sha256": "a5bc05e597bc8a9581a91213693b91727872a20f37732728528f8e256bcee824"
+    },
+    {
+      "path": "data/corpus/inventory/us-ms/regulation/2026-11-24-ui-benefits-regulation-ms.json",
+      "sha256": "14146f72f1182c059268a8d307349db27eb7f00008ecd41e57752116cbf467a6"
+    },
+    {
+      "path": "data/corpus/provisions/us-ms/regulation/2026-11-24-ui-benefits-regulation-ms.jsonl",
+      "sha256": "7851155ecd1d845596437b682c7dfe08702778036347adf7f784f5abc97b8d6c"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/regulation/2026-11-24-ui-benefits-regulation-ms/official-documents/us-ms-regulation-mdes-part-101.pdf",
+      "sha256": "2ac67842affae8e9d8e55f0ab9acd1bb0de9ad2e7ede71ee19162551f7722d36"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 66,
+    "missing_count": 0,
+    "provision_count": 66,
+    "source_count": 66
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:28:11.625882+00:00",
+  "jurisdiction": "us-ms",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "7bB1WtINCKzSkMmwSnzMMVTT+7EXoy1DUgVw7xDDdOGxCdNxDHjQSWnZgGYEywCmcIgeRP4C9ZhKcZ3wip3XAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-ms"
+}

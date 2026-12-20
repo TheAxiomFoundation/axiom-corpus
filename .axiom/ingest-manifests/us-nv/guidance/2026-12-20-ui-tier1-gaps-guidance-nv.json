@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nv/guidance/2026-12-20-ui-tier1-gaps-guidance-nv.json",
+      "sha256": "6a530f6a5ac493a34e8d79ecdb74f9959fbeab195725d649070420f3eb4663b9"
+    },
+    {
+      "path": "data/corpus/inventory/us-nv/guidance/2026-12-20-ui-tier1-gaps-guidance-nv.json",
+      "sha256": "1f42c5f454b9570d4ace06d067f4aef0050e7f43f5242c1645a2c7ce9e87bae6"
+    },
+    {
+      "path": "data/corpus/provisions/us-nv/guidance/2026-12-20-ui-tier1-gaps-guidance-nv.jsonl",
+      "sha256": "bde759f89ff1c9e164ee402bf9772254a31528f0179f0b463234efe02307d867"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/guidance/2026-12-20-ui-tier1-gaps-guidance-nv/official-documents/us-nv-guidance-detr-mwb-2024.pdf",
+      "sha256": "1f639ebc5b3ad39e82f796e4060fa21a6b319c8e543acf16f322f61d33766284"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/guidance/2026-12-20-ui-tier1-gaps-guidance-nv/official-documents/us-nv-guidance-detr-mwb-twb-admin-memo-signed.pdf",
+      "sha256": "bdfff9d7cbd67438394a3d710b11f39014c6ae0861c0c796c93b3bee6dd2c197"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:56:11.728790+00:00",
+  "jurisdiction": "us-nv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "eQZHtPGmOnUtVTUrYmCML2mIjdggSUUxR4f0CXwDI+BMo8ar8jfdSQ3gXD5iRzJq0q6t4Zyef+yYhQ+X/GpXBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-nv"
+}

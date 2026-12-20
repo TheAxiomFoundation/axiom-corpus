@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/guidance/2026-11-24-ui-benefits-guidance-co.json",
+      "sha256": "a7d56b42722752c2151e6354bb3e765bf2d6bf8e227c007cb5692c096cceeeaa"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/guidance/2026-11-24-ui-benefits-guidance-co.json",
+      "sha256": "2268aff37a49b1e0aaf0b276ee8f5167bb540c717e794ef64b39ebd724cd2006"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/guidance/2026-11-24-ui-benefits-guidance-co.jsonl",
+      "sha256": "027f9f5dba52f04c5cd1b52ced2b0c00a639c9683ffdff8bd2d597a5b8b832e0"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-11-24-ui-benefits-guidance-co/official-documents/us-co-guidance-cdle-ui-benefits-estimator.html",
+      "sha256": "78aa0651ea5e9c18dc88f7dd876a2c4c7422e7a3424e23742ed41c187231a14d"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-11-24-ui-benefits-guidance-co/official-documents/us-co-guidance-cdle-ui-claimant-guide.html",
+      "sha256": "9322989f73b9032b6a5c4455c770db8844ad9ee080f50ce1120cac70602e62ae"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 17,
+    "missing_count": 0,
+    "provision_count": 17,
+    "source_count": 17
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:22:58.593704+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6UpQDA2py4K5EeWPXKg92d8bT05lRM0QCT7Y2acvNDmEaizPRWVO0CxppWgMHN+4EM1uQ6cET1/6LVfVWqMEAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-co"
+}

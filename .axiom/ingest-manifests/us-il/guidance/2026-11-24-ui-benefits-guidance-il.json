@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/guidance/2026-11-24-ui-benefits-guidance-il.json",
+      "sha256": "68caf0b0c3c5cd240dbfbae8b08a719331d6119fcf267a3e06de986cee5ef40b"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/guidance/2026-11-24-ui-benefits-guidance-il.json",
+      "sha256": "85c0d288563a7eb58cf116ee16d541049e776797dc0a74b6afcbae697e3e9132"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/guidance/2026-11-24-ui-benefits-guidance-il.jsonl",
+      "sha256": "913074c392ee5c0a0a40a88f57f16995deb72aa80e21b94a0e3ed770ea7243d7"
+    },
+    {
+      "path": "data/corpus/sources/us-il/guidance/2026-11-24-ui-benefits-guidance-il/official-documents/us-il-guidance-ides-cli110l-table-of-weekly-benefit-amounts.pdf",
+      "sha256": "9f8ca3a2a81a0e8ee04df9e9b17709fc1cd8d7c747cff2df1f13171d81cdff5a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 38,
+    "missing_count": 0,
+    "provision_count": 38,
+    "source_count": 38
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:18:19.071861+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "EHNIcQvHEh+rQzAi7NA3a053Jm7mlRiMEYUuG6TW597HhjQNs0w+B2ijl6HsPMJyw43hAVV0n5yHCw7tIOhpCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-il"
+}

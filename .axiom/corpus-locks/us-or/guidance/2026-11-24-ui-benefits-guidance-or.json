@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-or",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/guidance/2026-11-24-ui-benefits-guidance-or.json", "sha256": "8d66d2b4145db2247f8dead341edf0ededde2face13891baeb0bcf605158c121", "size": 337},
+    {"path": "data/corpus/inventory/us-or/guidance/2026-11-24-ui-benefits-guidance-or.json", "sha256": "0759c6d77f89287ac67c1d01239fec05ff851c0492ed8784400ad636c58ffaf1", "size": 84791},
+    {"path": "data/corpus/provisions/us-or/guidance/2026-11-24-ui-benefits-guidance-or.jsonl", "sha256": "7d00c90d8c1da2f7c1fe92a4de73c7c1a137bfe1d9291ec04731fe7742630561", "size": 213640},
+    {"path": "data/corpus/sources/us-or/guidance/2026-11-24-ui-benefits-guidance-or/official-documents/us-or-guidance-oed-press-2026-05-29-minimum-maximum-weekly-benefit-amounts.pdf", "sha256": "3cdb1976f73f58a617776397bf0ff2ffcef6ea698a7d04f2122adf0aa8b344a2", "size": 146622},
+    {"path": "data/corpus/sources/us-or/guidance/2026-11-24-ui-benefits-guidance-or/official-documents/us-or-guidance-oed-ui-pub-350-claimant-handbook.pdf", "sha256": "ab81e1ff6d62ae69fcea5afcb6b25815b20fd783bc0bf303340554ed20aa6f67", "size": 1715658},
+    {"path": "data/corpus/sources/us-or/guidance/2026-11-24-ui-benefits-guidance-or/official-documents/us-or-guidance-oed-unemployment-glossary.html", "sha256": "5939bb58c6a2bcf7185c0cd39e3f15e1426725148adb156abd78f31c1200d04c", "size": 41560}
+  ]
+}

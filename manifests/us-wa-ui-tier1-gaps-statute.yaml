@@ -1,0 +1,145 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-wa
+documents:
+- source_id: us-wa-statute-session-laws-1991-ch-117
+  jurisdiction: us-wa
+  document_class: statute
+  title: Laws of 1991, ch. 117 (Washington)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/1991-92/Pdf/Bills/Session%20Laws/House/1339.SL.pdf?cite=1991+c+117+s+1
+  source_as_of: '2026-12-20'
+  expression_date: '1991-01-01'
+  citation_path: us-wa/statute/session-laws/1991/ch-117
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wa-statute-session-laws-2005-ch-133
+  jurisdiction: us-wa
+  document_class: statute
+  title: Laws of 2005, ch. 133 (Washington)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2005-06/Htm/Bills/Session%20Laws/House/2255.SL.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2005-01-01'
+  citation_path: us-wa/statute/session-laws/2005/ch-133
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wa-statute-session-laws-2009-ch-3
+  jurisdiction: us-wa
+  document_class: statute
+  title: Laws of 2009, ch. 3 (Washington)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2009-10/Pdf/Bills/Session%20Laws/House/1906-S.SL.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2009-01-01'
+  citation_path: us-wa/statute/session-laws/2009/ch-3
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wa-statute-session-laws-2011-ch-4
+  jurisdiction: us-wa
+  document_class: statute
+  title: Laws of 2011, ch. 4 (Washington)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2011-12/Pdf/Bills/Session%20Laws/House/1091.SL.pdf?cite=2011+c+4+s+2
+  source_as_of: '2026-12-20'
+  expression_date: '2011-01-01'
+  citation_path: us-wa/statute/session-laws/2011/ch-4
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wa-statute-session-laws-1943-ch-127
+  jurisdiction: us-wa
+  document_class: statute
+  title: Laws of 1943, ch. 127 (Washington)
+  source_url: https://leg.wa.gov/CodeReviser/documents/sessionlaw/1943c127.pdf?cite=1943+c+127+s+2
+  source_as_of: '2026-12-20'
+  expression_date: '1943-01-01'
+  citation_path: us-wa/statute/session-laws/1943/ch-127
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wa-statute-session-laws-1943-explanatory-notes
+  jurisdiction: us-wa
+  document_class: statute
+  title: Washington Session Laws, 1943 explanatory notes
+  source_url: https://leg.wa.gov/CodeReviser/documents/sessionlaw/1943pam1.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1943-01-01'
+  citation_path: us-wa/statute/session-laws/1943/explanatory-notes
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wa-statute-session-laws-1970-1ex-ch-2
+  jurisdiction: us-wa
+  document_class: statute
+  title: Laws of 1970, 1st Ex. Sess., ch. 2 (Washington)
+  source_url: https://leg.wa.gov/CodeReviser/documents/sessionlaw/1970ex1c2.pdf?cite=1970+ex.s.+c+2+s+2
+  source_as_of: '2026-12-20'
+  expression_date: '1970-01-01'
+  citation_path: us-wa/statute/session-laws/1970-1ex/ch-2
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wa-statute-session-laws-1973-2ex-ch-7
+  jurisdiction: us-wa
+  document_class: statute
+  title: Laws of 1973, 2nd Ex. Sess., ch. 7 (Washington)
+  source_url: https://leg.wa.gov/CodeReviser/documents/sessionlaw/1973ex2c7.pdf?cite=1973+2nd+ex.s.+c+7+s+3
+  source_as_of: '2026-12-20'
+  expression_date: '1973-01-01'
+  citation_path: us-wa/statute/session-laws/1973-2ex/ch-7
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wa-statute-session-laws-1977-1ex-ch-33
+  jurisdiction: us-wa
+  document_class: statute
+  title: Laws of 1977, 1st Ex. Sess., ch. 33 (Washington)
+  source_url: https://leg.wa.gov/CodeReviser/documents/sessionlaw/1977ex1c33.pdf?cite=1977+ex.s.+c+33+s+1
+  source_as_of: '2026-12-20'
+  expression_date: '1977-01-01'
+  citation_path: us-wa/statute/session-laws/1977-1ex/ch-33
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

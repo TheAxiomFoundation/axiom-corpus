@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ga",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-ga",
+  "files": [
+    {"path": "data/corpus/coverage/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga.json", "sha256": "3b0b516e4c1abf0cbdd590079f8804357913a2050fbba837400bf72aa6d61711", "size": 346},
+    {"path": "data/corpus/inventory/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga.json", "sha256": "b5bdac1d2a5497695aed02f915ec9fef7522492b6d9c7421dfb38b45b80bfd10", "size": 364396},
+    {"path": "data/corpus/provisions/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga.jsonl", "sha256": "66fe9df0ac952062f8b51afbe8d3e6daf2a2d7bde83c47db6c3ed1a36d31a837", "size": 1271810},
+    {"path": "data/corpus/sources/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga/official-documents/us-ga-regulation-300-2-1.html", "sha256": "9cbd980e99c8cdfc0b45707f0a89a0b382dbfd27e2b9a1cff46416f36c680517", "size": 28574},
+    {"path": "data/corpus/sources/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga/official-documents/us-ga-regulation-300-2-4.html", "sha256": "26b09b0b74aff9422e372a4085c6c374c2fed38a450cb308dc1a005d4f8dc7f1", "size": 91871},
+    {"path": "data/corpus/sources/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga/official-documents/us-ga-regulation-bulletin-2023-06.pdf", "sha256": "75a19a29711bbd913da3345896c11dbcee38034c0f78cc08516670bd48f19343", "size": 2558835}
+  ]
+}

@@ -1,0 +1,33 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-ca
+documents:
+- source_id: us-ca-statute-session-laws-2002-statutes-volume-6
+  jurisdiction: us-ca
+  document_class: statute
+  title: Statutes of California 2002, volume 6 (3rd Ex. Sess., ch. 4)
+  source_url: https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/2002/2002_Statutes_1667_Vol_6.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2002-01-01'
+  citation_path: us-ca/statute/session-laws/2002/statutes-volume-6
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-statute-session-laws-2007-ch-272
+  jurisdiction: us-ca
+  document_class: statute
+  title: Statutes of California 2007, chapter 272 (AB 798)
+  source_url: https://www.leginfo.ca.gov/pub/07-08/bill/asm/ab_0751-0800/ab_798_bill_20071005_chaptered.html
+  source_as_of: '2026-12-20'
+  expression_date: '2007-01-01'
+  citation_path: us-ca/statute/session-laws/2007/ch-272
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

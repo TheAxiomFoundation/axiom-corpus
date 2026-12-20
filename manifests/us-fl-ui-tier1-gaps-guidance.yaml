@@ -1,0 +1,49 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-fl
+documents:
+- source_id: us-fl-guidance-floridacommerce-glossary
+  jurisdiction: us-fl
+  document_class: guidance
+  title: FloridaCommerce Reemployment Assistance Glossary
+  source_url: https://floridajobs.org/workforce-resources/reemployment-assistance/general-information/glossary
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-fl/guidance/floridacommerce/glossary
+  metadata:
+    primary_source: true
+    source_authority: Florida Department of Commerce
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-fl-guidance-dor-rt800001
+  jurisdiction: us-fl
+  document_class: guidance
+  title: Florida Department of Revenue Employer Guide to Reemployment Assistance Benefits
+  source_url: https://floridarevenue.com/Forms_library/current/brochure/rt800001.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-fl/guidance/dor/rt800001
+  metadata:
+    primary_source: true
+    source_authority: Florida Department of Revenue
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-fl-guidance-floridacommerce-20240523-guide-en-reviewmondet
+  jurisdiction: us-fl
+  document_class: guidance
+  title: FloridaCommerce Reviewing Your Notice of Monetary Determination
+  source_url: https://www.floridajobs.org/docs/default-source/reemployment-assistance-center/unemployment/guides/20240523_guide_en_reviewmondet.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-fl/guidance/floridacommerce/20240523-guide-en-reviewmondet
+  metadata:
+    primary_source: true
+    source_authority: Florida Department of Commerce
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

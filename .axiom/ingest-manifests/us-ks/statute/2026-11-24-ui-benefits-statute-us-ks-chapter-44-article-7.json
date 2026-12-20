@@ -1,0 +1,385 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7.json",
+      "sha256": "e5c098cc2dfb0a38bf8b1650bee30d9bd32f2b6702ef7aea4dad3ef771006481"
+    },
+    {
+      "path": "data/corpus/inventory/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7.json",
+      "sha256": "6e3edae8f5ce09e6422389f491ab1ae4de0ccda29cceee1851ed317a6940a706"
+    },
+    {
+      "path": "data/corpus/provisions/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7.jsonl",
+      "sha256": "1d75e00ebc8376bec8394f93769b9c694be3481cb41f2416042f8d046659a4de"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-chapter-html/ksa_ch44.html",
+      "sha256": "93fdcdbc242e484aaf39078666619d997cf48992b4febdc1b07c8be171752c08"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-root-html/ksa.html",
+      "sha256": "6b3e92daa9f73615961937b60c42e3d04672a01c0a9405d10bb211889be501bb"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0001.html",
+      "sha256": "2fef8456766497975b1d893da21224eb017448852e0c59937ec7b24a9b29b053"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0002.html",
+      "sha256": "263daeae9d743d8c71c17f21480b93a66bd75d5b174d8f85e9898a9049af1615"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0003.html",
+      "sha256": "0b1408bfd823375873e66fddc666128ca0719788d486e9ba97ffc98a171fad80"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0003a.html",
+      "sha256": "450520d649a46cfa96384825b2aae6a680fc39101d0c758f2d15af1b664b3467"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0004.html",
+      "sha256": "87d822fb7f90cb1e7e188c17ddc901db37e42dbbba37a9e5053825c0348dcce7"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0004a.html",
+      "sha256": "a4b03dfce75d0b25883ce336dfb78753243c76b967dffaa00597a5da1989c464"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0004b.html",
+      "sha256": "7b1914f6736ef0840717da6a8a93fe738370a31ce0eca1bb5616bc9958c6dbc8"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0004c.html",
+      "sha256": "3f889a1ea43a277a4cb244a4df1a34b635d587de5a32331a21e5de7685234fe9"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0005.html",
+      "sha256": "e1da7f5ade14d830185c8c27e58cfe4517836c2649b6ce0979d4e9d59e65fec6"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0006.html",
+      "sha256": "c816c07b5e3c90cb220defb5e6a6edae91f99d57e75e53d63a51a60e8593993c"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0006a.html",
+      "sha256": "52b06a3b1ca8c65b416289a81c4369bbb54216385e1c198d103ad2b6c93b8b99"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0006b.html",
+      "sha256": "98cd8d0b1c1345512a6020f8e1b46c978cd04af3652f68cf854fe3cabbfb025c"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0006c.html",
+      "sha256": "6b68d00334a8e5f4ddd84c4334d10ac8bc7bad1a5a1b6233ae47213707e34107"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0007.html",
+      "sha256": "255f1f2357a2a73b8985fc214579ccba65b6d7a6d5567476732bb58682a72149"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0007a.html",
+      "sha256": "a7736b82f2c50f91b17c0352f03041ba0e4990881bd06d25615a12f887fd332e"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0008.html",
+      "sha256": "58de65e069ba8a46a997ceaaeb492f8977051587c753103dc21b1cc0c150e19a"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0009.html",
+      "sha256": "6fb54ccded24a27cdf343d79c2d2105285ad896bcbce90c445bcfbd78c5f94fd"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0009a.html",
+      "sha256": "73dee5093c5c129c49ccd025cf8b05fbbe1bae2d002a351122c150ec519a7b33"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0009b.html",
+      "sha256": "3ec5c7249fa9a578e02fb35bb2818faa33029d7a1ce2a5e05eb063062156900a"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010.html",
+      "sha256": "bce87f628a83e35c99f53cadb79308399d06a313bc63e801413b06fd41b0084a"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010a.html",
+      "sha256": "efb655ac6c9631f3e392b5746b8c7a54ddd71dc8b4edf1bb175826a64b2928cf"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010b.html",
+      "sha256": "5213dd8e80fb67d51129a5725e95a24109086e42d709a8b5fd9de3a14d443a05"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010c.html",
+      "sha256": "6060b7accdcaac287ad49f6c19b17013dbd8eca67720b48e58ce6e67a07ea8a9"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010d.html",
+      "sha256": "42a14fd75112c898369cbd94cb7e9400141ddc26bcf9b7d88ec5125c242a0472"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010e.html",
+      "sha256": "bb61eaac07d013b4efe9e2f06a068c23bd72147884fe7abfa0d81b265a19f54d"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010f.html",
+      "sha256": "6b166fdd25e970feac4690cfcc465e0717d2f4f9494af0b4f8b8f5090eb8848b"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010g.html",
+      "sha256": "6713d8b297a74d3db499a15d5b3878d35631ea240db83c27e74feef7b3265dd9"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010h.html",
+      "sha256": "664d6d1b787b9a920c1456bbeff91114cf2c247f56db880f1f4a06234d4b096d"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010i.html",
+      "sha256": "bd0d690b4204ee5e4ce2b1233cad638fefbc74537b043d6ef6eb69df9239ff85"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0010j.html",
+      "sha256": "da399202953b4eb8e25feaa0f09e6240b550bb5b36df99dd266e1a6bbd83b9bd"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0011.html",
+      "sha256": "06612ec7aa3570af3bd91a2984f6e0cfd613b337bf335142de3aaffc4a6ccd60"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0012.html",
+      "sha256": "a9d33d1c79b80cf2416f86139c2b12349e72f6b98fd09783eb229ea0d008e644"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0013.html",
+      "sha256": "a0aad1bfd8a8b35141e3c497e31b198d6e6bb8ede7df5f4b575641046dc6ee39"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0013a.html",
+      "sha256": "35d73e471b26a330966b2753e1434810557bb6841dbd88e6c38da003d8935b7d"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0014.html",
+      "sha256": "8b38835d5483ce3ed4fbd202462b6b5bae1779c59f5d197e9d82de4b44f3d829"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0015.html",
+      "sha256": "5538c99d5e4964db9f9c1086e381b7412eeb0de2ba958e998efa3ef54d96ff47"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0016.html",
+      "sha256": "c981c754a121c6c8b75c4a41e3dcc6b2b732e18fcab1fcd52a5e305a6a25dc4a"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0016a.html",
+      "sha256": "817dfc4d1ecdc6698a02ef73a1849dabd80b8df08b86023668a0dc69fc968950"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0017.html",
+      "sha256": "163c701cac0d75c1a6d9e78e1f2c2764350c5ee7b2054a9ae7de2eb61ac317bf"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0018.html",
+      "sha256": "06880e17c1a78e021de3f1c11f08e8f779f57c12f056dc6f3053ca29bebe461f"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0019.html",
+      "sha256": "6e403de98c7b0aef473879c177fa31ef0d12e036537420eb6a2778aa035f42d6"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0020.html",
+      "sha256": "6556ec912842d1da245b67379b6f7891104ff946bc096175ac45d11ba2a41609"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0021.html",
+      "sha256": "7a5d1e99a92739024edae1de6baaecd0c4dff3350cf8c7cdb69d37372ab11108"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0022.html",
+      "sha256": "5f94f4b01effea55b81b656f0bb9d7ccf2c35960fb77febecb38a1825801b291"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0023.html",
+      "sha256": "4eb8ed4bfcdd7db4f439777b683f2d4d085623c4df27056b91eba1c6188d442c"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0024.html",
+      "sha256": "00e7965e0e509ee67098ab2b2dbc6adb03e25a33585f88b883a38c15fc6e7308"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0025.html",
+      "sha256": "12607f288af84d9431a388c2b8703194e8ec7785132b7f57dad6b4946810a95c"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0026.html",
+      "sha256": "1d0628040bb3b8722ed6924b9b6e351c6e93a2a74271254e556da5b73189c13d"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0027.html",
+      "sha256": "405054df0700773a7cd20f1fafa377a327bcad206d9da3ae5da50d3ab1496e6a"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0028.html",
+      "sha256": "7e583347b4fe778705ac9f0808f3ef572202e716c2bd01b1474cbe4c81d5d21b"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0031.html",
+      "sha256": "fa5201768edab378d1eb0b8dfbe005566d78196469469c7b63a4ebd1463cbd0b"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0032.html",
+      "sha256": "79d5b0e7a3aabbfa476ea38e7c2bc84a0e797eabc76843e7ef1a97de1b3ce8a8"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0035.html",
+      "sha256": "b1bc52d5f0b397fd7f2dc72bdfc4e3eca28bbd5a07626c584ce77455417e6b85"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0036.html",
+      "sha256": "3ba99ea6c161df3fbbd8de1065d5f6b6784c2175ed026d1e7f9be8dae49c07d4"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0038.html",
+      "sha256": "8a7a213ac50b42ce0ccd7dffc6d218ed2432d3fd9aca85a62857ad401d6646da"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0039.html",
+      "sha256": "f257caadf295c5a4b3b9b49a5e17cf6fc543269927421e068a3981e659e02601"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0043.html",
+      "sha256": "c57f101de3de0a7189b2df1a3e013a36fe4f4a68522235cb690cd7affee89006"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0046.html",
+      "sha256": "52fdf62fd6025cc4a2ad26caf3919e883eb49f15130f0c577a31aec670a93fef"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0049.html",
+      "sha256": "5502b79e60e41f14330d0bd206395086cdcdf0cae123e6783222f785f20e7afd"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0050.html",
+      "sha256": "cac1f38f15689f5ee77ae4b06dac4f883c3be6e3e1b710cb93ef630c670ee741"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0052.html",
+      "sha256": "5b938b6864832b839188c581d78658469f383edec68c21db8d14fc6b6bd55754"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0053.html",
+      "sha256": "c855801fcf5a9baaf4c76fb31777c158c5e453be139356fecae430290fc2bced"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0057.html",
+      "sha256": "b250eecd672251fd01e6deac1ebf8e066dcb50b0865a68be89bdfb366388b4fa"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0058.html",
+      "sha256": "9243e3de749083ea62afe4f372b0134d8834073b050fb3faf496756d967b3f50"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0059.html",
+      "sha256": "6594e5b45c9959714fc1924d8049f6e7348bc0f680ea9ab0149b2ce949257043"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0060.html",
+      "sha256": "c57344af7e4dd110c31133f284cfd959bc27fd6293e5463853d03a29ac434246"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0061.html",
+      "sha256": "6437c14e009e34900b31c1350594c0aa174a9bebe7aa3b1979d19b85d76fc05e"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0062.html",
+      "sha256": "67aa4cc3ec045a5b5ea96b5d5bd20e3d12df5c58672a331bcf98949cea71f831"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0063.html",
+      "sha256": "1a3ecd4b7c043670f60fc32cb87d18d78771e12a11a2dd9218a5b8ff735abc34"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0064.html",
+      "sha256": "b7982f5ebd0b62f5b4bb1fc1188636a76accb0797a2ed8e1a93d60d086f24c91"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0065.html",
+      "sha256": "38826c00b80fb11a9d06760db3baa92ac7b6fc198995b864e6404bdc5802c58c"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0066.html",
+      "sha256": "5dd7a0d7fe02f662a18a63fb37f9cd8ad65730e441f27efb35e8dd620256ca65"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0067.html",
+      "sha256": "7f68f4b3d4224051e6220bdc62024337a248bb376088575f0db9241d62f63c7a"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0068.html",
+      "sha256": "02fb3795d6b2924e57e167f7b24f3155089a57421005b05c8449c5a4eb1f966b"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0069.html",
+      "sha256": "c1efad29238b1f9a81a3569e11ceb89b15a780c3ea822f75914a924c03cada7b"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0070.html",
+      "sha256": "a32abaf388173d5dcde24ec5b82724fe22e0e324bba3317a70673e02e1693414"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0071.html",
+      "sha256": "1f8f0f04188005d340ce44c7898763f2fe45bd1680798cfe334255d1c5363102"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0072.html",
+      "sha256": "3e1f4c3f6e609b923bdddb633c4343e05372d3606744f1629178c344f637ec64"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0073.html",
+      "sha256": "c697686d1971cd4dad01d51aa0c092a38d2bfc5036fc84c61ce8fec76ecf64d6"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0074.html",
+      "sha256": "c0366a1d71d0bf8087e5872fc06cbd722e816b0882d52580fa8407832345c07b"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0075.html",
+      "sha256": "37b027d114846e302d5c10f2402727cd60d753a42aa705629c3d669420036cd3"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0076.html",
+      "sha256": "8a31bc2be7143a46c1d7c775e301043d73c0c35c6d975491b50aaf29138f2db4"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/statute/2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7/kansas-statutes-section-html/ch44/044_007_0077.html",
+      "sha256": "882b0605e9ee7d12f065d646e51edf21f20373b56fb823722698ea7570ae36b8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 85,
+    "missing_count": 0,
+    "provision_count": 85,
+    "source_count": 85
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:23:22.714059+00:00",
+  "jurisdiction": "us-ks",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HQ3hUy+92vKi4RBxVDt8VXLFC7rMfbuKr3Oh9iTegLxKA3w5Xc4iR+BcroMwpF1YlBHU5vH5TsDK0h9eoQ0/BA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-ks-chapter-44-article-7"
+}

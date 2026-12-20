@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-il",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/guidance/2026-12-20-ui-tier1-gaps-guidance-il.json", "sha256": "040ee0ce949c098af93dfbe96d26d20754abb816432494c0d5df7802b3625b22", "size": 339},
+    {"path": "data/corpus/inventory/us-il/guidance/2026-12-20-ui-tier1-gaps-guidance-il.json", "sha256": "482f18f3546be15a0935d4fcf8fc41a1a70986e2baf03680fa7667ab5599c4f0", "size": 82321},
+    {"path": "data/corpus/provisions/us-il/guidance/2026-12-20-ui-tier1-gaps-guidance-il.jsonl", "sha256": "7514c1a829fc2fc3c86f15772a2928d2a46b6db629d4b4c3137a3d18388fbf17", "size": 336100},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-20-ui-tier1-gaps-guidance-il/official-documents/us-il-guidance-ides-claiming-dependents-cli101l.html", "sha256": "4ef0f05fff188fc59e2c5cffe98de9cf9ba008aef754fc0c096f55374d699fe4", "size": 69040},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-20-ui-tier1-gaps-guidance-il/official-documents/us-il-guidance-ides-guidetouiact.pdf", "sha256": "6f727cbd24462d25fe8b277b66e7740d76c96d212c8df30aa0e22623fc416828", "size": 531276},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-20-ui-tier1-gaps-guidance-il/official-documents/us-il-guidance-ides-partial-benefits.html", "sha256": "46a389cff41b920889ba28c14b991c395ebaafdbe907067c2d3ba020370aa342", "size": 100738},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-20-ui-tier1-gaps-guidance-il/official-documents/us-il-guidance-ides-ui-benefit-handbook-eligibility.html", "sha256": "a25b76c61d9177fb8389358c04fe1d6f828aaecb26c58d07c58644b7eb947083", "size": 69630}
+  ]
+}

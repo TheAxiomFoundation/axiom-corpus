@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-oh",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-oh",
+  "files": [
+    {"path": "data/corpus/coverage/us-oh/regulation/2026-11-24-ui-benefits-regulation-oh.json", "sha256": "40130dea818b4971e615cf8eac643506b5b7eff3c12c1428fa9857876dcea058", "size": 338},
+    {"path": "data/corpus/inventory/us-oh/regulation/2026-11-24-ui-benefits-regulation-oh.json", "sha256": "b78dbee878c7d77a621caf4a27133deb54cee3a9ee39ff3f2806d855ae2a4ca0", "size": 2120},
+    {"path": "data/corpus/provisions/us-oh/regulation/2026-11-24-ui-benefits-regulation-oh.jsonl", "sha256": "4619076fdc2ce3797dcd3d5d88af5a69d770afe2907e0ab5eb026053d26060bb", "size": 3632},
+    {"path": "data/corpus/sources/us-oh/regulation/2026-11-24-ui-benefits-regulation-oh/official-documents/us-oh-regulation-oac-4141-29-07.html", "sha256": "0c283f1e0bbe128d3758f115a8c27c5c44534c1317f8835695102c53d616d724", "size": 17359}
+  ]
+}

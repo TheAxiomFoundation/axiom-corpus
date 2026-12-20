@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ar",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/guidance/2026-12-20-ui-tier1-gaps-guidance-ar.json", "sha256": "b67296930239af13b5c7cc91ec0d1b18aa488f12ba457fc6aeeabacdd94ad29d", "size": 336},
+    {"path": "data/corpus/inventory/us-ar/guidance/2026-12-20-ui-tier1-gaps-guidance-ar.json", "sha256": "e33fec30f9127909248ff04a1c468faedecb6a718d74483018351e4c417cfb4c", "size": 2155},
+    {"path": "data/corpus/provisions/us-ar/guidance/2026-12-20-ui-tier1-gaps-guidance-ar.jsonl", "sha256": "af7a40da79403cba58b0f22053e7b40a5e1f22d4710bbc9b9428677a9c21cd18", "size": 17851},
+    {"path": "data/corpus/sources/us-ar/guidance/2026-12-20-ui-tier1-gaps-guidance-ar/official-documents/us-ar-guidance-adws-individual-faqs.html", "sha256": "d978dbbac35802d4590aa4ecd546e39178d4f28e54a0c647efd51a2f4db0fcbb", "size": 200823}
+  ]
+}

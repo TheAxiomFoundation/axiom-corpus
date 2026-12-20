@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-al",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-al",
+  "files": [
+    {"path": "data/corpus/coverage/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al.json", "sha256": "a290aabee639b10b6fa1fa1c8324f8b61e887a2b50cadcb1c408afdbfb6fa73f", "size": 339},
+    {"path": "data/corpus/inventory/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al.json", "sha256": "a4ea09428574125158e8518f239cb2135fe7ea6e2d9e9aa22de059b775b8251e", "size": 53989},
+    {"path": "data/corpus/provisions/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al.jsonl", "sha256": "92bdfdc5f6fac4cfcce2742b2184946a2caecbc9c39c488111b0eab243b60560", "size": 155555},
+    {"path": "data/corpus/sources/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al/official-documents/us-al-guidance-adow-2025-11-online-bri-eng-lrg-font.pdf", "sha256": "abed2e445285f67ca8a460aee79eaedcbb450fda61d83d41fdc5c104caee7903", "size": 652087},
+    {"path": "data/corpus/sources/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al/official-documents/us-al-guidance-adow-unemployment-faq.html", "sha256": "d2fc6f1ddaed23d679e07b31267efa6acde33d4200efcf6c8eef61171ea11bea", "size": 111878}
+  ]
+}

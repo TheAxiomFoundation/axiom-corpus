@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca.json",
+      "sha256": "e3990eb0e733e293a6f8e1b6f14ab595cc949cbcc18f9945d1e26f2028c92ee8"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca.json",
+      "sha256": "26664cf69a41b04610ad015422d13db5b507375228d8eb69d0fbf2b41df495a8"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca.jsonl",
+      "sha256": "839adceb30794cf536715f2ed3ba80729c4709ffa34c0bdd94d09fadefc5cc3c"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca/official-documents/us-ca-guidance-edd-de1101bt5.pdf",
+      "sha256": "cacd7c4aff79bc6a1f3be98727c9747694a44c7a26a112e610417203d083c015"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca/official-documents/us-ca-guidance-edd-de2320.pdf",
+      "sha256": "1bd38953786f63c6bbb95b73517ddbe50d0d53d24b5d6f8beb102dfe99417124"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca/official-documents/us-ca-guidance-edd-de44.pdf",
+      "sha256": "1513c603f5e400d9baf661f554132bc62103fe8331ad225af1efef05af94bd92"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca/official-documents/us-ca-guidance-edd-miscellaneous-mi-15.html",
+      "sha256": "121d94b8ba1588ecf2b0fadb0a5bf4c2bf159456d647b14c7e0e8aae07661e12"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca/official-documents/us-ca-guidance-edd-miscellaneous-mi-20.html",
+      "sha256": "8ae0519a7b5ca3dc2ae5144d2dc846b3cae06247752ffdeaec51e0d67668d2c1"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-ui-tier1-gaps-guidance-ca/official-documents/us-ca-guidance-edd-total-and-partial-unemployment-tpu-5.html",
+      "sha256": "2e28a9ab8ca25f7878c40b69187f9e1c8712bbd3171cf6451ccbf89d93f7831e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 177,
+    "missing_count": 0,
+    "provision_count": 177,
+    "source_count": 177
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:53:24.242943+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "F0n3Qf/b3clvi0MK8OSFFaOqrB7jydesXarRWJch+OHAe51MivjitBWi/yfebrZTascRTwPY+9qtc4B3syuuDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ca"
+}

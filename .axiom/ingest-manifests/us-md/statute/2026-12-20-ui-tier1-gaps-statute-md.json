@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/statute/2026-12-20-ui-tier1-gaps-statute-md.json",
+      "sha256": "10d33ffcfab629632d082c4c0fb1bba42f33cb5393ae176b255cd9cf8b0a4fe5"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/statute/2026-12-20-ui-tier1-gaps-statute-md.json",
+      "sha256": "7672ae933f4de9a7dab1e4101209928d987bc96ac3069f3f470211dc7f84494b"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/statute/2026-12-20-ui-tier1-gaps-statute-md.jsonl",
+      "sha256": "407d1ec3758bdb26f545a39c29b979d15a70ae0a719a424cd92f7831e0fbfe30"
+    },
+    {
+      "path": "data/corpus/sources/us-md/statute/2026-12-20-ui-tier1-gaps-statute-md/official-documents/us-md-statute-session-laws-1957-ch-443.html",
+      "sha256": "f2f89e5f051afa3b655088cfdddc8b5fde796f777cfc30af20a9bd94dfec8fa5"
+    },
+    {
+      "path": "data/corpus/sources/us-md/statute/2026-12-20-ui-tier1-gaps-statute-md/official-documents/us-md-statute-session-laws-2009-ch-288.pdf",
+      "sha256": "6998806c691964b7fd5f60ae90da451e85d115ebb3bc1b0a7a20df05bc62ac30"
+    },
+    {
+      "path": "data/corpus/sources/us-md/statute/2026-12-20-ui-tier1-gaps-statute-md/official-documents/us-md-statute-session-laws-2010-ch-2.pdf",
+      "sha256": "97482f4fa6f31217c6924366c54bf4d7e59ab4edbf6451c2fe98cc5565a7b38c"
+    },
+    {
+      "path": "data/corpus/sources/us-md/statute/2026-12-20-ui-tier1-gaps-statute-md/official-documents/us-md-statute-session-laws-2021-ch-52.pdf",
+      "sha256": "18d71dde2e6ac7f9adff2bf064662dd1d43185e8bd1b84eb588f5b2dc323bf10"
+    },
+    {
+      "path": "data/corpus/sources/us-md/statute/2026-12-20-ui-tier1-gaps-statute-md/official-documents/us-md-statute-session-laws-2024-ch-617.pdf",
+      "sha256": "1d5c53aedb5a1fda5d37097ec29a4c27a27d538832e3bfba186e8b1904bb8e9e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 59,
+    "missing_count": 0,
+    "provision_count": 59,
+    "source_count": 59
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:55:00.708619+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "C4kzvg38I4UZZtMpfATJP/PP1sHOwOBDOK1fyXIrVb/ACFr/nxgn5q6/z8ZBe6ZSzm+HJXj762Vex6O1IStxCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-md"
+}

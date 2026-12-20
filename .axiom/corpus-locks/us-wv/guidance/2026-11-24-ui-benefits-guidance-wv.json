@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wv",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-wv",
+  "files": [
+    {"path": "data/corpus/coverage/us-wv/guidance/2026-11-24-ui-benefits-guidance-wv.json", "sha256": "140f9708853f763968f39d859c251ef415fa66ff229970851f868a8b2bc90008", "size": 337},
+    {"path": "data/corpus/inventory/us-wv/guidance/2026-11-24-ui-benefits-guidance-wv.json", "sha256": "c76c4f797e00e82b86e92d4f83a030c2ca1e8528dcad48bcbab3c4f3bb2bb64c", "size": 31631},
+    {"path": "data/corpus/provisions/us-wv/guidance/2026-11-24-ui-benefits-guidance-wv.jsonl", "sha256": "cbe40c4140752137deabf8f3cd077857c5916fc098d73ea654e224d57237c673", "size": 87452},
+    {"path": "data/corpus/sources/us-wv/guidance/2026-11-24-ui-benefits-guidance-wv/official-documents/us-wv-guidance-workforce-claimant-handbook-2026-03.pdf", "sha256": "3ad04a5a6470d0bc2fdf90a312c05512ac3f0fe31f9b4080539fb8d51288f3b9", "size": 1787277},
+    {"path": "data/corpus/sources/us-wv/guidance/2026-11-24-ui-benefits-guidance-wv/official-documents/us-wv-guidance-workforce-ui-frequently-asked-questions.html", "sha256": "9c3432151bcdb3bb128dc10a10a9435a2af36ccc3a1ca70f1c860fff60a3dc41", "size": 150194}
+  ]
+}

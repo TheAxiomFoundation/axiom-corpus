@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-fl",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/regulation/2026-11-24-ui-benefits-regulation-fl.json", "sha256": "52bbbdbcc25a88365fffb0123fce6cf05d3c602069cebb5ce48f4c49f08896dc", "size": 338},
+    {"path": "data/corpus/inventory/us-fl/regulation/2026-11-24-ui-benefits-regulation-fl.json", "sha256": "a9c652c403dcd7905eb224474079f067dd239e93c3944c16f385c10315fae3c9", "size": 2147},
+    {"path": "data/corpus/provisions/us-fl/regulation/2026-11-24-ui-benefits-regulation-fl.jsonl", "sha256": "0fac5414ed73847273658af84dd2e806478b032e3b824f3e45244c8852d0111d", "size": 56830},
+    {"path": "data/corpus/sources/us-fl/regulation/2026-11-24-ui-benefits-regulation-fl/official-documents/us-fl-regulation-fac-73b-11.doc", "sha256": "e1dac0e472330fa6f26eab4187168913e114357328755045c9224ae17ca0ab7e", "size": 110080}
+  ]
+}

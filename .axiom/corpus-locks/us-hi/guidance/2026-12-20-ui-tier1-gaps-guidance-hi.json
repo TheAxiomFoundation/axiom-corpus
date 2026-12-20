@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-hi",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-hi",
+  "files": [
+    {"path": "data/corpus/coverage/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi.json", "sha256": "54def31dc12038c457f8906a44053d5ba5138bffe54778832836a390839ebe38", "size": 339},
+    {"path": "data/corpus/inventory/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi.json", "sha256": "3525a9543dbdfcd77c0ec06427ae494fb865fb49cc65aa0c87604794e6a95725", "size": 66972},
+    {"path": "data/corpus/provisions/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi.jsonl", "sha256": "bf83f6cb93a0421eccacd8b0dcbc453b6328d41c9fcd59aec41eefc2dfee5b9f", "size": 132256},
+    {"path": "data/corpus/sources/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi/official-documents/us-hi-guidance-dlir-ui-faq.html", "sha256": "9903668e1e489d8682253cae2b5c99054dc8fc3a2949924a442fb4543de5e27d", "size": 199293},
+    {"path": "data/corpus/sources/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi/official-documents/us-hi-guidance-dlir-unemployment-insurance-guide-for-former-military-members-ucx.html", "sha256": "b9a3bffa385534bcb794af9f6a05213c674c3ca66d3aad15059149cde94d4c52", "size": 167174}
+  ]
+}

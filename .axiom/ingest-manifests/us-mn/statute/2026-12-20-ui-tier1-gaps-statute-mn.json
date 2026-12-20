@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mn/statute/2026-12-20-ui-tier1-gaps-statute-mn.json",
+      "sha256": "51be8a7a21aaf1d4bad3daa8ec6d077482fe501becacbef179b4b7c3923423ab"
+    },
+    {
+      "path": "data/corpus/inventory/us-mn/statute/2026-12-20-ui-tier1-gaps-statute-mn.json",
+      "sha256": "be23ceafa725d2a35f32309666820e022a92a279f8c45823419359f174587067"
+    },
+    {
+      "path": "data/corpus/provisions/us-mn/statute/2026-12-20-ui-tier1-gaps-statute-mn.jsonl",
+      "sha256": "cceca746ab9b655b26d7b5605c522b18f5cf6ea2446ac24dc5f57b4fc69185fc"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/statute/2026-12-20-ui-tier1-gaps-statute-mn/official-documents/us-mn-statute-session-laws-2012-ch-201.html",
+      "sha256": "626283182080c8681bf1126986205e06cded252eca2995daf021ebb8a365cf25"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/statute/2026-12-20-ui-tier1-gaps-statute-mn/official-documents/us-mn-statute-session-laws-2015-1ss-ch-1.html",
+      "sha256": "409b0e92f3a39e18977b9df12eae6661b71c4ca688907f11117c0b3c03e104e8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 262,
+    "missing_count": 0,
+    "provision_count": 262,
+    "source_count": 262
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:55:22.998801+00:00",
+  "jurisdiction": "us-mn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "uHpnY9bECwXbloSRI78l3yVjw9Ft61FvntfeCmBFRKRkJhU2xcDJbXRzDBVeE8y5OdcvpypHjNI9FfbP6gWdCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-mn"
+}

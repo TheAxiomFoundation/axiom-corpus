@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100.json",
+      "sha256": "7d56d62ed62eb148c0a2f2e30c9bbc0dcba1d98511a513116732a6b325e49d4d"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100.json",
+      "sha256": "2c3095fba81472962e91eb3337cf0df11b20494903381430c47836de48e59d40"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100.jsonl",
+      "sha256": "47e777b683db4cda72aa75bd01cb99b06e7ae01ac2876fad22263dc9c6c8e439"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100/washington-wac-html/chapters/chapter-192-100-full.html",
+      "sha256": "0c3a226ac7fd229941c4601968064d0bae9a9abb3083b18ae5c48ba5729236fe"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100/washington-wac-html/index.html",
+      "sha256": "61eba07b29d7ba66d80bc127af33b1967642f666a87655a1cb133fe9a2b4b5e8"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100/washington-wac-html/titles/title-192.html",
+      "sha256": "28135d8242827794a33000f112cd66849f6503ac576f3ca6bb758c0e7a6c88da"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 19,
+    "missing_count": 0,
+    "provision_count": 19,
+    "source_count": 19
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:57:44.119078+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "O2A+Wdi2LvHq48w4qoriF5FuZvZ9N/imXqc1HsrHAPZk1OWkciodwNwC4Di2tQ4j7s6/UaBX72dveLpeJ57fAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-wa-192-100"
+}

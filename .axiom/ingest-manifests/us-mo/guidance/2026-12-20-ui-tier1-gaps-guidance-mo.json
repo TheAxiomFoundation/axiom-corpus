@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo.json",
+      "sha256": "cd01fb651c605c9e8dfd374d1802f0c73efbb4a0dd979d9871fdfdee8b4359c6"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo.json",
+      "sha256": "df9e0c4e64fa51dc649f7ad27658fc048053f610e37a43fb5d3c8694d87373cd"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo.jsonl",
+      "sha256": "b225c954d3e2a8fcbab8931e2dbaf7cfea2d7dbf5c800c2e451262669b18f312"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-help-topics.html",
+      "sha256": "86984adf5708a9afa287f25b07db6f9d716deb51d6315db338ee4e09f6d7d780"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-m-inf-170-11-ai-0.pdf",
+      "sha256": "125fae5c15fd11f1fe22ee5f55c969e9ba9dabc63b801dc4c68e7c782da4a453"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-media-21246.pdf",
+      "sha256": "956ebc6635cfaed97b533efa07b006233cae14f7866f94343d8734c5fb80cb02"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-tax-rates.html",
+      "sha256": "48916f01aeaff2522067be9c7b62733d904bcd267aa0e8640b652d32e624d477"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-terminology.html",
+      "sha256": "8288c2025cf77a330f57b71b3968186bf5235d87cd04b0ff23d7d821c0034a2c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 72,
+    "missing_count": 0,
+    "provision_count": 72,
+    "source_count": 72
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:55:26.173906+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "3eD4LNd7LX58O40921lBcIu44/WsAzrN5TNv7iYBZ+BDBDNg+dxtdhaSgMOBU446cwqbsZUMSVX3KhY6dZDyBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-mo"
+}

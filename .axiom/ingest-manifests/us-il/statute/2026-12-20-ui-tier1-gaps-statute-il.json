@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/statute/2026-12-20-ui-tier1-gaps-statute-il.json",
+      "sha256": "ac79cc62098c8434a6f69c775b80dcd4131ea01295b1ce16775bd59174bebf25"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/statute/2026-12-20-ui-tier1-gaps-statute-il.json",
+      "sha256": "25557d866db315e8ce20b38f3d3779eb22ffdaec448317a477791eb3540234ca"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/statute/2026-12-20-ui-tier1-gaps-statute-il.jsonl",
+      "sha256": "c61d3c376a3ca9d089e863aa6094946f3d27c8deca92d1750fa110efeb866bb0"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-12-20-ui-tier1-gaps-statute-il/official-documents/us-il-statute-public-act-104-0839.html",
+      "sha256": "63abfcf95e7db2590985c37e684cc3c70252d8a03788a02fff15d00ac0d6420f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:54:32.006945+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+Qpmrv6KfKGNwyhjV90mAUyXUJWDzXakGruyaV8ox0U0S+HkZ1vruhpAgisSbP7/lc107pBeypIBQVc+X8zKCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-il"
+}

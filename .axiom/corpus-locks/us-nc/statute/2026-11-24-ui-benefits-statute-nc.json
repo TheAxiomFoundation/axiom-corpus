@@ -1,0 +1,18 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-nc",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/statute/2026-11-24-ui-benefits-statute-nc.json", "sha256": "4a185abb4b494cc30e241eb4b72c510d4db1cec998836594dfa4d321c46e85e5", "size": 335},
+    {"path": "data/corpus/inventory/us-nc/statute/2026-11-24-ui-benefits-statute-nc.json", "sha256": "7c29c991b728fea5bc4a361820190f6cea6ce5d1e5365c402deb0d82bfff35b2", "size": 15637},
+    {"path": "data/corpus/provisions/us-nc/statute/2026-11-24-ui-benefits-statute-nc.jsonl", "sha256": "c702fdd6f68a5f5b9daf6fcddcb855de7c16b1315b2078ac4551d1a76e4398c3", "size": 48703},
+    {"path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-1.html", "sha256": "1fd074ef22961117a3319ecffbed0ab842207720af87b7412ea8e7855aa65c29", "size": 11683},
+    {"path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-1.html", "sha256": "3f25d68349745db0a075c03d6749ea3ff2b687b96cb8732e121961574455df67", "size": 6156},
+    {"path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-13.html", "sha256": "798c10261309686b6a9d6c3bbd26fe1a33cef91349ba23eda7d570b571da1c85", "size": 2586},
+    {"path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-2.html", "sha256": "8812323b7b03b5a3158aa1ee488ebf51d16554315a56714f18cfda2860114afa", "size": 4307},
+    {"path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-3.html", "sha256": "5ba4b88d89c64055bcebbb771e32ea42c0762666a8e2f6ffe8cbedf7d87fa04a", "size": 3788},
+    {"path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-9.html", "sha256": "5edb84295b728d42f5fff3cbe02243e911b70eae7d6401c1cd80afa629d27f0b", "size": 12395},
+    {"path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-15-01.html", "sha256": "637560d350ae0de56ab74dcdd802da8cf6129c109b102505dba75f42a27ec9e4", "size": 5059}
+  ]
+}

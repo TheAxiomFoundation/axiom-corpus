@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co.json",
+      "sha256": "41300d015837f1a15269dd2ed6e9a992757ff1f1a457a1494d57d5ed098824da"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co.json",
+      "sha256": "7db4040aea0a53cb2d1c1bfd1d8b04a944898a299e4e1606d72725c6a47de777"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co.jsonl",
+      "sha256": "0d54842202cf2467034b8009780c97a7eac9b30861787bf38c15880e9ac73709"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co/official-documents/us-co-guidance-cdle-2025-max-benefits-order.pdf",
+      "sha256": "eeb6e43023450e5c4a9ac401436fc4e903855601d99f50b08c03bb4c41e446fe"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co/official-documents/us-co-guidance-cdle-3ea292c.html",
+      "sha256": "ba6ed282eb723219de8a05530088147f979630b0a88ee9983b6e6faa094bfb29"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co/official-documents/us-co-guidance-cdle-index-php.pdf",
+      "sha256": "d35cc61bb68457772c394248b786519dfa6469c48e37464a34a18fab6b49b959"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co/official-documents/us-co-guidance-olls-notices-revisor-statutes.html",
+      "sha256": "e0db8e616386dd3d87b99aad6ac332e3227ca274a7178c7fe3ee948af6998817"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co/official-documents/us-co-guidance-state-publications-ga615091999internet.pdf",
+      "sha256": "2283e778921971bfe6a0ff12f23832a5b45949983b236cae9754a46578bda1a9"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co/official-documents/us-co-guidance-state-publications-lbe5150142024internet.pdf",
+      "sha256": "a0192ae28319c934ff42a7f0cf9309f783b490a819308d32e009d62fd167d130"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-20-ui-tier1-gaps-guidance-co/official-documents/us-co-guidance-state-publications-lbe5150142025internet.pdf",
+      "sha256": "dd482b3f92f4d61520c07332b275de6bf87b37f7947a438b09ab6bebc0bf43dd"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 241,
+    "missing_count": 0,
+    "provision_count": 241,
+    "source_count": 241
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:53:30.714551+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "MiH9OOHFRsnWOD5R9zx7kcYfEP04ORxKK3g8TUkCSeqr1GwzcELRxjgpAph35unZvBsMNc9g+jUDgx/dKZSPBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-co"
+}

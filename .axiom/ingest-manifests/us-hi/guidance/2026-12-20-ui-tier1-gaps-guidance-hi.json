@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi.json",
+      "sha256": "54def31dc12038c457f8906a44053d5ba5138bffe54778832836a390839ebe38"
+    },
+    {
+      "path": "data/corpus/inventory/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi.json",
+      "sha256": "3525a9543dbdfcd77c0ec06427ae494fb865fb49cc65aa0c87604794e6a95725"
+    },
+    {
+      "path": "data/corpus/provisions/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi.jsonl",
+      "sha256": "bf83f6cb93a0421eccacd8b0dcbc453b6328d41c9fcd59aec41eefc2dfee5b9f"
+    },
+    {
+      "path": "data/corpus/sources/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi/official-documents/us-hi-guidance-dlir-ui-faq.html",
+      "sha256": "9903668e1e489d8682253cae2b5c99054dc8fc3a2949924a442fb4543de5e27d"
+    },
+    {
+      "path": "data/corpus/sources/us-hi/guidance/2026-12-20-ui-tier1-gaps-guidance-hi/official-documents/us-hi-guidance-dlir-unemployment-insurance-guide-for-former-military-members-ucx.html",
+      "sha256": "b9a3bffa385534bcb794af9f6a05213c674c3ca66d3aad15059149cde94d4c52"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 57,
+    "missing_count": 0,
+    "provision_count": 57,
+    "source_count": 57
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:54:15.767620+00:00",
+  "jurisdiction": "us-hi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "w0dx++Ut+zbKMUUftycos4KV5w51P8I81pPbbX2jav+yPWiWgjBBD5IXIqc74fMB2djX6CcWCNOgQv1DYaW1DA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-hi"
+}

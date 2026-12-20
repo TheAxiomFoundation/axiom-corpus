@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn.json",
+      "sha256": "a9a4d5b3b43c8e7913756c8e8f35f9bdd08575a7e65f1555397bbf2b32bea60c"
+    },
+    {
+      "path": "data/corpus/inventory/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn.json",
+      "sha256": "40ada36c93f41642fb08fbc20552ae650e1da36c7b0de99fbc712ec5e0e272a0"
+    },
+    {
+      "path": "data/corpus/provisions/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn.jsonl",
+      "sha256": "fc193b188273c6582b72b7ad156812c31a491ab56d9a4e6c3755d67a17658883"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn/official-documents/us-mn-guidance-deed-first-payment.html",
+      "sha256": "03ef1a19bf7ce58d4803a3fbdb4880c4d25d2fc83219576187397be03ef1aa7a"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn/official-documents/us-mn-guidance-deed-paid-leave-small-employer-premium-rate-designation-acc-tcm1045-716947.pdf",
+      "sha256": "9ce78fb16796c38deee190ad3dce744458dcf71f5270c9c3b799ad5c4f93c279"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:55:19.825118+00:00",
+  "jurisdiction": "us-mn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "mGEYTrytEPxad0yajSwreTySPrU93+RK0SfLiYHuuo2swbgj6XfdRmN8SNiPLzn7o0aFG7DkPDVCSwvlRMlVAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-mn"
+}

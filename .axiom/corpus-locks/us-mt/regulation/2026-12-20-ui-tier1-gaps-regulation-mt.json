@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-mt",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt.json", "sha256": "cccc496365000b2a2ed29e9d20efdcffec493f283952d1c0a27f059f7da58649", "size": 343},
+    {"path": "data/corpus/inventory/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt.json", "sha256": "c4afe2b23986ff1139b7fb98d9b59f7e6ca5e67f4ba5c8d8b2c0b3c1a4b60358", "size": 80255},
+    {"path": "data/corpus/provisions/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt.jsonl", "sha256": "0b6ecab499c0938b0a531130605fec37a04945b218f8d243e09217c0797f8df5", "size": 277012},
+    {"path": "data/corpus/sources/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt/official-documents/us-mt-regulation-proposals-24-40-414.pdf", "sha256": "7bd39a7515f83e4d43a6820f33b63c1e686c2c8db0b1231b1e112fb321db1b83", "size": 408853},
+    {"path": "data/corpus/sources/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt/official-documents/us-mt-regulation-title-24-chapter-24-40-24-40-403.html", "sha256": "1b1de0b865da0c7eef680b27b731f40dbe308b1bccb5ad3f3aacdf9f10925e2c", "size": 6482}
+  ]
+}

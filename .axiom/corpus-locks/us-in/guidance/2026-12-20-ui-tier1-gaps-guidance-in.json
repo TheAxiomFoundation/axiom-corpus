@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-in",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-in",
+  "files": [
+    {"path": "data/corpus/coverage/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in.json", "sha256": "de36efb73a99b8d7f534f7e410fd3dde4fb556ace90f43dfbe5633de8992e053", "size": 342},
+    {"path": "data/corpus/inventory/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in.json", "sha256": "3add7a4ef630d1de84753403430b3915e0914e2ecb5e34cb22025e3331f08e38", "size": 158384},
+    {"path": "data/corpus/provisions/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in.jsonl", "sha256": "bd36c1865b3d4ad40b99a3490fe0ca81910372eaa1d6d6c338276faa335ee743", "size": 553067},
+    {"path": "data/corpus/sources/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in/official-documents/us-in-guidance-dwd-claimant-handbook-early-july-2026.pdf", "sha256": "bb0f50a541f5e3144e04b535e55e2f353eeecf556bbdade3b46102980b7f674a", "size": 1302385},
+    {"path": "data/corpus/sources/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in/official-documents/us-in-guidance-dwd-employer-handbook.pdf", "sha256": "f67a997a8ee5edd34be52847e43f21b3e7d31e6b522a62153bd8032497c32fec", "size": 3510623},
+    {"path": "data/corpus/sources/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in/official-documents/us-in-guidance-dwd-unemployment-insurance-brochure-040926.pdf", "sha256": "90967f4d6a56462ad60f9ea8a884b1dd589db66c5d9c79e0b23f242b2f5d8a0e", "size": 1385871}
+  ]
+}

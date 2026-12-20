@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-hi",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-hi",
+  "files": [
+    {"path": "data/corpus/coverage/us-hi/guidance/2026-11-24-ui-benefits-guidance-hi.json", "sha256": "bff14fe3d33fdcee7927dabe1a67b5caef4f481e12e2aaf9358de1897735c2f1", "size": 337},
+    {"path": "data/corpus/inventory/us-hi/guidance/2026-11-24-ui-benefits-guidance-hi.json", "sha256": "e1c7981186bc7cf9e1edf00d03f7b0b429802d38502e72e48ffc974516f89307", "size": 35696},
+    {"path": "data/corpus/provisions/us-hi/guidance/2026-11-24-ui-benefits-guidance-hi.jsonl", "sha256": "5832afb3b9d8581c43bec06acae4531ab9a9420931a0d0372ea26088a4ca3ef7", "size": 88582},
+    {"path": "data/corpus/sources/us-hi/guidance/2026-11-24-ui-benefits-guidance-hi/official-documents/us-hi-guidance-dlir-ui-claimant-handbook.pdf", "sha256": "25aaddade76ef5b9989d5b9a58be21ded8d3ef50bd8fbad5b9b05f9d25d85033", "size": 17443768},
+    {"path": "data/corpus/sources/us-hi/guidance/2026-11-24-ui-benefits-guidance-hi/official-documents/us-hi-guidance-dlir-ui-tax-rate-schedule-and-weekly-benefit-amount.html", "sha256": "50f85d899490790c01bb40a25268364481fb62492d225374a09a7dd4909f6799", "size": 104472}
+  ]
+}

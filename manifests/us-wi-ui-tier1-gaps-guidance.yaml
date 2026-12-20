@@ -1,0 +1,49 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-wi
+documents:
+- source_id: us-wi-guidance-dwd-wbrchart
+  jurisdiction: us-wi
+  document_class: guidance
+  title: Wisconsin DWD Weekly Benefit Rate Chart
+  source_url: https://dwd.wisconsin.gov/sites/default/files/2026-08/wbrchart.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wi/guidance/dwd/wbrchart
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-guidance-dwd-payments
+  jurisdiction: us-wi
+  document_class: guidance
+  title: Wisconsin DWD Unemployment Insurance Claimant Handbook, Payment of Benefits
+  source_url: https://dwd.wisconsin.gov/ui/claimant/handbook/payments
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wi/guidance/dwd/payments
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wi-guidance-dwd-ucb201print
+  jurisdiction: us-wi
+  document_class: guidance
+  title: Wisconsin DWD 2026 Unemployment Insurance Employer Handbook
+  source_url: https://www.dwd.wi.gov/ui201/pdf/ucb201print.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wi/guidance/dwd/ucb201print
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

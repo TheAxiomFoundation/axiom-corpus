@@ -1,0 +1,47 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-regulation-ga
+documents:
+- source_id: us-ga-regulation-bulletin-2023-06
+  jurisdiction: us-ga
+  document_class: regulation
+  title: Georgia Monthly Bulletin, June 2023
+  source_url: https://rules.sos.ga.gov/Download_pdf.aspx?dept=Bulletins&pdf=2023-06+Georgia+Monthly+Bulletin+for+June+2023&st=GASOS
+  source_as_of: '2026-12-20'
+  expression_date: '2023-06-01'
+  citation_path: us-ga/regulation/bulletin/2023-06
+  metadata:
+    primary_source: true
+    source_authority: Georgia Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ga-regulation-300-2-4
+  jurisdiction: us-ga
+  document_class: regulation
+  title: Ga. Comp. R. & Regs. 300-2-4, Benefits
+  source_url: https://rules.sos.ga.gov/GAC/300-2-4
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ga/regulation/300-2-4
+  metadata:
+    primary_source: true
+    source_authority: Georgia Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ga-regulation-300-2-1
+  jurisdiction: us-ga
+  document_class: regulation
+  title: Ga. Comp. R. & Regs. 300-2-1, Definitions
+  source_url: https://rules.sos.ga.gov/gac/300-2-1
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ga/regulation/300-2-1
+  metadata:
+    primary_source: true
+    source_authority: Georgia Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

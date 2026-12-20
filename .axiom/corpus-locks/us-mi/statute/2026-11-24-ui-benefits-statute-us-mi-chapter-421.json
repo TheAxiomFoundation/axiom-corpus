@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-us-mi-chapter-421",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/statute/2026-11-24-ui-benefits-statute-us-mi-chapter-421.json", "sha256": "0ebd48a73b9a859d6b88852412050ab2554329240ad4a06170bcae3a039f3edd", "size": 353},
+    {"path": "data/corpus/inventory/us-mi/statute/2026-11-24-ui-benefits-statute-us-mi-chapter-421.json", "sha256": "36691b2ed68b7183a65244ee2b5e2d6e189345d3b91e3eda261feca05bdf4140", "size": 171952},
+    {"path": "data/corpus/provisions/us-mi/statute/2026-11-24-ui-benefits-statute-us-mi-chapter-421.jsonl", "sha256": "4a89dbe42dd60a95eaeb3dcfdf2a367a4cc157ae7722395c9964cf1c053ef1e3", "size": 812675},
+    {"path": "data/corpus/sources/us-mi/statute/2026-11-24-ui-benefits-statute-us-mi-chapter-421/michigan-mcl-chapter-xml/chapter-421.xml", "sha256": "2715ea07d6ab82dde5125a2fc1c6026cc1dc5af9897f5a7fbeed5b8c0ba78de1", "size": 3349032},
+    {"path": "data/corpus/sources/us-mi/statute/2026-11-24-ui-benefits-statute-us-mi-chapter-421/michigan-mcl-index-html/index.html", "sha256": "de9b6ef71be239f82cdd07a4afdba28c3659d702f54bba9205becbc368de357f", "size": 24386}
+  ]
+}

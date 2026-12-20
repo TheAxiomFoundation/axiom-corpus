@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-dc",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-dc",
+  "files": [
+    {"path": "data/corpus/coverage/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc.json", "sha256": "98f9e6457aa904368532f4367e602749ff04b06db60429af54657ea11eb0227d", "size": 340},
+    {"path": "data/corpus/inventory/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc.json", "sha256": "928ff5e413efb4fdc38d46ba9b4ed80150ec0635466009a85abf932405f0179c", "size": 179364},
+    {"path": "data/corpus/provisions/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc.jsonl", "sha256": "221d2469692c25fe30405d385d5a211ec1db6a560ba9fda33a1f287a0d1457f6", "size": 883098},
+    {"path": "data/corpus/sources/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc/official-documents/us-dc-statute-session-laws-act-23-286.html", "sha256": "54b71958eb8a6dfc2b7f8e6784f115ca14bfb45ecbdf75e7c78c31b21e955722", "size": 352282},
+    {"path": "data/corpus/sources/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc/official-documents/us-dc-statute-session-laws-law-10-15.pdf", "sha256": "c3bf6ec89670471ea33160ac7317d7298cb54f40bb3867a3be0b598e9fe474ba", "size": 1826759},
+    {"path": "data/corpus/sources/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc/official-documents/us-dc-statute-session-laws-law-21-160.html", "sha256": "37b9b40c01e1887156d6742669326c9c0c42553e5fe5c0588fea92067df1393c", "size": 668387}
+  ]
+}

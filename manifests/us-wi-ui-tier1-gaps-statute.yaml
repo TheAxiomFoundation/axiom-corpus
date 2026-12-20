@@ -1,0 +1,147 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-wi
+documents:
+- source_id: us-wi-statute-session-laws-1983-act-8
+  jurisdiction: us-wi
+  document_class: statute
+  title: 1983 Wisconsin Act 8
+  source_url: https://docs.legis.wisconsin.gov/1983/related/acts/8.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1983-01-01'
+  citation_path: us-wi/statute/session-laws/1983/act-8
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-statute-session-laws-1985-act-17
+  jurisdiction: us-wi
+  document_class: statute
+  title: 1985 Wisconsin Act 17
+  source_url: https://docs.legis.wisconsin.gov/1985/related/acts/17.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1985-01-01'
+  citation_path: us-wi/statute/session-laws/1985/act-17
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-statute-session-laws-1987-act-38
+  jurisdiction: us-wi
+  document_class: statute
+  title: 1987 Wisconsin Act 38
+  source_url: https://docs.legis.wisconsin.gov/1987/related/acts/38.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1987-01-01'
+  citation_path: us-wi/statute/session-laws/1987/act-38
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-statute-session-laws-1993-act-373
+  jurisdiction: us-wi
+  document_class: statute
+  title: 1993 Wisconsin Act 373
+  source_url: https://docs.legis.wisconsin.gov/1993/related/acts/373.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1993-01-01'
+  citation_path: us-wi/statute/session-laws/1993/act-373
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-statute-session-laws-1997-act-39
+  jurisdiction: us-wi
+  document_class: statute
+  title: 1997 Wisconsin Act 39
+  source_url: https://docs.legis.wisconsin.gov/1997/related/acts/39.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1997-01-01'
+  citation_path: us-wi/statute/session-laws/1997/act-39
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-statute-session-laws-2007-act-59
+  jurisdiction: us-wi
+  document_class: statute
+  title: 2007 Wisconsin Act 59
+  source_url: https://docs.legis.wisconsin.gov/2007/related/acts/59.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2007-01-01'
+  citation_path: us-wi/statute/session-laws/2007/act-59
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-statute-session-laws-2011-act-198
+  jurisdiction: us-wi
+  document_class: statute
+  title: 2011 Wisconsin Act 198
+  source_url: https://docs.legis.wisconsin.gov/2011/related/acts/198.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2011-01-01'
+  citation_path: us-wi/statute/session-laws/2011/act-198
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-statute-session-laws-2011-act-32
+  jurisdiction: us-wi
+  document_class: statute
+  title: 2011 Wisconsin Act 32
+  source_url: https://docs.legis.wisconsin.gov/2011/related/acts/32.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2011-01-01'
+  citation_path: us-wi/statute/session-laws/2011/act-32
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-statute-session-laws-2021-act-4
+  jurisdiction: us-wi
+  document_class: statute
+  title: 2021 Wisconsin Act 4
+  source_url: https://docs.legis.wisconsin.gov/2021/related/acts/4.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2021-01-01'
+  citation_path: us-wi/statute/session-laws/2021/act-4
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

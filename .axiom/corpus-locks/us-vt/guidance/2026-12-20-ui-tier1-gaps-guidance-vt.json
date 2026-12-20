@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-vt",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-vt",
+  "files": [
+    {"path": "data/corpus/coverage/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt.json", "sha256": "debfe31f61c8d3a96aefba2531ceaa8cafa2d13f05953f659819edf5b8fab2d5", "size": 339},
+    {"path": "data/corpus/inventory/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt.json", "sha256": "41ebc744ef58b096e79953848cf8acf81e6af07dd6dd4c8541a2b08018fed33b", "size": 44744},
+    {"path": "data/corpus/provisions/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt.jsonl", "sha256": "e81d9a1845fb305e1c483028448483717f6414792b4ef2703830e80db896e6fa", "size": 116984},
+    {"path": "data/corpus/sources/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt/official-documents/us-vt-guidance-vdol-2022-2023-annual-determinations-full.pdf", "sha256": "fa60c9325c91cf7d519e874981b94875097c3fb815d1ff1834159dfb59b2f8fc", "size": 4966683},
+    {"path": "data/corpus/sources/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt/official-documents/us-vt-guidance-vdol-annual-determinations-2023.pdf", "sha256": "af241a1ba2b680b11a7da83699cb611ed8313e1a8a0ebb3dc031db2f107e60b8", "size": 3084943},
+    {"path": "data/corpus/sources/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt/official-documents/us-vt-guidance-vdol-annual-determinations-2025.pdf", "sha256": "af78177cd4e84715913fbcc031a0563472c9e52a97a3f4f03db57217783818c1", "size": 324283},
+    {"path": "data/corpus/sources/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt/official-documents/us-vt-guidance-vdol-annual-determinations-july-1-2024.pdf", "sha256": "1b385b43ba86d962dd20e281a76a9655c1dce5ba512095e6e07db3a6e92ec330", "size": 950022}
+  ]
+}

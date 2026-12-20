@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wy",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-wy",
+  "files": [
+    {"path": "data/corpus/coverage/us-wy/guidance/2026-12-20-ui-tier1-gaps-guidance-wy.json", "sha256": "28bcfc59d6aa0e5b1f9a1e63540387ef278fb370a316ec213da88e6941b5dcaf", "size": 336},
+    {"path": "data/corpus/inventory/us-wy/guidance/2026-12-20-ui-tier1-gaps-guidance-wy.json", "sha256": "7e7d807e032017656c9734f9e7e03f28510cb4af03bcae780d2f24147ae9f16a", "size": 2210},
+    {"path": "data/corpus/provisions/us-wy/guidance/2026-12-20-ui-tier1-gaps-guidance-wy.jsonl", "sha256": "721aaeac143dfa5ecf4eb465750242cca7b1c52b5b33d6f3e7f4cd70e13f3cc0", "size": 11831},
+    {"path": "data/corpus/sources/us-wy/guidance/2026-12-20-ui-tier1-gaps-guidance-wy/official-documents/us-wy-guidance-dws-faq2.html", "sha256": "da2e063d5589c02bc1693255d68264229b7a6522011ee0ae6cf171d875af4eea", "size": 107388}
+  ]
+}

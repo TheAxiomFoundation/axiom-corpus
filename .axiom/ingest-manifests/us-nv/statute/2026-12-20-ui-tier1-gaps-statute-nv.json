@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv.json",
+      "sha256": "d4a8cdc38ba898688a7a8364f0d66f7025f550264e44db44806d7297109173a5"
+    },
+    {
+      "path": "data/corpus/inventory/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv.json",
+      "sha256": "5f6ea8ab3697f109de344d4fc525117883668267f38c0836aaa8858c0e00f976"
+    },
+    {
+      "path": "data/corpus/provisions/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv.jsonl",
+      "sha256": "1ee0fb9055d757c2d86cc059c0ca9f7f2339482eb8d7ce364af66623dca68f04"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv/official-documents/us-nv-statute-session-laws-2020-32ss-ch-7.html",
+      "sha256": "b9c669eeb47ddfc384734a3af3b6aaa9429613736679134fbe2a9f2d516bb18e"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv/official-documents/us-nv-statute-session-laws-2020-32ss-sb-3.pdf",
+      "sha256": "353ecc5cc1bad23862c806137092b69be589ab8e95a31768a8a35789281f278f"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv/official-documents/us-nv-statute-session-laws-2021-sb-75.pdf",
+      "sha256": "b6ff661288b67e1795925f918a6392efbb84ef8c35f296435751dea11f76f1e2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 53,
+    "missing_count": 0,
+    "provision_count": 53,
+    "source_count": 53
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:56:15.050165+00:00",
+  "jurisdiction": "us-nv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xPizea3ygg8UrSaj77P6fktnjFOxkL+cm2B3qzeEXRPRXbYMpClMVqeFuBCYARr0Or4wJyg8lJ2hlLp7iAraAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-nv"
+}

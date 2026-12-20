@@ -1,0 +1,35 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-oh
+documents:
+- source_id: us-oh-guidance-bwc-comprates
+  jurisdiction: us-oh
+  document_class: guidance
+  title: Ohio BWC Compensation Rates, revised November 18, 2026
+  source_url: https://dam.assets.ohio.gov/image/upload/info.bwc.ohio.gov/forms/comprates.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-oh/guidance/bwc/comprates
+  metadata:
+    primary_source: true
+    source_authority: Ohio Bureau of Workers' Compensation
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-oh-guidance-odjfs-dependency-status-final
+  jurisdiction: us-oh
+  document_class: guidance
+  title: ODJFS Dependency Status
+  source_url: https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Dependency_Status_Final.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-oh/guidance/odjfs/dependency-status-final
+  metadata:
+    primary_source: true
+    source_authority: Ohio Department of Job and Family Services
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

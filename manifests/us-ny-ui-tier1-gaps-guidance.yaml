@@ -1,0 +1,75 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-ny
+documents:
+- source_id: us-ny-guidance-nysdol-mbr
+  jurisdiction: us-ny
+  document_class: guidance
+  title: NYSDOL What is the Maximum Benefit Rate?
+  source_url: https://dol.ny.gov/MBR
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ny/guidance/nysdol/mbr
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ny-guidance-nysdol-minimum-wage
+  jurisdiction: us-ny
+  document_class: guidance
+  title: NYSDOL Your New York State Minimum Wage
+  source_url: https://dol.ny.gov/minimum-wage
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ny/guidance/nysdol/minimum-wage
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ny-guidance-nysdol-partial
+  jurisdiction: us-ny
+  document_class: guidance
+  title: NYSDOL, Partial Unemployment
+  source_url: https://dol.ny.gov/services/ui/partial
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ny/guidance/nysdol/partial
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ny-guidance-nysdol-calculation
+  jurisdiction: us-ny
+  document_class: guidance
+  title: NYSDOL How Your Weekly Unemployment Insurance Payment is Calculated
+  source_url: https://dol.ny.gov/services/ui/pfg/mdl/calculation
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ny/guidance/nysdol/calculation
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ny-guidance-nysdol-unemployment-insurance-claimant-handbook
+  jurisdiction: us-ny
+  document_class: guidance
+  title: NYSDOL Unemployment Insurance Claimant Handbook (TC 320 (11/26))
+  source_url: https://itswebny.widen.net/content/ibt9hccoxd/original/Unemployment-Insurance-Claimant-Handbook.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ny/guidance/nysdol/unemployment-insurance-claimant-handbook
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

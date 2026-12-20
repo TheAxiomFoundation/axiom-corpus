@@ -1,0 +1,73 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-wa
+documents:
+- source_id: us-wa-guidance-esd-washingtons-average-wage-increased-95160-2024
+  jurisdiction: us-wa
+  document_class: guidance
+  title: Washington ESD, 2025 average annual wage and benefit limits notice
+  source_url: https://esd.wa.gov/about-us/news-release/2025/washingtons-average-wage-increased-95160-2024
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wa/guidance/esd/washingtons-average-wage-increased-95160-2024
+  metadata:
+    primary_source: true
+    source_authority: Washington Employment Security Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wa-guidance-esd-new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-b
+  jurisdiction: us-wa
+  document_class: guidance
+  title: Washington ESD, 2026 average annual wage and benefit limits notice
+  source_url: https://esd.wa.gov/about-us/news-release/2026/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-benefits
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wa/guidance/esd/new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-b
+  metadata:
+    primary_source: true
+    source_authority: Washington Employment Security Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wa-guidance-esd-basic-eligibility-requirements
+  jurisdiction: us-wa
+  document_class: guidance
+  title: Washington ESD, Basic eligibility requirements
+  source_url: https://esd.wa.gov/get-financial-help/unemployment-benefits/basic-eligibility-requirements
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wa/guidance/esd/basic-eligibility-requirements
+  metadata:
+    primary_source: true
+    source_authority: Washington Employment Security Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wa-guidance-esd-understand-your-claim-benefit-estimate
+  jurisdiction: us-wa
+  document_class: guidance
+  title: Washington ESD, Understand your claim benefit estimate
+  source_url: https://esd.wa.gov/get-financial-help/unemployment-benefits/understand-your-claim-benefit-estimate
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wa/guidance/esd/understand-your-claim-benefit-estimate
+  metadata:
+    primary_source: true
+    source_authority: Washington Employment Security Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wa-guidance-esd-earnings-deduction-chart-ui-752026pdf
+  jurisdiction: us-wa
+  document_class: guidance
+  title: Washington ESD, Earnings deduction chart (July 5, 2026)
+  source_url: https://esd.wa.gov/media/pdf/1046/earnings-deduction-chart-ui-752026pdf/download?inline=
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wa/guidance/esd/earnings-deduction-chart-ui-752026pdf
+  metadata:
+    primary_source: true
+    source_authority: Washington Employment Security Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

@@ -1,0 +1,93 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-ms
+documents:
+- source_id: us-ms-guidance-mdes-rapidresponseresourcebookv42-06012023-web
+  jurisdiction: us-ms
+  document_class: guidance
+  title: MDES Rapid Response Resource Book (v4.2, June 1, 2023)
+  source_url: https://mdes.ms.gov/media/409515/rapidresponseresourcebookv42_06012023_web.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ms/guidance/mdes/rapidresponseresourcebookv42-06012023-web
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Department of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ms-guidance-mdes-rapidresponseresourcebook-web
+  jurisdiction: us-ms
+  document_class: guidance
+  title: MDES Rapid Response Resource Book
+  source_url: https://mdes.ms.gov/media/444391/rapidresponseresourcebook_web.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ms/guidance/mdes/rapidresponseresourcebook-web
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Department of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ms-guidance-mdes-mdes-lawsandregulation-web-02152024
+  jurisdiction: us-ms
+  document_class: guidance
+  title: Miss. Code Ann. § 71-5-503, Mississippi Employment Security Law (MDES compilation)
+  source_url: https://mdes.ms.gov/media/456617/mdes_lawsandregulation_web_02152024.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ms/guidance/mdes/mdes-lawsandregulation-web-02152024
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Department of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ms-guidance-mdes-properly-report-earnings
+  jurisdiction: us-ms
+  document_class: guidance
+  title: MDES Properly Report Earnings
+  source_url: https://mdes.ms.gov/unemployment-claims/benefit-information/properly-report-earnings/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ms/guidance/mdes/properly-report-earnings
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Department of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ms-guidance-mdes-interstate-claims
+  jurisdiction: us-ms
+  document_class: guidance
+  title: MDES Interstate Claims
+  source_url: https://mdes.ms.gov/unemployment-claims/claims-information/interstate-claims/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ms/guidance/mdes/interstate-claims
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Department of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ms-guidance-mdes-unemployment-faqs
+  jurisdiction: us-ms
+  document_class: guidance
+  title: MDES Unemployment FAQs
+  source_url: https://mdes.ms.gov/unemployment-faqs/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ms/guidance/mdes/unemployment-faqs
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Department of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

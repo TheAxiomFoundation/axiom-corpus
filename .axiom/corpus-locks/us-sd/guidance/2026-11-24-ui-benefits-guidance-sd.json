@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sd",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-sd",
+  "files": [
+    {"path": "data/corpus/coverage/us-sd/guidance/2026-11-24-ui-benefits-guidance-sd.json", "sha256": "0f7a2aef6e77738fde56ced2b2562e74e17abff976b6b95068fb4e6a2771cdbe", "size": 337},
+    {"path": "data/corpus/inventory/us-sd/guidance/2026-11-24-ui-benefits-guidance-sd.json", "sha256": "c9f3b32b7bedb7b3b736b89f3a93f5e6abe3519c11a5a4374031dc0260e94c41", "size": 24445},
+    {"path": "data/corpus/provisions/us-sd/guidance/2026-11-24-ui-benefits-guidance-sd.jsonl", "sha256": "c7a10de23e53d573f66eb91e5b1731661754a3382233a156cd588302d4d5ea97", "size": 84617},
+    {"path": "data/corpus/sources/us-sd/guidance/2026-11-24-ui-benefits-guidance-sd/official-documents/us-sd-guidance-dlr-ra-claimant-handbook.pdf", "sha256": "f15ff366d7c15c370e0cfea4f823359dc99f6ba0099f9adce2b933d4129e1f31", "size": 4105817}
+  ]
+}

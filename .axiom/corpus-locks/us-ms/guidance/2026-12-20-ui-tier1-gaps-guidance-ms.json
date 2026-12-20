@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ms",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ms",
+  "files": [
+    {"path": "data/corpus/coverage/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms.json", "sha256": "44de2f5b8d8c1f04975b51533a060aef8ea1c27e2a51d76af8614079cc56f12e", "size": 339},
+    {"path": "data/corpus/inventory/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms.json", "sha256": "8f2ef203543cd5aefa510faeb04155ac6a64e035223c297421dbd18634e2c545", "size": 13500},
+    {"path": "data/corpus/provisions/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms.jsonl", "sha256": "d03402d6a00ed9d7d502c6dc0b174643d4e8b349eb394d5a77a03f89e0fbca24", "size": 51316},
+    {"path": "data/corpus/sources/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms/official-documents/us-ms-guidance-mdes-interstate-claims.html", "sha256": "7b6b30f131f7bdd74e426747cc34229280ae8699e933d328a486e6fa65488029", "size": 11617},
+    {"path": "data/corpus/sources/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms/official-documents/us-ms-guidance-mdes-mdes-lawsandregulation-web-02152024.html", "sha256": "a1b8413368c820b9e01989a0a9fd55f2f9f02a1969f66634baee4a20a6bfc2ed", "size": 10503},
+    {"path": "data/corpus/sources/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms/official-documents/us-ms-guidance-mdes-properly-report-earnings.html", "sha256": "0a12c3f888fc36a1a49d03ba865a501c22673c6fb0828f762bc8e6e0388572b9", "size": 11617},
+    {"path": "data/corpus/sources/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms/official-documents/us-ms-guidance-mdes-rapidresponseresourcebook-web.html", "sha256": "c69fde8c282202c101b3d0bddd8722e84a4024b1a4d36389d1def24aeedb1560", "size": 10503},
+    {"path": "data/corpus/sources/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms/official-documents/us-ms-guidance-mdes-rapidresponseresourcebookv42-06012023-web.html", "sha256": "4b2276c3bd3defa1b5fafc7f91bac54e64858380a22fd84e36e987c9e9ad4427", "size": 10503},
+    {"path": "data/corpus/sources/us-ms/guidance/2026-12-20-ui-tier1-gaps-guidance-ms/official-documents/us-ms-guidance-mdes-unemployment-faqs.html", "sha256": "3dab5410040533eba03fac9fb1bd84c999bfab655b373e3d6fbf01614b2c7a61", "size": 11617}
+  ]
+}
