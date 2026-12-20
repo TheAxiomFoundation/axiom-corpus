@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/guidance/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "a2732429dfe15a81878145b893a2123d1d73695adae8cf7ae53359c8fd79e7b6", "size": 347},
+    {"path": "data/corpus/inventory/us-ca/guidance/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "7bfa63fe98f2b4dcfa75e8747e992f15fab7de6878534ddbad874b698ebb860a", "size": 4642},
+    {"path": "data/corpus/provisions/us-ca/guidance/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "77e26b48b8427723f89a170ad9c14de6ff3b735e217851dc3b006e0ecaa9e13f", "size": 5255},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ca-guidance-dhcs-former-foster-youth.html", "sha256": "91dc79a1a13640b04e25e380077192d9872ca7cee45b03f0b917fb911b4c9f1e", "size": 108247}
+  ]
+}
