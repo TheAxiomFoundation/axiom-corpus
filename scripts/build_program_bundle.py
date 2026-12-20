@@ -21,7 +21,9 @@ one layer per state):
   With a ``plan_sections`` reason in the config's exclusions, a section that
   only a plan row naming whole parts of a code brings in (no reference cites
   it, no plan row names it on its own, and the program's own schema does not
-  name it) is excluded with that reason.
+  name it) is excluded with that reason. A path the config's
+  ``container_sections`` names (a CFR subpart, a code chapter node with no
+  text of its own) stands for its sections, wherever it is cited.
 - ``full``: the full document bundle. Every in-scope screener document of the
   layer, and the sections the ``plan_sections`` rule excludes from it; in the
   federal layer, the program's federal law section by section
@@ -566,6 +568,9 @@ def build_program(
     }
     moves = cfg.get("path_moves") or {}
     plan_sections = cfg.get("plan_sections") or {}
+    # A container path (a CFR subpart, a code chapter node) whose rows hold no
+    # text: its sections are the documents.
+    containers = cfg.get("container_sections") or {}
     rules = _rules(prog.get("part_rules"))
     overrides = prog.get("states") or {}
     layers = {j: Layer(j) for j in ["us", *jurisdictions]}
@@ -599,6 +604,11 @@ def build_program(
         ref_titles=None,
         whole_part=False,
     ):
+        sections = containers.get(citation) if citation else None
+        if sections:
+            for path in sections:
+                add(layer, source, url, path, reason, part, None, ref_titles, whole_part)
+            return
         text = " ".join([url or "", *(ref_titles or [])])
         if url and not citation and reason is None and secondary.search(url):
             reason = reasons["secondary"]
@@ -1059,6 +1069,18 @@ def build(config_path: Path) -> dict[str, dict]:
         joins = yaml.safe_load((REPO / cfg["joins"]).read_text()) or {}
         for field in ("same_document", "document_paths", "not_sources", "path_moves"):
             cfg[field] = {**(cfg.get(field) or {}), **(joins.get(field) or {})}
+    # The addresses file: the same fields, resolved by hand and reviewed, and the
+    # container paths that stand for their sections. Read after the joins.
+    if cfg.get("addresses"):
+        addresses = yaml.safe_load((REPO / cfg["addresses"]).read_text()) or {}
+        for field in (
+            "same_document",
+            "document_paths",
+            "not_sources",
+            "path_moves",
+            "container_sections",
+        ):
+            cfg[field] = {**(cfg.get(field) or {}), **(addresses.get(field) or {})}
     aliases = cfg.get("host_aliases") or {}
     # A path an older manifest gives that a wave re-extracted at another path
     # (a slug the citation grammar rejects): the manifest entry names the new one.

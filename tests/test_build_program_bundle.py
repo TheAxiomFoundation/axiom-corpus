@@ -860,3 +860,63 @@ def test_build_program_follows_a_moved_path(tmp_path, monkeypatch):
     out = bundle.build_program(cfg, "snap", references, None, {}, bundle.index_manifests({}, {}))
     federal = [d["key"] for d in out["layers"][0]["screener"]]
     assert federal == ["us/statute/7/2014-moved"]
+
+
+def test_build_program_expands_a_container_path_into_its_sections(tmp_path, monkeypatch):
+    # A reference to a CFR subpart and a plan row naming a code chapter node:
+    # neither path holds text, so each stands for its sections.
+    cfg = config(tmp_path, monkeypatch)
+    cfg["container_sections"] = {
+        "us/regulation/7/273/subpart-D": ["us/regulation/7/273/300", "us/regulation/7/273/301"],
+    }
+    references = {
+        "references": [
+            {
+                "url": "https://www.law.cornell.edu/cfr/text/7/part-273/subpart-D",
+                "citation": "us/regulation/7/273/subpart-D",
+                "files": ["parameters/gov/usda/snap/x.yaml"],
+            }
+        ]
+    }
+    out = bundle.build_program(cfg, "snap", references, None, {}, bundle.index_manifests({}, {}))
+    federal = {d["key"]: d for d in out["layers"][0]["screener"]}
+    assert "us/regulation/7/273/subpart-D" not in federal
+    for path in ("us/regulation/7/273/300", "us/regulation/7/273/301"):
+        assert federal[path]["scope"] == "in"
+        assert [c["path"] for c in federal[path]["cited"]] == [path]
+
+
+def test_build_reads_the_addresses_file_after_the_joins(tmp_path, monkeypatch):
+    # The addresses file wins over the joins on the same address, and brings
+    # the container paths.
+    cfg = config(tmp_path, monkeypatch)
+    (tmp_path / "joins.yaml").write_text(
+        yaml.safe_dump({"document_paths": {"https://a.example/x": "us/statute/1/1"}})
+    )
+    (tmp_path / "addresses.yaml").write_text(
+        yaml.safe_dump(
+            {
+                "document_paths": {"https://a.example/x": "us/statute/1/2"},
+                "container_sections": {"us/statute/1/chapter-1": ["us/statute/1/2"]},
+            }
+        )
+    )
+    cfg["joins"], cfg["addresses"] = "joins.yaml", "addresses.yaml"
+    cfg.pop("plan", None)
+    for pid in cfg["programs"]:
+        (tmp_path / f"refs-{pid}.json").write_text('{"references": []}')
+    (tmp_path / "programs.config.yaml").write_text(yaml.safe_dump(cfg))
+    seen = {}
+
+    def fake_build_program(cfg, pid, references, plan, manifests, index):
+        seen.update(cfg)
+        raise RuntimeError("stop")
+
+    monkeypatch.setattr(bundle, "build_program", fake_build_program)
+    monkeypatch.setattr(bundle, "load_manifests", lambda: {})
+    try:
+        bundle.build(tmp_path / "programs.config.yaml")
+    except RuntimeError:
+        pass
+    assert seen["document_paths"]["https://a.example/x"] == "us/statute/1/2"
+    assert seen["container_sections"] == {"us/statute/1/chapter-1": ["us/statute/1/2"]}
