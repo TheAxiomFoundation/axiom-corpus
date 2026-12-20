@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/guidance/2026-12-20-ui-tier1-gaps-guidance-md.json",
+      "sha256": "8fd42660504db3a2eeddda409134e1099a1f55da29426046c6c6b4b2d6c1ea30"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/guidance/2026-12-20-ui-tier1-gaps-guidance-md.json",
+      "sha256": "81ba3706f9ffd1cb1132d48e26c5595e933ed038543e29581035dd9c21ab19d1"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/guidance/2026-12-20-ui-tier1-gaps-guidance-md.jsonl",
+      "sha256": "554a2944cd00eec5225b357a7397f3183468b8b2d65096d420624bfc84fbb692"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-20-ui-tier1-gaps-guidance-md/official-documents/us-md-guidance-mdol-do-i-qualify.html",
+      "sha256": "6eb6ec3bf6ffd9e12293dacc4611a355c52c0182b9487eea592f11eb97e18da7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:54:57.537818+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "eTLOF+SSvTXL92CSjBUdff58f5U6keaRNFiexJBBWIEzqXr7CGc+hWlH8GgGwGg3CI72hnZmDj9j3xO3RD+1Ag=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-md"
+}

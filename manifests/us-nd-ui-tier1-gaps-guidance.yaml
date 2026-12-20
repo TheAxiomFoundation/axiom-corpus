@@ -1,0 +1,51 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-nd
+documents:
+- source_id: us-nd-guidance-jsnd-2026-wba-benefit-chart
+  jurisdiction: us-nd
+  document_class: guidance
+  title: Job Service North Dakota Unemployment Benefit Chart, Benefit Schedule 7/5/2026 - 7/3/2027
+  source_url: https://www.jobsnd.com/sites/default/files/documents/jsnd-documents/2026%20WBA%20Benefit%20Chart.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-nd/guidance/jsnd/2026-wba-benefit-chart
+  metadata:
+    primary_source: true
+    source_authority: Job Service North Dakota
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nd-guidance-jsnd-uiclaimantguidejsnd4003-0824-2026-1
+  jurisdiction: us-nd
+  document_class: guidance
+  title: Job Service North Dakota Unemployment Insurance Claimant Guide
+  source_url: https://www.jobsnd.com/sites/default/files/documents/jsnd-documents/UI/uiclaimantguidejsnd4003_0824%202026%20(1).pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-nd/guidance/jsnd/uiclaimantguidejsnd4003-0824-2026-1
+  metadata:
+    primary_source: true
+    source_authority: Job Service North Dakota
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nd-guidance-jsnd-uiwbabenefitchart
+  jurisdiction: us-nd
+  document_class: guidance
+  title: Job Service North Dakota Unemployment Benefit Chart, Benefit Schedule 7/6/2025 - 7/4/2026
+  source_url: https://www.jobsnd.com/sites/default/files/documents/jsnd-documents/uiwbabenefitchart.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-nd/guidance/jsnd/uiwbabenefitchart
+  metadata:
+    primary_source: true
+    source_authority: Job Service North Dakota
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

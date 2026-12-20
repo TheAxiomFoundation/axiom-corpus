@@ -1,0 +1,75 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-mo
+documents:
+- source_id: us-mo-guidance-des-tax-rates
+  jurisdiction: us-mo
+  document_class: guidance
+  title: Missouri Division of Employment Security Tax Rates (Taxable Wage Base)
+  source_url: https://labor.mo.gov/des/employers/tax-rates
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/guidance/des/tax-rates
+  metadata:
+    primary_source: true
+    source_authority: Missouri Division of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-guidance-des-help-topics
+  jurisdiction: us-mo
+  document_class: guidance
+  title: Missouri Division of Employment Security Help Topics for Unemployed Workers
+  source_url: https://labor.mo.gov/des/unemployed-workers/help-topics
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/guidance/des/help-topics
+  metadata:
+    primary_source: true
+    source_authority: Missouri Division of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-guidance-des-terminology
+  jurisdiction: us-mo
+  document_class: guidance
+  title: Missouri Division of Employment Security, Unemployment Terminology (benefit year)
+  source_url: https://labor.mo.gov/des/unemployed-workers/terminology
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/guidance/des/terminology
+  metadata:
+    primary_source: true
+    source_authority: Missouri Division of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-guidance-des-media-21246
+  jurisdiction: us-mo
+  document_class: guidance
+  title: Missouri Division of Employment Security Employers Rights and Responsibilities
+  source_url: https://labor.mo.gov/media/21246/download
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/guidance/des/media-21246
+  metadata:
+    primary_source: true
+    source_authority: Missouri Division of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-guidance-des-m-inf-170-11-ai-0
+  jurisdiction: us-mo
+  document_class: guidance
+  title: Missouri Division of Employment Security Information for Workers
+  source_url: https://labor.mo.gov/sites/labor/files/media/pdf/2026/03/M-INF-170-11-AI_0.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/guidance/des/m-inf-170-11-ai-0
+  metadata:
+    primary_source: true
+    source_authority: Missouri Division of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

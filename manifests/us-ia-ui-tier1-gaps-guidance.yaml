@@ -1,0 +1,73 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-ia
+documents:
+- source_id: us-ia-guidance-iwd-iowans-unemployment-benefits-increase-starting-july-7
+  jurisdiction: us-ia
+  document_class: guidance
+  title: Iowa Workforce Development - Iowans' Unemployment Benefits To Increase Starting July 7 (2024)
+  source_url: https://workforce.iowa.gov/announcement/2024-07-05/iowans-unemployment-benefits-increase-starting-july-7
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ia/guidance/iwd/iowans-unemployment-benefits-increase-starting-july-7
+  metadata:
+    primary_source: true
+    source_authority: Iowa Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ia-guidance-iwd-media-1908
+  jurisdiction: us-ia
+  document_class: guidance
+  title: Iowa Workforce Development Unemployment Insurance Claimant Handbook 2023-2024
+  source_url: https://workforce.iowa.gov/media/1908/download
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ia/guidance/iwd/media-1908
+  metadata:
+    primary_source: true
+    source_authority: Iowa Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ia-guidance-iwd-iowans-unemployment-benefits-increase-starting-july-6
+  jurisdiction: us-ia
+  document_class: guidance
+  title: Iowa Workforce Development - Iowans' Unemployment Benefits to Increase Starting July 6 (2025)
+  source_url: https://workforce.iowa.gov/press-release/2025-06-30/iowans-unemployment-benefits-increase-starting-july-6
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ia/guidance/iwd/iowans-unemployment-benefits-increase-starting-july-6
+  metadata:
+    primary_source: true
+    source_authority: Iowa Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ia-guidance-iwd-continued-eligibility
+  jurisdiction: us-ia
+  document_class: guidance
+  title: Iowa Workforce Development Claimant Handbook - Continued Eligibility
+  source_url: https://workforce.iowa.gov/unemployment/resources/unemployment-insurance-claimant-handbook/continued-eligibility
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ia/guidance/iwd/continued-eligibility
+  metadata:
+    primary_source: true
+    source_authority: Iowa Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ia-guidance-iwd-monetary-eligibility
+  jurisdiction: us-ia
+  document_class: guidance
+  title: Iowa Workforce Development Claimant Handbook - Monetary Eligibility
+  source_url: https://workforce.iowa.gov/unemployment/resources/unemployment-insurance-claimant-handbook/monetary-eligibility
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ia/guidance/iwd/monetary-eligibility
+  metadata:
+    primary_source: true
+    source_authority: Iowa Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

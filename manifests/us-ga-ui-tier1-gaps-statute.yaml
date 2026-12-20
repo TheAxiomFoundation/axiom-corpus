@@ -1,0 +1,19 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-ga
+documents:
+- source_id: us-ga-statute-title-34-pdf
+  jurisdiction: us-ga
+  document_class: statute
+  title: Official Code of Georgia Annotated, Title 34 (Labor and Industrial Relations), v26
+  source_url: https://www.legis.ga.gov/api/document/docs/default-source/joint-features-document-library/t34-%28v26%29-pdf.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ga/statute/title-34-pdf
+  metadata:
+    primary_source: true
+    source_authority: Georgia General Assembly
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

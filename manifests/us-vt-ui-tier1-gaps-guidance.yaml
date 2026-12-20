@@ -1,0 +1,69 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-vt
+documents:
+- source_id: us-vt-guidance-vdol-2022-2023-annual-determinations-full
+  jurisdiction: us-vt
+  document_class: guidance
+  title: Vermont DOL Annual Determinations 2022-2023, Maximum Weekly Benefit Amount
+  source_url: https://labor.vermont.gov/sites/labor/files/doc_library/2022-2023%20Annual%20Determinations%20%28Full%29.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-vt/guidance/vdol/2022-2023-annual-determinations-full
+  metadata:
+    primary_source: true
+    source_authority: Vermont Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+    force_ocr: true
+- source_id: us-vt-guidance-vdol-annual-determinations-2023
+  jurisdiction: us-vt
+  document_class: guidance
+  title: Vermont DOL Annual Determinations 2023, Maximum Weekly Benefit Amount
+  source_url: https://labor.vermont.gov/sites/labor/files/documents/Annual%20Determinations%20-%202023.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-vt/guidance/vdol/annual-determinations-2023
+  metadata:
+    primary_source: true
+    source_authority: Vermont Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+    force_ocr: true
+- source_id: us-vt-guidance-vdol-annual-determinations-2025
+  jurisdiction: us-vt
+  document_class: guidance
+  title: Vermont DOL Annual Determinations 2025, Minimum Wage Findings
+  source_url: https://labor.vermont.gov/sites/labor/files/documents/Annual%20Determinations%202025.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-vt/guidance/vdol/annual-determinations-2025
+  metadata:
+    primary_source: true
+    source_authority: Vermont Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-guidance-vdol-annual-determinations-july-1-2024
+  jurisdiction: us-vt
+  document_class: guidance
+  title: Vermont DOL Annual Determinations July 1, 2024, Maximum Weekly Benefit Amount
+  source_url: https://labor.vermont.gov/sites/labor/files/documents/Annual%20Determinations%20July%201%2C%202024.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-vt/guidance/vdol/annual-determinations-july-1-2024
+  metadata:
+    primary_source: true
+    source_authority: Vermont Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

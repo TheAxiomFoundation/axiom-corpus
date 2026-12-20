@@ -1,0 +1,87 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-pa
+documents:
+- source_id: us-pa-guidance-dli-benefit-guide
+  jurisdiction: us-pa
+  document_class: guidance
+  title: PA L&I, Calculating the Weekly Benefit Rate (UC benefit guide)
+  source_url: https://www.pa.gov/agencies/dli/resources/for-claimants-workers/benefits-information/benefit-guide.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-pa/guidance/dli/benefit-guide
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Labor and Industry
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-pa-guidance-dli-eligibility-information
+  jurisdiction: us-pa
+  document_class: guidance
+  title: PA L&I, Am I Eligible for UC?
+  source_url: https://www.pa.gov/agencies/dli/resources/for-claimants-workers/benefits-information/benefit-guide/eligibility-information.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-pa/guidance/dli/eligibility-information
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Labor and Industry
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-pa-guidance-dli-eligibility-faqs
+  jurisdiction: us-pa
+  document_class: guidance
+  title: PA L&I, Eligibility FAQs, What is the waiting week?
+  source_url: https://www.pa.gov/agencies/dli/resources/for-claimants-workers/benefits-information/using-the-uc-system/claimant-faqs/eligibility-faqs.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-pa/guidance/dli/eligibility-faqs
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Labor and Industry
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-pa-guidance-dli-reduced-work-hours-faqs
+  jurisdiction: us-pa
+  document_class: guidance
+  title: PA L&I, Reduced Work Hours FAQs
+  source_url: https://www.pa.gov/agencies/dli/resources/for-claimants-workers/benefits-information/using-the-uc-system/claimant-faqs/reduced-work-hours-faqs.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-pa/guidance/dli/reduced-work-hours-faqs
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Labor and Industry
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-pa-guidance-dli-weekly-benefit-rate-faqs
+  jurisdiction: us-pa
+  document_class: guidance
+  title: PA L&I, Weekly Benefit Rate FAQs
+  source_url: https://www.pa.gov/agencies/dli/resources/for-claimants-workers/benefits-information/using-the-uc-system/claimant-faqs/weekly-benefit-rate-faqs.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-pa/guidance/dli/weekly-benefit-rate-faqs
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Labor and Industry
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-pa-guidance-dli-computation-of-rates
+  jurisdiction: us-pa
+  document_class: guidance
+  title: PA L&I, UC Tax, Computation of Rates, Solvency Measures and the Trigger Mechanism
+  source_url: https://www.pa.gov/agencies/dli/resources/for-employers-and-educators/how-to-file/uc-tax/computation-of-rates.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-pa/guidance/dli/computation-of-rates
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Labor and Industry
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

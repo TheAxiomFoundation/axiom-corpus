@@ -1,0 +1,35 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-mt
+documents:
+- source_id: us-mt-statute-session-laws-2009-volume-1
+  jurisdiction: us-mt
+  document_class: statute
+  title: Montana Session Laws 2009, volume 1
+  source_url: https://archive.legmt.gov/content/Publications/sales/2009-montana-session-law-vol1.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2009-01-01'
+  citation_path: us-mt/statute/session-laws/2009/volume-1
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-mt-statute-session-laws-1991-hb-256
+  jurisdiction: us-mt
+  document_class: statute
+  title: Montana HB 256 (1991), enrolled
+  source_url: https://courts.mt.gov/external/leg/bills/1991/house/HB0256.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1991-01-01'
+  citation_path: us-mt/statute/session-laws/1991/hb-256
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

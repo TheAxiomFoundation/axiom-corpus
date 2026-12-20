@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/statute/2026-12-20-ui-tier1-gaps-statute-nj.json",
+      "sha256": "ac14db179949448a7b804f8bcc11df55ba85ef84e250005b2c3e4256f2fcf5a8"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/statute/2026-12-20-ui-tier1-gaps-statute-nj.json",
+      "sha256": "a02a62d442667cdd2d9478f25ecd16d1ccaafecc50ca45ab6d299a32deb1c4c9"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/statute/2026-12-20-ui-tier1-gaps-statute-nj.jsonl",
+      "sha256": "6a9ef643480be1d1e280d2ee07ffa00d74210d0cf3394522910521b6e9be4b6a"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/statute/2026-12-20-ui-tier1-gaps-statute-nj/official-documents/us-nj-statute-session-laws-2001-c-17.html",
+      "sha256": "52b81c9f8318c8f0e65cbef558c1f3c7297125cddb81170dd234e4061088535f"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/statute/2026-12-20-ui-tier1-gaps-statute-nj/official-documents/us-nj-statute-session-laws-2026-c-47.pdf",
+      "sha256": "74401b44471c0a03f3cb9d703794d5eb9d9db13d746439683c341971a67902fd"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:56:08.385434+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hE9/XG+CdxpJOOcF7o5JArBTTy6Cu64riko47ricLn1jxcEtpVNMeTWTBd0gexjp8wO2L2OXZcIkoy0xHMIqCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-nj"
+}

@@ -1,0 +1,18 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-regulation-pa
+documents:
+- source_id: us-pa-regulation-bulletin-vol-56-56-3-88
+  jurisdiction: us-pa
+  document_class: regulation
+  title: 'Pennsylvania Bulletin, Vol. 56, No. 3, Department of Labor and Industry notice: Table for the determination
+    of rate and amount of benefits'
+  source_url: https://www.pacodeandbulletin.gov/Display/pabull?file=/secure/pabulletin/data/vol56/56-3/88.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-01-17'
+  citation_path: us-pa/regulation/bulletin/vol-56/56-3-88
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Legislative Reference Bureau
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

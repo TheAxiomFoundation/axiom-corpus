@@ -1,0 +1,114 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-co
+documents:
+- source_id: us-co-guidance-cdle-2025-max-benefits-order
+  jurisdiction: us-co
+  document_class: guidance
+  title: CDLE 2025 Maximum Benefits Order
+  source_url: https://assets.ctfassets.net/gau1nv66ynug/1w8ozKyHQf0IpP6UjLjJse/98b43344f57cafc939548827e83835fc/2025_Max_Benefits_Order.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-co/guidance/cdle/2025-max-benefits-order
+  metadata:
+    primary_source: true
+    source_authority: Colorado Department of Labor and Employment
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-co-guidance-cdle-index-php
+  jurisdiction: us-co
+  document_class: guidance
+  title: CDLE 2026 Maximum Benefits Order
+  source_url: https://codwc.box.com/index.php?rm=box_download_shared_file&shared_name=umfzy5opa7i8fmout9l71d6v6wminw1g&file_id=f_2258257463637
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-co/guidance/cdle/index-php
+  metadata:
+    primary_source: true
+    source_authority: Colorado Department of Labor and Employment
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-co-guidance-cdle-3ea292c
+  jurisdiction: us-co
+  document_class: guidance
+  title: CDLE July 2025 compliance bulletin (2025-26 average weekly wage)
+  source_url: https://content.govdelivery.com/accounts/CODLE/bulletins/3ea292c
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-co/guidance/cdle/3ea292c
+  metadata:
+    primary_source: true
+    source_authority: Colorado Department of Labor and Employment
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-co-guidance-olls-notices-revisor-statutes
+  jurisdiction: us-co
+  document_class: guidance
+  title: Colorado Office of Legislative Legal Services, Notices of the Revisor of Statutes
+  source_url: https://content.leg.colorado.gov/agencies/office-legislative-legal-services/notices-revisor-statutes
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-co/guidance/olls/notices-revisor-statutes
+  metadata:
+    primary_source: true
+    source_authority: Colorado Office of Legislative Legal Services
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    html_content_selector: article
+    html_keep_default_drop_selectors:
+    - header
+    - nav
+- source_id: us-co-guidance-state-publications-ga615091999internet
+  jurisdiction: us-co
+  document_class: guidance
+  title: Colorado Legislative Council 1999 Digest of Bills (SB 99-34)
+  source_url: https://spl.cde.state.co.us/artemis/gaserials/ga61509internet/ga615091999internet.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-co/guidance/state-publications/ga615091999internet
+  metadata:
+    primary_source: true
+    source_authority: Colorado State Publications Library
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-co-guidance-state-publications-lbe5150142024internet
+  jurisdiction: us-co
+  document_class: guidance
+  title: CDLE Unemployment Insurance Trust Fund Status Report 2024
+  source_url: https://spl.cde.state.co.us/artemis/lbeserials/lbe515014internet/lbe5150142024internet.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-co/guidance/state-publications/lbe5150142024internet
+  metadata:
+    primary_source: true
+    source_authority: Colorado State Publications Library
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-co-guidance-state-publications-lbe5150142025internet
+  jurisdiction: us-co
+  document_class: guidance
+  title: CDLE Unemployment Insurance Trust Fund Status Report 2025
+  source_url: https://spl.cde.state.co.us/artemis/lbeserials/lbe515014internet/lbe5150142025internet.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-co/guidance/state-publications/lbe5150142025internet
+  metadata:
+    primary_source: true
+    source_authority: Colorado State Publications Library
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

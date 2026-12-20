@@ -1,0 +1,19 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-tx
+documents:
+- source_id: us-tx-guidance-twc-calculate-report-earnings-twc
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC Calculate and Report Earnings
+  source_url: https://www.twc.texas.gov/files/jobseekers/calculate-report-earnings-twc.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-tx/guidance/twc/calculate-report-earnings-twc
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

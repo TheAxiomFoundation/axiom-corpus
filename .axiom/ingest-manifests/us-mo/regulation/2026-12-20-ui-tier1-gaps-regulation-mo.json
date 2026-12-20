@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/regulation/2026-12-20-ui-tier1-gaps-regulation-mo.json",
+      "sha256": "b327d40060958dd421429626611cd2a44e1bb8b44c6f49ab39e0512f9b599680"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/regulation/2026-12-20-ui-tier1-gaps-regulation-mo.json",
+      "sha256": "1bf8c9e0b52e1ad60f460f51fb6d1a498f71c5ebf7dd1616db6e1026ce6d5232"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/regulation/2026-12-20-ui-tier1-gaps-regulation-mo.jsonl",
+      "sha256": "1f6bb327dd413c22a9967299227449ac657dabe53749e7e4f9f547b7e86b684b"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/regulation/2026-12-20-ui-tier1-gaps-regulation-mo/official-documents/us-mo-regulation-8-csr-10-3.pdf",
+      "sha256": "1fe1c12472bb009dfc9d4c88ae3f3ae3a91909b7709003f8bb4ee2e28278931c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:55:29.332474+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "k5moW7uMJXBCDslA9doFa79C75tdy6CJG9Sq5V9DnZTmIjbtr2e0Nsa+Z8qU54iEM8WdXKylCmZp2uZtDDjqCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-mo"
+}

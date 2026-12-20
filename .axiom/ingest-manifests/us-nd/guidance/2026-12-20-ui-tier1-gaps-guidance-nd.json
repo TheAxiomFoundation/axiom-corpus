@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd.json",
+      "sha256": "a573e9fe1c92b50e453d6fe33acedd1d18d95dfdadceb7df3e03acb809f56d70"
+    },
+    {
+      "path": "data/corpus/inventory/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd.json",
+      "sha256": "7dd79acda2969e558ee7b4b56de218390018049c4bd0c23d28c56c1b9d63f59e"
+    },
+    {
+      "path": "data/corpus/provisions/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd.jsonl",
+      "sha256": "d258b6bc85e31374bbcf20514e130cb2d2d9d2c09e00f266be7b3af3407494ab"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd/official-documents/us-nd-guidance-jsnd-2026-wba-benefit-chart.pdf",
+      "sha256": "03cc2c8930edae0d5b7ba5bd651ee104d012e4da0ed00399ceb91d1eca10ed5a"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd/official-documents/us-nd-guidance-jsnd-uiclaimantguidejsnd4003-0824-2026-1.pdf",
+      "sha256": "cb2a8d6cc9d16655157706801f5d4423361f7d5177e6056591703333f67ae2ba"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd/official-documents/us-nd-guidance-jsnd-uiwbabenefitchart.pdf",
+      "sha256": "1bc6b0529947a09668ef6a9e3df8869abc27a003495952cc667ccde6819af94a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 60,
+    "missing_count": 0,
+    "provision_count": 60,
+    "source_count": 60
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:55:58.481395+00:00",
+  "jurisdiction": "us-nd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "1NUUb/NuFlS33HBfJN1eOb3hbUax4EgKCVbnja10aoncNp4R7Ny4L65ilCA9YhiUDZzFWPLr//7BEaLK8dqXCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-nd"
+}

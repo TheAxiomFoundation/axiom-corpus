@@ -1,0 +1,101 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-ma
+documents:
+- source_id: us-ma-guidance-dua-202306-new-minimum-base-period-wage-requirement
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Massachusetts DUA UIPP 2023.06, New Minimum Base Period Wage Requirement
+  source_url: https://www.mass.gov/doc/202306-new-minimum-base-period-wage-requirement/download
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ma/guidance/dua/202306-new-minimum-base-period-wage-requirement
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Unemployment Assistance
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ma-guidance-dua-a-guide-to-benefits-and-employment-services
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Massachusetts DUA Guide to Benefits and Employment Services
+  source_url: https://www.mass.gov/doc/a-guide-to-benefits-and-employment-services/download
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ma/guidance/dua/a-guide-to-benefits-and-employment-services
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Unemployment Assistance
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ma-guidance-dua-financing-unemployment-insurance-options-for-non-profit-or-governmental-employer
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'Massachusetts DUA, Financing Unemployment Insurance: Options for Non-profit or Governmental Employers'
+  source_url: https://www.mass.gov/doc/financing-unemployment-insurance-options-for-non-profit-or-governmental-employers/download
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ma/guidance/dua/financing-unemployment-insurance-options-for-non-profit-or-governmental-employer
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Unemployment Assistance
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ma-guidance-dua-the-employers-guide-to-unemployment-insurance
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Massachusetts DUA Employer's Guide to Unemployment Insurance
+  source_url: https://www.mass.gov/doc/the-employers-guide-to-unemployment-insurance/download
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ma/guidance/dua/the-employers-guide-to-unemployment-insurance
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Unemployment Assistance
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ma-guidance-dua-faqs-about-unemployment-insurance-for-workers
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Massachusetts DUA, FAQs about unemployment insurance for workers
+  source_url: https://www.mass.gov/info-details/faqs-about-unemployment-insurance-for-workers
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ma/guidance/dua/faqs-about-unemployment-insurance-for-workers
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Unemployment Assistance
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ma-guidance-dua-unemployment-insurance-eligibility
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Massachusetts DUA, Unemployment Insurance Eligibility
+  source_url: https://www.mass.gov/info-details/unemployment-insurance-eligibility
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ma/guidance/dua/unemployment-insurance-eligibility
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Unemployment Assistance
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ma-guidance-dua-working-while-receiving-unemployment-benefits
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Massachusetts DUA, Working While Receiving Unemployment Benefits
+  source_url: https://www.mass.gov/info-details/working-while-receiving-unemployment-benefits
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ma/guidance/dua/working-while-receiving-unemployment-benefits
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Unemployment Assistance
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

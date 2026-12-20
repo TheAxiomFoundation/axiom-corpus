@@ -1,0 +1,19 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-regulation-wy
+documents:
+- source_id: us-wy-regulation-arr-23-051
+  jurisdiction: us-wy
+  document_class: regulation
+  title: Wyoming Department of Workforce Services Unemployment Insurance Rules (ARR23-051)
+  source_url: https://wyoleg.gov/AgencyRules/ARR23-051.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2023-01-01'
+  citation_path: us-wy/regulation/arr/23-051
+  metadata:
+    primary_source: true
+    source_authority: Wyoming Legislative Service Office
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

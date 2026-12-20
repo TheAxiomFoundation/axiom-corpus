@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-tx",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/statute/2026-12-20-ui-tier1-gaps-statute-tx.json", "sha256": "6cfd21094f7507224c209a5a936299422efac8c7d9a79fdd5a5219e633094215", "size": 334},
+    {"path": "data/corpus/inventory/us-tx/statute/2026-12-20-ui-tier1-gaps-statute-tx.json", "sha256": "94a9cca4ac757b37a64b1d023f4a97c454eab8e55064928b7c6822de5797d8bb", "size": 2199},
+    {"path": "data/corpus/provisions/us-tx/statute/2026-12-20-ui-tier1-gaps-statute-tx.jsonl", "sha256": "78eca2d06a147306ae58ee0a881ab2163ee5203f157e2bd999e925f1602664d1", "size": 4770},
+    {"path": "data/corpus/sources/us-tx/statute/2026-12-20-ui-tier1-gaps-statute-tx/official-documents/us-tx-statute-session-laws-84r-hb-931.html", "sha256": "4310c7966f24d60e72f42072e3f2ad21ee2954d0cdb661f36b5cef9d794e2ccc", "size": 12703}
+  ]
+}

@@ -1,0 +1,95 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-va
+documents:
+- source_id: us-va-guidance-vec-commission-on-unemployment-compensation-2026-07-09
+  jurisdiction: us-va
+  document_class: guidance
+  title: Virginia Employment Commission, July 9, 2026 Commission on Unemployment Compensation briefing
+  source_url: https://lis.blob.core.windows.net/files/1228473.PDF
+  source_as_of: '2026-12-20'
+  expression_date: '2026-07-09'
+  citation_path: us-va/guidance/vec/commission-on-unemployment-compensation-2026-07-09
+  metadata:
+    primary_source: true
+    source_authority: Virginia Employment Commission
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-va-guidance-vec-how-are-my-benefits-computed
+  jurisdiction: us-va
+  document_class: guidance
+  title: Virginia Employment Commission, How are my benefits computed?
+  source_url: https://vec.virginia.gov/FAQs/unemployment/how-are-my-benefits-computed
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-va/guidance/vec/how-are-my-benefits-computed
+  metadata:
+    primary_source: true
+    source_authority: Virginia Employment Commission
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-va-guidance-vec-bentable
+  jurisdiction: us-va
+  document_class: guidance
+  title: 'Virginia Employment Commission, Benefit Table #page 1-18'
+  source_url: https://vec.virginia.gov/sites/default/files/bentable.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-va/guidance/vec/bentable
+  metadata:
+    primary_source: true
+    source_authority: Virginia Employment Commission
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-va-guidance-vec-major-legislative-changes-1991-to-2019
+  jurisdiction: us-va
+  document_class: guidance
+  title: Virginia Employment Commission, Major Legislative Changes 1991 to 2019
+  source_url: https://vec.virginia.gov/sites/default/files/documents/Major%20Legislative%20Changes%201991%20to%202019.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-va/guidance/vec/major-legislative-changes-1991-to-2019
+  metadata:
+    primary_source: true
+    source_authority: Virginia Employment Commission
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-va-guidance-vec-benefits-information
+  jurisdiction: us-va
+  document_class: guidance
+  title: Virginia Employment Commission, Benefits Information
+  source_url: https://vec.virginia.gov/unemployed/benefits-information
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-va/guidance/vec/benefits-information
+  metadata:
+    primary_source: true
+    source_authority: Virginia Employment Commission
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-va-guidance-vec-vec-claimant-handbook
+  jurisdiction: us-va
+  document_class: guidance
+  title: Virginia Employment Commission, Claimant Handbook
+  source_url: https://www.vec.virginia.gov/sites/default/files/documents/VEC%20Claimant%20Handbook.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-va/guidance/vec/vec-claimant-handbook
+  metadata:
+    primary_source: true
+    source_authority: Virginia Employment Commission
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

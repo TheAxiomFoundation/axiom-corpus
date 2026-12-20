@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ga",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ga",
+  "files": [
+    {"path": "data/corpus/coverage/us-ga/guidance/2026-12-20-ui-tier1-gaps-guidance-ga.json", "sha256": "ba8a7593b08d7040d79b4f85555bdaded019381a63b19cf0a6186b66a8774566", "size": 342},
+    {"path": "data/corpus/inventory/us-ga/guidance/2026-12-20-ui-tier1-gaps-guidance-ga.json", "sha256": "e42b1a6ca3ef7abae1a731b0a9ce46e035df3132ba5b9799795a54dcd70c512d", "size": 222323},
+    {"path": "data/corpus/provisions/us-ga/guidance/2026-12-20-ui-tier1-gaps-guidance-ga.jsonl", "sha256": "5cae9f876a7696b13992b5e3f122959d6035b74b043fa0b7e227dd50027d83ba", "size": 763174},
+    {"path": "data/corpus/sources/us-ga/guidance/2026-12-20-ui-tier1-gaps-guidance-ga/official-documents/us-ga-guidance-gdol-employer-handbook.pdf", "sha256": "1287be8c02b908f1fdbad6eb9a480e0df725f1e7a7fa076a7b95577b90826bb1", "size": 1901983},
+    {"path": "data/corpus/sources/us-ga/guidance/2026-12-20-ui-tier1-gaps-guidance-ga/official-documents/us-ga-guidance-gdol-get-unemployment-assistance.html", "sha256": "5983e4aa0aa0d98ddca1593f12b5e49184654332b3381304bae872b0c15ece4b", "size": 116621},
+    {"path": "data/corpus/sources/us-ga/guidance/2026-12-20-ui-tier1-gaps-guidance-ga/official-documents/us-ga-guidance-gdol-individuals-faqs-unemployment-insurance.html", "sha256": "68cebf4a74c058d4230f8e58aa2521c8389477f6b9b0fcad2ee153bdf2b39b85", "size": 277641},
+    {"path": "data/corpus/sources/us-ga/guidance/2026-12-20-ui-tier1-gaps-guidance-ga/official-documents/us-ga-guidance-gdol-ui-claimant-handbook.pdf", "sha256": "e1d3b8c6dcecaf6ddd1bc6234feb57a27329aa389629f83d93b7a6136d5089b9", "size": 773296}
+  ]
+}

@@ -1,0 +1,77 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-or
+documents:
+- source_id: us-or-guidance-oed-questions
+  jurisdiction: us-or
+  document_class: guidance
+  title: OED Frequently Asked Questions
+  source_url: https://unemployment.oregon.gov/questions
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-or/guidance/oed/questions
+  metadata:
+    primary_source: true
+    source_authority: Oregon Employment Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-or-guidance-oed-wba
+  jurisdiction: us-or
+  document_class: guidance
+  title: OED Glossary | Waiting week
+  source_url: https://unemployment.oregon.gov/wba
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-or/guidance/oed/wba
+  metadata:
+    primary_source: true
+    source_authority: Oregon Employment Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-or-guidance-boli-minimum-wage-schedule
+  jurisdiction: us-or
+  document_class: guidance
+  title: Oregon BOLI Minimum Wage Rate Summary
+  source_url: https://www.oregon.gov/boli/workers/Pages/minimum-wage-schedule.aspx
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-or/guidance/boli/minimum-wage-schedule
+  metadata:
+    primary_source: true
+    source_authority: Oregon Bureau of Labor and Industries
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-or-guidance-oed-employer-news-06-11-2026
+  jurisdiction: us-or
+  document_class: guidance
+  title: OED Employer News, June 11, 2026
+  source_url: https://www.oregon.gov/employ/Businesses/Documents/Employer%20News%20Archived%20issues/Employer%20News%2006.11.2026.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-or/guidance/oed/employer-news-06-11-2026
+  metadata:
+    primary_source: true
+    source_authority: Oregon Employment Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-or-guidance-oed-2024-06-13-rates-update-press-release
+  jurisdiction: us-or
+  document_class: guidance
+  title: OED press release, June 13, 2024
+  source_url: https://www.oregon.gov/employ/NewsAndMedia/Documents/2024-06-13-Rates-Update-Press-Release.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-or/guidance/oed/2024-06-13-rates-update-press-release
+  metadata:
+    primary_source: true
+    source_authority: Oregon Employment Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

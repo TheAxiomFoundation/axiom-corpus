@@ -1,0 +1,81 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi.json",
+      "sha256": "39d31a4f31fbdf315b54d2bec2ecd45669ead965733955f008b47e7b8398e9ad"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi.json",
+      "sha256": "c05cd06b48a5bea0be1710b9d04a37a3a9e785fcaeeeb184cf9f305654d2843c"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi.jsonl",
+      "sha256": "7ecab581c06dde11047fc241acf228144670ff9f7ea022588e939decce894ce0"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-1983-act-8.pdf",
+      "sha256": "5edbcfef52295052be11210919bd9e1924235130d3483d8cbbd5a17a64dd561d"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-1985-act-17.pdf",
+      "sha256": "767ea271708655f5497caccbaa69beb281254c43f5f58499b3a4c510d34e7b32"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-1987-act-38.pdf",
+      "sha256": "f3f353be964af82091485db7dc35a25702f9eedce23025d9293789dde9a38075"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-1993-act-373.pdf",
+      "sha256": "5ecf3e4cc56471223eec1c79e6c46ccbf70d53716eea7f111f9df655ff5c0466"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-1997-act-39.pdf",
+      "sha256": "4dce11f86268ee7ec9b444ee9d090911a0572af812763a64da92409660edbe2d"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-2007-act-59.pdf",
+      "sha256": "53e9edde0c2d5b5098a3af5da58a5304e0cd4b875e98b1118d81265e88c857fe"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-2011-act-198.pdf",
+      "sha256": "b7418572b848d12bb6fddc1d47f14505266db01acac6a87ea1d22caec02947c5"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-2011-act-32.pdf",
+      "sha256": "36d065d9b2f302b2836a8eb8a1c02ebad74e555cf723aefcdcf7f4378d3d4550"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-20-ui-tier1-gaps-statute-wi/official-documents/us-wi-statute-session-laws-2021-act-4.pdf",
+      "sha256": "ec1f154ba0def86c27c5fc20a29cd538c6138ef9dd81e9c9332f54993ac66de9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 685,
+    "missing_count": 0,
+    "provision_count": 685,
+    "source_count": 685
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:57:57.522206+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6cLUd2F+rBil5cro6dlIRowj3f+EsHX/HHG5abTGW66+8gcSkd3MGyw0q3Qi6DFb6HTpPXMR2jNOs5QL/jhwDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-wi"
+}

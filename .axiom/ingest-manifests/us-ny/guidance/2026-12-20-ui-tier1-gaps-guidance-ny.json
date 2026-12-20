@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/guidance/2026-12-20-ui-tier1-gaps-guidance-ny.json",
+      "sha256": "16200348c754178c0bf477ae2af9e7ccaf402e8b66d5287c5a37824f634b49d4"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/guidance/2026-12-20-ui-tier1-gaps-guidance-ny.json",
+      "sha256": "dd196c42b574da51bb7887f141888cf0e80c79dc1732ad8ad68bc337c88884dc"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/guidance/2026-12-20-ui-tier1-gaps-guidance-ny.jsonl",
+      "sha256": "786e5caa38ea493895d510bc6ece43026a01debacdaf4ec57c8af0958c6c97e8"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-ui-tier1-gaps-guidance-ny/official-documents/us-ny-guidance-nysdol-calculation.html",
+      "sha256": "bfc21aa40ecd1398011e3d4a63049f7cd5a5fdb92936656a12ef851ed5a1d935"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-ui-tier1-gaps-guidance-ny/official-documents/us-ny-guidance-nysdol-mbr.html",
+      "sha256": "4d7feb847f8024286fa582ce719c649f23955db0bba4df162c73dc5ebe322b27"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-ui-tier1-gaps-guidance-ny/official-documents/us-ny-guidance-nysdol-minimum-wage.html",
+      "sha256": "afb9e012f6531d38bb2701dcb7dc0ba19d567b6221f8957b63e352ea4f0e3ddd"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-ui-tier1-gaps-guidance-ny/official-documents/us-ny-guidance-nysdol-partial.html",
+      "sha256": "7cde68c2cf2eb89d2b20db2b7bd9d4115bd12279af68d001b0aef9f876861036"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-ui-tier1-gaps-guidance-ny/official-documents/us-ny-guidance-nysdol-unemployment-insurance-claimant-handbook.pdf",
+      "sha256": "2f824ba274a9a9e1f7db9d3e6299c0671fc4b284a8a43967755c27bbf26b327a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 72,
+    "missing_count": 0,
+    "provision_count": 72,
+    "source_count": 72
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:56:18.321726+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "RssIG9SE6R47ZDTQ6fXc2D8tWq58RCiwyJ2OXff6XDleSm/cZc+ZGpazlmqNZp1qcx+JJkXBmvINBX6N5iRfAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ny"
+}

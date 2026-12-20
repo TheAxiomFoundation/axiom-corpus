@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tn/statute/2026-12-20-ui-tier1-gaps-statute-tn.json",
+      "sha256": "7f12292143a9bb934ad9b029f1b8c1e5cfed2dcfd874db03340262deb80e7a1d"
+    },
+    {
+      "path": "data/corpus/inventory/us-tn/statute/2026-12-20-ui-tier1-gaps-statute-tn.json",
+      "sha256": "32524acab1939ac6a365553323c2e4bd16dd1a563c8d6bbc7cbc045fe9090cac"
+    },
+    {
+      "path": "data/corpus/provisions/us-tn/statute/2026-12-20-ui-tier1-gaps-statute-tn.jsonl",
+      "sha256": "7abf7516d19472052691a8b76678ab686764c7af03101fe7180ddc4153589d3f"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/statute/2026-12-20-ui-tier1-gaps-statute-tn/official-documents/us-tn-statute-session-laws-2013-senate-amendment-pack-2013-04-16.pdf",
+      "sha256": "eb9531b7e8a46aeceb41ae6252351054bb603c4c020ef89c5efb6bf3dc0813a8"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/statute/2026-12-20-ui-tier1-gaps-statute-tn/official-documents/us-tn-statute-session-laws-2021-hb-1039.html",
+      "sha256": "010f7df5bf6da89e7fe176b605e8532e4754edf92ad29d1f02df74f860e47efa"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/statute/2026-12-20-ui-tier1-gaps-statute-tn/official-documents/us-tn-statute-session-laws-2021-sa-0415.pdf",
+      "sha256": "7c412ccb5ca2cebecfee8bcd47918d261fae1317fdb5f3966293a880b66eb3bf"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/statute/2026-12-20-ui-tier1-gaps-statute-tn/official-documents/us-tn-statute-session-laws-code-bill-2025-volume-2.pdf",
+      "sha256": "092ea73d7ceced02ea1df5ed5a77c1e5e588e87beb88578113d424498ccc733a"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/statute/2026-12-20-ui-tier1-gaps-statute-tn/official-documents/us-tn-statute-session-laws-code-bill-2026-volume-2.pdf",
+      "sha256": "7431f1492573ec047d85529ee99ec866a75c0af914504d28cadeb15071e8d82d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2880,
+    "missing_count": 0,
+    "provision_count": 2880,
+    "source_count": 2880
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:57:07.729814+00:00",
+  "jurisdiction": "us-tn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Ow4w8fNqLLN1EeHW2q7LD8qIrlDNxx9aJEGAYNoV1bDz5cbKdhrjQxpXuyrcoyw1hHUketSPkuxfYmg1JzvbCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-tn"
+}

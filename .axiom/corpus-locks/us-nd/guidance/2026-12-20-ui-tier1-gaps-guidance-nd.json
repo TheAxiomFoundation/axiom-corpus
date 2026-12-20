@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nd",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-nd",
+  "files": [
+    {"path": "data/corpus/coverage/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd.json", "sha256": "a573e9fe1c92b50e453d6fe33acedd1d18d95dfdadceb7df3e03acb809f56d70", "size": 339},
+    {"path": "data/corpus/inventory/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd.json", "sha256": "7dd79acda2969e558ee7b4b56de218390018049c4bd0c23d28c56c1b9d63f59e", "size": 74575},
+    {"path": "data/corpus/provisions/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd.jsonl", "sha256": "d258b6bc85e31374bbcf20514e130cb2d2d9d2c09e00f266be7b3af3407494ab", "size": 235192},
+    {"path": "data/corpus/sources/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd/official-documents/us-nd-guidance-jsnd-2026-wba-benefit-chart.pdf", "sha256": "03cc2c8930edae0d5b7ba5bd651ee104d012e4da0ed00399ceb91d1eca10ed5a", "size": 445100},
+    {"path": "data/corpus/sources/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd/official-documents/us-nd-guidance-jsnd-uiclaimantguidejsnd4003-0824-2026-1.pdf", "sha256": "cb2a8d6cc9d16655157706801f5d4423361f7d5177e6056591703333f67ae2ba", "size": 1674580},
+    {"path": "data/corpus/sources/us-nd/guidance/2026-12-20-ui-tier1-gaps-guidance-nd/official-documents/us-nd-guidance-jsnd-uiwbabenefitchart.pdf", "sha256": "1bc6b0529947a09668ef6a9e3df8869abc27a003495952cc667ccde6819af94a", "size": 296849}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-co",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/statute/2026-12-20-ui-tier1-gaps-statute-co.json", "sha256": "9a56147bc3b1d397f460bc599d318869ff44946d65c9fc39d800e94d150d44ae", "size": 343},
+    {"path": "data/corpus/inventory/us-co/statute/2026-12-20-ui-tier1-gaps-statute-co.json", "sha256": "ab9a4f2b38628cf3d04f3ef6156e86bc6a31cc5f67404b67fbccdf4ae5a64a77", "size": 1793813},
+    {"path": "data/corpus/provisions/us-co/statute/2026-12-20-ui-tier1-gaps-statute-co.jsonl", "sha256": "ad376e0feb9742a1c3c204e8eff024264b11d34e9a3af2fff013e8c4a53a712d", "size": 6620426},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-20-ui-tier1-gaps-statute-co/official-documents/us-co-statute-session-laws-2022-sb22-234.pdf", "sha256": "8cf9a67691e5f3dd17c37b8a84b90da91bc6c7b66c36bba5ee519a97001283b0", "size": 849842},
+    {"path": "data/corpus/sources/us-co/statute/2026-12-20-ui-tier1-gaps-statute-co/official-documents/us-co-statute-title-8-pdf.pdf", "sha256": "d591ab99f89cf27f80344b25a3cd436f471729aa6eb332552116f54e01b136a4", "size": 10645792}
+  ]
+}

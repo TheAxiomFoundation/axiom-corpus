@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ne",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ne",
+  "files": [
+    {"path": "data/corpus/coverage/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne.json", "sha256": "ca892f3798ff17a7361fd76c0145107c52da00a485efb882261d5a65bcda1ded", "size": 339},
+    {"path": "data/corpus/inventory/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne.json", "sha256": "bff6d8e4bd6119637493ee4937f6f15e6d73d0839fba31105cc8158976476a64", "size": 67782},
+    {"path": "data/corpus/provisions/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne.jsonl", "sha256": "d8bbad9bd43dc6eab4f432566bc1cf9c1bd537881744093968526b46b82466f8", "size": 196927},
+    {"path": "data/corpus/sources/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne/official-documents/us-ne-guidance-ndol-237d2295-088b-483c-82c5-f22f3a1aae32.pdf", "sha256": "cee5299442988befbcb9c42509a56914ae0de4cf75fc0ce36ac83d70fcfbf873", "size": 516152},
+    {"path": "data/corpus/sources/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne/official-documents/us-ne-guidance-ndol-eligibility.html", "sha256": "1547e16ce7bf48a98fbdb7476c95b4fa4b895fd2a4d208e92721ebd6c2a6e61e", "size": 22314},
+    {"path": "data/corpus/sources/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne/official-documents/us-ne-guidance-ndol-updated-english-handbook-for-unemployed-workers.pdf", "sha256": "568b40722a15b8b554a09909148c8d816b56a9e81e261fdf41df4bf917c05dc4", "size": 4486299}
+  ]
+}

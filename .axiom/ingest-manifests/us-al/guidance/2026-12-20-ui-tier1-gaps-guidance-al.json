@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al.json",
+      "sha256": "a290aabee639b10b6fa1fa1c8324f8b61e887a2b50cadcb1c408afdbfb6fa73f"
+    },
+    {
+      "path": "data/corpus/inventory/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al.json",
+      "sha256": "a4ea09428574125158e8518f239cb2135fe7ea6e2d9e9aa22de059b775b8251e"
+    },
+    {
+      "path": "data/corpus/provisions/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al.jsonl",
+      "sha256": "92bdfdc5f6fac4cfcce2742b2184946a2caecbc9c39c488111b0eab243b60560"
+    },
+    {
+      "path": "data/corpus/sources/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al/official-documents/us-al-guidance-adow-2025-11-online-bri-eng-lrg-font.pdf",
+      "sha256": "abed2e445285f67ca8a460aee79eaedcbb450fda61d83d41fdc5c104caee7903"
+    },
+    {
+      "path": "data/corpus/sources/us-al/guidance/2026-12-20-ui-tier1-gaps-guidance-al/official-documents/us-al-guidance-adow-unemployment-faq.html",
+      "sha256": "d2fc6f1ddaed23d679e07b31267efa6acde33d4200efcf6c8eef61171ea11bea"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 43,
+    "missing_count": 0,
+    "provision_count": 43,
+    "source_count": 43
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:53:14.665121+00:00",
+  "jurisdiction": "us-al",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Punzlw8YJVin0aG1vIDG65EemivTihUwTchSsJtKd2tCB2CQSXCRDpma5U5rWSndJJoMpJ5KMs/18CmfliRrCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-al"
+}
