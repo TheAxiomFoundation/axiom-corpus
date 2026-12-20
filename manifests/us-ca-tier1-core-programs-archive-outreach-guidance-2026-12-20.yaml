@@ -14,6 +14,8 @@ documents:
   extraction:
     html_content_selector: '#ctl00_PlaceHolderMain_ctl00__ControlWrapper_RichHtmlField'
     html_text_selector: h1, h2, h3, h4, h5, h6, p, li, table, div:not(:has(div, p, table, li, h1, h2, h3, h4, h5, h6))
+    html_drop_selectors:
+    - p:has(> a[href$='/FFY.aspx'])
   metadata:
     primary_source: true
     source_authority: California Department of Health Care Services (DHCS)
