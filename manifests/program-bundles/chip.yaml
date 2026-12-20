@@ -7102,56 +7102,6 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    name: Asset Limit Changes for Non-MAGI Medi-Cal | California DHCS (asset limit reinstated at $130,000 plus $65,000
-      per additional household member effective January 1, 2026) | Asset Limit Changes for Non-MAGI Medi-Cal | California
-      DHCS (asset limit reinstated at $130,000 for an individual effective January 1, 2026)
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    sources:
-    - plan
-    scope: in
-    part: Assets
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    name: California DHCS Former Foster Youth Program
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    sources:
-    - plan
-    scope: in
-    part: Household and eligibility
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    name: dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Income
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    name: California DHCS All County Welfare Directors Letter 25-14 (reinstatement of the non-MAGI Medi-Cal asset
-      limit)
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    sources:
-    - plan
-    scope: in
-    part: Assets
-  - key: https://www.dhcs.ca.gov/services/working-disabled-program/
-    name: Working Disabled Program | Department of Health Care Services
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/working-disabled-program/
-    sources:
-    - plan
-    scope: in
-    part: Household and eligibility
   - key: us-ca/form/official-forms/dhcs.ca.gov/formsandpubs/forms/forms/mced/mc-forms/mc250a-eng
     name: 'MC 250A: Application for Medi-Cal for Former Foster Care Youth (English)'
     layer: state
@@ -7171,6 +7121,21 @@ layers:
     - plan
     scope: in
     part: Other
+  - key: us-ca/guidance/dhcs/acwdl/23-03
+    name: 'DHCS All County Welfare Directors Letter 23-03: 2023 federal poverty levels for Medi-Cal programs'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/23-03
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/guidance/dhcs/acwdl/23-03
+      references: 1
+      part: Income
   - key: us-ca/guidance/dhcs/acwdl/25-01
     name: 'DHCS All County Welfare Directors Letter 25-01: 2025 Federal Poverty Levels (January 21, 2025)'
     layer: state
@@ -7186,6 +7151,34 @@ layers:
     - path: us-ca/guidance/dhcs/acwdl/25-01
       references: 2
       part: Income
+  - key: us-ca/guidance/dhcs/acwdl/25-14
+    name: 'DHCS All County Welfare Directors Letter 25-14: reinstatement of the asset limit for Non-MAGI Medi-Cal
+      programs (AB 116)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/25-14
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Assets
+  - key: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    name: 'DHCS: Asset Limit Changes for Non-MAGI Medi-Cal'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Assets
+  - key: us-ca/guidance/dhcs/former-foster-youth
+    name: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/former-foster-youth
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Household and eligibility
   - key: us-ca/guidance/dhcs/haccp/income-eligibility-comparison-chart-2025
     name: 'DHCS Income Eligibility Comparison Chart: Medi-Cal, HACCP and CCS eligibility by household size (2025
       FPL)'
@@ -7201,6 +7194,15 @@ layers:
       435.603(f))
     layer: state
     citation_path: us-ca/guidance/dhcs/magi-household-size-flowchart
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Household and eligibility
+  - key: us-ca/guidance/dhcs/working-disabled-program
+    name: 'DHCS: Working Disabled Program'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/working-disabled-program
     source_url: null
     sources:
     - plan
@@ -7797,54 +7799,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    name: Asset Limit Changes for Non-MAGI Medi-Cal | California DHCS (asset limit reinstated at $130,000 plus $65,000
-      per additional household member effective January 1, 2026) | Asset Limit Changes for Non-MAGI Medi-Cal | California
-      DHCS (asset limit reinstated at $130,000 for an individual effective January 1, 2026)
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    name: California DHCS Former Foster Youth Program
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    name: dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    name: California DHCS All County Welfare Directors Letter 25-14 (reinstatement of the non-MAGI Medi-Cal asset
-      limit)
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/working-disabled-program/
-    name: Working Disabled Program | Department of Health Care Services
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/working-disabled-program/
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
   - key: us-ca/form/official-forms/dhcs.ca.gov/formsandpubs/forms/forms/mced/mc-forms/mc250a-eng
     name: 'MC 250A: Application for Medi-Cal for Former Foster Care Youth (English)'
     layer: state
@@ -7864,12 +7818,49 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ca/guidance/dhcs/acwdl/23-03
+    name: 'DHCS All County Welfare Directors Letter 23-03: 2023 federal poverty levels for Medi-Cal programs'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/23-03
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
   - key: us-ca/guidance/dhcs/acwdl/25-01
     name: 'DHCS All County Welfare Directors Letter 25-01: 2025 Federal Poverty Levels (January 21, 2025)'
     layer: state
     citation_path: us-ca/guidance/dhcs/acwdl/25-01
     source_url: null
     part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/guidance/dhcs/acwdl/25-14
+    name: 'DHCS All County Welfare Directors Letter 25-14: reinstatement of the asset limit for Non-MAGI Medi-Cal
+      programs (AB 116)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/25-14
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    name: 'DHCS: Asset Limit Changes for Non-MAGI Medi-Cal'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/guidance/dhcs/former-foster-youth
+    name: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/former-foster-youth
+    source_url: null
+    part: Household and eligibility
     sources:
     - screener
     scope: in
@@ -7888,6 +7879,15 @@ layers:
       435.603(f))
     layer: state
     citation_path: us-ca/guidance/dhcs/magi-household-size-flowchart
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/guidance/dhcs/working-disabled-program
+    name: 'DHCS: Working Disabled Program'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/working-disabled-program
     source_url: null
     part: Household and eligibility
     sources:
@@ -12430,22 +12430,26 @@ layers:
     part: Other
 - jurisdiction: us-la
   screener:
-  - key: https://ldh.la.gov/faq/category/19
-    name: ldh.la.gov/faq/category/19
+  - key: us-la/guidance/ldh/faq/lachip-affordable-plan
+    name: 'Louisiana Department of Health FAQ: LaCHIP Affordable Plan'
     layer: state
-    citation_path: null
-    source_url: https://ldh.la.gov/faq/category/19
+    citation_path: us-la/guidance/ldh/faq/lachip-affordable-plan
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Other
+    cited:
+    - path: us-la/guidance/ldh/faq/lachip-affordable-plan
+      references: 1
+      part: Other
   full:
-  - key: https://ldh.la.gov/faq/category/19
-    name: ldh.la.gov/faq/category/19
+  - key: us-la/guidance/ldh/faq/lachip-affordable-plan
+    name: 'Louisiana Department of Health FAQ: LaCHIP Affordable Plan'
     layer: state
-    citation_path: null
-    source_url: https://ldh.la.gov/faq/category/19
+    citation_path: us-la/guidance/ldh/faq/lachip-affordable-plan
+    source_url: null
     part: Other
     sources:
     - screener

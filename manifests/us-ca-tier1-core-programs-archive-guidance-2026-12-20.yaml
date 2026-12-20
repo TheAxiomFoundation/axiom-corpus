@@ -1,0 +1,162 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client: official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive
+documents:
+- source_id: us-ca-guidance-dhcs-acwdl-23-03
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'DHCS All County Welfare Directors Letter 23-03: 2023 federal poverty levels for Medi-Cal programs'
+  source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
+  download_url: https://web.archive.org/web/20250507105558id_/https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
+  source_format: pdf
+  source_as_of: '2025-05-07'
+  expression_date: '2023-01-26'
+  citation_path: us-ca/guidance/dhcs/acwdl/23-03
+  metadata:
+    primary_source: true
+    source_authority: California Department of Health Care Services (DHCS)
+    program: MEDICAID
+    document_subtype: medi-cal_eligibility_letter
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250507105558/https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
+    archive_timestamp: '20250507105558'
+    archive_payload_sha1_base32: QZY5REPL4R5I2YN6SVS7UQAZB42EDRGE
+    archive_payload_sha256: 66574f2531da85539b17465ceb3baa2ae7c11f165fc4346946465ad7ac75a10d
+    archive_payload_content_encoding: gzip
+    source_access_note: dhcs.ca.gov refuses unattended HTTP clients (an Incapsula challenge page of 212 bytes, also on its
+      wp-content paths; recorded since 2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of
+      the official PDF; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
+- source_id: us-ca-guidance-dhcs-acwdl-25-14
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'DHCS All County Welfare Directors Letter 25-14: reinstatement of the asset limit for Non-MAGI Medi-Cal programs
+    (AB 116)'
+  source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
+  download_url: https://web.archive.org/web/20260226021410id_/https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
+  source_format: pdf
+  source_as_of: '2026-02-26'
+  expression_date: '2025-06-30'
+  citation_path: us-ca/guidance/dhcs/acwdl/25-14
+  metadata:
+    primary_source: true
+    source_authority: California Department of Health Care Services (DHCS)
+    program: MEDICAID
+    document_subtype: medi-cal_eligibility_letter
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260226021410/https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
+    archive_timestamp: '20260226021410'
+    archive_payload_sha1_base32: BRMDJU7ABKUPJDSZLSVWQFOPH4TIKLE3
+    archive_payload_sha256: d667d7b810805674ebbe14e6f9897b33b52929d3cc2d7157011e8ffc941d28bb
+    archive_payload_content_encoding: gzip
+    source_access_note: dhcs.ca.gov refuses unattended HTTP clients (an Incapsula challenge page of 212 bytes, also on its
+      wp-content paths; recorded since 2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of
+      the official PDF; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
+- source_id: us-ca-guidance-dhcs-asset-limit-changes-non-magi-medi-cal
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'DHCS: Asset Limit Changes for Non-MAGI Medi-Cal'
+  source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
+  download_url: https://web.archive.org/web/20250903072929id_/https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
+  source_format: html
+  source_as_of: '2025-09-03'
+  expression_date: '2025-09-03'
+  citation_path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+  extraction:
+    html_content_selector: '#DeltaPlaceHolderMain'
+  metadata:
+    primary_source: true
+    source_authority: California Department of Health Care Services (DHCS)
+    program: MEDICAID
+    document_subtype: agency_program_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250903072929/https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
+    archive_timestamp: '20250903072929'
+    archive_payload_sha1_base32: PAOOUG6EHXHMRUISZDNF3ZXZ4BNROSKG
+    archive_payload_sha256: c4b891455c0f041dda7eb273b76b760d66cf6639046aff3361dfe78cae2ef750
+    archive_payload_content_encoding: gzip
+    source_access_note: dhcs.ca.gov refuses unattended HTTP clients (an Incapsula challenge page of 212 bytes, also on its
+      wp-content paths; recorded since 2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of
+      the official page; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date. The
+      newest captures (from 2025-10-14) show a 'Resource Has Moved' notice to a general help page; this is the newest capture
+      with the page's content.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
+- source_id: us-ca-guidance-dhcs-former-foster-youth
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+  source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
+  download_url: https://web.archive.org/web/20250316231500id_/https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
+  source_format: html
+  source_as_of: '2025-03-16'
+  expression_date: '2025-03-16'
+  citation_path: us-ca/guidance/dhcs/former-foster-youth
+  extraction:
+    html_content_selector: '#DeltaPlaceHolderMain'
+  metadata:
+    primary_source: true
+    source_authority: California Department of Health Care Services (DHCS)
+    program: MEDICAID
+    document_subtype: agency_program_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250316231500/https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
+    archive_timestamp: '20250316231500'
+    archive_payload_sha1_base32: XDPOQCKMNK2OABGP5OH6HEQLLSV3NTJ5
+    archive_payload_sha256: 91dc79a1a13640b04e25e380077192d9872ca7cee45b03f0b917fb911b4c9f1e
+    archive_payload_content_encoding: none
+    source_access_note: dhcs.ca.gov refuses unattended HTTP clients (an Incapsula challenge page of 212 bytes, also on its
+      wp-content paths; recorded since 2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of
+      the official page; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
+- source_id: us-ca-guidance-dhcs-working-disabled-program
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'DHCS: Working Disabled Program'
+  source_url: https://www.dhcs.ca.gov/services/working-disabled-program/
+  download_url: https://web.archive.org/web/20261018070054id_/https://www.dhcs.ca.gov/services/working-disabled-program/
+  source_format: html
+  source_as_of: '2026-10-18'
+  expression_date: '2026-10-18'
+  citation_path: us-ca/guidance/dhcs/working-disabled-program
+  extraction:
+    html_content_selector: main
+  metadata:
+    primary_source: true
+    source_authority: California Department of Health Care Services (DHCS)
+    program: MEDICAID
+    document_subtype: agency_program_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20261018070054/https://www.dhcs.ca.gov/services/working-disabled-program/
+    archive_timestamp: '20261018070054'
+    archive_payload_sha1_base32: MC7G5YPIW7EHCECJ43MJIGWT7LDM4ZEL
+    archive_payload_sha256: 587008ccb632546fb6df9a7bbe8b7df4e5de642eeba32b5c25e8f1d4350f5e25
+    archive_payload_content_encoding: none
+    source_access_note: dhcs.ca.gov refuses unattended HTTP clients (an Incapsula challenge page of 212 bytes, also on its
+      wp-content paths; recorded since 2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of
+      the official page; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.dhcs.ca.gov/services/working-disabled-program/

@@ -18128,58 +18128,6 @@ layers:
     - plan
     scope: in
     part: Assets
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    name: dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    name: California DHCS Former Foster Youth Program
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    sources:
-    - plan
-    scope: in
-    part: Household and eligibility
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    name: DHCS ACWDL 23-03, 2023 Federal Poverty Levels, Enclosure 3, Program Descriptions by FPL, "Above 266% to
-      322% FPL = County Children's Health Initiative Program (C-CHIP)"
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    sources:
-    - plan
-    scope: in
-    part: Income
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    name: dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://www.dhcs.ca.gov/services/working-disabled-program/
-    name: dhcs.ca.gov/services/working-disabled-program/
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/working-disabled-program/
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Household and eligibility
   - key: us-ca/form/official-forms/dhcs.ca.gov/formsandpubs/forms/forms/mced/mc-forms/mc250a-eng
     name: 'MC 250A: Application for Medi-Cal for Former Foster Care Youth (English)'
     layer: state
@@ -18205,6 +18153,15 @@ layers:
     - path: us-ca/guidance/dhcs/acwdl/20-10
       references: 1
       part: Income
+  - key: us-ca/guidance/dhcs/acwdl/23-03
+    name: 'DHCS All County Welfare Directors Letter 23-03: 2023 federal poverty levels for Medi-Cal programs'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/23-03
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
   - key: us-ca/guidance/dhcs/acwdl/25-01
     name: 'DHCS All County Welfare Directors Letter 25-01: 2025 Federal Poverty Levels (January 21, 2025)'
     layer: state
@@ -18214,6 +18171,46 @@ layers:
     - plan
     scope: in
     part: Income
+  - key: us-ca/guidance/dhcs/acwdl/25-14
+    name: 'DHCS All County Welfare Directors Letter 25-14: reinstatement of the asset limit for Non-MAGI Medi-Cal
+      programs (AB 116)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/25-14
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-ca/guidance/dhcs/acwdl/25-14
+      references: 1
+      part: Assets
+  - key: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    name: 'DHCS: Asset Limit Changes for Non-MAGI Medi-Cal'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+      references: 1
+      part: Assets
+  - key: us-ca/guidance/dhcs/former-foster-youth
+    name: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/former-foster-youth
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Household and eligibility
   - key: us-ca/guidance/dhcs/haccp/income-eligibility-comparison-chart-2025
     name: 'DHCS Income Eligibility Comparison Chart: Medi-Cal, HACCP and CCS eligibility by household size (2025
       FPL)'
@@ -18244,6 +18241,21 @@ layers:
     part: Household and eligibility
     cited:
     - path: us-ca/guidance/dhcs/magi-household-size-flowchart
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/guidance/dhcs/working-disabled-program
+    name: 'DHCS: Working Disabled Program'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/working-disabled-program
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/guidance/dhcs/working-disabled-program
       references: 1
       part: Household and eligibility
   - key: us-ca/policy/cms/chip-state-plan/spa/ca-24-0012/approval-package
@@ -18872,52 +18884,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    name: dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    name: California DHCS Former Foster Youth Program
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    name: DHCS ACWDL 23-03, 2023 Federal Poverty Levels, Enclosure 3, Program Descriptions by FPL, "Above 266% to
-      322% FPL = County Children's Health Initiative Program (C-CHIP)"
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    name: dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/working-disabled-program/
-    name: dhcs.ca.gov/services/working-disabled-program/
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/working-disabled-program/
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
   - key: us-ca/form/official-forms/dhcs.ca.gov/formsandpubs/forms/forms/mced/mc-forms/mc250a-eng
     name: 'MC 250A: Application for Medi-Cal for Former Foster Care Youth (English)'
     layer: state
@@ -18939,6 +18905,16 @@ layers:
     - screener
     - manifests/us-ca-health-w6-guidance.yaml
     scope: in
+  - key: us-ca/guidance/dhcs/acwdl/23-03
+    name: 'DHCS All County Welfare Directors Letter 23-03: 2023 federal poverty levels for Medi-Cal programs'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/23-03
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    - manifests/us-ca-tier1-core-programs-archive-guidance-2026-12-20.yaml
+    scope: in
   - key: us-ca/guidance/dhcs/acwdl/25-01
     name: 'DHCS All County Welfare Directors Letter 25-01: 2025 Federal Poverty Levels (January 21, 2025)'
     layer: state
@@ -18947,6 +18923,37 @@ layers:
     part: Income
     sources:
     - screener
+    scope: in
+  - key: us-ca/guidance/dhcs/acwdl/25-14
+    name: 'DHCS All County Welfare Directors Letter 25-14: reinstatement of the asset limit for Non-MAGI Medi-Cal
+      programs (AB 116)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/25-14
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    - manifests/us-ca-tier1-core-programs-archive-guidance-2026-12-20.yaml
+    scope: in
+  - key: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    name: 'DHCS: Asset Limit Changes for Non-MAGI Medi-Cal'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    - manifests/us-ca-tier1-core-programs-archive-guidance-2026-12-20.yaml
+    scope: in
+  - key: us-ca/guidance/dhcs/former-foster-youth
+    name: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/former-foster-youth
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-ca-tier1-core-programs-archive-guidance-2026-12-20.yaml
     scope: in
   - key: us-ca/guidance/dhcs/haccp/income-eligibility-comparison-chart-2025
     name: 'DHCS Income Eligibility Comparison Chart: Medi-Cal, HACCP and CCS eligibility by household size (2025
@@ -18969,6 +18976,15 @@ layers:
     sources:
     - screener
     - manifests/us-ca-health-w6-guidance.yaml
+    scope: in
+  - key: us-ca/guidance/dhcs/working-disabled-program
+    name: 'DHCS: Working Disabled Program'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/working-disabled-program
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
     scope: in
   - key: us-ca/policy/cms/chip-state-plan/spa/ca-24-0012/approval-package
     name: 'California CHIP SPA CA-24-0012: Approval Package (approved April 17, 2025, effective January 1, 2025)'

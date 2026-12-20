@@ -44858,16 +44858,6 @@ layers:
     references: 2
     scope: in
     part: Deductions
-  - key: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    name: otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
     name: otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
     layer: state
@@ -44958,6 +44948,20 @@ layers:
     references: 1
     scope: in
     part: Benefit amount
+  - key: us-ny/guidance/otda/adm/16-adm-06
+    name: OTDA Administrative Directive 16-ADM-06
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/16-adm-06
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ny/guidance/otda/adm/16-adm-06
+      references: 1
+      part: Income
   - key: us-ny/policy/otda/tanf-state-plan-2024-2026
     name: New York Temporary Assistance for Needy Families State Plan 2024-2026
     layer: state
@@ -44982,15 +44986,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    name: otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
     name: otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
     layer: state
@@ -45069,6 +45064,15 @@ layers:
     citation_path: null
     source_url: https://www.law.cornell.edu/regulations/new-york/18-NYCRR-352.3
     part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/16-adm-06
+    name: OTDA Administrative Directive 16-ADM-06
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/16-adm-06
+    source_url: null
+    part: Income
     sources:
     - screener
     scope: in

@@ -82264,16 +82264,20 @@ layers:
     part: Other
 - jurisdiction: us-ny
   screener:
-  - key: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    name: otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+  - key: us-ny/guidance/otda/adm/16-adm-06
+    name: OTDA Administrative Directive 16-ADM-06
     layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+    citation_path: us-ny/guidance/otda/adm/16-adm-06
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Household and eligibility
+    cited:
+    - path: us-ny/guidance/otda/adm/16-adm-06
+      references: 1
+      part: Household and eligibility
   - key: https://www.fns.usda.gov/sites/default/files/resource-files/ny-abawd-response-fy2024.pdf
     name: fns.usda.gov/sites/default/files/resource-files/ny-abawd-response-fy2024.pdf
     layer: state
@@ -82311,11 +82315,11 @@ layers:
     reason: 'Back-year table: not current law'
     part: Deductions
   full:
-  - key: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    name: otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+  - key: us-ny/guidance/otda/adm/16-adm-06
+    name: OTDA Administrative Directive 16-ADM-06
     layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+    citation_path: us-ny/guidance/otda/adm/16-adm-06
+    source_url: null
     part: Household and eligibility
     sources:
     - screener

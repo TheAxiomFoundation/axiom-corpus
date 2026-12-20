@@ -1,0 +1,33 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client: official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive
+documents:
+- source_id: us-ny-guidance-otda-adm-16-adm-06
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OTDA Administrative Directive 16-ADM-06
+  source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+  download_url: https://web.archive.org/web/20251031083322id_/https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '2016-06-10'
+  citation_path: us-ny/guidance/otda/adm/16-adm-06
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance (OTDA)
+    program: SNAP
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031083322/https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+    archive_timestamp: '20251031083322'
+    archive_payload_sha1_base32: VX2M3FU5B3BILDS3ARBB255QTRCQYO3R
+    archive_payload_sha256: a203e433a0cbc906ee4e3ca1baa93bbc43f80e9580946b61bfad9cf1ba77283e
+    archive_payload_content_encoding: none
+    source_access_note: otda.ny.gov refuses unattended HTTP clients (the connection is reset (F5/TSPD challenge); recorded
+      since 2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of the official PDF; the stored
+      payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
