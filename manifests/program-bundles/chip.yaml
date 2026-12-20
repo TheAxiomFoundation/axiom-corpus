@@ -7102,15 +7102,6 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    name: California DHCS Former Foster Youth Program
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    sources:
-    - plan
-    scope: in
-    part: Household and eligibility
   - key: us-ca/form/official-forms/dhcs.ca.gov/formsandpubs/forms/forms/mced/mc-forms/mc250a-eng
     name: 'MC 250A: Application for Medi-Cal for Former Foster Care Youth (English)'
     layer: state
@@ -7179,6 +7170,15 @@ layers:
     - plan
     scope: in
     part: Assets
+  - key: us-ca/guidance/dhcs/former-foster-youth
+    name: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/former-foster-youth
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Household and eligibility
   - key: us-ca/guidance/dhcs/haccp/income-eligibility-comparison-chart-2025
     name: 'DHCS Income Eligibility Comparison Chart: Medi-Cal, HACCP and CCS eligibility by household size (2025
       FPL)'
@@ -7799,15 +7799,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    name: California DHCS Former Foster Youth Program
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
   - key: us-ca/form/official-forms/dhcs.ca.gov/formsandpubs/forms/forms/mced/mc-forms/mc250a-eng
     name: 'MC 250A: Application for Medi-Cal for Former Foster Care Youth (English)'
     layer: state
@@ -7861,6 +7852,15 @@ layers:
     citation_path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
     source_url: null
     part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/guidance/dhcs/former-foster-youth
+    name: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/former-foster-youth
+    source_url: null
+    part: Household and eligibility
     sources:
     - screener
     scope: in
