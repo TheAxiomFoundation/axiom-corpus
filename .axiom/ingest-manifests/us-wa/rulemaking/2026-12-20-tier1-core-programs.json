@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/rulemaking/2026-12-20-tier1-core-programs.json",
+      "sha256": "5df2e6bb1d7446857ddf990995c6f6393523d2bd345d60364e518c80ce5fa4a5"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/rulemaking/2026-12-20-tier1-core-programs.json",
+      "sha256": "9e63b64fb95f6024f616104e3e7edfc3eb362fc0d4e8eb5bef2529425f1174ba"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/rulemaking/2026-12-20-tier1-core-programs.jsonl",
+      "sha256": "46d580ceacc9fe4c7088ff53065c5bb1ef85d0eb82eafbb5cb47dfe75774be46"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/rulemaking/2026-12-20-tier1-core-programs/official-documents/us-wa-rulemaking-wsr-26-19-077.html",
+      "sha256": "5fbf75eccfa18609d0793e52945b2f6cc58b67f0d1a8fd891bf9cb3aa0befa5f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "39cf034d4833ac9b5e8eddfe6bd51f1f9171dc5d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs --manifest manifests/us-wa-tier1-core-programs-rulemaking-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-20T22:00:11.819240+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "X/cgcpN/H++XWzZfhkJyj7uyKK95Brjk24PX705N0kN6qcK2nIUqGamNtk7AjquBAZDuWzyi1nzg2olcXr38AQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs"
+}

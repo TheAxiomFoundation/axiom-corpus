@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/guidance/2026-12-20-tier1-core-programs.json", "sha256": "121db2cb285cda8a51550c50ce5b4a58c71d07741b13eb0ccfd600d5f6c59d7f", "size": 330},
+    {"path": "data/corpus/inventory/us-de/guidance/2026-12-20-tier1-core-programs.json", "sha256": "97f1740ad60a7a3f98cde50b3fe586b58ab9685846eb82b21339ed00a0e70552", "size": 6484},
+    {"path": "data/corpus/provisions/us-de/guidance/2026-12-20-tier1-core-programs.jsonl", "sha256": "73b2ccd9dcf06c4ab0bf034ed240fc65ab6c6035dc8af9e4552fe2b8e5acfc31", "size": 17920},
+    {"path": "data/corpus/sources/us-de/guidance/2026-12-20-tier1-core-programs/official-documents/us-de-guidance-dmma-dhcp.html", "sha256": "8f8b22f22ac6c3a09e9dd5e8198772f932b3dcfec7185d01bdfbf7b11084d7b2", "size": 318748}
+  ]
+}

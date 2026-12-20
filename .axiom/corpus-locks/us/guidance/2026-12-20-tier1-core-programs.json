@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-20-tier1-core-programs.json", "sha256": "e7c42074379e0d21ccaeb5c6a8a025ab42ca538663900279033e14bb03d9069b", "size": 333},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-20-tier1-core-programs.json", "sha256": "872ded90352f718c3644024ba2e035eb0268d597d5ac878ee1db17149e0b82bb", "size": 146642},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-20-tier1-core-programs.jsonl", "sha256": "adf6241395db7763a5c8029bdf0631c68ccc9be31e681bd5e64e87e40425c707", "size": 473115},
+    {"path": "data/corpus/sources/us/guidance/2026-12-20-tier1-core-programs/official-documents/us-guidance-doe-home-energy-rebates-program-requirements-2024-12.pdf", "sha256": "17c7aa0268a2e604f3441dacbc18991ae6c96b3a8b1e0b119d85720a54a64043", "size": 1164523}
+  ]
+}

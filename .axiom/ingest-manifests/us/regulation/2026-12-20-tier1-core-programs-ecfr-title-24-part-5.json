@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-5.json",
+      "sha256": "99d38bc1a8c47347618237a98df83c93354f1a85e5192f11fb63a915d9f18073"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-5.json",
+      "sha256": "b92d67db8ec9657649c17a5df13f5b81a8aac406105acb1891b17f01da825779"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-5.jsonl",
+      "sha256": "0ec43171e7146f4ac993140dfef9fca318ff92b89f5ad5655dd47f97c32a026d"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-5/ecfr/title-24-part-5.xml",
+      "sha256": "6ab0f5098cd4490172c85f21576fd90159f0e38ef880aa3ed15163677c9d38f1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "39cf034d4833ac9b5e8eddfe6bd51f1f9171dc5d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest inventory-ecfr --base data/corpus --version 2026-12-20-tier1-core-programs-ecfr --as-of 2026-12-16 --only-title 24 --only-part 5 --section 5.632 && uv run axiom-corpus-ingest extract-ecfr --base data/corpus --version 2026-12-20-tier1-core-programs-ecfr --as-of 2026-12-16 --expression-date 2026-12-16 --only-title 24 --only-part 5 --section 5.632 --workers 2"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T22:00:23.980808+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "u8MrrsKZyVgwDT4bgKD8f3BR7BICV7yi91hCpSF+UUC8pvw0sLNgjAHE/3+fMxEuuYUzRcgrz1G7mC2EcjYSCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-ecfr-title-24-part-5"
+}
