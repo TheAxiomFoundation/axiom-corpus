@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-us-or-chapter-657",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/statute/2026-11-24-ui-benefits-statute-us-or-chapter-657.json", "sha256": "d18a533af61096a34f8afa11621235f67bc782160ac9ea3f6599ec5f19ebf222", "size": 353},
+    {"path": "data/corpus/inventory/us-or/statute/2026-11-24-ui-benefits-statute-us-or-chapter-657.json", "sha256": "6540ecb90b5c0f6670fda1d983ade8db5eae80cd5312a9bab3b20e8d247092c2", "size": 300201},
+    {"path": "data/corpus/provisions/us-or/statute/2026-11-24-ui-benefits-statute-us-or-chapter-657.jsonl", "sha256": "be0dbf5f04675eb62db2ae029d4f6ba168ec4e16ed2b0113d914ec4ae99256da", "size": 758490},
+    {"path": "data/corpus/sources/us-or/statute/2026-11-24-ui-benefits-statute-us-or-chapter-657/oregon-ors-html/ORS.aspx", "sha256": "b43a00ebdc59bbfc9d188d9835f307cf137e796eb4fd613c62f0b3149f42501e", "size": 287973},
+    {"path": "data/corpus/sources/us-or/statute/2026-11-24-ui-benefits-statute-us-or-chapter-657/oregon-ors-html/ors657.html", "sha256": "fc03e9a3e03f17694449b81d342645fe18cd065442f318621c4543758fe76f14", "size": 966016}
+  ]
+}

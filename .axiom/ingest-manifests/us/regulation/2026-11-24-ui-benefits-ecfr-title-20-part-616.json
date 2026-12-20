@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-616.json",
+      "sha256": "7db2df09fafcefad379b6a8ae37a3960acf818c818d1ad30b701f1539c34153a"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-616.json",
+      "sha256": "39ec1bb366e857bc3695dafe09f383e75cd5cfa9dc7f36292005e528e13256eb"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-616.jsonl",
+      "sha256": "024b64867b92f8fd11729f04ed1435c3c723b880bc0f53b97ac6abf5128928c7"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-616/ecfr/title-20-part-616.xml",
+      "sha256": "eb43cc7d05bfa552c8e4b1a9cb9d8ce0b33e097dbce0ecdd82a7cc3cc5ecb265"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-616/ecfr/title-20.structure.json",
+      "sha256": "006cf7fcf520fdf601b47c46c1f62c178f70120acd8a070c136d743192b2ea87"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0870a9100cd3a663f07cad57387635f2ff061d60",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 11,
+    "missing_count": 0,
+    "provision_count": 11,
+    "source_count": 11
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:11:14.540012+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "UQvnUV39qyax00//fnfP+asJKJX26igwpT7xybdyjU8HIWj7y/a6C9DHkPp5OZIN68wGQz5m74ZePj5DKuhLBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-ecfr-title-20-part-616"
+}
