@@ -44,7 +44,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 9
-      state: 378
+      state: 389
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -60,7 +60,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 74
-      state: 987
+      state: 1027
 layers:
 - jurisdiction: us
   screener:
@@ -227,17 +227,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Income
-  - key: https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf
-    name: acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf
-    layer: federal
-    citation_path: null
-    source_url: https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Income
   - key: https://acf.gov/sites/default/files/documents/ocs/comm_liheap_im2002smiattachment_fy2021.pdf
     name: acf.gov/sites/default/files/documents/ocs/comm_liheap_im2002smiattachment_fy2021.pdf
     layer: federal
@@ -375,6 +364,17 @@ layers:
     layer: federal
     citation_path: null
     source_url: https://www.govinfo.gov/content/pkg/FR-2016-08-23/pdf/2016-19922.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us/guidance/acf/ocs/liheap-im/2025-02/attachment-4
+    name: 'LIHEAP IM 2025-02 Attachment 4: FFY 2025 state median income table'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-im/2025-02/attachment-4
+    source_url: null
     sources:
     - policyengine-references
     references: 1
@@ -1127,6 +1127,26 @@ layers:
     - screener
     - manifests/us-al-tanf-ccdf-w6-docs.yaml
     scope: in
+  - key: us-al/policy/dhr/ccdf/child-care-fact-sheet-2026-01
+    name: Alabama DHR Child Care Subsidy Program Fact Sheet, January 2026
+    layer: state
+    citation_path: us-al/policy/dhr/ccdf/child-care-fact-sheet-2026-01
+    source_url: https://dhr.alabama.gov/wp-content/uploads/2025/12/CHILD-CARE-FACT-SHEET-Jan2026.pdf
+    sources:
+    - manifests/us-al-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-al-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
+  - key: us-al/policy/dhr/ccdf/child-care-fact-sheet-2026-06
+    name: Alabama DHR Child Care Subsidy Program Fact Sheet, June 2026
+    layer: state
+    citation_path: us-al/policy/dhr/ccdf/child-care-fact-sheet-2026-06
+    source_url: https://dhr.alabama.gov/wp-content/uploads/2026/06/CHILD-CARE-FACT-SHEET-Jun2026-1.pdf
+    sources:
+    - manifests/us-al-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-al-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
   - key: us-al/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Alabama CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
     layer: state
@@ -1547,26 +1567,34 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://www.cde.ca.gov/sp/cd/ci/mb2505.asp
-    name: cde.ca.gov/sp/cd/ci/mb2505.asp
+  - key: us-ca/guidance/cde/mb2603
+    name: MB 26-03 FY2026-27
     layer: state
-    citation_path: null
-    source_url: https://www.cde.ca.gov/sp/cd/ci/mb2505.asp
+    citation_path: us-ca/guidance/cde/mb2603
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Income
-  - key: https://www.law.cornell.edu/regulations/california/5-CCR-18078
-    name: law.cornell.edu/regulations/california/5-CCR-18078
+    cited:
+    - path: us-ca/guidance/cde/mb2603
+      references: 1
+      part: Income
+  - key: us-ca/regulation/5-ccr/18078
+    name: 5 CCR § 18078. Definitions.
     layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/california/5-CCR-18078
+    citation_path: us-ca/regulation/5-ccr/18078
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Income
+    cited:
+    - path: us-ca/regulation/5-ccr/18078
+      references: 1
+      part: Income
   - key: us-ca/statute/wic/10271
     name: us-ca/statute/wic/10271
     layer: state
@@ -1656,20 +1684,20 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.cde.ca.gov/sp/cd/ci/mb2505.asp
-    name: cde.ca.gov/sp/cd/ci/mb2505.asp
+  - key: us-ca/guidance/cde/mb2603
+    name: MB 26-03 FY2026-27
     layer: state
-    citation_path: null
-    source_url: https://www.cde.ca.gov/sp/cd/ci/mb2505.asp
+    citation_path: us-ca/guidance/cde/mb2603
+    source_url: null
     part: Income
     sources:
     - screener
     scope: in
-  - key: https://www.law.cornell.edu/regulations/california/5-CCR-18078
-    name: law.cornell.edu/regulations/california/5-CCR-18078
+  - key: us-ca/regulation/5-ccr/18078
+    name: 5 CCR § 18078. Definitions.
     layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/california/5-CCR-18078
+    citation_path: us-ca/regulation/5-ccr/18078
+    source_url: null
     part: Income
     sources:
     - screener
@@ -2168,6 +2196,7 @@ layers:
     part: Benefit amount
     sources:
     - screener
+    - manifests/us-co-ccap-8-ccr-1403-1-rv12754.yaml
     - manifests/us-co-ccap-8-ccr-1403-1.yaml
     scope: in
   - key: us-co/regulation/8-ccr-1403-1-eff-2026-08-14
@@ -2371,10 +2400,10 @@ layers:
     - path: us-ct/regulation/rcsa/17b/17b-749/17b-749-13
       references: 1
       part: Benefit amount
-  - key: us-ct/statute/chapter-319t
-    name: us-ct/statute/chapter-319t
+  - key: us-ct/statute/17b-190
+    name: us-ct/statute/17b-190
     layer: state
-    citation_path: us-ct/statute/chapter-319t
+    citation_path: us-ct/statute/17b-190
     source_url: null
     sources:
     - policyengine-references
@@ -2382,7 +2411,161 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-ct/statute/chapter-319t
+    - path: us-ct/statute/17b-190
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-191
+    name: us-ct/statute/17b-191
+    layer: state
+    citation_path: us-ct/statute/17b-191
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-191
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-192
+    name: us-ct/statute/17b-192
+    layer: state
+    citation_path: us-ct/statute/17b-192
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-192
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-193
+    name: us-ct/statute/17b-193
+    layer: state
+    citation_path: us-ct/statute/17b-193
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-193
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-194
+    name: us-ct/statute/17b-194
+    layer: state
+    citation_path: us-ct/statute/17b-194
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-194
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-195
+    name: us-ct/statute/17b-195
+    layer: state
+    citation_path: us-ct/statute/17b-195
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-195
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-196
+    name: us-ct/statute/17b-196
+    layer: state
+    citation_path: us-ct/statute/17b-196
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-196
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-197
+    name: us-ct/statute/17b-197
+    layer: state
+    citation_path: us-ct/statute/17b-197
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-197
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-198
+    name: us-ct/statute/17b-198
+    layer: state
+    citation_path: us-ct/statute/17b-198
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-198
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-199
+    name: us-ct/statute/17b-199
+    layer: state
+    citation_path: us-ct/statute/17b-199
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-199
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-200
+    name: us-ct/statute/17b-200
+    layer: state
+    citation_path: us-ct/statute/17b-200
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-200
+      references: 1
+      part: Household and eligibility
+  - key: us-ct/statute/17b-201-to-17b-219
+    name: us-ct/statute/17b-201-to-17b-219
+    layer: state
+    citation_path: us-ct/statute/17b-201-to-17b-219
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ct/statute/17b-201-to-17b-219
       references: 1
       part: Household and eligibility
   - key: https://www.ctoec.org/forms-documents/c4k-annual-state-median-incomes-transmittal-fy-2025.pdf
@@ -2528,10 +2711,109 @@ layers:
     - screener
     - manifests/us-ct-tanf-ccdf-w6-rules.yaml
     scope: in
-  - key: us-ct/statute/chapter-319t
-    name: us-ct/statute/chapter-319t
+  - key: us-ct/statute/17b-190
+    name: us-ct/statute/17b-190
     layer: state
-    citation_path: us-ct/statute/chapter-319t
+    citation_path: us-ct/statute/17b-190
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-191
+    name: us-ct/statute/17b-191
+    layer: state
+    citation_path: us-ct/statute/17b-191
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-192
+    name: us-ct/statute/17b-192
+    layer: state
+    citation_path: us-ct/statute/17b-192
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-193
+    name: us-ct/statute/17b-193
+    layer: state
+    citation_path: us-ct/statute/17b-193
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-194
+    name: us-ct/statute/17b-194
+    layer: state
+    citation_path: us-ct/statute/17b-194
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-195
+    name: us-ct/statute/17b-195
+    layer: state
+    citation_path: us-ct/statute/17b-195
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-196
+    name: us-ct/statute/17b-196
+    layer: state
+    citation_path: us-ct/statute/17b-196
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-197
+    name: us-ct/statute/17b-197
+    layer: state
+    citation_path: us-ct/statute/17b-197
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-198
+    name: us-ct/statute/17b-198
+    layer: state
+    citation_path: us-ct/statute/17b-198
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-199
+    name: us-ct/statute/17b-199
+    layer: state
+    citation_path: us-ct/statute/17b-199
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-200
+    name: us-ct/statute/17b-200
+    layer: state
+    citation_path: us-ct/statute/17b-200
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ct/statute/17b-201-to-17b-219
+    name: us-ct/statute/17b-201-to-17b-219
+    layer: state
+    citation_path: us-ct/statute/17b-201-to-17b-219
     source_url: null
     part: Household and eligibility
     sources:
@@ -2897,7 +3179,7 @@ layers:
 - jurisdiction: us-ga
   screener:
   - key: us-ga/manual/decal/caps/appendix-a-income-limits
-    name: Georgia CAPS Appendix A - Maximum Income Limits by Family Size
+    name: Georgia CAPS Appendix A - Maximum Income Limits by Family Size (effective October 5, 2026)
     layer: state
     citation_path: us-ga/manual/decal/caps/appendix-a-income-limits
     source_url: null
@@ -2953,7 +3235,7 @@ layers:
       references: 5
       part: Benefit amount
   - key: us-ga/manual/decal/caps/policy-manual
-    name: Georgia CAPS Policy Manual
+    name: Georgia CAPS Policy Manual (revision effective October 5, 2026)
     layer: state
     citation_path: us-ga/manual/decal/caps/policy-manual
     source_url: null
@@ -2968,14 +3250,14 @@ layers:
       part: Household and eligibility
   full:
   - key: us-ga/manual/decal/caps/appendix-a-income-limits
-    name: Georgia CAPS Appendix A - Maximum Income Limits by Family Size
+    name: Georgia CAPS Appendix A - Maximum Income Limits by Family Size (effective October 5, 2026)
     layer: state
     citation_path: us-ga/manual/decal/caps/appendix-a-income-limits
     source_url: null
     part: Income
     sources:
     - screener
-    - manifests/us-ga-caps-manual.yaml
+    - manifests/us-ga-caps-manual-2026-10-05.yaml
     scope: in
   - key: us-ga/manual/decal/caps/appendix-c-reimbursement-rates
     name: Georgia CAPS Appendix C - Reimbursement Rates
@@ -3008,15 +3290,45 @@ layers:
     - manifests/us-ga-caps-manual.yaml
     scope: in
   - key: us-ga/manual/decal/caps/policy-manual
-    name: Georgia CAPS Policy Manual
+    name: Georgia CAPS Policy Manual (revision effective October 5, 2026)
     layer: state
     citation_path: us-ga/manual/decal/caps/policy-manual
     source_url: null
     part: Household and eligibility
     sources:
     - screener
-    - manifests/us-ga-caps-manual.yaml
+    - manifests/us-ga-caps-manual-2026-10-05.yaml
     scope: in
+  - key: us-ga/policy/decal/caps/funding-restrictions-qa-2016
+    name: Questions about Georgia's Childcare and Parent Services (CAPS) Funding Restrictions
+    layer: state
+    citation_path: us-ga/policy/decal/caps/funding-restrictions-qa-2016
+    source_url: https://www.decal.ga.gov/documents/attachments/fundingrestrictionsqa.pdf
+    sources:
+    - manifests/us-ga-caps-notices-2026-11.yaml
+    manifest: manifests/us-ga-caps-notices-2026-11.yaml
+    scope: in
+    part: Other
+  - key: us-ga/policy/decal/caps/provider-letter-2018-06-18
+    name: 'DECAL letter to CAPS child care providers: Important Updates to CAPS Income Limits, June 18, 2018'
+    layer: state
+    citation_path: us-ga/policy/decal/caps/provider-letter-2018-06-18
+    source_url: https://caps.decal.ga.gov/assets/downloads/CAPS_Letter_from_Elisabetta_Kasfir_6-18-2018.pdf
+    sources:
+    - manifests/us-ga-caps-notices-2026-11.yaml
+    manifest: manifests/us-ga-caps-notices-2026-11.yaml
+    scope: in
+    part: Other
+  - key: us-ga/policy/decal/caps/policy-webinar-2019-07
+    name: CAPS Policy Updates webinar for child care providers, July 2019
+    layer: state
+    citation_path: us-ga/policy/decal/caps/policy-webinar-2019-07
+    source_url: http://caps.decal.ga.gov/Assets/downloads/CAPS_Policy_Webinar_for_Child_Care_Providers_7-10-19.pdf
+    sources:
+    - manifests/us-ga-caps-notices-2026-11.yaml
+    manifest: manifests/us-ga-caps-notices-2026-11.yaml
+    scope: in
+    part: Other
   - key: us-ga/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Georgia CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
     layer: state
@@ -3274,6 +3586,26 @@ layers:
     - screener
     - manifests/us-id-ccdf-subsidy-rules.yaml
     scope: in
+  - key: us-id/policy/dhw/ccdf/iccp-applications-resume-2025-01-13
+    name: 'Idaho DHW news release: DHW will resume applications for the Idaho Child Care Program in January'
+    layer: state
+    citation_path: us-id/policy/dhw/ccdf/iccp-applications-resume-2025-01-13
+    source_url: https://healthandwelfare.idaho.gov/news/dhw-will-resume-applications-idaho-child-care-program-january
+    sources:
+    - manifests/us-id-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-id-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
+  - key: us-id/policy/dhw/ccdf/apply-for-child-care
+    name: 'Idaho DHW: Apply for Child Care (application income chart)'
+    layer: state
+    citation_path: us-id/policy/dhw/ccdf/apply-for-child-care
+    source_url: https://healthandwelfare.idaho.gov/services-programs/children-families/apply-child-care
+    sources:
+    - manifests/us-id-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-id-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
   - key: us-id/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Idaho CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
     layer: state
@@ -3944,6 +4276,16 @@ layers:
     - screener
     - manifests/us-in-tanf-ccdf-w6-docs.yaml
     scope: in
+  - key: us-in/policy/fssa/oecosl/ccdf-plan-fy2025-2027-amendment-2
+    name: Indiana CCDF State Plan FFY 2025-2027, Amendment 2 (ACF-118)
+    layer: state
+    citation_path: us-in/policy/fssa/oecosl/ccdf-plan-fy2025-2027-amendment-2
+    source_url: https://www.in.gov/dA/6307709ae5/ACF-118CCDFFFY2025-2027IndianaAmendment.pdf?language_id=1
+    sources:
+    - manifests/us-in-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-in-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
   - key: us-in/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Indiana CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
     layer: state
@@ -3954,6 +4296,16 @@ layers:
     manifest: manifests/us-in-ccdf-state-plan-appendix-fy2025-2027.yaml
     scope: in
     part: Household and eligibility
+  - key: us-in/policy/acf/ccdf-plan/fy2025-2027
+    name: Indiana CCDF Plan, FFY 2025-2027
+    layer: state
+    citation_path: us-in/policy/acf/ccdf-plan/fy2025-2027
+    source_url: https://www.in.gov/fssa/uploads/ACF-118-CCDF-FY2025-2027-IN-Amend3.pdf
+    sources:
+    - manifests/us-in-ccdf-state-plan-fy2025-2027.yaml
+    manifest: manifests/us-in-ccdf-state-plan-fy2025-2027.yaml
+    scope: in
+    part: Other
   - key: us-in/policy/dcs/tanf/16.02-assistance-for-unlicensed-relative-placements-archived
     name: 'Indiana Family and Social Services Administration: DCS CW Manual/Chapter 16 Section 2: Assistance for
       Unlicensed Relative Placements 1 of 9 INDIANA DEPARTMENT'
@@ -6451,6 +6803,20 @@ layers:
     references: 1
     scope: in
     part: Income
+  - key: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06
+    name: consolidated policies 5/6/2026
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 6
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06
+      references: 6
+      part: Household and eligibility
   - key: us-ma/policy/eec/ccdf/board-vote-improves-access-to-ccfa
     name: 'Massachusetts EEC news: Board of Early Education and Care vote improves access to child care financial
       assistance'
@@ -6466,20 +6832,6 @@ layers:
     - path: us-ma/policy/eec/ccdf/board-vote-improves-access-to-ccfa
       references: 1
       part: Income
-  - key: us-ma/policy/eec/ccdf/eec-ccfa-2026-04-income-eligible-consolidated-policies-2026-05-06
-    name: 'Massachusetts EEC: CCFA 2026-04 Income Eligible Consolidated Policies (May 6, 2026)'
-    layer: state
-    citation_path: us-ma/policy/eec/ccdf/eec-ccfa-2026-04-income-eligible-consolidated-policies-2026-05-06
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 6
-    scope: in
-    part: Household and eligibility
-    cited:
-    - path: us-ma/policy/eec/ccdf/eec-ccfa-2026-04-income-eligible-consolidated-policies-2026-05-06
-      references: 6
-      part: Household and eligibility
   - key: us-ma/policy/eec/ccdf/financial-assistance-policy-guide-2022-02-01
     name: 'Massachusetts EEC: Financial Assistance Policy Guide (February 1, 2022)'
     layer: state
@@ -6595,61 +6947,6 @@ layers:
     - path: us-ma/regulation/eec/606-cmr/7
       references: 1
       part: Household and eligibility
-  - key: https://www.mass.gov/doc/december-2025-ccfa-policy-and-procedure-slides/download
-    name: mass.gov/doc/december-2025-ccfa-policy-and-procedure-slides/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/december-2025-ccfa-policy-and-procedure-slides/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Income
-  - key: https://www.mass.gov/doc/eecccfa-26-02center-based-fy26-rate-increaseadvisory/download
-    name: mass.gov/doc/eecccfa-26-02center-based-fy26-rate-increaseadvisory/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/eecccfa-26-02center-based-fy26-rate-increaseadvisory/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Benefit amount
-  - key: https://www.mass.gov/doc/eecccfa-26-03fcc-fy26-rate-increaseadvisory/download
-    name: mass.gov/doc/eecccfa-26-03fcc-fy26-rate-increaseadvisory/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/eecccfa-26-03fcc-fy26-rate-increaseadvisory/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Benefit amount
-  - key: https://www.mass.gov/doc/eecfy26-rate-increase-chart/download
-    name: mass.gov/doc/eecfy26-rate-increase-chart/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/eecfy26-rate-increase-chart/download
-    sources:
-    - policyengine-references
-    references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Benefit amount
-  - key: https://www.mass.gov/doc/eecfy26-rate-increase-rate-chart/download
-    name: mass.gov/doc/eecfy26-rate-increase-rate-chart/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/eecfy26-rate-increase-rate-chart/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Benefit amount
   - key: https://www.mass.gov/doc/fiscal-year-2024-child-care-financial-assistance-daily-reimbursement-rates/download
     name: mass.gov/doc/fiscal-year-2024-child-care-financial-assistance-daily-reimbursement-rates/do
     layer: state
@@ -6669,17 +6966,6 @@ layers:
     sources:
     - policyengine-references
     references: 4
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Benefit amount
-  - key: https://www.mass.gov/doc/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates/download
-    name: mass.gov/doc/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates/downl
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates/download
-    sources:
-    - policyengine-references
-    references: 1
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Benefit amount
@@ -6705,22 +6991,88 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Benefit amount
-  - key: https://www.mass.gov/doc/parent-fee-chart-fy2025/download
-    name: mass.gov/doc/parent-fee-chart-fy2025/download
+  - key: us-ma/guidance/mass-gov/december-2025-ccfa-policy-and-procedure-slides
+    name: EEC CCFA policy and procedure slides, December 2025
     layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/parent-fee-chart-fy2025/download
+    citation_path: us-ma/guidance/mass-gov/december-2025-ccfa-policy-and-procedure-slides
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us-ma/guidance/mass-gov/eec-parent-fee-chart-fy2026
+    name: MA EEC parent fee chart (same slug now titled FY2026, updated 10/1/2025)
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/eec-parent-fee-chart-fy2026
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Benefit amount
-  - key: https://www.mass.gov/doc/parent-fee-chart-fy2026/download
-    name: mass.gov/doc/parent-fee-chart-fy2026/download
+  - key: us-ma/guidance/mass-gov/eecccfa-26-02center-based-fy26-rate-increaseadvisory
+    name: 'EEC CCFA 26-02: center-based FY26 rate increase advisory'
     layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/parent-fee-chart-fy2026/download
+    citation_path: us-ma/guidance/mass-gov/eecccfa-26-02center-based-fy26-rate-increaseadvisory
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-ma/guidance/mass-gov/eecccfa-26-03fcc-fy26-rate-increaseadvisory
+    name: 'EEC CCFA 26-03: family child care FY26 rate increase advisory'
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/eecccfa-26-03fcc-fy26-rate-increaseadvisory
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-ma/guidance/mass-gov/eecfy26-rate-increase-chart
+    name: EEC FY26 rate increase chart
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/eecfy26-rate-increase-chart
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-ma/guidance/mass-gov/eecfy26-rate-increase-rate-chart
+    name: EEC FY26 rate increase rate chart
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/eecfy26-rate-increase-rate-chart
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-ma/guidance/mass-gov/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates
+    name: EEC motion to approve FY27 rate increases to informal child care rates
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-ma/guidance/mass-gov/parent-fee-chart-fy2026
+    name: EEC parent fee chart FY2026
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/parent-fee-chart-fy2026
+    source_url: null
     sources:
     - policyengine-references
     references: 1
@@ -6737,6 +7089,15 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06
+    name: consolidated policies 5/6/2026
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
   - key: us-ma/policy/eec/ccdf/board-vote-improves-access-to-ccfa
     name: 'Massachusetts EEC news: Board of Early Education and Care vote improves access to child care financial
       assistance'
@@ -6744,16 +7105,6 @@ layers:
     citation_path: us-ma/policy/eec/ccdf/board-vote-improves-access-to-ccfa
     source_url: null
     part: Income
-    sources:
-    - screener
-    - manifests/us-ma-tanf-ccdf-w6-docs.yaml
-    scope: in
-  - key: us-ma/policy/eec/ccdf/eec-ccfa-2026-04-income-eligible-consolidated-policies-2026-05-06
-    name: 'Massachusetts EEC: CCFA 2026-04 Income Eligible Consolidated Policies (May 6, 2026)'
-    layer: state
-    citation_path: us-ma/policy/eec/ccdf/eec-ccfa-2026-04-income-eligible-consolidated-policies-2026-05-06
-    source_url: null
-    part: Household and eligibility
     sources:
     - screener
     - manifests/us-ma-tanf-ccdf-w6-docs.yaml
@@ -6881,6 +7232,38 @@ layers:
     manifest: manifests/us-ma-ccdf-state-plan-fy2025-2027.yaml
     scope: in
     part: Other
+  - key: us-ma/guidance/mass-gov/eecccfa-26-03fcc-fy26-rate-increaseadvisory
+    name: 'EEC CCFA 26-03: family child care FY26 rate increase advisory'
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/eecccfa-26-03fcc-fy26-rate-increaseadvisory
+    source_url: https://www.mass.gov/doc/eecccfa-26-03fcc-fy26-rate-increaseadvisory/download
+    sources:
+    - manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-ma/guidance/mass-gov/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates
+    name: EEC motion to approve FY27 rate increases to informal child care rates
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates
+    source_url: https://www.mass.gov/doc/fy26-motion-to-approve-fy27-rate-increases-to-informal-child-care-rates/download
+    sources:
+    - manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-ma/policy/eec/ccdf/eec-ccfa-2026-04-income-eligible-consolidated-policies-2026-05-06
+    name: 'Massachusetts EEC: CCFA 2026-04 Income Eligible Consolidated Policies (May 6, 2026)'
+    layer: state
+    citation_path: us-ma/policy/eec/ccdf/eec-ccfa-2026-04-income-eligible-consolidated-policies-2026-05-06
+    source_url: https://www.mass.gov/doc/eec-ccfa-2026-04-income-eligible-consolidated-policies-may-6-2026/download
+    sources:
+    - manifests/us-ma-tanf-ccdf-w6-docs.yaml
+    manifest: manifests/us-ma-tanf-ccdf-w6-docs.yaml
+    scope: in
+    part: Household and eligibility
 - jurisdiction: us-mi
   screener:
   - key: us-mi/manual/mdhhs/bridges/bem/205
@@ -7154,16 +7537,6 @@ layers:
     part: Benefit amount
 - jurisdiction: us-mn
   screener:
-  - key: https://www.revisor.mn.gov/statutes/cite/256P.06
-    name: revisor.mn.gov/statutes/cite/256P.06
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/256P.06
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: us-mn/manual/dhs/ccap-policy-manual-2023-07
     name: 'Minnesota Department of Human Services: CCAP Policy Manual July 2023'
     layer: state
@@ -7347,16 +7720,21 @@ layers:
     - path: us-mn/statute/142E.17
       references: 1
       part: Benefit amount
-  full:
-  - key: https://www.revisor.mn.gov/statutes/cite/256P.06
-    name: revisor.mn.gov/statutes/cite/256P.06
+  - key: us-mn/statute/256P.06
+    name: us-mn/statute/256P.06
     layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/256P.06
-    part: Income
+    citation_path: us-mn/statute/256P.06
+    source_url: null
     sources:
-    - screener
+    - policyengine-references
+    references: 1
     scope: in
+    part: Income
+    cited:
+    - path: us-mn/statute/256P.06
+      references: 1
+      part: Income
+  full:
   - key: us-mn/manual/dhs/ccap-policy-manual-2023-07
     name: 'Minnesota Department of Human Services: CCAP Policy Manual July 2023'
     layer: state
@@ -7487,6 +7865,15 @@ layers:
     sources:
     - screener
     - manifests/us-mn-tanf-ccdf-w6-statutes.yaml
+    scope: in
+  - key: us-mn/statute/256P.06
+    name: us-mn/statute/256P.06
+    layer: state
+    citation_path: us-mn/statute/256P.06
+    source_url: null
+    part: Income
+    sources:
+    - screener
     scope: in
   - key: us-mn/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Minnesota CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
@@ -7932,6 +8319,17 @@ layers:
     - screener
     - manifests/us-mo-tanf-ccdf-w6-rules.yaml
     scope: in
+  - key: us-mo/policy/dese/ccdf/income-eligibility-table-2026-07
+    name: Missouri DESE November 2025 Child Care Eligibility Income Guidelines and Sliding Fee Chart, updated July
+      1, 2026
+    layer: state
+    citation_path: us-mo/policy/dese/ccdf/income-eligibility-table-2026-07
+    source_url: https://dese.mo.gov/sites/g/files/zuston521/files/media/pdf/2026/07/Income%20Elig%20_Updated%206.29.26.pdf
+    sources:
+    - manifests/us-mo-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-mo-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Income
   - key: us-mo/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Missouri CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
     layer: state
@@ -8243,6 +8641,26 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-mt/policy/lfd/child-care-overview-2024-06
+    name: 'Montana Legislative Fiscal Division: Child Care Overview, June 2024'
+    layer: state
+    citation_path: us-mt/policy/lfd/child-care-overview-2024-06
+    source_url: https://leg.mt.gov/content/Publications/fiscal/2025-Biennium/Special-Topics/Childcare/Childcare-Overview-LEG-Days-June2024.pdf
+    sources:
+    - manifests/us-mt-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-mt-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
+  - key: us-mt/statute/52-2-715
+    name: MCA 52-2-715, Family income eligibility requirements (Montana Code Annotated 2025)
+    layer: state
+    citation_path: us-mt/statute/52-2-715
+    source_url: https://mca.legmt.gov/bills/mca/title_0520/chapter_0020/part_0070/section_0150/0520-0020-0070-0150.html
+    sources:
+    - manifests/us-mt-ccdf-income-limits-statute-2026-11.yaml
+    manifest: manifests/us-mt-ccdf-income-limits-statute-2026-11.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-mt/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Montana CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
     layer: state
@@ -8891,6 +9309,59 @@ layers:
     - screener
     - manifests/us-nv-tanf-ccdf-w6-policy.yaml
     scope: in
+  - key: us-nv/policy/ccdf/policy-transmittals/ccdp-annual-income-changes-2026
+    name: 'Nevada Division of Social Services Policy Transmittal CC PT XX-27: annual changes to the Child Care and
+      Development Program, October 1, 2026'
+    layer: state
+    citation_path: us-nv/policy/ccdf/policy-transmittals/ccdp-annual-income-changes-2026
+    source_url: https://prod.dss.nv.gov/siteassets/dwss.nv.gov/ccdp-annual-income-changes-2026_1.pdf
+    sources:
+    - manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Income
+  - key: us-nv/policy/ccdf/state-plan/ffy2022-2024-draft
+    name: Nevada CCDF State Plan FFY 2022-2024, preprint draft
+    layer: state
+    citation_path: us-nv/policy/ccdf/state-plan/ffy2022-2024-draft
+    source_url: https://dwss.nv.gov/uploadedFiles/dwssnvgov/content/Home/Features/2022-2024%20Child%20Care%20PrePrint%20Draft%281%29.pdf
+    sources:
+    - manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
+  - key: us-nv/policy/ccdf/state-plan/ffy2022-2024-amended
+    name: Nevada CCDF State Plan FFY 2022-2024, Amendment 1
+    layer: state
+    citation_path: us-nv/policy/ccdf/state-plan/ffy2022-2024-amended
+    source_url: https://dwss.nv.gov/uploadedFiles/dwssnvgov/content/Care/Amended%20State%20Plan.pdf
+    sources:
+    - manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
+  - key: us-nv/policy/ccdf/notices/child-care-updates-parents-2024-03-27
+    name: 'Nevada Child Care and Development Program: Child Care Updates for Parents, March 27, 2024'
+    layer: state
+    citation_path: us-nv/policy/ccdf/notices/child-care-updates-parents-2024-03-27
+    source_url: https://www.nevadachildcare.org/static/200a0b5ae99f788e8c99d6f7824dc92b/Child-Care-Updates-Parents-.pdf
+    sources:
+    - manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
+  - key: us-nv/policy/ccdf/notices/copayment-webinar-qa-2024-11
+    name: 'Nevada Child Care and Development Program: Copayment Webinar Q&A, November 2024'
+    layer: state
+    citation_path: us-nv/policy/ccdf/notices/copayment-webinar-qa-2024-11
+    source_url: https://www.nevadachildcare.org/static/bba7e54af87b3b89e51dd500b42629bf/Copayment-Webinar-QA_FINAL_NOV24.pdf
+    sources:
+    - manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-nv-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Benefit amount
   - key: us-nv/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Nevada CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
     layer: state
@@ -12041,6 +12512,36 @@ layers:
     - screener
     - manifests/us-oh-tanf-ccdf-w6-regulation.yaml
     scope: in
+  - key: us-oh/policy/dcy/ccdf/procedure-letter-45
+    name: Ohio DCY Child Care Procedure Letter 45
+    layer: state
+    citation_path: us-oh/policy/dcy/ccdf/procedure-letter-45
+    source_url: https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners%20and%20Providers/Rules%20and%20Resources/2026/PL_45.pdf
+    sources:
+    - manifests/us-oh-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-oh-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
+  - key: us-oh/policy/dcy/ccdf/procedure-letter-36
+    name: Ohio DCY Child Care Procedure Letter 36 (Child Care Choice Voucher)
+    layer: state
+    citation_path: us-oh/policy/dcy/ccdf/procedure-letter-36
+    source_url: https://dam.assets.ohio.gov/image/upload/childrenandyouth.ohio.gov/For%20Partners/Rules%20and%20Resources/2025/PL_36.pdf
+    sources:
+    - manifests/us-oh-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-oh-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
+  - key: us-oh/policy/lsc/hb96/children-and-youth-final-analysis
+    name: 'Ohio Legislative Service Commission: H.B. 96 (136th GA) final analysis, Department of Children and Youth'
+    layer: state
+    citation_path: us-oh/policy/lsc/hb96/children-and-youth-final-analysis
+    source_url: https://www.lsc.ohio.gov/assets/legislation/136/hb96/en0/files/hb96-kid-bill-analysis-as-enacted-136th-general-assembly.pdf
+    sources:
+    - manifests/us-oh-ccdf-income-limits-2026-11.yaml
+    manifest: manifests/us-oh-ccdf-income-limits-2026-11.yaml
+    scope: in
+    part: Other
   - key: us-oh/policy/acf/ccdf-plan/fy2025-2027-amendment-1
     name: Ohio CCDF Plan FFY 2025-2027, Amendment 1
     layer: state
@@ -13733,26 +14234,6 @@ layers:
     references: 1
     scope: in
     part: Household and eligibility
-  - key: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=210290
-    name: texas-sos.appianportalsgov.com/rules-and-meetings
-    layer: state
-    citation_path: null
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=210290
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229534
-    name: texas-sos.appianportalsgov.com/rules-and-meetings
-    layer: state
-    citation_path: null
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229534
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Assets
   - key: https://www.law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601
     name: law.cornell.edu/regulations/texas/26-Tex-Admin-Code-SS-746-1601
     layer: state
@@ -13922,6 +14403,34 @@ layers:
     - path: us-tx/policy/ccdf/rate-schedules/psoc-sliding-fee-scale-bcy2026
       references: 1
       part: Benefit amount
+  - key: us-tx/regulation/tac/40/809.41
+    name: 40 TAC §809.41. A Child's General Eligibility for Child Care Services
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.41
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-tx/regulation/tac/40/809.41
+      references: 1
+      part: Assets
+  - key: us-tx/regulation/tac/40/809.44
+    name: 40 TAC §809.44. Calculating Family Income
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.44
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-tx/regulation/tac/40/809.44
+      references: 1
+      part: Income
   full:
   - key: https://regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-20/
     name: regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-
@@ -13929,24 +14438,6 @@ layers:
     citation_path: null
     source_url: https://regulations.justia.com/states/texas/title-40/part-20/chapter-809/subchapter-b/section-809-20/
     part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=210290
-    name: texas-sos.appianportalsgov.com/rules-and-meetings
-    layer: state
-    citation_path: null
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=210290
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229534
-    name: texas-sos.appianportalsgov.com/rules-and-meetings
-    layer: state
-    citation_path: null
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229534
-    part: Assets
     sources:
     - screener
     scope: in
@@ -14084,6 +14575,25 @@ layers:
     - screener
     - manifests/us-tx-tanf-ccdf-w6-policy.yaml
     scope: in
+  - key: us-tx/regulation/tac/40/809.41
+    name: 40 TAC §809.41. A Child's General Eligibility for Child Care Services
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.41
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/40/809.44
+    name: 40 TAC §809.44. Calculating Family Income
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.44
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
   - key: us-tx/policy/acf/ccdf-plan/fy2025-2027-appendix-1
     name: 'Texas CCDF Plan FFY 2025-2027, Appendix 1: Lead Agency Implementation Plan'
     layer: state
@@ -14102,6 +14612,106 @@ layers:
     sources:
     - manifests/us-tx-ccdf-state-plan-fy2025-2027.yaml
     manifest: manifests/us-tx-ccdf-state-plan-fy2025-2027.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/workforce-solutions-alamo/final-agenda-packet-child-care-committee-01-11-21-v3
+    name: 'Workforce Solutions Alamo: final agenda packet child care committee 01 11 21 v3'
+    layer: state
+    citation_path: us-tx/guidance/workforce-solutions-alamo/final-agenda-packet-child-care-committee-01-11-21-v3
+    source_url: https://www.workforcesolutionsalamo.org/wp-content/uploads/FINAL-Agenda-Packet-Child-Care-Committee-01.11.21-v3.pdf
+    sources:
+    - manifests/us-tx-hhapi-moved-guidance-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-moved-guidance-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-tx/guidance/twc/wd-12-26
+    name: 'WD 12-26 Wraparound Child Care: Public-Private Pre-K Partnerships and TEFA (2026)'
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-12-26
+    source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/12-26-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-moved-guidance-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-moved-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/twc/fr-809-ch-rev-09-22
+    name: 'Texas Workforce Commission: Chapter 809 Child Care Services rules, September 2022 revision (TWC copy)'
+    layer: state
+    citation_path: us-tx/guidance/twc/fr-809-ch-rev-09-22
+    source_url: https://www.twc.texas.gov/sites/default/files/ogc/docs/fr-809-ch-rev-09-22-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-partner-gaps-archive-live-guidance-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-partner-gaps-archive-live-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/workforce-solutions-brazos-valley/childcare
+    name: 'Workforce Solutions Brazos Valley: childcare'
+    layer: state
+    citation_path: us-tx/guidance/workforce-solutions-brazos-valley/childcare
+    source_url: https://bvjobs.org/programs/childcare
+    sources:
+    - manifests/us-tx-hhapi-partner-gaps-local-guidance-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-partner-gaps-local-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/workforce-solutions-south-texas/child-care-parents
+    name: 'Workforce Solutions for South Texas: child care parents'
+    layer: state
+    citation_path: us-tx/guidance/workforce-solutions-south-texas/child-care-parents
+    source_url: https://southtexasworkforce.org/child-care/parents
+    sources:
+    - manifests/us-tx-hhapi-partner-gaps-local-guidance-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-partner-gaps-local-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/workforce-solutions-alamo/apply-for-child-care
+    name: 'Workforce Solutions Alamo: apply for child care'
+    layer: state
+    citation_path: us-tx/guidance/workforce-solutions-alamo/apply-for-child-care
+    source_url: https://www.workforcesolutionsalamo.org/apply-for-child-care
+    sources:
+    - manifests/us-tx-hhapi-partner-gaps-local-guidance-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-partner-gaps-local-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/twc/commission-meeting-materials-09-13-22-item8-fr-ch809-child-care-services
+    name: 'Texas Workforce Commission: Commission meeting materials 2022-09-13, item 8: chapter 809 child care services'
+    layer: state
+    citation_path: us-tx/guidance/twc/commission-meeting-materials-09-13-22-item8-fr-ch809-child-care-services
+    source_url: https://www.twc.texas.gov/sites/default/files/ogc/mtg22/commission-meeting-materials-09.13.22-item8-fr-ch809-child-care-services-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/twc/commission-meeting-material-121724-item10-dp-ccdf-waiver-request
+    name: 'Texas Workforce Commission: Commission meeting material 2024-12-17, item 10: CCDF waiver request'
+    layer: state
+    citation_path: us-tx/guidance/twc/commission-meeting-material-121724-item10-dp-ccdf-waiver-request
+    source_url: https://www.twc.texas.gov/sites/default/files/ogc/mtg24/commission-meeting-material-121724-item10-dp-ccdf-waiver-request-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-tx/regulation/tac/40/809.50
+    name: 40 TAC §809.50. At-Risk Child Care
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.50
+    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=210292
+    sources:
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-tx/regulation/tac/40/809.56
+    name: 40 TAC §809.56. Child Care during Initial Job Search
+    layer: state
+    citation_path: us-tx/regulation/tac/40/809.56
+    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229543
+    sources:
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
     scope: in
     part: Other
   - key: us-tx/guidance/hhsc/mepd-and-tw-bulletin-24-12

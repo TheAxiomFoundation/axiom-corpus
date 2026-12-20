@@ -1,0 +1,309 @@
+{
+ "policyengine_us_release": "latest",
+ "policyengine_us_version": "2.239.12",
+ "policyengine_us_commit": "61671dedbb7224cc4e0d4f711a3b0043cd55441b",
+ "policyengine_us_commit_date": "2026-12-20",
+ "program": "head_start",
+ "folders": [
+  "gov/hhs/head_start",
+  "gov/hhs/fpg"
+ ],
+ "state_folders": null,
+ "derived_by": "scripts/export_policyengine_references.py",
+ "files_read": 29,
+ "references": [
+  {
+   "url": "https://eclkc.ohs.acf.hhs.gov/policy/45-cfr-chap-xiii/1302-12-determining-verifying-documenting-eligibility",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "U.S. Department of Health & Human Services Head Start Policy and Regulations, 1302.12 Determining, verifying, and documenting eligibility. (b)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/early_head_start/age_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://github.com/Research-Division/policy-rules-database/blob/a806195682b7515f01b5739343b91201293dddb4/PRD%20Technical%20Manual.pdf#page=57",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Federal Reserve Bank of Atlanta, Policy Rules Database (PRD), 2.1.8 Head Start and Early Head Start"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/default_maximum_preschool_age.yaml",
+    "parameters/gov/hhs/head_start/early_head_start/age_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://headstart.gov/policy/45-cfr-chap-xiii/1302-12-determining-verifying-documenting-eligibility",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/is_head_start_categorically_eligible.py"
+   ]
+  },
+  {
+   "url": "https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2022",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Head Start Program Facts Fiscal Year 2022"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/early_head_start/enrollment.yaml",
+    "parameters/gov/hhs/head_start/early_head_start/spending.yaml",
+    "parameters/gov/hhs/head_start/enrollment.yaml",
+    "parameters/gov/hhs/head_start/spending.yaml",
+    "variables/gov/hhs/head_start/early_head_start.py",
+    "variables/gov/hhs/head_start/head_start.py"
+   ]
+  },
+  {
+   "url": "https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2023",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Head Start Program Facts Fiscal Year 2023"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/early_head_start/enrollment.yaml",
+    "parameters/gov/hhs/head_start/early_head_start/spending.yaml",
+    "parameters/gov/hhs/head_start/enrollment.yaml",
+    "parameters/gov/hhs/head_start/spending.yaml"
+   ]
+  },
+  {
+   "url": "https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2024",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Head Start Program Facts Fiscal Year 2024"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/early_head_start/enrollment.yaml",
+    "parameters/gov/hhs/head_start/early_head_start/spending.yaml",
+    "parameters/gov/hhs/head_start/enrollment.yaml",
+    "parameters/gov/hhs/head_start/spending.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/is_head_start_income_eligible.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(b)(1)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/b/1",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/is_early_head_start_eligible.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(b)(2)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/b/2",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/is_head_start_age_eligible.py",
+    "variables/gov/hhs/head_start/is_head_start_eligible.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(b)(2)(i)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/b/2/i",
+   "titles": [
+    "45 CFR 1302.12(b)(2)(i)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/minimum_preschool_age.yaml",
+    "variables/gov/hhs/head_start/head_start_age_at_public_school_cutoff.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(b)(2)(ii)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/b/2/ii",
+   "titles": [
+    "45 CFR 1302.12(b)(2)(ii)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/default_maximum_preschool_age.yaml",
+    "variables/gov/hhs/head_start/head_start_compulsory_school_age.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(c)(1)(i)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/c/1/i",
+   "titles": [
+    "45 CFR 1302.12(c)(1)(i) Determining, verifying, and documenting eligibility"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/income_limit/statutory.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(d)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/d",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/head_start_uses_discretionary_income_limit.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(d)(1)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/d/1",
+   "titles": [
+    "45 CFR 1302.12(d)(1) Additional allowances for programs"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/income_limit/discretionary.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(i)(1)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/i/1",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/head_start_countable_income.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(i)(1)(i)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/i/1/i",
+   "titles": [
+    "45 CFR 1302.12(i)(1)(i) Verifying eligibility"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/income/sources.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(i)(1)(ii)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/i/1/ii",
+   "titles": [
+    "45 CFR 1302.12(i)(1)(ii) Verifying eligibility"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/housing_cost_adjustment/income_share_threshold.yaml",
+    "variables/gov/hhs/head_start/head_start_applies_housing_cost_adjustment.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(i)(1)(ii)(A)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/i/1/ii",
+   "titles": [
+    "45 CFR 1302.12(i)(1)(ii)(A) Verifying eligibility"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/housing_cost_adjustment/housing_cost_sources.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1302.12#p-1302.12(j)",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1302/12/j",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/head_start_qualifying_months.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-45/section-1305.2",
+   "kind": "regulation",
+   "citation": "us/regulation/45/1305/2",
+   "titles": [
+    "45 CFR 1305.2 Terms (Housing costs)",
+    "45 CFR 1305.2 Terms (Income)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/housing_cost_adjustment/housing_cost_sources.yaml",
+    "parameters/gov/hhs/head_start/income/sources.yaml",
+    "variables/gov/hhs/head_start/head_start_gross_income.py",
+    "variables/gov/hhs/head_start/head_start_housing_cost.py"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2024/08/21/2024-18279/supporting-the-head-start-workforce-and-consistent-quality-programming",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Supporting the Head Start Workforce and Consistent Quality Programming, 89 FR 67720 (August 21, 2024)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hhs/head_start/housing_cost_adjustment/income_share_threshold.yaml",
+    "variables/gov/hhs/head_start/head_start_countable_income.py"
+   ]
+  },
+  {
+   "url": "https://www.headstart.gov/ersea/article/snap-public-assistance-head-start-eligibility-faqs",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/is_head_start_categorically_eligible.py"
+   ]
+  },
+  {
+   "url": "https://www.headstart.gov/policy/im/acf-im-hs-22-03",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/head_start_qualifying_months.py",
+    "variables/gov/hhs/head_start/is_head_start_categorically_eligible.py"
+   ]
+  },
+  {
+   "url": "https://www.hhs.gov/answers/programs-for-families-and-children/how-can-i-get-my-child-into-head-start/index.html",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hhs/head_start/is_early_head_start_eligible.py",
+    "variables/gov/hhs/head_start/is_head_start_categorically_eligible.py",
+    "variables/gov/hhs/head_start/is_head_start_eligible.py",
+    "variables/gov/hhs/head_start/is_head_start_income_eligible.py"
+   ]
+  }
+ ]
+}

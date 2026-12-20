@@ -59,7 +59,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 1064
-      state: 43
+      state: 45
 layers:
 - jurisdiction: us
   screener:
@@ -11241,7 +11241,18 @@ layers:
     part: Household and eligibility
 - jurisdiction: us-ar
   screener: []
-  full: []
+  full:
+  - key: us-ar/regulation/register/016.20.10-001
+    name: 'Arkansas Register: 016.20.10-001 Medicare Savings Programs (DHS Division of Medical Services, February
+      2010)'
+    layer: state
+    citation_path: us-ar/regulation/register/016.20.10-001
+    source_url: https://www.sos.arkansas.gov/uploads/rulesRegs/Arkansas%20Register/2010/Feb10Reg/016.20.10-001.pdf
+    sources:
+    - manifests/us-ar-hhapi-official-routes-regulation-2026-12-18.yaml
+    manifest: manifests/us-ar-hhapi-official-routes-regulation-2026-12-18.yaml
+    scope: in
+    part: Other
 - jurisdiction: us-ca
   screener: []
   full: []
@@ -11710,7 +11721,17 @@ layers:
     part: Household and eligibility
 - jurisdiction: us-ok
   screener: []
-  full: []
+  full:
+  - key: us-ok/regulation/ohca/eligibility-as-qualified-medicare-beneficiary-plus
+    name: OAC 317:35-7-40 Eligibility as Qualified Medicare Beneficiary Plus
+    layer: state
+    citation_path: us-ok/regulation/ohca/eligibility-as-qualified-medicare-beneficiary-plus
+    source_url: https://oklahoma.gov/ohca/policies-and-rules/xpolicy/medical-assistance-for-adults-and-children-eligibility/medical-services/determination-of-eligibility-for-medical-services/eligibility-as-qualified-medicare-beneficiary-plus.html
+    sources:
+    - manifests/us-ok-hhapi-wayback-current-regulation-2026-12-18.yaml
+    manifest: manifests/us-ok-hhapi-wayback-current-regulation-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
 - jurisdiction: us-or
   screener: []
   full:

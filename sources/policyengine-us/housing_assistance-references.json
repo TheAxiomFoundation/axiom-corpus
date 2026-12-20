@@ -1,0 +1,516 @@
+{
+ "policyengine_us_release": "latest",
+ "policyengine_us_version": "2.239.12",
+ "policyengine_us_commit": "61671dedbb7224cc4e0d4f711a3b0043cd55441b",
+ "policyengine_us_commit_date": "2026-12-20",
+ "program": "housing_assistance",
+ "folders": [
+  "gov/hud"
+ ],
+ "state_folders": null,
+ "derived_by": "scripts/export_policyengine_references.py",
+ "files_read": 59,
+ "references": [
+  {
+   "url": "https://uscode.house.gov/us/usc/t42/s1437a/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "42 USC § 1437a(b)(5)(D) - Health and medical expenses"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/adjusted_income/deductions/moop/threshold.yaml",
+    "variables/gov/hud/hud_max_subsidy.py"
+   ]
+  },
+  {
+   "url": "https://uscode.house.gov/us/usc/t42/s1437a/#b-3-E",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/income/is_hud_dependent.py",
+    "variables/gov/hud/is_hud_elderly_disabled_family.py"
+   ]
+  },
+  {
+   "url": "https://uscode.house.gov/us/usc/t42/s18795a/#c-4",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/tax_unit_income_ami_ratio.py"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20251109130455/https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/zip_code_payment_standard.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.403",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/403",
+   "titles": [
+    "24 CFR § 5.403 - Definitions."
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/elderly_age_threshold.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.603",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/603",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_medical_expenses.py",
+    "variables/gov/hud/income/is_hud_dependent.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.609",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/609",
+   "titles": [
+    "24 CFR § 5.609(a), (b)(3), (b)(14), (b)(28)",
+    "24 CFR § 5.609(a)(1), (a)(2)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/annual_income/sources/earned.yaml",
+    "parameters/gov/hud/annual_income/sources/unearned.yaml",
+    "variables/gov/hud/income/hud_annual_income.py",
+    "variables/gov/hud/income/hud_countable_earned_income.py",
+    "variables/gov/hud/income/hud_countable_unearned_income.py",
+    "variables/gov/hud/income/hud_earned_income.py",
+    "variables/gov/hud/income/hud_unearned_income.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.611",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/611",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_adjusted_income.py",
+    "variables/gov/hud/hud_medical_expenses.py",
+    "variables/gov/hud/is_hud_elderly_disabled_family.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.611#p-5.611(a)(1)",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/611/a/1",
+   "titles": [
+    "24 CFR § 5.611(a)(1) - Adjusted income."
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/adjusted_income/deductions/dependent/amount.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.611#p-5.611(a)(2)",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/611/a/2",
+   "titles": [
+    "24 CFR § 5.611(a)(2) - Adjusted income."
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/adjusted_income/deductions/elderly_disabled/amount.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.628",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/628",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/ttp/hud_ttp.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.628#p-5.628(a)(1)",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/628/a/1",
+   "titles": [
+    "§ 5.628 Total tenant payment."
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/total_tenant_payment/adjusted_income_share.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.628#p-5.628(a)(2)",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/628/a/2",
+   "titles": [
+    "§ 5.628 Total tenant payment."
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/total_tenant_payment/income_share.yaml",
+    "variables/gov/hud/ttp/hud_ttp_adjusted_income_share.py",
+    "variables/gov/hud/ttp/hud_ttp_income_share.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.630",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/630",
+   "titles": [
+    "24 CFR 5.630, Minimum rent"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/total_tenant_payment/minimum_rent.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-5.630#p-5.630(a)",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/630/a",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_minimum_rent.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-81.17",
+   "kind": "regulation",
+   "citation": "us/regulation/24/81/17",
+   "titles": [
+    "24 CFR § 81.17 - Affordability - Income level definitions - family size and income known (owner-occupied units, actual tenants, and prospective tenants)."
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/ami_limit/family_size.yaml",
+    "parameters/gov/hud/ami_limit/per_person_exceeding_4.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-888.113#p-888.113(f)(2)",
+   "kind": "regulation",
+   "citation": "us/regulation/24/888/113/f/2",
+   "titles": [
+    "24 CFR § 888.113(f)(2)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/fmr/sro_share_of_zero_bedroom.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-982.503",
+   "kind": "regulation",
+   "citation": "us/regulation/24/982/503",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_gross_rent.py",
+    "variables/gov/hud/pha_payment_standard.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-982.604",
+   "kind": "regulation",
+   "citation": "us/regulation/24/982/604",
+   "titles": [
+    "24 CFR § 982.604(b) - Utility allowance and utility reimbursement payment (SRO)."
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/utility_allowance/sro_share_of_zero_bedroom.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/section-982.604#p-982.604(a)",
+   "kind": "regulation",
+   "citation": "us/regulation/24/982/604/a",
+   "titles": [
+    "24 CFR § 982.604(a), voucher payment standard"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/fmr/sro_share_of_zero_bedroom.yaml",
+    "variables/gov/hud/zip_code_payment_standard.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/subtitle-A/part-5/subpart-F/section-5.611",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/611",
+   "titles": [
+    "24 CFR § 5.611(a)(3) - Adjusted income"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/adjusted_income/deductions/moop/threshold.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/subtitle-A/part-5/subpart-F/subject-group-ECFR4d4ba2baf04a1b7/section-5.632",
+   "kind": "regulation",
+   "citation": "us/regulation/24/5/632",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_reimbursement.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-24/subtitle-B/chapter-IX/part-982/subpart-K/section-982.514",
+   "kind": "regulation",
+   "citation": "us/regulation/24/982/514",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_reimbursement.py"
+   ]
+  },
+  {
+   "url": "https://www.energy.gov/sites/default/files/2024-12/program-requirements-and-application-instructions_121624.pdf.pdf#page=11",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/tax_unit_income_ami_ratio.py"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/CFR-2023-title24-vol1/pdf/CFR-2023-title24-vol1-sec5-609.pdf#page=8",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "24 CFR § 5.611(a)(3) - Adjusted income (2023 edition)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/adjusted_income/deductions/moop/threshold.yaml"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-1995-08-15/html/95-19834.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "60 FR 42222 (August 15, 1995), effective September 14, 1995"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/fmr/sro_share_of_zero_bedroom.yaml"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2023-02-14/pdf/2023-01617.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "HOTMA final rule (88 FR 9600) - Effective date"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/adjusted_income/deductions/moop/threshold.yaml"
+   ]
+  },
+  {
+   "url": "https://www.hud.gov/sites/dfiles/OCHCO/documents/2023-27pihn.pdf#page=37",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_medical_expenses.py"
+   ]
+  },
+  {
+   "url": "https://www.hud.gov/sites/dfiles/PIH/documents/HCV_Guidebook_Calculating_Rent_and_HAP_Payments.pdf",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_hap.py",
+    "variables/gov/hud/is_eligible_for_housing_assistance.py"
+   ]
+  },
+  {
+   "url": "https://www.hud.gov/sites/dfiles/hudclips/documents/PIH-2026-15.pdf#page=5",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "HUD Notice PIH 2026-15, Appendix A - HOTMA compliance dates"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/adjusted_income/deductions/dependent/amount.yaml",
+    "parameters/gov/hud/adjusted_income/deductions/elderly_disabled/amount.yaml"
+   ]
+  },
+  {
+   "url": "https://www.huduser.gov/portal/datasets/fmr.html",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_fair_market_rent.py"
+   ]
+  },
+  {
+   "url": "https://www.huduser.gov/portal/datasets/il.html",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_extremely_low_income_limit.py",
+    "variables/gov/hud/hud_low_income_limit.py",
+    "variables/gov/hud/hud_very_low_income_limit.py"
+   ]
+  },
+  {
+   "url": "https://www.huduser.gov/portal/datasets/il/il25/IncomeLimitsMethodology-FY25.pdf#page=6",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/tax_unit_income_ami_ratio.py"
+   ]
+  },
+  {
+   "url": "https://www.huduser.gov/portal/sites/default/files/datasets/inflationary-adjustments/CY2026-Revised-Amounts-And-Passbook-Rate.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "HUD CY2026 Inflation-Adjusted Values (Table 1)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/adjusted_income/deductions/dependent/amount.yaml",
+    "parameters/gov/hud/adjusted_income/deductions/elderly_disabled/amount.yaml"
+   ]
+  },
+  {
+   "url": "https://www.jocogov.org/sites/default/files/files/2026-03/2026%20Utility%20Allowances-R.pdf",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_allowance.py"
+   ]
+  },
+  {
+   "url": "https://www.kckha.org/Documents/Housing/HCV/2026%20Utility%20Schedules-Kansas%20City%20KS-HUD%2052667-2026%20(0-5%20BR).pdf",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_allowance.py"
+   ]
+  },
+  {
+   "url": "https://www.lacda.org/docs/librariesprovider25/shared-content---documents/utility-allowance/lacda-utility-allowance-schedule-7-1-2025.pdf",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_allowance.py"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/24/982.517",
+   "kind": "regulation",
+   "citation": "us/regulation/24/982/517",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_allowance.py"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/24/982.604",
+   "kind": "regulation",
+   "citation": "us/regulation/24/982/604",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_allowance.py"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/42/1437a#a_3_A",
+   "kind": "statute",
+   "citation": "us/statute/42/1437a/a/3/A",
+   "titles": [
+    "42 U.S.C. 1437a(a)(3)(A), minimum monthly rent of not more than $50"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/hud/total_tenant_payment/minimum_rent.yaml",
+    "variables/gov/hud/hud_minimum_rent.py"
+   ]
+  },
+  {
+   "url": "https://www.tdhca.texas.gov/programs/housing-choice-voucher-section8-housing",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/zip_code_payment_standard.py"
+   ]
+  },
+  {
+   "url": "https://www.tdhca.texas.gov/section-8-resources",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_allowance.py"
+   ]
+  },
+  {
+   "url": "https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_allowance.py"
+   ]
+  },
+  {
+   "url": "https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/hud/hud_utility_allowance.py"
+   ]
+  }
+ ]
+}

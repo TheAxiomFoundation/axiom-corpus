@@ -45,7 +45,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 81
-      state: 147
+      state: 187
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -62,7 +62,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 370
-      state: 1534
+      state: 1574
 layers:
 - jurisdiction: us
   screener:
@@ -5553,17 +5553,21 @@ layers:
     part: Income
 - jurisdiction: us-al
   screener:
-  - key: https://www.alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
-    name: alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
+  - key: us-al/guidance/adph/income
+    name: ALL Babies monthly income guidelines (eff 2/1/2026)
     layer: state
-    citation_path: null
-    source_url: https://www.alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
+    citation_path: us-al/guidance/adph/income
+    source_url: null
     sources:
     - policyengine-references
     - plan
     references: 1
     scope: in
     part: Assets
+    cited:
+    - path: us-al/guidance/adph/income
+      references: 1
+      part: Assets
   - key: us-al/guidance/adph/infant-mortality-reduction-plan-2018
     name: 'State of Alabama Infant Mortality Reduction Plan: Children''s Cabinet Recommendations and Report (June
       2018)'
@@ -5628,11 +5632,11 @@ layers:
     scope: in
     part: Benefit amount
   full:
-  - key: https://www.alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
-    name: alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
+  - key: us-al/guidance/adph/income
+    name: ALL Babies monthly income guidelines (eff 2/1/2026)
     layer: state
-    citation_path: null
-    source_url: https://www.alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
+    citation_path: us-al/guidance/adph/income
+    source_url: null
     part: Assets
     sources:
     - screener
@@ -7148,17 +7152,6 @@ layers:
     - plan
     scope: in
     part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/california/10-CCR-2699.200
-    name: law.cornell.edu/regulations/california/10-CCR-2699.200
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/california/10-CCR-2699.200
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Household and eligibility
   - key: us-ca/form/official-forms/dhcs.ca.gov/formsandpubs/forms/forms/mced/mc-forms/mc250a-eng
     name: 'MC 250A: Application for Medi-Cal for Former Foster Care Youth (English)'
     layer: state
@@ -7242,10 +7235,124 @@ layers:
     - path: us-ca/policy/cms/chip-state-plan/spa/ca-24-0012/approval-package
       references: 2
       part: Income
+  - key: us-ca/regulation/10-ccr/2699.200
+    name: 10 CCR § 2699.200. Basis of Eligibility.
+    layer: state
+    citation_path: us-ca/regulation/10-ccr/2699.200
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/regulation/10-ccr/2699.200
+      references: 1
+      part: Household and eligibility
   - key: us-ca/statute/wic/14007.8
     name: us-ca/statute/wic/14007.8
     layer: state
     citation_path: us-ca/statute/wic/14007.8
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15810
+    name: us-ca/statute/wic/15810
+    layer: state
+    citation_path: us-ca/statute/wic/15810
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15811
+    name: us-ca/statute/wic/15811
+    layer: state
+    citation_path: us-ca/statute/wic/15811
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15814
+    name: us-ca/statute/wic/15814
+    layer: state
+    citation_path: us-ca/statute/wic/15814
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15818
+    name: us-ca/statute/wic/15818
+    layer: state
+    citation_path: us-ca/statute/wic/15818
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15822
+    name: us-ca/statute/wic/15822
+    layer: state
+    citation_path: us-ca/statute/wic/15822
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15824
+    name: us-ca/statute/wic/15824
+    layer: state
+    citation_path: us-ca/statute/wic/15824
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15826
+    name: us-ca/statute/wic/15826
+    layer: state
+    citation_path: us-ca/statute/wic/15826
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15827
+    name: us-ca/statute/wic/15827
+    layer: state
+    citation_path: us-ca/statute/wic/15827
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15828
+    name: us-ca/statute/wic/15828
+    layer: state
+    citation_path: us-ca/statute/wic/15828
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15830
+    name: us-ca/statute/wic/15830
+    layer: state
+    citation_path: us-ca/statute/wic/15830
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15832
+    name: us-ca/statute/wic/15832
+    layer: state
+    citation_path: us-ca/statute/wic/15832
     source_url: null
     sources:
     - plan
@@ -7281,49 +7388,154 @@ layers:
     - path: us-ca/statute/wic/15834
       references: 1
       part: Household and eligibility
-  - key: us-ca/statute/wic/15850.1
-    name: us-ca/statute/wic/15850.1
+  - key: us-ca/statute/wic/15835
+    name: us-ca/statute/wic/15835
     layer: state
-    citation_path: us-ca/statute/wic/15850.1
-    source_url: null
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Household and eligibility
-    cited:
-    - path: us-ca/statute/wic/15850.1
-      references: 1
-      part: Household and eligibility
-  - key: us-ca/statute/wic/15850.5
-    name: us-ca/statute/wic/15850.5
-    layer: state
-    citation_path: us-ca/statute/wic/15850.5
-    source_url: null
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Other
-    cited:
-    - path: us-ca/statute/wic/15850.5
-      references: 1
-      part: Other
-  - key: us-ca/statute/wic/node-16.7.2
-    name: us-ca/statute/wic/node-16.7.2
-    layer: state
-    citation_path: us-ca/statute/wic/node-16.7.2
+    citation_path: us-ca/statute/wic/15835
     source_url: null
     sources:
     - plan
     scope: in
     part: Other
-  - key: us-ca/statute/wic/node-16.7.3
-    name: us-ca/statute/wic/node-16.7.3
+  - key: us-ca/statute/wic/15836
+    name: us-ca/statute/wic/15836
     layer: state
-    citation_path: us-ca/statute/wic/node-16.7.3
+    citation_path: us-ca/statute/wic/15836
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15838
+    name: us-ca/statute/wic/15838
+    layer: state
+    citation_path: us-ca/statute/wic/15838
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15839
+    name: us-ca/statute/wic/15839
+    layer: state
+    citation_path: us-ca/statute/wic/15839
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15840
+    name: us-ca/statute/wic/15840
+    layer: state
+    citation_path: us-ca/statute/wic/15840
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15841
+    name: us-ca/statute/wic/15841
+    layer: state
+    citation_path: us-ca/statute/wic/15841
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15842
+    name: us-ca/statute/wic/15842
+    layer: state
+    citation_path: us-ca/statute/wic/15842
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15844
+    name: us-ca/statute/wic/15844
+    layer: state
+    citation_path: us-ca/statute/wic/15844
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15846
+    name: us-ca/statute/wic/15846
+    layer: state
+    citation_path: us-ca/statute/wic/15846
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15847
+    name: us-ca/statute/wic/15847
+    layer: state
+    citation_path: us-ca/statute/wic/15847
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15847.3
+    name: us-ca/statute/wic/15847.3
+    layer: state
+    citation_path: us-ca/statute/wic/15847.3
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15847.5
+    name: us-ca/statute/wic/15847.5
+    layer: state
+    citation_path: us-ca/statute/wic/15847.5
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15847.7
+    name: us-ca/statute/wic/15847.7
+    layer: state
+    citation_path: us-ca/statute/wic/15847.7
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15848
+    name: us-ca/statute/wic/15848
+    layer: state
+    citation_path: us-ca/statute/wic/15848
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15848.5
+    name: us-ca/statute/wic/15848.5
+    layer: state
+    citation_path: us-ca/statute/wic/15848.5
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15849
+    name: us-ca/statute/wic/15849
+    layer: state
+    citation_path: us-ca/statute/wic/15849
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
+  - key: us-ca/statute/wic/15850
+    name: us-ca/statute/wic/15850
+    layer: state
+    citation_path: us-ca/statute/wic/15850
     source_url: null
     sources:
     - policyengine-references
@@ -7332,7 +7544,247 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us-ca/statute/wic/node-16.7.3
+    - path: us-ca/statute/wic/15850
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15850.1
+    name: us-ca/statute/wic/15850.1
+    layer: state
+    citation_path: us-ca/statute/wic/15850.1
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 2
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15850.1
+      references: 2
+      part: Income
+  - key: us-ca/statute/wic/15850.5
+    name: us-ca/statute/wic/15850.5
+    layer: state
+    citation_path: us-ca/statute/wic/15850.5
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 2
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15850.5
+      references: 2
+      part: Income
+  - key: us-ca/statute/wic/15852
+    name: us-ca/statute/wic/15852
+    layer: state
+    citation_path: us-ca/statute/wic/15852
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15852
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15853
+    name: us-ca/statute/wic/15853
+    layer: state
+    citation_path: us-ca/statute/wic/15853
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15853
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15854
+    name: us-ca/statute/wic/15854
+    layer: state
+    citation_path: us-ca/statute/wic/15854
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15854
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15854.5
+    name: us-ca/statute/wic/15854.5
+    layer: state
+    citation_path: us-ca/statute/wic/15854.5
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15854.5
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15855
+    name: us-ca/statute/wic/15855
+    layer: state
+    citation_path: us-ca/statute/wic/15855
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15855
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15856
+    name: us-ca/statute/wic/15856
+    layer: state
+    citation_path: us-ca/statute/wic/15856
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15856
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15857
+    name: us-ca/statute/wic/15857
+    layer: state
+    citation_path: us-ca/statute/wic/15857
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15857
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15858
+    name: us-ca/statute/wic/15858
+    layer: state
+    citation_path: us-ca/statute/wic/15858
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15858
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15859
+    name: us-ca/statute/wic/15859
+    layer: state
+    citation_path: us-ca/statute/wic/15859
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15859
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15860
+    name: us-ca/statute/wic/15860
+    layer: state
+    citation_path: us-ca/statute/wic/15860
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15860
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15861
+    name: us-ca/statute/wic/15861
+    layer: state
+    citation_path: us-ca/statute/wic/15861
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15861
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15862
+    name: us-ca/statute/wic/15862
+    layer: state
+    citation_path: us-ca/statute/wic/15862
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15862
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15863
+    name: us-ca/statute/wic/15863
+    layer: state
+    citation_path: us-ca/statute/wic/15863
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15863
+      references: 1
+      part: Income
+  - key: us-ca/statute/wic/15864
+    name: us-ca/statute/wic/15864
+    layer: state
+    citation_path: us-ca/statute/wic/15864
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ca/statute/wic/15864
       references: 1
       part: Income
   full:
@@ -7389,15 +7841,6 @@ layers:
     layer: state
     citation_path: null
     source_url: https://www.dhcs.ca.gov/services/working-disabled-program/
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/california/10-CCR-2699.200
-    name: law.cornell.edu/regulations/california/10-CCR-2699.200
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/california/10-CCR-2699.200
     part: Household and eligibility
     sources:
     - screener
@@ -7469,10 +7912,118 @@ layers:
     - screener
     - manifests/us-ca-chip-state-plan.yaml
     scope: in
+  - key: us-ca/regulation/10-ccr/2699.200
+    name: 10 CCR § 2699.200. Basis of Eligibility.
+    layer: state
+    citation_path: us-ca/regulation/10-ccr/2699.200
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
   - key: us-ca/statute/wic/14007.8
     name: us-ca/statute/wic/14007.8
     layer: state
     citation_path: us-ca/statute/wic/14007.8
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15810
+    name: us-ca/statute/wic/15810
+    layer: state
+    citation_path: us-ca/statute/wic/15810
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15811
+    name: us-ca/statute/wic/15811
+    layer: state
+    citation_path: us-ca/statute/wic/15811
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15814
+    name: us-ca/statute/wic/15814
+    layer: state
+    citation_path: us-ca/statute/wic/15814
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15818
+    name: us-ca/statute/wic/15818
+    layer: state
+    citation_path: us-ca/statute/wic/15818
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15822
+    name: us-ca/statute/wic/15822
+    layer: state
+    citation_path: us-ca/statute/wic/15822
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15824
+    name: us-ca/statute/wic/15824
+    layer: state
+    citation_path: us-ca/statute/wic/15824
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15826
+    name: us-ca/statute/wic/15826
+    layer: state
+    citation_path: us-ca/statute/wic/15826
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15827
+    name: us-ca/statute/wic/15827
+    layer: state
+    citation_path: us-ca/statute/wic/15827
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15828
+    name: us-ca/statute/wic/15828
+    layer: state
+    citation_path: us-ca/statute/wic/15828
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15830
+    name: us-ca/statute/wic/15830
+    layer: state
+    citation_path: us-ca/statute/wic/15830
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15832
+    name: us-ca/statute/wic/15832
+    layer: state
+    citation_path: us-ca/statute/wic/15832
     source_url: null
     part: Other
     sources:
@@ -7496,12 +8047,165 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ca/statute/wic/15835
+    name: us-ca/statute/wic/15835
+    layer: state
+    citation_path: us-ca/statute/wic/15835
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15836
+    name: us-ca/statute/wic/15836
+    layer: state
+    citation_path: us-ca/statute/wic/15836
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15838
+    name: us-ca/statute/wic/15838
+    layer: state
+    citation_path: us-ca/statute/wic/15838
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15839
+    name: us-ca/statute/wic/15839
+    layer: state
+    citation_path: us-ca/statute/wic/15839
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15840
+    name: us-ca/statute/wic/15840
+    layer: state
+    citation_path: us-ca/statute/wic/15840
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15841
+    name: us-ca/statute/wic/15841
+    layer: state
+    citation_path: us-ca/statute/wic/15841
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15842
+    name: us-ca/statute/wic/15842
+    layer: state
+    citation_path: us-ca/statute/wic/15842
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15844
+    name: us-ca/statute/wic/15844
+    layer: state
+    citation_path: us-ca/statute/wic/15844
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15846
+    name: us-ca/statute/wic/15846
+    layer: state
+    citation_path: us-ca/statute/wic/15846
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15847
+    name: us-ca/statute/wic/15847
+    layer: state
+    citation_path: us-ca/statute/wic/15847
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15847.3
+    name: us-ca/statute/wic/15847.3
+    layer: state
+    citation_path: us-ca/statute/wic/15847.3
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15847.5
+    name: us-ca/statute/wic/15847.5
+    layer: state
+    citation_path: us-ca/statute/wic/15847.5
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15847.7
+    name: us-ca/statute/wic/15847.7
+    layer: state
+    citation_path: us-ca/statute/wic/15847.7
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15848
+    name: us-ca/statute/wic/15848
+    layer: state
+    citation_path: us-ca/statute/wic/15848
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15848.5
+    name: us-ca/statute/wic/15848.5
+    layer: state
+    citation_path: us-ca/statute/wic/15848.5
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15849
+    name: us-ca/statute/wic/15849
+    layer: state
+    citation_path: us-ca/statute/wic/15849
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15850
+    name: us-ca/statute/wic/15850
+    layer: state
+    citation_path: us-ca/statute/wic/15850
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
   - key: us-ca/statute/wic/15850.1
     name: us-ca/statute/wic/15850.1
     layer: state
     citation_path: us-ca/statute/wic/15850.1
     source_url: null
-    part: Household and eligibility
+    part: Income
     sources:
     - screener
     scope: in
@@ -7510,23 +8214,131 @@ layers:
     layer: state
     citation_path: us-ca/statute/wic/15850.5
     source_url: null
-    part: Other
+    part: Income
     sources:
     - screener
     scope: in
-  - key: us-ca/statute/wic/node-16.7.2
-    name: us-ca/statute/wic/node-16.7.2
+  - key: us-ca/statute/wic/15852
+    name: us-ca/statute/wic/15852
     layer: state
-    citation_path: us-ca/statute/wic/node-16.7.2
+    citation_path: us-ca/statute/wic/15852
     source_url: null
-    part: Other
+    part: Income
     sources:
     - screener
     scope: in
-  - key: us-ca/statute/wic/node-16.7.3
-    name: us-ca/statute/wic/node-16.7.3
+  - key: us-ca/statute/wic/15853
+    name: us-ca/statute/wic/15853
     layer: state
-    citation_path: us-ca/statute/wic/node-16.7.3
+    citation_path: us-ca/statute/wic/15853
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15854
+    name: us-ca/statute/wic/15854
+    layer: state
+    citation_path: us-ca/statute/wic/15854
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15854.5
+    name: us-ca/statute/wic/15854.5
+    layer: state
+    citation_path: us-ca/statute/wic/15854.5
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15855
+    name: us-ca/statute/wic/15855
+    layer: state
+    citation_path: us-ca/statute/wic/15855
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15856
+    name: us-ca/statute/wic/15856
+    layer: state
+    citation_path: us-ca/statute/wic/15856
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15857
+    name: us-ca/statute/wic/15857
+    layer: state
+    citation_path: us-ca/statute/wic/15857
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15858
+    name: us-ca/statute/wic/15858
+    layer: state
+    citation_path: us-ca/statute/wic/15858
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15859
+    name: us-ca/statute/wic/15859
+    layer: state
+    citation_path: us-ca/statute/wic/15859
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15860
+    name: us-ca/statute/wic/15860
+    layer: state
+    citation_path: us-ca/statute/wic/15860
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15861
+    name: us-ca/statute/wic/15861
+    layer: state
+    citation_path: us-ca/statute/wic/15861
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15862
+    name: us-ca/statute/wic/15862
+    layer: state
+    citation_path: us-ca/statute/wic/15862
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15863
+    name: us-ca/statute/wic/15863
+    layer: state
+    citation_path: us-ca/statute/wic/15863
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15864
+    name: us-ca/statute/wic/15864
+    layer: state
+    citation_path: us-ca/statute/wic/15864
     source_url: null
     part: Income
     sources:
@@ -8422,16 +9234,20 @@ layers:
     part: Other
 - jurisdiction: us-de
   screener:
-  - key: https://dhss.delaware.gov/dmma/dhcpflyer/
-    name: dhss.delaware.gov/dmma/dhcpflyer/
+  - key: us-de/guidance/dmma/dhcp
+    name: Delaware Healthy Children Program (DHCP), Division of Medicaid and Medical Assistance
     layer: state
-    citation_path: null
-    source_url: https://dhss.delaware.gov/dmma/dhcpflyer/
+    citation_path: us-de/guidance/dmma/dhcp
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Other
+    cited:
+    - path: us-de/guidance/dmma/dhcp
+      references: 1
+      part: Other
   - key: https://nashp.org/delaware-chip-fact-sheet/
     name: nashp.org/delaware-chip-fact-sheet/
     layer: state
@@ -8445,11 +9261,11 @@ layers:
       CHIP rule DSSM 18000 is held in us-de/regulation/2026-09-10-chip-state-eligibility-manual'
     part: Other
   full:
-  - key: https://dhss.delaware.gov/dmma/dhcpflyer/
-    name: dhss.delaware.gov/dmma/dhcpflyer/
+  - key: us-de/guidance/dmma/dhcp
+    name: Delaware Healthy Children Program (DHCP), Division of Medicaid and Medical Assistance
     layer: state
-    citation_path: null
-    source_url: https://dhss.delaware.gov/dmma/dhcpflyer/
+    citation_path: us-de/guidance/dmma/dhcp
+    source_url: null
     part: Other
     sources:
     - screener
@@ -13594,11 +14410,10 @@ layers:
     - plan
     scope: in
     part: Benefit amount
-  - key: us-mo/manual/dss/medicaid/mhabd/appendix-j
-    name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix J – Eligibility Standards
-      for Non-MAGI Programs'
+  - key: us-mo/manual/dss/mhabd-appendix-j
+    name: 'Missouri Department of Social Services: mhabd-appendix-j.pdf'
     layer: state
-    citation_path: us-mo/manual/dss/medicaid/mhabd/appendix-j
+    citation_path: us-mo/manual/dss/mhabd-appendix-j
     source_url: null
     sources:
     - plan
@@ -13756,11 +14571,10 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-mo/manual/dss/medicaid/mhabd/appendix-j
-    name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix J – Eligibility Standards
-      for Non-MAGI Programs'
+  - key: us-mo/manual/dss/mhabd-appendix-j
+    name: 'Missouri Department of Social Services: mhabd-appendix-j.pdf'
     layer: state
-    citation_path: us-mo/manual/dss/medicaid/mhabd/appendix-j
+    citation_path: us-mo/manual/dss/mhabd-appendix-j
     source_url: null
     part: Assets
     sources:
@@ -15137,16 +15951,20 @@ layers:
     part: Other
 - jurisdiction: us-ny
   screener:
-  - key: https://info.nystateofhealth.ny.gov/sites/default/files/2026%20Income%20Levels_for%20Medicaid,%20CHPlus%20&%20EP.pdf
-    name: info.nystateofhealth.ny.gov/sites/default/files/2026%20Income%20Levels_for%20Medicaid,%20C
+  - key: us-ny/guidance/nysoh/income-levels/2026-medicaid-child-health-plus-essential-plan
+    name: 2026 Income Levels for Medicaid, Child Health Plus and Essential Plan
     layer: state
-    citation_path: null
-    source_url: https://info.nystateofhealth.ny.gov/sites/default/files/2026%20Income%20Levels_for%20Medicaid,%20CHPlus%20&%20EP.pdf
+    citation_path: us-ny/guidance/nysoh/income-levels/2026-medicaid-child-health-plus-essential-plan
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
-    part: Other
+    part: Income
+    cited:
+    - path: us-ny/guidance/nysoh/income-levels/2026-medicaid-child-health-plus-essential-plan
+      references: 1
+      part: Income
   - key: us-ny/manual/doh/chip/child-health-plus-eligibility-and-cost
     name: 'New York State Department of Health: Child Health Plus Eligibility and Cost'
     layer: state
@@ -15200,12 +16018,12 @@ layers:
       page; an actuarial CHPlus rate-setting presentation, not a source of eligibility rules'
     part: Benefit amount
   full:
-  - key: https://info.nystateofhealth.ny.gov/sites/default/files/2026%20Income%20Levels_for%20Medicaid,%20CHPlus%20&%20EP.pdf
-    name: info.nystateofhealth.ny.gov/sites/default/files/2026%20Income%20Levels_for%20Medicaid,%20C
+  - key: us-ny/guidance/nysoh/income-levels/2026-medicaid-child-health-plus-essential-plan
+    name: 2026 Income Levels for Medicaid, Child Health Plus and Essential Plan
     layer: state
-    citation_path: null
-    source_url: https://info.nystateofhealth.ny.gov/sites/default/files/2026%20Income%20Levels_for%20Medicaid,%20CHPlus%20&%20EP.pdf
-    part: Other
+    citation_path: us-ny/guidance/nysoh/income-levels/2026-medicaid-child-health-plus-essential-plan
+    source_url: null
+    part: Income
     sources:
     - screener
     scope: in

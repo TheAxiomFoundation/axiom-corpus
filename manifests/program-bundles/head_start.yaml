@@ -1,0 +1,486 @@
+schema: axiom-program-bundle/v2
+id: head_start
+program: head_start
+title: Head Start
+as_of: '2026-10-06'
+generator: scripts/build_program_bundle.py
+parts:
+- Household and eligibility
+- Income
+- Deductions
+- Assets
+- Work requirements
+- Benefit amount
+- Issuance and EBT
+- Definitions from other programs
+- Whole program
+- Other
+comparison: null
+tiers:
+- id: screener
+  title: Screener-level parity
+  definition: Every Tier 1 provision of the program in the state is encoded, or its document is excluded with a
+    recorded reason, and the screener-level parity run against the newest reference release has no unfixed Axiom
+    errors. Federal law in Tier 1 is shared by every state.
+  membership:
+    rule: The reference model's citations at the release it was built from (the newest, by default) and the plan's
+      documents, each in the layer of the law it names, grouped into documents
+    references: sources/policyengine-us/head_start-references.json
+    policyengine_us_release: latest
+    policyengine_us_version: 2.239.12
+    policyengine_us_commit: 61671dedbb7224cc4e0d4f711a3b0043cd55441b
+    policyengine_us_folders:
+    - gov/hhs/head_start
+    - gov/hhs/fpg
+    policyengine_us_state_folders: null
+    references_derived_by: scripts/export_policyengine_references.py
+    reference_count: 24
+    plan: sources/plans/m1-plan-documents.json
+    plan_source: TheAxiomFoundation/axiom-roadmap-dashboard@c93d4a62bb026df0ec8ba8745ec1fe96295d23b1:docs/strategy/m1-pe-parity-2026-09-29/document-sizing.json
+    plan_documents: 0
+    fiscal_year: 2027
+    outside_the_states: {}
+    in_scope_by_layer:
+      federal: 6
+- id: full
+  title: Full document bundle
+  definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
+    the program (statute, regulations and federal guidance), and every primary source of the state''s own rules.
+    A document the corpus does not hold yet stays in the tier and counts as not in the corpus.'
+  membership:
+    rule: Every in-scope document of Tier 1; the federal law of the program, section by section, from its needs-closure
+      schema, and its federal guidance manifests; each state's own sources from its manifests for the program; and
+      the sources the config knows the corpus does not hold yet
+    federal_schema: null
+    federal_manifests: ^us-(head-start|ohs|hhs-poverty)
+    state_manifests: head-start
+    known_sources: 0
+    in_scope_by_layer:
+      federal: 7
+      state: 2
+layers:
+- jurisdiction: us
+  screener:
+  - key: us/guidance/acf/ohs/ersea-snap-public-assistance-faq
+    name: SNAP, public assistance, and Head Start eligibility FAQs
+    layer: federal
+    citation_path: us/guidance/acf/ohs/ersea-snap-public-assistance-faq
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/guidance/acf/ohs/ersea-snap-public-assistance-faq
+      references: 1
+      part: Household and eligibility
+  - key: us/guidance/acf/ohs/im/acf-im-hs-22-03
+    name: 'ACF-IM-HS-22-03: Head Start Categorical Eligibility for Families Eligible for the Supplemental Nutrition
+      Assistance Program'
+    layer: federal
+    citation_path: us/guidance/acf/ohs/im/acf-im-hs-22-03
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/guidance/acf/ohs/im/acf-im-hs-22-03
+      references: 1
+      part: Household and eligibility
+  - key: us/guidance/hhs/answers/head-start-enrollment
+    name: How can I get my child into Head Start? (HHS answers)
+    layer: federal
+    citation_path: us/guidance/hhs/answers/head-start-enrollment
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/guidance/hhs/answers/head-start-enrollment
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/45/1301/20
+    name: 45 CFR 1301.20
+    layer: federal
+    citation_path: us/regulation/45/1301/20
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us/regulation/45/1301/20
+      references: 1
+      part: Income
+  - key: us/regulation/45/1302/12
+    name: 45 CFR 1302.12
+    layer: federal
+    citation_path: us/regulation/45/1302/12
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 15
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/45/1302/12
+      references: 3
+      part: Household and eligibility
+    - path: us/regulation/45/1302/12/b/1
+      references: 1
+      part: Household and eligibility
+    - path: us/regulation/45/1302/12/b/2
+      references: 1
+      part: Household and eligibility
+    - path: us/regulation/45/1302/12/b/2/i
+      references: 1
+      part: Benefit amount
+    - path: us/regulation/45/1302/12/b/2/ii
+      references: 1
+      part: Benefit amount
+    - path: us/regulation/45/1302/12/c/1/i
+      references: 1
+      part: Income
+    - path: us/regulation/45/1302/12/d
+      references: 1
+      part: Other
+    - path: us/regulation/45/1302/12/d/1
+      references: 1
+      part: Income
+    - path: us/regulation/45/1302/12/i/1
+      references: 1
+      part: Income
+    - path: us/regulation/45/1302/12/i/1/i
+      references: 1
+      part: Income
+    - path: us/regulation/45/1302/12/i/1/ii
+      references: 2
+      part: Income
+    - path: us/regulation/45/1302/12/j
+      references: 1
+      part: Other
+  - key: us/rulemaking/federal-register/2024-08-21/2024-18279
+    name: Supporting the Head Start Workforce and Consistent Quality Programming (final rule)
+    layer: federal
+    citation_path: us/rulemaking/federal-register/2024-08-21/2024-18279
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us/rulemaking/federal-register/2024-08-21/2024-18279
+      references: 1
+      part: Income
+  - key: https://github.com/Research-Division/policy-rules-database/blob/a806195682b7515f01b5739343b91201293dddb4/PRD%20Technical%20Manual.pdf
+    name: github.com/Research-Division/policy-rules-database/blob/a806195682b7515f01b5739343b9120129
+    layer: federal
+    citation_path: null
+    source_url: https://github.com/Research-Division/policy-rules-database/blob/a806195682b7515f01b5739343b91201293dddb4/PRD%20Technical%20Manual.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Secondary source: not law'
+    part: Benefit amount
+  - key: https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2022
+    name: headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2022
+    layer: federal
+    citation_path: null
+    source_url: https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2022
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Data series: not law'
+    part: Other
+  - key: https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2023
+    name: headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2023
+    layer: federal
+    citation_path: null
+    source_url: https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2023
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Data series: not law'
+    part: Other
+  - key: https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2024
+    name: headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2024
+    layer: federal
+    citation_path: null
+    source_url: https://headstart.gov/program-data/article/head-start-program-facts-fiscal-year-2024
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Data series: not law'
+    part: Other
+  full:
+  - key: us/guidance/acf/ohs/ersea-snap-public-assistance-faq
+    name: SNAP, public assistance, and Head Start eligibility FAQs
+    layer: federal
+    citation_path: us/guidance/acf/ohs/ersea-snap-public-assistance-faq
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/guidance/acf/ohs/im/acf-im-hs-22-03
+    name: 'ACF-IM-HS-22-03: Head Start Categorical Eligibility for Families Eligible for the Supplemental Nutrition
+      Assistance Program'
+    layer: federal
+    citation_path: us/guidance/acf/ohs/im/acf-im-hs-22-03
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/guidance/hhs/answers/head-start-enrollment
+    name: How can I get my child into Head Start? (HHS answers)
+    layer: federal
+    citation_path: us/guidance/hhs/answers/head-start-enrollment
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/45/1301/20
+    name: 45 CFR 1301.20
+    layer: federal
+    citation_path: us/regulation/45/1301/20
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/45/1302/12
+    name: 45 CFR 1302.12
+    layer: federal
+    citation_path: us/regulation/45/1302/12
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/rulemaking/federal-register/2024-08-21/2024-18279
+    name: Supporting the Head Start Workforce and Consistent Quality Programming (final rule)
+    layer: federal
+    citation_path: us/rulemaking/federal-register/2024-08-21/2024-18279
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2024/federal-register
+    name: Annual Update of the HHS Poverty Guidelines (89 FR 2961, January 17, 2024)
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2024/federal-register
+    source_url: https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm
+    sources:
+    - manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    manifest: manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2025/federal-register
+    name: Annual Update of the HHS Poverty Guidelines (90 FR 5917, January 17, 2025)
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2025/federal-register
+    source_url: https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm
+    sources:
+    - manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    manifest: manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2026
+    name: HHS Poverty Guidelines
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2026
+    source_url: https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines
+    sources:
+    - manifests/us-hhs-poverty-guidelines.yaml
+    manifest: manifests/us-hhs-poverty-guidelines.yaml
+    scope: in
+    part: Income
+- jurisdiction: us-al
+  screener: []
+  full: []
+- jurisdiction: us-ak
+  screener: []
+  full: []
+- jurisdiction: us-az
+  screener: []
+  full: []
+- jurisdiction: us-ar
+  screener: []
+  full: []
+- jurisdiction: us-ca
+  screener: []
+  full: []
+- jurisdiction: us-co
+  screener: []
+  full: []
+- jurisdiction: us-ct
+  screener: []
+  full: []
+- jurisdiction: us-de
+  screener: []
+  full: []
+- jurisdiction: us-dc
+  screener: []
+  full: []
+- jurisdiction: us-fl
+  screener: []
+  full: []
+- jurisdiction: us-ga
+  screener: []
+  full: []
+- jurisdiction: us-hi
+  screener: []
+  full: []
+- jurisdiction: us-id
+  screener: []
+  full: []
+- jurisdiction: us-il
+  screener: []
+  full: []
+- jurisdiction: us-in
+  screener: []
+  full: []
+- jurisdiction: us-ia
+  screener: []
+  full: []
+- jurisdiction: us-ks
+  screener: []
+  full:
+  - key: us-ks/manual/dcf/keesm/keesm2860
+    name: 'Kansas KEESM: 2860 Kansas Early Head Start/Child Care Partnership'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/keesm2860
+    source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm2860.htm
+    sources:
+    - manifests/us-ks-keesm.yaml
+    manifest: manifests/us-ks-keesm.yaml
+    scope: in
+    part: Other
+- jurisdiction: us-ky
+  screener: []
+  full: []
+- jurisdiction: us-la
+  screener: []
+  full: []
+- jurisdiction: us-me
+  screener: []
+  full: []
+- jurisdiction: us-md
+  screener: []
+  full: []
+- jurisdiction: us-ma
+  screener: []
+  full: []
+- jurisdiction: us-mi
+  screener: []
+  full: []
+- jurisdiction: us-mn
+  screener: []
+  full: []
+- jurisdiction: us-ms
+  screener: []
+  full: []
+- jurisdiction: us-mo
+  screener: []
+  full: []
+- jurisdiction: us-mt
+  screener: []
+  full: []
+- jurisdiction: us-ne
+  screener: []
+  full: []
+- jurisdiction: us-nv
+  screener: []
+  full: []
+- jurisdiction: us-nh
+  screener: []
+  full: []
+- jurisdiction: us-nj
+  screener: []
+  full: []
+- jurisdiction: us-nm
+  screener: []
+  full: []
+- jurisdiction: us-ny
+  screener: []
+  full: []
+- jurisdiction: us-nc
+  screener: []
+  full: []
+- jurisdiction: us-nd
+  screener: []
+  full: []
+- jurisdiction: us-oh
+  screener: []
+  full: []
+- jurisdiction: us-ok
+  screener: []
+  full: []
+- jurisdiction: us-or
+  screener: []
+  full: []
+- jurisdiction: us-pa
+  screener: []
+  full: []
+- jurisdiction: us-ri
+  screener: []
+  full: []
+- jurisdiction: us-sc
+  screener: []
+  full: []
+- jurisdiction: us-sd
+  screener: []
+  full: []
+- jurisdiction: us-tn
+  screener: []
+  full: []
+- jurisdiction: us-tx
+  screener: []
+  full: []
+- jurisdiction: us-ut
+  screener: []
+  full:
+  - key: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7g-child-care-and-head-start-htm
+    name: 210-7G Child Care and Head Start
+    layer: state
+    citation_path: us-ut/manual/dws/eligibility-manual/200-program-eligibility-requirements-210-7g-child-care-and-head-start-htm
+    source_url: https://jobs.utah.gov/infosource/eligibilitymanual/200_Program_Eligibility_Requirements/210-7G_Child_Care_and_Head_Start.htm
+    sources:
+    - manifests/us-ut-manuals.yaml
+    manifest: manifests/us-ut-manuals.yaml
+    scope: in
+    part: Household and eligibility
+- jurisdiction: us-vt
+  screener: []
+  full: []
+- jurisdiction: us-va
+  screener: []
+  full: []
+- jurisdiction: us-wa
+  screener: []
+  full: []
+- jurisdiction: us-wv
+  screener: []
+  full: []
+- jurisdiction: us-wi
+  screener: []
+  full: []
+- jurisdiction: us-wy
+  screener: []
+  full: []
