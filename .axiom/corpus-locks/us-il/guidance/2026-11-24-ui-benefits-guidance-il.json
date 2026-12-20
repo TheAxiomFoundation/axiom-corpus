@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-il",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/guidance/2026-11-24-ui-benefits-guidance-il.json", "sha256": "68caf0b0c3c5cd240dbfbae8b08a719331d6119fcf267a3e06de986cee5ef40b", "size": 337},
+    {"path": "data/corpus/inventory/us-il/guidance/2026-11-24-ui-benefits-guidance-il.json", "sha256": "85c0d288563a7eb58cf116ee16d541049e776797dc0a74b6afcbae697e3e9132", "size": 44431},
+    {"path": "data/corpus/provisions/us-il/guidance/2026-11-24-ui-benefits-guidance-il.jsonl", "sha256": "913074c392ee5c0a0a40a88f57f16995deb72aa80e21b94a0e3ed770ea7243d7", "size": 205445},
+    {"path": "data/corpus/sources/us-il/guidance/2026-11-24-ui-benefits-guidance-il/official-documents/us-il-guidance-ides-cli110l-table-of-weekly-benefit-amounts.pdf", "sha256": "9f8ca3a2a81a0e8ee04df9e9b17709fc1cd8d7c747cff2df1f13171d81cdff5a", "size": 7313545}
+  ]
+}

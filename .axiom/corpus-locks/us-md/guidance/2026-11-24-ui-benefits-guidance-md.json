@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-md",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-md",
+  "files": [
+    {"path": "data/corpus/coverage/us-md/guidance/2026-11-24-ui-benefits-guidance-md.json", "sha256": "0f44115cca501ad7f87a688aa42671714b6505136e1450506f58e587a89064e7", "size": 337},
+    {"path": "data/corpus/inventory/us-md/guidance/2026-11-24-ui-benefits-guidance-md.json", "sha256": "82daf04bb9ef128de8d6f79d88afc16f03c33886021411524b9088ca5b43e188", "size": 27121},
+    {"path": "data/corpus/provisions/us-md/guidance/2026-11-24-ui-benefits-guidance-md.jsonl", "sha256": "57a9a6463ecea902dafdee2c7e7038cb957f6ca9947f65676ecb505afa1bd4b7", "size": 88809},
+    {"path": "data/corpus/sources/us-md/guidance/2026-11-24-ui-benefits-guidance-md/official-documents/us-md-guidance-mdol-ui-claimant-pamphlet.pdf", "sha256": "b635b989142c728ac8fde552dbbbe22269b78c477ceb1e49c3b2cc7af11f6191", "size": 2346536}
+  ]
+}

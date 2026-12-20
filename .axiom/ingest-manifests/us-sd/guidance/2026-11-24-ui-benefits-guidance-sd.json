@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sd/guidance/2026-11-24-ui-benefits-guidance-sd.json",
+      "sha256": "0f7a2aef6e77738fde56ced2b2562e74e17abff976b6b95068fb4e6a2771cdbe"
+    },
+    {
+      "path": "data/corpus/inventory/us-sd/guidance/2026-11-24-ui-benefits-guidance-sd.json",
+      "sha256": "c9f3b32b7bedb7b3b736b89f3a93f5e6abe3519c11a5a4374031dc0260e94c41"
+    },
+    {
+      "path": "data/corpus/provisions/us-sd/guidance/2026-11-24-ui-benefits-guidance-sd.jsonl",
+      "sha256": "c7a10de23e53d573f66eb91e5b1731661754a3382233a156cd588302d4d5ea97"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/guidance/2026-11-24-ui-benefits-guidance-sd/official-documents/us-sd-guidance-dlr-ra-claimant-handbook.pdf",
+      "sha256": "f15ff366d7c15c370e0cfea4f823359dc99f6ba0099f9adce2b933d4129e1f31"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 23,
+    "missing_count": 0,
+    "provision_count": 23,
+    "source_count": 23
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:19:33.145786+00:00",
+  "jurisdiction": "us-sd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "CyXKEQacPnHZ5mSjFLrpseIICquf0UCWc+MFamNV51VxavgDKshhFEexU5xd47X0y5SC9OMaJGK93Qb6Itq1BA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-sd"
+}

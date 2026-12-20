@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02.json",
+      "sha256": "da8b9027418ae6706a8f7557563b6bce18424ac8fc3adf97ee1247559c67502c"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02.json",
+      "sha256": "d584e561eb683d5470fd85661a79eec27b796b455925d2db2d6ff21524948958"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02.jsonl",
+      "sha256": "d30a32793c13e110750a1a5e871c5d33ced2ac11d28a83132c6b69bbeaab45f2"
+    },
+    {
+      "path": "data/corpus/sources/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02/maryland-comar-xml/index.xml",
+      "sha256": "358e1d862f2107c53cb5cb244665ba22c1988fe32ad8b690f79fa289a7145d29"
+    },
+    {
+      "path": "data/corpus/sources/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02/maryland-comar-xml/license.md",
+      "sha256": "a9aeb0d35cf1578c8e747dfe51be87c3de864365a171800b568bde7a46c1d965"
+    },
+    {
+      "path": "data/corpus/sources/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02/maryland-comar-xml/us/md/exec/comar/09/32/02.xml",
+      "sha256": "bbbe0f7700d79e31befbfd120e99266c18aa5d34f7498bb9a362d5be1402d498"
+    },
+    {
+      "path": "data/corpus/sources/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02/maryland-comar-xml/us/md/exec/comar/09/32/index.xml",
+      "sha256": "241d47f7183d843a5c6c061194be5fce62f4946cae57214acdcb425b0527ce2a"
+    },
+    {
+      "path": "data/corpus/sources/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02/maryland-comar-xml/us/md/exec/comar/09/index.xml",
+      "sha256": "7bdcb4ea430ac4de8f1cb5e1b670fc3466ba827162a948574bb1fbb5eec7ce66"
+    },
+    {
+      "path": "data/corpus/sources/us-md/regulation/2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02/maryland-comar-xml/us/md/exec/comar/index.xml",
+      "sha256": "6056b31eb5e6f0a723d4c0e7bab3253a355bc4cb9257ee1c3d5bc5b8b4a12f38"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 26,
+    "missing_count": 0,
+    "provision_count": 26,
+    "source_count": 26
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:18:45.592609+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "IuZShPU0lAyKXK3zCQvKBQztIGR3tX++YVDTEUu4rUQ9S6zxAI/Dy0/G/AuFvJ2QeyP6X3U3NOkoYdo/UcKWCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-publication-2026-11-20-title-09-subtitle-32-chapter-02"
+}

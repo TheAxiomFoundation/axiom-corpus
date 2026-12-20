@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa.json",
+      "sha256": "a04c726bf9fd079b825dc320b3a68a169bcaab69bd20977c4a9775c540a8b367"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa.json",
+      "sha256": "cb2856474c499055063bd5f49872141d06a179360b702f22a66a80ebd630bdf5"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa.jsonl",
+      "sha256": "e9161df2a03f476d8ae0bab5438670c149a0a69d22b5a480e79b795d278bf9ab"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa/official-documents/us-wa-guidance-esd-news-2026-06-10.html",
+      "sha256": "81c75d72b32691252bc382918f29217d2797a92c9e817d2f033922554dbaee21"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa/official-documents/us-wa-guidance-esd-unemployed-workers-handbook-2025-10.pdf",
+      "sha256": "ce0bb3a7c5444ec76bd2e211f68d35339af2231072b99419fb1733ede643c4c1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 46,
+    "missing_count": 0,
+    "provision_count": 46,
+    "source_count": 46
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:19:45.714592+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ShYFAgSTFduOgjqKXkELWJ0TBlKlF3DvjNuNfoznwhIbfLLoEdik2CqfpH4vqaVye2vnqY0ArMb9QZ8IvL4+BQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-wa"
+}

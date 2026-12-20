@@ -180,3 +180,7 @@ uv run axiom-corpus-ingest extract-maryland-comar --base $B --version $V --only-
 ```
 
 Impact analysis: the GitNexus tools were not available in this session; no library code changed in this run.
+
+## Signed 2026-12-20
+
+The 43 ready scopes of `docs/ingest-runs/2026-11-24-ui-benefits-wave1b-unsigned-scopes.tsv` are signed and locked (recorded command `rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md`), and their 260 new objects are in R2. The bytes are the unchanged 2026-11-24 artifacts. `content-check`: 4 navigation-body findings in 2 scopes (an Alaska DOLWD link list and three Texas TWC page buttons), recorded in `manifests/release-content-baseline.json`. The scopes add 277 block-N and 881 page-N paths; `schema/citation-path.v1.json` records the measurement. The California Unemployment Insurance Code scope (`title-UIC`) stays unsigned: the lock rule rejects its upper-case name and the consolidation script refuses an upper-case source, so it needs a fresh run with a lower-case code token. No selector is cut and nothing is published or loaded.

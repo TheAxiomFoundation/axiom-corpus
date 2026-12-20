@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-dc",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-dc",
+  "files": [
+    {"path": "data/corpus/coverage/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc.json", "sha256": "01f3020d2080cc631a31a4d7d40e1623e6e90c3c4069684c2a9c4c2edefaa1c5", "size": 337},
+    {"path": "data/corpus/inventory/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc.json", "sha256": "d7880a77cc7d5b57a895ffdff4a7c5563a844063255678eb834a505bcd97d10c", "size": 42498},
+    {"path": "data/corpus/provisions/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc.jsonl", "sha256": "350d27d233dac3147f3b3fbca533b30820d15dccc52e79d58982b53fdde4c66a", "size": 91236},
+    {"path": "data/corpus/sources/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc/official-documents/us-dc-guidance-does-information-for-claimants.html", "sha256": "f033f708fd8671007e1fbc13949c403ada2e3d9405e3aba73b186b5b08283456", "size": 57301},
+    {"path": "data/corpus/sources/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc/official-documents/us-dc-guidance-does-ui-claimants-rights-and-responsibilities.pdf", "sha256": "c1381a0bd549cf6038582983408ee829274dab2cbef9bfb433106aa831e15411", "size": 308797},
+    {"path": "data/corpus/sources/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc/official-documents/us-dc-guidance-does-ui-taxes.html", "sha256": "4a3f0d8b84a06a6d5d05aca54c2d2a825b9623028d2cead0a57a40161cc180de", "size": 133623}
+  ]
+}

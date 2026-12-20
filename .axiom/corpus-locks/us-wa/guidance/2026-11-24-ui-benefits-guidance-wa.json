@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-wa",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa.json", "sha256": "a04c726bf9fd079b825dc320b3a68a169bcaab69bd20977c4a9775c540a8b367", "size": 337},
+    {"path": "data/corpus/inventory/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa.json", "sha256": "cb2856474c499055063bd5f49872141d06a179360b702f22a66a80ebd630bdf5", "size": 52003},
+    {"path": "data/corpus/provisions/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa.jsonl", "sha256": "e9161df2a03f476d8ae0bab5438670c149a0a69d22b5a480e79b795d278bf9ab", "size": 158014},
+    {"path": "data/corpus/sources/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa/official-documents/us-wa-guidance-esd-news-2026-06-10.html", "sha256": "81c75d72b32691252bc382918f29217d2797a92c9e817d2f033922554dbaee21", "size": 185580},
+    {"path": "data/corpus/sources/us-wa/guidance/2026-11-24-ui-benefits-guidance-wa/official-documents/us-wa-guidance-esd-unemployed-workers-handbook-2025-10.pdf", "sha256": "ce0bb3a7c5444ec76bd2e211f68d35339af2231072b99419fb1733ede643c4c1", "size": 2174910}
+  ]
+}
