@@ -1,0 +1,38 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-ca-guidance-dhcs-former-foster-youth
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+  source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
+  download_url: https://web.archive.org/web/20250316231500id_/https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
+  source_format: html
+  source_as_of: '2025-03-16'
+  expression_date: '2025-03-16'
+  citation_path: us-ca/guidance/dhcs/former-foster-youth
+  extraction:
+    html_content_selector: '#ctl00_PlaceHolderMain_ctl00__ControlWrapper_RichHtmlField'
+    html_text_selector: h1, h2, h3, h4, h5, h6, p, li, table, div:not(:has(div, p, table, li, h1, h2, h3, h4, h5, h6))
+  metadata:
+    primary_source: true
+    source_authority: California Department of Health Care Services (DHCS)
+    program:
+    - Medicaid
+    - CHIP
+    document_subtype: agency_program_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250316231500/https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
+    archive_timestamp: '20250316231500'
+    archive_payload_sha1_base32: XDPOQCKMNK2OABGP5OH6HEQLLSV3NTJ5
+    archive_payload_sha256: 91dc79a1a13640b04e25e380077192d9872ca7cee45b03f0b917fb911b4c9f1e
+    archive_payload_content_encoding: none
+    source_access_note: dhcs.ca.gov refuses unattended HTTP clients (an Incapsula challenge page of 212 bytes, also on its
+      wp-content paths; recorded since 2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of
+      the official page; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
