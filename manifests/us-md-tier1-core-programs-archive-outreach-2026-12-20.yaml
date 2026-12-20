@@ -12,7 +12,7 @@ documents:
   expression_date: '2026-03-01'
   citation_path: us-md/guidance/msde/child-care-scholarship-rates
   extraction:
-    html_content_selector: '#main-content'
+    html_content_selector: article.node-page
   metadata:
     primary_source: true
     source_authority: Maryland State Department of Education, Division of Early Childhood

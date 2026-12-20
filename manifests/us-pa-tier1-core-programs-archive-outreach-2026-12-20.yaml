@@ -11,6 +11,10 @@ documents:
   source_as_of: '2020-11-12'
   expression_date: '2020-11-12'
   citation_path: us-pa/guidance/department-of-revenue/answers/1470
+  extraction:
+    html_content_selector:
+    - '#rn_PageTitle'
+    - '#rn_AnswerText'
   metadata:
     primary_source: true
     source_authority: Pennsylvania Department of Revenue
@@ -41,6 +45,10 @@ documents:
   source_as_of: '2025-08-19'
   expression_date: '2025-08-19'
   citation_path: us-pa/guidance/department-of-revenue/answers/274
+  extraction:
+    html_content_selector:
+    - '#rn_PageTitle'
+    - '#rn_AnswerText'
   metadata:
     primary_source: true
     source_authority: Pennsylvania Department of Revenue

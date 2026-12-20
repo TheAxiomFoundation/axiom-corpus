@@ -13,6 +13,8 @@ documents:
   citation_path: us-az/manual/des/ccap/contracted-provider-resources
   extraction:
     html_content_selector: .region-content
+    html_drop_selectors:
+    - div.field-name-field-expandable-page-text:has(h3)
   metadata:
     primary_source: true
     source_authority: Arizona Department of Economic Security (DES)
