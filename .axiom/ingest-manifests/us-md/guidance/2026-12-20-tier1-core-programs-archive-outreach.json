@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/guidance/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "a50b3d5a849fe76bab59e0d79cdbe31c3df7e7c8808dac49ddbe4fb520c36469"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/guidance/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "9affdef41076f1f428b5cdc1458a29368cf6aeb61cdeedb75592d9c6dbb21558"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/guidance/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "6b065e911da30c447bfc60e9da0abb22c649008cb1d9b4f90609f0b50d1d6040"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-md-guidance-comptroller-maryland-pension-exclusion.html",
+      "sha256": "2d0ee4eb408b8ca277150b73e65f1c9370fc34ded7538870630634ae99e1c627"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-md-guidance-comptroller-new-tax-year-update.html",
+      "sha256": "b12e05a065891d72823ec334cde4756143b01a3f751bd6905772c0787aa19262"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-md-guidance-msde-child-care-scholarship-rates.html",
+      "sha256": "75334d7f466508a96c1be53ab66a311ca0a58a1ccaa25b01c023b638099f8c61"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d5276874187141e0195bb4d8fac40bcf9a259561",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-md-tier1-core-programs-archive-outreach-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T23:27:44.628012+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "uNfkIJzmro+4UqPsPCzau4pKdM/3tLHu/y26c4nwHRUhDK23Yt7W2V2OGyc2tDPEgTKnM9vkBhsvyvlyGncMAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

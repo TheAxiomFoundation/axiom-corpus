@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/policy/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "c8e96c0f5c76e74c8f199022b1f026ccd54e99957a45e2e3b0f567e49543b938"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/policy/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "39ce2404e89d0221d50c650a22161806404571a189b1cdcae4be64d3bc36a42e"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/policy/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "3dab128b6654eda62202963bf25fd90336f736a5ccef2e7c0a4453edcab25083"
+    },
+    {
+      "path": "data/corpus/sources/us-az/policy/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-az-policy-des-tanf-state-plan-2023-10.pdf",
+      "sha256": "bbd9d4253dbec048d2d1105a60d3833e74418f727004e7203a66755cfd938e13"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6f88851c425378164f823e9f468068443297af36",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-az-tier1-core-programs-archive-outreach-policy-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 41,
+    "missing_count": 0,
+    "provision_count": 41,
+    "source_count": 41
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-20T23:25:35.371910+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "shHsF9qKpGjyPl7uIEjNzUHC3orlwvnKfED/GIrdInXgg1pybINW847zOzRNNxhPRqfqfaiunza2DlFaYq4oDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

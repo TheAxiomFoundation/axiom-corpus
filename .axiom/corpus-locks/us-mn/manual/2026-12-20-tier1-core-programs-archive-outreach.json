@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mn",
+  "document_class": "manual",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-mn/manual/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "e5555a9443bd1224bf125627faf62b20a9d7c5e8539e9664c6b1c4d302676e1a", "size": 345},
+    {"path": "data/corpus/inventory/us-mn/manual/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "c528b6e0b5b0b5dc300a160fe5dd4d24de369ccde9059e6d032f9e3d8981b70b", "size": 7496},
+    {"path": "data/corpus/provisions/us-mn/manual/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "1983f2e90da81a9357f7afaccd9b0d28c22692afd57a5e471175204515304e25", "size": 38856},
+    {"path": "data/corpus/sources/us-mn/manual/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-mn-manual-dhs-combined-manual-cm-001818.html", "sha256": "44a63e5f0e6b72295f430d9877e73779ab20aafde2e72e60ec4fc6a31f01faff", "size": 204555}
+  ]
+}

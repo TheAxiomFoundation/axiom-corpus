@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-oh",
+  "document_class": "manual",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-oh/manual/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "bd0719d1e46ed10e9d23c1b28c0ff43fad9dfcc69810ae271861ba62b95f705c", "size": 345},
+    {"path": "data/corpus/inventory/us-oh/manual/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "accf3a91e0b80f5f5b3174b75bbe73d0a0d485fe32719a100048d7d61a272078", "size": 8851},
+    {"path": "data/corpus/provisions/us-oh/manual/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "e9ca082bb0db2e74a1e249e97dac241804aeb4a3663c499e67daff03a9e8dd5a", "size": 16373},
+    {"path": "data/corpus/sources/us-oh/manual/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-oh-manual-odjfs-cash-assistance-manual-act-262.html", "sha256": "d0a4eb24214ffbe162e7bb1f28699f48c05c17d1c7bcd8d91db17565eefbacc7", "size": 29117},
+    {"path": "data/corpus/sources/us-oh/manual/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-oh-manual-odjfs-cash-assistance-manual-act.html", "sha256": "492d4a6885231fc54ee6c5269b27a5fb95bbf14a12a8078aeb7032c41758929f", "size": 63201}
+  ]
+}

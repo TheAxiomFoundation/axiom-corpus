@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "8369397db40dfbd287f0eef55f3570ec209fa76f8f2ca9c69a27ffe3232b9e83", "size": 343},
+    {"path": "data/corpus/inventory/us/statute/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "d9c955d6403d5dccaa8f5feb9fbc00bd3640aa96ad8953f53d354e642ca94157", "size": 13087},
+    {"path": "data/corpus/provisions/us/statute/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "60cdb9901f2c6e0e33e22ca49d1c0a5a4dcb0813604ce009744d50da558bdeba", "size": 946162},
+    {"path": "data/corpus/sources/us/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-statute-bills-101-s-3209.html", "sha256": "ac7921acee089547cbe8f99664800486826be19612c7c8e29530838851312392", "size": 1267857}
+  ]
+}
