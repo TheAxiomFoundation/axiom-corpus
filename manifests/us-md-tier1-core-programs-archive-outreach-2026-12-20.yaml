@@ -1,0 +1,95 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-md-guidance-msde-child-care-scholarship-rates
+  jurisdiction: us-md
+  document_class: guidance
+  title: Child Care Scholarship Rates (as of 2026-03-01)
+  source_url: https://earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-care-scholarship-rates
+  download_url: https://web.archive.org/web/20260902214037id_/https://earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-care-scholarship-rates
+  source_format: html
+  source_as_of: '2026-09-02'
+  expression_date: '2026-03-01'
+  citation_path: us-md/guidance/msde/child-care-scholarship-rates
+  extraction:
+    html_content_selector: '#main-content'
+  metadata:
+    primary_source: true
+    source_authority: Maryland State Department of Education, Division of Early Childhood
+    program: CCDF
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260902214037/https://earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-care-scholarship-rates
+    archive_timestamp: '20260902214037'
+    archive_payload_sha1_base32: RPCO7HI4LDSJ2XPMFQPGWEHLJVACHXN6
+    archive_payload_sha256: 629f03a8734e3c8d0960c38f5278aba6b9154688055f16a6215d9bf5ae903edb
+    archive_payload_content_encoding: gzip
+    source_access_note: earlychildhood.marylandpublicschools.org refuses unattended HTTP clients (403; wave 6 OUTREACH, 2026-10-06).
+      download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's
+      CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://earlychildhood.marylandpublicschools.org/families/child-care-scholarship-program/child-care-scholarship-rates
+- source_id: us-md-guidance-comptroller-maryland-pension-exclusion
+  jurisdiction: us-md
+  document_class: guidance
+  title: 'Tax Guidance: Maryland Pension Exclusion'
+  source_url: https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sysparm_article=KB0010012
+  download_url: https://web.archive.org/web/20260812140334id_/https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sysparm_article=KB0010012
+  source_format: html
+  source_as_of: '2026-08-12'
+  expression_date: '2026-08-12'
+  citation_path: us-md/guidance/comptroller/maryland-pension-exclusion
+  metadata:
+    primary_source: true
+    source_authority: Comptroller of Maryland
+    program: state income tax
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260812140334/https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sysparm_article=KB0010012
+    archive_timestamp: '20260812140334'
+    archive_payload_sha1_base32: DIR3ALZDI2DBWSIODJX6F57XLMUBUV7F
+    archive_payload_sha256: 2d0ee4eb408b8ca277150b73e65f1c9370fc34ded7538870630634ae99e1c627
+    archive_payload_content_encoding: none
+    source_access_note: services.marylandcomptroller.gov serves a script-only page to unattended clients (wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://services.marylandcomptroller.gov/taxes/en/maryland-pension-exclusion?id=kb_article_view&sysparm_article=KB0010012
+- source_id: us-md-guidance-comptroller-new-tax-year-update
+  jurisdiction: us-md
+  document_class: guidance
+  title: What's New for the Tax Year
+  source_url: https://www.marylandtaxes.gov/new-tax-year-update.php
+  download_url: https://web.archive.org/web/20250313112715id_/https://www.marylandtaxes.gov/new-tax-year-update.php
+  source_format: html
+  source_as_of: '2025-03-13'
+  expression_date: '2025-03-13'
+  citation_path: us-md/guidance/comptroller/new-tax-year-update
+  metadata:
+    primary_source: true
+    source_authority: Comptroller of Maryland
+    program: state income tax
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250313112715/https://www.marylandtaxes.gov/new-tax-year-update.php
+    archive_timestamp: '20250313112715'
+    archive_payload_sha1_base32: EBOIBKK4PNXVWODQ5PKHHT7AAMW7UUGE
+    archive_payload_sha256: b12e05a065891d72823ec334cde4756143b01a3f751bd6905772c0787aa19262
+    archive_payload_content_encoding: none
+    source_access_note: www.marylandtaxes.gov refuses unattended HTTP clients (403; wave 6 OUTREACH, 2026-10-06). download_url
+      is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's CDX digest.
+      source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.marylandtaxes.gov/new-tax-year-update.php

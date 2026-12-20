@@ -1,0 +1,67 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-az-manual-des-ccap-contracted-provider-resources
+  jurisdiction: us-az
+  document_class: manual
+  title: DES Contracted Child Care Provider Resources
+  source_url: https://des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resources
+  download_url: https://web.archive.org/web/20230109200334id_/https://des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resources
+  source_format: html
+  source_as_of: '2023-01-09'
+  expression_date: '2023-01-09'
+  citation_path: us-az/manual/des/ccap/contracted-provider-resources
+  extraction:
+    html_content_selector: .region-content
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Economic Security (DES)
+    program: CCDF
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230109200334/https://des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resources
+    archive_timestamp: '20230109200334'
+    archive_payload_sha1_base32: XX6XM2LUYEJHKQDDMKAUMQETB5X7QQZG
+    archive_payload_sha256: 5da105cfb7bab21ad720df9e1a5aae043ba48958bcf77778ae38b63660cc7bdd
+    archive_payload_content_encoding: none
+    source_access_note: des.az.gov refuses unattended HTTP clients (403 behind a bot challenge; wave 6 OUTREACH, 2026-10-06).
+      download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's
+      CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://des.az.gov/services/child-and-family/child-care/des-contracted-child-care-provider-resources
+- source_id: us-az-manual-des-cash-assistance-income-eligibility-guidelines
+  jurisdiction: us-az
+  document_class: manual
+  title: Cash Assistance (CA) Income Eligibility Guidelines
+  source_url: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+  download_url: https://web.archive.org/web/20260501130219id_/https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+  source_format: html
+  source_as_of: '2026-05-01'
+  expression_date: '2026-05-01'
+  citation_path: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+  extraction:
+    html_content_selector: .region-content
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Economic Security (DES)
+    program: TANF
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260501130219/https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+    archive_timestamp: '20260501130219'
+    archive_payload_sha1_base32: 2NROQZD2YNCFOIVILQHI6LXAQ52EIMSM
+    archive_payload_sha256: 7f9f96f06e05c890197ed03090cad1f1171f3d5019da6f6bc116b660e9ec540e
+    archive_payload_content_encoding: none
+    source_access_note: des.az.gov refuses unattended HTTP clients (403 behind a bot challenge; wave 6 OUTREACH, 2026-10-06).
+      download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's
+      CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines

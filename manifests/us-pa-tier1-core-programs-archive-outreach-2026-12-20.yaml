@@ -1,0 +1,63 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-pa-guidance-department-of-revenue-answers-1470
+  jurisdiction: us-pa
+  document_class: guidance
+  title: How do I know if the amount on my 1099-R is taxable on my PA Personal Income Tax return?
+  source_url: https://revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
+  download_url: https://web.archive.org/web/20201112043121id_/https://revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
+  source_format: html
+  source_as_of: '2020-11-12'
+  expression_date: '2020-11-12'
+  citation_path: us-pa/guidance/department-of-revenue/answers/1470
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Revenue
+    program: state income tax
+    document_subtype: answer
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20201112043121/https://revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
+    archive_timestamp: '20201112043121'
+    archive_payload_sha1_base32: NNEPIK5TOFCZ3T2Y75I75KC7FTSLIDWZ
+    archive_payload_sha256: bf9127282fc6bc23219e92729f7031b6aac7cf20e69e9f712945751019893b3a
+    archive_payload_content_encoding: none
+    source_access_note: revenue-pa.custhelp.com (the Pennsylvania Department of Revenue answer center) refuses unattended
+      HTTP clients (wave 6 OUTREACH, 2026-10-06). download_url is the Internet Archive capture of the official document; the
+      stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://revenue-pa.custhelp.com/app/answers/detail/a_id/1470/
+- source_id: us-pa-guidance-department-of-revenue-answers-274
+  jurisdiction: us-pa
+  document_class: guidance
+  title: Taxability of Roth IRAs according to PA income tax rules
+  source_url: https://revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to-pa-income-tax-rules
+  download_url: https://web.archive.org/web/20250819230158id_/https://revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to-pa-income-tax-rules
+  source_format: html
+  source_as_of: '2025-08-19'
+  expression_date: '2025-08-19'
+  citation_path: us-pa/guidance/department-of-revenue/answers/274
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Revenue
+    program: state income tax
+    document_subtype: answer
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250819230158/https://revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to-pa-income-tax-rules
+    archive_timestamp: '20250819230158'
+    archive_payload_sha1_base32: 2IORRTO45IJ5VBY554CVIMPOD6NID22B
+    archive_payload_sha256: fde12ea9deb4a67f5157fd0ecf7f77d44aeb04cedf16af8ddc2b5603cb6135a1
+    archive_payload_content_encoding: none
+    source_access_note: revenue-pa.custhelp.com (the Pennsylvania Department of Revenue answer center) refuses unattended
+      HTTP clients (wave 6 OUTREACH, 2026-10-06). download_url is the Internet Archive capture of the official document; the
+      stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://revenue-pa.custhelp.com/app/answers/detail/a_id/274/~/taxability-of-roth-iras-according-to-pa-income-tax-rules
