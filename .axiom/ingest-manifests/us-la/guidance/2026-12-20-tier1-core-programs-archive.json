@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-la/guidance/2026-12-20-tier1-core-programs-archive.json",
+      "sha256": "cfbaff59d7563d341a47864c57ee6b8af56da6dcb9d0090ba309cee4a18c119e"
+    },
+    {
+      "path": "data/corpus/inventory/us-la/guidance/2026-12-20-tier1-core-programs-archive.json",
+      "sha256": "4e7e5e7623718c7df83ac43a63656097b52d34820d059eb51bf2dc33db9bb17a"
+    },
+    {
+      "path": "data/corpus/provisions/us-la/guidance/2026-12-20-tier1-core-programs-archive.jsonl",
+      "sha256": "44be40d0b4f8580c6d32cfa670f38269da0f8f55dd504b6527f38b720385c2c2"
+    },
+    {
+      "path": "data/corpus/sources/us-la/guidance/2026-12-20-tier1-core-programs-archive/official-documents/us-la-guidance-ldh-faq-lachip-affordable-plan.html",
+      "sha256": "6b667032905b86acec0895ae1b88ac42e72d4732778a6ad07f758f4b44879897"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "746718544322de660e32d61be62ce24f8304886e",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive --manifest manifests/us-la-tier1-core-programs-archive-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T22:46:26.716470+00:00",
+  "jurisdiction": "us-la",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "atjsLlYzPH6DExB+hrYVpFW5S29/wMzoOtv5/B1I/Yp7fSaUnM/i2iN3B+IBUjta/WZlfL/Sc83tpULdSYSFCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive"
+}

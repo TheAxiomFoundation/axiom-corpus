@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/guidance/2026-12-20-tier1-core-programs-archive.json", "sha256": "5117ea4899e209dd8287fe05b1ede6aa4a57051b44b16239bf19b58fd3db4574", "size": 338},
+    {"path": "data/corpus/inventory/us-ny/guidance/2026-12-20-tier1-core-programs-archive.json", "sha256": "c5b3f7c348eca93b0efe23eb8960fe5b12cc999df03e0cdf77a1b437ef40fabf", "size": 17167},
+    {"path": "data/corpus/provisions/us-ny/guidance/2026-12-20-tier1-core-programs-archive.jsonl", "sha256": "20b61ad7101cd53704cfae1ff81658ead4a08d65e7ad34cd11d87d2a7c4232fb", "size": 36175},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive/official-documents/us-ny-guidance-otda-adm-16-adm-06.pdf", "sha256": "a203e433a0cbc906ee4e3ca1baa93bbc43f80e9580946b61bfad9cf1ba77283e", "size": 418694}
+  ]
+}
