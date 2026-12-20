@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wy",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-wy",
+  "files": [
+    {"path": "data/corpus/coverage/us-wy/statute/2026-11-24-ui-benefits-statute-wy.json", "sha256": "491c882bd73a8d2221122218eea0fc2c73769d016ee230c109a7d46e06eb072b", "size": 335},
+    {"path": "data/corpus/inventory/us-wy/statute/2026-11-24-ui-benefits-statute-wy.json", "sha256": "d7291358901e768d0463fae8f88a21c5be0a9032b1a68726ab7dd7edef0b12c1", "size": 108387},
+    {"path": "data/corpus/provisions/us-wy/statute/2026-11-24-ui-benefits-statute-wy.jsonl", "sha256": "0e66651ab6f7ed36ba7534bd8e3ef1e4f7200ca25b2721fb66a0a484dafe68fc", "size": 331801},
+    {"path": "data/corpus/sources/us-wy/statute/2026-11-24-ui-benefits-statute-wy/official-documents/us-wy-statute-title-27-chapter-3.pdf", "sha256": "c131a406d44bf2e556500c4ca8de7ccc3c6334cdc4d02c5e31ceabc25293b47a", "size": 879358}
+  ]
+}

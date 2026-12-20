@@ -114,3 +114,7 @@ uv run axiom-corpus-ingest extract-virginia-vac --base $B --version 2026-11-24-u
 ```
 
 Impact analysis: the GitNexus tools were not available in this session; no library code changed in this run.
+
+## Signed 2026-12-20
+
+The 12 ready scopes of `docs/ingest-runs/2026-11-24-ui-benefits-wave4-unsigned-scopes.tsv` are signed and locked (recorded command `rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md`), and their 72 new objects are in R2. The bytes are the unchanged 2026-11-24 artifacts. `content-check`: 3 navigation-body findings (link blocks in two MDES pages and one NC DES FAQ page), recorded in `manifests/release-content-baseline.json`. The scopes add 53 block-N and 107 page-N paths; `schema/citation-path.v1.json` records the measurement. No selector is cut and nothing is published or loaded.

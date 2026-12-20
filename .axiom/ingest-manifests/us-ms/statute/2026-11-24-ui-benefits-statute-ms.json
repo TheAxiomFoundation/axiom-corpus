@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ms/statute/2026-11-24-ui-benefits-statute-ms.json",
+      "sha256": "7888e36667e3f76d3db1c26c9fce6b864c1c3cd4a5d680ce32d61703761d58a2"
+    },
+    {
+      "path": "data/corpus/inventory/us-ms/statute/2026-11-24-ui-benefits-statute-ms.json",
+      "sha256": "90102de900fd0479eb779aef1267a5ce365839dec9381c524435a1469c658aad"
+    },
+    {
+      "path": "data/corpus/provisions/us-ms/statute/2026-11-24-ui-benefits-statute-ms.jsonl",
+      "sha256": "e9244dda0a013ea902b35a3a5d76386058ee48aee5c16381125a42e44e1b3928"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-11-24-ui-benefits-statute-ms/official-documents/us-ms-statute-session-laws-2013-hb-932.html",
+      "sha256": "1fc616ce2ff3cb5c3c470b4c98164bbb7a0ac39b4a13bc550ab5234f8fbcd8f0"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-11-24-ui-benefits-statute-ms/official-documents/us-ms-statute-session-laws-2023-sb-2810.html",
+      "sha256": "29e1c563811e9149c8604c6a59340fc7244da6359361dcb1f3851f75b81e4845"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:28:15.229001+00:00",
+  "jurisdiction": "us-ms",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "cNveiYLtP+Y43aOKMnagh21iS9ZvbekZFsbEsTr9g0AFpGPwbps7EMbyNIFXBxTUF5iZKIs3oaSwx3OKu3B4Cw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-ms"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-va",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/guidance/2026-11-24-ui-benefits-guidance-va.json", "sha256": "70d08916183336c723e7378ed87dddadb1d9c0c6d522c96306f3a028c52a59e8", "size": 337},
+    {"path": "data/corpus/inventory/us-va/guidance/2026-11-24-ui-benefits-guidance-va.json", "sha256": "597dc895ec8e00b5cbe8596b83a94c8aa6ac3c7868ca917ac0f5f9f7e5b2377a", "size": 28005},
+    {"path": "data/corpus/provisions/us-va/guidance/2026-11-24-ui-benefits-guidance-va.jsonl", "sha256": "f22e31e54b5c67f1cf06d33ba6452e2a5e60ba3187de0f18168e74e9dded5eaa", "size": 74477},
+    {"path": "data/corpus/sources/us-va/guidance/2026-11-24-ui-benefits-guidance-va/official-documents/us-va-guidance-vec-claimant-handbook.pdf", "sha256": "d55125aca86c3e4e556d8571fce002ffc235251f8e6e913c75a445898585d987", "size": 853684},
+    {"path": "data/corpus/sources/us-va/guidance/2026-11-24-ui-benefits-guidance-va/official-documents/us-va-guidance-vec-news-2026-06-25-unemployment-benefits-increasing-in-july.html", "sha256": "e14b4a4e227e093229421a4be49311509b4e58a5a773cd77d2643cf22ca97a1f", "size": 39836}
+  ]
+}

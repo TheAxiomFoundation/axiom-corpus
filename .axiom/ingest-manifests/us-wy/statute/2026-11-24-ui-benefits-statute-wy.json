@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wy/statute/2026-11-24-ui-benefits-statute-wy.json",
+      "sha256": "491c882bd73a8d2221122218eea0fc2c73769d016ee230c109a7d46e06eb072b"
+    },
+    {
+      "path": "data/corpus/inventory/us-wy/statute/2026-11-24-ui-benefits-statute-wy.json",
+      "sha256": "d7291358901e768d0463fae8f88a21c5be0a9032b1a68726ab7dd7edef0b12c1"
+    },
+    {
+      "path": "data/corpus/provisions/us-wy/statute/2026-11-24-ui-benefits-statute-wy.jsonl",
+      "sha256": "0e66651ab6f7ed36ba7534bd8e3ef1e4f7200ca25b2721fb66a0a484dafe68fc"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/statute/2026-11-24-ui-benefits-statute-wy/official-documents/us-wy-statute-title-27-chapter-3.pdf",
+      "sha256": "c131a406d44bf2e556500c4ca8de7ccc3c6334cdc4d02c5e31ceabc25293b47a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 96,
+    "missing_count": 0,
+    "provision_count": 96,
+    "source_count": 96
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:28:38.323838+00:00",
+  "jurisdiction": "us-wy",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hPMZxbh0mhdaBIMLIHYV9WYYES+yfBSasRgcWSRKYKhJuwP/bv8gUDlM8gJklJuDRAuu73JmeZMmtEpZ+ZWvAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-wy"
+}

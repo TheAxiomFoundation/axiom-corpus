@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-va",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/statute/2026-11-24-ui-benefits-statute-va.json", "sha256": "b303eb432f61582e2c5e51574cb450510ebddf25e46c3fd8d6b0b16ebedadee9", "size": 335},
+    {"path": "data/corpus/inventory/us-va/statute/2026-11-24-ui-benefits-statute-va.json", "sha256": "39d8280692d1326709ed007bc366df34168081438a92edb14913ad31dc77d403", "size": 13068},
+    {"path": "data/corpus/provisions/us-va/statute/2026-11-24-ui-benefits-statute-va.jsonl", "sha256": "b05a72922f8c4b987ab2088cce424a8be35086361155beefac0bb33f645d7e15", "size": 31830},
+    {"path": "data/corpus/sources/us-va/statute/2026-11-24-ui-benefits-statute-va/official-documents/us-va-statute-60-2-60-2-204.html", "sha256": "103bd2b282b3823ae359fbaf1ec9e2b78c4995c966e7e3317b317826cfddd7cb", "size": 29633},
+    {"path": "data/corpus/sources/us-va/statute/2026-11-24-ui-benefits-statute-va/official-documents/us-va-statute-60-2-60-2-602.html", "sha256": "0a97eeedb26e20ef07b8ac31c5ac1d78ccf8ffc96e24891902c5055f7865961d", "size": 33632},
+    {"path": "data/corpus/sources/us-va/statute/2026-11-24-ui-benefits-statute-va/official-documents/us-va-statute-60-2-60-2-603.html", "sha256": "d57853d2491168e1a9c32206348fcb84e467c92b4e3ead8e7078568954502ed0", "size": 30069},
+    {"path": "data/corpus/sources/us-va/statute/2026-11-24-ui-benefits-statute-va/official-documents/us-va-statute-60-2-60-2-604.html", "sha256": "d2cc8c183c8b75f23c3863ba4aba2bb8a85e4305d844a94f14ad5171a17d915c", "size": 30877},
+    {"path": "data/corpus/sources/us-va/statute/2026-11-24-ui-benefits-statute-va/official-documents/us-va-statute-60-2-60-2-607.html", "sha256": "4266613ec23205c249d8a435effbfb637505b7660043c892490ff59607b2b68b", "size": 28167},
+    {"path": "data/corpus/sources/us-va/statute/2026-11-24-ui-benefits-statute-va/official-documents/us-va-statute-60-2-60-2-612.html", "sha256": "405a4bec315e639aaec3bc7aedeb7b83a7d64f1729340bcd4ef1e4a60a967ba6", "size": 36933}
+  ]
+}

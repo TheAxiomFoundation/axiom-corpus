@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/statute/2026-11-24-ui-benefits-statute-ar.json",
+      "sha256": "7a5dd0187ffd0b09869399a401d82532406384eead0c10ecb0e102f8035f5c05"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/statute/2026-11-24-ui-benefits-statute-ar.json",
+      "sha256": "9d755be27409fedf24d127583a617c7dfae189be3fcf446660e1fd55d7d4c41e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/statute/2026-11-24-ui-benefits-statute-ar.jsonl",
+      "sha256": "4d71285fe16ef8b9dfc87a802ec7fcae62d877acbd950e5aef2afb1cc144b96f"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/statute/2026-11-24-ui-benefits-statute-ar/official-documents/us-ar-statute-session-laws-2023r-act-196.pdf",
+      "sha256": "7b5660ce1fa613af0a4eaf4914f72ac46a29051ab953960bdebb2140203cbb7b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:28:04.926946+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "r7H92l4caQtyEDRyiCFc+DlL7EuL9D7zcyesIkJesQoixh6c5iL4+6vWGxJbZI9PetVia04+A78HPxl6M2kIDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-ar"
+}

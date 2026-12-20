@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ms",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-ms",
+  "files": [
+    {"path": "data/corpus/coverage/us-ms/statute/2026-11-24-ui-benefits-statute-ms.json", "sha256": "7888e36667e3f76d3db1c26c9fce6b864c1c3cd4a5d680ce32d61703761d58a2", "size": 332},
+    {"path": "data/corpus/inventory/us-ms/statute/2026-11-24-ui-benefits-statute-ms.json", "sha256": "90102de900fd0479eb779aef1267a5ce365839dec9381c524435a1469c658aad", "size": 6976},
+    {"path": "data/corpus/provisions/us-ms/statute/2026-11-24-ui-benefits-statute-ms.jsonl", "sha256": "e9244dda0a013ea902b35a3a5d76386058ee48aee5c16381125a42e44e1b3928", "size": 545242},
+    {"path": "data/corpus/sources/us-ms/statute/2026-11-24-ui-benefits-statute-ms/official-documents/us-ms-statute-session-laws-2013-hb-932.html", "sha256": "1fc616ce2ff3cb5c3c470b4c98164bbb7a0ac39b4a13bc550ab5234f8fbcd8f0", "size": 216560},
+    {"path": "data/corpus/sources/us-ms/statute/2026-11-24-ui-benefits-statute-ms/official-documents/us-ms-statute-session-laws-2023-sb-2810.html", "sha256": "29e1c563811e9149c8604c6a59340fc7244da6359361dcb1f3851f75b81e4845", "size": 466248}
+  ]
+}
