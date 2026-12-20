@@ -27,11 +27,11 @@ release does not are counted as missing. Most of the starting gap is that:
 |---|---:|---:|---:|
 | federal-income-tax | 119 | 2 | 0 |
 | state-income-tax | 1,445 | 244 | 110 |
-| snap | 3 | 3 | 2 |
-| medicaid | 13 | 12 | 6 |
-| chip | 14 | 13 | 7 |
+| snap | 3 | 3 | 1 |
+| medicaid | 13 | 12 | 2 |
+| chip | 14 | 13 | 2 |
 | wic | 2 | 0 | 0 |
-| tanf | 363 | 85 | 55 |
+| tanf | 363 | 85 | 54 |
 | ccdf | 316 | 31 | 24 |
 | liheap | 18 | 0 | 0 |
 | ui | 3 | 3 | 3 |
@@ -51,11 +51,11 @@ tax has 9,126 units and state income tax 16,491.
 |---|---:|---:|---:|
 | federal-income-tax | 5,206 | 9,126 | 7,949 |
 | state-income-tax | 774 | 14,704 | 13,920 |
-| snap | 6,747 | 6,920 | 6,938 |
-| medicaid | 8,212 | 8,471 | 8,519 |
-| chip | 5,893 | 5,976 | 6,028 |
+| snap | 6,747 | 6,920 | 6,945 |
+| medicaid | 8,212 | 8,471 | 8,570 |
+| chip | 5,893 | 5,976 | 6,081 |
 | wic | 234 | 857 | 857 |
-| tanf | 7,730 | 15,139 | 15,346 |
+| tanf | 7,730 | 15,139 | 15,353 |
 | ccdf | 3,108 | 14,447 | 14,529 |
 | liheap | 107 | 415 | 422 |
 | ui | 1,562 | 1,832 | 1,832 |
@@ -130,6 +130,9 @@ cites it. The corpus and the rulespec use that section too.
 | `us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-982` | 3 | 24 CFR 982.514 |
 | `us-dc/statute/2026-12-20-tier1-core-programs-title-47` | 2,174 | DC Code title 47 from the DC Council codified XML; 154 sections are new to the corpus, among them subchapter III of chapter 18 |
 | `us-va/regulation/2026-12-20-tier1-core-programs` | 2 | 8VAC20-790-30 (child care subsidy program categories); sections 20 and 40 are in wave 6 |
+| `us-ca/guidance/2026-12-20-tier1-core-programs-archive` | 55 | DHCS letters 23-03 (2023 FPL) and 25-14 (Non-MAGI asset limit), the Asset Limit Changes page and the Working Disabled Program page, from Internet Archive captures |
+| `us-la/guidance/2026-12-20-tier1-core-programs-archive` | 3 | LDH FAQ: LaCHIP Affordable Plan, from an Internet Archive capture |
+| `us-ny/guidance/2026-12-20-tier1-core-programs-archive` | 8 | OTDA 16-ADM-06, from an Internet Archive capture |
 
 The DC title 47 coverage reports 2 source items without a provision:
 `47-4683` and `47-4684`, which the source carries as bracketed placeholders.
@@ -141,7 +144,7 @@ each one):
 - `uv run axiom-corpus-ingest inventory-ecfr --base data/corpus --version 2026-12-20-tier1-core-programs-ecfr --as-of 2026-12-16 --only-title 24 --only-part <part> --section <section>`, then `extract-ecfr` with the same selectors, `--expression-date 2026-12-16 --workers 2`.
 - `git clone --depth 1 https://github.com/DCCouncil/law-xml-codified.git` (commit `6231fae42de60c3c498548c489b0ca84ef60353a`, 2026-05-19), then `uv run axiom-corpus-ingest extract-dc-code --base data/corpus --version 2026-12-20-tier1-core-programs --source-dir <clone>/us/dc/council/code/titles --only-title 47 --source-as-of 2026-12-20 --expression-date 2026-05-19`.
 
-Checks: `content-check` on the nine scopes gives 0 findings. `corpus push`
+Checks: `content-check` on the twelve scopes gives 0 findings. `corpus push`
 uploaded the new objects to R2 (0 failed).
 
 ## Citation-path grammar ratchet
@@ -149,7 +152,9 @@ uploaded the new objects to R2 (0 failed).
 `schema/citation-path.v1.json` raises `block_n` 110367 to 110373 (the five
 Delaware page blocks and the Virginia section block), `page_n` 215279 to
 215388 (the pages of the New York and DOE PDFs) and `uppercase_segments` 20843
-to 20844 (`us/regulation/24/888/subpart-A`). The counts are the paths of these
+to 20844 (`us/regulation/24/888/subpart-A`). The three archive scopes then
+raise `block_n` to 110395 (22 blocks of three HTML pages) and `page_n` to
+215426 (38 pages of the two DHCS letters and 16-ADM-06). The counts are the paths of these
 scopes that no other fetched locked scope holds, measured with the
 validator's predicates. The merged-tree scan runs in PR CI. Grammar,
 jurisdiction, document-class and identity-drift checks on these scopes give 0
@@ -157,29 +162,50 @@ failures.
 
 ## Remaining documents
 
-`2026-12-20-tier1-core-programs-remaining.csv` lists the 211 documents that
+`2026-12-20-tier1-core-programs-remaining.csv` lists the 200 documents that
 stay missing, with program, jurisdiction, status, blocker and decision date:
 
 | Status | Count | Meaning |
 |---|---:|---|
-| OUTREACH | 133 | The publisher blocks the fetcher or publishes only through a paid service; wave 6 decision (2026-10-06) |
+| OUTREACH | 120 | The publisher blocks the fetcher or publishes only through a paid service; wave 6 decision (2026-10-06) |
 | ABSENT | 64 | The document is gone at the publisher (404 or removed); wave 6 decision (2026-10-06) |
 | BLOCKED | 4 | Housing: PIH-2026-15 (HTTP 520), Topeka utility allowances (404, moved), Wichita utility allowances (403), Houston payment standards (no connection) |
 | WHOLE-TITLE | 4 | Indiana titles 6 and 12, New Mexico chapter 7, Oklahoma title 68 |
+| EXTRACTOR | 2 | DHCS Former Foster Youth page (Medicaid and CHIP): the capture has the page, but the HTML extractor drops text set directly in div elements |
 | OPEN-PR | 2 | Maine 1040ME schedule 1S ty2025 and 1040ES-ME ty2026: held in the scope of open PR #754; maine.gov answers 403 to the plain fetcher |
 | TO-INGEST | 1 | Oregon 2026 SB 1507 (bill overview page) |
 | DROPPED-IN-1088 | 3 | UI documents that PolicyEngine-US 2.239.12 no longer cites; the ui.yaml of axiom-corpus#1088 drops them |
 
-SNAP, Medicaid and CHIP:
+SNAP, Medicaid and CHIP: the blocked documents and the archive route.
 
-- SNAP (2): the FNS simplified homeless Q&A is gone (ABSENT); NY OTDA
-  16-ADM-06 refuses the connection (OUTREACH; a Wayback copy of 2025-10-31
-  exists).
-- Medicaid and CHIP: six California DHCS pages behind an Incapsula challenge
-  (OUTREACH; a Wayback copy exists for the working-disabled program page), and
-  for CHIP also the Louisiana LDH FAQ page (403 behind Cloudflare).
-- These need a decision: a browser fetch or Wayback copies, or outreach to the
-  publisher. No browser impersonation or Wayback copy was used in this change.
+The publishers of these documents refuse unattended clients (dhcs.ca.gov with
+an Incapsula challenge, also on its `wp-content` paths; ldh.la.gov with a
+Cloudflare 403; otda.ny.gov with a connection reset). No browser impersonation
+or challenge workaround was used. Each document comes from the newest Internet
+Archive capture that holds the full document, as in
+`manifests/us-az-des-snap-ece-dated-authority.yaml`: `source_url` is the
+official address, `download_url` the capture (`id_` form), and the metadata
+records the capture, the CDX digest (the stored payload's SHA-1 matches it),
+the payload's SHA-256 and its content encoding. Smaller captures that hold the
+challenge page were skipped. `source_as_of` is the capture date.
+
+| Document | Capture | Programs |
+|---|---|---|
+| DHCS letter 23-03 (2023 FPL) | 2025-05-07 | Medicaid, CHIP |
+| DHCS letter 25-14 (Non-MAGI asset limit) | 2026-02-26 | Medicaid, CHIP |
+| DHCS Asset Limit Changes for Non-MAGI Medi-Cal | 2025-09-03 (newer captures show only a "Resource Has Moved" notice) | Medicaid, CHIP |
+| DHCS Working Disabled Program | 2026-10-18 | Medicaid, CHIP |
+| LDH FAQ: LaCHIP Affordable Plan | 2026-06-10 | CHIP |
+| OTDA 16-ADM-06 | 2025-10-31 | SNAP, TANF |
+
+Still missing:
+
+- SNAP (1): the FNS simplified homeless housing cost Q&A. The address answers
+  404, and the Internet Archive has no capture of it.
+- Medicaid and CHIP (2 each): the DHCS "Program descriptions by FPL,
+  enclosure 3" page, whose only capture is the challenge page (the 2023
+  edition of the same enclosure is pages 6 to 8 of letter 23-03); and the DHCS
+  Former Foster Youth page, which needs an extractor fix (EXTRACTOR above).
 
 UI: the UI corpus work owns `ui.yaml` and this change does not touch it.
 The three UI documents (Alabama title 25 chapter 4 and two Oklahoma OSCN
