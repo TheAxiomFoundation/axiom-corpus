@@ -40,7 +40,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 214
-      state: 2963
+      state: 2962
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -56,7 +56,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 310
-      state: 4776
+      state: 4775
 layers:
 - jurisdiction: us
   screener:
@@ -34365,16 +34365,6 @@ layers:
     part: Other
 - jurisdiction: us-mi
   screener:
-  - key: https://law.justia.com/codes/michigan/2022/chapter-206/
-    name: law.justia.com/codes/michigan/2022/chapter-206/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/michigan/2022/chapter-206/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
     name: michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf
     layer: state
@@ -34915,12 +34905,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.10
     name: us-mi/statute/206.10
@@ -34929,12 +34919,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.10
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1011
     name: us-mi/statute/206.1011
@@ -34943,12 +34933,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1011
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1013
     name: us-mi/statute/206.1013
@@ -34957,12 +34947,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1013
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1015
     name: us-mi/statute/206.1015
@@ -34971,12 +34961,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1015
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1017
     name: us-mi/statute/206.1017
@@ -34985,12 +34975,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1017
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1019
     name: us-mi/statute/206.1019
@@ -34999,12 +34989,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1019
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.102
     name: us-mi/statute/206.102
@@ -35013,12 +35003,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.102
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1021
     name: us-mi/statute/206.1021
@@ -35027,12 +35017,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1021
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.103
     name: us-mi/statute/206.103
@@ -35041,12 +35031,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.103
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1031
     name: us-mi/statute/206.1031
@@ -35055,12 +35045,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1031
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1033
     name: us-mi/statute/206.1033
@@ -35069,12 +35059,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1033
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1035
     name: us-mi/statute/206.1035
@@ -35083,12 +35073,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1035
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1037
     name: us-mi/statute/206.1037
@@ -35097,12 +35087,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1037
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1039
     name: us-mi/statute/206.1039
@@ -35111,12 +35101,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1039
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1041
     name: us-mi/statute/206.1041
@@ -35125,12 +35115,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1041
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1043
     name: us-mi/statute/206.1043
@@ -35139,12 +35129,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1043
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1045
     name: us-mi/statute/206.1045
@@ -35153,12 +35143,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1045
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1047
     name: us-mi/statute/206.1047
@@ -35167,12 +35157,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1047
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1049
     name: us-mi/statute/206.1049
@@ -35181,12 +35171,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1049
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.105
     name: us-mi/statute/206.105
@@ -35195,12 +35185,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.105
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1051
     name: us-mi/statute/206.1051
@@ -35209,12 +35199,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1051
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1061
     name: us-mi/statute/206.1061
@@ -35223,12 +35213,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1061
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1063
     name: us-mi/statute/206.1063
@@ -35237,12 +35227,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1063
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1065
     name: us-mi/statute/206.1065
@@ -35251,12 +35241,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1065
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1067
     name: us-mi/statute/206.1067
@@ -35265,12 +35255,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1067
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1069
     name: us-mi/statute/206.1069
@@ -35279,12 +35269,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1069
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1071
     name: us-mi/statute/206.1071
@@ -35293,12 +35283,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1071
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1081
     name: us-mi/statute/206.1081
@@ -35307,12 +35297,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1081
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1083
     name: us-mi/statute/206.1083
@@ -35321,12 +35311,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1083
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1085
     name: us-mi/statute/206.1085
@@ -35335,12 +35325,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1085
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1087
     name: us-mi/statute/206.1087
@@ -35349,12 +35339,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1087
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.1089
     name: us-mi/statute/206.1089
@@ -35363,12 +35353,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.1089
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.110
     name: us-mi/statute/206.110
@@ -35377,12 +35367,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.110
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.111
     name: us-mi/statute/206.111
@@ -35391,12 +35381,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.111
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.112
     name: us-mi/statute/206.112
@@ -35405,12 +35395,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.112
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.113
     name: us-mi/statute/206.113
@@ -35419,12 +35409,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.113
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.114
     name: us-mi/statute/206.114
@@ -35433,12 +35423,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.114
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.115
     name: us-mi/statute/206.115
@@ -35447,12 +35437,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.115
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.12
     name: us-mi/statute/206.12
@@ -35461,12 +35451,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.12
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.121
     name: us-mi/statute/206.121
@@ -35475,12 +35465,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.121
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.122
     name: us-mi/statute/206.122
@@ -35489,12 +35479,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.122
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.123
     name: us-mi/statute/206.123
@@ -35503,12 +35493,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.123
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.131
     name: us-mi/statute/206.131
@@ -35517,12 +35507,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.131
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.132
     name: us-mi/statute/206.132
@@ -35531,12 +35521,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.132
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.133
     name: us-mi/statute/206.133
@@ -35545,12 +35535,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.133
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.134
     name: us-mi/statute/206.134
@@ -35559,12 +35549,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.134
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.14
     name: us-mi/statute/206.14
@@ -35573,12 +35563,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.14
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.16
     name: us-mi/statute/206.16
@@ -35587,12 +35577,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.16
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.18
     name: us-mi/statute/206.18
@@ -35601,12 +35591,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.18
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.191
     name: us-mi/statute/206.191
@@ -35615,12 +35605,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.191
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.195
     name: us-mi/statute/206.195
@@ -35629,12 +35619,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.195
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.2
     name: us-mi/statute/206.2
@@ -35643,12 +35633,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.2
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.20
     name: us-mi/statute/206.20
@@ -35657,12 +35647,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.20
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.201
     name: us-mi/statute/206.201
@@ -35671,12 +35661,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.201
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.22
     name: us-mi/statute/206.22
@@ -35685,12 +35675,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.22
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.24
     name: us-mi/statute/206.24
@@ -35699,12 +35689,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.24
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.251
     name: us-mi/statute/206.251
@@ -35713,12 +35703,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.251
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.254
     name: us-mi/statute/206.254
@@ -35727,12 +35717,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.254
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.255
     name: us-mi/statute/206.255
@@ -35741,12 +35731,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.255
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.256
     name: us-mi/statute/206.256
@@ -35755,12 +35745,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.256
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.26
     name: us-mi/statute/206.26
@@ -35769,12 +35759,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.26
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.265
     name: us-mi/statute/206.265
@@ -35783,12 +35773,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.265
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.266
     name: us-mi/statute/206.266
@@ -35797,12 +35787,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.266
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.266a
     name: us-mi/statute/206.266a
@@ -35811,12 +35801,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.266a
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.270
     name: us-mi/statute/206.270
@@ -35825,12 +35815,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.270
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.271
     name: us-mi/statute/206.271
@@ -35839,12 +35829,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.271
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.272
     name: us-mi/statute/206.272
@@ -35853,12 +35843,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 2
+    references: 3
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.272
-      references: 2
+      references: 3
       part: Rates
   - key: us-mi/statute/206.278
     name: us-mi/statute/206.278
@@ -35867,12 +35857,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.278
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.279
     name: us-mi/statute/206.279
@@ -35881,12 +35871,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.279
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.280
     name: us-mi/statute/206.280
@@ -35895,12 +35885,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.280
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.281
     name: us-mi/statute/206.281
@@ -35909,12 +35899,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.281
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.30
     name: us-mi/statute/206.30
@@ -35923,12 +35913,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 2
+    references: 3
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.30
-      references: 2
+      references: 3
       part: Rates
   - key: us-mi/statute/206.301
     name: us-mi/statute/206.301
@@ -35937,12 +35927,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.301
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.301a
     name: us-mi/statute/206.301a
@@ -35951,12 +35941,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.301a
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.30a
     name: us-mi/statute/206.30a
@@ -35965,12 +35955,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.30a
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.311
     name: us-mi/statute/206.311
@@ -35979,12 +35969,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.311
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.312
     name: us-mi/statute/206.312
@@ -35993,12 +35983,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.312
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.315
     name: us-mi/statute/206.315
@@ -36007,12 +35997,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.315
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.31a
     name: us-mi/statute/206.31a
@@ -36021,12 +36011,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.31a
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.31b
     name: us-mi/statute/206.31b
@@ -36035,12 +36025,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.31b
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.322
     name: us-mi/statute/206.322
@@ -36049,12 +36039,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.322
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.325
     name: us-mi/statute/206.325
@@ -36063,12 +36053,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.325
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.331
     name: us-mi/statute/206.331
@@ -36077,12 +36067,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.331
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.339
     name: us-mi/statute/206.339
@@ -36091,12 +36081,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.339
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.352
     name: us-mi/statute/206.352
@@ -36105,12 +36095,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.352
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.36
     name: us-mi/statute/206.36
@@ -36119,12 +36109,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.36
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.4
     name: us-mi/statute/206.4
@@ -36133,12 +36123,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.4
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.402
     name: us-mi/statute/206.402
@@ -36147,12 +36137,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.402
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.408
     name: us-mi/statute/206.408
@@ -36161,12 +36151,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.408
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.435
     name: us-mi/statute/206.435
@@ -36175,12 +36165,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.435
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.437
     name: us-mi/statute/206.437
@@ -36189,12 +36179,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.437
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.438
     name: us-mi/statute/206.438
@@ -36203,12 +36193,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.438
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.439
     name: us-mi/statute/206.439
@@ -36217,12 +36207,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.439
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.440
     name: us-mi/statute/206.440
@@ -36231,12 +36221,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.440
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.451
     name: us-mi/statute/206.451
@@ -36245,12 +36235,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.451
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.455
     name: us-mi/statute/206.455
@@ -36259,12 +36249,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.455
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.471
     name: us-mi/statute/206.471
@@ -36273,12 +36263,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.471
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.472
     name: us-mi/statute/206.472
@@ -36287,12 +36277,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.472
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.473
     name: us-mi/statute/206.473
@@ -36301,12 +36291,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.473
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.474
     name: us-mi/statute/206.474
@@ -36315,12 +36305,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.474
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.475
     name: us-mi/statute/206.475
@@ -36329,12 +36319,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.475
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.476
     name: us-mi/statute/206.476
@@ -36343,12 +36333,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.476
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.501
     name: us-mi/statute/206.501
@@ -36357,12 +36347,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.501
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.504
     name: us-mi/statute/206.504
@@ -36371,12 +36361,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.504
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.506
     name: us-mi/statute/206.506
@@ -36385,12 +36375,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.506
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.507
     name: us-mi/statute/206.507
@@ -36399,12 +36389,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.507
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.508
     name: us-mi/statute/206.508
@@ -36413,13 +36403,13 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 3
+    references: 4
     scope: in
-    part: Rates
+    part: Income
     cited:
     - path: us-mi/statute/206.508
-      references: 3
-      part: Rates
+      references: 4
+      part: Income
   - key: us-mi/statute/206.51
     name: us-mi/statute/206.51
     layer: state
@@ -36427,12 +36417,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.51
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.510
     name: us-mi/statute/206.510
@@ -36441,12 +36431,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.510
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.512
     name: us-mi/statute/206.512
@@ -36455,12 +36445,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.512
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.512a
     name: us-mi/statute/206.512a
@@ -36469,12 +36459,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.512a
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.514
     name: us-mi/statute/206.514
@@ -36483,13 +36473,13 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 2
+    references: 3
     scope: in
-    part: Rates
+    part: Income
     cited:
     - path: us-mi/statute/206.514
-      references: 2
-      part: Rates
+      references: 3
+      part: Income
   - key: us-mi/statute/206.516
     name: us-mi/statute/206.516
     layer: state
@@ -36497,12 +36487,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.516
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.51e
     name: us-mi/statute/206.51e
@@ -36511,12 +36501,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.51e
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.51f
     name: us-mi/statute/206.51f
@@ -36525,12 +36515,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.51f
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.51g
     name: us-mi/statute/206.51g
@@ -36539,12 +36529,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.51g
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.51h
     name: us-mi/statute/206.51h
@@ -36553,12 +36543,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.51h
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.52
     name: us-mi/statute/206.52
@@ -36567,12 +36557,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.52
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.520
     name: us-mi/statute/206.520
@@ -36581,12 +36571,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 2
+    references: 3
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.520
-      references: 2
+      references: 3
       part: Rates
   - key: us-mi/statute/206.522
     name: us-mi/statute/206.522
@@ -36595,12 +36585,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 2
+    references: 3
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.522
-      references: 2
+      references: 3
       part: Rates
   - key: us-mi/statute/206.524
     name: us-mi/statute/206.524
@@ -36609,12 +36599,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.524
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.526
     name: us-mi/statute/206.526
@@ -36623,12 +36613,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.526
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.527a
     name: us-mi/statute/206.527a
@@ -36637,12 +36627,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 2
+    references: 3
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.527a
-      references: 2
+      references: 3
       part: Rates
   - key: us-mi/statute/206.530
     name: us-mi/statute/206.530
@@ -36651,12 +36641,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.530
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.532
     name: us-mi/statute/206.532
@@ -36665,12 +36655,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.532
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.6
     name: us-mi/statute/206.6
@@ -36679,12 +36669,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.6
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.601
     name: us-mi/statute/206.601
@@ -36693,12 +36683,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.601
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.603
     name: us-mi/statute/206.603
@@ -36707,12 +36697,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.603
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.605
     name: us-mi/statute/206.605
@@ -36721,12 +36711,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.605
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.607
     name: us-mi/statute/206.607
@@ -36735,12 +36725,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.607
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.609
     name: us-mi/statute/206.609
@@ -36749,12 +36739,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.609
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.611
     name: us-mi/statute/206.611
@@ -36763,12 +36753,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.611
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.621
     name: us-mi/statute/206.621
@@ -36777,12 +36767,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.621
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.623
     name: us-mi/statute/206.623
@@ -36791,12 +36781,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.623
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.625
     name: us-mi/statute/206.625
@@ -36805,12 +36795,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.625
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.635
     name: us-mi/statute/206.635
@@ -36819,12 +36809,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.635
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.637
     name: us-mi/statute/206.637
@@ -36833,12 +36823,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.637
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.639
     name: us-mi/statute/206.639
@@ -36847,12 +36837,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.639
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.641
     name: us-mi/statute/206.641
@@ -36861,12 +36851,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.641
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.643
     name: us-mi/statute/206.643
@@ -36875,12 +36865,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.643
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.651
     name: us-mi/statute/206.651
@@ -36889,12 +36879,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.651
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.653
     name: us-mi/statute/206.653
@@ -36903,12 +36893,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.653
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.655
     name: us-mi/statute/206.655
@@ -36917,12 +36907,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.655
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.657
     name: us-mi/statute/206.657
@@ -36931,12 +36921,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.657
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.659
     name: us-mi/statute/206.659
@@ -36945,12 +36935,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.659
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.661
     name: us-mi/statute/206.661
@@ -36959,12 +36949,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.661
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.663
     name: us-mi/statute/206.663
@@ -36973,12 +36963,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.663
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.665
     name: us-mi/statute/206.665
@@ -36987,12 +36977,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.665
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.667
     name: us-mi/statute/206.667
@@ -37001,12 +36991,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.667
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.669
     name: us-mi/statute/206.669
@@ -37015,12 +37005,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.669
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.671
     name: us-mi/statute/206.671
@@ -37029,12 +37019,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.671
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.673
     name: us-mi/statute/206.673
@@ -37043,12 +37033,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.673
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.675
     name: us-mi/statute/206.675
@@ -37057,12 +37047,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.675
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.676
     name: us-mi/statute/206.676
@@ -37071,12 +37061,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.676
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.677
     name: us-mi/statute/206.677
@@ -37085,12 +37075,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.677
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.678
     name: us-mi/statute/206.678
@@ -37099,12 +37089,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.678
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.679
     name: us-mi/statute/206.679
@@ -37113,12 +37103,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.679
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.680
     name: us-mi/statute/206.680
@@ -37127,12 +37117,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.680
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.681
     name: us-mi/statute/206.681
@@ -37141,12 +37131,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.681
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.683
     name: us-mi/statute/206.683
@@ -37155,12 +37145,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.683
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.685
     name: us-mi/statute/206.685
@@ -37169,12 +37159,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.685
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.687
     name: us-mi/statute/206.687
@@ -37183,12 +37173,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.687
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.689
     name: us-mi/statute/206.689
@@ -37197,12 +37187,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.689
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.691
     name: us-mi/statute/206.691
@@ -37211,12 +37201,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.691
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.693
     name: us-mi/statute/206.693
@@ -37225,12 +37215,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.693
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.695
     name: us-mi/statute/206.695
@@ -37239,12 +37229,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.695
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.696
     name: us-mi/statute/206.696
@@ -37253,12 +37243,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.696
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.697
     name: us-mi/statute/206.697
@@ -37267,12 +37257,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.697
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.699
     name: us-mi/statute/206.699
@@ -37281,12 +37271,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.699
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.701
     name: us-mi/statute/206.701
@@ -37295,12 +37285,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.701
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.703
     name: us-mi/statute/206.703
@@ -37309,12 +37299,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.703
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.705
     name: us-mi/statute/206.705
@@ -37323,12 +37313,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.705
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.707
     name: us-mi/statute/206.707
@@ -37337,12 +37327,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.707
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.709
     name: us-mi/statute/206.709
@@ -37351,12 +37341,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.709
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.711
     name: us-mi/statute/206.711
@@ -37365,12 +37355,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.711
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.713
     name: us-mi/statute/206.713
@@ -37379,12 +37369,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.713
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.715
     name: us-mi/statute/206.715
@@ -37393,12 +37383,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.715
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.717
     name: us-mi/statute/206.717
@@ -37407,12 +37397,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.717
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.718
     name: us-mi/statute/206.718
@@ -37421,12 +37411,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.718
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.721
     name: us-mi/statute/206.721
@@ -37435,12 +37425,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.721
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.723
     name: us-mi/statute/206.723
@@ -37449,12 +37439,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.723
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.725
     name: us-mi/statute/206.725
@@ -37463,12 +37453,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.725
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.8
     name: us-mi/statute/206.8
@@ -37477,12 +37467,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.8
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.801
     name: us-mi/statute/206.801
@@ -37491,12 +37481,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.801
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.803
     name: us-mi/statute/206.803
@@ -37505,12 +37495,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.803
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.805
     name: us-mi/statute/206.805
@@ -37519,12 +37509,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.805
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.807
     name: us-mi/statute/206.807
@@ -37533,12 +37523,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.807
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.809
     name: us-mi/statute/206.809
@@ -37547,12 +37537,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.809
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.811
     name: us-mi/statute/206.811
@@ -37561,12 +37551,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.811
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.813
     name: us-mi/statute/206.813
@@ -37575,12 +37565,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.813
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.815
     name: us-mi/statute/206.815
@@ -37589,12 +37579,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.815
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.817
     name: us-mi/statute/206.817
@@ -37603,12 +37593,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.817
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.819
     name: us-mi/statute/206.819
@@ -37617,12 +37607,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.819
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.831
     name: us-mi/statute/206.831
@@ -37631,12 +37621,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.831
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.833
     name: us-mi/statute/206.833
@@ -37645,12 +37635,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.833
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.835
     name: us-mi/statute/206.835
@@ -37659,12 +37649,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.835
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.837
     name: us-mi/statute/206.837
@@ -37673,12 +37663,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.837
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.839
     name: us-mi/statute/206.839
@@ -37687,12 +37677,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.839
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.841
     name: us-mi/statute/206.841
@@ -37701,12 +37691,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.841
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.843
     name: us-mi/statute/206.843
@@ -37715,12 +37705,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.843
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.845
     name: us-mi/statute/206.845
@@ -37729,12 +37719,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.845
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.847
     name: us-mi/statute/206.847
@@ -37743,12 +37733,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.847
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.901
     name: us-mi/statute/206.901
@@ -37757,12 +37747,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.901
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.902
     name: us-mi/statute/206.902
@@ -37771,12 +37761,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.902
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.903
     name: us-mi/statute/206.903
@@ -37785,12 +37775,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.903
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.904
     name: us-mi/statute/206.904
@@ -37799,12 +37789,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.904
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.905
     name: us-mi/statute/206.905
@@ -37813,12 +37803,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.905
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.906
     name: us-mi/statute/206.906
@@ -37827,12 +37817,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.906
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.909
     name: us-mi/statute/206.909
@@ -37841,12 +37831,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.909
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.91
     name: us-mi/statute/206.91
@@ -37855,12 +37845,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.91
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.910
     name: us-mi/statute/206.910
@@ -37869,12 +37859,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.910
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.911
     name: us-mi/statute/206.911
@@ -37883,12 +37873,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.911
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.921
     name: us-mi/statute/206.921
@@ -37897,12 +37887,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.921
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.922
     name: us-mi/statute/206.922
@@ -37911,12 +37901,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.922
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.923
     name: us-mi/statute/206.923
@@ -37925,12 +37915,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.923
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.924
     name: us-mi/statute/206.924
@@ -37939,12 +37929,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.924
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.925
     name: us-mi/statute/206.925
@@ -37953,12 +37943,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.925
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.926
     name: us-mi/statute/206.926
@@ -37967,12 +37957,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.926
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.931
     name: us-mi/statute/206.931
@@ -37981,12 +37971,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.931
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.932
     name: us-mi/statute/206.932
@@ -37995,12 +37985,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.932
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.933
     name: us-mi/statute/206.933
@@ -38009,12 +37999,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.933
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.934
     name: us-mi/statute/206.934
@@ -38023,12 +38013,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.934
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.935
     name: us-mi/statute/206.935
@@ -38037,12 +38027,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.935
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.941
     name: us-mi/statute/206.941
@@ -38051,12 +38041,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.941
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.943
     name: us-mi/statute/206.943
@@ -38065,12 +38055,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.943
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.945
     name: us-mi/statute/206.945
@@ -38079,12 +38069,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.945
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.947
     name: us-mi/statute/206.947
@@ -38093,12 +38083,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.947
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.949
     name: us-mi/statute/206.949
@@ -38107,12 +38097,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.949
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.961
     name: us-mi/statute/206.961
@@ -38121,12 +38111,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.961
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.963
     name: us-mi/statute/206.963
@@ -38135,12 +38125,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.963
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.965
     name: us-mi/statute/206.965
@@ -38149,12 +38139,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.965
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.967
     name: us-mi/statute/206.967
@@ -38163,12 +38153,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.967
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.969
     name: us-mi/statute/206.969
@@ -38177,12 +38167,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.969
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.981
     name: us-mi/statute/206.981
@@ -38191,12 +38181,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.981
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.982
     name: us-mi/statute/206.982
@@ -38205,12 +38195,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.982
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.983
     name: us-mi/statute/206.983
@@ -38219,12 +38209,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.983
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.984
     name: us-mi/statute/206.984
@@ -38233,12 +38223,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.984
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.985
     name: us-mi/statute/206.985
@@ -38247,12 +38237,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.985
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.986
     name: us-mi/statute/206.986
@@ -38261,12 +38251,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.986
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.987
     name: us-mi/statute/206.987
@@ -38275,12 +38265,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.987
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.988
     name: us-mi/statute/206.988
@@ -38289,12 +38279,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.988
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.989
     name: us-mi/statute/206.989
@@ -38303,12 +38293,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.989
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.990
     name: us-mi/statute/206.990
@@ -38317,12 +38307,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.990
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.991
     name: us-mi/statute/206.991
@@ -38331,12 +38321,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.991
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.992
     name: us-mi/statute/206.992
@@ -38345,12 +38335,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.992
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.993
     name: us-mi/statute/206.993
@@ -38359,12 +38349,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.993
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.994
     name: us-mi/statute/206.994
@@ -38373,12 +38363,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.994
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.995
     name: us-mi/statute/206.995
@@ -38387,12 +38377,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.995
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.996
     name: us-mi/statute/206.996
@@ -38401,12 +38391,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.996
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/206.997
     name: us-mi/statute/206.997
@@ -38415,12 +38405,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
     cited:
     - path: us-mi/statute/206.997
-      references: 1
+      references: 2
       part: Rates
   - key: us-mi/statute/session-laws/2025
     name: us-mi/statute/session-laws/2025
@@ -38448,15 +38438,6 @@ layers:
     reason: 'Not a source of rules: a media-library folder path, not a document (HTTP 404 to chrome120)'
     part: Income
   full:
-  - key: https://law.justia.com/codes/michigan/2022/chapter-206/
-    name: law.justia.com/codes/michigan/2022/chapter-206/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/michigan/2022/chapter-206/
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
     name: michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf
     layer: state
@@ -39833,7 +39814,7 @@ layers:
     layer: state
     citation_path: us-mi/statute/206.508
     source_url: null
-    part: Rates
+    part: Income
     sources:
     - screener
     scope: in
@@ -39878,7 +39859,7 @@ layers:
     layer: state
     citation_path: us-mi/statute/206.514
     source_url: null
-    part: Rates
+    part: Income
     sources:
     - screener
     scope: in

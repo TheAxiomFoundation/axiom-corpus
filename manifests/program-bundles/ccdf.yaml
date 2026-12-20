@@ -15896,16 +15896,6 @@ layers:
     part: Other
 - jurisdiction: us-va
   screener:
-  - key: https://law.lis.virginia.gov/admincode/title8/agency20/chapter790/section30/
-    name: law.lis.virginia.gov/admincode/title8/agency20/chapter790/section30/
-    layer: state
-    citation_path: null
-    source_url: https://law.lis.virginia.gov/admincode/title8/agency20/chapter790/section30/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
   - key: us-va/guidance/budget/2025-hb1600-chapter-725-item-125.10
     name: 2025 HB1600 Chapter 725 Item 125.10 (DOE) Early Childhood Care and Education Programs
     layer: state
@@ -15992,6 +15982,20 @@ layers:
     - path: us-va/regulation/title-8/agency-20/chapter-790/section-20
       references: 1
       part: Household and eligibility
+  - key: us-va/regulation/title-8/agency-20/chapter-790/section-30
+    name: 8VAC20-790-30. Child care subsidy program categories.
+    layer: state
+    citation_path: us-va/regulation/title-8/agency-20/chapter-790/section-30
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-va/regulation/title-8/agency-20/chapter-790/section-30
+      references: 1
+      part: Household and eligibility
   - key: us-va/regulation/title-8/agency-20/chapter-790/section-40
     name: 8VAC20-790-40. Case management.
     layer: state
@@ -16040,15 +16044,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Income
   full:
-  - key: https://law.lis.virginia.gov/admincode/title8/agency20/chapter790/section30/
-    name: law.lis.virginia.gov/admincode/title8/agency20/chapter790/section30/
-    layer: state
-    citation_path: null
-    source_url: https://law.lis.virginia.gov/admincode/title8/agency20/chapter790/section30/
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
   - key: us-va/guidance/budget/2025-hb1600-chapter-725-item-125.10
     name: 2025 HB1600 Chapter 725 Item 125.10 (DOE) Early Childhood Care and Education Programs
     layer: state
@@ -16110,6 +16105,16 @@ layers:
     sources:
     - screener
     - manifests/us-va-tanf-ccdf-w6-regulation.yaml
+    scope: in
+  - key: us-va/regulation/title-8/agency-20/chapter-790/section-30
+    name: 8VAC20-790-30. Child care subsidy program categories.
+    layer: state
+    citation_path: us-va/regulation/title-8/agency-20/chapter-790/section-30
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-va-tier1-core-programs-regulation-2026-12-20.yaml
     scope: in
   - key: us-va/regulation/title-8/agency-20/chapter-790/section-40
     name: 8VAC20-790-40. Case management.
