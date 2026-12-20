@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated.json", "sha256": "c17c4ca992237869c33e537b2c3939f4251a124171d893eeb929b09aecc35d1d", "size": 385},
+    {"path": "data/corpus/inventory/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated.json", "sha256": "dd84b9f4ea4d68c02ae170019e91ed4a53fdc3221ef19c559b2c36a8751b0eab", "size": 4495},
+    {"path": "data/corpus/provisions/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated.jsonl", "sha256": "1594644d27326cb09cf4c5fe01b557fb3a2c7f41441220aa96d63cd7b24c4267", "size": 38599},
+    {"path": "data/corpus/sources/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated/2026-10-06-w6-federal-ecfr-closure-title-45-part-155/ecfr/title-45-part-155.xml", "sha256": "7bf5b9c3b850577e72004e210e166078b276213eb8312e8526373778204723a8", "size": 699272},
+    {"path": "data/corpus/sources/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-gaps-title-45-part-155/ecfr/title-45-part-155.xml", "sha256": "7bf5b9c3b850577e72004e210e166078b276213eb8312e8526373778204723a8", "size": 699272}
+  ]
+}
