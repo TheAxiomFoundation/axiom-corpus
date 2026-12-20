@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "4b5373141b0548be7acfd97fcdb0f2024503e1bae1f638828f1a70c601645ee5"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "78a5d26aae4a4b674b027763a6b5fa2d3f03a22e5e76b46a8725f5705ea2340b"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "80a9ba213a2eccff3c4b9f681fa0e7d31e32a0abddbc1ea7c58b1bc9a88ef75d"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/statute/2026-12-18-hhapi-allstates/official-documents/us-mo-statute-bills-hb1565t.pdf",
+      "sha256": "26962e9ec2b3a066cec528f03bc55ef93e3006982ac023a221d4c638992ccdfa"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-mo-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:28:21.665692+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6VLcoGUbTV/3KUKBV5EyZVT/mmsHDXuvsAPZpArRegnnYFPhdXSXGiEZWiRT2iO8VBHqYnjvuCS/CLReE+05Bw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

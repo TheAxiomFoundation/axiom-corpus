@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-la/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "02a45b26e09b7dd44c0322480c7c8cd5d0febc7aae917fce46f5c67e1769e95f"
+    },
+    {
+      "path": "data/corpus/inventory/us-la/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "857caf2ecb1b14f8069f1234b42097c279ff76f9075a3df0cb339e0956cd853e"
+    },
+    {
+      "path": "data/corpus/provisions/us-la/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "cb9c0140061b1b5368a9d6789358e2f9e5d9926a929dda4bdc24023c08b5f40c"
+    },
+    {
+      "path": "data/corpus/sources/us-la/guidance/2026-12-18-hhapi-allstates/official-documents/us-la-guidance-ldoe-7.28.26-sfs-26-27-sy-online-application-training-powerpoint.pdf",
+      "sha256": "e12fa6ae5de60f31c44b9d03ae72e1ffe79515331f5b56043bf127459f4e995d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-la-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 77,
+    "missing_count": 0,
+    "provision_count": 77,
+    "source_count": 77
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:26:31.497747+00:00",
+  "jurisdiction": "us-la",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+utjpJWqwzsF8Gm2rcAsKmfxo2DNTyTudUKgQVHuTwRSuOrl4+tKzoyi0BrvYEaivHy5IHLpCk+VR4rfyvKHAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nh",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a",
+  "files": [
+    {"path": "data/corpus/coverage/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a.json", "sha256": "cca8af1b530658ea37dddbce2293d9720506c14a75a172122c2f7816fe44b2b3", "size": 367},
+    {"path": "data/corpus/inventory/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a.json", "sha256": "ee26137d07ec53525e2863ac0141bbce99cac8bd600c45b002a7cc2311657a4b", "size": 225430},
+    {"path": "data/corpus/provisions/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a.jsonl", "sha256": "7ffe18effbcb47fca2b370305636a23d98711b55dd41386b72683dfd45d3e9f0", "size": 603661},
+    {"path": "data/corpus/sources/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a/new-hampshire-rsa-chapter-toc-html/NHTOC-XXIII-282-A.htm", "sha256": "b855cadb2ab52af860bdb95c1de3c32ecd777d47843a52a146da62f886815f06", "size": 39018},
+    {"path": "data/corpus/sources/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a/new-hampshire-rsa-merged-chapter-html/XXIII/282-A/282-A-mrg.htm", "sha256": "849a041083244443ff9e933e2f22a482dc5f072833119777accf8e97f8cebcde", "size": 392986},
+    {"path": "data/corpus/sources/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a/new-hampshire-rsa-root-html/nhtoc.htm", "sha256": "983b64cee8f680e6e23cbd54a56f1b1f59dc2ca4125b6b806c06872abcb33737", "size": 14452},
+    {"path": "data/corpus/sources/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a/new-hampshire-rsa-title-toc-html/NHTOC-XXIII.htm", "sha256": "e67c2e56fe9831085fbf2cfa725319162f4df93275b809ee46243d10bbe7c2f5", "size": 5114}
+  ]
+}

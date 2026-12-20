@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/form/2026-12-18-hhapi-state-docs.json", "sha256": "76b6f4fcc329711300d6c90dd1e2cd7ca9efca33ce138e01b518cba7eac197c4", "size": 326},
+    {"path": "data/corpus/inventory/us-il/form/2026-12-18-hhapi-state-docs.json", "sha256": "e4e4354521d8d732e9e31d19a38b96612650d8937fcee0976f31e2dfb288ef29", "size": 12160},
+    {"path": "data/corpus/provisions/us-il/form/2026-12-18-hhapi-state-docs.jsonl", "sha256": "dee7e9b5ac573f496390c9417322f8165732324fa9b3b064c18171e2db7043cb", "size": 55672},
+    {"path": "data/corpus/sources/us-il/form/2026-12-18-hhapi-state-docs/official-documents/us-il-form-idor-ty2025-schedule-m-instructions.pdf", "sha256": "e3ad7eb4649eb2ebcc0c1e7dde0bc8c8e924ca2111afc5b06a71d8c68d6bc375", "size": 303048},
+    {"path": "data/corpus/sources/us-il/form/2026-12-18-hhapi-state-docs/official-documents/us-il-form-idor-ty2025-schedule-m.pdf", "sha256": "831d8b38496ecf9f7697b85cd6c9aa172d6bb5a10d679b998ec0a5088161abfb", "size": 857633}
+  ]
+}

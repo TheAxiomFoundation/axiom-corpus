@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nd",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nd/policy/2026-12-18-hhapi-allstates.json", "sha256": "ed514fe502ac85e9d1f48c0371e37371cfa2a1d90283b843869d6bdef6e76cb3", "size": 324},
+    {"path": "data/corpus/inventory/us-nd/policy/2026-12-18-hhapi-allstates.json", "sha256": "a0e9a243e3d6e11056630a9b915a96b5ab22658fe177b45adc735e589fe8f81c", "size": 9538},
+    {"path": "data/corpus/provisions/us-nd/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "4f83027bbe4731183d5234a1b2e01d2015034599a08831e43e40cd8bc9b31bf4", "size": 45585},
+    {"path": "data/corpus/sources/us-nd/policy/2026-12-18-hhapi-allstates/official-documents/us-nd-policy-cms-medicaid-state-plan-spa-nd-22-0025-approval-document.pdf", "sha256": "1daa4b3ca1863b52b3a53d98550313cbc0086e73fb8b1d8ee40e0fcd12ac9a7e", "size": 337941}
+  ]
+}

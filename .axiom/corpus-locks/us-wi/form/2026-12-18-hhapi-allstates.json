@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/form/2026-12-18-hhapi-allstates.json", "sha256": "41932e120f6172ccde45fbbd49bc2dd46267a196feefbb883d646fc6fdf4f24d", "size": 322},
+    {"path": "data/corpus/inventory/us-wi/form/2026-12-18-hhapi-allstates.json", "sha256": "2508dbf68d2c091a9926f5560969047e42629d6c681dbf595f50f7c519bdd30c", "size": 4426},
+    {"path": "data/corpus/provisions/us-wi/form/2026-12-18-hhapi-allstates.jsonl", "sha256": "dcbad3ad7402eb19404156b4dd1a0a96ff309d2e96db5cd256b287c2ebe3d32d", "size": 16461},
+    {"path": "data/corpus/sources/us-wi/form/2026-12-18-hhapi-allstates/official-documents/us-wi-form-dor-2024-schedule2440wf.pdf", "sha256": "053c8a8e3d74d0c46f7514153f550123f91014e6c1cf85b65ed0eb625b2eaa7b", "size": 174247}
+  ]
+}

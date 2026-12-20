@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-al/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "78fdd4a234750f457d390453406f5019f788ec4cfebb60aaa4714f42feec2cbe"
+    },
+    {
+      "path": "data/corpus/inventory/us-al/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "877a05f03a61a0e6d8c1d4bb8db2df53e23e8b060c315d60927de3bac0fd6aa6"
+    },
+    {
+      "path": "data/corpus/provisions/us-al/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "41e585c9d3a7b088143f66430637f8527fd88e180456d1de8ead7cbbc0bbdd8e"
+    },
+    {
+      "path": "data/corpus/sources/us-al/policy/2026-12-18-hhapi-allstates/official-documents/us-al-policy-cms-medicaid-state-plan-spa-al-22-0007-approval-document.pdf",
+      "sha256": "184de1a589f56437510923b28ac8e4ea1e020dcb6b36e0d088c2870f3c80c80f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-al-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:23:19.378153+00:00",
+  "jurisdiction": "us-al",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "M47u2osuqjdzk617lItJTdDPGWAMZjN3o1Qme6aGVzznCW3TAVBbPJu5qiM3JmcSCgjTwAKTQgM9OV8ao0wCBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

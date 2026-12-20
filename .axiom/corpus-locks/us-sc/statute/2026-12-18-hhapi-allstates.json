@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/statute/2026-12-18-hhapi-allstates.json", "sha256": "ac02ff0884e6d7f0a96d06e38c7c6d365f5a9ebb75c31186022f808a18cd90db", "size": 325},
+    {"path": "data/corpus/inventory/us-sc/statute/2026-12-18-hhapi-allstates.json", "sha256": "b456de0747932c59b73d48636beb99ad4780660df3ecdc392fbc44d3d905696a", "size": 10090},
+    {"path": "data/corpus/provisions/us-sc/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "0e0fba5eb817efa5a086f4886fac822e54586141ec83272597fca55ea4b31f2f", "size": 3117540},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-18-hhapi-allstates/official-documents/us-sc-statute-legislature-appropriations2024-tap1b.html", "sha256": "4ed32e8d72bb0494dd22b8364f78075c03a32ccca048302df6504a5f7d9d4afa", "size": 1568255},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-18-hhapi-allstates/official-documents/us-sc-statute-legislature-appropriations2025-tap1b.html", "sha256": "df34661e5401abfd70aa421759260505f81b3afd07eb4c5b8e9af226d735e1ed", "size": 1394343},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-18-hhapi-allstates/official-documents/us-sc-statute-legislature-appropriations2026-tap1b.html", "sha256": "c34cccb84dd159d5155ab267843543c04cc7a0c30a78d1749985d7ec703247f8", "size": 1475127},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-18-hhapi-allstates/official-documents/us-sc-statute-legislature-t12c037.html", "sha256": "878f4b947f745d64da982035591ecb52f4adb53af43161760e4f48fe9b3436e9", "size": 366549}
+  ]
+}

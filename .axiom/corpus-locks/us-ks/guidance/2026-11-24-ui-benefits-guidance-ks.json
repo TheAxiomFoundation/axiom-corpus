@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ks",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ks",
+  "files": [
+    {"path": "data/corpus/coverage/us-ks/guidance/2026-11-24-ui-benefits-guidance-ks.json", "sha256": "9074e36798397907f49fef551484e803ab6fb88c716005ab458221fc88542a32", "size": 334},
+    {"path": "data/corpus/inventory/us-ks/guidance/2026-11-24-ui-benefits-guidance-ks.json", "sha256": "20e7e898fdd7c21799e5ff1bcec11675f64a29366f696da281e724a2381a7660", "size": 3101},
+    {"path": "data/corpus/provisions/us-ks/guidance/2026-11-24-ui-benefits-guidance-ks.jsonl", "sha256": "d09950abebca141344cb52295af2b5a9985301490945f54ea35346d2373f4ae1", "size": 7408},
+    {"path": "data/corpus/sources/us-ks/guidance/2026-11-24-ui-benefits-guidance-ks/official-documents/us-ks-guidance-kdol-unemployment-overview.html", "sha256": "a4cdf52aa2e82dca4cf8fa097d0827d1e3c60381654f31522bce6f580c03e136", "size": 104383}
+  ]
+}

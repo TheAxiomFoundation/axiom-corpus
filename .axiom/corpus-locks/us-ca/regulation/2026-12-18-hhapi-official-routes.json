@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-official-routes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/regulation/2026-12-18-hhapi-official-routes.json", "sha256": "b63306a189f22b139ef035ee3b3fa3e623cdd6378f62853556c28d00d2bdace1", "size": 337},
+    {"path": "data/corpus/inventory/us-ca/regulation/2026-12-18-hhapi-official-routes.json", "sha256": "1a36232f70c7688b61f989be5593d7f7232d4e227a3543adc6aaee003c77c030", "size": 30748},
+    {"path": "data/corpus/provisions/us-ca/regulation/2026-12-18-hhapi-official-routes.jsonl", "sha256": "d411cbb101bd9928d4b7c1c0f5fb0b17c5eef66886afbfc2ce5fc4b86d604d32", "size": 63973},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-10-2699.200.html", "sha256": "597baf4f8fcd9f710669ec209ff3fae5a9698a302b4e685012500b30f3ca8426", "size": 23188},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-22-50420.html", "sha256": "569f1ddd78ea257e9c6c5b13746e8b132684d4e15cbe476df309e56661fafe14", "size": 24630},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-22-50511.html", "sha256": "5a022ce45ddc7e97d1b1d6273b386c492362f0d083d5aa385087e63c7c116d24", "size": 24836},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-22-50555.2.html", "sha256": "5aa0b025b72f325ad3cd203f534bfeb7edfd135b05620a059fa75388a45bc222", "size": 10979},
+    {"path": "data/corpus/sources/us-ca/regulation/2026-12-18-hhapi-official-routes/official-documents/ca-ccr-5-18078.html", "sha256": "fa742ed293a4926a332cde7ae15dc03bade7515dd67a62115d42381a363dcea6", "size": 37535}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "61f2a07f9bcb03e9c4fe754c7f91db1f44c41341a667f742c1638fca62ead87c"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "cef828cdf076cf8f00c1a8d3d5c76314fad9ab3a454cc23180b23a94a132f92f"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/guidance/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "909845f8c7c43ae8acfe4745eccda7d82d50a51615efc13700fd2c495cadba43"
+    },
+    {
+      "path": "data/corpus/sources/us-az/guidance/2026-12-18-hhapi-impersonation/official-documents/us-az-guidance-ade-hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas.pdf",
+      "sha256": "1c51c184fe125008c9f67a6c8ccd54ad2b06f6a359479a063a4be24a86bfa4eb"
+    },
+    {
+      "path": "data/corpus/sources/us-az/guidance/2026-12-18-hhapi-impersonation/official-documents/us-az-guidance-ade-hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026.pdf",
+      "sha256": "94fc9e3704fe5e0078d1e54da1a29adb260345fe494be17122bc51b77d92bcc7"
+    },
+    {
+      "path": "data/corpus/sources/us-az/guidance/2026-12-18-hhapi-impersonation/official-documents/us-az-guidance-ade-hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027.pdf",
+      "sha256": "992f5407e0a20b3d613f37d6260e7a628e634f9787115c19d63b5ea4feaab513"
+    },
+    {
+      "path": "data/corpus/sources/us-az/guidance/2026-12-18-hhapi-impersonation/official-documents/us-az-guidance-ade-hns-10-2022-reduced-price-meal-subsidy.pdf",
+      "sha256": "aca4d6619bf70d51acf78658528d1d702077093133744ffa01ec1ebb8bc3557f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-az-hhapi-impersonation-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 22,
+    "missing_count": 0,
+    "provision_count": 22,
+    "source_count": 22
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:18:12.621362+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "b2zmQnTd1cp1y669yrcruSkn6f8GRVmHpJ4F7bBKGYjDfnSyJJLUNsDVN0kuISRLrRzyd/bzoC3i2nt+j80VCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

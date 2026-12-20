@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-id/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "46c6f19b17dbb6c2f3c8d4024fa4a8d3bb07ee346af192b223da459942ea5f6c"
+    },
+    {
+      "path": "data/corpus/inventory/us-id/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "82d8542c1f47ba7774da3edd2bb8b5dc59a144db2a4e7a635bef5bfe66c6367d"
+    },
+    {
+      "path": "data/corpus/provisions/us-id/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "84db4950ac8ab51fc18d5e77d47859499b291f032afe2ef234c27cfd357640ff"
+    },
+    {
+      "path": "data/corpus/sources/us-id/guidance/2026-12-18-hhapi-allstates/official-documents/us-id-guidance-dhw-medicaid-program-income-limits.html",
+      "sha256": "b4de9462242c3f2751e7351b55a5c5e9bbaa834910d9dbdbbc1ffb5d5d1109ec"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-id-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:25:45.689181+00:00",
+  "jurisdiction": "us-id",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "m240juFji4O2d046JllUzbuQ8QY0Bms3veKDmp3zx2inTM8PufNbBPIsYkGEn+gTmN7a2MxVDzSAl0dqCR7dDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

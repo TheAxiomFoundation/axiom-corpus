@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-me",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-me",
+  "files": [
+    {"path": "data/corpus/coverage/us-me/guidance/2026-11-24-ui-benefits-guidance-me.json", "sha256": "66a9a679e4eb2901ba414d8876251f7adc722a0b9e3429ab5eedc287cc57c3db", "size": 337},
+    {"path": "data/corpus/inventory/us-me/guidance/2026-11-24-ui-benefits-guidance-me.json", "sha256": "f7452331c65c92cfbaf17bbe77e666f3ac83d84007edcb4f0c24a7a4d51737e8", "size": 38841},
+    {"path": "data/corpus/provisions/us-me/guidance/2026-11-24-ui-benefits-guidance-me.jsonl", "sha256": "2edbd5aac8397a1fe7f2b0ba23777d70f4351b7bc7622dccddba2813851e71a7", "size": 149479},
+    {"path": "data/corpus/sources/us-me/guidance/2026-11-24-ui-benefits-guidance-me/official-documents/us-me-guidance-mdol-unemployment-claims-faq.html", "sha256": "a8d2d176e3e5126559d1e8be885feb852674337835f3654fcb5ce5accecedae0", "size": 76801},
+    {"path": "data/corpus/sources/us-me/guidance/2026-11-24-ui-benefits-guidance-me/official-documents/us-me-guidance-mdol-unemployment-me-i-5-ui-guide-2018.pdf", "sha256": "19316c984b79b415f523285d681dba002f7f3d0cf9fb5e07c0a5f7eb8150e67c", "size": 312235}
+  ]
+}

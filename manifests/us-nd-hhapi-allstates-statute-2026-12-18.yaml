@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nd-statute-legislature-23-0697-07000
+  jurisdiction: us-nd
+  document_class: statute
+  title: 'North Dakota Legislative Branch: 23-0697-07000.pdf'
+  source_url: https://ndlegis.gov/assembly/68-2023/regular/documents/23-0697-07000.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-nd/statute/legislature/23-0697-07000
+  metadata:
+    primary_source: true
+    source_authority: North Dakota Legislative Branch
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nd-statute-legislature-25-0157-07000
+  jurisdiction: us-nd
+  document_class: statute
+  title: 'North Dakota Legislative Branch: 25-0157-07000.pdf'
+  source_url: https://ndlegis.gov/assembly/69-2025/regular/documents/25-0157-07000.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-nd/statute/legislature/25-0157-07000
+  metadata:
+    primary_source: true
+    source_authority: North Dakota Legislative Branch
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

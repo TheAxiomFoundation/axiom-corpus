@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/form/2026-12-18-hhapi-state-docs.json", "sha256": "f40d3b35deee0556bc16f99b3c927ff7720b1fae7f18d642ca1df7b5eb3e9851", "size": 326},
+    {"path": "data/corpus/inventory/us-ny/form/2026-12-18-hhapi-state-docs.json", "sha256": "6de1d38ce169f5193d4c310d9e88079e439adaee127912ebba2ab65b3595efd8", "size": 56375},
+    {"path": "data/corpus/provisions/us-ny/form/2026-12-18-hhapi-state-docs.jsonl", "sha256": "02729ccd1989eb9f89e7b3ea19a67bdb673fba7b118a931763ce375ca27cc494", "size": 279045},
+    {"path": "data/corpus/sources/us-ny/form/2026-12-18-hhapi-state-docs/official-documents/us-ny-form-dtf-publications-pub718.pdf", "sha256": "697364430b70f44db8d6a5b89b743afa97d0ebb2daa0d53a728b8c253aa7d127", "size": 215766},
+    {"path": "data/corpus/sources/us-ny/form/2026-12-18-hhapi-state-docs/official-documents/us-ny-form-dtf-ty2024-it221i-2024.pdf", "sha256": "dae887a0dc86360a04409cd84cff6f4dcd8773c7898189851f4529483f89e734", "size": 216590},
+    {"path": "data/corpus/sources/us-ny/form/2026-12-18-hhapi-state-docs/official-documents/us-ny-form-dtf-ty2025-it196-2025.pdf", "sha256": "da2499c378a91509fbd0edd8ad3451076f64c2ced649d651c8fea3234a5c9f15", "size": 621993},
+    {"path": "data/corpus/sources/us-ny/form/2026-12-18-hhapi-state-docs/official-documents/us-ny-form-dtf-ty2025-it201i-2025.pdf", "sha256": "29489d6eed7529bc1388e57a5bf0814e6e6d94d02288c5c83a377d21e3773f72", "size": 735283},
+    {"path": "data/corpus/sources/us-ny/form/2026-12-18-hhapi-state-docs/official-documents/us-ny-form-dtf-ty2025-it270-2025.pdf", "sha256": "7a97ec1670f6ecb6965ab9d15261974c51096c90c75d76ba1b4ca38d4b1fe860", "size": 765959}
+  ]
+}

@@ -17,6 +17,7 @@ import logging
 import re
 from collections.abc import Iterator
 from datetime import date
+from html import unescape
 from xml.etree import ElementTree as ET
 
 from axiom_corpus.models_regulation import (
@@ -55,14 +56,15 @@ def extract_heading(text: str) -> str | None:
     # Look for <I>heading.</I> pattern in the text
     match = re.search(r"<I>([^<]+?)\.</I>", text)
     if match:
-        return match.group(1).strip()
+        return unescape(match.group(1)).strip()
     return None
 
 
 def clean_text(text: str) -> str:
     """Clean text by removing XML tags and extra whitespace."""
-    # Remove XML tags
+    # Strip markup before undoing ElementTree's escaping so literal tags survive.
     text = re.sub(r"<[^>]+>", "", text)
+    text = unescape(text)
     # Normalize whitespace
     text = re.sub(r"\s+", " ", text)
     return text.strip()

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "c3831bfeb438c3e869003828cde6e4d83bb8efc7d44134110cf49629b44c8cac"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "dcbfae94c7eff83c771047791ae39d19077e0739e185f46c03e32686a97bb900"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "16f743d20241a25ae169e93f8a8bddfd29ea80e43732b4a4e3596dd4e5158c39"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/policy/2026-12-18-hhapi-allstates/official-documents/us-wi-policy-cms-medicaid-state-plan-spa-wi-26-0014-approval-document.pdf",
+      "sha256": "3fe1b52bfc0fcf3b8e59b00855a1d8e7db8d02f1ec4141dafabf5b119185e337"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-wi-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 17,
+    "missing_count": 0,
+    "provision_count": 17,
+    "source_count": 17
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:34:35.447782+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YnO9rQMn7iHlFVUXlmB/B1me/08l9aC724JtI+h7siFpqOvMRTawAackljmVjuewHZqHA48F+GWH/iFfwXQsDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

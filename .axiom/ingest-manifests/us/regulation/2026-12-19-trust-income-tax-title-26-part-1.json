@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-12-19-trust-income-tax-title-26-part-1.json",
+      "sha256": "4e02de44c2f524750ca3ecabeff9cd9d8280da8fe8b84bcef08f16715b03e194"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-12-19-trust-income-tax-title-26-part-1.json",
+      "sha256": "ee3303b4eaf9755e95082a47b0cb24cd6a4104605895ff2bae215e9cc7ab68b4"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-12-19-trust-income-tax-title-26-part-1.jsonl",
+      "sha256": "ba8f9fe9d63f0efaeae1b55859c68b88d9aeea6f35b70a6d031835dbcc90e924"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-19-trust-income-tax-title-26-part-1/ecfr/title-26-part-1.xml",
+      "sha256": "2c8e1a5e7fc7bb7592d41b9dbca2b15ba4ee5624106d57e1fff21a84ab7ef630"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "20bd8b2788e38e1b68a979a99ca30e4848cec0c0",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest inventory-ecfr --base data/corpus --version 2026-12-19-trust-income-tax --as-of 2026-12-17 --only-title 26 --only-part 1 --section 1.643(a)-3 --section 1.652(c)-4 --section 1.661(c)-2 && uv run axiom-corpus-ingest extract-ecfr --base data/corpus --version 2026-12-19-trust-income-tax --as-of 2026-12-17 --expression-date 2026-12-17 --only-title 26 --only-part 1 --section 1.643(a)-3 --section 1.652(c)-4 --section 1.661(c)-2"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-19T14:46:33.746653+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "l3UWcT/ZkUpS1W5pIMD4yyO6Wl9eUlEDvtJ1pmMGSzelh2sSjOF5m/iXNngwrx2sTO/CZCpgmfXau/C6tUsKCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-19-trust-income-tax-title-26-part-1"
+}

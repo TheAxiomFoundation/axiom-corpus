@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/guidance/2026-12-18-hhapi-state-extra.json",
+      "sha256": "d25a2049a291036cb15586a779f64687482751e5363fa77ba3511e386af8442f"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/guidance/2026-12-18-hhapi-state-extra.json",
+      "sha256": "f805dcf3505251238f4ffdbc56c515c4eee8a39626c203ec1489e5f9cd08066b"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/guidance/2026-12-18-hhapi-state-extra.jsonl",
+      "sha256": "7eb6e655e36d503f4add9b96e90d4a8c574f600895ef727eb3e05c81e5eb0926"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-state-extra/official-documents/us-ma-guidance-dor-tir-fy2023-budget-working-draft.html",
+      "sha256": "9d0a3097f7d71d590889a0abf44cb10a9a3fa0b943bde08710b89db84aae290e"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-state-extra/official-documents/us-ma-guidance-dta-olg-tm-2025-10.pdf",
+      "sha256": "f667cd2ffd28e043ce128f78247e74c9dd831d95b92a858f4fa8e133918893ab"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f1bb6e030cb9c66f40a7c9dc8612326c56d91e18",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-extra --manifest manifests/us-ma-hhapi-partner-gaps-extra-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 13,
+    "missing_count": 0,
+    "provision_count": 13,
+    "source_count": 13
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:41:44.635144+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "QcED91ripJKG/V+IxVpzaKufbAr71e+SPHNv7rcOzaxjKLzB7URdCDEkfNOfysBEox5XrutCgOkLYKRtfo6EDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-extra"
+}

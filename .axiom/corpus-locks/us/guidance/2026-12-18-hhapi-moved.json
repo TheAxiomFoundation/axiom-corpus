@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-moved",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-moved.json", "sha256": "c84e33c7fcecc0edd34a5910c364f0ef9e4de84c621d574922c3fe75cce51fbf", "size": 322},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-moved.json", "sha256": "9b30b1552b23ea1c827562fab861d55f194a8b80d1f1d5ba75b1ec5b7b4f62c7", "size": 24591},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-moved.jsonl", "sha256": "56c29f297001e7a2e1ff80cb8bee28d4b511041116e8f244c25bd40060422b2b", "size": 59140},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-moved/official-documents/us-guidance-usda-fns-snap-obbb-alien-eligibility-2026-11-19.pdf", "sha256": "6dd2ff59ba2476adc2eec9d62c760c7f00de4b3c759705711d677377ef7c12be", "size": 1391284}
+  ]
+}

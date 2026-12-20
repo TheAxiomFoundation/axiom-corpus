@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/regulation/2026-12-18-hhapi-recovery.json",
+      "sha256": "dc7d1fae0873f192eeecb7d3d69d07254217b46e10057f9758e4e025fe599afd"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/regulation/2026-12-18-hhapi-recovery.json",
+      "sha256": "083934e4d22c3328f9d250430ef274774ce8e2dd5cea44940a2254c09ebafd87"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/regulation/2026-12-18-hhapi-recovery.jsonl",
+      "sha256": "0ab2c52d04af6a931d7b53cc3d70c0be409eff96f3ddd6de385552e419673783"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/regulation/2026-12-18-hhapi-recovery/official-documents/us-wi-regulation-legis-dhs-103.pdf",
+      "sha256": "aaf81fcf631e88d1d38b95b04f67735c576c1402860909315c8c083959e03d6c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6dd952deef4eae42a23328dd48654a6f92878092",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-recovery --manifest manifests/us-wi-hhapi-recovery-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 20,
+    "missing_count": 0,
+    "provision_count": 20,
+    "source_count": 20
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T20:42:42.361913+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6BBGH8DakOiqoBCMjMRTuD0Nd7zHx1zkg9FEVqyscK2BofP18juVrJ0xlR4x0OFug/5hfbYe8kPolXFn8+SjBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-recovery"
+}

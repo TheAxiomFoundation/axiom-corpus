@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ri/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "de9427fb2eaa6109beadb05b760820d0389a8e782f5a5160ae298b24873c6641"
+    },
+    {
+      "path": "data/corpus/inventory/us-ri/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "22e4db6bf0ea4ae0f893f46154518f30e83ab0ee501a8635eb6a0904a0c67764"
+    },
+    {
+      "path": "data/corpus/provisions/us-ri/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "a364f7118452bdb94d4a78d03058393f1c17aeea09cb20b2c4fd4f21e9e14f15"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/policy/2026-12-18-hhapi-allstates/official-documents/us-ri-policy-cms-section-1115-comp-demo-appvl-11282025.pdf",
+      "sha256": "0da77b366591b2dbc25f367a638cf34b80665433bedc5bcb97cf770afbc7ae9d"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/policy/2026-12-18-hhapi-allstates/official-documents/us-ri-policy-cms-section-1115-comphnsve-dmnstrtn-aprvl.pdf",
+      "sha256": "51774bed3ca412082a4baf5174c163087c8dccaf1269d538f1d54823ab55d107"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/policy/2026-12-18-hhapi-allstates/official-documents/us-ri-policy-cms-section-1115-comphnsve-dmnstrtn-tmp-extn-amndmnt.pdf",
+      "sha256": "37f2dc173efb6e0b8d402db683a04e6cfaa485b7843401c5d83fe6de710a7dc6"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/policy/2026-12-18-hhapi-allstates/official-documents/us-ri-policy-cms-section-1115-global-consumer-choice-compact-expnditure-auth-12232013-12312018.pdf",
+      "sha256": "711767291dec5f2b6f06c93c9ff953eb5fd6f68da4b3ed5de4bcb7a71d829017"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ri-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1138,
+    "missing_count": 0,
+    "provision_count": 1138,
+    "source_count": 1138
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:32:13.974547+00:00",
+  "jurisdiction": "us-ri",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "XWnM6Iqf3Dh3lY7PrA2/xGGIrkR1hMLtMi5zBokXw7LvkP7++0cCcfz59Abp4xo1OYyIW2rLXNgQvaOwgy/sDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

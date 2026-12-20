@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh.json",
+      "sha256": "55372eb547a6051d9dbd31b887119af33936b350c59d4dfff5dda64aacdb08c6"
+    },
+    {
+      "path": "data/corpus/inventory/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh.json",
+      "sha256": "44e8762ca68db9b2850318246283f9b83fd6650a98a1741fa13166466127673f"
+    },
+    {
+      "path": "data/corpus/provisions/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh.jsonl",
+      "sha256": "d4b428c0740dd14ef2f6e12582243241625520414b305067f72e9e0369cc2eda"
+    },
+    {
+      "path": "data/corpus/sources/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh/official-documents/us-oh-guidance-odjfs-how-ohio-uc-benefits-are-calculated.pdf",
+      "sha256": "786633051e5e2f5c4a354ad1af9f552895f740bd9728119acf46b0eb2ed3af5c"
+    },
+    {
+      "path": "data/corpus/sources/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh/official-documents/us-oh-guidance-odjfs-qualifying-week-aww-and-wba.pdf",
+      "sha256": "e1ea9b1250c69edbb8067bf305e8cf53a3396e792e685edb44f124dfe05740d3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:24:21.478961+00:00",
+  "jurisdiction": "us-oh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "/Gp9jKcovmVAV/3xzLt6pL2s02Qwll2510to6a1WLYdGtLhQzMOqrqp27z5BKpTYrmbz/hY1Vbsx+Yj6/jNcBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-oh"
+}

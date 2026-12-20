@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-id",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-id",
+  "files": [
+    {"path": "data/corpus/coverage/us-id/guidance/2026-11-24-ui-benefits-guidance-id.json", "sha256": "5cabb8365597f03f156e68973682de7a80d027664dd2f9688e709d3641bac8fa", "size": 337},
+    {"path": "data/corpus/inventory/us-id/guidance/2026-11-24-ui-benefits-guidance-id.json", "sha256": "51c8b8b0c55aa52f5f2779bd60638398faebc70398311a05ee76f7aba57b6fe4", "size": 68493},
+    {"path": "data/corpus/provisions/us-id/guidance/2026-11-24-ui-benefits-guidance-id.jsonl", "sha256": "d0b8486daa769e95d25fa79c52805909654941e6fc662e1cca5ebea6df38decb", "size": 162684},
+    {"path": "data/corpus/sources/us-id/guidance/2026-11-24-ui-benefits-guidance-id/official-documents/us-id-guidance-idol-administrative-order-683.pdf", "sha256": "ab6597a38d59b961e2b57921b5b88a8635a0f321be9934af77b982db75d0caeb", "size": 207935},
+    {"path": "data/corpus/sources/us-id/guidance/2026-11-24-ui-benefits-guidance-id/official-documents/us-id-guidance-idol-ui-claimant-guide.pdf", "sha256": "c80aacd25d2be0b8720c3cae6620a87d9e4857e2d0a7f74bb766b8a4343bfaaf", "size": 714616},
+    {"path": "data/corpus/sources/us-id/guidance/2026-11-24-ui-benefits-guidance-id/official-documents/us-id-guidance-idol-ui-facts-2026-03.pdf", "sha256": "52af4cba2fa90234cd0a694a7d312783632eb4a6f1e59ac1166b60547e374196", "size": 165509},
+    {"path": "data/corpus/sources/us-id/guidance/2026-11-24-ui-benefits-guidance-id/official-documents/us-id-guidance-idol-unemployment-benefits-monetary-eligibility.html", "sha256": "68bace7f20dfb159c1d2a802239a510699c2adee0e2a388e0f8f63938619e5e8", "size": 118529}
+  ]
+}

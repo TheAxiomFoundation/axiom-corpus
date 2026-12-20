@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567.json",
+      "sha256": "acea7bca78bf6915752d71cc886106d0cfe9ed7eeb8a3205a69716706c4e1e5e"
+    },
+    {
+      "path": "data/corpus/inventory/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567.json",
+      "sha256": "739adf8c4ce1805d45f3fa301560e8dfd3d6bda36f64d97d6281b3d9ebc99878"
+    },
+    {
+      "path": "data/corpus/provisions/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567.jsonl",
+      "sha256": "f8ae53e2a10878f11e389a643f93f3cdd4808c54ee615be475cedf804cdfaf6d"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567/connecticut-general-statutes-current-html/chapter-567.html",
+      "sha256": "a31863e238d2e6c5e5e0b603f5c95ef68488b239e12887bba4c310db91502e14"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567/connecticut-general-statutes-current-html/title-31.html",
+      "sha256": "4e7cf538883342ae8dbdd70603585cb008ebe7734165ca679f9ac0ae1eaea396"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567/connecticut-general-statutes-current-html/titles.html",
+      "sha256": "f5ce9d0c8d1a8e3fc4be839304bbad2646fbce4d2807ff3cf42e0a546bfbb5ea"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567/connecticut-general-statutes-supplement-html/chapter-567.html",
+      "sha256": "20f1da285bdae5bebad6011aafe3771d20ff01d794a6a8fdcd49b33ffc9af59a"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567/connecticut-general-statutes-supplement-html/title-31.html",
+      "sha256": "bbc031bfb2ae8a044e5e1f2c40564b73602ff5abcfd9a37f961a17b7978c3935"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/statute/2026-11-24-ui-benefits-statute-title-31-chapter-567/connecticut-general-statutes-supplement-html/titles.html",
+      "sha256": "1480549ffb51ab71157ca9b82da442369a2fe5735281eae2860f513cb6815cb9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 113,
+    "missing_count": 0,
+    "provision_count": 113,
+    "source_count": 113
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:23:06.786786+00:00",
+  "jurisdiction": "us-ct",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "pv+gQmiOKiVOroZqzbmjPXf7IRPuteUdLxZFXsE/xuKtDKqMYhGeqXyZ1RwJQ+Oh+I4aG51gHqVHEjSdr7G4AA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-title-31-chapter-567"
+}

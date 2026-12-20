@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-19-irs-rev-proc-2026-35",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-19-irs-rev-proc-2026-35.json", "sha256": "af6f41c4229df2c715e45dc793ef30dd5c57b9827991f6df163e7190b215abcc", "size": 331},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-19-irs-rev-proc-2026-35.json", "sha256": "1a43be52bbe935cd6b948f07a1eeb8402c3312867a1a96fa77ed128e0d795b4c", "size": 28252},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-19-irs-rev-proc-2026-35.jsonl", "sha256": "04120c9899512c6d7ed62dade03c1ece19110bcad5e9d535cfb3f6702aac6ff9", "size": 87685},
+    {"path": "data/corpus/sources/us/guidance/2026-12-19-irs-rev-proc-2026-35/official-documents/irs-rev-proc-2026-35.pdf", "sha256": "87b383c6ce6e616fd006a61f5eed46fe67099b9c23fb1e1c42ff5359474513b8", "size": 216025}
+  ]
+}

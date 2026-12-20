@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt.json",
+      "sha256": "017b7845e68b563c910c898434b5beeaade9207719730f6a0cf048149ae1d778"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt.json",
+      "sha256": "45215f949593cde09ab9f361096e1397f06e621ff9d70d268be60f956afb2baa"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt.jsonl",
+      "sha256": "43a58376a63c84c2e1f6b0a408e503d5c051c636347ae5130e638ca01d1d4faa"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt/official-documents/us-vt-guidance-vdol-calculating-your-ui-benefits.html",
+      "sha256": "53eebf4279aa9c45e883c72d2c707de62f88c0b0314931c3699f71416a16d78f"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt/official-documents/us-vt-guidance-vdol-ui-claimant-handbook-b-11.pdf",
+      "sha256": "fce36ffadd82c66549cc52fc0adc29807ae3d46e202c84bcc671f4d9cde79ab2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 32,
+    "missing_count": 0,
+    "provision_count": 32,
+    "source_count": 32
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:24:33.046443+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "vddrTVN5Pleyb1ioOdnLIeFnRhiNbZWXudm5iNz7IpnQkMBkOEN9O5Nu2stPsxAKcYyaZ+7hZpnHw9q0/UlZCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-vt"
+}

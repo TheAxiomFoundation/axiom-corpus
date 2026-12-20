@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-impersonation",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "83c69826c6e8db1c9bde7b690966156c50939edc140b219cf8720622bd17f96d", "size": 333},
+    {"path": "data/corpus/inventory/us-ca/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "b670fff1093156999da808d5b56961193d97c380e5536500faff99933ee74843", "size": 13243},
+    {"path": "data/corpus/provisions/us-ca/guidance/2026-12-18-hhapi-impersonation.jsonl", "sha256": "9c6a4b4d206059da5aefa7ed77112842ac5559d10f8f2dcd7898ec15b53c99d1", "size": 24333},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ca-guidance-marin-county-county-general-relief-transitions-board-approved-standards-aid-regulations.html", "sha256": "25cc1c0fafa646702e37eae3261be09fa17ab09d9ee35a051c6d93b7e77d991b", "size": 42660},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ca-guidance-marin-county-hhs-general-relief-cash-assistance.html", "sha256": "ded662c3d3e624ea0299f0e306fd54fe24c20e806815dbbf281aa8c47af438a5", "size": 38235}
+  ]
+}

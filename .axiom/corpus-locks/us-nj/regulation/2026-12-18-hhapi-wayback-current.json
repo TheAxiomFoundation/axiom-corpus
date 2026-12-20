@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/regulation/2026-12-18-hhapi-wayback-current.json", "sha256": "29bbb9c9872dde638b7f6c3f3e1fce3ddd8a990aeb70d1ea43ad49dd6e3e3ac7", "size": 337},
+    {"path": "data/corpus/inventory/us-nj/regulation/2026-12-18-hhapi-wayback-current.json", "sha256": "75a2ed1ae85c05bed348851e048a9168b5ebf575f1126f6b7e3357fec97e6d5b", "size": 116483},
+    {"path": "data/corpus/provisions/us-nj/regulation/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "d21bebc4b39b61269cd1d537c6eb368ed32180f4f9997b249582e9d81dca3e73", "size": 304720},
+    {"path": "data/corpus/sources/us-nj/regulation/2026-12-18-hhapi-wayback-current/official-documents/us-nj-regulation-dhs-njac-10-70-medically-needy-program.pdf", "sha256": "ec0f03694722f58c76f4454b662fd91714fd80474c3fefb8912be81c47b427f6", "size": 299674}
+  ]
+}

@@ -1,0 +1,105 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-wa-statute-session-laws-2006-sb-6386
+  jurisdiction: us-wa
+  document_class: statute
+  title: Washington Session Laws 2006, Senate Bill 6386 (session law)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2005-06/Pdf/Bills/Session%20Laws/Senate/6386-S.SL.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2006-07-01'
+  citation_path: us-wa/statute/session-laws/2006/sb-6386
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Washington State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wa-statute-session-laws-2017-sb-5883
+  jurisdiction: us-wa
+  document_class: statute
+  title: Washington Session Laws 2017, Senate Bill 5883 (session law)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2017-18/Pdf/Bills/Session%20Laws/Senate/5883-S.SL.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2017-07-01'
+  citation_path: us-wa/statute/session-laws/2017/sb-5883
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Washington State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wa-statute-session-laws-2021-sb-5092
+  jurisdiction: us-wa
+  document_class: statute
+  title: Washington Session Laws 2021, Senate Bill 5092 (session law)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5092-S.SL.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-07-01'
+  citation_path: us-wa/statute/session-laws/2021/sb-5092
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Washington State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wa-statute-session-laws-2022-sb-5693
+  jurisdiction: us-wa
+  document_class: statute
+  title: Washington Session Laws 2022, Senate Bill 5693 (session law)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5693-S.SL.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-07-01'
+  citation_path: us-wa/statute/session-laws/2022/sb-5693
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Washington State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wa-statute-session-laws-2025-sb-5167
+  jurisdiction: us-wa
+  document_class: statute
+  title: Washington Session Laws 2025, Senate Bill 5167 (session law)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5167-S.SL.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-07-01'
+  citation_path: us-wa/statute/session-laws/2025/sb-5167
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Washington State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wa-statute-session-laws-2026-sb-5998
+  jurisdiction: us-wa
+  document_class: statute
+  title: Washington Session Laws 2026, Senate Bill 5998 (session law)
+  source_url: https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5998-S.SL.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-07-01'
+  citation_path: us-wa/statute/session-laws/2026/sb-5998
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Washington State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

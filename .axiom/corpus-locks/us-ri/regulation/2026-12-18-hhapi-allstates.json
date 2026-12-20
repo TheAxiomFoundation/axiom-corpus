@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ri",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ri/regulation/2026-12-18-hhapi-allstates.json", "sha256": "c63fe52b4cc52a7c837c4f1e04bfc5f36c7bda47b78d87ffa5656fbe16b3f92c", "size": 331},
+    {"path": "data/corpus/inventory/us-ri/regulation/2026-12-18-hhapi-allstates.json", "sha256": "6499845d0528a05022226e7af238ca07faf19ebc32af428a1ab67b4a3f4c98b1", "size": 31024},
+    {"path": "data/corpus/provisions/us-ri/regulation/2026-12-18-hhapi-allstates.jsonl", "sha256": "72835ec7cab67129c4169bd31cab9a54039fa62a889df5b8025eea292e361fff", "size": 91608},
+    {"path": "data/corpus/sources/us-ri/regulation/2026-12-18-hhapi-allstates/official-documents/us-ri-regulation-eohhs-reg-9690-20180806185730.pdf", "sha256": "ef7edf6b5e5036748275cfabb329d668a1d2bb192a7590f72c4dd90859d92360", "size": 109901}
+  ]
+}

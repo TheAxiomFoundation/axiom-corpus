@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/policy/2026-12-18-hhapi-allstates.json", "sha256": "7579a7ec236e198ab4502fa8117512b33c8e48c06dfae7cfa8a7f1c596fbdf5e", "size": 327},
+    {"path": "data/corpus/inventory/us-va/policy/2026-12-18-hhapi-allstates.json", "sha256": "9938f6c88af4e7739f3abbf991c024bb080319c2d499d1a317a7d36b4453cc97", "size": 28424},
+    {"path": "data/corpus/provisions/us-va/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "ddb97237a420dce5a3d66a55d7132e132750911c656e780b615f5ceeae162707", "size": 81794},
+    {"path": "data/corpus/sources/us-va/policy/2026-12-18-hhapi-allstates/official-documents/us-va-policy-cms-section-1115-famis-moms-famis-select-semi-annl-rpt-07012023-12312023.pdf", "sha256": "acf5a30f1d191567a74e3c0a63de5f2a122c3e06fcb2d2c96622663c5adcdcad", "size": 421145}
+  ]
+}

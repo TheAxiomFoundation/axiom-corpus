@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-moved",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/guidance/2026-12-18-hhapi-moved.json", "sha256": "d0a11aed152c74bf43393493d62e06c879c07f345a5b52a8efbb4cbf34b8f64a", "size": 322},
+    {"path": "data/corpus/inventory/us-co/guidance/2026-12-18-hhapi-moved.json", "sha256": "86082e3196ae605f526205c688023c366d8b73dbcce60ce6e439e00830b93473", "size": 7774},
+    {"path": "data/corpus/provisions/us-co/guidance/2026-12-18-hhapi-moved.jsonl", "sha256": "f4739243c82009cc130a41601404082400780a379c413508d6b9cdcbbfedabd5", "size": 18223},
+    {"path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-moved/official-documents/us-co-guidance-legislative-council-r26-322-tax-credit-triggers.pdf", "sha256": "7c9d514cab8c790364497015872b6e59e4a4f46b69a0394cb820f6481e6207d7", "size": 145221}
+  ]
+}

@@ -1,0 +1,48 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-mo-guidance-dhss-medicaid-resource-limitspenddown-amount
+  jurisdiction: us-mo
+  document_class: guidance
+  title: 'Missouri Department of Health and Senior Services: medicaid-resource-limitspenddown-amount'
+  source_url: https://health.mo.gov/care-providing/long-term-care/medicaid-resource-limitspenddown-amount
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mo/guidance/dhss/medicaid-resource-limitspenddown-amount
+  metadata:
+    primary_source: true
+    source_authority: Missouri Department of Health and Senior Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mo-guidance-dhss-medicaid-spend-down-limit-changes
+  jurisdiction: us-mo
+  document_class: guidance
+  title: 'Missouri Department of Health and Senior Services: medicaid-spend-down-limit-changes'
+  source_url: https://health.mo.gov/care-providing/long-term-care/medicaid-spend-down-limit-changes
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mo/guidance/dhss/medicaid-spend-down-limit-changes
+  metadata:
+    primary_source: true
+    source_authority: Missouri Department of Health and Senior Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mo-guidance-dhss-resource-limitspenddown-amount
+  jurisdiction: us-mo
+  document_class: guidance
+  title: 'Missouri Department of Health and Senior Services: resource-limitspenddown-amount'
+  source_url: https://health.mo.gov/care-providing/long-term-care/resource-limitspenddown-amount
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mo/guidance/dhss/resource-limitspenddown-amount
+  metadata:
+    primary_source: true
+    source_authority: Missouri Department of Health and Senior Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

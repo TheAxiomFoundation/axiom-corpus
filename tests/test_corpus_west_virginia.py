@@ -130,8 +130,11 @@ def test_extract_west_virginia_code_from_source_dir_writes_complete_artifacts(tm
         SAMPLE_INDEX_HTML,
         encoding="utf-8",
     )
+    # Leave 2-2-1B to the index repeal fallback. The full article fixture
+    # ends with a heading-only match, covered in test_state_section_gaps.
+    article_html = SAMPLE_ARTICLE_JSON["html"].rsplit("<h4>", 1)[0]
     (source_dir / WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT / "chapter-2" / "article-2.json").write_text(
-        json.dumps(SAMPLE_ARTICLE_JSON),
+        json.dumps({"html": article_html}),
         encoding="utf-8",
     )
     store = CorpusArtifactStore(tmp_path / "corpus")
@@ -163,3 +166,6 @@ def test_extract_west_virginia_code_from_source_dir_writes_complete_artifacts(tm
     )
     assert records[2].metadata is not None
     assert records[2].metadata["references_to"] == ["us-wv/statute/2-2-1A"]
+    assert records[4].body == "Repealed. Acts, 1982 Reg. Sess., Ch. 76"
+    assert records[4].metadata["status"] == "repealed"
+    assert records[4].source_format == WEST_VIRGINIA_INDEX_SOURCE_FORMAT

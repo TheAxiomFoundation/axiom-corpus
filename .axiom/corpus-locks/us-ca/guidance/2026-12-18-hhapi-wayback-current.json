@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "28f4762e8408c800d1f86eec08a423b347fe351f260a1566fbf66d4e7a81e2c9", "size": 335},
+    {"path": "data/corpus/inventory/us-ca/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "818083bed29d015696fa98f12a2254d407a84a645fccdd4991dc62b0ce3e36b2", "size": 11138},
+    {"path": "data/corpus/provisions/us-ca/guidance/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "f8f56c6b2432d0afbe10916e3c348fba8b080229f1c20f3ec562d61d93474d41", "size": 21851},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-ca-guidance-cde-mb2603.html", "sha256": "435f7347bd99fb944c0e0df7f8fef919237ed3d1b846e6b896c9e94df85d2324", "size": 50962}
+  ]
+}

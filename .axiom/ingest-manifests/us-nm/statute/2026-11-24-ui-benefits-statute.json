@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nm/statute/2026-11-24-ui-benefits-statute.json",
+      "sha256": "1d3d53e336282e209970b53163c82d51412bbaf783362b02a31547159aae1068"
+    },
+    {
+      "path": "data/corpus/inventory/us-nm/statute/2026-11-24-ui-benefits-statute.json",
+      "sha256": "afb0d288505b4eca0d4b50551c7204b401b36514816d5c65447929dc573cbb2e"
+    },
+    {
+      "path": "data/corpus/provisions/us-nm/statute/2026-11-24-ui-benefits-statute.jsonl",
+      "sha256": "7c747016bc58be0ff08a78ad5ce9050a72aeaaf2b1d8ee3e3c03c99194e70079"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-epub/chapter-51/n-4425-en.epub",
+      "sha256": "f29eebf7d492e4e472882f7d559b4920741f8f8fe07214c74d2a5fd9cd97d7c2"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-nav-html/nav_date-page-1.html",
+      "sha256": "d86e7359826d52cc4a83f7da8899e620cf56994c227db2d56ad879c6eaec6eb2"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-nav-html/nav_date-page-2.html",
+      "sha256": "fc0a635803060a75d7458d5bc40013c9a49591df4629c4b5a569798e9cd81ee8"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-nav-html/nav_date-page-3.html",
+      "sha256": "21298f16f1d071c8cb8bd01f859b74dee0bf8c4b5c666542944fd2dee5fbd66b"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-nav-html/nav_date-page-4.html",
+      "sha256": "9c0030e45bfc4cca058db723a3cb16737678bd782a72ec6d439ec16473663b01"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 68,
+    "missing_count": 0,
+    "provision_count": 68,
+    "source_count": 68
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:24:05.948143+00:00",
+  "jurisdiction": "us-nm",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Y5ffMp1xwsrWg16v7HeUdySGiKIAe/v2MFC0yRZJDRrYv9cIbiHWQLdgtGosgNBufwPfq0Sc36no3zc8t3LwAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute"
+}

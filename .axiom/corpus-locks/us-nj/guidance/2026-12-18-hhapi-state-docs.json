@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/guidance/2026-12-18-hhapi-state-docs.json", "sha256": "237b69e142dc0f1b3f56e59dac4eb2cd0898ac9f033260bbdfb10385cfd55b97", "size": 327},
+    {"path": "data/corpus/inventory/us-nj/guidance/2026-12-18-hhapi-state-docs.json", "sha256": "923f1f3cf2dd04aebf4626a53ac5596db60b4282d41c28712f870500b1d915f2", "size": 7405},
+    {"path": "data/corpus/provisions/us-nj/guidance/2026-12-18-hhapi-state-docs.jsonl", "sha256": "d0b334d3ff51da279dd36bca839960feab89bfcc9795513767ef06edb6a1148f", "size": 23167},
+    {"path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-state-docs/official-documents/us-nj-guidance-treasury-njit13.html", "sha256": "4f74ea01cc53cab13e750af4c0792bd9970185dbbc702455d8a417c2ec3d098f", "size": 61874},
+    {"path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-state-docs/official-documents/us-nj-guidance-treasury-tb-39r.pdf", "sha256": "436947f51b1a40c89aa16225000e57ddfbf283fb79855d8fb5b2f37fdfcdbb4e", "size": 173934}
+  ]
+}

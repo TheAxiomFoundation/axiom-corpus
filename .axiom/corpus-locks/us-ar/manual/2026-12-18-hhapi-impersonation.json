@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-impersonation",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/manual/2026-12-18-hhapi-impersonation.json", "sha256": "28d2a4c2663aa98c0849e0aba84770ce1385aeb4c17c4ea377dfcba7f5d844b5", "size": 334},
+    {"path": "data/corpus/inventory/us-ar/manual/2026-12-18-hhapi-impersonation.json", "sha256": "d27e833cd79920ff96a73f59aaff93f7c6e116e7cca5d5578aec4bd8dcc88600", "size": 846796},
+    {"path": "data/corpus/provisions/us-ar/manual/2026-12-18-hhapi-impersonation.jsonl", "sha256": "a6d93de1d03e4f86bc9910554b86ba26e46f38996e9d89296138fae3bf173d64", "size": 2306853},
+    {"path": "data/corpus/sources/us-ar/manual/2026-12-18-hhapi-impersonation/official-documents/us-ar-manual-dhs-snap-policy-manual.pdf", "sha256": "ae6aa377e720d09426f9ed18441669034e83a3974b7c49ebb06d851acdf6135c", "size": 4755293}
+  ]
+}

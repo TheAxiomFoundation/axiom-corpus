@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ok/regulation/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "ea1a6cab6372b87063c7c34fd13d534e03f32f96819d6ff3439a272337663951"
+    },
+    {
+      "path": "data/corpus/inventory/us-ok/regulation/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "e4600e43337391c3a9b1cf954f204f2aba34c047c1e9cbd41bead190666bb95f"
+    },
+    {
+      "path": "data/corpus/provisions/us-ok/regulation/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "b52a4c6fe56d970d99a472cce58c0f90568957257a72033dc87f8df3bb285fb8"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/regulation/2026-12-18-hhapi-wayback-current/official-documents/us-ok-regulation-ohca-eligibility-as-qualified-medicare-beneficiary-plus.html",
+      "sha256": "28d474036335acc88b86cf4d2625ae13108a52e868531c319a2e14c279ed94af"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-ok-hhapi-wayback-current-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T21:02:57.642831+00:00",
+  "jurisdiction": "us-ok",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "JWusxOlhjMPir4cXvgfHl6inBmFQr55Eex4M/G7iV2toYBjo1Luh9rlfTtX4jfyNYNXBxXeIlsCuN6P7Ht5/CA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

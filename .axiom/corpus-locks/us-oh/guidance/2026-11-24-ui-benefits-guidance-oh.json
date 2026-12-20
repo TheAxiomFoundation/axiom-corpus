@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-oh",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-oh",
+  "files": [
+    {"path": "data/corpus/coverage/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh.json", "sha256": "55372eb547a6051d9dbd31b887119af33936b350c59d4dfff5dda64aacdb08c6", "size": 334},
+    {"path": "data/corpus/inventory/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh.json", "sha256": "44e8762ca68db9b2850318246283f9b83fd6650a98a1741fa13166466127673f", "size": 9926},
+    {"path": "data/corpus/provisions/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh.jsonl", "sha256": "d4b428c0740dd14ef2f6e12582243241625520414b305067f72e9e0369cc2eda", "size": 25317},
+    {"path": "data/corpus/sources/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh/official-documents/us-oh-guidance-odjfs-how-ohio-uc-benefits-are-calculated.pdf", "sha256": "786633051e5e2f5c4a354ad1af9f552895f740bd9728119acf46b0eb2ed3af5c", "size": 156288},
+    {"path": "data/corpus/sources/us-oh/guidance/2026-11-24-ui-benefits-guidance-oh/official-documents/us-oh-guidance-odjfs-qualifying-week-aww-and-wba.pdf", "sha256": "e1ea9b1250c69edbb8067bf305e8cf53a3396e792e685edb44f124dfe05740d3", "size": 204382}
+  ]
+}

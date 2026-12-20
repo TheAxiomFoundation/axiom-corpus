@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/guidance/2026-12-18-hhapi-allstates.json", "sha256": "e1fe9358464ad770665734b25683d41823c6a6dcacb63e39c7fb1556775a4d0a", "size": 326},
+    {"path": "data/corpus/inventory/us-il/guidance/2026-12-18-hhapi-allstates.json", "sha256": "a747eeb5be5a9a9c22f5c2231ec07f809f2eb13e2e8d4df64c4f21b28d97a3c1", "size": 9877},
+    {"path": "data/corpus/provisions/us-il/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "75908cca8f08e7c1b659fd99ffdb626673ef514c21b09fac79be890df1130365", "size": 17666},
+    {"path": "data/corpus/sources/us-il/guidance/2026-12-18-hhapi-allstates/official-documents/us-il-guidance-dhs-page-21741.html", "sha256": "6233de8d137c0ad4573c8923510d87646900c9c37dca262f2a1294a112565858", "size": 28016}
+  ]
+}

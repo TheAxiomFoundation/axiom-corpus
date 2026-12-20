@@ -1,0 +1,595 @@
+# Household-API partner demand gaps: documents whose cited address returned 404, at their current official address (most cited addresses had lost their letter case). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-moved
+documents:
+- source_id: us-ca-guidance-los-angeles-county-dpss-pa-6182-english-ada-approved
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles County DPSS: pa 6182 english ada approved'
+  source_url: https://dpss.lacounty.gov/content/dam/dpss/documents/en/gr/gr-housing-subsidy/PA%206182%20(English)%20ADA%20APPROVED.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/los-angeles-county-dpss/pa-6182-english-ada-approved
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles County DPSS
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://dpss.lacounty.gov/content/dam/dpss/documents/en/gr/gr-housing-subsidy/pa%206182%20%28english%29%20ada%20approved.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-ladwp-2023-ez-save-application-and-information-05-0
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles Department of Water and Power: 2023 ez save application and information 05 0'
+  source_url: https://www.ladwp.com/sites/default/files/2023-10/2023_EZ-SAVE_Application_and_Information_05_0.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-ca/guidance/ladwp/2023-ez-save-application-and-information-05-0
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles Department of Water and Power
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.ladwp.com/sites/default/files/2023-10/2023_ez-save_application_and_information_05_0.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-ladwp-ladwp-electric-rates
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Los Angeles Department of Water and Power: ladwp electric rates'
+  source_url: https://www.ladwp.com/sites/default/files/documents/LADWP_Electric_Rates.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/ladwp/ladwp-electric-rates
+  metadata:
+    primary_source: true
+    source_authority: Los Angeles Department of Water and Power
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.ladwp.com/sites/default/files/documents/ladwp_electric_rates.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-pge-elec-7594-e
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Pacific Gas and Electric Company (CPUC-approved tariff): elec 7594 e'
+  source_url: https://www.pge.com/tariffs/assets/pdf/adviceletter/ELEC_7594-E.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/pge/elec-7594-e
+  metadata:
+    primary_source: true
+    source_authority: Pacific Gas and Electric Company (CPUC-approved tariff)
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.pge.com/tariffs/assets/pdf/adviceletter/elec_7594-e.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-pge-elec-rules-19-1
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Pacific Gas and Electric Company (CPUC-approved tariff): elec rules 19 1'
+  source_url: https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_RULES_19.1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/pge/elec-rules-19-1
+  metadata:
+    primary_source: true
+    source_authority: Pacific Gas and Electric Company (CPUC-approved tariff)
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.pge.com/tariffs/assets/pdf/tariffbook/elec_rules_19.1.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-pge-elec-scheds-e-fera
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Pacific Gas and Electric Company (CPUC-approved tariff): elec scheds e fera'
+  source_url: https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_SCHEDS_E-FERA.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/pge/elec-scheds-e-fera
+  metadata:
+    primary_source: true
+    source_authority: Pacific Gas and Electric Company (CPUC-approved tariff)
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.pge.com/tariffs/assets/pdf/tariffbook/elec_scheds_e-fera.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-pge-gas-scheds-gl-1
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Pacific Gas and Electric Company (CPUC-approved tariff): gas scheds gl 1'
+  source_url: https://www.pge.com/tariffs/assets/pdf/tariffbook/GAS_SCHEDS_GL-1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/pge/gas-scheds-gl-1
+  metadata:
+    primary_source: true
+    source_authority: Pacific Gas and Electric Company (CPUC-approved tariff)
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.pge.com/tariffs/assets/pdf/tariffbook/gas_scheds_gl-1.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-alameda-county-ssa-ga-regulations
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Alameda County Social Services Agency: ga regulations'
+  source_url: https://socialservices.alamedacountyca.gov/acssa-assets/PDF/GA-Policies/GA-Regulations.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/alameda-county-ssa/ga-regulations
+  metadata:
+    primary_source: true
+    source_authority: Alameda County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://socialservices.alamedacountyca.gov/acssa-assets/pdf/ga-policies/ga-regulations.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-orange-county-ssa-gr-reg-section-60-approved-march-2023-0
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Social Services Agency: gr reg section 60 approved march 2023 0'
+  source_url: https://www.ssa.ocgov.com/sites/ssa/files/2023-04/GR%20Reg%20SECTION%2060%20-%20Approved%20-%20March%202023_0.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-ca/guidance/orange-county-ssa/gr-reg-section-60-approved-march-2023-0
+  metadata:
+    primary_source: true
+    source_authority: Orange County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://ssa.ocgov.com/sites/ssa/files/2023-04/gr%20reg%20section%2060%20-%20approved%20-%20march%202023_0.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-orange-county-ssa-benefits-services
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Social Services Agency: benefits services'
+  source_url: https://www.ssa.ocgov.com/sites/ssa/files/2025-03/Benefits_Services.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/guidance/orange-county-ssa/benefits-services
+  metadata:
+    primary_source: true
+    source_authority: Orange County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://ssa.ocgov.com/sites/ssa/files/2025-03/benefits_services.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-orange-county-ssa-income
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Social Services Agency: income'
+  source_url: https://www.ssa.ocgov.com/sites/ssa/files/2025-03/Income.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/guidance/orange-county-ssa/income
+  metadata:
+    primary_source: true
+    source_authority: Orange County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://ssa.ocgov.com/sites/ssa/files/2025-03/income.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-orange-county-ssa-gr-reg-section-10-approved-january-2026
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Social Services Agency: gr reg section 10 approved january 2026'
+  source_url: https://www.ssa.ocgov.com/sites/ssa/files/2026-01/GR%20Reg%20SECTION%2010%20-%20Approved%20-%20January%202026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ca/guidance/orange-county-ssa/gr-reg-section-10-approved-january-2026
+  metadata:
+    primary_source: true
+    source_authority: Orange County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://ssa.ocgov.com/sites/ssa/files/2026-01/gr%20reg%20section%2010%20-%20approved%20-%20january%202026.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-orange-county-ssa-gr-reg-section-20-approved-january-2026
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Social Services Agency: gr reg section 20 approved january 2026'
+  source_url: https://www.ssa.ocgov.com/sites/ssa/files/2026-01/GR%20Reg%20SECTION%2020%20-%20Approved%20-%20January%202026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ca/guidance/orange-county-ssa/gr-reg-section-20-approved-january-2026
+  metadata:
+    primary_source: true
+    source_authority: Orange County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://ssa.ocgov.com/sites/ssa/files/2026-01/gr%20reg%20section%2020%20-%20approved%20-%20january%202026.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-orange-county-ssa-gr-reg-section-40-approved-january-2026
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Orange County Social Services Agency: gr reg section 40 approved january 2026'
+  source_url: https://www.ssa.ocgov.com/sites/ssa/files/2026-01/GR%20Reg%20SECTION%2040%20-%20Approved%20-%20January%202026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ca/guidance/orange-county-ssa/gr-reg-section-40-approved-january-2026
+  metadata:
+    primary_source: true
+    source_authority: Orange County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://ssa.ocgov.com/sites/ssa/files/2026-01/gr%20reg%20section%2040%20-%20approved%20-%20january%202026.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-ga-62-en
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: ga 62 en'
+  source_url: https://stgenssa.sccgov.org/debs/Forms/GA_62_en.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/ga-62-en
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/forms/ga_62_en.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-needstnds
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: needstnds'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/charts/assets/4GA/NeedStnds.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/needstnds
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/charts/assets/4ga/needstnds.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-policy
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: policy'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/01Policy/Policy.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/policy
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/01policy/policy.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-application-process
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: application process'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/02Application/Application_Process.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/application-process
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/02application/application_process.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-responsible-relatives
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: responsible relatives'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/02Application/Responsible_Relatives.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/responsible-relatives
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/02application/responsible_relatives.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-non-citizen-status
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: non citizen status'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/07Citizens_Noncitizens/Non_Citizen_Status.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/non-citizen-status
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/07citizens_noncitizens/non_citizen_status.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-motor-vehicle
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: motor vehicle'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/08Property/Motor_Vehicle.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/motor-vehicle
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/08property/motor_vehicle.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-personal-property
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: personal property'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/08Property/Personal_Property.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/personal-property
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/08property/personal_property.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-ga-policies
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: ga policies'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/09Income/GA_Policies.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/ga-policies
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/09income/ga_policies.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-potential-income-resources
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: potential income resources'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/09Income/Potential_Income_Resources.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/potential-income-resources
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/09income/potential_income_resources.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-types-income
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: types income'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/09Income/Types_Income.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/types-income
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/09income/types_income.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-verification-of-income
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: verification of income'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/09Income/Verification_of_Income.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/verification-of-income
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/09income/verification_of_income.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-santa-clara-county-ssa-shared-housing
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Santa Clara County Social Services Agency: shared housing'
+  source_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/14Payment/Shared_Housing.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/santa-clara-county-ssa/shared-housing
+  metadata:
+    primary_source: true
+    source_authority: Santa Clara County Social Services Agency
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://stgenssa.sccgov.org/debs/program_handbooks/general_assistance/assets/14payment/shared_housing.htm
+    address_note: cited address had lost its letter case
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-san-bernardino-county-tad-gr-orientation-ppt-05-2025-master
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'San Bernardino County Transitional Assistance Department: gr orientation ppt 05 2025 master'
+  source_url: https://wp.sbcounty.gov/tad/wp-content/uploads/sites/25/GR-Orientation-PPT-_05.2025-master.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/san-bernardino-county-tad/gr-orientation-ppt-05-2025-master
+  metadata:
+    primary_source: true
+    source_authority: San Bernardino County Transitional Assistance Department
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://wp.sbcounty.gov/tad/wp-content/uploads/sites/25/gr-orientation-ppt-_05.2025-master.pdf
+    address_note: cited address had lost its letter case
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true

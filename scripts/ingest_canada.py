@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 
 from axiom_corpus.models_canada import CanadaSection
 from axiom_corpus.parsers.canada import CanadaStatuteParser
+from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 # Configuration
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
@@ -23,10 +24,12 @@ MAX_RETRIES = 5
 
 
 def get_service_key():
-    """Get Supabase service role key from Management API."""
+    """Prefer the configured service key before the legacy Management API lookup."""
+    if service_key := os.environ.get("SUPABASE_SERVICE_ROLE_KEY"):
+        return service_key
     access_token = os.environ.get("SUPABASE_ACCESS_TOKEN")
     if not access_token:
-        raise ValueError("SUPABASE_ACCESS_TOKEN env var required")
+        raise ValueError("SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ACCESS_TOKEN required")
 
     for attempt in range(3):
         try:
@@ -41,11 +44,12 @@ def get_service_key():
                 for k in keys:
                     if k.get("name") == "service_role" and k.get("api_key"):
                         return k["api_key"]
+                break
         except Exception as e:
-            print(f"Retry {attempt + 1}/3 getting key: {e}", flush=True)
+            print(f"Retry {attempt + 1}/3 getting key: {type(e).__name__}", flush=True)
             time.sleep(2)
 
-    raise ValueError("Could not get service_role key")
+    raise ValueError("service_role key not found. Set SUPABASE_SERVICE_ROLE_KEY")
 
 
 def section_to_rules(section: CanadaSection, parent_id=None):
@@ -114,7 +118,7 @@ def insert_rules(rules, client, key, rest_url):
                 f"{rest_url}/provisions",
                 headers={
                     "apikey": key,
-                    "Authorization": f"Bearer {key}",
+                    **legacy_bearer_headers(key),
                     "Content-Type": "application/json",
                     "Prefer": "return=minimal",
                 },

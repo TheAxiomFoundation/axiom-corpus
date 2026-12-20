@@ -1,0 +1,54 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-12-19-uniform-guidance-title-2-part-200.json",
+      "sha256": "1431bd4f60fa6a8d6d274da7317a11860a665b58755f1907460edad50d7d2e0e"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-12-19-uniform-guidance-title-2-part-200.json",
+      "sha256": "15ff79386d28a7b872ac2d2f5d973ae67183ba72fa9b2fe2e3126215efdfb129"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-12-19-uniform-guidance-title-2-part-200.jsonl",
+      "sha256": "be31866e772c707984b84c97cbf90d520f5c21811d14e4b54764464037fe7d5b"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-19-uniform-guidance-title-2-part-200/ecfr/title-2-part-200.xml",
+      "sha256": "8d8c6e6557cec215425c6f5aaa0b5ed6823080d19e7ce1acb2804c84d9c3ee7d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "78a71114b79132a22ea16d17b800882daa1bfbe0",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-ecfr --base data/corpus --version 2026-12-19-uniform-guidance --as-of 2026-12-17 --expression-date 2026-12-17 --only-title 2 --only-part 200 --section 200.1 --section 200.204 --section 200.205 --section 200.308 --section 200.344 --section 200.403 --section 200.404 --section 200.405 --section 200.406 --section 200.414 --section 200.430 --section 200.453 --section 200.472 --section 200.475 --workers 1"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 19,
+    "missing_count": 0,
+    "provision_count": 19,
+    "source_count": 19
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-19T22:56:44.995386+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [
+    {
+      "path": "docs/ingest-runs/2026-12-19-us-grant-compliance.md",
+      "sha256": "2761bc7d00048f8ee385a6ddcd7d1ee605f54a3407921b8c74b7d5be3ebe89aa"
+    }
+  ],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "9ug23IANZRgGWnmRnaXLOdj65NaVyquZ/BUyK7RRJeLU+XK7xuXhnmIZdhPYNTPbED2E2cxwaDEngVtLqBQQBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-19-uniform-guidance-title-2-part-200"
+}

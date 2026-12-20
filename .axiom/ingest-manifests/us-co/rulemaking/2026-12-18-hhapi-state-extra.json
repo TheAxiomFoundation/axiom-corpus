@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/rulemaking/2026-12-18-hhapi-state-extra.json",
+      "sha256": "0b6ab2dce534455ad61751009d2f8c93b0e4ae7bf514e0d8555f9f7e7a1f44dd"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/rulemaking/2026-12-18-hhapi-state-extra.json",
+      "sha256": "88577952ffe99e93705e5d157c6d2589723aa8e0fce35ece731edac1e0285e4b"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/rulemaking/2026-12-18-hhapi-state-extra.jsonl",
+      "sha256": "f5388bda091943eac474bf34240d8d1ea0ba5d256fe00e3c23082470aee7534d"
+    },
+    {
+      "path": "data/corpus/sources/us-co/rulemaking/2026-12-18-hhapi-state-extra/official-documents/us-co-rulemaking-hcpf-proposed-rule-2022-00181.pdf",
+      "sha256": "a7b6eff49a702a8ffd8eed1f8c9a90a3529d289dab24eb6a6c29ba1c399ad9fb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f1bb6e030cb9c66f40a7c9dc8612326c56d91e18",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-extra --manifest manifests/us-co-hhapi-partner-gaps-extra-rulemaking-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-18T18:41:39.520871+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Cssxb5Q4cfqIf6hg968mJnrEzwCj40vmK8+LmekZnVDVNXrVMkkNFNerkML9wkJjpRdXUOpvT7cExtkSrv22Cg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-extra"
+}

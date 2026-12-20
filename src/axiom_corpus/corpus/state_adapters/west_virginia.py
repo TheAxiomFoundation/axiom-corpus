@@ -452,10 +452,15 @@ def extract_west_virginia_code(
             parsed = parsed_sections.get(section.section)
             if parsed is None and section.heading:
                 parsed = parsed_by_heading.get(_heading_key(section.heading))
-            section_source_url = article_page.source_url
-            section_source_path = article_source_key
-            section_source_format = article_page.source_format
-            section_sha = article_sha
+            if parsed is None:
+                # The master lists this section even if we cannot save its own page.
+                section_source = master_page
+                section_source_path = master_source_key
+                section_sha = master_sha
+            else:
+                section_source = article_page
+                section_source_path = article_source_key
+                section_sha = article_sha
             if parsed is None and _status(section.heading, [section.heading or ""]) == "repealed":
                 parsed = WestVirginiaSectionBody(
                     section=section.section,
@@ -463,10 +468,6 @@ def extract_west_virginia_code(
                     body=section.heading,
                     status="repealed",
                 )
-                section_source_url = master_page.source_url
-                section_source_path = master_source_key
-                section_source_format = master_page.source_format
-                section_sha = master_sha
             if parsed is None:
                 try:
                     section_page = fetcher.fetch_section(section.section)
@@ -483,8 +484,7 @@ def extract_west_virginia_code(
                         run_id,
                         section_page.relative_path,
                     )
-                    section_source_url = section_page.source_url
-                    section_source_format = section_page.source_format
+                    section_source = section_page
                     parsed = parse_west_virginia_section_html(
                         section_page.data,
                         fallback_section=section.section,
@@ -497,6 +497,16 @@ def extract_west_virginia_code(
             if parsed is None:
                 errors.append(f"chapter {article.chapter} article {article.article}: missing body for {section.section}")
             seen.add(section.citation_path)
+            if parsed is None or parsed.body is None:
+                _append_section_gap(
+                    items,
+                    section,
+                    parsed,
+                    source=section_source,
+                    source_path=section_source_path,
+                    sha256=section_sha,
+                )
+                continue
             section_count += 1
             _append_section_record(
                 items,
@@ -504,9 +514,9 @@ def extract_west_virginia_code(
                 section,
                 parsed,
                 version=run_id,
-                source_url=section_source_url,
+                source_url=section_source.source_url,
                 source_path=section_source_path,
-                source_format=section_source_format,
+                source_format=section_source.source_format,
                 sha256=section_sha,
                 source_as_of=source_as_of_text,
                 expression_date=expression_date_text,
@@ -701,6 +711,38 @@ def parse_west_virginia_section_html(
         if section.section == fallback_section:
             return section
     return _retarget_section_body(sections[0], fallback_section)
+
+
+def _append_section_gap(
+    items: list[SourceInventoryItem],
+    section: WestVirginiaSection,
+    parsed: WestVirginiaSectionBody | None,
+    *,
+    source: _WestVirginiaSourcePage,
+    source_path: str,
+    sha256: str,
+) -> None:
+    """Keep the listed citation and its source without claiming we have its text."""
+    metadata: dict[str, Any] = {
+        "kind": "section",
+        "chapter": section.chapter,
+        "article": section.article,
+        "section": section.section,
+    }
+    if parsed and parsed.references_to:
+        metadata["references_to"] = list(parsed.references_to)
+    if parsed and parsed.status:
+        metadata["status"] = parsed.status
+    items.append(
+        SourceInventoryItem(
+            citation_path=section.citation_path,
+            source_url=source.source_url,
+            source_path=source_path,
+            source_format=source.source_format,
+            sha256=sha256,
+            metadata=metadata,
+        )
+    )
 
 
 def _append_section_record(

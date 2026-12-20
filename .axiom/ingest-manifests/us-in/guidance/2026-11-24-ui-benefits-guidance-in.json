@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-in/guidance/2026-11-24-ui-benefits-guidance-in.json",
+      "sha256": "8a64bf5b87a068d40252731bdea0bed1cd9e6bb9cf3c3e588552b5326d87f88a"
+    },
+    {
+      "path": "data/corpus/inventory/us-in/guidance/2026-11-24-ui-benefits-guidance-in.json",
+      "sha256": "21a2aa0b995dab56055646321ba569db62fb4b29731824cb008b455095d39e8f"
+    },
+    {
+      "path": "data/corpus/provisions/us-in/guidance/2026-11-24-ui-benefits-guidance-in.jsonl",
+      "sha256": "5f0a7a2523680bef6ba028033c2ba26b258f76e2608173d5abcd9160458e67fc"
+    },
+    {
+      "path": "data/corpus/sources/us-in/guidance/2026-11-24-ui-benefits-guidance-in/official-documents/us-in-guidance-dwd-claimant-handbook.pdf",
+      "sha256": "b94e4c5def89970cbea7193296fd160a9c3b4198a974c79d44942d76e7e10dfd"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 33,
+    "missing_count": 0,
+    "provision_count": 33,
+    "source_count": 33
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:23:10.885263+00:00",
+  "jurisdiction": "us-in",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6FNMsodtsbpBaWPwLwbXQ5wl55x0xGDDSSy3ejBUuYCLLEVyxB/5TSrtmR2BPkZ1Q8rJrwNsJCa7qrvyf7NdAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-in"
+}

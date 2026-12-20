@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nm",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-nm",
+  "files": [
+    {"path": "data/corpus/coverage/us-nm/regulation/2026-11-24-ui-benefits-regulation-nm.json", "sha256": "828d96277aca7ac8a17113eda6f6693cd36a483e004e1b4d067606aab198414e", "size": 338},
+    {"path": "data/corpus/inventory/us-nm/regulation/2026-11-24-ui-benefits-regulation-nm.json", "sha256": "56036005807d26afa7af4b3a0eb16b8af1fabbb923cbb8a775e49f9ecac7fa99", "size": 2105},
+    {"path": "data/corpus/provisions/us-nm/regulation/2026-11-24-ui-benefits-regulation-nm.jsonl", "sha256": "66ab47e37d63eac56c612998ac5a47ba1300aa2ba2ec901302a29cd9157b0df7", "size": 96370},
+    {"path": "data/corpus/sources/us-nm/regulation/2026-11-24-ui-benefits-regulation-nm/official-documents/us-nm-regulation-nmac-11-3-300.html", "sha256": "aad0db6e805c1a49cd10830ceff211b1f76dc4161874e1b702efe3f254244ae8", "size": 253621}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml.json",
+      "sha256": "865a60f19288666bba6a1d142390c4a00d80f37d059734d46c584f754df8f7c3"
+    },
+    {
+      "path": "data/corpus/inventory/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml.json",
+      "sha256": "67b0597c369260068d90e24fcdecb16d99072ba62fb161dd78143ee22b7db1ba"
+    },
+    {
+      "path": "data/corpus/provisions/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml.jsonl",
+      "sha256": "a282f5c747382601b3fa9fdc0cfff47b6f343e45f55c6bf49e99f10af5b4aa24"
+    },
+    {
+      "path": "data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml/uksi/2002/1792/regulation-16.xml",
+      "sha256": "fa0a84efad1bbd805d50fb721dd99de45798914d03c6248e5ed3280490a82d98"
+    },
+    {
+      "path": "data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml/uksi/2013/376/regulation-67.xml",
+      "sha256": "72bcd0b64e6899a1089951d20d752ecf2e8ad78be25b1c1fbe331739416c1d48"
+    },
+    {
+      "path": "data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml/uksi/2013/376/regulation-73.xml",
+      "sha256": "d8afb040007ed775ae03a9e6664ee57bad1513cbe5685f89988b417251b79f5f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "5945aecebc19520bdb86cf972f11313be4790a79",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-uk-legislation --base data/corpus --version 2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml --source-xml data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income/uksi/2013/376/regulation-67.xml --source-xml data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income/uksi/2013/376/regulation-73.xml --source-xml data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income/uksi/2002/1792/regulation-16.xml --source-as-of 2026-11-02 --expression-date 2026-04-06"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-19T16:44:36.850157+00:00",
+  "jurisdiction": "uk",
+  "reasoning_logs": [
+    {
+      "path": "docs/ingest-runs/2026-12-19-uk-reg-73-mathml.md",
+      "sha256": "43ec8cd803e2386d1ca9c4dfd022324826b7825c3f3715841c7d4e51c0737dec"
+    }
+  ],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "pawXD8Y2zZMkz1IPI88Pbd9XIAVvyvgurKEVEnQQ5xkbwHExmQj/e/D4G3zXPGY7DjB26BOro8G6/L22ZrmKBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml"
+}

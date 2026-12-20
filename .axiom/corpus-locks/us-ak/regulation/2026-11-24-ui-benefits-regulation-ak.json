@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ak",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-ak",
+  "files": [
+    {"path": "data/corpus/coverage/us-ak/regulation/2026-11-24-ui-benefits-regulation-ak.json", "sha256": "30478e0d599d0fe270a329cd409b394eaaa3a6a7f7ece1ab4b53abeea36c0719", "size": 338},
+    {"path": "data/corpus/inventory/us-ak/regulation/2026-11-24-ui-benefits-regulation-ak.json", "sha256": "91541de0721a4934c5e54b70002148499af0693ef6e255b0b83d1d013dbbf972", "size": 2160},
+    {"path": "data/corpus/provisions/us-ak/regulation/2026-11-24-ui-benefits-regulation-ak.jsonl", "sha256": "e5738b749936d5d7467b340d4cdc8e38356046e1eec512f76077f00ccaf1941a", "size": 140925},
+    {"path": "data/corpus/sources/us-ak/regulation/2026-11-24-ui-benefits-regulation-ak/official-documents/us-ak-regulation-aac-8-85.html", "sha256": "ecc3f7a8f39e6c37226bc84d73c53de4b0734a0bb42130b6f1546b0ab3b46aef", "size": 162846}
+  ]
+}

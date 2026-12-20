@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ok/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "35f1504472d369cd6f2a2e6c483ce31261fb318943bb438b479bfc32309bc90d"
+    },
+    {
+      "path": "data/corpus/inventory/us-ok/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "51cf4ef7285fa7d2ff0f898b2c43fa9f1ac72823fe0d2439b0e4358e64dc1e84"
+    },
+    {
+      "path": "data/corpus/provisions/us-ok/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "3f302797018f704d76042d7778119a30c69d22405f4327bf3ea91e84f2f2107f"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/policy/2026-12-18-hhapi-allstates/official-documents/us-ok-policy-cms-medicaid-state-plan-spa-ok-22-0042-approval-document.pdf",
+      "sha256": "e1d631456e610889013486891c788debd277601f81852a8abf36c3563049c558"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ok-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 15,
+    "missing_count": 0,
+    "provision_count": 15,
+    "source_count": 15
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:31:29.718595+00:00",
+  "jurisdiction": "us-ok",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "3ooPQ3CiNJGJeOH1EsHyjpXl+/dnkTjk77n953hQw6yfZuNnRj1fZ3OA/qoPhuJeThUPiYwZr6XNQsnxtzViAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

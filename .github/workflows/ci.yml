@@ -50,10 +50,12 @@ jobs:
 
   test:
     runs-on: ubuntu-latest
-    # Keep the 90-minute margin until real CI measurements establish the
-    # partial checkout and explicit prefetch's worst-case duration. Commit/tree
-    # history remains complete for merge-base and first-parent attestations.
-    timeout-minutes: 90
+    # 76 green runs from 2026-12-08 to 12-16 took 17 to 31 minutes. 60 covers
+    # the slowest plus one test at its full 20-minute budget
+    # (tests/corpus_scan.py), so pytest-timeout rather than the runner reports
+    # a hang. Commit/tree history remains complete for merge-base and
+    # first-parent attestations.
+    timeout-minutes: 60
     env:
       AXIOM_CORPUS_INGEST_PUBLIC_KEY: ${{ vars.AXIOM_CORPUS_INGEST_PUBLIC_KEY }}
     strategy:
@@ -264,7 +266,20 @@ jobs:
         run: |
           mypy src/axiom_corpus/corpus --ignore-missing-imports
 
+      - name: Install Tesseract for the OCR tests
+        # tests/test_documents_ocr_orientation.py runs the tesseract CLI with its eng and
+        # osd models; AXIOM_CORPUS_REQUIRE_TESSERACT below makes a missing install fail
+        # those tests instead of skipping them.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            tesseract-ocr tesseract-ocr-eng tesseract-ocr-osd
+          tesseract --version
+          tesseract --list-langs
+
       - name: Run tests with coverage
+        env:
+          AXIOM_CORPUS_REQUIRE_TESSERACT: "1"
         run: |
           # Four processes (the runner's cores); a test file's tests stay in
           # one process, with its module-level fixtures.
@@ -369,7 +384,7 @@ jobs:
           # corpus fetch (tests/conftest.py).
           AXIOM_CORPUS_PARTIAL_TESTS: "1"
         run: |
-          pytest -v tests/test_atomic_release_postgres.py tests/test_layered_serving_postgres.py
+          pytest -v tests/test_atomic_release_postgres.py tests/test_layered_serving_postgres.py tests/test_storage_postgres.py
 
       - name: Test work queue claims in PostgreSQL
         env:
