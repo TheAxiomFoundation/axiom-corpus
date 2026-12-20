@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sd/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "0cf71c19b22a368e7080bf5d1fa9c87ebd7935ac8d6e4d8c310e87de7c463fa1"
+    },
+    {
+      "path": "data/corpus/inventory/us-sd/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "6da77bdc1028230fdfb2e03588b724b49a46fc513705b8e8fea29c87e1440b70"
+    },
+    {
+      "path": "data/corpus/provisions/us-sd/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "155c7f817117da668cd0755bbe9ace9e98931c87a9726d7a86d449485664c9b6"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-18-hhapi-allstates/official-documents/us-sd-statute-session-laws-306555-2026.pdf",
+      "sha256": "fab63da52066e2cf55efaa1810558a0021bd4bc9752f95947101d56aad6571dc"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-sd-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:33:01.489266+00:00",
+  "jurisdiction": "us-sd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YBpcHYahKtYZOAV+rw+1pLfHlZD3TpGYF1VCf3IK+VDmzGk7LTSyXwy9A6pB+tiHGTY1KHVcuQbRJjr7ruqTDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

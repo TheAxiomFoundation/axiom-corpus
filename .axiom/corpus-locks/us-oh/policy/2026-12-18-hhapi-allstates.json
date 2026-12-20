@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-oh",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-oh/policy/2026-12-18-hhapi-allstates.json", "sha256": "e2f11cc1b304e496a2a49fca6e3f5f5fa53e8cfcfc834701663b57b05c6c0c1c", "size": 324},
+    {"path": "data/corpus/inventory/us-oh/policy/2026-12-18-hhapi-allstates.json", "sha256": "5d4c0d38675e252faaad2378d653d34f45c65fbe3cf08e8a9da49a924e427119", "size": 9538},
+    {"path": "data/corpus/provisions/us-oh/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "ef9f4d4a12af068d686dfe8e89fc73ae10fdcfa63c2b6fd4447502863dad0275", "size": 23404},
+    {"path": "data/corpus/sources/us-oh/policy/2026-12-18-hhapi-allstates/official-documents/us-oh-policy-cms-medicaid-state-plan-spa-oh-22-0018-approval-document.pdf", "sha256": "5eb87766b57964d89645e0f10c7a0fbb5bf32bc5764f7312d8fb990c3680bc89", "size": 157258}
+  ]
+}

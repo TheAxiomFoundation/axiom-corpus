@@ -1,0 +1,98 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-ny-guidance-doh-22ma01-att1
+  jurisdiction: us-ny
+  document_class: guidance
+  title: 'New York State Department of Health: 22ma01_att1.pdf'
+  source_url: https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/22ma01_att1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ny/guidance/doh/22ma01-att1
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Health
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ny-guidance-doh-22ma11
+  jurisdiction: us-ny
+  document_class: guidance
+  title: 'New York State Department of Health: 22ma11.pdf'
+  source_url: https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/22ma11.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ny/guidance/doh/22ma11
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Health
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ny-guidance-doh-23ma02-att1
+  jurisdiction: us-ny
+  document_class: guidance
+  title: 'New York State Department of Health: 23ma02_att1.pdf'
+  source_url: https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/23ma02_att1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ny/guidance/doh/23ma02-att1
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Health
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ny-guidance-doh-24ma01-att1
+  jurisdiction: us-ny
+  document_class: guidance
+  title: 'New York State Department of Health: 24ma01_att1.pdf'
+  source_url: https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/24ma01_att1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ny/guidance/doh/24ma01-att1
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Health
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true
+- source_id: us-ny-guidance-doh-25ma03-att1
+  jurisdiction: us-ny
+  document_class: guidance
+  title: 'New York State Department of Health: 25ma03_att1.pdf'
+  source_url: https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/25ma03_att1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ny/guidance/doh/25ma03-att1
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Health
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+  request:
+    browser_impersonation: true

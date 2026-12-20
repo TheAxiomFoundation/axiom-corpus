@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nd",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nd/manual/2026-12-18-hhapi-allstates.json", "sha256": "0f9df97fb7af78593e56820fa1aeb7a45cebb0cd991b85fddec41d067b136947", "size": 327},
+    {"path": "data/corpus/inventory/us-nd/manual/2026-12-18-hhapi-allstates.json", "sha256": "725f3b22f27af48f128e1a446fa0bc0e01ff89ff712462ac7fc79740025561af", "size": 29134},
+    {"path": "data/corpus/provisions/us-nd/manual/2026-12-18-hhapi-allstates.jsonl", "sha256": "312accafce770724ce090a35857818975e92e6d43cabc9b6e8e970333007deac", "size": 69618},
+    {"path": "data/corpus/sources/us-nd/manual/2026-12-18-hhapi-allstates/official-documents/us-nd-manual-dhhs-510-05-85-40.html", "sha256": "3ab7a4d7e7721e31bf9c1137d09e95faf8b036fa3a17fcca1a82a625d642ca28", "size": 111649},
+    {"path": "data/corpus/sources/us-nd/manual/2026-12-18-hhapi-allstates/official-documents/us-nd-manual-dhhs-archived-3896-510-05-85-40.html", "sha256": "ce3bd62fb8592dbfa969f23e973e2cf438f64b4376fc803dafe9882b96bd38c1", "size": 109105},
+    {"path": "data/corpus/sources/us-nd/manual/2026-12-18-hhapi-allstates/official-documents/us-nd-manual-dhhs-ml-3702-federal-poverty-level-updates-04-01-2023.pdf", "sha256": "f85e10e16d76796fa92fd8f8423463bf4642bed7a21dfed152b7b8c606a83cd6", "size": 202657},
+    {"path": "data/corpus/sources/us-nd/manual/2026-12-18-hhapi-allstates/official-documents/us-nd-manual-dhhs-ml-3776-aca-med-needy.pdf", "sha256": "1d8b55630c5f0b52e89af7914281c122b4a11968e526b04a255c6069e8ada2bb", "size": 197137}
+  ]
+}

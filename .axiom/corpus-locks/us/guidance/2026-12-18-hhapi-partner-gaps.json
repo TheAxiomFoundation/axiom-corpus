@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-partner-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-partner-gaps.json", "sha256": "d64a1990b5ee22a0f6ff0c52351f0cc10a726f28f75062807a15cc6142f1eb12", "size": 326},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-partner-gaps.json", "sha256": "ea6e825bfc955c5c12595263894e55e5f6fc1a9cece500e6931ae11e27551706", "size": 3607},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-partner-gaps.jsonl", "sha256": "1116727d715661d996f9f0443203fa33a14ff4000754ef9b6c969cb83cc48277", "size": 14284},
+    {"path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-partner-gaps/official-documents/us-acf-ohs-im-hs-22-03.html", "sha256": "b1ba4b38b1e72eb6a14a1e58a65099a3567d1f1355300a487b754f97e9a86b03", "size": 67544}
+  ]
+}

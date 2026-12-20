@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nm",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nm/policy/2026-12-18-hhapi-allstates.json", "sha256": "8281e9d244f8c503259285b05a7efa93266ac17d38951b2ce0b5191c4330becc", "size": 327},
+    {"path": "data/corpus/inventory/us-nm/policy/2026-12-18-hhapi-allstates.json", "sha256": "974756bb7f0aebc47cb38aef727862905e2953cff5690b9b024be7a591d5c7f0", "size": 17954},
+    {"path": "data/corpus/provisions/us-nm/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "24272e8b030decc032073178c6fad4b1273b08749154b8012bf0cf6a3ac83dc9", "size": 85885},
+    {"path": "data/corpus/sources/us-nm/policy/2026-12-18-hhapi-allstates/official-documents/us-nm-policy-cms-medicaid-state-plan-spa-nm-22-0013-approval-document.pdf", "sha256": "04faf52bf86e5b3472c98b642d985f57d2c36d2daa005ae3bd8f411877fdf8a0", "size": 770121}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-dc/rulemaking/2026-12-18-hhapi-allstates.json",
+      "sha256": "7d41d5a83df16b9e6e823031eeeed4f01de8dc048b57cc60ba52740562f1b6c6"
+    },
+    {
+      "path": "data/corpus/inventory/us-dc/rulemaking/2026-12-18-hhapi-allstates.json",
+      "sha256": "9c0f1dc7e92f15c7db6368d8281e73bd640409d774d7e054c29cba883476f44d"
+    },
+    {
+      "path": "data/corpus/provisions/us-dc/rulemaking/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "ebd00fcde4e38b0ade95a0cb1b3affcb320e9e52de329a778786bc9825ac70f5"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/rulemaking/2026-12-18-hhapi-allstates/official-documents/us-dc-rulemaking-dbh-grievancefinalrulemaking.pdf",
+      "sha256": "4a6c23bc7032c09f44e2ded91fdcad79f49dd26fd54e83e5244a2592fa95f934"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-dc-hhapi-allstates-rulemaking-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 26,
+    "missing_count": 0,
+    "provision_count": 26,
+    "source_count": 26
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-18T19:24:18.462757+00:00",
+  "jurisdiction": "us-dc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "M05hUrImNajwHgCsffJYR35ElDy5B4PC4mJ7n2NMpD1mLUEH1jiZwt2WsrU99It47g71DXMACcVjyAKBOz1AAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

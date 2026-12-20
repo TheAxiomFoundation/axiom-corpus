@@ -1,0 +1,20 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-pa-guidance-governor-a-game-changer-for-students-across-our-state-2023-24-budget-p
+  jurisdiction: us-pa
+  document_class: guidance
+  title: PA Gov. Wolf 2022 universal free breakfast announcement
+  source_url: https://www.pa.gov/governor/newsroom/2023-press-releases/-a-game-changer-for-students-across-our-state---2023-24-budget-p
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-pa/guidance/governor/a-game-changer-for-students-across-our-state-2023-24-budget-p
+  metadata:
+    primary_source: true
+    source_authority: Office of the Governor of Pennsylvania
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://www.governor.pa.gov/newsroom/gov-wolf-announces-universal-free-breakfast-program-for-1-7-million-pennsylvania-school-children
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

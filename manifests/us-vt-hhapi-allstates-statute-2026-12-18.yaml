@@ -1,0 +1,116 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-vt-statute-legislature-2010-act087
+  jurisdiction: us-vt
+  document_class: statute
+  title: 'Vermont General Assembly: ACT087 As Enacted.pdf'
+  source_url: https://legislature.vermont.gov/Documents/2010/Docs/ACTS/ACT087/ACT087%20As%20Enacted.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2010-01-01'
+  citation_path: us-vt/statute/legislature/2010-act087
+  metadata:
+    primary_source: true
+    source_authority: Vermont General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-statute-legislature-2014-act050
+  jurisdiction: us-vt
+  document_class: statute
+  title: 'Vermont General Assembly: ACT050 As Enacted.pdf'
+  source_url: https://legislature.vermont.gov/Documents/2014/Docs/ACTS/ACT050/ACT050%20As%20Enacted.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2014-01-01'
+  citation_path: us-vt/statute/legislature/2014-act050
+  metadata:
+    primary_source: true
+    source_authority: Vermont General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-statute-legislature-2022-act151
+  jurisdiction: us-vt
+  document_class: statute
+  title: 'Vermont General Assembly: ACT151 As Enacted.pdf'
+  source_url: https://legislature.vermont.gov/Documents/2022/Docs/ACTS/ACT151/ACT151%20As%20Enacted.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-vt/statute/legislature/2022-act151
+  metadata:
+    primary_source: true
+    source_authority: Vermont General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-statute-legislature-2024-act064
+  jurisdiction: us-vt
+  document_class: statute
+  title: 'Vermont General Assembly: ACT064 As Enacted.pdf'
+  source_url: https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT064/ACT064%20As%20Enacted.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-vt/statute/legislature/2024-act064
+  metadata:
+    primary_source: true
+    source_authority: Vermont General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-statute-legislature-title-01-chapter-003-section-00212
+  jurisdiction: us-vt
+  document_class: statute
+  title: 'Vermont General Assembly: 00212'
+  source_url: https://legislature.vermont.gov/statutes/section/01/003/00212
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-vt/statute/legislature/title-01-chapter-003-section-00212
+  metadata:
+    primary_source: true
+    source_authority: Vermont General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-vt-statute-legislature-title-16-chapter-027-section-01264
+  jurisdiction: us-vt
+  document_class: statute
+  title: 'Vermont General Assembly: 01264'
+  source_url: https://legislature.vermont.gov/statutes/section/16/027/01264
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-vt/statute/legislature/title-16-chapter-027-section-01264
+  metadata:
+    primary_source: true
+    source_authority: Vermont General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-vt-statute-legislature-title-16-chapter-133-section-04017
+  jurisdiction: us-vt
+  document_class: statute
+  title: 'Vermont General Assembly: 04017'
+  source_url: https://legislature.vermont.gov/statutes/section/16/133/04017
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-vt/statute/legislature/title-16-chapter-133-section-04017
+  metadata:
+    primary_source: true
+    source_authority: Vermont General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

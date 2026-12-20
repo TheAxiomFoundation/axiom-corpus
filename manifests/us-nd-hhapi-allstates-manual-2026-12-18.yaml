@@ -1,0 +1,67 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nd-manual-dhhs-ml-3702-federal-poverty-level-updates-04-01-2023
+  jurisdiction: us-nd
+  document_class: manual
+  title: 'North Dakota Health and Human Services: ML 3702 Federal Poverty Level Updates 04-01-2023.pdf'
+  source_url: https://www.nd.gov/dhs/policymanuals/51003/Content/ML/2023/ML%203702%20Federal%20Poverty%20Level%20Updates%2004-01-2023.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-nd/manual/dhhs/ml-3702-federal-poverty-level-updates-04-01-2023
+  metadata:
+    primary_source: true
+    source_authority: North Dakota Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nd-manual-dhhs-ml-3776-aca-med-needy
+  jurisdiction: us-nd
+  document_class: manual
+  title: 'North Dakota Health and Human Services: ML 3776 -ACA Med Needy.pdf'
+  source_url: https://www.nd.gov/dhs/policymanuals/51003/Content/ML/2023/ML%203776%20-ACA%20Med%20Needy.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-nd/manual/dhhs/ml-3776-aca-med-needy
+  metadata:
+    primary_source: true
+    source_authority: North Dakota Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nd-manual-dhhs-510-05-85-40
+  jurisdiction: us-nd
+  document_class: manual
+  title: 'North Dakota Health and Human Services: 510_05_85_40.htm'
+  source_url: https://www.nd.gov/dhs/policymanuals/51005/510_05_85_40.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nd/manual/dhhs/510-05-85-40
+  metadata:
+    primary_source: true
+    source_authority: North Dakota Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-nd-manual-dhhs-archived-3896-510-05-85-40
+  jurisdiction: us-nd
+  document_class: manual
+  title: 'North Dakota Health and Human Services: 510_05_85_40.htm'
+  source_url: https://www.nd.gov/dhs/policymanuals/51005/Archived%20Documents/2025/3896/510_05_85_40.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-nd/manual/dhhs/archived-3896-510-05-85-40
+  metadata:
+    primary_source: true
+    source_authority: North Dakota Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

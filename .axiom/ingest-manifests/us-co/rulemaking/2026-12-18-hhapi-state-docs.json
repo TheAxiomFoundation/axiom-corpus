@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/rulemaking/2026-12-18-hhapi-state-docs.json",
+      "sha256": "c6a1aedee2f49fd70620d3848783cb6571a0c3f80c5ed1a3f849c49f53e526d4"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/rulemaking/2026-12-18-hhapi-state-docs.json",
+      "sha256": "56b1ba250d6c9feddfc902a373199d7006b0e2bf2499c80cef989d00079a81e0"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/rulemaking/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "76fdb33b90bd2895799951475387c469e2220eea8467bcd7daa082dc402b5dad"
+    },
+    {
+      "path": "data/corpus/sources/us-co/rulemaking/2026-12-18-hhapi-state-docs/official-documents/us-co-rulemaking-sos-2025-00596-regulatory-analysis.pdf",
+      "sha256": "56fb1ef0aab83e2f71526733e34032ba268de69b7d8f8b6c002dafcb7c080e8f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-co-hhapi-partner-gaps-mfb-rulemaking-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-18T18:22:52.940209+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "lGwB8Na+TvJFJeg9sllUiTjftriohp2ICRIlhHorDTXHfyIa13r3YGP9J6CwZVldNPoSQK3PKIc9fASGJ+X2Aw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

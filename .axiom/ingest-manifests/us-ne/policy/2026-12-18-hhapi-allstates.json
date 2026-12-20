@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "54b96fcfc401dbfd4d5848d3621ad87381bf84d587d28845fed37f3f7340347e"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "9e3a2bfa6b790c8b603e3feedd55e5730e9eba99ad8fcef3b3d9c766944fb4bf"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "0327fe15fb1b7f8e7f608c525dd7c1d67d56dcc21369871fe42e28e162006c24"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/policy/2026-12-18-hhapi-allstates/official-documents/us-ne-policy-cms-medicaid-state-plan-spa-ne-24-0003-approval-document.pdf",
+      "sha256": "471817b1ebc02d7517febf1787245380b7b1cf00541e4f9e2f63631e903b9d0b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ne-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:29:26.469891+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "BBF19za+sauAhaubuHd1uH+3H+5xzg6zWUmKnDRCkBjF2dGF0qA7lwXU7uprBxMUkaQjpa23vwYlkmJ16XEuBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

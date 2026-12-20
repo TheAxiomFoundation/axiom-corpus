@@ -1,0 +1,1 @@
+Keep listed statute sections in the inventory when a fetch or parse fails, so coverage reports missing text. A successful retry clears the gap. Iowa, Hawaii and New York still accept some pages for the wrong section or with no text, as on main. Page checks are left to #1063.

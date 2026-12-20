@@ -212,3 +212,17 @@ done
 ```
 
 Impact analysis: the GitNexus tools were not available in this session; no library code changed in this run.
+
+## Signed 2026-12-20
+
+The 26 ready scopes of `docs/ingest-runs/2026-11-24-ui-benefits-wave1-unsigned-scopes.tsv` are signed and locked
+(`sign-ingest-manifest ... --lock`, recorded command `rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md`),
+and their 2,058 new objects are in R2 (`corpus push`). The bytes are the unchanged 2026-11-24 artifacts.
+`content-check` on the 26 scopes: 0 findings, recorded in `manifests/release-content-baseline.json`. They add 178
+uppercase paths (U.S. Code paragraph designators, eCFR subpart containers and state section numbers with a capital
+letter) and no other irregular path; `schema/citation-path.v1.json` records the measurement. The branch merges
+`main` 40440168c.
+
+South Dakota title 61 (defect 2) and Texas Labor Code (defect 3) stay unsigned. The consolidation script now refuses
+an upper-case source version, so the Texas scope needs the adapter fix (lower-case code token in the run id) and a
+fresh run. No selector is cut and nothing is published or loaded.

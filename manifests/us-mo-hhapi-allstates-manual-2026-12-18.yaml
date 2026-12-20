@@ -1,0 +1,21 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-mo-manual-dss-mhabd-appendix-j
+  jurisdiction: us-mo
+  document_class: manual
+  title: 'Missouri Department of Social Services: mhabd-appendix-j.pdf'
+  source_url: https://dssmanuals.mo.gov/wp-content/uploads/2022/07/mhabd-appendix-j.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-01-01'
+  citation_path: us-mo/manual/dss/mhabd-appendix-j
+  metadata:
+    primary_source: true
+    source_authority: Missouri Department of Social Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_archive_copy: https://web.archive.org/web/20220927091025/https://dssmanuals.mo.gov/wp-content/uploads/2022/07/mhabd-appendix-j.pdf
+  extraction:
+    page_citation_prefix: page

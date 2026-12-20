@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-md-statute-code-7-602
+  jurisdiction: us-md
+  document_class: statute
+  title: 'Maryland General Assembly: 7-602.pdf'
+  source_url: https://mgaleg.maryland.gov/2026RS/Statute_Web/ged/7-602.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-md/statute/code/7-602
+  metadata:
+    primary_source: true
+    source_authority: Maryland General Assembly
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

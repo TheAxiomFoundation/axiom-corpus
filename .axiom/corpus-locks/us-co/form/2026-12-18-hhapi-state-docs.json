@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "form",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/form/2026-12-18-hhapi-state-docs.json", "sha256": "71b4016e78c419dd754339d525c290f94e5184faa813afef8443d4fffb914c16", "size": 323},
+    {"path": "data/corpus/inventory/us-co/form/2026-12-18-hhapi-state-docs.json", "sha256": "7149f461b5c9cca5b7de1aa3e91c3feedad98bfb97193ba7f24f2bcc8efe6b4e", "size": 7710},
+    {"path": "data/corpus/provisions/us-co/form/2026-12-18-hhapi-state-docs.jsonl", "sha256": "d101dcb8975ad13322ecd9c210448701bfde9e680c1fc6001e48af989f8e82d3", "size": 21305},
+    {"path": "data/corpus/sources/us-co/form/2026-12-18-hhapi-state-docs/official-documents/us-co-form-cdor-ty2025-dr-0104cn.pdf", "sha256": "b8ac7e78bb08f77be1b1491980a55dea11c88acdb5c9ead6035d1f33adee0060", "size": 318402}
+  ]
+}

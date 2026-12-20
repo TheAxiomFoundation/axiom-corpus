@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-md",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-md/guidance/2026-12-18-hhapi-allstates.json", "sha256": "1c783e978217b4e133f49cbe498798de565274aa96df05c0f9fb940b1d663a18", "size": 329},
+    {"path": "data/corpus/inventory/us-md/guidance/2026-12-18-hhapi-allstates.json", "sha256": "44ea952bea2263010f8e9450e459be22032b923baa60026fe257fe504de5ef58", "size": 28849},
+    {"path": "data/corpus/provisions/us-md/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "92a0d9d2a27c25ba79df007136cfa4c50b0683ed905557e1d8f5bc89b4317fdb", "size": 104397},
+    {"path": "data/corpus/sources/us-md/guidance/2026-12-18-hhapi-allstates/official-documents/us-md-guidance-mdh-coverage-group-guide.pdf", "sha256": "758e39098e28166db2f44cf68df9ee648a34b4aa15c22aa416c4a1058084d101", "size": 379306}
+  ]
+}

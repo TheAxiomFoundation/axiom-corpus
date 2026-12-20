@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/manual/2026-12-18-hhapi-wayback-current.json", "sha256": "cafc64cedba5ee6506127d96c448653514bb57600e5ded74b3e60ce18183b6f9", "size": 330},
+    {"path": "data/corpus/inventory/us-pa/manual/2026-12-18-hhapi-wayback-current.json", "sha256": "b523ea70c458821d816af8fb3f8615ef1a463b0bbfb6c265a316ffabb589b827", "size": 5976},
+    {"path": "data/corpus/provisions/us-pa/manual/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "2b83676da05486a1720fc4ba6e494c68289d69d6630b9d3bd1d7143abff25f52", "size": 8877},
+    {"path": "data/corpus/sources/us-pa/manual/2026-12-18-hhapi-wayback-current/official-documents/us-pa-manual-dhs-560-6-child-support-deduction.html", "sha256": "d31a40fd25e94082b1c048bfa365ec5633c7043bbb2c71ef12b55448fe0ed051", "size": 6925}
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "05afe9eee730a97c59c2cb8138cc241a887bded59be2e9942170a3863181ecad"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "dfd3cb423e7ec4d9db40439a4b8a2b66670f688235c5b4203323cd98f431aa67"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "968bc9e20c44c23f824ca29073169d11df378f47c620130b0dd234c53cf88668"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-18-hhapi-allstates/official-documents/us-vt-guidance-dvha-2020-mabd-pil-chart-final.pdf",
+      "sha256": "3fbb03b204614e14f6281b3ff9f234d981b788d11a98eda53d3c329ce03f6d95"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-18-hhapi-allstates/official-documents/us-vt-guidance-dvha-2021-standards-change-for-healthcare-updated-1.14.21.pdf",
+      "sha256": "167a3a377f91651e6ee45c12c7ffa6adb0f79c15ac47c43fd16b710cec60cd9e"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-18-hhapi-allstates/official-documents/us-vt-guidance-dvha-2022-standards-change-for-healthcare-draft-final-v.2-corrected.pdf",
+      "sha256": "79871e233cab02308d2d98013507078c5652b8408a5d38f2ac272705443eb3ab"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-18-hhapi-allstates/official-documents/us-vt-guidance-dvha-2023-standards-change-for-healthcare-final-with-10-1-23-dr-numbers-003.pdf",
+      "sha256": "6e2344ff920c44b2ee5e281b48b75f3fadf7d2ce6bb1821528ce2011e907d60a"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-18-hhapi-allstates/official-documents/us-vt-guidance-dvha-2024-standards-change-for-healthcare-final-corrected-12.19.pdf",
+      "sha256": "134cddda1c3c6775fe74478a66ff7ddb427f65f6fe6ce35e17fca959b3c50bce"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-18-hhapi-allstates/official-documents/us-vt-guidance-dvha-2025-standards-change-for-healthcare-final.pdf",
+      "sha256": "bb6c6cbe117c6b16cc45a2c9bca240de488f4f85615622bc850d0f487b13d3f9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-vt-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 44,
+    "missing_count": 0,
+    "provision_count": 44,
+    "source_count": 44
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:33:55.260463+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "vGbG6je+HbXKJ1CdI3SSCKvQVjstftibb6AVy8HQbb4OeP59Y63rwTrVngvp+GWi2JVxnoqQyZhHdrgVYzFnDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

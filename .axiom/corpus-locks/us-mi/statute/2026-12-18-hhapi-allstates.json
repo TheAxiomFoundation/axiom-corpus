@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/statute/2026-12-18-hhapi-allstates.json", "sha256": "5eda61cd750018e03edfda73cebc5d0e306ba99296b3f0291f557364998713e1", "size": 325},
+    {"path": "data/corpus/inventory/us-mi/statute/2026-12-18-hhapi-allstates.json", "sha256": "18451a4d428568c3c38130b6c5cc08a4e01da0bef9bb66440bcc3d64e3f47ecd", "size": 6745},
+    {"path": "data/corpus/provisions/us-mi/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "b507aa9ebf4dc1135b37fb0cd2162d60dfd4765432f4b55e84be2f07ee9b5e9f", "size": 1669776},
+    {"path": "data/corpus/sources/us-mi/statute/2026-12-18-hhapi-allstates/official-documents/us-mi-statute-legislature-2023-pa-0103.html", "sha256": "0fb294673df479a77b94ff19f3b792a6266a4c51a1463319140cab9b9bea4f39", "size": 1333023},
+    {"path": "data/corpus/sources/us-mi/statute/2026-12-18-hhapi-allstates/official-documents/us-mi-statute-legislature-2026-pa-0025.html", "sha256": "fe3f0cfd99d2a9e248d2092796c309fc5d90fcfc5ba848b055afae5bd1a8b468", "size": 1210199},
+    {"path": "data/corpus/sources/us-mi/statute/2026-12-18-hhapi-allstates/official-documents/us-mi-statute-legislature-mcl-mcl-388-1630d.html", "sha256": "8ae5772de174f738d88df8e49ac45be5312f4f64d3924e11740f8a109f5fa9df", "size": 26876}
+  ]
+}

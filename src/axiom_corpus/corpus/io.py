@@ -259,15 +259,12 @@ class _JsonTextStream:
 
 
 def _fetched(path: Path) -> Path:
-    """Fetch a locked corpus file this checkout lacks (docs/corpus-storage.md).
+    """Fetch and verify a locked corpus file before reading (docs/corpus-storage.md).
 
-    Without this, an unfetched provisions file would read as an empty scope.
-    Paths that no lock names behave exactly as before. A symlinked file at a
-    protected corpus path is checked against the locks even when its target
-    exists: one at a locked path is refused, not read.
+    Without this, an unfetched provisions file would read as an empty scope,
+    and a modified present file would bypass lock SHA-256 verification.
+    Paths outside any protected corpus root return immediately with no git call.
     """
-    if path.exists() and not path.is_symlink():
-        return path
     from axiom_corpus.corpus.resolver import fetch_locked_file
 
     fetch_locked_file(path)

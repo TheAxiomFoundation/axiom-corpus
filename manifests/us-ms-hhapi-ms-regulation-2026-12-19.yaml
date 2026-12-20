@@ -1,0 +1,26 @@
+# Household-API partner demand gaps: Miss. Admin. Code Title 23, Part 103 (Medicaid resources), which the encoding queue cites through a Cornell LII copy of Rule 1.8. The Division of Medicaid now points to the Secretary of State Administrative Code search for its rules. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-19-hhapi-ms
+documents:
+- source_id: us-ms-regulation-admin-code-00000226c
+  jurisdiction: us-ms
+  document_class: regulation
+  title: 'Mississippi Administrative Code Title 23: Division of Medicaid, Part 103: Resources'
+  source_url: https://www.sos.ms.gov/adminsearch/ACCode/00000226c.pdf
+  source_format: pdf
+  source_as_of: '2026-12-19'
+  expression_date: '2025-10-29'
+  citation_path: us-ms/regulation/admin-code/00000226c
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Secretary of State
+    agency: Division of Medicaid
+    title_number: 23
+    part_number: 103
+    system_number: 226
+    last_amended: '2025-10-29'
+    source_family: hhapi-partner-gaps
+    cited_url: https://law.cornell.edu/regulations/mississippi/23-miss-code-r-ss-103-1-8
+    discovered_via: official replacement for a secondary copy on the household-API outreach list; Secretary of State Administrative Code search, Title 23
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

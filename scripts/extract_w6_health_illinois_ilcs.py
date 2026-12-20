@@ -11,7 +11,7 @@ with that base URL. No library code is modified.
 
 Usage:
     REQUESTS_CA_BUNDLE=<certifi + data/certs> uv run python scripts/extract_w6_health_illinois_ilcs.py \
-        --base /Users/pavelmakarchuk/axiom-corpus/data/corpus
+        --base data/corpus
 """
 
 from __future__ import annotations

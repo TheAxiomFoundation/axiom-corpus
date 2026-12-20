@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, state batch other (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-ca-statute-bills-2015-16-sb-1005
+  jurisdiction: us-ca
+  document_class: statute
+  title: California SB 1005 (2015-2016), chaptered
+  source_url: http://www.leginfo.ca.gov/pub/15-16/bill/sen/sb_1001-1050/sb_1005_bill_20160701_chaptered.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2016-07-01'
+  citation_path: us-ca/statute/bills/2015-16/sb-1005
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-statute-ballot-measures-2016-general-text-of-proposed-laws
+  jurisdiction: us-ca
+  document_class: statute
+  title: 'California General Election 2016: text of proposed laws'
+  source_url: https://vig.cdn.sos.ca.gov/2016/general/en/pdf/text-proposed-laws.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2016-11-08'
+  citation_path: us-ca/statute/ballot-measures/2016-general-text-of-proposed-laws
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Secretary of State
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

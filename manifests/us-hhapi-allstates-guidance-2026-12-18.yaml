@@ -1,0 +1,428 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-guidance-usda-fns-snap-fy26maximumallotments-deductions
+  jurisdiction: us
+  document_class: guidance
+  title: 'FNS: snap-fy26maximumallotments-deductions'
+  source_url: https://fna-bwbufwdzbabpezgc.z01.azurefd.us/sites/default/files/resource-files/snap-fy26maximumAllotments-deductions.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/usda/fns/snap-fy26maximumallotments-deductions
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-ak-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to AK SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ak-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-ak-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-ak-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to AK SNAP ABAWD waiver request, FY2026
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ak-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-ak-fy2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-dc-fy2025-b
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to DC SNAP ABAWD waiver request, FY2025 (b)
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-b.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-dc-fy2025-b
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-dc-fy2025-c
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to DC SNAP ABAWD waiver request, FY2025 (c)
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-c.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-dc-fy2025-c
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-dc-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to DC SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-dc-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-de-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to DE SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/de-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-de-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-de-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to DE SNAP ABAWD waiver request, FY2026
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/de-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-de-fy2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-ky-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to KY SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ky-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-ky-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-ky-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to KY SNAP ABAWD waiver request, FY2026
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ky-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-ky-fy2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-mi-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to MI SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/mi-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-mi-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-mi-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to MI SNAP ABAWD waiver request, FY2026
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/mi-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-mi-fy2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-mn-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to MN SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/mn-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-mn-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-mn-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to MN SNAP ABAWD waiver request, FY2026
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/mn-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-mn-fy2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-nd-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to ND SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nd-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-nd-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-nj-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to NJ SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nj-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-nj-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-nj-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to NJ SNAP ABAWD waiver request, FY2026
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nj-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-nj-fy2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-nm-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to NM SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-nm-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-nm-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to NM SNAP ABAWD waiver request, FY2026
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-nm-fy2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-nv-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to NV SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nv-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-nv-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-nv-fy2026
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to NV SNAP ABAWD waiver request, FY2026
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nv-abawd-response-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-nv-fy2026
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-or-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to OR SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/or-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-or-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-or-fy2026-b
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to OR SNAP ABAWD waiver request, FY2026 (b)
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/or-abawd-response-fy2026-b.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-or-fy2026-b
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-sd-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to SD SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/sd-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-sd-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-guidance-usda-fns-snap-abawd-response-wi-fy2025
+  jurisdiction: us
+  document_class: guidance
+  title: FNS response to WI SNAP ABAWD waiver request, FY2025
+  source_url: https://www.fns.usda.gov/sites/default/files/resource-files/wi-abawd-response-fy2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us/guidance/usda/fns/snap-abawd-response-wi-fy2025
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

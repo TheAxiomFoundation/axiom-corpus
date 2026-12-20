@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/guidance/2026-12-18-hhapi-allstates.json", "sha256": "9f022c2ffbdfdf01433b8fb767940b1e114a1b11801fab312f6da15a5e3d5489", "size": 329},
+    {"path": "data/corpus/inventory/us-ar/guidance/2026-12-18-hhapi-allstates.json", "sha256": "18b4b043df7716155dbe53ef131f2e81eae68836c4f350b1b71f7a2bc928f866", "size": 20749},
+    {"path": "data/corpus/provisions/us-ar/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "3ba73d7efceebab9d4d36c470a3c2df935addb3986bbe34570555e9037ddbc8b", "size": 60938},
+    {"path": "data/corpus/sources/us-ar/guidance/2026-12-18-hhapi-allstates/official-documents/us-ar-guidance-ade-viewapprovedmemo-5506.html", "sha256": "3ec1ddf39f979f5d0fcfc02ed60087247cbe14cfdd3a7a8abb409b7b9e106b2c", "size": 75468},
+    {"path": "data/corpus/sources/us-ar/guidance/2026-12-18-hhapi-allstates/official-documents/us-ar-guidance-dhs-medical-quick-reference-chart-2026-final-without-bhss.pdf", "sha256": "c8a1b9fce5d6da4967e28e7e0c4917b5fc6afea08015d6128bcdc92f173b405c", "size": 303963},
+    {"path": "data/corpus/sources/us-ar/guidance/2026-12-18-hhapi-allstates/official-documents/us-ar-guidance-dhs-quick-reference.pdf", "sha256": "bfa8600f4e5518609cbcaf7d942a6cf9420e9dd45d37baec2cb0ae239e1f3513", "size": 170181}
+  ]
+}

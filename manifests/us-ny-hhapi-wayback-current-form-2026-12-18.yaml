@@ -1,0 +1,22 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-ny-form-dtf-it196i-2025
+  jurisdiction: us-ny
+  document_class: form
+  title: '2025'
+  source_url: https://www.tax.ny.gov/pdf/2025/inc/it196i_2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ny/form/dtf/it196i-2025
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Taxation and Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://www.tax.ny.gov/pdf/2023/printable-pdfs/inc/it196i-2023.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

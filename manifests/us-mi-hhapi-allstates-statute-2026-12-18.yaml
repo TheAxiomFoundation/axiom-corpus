@@ -1,0 +1,48 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-mi-statute-legislature-mcl-mcl-388-1630d
+  jurisdiction: us-mi
+  document_class: statute
+  title: 'Michigan Legislature: MCL (objectName=mcl-388-1630d)'
+  source_url: https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-388-1630d
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-mi/statute/legislature/mcl-mcl-388-1630d
+  metadata:
+    primary_source: true
+    source_authority: Michigan Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mi-statute-legislature-2023-pa-0103
+  jurisdiction: us-mi
+  document_class: statute
+  title: 'Michigan Legislature: 2023-PA-0103.htm'
+  source_url: https://www.legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0103.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-mi/statute/legislature/2023-pa-0103
+  metadata:
+    primary_source: true
+    source_authority: Michigan Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-mi-statute-legislature-2026-pa-0025
+  jurisdiction: us-mi
+  document_class: statute
+  title: 'Michigan Legislature: 2026-PA-0025.htm'
+  source_url: https://www.legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0025.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-mi/statute/legislature/2026-pa-0025
+  metadata:
+    primary_source: true
+    source_authority: Michigan Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

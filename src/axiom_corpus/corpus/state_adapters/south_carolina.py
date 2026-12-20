@@ -373,11 +373,20 @@ def extract_south_carolina_code(
     for title in titles:
         if remaining_sections is not None and remaining_sections <= 0:
             break
+        title_gap = SourceInventoryItem(
+            citation_path=title.citation_path,
+            source_url=urljoin(fetcher.base_url, f"/code/title{title.number}.php"),
+            source_path=master_source_key,
+            source_format=SOUTH_CAROLINA_SOURCE_FORMAT,
+            sha256=master_sha,
+            metadata={"kind": "title", "title": str(title.number)},
+        )
         try:
             title_page = fetcher.fetch_title(title.number)
-        except ValueError as exc:
+        except (requests.RequestException, ValueError) as exc:
             skipped_source_count += 1
             errors.append(f"title {title.number}: {exc}")
+            _append_inventory_gap(seen, items, title_gap)
             continue
 
         title_path = store.source_path(
@@ -397,6 +406,10 @@ def extract_south_carolina_code(
         if not chapters:
             skipped_source_count += 1
             errors.append(f"title {title.number}: no chapters selected")
+            if chapter_filter is None:
+                _append_inventory_gap(
+                    seen, items, replace(title_gap, source_path=title_source_key, sha256=title_sha)
+                )
             continue
 
         if title.citation_path not in seen:
@@ -437,6 +450,25 @@ def extract_south_carolina_code(
             except (requests.RequestException, ValueError) as exc:
                 skipped_source_count += 1
                 errors.append(f"title {title.number} chapter {chapter.number}: {exc}")
+                _append_inventory_gap(
+                    seen,
+                    items,
+                    SourceInventoryItem(
+                        citation_path=chapter.citation_path,
+                        source_url=urljoin(
+                            fetcher.base_url,
+                            f"/code/t{title.number:02d}c{int(chapter.number):03d}.php",
+                        ),
+                        source_path=title_source_key,
+                        source_format=SOUTH_CAROLINA_SOURCE_FORMAT,
+                        sha256=title_sha,
+                        metadata={
+                            "kind": "chapter",
+                            "title": str(title.number),
+                            "chapter": chapter.number,
+                        },
+                    ),
+                )
                 continue
 
             chapter_path = store.source_path(
@@ -577,13 +609,14 @@ def extract_south_carolina_code(
     unapplied_session_law_sections = {
         overlay.section for overlay in session_law_overlays
     } - session_law_applied
+    detail = f": {'; '.join(errors)}" if not records and errors else ""
     if unapplied_session_law_sections:
         raise ValueError(
             "South Carolina session-law overlay targets were not extracted: "
-            f"{', '.join(sorted(unapplied_session_law_sections))}"
+            f"{', '.join(sorted(unapplied_session_law_sections))}{detail}"
         )
     if not records:
-        raise ValueError("no South Carolina provisions extracted")
+        raise ValueError(f"no South Carolina provisions extracted{detail}")
 
     inventory_path = store.inventory_path(jurisdiction, DocumentClass.STATUTE, run_id)
     store.write_inventory(inventory_path, items)
@@ -1107,6 +1140,20 @@ def apply_south_carolina_session_law_overlay(
         source_history=source_history,
         notes=notes,
     )
+
+
+def _append_inventory_gap(
+    seen: set[str],
+    items: list[SourceInventoryItem],
+    item: SourceInventoryItem,
+) -> None:
+    """Keep the listed citation in coverage without writing a provision for it."""
+    if not item.source_path or not item.sha256:
+        raise ValueError(f"gap for {item.citation_path} requires a source path and sha256")
+    if item.citation_path in seen:
+        return
+    seen.add(item.citation_path)
+    items.append(item)
 
 
 def _append_section_record(

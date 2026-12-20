@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-wi-guidance-dhs-dms-ops-2020-13
+  jurisdiction: us-wi
+  document_class: guidance
+  title: 'Wisconsin Department of Health Services: dms-ops-2020-13.pdf'
+  source_url: https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2020-13.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2020-01-01'
+  citation_path: us-wi/guidance/dhs/dms-ops-2020-13
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wi-guidance-dhs-dms-ops-2025-13
+  jurisdiction: us-wi
+  document_class: guidance
+  title: 'Wisconsin Department of Health Services: dms-ops-2025-13.pdf'
+  source_url: https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2025-13.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-wi/guidance/dhs/dms-ops-2025-13
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

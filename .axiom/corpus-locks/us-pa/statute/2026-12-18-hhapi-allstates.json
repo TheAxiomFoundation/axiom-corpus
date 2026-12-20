@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/statute/2026-12-18-hhapi-allstates.json", "sha256": "cea0a97434122661c776b0bb886827135cc5830eae743dc72d664a5ac687f584", "size": 325},
+    {"path": "data/corpus/inventory/us-pa/statute/2026-12-18-hhapi-allstates.json", "sha256": "2f3e7f5839a8afe824dc39e5aa62471e23ac1ab1746d75952d681edf3897d6c9", "size": 2173},
+    {"path": "data/corpus/provisions/us-pa/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "d057d4ad3784a37e14601149368663ba913113d77aef0f00ba5132ef2a9e3a06", "size": 189939},
+    {"path": "data/corpus/sources/us-pa/statute/2026-12-18-hhapi-allstates/official-documents/us-pa-statute-session-laws-0033.html", "sha256": "605036a780c973abb237f8d54a3e06923cf922db204dcc33be45f763c14475c8", "size": 395818}
+  ]
+}

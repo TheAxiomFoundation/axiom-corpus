@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/form/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "be2690dd24b295cda77d0a3519d459faeda3478681269a8b82ecc90b7947d293"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/form/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "2b7e54eb10d4cc862e501b74d0f394d3abafedb17b9ca1ec43b64bbeecf1a9ae"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/form/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "afaa22b79ddc71c2cc670a07ebd59c08b2a8b2ad345b2fc51818e6f91751e792"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-18-hhapi-wayback-current/official-documents/us-ca-form-san-francisco-hsa-form-wfc-ty24-english-1.24.25.pdf",
+      "sha256": "cc4f8bb60573ffd6f9f67b418a2cd7c36876bd9a14f5a3498ba3334a1a07649d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-ca-hhapi-wayback-current-form-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-18T21:02:12.224208+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "rWUV/7xtnN5urhWonL6jvelktdJhDDT+b543m7PbwcKNNdzB0kuRvGD9PA6fPDH7xBw6nIsYOqtU4fPhlJLOBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}
