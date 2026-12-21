@@ -108,6 +108,15 @@ For this cut and every later cut that replaces or consolidates a scope: the rule
 session runs the guard carry dry run against the built release objects and must report 0 new
 refusals against the release rulespec-us pins (12-20). Record its result here.
 
+Result (2026-12-21, test-key dry run): **0 new refusals against 12-20.** The re-pin session ran
+`corpus-attestation-carry --json` (axiom-encode verifier 63ae16cdb) against a release object built
+from this branch at cdf2354e0 with the publish code path and signed with a throwaway key; the real
+corpus key verified the older attested releases. 661 carried, 1 malformed and 1,306 without an
+attestation, identical to the 12-20 baseline; the six Arkansas pages carried through the 12-23
+consolidated scope. Not covered: the real release signature and the guard-only checks (head-tree
+binding, manifest signatures, producer and waiver checks). They run against the published object
+before the re-pin.
+
 ## Before merge
 
 1. The gate above has passed.
