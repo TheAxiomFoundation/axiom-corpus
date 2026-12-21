@@ -1,6 +1,6 @@
 # Page units of the 04/02/2026 Arkansas SNAP Certification Manual (us-ar/manual/2026-07-16-ar-snap-manual,
 # selected in us-rulespec-2026-12-22-tier1-hhapi-gaps through 2026-07-16-ar-snap-manual-r2026-12-22-tier1-hhapi-gaps-consolidated)
-# that the encoding queue skips: us-rulespec-2026-12-22-tier1-hhapi-gaps also selects the 890 dated
+# that the encoding queue should not take (a list for the queue owner; no code reads this file): us-rulespec-2026-12-22-tier1-hhapi-gaps also selects the 890 dated
 # sections of the 07/01/2026 edition in the same scope,
 # which replace these pages as the units to encode. The next cut drops the page scope after the
 # six rulespec-us modules that cite its pages move to the sections. One path per line; # = comment.

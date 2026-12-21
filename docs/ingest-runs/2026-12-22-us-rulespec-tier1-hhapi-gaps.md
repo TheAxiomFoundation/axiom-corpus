@@ -45,8 +45,11 @@ document root, so every parent is in the scope.
   recorded for the consolidated scope in `manifests/release-content-baseline.json`. The sections
   have no finding.
 - **Queue:** `docs/ingest-runs/2026-12-22-ar-snap-page-units-queue-hold.txt` lists the 589 page
-  units of the 04/02 policy manual that the encoding queue skips; the sections replace them as
-  the units to encode.
+  units of the 04/02 policy manual that the encoding queue should not take; the sections replace
+  them as the units to encode. No code reads the file: it goes to the queue owner.
+- The document root keeps its 04/02 data (source URL, expression date 2026-04-02, page
+  granularity), and the scope carries all eight 07/01 source files of #1095, of which only the
+  policy manual PDF is cited by a section row.
 - Rebuild (needs #1095's scope): `scripts/consolidate_release_scopes.py --base data/corpus
   --jurisdiction us-ar --document-class manual --target-version 2026-07-16-ar-snap-manual-r2026-12-22-tier1-hhapi-gaps-consolidated --source-version
   2026-07-16-ar-snap-manual --source-version 2026-12-21-ar-snap-manual-sections`, with one
@@ -107,7 +110,10 @@ The Tier 1 status of the cited DC sections does not change; only their release i
 
 ## Before merge
 
-1. Upload the objects of the three consolidated scopes (the two eCFR ones and `us-ar/manual/2026-07-16-ar-snap-manual-r2026-12-22-tier1-hhapi-gaps-consolidated`)
+1. Check that #1095 still has the sections this scope copies: its head was 4dc0c5105 and its
+   `us-ar/manual/2026-12-21-ar-snap-manual-sections` provisions sha256 was
+   `6f9fc28a141e57cbf04fb20e1ef7885cd2ebad199817e5d8973eba39fd629743`. If #1095 changes them, rebuild this scope.
+2. Upload the objects of the three consolidated scopes (the two eCFR ones and `us-ar/manual/2026-07-16-ar-snap-manual-r2026-12-22-tier1-hhapi-gaps-consolidated`)
    to R2 (the other 59 scopes are there already).
    CI fetches every locked provisions file and the corpus the selectors name, so it fails until
    they are there.
