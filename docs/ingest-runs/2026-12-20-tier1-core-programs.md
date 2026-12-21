@@ -33,10 +33,10 @@ release does not are counted as missing. Most of the starting gap is that:
 | medicaid | 13 | 12 | 1 |
 | chip | 14 | 13 | 1 |
 | wic | 2 | 0 | 0 |
-| tanf | 363 | 85 | 25 |
+| tanf | 363 | 85 | 24 |
 | ccdf | 316 | 31 | 1 |
 | liheap | 18 | 0 | 0 |
-| ui | 3 | 3 | 3 |
+| ui | 3 | 3 | see below |
 | medicare | 7 | 0 | 0 |
 | head-start | no bundle | no bundle | 0 |
 | housing-assistance | no bundle | no bundle | 1 |
@@ -52,15 +52,15 @@ tax has 9,126 units and state income tax 16,491.
 | Program | Pin release, main bundles | Main corpus, main bundles | This change |
 |---|---:|---:|---:|
 | federal-income-tax | 5,206 | 9,126 | 7,949 |
-| state-income-tax | 774 | 14,704 | 14,213 |
+| state-income-tax | 774 | 14,704 | 14,434 |
 | snap | 6,747 | 6,920 | 6,945 |
 | medicaid | 8,212 | 8,471 | 8,571 |
 | chip | 5,893 | 5,976 | 6,082 |
 | wic | 234 | 857 | 857 |
-| tanf | 7,730 | 15,139 | 15,782 |
-| ccdf | 3,108 | 14,447 | 14,851 |
+| tanf | 7,730 | 15,139 | 15,902 |
+| ccdf | 3,108 | 14,447 | 14,855 |
 | liheap | 107 | 415 | 422 |
-| ui | 1,562 | 1,832 | 1,832 |
+| ui | 1,562 | 1,832 | see below |
 | head-start | no bundle | no bundle | 107 |
 | medicare | 221 | 582 | 582 |
 | housing-assistance | no bundle | no bundle | 348 |
@@ -103,7 +103,21 @@ to a release cut from main after this change.
   addresses of Public Act 102-0700. Two more join an archived rules.mt.gov
   address of ARM 42.15.524 to its held edition and an older Iowa address to
   its page in the archive-absent scopes, and one joins the OLIS overview of
-  Oregon 2026 SB 1507 to its held session law: 184 in all.
+  Oregon 2026 SB 1507 to its held session law, and two join the ilga.gov
+  pages of 35 ILCS 5 to the act (read by `reference_sections`): 186 in all.
+- `reference_sections`: five whole code titles or chapters that a code host
+  serves at one address (IC titles 6 and 12 on iga.in.gov, NMSA chapter 7 on
+  nmonesource.com, Oklahoma title 68 in the oklegislature.gov title PDF, and
+  the ilga.gov 35 ILCS 5 act page). The builder used to join every reference
+  on such a page to the whole title. It now reads the section from the
+  address fragment (the link target), else from every reference title, so
+  each reference stands for the sections it names: for example
+  `iga.in.gov/.../titles/6#6-3-2-10` is IC 6-3-2-10, and "7-2-18.15 - Working
+  families tax credit" is NMSA 7-2-18.15. A bare fragment takes the sections
+  a titled reference to the same fragment names. All the named sections are
+  held. Two Indiana Code chapters cited by fragment (IC 6-3-2, 47 sections,
+  and IC 6-3.1-21, the earned income tax credit, 9 sections) are added to
+  `container_sections`.
 - 4 `not_sources`, each repealed: 26 U.S.C. 199 (Cornell), 26 U.S.C. 222
   (Bloomberg Tax), La. R.S. 47:298 (Justia) and La. R.S. 47:79 (legis.la.gov).
 - 1 `path_move`: 45 CFR 1305.2 to 45 CFR 1301.20 (part 1305 is reserved).
@@ -144,6 +158,7 @@ cites it. The corpus and the rulespec use that section too.
 | `us-ny/guidance/2026-12-20-tier1-core-programs-archive` | 8 | OTDA 16-ADM-06, from an Internet Archive capture |
 | `*/2026-12-20-tier1-core-programs-archive-outreach` (13 scopes) | 671 | 32 documents: 31 of wave 6 OUTREACH rows and the DHCS Former Foster Youth page, from Internet Archive captures; see "The archive route" below |
 | `us-ks/guidance`, `us-tx/guidance`, `us-az/manual` `/2026-12-20-tier1-core-programs-archive-remaining` | 15 | Topeka and Wichita utility allowance schedules and the Houston Housing Authority payment standards (Internet Archive captures), and the 2023-11-27 Arizona DES "What's Changed" notice read by OCR (`force_ocr`, 300 dpi) |
+| `us-il/statute/2026-12-20-tier1-core-programs-archive-remaining` | 2 | 35 ILCS 5/502 (returns and notices), from an Internet Archive capture of the official ILCS file (ilga.gov fails TLS verification for the corpus client); the 35 ILCS 5 references name it |
 | `*/2026-12-20-tier1-core-programs-archive-absent` (18 scopes) | 972 | 48 documents of wave 6 ABSENT rows (no longer served by their publishers), from Internet Archive captures; see "The archive route" below |
 
 The DC title 47 coverage reports 2 source items without a provision:
@@ -156,21 +171,21 @@ each one):
 - `uv run axiom-corpus-ingest inventory-ecfr --base data/corpus --version 2026-12-20-tier1-core-programs-ecfr --as-of 2026-12-16 --only-title 24 --only-part <part> --section <section>`, then `extract-ecfr` with the same selectors, `--expression-date 2026-12-16 --workers 2`.
 - `git clone --depth 1 https://github.com/DCCouncil/law-xml-codified.git` (commit `6231fae42de60c3c498548c489b0ca84ef60353a`, 2026-05-19), then `uv run axiom-corpus-ingest extract-dc-code --base data/corpus --version 2026-12-20-tier1-core-programs --source-dir <clone>/us/dc/council/code/titles --only-title 47 --source-as-of 2026-12-20 --expression-date 2026-05-19`.
 
-Checks: `content-check` on the forty-six scopes gives 0 findings. `corpus push`
+Checks: `content-check` on the forty-seven scopes gives 0 findings. `corpus push`
 uploaded the new objects to R2 (0 failed).
 
 ## Citation-path grammar ratchet
 
 This change raises three families of `schema/citation-path.v1.json` above
-the values on `main` (after the merge of `main` on 2026-12-20): `block_n` +395
-to 112341, `page_n` +1,354 to 231661 and `uppercase_segments` +1 to 21042
+the values on `main` (after the merge of `main` on 2026-12-20): `block_n` +396
+to 112342, `page_n` +1,354 to 231661 and `uppercase_segments` +1 to 21042
 (`us/regulation/24/888/subpart-A`). Every other family is +0. By scope group:
 the first nine scopes add 6 blocks (the five Delaware page blocks and the
 Virginia section block) and 109 pages (the New York and DOE PDFs); the three
 archive scopes add 22 blocks of three HTML pages and 38 pages (the two DHCS
 letters and 16-ADM-06); the thirteen archive-outreach scopes add 329 blocks
 and 310 pages; the eighteen archive-absent scopes add 37 blocks and 887 pages;
-the three archive-remaining scopes add 1 block and 10 pages. The counts are the paths of these
+the three archive-remaining scopes add 1 block and 10 pages; the Illinois archive-remaining scope adds 1 block (`block_n` 112342). The counts are the paths of these
 scopes that no other fetched locked scope holds, measured with the
 validator's predicates. The merged-tree scan runs in PR CI. Grammar,
 jurisdiction, document-class and identity-drift checks on these scopes give 0
@@ -178,16 +193,17 @@ failures.
 
 ## Remaining documents
 
-`2026-12-20-tier1-core-programs-remaining.csv` lists the 86 documents that
+UI: after the merge of `main`, `ui.yaml` is the bundle that axiom-corpus#1088 rebuilt from PolicyEngine-US 2.239.12. #1088 measures it with its own matcher (host aliases and section parsers for the state code hosts) and lists its 32 missing rows, with reasons, in `docs/ingest-runs/2026-12-20-ui-tier1-gaps.md`. This change adds no UI document, and the UI rows are not in this change's list.
+
+`2026-12-20-tier1-core-programs-remaining.csv` lists the 82 documents that
 stay missing, with program, jurisdiction, status, blocker and decision date:
 
 | Status | Count | Meaning |
 |---|---:|---|
 | OUTREACH | 60 | The publisher blocks the fetcher or publishes only through a paid service (wave 6 decision, 2026-10-06), and the archive route gives no official copy (checked 2026-12-20; the row says why) |
 | ABSENT | 14 | The document is gone at the publisher (404 or removed; wave 6 decision, 2026-10-06), and the archive route gives no official copy (checked 2026-12-20; the row says why) |
-| WHOLE-TITLE | 6 | Indiana titles 6 and 12, New Mexico chapter 7, Oklahoma title 68, and 35 ILCS 5 at two ilga.gov addresses |
+| WHOLE-TITLE | 5 | References that name no section: one to all of IC title 6, three to NMSA chapter 7, and three to whole Indiana Code articles (6-3, 6-3.1, 6-3.6) |
 | BLOCKED | 1 | Housing: PIH-2026-15 (hud.gov answers HTTP 520; the Internet Archive has no capture) |
-| DROPPED-IN-1088 | 3 | UI documents that PolicyEngine-US 2.239.12 no longer cites; the ui.yaml of axiom-corpus#1088 drops them |
 | OPEN-PR | 2 | Maine 1040ME schedule 1S ty2025 and 1040ES-ME ty2026: held in the scope of open PR #754; maine.gov answers 403 to the plain fetcher |
 
 ### The archive route

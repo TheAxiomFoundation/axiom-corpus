@@ -2,9 +2,9 @@
 
 This file is the complete list for the release cut. It names every scope version that this branch adds, the overlap of each with scopes already on `main`, the ratchet values, and the provenance of every document that came from an Internet Archive capture or an OCR read. Run note: `docs/ingest-runs/2026-12-20-tier1-core-programs.md`.
 
-## Scope versions (46)
+## Scope versions (47)
 
-Each scope is signed (`.axiom/ingest-manifests/`), locked (`.axiom/corpus-locks/`) and pushed to R2. `content-check` on all 46 gives 0 findings. Overlap counts the citation paths that another locked scope of the same jurisdiction and document class already holds.
+Each scope is signed (`.axiom/ingest-manifests/`), locked (`.axiom/corpus-locks/`) and pushed to R2. `content-check` on all 47 gives 0 findings. Overlap counts the citation paths that another locked scope of the same jurisdiction and document class already holds.
 
 | Scope version | Provisions | Overlap with other locked scopes |
 |---|---:|---|
@@ -19,6 +19,7 @@ Each scope is signed (`.axiom/ingest-manifests/`), locked (`.axiom/corpus-locks/
 | `us-de/guidance/2026-12-20-tier1-core-programs` | 5 | 0 |
 | `us-ia/guidance/2026-12-20-tier1-core-programs-archive-absent` | 2 | 0 |
 | `us-il/statute/2026-12-20-tier1-core-programs-archive-outreach` | 4 | 0 |
+| `us-il/statute/2026-12-20-tier1-core-programs-archive-remaining` | 2 | 0 |
 | `us-ks/guidance/2026-12-20-tier1-core-programs-archive-remaining` | 9 | 0 |
 | `us-ky/form/2026-12-20-tier1-core-programs-archive-absent` | 6 | 0 |
 | `us-la/guidance/2026-12-20-tier1-core-programs-archive` | 3 | 0 |
@@ -55,7 +56,7 @@ Each scope is signed (`.axiom/ingest-manifests/`), locked (`.axiom/corpus-locks/
 | `us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-982` | 3 | 2026-12-18-hhapi-federal-gaps-title-24-part-982: 2 |
 | `us/statute/2026-12-20-tier1-core-programs-archive-outreach` | 6 | 0 |
 
-Total: 4,029 provisions in 46 scope versions.
+Total: 4,031 provisions in 47 scope versions.
 
 ## Overlap notes
 
@@ -67,14 +68,14 @@ Total: 4,029 provisions in 46 scope versions.
 
 | Family | Value on this branch | Increase from `main` |
 |---|---:|---:|
-| `block_n` | 112,341 | +395 |
+| `block_n` | 112,342 | +396 |
 | `page_n` | 231,661 | +1,354 |
 | `uppercase_segments` | 21,042 | +1 |
 | Every other family | unchanged | +0 |
 
 The values are those on `main` after the merge of `main` into this branch on 2026-12-20, plus the new paths of this branch. The description of `known_irregulars_ratchet.baselines` has one sentence for each raise.
 
-## Provenance of archive captures and the OCR read (90 documents)
+## Provenance of archive captures and the OCR read (91 documents)
 
 For each document below, `source_url` in the manifest is the official address, and `download_url` is the Internet Archive capture (`https://web.archive.org/web/<timestamp>id_/<official address>`). The manifest metadata holds `archive_url`, `archive_timestamp`, `archive_payload_sha1_base32` (the CDX digest, which matches the SHA-1 of the stored payload), `archive_payload_sha256` and a `source_access_note` that says why the publisher's own copy was not used. `source_as_of` is the capture date. No copy site (Cornell, Justia, FindLaw, Lexis, Westlaw, LegiScan, amlegal, DocHub) was used as a source.
 
@@ -183,11 +184,12 @@ The archive-absent scopes hold 48 documents. Commit b22d9d17a and the first mess
 | `us-vt/guidance/vsac/vt529-benefits` | <https://vt529.org/benefits> | <https://web.archive.org/web/20260411074302/https://vt529.org/benefits> | 2026-04-11 |
 | `us/statute/bills/101/s-3209` | <https://www.congress.gov/bill/101st-congress/senate-bill/3209/text> | <https://web.archive.org/web/20230426020035/https://www.congress.gov/bill/101st-congress/senate-bill/3209/text> | 2023-04-26 |
 
-### `2026-12-20-tier1-core-programs-archive-remaining` (4 documents)
+### `2026-12-20-tier1-core-programs-archive-remaining` (5 documents)
 
 | Citation path | Official origin | Capture | Capture date |
 |---|---|---|---|
 | `us-az/manual/des/archived-policy/2023-11-27-whats-changed` (OCR read: force_ocr, 300 dpi) | <https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf> | <https://web.archive.org/web/20251031024707/https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf> | 2025-10-31 |
+| `us-il/statute/35/5/502` | <https://www.ilga.gov/ftp/ILCS/Ch%200035/Act%200005/003500050K502.html> | <https://web.archive.org/web/20250301092801/https://www.ilga.gov/ftp/ILCS/Ch%200035/Act%200005/003500050K502.html> | 2025-03-01 |
 | `us-ks/guidance/tha/all-utility-allowances-2025` | <https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf> | <https://web.archive.org/web/20260107030838/https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf> | 2026-01-07 |
 | `us-ks/guidance/wichita-housing/2025-utility-allowances` | <https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances> | <https://web.archive.org/web/20250902175456/https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances> | 2025-09-02 |
 | `us-tx/guidance/houston-housing-authority/hcv-payment-standards` | <https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/> | <https://web.archive.org/web/20251109130455/https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/> | 2025-11-09 |
