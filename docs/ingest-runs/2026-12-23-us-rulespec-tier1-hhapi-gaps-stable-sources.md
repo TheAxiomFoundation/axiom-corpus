@@ -97,6 +97,7 @@ All three scopes are signed and locked (recorded command
   row against 12-20; the six cited Arkansas pages keep `official-documents/ar-dhs-snap-policy-manual.pdf`
   at the locked sha256 `c0caf435…`; it is 12-22 with only the three consolidated scopes rebuilt.
 - `successor_source_path_moved` against 12-20: 0.
+- `validate-release`: ok, 0 errors, 541 warnings (the same warnings as 12-22). The content baseline records the new Arkansas scope with the same one finding as the 12-22 scope (`navigation_prefixed_body` on snap-nutrition-waiver block-1).
 
 ## Gate before the pull request leaves draft
 
