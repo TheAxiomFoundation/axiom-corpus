@@ -29,13 +29,7 @@ from axiom_corpus.corpus.anchors import ECFR_PARAGRAPH_UNIT_RULES_VERSIONS
 from axiom_corpus.supabase_auth import legacy_bearer_headers
 
 DEFAULT_AXIOM_SUPABASE_URL = "https://swocpijqqahhuwtuahwc.supabase.co"
-DEFAULT_AXIOM_SUPABASE_ANON_KEY = (
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9."
-    "eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN3b2NwaWpxcWFoaHV3dHVhaHdjI"
-    "iwicm9sZSI6ImFub24iLCJpYXQiOjE3NzczMzU3NzcsImV4cCI6MjA5Mjkx"
-    "MTc3N30."
-    "spiF6Z6LLJmETL8eI0z_QbwgXce7J5CIqHTiXZ6K9Zk"
-)
+DEFAULT_AXIOM_SUPABASE_ANON_KEY = "sb_publishable_VmfgrF5B8x0pF0cIwfINtA_OKYUe157"
 DEFAULT_DOC_TYPE = "statute"
 DOC_TYPE_SEGMENTS = {"statute", "regulation", "rulemaking"}
 # Provision ids per `id=in.(...)` request: each UUID adds about 37 characters
