@@ -45,8 +45,10 @@ that each need a decision:
 2. **Precedence.** It shares 2,019 paths with the selected `2026-07-16-pit-east-title-47` (342
    differ in body or heading, because the July scope is an older edition) and 1 path
    (`47-1806.03`) with `2026-07-13-recovery`. To select it, a consolidated scope must give it
-   precedence. Six of the seven title 47 paths that rulespec-us cites change text
-   (`47-1801.04`, `47-1803.02`, `47-1803.03`, `47-1806.01`, `47-1806.02`, `47-1806.04`), so the
+   precedence. All seven title 47 paths that rulespec-us cites change: six change text
+   (`47-1801.04`, `47-1803.02`, `47-1803.03`, `47-1806.01`, `47-1806.02`, `47-1806.04`), and in
+   `2026-07-13-recovery` the text of `47-1806.03` is in `47-1806.03/block-1` (which rulespec-us
+   cites), while this scope holds the whole section at `47-1806.03` and has no `block-1`. The
    re-pin to a release with it must carry those modules again.
 
 The Tier 1 status of the cited DC sections does not change; only their release is deferred.
@@ -57,7 +59,7 @@ The Tier 1 status of the cited DC sections does not change; only their release i
   `tests/test_us_rulespec_2026_12_22_tier1_hhapi_gaps.py` pins the base, the counts, the
   digest and the publish-only sentence, checks that every new scope has an ed25519-attested
   manifest and a lock naming the same files and is not withdrawn, and checks that each
-  consolidated successor keeps every row of the scope it replaces.
+  consolidated successor is exactly the rows of its two sources.
 - The selector keeps the line's three withdrawn scopes, `us-me`, `us-mi` and `us-mn`
   `statute/2026-07-13-recovery`. `manifests/withdrawn-scopes.yaml` records an exception for this
   selector on each and pins them to its digest (`a89ce167…3a35`). rulespec-us#1365 is still
@@ -65,11 +67,16 @@ The Tier 1 status of the cited DC sections does not change; only their release i
 - `validate-release`: `ok`, 909 scopes, 0 errors, 541 warnings (`missing_parent_id`, the same
   count as the base), 95 notices (base: 95).
 
-## After merge
+## Before merge
 
 1. Upload the two consolidated scopes' objects to R2 (the other 59 scopes are there already).
-2. Dispatch `publish.yml` on `main` with this release. **Publish only. Do not activate it.**
-3. Once that run has succeeded, dispatch `mirror-release.yml` with its run id, this release's
+   CI fetches every locked provisions file and the corpus the selectors name, so it fails until
+   they are there.
+
+## After merge
+
+1. Dispatch `publish.yml` on `main` with this release. **Publish only. Do not activate it.**
+2. Once that run has succeeded, dispatch `mirror-release.yml` with its run id, this release's
    name and the run's `content_sha256`.
-4. The rulespec-us pin does not move to this release now: the re-pin to
+3. The rulespec-us pin does not move to this release now: the re-pin to
    `us-rulespec-2026-12-20-ui-hhapi` goes first.

@@ -133,6 +133,27 @@ def test_each_consolidated_successor_keeps_every_row_of_the_scope_it_replaces() 
             }, (old, path)
 
 
+def test_each_consolidated_successor_is_exactly_its_two_sources() -> None:
+    """Every row of the Tier 1 scope merged in is kept too, and nothing else is added."""
+    _add, replace = scope_changes()
+    moved = {"id", "parent_id", "version", "source_path"}
+    for old, version in sorted(replace.items()):
+        tier1 = (
+            old[0],
+            old[1],
+            old[2].replace(
+                "2026-12-18-hhapi-federal-gaps-", "2026-12-20-tier1-core-programs-ecfr-"
+            ),
+        )
+        base, merged = _rows(old), _rows(tier1)
+        after = _rows((old[0], old[1], version))
+        assert set(after) == set(base) | set(merged), old
+        for path, row in merged.items():
+            assert {k: v for k, v in row.items() if k not in moved} == {
+                k: v for k, v in after[path].items() if k not in moved
+            }, (tier1, path)
+
+
 KEPT_WITHDRAWN = {"us-me", "us-mi", "us-mn"}  # 2026-07-13 recovery scopes rulespec-us still cites
 
 
