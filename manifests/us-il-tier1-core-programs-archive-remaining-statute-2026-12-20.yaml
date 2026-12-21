@@ -1,0 +1,34 @@
+# Tier 1 documents of the core programs that their publishers refuse or no longer serve: an official ILCS section from an Internet Archive capture (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-remaining
+documents:
+- source_id: us-il-statute-35-5-502
+  jurisdiction: us-il
+  document_class: statute
+  title: 'Illinois Income Tax Act Section 502 (35 ILCS 5/502): returns and notices'
+  source_url: https://www.ilga.gov/ftp/ILCS/Ch%200035/Act%200005/003500050K502.html
+  download_url: https://web.archive.org/web/20250301092801id_/https://www.ilga.gov/ftp/ILCS/Ch%200035/Act%200005/003500050K502.html
+  source_format: html
+  source_as_of: '2025-03-01'
+  expression_date: '2025-03-01'
+  citation_path: us-il/statute/35/5/502
+  metadata:
+    primary_source: true
+    source_authority: Illinois General Assembly
+    legal_identifier: 35 ILCS 5/502
+    document_subtype: state_statute
+    program: individual_income_tax
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250301092801/https://www.ilga.gov/ftp/ILCS/Ch%200035/Act%200005/003500050K502.html
+    archive_timestamp: '20250301092801'
+    archive_payload_sha1_base32: EAKCJS7C7AJ3WGCWALH3H6CN4R22WWBC
+    archive_payload_sha256: 11a1fadb3ded3bd832375034ba298646428a7d4988d31bd0360f27eefb0eac7d
+    archive_payload_content_encoding: none
+    source_access_note: ilga.gov fails TLS certificate verification for the corpus client (2026-12-20). download_url is the
+      Internet Archive capture of the official ILCS file (the address form of the held 35 ILCS 5 sections); the stored payload's
+      SHA-1 matches the archive's CDX digest. The section's source note (P.A. 101-8; 102-558, eff. 8-20-21) is the same in
+      the newest page capture (2025-05-16). source_as_of is the capture date.
+    discovered_via: policyengine-us references to the 35 ILCS 5 act page whose titles name 35 ILCS 5/502 (reference_sections)
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=577&ChapterID=8

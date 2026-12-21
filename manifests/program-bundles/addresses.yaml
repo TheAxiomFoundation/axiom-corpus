@@ -205,6 +205,11 @@ document_paths:
   # The OLIS overview page of a 2026 Oregon measure whose session law main holds.
   "https://olis.oregonlegislature.gov/liz/2026R1/Measures/Overview/SB1507": "us-or/statute/session-laws/2026/sb1507"
 
+  # Illinois Income Tax Act (35 ILCS 5): the ilga.gov act page, read with the
+  # sections its references name (reference_sections).
+  "https://www.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=577&ChapterID=8": "us-il/statute/35/5"
+  "https://witnessslips.ilga.gov/legislation/ilcs/ilcs5.asp?ActID=577&ChapterID=8": "us-il/statute/35/5"
+
 not_sources:
   "https://www.law.cornell.edu/uscode/text/26/199": "Repealed: 26 U.S.C. 199 (domestic production activities) was repealed for tax years after 2017 (Pub. L. 115-97, sec. 13305); not current law"
   "https://irc.bloombergtax.com/public/uscode/doc/irc/section_222": "Repealed: 26 U.S.C. 222 (tuition and fees) was repealed for tax years after 2020 (Pub. L. 116-260, div. EE, sec. 104); not current law"
@@ -223,6 +228,68 @@ path_moves:
 # (Ind. Code titles 6 and 12, NMSA chapter 7, Okla. Stat. title 68) are left out:
 # they stay missing until a reviewer narrows them to the program's chapters.
 container_sections:
+  # Indiana Code chapters that references name by the iga.in.gov fragment
+  # (reference_sections): IC 6-3-2 (imposition of tax and deductions) and
+  # IC 6-3.1-21 (earned income tax credit). The sections of the 2026-07-16
+  # Indiana title 6 scope, second versions (-b) included.
+  "us-in/statute/6-3-2":
+    - "us-in/statute/6-3-2-0.3"
+    - "us-in/statute/6-3-2-1"
+    - "us-in/statute/6-3-2-1.5"
+    - "us-in/statute/6-3-2-1.7"
+    - "us-in/statute/6-3-2-1.9"
+    - "us-in/statute/6-3-2-2"
+    - "us-in/statute/6-3-2-2.1"
+    - "us-in/statute/6-3-2-2.2"
+    - "us-in/statute/6-3-2-2.3"
+    - "us-in/statute/6-3-2-2.4"
+    - "us-in/statute/6-3-2-2.5"
+    - "us-in/statute/6-3-2-2.6"
+    - "us-in/statute/6-3-2-2.7"
+    - "us-in/statute/6-3-2-2.8"
+    - "us-in/statute/6-3-2-2.9"
+    - "us-in/statute/6-3-2-3"
+    - "us-in/statute/6-3-2-3.1"
+    - "us-in/statute/6-3-2-3.2"
+    - "us-in/statute/6-3-2-3.3"
+    - "us-in/statute/6-3-2-3.5"
+    - "us-in/statute/6-3-2-3.7"
+    - "us-in/statute/6-3-2-4-b"
+    - "us-in/statute/6-3-2-5"
+    - "us-in/statute/6-3-2-5.3"
+    - "us-in/statute/6-3-2-5.5"
+    - "us-in/statute/6-3-2-7"
+    - "us-in/statute/6-3-2-8"
+    - "us-in/statute/6-3-2-9"
+    - "us-in/statute/6-3-2-11"
+    - "us-in/statute/6-3-2-12"
+    - "us-in/statute/6-3-2-13"
+    - "us-in/statute/6-3-2-14"
+    - "us-in/statute/6-3-2-14.1"
+    - "us-in/statute/6-3-2-14.5"
+    - "us-in/statute/6-3-2-15"
+    - "us-in/statute/6-3-2-16"
+    - "us-in/statute/6-3-2-17"
+    - "us-in/statute/6-3-2-18"
+    - "us-in/statute/6-3-2-19"
+    - "us-in/statute/6-3-2-20"
+    - "us-in/statute/6-3-2-21.7"
+    - "us-in/statute/6-3-2-24"
+    - "us-in/statute/6-3-2-25"
+    - "us-in/statute/6-3-2-26"
+    - "us-in/statute/6-3-2-27.5"
+    - "us-in/statute/6-3-2-27.5-b"
+    - "us-in/statute/6-3-2-29"
+  "us-in/statute/6-3.1-21":
+    - "us-in/statute/6-3.1-21-1"
+    - "us-in/statute/6-3.1-21-2"
+    - "us-in/statute/6-3.1-21-3"
+    - "us-in/statute/6-3.1-21-4"
+    - "us-in/statute/6-3.1-21-5"
+    - "us-in/statute/6-3.1-21-7"
+    - "us-in/statute/6-3.1-21-8"
+    - "us-in/statute/6-3.1-21-9"
+    - "us-in/statute/6-3.1-21-10"
   "us-ca/statute/wic/node-16.7.2":
     - "us-ca/statute/wic/15810"
     - "us-ca/statute/wic/15811"
@@ -1809,3 +1876,26 @@ container_sections:
     - "us/regulation/42/435/330"
     - "us/regulation/42/435/340"
     - "us/regulation/42/435/350"
+
+# A whole code title or chapter that a code host serves at one address: each
+# reference to it names its section in the address fragment (iga.in.gov) or
+# only in its titles (nmonesource.com, the oklegislature.gov title PDF, the
+# ilga.gov act page). ``pattern`` (group 1 is the section) is read from the
+# fragment first, else from every title; ``path`` is the section's citation
+# path. A reference that names no section keeps the whole-title path.
+reference_sections:
+  "us-in/statute/6":
+    pattern: '\b(6-\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)*)\b'
+    path: "us-in/statute/{}"
+  "us-in/statute/12":
+    pattern: '\b(12-\d+(?:\.\d+)?(?:-\d+(?:\.\d+)?)+)\b'
+    path: "us-in/statute/{}"
+  "us-nm/statute/chapter-7":
+    pattern: '\b(7-\d+[A-Z]?-\d+(?:\.\d+)?)\b'
+    path: "us-nm/statute/{}"
+  "us-ok/statute/title-68":
+    pattern: 'Section (\d+(?:\.\d+)?)'
+    path: "us-ok/statute/68-{}"
+  "us-il/statute/35/5":
+    pattern: '35 ILCS 5/(\d+(?:\.\d+)?)'
+    path: "us-il/statute/35/5/{}"

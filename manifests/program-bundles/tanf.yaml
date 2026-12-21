@@ -45,7 +45,7 @@ tiers:
       us-vi: 1
     in_scope_by_layer:
       federal: 15
-      state: 525
+      state: 529
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -61,7 +61,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 161
-      state: 5442
+      state: 5446
 layers:
 - jurisdiction: us
   screener:
@@ -22455,20 +22455,76 @@ layers:
     - path: us-in/regulation/iac/470/10.3
       references: 6
       part: Household and eligibility
-  - key: us-in/statute/12
-    name: us-in/statute/12
+  - key: us-in/statute/12-14-1-1
+    name: us-in/statute/12-14-1-1
     layer: state
-    citation_path: us-in/statute/12
+    citation_path: us-in/statute/12-14-1-1
     source_url: null
     sources:
     - policyengine-references
-    references: 5
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-in/statute/12-14-1-1
+      references: 1
+      part: Assets
+  - key: us-in/statute/12-14-1-1.7
+    name: us-in/statute/12-14-1-1.7
+    layer: state
+    citation_path: us-in/statute/12-14-1-1.7
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
     scope: in
     part: Income
     cited:
-    - path: us-in/statute/12
-      references: 5
+    - path: us-in/statute/12-14-1-1.7
+      references: 1
       part: Income
+  - key: us-in/statute/12-14-2-1
+    name: us-in/statute/12-14-2-1
+    layer: state
+    citation_path: us-in/statute/12-14-2-1
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-in/statute/12-14-2-1
+      references: 1
+      part: Assets
+  - key: us-in/statute/12-14-2-3
+    name: us-in/statute/12-14-2-3
+    layer: state
+    citation_path: us-in/statute/12-14-2-3
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-in/statute/12-14-2-3
+      references: 1
+      part: Income
+  - key: us-in/statute/12-14-2-5
+    name: us-in/statute/12-14-2-5
+    layer: state
+    citation_path: us-in/statute/12-14-2-5
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-in/statute/12-14-2-5
+      references: 1
+      part: Benefit amount
   - key: https://wrd.urban.org/sites/default/files/documents/2023-09/311111-The-Welfare-Rules-Databook-State-Policies-as-of-July--.PDF
     name: wrd.urban.org/sites/default/files/documents/2023-09/311111-The-Welfare-Rules-Databook-Stat
     layer: state
@@ -22553,12 +22609,48 @@ layers:
     - screener
     - manifests/us-in-tanf-ccdf-w6-rules.yaml
     scope: in
-  - key: us-in/statute/12
-    name: us-in/statute/12
+  - key: us-in/statute/12-14-1-1
+    name: us-in/statute/12-14-1-1
     layer: state
-    citation_path: us-in/statute/12
+    citation_path: us-in/statute/12-14-1-1
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-in/statute/12-14-1-1.7
+    name: us-in/statute/12-14-1-1.7
+    layer: state
+    citation_path: us-in/statute/12-14-1-1.7
     source_url: null
     part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-in/statute/12-14-2-1
+    name: us-in/statute/12-14-2-1
+    layer: state
+    citation_path: us-in/statute/12-14-2-1
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-in/statute/12-14-2-3
+    name: us-in/statute/12-14-2-3
+    layer: state
+    citation_path: us-in/statute/12-14-2-3
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-in/statute/12-14-2-5
+    name: us-in/statute/12-14-2-5
+    layer: state
+    citation_path: us-in/statute/12-14-2-5
+    source_url: null
+    part: Benefit amount
     sources:
     - screener
     scope: in

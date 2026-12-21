@@ -887,6 +887,70 @@ def test_build_program_expands_a_container_path_into_its_sections(tmp_path, monk
         assert [c["path"] for c in federal[path]["cited"]] == [path]
 
 
+def test_reference_sections_reads_the_fragment_first_then_every_title():
+    rule = {"pattern": r"\b(7-\d+-\d+(?:\.\d+)?)\b", "path": "us-nm/statute/{}"}
+    url = "https://code.example/nmsa/index.do#!fragment/toc-1"
+    titles = ["Chapter 7, 7-2-18.15 - Working families tax credit", "7-2-2. Definitions"]
+    assert bundle.reference_sections(rule, url, titles, {}) == [
+        "us-nm/statute/7-2-18.15",
+        "us-nm/statute/7-2-2",
+    ]
+    rule = {"pattern": r"\b(6-\d+(?:-\d+)*)\b", "path": "us-in/statute/{}"}
+    url = "https://code.example/ic/titles/6#6-3-2-10"
+    assert bundle.reference_sections(rule, url, ["IC 6-3-1-3.5"], {}) == ["us-in/statute/6-3-2-10"]
+    # A bare fragment takes what a titled reference to it named; no fragment
+    # and no section in the titles names nothing.
+    learned = {"toc-9": ["us-nm/statute/7-2-5.7"]}
+    url = "https://code.example/nmsa/index.do#toc-9"
+    assert bundle.reference_sections(rule, url, [], learned) == ["us-nm/statute/7-2-5.7"]
+    assert bundle.reference_sections(rule, "https://code.example/ic/titles/6", [], learned) == []
+
+
+def test_build_program_reads_the_sections_a_whole_title_reference_names(tmp_path, monkeypatch):
+    # Every address on the title page joins the whole title; each reference
+    # stands for the sections its fragment or titles name, and one that names
+    # none keeps the title.
+    cfg = config(tmp_path, monkeypatch)
+    cfg["jurisdictions"] = [*cfg["jurisdictions"], "nm"]
+    page = "https://code.example/nmsa/item/4340/index.do"
+    cfg["document_paths"] = {page: "us-nm/statute/chapter-7"}
+    cfg["reference_sections"] = {
+        "us-nm/statute/chapter-7": {
+            "pattern": r"\b(7-\d+-\d+(?:\.\d+)?)\b",
+            "path": "us-nm/statute/{}",
+        }
+    }
+    files = ["parameters/gov/states/nm/x.yaml"]
+    references = {
+        "references": [
+            {
+                "url": page + "#toc-1",
+                "titles": ["7-2-18.15 - Credit"],
+                "states": ["nm"],
+                "files": files,
+            },
+            {"url": page + "#toc-1", "titles": [], "states": ["nm"], "files": files},
+            {
+                "url": page + "#toc-2",
+                "titles": ["7-2-2. Definitions; 7-2-5.2"],
+                "states": ["nm"],
+                "files": files,
+            },
+            {"url": page, "titles": [], "states": ["nm"], "files": files},
+        ]
+    }
+    out = bundle.build_program(cfg, "snap", references, None, {}, bundle.index_manifests({}, {}))
+    layers = {layer["jurisdiction"]: layer for layer in out["layers"]}
+    docs = {d["key"]: d for d in layers["us-nm"]["screener"]}
+    assert set(docs) == {
+        "us-nm/statute/7-2-18.15",
+        "us-nm/statute/7-2-2",
+        "us-nm/statute/7-2-5.2",
+        "us-nm/statute/chapter-7",
+    }
+    assert docs["us-nm/statute/7-2-18.15"]["references"] == 2
+
+
 def test_build_reads_the_addresses_file_after_the_joins(tmp_path, monkeypatch):
     # The addresses file wins over the joins on the same address, and brings
     # the container paths.
