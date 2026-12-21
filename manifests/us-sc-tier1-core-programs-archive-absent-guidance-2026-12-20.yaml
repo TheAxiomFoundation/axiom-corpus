@@ -14,7 +14,7 @@ documents:
   extraction:
     html_drop_selectors:
     - div:has(> div > h3:-soup-contains('Stay in touch'))
-    - div:has(> a[href*='SCRebate'])
+    - p:has(> a[href*='SCRebate'])
   metadata:
     primary_source: true
     source_authority: South Carolina Department of Revenue
