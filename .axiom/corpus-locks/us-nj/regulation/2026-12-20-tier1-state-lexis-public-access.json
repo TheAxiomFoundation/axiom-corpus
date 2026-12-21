@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "regulation",
+  "version": "2026-12-20-tier1-state-lexis-public-access",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access.json", "sha256": "c15a3262c8543cc4cd985ad9b123d0e53256486b2908c6414f19e469ec2ac270", "size": 344},
+    {"path": "data/corpus/inventory/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access.json", "sha256": "ba38c2f19ea43ad2ad85c4373f71119726e34718b35292ba41db90370c716198", "size": 7742},
+    {"path": "data/corpus/provisions/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access.jsonl", "sha256": "a764e973feee5e53d6bf901ffbb5c30018e5c8dedd7e4beace7f66daa4f96b6c", "size": 11468},
+    {"path": "data/corpus/sources/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access/official-documents/us-nj-18-35-2-5-lexis-public-access.html", "sha256": "c01392db4197c5dc8a93b77b8910d1e32dc9cbeece935c51b37c4de4f3c1c8bb", "size": 2816},
+    {"path": "data/corpus/sources/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access/provenance/us-nj-18-35-2-5-lexis-public-access.html.json", "sha256": "ea6ad40f11e1fb821c1392c5f11864de7e4efac398df31dca275a334ef72246a", "size": 627}
+  ]
+}

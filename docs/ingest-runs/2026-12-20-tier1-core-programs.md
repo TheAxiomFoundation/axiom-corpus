@@ -197,8 +197,11 @@ failures.
 
 UI: after the merge of `main`, `ui.yaml` is the bundle that axiom-corpus#1088 rebuilt from PolicyEngine-US 2.239.12. #1088 measures it with its own matcher (host aliases and section parsers for the state code hosts) and lists its 32 missing rows, with reasons, in `docs/ingest-runs/2026-12-20-ui-tier1-gaps.md`. This change adds no UI document, and the UI rows are not in this change's list.
 
-`2026-12-20-tier1-core-programs-remaining.csv` lists the 82 documents that
-stay missing, with program, jurisdiction, status, blocker and decision date:
+`2026-12-20-tier1-core-programs-remaining.csv` listed the 82 documents that
+stayed missing at the merge of #1089, with program, jurisdiction, status, blocker and decision date. The follow-up
+`docs/ingest-runs/2026-12-20-tier1-state-lexis-public-access.md` reads 20 Arkansas, Georgia, Mississippi and New Jersey
+code sections from the state public-access sites and drops 26 OUTREACH rows; the file now has 56 rows. The counts
+below are those at the merge of #1089:
 
 | Status | Count | Meaning |
 |---|---:|---|

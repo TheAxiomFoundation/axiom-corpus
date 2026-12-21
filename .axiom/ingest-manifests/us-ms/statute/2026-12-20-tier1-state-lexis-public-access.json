@@ -1,0 +1,93 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ms/statute/2026-12-20-tier1-state-lexis-public-access.json",
+      "sha256": "356c3fdfbfde0fd6cd10fa7aa7276ef05b6e7ec08f6678a0f21bfc5d7a3c61bf"
+    },
+    {
+      "path": "data/corpus/inventory/us-ms/statute/2026-12-20-tier1-state-lexis-public-access.json",
+      "sha256": "02968cd34f558e72f177ddcdc9bd54418a082f2b0249b703529674e5b3c734b2"
+    },
+    {
+      "path": "data/corpus/provisions/us-ms/statute/2026-12-20-tier1-state-lexis-public-access.jsonl",
+      "sha256": "bc203432d9cb13c62c16253b9da4a28663e5c9e3cfe30ddcf0f68957589b72e4"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-15-lexis-public-access.html",
+      "sha256": "b45d9ebe1b97a431b9d34efc9970c37d642cd72dfae752b2167e172f6fd46bdb"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-17-lexis-public-access.html",
+      "sha256": "16297a545075547099560533e5c3b408ef3141205ee105f5f333ecff9772b241"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-18-lexis-public-access.html",
+      "sha256": "f1d51ef140e56f45bec6c4578f87bf8852311249563f1cb42c0c4ee2aed0a6e4"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-21-lexis-public-access.html",
+      "sha256": "592f1a7290c31b38f3cb8111b9fed669a037b90e0e2a159cdbcbd1c0bc077e6e"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-22-39-lexis-public-access.html",
+      "sha256": "082935d488f95164c9f3c6a413330f7a965831ddb7139d580631e0b809c46807"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-43-17-1-lexis-public-access.html",
+      "sha256": "928fc70fc21e56ca5fb2b1daa53fbbd87062234ea3e6b12fb94b101bd53b7c14"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/provenance/us-ms-27-7-15-lexis-public-access.html.json",
+      "sha256": "12fe75712938d13d8ca73f31346b4bdbb1c9d95fa3008f06c38fe1e85191f8df"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/provenance/us-ms-27-7-17-lexis-public-access.html.json",
+      "sha256": "b6592ac5f29b354ab7fd37542f33a2e30bcfdc398041001ac423424b4b168e5e"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/provenance/us-ms-27-7-18-lexis-public-access.html.json",
+      "sha256": "554db9ba94880219940eae4ca915064b20fb3efa82ea78a4720fb6e20590c847"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/provenance/us-ms-27-7-21-lexis-public-access.html.json",
+      "sha256": "997c936decec9248e0109070d3162276b3c98416d30c186ec783a235c3aafe2a"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/provenance/us-ms-27-7-22-39-lexis-public-access.html.json",
+      "sha256": "916247123b9f4d0bc2cd8651891daff91362095476706edf59743c7a9d4b3389"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/provenance/us-ms-43-17-1-lexis-public-access.html.json",
+      "sha256": "0a5aa63f81d581edbab5445f37fea3b83579943dc86cde819f459b482305f9da"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "42d3bd4cac1be5e608ad73477c3fb3eef27bf440",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-state-lexis-public-access --manifest manifests/us-ms-tier1-state-lexis-public-access-statute-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 24,
+    "missing_count": 0,
+    "provision_count": 24,
+    "source_count": 24
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-21T03:04:48.529428+00:00",
+  "jurisdiction": "us-ms",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "mYB7JJtfK1etWkQbrOQKil4IXoYia/ujLNfcJJmxWSL1IXcSsCHPNufWjEXRqvXdMjkhGsjPSAasasU/1EYoBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-state-lexis-public-access"
+}

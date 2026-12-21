@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access.json",
+      "sha256": "c15a3262c8543cc4cd985ad9b123d0e53256486b2908c6414f19e469ec2ac270"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access.json",
+      "sha256": "ba38c2f19ea43ad2ad85c4373f71119726e34718b35292ba41db90370c716198"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access.jsonl",
+      "sha256": "a764e973feee5e53d6bf901ffbb5c30018e5c8dedd7e4beace7f66daa4f96b6c"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access/official-documents/us-nj-18-35-2-5-lexis-public-access.html",
+      "sha256": "c01392db4197c5dc8a93b77b8910d1e32dc9cbeece935c51b37c4de4f3c1c8bb"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access/provenance/us-nj-18-35-2-5-lexis-public-access.html.json",
+      "sha256": "ea6ad40f11e1fb821c1392c5f11864de7e4efac398df31dca275a334ef72246a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "42d3bd4cac1be5e608ad73477c3fb3eef27bf440",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-state-lexis-public-access --manifest manifests/us-nj-tier1-state-lexis-public-access-regulation-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-21T03:05:05.027138+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "TRySwWTa11tiFWALq87mPQm5f7I2WtUw70umZQej9jx2tkeKzqxW/VX4LO1SBrp2pnp3rhbtZWExsYVFnrBfDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-state-lexis-public-access"
+}
