@@ -3,13 +3,13 @@
 ``_filtered_pdf_styled_lines`` reads seven page filters (``page_windows``,
 ``start_page``, ``end_page``, ``start_after_pattern``, ``drop_lines``,
 ``drop_line_patterns`` and ``page_header_patterns``) for the ``single_block``,
-``numbered_sections`` and ``labeled_sections`` segmentations. The default
+``numbered_sections``, ``labeled_sections`` and ``dated_sections`` segmentations. The default
 per-page segmentation emits every page and used to ignore them, so a manifest
 could ask for pages 182 to 186 and get all 743. It now refuses them.
 
 Invariants, checked for every input by the Hypothesis tests:
 
-1. Under any segmentation other than the three, an extraction that sets at least
+1. Under any segmentation other than the four, an extraction that sets at least
    one page filter raises ``ValueError`` naming exactly the filters set, in
    ``_SINGLE_BLOCK_PDF_FILTER_KEYS`` order, and the segmentation.
 2. A page filter set to ``None`` is not set: the default extraction is the same
@@ -67,7 +67,7 @@ def _expected_message(keys: list[str], segmentation: object) -> str:
     return (
         f"the default per-page PDF segmentation (used for segmentation={segmentation!r}) "
         f"does not read page filters, so {', '.join(keys)} would be ignored; "
-        "only the single_block, numbered_sections and labeled_sections "
+        "only the single_block, numbered_sections, labeled_sections and dated_sections "
         "segmentations read them"
     )
 
@@ -173,6 +173,11 @@ SEGMENTATION_CONFIGS: dict[str, dict[str, Any]] = {
     "labeled_sections": {
         "segmentation": "labeled_sections",
         "section_heading_pattern": r"^(?P<label>10\d)\. (?P<heading>.+)$",
+    },
+    "dated_sections": {
+        "segmentation": "dated_sections",
+        "section_label_line_pattern": r"(?P<label>10\d)\. (?P<heading>.+)",
+        "section_date_line_pattern": r"Body text \d\.",
     },
 }
 
