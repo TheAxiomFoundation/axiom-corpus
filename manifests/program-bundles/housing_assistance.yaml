@@ -669,26 +669,6 @@ layers:
   full: []
 - jurisdiction: us-ks
   screener:
-  - key: https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
-    name: tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Other
-  - key: https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
-    name: wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
-    layer: state
-    citation_path: null
-    source_url: https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Other
   - key: us-ks/guidance/johnson-county-housing/2026-utility-allowances-r
     name: 'Johnson County Housing Authority: 2026 Utility Allowances-R.pdf'
     layer: state
@@ -717,25 +697,35 @@ layers:
     - path: us-ks/guidance/kckha/2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
       references: 1
       part: Other
+  - key: us-ks/guidance/tha/all-utility-allowances-2025
+    name: 'Topeka Housing Authority: allowances for tenant-furnished utilities and other services (2025 schedules)'
+    layer: state
+    citation_path: us-ks/guidance/tha/all-utility-allowances-2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ks/guidance/tha/all-utility-allowances-2025
+      references: 1
+      part: Other
+  - key: us-ks/guidance/wichita-housing/2025-utility-allowances
+    name: 'City of Wichita Housing Authority: 2025 utility allowance schedules (HUD-52667)'
+    layer: state
+    citation_path: us-ks/guidance/wichita-housing/2025-utility-allowances
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ks/guidance/wichita-housing/2025-utility-allowances
+      references: 1
+      part: Other
   full:
-  - key: https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
-    name: tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
-    part: Other
-    sources:
-    - screener
-    scope: in
-  - key: https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
-    name: wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
-    layer: state
-    citation_path: null
-    source_url: https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
-    part: Other
-    sources:
-    - screener
-    scope: in
   - key: us-ks/guidance/johnson-county-housing/2026-utility-allowances-r
     name: 'Johnson County Housing Authority: 2026 Utility Allowances-R.pdf'
     layer: state
@@ -749,6 +739,24 @@ layers:
     name: 'Kansas City Kansas Housing Authority: 2026 Utility Schedules-Kansas City KS-HUD 52667-2026 (0-5 BR).pdf'
     layer: state
     citation_path: us-ks/guidance/kckha/2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/guidance/tha/all-utility-allowances-2025
+    name: 'Topeka Housing Authority: allowances for tenant-furnished utilities and other services (2025 schedules)'
+    layer: state
+    citation_path: us-ks/guidance/tha/all-utility-allowances-2025
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/guidance/wichita-housing/2025-utility-allowances
+    name: 'City of Wichita Housing Authority: 2025 utility allowance schedules (HUD-52667)'
+    layer: state
+    citation_path: us-ks/guidance/wichita-housing/2025-utility-allowances
     source_url: null
     part: Other
     sources:
@@ -834,16 +842,20 @@ layers:
   full: []
 - jurisdiction: us-tx
   screener:
-  - key: https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/
-    name: housingforhouston.com/residents/housing-choice-voucher/payment-standards/
+  - key: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+    name: 'Houston Housing Authority: Housing Choice Voucher payment standards'
     layer: state
-    citation_path: null
-    source_url: https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/
+    citation_path: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Benefit amount
+    cited:
+    - path: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+      references: 1
+      part: Benefit amount
   - key: us-tx/guidance/tdhca/housing-choice-voucher-section8-housing
     name: 'Texas Department of Housing and Community Affairs: housing-choice-voucher-section8-housing'
     layer: state
@@ -873,14 +885,15 @@ layers:
       references: 1
       part: Assets
   full:
-  - key: https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/
-    name: housingforhouston.com/residents/housing-choice-voucher/payment-standards/
+  - key: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+    name: 'Houston Housing Authority: Housing Choice Voucher payment standards'
     layer: state
-    citation_path: null
-    source_url: https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/
+    citation_path: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+    source_url: null
     part: Benefit amount
     sources:
     - screener
+    - manifests/us-tx-tier1-core-programs-archive-remaining-guidance-2026-12-20.yaml
     scope: in
   - key: us-tx/guidance/tdhca/housing-choice-voucher-section8-housing
     name: 'Texas Department of Housing and Community Affairs: housing-choice-voucher-section8-housing'

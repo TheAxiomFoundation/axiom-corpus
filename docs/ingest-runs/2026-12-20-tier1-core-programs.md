@@ -26,18 +26,18 @@ release does not are counted as missing. Most of the starting gap is that:
 | Program | Pin release, main bundles | Main corpus, main bundles | This change |
 |---|---:|---:|---:|
 | federal-income-tax | 119 | 2 | 0 |
-| state-income-tax | 1,445 | 244 | 54 |
+| state-income-tax | 1,445 | 244 | 53 |
 | snap | 3 | 3 | 1 |
 | medicaid | 13 | 12 | 1 |
 | chip | 14 | 13 | 1 |
 | wic | 2 | 0 | 0 |
-| tanf | 363 | 85 | 26 |
+| tanf | 363 | 85 | 25 |
 | ccdf | 316 | 31 | 1 |
 | liheap | 18 | 0 | 0 |
 | ui | 3 | 3 | 3 |
 | medicare | 7 | 0 | 0 |
 | head-start | no bundle | no bundle | 0 |
-| housing-assistance | no bundle | no bundle | 4 |
+| housing-assistance | no bundle | no bundle | 1 |
 
 The counts were measured with `bundle_scope` from the planning tool's own
 axiom-encode export, on the bundles and the fetched locked provisions. At the
@@ -55,13 +55,13 @@ tax has 9,126 units and state income tax 16,491.
 | medicaid | 8,212 | 8,471 | 8,571 |
 | chip | 5,893 | 5,976 | 6,082 |
 | wic | 234 | 857 | 857 |
-| tanf | 7,730 | 15,139 | 15,779 |
+| tanf | 7,730 | 15,139 | 15,782 |
 | ccdf | 3,108 | 14,447 | 14,851 |
 | liheap | 107 | 415 | 422 |
 | ui | 1,562 | 1,832 | 1,832 |
 | head-start | no bundle | no bundle | 107 |
 | medicare | 221 | 582 | 582 |
-| housing-assistance | no bundle | no bundle | 340 |
+| housing-assistance | no bundle | no bundle | 348 |
 
 To see these numbers in `econ planning documents`, the planning pin must move
 to a release cut from main after this change.
@@ -100,7 +100,8 @@ to a release cut from main after this change.
   Cal. Rev. & Tax. Code 24344, 68 O.S. 2355 and 2357) and two other ilga.gov
   addresses of Public Act 102-0700. Two more join an archived rules.mt.gov
   address of ARM 42.15.524 to its held edition and an older Iowa address to
-  its page in the archive-absent scopes: 183 in all.
+  its page in the archive-absent scopes, and one joins the OLIS overview of
+  Oregon 2026 SB 1507 to its held session law: 184 in all.
 - 4 `not_sources`, each repealed: 26 U.S.C. 199 (Cornell), 26 U.S.C. 222
   (Bloomberg Tax), La. R.S. 47:298 (Justia) and La. R.S. 47:79 (legis.la.gov).
 - 1 `path_move`: 45 CFR 1305.2 to 45 CFR 1301.20 (part 1305 is reserved).
@@ -140,6 +141,7 @@ cites it. The corpus and the rulespec use that section too.
 | `us-la/guidance/2026-12-20-tier1-core-programs-archive` | 3 | LDH FAQ: LaCHIP Affordable Plan, from an Internet Archive capture |
 | `us-ny/guidance/2026-12-20-tier1-core-programs-archive` | 8 | OTDA 16-ADM-06, from an Internet Archive capture |
 | `*/2026-12-20-tier1-core-programs-archive-outreach` (13 scopes) | 671 | 32 documents of wave 6 OUTREACH rows and the DHCS Former Foster Youth page, from Internet Archive captures; see "The archive route" below |
+| `us-ks/guidance`, `us-tx/guidance`, `us-az/manual` `/2026-12-20-tier1-core-programs-archive-remaining` | 15 | Topeka and Wichita utility allowance schedules and the Houston Housing Authority payment standards (Internet Archive captures), and the 2023-11-27 Arizona DES "What's Changed" notice read by OCR (`force_ocr`, 300 dpi) |
 | `*/2026-12-20-tier1-core-programs-archive-absent` (18 scopes) | 972 | 50 documents of wave 6 ABSENT rows (no longer served by their publishers), from Internet Archive captures; see "The archive route" below |
 
 The DC title 47 coverage reports 2 source items without a provision:
@@ -152,7 +154,7 @@ each one):
 - `uv run axiom-corpus-ingest inventory-ecfr --base data/corpus --version 2026-12-20-tier1-core-programs-ecfr --as-of 2026-12-16 --only-title 24 --only-part <part> --section <section>`, then `extract-ecfr` with the same selectors, `--expression-date 2026-12-16 --workers 2`.
 - `git clone --depth 1 https://github.com/DCCouncil/law-xml-codified.git` (commit `6231fae42de60c3c498548c489b0ca84ef60353a`, 2026-05-19), then `uv run axiom-corpus-ingest extract-dc-code --base data/corpus --version 2026-12-20-tier1-core-programs --source-dir <clone>/us/dc/council/code/titles --only-title 47 --source-as-of 2026-12-20 --expression-date 2026-05-19`.
 
-Checks: `content-check` on the forty-three scopes gives 0 findings. `corpus push`
+Checks: `content-check` on the forty-six scopes gives 0 findings. `corpus push`
 uploaded the new objects to R2 (0 failed).
 
 ## Citation-path grammar ratchet
@@ -165,7 +167,8 @@ raise `block_n` to 110395 (22 blocks of three HTML pages) and `page_n` to
 215426 (38 pages of the two DHCS letters and 16-ADM-06). The thirteen
 archive-outreach scopes raise `block_n` to 110724 (329 blocks) and `page_n` to
 215736 (310 pages). The eighteen archive-absent scopes raise `block_n` to
-110761 (37 blocks) and `page_n` to 216623 (887 pages). The counts are the paths of these
+110761 (37 blocks) and `page_n` to 216623 (887 pages); the three
+archive-remaining scopes to 110762 and 216633. The counts are the paths of these
 scopes that no other fetched locked scope holds, measured with the
 validator's predicates. The merged-tree scan runs in PR CI. Grammar,
 jurisdiction, document-class and identity-drift checks on these scopes give 0
@@ -173,7 +176,7 @@ failures.
 
 ## Remaining documents
 
-`2026-12-20-tier1-core-programs-remaining.csv` lists the 91 documents that
+`2026-12-20-tier1-core-programs-remaining.csv` lists the 86 documents that
 stay missing, with program, jurisdiction, status, blocker and decision date:
 
 | Status | Count | Meaning |
@@ -181,11 +184,9 @@ stay missing, with program, jurisdiction, status, blocker and decision date:
 | OUTREACH | 60 | The publisher blocks the fetcher or publishes only through a paid service (wave 6 decision, 2026-10-06), and the archive route gives no official copy (checked 2026-12-20; the row says why) |
 | ABSENT | 14 | The document is gone at the publisher (404 or removed; wave 6 decision, 2026-10-06), and the archive route gives no official copy (checked 2026-12-20; the row says why) |
 | WHOLE-TITLE | 6 | Indiana titles 6 and 12, New Mexico chapter 7, Oklahoma title 68, and 35 ILCS 5 at two ilga.gov addresses |
-| BLOCKED | 4 | Housing: PIH-2026-15 (HTTP 520), Topeka utility allowances (404, moved), Wichita utility allowances (403), Houston payment standards (no connection) |
+| BLOCKED | 1 | Housing: PIH-2026-15 (hud.gov answers HTTP 520; the Internet Archive has no capture) |
 | DROPPED-IN-1088 | 3 | UI documents that PolicyEngine-US 2.239.12 no longer cites; the ui.yaml of axiom-corpus#1088 drops them |
 | OPEN-PR | 2 | Maine 1040ME schedule 1S ty2025 and 1040ES-ME ty2026: held in the scope of open PR #754; maine.gov answers 403 to the plain fetcher |
-| EXTRACTOR | 1 | Arizona DES "What's Changed" (2023-11-27), TANF: the capture is an image PDF with no text layer; needs OCR |
-| TO-INGEST | 1 | Oregon 2026 SB 1507 (bill overview page) |
 
 ### The archive route
 

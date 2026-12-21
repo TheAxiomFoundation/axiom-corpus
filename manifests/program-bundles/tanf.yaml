@@ -2144,16 +2144,20 @@ layers:
     part: Other
 - jurisdiction: us-az
   screener:
-  - key: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
-    name: dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+  - key: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+    name: 'DES Cash Assistance policy: What''s Changed (2023-11-27)'
     layer: state
-    citation_path: null
-    source_url: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+    citation_path: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Benefit amount
+    cited:
+    - path: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+      references: 1
+      part: Benefit amount
   - key: us-az/manual/des/cash-assistance/income-eligibility-guidelines
     name: Cash Assistance (CA) Income Eligibility Guidelines
     layer: state
@@ -2247,14 +2251,15 @@ layers:
     reason: 'Secondary source: not law'
     part: Income
   full:
-  - key: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
-    name: dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+  - key: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+    name: 'DES Cash Assistance policy: What''s Changed (2023-11-27)'
     layer: state
-    citation_path: null
-    source_url: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+    citation_path: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+    source_url: null
     part: Benefit amount
     sources:
     - screener
+    - manifests/us-az-tier1-core-programs-archive-remaining-manual-2026-12-20.yaml
     scope: in
   - key: us-az/manual/des/cash-assistance/income-eligibility-guidelines
     name: Cash Assistance (CA) Income Eligibility Guidelines
