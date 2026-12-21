@@ -1,0 +1,167 @@
+documents:
+- source_id: ar-dhs-snap-policy-manual
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-policy-manual
+  title: Arkansas SNAP Certification Manual
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Policy-Manual-07.01.2026.pdf
+  download_url: https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Policy-Manual-07.01.2026.pdf?download=1
+  local_path: ../data/corpus/sources/us-ar/manual/2026-09-11-ar-snap-manual-supersede/official-documents/ar-dhs-snap-policy-manual.pdf
+  source_format: pdf
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-01'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: policy_manual
+    program: SNAP
+    extraction_granularity: dated_section
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-policy-index:arkansas-dhs-dco-policies
+  extraction:
+    segmentation: dated_sections
+    page_header_patterns:
+    - SNAP\s*CERTIFICATION MANUAL\s*–\s*SECTIONS?\s.*
+    drop_line_patterns:
+    - ^\d+B\d{3,5}(?:\.\d+)*\s
+    section_label_line_pattern: (?P<label>\d{3,5}(?:\.\d+)*)\s*(?P<heading>[A-Z(0-9].*)?
+    section_date_line_pattern: (?i:(?:(?P<heading>.*\S)\s+)?SNAP(?:\s*MANUAL(?:\s+[\d ]{1,4}/[\d ]{1,4}/[\d ]{2,6})?|\s+[\d ]{1,4}/[\d ]{1,4}/[\d ]{2,6}))
+    section_outline_labels: true
+- source_id: ar-dhs-snap-manual-appendices
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-manual-appendices
+  title: Arkansas SNAP Certification Manual Appendices
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Appendices-07.30.2026.pdf
+  download_url: https://humanservices.arkansas.gov/wp-content/uploads/SNAP-Appendices-07.30.2026.pdf?download=1
+  local_path: ../data/corpus/sources/us-ar/manual/2026-09-11-ar-snap-manual-supersede/official-documents/ar-dhs-snap-manual-appendices.pdf
+  source_format: pdf
+  source_as_of: '2026-09-11'
+  expression_date: '2026-07-30'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: policy_manual_appendices
+    program: SNAP
+    extraction_granularity: pdf_page
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-policy-index:arkansas-dhs-dco-policies
+- source_id: ar-dhs-snap-july-2026-final-filing
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-july-2026-final-filing
+  title: Arkansas SNAP, TEA, and Work Pays Program Updates Final Filing
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/SNAP-TEA-and-Work-Pays-Program-Updates-A.pdf
+  local_path: ../data/corpus/sources/us-ar/manual/2026-09-11-ar-snap-manual-supersede/official-documents/ar-dhs-snap-july-2026-final-filing.pdf
+  source_format: pdf
+  source_as_of: '2026-07-16'
+  expression_date: '2026-07-01'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: policy_manual_update_final_filing
+    programs:
+    - SNAP
+    - TEA
+    - Work Pays
+    includes_snap_policy: true
+    extraction_granularity: pdf_page
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-rule-page:arkansas-dhs-99626
+- source_id: ar-dhs-snap-quick-reference-fy2026
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-quick-reference-fy2026
+  title: Arkansas SNAP Eligibility Quick Reference FY2026
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/Quick-Reference-SNAP-Eligibility-Chart-FY2026.pdf
+  local_path: ../data/corpus/sources/us-ar/manual/2026-09-11-ar-snap-manual-supersede/official-documents/ar-dhs-snap-quick-reference-fy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-07-16'
+  expression_date: '2025-10-01'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: eligibility_quick_reference
+    program: SNAP
+    fiscal_year: 2026
+    extraction_granularity: pdf_page
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-program-page:arkansas-dhs-snap
+- source_id: ar-dhs-snap-basis-of-issuance-ffy2026
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-basis-of-issuance-ffy2026
+  title: Arkansas SNAP Basis of Issuance Charts FFY2026
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/FFY26-NBI-Chart-Oct-2025-September-2026-05.21.2026.pdf
+  download_url: https://humanservices.arkansas.gov/wp-content/uploads/FFY26-NBI-Chart-Oct-2025-September-2026-05.21.2026.pdf?download=1
+  local_path: ../data/corpus/sources/us-ar/manual/2026-09-11-ar-snap-manual-supersede/official-documents/ar-dhs-snap-basis-of-issuance-ffy2026.pdf
+  source_format: pdf
+  source_as_of: '2026-07-16'
+  expression_date: '2026-05-15'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: basis_of_issuance_charts
+    program: SNAP
+    federal_fiscal_year: 2026
+    effective_period: 2025-10-01/2026-09-30
+    extraction_granularity: pdf_page
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-policy-index:arkansas-dhs-dco-policies
+- source_id: ar-dhs-snap-nutrition-waiver
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-nutrition-waiver
+  title: Arkansas SNAP Nutrition Waiver
+  source_url: https://humanservices.arkansas.gov/divisions-shared-services/county-operations/supplemental-nutrition-assistance-snap/snap-nutrition-waiver/
+  local_path: ../data/corpus/sources/us-ar/manual/2026-09-11-ar-snap-manual-supersede/official-documents/ar-dhs-snap-nutrition-waiver.html
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-09-10'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: official_program_policy_page
+    program: SNAP
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-program-page:arkansas-dhs-snap
+  extraction:
+    html_content_selector: .elementor-widget-theme-post-content
+- source_id: ar-dhs-snap-nutrition-waiver-faq
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-nutrition-waiver-faq
+  title: Arkansas SNAP Nutrition Waiver FAQ
+  source_url: https://humanservices.arkansas.gov/divisions-shared-services/county-operations/supplemental-nutrition-assistance-snap/snap-nutrition-waiver/snap-nutrition-waiver-faq/
+  local_path: ../data/corpus/sources/us-ar/manual/2026-09-11-ar-snap-manual-supersede/official-documents/ar-dhs-snap-nutrition-waiver-faq.html
+  source_format: html
+  source_as_of: '2026-07-16'
+  expression_date: '2026-07-01'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: official_program_policy_faq
+    program: SNAP
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-program-page:arkansas-dhs-snap
+  extraction:
+    html_content_selector: .elementor-widget-theme-post-content
+- source_id: ar-dhs-snap-time-limit-rules
+  jurisdiction: us-ar
+  document_class: manual
+  citation_path: us-ar/manual/dhs/snap-time-limit-rules
+  title: Arkansas SNAP Work Requirements and Time Limit Rules
+  source_url: https://humanservices.arkansas.gov/divisions-shared-services/county-operations/supplemental-nutrition-assistance-snap/snap-time-limit-rules/
+  local_path: ../data/corpus/sources/us-ar/manual/2026-09-11-ar-snap-manual-supersede/official-documents/ar-dhs-snap-time-limit-rules.html
+  source_format: html
+  source_as_of: '2026-09-11'
+  expression_date: '2026-09-08'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    document_subtype: official_program_policy_page
+    program: SNAP
+    source_discovery_group: us-ar/manual/snap
+    discovered_via: official-program-page:arkansas-dhs-snap
+  extraction:
+    html_content_selector: .elementor-widget-theme-post-content
