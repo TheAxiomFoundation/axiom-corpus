@@ -142,7 +142,7 @@ layers:
     scope: in
     part: Deductions
     cited:
-    - path: us/guidance/usda/fns/snap-farm-bill-2018-section-4004-memo
+    - path: us/guidance/usda/fns/snap-farm-bill-2018-section-4004-memo/page-2
       references: 1
       part: Deductions
   - key: us/guidance/usda/fns/snap-fy2026-standard-utility-allowances
@@ -249,7 +249,13 @@ layers:
     part: Work requirements
     cited:
     - path: us/guidance/usda/fns/snap-obbb-time-limit-waivers-reinstatement-memo
-      references: 3
+      references: 1
+      part: Work requirements
+    - path: us/guidance/usda/fns/snap-obbb-time-limit-waivers-reinstatement-memo/page-1
+      references: 1
+      part: Work requirements
+    - path: us/guidance/usda/fns/snap-obbb-time-limit-waivers-reinstatement-memo/page-2
+      references: 1
       part: Work requirements
   - key: us/guidance/usda/fns/snap-provisions-fiscal-responsibility-act-2023
     name: SNAP Provisions in the Fiscal Responsibility Act of 2023
@@ -1049,7 +1055,7 @@ layers:
     scope: in
     part: Work requirements
     cited:
-    - path: us/statute/public-law/119-21
+    - path: us/statute/public-law/119-21/page-13
       references: 1
       part: Work requirements
   - key: https://aspe.hhs.gov/2015-poverty-guidelines
@@ -11250,7 +11256,10 @@ layers:
     part: Deductions
     cited:
     - path: us-ar/manual/dhs/snap-policy-manual
-      references: 4
+      references: 3
+      part: Deductions
+    - path: us-ar/manual/dhs/snap-policy-manual/page-29
+      references: 1
       part: Deductions
   - key: https://snapqcdata.net/sites/default/files/2025-03/FY%202023%20Tech%20Doc.pdf
     name: snapqcdata.net/sites/default/files/2025-03/FY%202023%20Tech%20Doc.pdf

@@ -1,0 +1,1 @@
+Program bundles cite the PDF pages a PolicyEngine reference names (`#page=N`, `#page N-M` title notes) in a document the corpus serves one unit per page (`extraction.page_citation_prefix`), not the whole PDF. Documents, scopes and parts are unchanged; only `cited` paths narrow (UI: 375 → 507 cited paths, Tier 1 units at us-rulespec-2026-12-20-ui-hhapi 16,657 → 3,638).

@@ -191,7 +191,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/sho/10-006
+    - path: us/guidance/cms/sho/10-006/page-2
       references: 1
       part: Household and eligibility
   - key: us/guidance/cms/sho/12-002
@@ -207,7 +207,10 @@ layers:
     part: Household and eligibility
     cited:
     - path: us/guidance/cms/sho/12-002
-      references: 3
+      references: 1
+      part: Household and eligibility
+    - path: us/guidance/cms/sho/12-002/page-1
+      references: 2
       part: Household and eligibility
   - key: us/guidance/cms/sho/26-001
     name: 'SHO #26-001, Implementation of Section 71109 Alien Medicaid Eligibility of Public Law 119-21 (April 8,
@@ -222,8 +225,11 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/sho/26-001
-      references: 2
+    - path: us/guidance/cms/sho/26-001/page-28
+      references: 1
+      part: Household and eligibility
+    - path: us/guidance/cms/sho/26-001/page-6
+      references: 1
       part: Household and eligibility
   - key: us/guidance/hhs/aspe/poverty-guidelines/2026
     name: HHS Poverty Guidelines
@@ -330,7 +336,7 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us/policy/cms/chip-spa/ca/ca-chipspa-20
+    - path: us/policy/cms/chip-spa/ca/ca-chipspa-20/page-2
       references: 1
       part: Income
   - key: us/policy/cms/section-1115/ar/arkansas-works

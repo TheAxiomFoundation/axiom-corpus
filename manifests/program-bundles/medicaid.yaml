@@ -130,7 +130,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/cib/2025-11-18
+    - path: us/guidance/cms/cib/2025-11-18/page-8
       references: 1
       part: Household and eligibility
   - key: us/guidance/cms/cib/2025-12-08
@@ -146,8 +146,17 @@ layers:
     part: Work requirements
     cited:
     - path: us/guidance/cms/cib/2025-12-08
-      references: 4
+      references: 1
       part: Work requirements
+    - path: us/guidance/cms/cib/2025-12-08/page-5
+      references: 1
+      part: Work requirements
+    - path: us/guidance/cms/cib/2025-12-08/page-6
+      references: 1
+      part: Household and eligibility
+    - path: us/guidance/cms/cib/2025-12-08/page-7
+      references: 1
+      part: Household and eligibility
   - key: us/guidance/cms/cib/2025-12-09
     name: CMCS Informational Bulletin, December 9, 2025
     layer: federal
@@ -159,7 +168,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/cib/2025-12-09
+    - path: us/guidance/cms/cib/2025-12-09/page-3
       references: 1
       part: Household and eligibility
   - key: us/guidance/cms/cib/2026-04-27
@@ -242,7 +251,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/macpro-implementation-guide/more-restrictive-requirements-1902f-209b
+    - path: us/guidance/cms/macpro-implementation-guide/more-restrictive-requirements-1902f-209b/page-3
       references: 1
       part: Household and eligibility
   - key: us/guidance/cms/medicaid-gov/chip-eligibility-enrollment
@@ -293,7 +302,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/sho/10-006
+    - path: us/guidance/cms/sho/10-006/page-3
       references: 1
       part: Household and eligibility
   - key: us/guidance/cms/sho/12-002
@@ -308,7 +317,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/sho/12-002
+    - path: us/guidance/cms/sho/12-002/page-1
       references: 1
       part: Household and eligibility
   - key: us/guidance/cms/sho/21-007
@@ -322,7 +331,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/sho/21-007
+    - path: us/guidance/cms/sho/21-007/page-17
       references: 1
       part: Household and eligibility
   - key: us/guidance/cms/sho/26-001
@@ -338,8 +347,17 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/guidance/cms/sho/26-001
-      references: 4
+    - path: us/guidance/cms/sho/26-001/page-10
+      references: 1
+      part: Household and eligibility
+    - path: us/guidance/cms/sho/26-001/page-3
+      references: 1
+      part: Household and eligibility
+    - path: us/guidance/cms/sho/26-001/page-5
+      references: 1
+      part: Household and eligibility
+    - path: us/guidance/cms/sho/26-001/page-6
+      references: 1
       part: Household and eligibility
   - key: us/guidance/hhs/aspe/poverty-guidelines/2026
     name: HHS Poverty Guidelines
@@ -462,7 +480,7 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us/policy/cms/medicaid-spa/la/la-14-04
+    - path: us/policy/cms/medicaid-spa/la/la-14-04/page-5
       references: 1
       part: Income
   - key: us/policy/cms/medicaid-spa/mt/mt-24-0002
@@ -476,7 +494,7 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us/policy/cms/medicaid-spa/mt/mt-24-0002
+    - path: us/policy/cms/medicaid-spa/mt/mt-24-0002/page-10
       references: 1
       part: Income
   - key: us/policy/cms/medicaid-spa/ri/ri-22-0024
@@ -490,8 +508,11 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us/policy/cms/medicaid-spa/ri/ri-22-0024
-      references: 2
+    - path: us/policy/cms/medicaid-spa/ri/ri-22-0024/page-11
+      references: 1
+      part: Household and eligibility
+    - path: us/policy/cms/medicaid-spa/ri/ri-22-0024/page-4
+      references: 1
       part: Household and eligibility
   - key: us/policy/cms/section-1115/ar/arkansas-works
     name: Arkansas Works (Medicaid.gov section 1115 demonstration page)
@@ -520,7 +541,7 @@ layers:
     scope: in
     part: Work requirements
     cited:
-    - path: us/policy/cms/section-1115/ar/arkansas-works-annual-report-2018
+    - path: us/policy/cms/section-1115/ar/arkansas-works-annual-report-2018/page-11
       references: 1
       part: Work requirements
   - key: us/policy/cms/section-1115/in/healthy-indiana-plan-approval-2023-03-21
@@ -549,8 +570,11 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us/policy/cms/section-1115/mi/healthy-michigan-waiver-amendment-request-2013-11-08
-      references: 2
+    - path: us/policy/cms/section-1115/mi/healthy-michigan-waiver-amendment-request-2013-11-08/page-13
+      references: 1
+      part: Income
+    - path: us/policy/cms/section-1115/mi/healthy-michigan-waiver-amendment-request-2013-11-08/page-8
+      references: 1
       part: Income
   - key: us/regulation/20/416/1163
     name: 20 CFR 416.1163
@@ -1412,8 +1436,11 @@ layers:
     scope: in
     part: Work requirements
     cited:
-    - path: us/statute/public-law/119-21
-      references: 2
+    - path: us/statute/public-law/119-21/page-238
+      references: 1
+      part: Benefit amount
+    - path: us/statute/public-law/119-21/page-242
+      references: 1
       part: Household and eligibility
   - key: https://aspe.hhs.gov/2015-poverty-guidelines
     name: 2015 Poverty Guidelines
@@ -44089,7 +44116,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-hi/regulation/har/17/1718
+    - path: us-hi/regulation/har/17/1718/page-3
       references: 1
       part: Household and eligibility
   full:
@@ -59607,7 +59634,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-mo/manual/dss/mhabd-appendix-j
+    - path: us-mo/manual/dss/mhabd-appendix-j/page-1
       references: 1
       part: Household and eligibility
   full:

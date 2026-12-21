@@ -207,7 +207,10 @@ layers:
     part: Income
     cited:
     - path: us/statute/public-law/113-186
-      references: 2
+      references: 1
+      part: Assets
+    - path: us/statute/public-law/113-186/page-9
+      references: 1
       part: Income
   - key: https://acf.gov/ocs/policy-guidance/liheap-im-2018-3-state-median-income-estimates-optional-use-fy-2018-and
     name: acf.gov/ocs/policy-guidance/liheap-im-2018-3-state-median-income-estimates-optional-use-fy
@@ -6846,9 +6849,24 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06
-      references: 6
+    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-17
+      references: 1
       part: Household and eligibility
+    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-21
+      references: 1
+      part: Income
+    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-22
+      references: 1
+      part: Deductions
+    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-34
+      references: 1
+      part: Household and eligibility
+    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-44
+      references: 1
+      part: Benefit amount
+    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-46
+      references: 1
+      part: Benefit amount
   - key: us-ma/policy/eec/ccdf/board-vote-improves-access-to-ccfa
     name: 'Massachusetts EEC news: Board of Early Education and Care vote improves access to child care financial
       assistance'
