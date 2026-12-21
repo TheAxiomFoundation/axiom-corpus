@@ -40,7 +40,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 157
-      state: 2317
+      state: 2311
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -56,7 +56,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 253
-      state: 4831
+      state: 4825
 layers:
 - jurisdiction: us
   screener:
@@ -10430,76 +10430,6 @@ layers:
     part: Income
 - jurisdiction: us-ar
   screener:
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0954ab2a-1066-40fc-aa88-6afd57a184fa&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=7gf5kkk&prid=408f4fea-f101-4bf2-8722-f2b4fb0ba181
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0954ab2a-1066-40fc-aa88-6afd57a184fa&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=7gf5kkk&prid=408f4fea-f101-4bf2-8722-f2b4fb0ba181
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0c84f906-26e9-4165-a0dd-735544d09e0b&nodeid=ABAAAFAACAAFAAY&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFAAY&level=5&haschildren=&populated=false&title=26-51-423.+Deductions+%E2%80%94+Expenses.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5W1G-MPN0-R03J-W33K-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0c84f906-26e9-4165-a0dd-735544d09e0b&nodeid=ABAAAFAACAAFAAY&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFAAY&level=5&haschildren=&populated=false&title=26-51-423.+Deductions+%E2%80%94+Expenses.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5W1G-MPN0-R03J-W33K-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=3e1a3c6b-c5c0-44fe-bf07-af695b4a53cc&nodeid=ABAAAFAACAAFABK&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABK&level=5&haschildren=&populated=false&title=26-51-437.+Miscellaneous+itemized+deductions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4P7-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=3e1a3c6b-c5c0-44fe-bf07-af695b4a53cc&nodeid=ABAAAFAACAAFABK&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABK&level=5&haschildren=&populated=false&title=26-51-437.+Miscellaneous+itemized+deductions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4P7-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8a0a4a46-62e0-41b6-8539-42452c3a9e46&nodeid=ABAAAFAACAAFABG&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABG&level=5&haschildren=&populated=false&title=26-51-430.+Deductions+%E2%80%94+Standard+deduction+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A649P-FBD0-R03K-54BT-00008-00&ecomp=7gf5kkk&prid=4b6d04eb-5f42-47a5-b744-f8596299a894
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8a0a4a46-62e0-41b6-8539-42452c3a9e46&nodeid=ABAAAFAACAAFABG&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABG&level=5&haschildren=&populated=false&title=26-51-430.+Deductions+%E2%80%94+Standard+deduction+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A649P-FBD0-R03K-54BT-00008-00&ecomp=7gf5kkk&prid=4b6d04eb-5f42-47a5-b744-f8596299a894
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=f2d18e4b-014e-4a5e-a816-20c21fc92ee8&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&indicator=true&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=f2d18e4b-014e-4a5e-a816-20c21fc92ee8&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&indicator=true&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-502/
-    name: codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-502/
-    layer: state
-    citation_path: null
-    source_url: https://codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-502/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-815.html
-    name: codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-815.html
-    layer: state
-    citation_path: null
-    source_url: https://codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-815.html
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: https://law.justia.com/codes/arkansas/2020/title-26/subtitle-5/chapter-51/subchapter-3/
     name: law.justia.com/codes/arkansas/2020/title-26/subtitle-5/chapter-51/subchapter-3/
     layer: state
@@ -10510,66 +10440,6 @@ layers:
     references: 1
     scope: in
     part: Deductions
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-2/section-26-51-201/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-2/section-26-51-20
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-2/section-26-51-201/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-301/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-30
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-301/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-307/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-30
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-307/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-4/section-26-51-404/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-4/section-26-51-40
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-4/section-26-51-404/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-501/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-50
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-501/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-503/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-50
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-503/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-ar/form/dfa/ty2025/ar1000d
     name: AR1000D Arkansas Capital Gains and Losses (2025)
     layer: state
@@ -10683,6 +10553,174 @@ layers:
     - path: us-ar/guidance/general-assembly/bill-information/2026s1-hb1001
       references: 1
       part: Rates
+  - key: us-ar/statute/26-51-201
+    name: 26-51-201. Individuals, trusts, and estates — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-201
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Rates
+    cited:
+    - path: us-ar/statute/26-51-201
+      references: 1
+      part: Rates
+  - key: us-ar/statute/26-51-301
+    name: 26-51-301. Individuals exempt from taxation or qualifying for low-income tax credit — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-301
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Rates
+    cited:
+    - path: us-ar/statute/26-51-301
+      references: 1
+      part: Rates
+  - key: us-ar/statute/26-51-307
+    name: 26-51-307. Retirement or disability benefits — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-307
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ar/statute/26-51-307
+      references: 1
+      part: Deductions
+  - key: us-ar/statute/26-51-404
+    name: 26-51-404. Gross income generally.
+    layer: state
+    citation_path: us-ar/statute/26-51-404
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ar/statute/26-51-404
+      references: 1
+      part: Income
+  - key: us-ar/statute/26-51-423
+    name: 26-51-423. Deductions — Expenses.
+    layer: state
+    citation_path: us-ar/statute/26-51-423
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ar/statute/26-51-423
+      references: 1
+      part: Deductions
+  - key: us-ar/statute/26-51-430
+    name: 26-51-430. Deductions — Standard deduction — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-430
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ar/statute/26-51-430
+      references: 1
+      part: Deductions
+  - key: us-ar/statute/26-51-437
+    name: 26-51-437. Miscellaneous itemized deductions — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-437
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ar/statute/26-51-437
+      references: 1
+      part: Deductions
+  - key: us-ar/statute/26-51-447
+    name: 26-51-447. Deductions — Tuition to postsecondary educational institutions — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-447
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ar/statute/26-51-447
+      references: 2
+      part: Deductions
+  - key: us-ar/statute/26-51-501
+    name: 26-51-501. Personal tax credits — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-501
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ar/statute/26-51-501
+      references: 1
+      part: Credits
+  - key: us-ar/statute/26-51-502
+    name: 26-51-502. Household and dependent care services — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-502
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ar/statute/26-51-502
+      references: 1
+      part: Credits
+  - key: us-ar/statute/26-51-503
+    name: 26-51-503. Support of child with developmental disability — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-503
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ar/statute/26-51-503
+      references: 1
+      part: Credits
+  - key: us-ar/statute/26-51-815
+    name: 26-51-815. Computing capital gains and losses — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-815
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ar/statute/26-51-815
+      references: 1
+      part: Income
   - key: us-ar/statute/bills/2026s1
     name: us-ar/statute/bills/2026s1
     layer: state
@@ -11482,129 +11520,12 @@ layers:
     reason: 'Back-year table: not current law'
     part: Rates
   full:
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0954ab2a-1066-40fc-aa88-6afd57a184fa&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=7gf5kkk&prid=408f4fea-f101-4bf2-8722-f2b4fb0ba181
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0954ab2a-1066-40fc-aa88-6afd57a184fa&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=7gf5kkk&prid=408f4fea-f101-4bf2-8722-f2b4fb0ba181
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0c84f906-26e9-4165-a0dd-735544d09e0b&nodeid=ABAAAFAACAAFAAY&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFAAY&level=5&haschildren=&populated=false&title=26-51-423.+Deductions+%E2%80%94+Expenses.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5W1G-MPN0-R03J-W33K-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0c84f906-26e9-4165-a0dd-735544d09e0b&nodeid=ABAAAFAACAAFAAY&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFAAY&level=5&haschildren=&populated=false&title=26-51-423.+Deductions+%E2%80%94+Expenses.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5W1G-MPN0-R03J-W33K-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=3e1a3c6b-c5c0-44fe-bf07-af695b4a53cc&nodeid=ABAAAFAACAAFABK&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABK&level=5&haschildren=&populated=false&title=26-51-437.+Miscellaneous+itemized+deductions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4P7-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=3e1a3c6b-c5c0-44fe-bf07-af695b4a53cc&nodeid=ABAAAFAACAAFABK&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABK&level=5&haschildren=&populated=false&title=26-51-437.+Miscellaneous+itemized+deductions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4P7-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8a0a4a46-62e0-41b6-8539-42452c3a9e46&nodeid=ABAAAFAACAAFABG&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABG&level=5&haschildren=&populated=false&title=26-51-430.+Deductions+%E2%80%94+Standard+deduction+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A649P-FBD0-R03K-54BT-00008-00&ecomp=7gf5kkk&prid=4b6d04eb-5f42-47a5-b744-f8596299a894
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=8a0a4a46-62e0-41b6-8539-42452c3a9e46&nodeid=ABAAAFAACAAFABG&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABG&level=5&haschildren=&populated=false&title=26-51-430.+Deductions+%E2%80%94+Standard+deduction+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A649P-FBD0-R03K-54BT-00008-00&ecomp=7gf5kkk&prid=4b6d04eb-5f42-47a5-b744-f8596299a894
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=f2d18e4b-014e-4a5e-a816-20c21fc92ee8&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&indicator=true&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=f2d18e4b-014e-4a5e-a816-20c21fc92ee8&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&indicator=true&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=bgf5kkk&prid=0e852b49-2c9b-4c19-b9ae-e52267babbe1
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-502/
-    name: codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-502/
-    layer: state
-    citation_path: null
-    source_url: https://codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-502/
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-815.html
-    name: codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-815.html
-    layer: state
-    citation_path: null
-    source_url: https://codes.findlaw.com/ar/title-26-taxation/ar-code-sect-26-51-815.html
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: https://law.justia.com/codes/arkansas/2020/title-26/subtitle-5/chapter-51/subchapter-3/
     name: law.justia.com/codes/arkansas/2020/title-26/subtitle-5/chapter-51/subchapter-3/
     layer: state
     citation_path: null
     source_url: https://law.justia.com/codes/arkansas/2020/title-26/subtitle-5/chapter-51/subchapter-3/
     part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-2/section-26-51-201/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-2/section-26-51-20
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-2/section-26-51-201/
-    part: Rates
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-301/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-30
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-301/
-    part: Rates
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-307/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-30
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-3/section-26-51-307/
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-4/section-26-51-404/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-4/section-26-51-40
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-4/section-26-51-404/
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-501/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-50
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-501/
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-503/
-    name: law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-50
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/arkansas/title-26/subtitle-5/chapter-51/subchapter-5/section-26-51-503/
-    part: Credits
     sources:
     - screener
     scope: in
@@ -11688,6 +11609,115 @@ layers:
     sources:
     - screener
     - manifests/us-ar-income-tax-w6-guidance.yaml
+    scope: in
+  - key: us-ar/statute/26-51-201
+    name: 26-51-201. Individuals, trusts, and estates — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-201
+    source_url: null
+    part: Rates
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-301
+    name: 26-51-301. Individuals exempt from taxation or qualifying for low-income tax credit — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-301
+    source_url: null
+    part: Rates
+    sources:
+    - screener
+    - manifests/us-ar-tier1-state-lexis-public-access-statute-2026-12-20.yaml
+    scope: in
+  - key: us-ar/statute/26-51-307
+    name: 26-51-307. Retirement or disability benefits — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-307
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-404
+    name: 26-51-404. Gross income generally.
+    layer: state
+    citation_path: us-ar/statute/26-51-404
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-423
+    name: 26-51-423. Deductions — Expenses.
+    layer: state
+    citation_path: us-ar/statute/26-51-423
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-430
+    name: 26-51-430. Deductions — Standard deduction — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-430
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-437
+    name: 26-51-437. Miscellaneous itemized deductions — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-437
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-447
+    name: 26-51-447. Deductions — Tuition to postsecondary educational institutions — Definition.
+    layer: state
+    citation_path: us-ar/statute/26-51-447
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-501
+    name: 26-51-501. Personal tax credits — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-501
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-502
+    name: 26-51-502. Household and dependent care services — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-502
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-503
+    name: 26-51-503. Support of child with developmental disability — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-503
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-ar/statute/26-51-815
+    name: 26-51-815. Computing capital gains and losses — Definitions.
+    layer: state
+    citation_path: us-ar/statute/26-51-815
+    source_url: null
+    part: Income
+    sources:
+    - screener
     scope: in
   - key: us-ar/statute/bills/2026s1
     name: us-ar/statute/bills/2026s1
@@ -19171,16 +19201,6 @@ layers:
     part: Other
 - jurisdiction: us-ga
   screener:
-  - key: https://law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27-1/
-    name: law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27-1/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27-1/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-ga/form/it-511/2025
     name: 2025 IT-511 Individual Income Tax Booklet
     layer: state
@@ -19307,6 +19327,20 @@ layers:
     - path: us-ga/statute/48/48-7-27
       references: 5
       part: Deductions
+  - key: us-ga/statute/48/48-7-27.1
+    name: 48-7-27.1. Tax credits for individuals electing to itemize nonbusiness deductions.
+    layer: state
+    citation_path: us-ga/statute/48/48-7-27.1
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ga/statute/48/48-7-27.1
+      references: 1
+      part: Credits
   - key: us-ga/statute/48/48-7-29.10
     name: us-ga/statute/48/48-7-29.10
     layer: state
@@ -19478,15 +19512,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Deductions
   full:
-  - key: https://law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27-1/
-    name: law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27-1/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/georgia/title-48/chapter-7/article-2/section-48-7-27-1/
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-ga/form/it-511/2025
     name: 2025 IT-511 Individual Income Tax Booklet
     layer: state
@@ -19570,6 +19595,15 @@ layers:
     citation_path: us-ga/statute/48/48-7-27
     source_url: null
     part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ga/statute/48/48-7-27.1
+    name: 48-7-27.1. Tax credits for individuals electing to itemize nonbusiness deductions.
+    layer: state
+    citation_path: us-ga/statute/48/48-7-27.1
+    source_url: null
+    part: Credits
     sources:
     - screener
     scope: in
@@ -42574,106 +42608,6 @@ layers:
     part: Rates
 - jurisdiction: us-ms
   screener:
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=64d1b349-1e6e-47a6-a6f5-cdaa9a3fc78f&nodeid=AAPAAFAABAAP&nodepath=%2FROOT%2FAAP%2FAAPAAF%2FAAPAAFAAB%2FAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=1ae106b3-6378-4ac5-8291-6c5f714f357c
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=64d1b349-1e6e-47a6-a6f5-cdaa9a3fc78f&nodeid=AAPAAFAABAAP&nodepath=%2FROOT%2FAAP%2FAAPAAF%2FAAPAAFAAB%2FAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=1ae106b3-6378-4ac5-8291-6c5f714f357c
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7a1c7bb2-7110-478b-aa87-7a0f540809eb&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A67NM-4K73-CGX8-048B-00008-00&pdcontentcomponentid=234190&pdteaserkey=sr0&pditab=allpods&ecomp=8s65kkk&earg=sr0&prid=e8257a64-6769-47fa-91b1-982d7b418151
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7a1c7bb2-7110-478b-aa87-7a0f540809eb&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A67NM-4K73-CGX8-048B-00008-00&pdcontentcomponentid=234190&pdteaserkey=sr0&pditab=allpods&ecomp=8s65kkk&earg=sr0&prid=e8257a64-6769-47fa-91b1-982d7b418151
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=adb5f365-0449-4d49-80f0-22673c0d0165&nodeid=AAPAAFAABAAP&nodepath=%2fROOT%2fAAP%2fAAPAAF%2fAAPAAFAAB%2fAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2fshared%2fdocument%2fstatutes-legislation%2furn%3acontentItem%3a8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=e1d2bafd-2018-44e8-a4fc-e9e2b08a4daa
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=adb5f365-0449-4d49-80f0-22673c0d0165&nodeid=AAPAAFAABAAP&nodepath=%2fROOT%2fAAP%2fAAPAAF%2fAAPAAFAAB%2fAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2fshared%2fdocument%2fstatutes-legislation%2furn%3acontentItem%3a8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=e1d2bafd-2018-44e8-a4fc-e9e2b08a4daa
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e1d2bafd-2018-44e8-a4fc-e9e2b08a4daa&nodeid=AAPAAFAABAAP&nodepath=%2FROOT%2FAAP%2FAAPAAF%2FAAPAAFAAB%2FAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=1ae106b3-6378-4ac5-8291-6c5f714f357c
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e1d2bafd-2018-44e8-a4fc-e9e2b08a4daa&nodeid=AAPAAFAABAAP&nodepath=%2FROOT%2FAAP%2FAAPAAF%2FAAPAAFAAB%2FAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=1ae106b3-6378-4ac5-8291-6c5f714f357c
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-15/
-    name: law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-15/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-15/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-18/
-    name: law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-18/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-18/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-22-39/
-    name: law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-22-39/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-22-39/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-15/
-    name: law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-15/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-15/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-17/
-    name: law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-17/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-17/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-21/
-    name: law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-21/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-21/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: us-ms/form/dor/ty2025/form-80-100-instructions
     name: Form 80-100, Mississippi Individual Income Tax Instructions (2025)
     layer: state
@@ -42716,6 +42650,79 @@ layers:
     - path: us-ms/regulation/title-35/part-iii/35.III.12.01
       references: 1
       part: Deductions
+  - key: us-ms/statute/27-7-15
+    name: § 27-7-15. Gross income defined.
+    layer: state
+    citation_path: us-ms/statute/27-7-15
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Income
+    cited:
+    - path: us-ms/statute/27-7-15
+      references: 2
+      part: Income
+  - key: us-ms/statute/27-7-17
+    name: § 27-7-17. Deductions allowed.
+    layer: state
+    citation_path: us-ms/statute/27-7-17
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ms/statute/27-7-17
+      references: 2
+      part: Deductions
+  - key: us-ms/statute/27-7-18
+    name: § 27-7-18. Adjustments to gross income; alimony payments; unreimbursed moving expenses; payments for medical
+      insurance by self-employed individuals; contributions to MACS program account; unreimbursed expenses related
+      to donation of organ by living donor.
+    layer: state
+    citation_path: us-ms/statute/27-7-18
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ms/statute/27-7-18
+      references: 1
+      part: Income
+  - key: us-ms/statute/27-7-21
+    name: § 27-7-21. Exemptions allowed.
+    layer: state
+    citation_path: us-ms/statute/27-7-21
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 4
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ms/statute/27-7-21
+      references: 4
+      part: Deductions
+  - key: us-ms/statute/27-7-22.39
+    name: § 27-7-22.39. Income tax credit for voluntary cash contributions to qualifying charitable organizations;
+      separate income tax credit for voluntary cash contributions to qualifying foster care charitable organizations.
+    layer: state
+    citation_path: us-ms/statute/27-7-22.39
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ms/statute/27-7-22.39
+      references: 1
+      part: Credits
   - key: us-ms/statute/27-7-5
     name: us-ms/statute/27-7-5
     layer: state
@@ -42837,96 +42844,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Deductions
   full:
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=64d1b349-1e6e-47a6-a6f5-cdaa9a3fc78f&nodeid=AAPAAFAABAAP&nodepath=%2FROOT%2FAAP%2FAAPAAF%2FAAPAAFAAB%2FAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=1ae106b3-6378-4ac5-8291-6c5f714f357c
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=64d1b349-1e6e-47a6-a6f5-cdaa9a3fc78f&nodeid=AAPAAFAABAAP&nodepath=%2FROOT%2FAAP%2FAAPAAF%2FAAPAAFAAB%2FAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=1ae106b3-6378-4ac5-8291-6c5f714f357c
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7a1c7bb2-7110-478b-aa87-7a0f540809eb&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A67NM-4K73-CGX8-048B-00008-00&pdcontentcomponentid=234190&pdteaserkey=sr0&pditab=allpods&ecomp=8s65kkk&earg=sr0&prid=e8257a64-6769-47fa-91b1-982d7b418151
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=7a1c7bb2-7110-478b-aa87-7a0f540809eb&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A67NM-4K73-CGX8-048B-00008-00&pdcontentcomponentid=234190&pdteaserkey=sr0&pditab=allpods&ecomp=8s65kkk&earg=sr0&prid=e8257a64-6769-47fa-91b1-982d7b418151
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=adb5f365-0449-4d49-80f0-22673c0d0165&nodeid=AAPAAFAABAAP&nodepath=%2fROOT%2fAAP%2fAAPAAF%2fAAPAAFAAB%2fAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2fshared%2fdocument%2fstatutes-legislation%2furn%3acontentItem%3a8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=e1d2bafd-2018-44e8-a4fc-e9e2b08a4daa
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=adb5f365-0449-4d49-80f0-22673c0d0165&nodeid=AAPAAFAABAAP&nodepath=%2fROOT%2fAAP%2fAAPAAF%2fAAPAAFAAB%2fAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2fshared%2fdocument%2fstatutes-legislation%2furn%3acontentItem%3a8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=e1d2bafd-2018-44e8-a4fc-e9e2b08a4daa
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e1d2bafd-2018-44e8-a4fc-e9e2b08a4daa&nodeid=AAPAAFAABAAP&nodepath=%2FROOT%2FAAP%2FAAPAAF%2FAAPAAFAAB%2FAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=1ae106b3-6378-4ac5-8291-6c5f714f357c
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=e1d2bafd-2018-44e8-a4fc-e9e2b08a4daa&nodeid=AAPAAFAABAAP&nodepath=%2FROOT%2FAAP%2FAAPAAF%2FAAPAAFAAB%2FAAPAAFAABAAP&level=4&haschildren=&populated=false&title=%C2%A7+27-7-21.+Exemptions+allowed.&config=00JABhZDIzMTViZS04NjcxLTQ1MDItOTllOS03MDg0ZTQxYzU4ZTQKAFBvZENhdGFsb2f8inKxYiqNVSihJeNKRlUp&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00&ecomp=8gf5kkk&prid=1ae106b3-6378-4ac5-8291-6c5f714f357c
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-15/
-    name: law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-15/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-15/
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-18/
-    name: law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-18/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-18/
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-22-39/
-    name: law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-22-39/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/2020/title-27/chapter-7/article-1/section-27-7-22-39/
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-15/
-    name: law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-15/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-15/
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-17/
-    name: law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-17/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-17/
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-21/
-    name: law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-21/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/mississippi/title-27/chapter-7/article-1/section-27-7-21/
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: us-ms/form/dor/ty2025/form-80-100-instructions
     name: Form 80-100, Mississippi Individual Income Tax Instructions (2025)
     layer: state
@@ -42956,6 +42873,55 @@ layers:
     sources:
     - screener
     - manifests/us-ms-income-tax-regulations.yaml
+    scope: in
+  - key: us-ms/statute/27-7-15
+    name: § 27-7-15. Gross income defined.
+    layer: state
+    citation_path: us-ms/statute/27-7-15
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ms/statute/27-7-17
+    name: § 27-7-17. Deductions allowed.
+    layer: state
+    citation_path: us-ms/statute/27-7-17
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ms/statute/27-7-18
+    name: § 27-7-18. Adjustments to gross income; alimony payments; unreimbursed moving expenses; payments for medical
+      insurance by self-employed individuals; contributions to MACS program account; unreimbursed expenses related
+      to donation of organ by living donor.
+    layer: state
+    citation_path: us-ms/statute/27-7-18
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ms/statute/27-7-21
+    name: § 27-7-21. Exemptions allowed.
+    layer: state
+    citation_path: us-ms/statute/27-7-21
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ms/statute/27-7-22.39
+    name: § 27-7-22.39. Income tax credit for voluntary cash contributions to qualifying charitable organizations;
+      separate income tax credit for voluntary cash contributions to qualifying foster care charitable organizations.
+    layer: state
+    citation_path: us-ms/statute/27-7-22.39
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    - manifests/us-ms-tier1-state-lexis-public-access-statute-2026-12-20.yaml
     scope: in
   - key: us-ms/statute/27-7-5
     name: us-ms/statute/27-7-5
@@ -49712,16 +49678,6 @@ layers:
     part: Other
 - jurisdiction: us-nj
   screener:
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=966a819a-8e99-448f-b684-70a92ee2676c&nodeid=ABAABRAADAAF&nodepath=%2FROOT%2FABA%2FABAABR%2FABAABRAAD%2FABAABRAADAAF&level=4&haschildren=&populated=false&title=%C2%A7+18%3A35-2.5+Pensions+and+annuities&indicator=true&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PWB1-F81W-24W7-00008-00&ecomp=bgf5kkk&prid=e044fb5e-04b8-44f6-bd16-37c5ae1dd458
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=966a819a-8e99-448f-b684-70a92ee2676c&nodeid=ABAABRAADAAF&nodepath=%2FROOT%2FABA%2FABAABR%2FABAABRAAD%2FABAABRAADAAF&level=4&haschildren=&populated=false&title=%C2%A7+18%3A35-2.5+Pensions+and+annuities&indicator=true&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PWB1-F81W-24W7-00008-00&ecomp=bgf5kkk&prid=e044fb5e-04b8-44f6-bd16-37c5ae1dd458
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-18-35-2-9
     name: law.cornell.edu/regulations/new-jersey/N-J-A-C-18-35-2-9
     layer: state
@@ -49896,6 +49852,20 @@ layers:
     - path: us-nj/guidance/treasury/staynj
       references: 2
       part: Credits
+  - key: us-nj/regulation/njac-18-35/18-35-2.5
+    name: § 18:35-2.5 Pensions and annuities
+    layer: state
+    citation_path: us-nj/regulation/njac-18-35/18-35-2.5
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-nj/regulation/njac-18-35/18-35-2.5
+      references: 1
+      part: Deductions
   - key: us-nj/statute/54:8a-36
     name: us-nj/statute/54:8a-36
     layer: state
@@ -50207,15 +50177,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=966a819a-8e99-448f-b684-70a92ee2676c&nodeid=ABAABRAADAAF&nodepath=%2FROOT%2FABA%2FABAABR%2FABAABRAAD%2FABAABRAADAAF&level=4&haschildren=&populated=false&title=%C2%A7+18%3A35-2.5+Pensions+and+annuities&indicator=true&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PWB1-F81W-24W7-00008-00&ecomp=bgf5kkk&prid=e044fb5e-04b8-44f6-bd16-37c5ae1dd458
-    name: advance.lexis.com/documentpage/
-    layer: state
-    citation_path: null
-    source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=966a819a-8e99-448f-b684-70a92ee2676c&nodeid=ABAABRAADAAF&nodepath=%2FROOT%2FABA%2FABAABR%2FABAABRAAD%2FABAABRAADAAF&level=4&haschildren=&populated=false&title=%C2%A7+18%3A35-2.5+Pensions+and+annuities&indicator=true&config=00JAA1YTg5OGJlYi04MTI4LTRlNjQtYTc4Yi03NTQxN2E5NmE0ZjQKAFBvZENhdGFsb2ftaXPxZTR7bRPtX1Jok9kz&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PWB1-F81W-24W7-00008-00&ecomp=bgf5kkk&prid=e044fb5e-04b8-44f6-bd16-37c5ae1dd458
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-18-35-2-9
     name: law.cornell.edu/regulations/new-jersey/N-J-A-C-18-35-2-9
     layer: state
@@ -50340,6 +50301,15 @@ layers:
     citation_path: us-nj/guidance/treasury/staynj
     source_url: null
     part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-nj/regulation/njac-18-35/18-35-2.5
+    name: § 18:35-2.5 Pensions and annuities
+    layer: state
+    citation_path: us-nj/regulation/njac-18-35/18-35-2.5
+    source_url: null
+    part: Deductions
     sources:
     - screener
     scope: in

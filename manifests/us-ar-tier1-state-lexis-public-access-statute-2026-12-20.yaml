@@ -1,0 +1,298 @@
+# Arkansas Code of 1987 Annotated: the sections PolicyEngine cites, read from the state's free public-access site.
+# The legislature links its code to this LexisNexis site (https://www.arkleg.state.ar.us/); the user accepted it as the
+# official source for these rows on 2026-12-20 ("state lexis is ok for now").
+#
+# Capture: advance.lexis.com answers unattended clients with a robot check, so no HTTP fetch
+# works. The person accepted the public-access terms and solved the first-document robot check
+# in the Claude desktop in-app browser; Claude then opened each section there. A script in the
+# page read the rendered section text (innerText of section#document, navigation links,
+# buttons and the Lexis copyright footer removed) and wrote it as one <h2>/<p> line per block,
+# so the saved file is a faithful text rendering, not the byte-for-byte served HTML. The
+# sha256 of each file was computed in the page and checked again on disk.
+# No browser impersonation was used.
+#
+# local_path is relative to this file and names the retained copy where the corpus locks it
+# (sources/<scope>/official-documents/), so `corpus fetch` supplies it on any machine. Rows
+# record source_url, the Lexis document address; it opens only inside a public-access session
+# started from metadata.public_access_entry_url. A provenance sidecar per file sits in
+# provenance/. The scope date 2026-12-20 is the capture date (9:47-10:01pm EST).
+#
+# Version is set on the command line; this key is documentation only:
+version: 2026-12-20-tier1-state-lexis-public-access
+documents:
+- source_id: us-ar-26-51-201-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-201
+  title: 26-51-201. Individuals, trusts, and estates — Definition.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6JP7-Y9G0-R03M-Y2K4-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-201-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:6JP7-Y9G0-R03M-Y2K4-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-201
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 907c0470ffe42837708ae6791f6437b0b1f862cab739452a726c0c13ca705890
+    captured_at: '2026-12-21T02:58:08Z'
+- source_id: us-ar-26-51-301-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-301
+  title: 26-51-301. Individuals exempt from taxation or qualifying for low-income tax credit — Definitions.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVN-YT90-R03K-V3VY-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-301-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:4WVN-YT90-R03K-V3VY-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-301
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 66d9025cc3106ecde5dcd6c6bdbf9cb6f5187a9a01abe4236c0979f0e54cbed5
+    captured_at: '2026-12-21T02:58:46Z'
+- source_id: us-ar-26-51-307-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-307
+  title: 26-51-307. Retirement or disability benefits — Definition.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FP3-63S0-R03K-4420-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-307-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:6FP3-63S0-R03K-4420-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-307
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 0ef2ac84465cc017b46020ac4c687274266d97bb34f9702bcaaf8489d789b3fa
+    captured_at: '2026-12-21T02:59:20Z'
+- source_id: us-ar-26-51-404-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-404
+  title: 26-51-404. Gross income generally.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A62PC-RSG0-R03J-N4PC-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-404-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:62PC-RSG0-R03J-N4PC-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-404
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 4b29dbe0bd118345dd35e430f1c39c0ec0f65fc8c201fd001b7d74fd6414bade
+    captured_at: '2026-12-21T02:59:55Z'
+- source_id: us-ar-26-51-423-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-423
+  title: 26-51-423. Deductions — Expenses.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FP9-PTJ0-R03K-V000-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-423-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:6FP9-PTJ0-R03K-V000-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-423
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: c15c634965fbde015261d3273616fcd47c88a908b535f2780bcfadb6f9128bdc
+    captured_at: '2026-12-21T02:55:15Z'
+- source_id: us-ar-26-51-430-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-430
+  title: 26-51-430. Deductions — Standard deduction — Definition.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A649P-FBD0-R03K-54BT-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-430-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:649P-FBD0-R03K-54BT-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-430
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 49f052668a714627abeea3ff0f15c13ce2341855f4f70e40d4affcb18c6b052f
+    captured_at: '2026-12-21T02:56:22Z'
+- source_id: us-ar-26-51-437-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-437
+  title: 26-51-437. Miscellaneous itemized deductions — Definition.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6FP9-R210-R03M-1001-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-437-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:6FP9-R210-R03M-1001-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-437
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: ceb7f2fdd227ed025d014782c97e2cb8254c3a6c6486810df9779737ace8e860
+    captured_at: '2026-12-21T02:55:49Z'
+- source_id: us-ar-26-51-447-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-447
+  title: 26-51-447. Deductions — Tuition to postsecondary educational institutions — Definition.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-447-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:4WVP-0VS0-R03J-S4PK-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-447
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 874852d5914809e6caa2b3644c8ab9655853d0d1c24addc9e1bb62641527ae5c
+    captured_at: '2026-12-21T02:54:16Z'
+- source_id: us-ar-26-51-501-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-501
+  title: 26-51-501. Personal tax credits — Definitions.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6G24-10R0-R03K-P3S9-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-501-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:6G24-10R0-R03K-P3S9-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-501
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 68d8f8719162df7494ddd9e676b0318e22f83f49b259ae47e77851cfdfb240c5
+    captured_at: '2026-12-21T03:00:31Z'
+- source_id: us-ar-26-51-502-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-502
+  title: 26-51-502. Household and dependent care services — Definitions.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4R0-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-502-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:4WVP-0VS0-R03J-S4R0-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-502
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: ac695c66540ed0dcdbf061734fb37eeff01ead37b36c3da1391991fde58ee08e
+    captured_at: '2026-12-21T02:56:56Z'
+- source_id: us-ar-26-51-503-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-503
+  title: 26-51-503. Support of child with developmental disability — Definitions.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A67WT-WP30-R03K-8313-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-503-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:67WT-WP30-R03K-8313-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-503
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: bcbb81378eab79bba725c5ff7412b2e9a010e91999ea6716220e44ea42f551f7
+    captured_at: '2026-12-21T03:01:09Z'
+- source_id: us-ar-26-51-815-lexis-public-access
+  jurisdiction: us-ar
+  document_class: statute
+  citation_path: us-ar/statute/26-51-815
+  title: 26-51-815. Computing capital gains and losses — Definitions.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A5935-80Y0-R03N-0556-00008-00
+  local_path: ../data/corpus/sources/us-ar/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ar-26-51-815-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Code of 1987 Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.arkleg.state.ar.us/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/arcode/
+    lexis_document_urn: urn:contentItem:5935-80Y0-R03N-0556-00008-00
+    document_subtype: code_section
+    citation_label: A.C.A. § 26-51-815
+    program: state income tax
+    currency_statement: Current through the First Extraordinary Session, 2026, including revisions made
+      by the Bureau of Legislative Research under the direction of the Arkansas Code Revision Commission.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 8d09b8f971c5a9e1f674c7b4f63d4fddc92a8c9243c8fedf4e5c5f207b9260b8
+    captured_at: '2026-12-21T02:57:32Z'

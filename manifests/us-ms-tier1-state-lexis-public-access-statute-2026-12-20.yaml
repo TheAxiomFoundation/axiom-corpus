@@ -1,0 +1,157 @@
+# Mississippi Code of 1972: the sections PolicyEngine cites, read from the state's free public-access site.
+# The legislature links its code to this LexisNexis site (https://www.legislature.ms.gov/); the user accepted it as the
+# official source for these rows on 2026-12-20 ("state lexis is ok for now").
+#
+# Capture: advance.lexis.com answers unattended clients with a robot check, so no HTTP fetch
+# works. The person accepted the public-access terms and solved the first-document robot check
+# in the Claude desktop in-app browser; Claude then opened each section there. A script in the
+# page read the rendered section text (innerText of section#document, navigation links,
+# buttons and the Lexis copyright footer removed) and wrote it as one <h2>/<p> line per block,
+# so the saved file is a faithful text rendering, not the byte-for-byte served HTML. The
+# sha256 of each file was computed in the page and checked again on disk.
+# No browser impersonation was used.
+#
+# local_path is relative to this file and names the retained copy where the corpus locks it
+# (sources/<scope>/official-documents/), so `corpus fetch` supplies it on any machine. Rows
+# record source_url, the Lexis document address; it opens only inside a public-access session
+# started from metadata.public_access_entry_url. A provenance sidecar per file sits in
+# provenance/. The scope date 2026-12-20 is the capture date (9:47-10:01pm EST).
+#
+# Version is set on the command line; this key is documentation only:
+version: 2026-12-20-tier1-state-lexis-public-access
+documents:
+- source_id: us-ms-27-7-15-lexis-public-access
+  jurisdiction: us-ms
+  document_class: statute
+  citation_path: us-ms/statute/27-7-15
+  title: § 27-7-15. Gross income defined.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A651C-R2N3-CH1B-T29T-00008-00
+  local_path: ../data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-15-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Code of 1972, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.legislature.ms.gov/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/mscode/
+    lexis_document_urn: urn:contentItem:651C-R2N3-CH1B-T29T-00008-00
+    document_subtype: code_section
+    citation_label: Miss. Code Ann. § 27-7-15
+    program: state income tax
+    currency_statement: Current with legislation from the 2026 Regular and First Extraordinary Sessions.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: b45d9ebe1b97a431b9d34efc9970c37d642cd72dfae752b2167e172f6fd46bdb
+    captured_at: '2026-12-21T02:50:14Z'
+- source_id: us-ms-27-7-17-lexis-public-access
+  jurisdiction: us-ms
+  document_class: statute
+  citation_path: us-ms/statute/27-7-17
+  title: § 27-7-17. Deductions allowed.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A67WJ-TWP3-GXF6-8472-00008-00
+  local_path: ../data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-17-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Code of 1972, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.legislature.ms.gov/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/mscode/
+    lexis_document_urn: urn:contentItem:67WJ-TWP3-GXF6-8472-00008-00
+    document_subtype: code_section
+    citation_label: Miss. Code Ann. § 27-7-17
+    program: state income tax
+    currency_statement: Current with legislation from the 2026 Regular and First Extraordinary Sessions.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 16297a545075547099560533e5c3b408ef3141205ee105f5f333ecff9772b241
+    captured_at: '2026-12-21T02:49:30Z'
+- source_id: us-ms-27-7-18-lexis-public-access
+  jurisdiction: us-ms
+  document_class: statute
+  citation_path: us-ms/statute/27-7-18
+  title: § 27-7-18. Adjustments to gross income; alimony payments; unreimbursed moving expenses; payments
+    for medical insurance by self-employed individuals; contributions to MACS program account; unreimbursed
+    expenses related to donation of organ by living donor.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8P6B-81N2-8T6X-73MV-00008-00
+  local_path: ../data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-18-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Code of 1972, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.legislature.ms.gov/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/mscode/
+    lexis_document_urn: urn:contentItem:8P6B-81N2-8T6X-73MV-00008-00
+    document_subtype: code_section
+    citation_label: Miss. Code Ann. § 27-7-18
+    program: state income tax
+    currency_statement: Current with legislation from the 2026 Regular and First Extraordinary Sessions.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: f1d51ef140e56f45bec6c4578f87bf8852311249563f1cb42c0c4ee2aed0a6e4
+    captured_at: '2026-12-21T02:47:37Z'
+- source_id: us-ms-27-7-21-lexis-public-access
+  jurisdiction: us-ms
+  document_class: statute
+  citation_path: us-ms/statute/27-7-21
+  title: § 27-7-21. Exemptions allowed.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A8V3T-78H2-D6RV-H4WK-00008-00
+  local_path: ../data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-21-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Code of 1972, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.legislature.ms.gov/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/mscode/
+    lexis_document_urn: urn:contentItem:8V3T-78H2-D6RV-H4WK-00008-00
+    document_subtype: code_section
+    citation_label: Miss. Code Ann. § 27-7-21
+    program: state income tax
+    currency_statement: Current with legislation from the 2026 Regular and First Extraordinary Sessions.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 592f1a7290c31b38f3cb8111b9fed669a037b90e0e2a159cdbcbd1c0bc077e6e
+    captured_at: '2026-12-21T02:50:56Z'
+- source_id: us-ms-27-7-22-39-lexis-public-access
+  jurisdiction: us-ms
+  document_class: statute
+  citation_path: us-ms/statute/27-7-22.39
+  title: § 27-7-22.39. Income tax credit for voluntary cash contributions to qualifying charitable organizations;
+    separate income tax credit for voluntary cash contributions to qualifying foster care charitable organizations.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A6BWT-5HB3-SBDV-2416-00008-00
+  local_path: ../data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-27-7-22-39-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Code of 1972, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.legislature.ms.gov/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/mscode/
+    lexis_document_urn: urn:contentItem:6BWT-5HB3-SBDV-2416-00008-00
+    document_subtype: code_section
+    citation_label: Miss. Code Ann. § 27-7-22.39
+    program: state income tax
+    currency_statement: Current with legislation from the 2026 Regular and First Extraordinary Sessions.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 082935d488f95164c9f3c6a413330f7a965831ddb7139d580631e0b809c46807
+    captured_at: '2026-12-21T02:48:52Z'
+- source_id: us-ms-43-17-1-lexis-public-access
+  jurisdiction: us-ms
+  document_class: statute
+  citation_path: us-ms/statute/43-17-1
+  title: § 43-17-1. Temporary Assistance for Needy Families Program.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A65NS-SN83-CGX8-046B-00008-00
+  local_path: ../data/corpus/sources/us-ms/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ms-43-17-1-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Code of 1972, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.legislature.ms.gov/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/mscode/
+    lexis_document_urn: urn:contentItem:65NS-SN83-CGX8-046B-00008-00
+    document_subtype: code_section
+    citation_label: Miss. Code Ann. § 43-17-1
+    program: TANF
+    currency_statement: Current with legislation from the 2026 Regular and First Extraordinary Sessions.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: 928fc70fc21e56ca5fb2b1daa53fbbd87062234ea3e6b12fb94b101bd53b7c14
+    captured_at: '2026-12-21T02:49:34Z'

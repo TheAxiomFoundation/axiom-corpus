@@ -1,0 +1,45 @@
+# New Jersey Administrative Code: the sections PolicyEngine cites, read from the state's free public-access site.
+# The legislature links its code to this LexisNexis site (https://www.nj.gov/oal/); the user accepted it as the
+# official source for these rows on 2026-12-20 ("state lexis is ok for now").
+#
+# Capture: advance.lexis.com answers unattended clients with a robot check, so no HTTP fetch
+# works. The person accepted the public-access terms and solved the first-document robot check
+# in the Claude desktop in-app browser; Claude then opened each section there. A script in the
+# page read the rendered section text (innerText of section#document, navigation links,
+# buttons and the Lexis copyright footer removed) and wrote it as one <h2>/<p> line per block,
+# so the saved file is a faithful text rendering, not the byte-for-byte served HTML. The
+# sha256 of each file was computed in the page and checked again on disk.
+# No browser impersonation was used.
+#
+# local_path is relative to this file and names the retained copy where the corpus locks it
+# (sources/<scope>/official-documents/), so `corpus fetch` supplies it on any machine. Rows
+# record source_url, the Lexis document address; it opens only inside a public-access session
+# started from metadata.public_access_entry_url. A provenance sidecar per file sits in
+# provenance/. The scope date 2026-12-20 is the capture date (9:47-10:01pm EST).
+#
+# Version is set on the command line; this key is documentation only:
+version: 2026-12-20-tier1-state-lexis-public-access
+documents:
+- source_id: us-nj-18-35-2-5-lexis-public-access
+  jurisdiction: us-nj
+  document_class: regulation
+  citation_path: us-nj/regulation/njac-18-35/18-35-2.5
+  title: § 18:35-2.5 Pensions and annuities
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fadministrative-codes%2Furn%3AcontentItem%3A5XKV-PWB1-F81W-24W7-00008-00
+  local_path: ../data/corpus/sources/us-nj/regulation/2026-12-20-tier1-state-lexis-public-access/official-documents/us-nj-18-35-2-5-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Administrative Code, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.nj.gov/oal/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/njcode/
+    lexis_document_urn: urn:contentItem:5XKV-PWB1-F81W-24W7-00008-00
+    document_subtype: regulation_section
+    citation_label: N.J.A.C. 18:35-2.5
+    program: state income tax
+    currency_statement: This file includes all Regulations adopted and published through the New Jersey
+      Register, Vol. 58 No. 23, December 7, 2026
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: c01392db4197c5dc8a93b77b8910d1e32dc9cbeece935c51b37c4de4f3c1c8bb
+    captured_at: '2026-12-21T02:53:18Z'

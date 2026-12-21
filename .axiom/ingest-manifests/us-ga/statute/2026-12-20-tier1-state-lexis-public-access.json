@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ga/statute/2026-12-20-tier1-state-lexis-public-access.json",
+      "sha256": "2977f49f763d1d3b08e6a54f1ddd851666f4c2fb5b4ecbb1cd41135ab2068977"
+    },
+    {
+      "path": "data/corpus/inventory/us-ga/statute/2026-12-20-tier1-state-lexis-public-access.json",
+      "sha256": "301006052956ff79536af1f246f13b896356331cf32e9898f776d78e174a5382"
+    },
+    {
+      "path": "data/corpus/provisions/us-ga/statute/2026-12-20-tier1-state-lexis-public-access.jsonl",
+      "sha256": "9e27b03416c11a52d5e2892485bb846c26c02f092d50c3d68a5a30f034af4bf3"
+    },
+    {
+      "path": "data/corpus/sources/us-ga/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ga-48-7-27-1-lexis-public-access.html",
+      "sha256": "0030a07de3be02d4cef9f255d9d5cf93a2bc02f52c0c7e7af9e29e95784521d7"
+    },
+    {
+      "path": "data/corpus/sources/us-ga/statute/2026-12-20-tier1-state-lexis-public-access/provenance/us-ga-48-7-27-1-lexis-public-access.html.json",
+      "sha256": "678dcf19ad442502f1203bf9471162b65948902d0163f05aad854590927bb017"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "42d3bd4cac1be5e608ad73477c3fb3eef27bf440",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-state-lexis-public-access --manifest manifests/us-ga-tier1-state-lexis-public-access-statute-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-21T03:05:00.352202+00:00",
+  "jurisdiction": "us-ga",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Zu2jvLkErZobEBc80dceAjbfXQ4PBOClXl52Oss5jCF2KUauFzYWJIWUSBJwaG7aNVa7QoRoHybahTMszC4mDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-state-lexis-public-access"
+}

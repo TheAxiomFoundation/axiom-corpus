@@ -1,0 +1,49 @@
+# Official Code of Georgia Annotated: the sections PolicyEngine cites, read from the state's free public-access site.
+# The legislature links its code to this LexisNexis site (https://www.legis.ga.gov/); the user accepted it as the
+# official source for these rows on 2026-12-20 ("state lexis is ok for now").
+#
+# Capture: advance.lexis.com answers unattended clients with a robot check, so no HTTP fetch
+# works. The person accepted the public-access terms and solved the first-document robot check
+# in the Claude desktop in-app browser; Claude then opened each section there. A script in the
+# page read the rendered section text (innerText of section#document, navigation links,
+# buttons and the Lexis copyright footer removed) and wrote it as one <h2>/<p> line per block,
+# so the saved file is a faithful text rendering, not the byte-for-byte served HTML. The
+# sha256 of each file was computed in the page and checked again on disk. The public-access
+# terms allow reuse of section numbers, captions, text and legislative history only, so the
+# Lexis editorial annotations (Annotations, Notes, Research References) after the History
+# block were cut from this file after capture; metadata.capture_sha256 is the hash before the
+# cut, and the provenance sidecar records both hashes.
+# No browser impersonation was used.
+#
+# local_path is relative to this file and names the retained copy where the corpus locks it
+# (sources/<scope>/official-documents/), so `corpus fetch` supplies it on any machine. Rows
+# record source_url, the Lexis document address; it opens only inside a public-access session
+# started from metadata.public_access_entry_url. A provenance sidecar per file sits in
+# provenance/. The scope date 2026-12-20 is the capture date (9:47-10:01pm EST).
+#
+# Version is set on the command line; this key is documentation only:
+version: 2026-12-20-tier1-state-lexis-public-access
+documents:
+- source_id: us-ga-48-7-27-1-lexis-public-access
+  jurisdiction: us-ga
+  document_class: statute
+  citation_path: us-ga/statute/48/48-7-27.1
+  title: 48-7-27.1. Tax credits for individuals electing to itemize nonbusiness deductions.
+  source_url: https://advance.lexis.com/documentpage/?pdmfid=1000516&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A686Y-XH93-CGX8-00NS-00008-00
+  local_path: ../data/corpus/sources/us-ga/statute/2026-12-20-tier1-state-lexis-public-access/official-documents/us-ga-48-7-27-1-lexis-public-access.html
+  source_format: html
+  expression_date: '2026-12-20'
+  metadata:
+    primary_source: true
+    source_authority: Official Code of Georgia Annotated, state public-access site maintained by LexisNexis
+    official_publisher_link: https://www.legis.ga.gov/
+    public_access_entry_url: http://www.lexisnexis.com/hottopics/gacode/
+    lexis_document_urn: urn:contentItem:686Y-XH93-CGX8-00NS-00008-00
+    document_subtype: code_section
+    citation_label: O.C.G.A. § 48-7-27.1
+    program: state income tax
+    currency_statement: Current through the 2026 Regular and Special Sessions of the General Assembly.
+    capture_method: in-app browser page-text capture (see manifest header)
+    capture_sha256: e3c50a9fd2ae5f9f3a87a43740260208938f6aecc17e1e4a4a6f1166f76ab035
+    stored_sha256: 0030a07de3be02d4cef9f255d9d5cf93a2bc02f52c0c7e7af9e29e95784521d7
+    captured_at: '2026-12-21T02:52:28Z'
