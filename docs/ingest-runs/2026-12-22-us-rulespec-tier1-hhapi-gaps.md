@@ -40,6 +40,10 @@ document root, so every parent is in the scope.
 - **The next cut drops the 04/02 pages** after those six modules move from pages to sections
   (#1095 has the page-to-section map,
   `data/corpus/migrations/us-ar/snap-policy-manual-pages-to-sections-2026-12-21-ar-snap-manual-sections.json`).
+- `content-check`: 1 finding, the `navigation_prefixed_body` of
+  `us-ar/manual/dhs/snap-nutrition-waiver/block-1` that the 04/02 scope already records; it is
+  recorded for the consolidated scope in `manifests/release-content-baseline.json`. The sections
+  have no finding.
 - **Queue:** `docs/ingest-runs/2026-12-22-ar-snap-page-units-queue-hold.txt` lists the 589 page
   units of the 04/02 policy manual that the encoding queue skips; the sections replace them as
   the units to encode.
