@@ -17,7 +17,7 @@ import zipfile
 from collections import Counter
 from collections.abc import Iterator, Sequence
 from copy import copy
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date
 from io import BytesIO, StringIO
 from json import dumps as json_dumps
@@ -206,7 +206,7 @@ class _DocumentBlock:
     kind: str
     ordinal: int
     heading: str | None
-    body: str
+    body: str | None  # None: a container row with no text of its own
     metadata: dict[str, Any]
 
 
@@ -1318,6 +1318,19 @@ def _extract_pdf_blocks(
         return _extract_single_block_pdf(content, extraction=extraction_config)
     if segmentation == "dated_sections":
         return _extract_dated_pdf_section_blocks(content, extraction=extraction_config)
+    if segmentation == "volume_part_sections":
+        # It reads drop_line_patterns only; the running header is its own setting.
+        ignored = [
+            key
+            for key in _SINGLE_BLOCK_PDF_FILTER_KEYS
+            if key not in _VOLUME_PART_PAGE_FILTER_KEYS and extraction_config.get(key) is not None
+        ]
+        if ignored:
+            raise ValueError(
+                "volume_part_sections reads no page filter but drop_line_patterns, "
+                f"so {', '.join(ignored)} would be ignored"
+            )
+        return _extract_volume_part_pdf_section_blocks(content, extraction=extraction_config)
     # The default per-page path emits every page and reads none of the page
     # filters, so refuse them rather than ignore them.
     page_filters = [
@@ -2416,6 +2429,9 @@ _SINGLE_BLOCK_PDF_FILTER_KEYS = (
     "drop_line_patterns",
     "page_header_patterns",
 )
+# ``volume_part_sections`` reads only these page filters; its running header
+# is its own setting (``part_header_pattern``).
+_VOLUME_PART_PAGE_FILTER_KEYS = ("drop_line_patterns",)
 # The PDF segmentations that read the page filters above, through
 # ``_filtered_pdf_styled_lines``. The default per-page segmentation rejects them.
 _PDF_PAGE_FILTER_SEGMENTATIONS = (
@@ -2643,6 +2659,707 @@ def _extract_dated_pdf_section_blocks(
             "dated_sections: a label opens more than one section: " + "; ".join(repeats)
         )
     return tuple(sections)
+
+
+_ROMAN_PAGE_RE = re.compile(r"[ivxlc]+")
+_DEFAULT_SECTION_LEVELS: tuple[dict[str, Any], ...] = (
+    {"label_pattern": r"(?P<label>[A-Z])\.", "title_upper": True},
+    {"label_pattern": r"(?P<label>\d{1,2})\.", "title_upper": False},
+)
+
+
+@dataclass(frozen=True)
+class _SectionLevel:
+    """One label level of ``volume_part_sections`` (``A.`` sections, ``1.`` subsections)."""
+
+    label_re: re.Pattern[str]
+    label_max_left: float
+    title_indent_min: float
+    title_indent_max: float
+    title_max_chars: int
+    title_upper: bool
+    long_title_re: re.Pattern[str] | None
+
+
+@dataclass
+class _PartUnit:
+    path: str
+    heading: str
+    unit_kind: str
+    kind: str = "section"
+    lines: list[str] = field(default_factory=list)
+    pages: list[int] = field(default_factory=list)
+    dates: list[str] = field(default_factory=list)
+    label: str | None = None
+
+    def add(self, text: str, page: int) -> None:
+        self.lines.append(text)
+        self.pages.append(page)
+
+    def touch(self, page: int, date_text: str | None) -> None:
+        if page not in self.pages:
+            self.pages.append(page)
+        if date_text and date_text not in self.dates:
+            self.dates.append(date_text)
+
+
+def _part_slug(prefix: str, value: str) -> str:
+    return f"{prefix}-{value.lower()}"
+
+
+def _volume_part_page_lines(page: Any, *, extraction: dict[str, Any]) -> list[_PdfLine]:
+    """A page's lines with their left edges, for ``volume_part_sections``.
+
+    A page with a text layer is read from the dict output, line by line, so
+    every line keeps its left edge (a short label such as ``3.`` printed more
+    than once on a page would lose it in ``_pdf_page_styled_lines``). A page
+    that OCR reads keeps the OCR lines, with no left edge.
+    """
+    text = page.get_text(
+        "text",
+        sort=bool(extraction.get("sort_text")),
+        flags=_pdf_text_flags(extraction, default=fitz.TEXTFLAGS_TEXT),
+    )
+    if extraction.get("force_ocr") or (
+        extraction.get("ocr") and _pdf_page_needs_ocr(page, str(text))
+    ):
+        return list(_pdf_page_styled_lines(page, extraction=extraction))
+    replacements = _text_replacements(extraction)
+    page_dict = page.get_text(
+        "dict",
+        sort=bool(extraction.get("sort_text")),
+        flags=_pdf_text_flags(extraction, default=fitz.TEXTFLAGS_DICT),
+    )
+    # (block number, top, line) in the order of the text stream.
+    placed: list[tuple[int, float, _PdfLine]] = []
+    for block_number, block in enumerate(page_dict.get("blocks", ())):
+        for line in block.get("lines", ()):
+            spans = line.get("spans", ())
+            first_span = next((span for span in spans if str(span.get("text", "")).strip()), None)
+            if first_span is None:
+                continue
+            line_text = _normalize_text(
+                _replace_text("".join(str(span.get("text", "")) for span in spans), replacements)
+            )
+            if line_text:
+                placed.append(
+                    (
+                        block_number,
+                        float(line.get("bbox", (0, 0, 0, 0))[1]),
+                        _PdfLine(
+                            line_text,
+                            int(first_span.get("flags", 0)),
+                            _pdf_line_extent(line),
+                            _pdf_line_left(line),
+                        ),
+                    )
+                )
+    # The footer (a ``drop_line_patterns`` line) ends the page. A text stream
+    # can give blocks after it (a table drawn last): put each such block before
+    # the first line above the footer that sits lower on the page.
+    footer_res = [
+        re.compile(str(pattern)) for pattern in extraction.get("drop_line_patterns") or ()
+    ]
+    footer = max(
+        (
+            index
+            for index, (_block, _top, line) in enumerate(placed)
+            if any(pattern.search(line.text) for pattern in footer_res)
+        ),
+        default=None,
+    )
+    if footer is not None and footer + 1 < len(placed):
+        ordered = placed[: footer + 1]
+        late = placed[footer + 1 :]
+        for block_number in dict.fromkeys(block for block, _top, _line in late):
+            group = [item for item in late if item[0] == block_number]
+            top = min(item[1] for item in group)
+            at = next(
+                (index for index, item in enumerate(ordered) if item[1] > top + 1),
+                len(ordered),
+            )
+            ordered[at:at] = group
+        placed = ordered
+    return [line for _block, _top, line in placed]
+
+
+def _extract_volume_part_pdf_section_blocks(
+    content: bytes, *, extraction: dict[str, Any]
+) -> tuple[_DocumentBlock, ...]:
+    """Cut a manual printed as Parts with lettered and numbered sections.
+
+    Some manuals (the Virginia SNAP Full Manual, Volume V) print a running
+    header on every page that names the Part (and the appendix) and the page:
+    ``10/24 VOLUME V, PART VII, APPENDIX II, PAGE 1``. Inside a Part, a
+    section opens with a label alone at the left margin (``A.``) and its
+    title indented beside it; a subsection does the same with a number
+    (``3.``). The manual's own cross-references use the same labels
+    ("Part VII.F.3").
+
+    ``part_header_pattern`` is searched in the joined first
+    ``part_header_max_lines`` lines of each page (default 6). It names the
+    groups ``page`` and optional ``part``, ``appendix``, ``date`` and ``title``.
+    When it matches, those first lines through the line that holds ``page``
+    are the page's running header: they are left out of every body, and
+    ``date`` is recorded per unit as ``printed_dates``. A page without the
+    header continues the zone of the page before it.
+
+    Units, in document order (each with ``metadata.unit_kind``):
+
+    - A header with no ``part``: one unit per run of pages with the same
+      ``title`` (``table-of-contents``, ``definitions``), ``front_matter``.
+    - ``part-<n>``: heading ``PART <n>`` and the header title; its body is the
+      Part's own contents pages (``page`` in roman numerals), ``contents``.
+    - ``part-<n>/<letter>`` and ``part-<n>/<letter>/<number>``: ``section``.
+      ``section_levels`` lists the label levels: a label line must fully match
+      ``label_pattern`` with its left edge below ``label_max_left`` (default
+      90); the next line is the title when its left edge lies from
+      ``title_min_left`` to ``title_max_left`` (default 95 to 130), it starts
+      with a capital, it is at most ``title_max_chars`` long (default 90) and
+      does not end with ``.``, ``,``, ``;`` or ``:``, and the line after it is
+      not another label of the same level. With ``title_upper: true`` the
+      title must be in capitals; capital lines right under it at the title
+      indent continue it. A label must be later than the one before it at its
+      level, and a Part's contents page that lists letters limits the letters
+      it may open. A section's text runs to the next label of its level or a
+      level above.
+    - ``part-<n>/appendix-<m>``: one unit per appendix, ``appendix``. A
+      header-less page whose first lines fully match
+      ``appendix_start_pattern`` (group ``appendix``) opens the next appendix
+      of the Part.
+    - ``table_page_parts`` maps a Part to a section letter: that Part's
+      header-less pages after its sections become one unit each,
+      ``part-<n>/<letter>/table-page-<k>``, ``table``, under a ``container``
+      row for the letter whose heading is the contents page's entry.
+    - ``form_parts`` lists Parts whose contents pages list forms (a line that
+      fully matches ``form_number_pattern``, group ``number``, then the name
+      and the printed page range). Each body page goes to the form whose range
+      holds the header's page number, else to the one listed form whose number
+      it prints, else to the form of the page before it; a header page at the
+      end of a form's range closes it. ``part-<n>/form-<number>``, ``form``.
+
+    Lines dropped by ``drop_line_patterns`` (searched) are left out. Lines
+    before the first unit are left out. Every printed line of a page is either
+    in a header, dropped, or in exactly one unit's body or heading.
+    """
+    header_raw = extraction.get("part_header_pattern")
+    if not isinstance(header_raw, str) or not header_raw:
+        raise ValueError("volume_part_sections extraction requires part_header_pattern")
+    header_re = re.compile(header_raw)
+    if "page" not in header_re.groupindex:
+        raise ValueError("part_header_pattern must name a 'page' group")
+    header_max_lines = _positive_int(
+        extraction.get("part_header_max_lines"),
+        key="part_header_max_lines",
+        default=6,
+        noun="line count",
+    )
+    drop_res = tuple(re.compile(str(item)) for item in extraction.get("drop_line_patterns", ()))
+    title_strip_raw = extraction.get("part_header_title_strip_pattern")
+    title_strip_re = re.compile(str(title_strip_raw)) if title_strip_raw else None
+    appendix_raw = extraction.get("appendix_start_pattern")
+    appendix_re = re.compile(str(appendix_raw)) if appendix_raw else None
+    table_parts = {
+        str(key).upper(): str(value).upper()
+        for key, value in (extraction.get("table_page_parts") or {}).items()
+    }
+    form_parts = {str(item).upper() for item in extraction.get("form_parts") or ()}
+    form_raw = extraction.get("form_number_pattern")
+    form_re = re.compile(str(form_raw)) if form_raw else None
+    if form_parts and form_re is None:
+        raise ValueError("form_parts requires form_number_pattern")
+    levels: list[_SectionLevel] = []
+    for raw in extraction.get("section_levels") or _DEFAULT_SECTION_LEVELS:
+        pattern = re.compile(str(raw["label_pattern"]))
+        if "label" not in pattern.groupindex:
+            raise ValueError("section_levels label_pattern must name a 'label' group")
+        long_title = raw.get("long_title_pattern")
+        levels.append(
+            _SectionLevel(
+                label_re=pattern,
+                label_max_left=float(raw.get("label_max_left", 90)),
+                title_indent_min=float(raw.get("title_indent_min", 18)),
+                title_indent_max=float(raw.get("title_indent_max", 54)),
+                title_max_chars=int(raw.get("title_max_chars", 90)),
+                title_upper=bool(raw.get("title_upper", False)),
+                long_title_re=re.compile(str(long_title)) if long_title else None,
+            )
+        )
+
+    # Read every page: (page number, header match or None, kept lines).
+    pages: list[tuple[int, re.Match[str] | None, list[_PdfLine]]] = []
+    with fitz.open(stream=content, filetype="pdf") as document:
+        for page_number, page in enumerate(document, start=1):
+            page_lines = _volume_part_page_lines(page, extraction=extraction)
+            header = None
+            header_start = header_end = 0
+            # A text stream can place the header below body text, so look for
+            # it from each line of the page.
+            for start in range(len(page_lines)):
+                for end in range(start + 1, min(start + header_max_lines, len(page_lines)) + 1):
+                    match = header_re.search(" ".join(line.text for line in page_lines[start:end]))
+                    # The header must begin in the window's first line (a stray
+                    # mark may stand before it there, as "8VIRGINIA DEPARTMENT").
+                    if match is not None and match.start() < len(page_lines[start].text):
+                        header, header_start, header_end = match, start, end
+                        break
+                if header is not None:
+                    break
+            kept = [
+                line
+                for line in [*page_lines[:header_start], *page_lines[header_end:]]
+                if line.text and not any(pattern.search(line.text) for pattern in drop_res)
+            ]
+            pages.append((page_number, header, kept))
+
+    def upper_share(text: str) -> float:
+        letters = [char for char in text if char.isalpha()]
+        return sum(char.isupper() for char in letters) / len(letters) if letters else 1.0
+
+    def same_title(printed: str, listed: str | None) -> bool:
+        if not listed:
+            return False
+        # The first two words: a contents page can print a title shorter
+        # ("Alcohol" for "Alcoholic") or longer than the section does.
+        left = re.sub(r"[^a-z0-9]+", " ", printed.lower()).split()
+        right = re.sub(r"[^a-z0-9]+", " ", listed.lower()).split()
+        size = min(2, len(left), len(right))
+        return size > 0 and left[:size] == right[:size]
+
+    def label_at(
+        lines: list[_PdfLine],
+        index: int,
+        level: _SectionLevel,
+        listed: dict[str, str] | None = None,
+    ) -> str | None:
+        line = lines[index]
+        match = level.label_re.fullmatch(line.text)
+        if match is None and listed and index + 1 < len(lines):
+            # A label printed without its period counts when the contents
+            # page lists it with this title.
+            bare = level.label_re.fullmatch(f"{line.text}.")
+            if bare is not None and same_title(
+                lines[index + 1].text, listed.get(bare.group("label"))
+            ):
+                match = bare
+        if match is None or line.left is None or line.left >= level.label_max_left:
+            return None
+        if index + 1 >= len(lines):
+            return None
+        title = lines[index + 1]
+        if title.left is None or not (
+            level.title_indent_min <= title.left - line.left <= level.title_indent_max
+        ):
+            return None
+        if same_title(title.text, (listed or {}).get(match.group("label"))):
+            return match.group("label")
+        if not title.text[:1].isupper() or title.text.count("(") != title.text.count(")"):
+            # An open parenthesis goes on to the next line: a wrapped sentence.
+            return None
+        if len(title.text) > level.title_max_chars and not (
+            level.long_title_re is not None and level.long_title_re.fullmatch(title.text)
+        ):
+            return None
+        if title.text.rstrip().endswith((".", ",", ";", ":")):
+            return None
+        if (
+            level.title_upper
+            and upper_share(title.text) < 0.6
+            and not same_title(title.text, (listed or {}).get(match.group("label")))
+        ):
+            return None
+        if index + 2 < len(lines):
+            after = lines[index + 2].text
+            if level.label_re.fullmatch(after) or (
+                after[:1].islower() and not re.fullmatch(r"[a-z]{1,4}[.)]", after)
+            ):
+                # The next label at once, or a line that goes on with the
+                # same sentence: a short list item or a wrapped line, not a title.
+                return None
+        return match.group("label")
+
+    def contents_label(
+        level: _SectionLevel, lines: list[_PdfLine], index: int
+    ) -> re.Match[str] | None:
+        """A label entry of a Part contents page, printed with or without its period.
+
+        Without the period, the next line must sit at the title indent, so a
+        page number of the column at the right is not taken for a label.
+        """
+        line = lines[index]
+        match = level.label_re.fullmatch(line.text)
+        if match is not None or index + 1 >= len(lines):
+            return match
+        title = lines[index + 1]
+        if line.left is None or title.left is None:
+            return None
+        if not (level.title_indent_min <= title.left - line.left <= level.title_indent_max):
+            return None
+        return level.label_re.fullmatch(f"{line.text}.")
+
+    def label_key(label: str) -> tuple[int, str]:
+        return (int(label), "") if label.isdigit() else (0, label)
+
+    units: list[_PartUnit] = []
+    paths: dict[str, int] = {}
+    repeats: list[str] = []
+
+    def open_unit(unit: _PartUnit, page: int) -> _PartUnit:
+        if unit.path in paths:
+            repeats.append(f"{unit.path} (PDF pages {paths[unit.path]} and {page})")
+        paths.setdefault(unit.path, page)
+        units.append(unit)
+        return unit
+
+    part_contents_letters: dict[str, dict[str, str]] = {}
+    part_contents_numbers: dict[tuple[str, str], dict[str, str]] = {}
+    contents_letter: str | None = None
+    contents_headed: set[str] = set()
+    form_lists: dict[str, list[tuple[str, str, tuple[str, str] | None]]] = {}
+    current: _PartUnit | None = None
+    zone: tuple[str, ...] = ()
+    part_unit: _PartUnit | None = None
+    level_units: list[_PartUnit | None] = [None] * len(levels)
+    last_labels: list[str | None] = [None] * len(levels)
+    table_parent: _PartUnit | None = None
+    table_pages = 0
+    form_units: dict[str, _PartUnit] = {}
+    form_closed = False
+
+    def page_number_key(text: str) -> tuple[int, str]:
+        match = re.fullmatch(r"(\d+)([a-z]?)", text)
+        return (int(match.group(1)), match.group(2)) if match else (-1, text)
+
+    for page_number, header, kept in pages:
+        groups = header.groupdict() if header is not None else {}
+        date_text = (groups.get("date") or "").strip() or None
+        printed_page = (groups.get("page") or "").strip()
+        title = groups.get("title") or ""
+        if title_strip_re is not None:
+            title = title_strip_re.sub(" ", title)
+        title = re.sub(r"\s+", " ", title).strip()
+        part = (groups.get("part") or "").strip().upper() or None
+        appendix = (groups.get("appendix") or "").strip().upper() or None
+        if header is not None and part is None:
+            slug = safe_segment(re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") or "front")
+            if not zone or zone != ("front", slug):
+                zone = ("front", slug)
+                current = open_unit(_PartUnit(slug, title, "front_matter"), page_number)
+                part_unit = None
+        elif header is not None and part is not None:
+            part_path = _part_slug("part", part)
+            if part_unit is None or part_unit.label != part:
+                part_unit = open_unit(
+                    _PartUnit(
+                        part_path, f"PART {part} {title}".strip(), "contents", "part", label=part
+                    ),
+                    page_number,
+                )
+                level_units = [None] * len(levels)
+                last_labels = [None] * len(levels)
+                contents_letter = None
+                table_parent = None
+                table_pages = 0
+                current = part_unit
+                zone = ("part", part)
+            if appendix is not None:
+                appendix_path = f"{part_path}/{_part_slug('appendix', appendix)}"
+                if zone != ("appendix", part, appendix):
+                    zone = ("appendix", part, appendix)
+                    current = open_unit(
+                        _PartUnit(
+                            appendix_path,
+                            f"PART {part} APPENDIX {appendix} {title}".strip(),
+                            "appendix",
+                        ),
+                        page_number,
+                    )
+            elif _ROMAN_PAGE_RE.fullmatch(printed_page):
+                zone = ("contents", part)
+                current = part_unit
+            elif zone[:1] in {("contents",), ("appendix",), ("part",)} or zone[:2] != (
+                "body",
+                part,
+            ):
+                if part in form_parts:
+                    zone = ("forms", part)
+                else:
+                    zone = ("body", part)
+                    current = level_units[-1] or next(
+                        (unit for unit in reversed(level_units) if unit is not None), part_unit
+                    )
+        elif zone[:1] == ("appendix",) and appendix_re is not None:
+            match = next(
+                (
+                    appendix_re.fullmatch(" ".join(line.text for line in kept[:end]))
+                    for end in (1, 2, 3)
+                    if appendix_re.fullmatch(" ".join(line.text for line in kept[:end]))
+                ),
+                None,
+            )
+            if match is not None and match.group("appendix").upper() != zone[2]:
+                new_appendix = match.group("appendix").upper()
+                zone = ("appendix", zone[1], new_appendix)
+                current = open_unit(
+                    _PartUnit(
+                        f"{_part_slug('part', zone[1])}/{_part_slug('appendix', new_appendix)}",
+                        f"PART {zone[1]} APPENDIX {new_appendix}",
+                        "appendix",
+                    ),
+                    page_number,
+                )
+        elif zone[:1] == ("contents",) and zone[1] in form_parts and kept:
+            zone = ("forms", zone[1])
+        elif zone[:1] == ("body",) and zone[1] in table_parts and level_units[0] is not None:
+            letter = table_parts[zone[1]]
+            part_path = _part_slug("part", zone[1])
+            if table_parent is None:
+                entry = part_contents_letters.get(zone[1], {}).get(letter, "")
+                table_parent = open_unit(
+                    _PartUnit(
+                        f"{part_path}/{letter.lower()}",
+                        f"{letter}. {entry}".strip(),
+                        "container",
+                        label=letter,
+                    ),
+                    page_number,
+                )
+            if kept:
+                table_pages += 1
+                current = open_unit(
+                    _PartUnit(
+                        f"{part_path}/{letter.lower()}/table-page-{table_pages}",
+                        f"{letter}. {table_parent.heading.split('. ', 1)[-1]} table page {table_pages}",
+                        "table",
+                    ),
+                    page_number,
+                )
+            zone = ("table", zone[1])
+        elif zone[:1] == ("table",) and kept:
+            table_pages += 1
+            part_path = _part_slug("part", zone[1])
+            letter = table_parts[zone[1]]
+            assert table_parent is not None
+            current = open_unit(
+                _PartUnit(
+                    f"{part_path}/{letter.lower()}/table-page-{table_pages}",
+                    f"{letter}. {table_parent.heading.split('. ', 1)[-1]} table page {table_pages}",
+                    "table",
+                ),
+                page_number,
+            )
+
+        if zone[:1] == ("forms",) and kept:
+            listed = form_lists.get(zone[1], [])
+            target = None
+            if header is not None and printed_page and not _ROMAN_PAGE_RE.fullmatch(printed_page):
+                key = page_number_key(printed_page)
+                target = next(
+                    (
+                        entry
+                        for entry in listed
+                        if entry[2] is not None
+                        and page_number_key(entry[2][0]) <= key <= page_number_key(entry[2][1])
+                    ),
+                    None,
+                )
+            if target is None:
+                page_text = "\n".join(line.text for line in kept)
+                printed = [
+                    entry
+                    for entry in listed
+                    if re.search(
+                        re.escape(entry[0]).replace(r"\-", r"[-\s]?") + r"[\s-]*eng", page_text
+                    )
+                ]
+                if len(printed) >= 1:
+                    target = printed[0]
+            if (
+                target is None
+                and current is not None
+                and current.unit_kind == "form"
+                and not form_closed
+            ):
+                target = next(
+                    entry
+                    for entry in listed
+                    if f"form-{entry[0].lower()}" == current.path.rsplit("/", 1)[-1]
+                )
+            if target is None and listed:
+                done = [
+                    entry
+                    for entry in listed
+                    if f"{_part_slug('part', zone[1])}/form-{entry[0].lower()}" in paths
+                ]
+                target = listed[len(done)] if len(done) < len(listed) else listed[-1]
+            if target is not None:
+                path = f"{_part_slug('part', zone[1])}/form-{target[0].lower()}"
+                if path not in form_units:
+                    form_units[path] = open_unit(
+                        _PartUnit(path, f"{target[0]} {target[1]}".strip(), "form"), page_number
+                    )
+                current = form_units[path]
+                form_closed = bool(
+                    header is not None and target[2] is not None and printed_page == target[2][1]
+                )
+
+        # Lines of the page.
+        index = 0
+        while index < len(kept):
+            line = kept[index]
+            if zone[:1] == ("contents",):
+                assert part_unit is not None
+                if (
+                    re.fullmatch(rf"PART\s+{part_unit.label}", line.text)
+                    and index + 1 < len(kept)
+                    and part_unit.label not in contents_headed
+                ):
+                    part_unit.heading = f"PART {part_unit.label} {kept[index + 1].text}"
+                    contents_headed.add(part_unit.label or "")
+                match = contents_label(levels[0], kept, index) if levels else None
+                if match is not None and index + 1 < len(kept):
+                    part_contents_letters.setdefault(part_unit.label or "", {})[
+                        match.group("label")
+                    ] = kept[index + 1].text
+                    contents_letter = match.group("label")
+                elif len(levels) > 1 and index + 1 < len(kept) and contents_letter is not None:
+                    number_match = contents_label(levels[1], kept, index)
+                    if number_match is not None:
+                        part_contents_numbers.setdefault(
+                            (part_unit.label or "", contents_letter), {}
+                        )[number_match.group("label")] = kept[index + 1].text
+                if form_re is not None and part_unit.label in form_parts:
+                    form_match = form_re.fullmatch(line.text)
+                    if form_match is not None:
+                        form_lists.setdefault(part_unit.label or "", []).append(
+                            (form_match.group("number"), "", None)
+                        )
+                    elif form_lists.get(part_unit.label or ""):
+                        number, name, pages_range = form_lists[part_unit.label or ""][-1]
+                        range_match = re.fullmatch(r"(\d+[a-z]?)(?:\s*-\s*(\d+[a-z]?))?", line.text)
+                        if pages_range is None and range_match is not None:
+                            form_lists[part_unit.label or ""][-1] = (
+                                number,
+                                name,
+                                (
+                                    range_match.group(1),
+                                    range_match.group(2) or range_match.group(1),
+                                ),
+                            )
+                        elif pages_range is None:
+                            form_lists[part_unit.label or ""][-1] = (
+                                number,
+                                f"{name} {line.text}".strip(),
+                                None,
+                            )
+            if zone[:1] == ("body",):
+                opened = False
+                for depth, level in enumerate(levels):
+                    listed_titles = (
+                        part_contents_letters.get(zone[1])
+                        if depth == 0
+                        else part_contents_numbers.get((zone[1], level_units[0].label or ""))
+                        if depth == 1 and level_units[0] is not None
+                        else None
+                    )
+                    label = label_at(kept, index, level, listed_titles)
+                    if label is None:
+                        continue
+                    if depth > 0 and level_units[depth - 1] is None:
+                        continue
+                    if last_labels[depth] is not None and label_key(label) <= label_key(
+                        last_labels[depth]  # type: ignore[arg-type]
+                    ):
+                        continue
+                    if listed_titles and label not in listed_titles:
+                        continue
+                    title_lines = [kept[index + 1].text]
+                    cursor = index + 2
+                    if level.title_upper:
+                        while (
+                            cursor < len(kept)
+                            and kept[cursor].left is not None
+                            and kept[index + 1].left is not None
+                            and abs(kept[cursor].left - kept[index + 1].left) < 4  # type: ignore[operator]
+                            and upper_share(kept[cursor].text) >= 0.9
+                            and len(title_lines) < 3
+                        ):
+                            title_lines.append(kept[cursor].text)
+                            cursor += 1
+                    parent = part_unit if depth == 0 else level_units[depth - 1]
+                    assert parent is not None
+                    unit = open_unit(
+                        _PartUnit(
+                            f"{parent.path}/{label.lower()}",
+                            f"{label}. {' '.join(title_lines)}",
+                            "section",
+                            label=label,
+                        ),
+                        page_number,
+                    )
+                    unit.touch(page_number, date_text)
+                    level_units[depth] = unit
+                    last_labels[depth] = label
+                    for deeper in range(depth + 1, len(levels)):
+                        level_units[deeper] = None
+                        last_labels[deeper] = None
+                    current = unit
+                    index = cursor
+                    opened = True
+                    break
+                if opened:
+                    continue
+            if current is not None:
+                current.add(line.text, page_number)
+                current.touch(page_number, date_text)
+            index += 1
+        if current is not None and kept:
+            current.touch(page_number, date_text)
+    if repeats:
+        raise ValueError(
+            "volume_part_sections: a path opens more than one unit: " + "; ".join(repeats)
+        )
+    if not units:
+        raise ValueError("volume_part_sections extraction found no part header")
+    for part_label, listed in form_lists.items():
+        missing = [
+            entry[0]
+            for entry in listed
+            if f"{_part_slug('part', part_label)}/form-{entry[0].lower()}" not in paths
+        ]
+        if missing:
+            raise ValueError(
+                f"volume_part_sections: Part {part_label} lists forms with no pages: "
+                + ", ".join(missing)
+            )
+    parents = {unit.path.rsplit("/", 1)[0] for unit in units if "/" in unit.path}
+    blocks: list[_DocumentBlock] = []
+    for unit in units:
+        unit_kind = unit.unit_kind
+        if unit_kind == "section" and not unit.lines and unit.path in parents:
+            unit_kind = "container"
+        metadata: dict[str, Any] = {
+            "citation_suffix": unit.path,
+            "unit_kind": unit_kind,
+        }
+        if unit.label is not None:
+            metadata["section_label"] = unit.label
+        if unit.pages:
+            metadata["page_start"] = min(unit.pages)
+            metadata["page_end"] = max(unit.pages)
+        if unit.dates:
+            metadata["printed_dates"] = list(unit.dates)
+        body = _normalize_text("\n".join(unit.lines)) if unit.lines else None
+        blocks.append(
+            _DocumentBlock(
+                kind=unit.kind,
+                ordinal=len(blocks) + 1,
+                heading=unit.heading,
+                body=body,
+                metadata=metadata,
+            )
+        )
+    return tuple(blocks)
 
 
 def _extract_single_block_pdf(
@@ -3966,6 +4683,8 @@ class _PdfLine(NamedTuple):
     # Top and bottom of the line on the page. None when the page's dict output
     # has no left-to-right line with this text: OCR text, or rotated text.
     extent: tuple[float, float] | None
+    # Left edge of the line on the page, known exactly when ``extent`` is.
+    left: float | None = None
 
 
 def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_PdfLine, ...]:
@@ -3978,7 +4697,7 @@ def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_P
     occurrences need not be the same line.
     """
     text_replacements = _text_replacements(extraction)
-    placements: dict[str, list[tuple[int, tuple[float, float] | None]]] = {}
+    placements: dict[str, list[tuple[int, tuple[float, float] | None, float | None]]] = {}
     if not extraction.get("force_ocr"):
         page_dict = page.get_text(
             "dict",
@@ -3998,7 +4717,11 @@ def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_P
                 text = _normalize_text(_replace_text(text, text_replacements))
                 if text:
                     placements.setdefault(text, []).append(
-                        (int(first_span.get("flags", 0)), _pdf_line_extent(line))
+                        (
+                            int(first_span.get("flags", 0)),
+                            _pdf_line_extent(line),
+                            _pdf_line_left(line),
+                        )
                     )
 
     stream = [
@@ -4016,13 +4739,23 @@ def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_P
         occurrence = occurrences.get(line, 0)
         occurrences[line] = occurrence + 1
         line_placements = placements.get(line, ())
-        style, extent = (
-            line_placements[occurrence] if occurrence < len(line_placements) else (0, None)
+        style, extent, left = (
+            line_placements[occurrence] if occurrence < len(line_placements) else (0, None, None)
         )
         if len(line_placements) != counts[line]:
             extent = None
-        lines.append(_PdfLine(line, style, extent))
+            left = None
+        if extent is None:
+            left = None
+        lines.append(_PdfLine(line, style, extent, left))
     return tuple(lines)
+
+
+def _pdf_line_left(line: dict[str, Any]) -> float | None:
+    """The left edge of a dict-output line that runs left to right, else None."""
+    if _pdf_line_extent(line) is None:
+        return None
+    return float(line["bbox"][0])
 
 
 def _pdf_line_extent(line: dict[str, Any]) -> tuple[float, float] | None:
