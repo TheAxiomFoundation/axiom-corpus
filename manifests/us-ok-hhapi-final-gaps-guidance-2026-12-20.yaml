@@ -11,6 +11,8 @@ documents:
   source_as_of: '2015-10-29'
   expression_date: '2015-10-29'
   citation_path: us-ok/guidance/okdhs/policy-library/oac-317-35-7-40
+  extraction:
+    html_content_selector: div.placeholderarea
   metadata:
     primary_source: true
     source_authority: Oklahoma Department of Human Services

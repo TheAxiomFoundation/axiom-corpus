@@ -64,10 +64,13 @@ as before.
 
 ## Extraction settings
 
-- FNS "SNAP COVID-19 Emergency Allotments Guidance": `html_content_selector: main` and
-  `html_keep_navigation_blocks: true`. The per-month lists of states with emergency-allotment
-  extensions are lists of links, so the navigation filter dropped three of six blocks; they are
-  the page's data.
+- FNS "SNAP COVID-19 Emergency Allotments Guidance": `html_content_selector: main`. The
+  per-month lists of states with emergency-allotment extensions are lists of links; the
+  navigation filter drops three of the six blocks, and keeping them
+  (`html_keep_navigation_blocks`) makes `content-check` flag them, so they stay dropped.
+  The stored source file keeps the lists, and the FNS phase 3 guidance memo is in the same scope.
+- OKDHS OAC 317:35-7-40: `html_content_selector: div.placeholderarea` (the policy text
+  without the page's skip link and breadcrumb).
 - DART pages: `html_content_selector: [div.extended-section]`.
 - 20-A M.R.S. 6602: `html_content_selector: div.MRSSection`, as in the other Maine statute manifests.
 

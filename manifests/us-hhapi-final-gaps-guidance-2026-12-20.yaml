@@ -100,7 +100,6 @@ documents:
   citation_path: us/guidance/usda/fns/snap-covid-19-emergency-allotments-guidance
   extraction:
     html_content_selector: main
-    html_keep_navigation_blocks: true
   metadata:
     primary_source: true
     source_authority: USDA Food and Nutrition Service
