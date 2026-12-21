@@ -2575,7 +2575,7 @@ def _extract_dated_pdf_section_blocks(
     seen: dict[str, int] = {}
     repeats: list[str] = []
     for position, start in enumerate(starts):
-        label_index, date_index = start
+        label_index, section_date_index = start
         floor = head_end(starts[position - 1]) if position else -1
         first = prelude_start(label_index, floor)
         end = (
@@ -2590,17 +2590,17 @@ def _extract_dated_pdf_section_blocks(
         body_lines: list[str] = []
         body_pages: list[int] = []
         date_line = None
-        if date_index is not None:
-            date_match = date_re.fullmatch(texts[date_index])
+        if section_date_index is not None:
+            date_match = date_re.fullmatch(texts[section_date_index])
             assert date_match is not None
-            heading_parts.extend(texts[label_index + 1 : date_index])
-            date_line = texts[date_index]
+            heading_parts.extend(texts[label_index + 1 : section_date_index])
+            date_line = texts[section_date_index]
             inline_heading = (date_match.groupdict().get("heading") or "").strip()
             if inline_heading:
                 heading_parts.append(inline_heading)
                 date_line = date_line[date_match.end("heading") :].strip()
             body_lines.append(date_line)
-            body_pages.append(lines[date_index][1])
+            body_pages.append(lines[section_date_index][1])
         heading = " ".join(part for part in [label, *heading_parts] if part)
         context: list[str] = []
         for index in range(first, label_index):
