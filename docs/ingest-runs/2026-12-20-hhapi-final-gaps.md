@@ -14,7 +14,7 @@ Existing adapters reach 45 of them; this run ingests those 45.
 
 ## Scopes
 
-Version `2026-12-20-hhapi-final-gaps`, 15 scopes, 45 documents, 423 rows, all coverage-complete.
+Version `2026-12-20-hhapi-final-gaps`, 15 scopes, 45 documents, 420 rows, all coverage-complete.
 
 | Scope | Documents | Rows |
 | --- | ---: | ---: |
@@ -32,7 +32,7 @@ Version `2026-12-20-hhapi-final-gaps`, 15 scopes, 45 documents, 423 rows, all co
 | `us-tx/rulemaking` | 3 | 6 |
 | `us-tx/statute` | 1 | 2 |
 | `us-wi/guidance` | 1 | 9 |
-| `us/guidance` | 4 | 20 |
+| `us/guidance` | 4 | 17 |
 
 ## Routes
 
@@ -86,7 +86,7 @@ as before.
 
 ## Checks
 
-- Citation paths: 423 new paths, 0 pattern failures; block_n +66 (112342 to 112408), page_n
+- Citation paths: 420 new paths, 0 pattern failures; block_n +63 (112342 to 112405), page_n
   +306 (231661 to 231967); the ratchet baselines are raised to match.
 - `content-check` on the 15 scopes: see the PR.
 - `tests/test_browser_render.py`: 18 passed.
