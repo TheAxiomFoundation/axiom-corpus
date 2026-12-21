@@ -951,6 +951,157 @@ def test_build_program_reads_the_sections_a_whole_title_reference_names(tmp_path
     assert docs["us-nm/statute/7-2-18.15"]["references"] == 2
 
 
+def test_reference_pages_reads_the_fragment_and_the_page_notes_of_the_titles():
+    pdf = "https://law.example/title-8.pdf"
+    assert bundle.reference_pages(pdf + "#page=1250", ["C.R.S. 8-70-111(1)"]) == [1250]
+    assert bundle.reference_pages(pdf + "#zoom=100&page=7", None) == [7]
+    assert bundle.reference_pages(
+        pdf + "#page=285", ["Tennessee Code 50-7-301(b), Benefit Table #page 285-288"]
+    ) == [285, 286, 287, 288]
+    assert bundle.reference_pages(pdf + "#page=65", ["Review 2023 #page 65,107,150"]) == [
+        65,
+        107,
+        150,
+    ]
+    # No page named: the reference names no page. A range past 50 pages reads
+    # as its first page only.
+    assert bundle.reference_pages(pdf, ["Title 8"]) == []
+    assert bundle.reference_pages(pdf, ["Handbook #page 3-900"]) == [3]
+
+
+def test_page_documents_take_only_per_page_pdfs_with_a_page_label():
+    manifests = {
+        "manifests/x.yaml": [
+            {
+                "citation_path": "us-co/statute/title-8-pdf",
+                "extraction": {"page_citation_prefix": "page"},
+            },
+            # Per-page without the label: units count the pages with text.
+            {"citation_path": "us-pa/guidance/dli/uc-law", "source_format": "pdf"},
+            {
+                "citation_path": "us-wy/statute/title-27/chapter-3",
+                "extraction": {"page_citation_prefix": "page", "segmentation": "labeled_sections"},
+            },
+            {
+                "citation_path": "us-xx/guidance/windowed",
+                "extraction": {"page_citation_prefix": "page", "page_windows": [{"start_page": 3}]},
+            },
+        ]
+    }
+    pages = bundle.page_documents(manifests)
+    assert pages == {"us-co/statute/title-8-pdf": "page"}
+
+
+def test_build_program_cites_the_pages_a_reference_names_in_a_page_document(tmp_path, monkeypatch):
+    # The document stays one document; each reference cites its pages, counts
+    # once, and a reference that names no page cites the whole document.
+    cfg = config(tmp_path, monkeypatch)
+    pdf = "https://law.example/ca/stats-2002-vol-6.pdf"
+    path = "us-ca/statute/session-laws/2002/statutes-volume-6"
+    manifests = {
+        "manifests/x.yaml": [
+            {
+                "citation_path": path,
+                "source_url": pdf,
+                "extraction": {"page_citation_prefix": "page"},
+            }
+        ]
+    }
+    files = ["parameters/gov/states/ca/x.yaml"]
+    references = {
+        "references": [
+            {
+                "url": pdf + "#page=278",
+                "titles": ["UIC 1280(c) #page 278-279"],
+                "states": ["ca"],
+                "files": files,
+            },
+            {"url": pdf + "#page=279", "titles": [], "states": ["ca"], "files": files},
+            {"url": pdf, "titles": [], "states": ["ca"], "files": files},
+        ]
+    }
+    out = bundle.build_program(
+        cfg, "snap", references, None, manifests, bundle.index_manifests(manifests, {})
+    )
+    layers = {layer["jurisdiction"]: layer for layer in out["layers"]}
+    docs = {d["key"]: d for d in layers["us-ca"]["screener"]}
+    key = bundle.document_key(path, [path])
+    assert key == "us-ca/statute/session-laws/2002"
+    assert set(docs) == {key}
+    assert docs[key]["references"] == 3
+    assert {c["path"]: c["references"] for c in docs[key]["cited"]} == {
+        path: 1,
+        f"{path}/page-278": 1,
+        f"{path}/page-279": 2,
+    }
+
+
+def test_build_program_cites_the_whole_page_document_when_the_page_rule_is_off(
+    tmp_path, monkeypatch
+):
+    # A reference on the whole_document list cites its whole document, even
+    # when it names a page; another reference to the same document keeps its page.
+    cfg = config(tmp_path, monkeypatch)
+    pdf = "https://law.example/ca/stats-2002-vol-6.pdf"
+    path = "us-ca/statute/session-laws/2002/statutes-volume-6"
+    manifests = {
+        "manifests/x.yaml": [
+            {
+                "citation_path": path,
+                "source_url": pdf,
+                "extraction": {"page_citation_prefix": "page"},
+            }
+        ]
+    }
+    files = ["parameters/gov/states/ca/x.yaml"]
+    cfg["page_rule_off"] = [pdf + "#page=278"]
+    references = {
+        "references": [
+            {"url": pdf + "#page=278", "titles": [], "states": ["ca"], "files": files},
+            {"url": pdf + "#page=300", "titles": [], "states": ["ca"], "files": files},
+        ]
+    }
+    out = bundle.build_program(
+        cfg, "snap", references, None, manifests, bundle.index_manifests(manifests, {})
+    )
+    layers = {layer["jurisdiction"]: layer for layer in out["layers"]}
+    docs = {d["key"]: d for d in layers["us-ca"]["screener"]}
+    key = bundle.document_key(path, [path])
+    assert {c["path"] for c in docs[key]["cited"]} == {path, f"{path}/page-300"}
+
+
+def test_build_program_cites_the_units_listed_for_a_reference(tmp_path, monkeypatch):
+    # A listed reference cites its units in the document it joins (a page unit
+    # that skips a blank page, a session-law block), counts once, and keeps the
+    # document key; a unit outside the joined path is refused.
+    cfg = config(tmp_path, monkeypatch)
+    pdf = "https://law.example/ca/uc-law.pdf"
+    path = "us-ca/statute/uc-law-pdf"
+    manifests = {"manifests/x.yaml": [{"citation_path": path, "source_url": pdf}]}
+    files = ["parameters/gov/states/ca/x.yaml"]
+    cfg["reference_units"] = {pdf + "#page=119": [f"{path}/page-118", f"{path}/page-119"]}
+    references = {
+        "references": [
+            {"url": pdf + "#page=119", "titles": [], "states": ["ca"], "files": files},
+            {"url": pdf + "#page=5", "titles": [], "states": ["ca"], "files": files},
+        ]
+    }
+    index = bundle.index_manifests(manifests, {})
+    out = bundle.build_program(cfg, "snap", references, None, manifests, index)
+    layers = {layer["jurisdiction"]: layer for layer in out["layers"]}
+    docs = {d["key"]: d for d in layers["us-ca"]["screener"]}
+    assert set(docs) == {path}
+    assert docs[path]["references"] == 2
+    assert [c["path"] for c in docs[path]["cited"]] == [
+        path,
+        f"{path}/page-118",
+        f"{path}/page-119",
+    ]
+    cfg["reference_units"] = {pdf + "#page=119": ["us-ca/statute/other/page-1"]}
+    with pytest.raises(ValueError, match="not inside"):
+        bundle.build_program(cfg, "snap", references, None, manifests, index)
+
+
 def test_build_reads_the_addresses_file_after_the_joins(tmp_path, monkeypatch):
     # The addresses file wins over the joins on the same address, and brings
     # the container paths.

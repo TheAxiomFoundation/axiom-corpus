@@ -338,7 +338,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/form/irs/ty2025/i1040sr
+    - path: us/form/irs/ty2025/i1040sr/page-4
       references: 1
       part: Credits
   - key: us/form/irs/ty2025/i2441
@@ -380,8 +380,11 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/form/irs/ty2025/i5695
-      references: 2
+    - path: us/form/irs/ty2025/i5695/page-5
+      references: 1
+      part: Credits
+    - path: us/form/irs/ty2025/i5695/page-7
+      references: 1
       part: Credits
   - key: us/form/irs/ty2025/i6251
     name: Instructions for Form 6251, Alternative Minimum Tax - Individuals (2025)
@@ -408,7 +411,7 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us/form/irs/ty2025/i8814
+    - path: us/form/irs/ty2025/i8814/page-2
       references: 1
       part: Income
   - key: us/form/irs/ty2025/i8863
@@ -436,7 +439,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/form/irs/ty2025/i8936
+    - path: us/form/irs/ty2025/i8936/page-6
       references: 1
       part: Credits
   - key: us/form/irs/ty2025/i8960
@@ -464,7 +467,7 @@ layers:
     scope: in
     part: Rates
     cited:
-    - path: us/form/irs/ty2025/i940
+    - path: us/form/irs/ty2025/i940/page-6
       references: 1
       part: Rates
   - key: us/form/irs/ty2025/p501
@@ -493,7 +496,10 @@ layers:
     part: Credits
     cited:
     - path: us/form/irs/ty2025/p590a
-      references: 2
+      references: 1
+      part: Credits
+    - path: us/form/irs/ty2025/p590a/page-46
+      references: 1
       part: Credits
   - key: us/form/irs/ty2025/p590b
     name: Publication 590-B (2025), Distributions from Individual Retirement Arrangements (IRAs)
@@ -548,7 +554,7 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us/form/irs/ty2026/p1101
+    - path: us/form/irs/ty2026/p1101/page-7
       references: 1
       part: Income
   - key: us/form/irs/ty2026/p15
@@ -774,7 +780,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/notice-2023-75
+    - path: us/guidance/irs/notice-2023-75/page-3
       references: 1
       part: Credits
   - key: us/guidance/irs/notice-2024-80
@@ -788,7 +794,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/notice-2024-80
+    - path: us/guidance/irs/notice-2024-80/page-3
       references: 1
       part: Credits
   - key: us/guidance/irs/notice-2025-67
@@ -816,7 +822,7 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us/guidance/irs/retirement-plan-cola-table
+    - path: us/guidance/irs/retirement-plan-cola-table/page-1
       references: 1
       part: Income
   - key: us/guidance/irs/rev-proc-2013-15
@@ -887,8 +893,11 @@ layers:
     part: Deductions
     cited:
     - path: us/guidance/irs/rev-proc-2016-55
-      references: 2
+      references: 1
       part: Deductions
+    - path: us/guidance/irs/rev-proc-2016-55/page-11
+      references: 1
+      part: Credits
   - key: us/guidance/irs/rev-proc-2017-58
     name: Rev. Proc. 2017-58 (2018 inflation-adjusted items)
     layer: federal
@@ -914,7 +923,7 @@ layers:
     scope: in
     part: Deductions
     cited:
-    - path: us/guidance/irs/rev-proc-2018-22
+    - path: us/guidance/irs/rev-proc-2018-22/page-2
       references: 1
       part: Deductions
   - key: us/guidance/irs/rev-proc-2018-57
@@ -929,8 +938,20 @@ layers:
     part: Deductions
     cited:
     - path: us/guidance/irs/rev-proc-2018-57
-      references: 7
+      references: 3
+      part: Income
+    - path: us/guidance/irs/rev-proc-2018-57/page-12
+      references: 1
+      part: Credits
+    - path: us/guidance/irs/rev-proc-2018-57/page-15
+      references: 1
       part: Deductions
+    - path: us/guidance/irs/rev-proc-2018-57/page-16
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2018-57/page-20
+      references: 1
+      part: Other
   - key: us/guidance/irs/rev-proc-2019-44
     name: Rev. Proc. 2019-44 (2020 inflation-adjusted items)
     layer: federal
@@ -943,8 +964,26 @@ layers:
     part: Deductions
     cited:
     - path: us/guidance/irs/rev-proc-2019-44
-      references: 9
+      references: 3
       part: Deductions
+    - path: us/guidance/irs/rev-proc-2019-44/page-11
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2019-44/page-12
+      references: 1
+      part: Rates
+    - path: us/guidance/irs/rev-proc-2019-44/page-13
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2019-44/page-16
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2019-44/page-17
+      references: 1
+      part: Other
+    - path: us/guidance/irs/rev-proc-2019-44/page-8
+      references: 1
+      part: Income
   - key: us/guidance/irs/rev-proc-2020-45
     name: Rev. Proc. 2020-45 (2021 inflation-adjusted items)
     layer: federal
@@ -957,8 +996,29 @@ layers:
     part: Deductions
     cited:
     - path: us/guidance/irs/rev-proc-2020-45
-      references: 9
+      references: 2
       part: Deductions
+    - path: us/guidance/irs/rev-proc-2020-45/page-10
+      references: 1
+      part: Credits
+    - path: us/guidance/irs/rev-proc-2020-45/page-12
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2020-45/page-14
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2020-45/page-16
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2020-45/page-18
+      references: 1
+      part: Other
+    - path: us/guidance/irs/rev-proc-2020-45/page-8
+      references: 1
+      part: Income
+    - path: us/guidance/irs/rev-proc-2020-45/page-9
+      references: 1
+      part: Credits
   - key: us/guidance/irs/rev-proc-2021-45
     name: Rev. Proc. 2021-45 (2022 inflation-adjusted items)
     layer: federal
@@ -971,8 +1031,29 @@ layers:
     part: Deductions
     cited:
     - path: us/guidance/irs/rev-proc-2021-45
-      references: 9
+      references: 2
       part: Deductions
+    - path: us/guidance/irs/rev-proc-2021-45/page-10
+      references: 1
+      part: Credits
+    - path: us/guidance/irs/rev-proc-2021-45/page-12
+      references: 1
+      part: Rates
+    - path: us/guidance/irs/rev-proc-2021-45/page-13
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2021-45/page-14
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2021-45/page-18
+      references: 1
+      part: Other
+    - path: us/guidance/irs/rev-proc-2021-45/page-8
+      references: 1
+      part: Income
+    - path: us/guidance/irs/rev-proc-2021-45/page-9
+      references: 1
+      part: Credits
   - key: us/guidance/irs/rev-proc-2022-38
     name: Rev. Proc. 2022-38 (2023 inflation-adjusted items)
     layer: federal
@@ -985,8 +1066,35 @@ layers:
     part: Deductions
     cited:
     - path: us/guidance/irs/rev-proc-2022-38
-      references: 10
+      references: 1
       part: Deductions
+    - path: us/guidance/irs/rev-proc-2022-38/page-10
+      references: 1
+      part: Credits
+    - path: us/guidance/irs/rev-proc-2022-38/page-11
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2022-38/page-12
+      references: 1
+      part: Rates
+    - path: us/guidance/irs/rev-proc-2022-38/page-13
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2022-38/page-14
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2022-38/page-18
+      references: 1
+      part: Other
+    - path: us/guidance/irs/rev-proc-2022-38/page-6
+      references: 1
+      part: Rates
+    - path: us/guidance/irs/rev-proc-2022-38/page-8
+      references: 1
+      part: Income
+    - path: us/guidance/irs/rev-proc-2022-38/page-9
+      references: 1
+      part: Credits
   - key: us/guidance/irs/rev-proc-2023-34
     name: Rev. Proc. 2023-34 (2024 inflation-adjusted items)
     layer: federal
@@ -999,8 +1107,29 @@ layers:
     part: Deductions
     cited:
     - path: us/guidance/irs/rev-proc-2023-34
-      references: 11
+      references: 4
       part: Deductions
+    - path: us/guidance/irs/rev-proc-2023-34/page-11
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2023-34/page-12
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2023-34/page-16
+      references: 1
+      part: Other
+    - path: us/guidance/irs/rev-proc-2023-34/page-17
+      references: 1
+      part: Deductions
+    - path: us/guidance/irs/rev-proc-2023-34/page-18
+      references: 1
+      part: Credits
+    - path: us/guidance/irs/rev-proc-2023-34/page-5
+      references: 1
+      part: Rates
+    - path: us/guidance/irs/rev-proc-2023-34/page-8
+      references: 1
+      part: Income
   - key: us/guidance/irs/rev-proc-2024-40
     name: Rev. Proc. 2024-40, tax year 2025 inflation adjustments
     layer: federal
@@ -2746,7 +2875,7 @@ layers:
     scope: in
     part: Deductions
     cited:
-    - path: us/statute/edition-1976/26/uscode1976-007026001
+    - path: us/statute/edition-1976/26/uscode1976-007026001/page-118
       references: 1
       part: Deductions
   - key: us/statute/public-law/115-97
@@ -2775,7 +2904,49 @@ layers:
     part: Credits
     cited:
     - path: us/statute/public-law/117-169
-      references: 17
+      references: 3
+      part: Credits
+    - path: us/statute/public-law/117-169/page-340
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-341
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-342
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-345
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-352
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-366
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-370
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-371
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-373
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-382
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-384
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-387
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-390
+      references: 1
+      part: Credits
+    - path: us/statute/public-law/117-169/page-395
+      references: 1
       part: Credits
   - key: us/statute/public-law/119-21
     name: public-law USC 119-21
@@ -2789,8 +2960,11 @@ layers:
     part: Deductions
     cited:
     - path: us/statute/public-law/119-21
-      references: 4
+      references: 3
       part: Deductions
+    - path: us/statute/public-law/119-21/page-96
+      references: 1
+      part: Income
   - key: https://www.cbo.gov/data/budget-economic-data
     name: cbo.gov/data/budget-economic-data
     layer: federal
@@ -84216,8 +84390,14 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us-va/statute/budget/2025/hb1600/chapter-725
-      references: 3
+    - path: us-va/statute/budget/2025/hb1600/chapter-725/page-335
+      references: 1
+      part: Credits
+    - path: us-va/statute/budget/2025/hb1600/chapter-725/page-780
+      references: 1
+      part: Deductions
+    - path: us-va/statute/budget/2025/hb1600/chapter-725/page-783
+      references: 1
       part: Credits
   - key: us-va/statute/budget/2026
     name: us-va/statute/budget/2026

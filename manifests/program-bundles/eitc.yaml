@@ -71,7 +71,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2016-55
+    - path: us/guidance/irs/rev-proc-2016-55/page-11
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2017-58
@@ -100,7 +100,10 @@ layers:
     part: Credits
     cited:
     - path: us/guidance/irs/rev-proc-2018-57
-      references: 2
+      references: 1
+      part: Credits
+    - path: us/guidance/irs/rev-proc-2018-57/page-12
+      references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2019-44
     name: Rev. Proc. 2019-44 (2020 inflation-adjusted items)
@@ -127,7 +130,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2020-45
+    - path: us/guidance/irs/rev-proc-2020-45/page-10
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2021-45
@@ -141,7 +144,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2021-45
+    - path: us/guidance/irs/rev-proc-2021-45/page-10
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2022-38
@@ -155,7 +158,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2022-38
+    - path: us/guidance/irs/rev-proc-2022-38/page-10
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2023-34
@@ -12735,7 +12738,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us-va/statute/budget/2025/hb1600/chapter-725
+    - path: us-va/statute/budget/2025/hb1600/chapter-725/page-783
       references: 1
       part: Credits
   - key: us-va/statute/budget/2026

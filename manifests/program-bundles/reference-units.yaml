@@ -1,0 +1,220 @@
+# Units of a reference inside the document it joins, resolved by hand: the
+# section of a session law or manual that a reference names, or the page of a
+# PDF whose page units count only the pages with text (no
+# extraction.page_citation_prefix), read from the corpus page_number of each
+# unit. Read by scripts/build_program_bundle.py (config key
+# "reference_units_file"); each unit must sit inside the path the reference
+# joins. Checked against the provisions of us-rulespec-2026-12-20-ui-hhapi and
+# reviewed entry by entry (axiom-corpus#1092); where a reference was ambiguous,
+# the entry takes the wider set of units.
+
+reference_units:
+  # Oklahoma Statutes title 40 (per-page PDF): the corpus PDF is a later printing than the
+  # one PE links, and PE's page numbers run 4 to 7 pages ahead of it. Each reference maps to
+  # the pages that hold the sections its titles name (with the definitions its files use),
+  # found by the section numbers in the corpus page text.
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=21":
+    - us-ok/statute/title-40-pdf/page-20
+    - us-ok/statute/title-40-pdf/page-21
+    - us-ok/statute/title-40-pdf/page-23
+    - us-ok/statute/title-40-pdf/page-42
+    - us-ok/statute/title-40-pdf/page-43
+    - us-ok/statute/title-40-pdf/page-44
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=25":
+    - us-ok/statute/title-40-pdf/page-20
+    - us-ok/statute/title-40-pdf/page-23
+    - us-ok/statute/title-40-pdf/page-50
+    - us-ok/statute/title-40-pdf/page-56
+    - us-ok/statute/title-40-pdf/page-57
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=45":
+    - us-ok/statute/title-40-pdf/page-41
+    - us-ok/statute/title-40-pdf/page-42
+    - us-ok/statute/title-40-pdf/page-43
+    - us-ok/statute/title-40-pdf/page-44
+    - us-ok/statute/title-40-pdf/page-50
+    - us-ok/statute/title-40-pdf/page-51
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=53":
+    - us-ok/statute/title-40-pdf/page-48
+    - us-ok/statute/title-40-pdf/page-49
+    - us-ok/statute/title-40-pdf/page-51
+    - us-ok/statute/title-40-pdf/page-52
+    - us-ok/statute/title-40-pdf/page-53
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=54":
+    - us-ok/statute/title-40-pdf/page-49
+    - us-ok/statute/title-40-pdf/page-50
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=55":
+    - us-ok/statute/title-40-pdf/page-49
+    - us-ok/statute/title-40-pdf/page-50
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=57":
+    - us-ok/statute/title-40-pdf/page-51
+    - us-ok/statute/title-40-pdf/page-52
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=58":
+    - us-ok/statute/title-40-pdf/page-52
+    - us-ok/statute/title-40-pdf/page-53
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=62":
+    - us-ok/statute/title-40-pdf/page-56
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=63":
+    - us-ok/statute/title-40-pdf/page-56
+    - us-ok/statute/title-40-pdf/page-57
+  # Pennsylvania UC Law (L&I compilation, per-page PDF): page-N is one page behind the PDF page (a blank page is skipped).
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=119":
+    - us-pa/guidance/dli/uc-law/page-118
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=121":
+    - us-pa/guidance/dli/uc-law/page-120
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=132":
+    - us-pa/guidance/dli/uc-law/page-131
+    - us-pa/guidance/dli/uc-law/page-132
+    - us-pa/guidance/dli/uc-law/page-134
+    - us-pa/guidance/dli/uc-law/page-135
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=133":
+    - us-pa/guidance/dli/uc-law/page-132
+    - us-pa/guidance/dli/uc-law/page-133
+    - us-pa/guidance/dli/uc-law/page-134
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=136":
+    - us-pa/guidance/dli/uc-law/page-134
+    - us-pa/guidance/dli/uc-law/page-135
+    - us-pa/guidance/dli/uc-law/page-136
+    - us-pa/guidance/dli/uc-law/page-137
+    - us-pa/guidance/dli/uc-law/page-138
+    - us-pa/guidance/dli/uc-law/page-139
+    - us-pa/guidance/dli/uc-law/page-140
+    - us-pa/guidance/dli/uc-law/page-141
+    - us-pa/guidance/dli/uc-law/page-142
+    - us-pa/guidance/dli/uc-law/page-143
+    - us-pa/guidance/dli/uc-law/page-144
+    - us-pa/guidance/dli/uc-law/page-145
+    - us-pa/guidance/dli/uc-law/page-146
+    - us-pa/guidance/dli/uc-law/page-147
+    - us-pa/guidance/dli/uc-law/page-148
+    - us-pa/guidance/dli/uc-law/page-149
+    - us-pa/guidance/dli/uc-law/page-150
+    - us-pa/guidance/dli/uc-law/page-151
+    - us-pa/guidance/dli/uc-law/page-152
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=15":
+    - us-pa/guidance/dli/uc-law/page-14
+    - us-pa/guidance/dli/uc-law/page-15
+    - us-pa/guidance/dli/uc-law/page-36
+    - us-pa/guidance/dli/uc-law/page-132
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=153":
+    - us-pa/guidance/dli/uc-law/page-152
+    - us-pa/guidance/dli/uc-law/page-153
+    - us-pa/guidance/dli/uc-law/page-154
+    - us-pa/guidance/dli/uc-law/page-155
+    - us-pa/guidance/dli/uc-law/page-156
+    - us-pa/guidance/dli/uc-law/page-157
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=159":
+    - us-pa/guidance/dli/uc-law/page-158
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=16":
+    - us-pa/guidance/dli/uc-law/page-15
+    - us-pa/guidance/dli/uc-law/page-16
+    - us-pa/guidance/dli/uc-law/page-132
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=160":
+    - us-pa/guidance/dli/uc-law/page-159
+    - us-pa/guidance/dli/uc-law/page-160
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=34":
+    - us-pa/guidance/dli/uc-law/page-33
+    - us-pa/guidance/dli/uc-law/page-34
+    - us-pa/guidance/dli/uc-law/page-132
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=36":
+    - us-pa/guidance/dli/uc-law/page-35
+    - us-pa/guidance/dli/uc-law/page-36
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=89":
+    - us-pa/guidance/dli/uc-law/page-88
+    - us-pa/guidance/dli/uc-law/page-89
+    - us-pa/guidance/dli/uc-law/page-90
+    - us-pa/guidance/dli/uc-law/page-91
+    - us-pa/guidance/dli/uc-law/page-92
+    - us-pa/guidance/dli/uc-law/page-93
+    - us-pa/guidance/dli/uc-law/page-159
+    - us-pa/guidance/dli/uc-law/page-160
+  # New York L. 2024, ch. 56 (S.8306-C), Part Z: PDF page 80.
+  "https://legislation.nysenate.gov/pdf/bills/2023/S8306C#page=80":
+    - us-ny/statute/session-laws/2024/ch-56/page-80
+  # Georgia DOL Employer Handbook: the corpus handbook is a different edition from the one PE
+  # links (its page 107 is "Basic qualification issues"). PE reads it for the weekly benefit
+  # amount: "Monetary determinations" (page-97) and the wage test (page-92).
+  "https://dol.georgia.gov/document/unemployment-tax/employer-handbook/download#page=107":
+    - us-ga/guidance/gdol/employer-handbook/page-92
+    - us-ga/guidance/gdol/employer-handbook/page-97
+  # Hawaii Administrative Rules ch. 12-5: PDF page 7 (HAR 12-5-1, weekly benefit amount).
+  "https://labor.hawaii.gov/ui/files/2013/01/AdminRuleCh5-Title12.pdf#page=7":
+    - us-hi/regulation/har/12/5/page-7
+  # Wyoming Statutes title 27 ch. 3 (labeled sections): the sections each reference names, checked against the PDF pages (14, 16, 18: 27-3-102; 37: 27-3-303; 38: 27-3-304; 40: 27-3-306; 57: 27-3-402).
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=14":
+    - us-wy/statute/title-27/chapter-3/27-3-102
+    - us-wy/statute/title-27/chapter-3/27-3-303
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=16":
+    - us-wy/statute/title-27/chapter-3/27-3-102
+    - us-wy/statute/title-27/chapter-3/27-3-303
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=37":
+    - us-wy/statute/title-27/chapter-3/27-3-102
+    - us-wy/statute/title-27/chapter-3/27-3-303
+    - us-wy/statute/title-27/chapter-3/27-3-306
+    - us-wy/statute/title-27/chapter-3/27-3-402
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=38":
+    - us-wy/statute/title-27/chapter-3/27-3-304
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=40":
+    - us-wy/statute/title-27/chapter-3/27-3-102
+    - us-wy/statute/title-27/chapter-3/27-3-306
+  # Minnesota Laws 2015, 1st Spec. Sess., ch. 1: article 6 (unemployment insurance) section 1 is block-168 (Minn. Stat. 268.035, subd. 4, benefit year).
+  "https://www.revisor.mn.gov/laws/2015/1/1/laws.2.2.0":
+    - us-mn/statute/session-laws/2015-1ss/ch-1/block-168
+  # D.C. Law 21-160 (Fiscal Year 2017 Budget Support Act): subtitle L, Unemployment Benefits Modernization (secs. 2111-2113), is block-29.
+  "https://code.dccouncil.gov/us/dc/council/laws/21-160":
+    - us-dc/statute/session-laws/law-21-160/block-29
+  # Alaska DOLWD Benefit Policy Manual, Miscellaneous: PE reads it for the partial-earnings deduction (block-58, AS 23.20.360) and the dependents allowance (blocks 35-39, MS 120).
+  "https://labor.alaska.gov/unemployment/policy/Misc.html?q=110626":
+    - us-ak/guidance/dolwd/misc-110626/block-35
+    - us-ak/guidance/dolwd/misc-110626/block-36
+    - us-ak/guidance/dolwd/misc-110626/block-37
+    - us-ak/guidance/dolwd/misc-110626/block-38
+    - us-ak/guidance/dolwd/misc-110626/block-39
+    - us-ak/guidance/dolwd/misc-110626/block-58
+
+# References whose page in the corpus PDF does not hold what PE cites: a value of
+# the PE files that cite the reference appears on other pages of the document but
+# not on the page the reference names (the corpus copy is often a later printing).
+# The page rule is off for these references; each cites its whole document. Found
+# by checking the PE parameter values of policyengine-us 2.239.12 against the page
+# text of us-rulespec-2026-12-20-ui-hhapi. Some are false alarms (a common number);
+# the whole document is the safe side.
+whole_document:
+  - "https://archive.legmt.gov/content/Publications/sales/2009-montana-session-law-vol1.pdf#page=268"
+  - "https://assets.ctfassets.net/gau1nv66ynug/1w8ozKyHQf0IpP6UjLjJse/98b43344f57cafc939548827e83835fc/2025_Max_Benefits_Order.pdf#page=2"
+  - "https://cga.ct.gov/2022/ACT/PA/PDF/2022PA-00118-R00HB-05506-PA.PDF#page=548"
+  - "https://cga.ct.gov/2022/ACT/PA/PDF/2022PA-00118-R00HB-05506-PA.PDF#page=549"
+  - "https://code.wvlegislature.gov/signed_bills/1996/1996-RS-HB4862-SUB%20ENR_signed.pdf#page=19"
+  - "https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT040/ACT040%20As%20Enacted.pdf#page=13"
+  - "https://ndlegis.gov/cencode/t52c06.pdf#page=8"
+  - "https://olls.info/crs/crs2026-title-08.pdf#page=1250"
+  - "https://olls.info/crs/crs2026-title-08.pdf#page=1320"
+  - "https://olls.info/crs/crs2026-title-08.pdf#page=1325"
+  - "https://olls.info/crs/crs2026-title-08.pdf#page=1333"
+  - "https://portal.ct.gov/dol/-/media/dol/2022-new-design-system/about/divisions/unemployment-insurance-tax/updated-employer-guide-april-23-2026.pdf#page=26"
+  - "https://www.congress.gov/115/plaws/publ97/PLAW-115publ97.pdf#page=20"
+  - "https://www.congress.gov/119/bills/hr1/BILLS-119hr1enr.pdf#page=88"
+  - "https://www.democrats.senate.gov/imo/media/doc/inflation_reduction_act_of_2022.pdf#page=338"
+  - "https://www.democrats.senate.gov/imo/media/doc/inflation_reduction_act_of_2022.pdf#page=339"
+  - "https://www.democrats.senate.gov/imo/media/doc/inflation_reduction_act_of_2022.pdf#page=351"
+  - "https://www.govinfo.gov/content/pkg/STATUTE-76/pdf/STATUTE-76-Pg46-2.pdf#page=3"
+  - "https://www.irs.gov/pub/irs-drop/rp-17-58.pdf#page=10"
+  - "https://www.irs.gov/pub/irs-drop/rp-18-57.pdf#page=13"
+  - "https://www.irs.gov/pub/irs-drop/rp-18-57.pdf#page=8"
+  - "https://www.irs.gov/pub/irs-drop/rp-19-44.pdf#page=10"
+  - "https://www.irs.gov/pub/irs-drop/rp-19-44.pdf#page=18"
+  - "https://www.irs.gov/pub/irs-drop/rp-20-45.pdf#page=13"
+  - "https://www.irs.gov/pub/irs-drop/rp-21-45.pdf#page=16"
+  - "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf#page=10"
+  - "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf#page=13"
+  - "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf#page=9"
+  - "https://www.irs.gov/pub/irs-pdf/p590a.pdf#page=45"
+  - "https://www.irs.gov/pub/irs-prior/i1040gi--2009.pdf#page=6"
+  - "https://www.irs.gov/pub/irs-prior/i706--2024.pdf#page=9"
+  - "https://www.irs.gov/pub/irs-prior/p590a--2018.pdf#page=47"
+  - "https://www.mass.gov/doc/eec-ccfa-2026-04-income-eligible-consolidated-policies-may-6-2026/download#page=46"
+  - "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf#page=8"
+  - "https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/GA/GA-18-0004.pdf#page=5"
+  - "https://www.medicaid.gov/sites/default/files/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/GA/GA-19-0010.pdf#page=4"
+  - "https://www.scstatehouse.gov/AdvanceSheets/2010/AdvanceSheetNumber3.pdf#page=93"
+  - "https://www.scstatehouse.gov/AdvanceSheets/2011/AdvanceSheetNumber1.pdf#page=290"
+  - "https://wyoleg.gov/AgencyRules/ARR23-051.pdf#page=24"
