@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-va/manual/2026-12-21-va-snap-manual-sections.json",
+      "sha256": "7b1afecc4704f26db08e6a3fa4076f160d33e509e314f7f3d1f8856375666b82"
+    },
+    {
+      "path": "data/corpus/inventory/us-va/manual/2026-12-21-va-snap-manual-sections.json",
+      "sha256": "0a0c3859e72713e7b0ff53f6e303deb0321146fb52208648ddf97869d47f76a4"
+    },
+    {
+      "path": "data/corpus/provisions/us-va/manual/2026-12-21-va-snap-manual-sections.jsonl",
+      "sha256": "e7d317e1a9d627dc1cda8aac8eb18ae6d882992eee1859b860add738aa7a434b"
+    },
+    {
+      "path": "data/corpus/sources/us-va/manual/2026-12-21-va-snap-manual-sections/official-documents/va-dss-snap-full-manual-2025-10-01.pdf",
+      "sha256": "9868c25c0d17685234301783bc1833b4dab494d2380b050ab0dffb73dc4e8d8a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "745bdea146b175b9710c2f5b6a87fa027c995ba2",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-21-va-snap-manual-sections --manifest manifests/us-va-snap-manual-sections-2026-12-21.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 632,
+    "missing_count": 0,
+    "provision_count": 632,
+    "source_count": 632
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-21T23:44:28.086763+00:00",
+  "jurisdiction": "us-va",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "A22J/HYPzKiBao1rj0NndC2NYf1gqJZM7cuK0RexsUtgQQcHLSaJ8UfO6e2Z3vL8qOGE/3PcUihJG3GWASBsAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-21-va-snap-manual-sections"
+}
