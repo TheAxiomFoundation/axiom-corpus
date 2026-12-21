@@ -444,6 +444,38 @@ replace its pin, or asks to undo a change to a pinned one. When neither merge
 base resolves, the remedy names no selector and says to change only the one
 this change cut. Following it leaves every selector main tracks byte for byte.
 
+## Successor source paths
+
+A row's `source_path` is `sources/<jurisdiction>/<class>/<version>/<rest>`. When a selector
+drops a scope that its predecessor selects and serves one of that scope's citation paths from a
+scope it adds (same jurisdiction and class), rulespec-us carries a signed attestation of the row
+only if `<rest>` is unchanged and the source file has the same bytes (axiom-encode
+`corpus_attestation_carry`, refusal `successor-source-document-differs`). A row with the same
+bytes and a new `<rest>` is a *moved* row: the document did not change, but every attestation of
+it is refused. A row with new bytes is a new source document and is not a move.
+
+`validate-release` reports each moved row as the error `successor_source_path_moved`
+(`axiom_corpus.corpus.source_path_succession`). The predecessor is the one the selector lineage
+resolves (named in the description, else recorded in `manifests/selector-lineage-baseline.yaml`).
+The check compares source digests from the two scopes' inventories.
+
+`manifests/successor-source-paths.yaml` records the selectors that moved rows before the rule
+(2026-12-21), each pinned to its predecessor, selector digest and exact moved-row count:
+`accepted` for history, `known_bad` for a selector that must never be activated or pinned
+(`us-rulespec-2026-12-22-tier1-hhapi-gaps`, 825 rows). A recorded selector gives one notice; a
+record whose predecessor, digest or count no longer matches fails as
+`successor_source_path_record_stale`. New selectors are never listed.
+
+To keep paths when consolidating, name each source that the base release selects with
+`scripts/consolidate_release_scopes.py --incumbent SOURCE_VERSION`: its tree stays at the target
+root, so its rows keep `<rest>`. Other sources go under `<target>/<source_version>/`. Two
+incumbents with different bytes at one path, or a nested folder that an incumbent already holds
+at the root, are refused.
+
+**Gate for cuts that replace or consolidate a scope:** before the pull request leaves draft, the
+rulespec-us re-pin session runs the guard carry dry run against the built release objects and
+must report no new refusal against the release rulespec-us pins.
+
 ## Content check
 
 `axiom_corpus.corpus.content_quality` reads a scope's provisions and its

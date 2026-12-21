@@ -343,6 +343,120 @@ def test_restricts_one_source_to_explicit_successor_citations(tmp_path):
     assert "/legacy-schedule/" in records[-1].source_path
 
 
+def _two_schedule_scopes(store: CorpusArtifactStore) -> None:
+    root = ProvisionRecord(
+        jurisdiction="us",
+        document_class="statute",
+        citation_path="us/statute/hts",
+        body=None,
+    )
+    for version, leaf in (("current-schedule", "9903.85.67"), ("new-schedule", "9903.85.02")):
+        _write_scope(
+            store,
+            version=version,
+            records=(
+                root,
+                ProvisionRecord(
+                    jurisdiction="us",
+                    document_class="statute",
+                    citation_path=f"us/statute/hts/{leaf}",
+                    body=f"Heading {leaf}.",
+                    parent_citation_path="us/statute/hts",
+                ),
+            ),
+        )
+
+
+def test_an_incumbent_keeps_its_relative_source_paths_and_others_nest(tmp_path):
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    _two_schedule_scopes(store)
+
+    consolidate_release_scopes(
+        base=store.root,
+        jurisdiction="us",
+        document_class="statute",
+        source_versions=("current-schedule", "new-schedule"),
+        target_version="stable",
+        incumbent_versions=("current-schedule",),
+    )
+
+    records = {
+        record.citation_path: record
+        for record in load_provisions(store.provisions_path("us", "statute", "stable"))
+    }
+    assert records["us/statute/hts"].source_path == "sources/us/statute/stable/source.xml"
+    assert records["us/statute/hts/9903.85.67"].source_path == (
+        "sources/us/statute/stable/source.xml"
+    )
+    assert records["us/statute/hts/9903.85.02"].source_path == (
+        "sources/us/statute/stable/new-schedule/source.xml"
+    )
+    items = load_source_inventory(store.inventory_path("us", "statute", "stable"))
+    assert {item.source_path for item in items} == {
+        "sources/us/statute/stable/source.xml",
+        "sources/us/statute/stable/new-schedule/source.xml",
+    }
+    target = store.root / "sources" / "us" / "statute" / "stable"
+    assert (target / "source.xml").read_bytes() == (
+        store.root / "sources" / "us" / "statute" / "current-schedule" / "source.xml"
+    ).read_bytes()
+    assert (target / "new-schedule" / "source.xml").read_bytes() == (
+        store.root / "sources" / "us" / "statute" / "new-schedule" / "source.xml"
+    ).read_bytes()
+    assert not (target / "current-schedule").exists()
+
+
+def test_two_incumbents_cannot_hold_different_bytes_at_one_path(tmp_path):
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    _two_schedule_scopes(store)
+
+    with pytest.raises(ValueError, match="incumbent sources hold different bytes at source.xml"):
+        consolidate_release_scopes(
+            base=store.root,
+            jurisdiction="us",
+            document_class="statute",
+            source_versions=("current-schedule", "new-schedule"),
+            target_version="stable",
+            incumbent_versions=("current-schedule", "new-schedule"),
+        )
+    assert not (store.root / "sources" / "us" / "statute" / "stable").exists()
+
+
+def test_a_nested_source_cannot_reuse_an_incumbent_root_entry(tmp_path):
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    _two_schedule_scopes(store)
+    store.write_text(
+        store.source_path("us", "statute", "current-schedule", "new-schedule/extra.txt"),
+        "an incumbent folder with the other source's name",
+    )
+
+    with pytest.raises(ValueError, match="already holds new-schedule at the target root"):
+        consolidate_release_scopes(
+            base=store.root,
+            jurisdiction="us",
+            document_class="statute",
+            source_versions=("current-schedule", "new-schedule"),
+            target_version="stable",
+            incumbent_versions=("current-schedule",),
+        )
+    assert not (store.root / "sources" / "us" / "statute" / "stable").exists()
+
+
+def test_an_incumbent_must_be_a_source_version(tmp_path):
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    _two_schedule_scopes(store)
+
+    with pytest.raises(ValueError, match="incumbent versions must be source versions"):
+        consolidate_release_scopes(
+            base=store.root,
+            jurisdiction="us",
+            document_class="statute",
+            source_versions=("current-schedule", "new-schedule"),
+            target_version="stable",
+            incumbent_versions=("other-schedule",),
+        )
+
+
 def test_rejects_missing_explicit_successor_citation(tmp_path):
     store = CorpusArtifactStore(tmp_path / "corpus")
     _write_scope(
