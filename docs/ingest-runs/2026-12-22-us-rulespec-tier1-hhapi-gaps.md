@@ -56,6 +56,31 @@ document root, so every parent is in the scope.
   `--include-citation-from 2026-12-21-ar-snap-manual-sections=<path>` for each section path
   (`kind: section` rows). Its source directory carries both source versions' official documents.
 
+### Texas guidance without the DART fare pages
+
+The household-API scope `us-tx/guidance/2026-12-20-hhapi-final-gaps` (290 rows) is selected as
+`us-tx/guidance/2026-12-20-hhapi-final-gaps-r2026-12-22-tier1-hhapi-gaps-without-dart` (247 rows): every row except the three Dallas Area Rapid Transit fare pages
+(`us-tx/guidance/dart/fares`, `reduced-fares`, `discount-gopass-tap-card`; 43 rows), and its source
+directory without their three HTML files (17 of 20 files).
+
+- **Reason (recorded scope change, in → out for this release):** the DART legal notice says that
+  commercial use of the materials is prohibited without DART's written permission. The doubt is
+  about our right to store and serve the text, not about relevance. No rulespec-us module cites
+  these paths (origin/main, checked 2026-12-21). The coordinator session decided to drop them on
+  2026-12-21, under Pavel's delegation of open decisions. The pages stay in the corpus scope on
+  `main` (#1093); only this release leaves them out.
+- The other rows are byte for byte the source rows except `id`, `parent_id`, `version` and
+  `source_path`; the test checks the row set and that the lock has no DART file.
+- Rebuild: `scripts/consolidate_release_scopes.py --base data/corpus --jurisdiction us-tx
+  --document-class guidance --target-version 2026-12-20-hhapi-final-gaps-r2026-12-22-tier1-hhapi-gaps-without-dart --source-version 2026-12-20-hhapi-final-gaps`
+  with one `--include-citation-from 2026-12-20-hhapi-final-gaps=<path>` for each non-DART path,
+  then delete the three `us-tx-guidance-dart-*.html` files from the target's source directory
+  before signing.
+- **Open:** the base release also selects one DART page from another DART site,
+  `us-tx/guidance/dart/ask-dart-what-is-the-discount-gopass-tap-card` (4 rows, dartdaily.dart.org)
+  in `us-tx/guidance/2026-12-18-hhapi-local-docs`. This cut keeps it; the same decision would
+  replace that scope too.
+
 ### Consolidated scopes
 
 | Pair | Pin-line scope replaced | Scope merged into it |
@@ -103,7 +128,7 @@ The Tier 1 status of the cited DC sections does not change; only their release i
   successor adds only the 890 sections, under the 04/02 root, with no path in another selected `us-ar` scope.
 - The selector keeps the line's three withdrawn scopes, `us-me`, `us-mi` and `us-mn`
   `statute/2026-07-13-recovery`. `manifests/withdrawn-scopes.yaml` records an exception for this
-  selector on each and pins them to its digest (`b81952fd…e121`). rulespec-us#1365 is still
+  selector on each and pins them to its digest (`8a0f29ca…042b`). rulespec-us#1365 is still
   closed without a merge (checked 2026-12-21).
 - `validate-release`: `ok`, 909 scopes, 0 errors, 541 warnings (`missing_parent_id`, the same
   count as the base), 95 notices (base: 95).
@@ -113,10 +138,11 @@ The Tier 1 status of the cited DC sections does not change; only their release i
 1. Check that #1095 still has the sections this scope copies: its head was 4dc0c5105 and its
    `us-ar/manual/2026-12-21-ar-snap-manual-sections` provisions sha256 was
    `6f9fc28a141e57cbf04fb20e1ef7885cd2ebad199817e5d8973eba39fd629743`. If #1095 changes them, rebuild this scope.
-2. Upload the objects of the three consolidated scopes (the two eCFR ones and `us-ar/manual/2026-07-16-ar-snap-manual-r2026-12-22-tier1-hhapi-gaps-consolidated`)
-   to R2 (the other 59 scopes are there already).
-   CI fetches every locked provisions file and the corpus the selectors name, so it fails until
-   they are there.
+2. Upload the objects of `us-tx/guidance/2026-12-20-hhapi-final-gaps-r2026-12-22-tier1-hhapi-gaps-without-dart`
+   to R2 (not uploaded yet). The objects of the three consolidated scopes (the two eCFR ones and
+   `us-ar/manual/2026-07-16-ar-snap-manual-r2026-12-22-tier1-hhapi-gaps-consolidated`) were
+   uploaded on 2026-12-21; the other scopes are in R2 already. CI fetches every locked provisions
+   file and the corpus the selectors name, so it fails until all are there.
 
 ## After merge
 

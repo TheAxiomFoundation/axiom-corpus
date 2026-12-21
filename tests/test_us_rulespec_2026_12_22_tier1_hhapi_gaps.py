@@ -17,6 +17,7 @@ from scripts.repro.us_rulespec_2026_12_22_tier1_hhapi_gaps import (
     AR_PAGES_CONSOLIDATED,
     BASE_RELEASE,
     RELEASE,
+    TX_WITHOUT_DART,
     main,
     render_release,
     scope_changes,
@@ -28,7 +29,7 @@ RELEASE_DIR = ROOT / "manifests/releases"
 # Literal, so a change to the reproducer's constants cannot also change what is checked.
 EXPECTED_BASE = "us-rulespec-2026-12-20-ui-hhapi"
 EXPECTED_RELEASE = "us-rulespec-2026-12-22-tier1-hhapi-gaps"
-EXPECTED_DIGEST = "b81952fd065a15565a363e11e3280b4b4b4d6ea238b9b0e9509e028f2784e121"
+EXPECTED_DIGEST = "8a0f29ca818f90773640a613d7a6ab1f7da9127ac03697b7d5d06936d7b8042b"
 PUBLISH_ONLY = "Publish it only as a pin release for rulespec-us; do not activate it."
 NOT_SELECTED = ("us-dc", "statute", "2026-12-20-tier1-core-programs-title-47")
 ADDED, REPLACED, TOTAL = 59, 3, 909
@@ -179,6 +180,20 @@ def test_the_arkansas_successor_adds_only_the_sections_and_no_selected_path() ->
     for key in keys:
         if key[0] == "us-ar" and key != successor:
             assert not set(sections) & set(_rows(key)), key
+
+
+def test_the_texas_guidance_scope_is_the_hhapi_scope_without_the_dart_pages() -> None:
+    keys = _keys(EXPECTED_RELEASE)
+    copy, source = (
+        ("us-tx", "guidance", TX_WITHOUT_DART),
+        ("us-tx", "guidance", "2026-12-20-hhapi-final-gaps"),
+    )
+    assert copy in keys and source not in keys
+    rows, source_rows = _rows(copy), _rows(source)
+    dart = {path for path in source_rows if path.startswith("us-tx/guidance/dart/")}
+    assert len(dart) == 43
+    assert set(rows) == set(source_rows) - dart
+    assert not any("guidance-dart-" in entry.path for entry in _lock(copy).files)
 
 
 KEPT_WITHDRAWN = {"us-me", "us-mi", "us-mn"}  # 2026-07-13 recovery scopes rulespec-us still cites
