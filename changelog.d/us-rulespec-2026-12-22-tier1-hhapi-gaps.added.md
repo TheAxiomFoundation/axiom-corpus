@@ -1,0 +1,1 @@
+Added the `us-rulespec-2026-12-22-tier1-hhapi-gaps` release selector (909 scopes): `us-rulespec-2026-12-20-ui-hhapi` plus the Tier 1 core-program scopes and the household-API final-gap scopes, with two consolidated eCFR title 24 scopes.
