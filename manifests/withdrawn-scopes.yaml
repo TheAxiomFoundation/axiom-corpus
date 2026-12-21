@@ -78,6 +78,7 @@ selector_digests:
   us-rulespec-2026-12-19-trust-income-tax: ee4bbe89fd65355ea5ddd356d28815e5e87c3bcb729cdc51ae21d478c6c9c99c
   us-rulespec-2026-12-20-ui-hhapi: 4459fad143394cdede1ab96b332dca18d1675378c117a331787341d845809346
   us-rulespec-2026-12-22-tier1-hhapi-gaps: 8a0f29ca818f90773640a613d7a6ab1f7da9127ac03697b7d5d06936d7b8042b
+  us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources: b8293e471e5fb66ca5a8358c1e70c9a593dcbc17b09db894205343a411fe6532
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
   us-rulespec-snap-2026-07-21: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
 scopes:
@@ -620,6 +621,13 @@ scopes:
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-21). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+        reason: >-
+          Corrected Tier 1 and household-API gap pin release recorded in
+          docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md: it holds
+          the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
+          keeps the scope for the same reason; rulespec-us#1365 is still closed without a
+          merge (checked 2026-12-21).
   - scope: us-mi/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -820,6 +828,13 @@ scopes:
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-21). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+        reason: >-
+          Corrected Tier 1 and household-API gap pin release recorded in
+          docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md: it holds
+          the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
+          keeps the scope for the same reason; rulespec-us#1365 is still closed without a
+          merge (checked 2026-12-21).
   - scope: us-mn/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -1022,6 +1037,13 @@ scopes:
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-21). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+        reason: >-
+          Corrected Tier 1 and household-API gap pin release recorded in
+          docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md: it holds
+          the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
+          keeps the scope for the same reason; rulespec-us#1365 is still closed without a
+          merge (checked 2026-12-21).
   - scope: us-ny/statute/2026-07-06-ny-tax-article22-core-us-ny-sections-tax-601-tax-606-tax-614-tax-615-tax-616
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
