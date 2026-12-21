@@ -1,5 +1,7 @@
 # 2026-12-22: US RuleSpec pin release with the Tier 1 and household-API gap scopes
 
+> **Superseded. Never activate or pin this selector.** Its three consolidated scopes moved 825 rows' source files one folder deeper, which refuses six signed rulespec-us attestations. Use `us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources` instead: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md.
+
 Release `us-rulespec-2026-12-22-tier1-hhapi-gaps`, successor of
 `us-rulespec-2026-12-20-ui-hhapi` on rulespec-us's pin line (850 → 909 scopes).
 **Publish only; do not activate.** Reproducer:
