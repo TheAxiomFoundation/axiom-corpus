@@ -138,7 +138,8 @@ The Tier 1 status of the cited DC sections does not change; only their release i
 
 ## Before merge
 
-1. Check that #1095 still has the sections this scope copies: its head was 4dc0c5105 and its
+1. Check that #1095 still has the sections this scope copies: its head was 4dc0c5105 (then
+   9f7c86c15, a variable rename for mypy that leaves the data unchanged) and its
    `us-ar/manual/2026-12-21-ar-snap-manual-sections` provisions sha256 was
    `6f9fc28a141e57cbf04fb20e1ef7885cd2ebad199817e5d8973eba39fd629743`. If #1095 changes them, rebuild this scope.
 2. Upload the objects of `us-tx/guidance/2026-12-20-hhapi-final-gaps-r2026-12-22-tier1-hhapi-gaps-without-dart`
