@@ -11,7 +11,7 @@ Release `us-rulespec-2026-12-22-tier1-hhapi-gaps`, successor of
 | Source | Merged in | Signed scopes | Selected as their own scope | In a consolidated scope | Not selected |
 | --- | --- | --- | --- | --- | --- |
 | Tier 1 documents of the 13 core programs | #1089 | 47 | 44 | 2 | 1 |
-| Household-API final gaps | #1093 | 15 | 15 | 0 | 0 |
+| Household-API final gaps | #1093 | 15 | 15 (one, `us-tx/guidance`, as a copy without the DART fare pages) | 0 | 0 |
 | Arkansas SNAP manual, dated sections of the 07/01/2026 edition | #1095 (open) | 1 | 0 | 1 (890 of its 1,114 rows) | 0 |
 
 The selector lists of the two PRs are `docs/ingest-runs/2026-12-20-tier1-core-programs-selector.md`
@@ -76,7 +76,7 @@ directory without their three HTML files (17 of 20 files).
   with one `--include-citation-from 2026-12-20-hhapi-final-gaps=<path>` for each non-DART path,
   then delete the three `us-tx-guidance-dart-*.html` files from the target's source directory
   before signing.
-- **Open:** the base release also selects one DART page from another DART site,
+- **Kept:** the base release also selects one DART page from another DART site,
   `us-tx/guidance/dart/ask-dart-what-is-the-discount-gopass-tap-card` (4 rows, dartdaily.dart.org)
   in `us-tx/guidance/2026-12-18-hhapi-local-docs`. This cut keeps it. Checked 2026-12-21: no
   rulespec-us, axiom-api or axiom-encode file cites it, but the commercial-use clause is in the
@@ -128,7 +128,9 @@ The Tier 1 status of the cited DC sections does not change; only their release i
   digest and the publish-only sentence, checks that every new scope has an ed25519-attested
   manifest and a lock naming the same files and is not withdrawn, and checks that each
   eCFR consolidated successor is exactly the rows of its two sources, and that the Arkansas
-  successor adds only the 890 sections, under the 04/02 root, with no path in another selected `us-ar` scope.
+  successor adds only the 890 sections, under the 04/02 root, with no path in another selected `us-ar` scope,
+  and that the Texas guidance scope is the household-API scope minus the 43 DART rows, with no
+  DART file in its lock.
 - The selector keeps the line's three withdrawn scopes, `us-me`, `us-mi` and `us-mn`
   `statute/2026-07-13-recovery`. `manifests/withdrawn-scopes.yaml` records an exception for this
   selector on each and pins them to its digest (`8a0f29ca…042b`). rulespec-us#1365 is still
@@ -142,11 +144,9 @@ The Tier 1 status of the cited DC sections does not change; only their release i
    9f7c86c15, a variable rename for mypy that leaves the data unchanged) and its
    `us-ar/manual/2026-12-21-ar-snap-manual-sections` provisions sha256 was
    `6f9fc28a141e57cbf04fb20e1ef7885cd2ebad199817e5d8973eba39fd629743`. If #1095 changes them, rebuild this scope.
-2. Upload the objects of `us-tx/guidance/2026-12-20-hhapi-final-gaps-r2026-12-22-tier1-hhapi-gaps-without-dart`
-   to R2 (not uploaded yet). The objects of the three consolidated scopes (the two eCFR ones and
-   `us-ar/manual/2026-07-16-ar-snap-manual-r2026-12-22-tier1-hhapi-gaps-consolidated`) were
-   uploaded on 2026-12-21; the other scopes are in R2 already. CI fetches every locked provisions
-   file and the corpus the selectors name, so it fails until all are there.
+2. R2: all objects of the changed scopes are in R2 (`corpus push --changed-since origin/main
+   --dry-run` on 2026-12-21: 44 of 44), and CI passed on fb37bba35. Check again only if a scope
+   is rebuilt.
 
 ## After merge
 
