@@ -1,5 +1,7 @@
 # Tier 1 documents of the core programs (2026-12-20)
 
+The release selector list (all scope versions, overlap notes, ratchet values and the provenance of every archive capture and OCR read) is in `docs/ingest-runs/2026-12-20-tier1-core-programs-selector.md`.
+
 Date: 2026-12-20
 
 Goal: every in-scope Tier 1 (screener) document of the 13 core programs is in
@@ -142,7 +144,7 @@ cites it. The corpus and the rulespec use that section too.
 | `us-ny/guidance/2026-12-20-tier1-core-programs-archive` | 8 | OTDA 16-ADM-06, from an Internet Archive capture |
 | `*/2026-12-20-tier1-core-programs-archive-outreach` (13 scopes) | 671 | 32 documents of wave 6 OUTREACH rows and the DHCS Former Foster Youth page, from Internet Archive captures; see "The archive route" below |
 | `us-ks/guidance`, `us-tx/guidance`, `us-az/manual` `/2026-12-20-tier1-core-programs-archive-remaining` | 15 | Topeka and Wichita utility allowance schedules and the Houston Housing Authority payment standards (Internet Archive captures), and the 2023-11-27 Arizona DES "What's Changed" notice read by OCR (`force_ocr`, 300 dpi) |
-| `*/2026-12-20-tier1-core-programs-archive-absent` (18 scopes) | 972 | 50 documents of wave 6 ABSENT rows (no longer served by their publishers), from Internet Archive captures; see "The archive route" below |
+| `*/2026-12-20-tier1-core-programs-archive-absent` (18 scopes) | 972 | 48 documents of wave 6 ABSENT rows (no longer served by their publishers), from Internet Archive captures; see "The archive route" below |
 
 The DC title 47 coverage reports 2 source items without a provision:
 `47-4683` and `47-4684`, which the source carries as bracketed placeholders.
@@ -241,7 +243,7 @@ for the other copy-site rows. The OUTREACH rows that stay have no capture,
 only challenge or error captures, or a copy-site address.
 
 Last, the same route went through the ABSENT rows (64 addresses that their
-publishers no longer serve). 50 documents came in, in the
+publishers no longer serve). 48 documents came in, in the
 `2026-12-20-tier1-core-programs-archive-absent` scopes:
 
 | Scope | Documents |
