@@ -1,0 +1,26 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-tx-statute-ut-chapter-55
+  jurisdiction: us-tx
+  document_class: statute
+  title: Texas Utilities Code, Chapter 55. Regulation of Telecommunications Services
+  source_url: https://statutes.capitol.texas.gov/Docs/UT/htm/UT.55.htm
+  source_format: html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-tx/statute/ut/chapter-55
+  request:
+    browser_render:
+      settle_ms: 3000
+  metadata:
+    primary_source: true
+    source_authority: Texas Legislative Council
+    program: Lifeline
+    document_subtype: statute_chapter
+    source_family: hhapi-partner-gaps
+    source_access_note: The statutes site is a JavaScript application; the snapshot is the page rendered in headless Chrome
+      (request.browser_render).
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20)
+    household_api_cited_address: https://statutes.capitol.texas.gov/docs/ut/htm/ut.55.htm
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

@@ -1,0 +1,89 @@
+# 2026-12-20: household-API demand gaps after the recount
+
+Date: 2026-12-20, from `main` c3f06d3c6.
+
+## Why
+
+The household-API demand list of 2026-12-18 (PolicyEngine-US 6eac550480, partner demand to
+2026-11-07; run note `2026-12-18-hhapi-partner-gaps.md`) named the documents that the
+encoding queue cites. A recount on 2026-12-20 matched every document the first count had
+not found against the corpus: every source URL in the US inventories, manifests,
+provenance files and bundle address maps, plus citation-path rules for Cornell LII,
+Justia and legislature copies of sections the corpus holds. 97 documents stayed missing.
+Existing adapters reach 45 of them; this run ingests those 45.
+
+## Scopes
+
+Version `2026-12-20-hhapi-final-gaps`, 15 scopes, 45 documents, 423 rows, all coverage-complete.
+
+| Scope | Documents | Rows |
+| --- | ---: | ---: |
+| `us-ca/form` | 1 | 5 |
+| `us-ca/guidance` | 1 | 2 |
+| `us-me/statute` | 1 | 2 |
+| `us-mo/guidance` | 4 | 16 |
+| `us-ms/guidance` | 1 | 36 |
+| `us-ms/manual` | 4 | 26 |
+| `us-nj/guidance` | 1 | 3 |
+| `us-ok/guidance` | 1 | 2 |
+| `us-pa/guidance` | 1 | 2 |
+| `us-sd/regulation` | 1 | 2 |
+| `us-tx/guidance` | 20 | 290 |
+| `us-tx/rulemaking` | 3 | 6 |
+| `us-tx/statute` | 1 | 2 |
+| `us-wi/guidance` | 1 | 9 |
+| `us/guidance` | 4 | 20 |
+
+## Routes
+
+- **Internet Archive captures (39 documents).** 34 documents whose publisher no longer serves
+  them at the cited address (TWC letters and rate tables, Texas Register issues, Missouri FSD
+  memos, FNS SNAP and CSFP files, OKDHS, Wisconsin DMS, New Jersey DMAHS, the Pennsylvania
+  Governor's release, Riverside DPSS, San Francisco HSA, three Texas workforce boards), and
+  5 Mississippi Division of Medicaid files that medicaid.ms.gov answers with a bot-check page
+  or a timeout. Each `download_url` is the newest capture with the full document
+  (`id_` form, so the stored bytes are the archived payload); the payload's SHA-1 matches
+  the archive's CDX digest for every document, and `metadata.archive_payload_sha256`
+  records the payload. `source_as_of` is the capture date.
+- **SD rules API (1).** ARSD 67:46:01:02 from `sdlegislature.gov/api/Rules`, the JSON the
+  rule page reads (`extraction.json_html_field: Html`), fetched without browser impersonation.
+- **Official page at its correct address (1).** 20-A M.R.S. 6602: the demand list holds a
+  lower-case address that the server answers with navigation only; the official address
+  uses `20-A`.
+- **`request.browser_render` (4).** Texas Utilities Code chapter 55 and three DART fare
+  pages, rendered in headless Chrome.
+- **OCR (1).** Workforce Solutions Greater Dallas policy S0408 is a scanned file with no text
+  layer (`extraction.force_ocr`).
+
+## Renderer change
+
+The DART pages add and remove tracking iframes while the page settles, so reading a child
+frame raised `Frame has been detached`. `_render_page_in_browser` now skips a child frame
+that the page removed (it has no iframe element left to replace) and raises any other error
+as before.
+
+## Extraction settings
+
+- FNS "SNAP COVID-19 Emergency Allotments Guidance": `html_content_selector: main` and
+  `html_keep_navigation_blocks: true`. The per-month lists of states with emergency-allotment
+  extensions are lists of links, so the navigation filter dropped three of six blocks; they are
+  the page's data.
+- DART pages: `html_content_selector: [div.extended-section]`.
+- 20-A M.R.S. 6602: `html_content_selector: div.MRSSection`, as in the other Maine statute manifests.
+
+## Not ingested (52 of the 97)
+
+| Group | Documents | Reason |
+| --- | ---: | --- |
+| Not law or no official source | 22 | legal-aid summaries, data series, private Google Drive files, a 4,000-page joint explanatory statement |
+| Publisher blocks the fetcher, no usable capture yet | 16 | CA leginfo bill pages, NY Tax Law 863 and 870, an OTDA attachment, TWC letters 02-20 and 20-24 (live addresses), county pages |
+| Needs permission or outreach | 11 | 6 DHCS letters and a DHCS estimate; N.J.A.C. 18:35-4.3 and Miss. Code 27-35-4 (published only through LexisNexis); an Arkansas rule; the San Francisco Administrative Code |
+| Archive capture unusable | 2 | MO DSS manual 1010.000.00 (the capture is the password page); OKDHS form C-1 (an XFA form whose captures hold only the "requires Adobe Reader" stub) |
+| In an open PR | 1 | SSA 2027 COLA fact sheet (axiom-corpus#1037) |
+
+## Checks
+
+- Citation paths: 423 new paths, 0 pattern failures; block_n +66 (112342 to 112408), page_n
+  +306 (231661 to 231967); the ratchet baselines are raised to match.
+- `content-check` on the 15 scopes: see the PR.
+- `tests/test_browser_render.py`: 18 passed.

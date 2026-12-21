@@ -682,15 +682,30 @@ def _render_page_in_browser(
                 ".forEach((element, index) => element.setAttribute(attribute, String(index)))",
                 _BROWSER_RENDER_FRAME_ATTRIBUTE,
             )
-            frames = tuple(
-                _RenderedFrame(
-                    index=frame.frame_element().get_attribute(_BROWSER_RENDER_FRAME_ATTRIBUTE),
-                    url=frame.url,
-                    body_html=frame.evaluate("() => document.body ? document.body.innerHTML : ''"),
-                )
-                for frame in page.main_frame.child_frames
-            )
-            return page.url, page.content(), frames
+            frames: list[_RenderedFrame] = []
+            for frame in page.main_frame.child_frames:
+                # Pages with tracking or ad iframes add and remove them while the
+                # snapshot runs. A frame the page removed has no iframe element
+                # left to replace, so it is skipped; any other error is raised.
+                if frame.is_detached():
+                    continue
+                try:
+                    frames.append(
+                        _RenderedFrame(
+                            index=frame.frame_element().get_attribute(
+                                _BROWSER_RENDER_FRAME_ATTRIBUTE
+                            ),
+                            url=frame.url,
+                            body_html=frame.evaluate(
+                                "() => document.body ? document.body.innerHTML : ''"
+                            ),
+                        )
+                    )
+                except Exception:
+                    if frame.is_detached():
+                        continue
+                    raise
+            return page.url, page.content(), tuple(frames)
         finally:
             browser.close()
 

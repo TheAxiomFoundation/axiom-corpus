@@ -1,0 +1,32 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-ok-guidance-okdhs-policy-library-oac-317-35-7-40
+  jurisdiction: us-ok
+  document_class: guidance
+  title: 'OKDHS policy library: OAC 317:35-7-40, eligibility as Qualified Medicare Beneficiary Plus (2015 capture)'
+  source_url: http://www.okdhs.org/library/policy/oac317/035/07/0040000.htm
+  download_url: https://web.archive.org/web/20151029121301id_/http://www.okdhs.org/library/policy/oac317/035/07/0040000.htm
+  source_format: html
+  source_as_of: '2015-10-29'
+  expression_date: '2015-10-29'
+  citation_path: us-ok/guidance/okdhs/policy-library/oac-317-35-7-40
+  metadata:
+    primary_source: true
+    source_authority: Oklahoma Department of Human Services
+    program: Medicare Savings Programs
+    document_subtype: policy_page
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20151029121301/http://www.okdhs.org/library/policy/oac317/035/07/0040000.htm
+    archive_timestamp: '20151029121301'
+    archive_payload_sha1_base32: 72VB5JX5DSJPAHWTGAPVKGGKRP6V7OIZ
+    archive_payload_sha256: ca1ff88e2b72b7e4031fb162f80ab7d93fe0b485e95067995d1410f05f68799f
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://web.archive.org/web/20151029121301/http://www.okdhs.org/library/policy/oac317/035/07/0040000.htm
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
