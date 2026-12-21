@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "manual",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "33fc59d771929127aab816b2c208747e505c91c64454ed1dc2973a249dae2df7", "size": 349},
+    {"path": "data/corpus/inventory/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "fd905bb618ba9d3573a3391d9a355897459a8a152ca05e5f1f460fe6c2d87861", "size": 519016},
+    {"path": "data/corpus/provisions/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "eba268e69190f3a48ea16e4acdec36637290162bb83cd9a96bf1d6b55229383c", "size": 1014722},
+    {"path": "data/corpus/sources/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-manual-treasury-taxpayer-assistance-manual-2021.pdf", "sha256": "16e614c4b72462275ef136fad3cccce35048965f3855055a0cb191c7c0272979", "size": 1421374},
+    {"path": "data/corpus/sources/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-manual-treasury-taxpayer-assistance-manual-2023.pdf", "sha256": "e8863b91ba680b8cb655943aacd6a17c1ecc16486dae5f00e0c46cd981c7f23f", "size": 1373519}
+  ]
+}

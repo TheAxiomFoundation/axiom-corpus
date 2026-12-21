@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "f979acc5e6785237113a7599f305ff6077d060a8d16403730f4490638e424ceb"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "961163f3884ea4d6f9f78029df50f3b3ca97660376b3a9eb729956011a439fb1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "4a40338647b45f1f071946f6372b079a8b2244095f166579de6f36e8b53d1c8f"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ma-guidance-eec-ccfa-interim-income-eligible-policies-2023-10-01.pdf",
+      "sha256": "769021b705f67bdbdde12758ea2485e4f842a4b307d7101826e881561d3557ae"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-ma-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 33,
+    "missing_count": 0,
+    "provision_count": 33,
+    "source_count": 33
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:18:42.946157+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "j7UeXLnIyM5gybxFmDfcD+iu9ZVzWJK0IVC/kNoc32ajMQL3GJaFiqEejI5o9kNHXEBT/rnoo5rs/b4qcyIhBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

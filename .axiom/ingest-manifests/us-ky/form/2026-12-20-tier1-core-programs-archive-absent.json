@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ky/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "f91e83361989899d8a25aa101dd646084c7c0d20eb50ccb05a00c2fc672ecdb6"
+    },
+    {
+      "path": "data/corpus/inventory/us-ky/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "2dcb920b54f51ad782e17f92b6d63b49b04b71ed3d23a92c67bf754b481557a0"
+    },
+    {
+      "path": "data/corpus/provisions/us-ky/form/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "85d180eda6d337460fc95f2add0b1c541297fcceafbad715b7dacd7bac17588b"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ky-form-dor-ty1999-schedule-p.pdf",
+      "sha256": "806e71e8c37b56c361d46f6b8fc642b3bc3a2d74c4d1d5f3588c90a47ef65e93"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ky-form-dor-ty2000-schedule-p.pdf",
+      "sha256": "3270a384e54cc11b542df7c6f42eda4a4a2526d9a1e80af6675dde3e2d5f1ebb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-ky-tier1-core-programs-archive-absent-form-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-21T00:18:29.394744+00:00",
+  "jurisdiction": "us-ky",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "IjdayBTZkntx/+W6jijUrPHF2iu+A2z8dQV40KZHFFQ9TzV3QGFUSgZ7p7VSqEnuBRWeKt0jEKPwvaFPca1pAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

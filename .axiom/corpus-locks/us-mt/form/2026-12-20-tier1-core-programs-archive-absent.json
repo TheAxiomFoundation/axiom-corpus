@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "form",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/form/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "80c52e80a036ca9e8debad9f32eed9f8895fa4a484fdecd005e9e5cc4c34ba65", "size": 341},
+    {"path": "data/corpus/inventory/us-mt/form/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "d875006f5ac98fd3ff8cf4a54ca167e51b851ad00ff01297a771af1f3d110d27", "size": 20135},
+    {"path": "data/corpus/provisions/us-mt/form/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "0f7579d7c6da347a042879c6e396839d3e7a715dfd0afe46a8cc52a81af85f1f", "size": 38051},
+    {"path": "data/corpus/sources/us-mt/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-form-mtdor-ty2021-form-2441-m.pdf", "sha256": "af75c546735635e9d6a887ff9de1ca7205384f6a4ff08c28da1464c0955eb79a", "size": 1089191},
+    {"path": "data/corpus/sources/us-mt/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-form-mtdor-ty2022-form-mptr.pdf", "sha256": "68ddcd025937ae5f64768ee390c75b3be3b26d3f2d4c7194889d07859f9ef86c", "size": 357389}
+  ]
+}

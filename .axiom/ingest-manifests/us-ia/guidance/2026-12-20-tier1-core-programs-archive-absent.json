@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ia/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "a02960c9b42424378d971f8d1be2c65885d30b4cebbdbcc222a920666b4815d5"
+    },
+    {
+      "path": "data/corpus/inventory/us-ia/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "8251b163a5facc64f4d3ad0533302a3ca61536c2f29092c0ef80ad6ae06854de"
+    },
+    {
+      "path": "data/corpus/provisions/us-ia/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "ee9f0702751daae3e3a38ae58263b8c5817c32b60be17143c633b8a1417da893"
+    },
+    {
+      "path": "data/corpus/sources/us-ia/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ia-guidance-idr-2023-changes-individual-income-tax.html",
+      "sha256": "41abcce2d1758c7e14b537540e98db6a64aeadc3b7dddc3df42ee840bf0bd026"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-ia-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:18:24.932311+00:00",
+  "jurisdiction": "us-ia",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ylN6wv+e0yRG6uypj9q9zh5Nk4k0fhjJSHuILuyMhdVnokcLMpfRQAWnRCcIn/+2MagB9eBx8wAD0EIXUiNHCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

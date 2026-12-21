@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-la",
+  "document_class": "policy",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-la/policy/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "b172e87162badf9eb765807158409285c7b8b72779afb8e2df8b02266d9b1079", "size": 346},
+    {"path": "data/corpus/inventory/us-la/policy/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "11d421e312a28deaa3e832afc9abe71f5c4252974fde3acc17240ed76baf64b0", "size": 166537},
+    {"path": "data/corpus/provisions/us-la/policy/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "0263a7329250ce2295ed9762881d271fc062112a5bf679c736d8a4f60ea5daf4", "size": 297970},
+    {"path": "data/corpus/sources/us-la/policy/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-la-policy-dcfs-tanf-state-plan-2014-01-01.pdf", "sha256": "3d1a49350fde83987339250b76a122882bbf05b4114a5f0781709e8aa4122db9", "size": 584471}
+  ]
+}

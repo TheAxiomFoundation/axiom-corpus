@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-md",
+  "document_class": "form",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-md/form/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "7e15072727365a3520846a4aefe50cc16c18685b28cb2c7af5ca13ee7577e451", "size": 344},
+    {"path": "data/corpus/inventory/us-md/form/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "7837c5b0ab61b98231ebb597155bc8484f83fd2a2b368e0893ea9798c2693b7e", "size": 89246},
+    {"path": "data/corpus/provisions/us-md/form/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "b3cf526f5b4ef09970cba900b9c7ae2b6f4a8ba2212d86c94184ecbfc6eefeeb", "size": 276965},
+    {"path": "data/corpus/sources/us-md/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-form-comptroller-ty2016-tax-table.pdf", "sha256": "422f96fecb0a891719992a64f92df77ff3f2bbd6a094b62c3068838d31167d8a", "size": 59795},
+    {"path": "data/corpus/sources/us-md/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-form-comptroller-ty2020-502cr.pdf", "sha256": "b85f752e11e26e4b863f5b380f22c9ad71b02a0d45f3c240ac271aeb0f710272", "size": 384865},
+    {"path": "data/corpus/sources/us-md/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-form-comptroller-ty2021-502cr.pdf", "sha256": "353fdbd3cf356ccca1d8890c5c320e64158eab9214bd6c1a3fad25e4a69e9bfd", "size": 402841},
+    {"path": "data/corpus/sources/us-md/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-form-comptroller-ty2022-502cr.pdf", "sha256": "6af19b4bc890f646ae84f67b287b629a8c8bc0f7fdc50cc189e2dadce0a3d80f", "size": 388973}
+  ]
+}

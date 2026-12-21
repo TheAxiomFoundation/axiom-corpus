@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "regulation",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "5233f93e7d00b2217e8f0b18fac6cbe4554e7092fd4995a00b75a75b64e096c4", "size": 347},
+    {"path": "data/corpus/inventory/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "1721f4ce780fe257abd18ec8d009d865b09ef21fa0c38c7f725dfce7ff94ee2d", "size": 21199},
+    {"path": "data/corpus/provisions/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "ea5bf2589e2e8efc1d8ee9d5d5575952cb33477cc763386594567692e56e6050", "size": 37168},
+    {"path": "data/corpus/sources/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-2-rule-42-15-215-effective-2010-04-30.html", "sha256": "ec232ea9ec62d7e3291daba2b1d42face5d5b84c1bde4e5682793cc1b3ca7d90", "size": 13055},
+    {"path": "data/corpus/sources/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-2-rule-42-15-217-effective-2010-04-30.html", "sha256": "e00c71a5d6aad25b72566a9a95813757274bf2176f9007a0bb22ed2f5877b21e", "size": 12019},
+    {"path": "data/corpus/sources/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-5-rule-42-15-523-effective-2010-04-30.html", "sha256": "0d24cd62a3e127d9637b0421d711985fe07a5cfc3aa426e1c246cef2164579a2", "size": 12929},
+    {"path": "data/corpus/sources/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-regulation-title-42-chapter-42-4-subchapter-42-4-5-rule-42-4-502-effective-2017-11-10.html", "sha256": "a67f359201dbadb2f5c1ca7f0959cf71e41cd5c2d1001a880ad501ea01f9b93c", "size": 21264}
+  ]
+}
