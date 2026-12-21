@@ -909,7 +909,7 @@ layers:
     scope: in
     part: Benefit amount
     cited:
-    - path: us/policy/cms/medicaid-spa/ga/ga-18-0004/page-5
+    - path: us/policy/cms/medicaid-spa/ga/ga-18-0004
       references: 1
       part: Benefit amount
   - key: us/policy/cms/medicaid-spa/ga/ga-19-0010
@@ -923,7 +923,7 @@ layers:
     scope: in
     part: Benefit amount
     cited:
-    - path: us/policy/cms/medicaid-spa/ga/ga-19-0010/page-4
+    - path: us/policy/cms/medicaid-spa/ga/ga-19-0010
       references: 1
       part: Benefit amount
   - key: us/regulation/20/416/1110

@@ -675,6 +675,7 @@ def build_program(
     # (reference_units): a section of a session law, a block of a manual, a
     # page of a PDF whose page units count only the pages with text.
     listed_units = cfg.get("reference_units") or {}
+    page_rule_off = set(cfg.get("page_rule_off") or [])
     form_years = cfg.get("form_tax_years")
     rules = _rules(prog.get("part_rules"))
     overrides = prog.get("states") or {}
@@ -853,7 +854,7 @@ def build_program(
                 raise ValueError(
                     f"reference_units for {ref['url']}: {outside} not inside {citation}"
                 )
-        elif not named and citation in pages:
+        elif not named and citation in pages and ref["url"] not in page_rule_off:
             page_cites = [
                 f"{citation}/{pages[citation]}-{n}"
                 for n in reference_pages(ref["url"], ref.get("titles"))
@@ -1244,9 +1245,9 @@ def build(config_path: Path) -> dict[str, dict]:
     # The reference units file: a reference's units inside its document,
     # resolved by hand and reviewed (reference_units).
     if cfg.get("reference_units_file"):
-        cfg["reference_units"] = (
-            yaml.safe_load((REPO / cfg["reference_units_file"]).read_text()) or {}
-        ).get("reference_units") or {}
+        units_file = yaml.safe_load((REPO / cfg["reference_units_file"]).read_text()) or {}
+        cfg["reference_units"] = units_file.get("reference_units") or {}
+        cfg["page_rule_off"] = units_file.get("whole_document") or []
     if cfg.get("addresses"):
         addresses = yaml.safe_load((REPO / cfg["addresses"]).read_text()) or {}
         for field in (

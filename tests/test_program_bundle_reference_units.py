@@ -3,8 +3,8 @@
 A listed unit replaces the whole document in a program bundle's ``cited``
 paths, so a unit that the corpus does not hold, or that holds no text, would
 silently drop the provision the reference names. Each listed unit must be a
-provision row with a non-empty body, and each listed reference must be a
-reference of some program.
+provision row with a non-empty body, and each listed reference (and each reference on
+the whole_document list) must be a reference of some program.
 """
 
 from __future__ import annotations
@@ -21,10 +21,13 @@ REPO = Path(__file__).resolve().parents[1]
 CONFIG = REPO / "manifests/program-bundles/programs.config.yaml"
 
 
-def _listed() -> dict[str, list[str]]:
+def _units_file() -> dict:
     cfg = yaml.safe_load(CONFIG.read_text())
-    path = REPO / cfg["reference_units_file"]
-    return yaml.safe_load(path.read_text())["reference_units"]
+    return yaml.safe_load((REPO / cfg["reference_units_file"]).read_text())
+
+
+def _listed() -> dict[str, list[str]]:
+    return _units_file()["reference_units"]
 
 
 def test_every_listed_reference_is_a_program_reference():
@@ -35,6 +38,9 @@ def test_every_listed_reference_is_a_program_reference():
         if refs.is_file():
             urls |= {r["url"] for r in json.loads(refs.read_text())["references"]}
     assert sorted(set(_listed()) - urls) == []
+    whole = _units_file().get("whole_document") or []
+    assert sorted(set(whole) - urls) == []
+    assert sorted(set(whole) & set(_listed())) == []
 
 
 @corpus_scan

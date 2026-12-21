@@ -1036,6 +1036,40 @@ def test_build_program_cites_the_pages_a_reference_names_in_a_page_document(tmp_
     }
 
 
+def test_build_program_cites_the_whole_page_document_when_the_page_rule_is_off(
+    tmp_path, monkeypatch
+):
+    # A reference on the whole_document list cites its whole document, even
+    # when it names a page; another reference to the same document keeps its page.
+    cfg = config(tmp_path, monkeypatch)
+    pdf = "https://law.example/ca/stats-2002-vol-6.pdf"
+    path = "us-ca/statute/session-laws/2002/statutes-volume-6"
+    manifests = {
+        "manifests/x.yaml": [
+            {
+                "citation_path": path,
+                "source_url": pdf,
+                "extraction": {"page_citation_prefix": "page"},
+            }
+        ]
+    }
+    files = ["parameters/gov/states/ca/x.yaml"]
+    cfg["page_rule_off"] = [pdf + "#page=278"]
+    references = {
+        "references": [
+            {"url": pdf + "#page=278", "titles": [], "states": ["ca"], "files": files},
+            {"url": pdf + "#page=300", "titles": [], "states": ["ca"], "files": files},
+        ]
+    }
+    out = bundle.build_program(
+        cfg, "snap", references, None, manifests, bundle.index_manifests(manifests, {})
+    )
+    layers = {layer["jurisdiction"]: layer for layer in out["layers"]}
+    docs = {d["key"]: d for d in layers["us-ca"]["screener"]}
+    key = bundle.document_key(path, [path])
+    assert {c["path"] for c in docs[key]["cited"]} == {path, f"{path}/page-300"}
+
+
 def test_build_program_cites_the_units_listed_for_a_reference(tmp_path, monkeypatch):
     # A listed reference cites its units in the document it joins (a page unit
     # that skips a blank page, a session-law block), counts once, and keeps the

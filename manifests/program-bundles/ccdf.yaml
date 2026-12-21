@@ -6849,6 +6849,9 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
+    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06
+      references: 1
+      part: Benefit amount
     - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-17
       references: 1
       part: Household and eligibility
@@ -6862,9 +6865,6 @@ layers:
       references: 1
       part: Household and eligibility
     - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-44
-      references: 1
-      part: Benefit amount
-    - path: us-ma/guidance/mass-gov/eec-ccfa-income-eligible-consolidated-policies-2026-05-06/page-46
       references: 1
       part: Benefit amount
   - key: us-ma/policy/eec/ccdf/board-vote-improves-access-to-ccfa

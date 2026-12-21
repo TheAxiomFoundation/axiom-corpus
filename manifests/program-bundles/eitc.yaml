@@ -85,7 +85,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2017-58/page-10
+    - path: us/guidance/irs/rev-proc-2017-58
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2018-57
@@ -99,10 +99,10 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2018-57/page-12
+    - path: us/guidance/irs/rev-proc-2018-57
       references: 1
       part: Credits
-    - path: us/guidance/irs/rev-proc-2018-57/page-13
+    - path: us/guidance/irs/rev-proc-2018-57/page-12
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2019-44
@@ -116,7 +116,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2019-44/page-10
+    - path: us/guidance/irs/rev-proc-2019-44
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2020-45
@@ -172,11 +172,8 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2023-34/page-10
-      references: 1
-      part: Credits
-    - path: us/guidance/irs/rev-proc-2023-34/page-9
-      references: 1
+    - path: us/guidance/irs/rev-proc-2023-34
+      references: 2
       part: Credits
   - key: us/guidance/irs/rev-proc-2024-40
     name: Rev. Proc. 2024-40, tax year 2025 inflation adjustments
