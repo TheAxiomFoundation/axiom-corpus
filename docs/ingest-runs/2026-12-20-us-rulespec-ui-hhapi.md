@@ -65,6 +65,11 @@ under the same page paths: 586 of the 590 shared pages differ and the page numbe
 rulespec-us modules cite the selected edition's pages, so changing the edition is a re-pin
 decision, not part of this cut.
 
+**Correction (2026-12-21).** The 12-18 scope is not a later edition: its PDF is a 2022 edition
+of the manual, older than the pin line's 04/02/2026 edition. The current edition (07/01/2026) is
+`us-ar/manual/2026-12-21-ar-snap-manual-sections` (axiom-corpus#1095); see
+`docs/ingest-runs/2026-12-22-us-rulespec-tier1-hhapi-gaps.md`.
+
 ## Why
 
 The UI scopes are the unemployment insurance benefit law, regulations and agency documents

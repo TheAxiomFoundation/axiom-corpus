@@ -14,6 +14,7 @@ from axiom_corpus.corpus.selector_lineage import declared_predecessor
 from axiom_corpus.corpus.successors import tracked_selector_text, tracked_selector_texts
 from axiom_corpus.release.manifest import selector_sha256
 from scripts.repro.us_rulespec_2026_12_22_tier1_hhapi_gaps import (
+    AR_PAGES_CONSOLIDATED,
     BASE_RELEASE,
     RELEASE,
     main,
@@ -27,10 +28,10 @@ RELEASE_DIR = ROOT / "manifests/releases"
 # Literal, so a change to the reproducer's constants cannot also change what is checked.
 EXPECTED_BASE = "us-rulespec-2026-12-20-ui-hhapi"
 EXPECTED_RELEASE = "us-rulespec-2026-12-22-tier1-hhapi-gaps"
-EXPECTED_DIGEST = "a89ce16740b6a13e0fd4b64918138c43fc36f175e711ac39bf96c44af5063a35"
+EXPECTED_DIGEST = "b81952fd065a15565a363e11e3280b4b4b4d6ea238b9b0e9509e028f2784e121"
 PUBLISH_ONLY = "Publish it only as a pin release for rulespec-us; do not activate it."
 NOT_SELECTED = ("us-dc", "statute", "2026-12-20-tier1-core-programs-title-47")
-ADDED, REPLACED, TOTAL = 59, 2, 909
+ADDED, REPLACED, TOTAL = 59, 3, 909
 
 
 def _key(scope: dict[str, str]) -> tuple[str, str, str]:
@@ -138,6 +139,8 @@ def test_each_consolidated_successor_is_exactly_its_two_sources() -> None:
     _add, replace = scope_changes()
     moved = {"id", "parent_id", "version", "source_path"}
     for old, version in sorted(replace.items()):
+        if old == AR_PAGE_SCOPE:
+            continue
         tier1 = (
             old[0],
             old[1],
@@ -152,6 +155,30 @@ def test_each_consolidated_successor_is_exactly_its_two_sources() -> None:
             assert {k: v for k, v in row.items() if k not in moved} == {
                 k: v for k, v in after[path].items() if k not in moved
             }, (tier1, path)
+
+
+AR_SECTION_COUNT = 890
+AR_PAGE_SCOPE = ("us-ar", "manual", "2026-07-16-ar-snap-manual")
+AR_ROOT = "us-ar/manual/dhs/snap-policy-manual"
+
+
+def test_the_arkansas_successor_adds_only_the_sections_and_no_selected_path() -> None:
+    """The 04/02 pages and the 07/01 edition's sections sit under one root, sharing no path."""
+    keys = _keys(EXPECTED_RELEASE)
+    successor = ("us-ar", "manual", AR_PAGES_CONSOLIDATED)
+    assert successor in keys and AR_PAGE_SCOPE not in keys
+    rows, pages = _rows(successor), _rows(AR_PAGE_SCOPE)
+    sections = {path: row for path, row in rows.items() if path not in pages}
+    assert len(rows) == len(pages) + AR_SECTION_COUNT == len(sections) + len(pages)
+    assert {row["kind"] for row in sections.values()} == {"section"}
+    for path, row in sections.items():
+        assert path.startswith(AR_ROOT + "/") and "/page-" not in path, path
+        assert row["parent_citation_path"] == AR_ROOT, path
+        assert row["parent_id"] == rows[AR_ROOT]["id"], path
+        assert row["expression_date"] == "2026-07-01", path
+    for key in keys:
+        if key[0] == "us-ar" and key != successor:
+            assert not set(sections) & set(_rows(key)), key
 
 
 KEPT_WITHDRAWN = {"us-me", "us-mi", "us-mn"}  # 2026-07-13 recovery scopes rulespec-us still cites
