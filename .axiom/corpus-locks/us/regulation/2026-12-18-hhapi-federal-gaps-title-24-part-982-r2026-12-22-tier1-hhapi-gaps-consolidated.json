@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-federal-gaps-title-24-part-982-r2026-12-22-tier1-hhapi-gaps-consolidated",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-12-18-hhapi-federal-gaps-title-24-part-982-r2026-12-22-tier1-hhapi-gaps-consolidated.json", "sha256": "c0b76a9716b098da3e44e966d6b840898a3e13378652c30f8e360fa2aa0f9cd7", "size": 388},
+    {"path": "data/corpus/inventory/us/regulation/2026-12-18-hhapi-federal-gaps-title-24-part-982-r2026-12-22-tier1-hhapi-gaps-consolidated.json", "sha256": "c2236818a14429879e69de78ae76a3189739b8e8fde4ad4103339c3227da48fd", "size": 6307},
+    {"path": "data/corpus/provisions/us/regulation/2026-12-18-hhapi-federal-gaps-title-24-part-982-r2026-12-22-tier1-hhapi-gaps-consolidated.jsonl", "sha256": "bcdf387d75cb69933711bd37498e2bd6d9d08e4e0fa1386e9c38fdd28d3afe52", "size": 25143},
+    {"path": "data/corpus/sources/us/regulation/2026-12-18-hhapi-federal-gaps-title-24-part-982-r2026-12-22-tier1-hhapi-gaps-consolidated/2026-12-18-hhapi-federal-gaps-title-24-part-982/ecfr/title-24-part-982.xml", "sha256": "d2504676c531e171ce4eeeeb8cf6f39e357c38be25b07b20dae1ca349a4f07ee", "size": 407053},
+    {"path": "data/corpus/sources/us/regulation/2026-12-18-hhapi-federal-gaps-title-24-part-982-r2026-12-22-tier1-hhapi-gaps-consolidated/2026-12-20-tier1-core-programs-ecfr-title-24-part-982/ecfr/title-24-part-982.xml", "sha256": "d2504676c531e171ce4eeeeb8cf6f39e357c38be25b07b20dae1ca349a4f07ee", "size": 407053}
+  ]
+}
