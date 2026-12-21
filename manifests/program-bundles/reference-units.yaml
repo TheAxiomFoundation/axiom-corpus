@@ -1,0 +1,132 @@
+# Units of a reference inside the document it joins, resolved by hand: the
+# section of a session law or manual that a reference names, or the page of a
+# PDF whose page units count only the pages with text (no
+# extraction.page_citation_prefix), read from the corpus page_number of each
+# unit. Read by scripts/build_program_bundle.py (config key
+# "reference_units_file"); each unit must sit inside the path the reference
+# joins. Checked against the provisions of us-rulespec-2026-12-20-ui-hhapi.
+
+reference_units:
+  # Oklahoma Statutes title 40 (per-page PDF): the pages each reference names, by corpus page_number.
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=21":
+    - us-ok/statute/title-40-pdf/page-21
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=25":
+    - us-ok/statute/title-40-pdf/page-25
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=45":
+    - us-ok/statute/title-40-pdf/page-45
+    - us-ok/statute/title-40-pdf/page-56
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=53":
+    - us-ok/statute/title-40-pdf/page-53
+    - us-ok/statute/title-40-pdf/page-54
+    - us-ok/statute/title-40-pdf/page-57
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=54":
+    - us-ok/statute/title-40-pdf/page-54
+    - us-ok/statute/title-40-pdf/page-55
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=55":
+    - us-ok/statute/title-40-pdf/page-55
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=57":
+    - us-ok/statute/title-40-pdf/page-57
+    - us-ok/statute/title-40-pdf/page-58
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=58":
+    - us-ok/statute/title-40-pdf/page-58
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=62":
+    - us-ok/statute/title-40-pdf/page-62
+    - us-ok/statute/title-40-pdf/page-63
+  "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os40.pdf#page=63":
+    - us-ok/statute/title-40-pdf/page-63
+  # Pennsylvania UC Law (L&I compilation, per-page PDF): page-N is one page behind the PDF page (a blank page is skipped).
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=119":
+    - us-pa/guidance/dli/uc-law/page-118
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=121":
+    - us-pa/guidance/dli/uc-law/page-120
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=132":
+    - us-pa/guidance/dli/uc-law/page-131
+    - us-pa/guidance/dli/uc-law/page-135
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=133":
+    - us-pa/guidance/dli/uc-law/page-132
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=136":
+    - us-pa/guidance/dli/uc-law/page-135
+    - us-pa/guidance/dli/uc-law/page-136
+    - us-pa/guidance/dli/uc-law/page-137
+    - us-pa/guidance/dli/uc-law/page-138
+    - us-pa/guidance/dli/uc-law/page-139
+    - us-pa/guidance/dli/uc-law/page-140
+    - us-pa/guidance/dli/uc-law/page-141
+    - us-pa/guidance/dli/uc-law/page-142
+    - us-pa/guidance/dli/uc-law/page-143
+    - us-pa/guidance/dli/uc-law/page-144
+    - us-pa/guidance/dli/uc-law/page-145
+    - us-pa/guidance/dli/uc-law/page-146
+    - us-pa/guidance/dli/uc-law/page-147
+    - us-pa/guidance/dli/uc-law/page-148
+    - us-pa/guidance/dli/uc-law/page-149
+    - us-pa/guidance/dli/uc-law/page-150
+    - us-pa/guidance/dli/uc-law/page-151
+    - us-pa/guidance/dli/uc-law/page-152
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=15":
+    - us-pa/guidance/dli/uc-law/page-14
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=153":
+    - us-pa/guidance/dli/uc-law/page-152
+    - us-pa/guidance/dli/uc-law/page-153
+    - us-pa/guidance/dli/uc-law/page-154
+    - us-pa/guidance/dli/uc-law/page-155
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=159":
+    - us-pa/guidance/dli/uc-law/page-158
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=16":
+    - us-pa/guidance/dli/uc-law/page-15
+    - us-pa/guidance/dli/uc-law/page-16
+    - us-pa/guidance/dli/uc-law/page-132
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=160":
+    - us-pa/guidance/dli/uc-law/page-159
+    - us-pa/guidance/dli/uc-law/page-160
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=34":
+    - us-pa/guidance/dli/uc-law/page-33
+    - us-pa/guidance/dli/uc-law/page-34
+    - us-pa/guidance/dli/uc-law/page-132
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=36":
+    - us-pa/guidance/dli/uc-law/page-35
+  "https://www.pa.gov/content/dam/copapwp-pagov/en/dli/documents/uc/uc_law.pdf#page=89":
+    - us-pa/guidance/dli/uc-law/page-88
+    - us-pa/guidance/dli/uc-law/page-89
+    - us-pa/guidance/dli/uc-law/page-91
+    - us-pa/guidance/dli/uc-law/page-92
+    - us-pa/guidance/dli/uc-law/page-93
+    - us-pa/guidance/dli/uc-law/page-159
+    - us-pa/guidance/dli/uc-law/page-160
+  # New York L. 2024, ch. 56 (S.8306-C), Part Z: PDF page 80.
+  "https://legislation.nysenate.gov/pdf/bills/2023/S8306C#page=80":
+    - us-ny/statute/session-laws/2024/ch-56/page-80
+  # Georgia DOL Employer Handbook: PDF page 107 is page-101 (blank pages are skipped).
+  "https://dol.georgia.gov/document/unemployment-tax/employer-handbook/download#page=107":
+    - us-ga/guidance/gdol/employer-handbook/page-101
+  # Hawaii Administrative Rules ch. 12-5: PDF page 7 (HAR 12-5-1, weekly benefit amount).
+  "https://labor.hawaii.gov/ui/files/2013/01/AdminRuleCh5-Title12.pdf#page=7":
+    - us-hi/regulation/har/12/5/page-7
+  # Wyoming Statutes title 27 ch. 3 (labeled sections): the sections each reference names, checked against the PDF pages (14, 16, 18: 27-3-102; 37: 27-3-303; 38: 27-3-304; 40: 27-3-306; 57: 27-3-402).
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=14":
+    - us-wy/statute/title-27/chapter-3/27-3-102
+    - us-wy/statute/title-27/chapter-3/27-3-303
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=16":
+    - us-wy/statute/title-27/chapter-3/27-3-102
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=37":
+    - us-wy/statute/title-27/chapter-3/27-3-303
+    - us-wy/statute/title-27/chapter-3/27-3-306
+    - us-wy/statute/title-27/chapter-3/27-3-402
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=38":
+    - us-wy/statute/title-27/chapter-3/27-3-304
+  "https://wyoleg.gov/statutes/compress/title27.pdf#page=40":
+    - us-wy/statute/title-27/chapter-3/27-3-306
+  # Minnesota Laws 2015, 1st Spec. Sess., ch. 1: article 6 (unemployment insurance) section 1 is block-168 (Minn. Stat. 268.035, subd. 4, benefit year).
+  "https://www.revisor.mn.gov/laws/2015/1/1/laws.2.2.0":
+    - us-mn/statute/session-laws/2015-1ss/ch-1/block-168
+  # D.C. Law 21-160 (Fiscal Year 2017 Budget Support Act): subtitle L, Unemployment Benefits Modernization (secs. 2111-2113), is block-29.
+  "https://code.dccouncil.gov/us/dc/council/laws/21-160":
+    - us-dc/statute/session-laws/law-21-160/block-29
+  # Alaska DOLWD Benefit Policy Manual, Miscellaneous: PE reads it for the partial-earnings deduction (block-58, AS 23.20.360) and the dependents allowance (blocks 35-39, MS 120).
+  "https://labor.alaska.gov/unemployment/policy/Misc.html?q=110626":
+    - us-ak/guidance/dolwd/misc-110626/block-35
+    - us-ak/guidance/dolwd/misc-110626/block-36
+    - us-ak/guidance/dolwd/misc-110626/block-37
+    - us-ak/guidance/dolwd/misc-110626/block-38
+    - us-ak/guidance/dolwd/misc-110626/block-39
+    - us-ak/guidance/dolwd/misc-110626/block-58

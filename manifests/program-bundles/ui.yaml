@@ -716,7 +716,22 @@ layers:
     scope: in
     part: Deductions
     cited:
-    - path: us-ak/guidance/dolwd/misc-110626
+    - path: us-ak/guidance/dolwd/misc-110626/block-35
+      references: 1
+      part: Deductions
+    - path: us-ak/guidance/dolwd/misc-110626/block-36
+      references: 1
+      part: Deductions
+    - path: us-ak/guidance/dolwd/misc-110626/block-37
+      references: 1
+      part: Deductions
+    - path: us-ak/guidance/dolwd/misc-110626/block-38
+      references: 1
+      part: Deductions
+    - path: us-ak/guidance/dolwd/misc-110626/block-39
+      references: 1
+      part: Deductions
+    - path: us-ak/guidance/dolwd/misc-110626/block-58
       references: 1
       part: Deductions
   - key: us-ak/guidance/dolwd/news08-87
@@ -3052,7 +3067,7 @@ layers:
     scope: in
     part: Benefit amount
     cited:
-    - path: us-dc/statute/session-laws/law-21-160
+    - path: us-dc/statute/session-laws/law-21-160/block-29
       references: 1
       part: Benefit amount
   full:
@@ -3680,7 +3695,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-ga/guidance/gdol/employer-handbook
+    - path: us-ga/guidance/gdol/employer-handbook/page-101
       references: 1
       part: Household and eligibility
   - key: us-ga/guidance/gdol/get-unemployment-assistance
@@ -4111,7 +4126,7 @@ layers:
     scope: in
     part: Benefit amount
     cited:
-    - path: us-hi/regulation/har/12/5
+    - path: us-hi/regulation/har/12/5/page-7
       references: 1
       part: Benefit amount
   full:
@@ -7944,7 +7959,7 @@ layers:
     scope: in
     part: Benefit amount
     cited:
-    - path: us-mn/statute/session-laws/2015-1ss/ch-1
+    - path: us-mn/statute/session-laws/2015-1ss/ch-1/block-168
       references: 1
       part: Benefit amount
   full:
@@ -10680,7 +10695,7 @@ layers:
     scope: in
     part: Benefit amount
     cited:
-    - path: us-ny/statute/session-laws/2024/ch-56
+    - path: us-ny/statute/session-laws/2024/ch-56/page-80
       references: 1
       part: Benefit amount
   full:
@@ -12026,8 +12041,38 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-ok/statute/title-40-pdf
-      references: 10
+    - path: us-ok/statute/title-40-pdf/page-21
+      references: 1
+      part: Household and eligibility
+    - path: us-ok/statute/title-40-pdf/page-25
+      references: 1
+      part: Household and eligibility
+    - path: us-ok/statute/title-40-pdf/page-45
+      references: 1
+      part: Deductions
+    - path: us-ok/statute/title-40-pdf/page-53
+      references: 1
+      part: Household and eligibility
+    - path: us-ok/statute/title-40-pdf/page-54
+      references: 2
+      part: Household and eligibility
+    - path: us-ok/statute/title-40-pdf/page-55
+      references: 2
+      part: Benefit amount
+    - path: us-ok/statute/title-40-pdf/page-56
+      references: 1
+      part: Deductions
+    - path: us-ok/statute/title-40-pdf/page-57
+      references: 2
+      part: Household and eligibility
+    - path: us-ok/statute/title-40-pdf/page-58
+      references: 2
+      part: Household and eligibility
+    - path: us-ok/statute/title-40-pdf/page-62
+      references: 1
+      part: Household and eligibility
+    - path: us-ok/statute/title-40-pdf/page-63
+      references: 2
       part: Household and eligibility
   full:
   - key: https://oklahoma.gov/content/dam/ok/en/oesc/documents/labor-market/ok-weekly-claims-unemployment-insurance-nsa.xlsx
@@ -12466,9 +12511,123 @@ layers:
     scope: in
     part: Benefit amount
     cited:
-    - path: us-pa/guidance/dli/uc-law
-      references: 13
+    - path: us-pa/guidance/dli/uc-law/page-118
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-120
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-131
+      references: 1
       part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-132
+      references: 3
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-135
+      references: 2
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-136
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-137
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-138
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-139
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-14
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-140
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-141
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-142
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-143
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-144
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-145
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-146
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-147
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-148
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-149
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-15
+      references: 1
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-150
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-151
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-152
+      references: 2
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-153
+      references: 1
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-154
+      references: 1
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-155
+      references: 1
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-158
+      references: 1
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-159
+      references: 2
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-16
+      references: 1
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-160
+      references: 2
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-33
+      references: 1
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-34
+      references: 1
+      part: Benefit amount
+    - path: us-pa/guidance/dli/uc-law/page-35
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-88
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-89
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-91
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-92
+      references: 1
+      part: Household and eligibility
+    - path: us-pa/guidance/dli/uc-law/page-93
+      references: 1
+      part: Household and eligibility
   - key: us-pa/guidance/dli/weekly-benefit-rate-faqs
     name: PA L&I, Weekly Benefit Rate FAQs
     layer: state
@@ -17435,8 +17594,20 @@ layers:
     scope: in
     part: Benefit amount
     cited:
-    - path: us-wy/statute/title-27/chapter-3
-      references: 5
+    - path: us-wy/statute/title-27/chapter-3/27-3-102
+      references: 2
+      part: Household and eligibility
+    - path: us-wy/statute/title-27/chapter-3/27-3-303
+      references: 2
+      part: Benefit amount
+    - path: us-wy/statute/title-27/chapter-3/27-3-304
+      references: 1
+      part: Benefit amount
+    - path: us-wy/statute/title-27/chapter-3/27-3-306
+      references: 2
+      part: Household and eligibility
+    - path: us-wy/statute/title-27/chapter-3/27-3-402
+      references: 1
       part: Benefit amount
   full:
   - key: https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2024.pdf

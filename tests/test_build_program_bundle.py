@@ -990,14 +990,6 @@ def test_page_documents_take_only_per_page_pdfs_with_a_page_label():
     }
     pages = bundle.page_documents(manifests)
     assert pages == {"us-co/statute/title-8-pdf": "page"}
-    # A page of a page document is held where its document is.
-    assert bundle.document_key("us-co/statute/title-8-pdf/page-1250", [], pages) == (
-        "us-co/statute/title-8-pdf"
-    )
-    assert bundle.document_key("us-co/statute/title-8-pdf/page-1250", []) == (
-        "us-co/statute/title-8-pdf/page-1250"
-    )
-    assert bundle.page_parent("us-co/statute/title-8-pdf/block-3", pages) is None
 
 
 def test_build_program_cites_the_pages_a_reference_names_in_a_page_document(tmp_path, monkeypatch):
@@ -1034,6 +1026,7 @@ def test_build_program_cites_the_pages_a_reference_names_in_a_page_document(tmp_
     layers = {layer["jurisdiction"]: layer for layer in out["layers"]}
     docs = {d["key"]: d for d in layers["us-ca"]["screener"]}
     key = bundle.document_key(path, [path])
+    assert key == "us-ca/statute/session-laws/2002"
     assert set(docs) == {key}
     assert docs[key]["references"] == 3
     assert {c["path"]: c["references"] for c in docs[key]["cited"]} == {
@@ -1041,6 +1034,38 @@ def test_build_program_cites_the_pages_a_reference_names_in_a_page_document(tmp_
         f"{path}/page-278": 1,
         f"{path}/page-279": 2,
     }
+
+
+def test_build_program_cites_the_units_listed_for_a_reference(tmp_path, monkeypatch):
+    # A listed reference cites its units in the document it joins (a page unit
+    # that skips a blank page, a session-law block), counts once, and keeps the
+    # document key; a unit outside the joined path is refused.
+    cfg = config(tmp_path, monkeypatch)
+    pdf = "https://law.example/ca/uc-law.pdf"
+    path = "us-ca/statute/uc-law-pdf"
+    manifests = {"manifests/x.yaml": [{"citation_path": path, "source_url": pdf}]}
+    files = ["parameters/gov/states/ca/x.yaml"]
+    cfg["reference_units"] = {pdf + "#page=119": [f"{path}/page-118", f"{path}/page-119"]}
+    references = {
+        "references": [
+            {"url": pdf + "#page=119", "titles": [], "states": ["ca"], "files": files},
+            {"url": pdf + "#page=5", "titles": [], "states": ["ca"], "files": files},
+        ]
+    }
+    index = bundle.index_manifests(manifests, {})
+    out = bundle.build_program(cfg, "snap", references, None, manifests, index)
+    layers = {layer["jurisdiction"]: layer for layer in out["layers"]}
+    docs = {d["key"]: d for d in layers["us-ca"]["screener"]}
+    assert set(docs) == {path}
+    assert docs[path]["references"] == 2
+    assert [c["path"] for c in docs[path]["cited"]] == [
+        path,
+        f"{path}/page-118",
+        f"{path}/page-119",
+    ]
+    cfg["reference_units"] = {pdf + "#page=119": ["us-ca/statute/other/page-1"]}
+    with pytest.raises(ValueError, match="not inside"):
+        bundle.build_program(cfg, "snap", references, None, manifests, index)
 
 
 def test_build_reads_the_addresses_file_after_the_joins(tmp_path, monkeypatch):

@@ -409,15 +409,6 @@ def page_documents(manifests: dict[str, list[dict]]) -> dict[str, str]:
     return out
 
 
-def page_parent(citation: str, pages: dict[str, str] | None) -> str | None:
-    """The page document a page citation (``<path>/<prefix>-N``) belongs to."""
-    if not pages or "/" not in citation:
-        return None
-    parent, leaf = citation.rsplit("/", 1)
-    prefix = pages.get(parent)
-    return parent if prefix and re.fullmatch(rf"{re.escape(prefix)}-\d+", leaf) else None
-
-
 def fiscal_year(day: dt.date) -> int:
     """The federal fiscal year of a day: FY2027 runs from 1 October 2026."""
     return day.year + (1 if day.month >= 10 else 0)
@@ -458,10 +449,8 @@ def form_back_year(key: str, name: str, day: dt.date, years: int | None) -> bool
     return year is not None and year <= day.year - years
 
 
-def document_key(citation: str, registered: list[str], pages: dict[str, str] | None = None) -> str:
-    """The document that holds a cited provision. A page of a page document
-    (``page_documents``) is held where its document is."""
-    citation = page_parent(citation, pages) or citation
+def document_key(citation: str, registered: list[str]) -> str:
+    """The document that holds a cited provision."""
     seg = citation.split("/")
     if len(seg) >= 4 and seg[1] == "statute":
         return "/".join(seg[:4])
@@ -682,6 +671,10 @@ def build_program(
     section_rules = cfg.get("reference_sections") or {}
     # A PDF served one unit per page: a reference's pages are the units.
     pages = page_documents(manifests)
+    # A reference's units, resolved by hand inside the document it joins
+    # (reference_units): a section of a session law, a block of a manual, a
+    # page of a PDF whose page units count only the pages with text.
+    listed_units = cfg.get("reference_units") or {}
     form_years = cfg.get("form_tax_years")
     rules = _rules(prog.get("part_rules"))
     overrides = prog.get("states") or {}
@@ -716,6 +709,7 @@ def build_program(
         ref_titles=None,
         whole_part=False,
         same_reference=False,
+        doc_key=None,
     ):
         sections = containers.get(citation) if citation else None
         if sections:
@@ -740,7 +734,9 @@ def build_program(
             reason = reasons["data_series"]
         elif url and reason is None and back_year(text, day):
             reason = reasons["back_year"]
-        key = document_key(citation, registered, pages) if citation else normalize_url(url or "")
+        key = (
+            doc_key or document_key(citation, registered) if citation else normalize_url(url or "")
+        )
         if reason is None and form_back_year(
             key,
             (layer.docs.get(key) or {}).get("name") or name or document_name(key, titles),
@@ -850,11 +846,20 @@ def build_program(
             else []
         )
         page_cites = []
-        if not named and citation in pages:
+        if not named and ref["url"] in listed_units:
+            page_cites = list(listed_units[ref["url"]])
+            outside = [u for u in page_cites if not (citation and u.startswith(citation + "/"))]
+            if outside:
+                raise ValueError(
+                    f"reference_units for {ref['url']}: {outside} not inside {citation}"
+                )
+        elif not named and citation in pages:
             page_cites = [
                 f"{citation}/{pages[citation]}-{n}"
                 for n in reference_pages(ref["url"], ref.get("titles"))
             ]
+        # The units of one reference stay in the document the reference joins.
+        page_key = document_key(citation, registered) if page_cites else None
         for i, cited in enumerate(named or page_cites or [citation]):
             add(
                 layers[jur],
@@ -865,6 +870,7 @@ def build_program(
                 part,
                 ref_titles=ref.get("titles"),
                 same_reference=bool(page_cites) and i > 0,
+                doc_key=page_key,
             )
 
     # 2. The plan's documents for the program.
@@ -1235,6 +1241,12 @@ def build(config_path: Path) -> dict[str, dict]:
             cfg[field] = {**(cfg.get(field) or {}), **(joins.get(field) or {})}
     # The addresses file: the same fields, resolved by hand and reviewed, and the
     # container paths that stand for their sections. Read after the joins.
+    # The reference units file: a reference's units inside its document,
+    # resolved by hand and reviewed (reference_units).
+    if cfg.get("reference_units_file"):
+        cfg["reference_units"] = (
+            yaml.safe_load((REPO / cfg["reference_units_file"]).read_text()) or {}
+        ).get("reference_units") or {}
     if cfg.get("addresses"):
         addresses = yaml.safe_load((REPO / cfg["addresses"]).read_text()) or {}
         for field in (

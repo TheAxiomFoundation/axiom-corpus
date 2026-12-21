@@ -132,6 +132,11 @@ joins: manifests/program-bundles/joins.yaml
 # same fields as the joins file, plus container_sections. Read after the joins.
 addresses: manifests/program-bundles/addresses.yaml
 
+# A reference's units inside the document it joins (a session-law section, a
+# manual block, a page of a PDF whose page units skip blank pages), resolved
+# by hand. Read after the addresses.
+reference_units_file: manifests/program-bundles/reference-units.yaml
+
 same_document:
   "https://www.congress.gov/119/bills/hr1/BILLS-119hr1enr.pdf": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf"
   "https://www.fns.usda.gov/snap/allotment/COLA": "https://www.fna.usda.gov/snap/allotment/cola/fy27"
