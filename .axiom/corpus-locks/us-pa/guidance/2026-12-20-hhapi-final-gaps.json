@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "guidance",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "1ded27839d31ac3cf0ec751efdb5bc58f159144a03558c0c730834ce0153e7ec", "size": 327},
+    {"path": "data/corpus/inventory/us-pa/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "c384cbdbd7a64de3987a0b6a1975f97ec06beb8d72ec7f8aec93f0b93d5eea87", "size": 5388},
+    {"path": "data/corpus/provisions/us-pa/guidance/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "e0ecc9ea6434a12fcbf039018e9ad66aab25f15c46ef276131f22ee87717440f", "size": 10151},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-pa-guidance-governor-universal-free-breakfast-announcement-2022-09-09.html", "sha256": "035d5db3b22c7b884721fbcc096fe5d26487c7ddcea9b6e5f92416693f62026d", "size": 58897}
+  ]
+}

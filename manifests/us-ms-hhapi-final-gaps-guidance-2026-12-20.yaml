@@ -1,0 +1,32 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-ms-guidance-dom-annual-report-fy1997
+  jurisdiction: us-ms
+  document_class: guidance
+  title: Mississippi Division of Medicaid annual report, fiscal year 1997
+  source_url: https://medicaid.ms.gov/wp-content/uploads/2020/11/1997.pdf
+  download_url: https://web.archive.org/web/20251029123451id_/https://medicaid.ms.gov/wp-content/uploads/2020/11/1997.pdf
+  source_format: pdf
+  source_as_of: '2025-10-29'
+  expression_date: '1997-06-30'
+  citation_path: us-ms/guidance/dom/annual-report-fy1997
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Division of Medicaid
+    program: Medicaid
+    document_subtype: annual_report
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251029123451/https://medicaid.ms.gov/wp-content/uploads/2020/11/1997.pdf
+    archive_timestamp: '20251029123451'
+    archive_payload_sha1_base32: GHFX3RC24VFEOWIKTRLYF4OE34DL3OHB
+    archive_payload_sha256: e818a319fd7c2691a7a20973ad018e9813f8c380d0905741ea1f9673b7e37e25
+    archive_payload_content_encoding: none
+    source_access_note: The publisher (medicaid.ms.gov) answers the corpus fetcher with a bot-check page or a timeout. download_url
+      is the newest Internet Archive capture with the full document; the stored payload's SHA-1 matches the archive's CDX
+      digest. source_as_of is the capture date.
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://medicaid.ms.gov/wp-content/uploads/2020/11/1997.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

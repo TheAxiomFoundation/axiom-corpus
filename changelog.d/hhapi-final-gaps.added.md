@@ -1,0 +1,1 @@
+Ingested 45 household-API demand documents left after the 2026-12-20 recount (Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome), and made the browser renderer skip child frames that a page removes while it settles.

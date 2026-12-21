@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "guidance",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "a7096724c40a141e049a3bfd1b36683834cac5e37287e8aa33b5829ff2fa251f", "size": 327},
+    {"path": "data/corpus/inventory/us-ca/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "7aa1c87de6a8b8dbf507fab619988b8c9eedc03e2002173ccfa5ca69e796773a", "size": 4509},
+    {"path": "data/corpus/provisions/us-ca/guidance/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "09c605cb3ea6b345dc4e4d89589dff06a6efaa015b069f025a8a06d637c07d38", "size": 6268},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-ca-guidance-riverside-dpss-general-assistance.pdf", "sha256": "5760c47280bfb42f8f60cd2d1243f4a77a2443edf6a0a28cf8e1b4c9c103f130", "size": 36654}
+  ]
+}

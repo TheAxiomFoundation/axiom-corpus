@@ -1,0 +1,93 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-tx-rulemaking-texreg-2016-09-23-title-40-adopted-rules
+  jurisdiction: us-tx
+  document_class: rulemaking
+  title: 'Texas Register, September 23, 2016: adopted rules, Title 40 (Social Services and Assistance)'
+  source_url: https://www.sos.state.tx.us/texreg/archive/september232016/adopted rules/40.social services and assistance.html
+  download_url: https://web.archive.org/web/20170304015504id_/http://www.sos.state.tx.us/texreg/archive/September232016/Adopted%20Rules/40.SOCIAL%20SERVICES%20AND%20ASSISTANCE.html
+  source_format: html
+  source_as_of: '2017-03-04'
+  expression_date: '2016-09-23'
+  citation_path: us-tx/rulemaking/texreg/2016-09-23/title-40-adopted-rules
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State (Texas Register)
+    program: CCDF
+    document_subtype: register_issue_section
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20170304015504/http://www.sos.state.tx.us/texreg/archive/September232016/Adopted%20Rules/40.SOCIAL%20SERVICES%20AND%20ASSISTANCE.html
+    archive_timestamp: '20170304015504'
+    archive_payload_sha1_base32: DQ343TJPXZYCMWI6IACFFIS565FTVHGP
+    archive_payload_sha256: 42bf22519f441f40c2551fb97c2733a2772b36d4684d13a036d00f2cf3f75c17
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20170304015504/https://www.sos.state.tx.us/texreg/archive/september232016/adopted
+      rules/40.social services and assistance.html
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-rulemaking-texreg-2022-09-30-title-40-adopted-rules
+  jurisdiction: us-tx
+  document_class: rulemaking
+  title: 'Texas Register, September 30, 2022: adopted rules, Title 40 (Social Services and Assistance)'
+  source_url: https://www.sos.state.tx.us/texreg/archive/september302022/adopted rules/40.social services and assistance.html
+  download_url: https://web.archive.org/web/20230806095547id_/https://www.sos.state.tx.us/texreg/archive/September302022/Adopted%20Rules/40.SOCIAL%20SERVICES%20AND%20ASSISTANCE.html
+  source_format: html
+  source_as_of: '2023-08-06'
+  expression_date: '2022-09-30'
+  citation_path: us-tx/rulemaking/texreg/2022-09-30/title-40-adopted-rules
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State (Texas Register)
+    program: CCDF
+    document_subtype: register_issue_section
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230806095547/https://www.sos.state.tx.us/texreg/archive/September302022/Adopted%20Rules/40.SOCIAL%20SERVICES%20AND%20ASSISTANCE.html
+    archive_timestamp: '20230806095547'
+    archive_payload_sha1_base32: BEOARMEVFO2GNXZEKXFY53375CDROO3R
+    archive_payload_sha256: 5ef063485b10c314593d77e2bd665a5588a9110448b7927f25cdd61477b26e95
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20230126012301/https://www.sos.state.tx.us/texreg/archive/september302022/adopted
+      rules/40.social services and assistance.html
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-rulemaking-texreg-2024-12-27-title-10-adopted-rules
+  jurisdiction: us-tx
+  document_class: rulemaking
+  title: 'Texas Register, December 27, 2024: adopted rules, Title 10 (Community Development)'
+  source_url: https://www.sos.state.tx.us/texreg/archive/december272024/adopted rules/10.community development.html
+  download_url: https://web.archive.org/web/20250625061143id_/https://www.sos.state.tx.us/texreg/archive/December272024/Adopted%20Rules/10.COMMUNITY%20DEVELOPMENT.html
+  source_format: html
+  source_as_of: '2025-06-25'
+  expression_date: '2024-12-27'
+  citation_path: us-tx/rulemaking/texreg/2024-12-27/title-10-adopted-rules
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State (Texas Register)
+    program: LIHEAP
+    document_subtype: register_issue_section
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250625061143/https://www.sos.state.tx.us/texreg/archive/December272024/Adopted%20Rules/10.COMMUNITY%20DEVELOPMENT.html
+    archive_timestamp: '20250625061143'
+    archive_payload_sha1_base32: K2C3K54DDGCJGEU4SCX7DOL3MJI725LO
+    archive_payload_sha256: 1a15580b5f9d3288259043f1b3375721272b9ddbc6702c7e4459abfcb5097cfe
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20250625061143/https://www.sos.state.tx.us/texreg/archive/december272024/adopted
+      rules/10.community development.html
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

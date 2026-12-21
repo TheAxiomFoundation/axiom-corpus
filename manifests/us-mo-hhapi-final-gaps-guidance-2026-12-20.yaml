@@ -1,0 +1,120 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-mo-guidance-dss-im-memo-2022-im-143
+  jurisdiction: us-mo
+  document_class: guidance
+  title: 'Missouri FSD memo IM-143 (2022-12-05): January 2023 COLA adjustment of SSA/SSI/VA/RR income'
+  source_url: https://dssmanuals.mo.gov/2022/12/05/im-143-2
+  download_url: https://web.archive.org/web/20250418194436id_/https://dssmanuals.mo.gov/2022/12/05/im-143-2/
+  source_format: html
+  source_as_of: '2025-04-18'
+  expression_date: '2022-12-05'
+  citation_path: us-mo/guidance/dss/im-memo/2022-im-143
+  metadata:
+    primary_source: true
+    source_authority: Missouri Department of Social Services, Family Support Division
+    program: Medicaid
+    document_subtype: policy_memo
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250418194436/https://dssmanuals.mo.gov/2022/12/05/im-143-2/
+    archive_timestamp: '20250418194436'
+    archive_payload_sha1_base32: NZ7X77GTIZMUMZBOGWBKRFIRRKOM5K32
+    archive_payload_sha256: fd080635a93b2845b948d924433e3d3e1d6e29b9e571a952d3b6423525f37ba5
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20230130014550/https://dssmanuals.mo.gov/2022/12/05/im-143-2
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-mo-guidance-dss-im-memo-2023-im-57
+  jurisdiction: us-mo
+  document_class: guidance
+  title: 'Missouri FSD memo IM-57 (2023-06-08): July 2023 annual non-MAGI program adjustments'
+  source_url: https://dssmanuals.mo.gov/2023/06/08/im-57-4
+  download_url: https://web.archive.org/web/20250405043643id_/https://dssmanuals.mo.gov/2023/06/08/im-57-4/
+  source_format: html
+  source_as_of: '2025-04-05'
+  expression_date: '2023-06-08'
+  citation_path: us-mo/guidance/dss/im-memo/2023-im-57
+  metadata:
+    primary_source: true
+    source_authority: Missouri Department of Social Services, Family Support Division
+    program: Medicaid
+    document_subtype: policy_memo
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250405043643/https://dssmanuals.mo.gov/2023/06/08/im-57-4/
+    archive_timestamp: '20250405043643'
+    archive_payload_sha1_base32: NMVFZZYGU2IAJOZ5LCOCQHWPVWWPGWCC
+    archive_payload_sha256: 4dccad317409c020dece74c7041dffd23bf4fb46e165b690d67b72e793d5584a
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20230925041524/https://dssmanuals.mo.gov/2023/06/08/im-57-4
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-mo-guidance-dss-im-memo-2021-im-70
+  jurisdiction: us-mo
+  document_class: guidance
+  title: 'Missouri FSD memo IM-70 (2021-07-01): annual MO HealthNet for the Aged, Blind, and Disabled asset limit increase'
+  source_url: https://dssmanuals.mo.gov/2021/07/01/im-70-2
+  download_url: https://web.archive.org/web/20250417153937id_/https://dssmanuals.mo.gov/2021/07/01/im-70-2/
+  source_format: html
+  source_as_of: '2025-04-17'
+  expression_date: '2021-07-01'
+  citation_path: us-mo/guidance/dss/im-memo/2021-im-70
+  metadata:
+    primary_source: true
+    source_authority: Missouri Department of Social Services, Family Support Division
+    program: Medicaid
+    document_subtype: policy_memo
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250417153937/https://dssmanuals.mo.gov/2021/07/01/im-70-2/
+    archive_timestamp: '20250417153937'
+    archive_payload_sha1_base32: FLNJRK7NCSAI5SV7GQ6OGIZZXJXY5RHV
+    archive_payload_sha256: cbb0229a348baa5fa7262942435bb0212f9db2bce6ec4200507b9d116e34d1b2
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://web.archive.org/web/20210801111201/https://dssmanuals.mo.gov/2021/07/01/im-70-2
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-mo-guidance-dss-im-memo-2022-im-77
+  jurisdiction: us-mo
+  document_class: guidance
+  title: 'Missouri FSD memo IM-77 (2022-06-14): annual MO HealthNet for the Aged, Blind, and Disabled asset limit increase
+    and manual updates'
+  source_url: https://dssmanuals.mo.gov/2022/06/14/im-77-3
+  download_url: https://web.archive.org/web/20250403012039id_/https://dssmanuals.mo.gov/2022/06/14/im-77-3/
+  source_format: html
+  source_as_of: '2025-04-03'
+  expression_date: '2022-06-14'
+  citation_path: us-mo/guidance/dss/im-memo/2022-im-77
+  metadata:
+    primary_source: true
+    source_authority: Missouri Department of Social Services, Family Support Division
+    program: Medicaid
+    document_subtype: policy_memo
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250403012039/https://dssmanuals.mo.gov/2022/06/14/im-77-3/
+    archive_timestamp: '20250403012039'
+    archive_payload_sha1_base32: W2KEO7ZS3DXQJCUZ7LIPDEINBB3LHW55
+    archive_payload_sha256: 79b8040002897f0a7320992e48dd33505ebbd7596a199fd29d935ef3d86f967e
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://web.archive.org/web/20220705011659/https://dssmanuals.mo.gov/2022/06/14/im-77-3
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

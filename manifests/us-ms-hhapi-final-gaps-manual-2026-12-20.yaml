@@ -1,0 +1,119 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-ms-manual-dom-medicaid-appendix-a-4-2016-12
+  jurisdiction: us-ms
+  document_class: manual
+  title: Mississippi Medicaid Eligibility Policy and Procedures Manual, Appendix A-4 (December 2016 file)
+  source_url: https://medicaid.ms.gov/wp-content/uploads/2016/12/appendix-a-4.pdf
+  download_url: https://web.archive.org/web/20250623221424id_/https://medicaid.ms.gov/wp-content/uploads/2016/12/Appendix-A-4.pdf
+  source_format: pdf
+  source_as_of: '2025-06-23'
+  expression_date: '2025-06-23'
+  citation_path: us-ms/manual/dom/medicaid/appendix-a-4-2016-12
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Division of Medicaid
+    program: Medicaid
+    document_subtype: manual_appendix
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250623221424/https://medicaid.ms.gov/wp-content/uploads/2016/12/Appendix-A-4.pdf
+    archive_timestamp: '20250623221424'
+    archive_payload_sha1_base32: MJBQOUE3QIOPPHC4M3VURRPCNYXXFMWO
+    archive_payload_sha256: 612ddd311571808a112a282e28c845ab928c91839e4baa12ff1321ef8aa7a1ba
+    archive_payload_content_encoding: none
+    source_access_note: The publisher (medicaid.ms.gov) answers the corpus fetcher with a bot-check page or a timeout. download_url
+      is the newest Internet Archive capture with the full document; the stored payload's SHA-1 matches the archive's CDX
+      digest. source_as_of is the capture date.
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://medicaid.ms.gov/wp-content/uploads/2016/12/appendix-a-4.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-ms-manual-dom-medicaid-section-101-02-2016-12
+  jurisdiction: us-ms
+  document_class: manual
+  title: Mississippi Medicaid Eligibility Policy and Procedures Manual, section 101.02 (December 2016 file)
+  source_url: https://medicaid.ms.gov/wp-content/uploads/2016/12/section-101.02.pdf
+  download_url: https://web.archive.org/web/20251231160811id_/https://medicaid.ms.gov/wp-content/uploads/2016/12/Section-101.02.pdf
+  source_format: pdf
+  source_as_of: '2025-12-31'
+  expression_date: '2025-12-31'
+  citation_path: us-ms/manual/dom/medicaid/section-101-02-2016-12
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Division of Medicaid
+    program: Medicaid
+    document_subtype: manual_section
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251231160811/https://medicaid.ms.gov/wp-content/uploads/2016/12/Section-101.02.pdf
+    archive_timestamp: '20251231160811'
+    archive_payload_sha1_base32: XATYG5HTS3XEWSJ3TU4QDXONW3RLFOMX
+    archive_payload_sha256: 3fc84ef088964bdd2a2084b3ac443f1a3031abd2f36be2f961e7a47c603f67ea
+    archive_payload_content_encoding: none
+    source_access_note: The publisher (medicaid.ms.gov) answers the corpus fetcher with a bot-check page or a timeout. download_url
+      is the newest Internet Archive capture with the full document; the stored payload's SHA-1 matches the archive's CDX
+      digest. source_as_of is the capture date.
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://medicaid.ms.gov/wp-content/uploads/2016/12/section-101.02.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-ms-manual-dom-medicaid-eligibility-manual-1999-volume-3-pages-5400-5401
+  jurisdiction: us-ms
+  document_class: manual
+  title: 'Mississippi Medicaid Eligibility Manual, Volume III (revised 1999-07-01), pages 5400-5401: countable income'
+  source_url: https://www.medicaid.ms.gov/wp-content/uploads/2014/03/pages-5400-5401-countable-income.pdf
+  download_url: https://web.archive.org/web/20170131173649id_/https://medicaid.ms.gov/wp-content/uploads/2014/03/Pages-5400-5401-Countable-Income.pdf
+  source_format: pdf
+  source_as_of: '2017-01-31'
+  expression_date: '1999-07-01'
+  citation_path: us-ms/manual/dom/medicaid-eligibility-manual-1999/volume-3/pages-5400-5401
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Division of Medicaid
+    program: Medicare Savings Programs
+    document_subtype: manual_section
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20170131173649/https://medicaid.ms.gov/wp-content/uploads/2014/03/Pages-5400-5401-Countable-Income.pdf
+    archive_timestamp: '20170131173649'
+    archive_payload_sha1_base32: Y4B5VAJCPH7V7TYZZNZ4DN35B6DH37VA
+    archive_payload_sha256: 1ed0e8986a259e4e7440888f3cde994e4ad55c70706a7d231548662fb3421811
+    archive_payload_content_encoding: none
+    source_access_note: The publisher (medicaid.ms.gov) answers the corpus fetcher with a bot-check page or a timeout. download_url
+      is the newest Internet Archive capture with the full document; the stored payload's SHA-1 matches the archive's CDX
+      digest. source_as_of is the capture date.
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://web.archive.org/web/20140514175849id_/https://www.medicaid.ms.gov/wp-content/uploads/2014/03/pages-5400-5401-countable-income.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-ms-manual-dom-medicaid-eligibility-manual-1999-volume-3-pages-7220-7223
+  jurisdiction: us-ms
+  document_class: manual
+  title: 'Mississippi Medicaid Eligibility Manual, Volume III (revised 1999-07-01), pages 7220-7223: qualified Medicare beneficiaries'
+  source_url: https://www.medicaid.ms.gov/wp-content/uploads/2014/03/pages-7220-7223-qualified-medicare-beneficiaries.pdf
+  download_url: https://web.archive.org/web/20240713195848id_/https://medicaid.ms.gov/wp-content/uploads/2014/03/Pages-7220-7223-Qualified-Medicare-Beneficiaries.pdf
+  source_format: pdf
+  source_as_of: '2024-07-13'
+  expression_date: '1999-07-01'
+  citation_path: us-ms/manual/dom/medicaid-eligibility-manual-1999/volume-3/pages-7220-7223
+  metadata:
+    primary_source: true
+    source_authority: Mississippi Division of Medicaid
+    program: Medicare Savings Programs
+    document_subtype: manual_section
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240713195848/https://medicaid.ms.gov/wp-content/uploads/2014/03/Pages-7220-7223-Qualified-Medicare-Beneficiaries.pdf
+    archive_timestamp: '20240713195848'
+    archive_payload_sha1_base32: MS74ZVKHQHGOPWEJXZQIS7DXCXFXEIW3
+    archive_payload_sha256: 7773e8b82df5c37c0598f1eb56ed54981bf0adca16ae7171830c70d80b433050
+    archive_payload_content_encoding: none
+    source_access_note: The publisher (medicaid.ms.gov) answers the corpus fetcher with a bot-check page or a timeout. download_url
+      is the newest Internet Archive capture with the full document; the stored payload's SHA-1 matches the archive's CDX
+      digest. source_as_of is the capture date.
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://web.archive.org/web/20140514180548id_/https://www.medicaid.ms.gov/wp-content/uploads/2014/03/pages-7220-7223-qualified-medicare-beneficiaries.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
