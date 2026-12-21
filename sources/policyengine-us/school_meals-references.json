@@ -1,0 +1,2471 @@
+{
+ "policyengine_us_release": "2.239.12",
+ "policyengine_us_version": "2.239.12",
+ "policyengine_us_commit": "61671dedbb7224cc4e0d4f711a3b0043cd55441b",
+ "policyengine_us_commit_date": "2026-12-20",
+ "program": "school_meals",
+ "folders": [
+  "gov/usda/school_meals",
+  "gov/hhs/fpg"
+ ],
+ "state_folders": null,
+ "derived_by": "scripts/export_policyengine_references.py",
+ "files_read": 39,
+ "references": [
+  {
+   "url": "https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=5506",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arkansas Department of Education Commissioner's Memo COM-24-005 (August 7, 2023), Act 656 of 2023"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=5752",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arkansas Department of Education, Commissioner's Memo COM-25-080"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml"
+   ]
+  },
+  {
+   "url": "https://agri.nv.gov/News/2022/Students_in_Nevada_won%E2%80%99t_worry_about_school_meals_next_year/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Nevada Department of Agriculture news release, June 27, 2022 (Interim Finance Committee approval of ARPA free school meals)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://agri.nv.gov/uploadedFiles/agrinvgov/Content/About/Board_of_Agriculture/Food_and_Nutrition_Board_Report-20230831.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Nevada Department of Agriculture, Food and Nutrition Board Report, August 31, 2023 (A.B. 319 veto)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://agri.nv.gov/uploadedFiles/agrinvgov/Content/About/Board_of_Agriculture/Food_and_Nutrition_Board_Report-20230831.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Nevada Department of Agriculture, Food and Nutrition Board Report, August 31, 2023 #page 2-3"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://agri.nv.gov/uploadedFiles/agrinvgov/Content/About/Board_of_Agriculture/Food_and_Nutrition_Board_Report_06-04-2024.pdf#page=3",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Nevada Department of Agriculture, Food and Nutrition Board Report, June 4, 2024"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=28A.235.160",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Washington RCW 28A.235.160(7)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_lunch_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_lunch_tier.py"
+   ]
+  },
+  {
+   "url": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2023R%2FPublic%2FACT656.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arkansas Act 656 of 2023 (SB 477), § 1 (A.C.A. § 6-18-722, enacted as § 6-18-720), subsecs. (b)(1), (e)(2) #page 1-3"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2FACTS%2F2025R%2FPublic%2FACT123.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arkansas Act 123 of 2025 (SB 59), A.C.A. § 6-18-722(f)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  },
+  {
+   "url": "https://cms.azed.gov/sites/default/files/2026/06/HNS%2008-2026%20Reduced-Price%20Meals%20-%20State-funded%20Reimbursements%20in%20SY%202026-2027.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arizona Department of Education HNS 08-2026 (SY 2026-27 state-funded reduced-price meals) #page 1-2"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://code.dccouncil.gov/us/dc/council/code/sections/38-822.03",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "D.C. Code § 38-822.03(b)(1)",
+    "D.C. Code § 38-822.03(a)(1)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  },
+  {
+   "url": "https://code.dccouncil.gov/us/dc/council/laws/docs/18-209.pdf#page=6",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "D.C. Law 18-209 (Healthy Schools Act of 2010), secs. 203(b)(1), 802(a) #page 6,19",
+    "D.C. Law 18-209 (Healthy Schools Act of 2010), secs. 203(a)(1), 802(a) #page 6,19"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml"
+   ]
+  },
+  {
+   "url": "https://code.dccouncil.gov/us/dc/council/laws/docs/18-223.pdf#page=130",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "D.C. Law 18-223 (Fiscal Year 2011 Budget Support Act of 2010), secs. 7005, 9001 #page 130,167"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://codes.ohio.gov/ohio-revised-code/section-3301.91",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Ohio Revised Code § 3301.91(B)-(C)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://codes.ohio.gov/ohio-revised-code/section-3313.819",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Ohio Revised Code § 3313.819(B)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://data.capitol.hawaii.gov/sessions/session2025/bills/SB1300_CD1_.HTM",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Hawaii Act 139, SLH 2025 (SB 1300 CD1), HRS § 302A-404(b)",
+    "Hawaii Act 139, SLH 2025 (SB 1300 CD1), HRS § 302A-404(c)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://delcode.delaware.gov/title14/c041/sc01/index.html#4137A",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Delaware Code tit. 14, § 4137A(b)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://doe.sd.gov/cans/documents/HB1082-FAQs.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "South Dakota Department of Education, HB 1082 FAQs"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://ed.cde.state.co.us/fs/resource-manager/view/91bb5d24-b496-4bd6-a525-ee2fb2d34658#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Colorado Department of Education, State Funding for Reduced-Price and Paid Meals (February 2024)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://education.delaware.gov/wp-content/uploads/2025/09/SNP-SY25-26-Operational-Memo-4-School-Breakfast-Program-Outreach.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Delaware Department of Education, SNP SY 2025-26 Operational Memo 4"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://education.delaware.gov/wp-content/uploads/2025/09/SNP-SY25-26-Operational-Memo-4-School-Breakfast-Program-Outreach.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Delaware Department of Education, SNP SY 2025-26 Operational Memo 4"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml"
+   ]
+  },
+  {
+   "url": "https://frac.org/hsmfa-report-2024",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "FRAC | The State of Healthy School Meals for All"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_meals.py"
+   ]
+  },
+  {
+   "url": "https://gc.nh.gov/legislation/2019/SB0082.html",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Hampshire Laws 2019, ch. 301 (SB 82), §§ 2-3 (27-cent reduced-price breakfast payment, effective July 1, 2019)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://gc.nh.gov/rsa/html/XV/189/189-11-a.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Hampshire RSA 189:11-a, VII(b)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://hawaiipublicschools.org/2026-expanded-free-school-meals/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Hawaii State Department of Education, 2026 expanded free school meals (July 16, 2026)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://hawaiipublicschools.org/school-services/school-food-services/free-and-reduced-priced-meals-program/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Hawaii State Department of Education, Free and Reduced-Price Meals Program (Expanded Income Guidelines)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2005-06/Pdf/Bills/Session%20Laws/Senate/6386-S.SL.pdf#page=212",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Washington ESSB 6386 (2006 c 372) § 512, amending 2005 c 518 § 513(4)(a) (renumbered (5)(a))"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2017-18/Pdf/Bills/Session%20Laws/Senate/5883-S.SL.pdf#page=211",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Washington SSB 5883 (2017 3rd sp.s. c 1) § 506(1) #page 211-212"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5092-S.SL.pdf#page=396",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Washington ESSB 5092 (2021 c 334) § 508(1)(a)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2021-22/Pdf/Bills/Session%20Laws/Senate/5092-S.SL.pdf#page=997",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Washington ESSB 5092 (2021 c 334) § 1505, amending 2019 c 415 § 508(1)(a)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5167-S.SL.pdf#page=1233",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Washington ESSB 5167 (2025 c 424) § 1506, amending 2024 c 376 § 508(1)(a)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5167-S.SL.pdf#page=372",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Washington ESSB 5167 (2025 c 424) § 508(1)(a) #page 372-373"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Session%20Laws/Senate/5998-S.SL.pdf#page=453",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Washington ESSB 5998 (2026 c 268) § 508(1)(a), amending 2025 c 424 § 508"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://le.utah.gov/Session/2025/bills/enrolled/HB0100.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Utah H.B. 100 (2025), Laws of Utah 2025, ch. 203, enacting § 53F-2-422 (codified as § 53F-2-423) #page 1-3"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_lunch_only.yaml"
+   ]
+  },
+  {
+   "url": "https://le.utah.gov/Session/2025/bills/enrolled/SB0003.pdf#page=31",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Utah S.B. 3 (2025), Appropriations Adjustments, Section 2 (FY2026) and Item 356 #page 31,93"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_lunch_only.yaml"
+   ]
+  },
+  {
+   "url": "https://le.utah.gov/Session/2026/bills/enrolled/SB0002.pdf#page=33",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Utah S.B. 2 (2026), Public Education Budget Amendments, Section 14 (FY2027) and Item 12 #page 33-34"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_lunch_only.yaml"
+   ]
+  },
+  {
+   "url": "https://le.utah.gov/xcode/Title53F/Chapter2/C53F-2-S423_2025070120250507.html",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Utah Code § 53F-2-423(1)(b), (2), (3)(a)(i), (7)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_lunch_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_lunch_tier.py"
+   ]
+  },
+  {
+   "url": "https://leg.colorado.gov/bills/hb22-1414",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Colorado HB 22-1414 (2022) — Healthy School Meals for All Program"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://leg.colorado.gov/laws/session-laws/HB19-1171/148/download#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Colorado HB 19-1171, Session Laws 2019, ch. 148, §§ 1-2, 4 #page 1-2"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://leg.colorado.gov/sites/default/files/images/olls/2007a_sl_229.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Colorado SB 07-059, Session Laws 2007, ch. 229, §§ 2-3 #page 2-4"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-22.pdf#page=1324",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "C.R.S. §§ 22-82.7-104(1), 22-82.9-105(1) #page 1324,1331",
+    "C.R.S. § 22-82.7-104(1)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://leg.colorado.gov/sites/default/files/images/olls/crs2024-title-22.pdf#page=1334",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "C.R.S. § 22-82.9-204(1)(a)(I), (1)(c), (2), (3)(a) — Healthy School Meals for All Program #page 1334-1335"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202120220AB130",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "California AB 130 (2021) — Universal Meals Program"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=EDC&sectionNum=49501.5",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Cal. Educ. Code § 49501.5"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=650671#page=29",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Delaware 85 Del. Laws c. 65, § 33 (implementation July 1, 2025)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  },
+  {
+   "url": "https://legis.delaware.gov/SessionLaws/Chapter/GetPdfDocument?fileAttachmentId=650776#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Delaware 85 Del. Laws c. 110 (HS 1 for HB 91), 14 Del. C. § 4137C(b), (d)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  },
+  {
+   "url": "https://legis.delaware.gov/SessionLaws/Chapter?id=41948",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Delaware 84 Del. Laws c. 317 (HS 2 for HB 125), § 2 (effective the school year following enactment)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legis.la.gov/Legis/LawPrint.aspx?d=80035",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Louisiana R.S. 17:192(B)(3)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legis.la.gov/legis/ViewDocument.aspx?d=1331562#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Louisiana Legislative Fiscal Office, Fiscal Note on HB 282 (Enrolled), June 8, 2023"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legis.la.gov/legis/ViewDocument.aspx?d=1332458#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Louisiana Act 305 of 2023 (HB 282), Secs. 2-3"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legis.la.gov/legis/ViewDocument.aspx?d=1333457#page=143",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Louisiana Act 447 of 2023 (HB 1, FY 2023-24 General Appropriation Act), Schedule 19-678 appropriation for HB 282, Section 22 #page 143,183"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislation.nysenate.gov/pdf/bills/2019/S1503D#page=213",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York Laws of 2019, ch. 53 (S.1503-D, Aid to Localities), Education Department, student cost of reduced price meals"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislation.nysenate.gov/pdf/bills/2020/S7503C#page=201",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York Laws of 2020, ch. 53 (S.7503-C, Aid to Localities), Education Department, student cost of reduced price meals"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislation.nysenate.gov/pdf/bills/2021/S2503C#page=230",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York Laws of 2021, ch. 53 (S.2503-C, Aid to Localities), Education Department, student cost of reduced price meals"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislation.nysenate.gov/pdf/bills/2022/S8003D#page=251",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York Laws of 2022, ch. 53 (S.8003-D, Aid to Localities), Education Department, student cost of reduced price meals"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislation.nysenate.gov/pdf/bills/2023/S4003D#page=254",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York Laws of 2023, ch. 53 (S.4003-D, Aid to Localities), Education Department, student cost of reduced price meals"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislation.nysenate.gov/pdf/bills/2024/S8303D#page=267",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York Laws of 2024, ch. 53 (S.8303-D, Aid to Localities), Education Department, student cost of reduced price meals"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislation.nysenate.gov/pdf/bills/2025/S3003D#page=294",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York Laws of 2025, ch. 53 (S.3003-D, Aid to Localities), Education Department, school lunch and breakfast program (universal free school meals)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislature.maine.gov/legis/bills/getPDF.asp?paper=HP0156&item=7&snum=130#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Maine P.L. 2021, c. 398 (LD 221), Part OOOO and Meals for Students Fund allocation #page 1,58,259-260,268"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://legislature.maine.gov/statutes/20-A/title20-Asec6602.html",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "20-A M.R.S. § 6602(1)(B), (D)",
+    "20-A M.R.S. § 6602(1)(H)-(I) — School food service programs"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://legislature.vermont.gov/Documents/2010/Docs/ACTS/ACT087/ACT087%20As%20Enacted.pdf#page=4",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Vermont Act 87 of 2010 (H.408), Secs. 4, 6, 16 V.S.A. § 1264(c) #page 4-6"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://legislature.vermont.gov/Documents/2014/Docs/ACTS/ACT050/ACT050%20As%20Enacted.pdf#page=201",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Vermont Act 50 of 2013 (H.530), Secs. E.501.2, F.100 #page 201,208-209",
+    "Vermont Act 50 of 2013 (H.530), Sec. E.501.2"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://legislature.vermont.gov/Documents/2022/Docs/ACTS/ACT151/ACT151%20As%20Enacted.pdf#page=3",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Vermont Act 151 of 2022 (S.100), Secs. 3(c)(1), 3(e), 4-5, 9 #page 3,6-7"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://legislature.vermont.gov/Documents/2024/Docs/ACTS/ACT064/ACT064%20As%20Enacted.pdf#page=4",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Vermont Act 64 of 2023 (H.165), 16 V.S.A. §§ 1264(a)(1)(B), 1265 (repealed), 4017, and Sec. 5 #page 4-10,16"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://legislature.vermont.gov/statutes/section/01/003/00212",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "1 V.S.A. § 212"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://legislature.vermont.gov/statutes/section/16/027/01264",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "16 V.S.A. § 1264(c)",
+    "16 V.S.A. § 1264(a)(1)(B) — Food program (universal school meals)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://legislature.vermont.gov/statutes/section/16/133/04017",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "16 V.S.A. § 4017 — Universal school meals supplement"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://lldc.mainelegislature.org/Open/Laws/2007/2007_PL_c539.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Maine P.L. 2007, c. 539 (LD 2289), Part IIII, §§ 1, 4, and the volume title page (general effective date of non-emergency laws, June 30, 2008) #page 2,175"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://lldc.mainelegislature.org/Open/Laws/2019/2019_PL_c343.pdf#page=297",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Maine P.L. 2019, c. 343 (LD 1001), Part NNNN, § 1"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://lldc.mainelegislature.org/Open/Laws/2019/2019_PL_c343.pdf#page=98",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Maine P.L. 2019, c. 343 (LD 1001), funding initiative, Part NNNN, § 1, and emergency clause #page 98,297,310"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXII/Chapter69/Section1C",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Massachusetts General Laws c. 69, § 1C(a)(1)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2022/Chapter126",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Massachusetts St. 2022, c. 126, item 7053-1925 (FY2023 universal free school meals)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://malegislature.gov/Laws/SessionLaws/Acts/2023/Chapter28",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Massachusetts St. 2023, c. 28, §§ 34, 115 (M.G.L. c. 69, § 1C; effective July 1, 2023)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/ged/7-602.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Maryland Education § 7-602(d)-(e) #page 1-2"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/ged/7-602.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Maryland Education § 7-602(e)(1)",
+    "Maryland Education § 7-602(e)(2)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://mylrc.sdlegislature.gov/api/Documents/SessionLaw/306555.pdf?Year=2026#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "South Dakota 2026 Session Laws ch. 84 (HB 1082), secs. 2-3"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://nces.ed.gov/programs/statereform/tab5_14.asp",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National Center for Education Statistics: Table 5.14. Number of instructional days and hours in the school year, by state: 2018"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/school_days.yaml"
+   ]
+  },
+  {
+   "url": "https://ndlegis.gov/assembly/68-2023/regular/documents/23-0697-07000.pdf#page=15",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Dakota S.B. 2284 (2023), Section 17"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://ndlegis.gov/assembly/69-2025/regular/documents/25-0157-07000.pdf#page=4",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Dakota H.B. 1013 (2025), Section 12"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://nebraskalegislature.gov/FloorDocs/109/PDF/Slip/LB966.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Nebraska LB966 (2026), Hunger-Free Schools Act, secs. 3-4",
+    "Nebraska LB966 (2026), Hunger-Free Schools Act, sec. 4(1)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=79-10,139.03",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Neb. Rev. Stat. § 79-10,139.03 (Hunger-Free Schools Act definitions; LB966 (2026), § 3)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=79-10,139.04",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Neb. Rev. Stat. § 79-10,139.04 (pilot program, school years 2026-27 through 2031-32; LB966 (2026), § 4)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://opi.mt.gov/Portals/182/Page%20Files/School%20Nutrition/Meal%20Eligibility/Forms%20and%20Policy/2017eligibilitymanual.pdf#page=27",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "USDA Eligibility Manual for School Meals #page 27-29",
+    "USDA Eligibility Manual for School Meals #page 27,31-32",
+    "USDA Eligibility Manual for School Meals #page 27,31"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/income/business_sources.yaml",
+    "parameters/gov/usda/school_meals/income/sources.yaml",
+    "parameters/gov/usda/school_meals/income/state_supplement_sources.yaml",
+    "variables/gov/usda/school_meals/school_meal_countable_income.py",
+    "variables/gov/usda/school_meals/school_meal_net_rental_income.py"
+   ]
+  },
+  {
+   "url": "https://opinionstorage.blob.core.windows.net/opinions/2023-031.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arkansas Attorney General Opinion No. 2023-031 (May 5, 2023), effective date of acts of the 2023 regular session"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2022/om14-22.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut CSDE Operational Memorandum 14-22 (P.A. 22-118, SMART funds, SY 2022-23) #page 1-2,4,7,9,12"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2023/om06-23.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut CSDE Operational Memorandum 06-23 (P.A. 23-1, SMART funds 2.0, March 1 to June 30, 2023) #page 1,6,8"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2023/om06-23.pdf#page=6",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut CSDE Operational Memorandum 06-23 (P.A. 23-1, SMART funds 2.0, March 1 to June 30, 2023) #page 6,8"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2023/om18-23.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut CSDE Operational Memorandum 18-23 (P.A. 23-204, STABLE funds, SY 2023-24) #page 1,7-8"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  },
+  {
+   "url": "https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2024/om16-24.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut CSDE Operational Memorandum 16-24 (P.A. 24-81 § 242, STAR funds, SY 2024-25) #page 1,3-4",
+    "Connecticut CSDE Operational Memorandum 16-24 (P.A. 24-81 § 242, STAR funds, SY 2024-25)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml"
+   ]
+  },
+  {
+   "url": "https://portal.ct.gov/-/media/sde/nutrition/nslp/memos/om2026/om13-26.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut CSDE Operational Memorandum 13-26 (P.A. 26-68, RISE funds, SY 2026-27) #page 1,4"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  },
+  {
+   "url": "https://portal.ct.gov/-/media/sde/nutrition/slt/2025/slt_08_20_2025.pdf#page=4",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut CSDE School Lunch Tray, August 20, 2025 (no state funding for SY 2025-26)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://pub.njleg.gov/Bills/2018/PL19/445_.HTM",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Jersey P.L.2019, c.445 (N.J.S.A. 18A:33-21.1)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://pub.njleg.gov/Bills/2022/PL22/104_.HTM",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Jersey P.L.2022, c.104 (Working-Class Families' Anti-Hunger Act), N.J.S.A. 18A:33-4(a)(3), 18A:33-14a(a)(2)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://pub.njleg.gov/Bills/2024/AL25/74_.PDF#page=29",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Jersey P.L.2025, c.74 (FY2026 Appropriations Act), Department of Agriculture State Aid, Working Class Families State Supplement"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://pub.njleg.gov/Bills/2026/AL26/27_.PDF#page=28",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Jersey P.L.2026, c.27 (FY2027 Appropriations Act), Department of Agriculture State Aid, Working Class Families State Supplement"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://pub.njleg.state.nj.us/Bills/2022/AL23/336_.HTM",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Jersey P.L.2023, c.336, N.J.S.A. 18A:33-4(a)(4), 18A:33-14a(a)(3)",
+    "New Jersey P.L.2023, c.336, N.J.S.A. 18A:33-14a(a)(3)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml",
+    "parameters/gov/usda/school_meals/state_free_income_limit_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py",
+    "variables/gov/usda/school_meals/school_meal_tier.py"
+   ]
+  },
+  {
+   "url": "https://squaremeals.org/Programs/School-Breakfast-Program/Reduced-Price-School-Meals-Now-Free",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Texas Department of Agriculture, Reduced-Price School Meals Now Free"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://uscode.house.gov/us/usc/119-124/t42/s11434a/#2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "42 U.S.C. 11434a(2) - Homeless children and youths"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/categorical_eligibility.yaml"
+   ]
+  },
+  {
+   "url": "https://uscode.house.gov/us/usc/119-124/t42/s1758/#b-12-A",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "42 U.S.C. 1758(b)(12)(A) - Categorical eligibility for free meals"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/categorical_eligibility.yaml",
+    "parameters/gov/usda/school_meals/child_categorical_eligibility.yaml",
+    "variables/gov/usda/school_meals/is_school_meal_categorically_eligible.py",
+    "variables/gov/usda/school_meals/meets_school_meal_categorical_eligibility.py"
+   ]
+  },
+  {
+   "url": "https://uscode.house.gov/us/usc/t20/s1087uu/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "20 U.S.C. 1087uu, Disregard of student aid in other programs"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/income/sources.yaml"
+   ]
+  },
+  {
+   "url": "https://uscode.house.gov/us/usc/t42/s1758/#b-1-A",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "42 U.S. Code § 1758 - Program requirements",
+    "42 U.S. Code § 1758(b)(1)(A) - Program requirements"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/income/limit.yaml",
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml",
+    "variables/gov/usda/school_meals/school_meal_fpg.py"
+   ]
+  },
+  {
+   "url": "https://uscode.house.gov/us/usc/t42/s1773/#e-1-A",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "42 U.S. Code § 1773(e)(1)(A) - School breakfast program",
+    "42 U.S. Code § 1773(e)(1)(A) - School breakfast program (breakfasts free or at a reduced price on the same terms as lunches)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit_breakfast_only.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml"
+   ]
+  },
+  {
+   "url": "https://uscode.house.gov/us/usc/t47/s1752/#a-6-B",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/usda/school_meals/is_approved_for_free_or_reduced_price_school_meals.py"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20210605175648/https://www.fns.usda.gov/cn/covid-19-response-60",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "USDA FNS COVID-19: Child Nutrition Response #60, Nationwide Waiver to Extend Area Eligibility Waivers, Extension 3 (October 9, 2020)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/federal_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20211009161355/https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-32",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "USDA FNS COVID-19: Child Nutrition Response #32, Nationwide Waiver to Extend Area Eligibility Waivers through August 31, 2020 (June 10, 2020)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/federal_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20211217185818/https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-85",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "USDA FNS COVID-19: Child Nutrition Response #85, Nationwide Waiver to Allow the Seamless Summer Option through School Year 2021-2022 (April 20, 2021)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/federal_universal_free_meals.yaml",
+    "variables/gov/usda/school_meals/federal_universal_free_school_meals.py",
+    "variables/gov/usda/school_meals/is_approved_for_free_or_reduced_price_school_meals.py"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20220117023349/https://www.fns.usda.gov/cn/covid-19-child-nutrition-response-59",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "USDA FNS COVID-19: Child Nutrition Response #59, Nationwide Waiver to Allow Summer Food Service Program and Seamless Summer Option Operations through School Year 2020-2021, Extension (October 9, 2020)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/federal_universal_free_meals.yaml",
+    "variables/gov/usda/school_meals/federal_universal_free_school_meals.py"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20220917043427/https://www.governor.pa.gov/newsroom/gov-wolf-announces-universal-free-breakfast-program-for-1-7-million-pennsylvania-school-children/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Pennsylvania Governor's Office news release, September 9, 2022 (Universal Free Breakfast Program, October 1, 2022 through SY 2022-23; archived copy)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  },
+  {
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE16/16-8/16-8-10.1.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Rhode Island Gen. Laws § 16-8-10.1(a) (breakfast)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://webserver.rilegislature.gov/Statutes/TITLE16/16-8/16-8-10.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Rhode Island Gen. Laws § 16-8-10 (lunch)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.azed.gov/sites/default/files/2022/12/HNS%2010-%202022%20Reduced-price%20Meal%20Subsidy.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arizona Department of Education HNS 10-2022, Reduced-price Meal Subsidy #page 1-2"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.azed.gov/sites/default/files/2024/07/HNS%20%2006-%202024%20School%20Year%202024-2025%20Updates%20and%20Reminders%20for%20SFAs.pdf#page=4",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arizona Department of Education HNS 06-2024 (SY 2024-25 updates and reminders), Reduced-Price Meals Subsidy #page 4-5"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.azed.gov/sites/default/files/2025/07/HNS%2007-%202025%20Reduced-Price%20Meals%20-%20State-funded%20Reimbursements%20in%20SY%202025-2026.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arizona Department of Education HNS 07-2025 (SY 2025-26 state-funded reduced-price meals)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.azleg.gov/legtext/56leg/2R/laws/0209.pdf#page=62",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arizona Laws 2024, ch. 209 (HB 2897, FY2025 General Appropriations Act), § 39, onetime school meal grants #page 62,65"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.azleg.gov/legtext/57leg/1R/laws/0233.pdf#page=47",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arizona Laws 2025, ch. 233 (SB 1735, FY2026 General Appropriations Act), § 31, onetime school meal grants #page 47,52"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.azleg.gov/legtext/57leg/2R/laws/0126.pdf#page=43",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Arizona Laws 2026, ch. 126 (SB 1847, FY2027 General Appropriations Act), § 31, onetime school meal grants #page 43,47"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.cga.ct.gov/2022/ACT/PA/PDF/2022PA-00118-R00HB-05506-PA.PDF#page=31",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut Public Act 22-118 (HB 5506), § 10 (Free Meals for Students, FY 2023) #page 31,37-38"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.cga.ct.gov/2023/ACT/PA/PDF/2023PA-00001-R00HB-06671-PA.PDF#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Connecticut Public Act 23-1 (HB 6671), § 1 (Free Meals for Students, FY 2023) #page 1,6,8"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.cn.nysed.gov/content/2019-2020-adultstudent-selling-prices",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York State Education Department, 2019-2020 Adult/Student Selling Prices (August 13, 2019)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.cn.nysed.gov/content/new-york-state-universal-free-meals",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York State Education Department, New York State Universal Free Meals (May 13, 2025)",
+    "NYSED Child Nutrition, New York State Universal Free Meals (Education Law § 915-a, from SY 2025-26)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.cn.nysed.gov/content/student-meal-prices-and-school-food-service-funds",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York State Education Department, Student Meal Prices and School Food Service Funds (November 18, 2022)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.congress.gov/crs_external_products/R/PDF/R46681/R46681.12.pdf#page=26",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "CRS R46681, USDA Nutrition Assistance Programs, Response to the COVID-19 Pandemic (area eligibility waiver)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/federal_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.doe.mass.edu/cnp/universal-free-school-meals.pdf#page=5",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Massachusetts DESE, Universal Free School Meals: FY24 Legislative Report (July 1, 2024) #page 5-6,8-9"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-7/section-245.2",
+   "kind": "regulation",
+   "citation": "us/regulation/7/245/2",
+   "titles": [
+    "7 CFR § 245.2 - Definitions",
+    "7 CFR 245.2 - Definitions (reduced price meal)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/categorical_eligibility.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_lunch_only.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-7/section-245.6#p-245.6(a)(5)(ii)",
+   "kind": "regulation",
+   "citation": "us/regulation/7/245/6/a/5/ii",
+   "titles": [
+    "Code of Federal Regulations, 7 CFR 245.6(a)(5)(ii)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/income/sources.yaml",
+    "parameters/gov/usda/school_meals/income/state_supplement_sources.yaml",
+    "variables/gov/usda/school_meals/school_meal_countable_income.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-7/section-245.6#p-245.6(b)(7)",
+   "kind": "regulation",
+   "citation": "us/regulation/7/245/6/b/7",
+   "titles": [
+    "7 CFR § 245.6(b)(7)-(8) - Household and child categorical eligibility"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/categorical_eligibility.yaml",
+    "variables/gov/usda/school_meals/is_school_meal_categorically_eligible.py",
+    "variables/gov/usda/school_meals/meets_school_meal_categorical_eligibility.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-7/section-245.6#p-245.6(b)(8)",
+   "kind": "regulation",
+   "citation": "us/regulation/7/245/6/b/8",
+   "titles": [
+    "7 CFR § 245.6(b)(8) - Child-specific categorical eligibility"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/child_categorical_eligibility.yaml",
+    "variables/gov/usda/school_meals/is_school_meal_categorically_eligible.py",
+    "variables/gov/usda/school_meals/school_meal_child_breakfast_tier.py",
+    "variables/gov/usda/school_meals/school_meal_child_lunch_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-7/section-245.6#p-245.6(c)(1)",
+   "kind": "regulation",
+   "citation": "us/regulation/7/245/6/c/1",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/usda/school_meals/school_meal_categorical_eligibility_months.py",
+    "variables/gov/usda/school_meals/school_meal_daily_subsidy.py"
+   ]
+  },
+  {
+   "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-245/section-245.6#p-245.6(c)(6)(iii)",
+   "kind": "regulation",
+   "citation": "us/regulation/7/245/6/c/6/iii",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/usda/school_meals/takes_up_school_meals_if_eligible.py"
+   ]
+  },
+  {
+   "url": "https://www.ed.sc.gov/newsroom/school-district-memoranda-archive/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act/proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "South Carolina Department of Education memo, Proviso 1.103 of the FY2026-27 General Appropriations Act (September 9, 2026)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml"
+   ]
+  },
+  {
+   "url": "https://www.education.ne.gov/ns/forms-resources/national-school-lunch-program/charge-policy/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Nebraska Department of Education, charge policy guidance (Hunger-Free Schools Act)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2015/07/17/2015-17600/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2015"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2016/08/05/2016-18650/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2016"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2017/07/28/2017-15956/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2017"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2018/07/19/2018-15465/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2018"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2019/08/07/2019-16903/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2019"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2020/07/22/2020-15764/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2020"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2021/07/16/2021-15107/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2021"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2022/07/26/2022-15892/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2022"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2023/07/07/2023-14313/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2023"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.federalregister.gov/documents/2024/07/10/2024-15175/national-school-lunch-special-milk-and-school-breakfast-programs-national-average-paymentsmaximum",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2024"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-24/pdf/2025-13879.pdf#page=3",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2025"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-24/pdf/2025-13879.pdf#page=4",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2025"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/sbp.yaml"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/html/2026-06842.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "USDA Child Nutrition Programs income eligibility guidelines, 91 FR 17932"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/income/business_sources.yaml",
+    "parameters/gov/usda/school_meals/income/sources.yaml",
+    "parameters/gov/usda/school_meals/income/state_supplement_sources.yaml",
+    "variables/gov/usda/school_meals/school_meal_net_rental_income.py"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06842.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/usda/school_meals/school_meal_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-09/pdf/2026-06842.pdf#page=3",
+   "kind": null,
+   "citation": null,
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/usda/school_meals/school_meal_fpg.py"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-16/pdf/2026-14252.pdf#page=3",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "National School Lunch, Special Milk, and School Breakfast Programs, National Average Payments/Maximum Reimbursement Rates - 2026"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/amount/nslp.yaml",
+    "parameters/gov/usda/school_meals/amount/sbp.yaml",
+    "variables/gov/usda/school_meals/free_school_meals.py",
+    "variables/gov/usda/school_meals/reduced_price_school_meals.py",
+    "variables/gov/usda/school_meals/school_meal_daily_subsidy.py"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-111publ296/pdf/PLAW-111publ296.pdf#page=5",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Pub. L. 111-296, sections 102(b) and 445 #page 5-6,84"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/child_categorical_eligibility.yaml"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-116publ127/pdf/PLAW-116publ127.pdf#page=9",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Families First Coronavirus Response Act, Public Law 116-127, Section 2202(a)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/federal_universal_free_meals.yaml",
+    "variables/gov/usda/school_meals/federal_universal_free_school_meals.py"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ158/pdf/PLAW-117publ158.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Keep Kids Fed Act of 2022, Public Law 117-158, Section 2(b)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/federal_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-117publ43/pdf/PLAW-117publ43.pdf#page=38",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Extending Government Funding and Delivering Emergency Assistance Act, Public Law 117-43, Division D, Section 3102"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/federal_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.irs.gov/pub/irs-prior/i1041sk1--2024.pdf#page=2",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "IRS 2024 Schedule K-1 (Form 1041) beneficiary instructions, boxes 5 through 8"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/income/business_sources.yaml"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/7/245.2",
+   "kind": "regulation",
+   "citation": "us/regulation/7/245/2",
+   "titles": [
+    "7 CFR 245.2 - Definitions (reduced price meal)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py",
+    "variables/gov/usda/school_meals/school_meal_lunch_tier.py",
+    "variables/gov/usda/school_meals/school_meal_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/cfr/text/7/245.3#a",
+   "kind": "regulation",
+   "citation": "us/regulation/7/245/3/a",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/usda/school_meals/school_meal_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/42/1758#b_1_A",
+   "kind": "statute",
+   "citation": "us/statute/42/1758/b/1/A",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/usda/school_meals/school_meal_lunch_tier.py",
+    "variables/gov/usda/school_meals/school_meal_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.law.cornell.edu/uscode/text/42/1773#e_1_A",
+   "kind": "statute",
+   "citation": "us/statute/42/1773/e/1/A",
+   "titles": [],
+   "states": [],
+   "files": [
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py",
+    "variables/gov/usda/school_meals/school_meal_daily_subsidy.py"
+   ]
+  },
+  {
+   "url": "https://www.lbb.texas.gov/Documents/GAA/General_Appropriations_Act_2024_2025.pdf#page=702",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Texas General Appropriations Act 2024-25, Art. VI, Department of Agriculture rider 32(b), and Art. IX § 17.19(b) #page 702,1005-1006"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.lbb.texas.gov/Documents/GAA/General_Appropriations_Act_2026_2027.pdf#page=729",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Texas General Appropriations Act 2026-27, Art. VI, Department of Agriculture riders 29, 31 #page 729-730"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://www.legis.state.pa.us/WU01/LI/LI/US/HTM/2023/0/0033..HTM",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Pennsylvania Act 33 of 2023, 24 P.S. § 13-1337.1(c.2)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  },
+  {
+   "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-388-1630d",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "MCL 388.1630d — Michigan School Meals"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.legislature.mi.gov/documents/2023-2024/publicact/htm/2023-PA-0103.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Michigan PA 103 of 2023 (SB 0173) — School Aid Act § 30d (MCL 388.1630d)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.legislature.mi.gov/documents/2025-2026/publicact/htm/2026-PA-0025.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Michigan PA 25 of 2026 (FY2026-27 School Aid Act), § 30d (allocation for 2026-2027)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.louisianafitkids.com/Uploads/TrainingSlide/dci3pht5/7.28.26%20SFS%20-%2026-27%20SY%20Online%20Application%20Training%20PowerPoint.pdf#page=28",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Louisiana Department of Education, 2026-2027 SY NSLP Application Training (July 28, 2026), reduced-price meal charges"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2011-2012/SL2011-342.html",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Carolina S.L. 2011-342 § 1 (breakfast)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2019-2020/SL2020-80.pdf#page=14",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Carolina S.L. 2020-80 § 2.3.(b) (lunch, 2020-2021 school year)",
+    "North Carolina S.L. 2020-80 § 2.3.(b) (lunch funded for the 2020-2021 school year only)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2021-2022/SL2021-180.pdf#page=53",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Carolina S.L. 2021-180 (Current Operations Appropriations Act of 2021), Part VII and § 43.2 (no reduced-price lunch provision) #page 53-110,626"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2021-2022/SL2022-74.pdf#page=28",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Carolina S.L. 2022-74 § 7.3 (lunch, 2022-2023 school year)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2023-2024/SL2023-134.pdf#page=119",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Carolina S.L. 2023-134 §§ 7.58 (breakfast and lunch, 2023-2025 biennium), 43.8 (effective July 1, 2023) #page 119,625"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2025-2026/SL2025-89.pdf#page=5",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Carolina S.L. 2025-89 §§ 2A.8.(a) (adds G.S. 115C-264(a1)), 2A.8.(b) (repeals S.L. 2023-134 § 7.58), 7.1 (effective retroactively to July 1, 2025) #page 5-6,32"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_115C/GS_115C-264.html",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "N.C. Gen. Stat. § 115C-264(a1)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "variables/gov/usda/school_meals/school_meal_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.nd.gov/dpi/sites/www/files/documents/ChildNutrition/SNP/FR%20Packet/ApplicationDeterminationVisual2526.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Dakota Department of Public Instruction, Determining 2025-2026 Free & Reduced-Price Meal Applications"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://www.nd.gov/dpi/sites/www/files/documents/ChildNutrition/SNP/State%20Free%20Webinar%206152023.pdf#page=7",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "North Dakota Department of Public Instruction, 2023 Legislative Changes: State Free (June 2023 webinar) #page 7-9,12,14-15"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://www.nj.gov/agriculture/divisions/fn/pdf/FY26%20Public%20School%20Rates.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Jersey Department of Agriculture, Fiscal Year 2026 Reimbursement Rate Breakdown, Public Schools (NJEIE lunch and breakfast)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://www.nj.gov/agriculture/divisions/fn/pdf/Form%20427%20Federal%20and%20State%20Income%20Eligibility%20Guidelines%20SY%202026-2027.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Jersey Department of Agriculture, Form 427, Federal and New Jersey Expanded Income Eligibility Guidelines, School Year 2026-2027"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://www.nj.gov/agriculture/documents/forms/FY27%20Public%20School%20Rates.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Jersey Department of Agriculture, Fiscal Year 2027 Reimbursement Rate Breakdown, Public Schools (NJEIE lunch and breakfast)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://www.nmlegis.gov/Sessions/20%20Regular/final/HB0010.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New Mexico HB 10 (2020), Laws 2020, ch. 12, Sections 1(B), 2, School meals--reduced-price copayments eliminated #page 1-2"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.nmlegis.gov/Sessions/23%20Regular/final/SB0004.pdf#page=4",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "N.M. Stat. § 22-13C-4(A) — Universal school meals for children (Laws 2023, ch. 30 (SB 4), §§ 3, 6) #page 4,9"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.nysenate.gov/legislation/bills/2025/S3006/amendment/C",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "New York Chapter 56 of the Laws of 2025 (S3006C / A3006C, FY26 ELFA Article VII) — Universal Free School Meals (signed May 9, 2025)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.oregon.gov/ode/students-and-family/childnutrition/SNP/Documents/At%20A%20Glance%20Oregon%20Expanded%20Income%20Group%20Eligibility.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Oregon Department of Education, School Nutrition Program At-A-Glance: Oregon Expanded Income Eligibility Group Reimbursement Program (October 2024)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://www.oregonlegislature.gov/bills_laws/archive/2015ors327.pdf#page=40",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Oregon Revised Statutes 327.535(5), 2015 edition (breakfast at no charge to students eligible for free or reduced-price lunches) #page 40-41"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2009orLaw0885.html",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Oregon Laws 2009, c. 885 (HB 3199), §§ 49-50, 52 (ORS 327.535(4), reduced-price breakfast at no charge from SY 2009-10)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2015orlaw0718.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Oregon Laws 2015, c. 718, §§ 1-2 (reduced-price lunch at no charge from SY 2015-16)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2021orlaw0119.pdf#page=1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Oregon Laws 2021, c. 119 (HB 2536) #page 1-2"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors327.html",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Oregon Revised Statutes 327.531, 327.535(6) (current text, from July 1, 2021)",
+    "Oregon Revised Statutes 327.531(2), 327.535(6), 327.545(3)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_free_income_limit.yaml"
+   ]
+  },
+  {
+   "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/budget/documents/publications-and-reports/commonwealthbudget/past-budgets-to-2021-22/2023-24-budget-documents/budget%20book%202023-24%20web%20v.5.04182023.pdf#page=37",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Pennsylvania 2023-24 Executive Budget, universal free breakfast and School Food Services (2022-23 available, including the recommended supplemental) #page 37,350,352"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml"
+   ]
+  },
+  {
+   "url": "https://www.pa.gov/governor/newsroom/2023-press-releases/governor-shapiro-signs-ceremonial-budget-bill-creating-universal",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Pennsylvania Governor's Office news release, August 8, 2023 (universal free breakfast; free lunch for reduced-price-eligible students)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml"
+   ]
+  },
+  {
+   "url": "https://www.revisor.mn.gov/laws/2003/1/Session+Law/Chapter/9/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Minnesota Laws 2003, First Special Session chapter 9, article 5, section 6 (Minn. Stat. § 124D.1158, subds. 3-4)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml",
+    "variables/gov/usda/school_meals/school_meal_breakfast_tier.py"
+   ]
+  },
+  {
+   "url": "https://www.revisor.mn.gov/laws/2014/0/Session+Law/Chapter/312/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Minnesota Laws 2014, chapter 312, article 19, sections 1-4",
+    "Minnesota Laws 2014, chapter 312, article 19, section 2 (effective for fiscal year 2015)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://www.revisor.mn.gov/laws/2023/0/Session+Law/Chapter/18/",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Minnesota Laws 2023, c. 18 (H.F. 5), § 1 — free school meals program (Minn. Stat. § 124D.111, subd. 1c)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.revisor.mn.gov/statutes/2014/cite/124D.111",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Minn. Stat. § 124D.111, subds. 1, 4 (2014)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.revisor.mn.gov/statutes/2014/cite/124D.1158",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Minn. Stat. § 124D.1158, subds. 3-4 (2014)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.revisor.mn.gov/statutes/cite/124D.111",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Minn. Stat. § 124D.111, subd. 1c(d)(2) — free school meals program"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_universal_free_meals.yaml"
+   ]
+  },
+  {
+   "url": "https://www.revisor.mn.gov/statutes/cite/645.02",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "Minn. Stat. § 645.02"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay_breakfast_only.yaml"
+   ]
+  },
+  {
+   "url": "https://www.scstatehouse.gov/sess125_2023-2024/appropriations2024/tap1b.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "South Carolina FY2024-25 Appropriations Act, Part IB, Proviso 1.115"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.scstatehouse.gov/sess126_2025-2026/appropriations2025/tap1b.htm",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "South Carolina FY2025-26 Appropriations Act, Part IB, Proviso 1.109"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml"
+   ]
+  },
+  {
+   "url": "https://www.scstatehouse.gov/sess126_2025-2026/appropriations2026/tap1b.htm#s1",
+   "kind": null,
+   "citation": null,
+   "titles": [
+    "South Carolina FY2026-27 Appropriations Act, Part IB, Proviso 1.103(A)",
+    "South Carolina FY2026-27 Appropriations Act, Part IB, Proviso 1.103(B)"
+   ],
+   "states": [],
+   "files": [
+    "parameters/gov/usda/school_meals/state_covers_reduced_price_copay.yaml",
+    "parameters/gov/usda/school_meals/state_universal_free_breakfast.yaml",
+    "variables/gov/usda/school_meals/state_has_universal_free_school_breakfast.py"
+   ]
+  }
+ ]
+}

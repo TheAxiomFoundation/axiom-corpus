@@ -454,6 +454,22 @@ programs:
     parts: *benefit_parts
     part_rules: *benefit_part_rules
 
+  # School meals: the National School Lunch and School Breakfast Programs. The
+  # reference model computes free and reduced-price eligibility and the federal
+  # reimbursement amounts (gov/usda/school_meals) and lists the states with
+  # universal free school meals; it has no gov/states folder for the program, so
+  # a state's law (often a budget bill or session law with one school-meal
+  # item) lands in that state's layer by its host.
+  school_meals:
+    title: School meals
+    plan_programs: [school_meals]
+    policyengine_folders: [gov/usda/school_meals, gov/hhs/fpg]
+    federal_manifests: "^us-(school-meals|nslp|child-nutrition|hhs-poverty)"
+    state_manifests: "school-meal|school-lunch|nslp|universal-meal|free-meal"
+    state_documents: "(?i)school (meal|lunch|breakfast)|national school lunch|universal (free )?(school )?meals"
+    parts: *benefit_parts
+    part_rules: *benefit_part_rules
+
   # Housing assistance: the HUD tenant-based and public housing rules the
   # reference model computes (24 CFR 5 subpart F income and rent, 24 CFR 982
   # vouchers, 42 U.S.C. 1437a), HUD notices and income limits, and the payment
