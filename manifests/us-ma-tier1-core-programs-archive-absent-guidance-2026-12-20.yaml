@@ -1,0 +1,35 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-ma-guidance-eec-ccfa-interim-income-eligible-policies-2023-10-01
+  jurisdiction: us-ma
+  document_class: guidance
+  title: EEC Interim Income Eligible Child Care Financial Assistance Program Policies (2023-10-01)
+  source_url: https://www.mass.gov/doc/interim-income-eligible-child-care-financial-assistance-program-policies-october-1-2023/download
+  download_url: https://web.archive.org/web/20251109212858id_/https://www.mass.gov/doc/interim-income-eligible-child-care-financial-assistance-program-policies-october-1-2023/download
+  source_format: pdf
+  source_as_of: '2025-11-09'
+  expression_date: '2023-10-01'
+  citation_path: us-ma/guidance/eec/ccfa/interim-income-eligible-policies-2023-10-01
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Early Education and Care (EEC)
+    program: CCDF
+    document_subtype: policy_document
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251109212858/https://www.mass.gov/doc/interim-income-eligible-child-care-financial-assistance-program-policies-october-1-2023/download
+    archive_timestamp: '20251109212858'
+    archive_payload_sha1_base32: H4NV3PY6VNOXN32QN2HGS64QG56VWRL5
+    archive_payload_sha256: 769021b705f67bdbdde12758ea2485e4f842a4b307d7101826e881561d3557ae
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      mass.gov answers HTTP 404 to the documented browser-impersonated client (2026-10-06); the October 2023 interim policies
+      were superseded by CCFA-25-03 (row 208) and the 2026 consolidated policies (row 212)). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/interim-income-eligible-child-care-financial-assistance-program-policies-october-1-2023/download

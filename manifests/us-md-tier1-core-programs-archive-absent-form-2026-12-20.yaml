@@ -1,0 +1,130 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-md-form-comptroller-ty2022-502cr
+  jurisdiction: us-md
+  document_class: form
+  title: Maryland Form 502CR, 2022
+  source_url: https://marylandtaxes.gov/forms/22_forms/502CR.pdf
+  download_url: https://web.archive.org/web/20250304224653id_/https://www.marylandtaxes.gov/forms/22_forms/502CR.pdf
+  source_format: pdf
+  source_as_of: '2025-03-04'
+  expression_date: '2025-03-04'
+  citation_path: us-md/form/comptroller/ty2022/502cr
+  metadata:
+    primary_source: true
+    source_authority: Comptroller of Maryland
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250304224653/https://marylandtaxes.gov/forms/22_forms/502CR.pdf
+    archive_timestamp: '20250304224653'
+    archive_payload_sha1_base32: DUA3XVQZ2LNXJR5NWLLRINADU4CRSC3R
+    archive_payload_sha256: 6af19b4bc890f646ae84f67b287b629a8c8bc0f7fdc50cc189e2dadce0a3d80f
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404; the Comptroller''s content/dam/mdcomp/tax/forms/<year>/502CR.pdf path also answers 404 for 2020-2022 (2023-2025
+      are PRESENT); the prior-year forms index is a ServiceNow knowledge base (known block)). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://marylandtaxes.gov/forms/22_forms/502CR.pdf
+- source_id: us-md-form-comptroller-ty2020-502cr
+  jurisdiction: us-md
+  document_class: form
+  title: Maryland Form 502CR, 2020
+  source_url: https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
+  download_url: https://web.archive.org/web/20250304200558id_/https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
+  source_format: pdf
+  source_as_of: '2025-03-04'
+  expression_date: '2025-03-04'
+  citation_path: us-md/form/comptroller/ty2020/502cr
+  metadata:
+    primary_source: true
+    source_authority: Comptroller of Maryland
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250304200558/https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
+    archive_timestamp: '20250304200558'
+    archive_payload_sha1_base32: L6QZZA7DQNXEKYLMTSEJBD37JA7GYWR5
+    archive_payload_sha256: b85f752e11e26e4b863f5b380f22c9ad71b02a0d45f3c240ac271aeb0f710272
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404; the Comptroller''s content/dam/mdcomp/tax/forms/<year>/502CR.pdf path also answers 404 for 2020-2022 (2023-2025
+      are PRESENT); the prior-year forms index is a ServiceNow knowledge base (known block)). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
+- source_id: us-md-form-comptroller-ty2021-502cr
+  jurisdiction: us-md
+  document_class: form
+  title: Maryland Form 502CR, 2021
+  source_url: https://www.marylandtaxes.gov/forms/21_forms/502CR.pdf
+  download_url: https://web.archive.org/web/20250304220720id_/https://www.marylandtaxes.gov/forms/21_forms/502CR.pdf
+  source_format: pdf
+  source_as_of: '2025-03-04'
+  expression_date: '2025-03-04'
+  citation_path: us-md/form/comptroller/ty2021/502cr
+  metadata:
+    primary_source: true
+    source_authority: Comptroller of Maryland
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250304220720/https://www.marylandtaxes.gov/forms/21_forms/502CR.pdf
+    archive_timestamp: '20250304220720'
+    archive_payload_sha1_base32: PIJM4B7JGLQTK7I3PEZMJP3AVHYU6SPB
+    archive_payload_sha256: 353fdbd3cf356ccca1d8890c5c320e64158eab9214bd6c1a3fad25e4a69e9bfd
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404; the Comptroller''s content/dam/mdcomp/tax/forms/<year>/502CR.pdf path also answers 404 for 2020-2022 (2023-2025
+      are PRESENT); the prior-year forms index is a ServiceNow knowledge base (known block)). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.marylandtaxes.gov/forms/21_forms/502CR.pdf
+- source_id: us-md-form-comptroller-ty2016-tax-table
+  jurisdiction: us-md
+  document_class: form
+  title: Maryland tax table, 2016 (served at the current_forms tax computation address)
+  source_url: https://www.marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
+  download_url: https://web.archive.org/web/20250306052545id_/https://marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
+  source_format: pdf
+  source_as_of: '2025-03-06'
+  expression_date: '2025-03-06'
+  citation_path: us-md/form/comptroller/ty2016/tax-table
+  metadata:
+    primary_source: true
+    source_authority: Comptroller of Maryland
+    program: state income tax
+    document_subtype: tax_table
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250306052545/https://www.marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
+    archive_timestamp: '20250306052545'
+    archive_payload_sha1_base32: EYSTCNYEGGH4RRJYSKL4VS3J55UFIHFD
+    archive_payload_sha256: 422f96fecb0a891719992a64f92df77ff3f2bbd6a094b62c3068838d31167d8a
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (2026-10-06); the tax computation worksheet is printed in the Resident Booklets (PRESENT)). download_url is
+      the Internet Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest.
+      source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf

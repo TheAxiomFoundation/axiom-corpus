@@ -1,0 +1,34 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-sc-guidance-dor-income-tax-rebate-2022
+  jurisdiction: us-sc
+  document_class: guidance
+  title: South Carolina Income Tax Rebate 2022
+  source_url: https://dor.sc.gov/rebate-2022
+  download_url: https://web.archive.org/web/20251003201253id_/https://dor.sc.gov/rebate-2022
+  source_format: html
+  source_as_of: '2025-10-03'
+  expression_date: '2025-10-03'
+  citation_path: us-sc/guidance/dor/income-tax-rebate-2022
+  metadata:
+    primary_source: true
+    source_authority: South Carolina Department of Revenue
+    program: state income tax
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251003201253/https://dor.sc.gov/rebate-2022
+    archive_timestamp: '20251003201253'
+    archive_payload_sha1_base32: O4MH3V6UQKZR56EH7QDOAFP3JVHGZ7IT
+    archive_payload_sha256: 2a327369aac0cc2a7a3e266d4d999ceb83c60af23709afebfc74bb46a90cb365
+    archive_payload_content_encoding: gzip
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      404 (2026-10-06), and dor.sc.gov/rebate 404; the 2022 rebate page is no longer published; the law is the 2022 bill 1087
+      taken in us-sc/statute). download_url is the Internet Archive capture of the official document; the stored payload''s
+      SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://dor.sc.gov/rebate-2022
