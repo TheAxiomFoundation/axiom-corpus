@@ -14,7 +14,7 @@ Existing adapters reach 45 of them; this run ingests those 45.
 
 ## Scopes
 
-Version `2026-12-20-hhapi-final-gaps`, 15 scopes, 45 documents, 420 rows, all coverage-complete.
+Version `2026-12-20-hhapi-final-gaps`, 15 scopes, 45 documents, 419 rows, all coverage-complete.
 
 | Scope | Documents | Rows |
 | --- | ---: | ---: |
@@ -32,7 +32,7 @@ Version `2026-12-20-hhapi-final-gaps`, 15 scopes, 45 documents, 420 rows, all co
 | `us-tx/rulemaking` | 3 | 6 |
 | `us-tx/statute` | 1 | 2 |
 | `us-wi/guidance` | 1 | 9 |
-| `us/guidance` | 4 | 17 |
+| `us/guidance` | 4 | 16 |
 
 ## Routes
 
@@ -64,11 +64,12 @@ as before.
 
 ## Extraction settings
 
-- FNS "SNAP COVID-19 Emergency Allotments Guidance": `html_content_selector: main`. The
-  per-month lists of states with emergency-allotment extensions are lists of links; the
-  navigation filter drops three of the six blocks, and keeping them
-  (`html_keep_navigation_blocks`) makes `content-check` flag them, so they stay dropped.
-  The stored source file keeps the lists, and the FNS phase 3 guidance memo is in the same scope.
+- FNS "SNAP COVID-19 Emergency Allotments Guidance": `html_content_selector: main` and
+  `html_drop_selectors: [dl.ckeditor-accordion, table]`. The per-month lists of states with
+  emergency-allotment extensions are lists of links that `content-check` treats as navigation,
+  so they are dropped before the blocks are numbered. The stored source file keeps them; the
+  extracted text keeps the page's statement and its list of FNS guidance memos, and the phase 3
+  guidance memo is a document of its own in this scope.
 - OKDHS OAC 317:35-7-40: `html_content_selector: div.placeholderarea` (the policy text
   without the page's skip link and breadcrumb).
 - DART pages: `html_content_selector: [div.extended-section]`.
@@ -86,7 +87,7 @@ as before.
 
 ## Checks
 
-- Citation paths: 420 new paths, 0 pattern failures; block_n +63 (112342 to 112405), page_n
+- Citation paths: 419 new paths, 0 pattern failures; block_n +62 (112342 to 112404), page_n
   +306 (231661 to 231967); the ratchet baselines are raised to match.
 - `content-check` on the 15 scopes: see the PR.
 - `tests/test_browser_render.py`: 18 passed.
