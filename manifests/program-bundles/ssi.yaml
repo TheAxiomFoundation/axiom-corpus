@@ -24415,26 +24415,6 @@ layers:
   full: []
 - jurisdiction: us-mo
   screener:
-  - key: https://dssmanuals.mo.gov/2022/12/05/im-143-2/
-    name: dssmanuals.mo.gov/2022/12/05/im-143-2/
-    layer: state
-    citation_path: null
-    source_url: https://dssmanuals.mo.gov/2022/12/05/im-143-2/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://dssmanuals.mo.gov/2023/06/08/im-57-4/
-    name: dssmanuals.mo.gov/2023/06/08/im-57-4/
-    layer: state
-    citation_path: null
-    source_url: https://dssmanuals.mo.gov/2023/06/08/im-57-4/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: https://dssmanuals.mo.gov/december-1973-eligibility-requirements/1010-000-00/
     name: dssmanuals.mo.gov/december-1973-eligibility-requirements/1010-000-00/
     layer: state
@@ -24459,6 +24439,34 @@ layers:
     - path: us-mo/form/dss/fsd/im-72
       references: 1
       part: Other
+  - key: us-mo/guidance/dss/im-memo/2022-im-143
+    name: 'Missouri FSD memo IM-143 (2022-12-05): January 2023 COLA adjustment of SSA/SSI/VA/RR income'
+    layer: state
+    citation_path: us-mo/guidance/dss/im-memo/2022-im-143
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mo/guidance/dss/im-memo/2022-im-143
+      references: 1
+      part: Benefit amount
+  - key: us-mo/guidance/dss/im-memo/2023-im-57
+    name: 'Missouri FSD memo IM-57 (2023-06-08): July 2023 annual non-MAGI program adjustments'
+    layer: state
+    citation_path: us-mo/guidance/dss/im-memo/2023-im-57
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-mo/guidance/dss/im-memo/2023-im-57
+      references: 1
+      part: Benefit amount
   - key: us-mo/manual/dss/december-1973-eligibility-requirements/1035-005-00
     name: DSS Manuals, December 1973 Eligibility Requirements, 1035.005.00 Real or Personal Property Limit
     layer: state
@@ -24814,24 +24822,6 @@ layers:
       references: 1
       part: Income
   full:
-  - key: https://dssmanuals.mo.gov/2022/12/05/im-143-2/
-    name: dssmanuals.mo.gov/2022/12/05/im-143-2/
-    layer: state
-    citation_path: null
-    source_url: https://dssmanuals.mo.gov/2022/12/05/im-143-2/
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://dssmanuals.mo.gov/2023/06/08/im-57-4/
-    name: dssmanuals.mo.gov/2023/06/08/im-57-4/
-    layer: state
-    citation_path: null
-    source_url: https://dssmanuals.mo.gov/2023/06/08/im-57-4/
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
   - key: https://dssmanuals.mo.gov/december-1973-eligibility-requirements/1010-000-00/
     name: dssmanuals.mo.gov/december-1973-eligibility-requirements/1010-000-00/
     layer: state
@@ -24847,6 +24837,25 @@ layers:
     citation_path: us-mo/form/dss/fsd/im-72
     source_url: null
     part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-mo/guidance/dss/im-memo/2022-im-143
+    name: 'Missouri FSD memo IM-143 (2022-12-05): January 2023 COLA adjustment of SSA/SSI/VA/RR income'
+    layer: state
+    citation_path: us-mo/guidance/dss/im-memo/2022-im-143
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-mo-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+  - key: us-mo/guidance/dss/im-memo/2023-im-57
+    name: 'Missouri FSD memo IM-57 (2023-06-08): July 2023 annual non-MAGI program adjustments'
+    layer: state
+    citation_path: us-mo/guidance/dss/im-memo/2023-im-57
+    source_url: null
+    part: Benefit amount
     sources:
     - screener
     scope: in
