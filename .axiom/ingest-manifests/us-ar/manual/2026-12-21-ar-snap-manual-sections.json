@@ -2,15 +2,15 @@
   "applied_files": [
     {
       "path": "data/corpus/coverage/us-ar/manual/2026-12-21-ar-snap-manual-sections.json",
-      "sha256": "d84a4545fac5facfb3fdb735bc15b46f9dac82cd63cd957d9d3d041cb38b3cbd"
+      "sha256": "8566ebb91f3e76ce779824bbf2381851a8d1ea28a59af72b9953791738f3a517"
     },
     {
       "path": "data/corpus/inventory/us-ar/manual/2026-12-21-ar-snap-manual-sections.json",
-      "sha256": "ab035ad88800cc8eb186bb5a6b096a8eddd76ee973f5a386948b2e2cf944890b"
+      "sha256": "b42d3ac5c566505ae29bb009d3a83cc183f54e56120eb12875bb36d1e09192a9"
     },
     {
       "path": "data/corpus/provisions/us-ar/manual/2026-12-21-ar-snap-manual-sections.jsonl",
-      "sha256": "ca2cd1d66755229e2d5a4405af35d5841dabbd8a29494fd9b57818ed36c0b3eb"
+      "sha256": "6f9fc28a141e57cbf04fb20e1ef7885cd2ebad199817e5d8973eba39fd629743"
     },
     {
       "path": "data/corpus/sources/us-ar/manual/2026-12-21-ar-snap-manual-sections/official-documents/ar-dhs-snap-basis-of-issuance-ffy2026.pdf",
@@ -46,7 +46,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "a9fe938269775b9577b1813dd93abf6023a42323",
+    "commit": "c6517658d3b21e647c40402c4f5238f474e96659",
     "dirty_tracked": false,
     "root": "."
   },
@@ -57,20 +57,20 @@
   "coverage": {
     "complete": true,
     "extra_count": 0,
-    "matched_count": 1112,
+    "matched_count": 1114,
     "missing_count": 0,
-    "provision_count": 1112,
-    "source_count": 1112
+    "provision_count": 1114,
+    "source_count": 1114
   },
   "document_class": "manual",
-  "generated_at": "2026-12-21T14:16:41.325621+00:00",
+  "generated_at": "2026-12-21T14:26:48.272233+00:00",
   "jurisdiction": "us-ar",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "tGsDvVwj2EawHd+3cVNYO9rPOlYoH77Uh50gacy1FR+rF12DtHx4h9mL1XXLxfucCMNFGpvOAitgfpCOli4JAg=="
+    "value": "ELoehPbVN4Tdifnfsxugp0gkjKolDkIM8QEkzkujiHjJtv8IUcolvKBx4LmS1zox4xRr4YswrQWikoUYZ2iuDA=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-12-21-ar-snap-manual-sections"
