@@ -61,7 +61,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 1754
-      state: 1171
+      state: 1172
 layers:
 - jurisdiction: us
   screener:
@@ -22490,6 +22490,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ca/guidance/cdss/ssp/ssi-ssp-monthly-payment-amounts-2026
+    name: SSI/SSP monthly payment amounts, 2026 (CDSS)
+    layer: state
+    citation_path: us-ca/guidance/cdss/ssp/ssi-ssp-monthly-payment-amounts-2026
+    source_url: https://www.cdss.ca.gov/Portals/13/SHD/ParaRegIndex/SSI%20Monthly%20Payment%20Amounts%202026.pdf
+    sources:
+    - manifests/us-ca-hhapi-partner-gaps-other-guidance-2026-12-18.yaml
+    manifest: manifests/us-ca-hhapi-partner-gaps-other-guidance-2026-12-18.yaml
+    scope: in
+    part: Benefit amount
   - key: us-ca/guidance/dor/spotlight-on-social-security/2026-01
     name: January 2026 Spotlight on Social Security Newsletter
     layer: state
@@ -24513,21 +24523,6 @@ layers:
     - path: us-mo/manual/dss/medicaid/magi/1805-000-00/1805-020-00/1805-020-10/1805-020-10-10/1805-020-10-10-10
       references: 1
       part: Household and eligibility
-  - key: us-mo/manual/dss/medicaid/mhabd/appendix-j
-    name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix J – Eligibility Standards
-      for Non-MAGI Programs'
-    layer: state
-    citation_path: us-mo/manual/dss/medicaid/mhabd/appendix-j
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 6
-    scope: in
-    part: Assets
-    cited:
-    - path: us-mo/manual/dss/medicaid/mhabd/appendix-j
-      references: 6
-      part: Assets
   - key: us-mo/manual/dss/medicaid/mhabd/appendix-k
     name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix K – MO HealthNet Eligibility
       for Non-MAGI Programs'
@@ -24543,6 +24538,20 @@ layers:
     - path: us-mo/manual/dss/medicaid/mhabd/appendix-k
       references: 4
       part: Benefit amount
+  - key: us-mo/manual/dss/mhabd-appendix-j
+    name: 'Missouri Department of Social Services: mhabd-appendix-j.pdf'
+    layer: state
+    citation_path: us-mo/manual/dss/mhabd-appendix-j
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 6
+    scope: in
+    part: Assets
+    cited:
+    - path: us-mo/manual/dss/mhabd-appendix-j
+      references: 6
+      part: Assets
   - key: us-mo/manual/dss/sab/0405-000-00/0405-030-00
     name: 'Missouri Supplemental Aid to the Blind (SAB) Manual: 0405-030-00'
     layer: state
@@ -24877,16 +24886,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-mo/manual/dss/medicaid/mhabd/appendix-j
-    name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix J – Eligibility Standards
-      for Non-MAGI Programs'
-    layer: state
-    citation_path: us-mo/manual/dss/medicaid/mhabd/appendix-j
-    source_url: null
-    part: Assets
-    sources:
-    - screener
-    scope: in
   - key: us-mo/manual/dss/medicaid/mhabd/appendix-k
     name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix K – MO HealthNet Eligibility
       for Non-MAGI Programs'
@@ -24894,6 +24893,15 @@ layers:
     citation_path: us-mo/manual/dss/medicaid/mhabd/appendix-k
     source_url: null
     part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-mo/manual/dss/mhabd-appendix-j
+    name: 'Missouri Department of Social Services: mhabd-appendix-j.pdf'
+    layer: state
+    citation_path: us-mo/manual/dss/mhabd-appendix-j
+    source_url: null
+    part: Assets
     sources:
     - screener
     scope: in

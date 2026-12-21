@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "policy",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/policy/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "c8e96c0f5c76e74c8f199022b1f026ccd54e99957a45e2e3b0f567e49543b938", "size": 348},
+    {"path": "data/corpus/inventory/us-az/policy/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "39ce2404e89d0221d50c650a22161806404571a189b1cdcae4be64d3bc36a42e", "size": 87957},
+    {"path": "data/corpus/provisions/us-az/policy/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "3dab128b6654eda62202963bf25fd90336f736a5ccef2e7c0a4453edcab25083", "size": 187558},
+    {"path": "data/corpus/sources/us-az/policy/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-az-policy-des-tanf-state-plan-2023-10.pdf", "sha256": "bbd9d4253dbec048d2d1105a60d3833e74418f727004e7203a66755cfd938e13", "size": 1367396}
+  ]
+}

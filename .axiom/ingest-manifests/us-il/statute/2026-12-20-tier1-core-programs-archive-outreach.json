@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "9ed3be9434f7d4d5d64eea321553fb6123a6e9827db13a445fe2fa577dbac479"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "f9931b9389a7df008b5bff22520318dab4c02fd9aa0cf5c32049897db818d6af"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "e37567748fafa0076af3a30e62092c62cf16608ea634b38b035fee4b7196bb59"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-il-statute-bills-103-hb-4917.html",
+      "sha256": "3c09c657df5d8c3275189dbdbf1b12eb4fd773f54b942b9d36c3bb37f0542bd8"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-il-statute-public-act-102-0700.html",
+      "sha256": "306365f0a7a25f2f8921eee2f8873d4c84f4ea466c33f8689eb4be4d6af324f9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6f88851c425378164f823e9f468068443297af36",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-il-tier1-core-programs-archive-outreach-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T23:25:41.866957+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "GWX566gef9J3YMxDMZvypQSX5i+vUtNBFQQOOfgrYUJuOgZvP1rDKdd3adXuaufW8xdrz08d0X6sZ3+kxEfKAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

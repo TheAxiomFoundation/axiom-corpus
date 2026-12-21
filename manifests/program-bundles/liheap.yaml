@@ -45,7 +45,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 3
-      state: 29
+      state: 36
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -61,7 +61,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 6
-      state: 207
+      state: 215
 layers:
 - jurisdiction: us
   screener:
@@ -124,17 +124,6 @@ layers:
     layer: federal
     citation_path: null
     source_url: https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM%202024-02_Att4SMITable.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Income
-  - key: https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf
-    name: acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf
-    layer: federal
-    citation_path: null
-    source_url: https://acf.gov/sites/default/files/documents/ocs/COMM_LIHEAP_IM2025-02_SMIStateTable_Att4.pdf
     sources:
     - policyengine-references
     references: 1
@@ -273,6 +262,17 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Income
+  - key: us/guidance/acf/ocs/liheap-im/2025-02/attachment-4
+    name: 'LIHEAP IM 2025-02 Attachment 4: FFY 2025 state median income table'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-im/2025-02/attachment-4
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
   - key: us/guidance/hhs/aspe/prior-poverty-guidelines-federal-register-references
     name: Prior HHS Poverty Guidelines and Federal Register References
     layer: federal
@@ -313,6 +313,28 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2024/federal-register
+    name: Annual Update of the HHS Poverty Guidelines (89 FR 2961, January 17, 2024)
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2024/federal-register
+    source_url: https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm
+    sources:
+    - manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    manifest: manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2025/federal-register
+    name: Annual Update of the HHS Poverty Guidelines (90 FR 5917, January 17, 2025)
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2025/federal-register
+    source_url: https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm
+    sources:
+    - manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    manifest: manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
   - key: us/guidance/hhs/aspe/poverty-guidelines/2026
     name: HHS Poverty Guidelines
     layer: federal
@@ -1665,137 +1687,202 @@ layers:
     part: Other
 - jurisdiction: us-ks
   screener:
-  - key: us-ks/manual/dcf/keesm/keesm13000
-    name: 'Kansas KEESM: 13000 Low Income Energy Assistance Program (LIEAP)'
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13000
+    name: 'Kansas KEESM (2024-10-01 edition): 13000 Low Income Energy Assistance Program (LIEAP)'
     layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13000
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13000
     source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Household and eligibility
-    cited:
-    - path: us-ks/manual/dcf/keesm/keesm13000
-      references: 2
-      part: Household and eligibility
-  - key: us-ks/manual/dcf/keesm/keesm13200
-    name: 'Kansas KEESM: 13200 Applications Processing'
-    layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13200
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Income
-    cited:
-    - path: us-ks/manual/dcf/keesm/keesm13200
-      references: 2
-      part: Income
-  - key: us-ks/manual/dcf/keesm/keesm13300
-    name: 'Kansas KEESM: 13300 Eligibility Requirements'
-    layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13300
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Income
-    cited:
-    - path: us-ks/manual/dcf/keesm/keesm13300
-      references: 2
-      part: Income
-  - key: us-ks/manual/dcf/keesm/keesm13360
-    name: 'Kansas KEESM: 13360 Income Eligibility'
-    layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13360
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Income
-    cited:
-    - path: us-ks/manual/dcf/keesm/keesm13360
-      references: 2
-      part: Income
-  - key: us-ks/manual/dcf/keesm/keesm13400
-    name: 'Kansas KEESM: 13400 Benefit Levels And Payment Methods'
-    layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13400
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Benefit amount
-    cited:
-    - path: us-ks/manual/dcf/keesm/keesm13400
-      references: 2
-      part: Benefit amount
-  - key: us-ks/manual/dcf/keesm/keesm6313
-    name: 'Kansas KEESM: 6313 Self-Employment'
-    layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm6313
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Income
-    cited:
-    - path: us-ks/manual/dcf/keesm/keesm6313
-      references: 2
-      part: Income
-  - key: us-ks/manual/dcf/keesm/keesm7122
-    name: 'Kansas KEESM: keesm7122'
-    layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm7122
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Income
-    cited:
-    - path: us-ks/manual/dcf/keesm/keesm7122
-      references: 2
-      part: Income
-  - key: https://content.dcf.ks.gov/ees/KEESM/Robo07-25/Robo_07_01_25/keesm13360.htm
-    name: content.dcf.ks.gov/ees/KEESM/Robo07-25/Robo_07_01_25/keesm13360.htm
-    layer: state
-    citation_path: null
-    source_url: https://content.dcf.ks.gov/ees/KEESM/Robo07-25/Robo_07_01_25/keesm13360.htm
     sources:
     - policyengine-references
     references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
+    scope: in
     part: Household and eligibility
-  - key: https://liheapch.acf.gov/docs/2025/benefits-matricies/KS_BenefitMatrix_2025.pdf
-    name: liheapch.acf.gov/docs/2025/benefits-matricies/KS_BenefitMatrix_2025.pdf
+    cited:
+    - path: us-ks/manual/dcf/keesm/2024-10-01/keesm13000
+      references: 1
+      part: Household and eligibility
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13200
+    name: 'Kansas KEESM (2024-10-01 edition): 13200 Applications Processing'
     layer: state
-    citation_path: null
-    source_url: https://liheapch.acf.gov/docs/2025/benefits-matricies/KS_BenefitMatrix_2025.pdf
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13200
+    source_url: null
     sources:
     - policyengine-references
-    references: 3
-    scope: excluded
-    reason: 'Secondary source: not law'
-    part: Benefit amount
-  - key: https://liheapch.acf.gov/docs/2025/state-plans/KS_Plan_2025.pdf
-    name: liheapch.acf.gov/docs/2025/state-plans/KS_Plan_2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://liheapch.acf.gov/docs/2025/state-plans/KS_Plan_2025.pdf
-    sources:
-    - policyengine-references
-    references: 4
-    scope: excluded
-    reason: 'Secondary source: not law'
+    references: 1
+    scope: in
     part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2024-10-01/keesm13200
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13300
+    name: 'Kansas KEESM (2024-10-01 edition): 13300 Eligibility Requirements'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13300
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2024-10-01/keesm13300
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13360
+    name: 'Kansas KEESM (2024-10-01 edition): 13360 Income Eligibility'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13360
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2024-10-01/keesm13360
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13400
+    name: 'Kansas KEESM (2024-10-01 edition): 13400 Benefit Levels And Payment Methods'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13400
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ks/manual/dcf/keesm/2024-10-01/keesm13400
+      references: 1
+      part: Benefit amount
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm6313
+    name: 'Kansas KEESM (2024-10-01 edition): 6313 Self-Employment'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm6313
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2024-10-01/keesm6313
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm7122
+    name: 'Kansas KEESM (2024-10-01 edition): keesm7122'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm7122
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2024-10-01/keesm7122
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13000
+    name: 'Kansas KEESM (2026-01-01 edition): 13000 Low Income Energy Assistance Program (LIEAP)'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13000
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ks/manual/dcf/keesm/2026-01-01/keesm13000
+      references: 1
+      part: Household and eligibility
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13200
+    name: 'Kansas KEESM (2026-01-01 edition): 13200 Applications Processing'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13200
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2026-01-01/keesm13200
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13300
+    name: 'Kansas KEESM (2026-01-01 edition): 13300 Eligibility Requirements'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13300
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2026-01-01/keesm13300
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13360
+    name: 'Kansas KEESM (2026-01-01 edition): 13360 Income Eligibility'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13360
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2026-01-01/keesm13360
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13400
+    name: 'Kansas KEESM (2026-01-01 edition): 13400 Benefit Levels And Payment Methods'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13400
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-ks/manual/dcf/keesm/2026-01-01/keesm13400
+      references: 1
+      part: Benefit amount
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm6313
+    name: 'Kansas KEESM (2026-01-01 edition): 6313 Self-Employment'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm6313
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2026-01-01/keesm6313
+      references: 1
+      part: Income
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm7122
+    name: 'Kansas KEESM (2026-01-01 edition): keesm7122'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm7122
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ks/manual/dcf/keesm/2026-01-01/keesm7122
+      references: 1
+      part: Income
   - key: https://liheapch.acf.gov/profiles/Kansas.htm
     name: liheapch.acf.gov/profiles/Kansas.htm
     layer: state
@@ -1806,6 +1893,39 @@ layers:
     references: 1
     scope: excluded
     reason: 'Secondary source: not law'
+    part: Benefit amount
+  - key: us-ks/manual/dcf/keesm/2025-07-01/keesm13360
+    name: 'Kansas KEESM (2025-07-01 edition): 13360 Income Eligibility'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2025-07-01/keesm13360
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Household and eligibility
+  - key: us-ks/policy/acf/liheap-plan/fy2025
+    name: Kansas LIHEAP Detailed Model Plan, FY 2025 (Revision 2)
+    layer: state
+    citation_path: us-ks/policy/acf/liheap-plan/fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 4
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us-ks/policy/acf/liheap-plan/fy2025-benefit-matrix
+    name: 'Kansas LIEAP FY 2025 plan attachment: LIEAP Benefits Matrix'
+    layer: state
+    citation_path: us-ks/policy/acf/liheap-plan/fy2025-benefit-matrix
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
     part: Benefit amount
   - key: us-ks/policy/acf/liheap-plan/fy2026
     name: Kansas LIHEAP Detailed Model Plan, FY 2026
@@ -1830,70 +1950,144 @@ layers:
     reason: 'Back-year table: not current law'
     part: Benefit amount
   full:
-  - key: us-ks/manual/dcf/keesm/keesm13000
-    name: 'Kansas KEESM: 13000 Low Income Energy Assistance Program (LIEAP)'
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13000
+    name: 'Kansas KEESM (2024-10-01 edition): 13000 Low Income Energy Assistance Program (LIEAP)'
     layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13000
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13000
     source_url: null
     part: Household and eligibility
     sources:
     - screener
-    - manifests/us-ks-keesm.yaml
+    - manifests/us-ks-keesm-lieap-historical.yaml
     scope: in
-  - key: us-ks/manual/dcf/keesm/keesm13200
-    name: 'Kansas KEESM: 13200 Applications Processing'
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13200
+    name: 'Kansas KEESM (2024-10-01 edition): 13200 Applications Processing'
     layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13200
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13200
     source_url: null
     part: Income
     sources:
     - screener
     scope: in
-  - key: us-ks/manual/dcf/keesm/keesm13300
-    name: 'Kansas KEESM: 13300 Eligibility Requirements'
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13300
+    name: 'Kansas KEESM (2024-10-01 edition): 13300 Eligibility Requirements'
     layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13300
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13300
     source_url: null
     part: Income
     sources:
     - screener
     scope: in
-  - key: us-ks/manual/dcf/keesm/keesm13360
-    name: 'Kansas KEESM: 13360 Income Eligibility'
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13360
+    name: 'Kansas KEESM (2024-10-01 edition): 13360 Income Eligibility'
     layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13360
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13360
     source_url: null
     part: Income
     sources:
     - screener
     scope: in
-  - key: us-ks/manual/dcf/keesm/keesm13400
-    name: 'Kansas KEESM: 13400 Benefit Levels And Payment Methods'
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm13400
+    name: 'Kansas KEESM (2024-10-01 edition): 13400 Benefit Levels And Payment Methods'
     layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm13400
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm13400
     source_url: null
     part: Benefit amount
     sources:
     - screener
     scope: in
-  - key: us-ks/manual/dcf/keesm/keesm6313
-    name: 'Kansas KEESM: 6313 Self-Employment'
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm6313
+    name: 'Kansas KEESM (2024-10-01 edition): 6313 Self-Employment'
     layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm6313
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm6313
     source_url: null
     part: Income
     sources:
     - screener
     scope: in
-  - key: us-ks/manual/dcf/keesm/keesm7122
-    name: 'Kansas KEESM: keesm7122'
+  - key: us-ks/manual/dcf/keesm/2024-10-01/keesm7122
+    name: 'Kansas KEESM (2024-10-01 edition): keesm7122'
     layer: state
-    citation_path: us-ks/manual/dcf/keesm/keesm7122
+    citation_path: us-ks/manual/dcf/keesm/2024-10-01/keesm7122
     source_url: null
     part: Income
     sources:
     - screener
     scope: in
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13000
+    name: 'Kansas KEESM (2026-01-01 edition): 13000 Low Income Energy Assistance Program (LIEAP)'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13000
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-ks-keesm-lieap-historical.yaml
+    scope: in
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13200
+    name: 'Kansas KEESM (2026-01-01 edition): 13200 Applications Processing'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13200
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13300
+    name: 'Kansas KEESM (2026-01-01 edition): 13300 Eligibility Requirements'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13300
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13360
+    name: 'Kansas KEESM (2026-01-01 edition): 13360 Income Eligibility'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13360
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm13400
+    name: 'Kansas KEESM (2026-01-01 edition): 13400 Benefit Levels And Payment Methods'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm13400
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm6313
+    name: 'Kansas KEESM (2026-01-01 edition): 6313 Self-Employment'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm6313
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/manual/dcf/keesm/2026-01-01/keesm7122
+    name: 'Kansas KEESM (2026-01-01 edition): keesm7122'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/2026-01-01/keesm7122
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/manual/dcf/keesm/keesm13000
+    name: 'Kansas KEESM: 13000 Low Income Energy Assistance Program (LIEAP)'
+    layer: state
+    citation_path: us-ks/manual/dcf/keesm/keesm13000
+    source_url: https://content.dcf.ks.gov/EES/KEESM/Current/keesm13000.htm
+    sources:
+    - manifests/us-ks-keesm.yaml
+    manifest: manifests/us-ks-keesm.yaml
+    scope: in
+    part: Other
   - key: us-ks/policy/acf/liheap-plan/fy2026-benefit-matrix
     name: 'Kansas LIEAP FY 2026 plan attachment: LIEAP Benefits Matrix'
     layer: state
@@ -1905,6 +2099,28 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Benefit amount
+  - key: us-ks/policy/acf/liheap-plan/fy2025-benefit-matrix
+    name: 'Kansas LIEAP FY 2025 plan attachment: LIEAP Benefits Matrix'
+    layer: state
+    citation_path: us-ks/policy/acf/liheap-plan/fy2025-benefit-matrix
+    source_url: https://liheapch.acf.gov/docs/2025/benefits-matricies/KS_BenefitMatrix_2025.pdf
+    sources:
+    - manifests/us-ks-liheap-benefit-matrix-fy2025.yaml
+    manifest: manifests/us-ks-liheap-benefit-matrix-fy2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-ks/policy/acf/liheap-plan/fy2025
+    name: Kansas LIHEAP Detailed Model Plan, FY 2025 (Revision 2)
+    layer: state
+    citation_path: us-ks/policy/acf/liheap-plan/fy2025
+    source_url: https://liheapch.acf.gov/docs/2025/state-plans/KS_Plan_2025.pdf
+    sources:
+    - manifests/us-ks-liheap-state-plan-fy2025.yaml
+    manifest: manifests/us-ks-liheap-state-plan-fy2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
   - key: us-ks/policy/acf/liheap-plan/fy2026
     name: Kansas LIHEAP Detailed Model Plan, FY 2026
     layer: state

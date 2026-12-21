@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "cd691f3ee2aa098a2cd5b40a55d147780958165b33e14969ee7bd9b90989d48b"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "bafa87e16ad7e89fa3a41d7619a7dc339ddc68805190dafec94a12e9386e8fa7"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "c250fb859570cf1ca28f73d10182d0d9247f016b903870e048b04cfc645c7256"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-tx-guidance-twc-wd-letter-19-24-change-1.pdf",
+      "sha256": "8875969ce25e1cfa1753f2c91bd54f1dcc5d1a4bdac6c1301f7c76bf45e218de"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-tx-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:19:40.239587+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xBVmXnILjtPC/NdIyrEOco2UGFcVFBlVfVCc3UVbwVpVSZERVxTdYI0R9Qh7dUK5DAWq1TxaP5ZVw+K64EEhCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

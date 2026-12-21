@@ -1,0 +1,89 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "4071c4f2a1834ce1b90ffbdee479ffb2a742627fd9427ce1529393fa4ea6f9da"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "364d9b0308f2f8906b72408082934cd4407b60d83e5af5079f591da8e13342c0"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "ce5d80aa934a0de0df1500731ca640d16decdcb94473f56f80a812a39987c87b"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-ocfs-adm-22-ocfs-adm-18.pdf",
+      "sha256": "80c1823419ca50f7f3fee7027f3489dfebd6ce7d72a1503c1acd0daea0e40347"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-ocfs-adm-23-ocfs-adm-18.pdf",
+      "sha256": "be38e67e6e7e45909ece2139e638ebb36449f5da898983f86cf7807020814806"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-ocfs-lcm-19-ocfs-lcm-23.pdf",
+      "sha256": "477ad99f1df304aed344d7f88fde2077b3f1d6590f89038e8ee50004bb233e13"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-ocfs-lcm-24-ocfs-lcm-22.pdf",
+      "sha256": "367d3897d575d59bf594c9b64555e5a40215a13f200a80390cc87050b396e2b0"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-otda-adm-22-adm-11.pdf",
+      "sha256": "eac2a46e9a9178fc99b912e8d6637138177a6e4f1d58b3fbd03186229acdd053"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-otda-adm-23-adm-04.pdf",
+      "sha256": "ee39114733d8506182b6c2554117cbcae8c44d58f6e44170aa7343c775618062"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-otda-adm-24-adm-04.pdf",
+      "sha256": "a431ca3153f0ecbec0a31a62b4ffc205c4c556d46041053e31ddc1192b05d9df"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-otda-adm-25-adm-04.pdf",
+      "sha256": "c366f4dc9e62937b58d42dde0aacb79a475e4b9c4632d31aa28db2787bd2faf1"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-otda-adm-97-adm-17.pdf",
+      "sha256": "9239b931998111b7ed5332b5d466bce8ce6d0eca8db42e4b1006da1966bad612"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-otda-adm-97-adm-23.pdf",
+      "sha256": "712ff0878d6b4c14801d3a22744eb86799770456ad1962ef43aa539123c8e99b"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-guidance-otda-gis-22-dc-052.pdf",
+      "sha256": "0846c1a7b7ba12636d2f0b82860147c4f415100381c7f8c0acb33cd89118f0a1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6f88851c425378164f823e9f468068443297af36",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-ny-tier1-core-programs-archive-outreach-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 173,
+    "missing_count": 0,
+    "provision_count": 173,
+    "source_count": 173
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T23:25:51.616464+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "8mYqSgeIrs78VBxNNl19u8fgBxMTWEfrxb8FUMdeddJia054OBQ5/QWJzadnh7Qnql6uD4dycpdU+EhCruLKAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

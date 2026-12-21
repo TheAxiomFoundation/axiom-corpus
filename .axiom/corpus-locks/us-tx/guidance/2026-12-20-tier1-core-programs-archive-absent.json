@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "cd691f3ee2aa098a2cd5b40a55d147780958165b33e14969ee7bd9b90989d48b", "size": 345},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "bafa87e16ad7e89fa3a41d7619a7dc339ddc68805190dafec94a12e9386e8fa7", "size": 12471},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "c250fb859570cf1ca28f73d10182d0d9247f016b903870e048b04cfc645c7256", "size": 21025},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-tx-guidance-twc-wd-letter-19-24-change-1.pdf", "sha256": "8875969ce25e1cfa1753f2c91bd54f1dcc5d1a4bdac6c1301f7c76bf45e218de", "size": 175092}
+  ]
+}

@@ -21,7 +21,14 @@ one layer per state):
   With a ``plan_sections`` reason in the config's exclusions, a section that
   only a plan row naming whole parts of a code brings in (no reference cites
   it, no plan row names it on its own, and the program's own schema does not
-  name it) is excluded with that reason.
+  name it) is excluded with that reason. A path the config's
+  ``container_sections`` names (a CFR subpart, a code chapter node with no
+  text of its own) stands for its sections, wherever it is cited. A path the
+  config's ``reference_sections`` names (a whole code title or chapter that a
+  code host serves at one address) stands, for each reference, for the
+  sections that reference names in its address fragment or titles. With
+  ``form_tax_years`` (N), a tax form edition of a tax year before the as-of
+  year's last N years is excluded with the back-year reason.
 - ``full``: the full document bundle. Every in-scope screener document of the
   layer, and the sections the ``plan_sections`` rule excludes from it; in the
   federal layer, the program's federal law section by section
@@ -329,6 +336,29 @@ def url_lookup(mapping: dict, key: tuple[str, str, str]):
     return found if found is not None or not key[2] else mapping.get((key[0], key[1], ""))
 
 
+def reference_sections(rule: dict, url: str, ref_titles: list[str], learned: dict) -> list[str]:
+    """The sections a reference names inside a whole code title or chapter.
+
+    A code host serves a whole title or chapter at one address and names the
+    section in the fragment (``.../titles/6#6-3-2-10``) or only in the
+    reference's titles (``7-2-18.15 - Working families tax credit``). The
+    rule's ``pattern`` (group 1 is the section) is read from the fragment
+    first, because it is the link target, and else from every title; the
+    rule's ``path`` puts each section in its citation path. A fragment that
+    names no section of its own takes the sections another reference with the
+    same address and fragment names in its titles (``learned``)."""
+    rx = re.compile(rule["pattern"])
+    fragment = urlsplit(url).fragment
+    found = rx.search(fragment) if fragment else None
+    if found:
+        ids = [found.group(1)]
+    else:
+        ids = list(dict.fromkeys(m.group(1) for t in ref_titles or [] for m in rx.finditer(t)))
+    if not ids and fragment:
+        return learned.get(fragment, [])
+    return [rule["path"].format(i) for i in ids]
+
+
 def fiscal_year(day: dt.date) -> int:
     """The federal fiscal year of a day: FY2027 runs from 1 October 2026."""
     return day.year + (1 if day.month >= 10 else 0)
@@ -350,6 +380,23 @@ def back_year(text: str, day: dt.date) -> bool:
         years = [int(y) for y in re.findall(r"(?<!\d)(20\d{2})(?!\d)", text)]
         return bool(years) and max(years) < day.year
     return False
+
+
+FORM_TAX_YEAR = re.compile(r"/ty(\d{4})(?:/|$)")
+NAMED_YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
+
+
+def form_back_year(key: str, name: str, day: dt.date, years: int | None) -> bool:
+    """A tax form edition (a path under form/) of a tax year before the
+    current ones: the as-of year and the ``years - 1`` years before it. The
+    year is the path's tyYYYY segment, else the latest year the title names;
+    a form with neither (an undated form page) is the current edition."""
+    if not years or "/form/" not in key:
+        return False
+    m = FORM_TAX_YEAR.search(key)
+    named = [int(y) for y in NAMED_YEAR.findall(name or "")]
+    year = int(m.group(1)) if m else max(named, default=None)
+    return year is not None and year <= day.year - years
 
 
 def document_key(citation: str, registered: list[str]) -> str:
@@ -566,6 +613,13 @@ def build_program(
     }
     moves = cfg.get("path_moves") or {}
     plan_sections = cfg.get("plan_sections") or {}
+    # A container path (a CFR subpart, a code chapter node) whose rows hold no
+    # text: its sections are the documents.
+    containers = cfg.get("container_sections") or {}
+    # A whole code title or chapter at one address: the sections a reference
+    # names in its fragment or titles are the documents (reference_sections).
+    section_rules = cfg.get("reference_sections") or {}
+    form_years = cfg.get("form_tax_years")
     rules = _rules(prog.get("part_rules"))
     overrides = prog.get("states") or {}
     layers = {j: Layer(j) for j in ["us", *jurisdictions]}
@@ -599,6 +653,11 @@ def build_program(
         ref_titles=None,
         whole_part=False,
     ):
+        sections = containers.get(citation) if citation else None
+        if sections:
+            for path in sections:
+                add(layer, source, url, path, reason, part, None, ref_titles, whole_part)
+            return
         text = " ".join([url or "", *(ref_titles or [])])
         if url and not citation and reason is None and secondary.search(url):
             reason = reasons["secondary"]
@@ -607,6 +666,13 @@ def build_program(
         elif url and reason is None and back_year(text, day):
             reason = reasons["back_year"]
         key = document_key(citation, registered) if citation else normalize_url(url or "")
+        if reason is None and form_back_year(
+            key,
+            (layer.docs.get(key) or {}).get("name") or name or document_name(key, titles),
+            day,
+            form_years,
+        ):
+            reason = reasons["back_year"]
         doc = layer.docs.setdefault(
             key,
             {
@@ -658,8 +724,7 @@ def build_program(
     }
 
     # 1. PolicyEngine's references.
-    for ref in references["references"]:
-        files = ref.get("files") or []
+    def ref_citation(ref):
         url = ref["url"]
         url = url_lookup(same, url_key(normalize_url(url), aliases)) or url
         k = url_key(normalize_url(url), aliases)
@@ -668,6 +733,22 @@ def build_program(
             or url_lookup(by_url, k)
             or url_lookup(held, k)
         )
+        return url, k, citation
+
+    # The sections each whole-title address and fragment names in some
+    # reference's titles, for a reference that links the same fragment bare.
+    learned: dict[str, dict[str, list[str]]] = defaultdict(dict)
+    for ref in references["references"]:
+        _, _, citation = ref_citation(ref)
+        fragment = urlsplit(ref["url"]).fragment
+        if citation in section_rules and fragment and ref.get("titles"):
+            named = reference_sections(section_rules[citation], ref["url"], ref["titles"], {})
+            if named:
+                learned[citation].setdefault(fragment, named)
+
+    for ref in references["references"]:
+        files = ref.get("files") or []
+        url, k, citation = ref_citation(ref)
         reason = url_lookup(not_sources, k) or next(
             (why for rx, why in expired if any(rx.search(t) for t in [url, *files])), None
         )
@@ -683,15 +764,23 @@ def build_program(
             if votes
             else rule_part(rules, citation, url, *(ref.get("titles") or [])) or "Other"
         )
-        add(
-            layers[jur],
-            "policyengine-references",
-            url,
-            citation,
-            reason,
-            part,
-            ref_titles=ref.get("titles"),
+        named = (
+            reference_sections(
+                section_rules[citation], ref["url"], ref.get("titles"), learned[citation]
+            )
+            if citation in section_rules
+            else []
         )
+        for cited in named or [citation]:
+            add(
+                layers[jur],
+                "policyengine-references",
+                url,
+                cited,
+                reason,
+                part,
+                ref_titles=ref.get("titles"),
+            )
 
     # 2. The plan's documents for the program.
     plan_docs = [
@@ -1059,6 +1148,19 @@ def build(config_path: Path) -> dict[str, dict]:
         joins = yaml.safe_load((REPO / cfg["joins"]).read_text()) or {}
         for field in ("same_document", "document_paths", "not_sources", "path_moves"):
             cfg[field] = {**(cfg.get(field) or {}), **(joins.get(field) or {})}
+    # The addresses file: the same fields, resolved by hand and reviewed, and the
+    # container paths that stand for their sections. Read after the joins.
+    if cfg.get("addresses"):
+        addresses = yaml.safe_load((REPO / cfg["addresses"]).read_text()) or {}
+        for field in (
+            "same_document",
+            "document_paths",
+            "not_sources",
+            "path_moves",
+            "container_sections",
+            "reference_sections",
+        ):
+            cfg[field] = {**(cfg.get(field) or {}), **(addresses.get(field) or {})}
     aliases = cfg.get("host_aliases") or {}
     # A path an older manifest gives that a wave re-extracted at another path
     # (a slug the citation grammar rejects): the manifest entry names the new one.

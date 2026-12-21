@@ -49,7 +49,7 @@ tiers:
       us-vi: 1
     in_scope_by_layer:
       federal: 53
-      state: 74
+      state: 76
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -66,7 +66,7 @@ tiers:
     known_sources: 12
     in_scope_by_layer:
       federal: 238
-      state: 8379
+      state: 8390
 layers:
 - jurisdiction: us
   screener:
@@ -1818,17 +1818,6 @@ layers:
     scope: excluded
     reason: 'Enacting text: the citing file also cites the codified section, which is the document'
     part: Household and eligibility
-  - key: https://www.govinfo.gov/content/pkg/PLAW-107publ171/pdf/PLAW-107publ171.pdf
-    name: govinfo.gov/content/pkg/PLAW-107publ171/pdf/PLAW-107publ171.pdf
-    layer: federal
-    citation_path: null
-    source_url: https://www.govinfo.gov/content/pkg/PLAW-107publ171/pdf/PLAW-107publ171.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
-    part: Household and eligibility
   - key: https://www.snapscreener.com/?p=table
     name: snapscreener.com/
     layer: federal
@@ -1895,6 +1884,374 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Deductions
+  - key: us/guidance/usda/fns/snap-abawd-response-ak-fy2025
+    name: FNS response to AK SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-ak-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-ak-fy2026
+    name: FNS response to AK SNAP ABAWD waiver request, FY2026
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-ak-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-az-fy2026
+    name: 'SNAP ABAWD waiver response: AZ FY2026'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-az-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-ca-fy2026-a
+    name: 'SNAP ABAWD waiver response: CA FY2026 A'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-ca-fy2026-a
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-ca-fy2026-b
+    name: 'SNAP ABAWD waiver response: CA FY2026 B'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-ca-fy2026-b
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-co-fy2025
+    name: 'SNAP ABAWD waiver response: CO FY2025'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-co-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-dc-fy2025
+    name: FNS response to DC SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-dc-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-dc-fy2025-b
+    name: FNS response to DC SNAP ABAWD waiver request, FY2025 (b)
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-dc-fy2025-b
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-dc-fy2025-c
+    name: FNS response to DC SNAP ABAWD waiver request, FY2025 (c)
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-dc-fy2025-c
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-de-fy2025
+    name: FNS response to DE SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-de-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-de-fy2026
+    name: FNS response to DE SNAP ABAWD waiver request, FY2026
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-de-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-il-fy2025
+    name: 'SNAP ABAWD waiver response: IL FY2025'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-il-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-il-fy2025-b
+    name: 'SNAP ABAWD waiver response: IL FY2025 B'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-il-fy2025-b
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-ky-fy2025
+    name: FNS response to KY SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-ky-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 5
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-ky-fy2026
+    name: FNS response to KY SNAP ABAWD waiver request, FY2026
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-ky-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-mi-fy2025
+    name: FNS response to MI SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-mi-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 4
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-mi-fy2026
+    name: FNS response to MI SNAP ABAWD waiver request, FY2026
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-mi-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-mn-fy2025
+    name: FNS response to MN SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-mn-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-mn-fy2026
+    name: FNS response to MN SNAP ABAWD waiver request, FY2026
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-mn-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-nd-fy2025
+    name: FNS response to ND SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-nd-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-nj-fy2025
+    name: FNS response to NJ SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-nj-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-nj-fy2026
+    name: FNS response to NJ SNAP ABAWD waiver request, FY2026
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-nj-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-nm-fy2025
+    name: FNS response to NM SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-nm-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-nm-fy2026
+    name: FNS response to NM SNAP ABAWD waiver request, FY2026
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-nm-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-nv-fy2025
+    name: FNS response to NV SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-nv-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-nv-fy2026
+    name: FNS response to NV SNAP ABAWD waiver request, FY2026
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-nv-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-ny-fy2026
+    name: 'SNAP ABAWD waiver response: NY FY2026'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-ny-fy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-or-fy2025
+    name: FNS response to OR SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-or-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-or-fy2026-b
+    name: FNS response to OR SNAP ABAWD waiver request, FY2026 (b)
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-or-fy2026-b
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-sd-fy2025
+    name: FNS response to SD SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-sd-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-wa-fy2025
+    name: 'SNAP ABAWD waiver response: WA FY2025'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-wa-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
+  - key: us/guidance/usda/fns/snap-abawd-response-wi-fy2025
+    name: FNS response to WI SNAP ABAWD waiver request, FY2025
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-abawd-response-wi-fy2025
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Work requirements
   - key: us/guidance/usda/fns/snap-abawd-waiver-status-fy2026-q1
     name: 'SNAP: Status of State ABAWD Time Limit Waivers, Fiscal Year 2026 - 1st Quarter'
     layer: federal
@@ -3008,6 +3365,17 @@ layers:
     reason: 'Plan-only: definitions or household inputs from another program; not cited by the reference model;
       counted in the full bundle (Tier 2)'
     part: Benefit amount
+  - key: us/statute/public-law/107-171
+    name: public-law USC 107-171
+    layer: federal
+    citation_path: us/statute/public-law/107-171
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
+    part: Household and eligibility
   full:
   - key: https://www.fns.usda.gov/snap/simplified-homeless-housing-cost-deduction-questions-and-answers
     name: SNAP – Questions and Answers Related to Food and Nutrition Services Policy Memos Regarding Title IV Provisions
@@ -7273,29 +7641,6 @@ layers:
     - path: us-ak/guidance/doh/snap-nutrition-assistance
       references: 1
       part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/ak-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/ak-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ak-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/ak-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/ak-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ak-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-ak/guidance/doh/hr-1-ak-impacts
     name: Alaska Department of Health, H.R. 1 - AK Impacts
@@ -9754,11 +10099,9 @@ layers:
     citation_path: us-az/manual/des/faa6/utility-allowance-current-amount
     source_url: null
     sources:
-    - policyengine-references
     - plan
-    references: 1
     scope: in
-    part: Deductions
+    part: Benefit amount
   - key: https://www.fns.usda.gov/sites/default/files/resource-files/az-abawd-response-fy2024.pdf
     name: fns.usda.gov/sites/default/files/resource-files/az-abawd-response-fy2024.pdf
     layer: state
@@ -9782,17 +10125,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/az-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/az-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/az-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   - key: https://www.snapscreener.com/guides/arizona
     name: snapscreener.com/guides/arizona
     layer: state
@@ -9804,6 +10136,17 @@ layers:
     scope: excluded
     reason: 'Secondary source: not law'
     part: Household and eligibility
+  - key: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
+    name: DES FAA6.J Standards, Fees, and Amounts - 09 Utility Allowance Current Amount (FFY 2027)
+    layer: state
+    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
   full:
   - key: us-az/manual/des/faa5/na-medical-expenses-and-deduction
     name: 'Arizona DES FAA5: E NA Medical Expenses and Deduction'
@@ -9830,10 +10173,9 @@ layers:
     layer: state
     citation_path: us-az/manual/des/faa6/utility-allowance-current-amount
     source_url: null
-    part: Deductions
+    part: Benefit amount
     sources:
     - screener
-    - manifests/us-az-des-faa6-utility-amounts.yaml
     scope: in
   - key: us-az/manual/des/faa5
     name: Arizona DES FAA5 manual table of contents
@@ -10667,6 +11009,27 @@ layers:
     manifest: manifests/us-az-des-faa5-manual.yaml
     scope: in
     part: Issuance and EBT
+  - key: us-az/manual/des/faa6/na-expanded-categorical-eligibility-standard
+    name: DES FAA6.J Standards, Fees, and Amounts — 02B.04 NA Expanded Categorical Eligibility Standard (185% FPL,
+      effective 10/01/2025)
+    layer: state
+    citation_path: us-az/manual/des/faa6/na-expanded-categorical-eligibility-standard
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_Expanded_Categorical_Eligibility_Standard.html
+    sources:
+    - manifests/us-az-des-faa6-ece-standard-ffy2026.yaml
+    manifest: manifests/us-az-des-faa6-ece-standard-ffy2026.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
+    name: DES FAA6.J Standards, Fees, and Amounts - 09 Utility Allowance Current Amount (FFY 2027)
+    layer: state
+    citation_path: us-az/manual/des/faa6/utility-allowance-current-amount-ffy-2027
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/Utility_Allowance_Current_Amount.html
+    sources:
+    - manifests/us-az-des-faa6-utility-allowance-ffy-2027.yaml
+    manifest: manifests/us-az-des-faa6-utility-allowance-ffy-2027.yaml
+    scope: in
+    part: Benefit amount
   - key: us-az/manual/des/archived-policy/2026-03-23-whats-changed
     name: 'Arizona DES Cash and Nutrition Assistance Policy Manual: What''s Changed on 03/23/2026'
     layer: state
@@ -10677,6 +11040,137 @@ layers:
     manifest: manifests/us-az-des-snap-ece-dated-authority.yaml
     scope: in
     part: Other
+  - key: us-az/manual/des/faa6/self-employment-expense-deduction-current
+    name: Arizona DES FAA6 Self-Employment Expense Deduction
+    layer: state
+    citation_path: us-az/manual/des/faa6/self-employment-expense-deduction-current
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/Self-Employment_Expense_Deduction.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Deductions
+  - key: us-az/manual/des/faa6/na-200-percent-fpl-standard
+    name: Arizona DES FAA6 NA 200 Percent of Federal Poverty Level
+    layer: state
+    citation_path: us-az/manual/des/faa6/na-200-percent-fpl-standard
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_200__of_the_Federal_Poverty_Level.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Income
+  - key: us-az/manual/des/faa6/na-gross-monthly-income-standard
+    name: Arizona DES FAA6 NA Gross Monthly Income Eligibility Standard
+    layer: state
+    citation_path: us-az/manual/des/faa6/na-gross-monthly-income-standard
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_Gross_Monthly_Income_Eligibility_Standard.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-az/manual/des/faa6/na-net-monthly-income-standard
+    name: Arizona DES FAA6 NA Net Monthly Income Eligibility Standard
+    layer: state
+    citation_path: us-az/manual/des/faa6/na-net-monthly-income-standard
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_Net_Monthly_Income_Eligibility_Standard_(.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-az/manual/des/faa6/na-elderly-disability-standard
+    name: Arizona DES FAA6 NA Elderly or Disability Eligibility Standard
+    layer: state
+    citation_path: us-az/manual/des/faa6/na-elderly-disability-standard
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_Elderly_or_Disability_Eligibility_Standar.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-az/manual/des/faa6/maximum-na-resource-limit
+    name: Arizona DES FAA6 Maximum Nutrition Assistance Resource Limit
+    layer: state
+    citation_path: us-az/manual/des/faa6/maximum-na-resource-limit
+    source_url: https://dbmefaapolicy.azdes.gov/FAA6/Maximum_NA_Resource_Limit.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Assets
+  - key: us-az/manual/des/faa4/income-eligibility-requirements
+    name: Arizona DES FAA4 Income Eligibility Requirements
+    layer: state
+    citation_path: us-az/manual/des/faa4/income-eligibility-requirements
+    source_url: https://dbmefaapolicy.azdes.gov/FAA4/Income_Eligibility_Requirements.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Income
+  - key: us-az/manual/des/faa4/na-resources
+    name: Arizona DES FAA4 Nutrition Assistance Resources
+    layer: state
+    citation_path: us-az/manual/des/faa4/na-resources
+    source_url: https://dbmefaapolicy.azdes.gov/FAA4/NA_Resources.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Assets
+  - key: us-az/manual/des/faa3/na-qualified-noncitizens
+    name: Arizona DES FAA3 Nutrition Assistance Qualified Noncitizens
+    layer: state
+    citation_path: us-az/manual/des/faa3/na-qualified-noncitizens
+    source_url: https://dbmefaapolicy.azdes.gov/FAA3/NA_Qualified_Noncitizens.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-az/manual/des/faa3/arizona-residency
+    name: Arizona DES FAA3 Arizona Residency
+    layer: state
+    citation_path: us-az/manual/des/faa3/arizona-residency
+    source_url: https://dbmefaapolicy.azdes.gov/FAA3/Arizona_Residency.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Other
+  - key: us-az/manual/des/faa3/residents-of-institutions-for-na
+    name: Arizona DES FAA3 Residents of Institutions for Nutrition Assistance
+    layer: state
+    citation_path: us-az/manual/des/faa3/residents-of-institutions-for-na
+    source_url: https://dbmefaapolicy.azdes.gov/FAA3/Residents_of_Institutions_for_NA.html
+    sources:
+    - manifests/us-az-des-snap-screener-pages-manual.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-manual.yaml
+    scope: in
+    part: Other
+  - key: us-az/policy/des/faa2/2026-abawd-geographic-waiver-bulletin
+    name: Arizona DES urgent bulletin, 2026 ABAWD geographic waiver
+    layer: state
+    citation_path: us-az/policy/des/faa2/2026-abawd-geographic-waiver-bulletin
+    source_url: https://dbmefaapolicy.azdes.gov/FAA2/baggage/Urgent%20Bulletin%20%2803-30-2026%29%20-%202026%20ABAWD%20Geographic%20Waiver.pdf
+    sources:
+    - manifests/us-az-des-snap-screener-pages-policy.yaml
+    - known-source
+    manifest: manifests/us-az-des-snap-screener-pages-policy.yaml
+    scope: in
+    part: Work requirements
   - key: us-az/policy/snap-et-state-plan/ffy2026
     name: Arizona SNAP E&T State Plan FFY 2026
     layer: state
@@ -10731,116 +11225,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: us-az/manual/des/faa3/arizona-residency
-    name: Arizona DES FAA3 Arizona Residency
-    layer: state
-    citation_path: us-az/manual/des/faa3/arizona-residency
-    source_url: https://dbmefaapolicy.azdes.gov/FAA3/Arizona_Residency.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-faa3-residency.yaml, not in a corpus PR
-    scope: in
-    part: Household and eligibility
-  - key: us-az/manual/des/faa3/residents-of-institutions-for-na
-    name: Arizona DES FAA3 Residents of Institutions for Nutrition Assistance
-    layer: state
-    citation_path: us-az/manual/des/faa3/residents-of-institutions-for-na
-    source_url: https://dbmefaapolicy.azdes.gov/FAA3/Residents_of_Institutions_for_NA.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-faa3-snap-membership.yaml, not in a corpus PR
-    scope: in
-    part: Household and eligibility
-  - key: us-az/manual/des/faa3/na-qualified-noncitizens
-    name: Arizona DES FAA3 Nutrition Assistance Qualified Noncitizens
-    layer: state
-    citation_path: us-az/manual/des/faa3/na-qualified-noncitizens
-    source_url: https://dbmefaapolicy.azdes.gov/FAA3/NA_Qualified_Noncitizens.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-faa3-snap-membership.yaml, not in a corpus PR
-    scope: in
-    part: Household and eligibility
-  - key: us-az/manual/des/faa4/na-resources
-    name: Arizona DES FAA4 Nutrition Assistance Resources
-    layer: state
-    citation_path: us-az/manual/des/faa4/na-resources
-    source_url: https://dbmefaapolicy.azdes.gov/FAA4/NA_Resources.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-snap-financial-authority.yaml, not in a corpus PR
-    scope: in
-    part: Assets
-  - key: us-az/manual/des/faa4/income-eligibility-requirements
-    name: Arizona DES FAA4 Income Eligibility Requirements
-    layer: state
-    citation_path: us-az/manual/des/faa4/income-eligibility-requirements
-    source_url: https://dbmefaapolicy.azdes.gov/FAA4/Income_Eligibility_Requirements.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-snap-financial-authority.yaml, not in a corpus PR
-    scope: in
-    part: Income
-  - key: us-az/manual/des/faa6/maximum-na-resource-limit
-    name: Arizona DES FAA6 Maximum Nutrition Assistance Resource Limit
-    layer: state
-    citation_path: us-az/manual/des/faa6/maximum-na-resource-limit
-    source_url: https://dbmefaapolicy.azdes.gov/FAA6/Maximum_NA_Resource_Limit.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-snap-financial-authority.yaml, not in a corpus PR
-    scope: in
-    part: Assets
-  - key: us-az/manual/des/faa6/na-gross-monthly-income-standard
-    name: Arizona DES FAA6 NA Gross Monthly Income Eligibility Standard
-    layer: state
-    citation_path: us-az/manual/des/faa6/na-gross-monthly-income-standard
-    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_Gross_Monthly_Income_Eligibility_Standard.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-faa6-snap-income-standards.yaml, not in a corpus PR
-    scope: in
-    part: Income
-  - key: us-az/manual/des/faa6/na-net-monthly-income-standard
-    name: Arizona DES FAA6 NA Net Monthly Income Eligibility Standard
-    layer: state
-    citation_path: us-az/manual/des/faa6/na-net-monthly-income-standard
-    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_Net_Monthly_Income_Eligibility_Standard_(.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-faa6-snap-income-standards.yaml, not in a corpus PR
-    scope: in
-    part: Income
-  - key: us-az/manual/des/faa6/na-elderly-disability-standard
-    name: Arizona DES FAA6 NA Elderly or Disability Eligibility Standard
-    layer: state
-    citation_path: us-az/manual/des/faa6/na-elderly-disability-standard
-    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_Elderly_or_Disability_Eligibility_Standar.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-faa6-snap-income-standards.yaml, not in a corpus PR
-    scope: in
-    part: Income
-  - key: us-az/manual/des/faa6/na-200-percent-fpl-standard
-    name: Arizona DES FAA6 NA 200 Percent of Federal Poverty Level
-    layer: state
-    citation_path: us-az/manual/des/faa6/na-200-percent-fpl-standard
-    source_url: https://dbmefaapolicy.azdes.gov/FAA6/NA_200__of_the_Federal_Poverty_Level.html
-    sources:
-    - known-source
-    note: Draft manifest us-az-des-faa6-snap-income-standards.yaml, not in a corpus PR
-    scope: in
-    part: Household and eligibility
-  - key: us-az/policy/des/faa2/2026-abawd-geographic-waiver-bulletin
-    name: Arizona DES urgent bulletin, 2026 ABAWD geographic waiver
-    layer: state
-    citation_path: us-az/policy/des/faa2/2026-abawd-geographic-waiver-bulletin
-    source_url: https://dbmefaapolicy.azdes.gov/FAA2/
-    sources:
-    - known-source
-    note: Draft manifest us-az-snap-abawd-waiver-fy2026.yaml, not in a corpus PR
-    scope: in
-    part: Work requirements
   - key: us-az/statute/title-46
     name: Arizona Revised Statutes Title 46, Welfare
     layer: state
@@ -10854,7 +11238,7 @@ layers:
 - jurisdiction: us-ar
   screener:
   - key: us-ar/manual/dhs/snap-policy-manual
-    name: Arkansas SNAP Certification Manual
+    name: AR SNAP Certification Manual 6100 Deductions summary
     layer: state
     citation_path: us-ar/manual/dhs/snap-policy-manual
     source_url: null
@@ -10882,13 +11266,14 @@ layers:
     part: Deductions
   full:
   - key: us-ar/manual/dhs/snap-policy-manual
-    name: Arkansas SNAP Certification Manual
+    name: AR SNAP Certification Manual 6100 Deductions summary
     layer: state
     citation_path: us-ar/manual/dhs/snap-policy-manual
     source_url: null
     part: Deductions
     sources:
     - screener
+    - manifests/us-ar-hhapi-impersonation-manual-2026-12-18.yaml
     - manifests/us-ar-snap-manual.yaml
     scope: in
   - key: us-ar/policy/snap-et-state-plan/ffy2026
@@ -11113,28 +11498,6 @@ layers:
     - policyengine-references
     - plan
     references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-a.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-a.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-a.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-b.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-b.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ca-abawd-response-fy2026-b.pdf
-    sources:
-    - policyengine-references
-    references: 2
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
@@ -11414,6 +11777,16 @@ layers:
     manifest: manifests/us-ca-cdss-mpp-calfresh-complete.yaml
     scope: in
     part: Other
+  - key: us-ca/guidance/cdss/calfreshmodifiedcategoricaleligibility
+    name: 'California Department of Social Services: calfreshmodifiedcategoricaleligibility.pdf'
+    layer: state
+    citation_path: us-ca/guidance/cdss/calfreshmodifiedcategoricaleligibility
+    source_url: https://www.cdss.ca.gov/lettersnotices/entres/getinfo/coletters/calfreshmodifiedcategoricaleligibility.pdf
+    sources:
+    - manifests/us-ca-hhapi-allstates-guidance-2026-12-18.yaml
+    manifest: manifests/us-ca-hhapi-allstates-guidance-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ca/policy/snap-et-state-plan/ffy2026
     name: California SNAP E&T State Plan FFY 2026
     layer: state
@@ -11442,18 +11815,6 @@ layers:
     - path: us-co/regulation/10-ccr-2506-1
       references: 4
       part: Deductions
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/co-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/co-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/co-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-co/regulation/10-ccr-2506-1
     name: Colorado Code of Regulations 10 CCR 2506-1 Supplemental Nutrition Assistance Program
@@ -14466,28 +14827,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/de-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/de-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/de-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/de-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/de-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/de-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-de/regulation/title-16/9000-food-stamp-program
     name: Delaware Administrative Code Title 16, 9000 Food Stamp Program
@@ -14543,17 +14882,6 @@ layers:
     part: Benefit amount
 - jurisdiction: us-dc
   screener:
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-261.04
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-261.04
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-261.04
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: us-dc/guidance/dhs/give-snap-a-raise
     name: 'Give SNAP A Raise: Here''s What to Expect (DC DHS)'
     layer: state
@@ -14569,6 +14897,21 @@ layers:
     - path: us-dc/guidance/dhs/give-snap-a-raise
       references: 1
       part: Benefit amount
+  - key: us-dc/statute/4/4-261.04
+    name: us-dc/statute/4/4-261.04
+    layer: state
+    citation_path: us-dc/statute/4/4-261.04
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-dc/statute/4/4-261.04
+      references: 1
+      part: Benefit amount
   - key: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2024.pdf
     name: fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2024.pdf
     layer: state
@@ -14580,51 +14923,7 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-b.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-b.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-b.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-c.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-c.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025-c.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/dc-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-261.04
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-261.04
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-261.04
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
   - key: us-dc/guidance/dhs/give-snap-a-raise
     name: 'Give SNAP A Raise: Here''s What to Expect (DC DHS)'
     layer: state
@@ -14634,6 +14933,15 @@ layers:
     sources:
     - screener
     - manifests/us-dc-benefits-w6-guidance.yaml
+    scope: in
+  - key: us-dc/statute/4/4-261.04
+    name: us-dc/statute/4/4-261.04
+    layer: state
+    citation_path: us-dc/statute/4/4-261.04
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
     scope: in
   - key: us-dc/policy/snap-et-state-plan/ffy2026
     name: District of Columbia SNAP E&T State Plan FFY 2026
@@ -16755,30 +17063,6 @@ layers:
     - path: us-il/manual/dhs/csmm/149614
       references: 1
       part: Deductions
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/il-abawd-response-fy2025-b.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/il-abawd-response-fy2025-b.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/il-abawd-response-fy2025-b.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/il-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/il-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/il-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-il/manual/dhs/csmm/149614
     name: 'MR #23.22: SNAP Policy Clarification on Child Support Income Exclusion and Self-Employment Business Expenses'
@@ -64371,7 +64655,6 @@ layers:
     part: Deductions
     sources:
     - screener
-    - manifests/us-ia-snap-manual.yaml
     scope: in
   - key: us-ia/manual/hhs/em/7-i
     name: 'Iowa HHS Employees Manual: Title 7 Chapter I: Specific Households and Participants'
@@ -64383,6 +64666,16 @@ layers:
     - screener
     - manifests/us-ia-snap-manual.yaml
     scope: in
+  - key: us-ia/manual/hhs/employees-manual-7-f
+    name: Iowa Employees' Manual Title 7 Chapter F SNAP Budgeting
+    layer: state
+    citation_path: us-ia/manual/hhs/employees-manual-7-f
+    source_url: https://hhs.iowa.gov/media/3998/download
+    sources:
+    - manifests/us-ia-hhapi-wayback-current-manual-2026-12-18.yaml
+    manifest: manifests/us-ia-hhapi-wayback-current-manual-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-ia/policy/snap-et-state-plan/ffy2026
     name: Iowa SNAP E&T State Plan FFY 2026
     layer: state
@@ -64733,29 +65026,6 @@ layers:
     sources:
     - policyengine-references
     references: 4
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/ky-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/ky-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ky-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 5
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/ky-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/ky-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ky-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 2
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
@@ -69197,6 +69467,26 @@ layers:
     manifest: manifests/us-md-fsp-manual.yaml
     scope: in
     part: Other
+  - key: us-md/manual/dhs/409-income-standard-rev-september-2026
+    name: MD SNAP Manual Section 409 Income Eligibility
+    layer: state
+    citation_path: us-md/manual/dhs/409-income-standard-rev-september-2026
+    source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/409%20Income%20Eligibility/409-Income-Standard-rev-September%202026.pdf
+    sources:
+    - manifests/us-md-hhapi-wayback-current-manual-2026-12-18.yaml
+    manifest: manifests/us-md-hhapi-wayback-current-manual-2026-12-18.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-md/manual/dhs/212-deductions-rev.july.2023.mw
+    name: MD SNAP Manual Section 212 Deductions
+    layer: state
+    citation_path: us-md/manual/dhs/212-deductions-rev.july.2023.mw
+    source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/212%20Deductions/212-Deductions-REV.JULY.2023.MW.docx
+    sources:
+    - manifests/us-md-hhapi-wayback-current-manual-2026-12-18.yaml
+    manifest: manifests/us-md-hhapi-wayback-current-manual-2026-12-18.yaml
+    scope: in
+    part: Deductions
   - key: us-md/policy/snap-et-state-plan/ffy2026
     name: Maryland SNAP E&T State Plan FFY 2026
     layer: state
@@ -69411,6 +69701,16 @@ layers:
     manifest: manifests/us-ma-dta-snap-regulations.yaml
     scope: in
     part: Other
+  - key: us-ma/regulation/dta/106-cmr-363
+    name: 106 CMR 363 SNAP financial eligibility standards
+    layer: state
+    citation_path: us-ma/regulation/dta/106-cmr-363
+    source_url: https://www.mass.gov/regulations/106-CMR-36300-supplemental-nutrition-assistance-program-snap-financial-eligibility
+    sources:
+    - manifests/us-ma-hhapi-impersonation-regulation-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-impersonation-regulation-2026-12-18.yaml
+    scope: in
+    part: Benefit amount
   - key: us-ma/guidance/dta/eligibility-charts/fy2026/gross-income-standard-130
     name: Maximum Gross Monthly Income Standard (130% of Poverty) as referenced at 106 CMR 364.950, non-categorically
       eligible households (effective 10/1/2025)
@@ -69931,29 +70231,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/mi-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/mi-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/mi-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 4
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/mi-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/mi-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/mi-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-mi/guidance/mdhhs/bridges/bpb/2017-016
     name: Bridges Policy Bulletin BPB 2017-016 (FAP LIHEAP payments; heat and utility standard), effective 8-1-2017
@@ -70114,29 +70391,6 @@ layers:
     sources:
     - policyengine-references
     references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/mn-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/mn-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/mn-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/mn-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/mn-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/mn-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 2
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
@@ -76430,30 +76684,7 @@ layers:
     scope: in
     part: Issuance and EBT
 - jurisdiction: us-nv
-  screener:
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/nv-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/nv-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nv-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/nv-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/nv-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nv-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
+  screener: []
   full:
   - key: us-nv/manual/dwss/eligibility-payments/c-200
     name: 'Nevada Eligibility & Payments Manual: C 200 - SNAP Charts/Tables/Guides'
@@ -81631,29 +81862,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/nj-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/nj-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nj-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/nj-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/nj-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nj-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-nj/guidance/dfd/njsnap-eligibility/fy2026
     name: 'NJ SNAP: Who is Eligible for SNAP? Gross monthly income eligibility standard (185% FPL), figures valid
@@ -81733,28 +81941,6 @@ layers:
     layer: state
     citation_path: null
     source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2024.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2026.pdf
     sources:
     - policyengine-references
     references: 2
@@ -82078,16 +82264,20 @@ layers:
     part: Other
 - jurisdiction: us-ny
   screener:
-  - key: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    name: otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+  - key: us-ny/guidance/otda/adm/16-adm-06
+    name: OTDA Administrative Directive 16-ADM-06
     layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+    citation_path: us-ny/guidance/otda/adm/16-adm-06
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Household and eligibility
+    cited:
+    - path: us-ny/guidance/otda/adm/16-adm-06
+      references: 1
+      part: Household and eligibility
   - key: https://www.fns.usda.gov/sites/default/files/resource-files/ny-abawd-response-fy2024.pdf
     name: fns.usda.gov/sites/default/files/resource-files/ny-abawd-response-fy2024.pdf
     layer: state
@@ -82112,17 +82302,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/ny-abawd-response-fy2026.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/ny-abawd-response-fy2026.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/ny-abawd-response-fy2026.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   - key: https://www.otda.ny.gov/policy/gis/2025/25DC059-Attachment-1.pdf
     name: otda.ny.gov/policy/gis/2025/25DC059-Attachment-1.pdf
     layer: state
@@ -82136,11 +82315,11 @@ layers:
     reason: 'Back-year table: not current law'
     part: Deductions
   full:
-  - key: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    name: otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+  - key: us-ny/guidance/otda/adm/16-adm-06
+    name: OTDA Administrative Directive 16-ADM-06
     layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
+    citation_path: us-ny/guidance/otda/adm/16-adm-06
+    source_url: null
     part: Household and eligibility
     sources:
     - screener
@@ -83413,18 +83592,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/nd-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/nd-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/nd-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-nd/policy/snap-et-state-plan/ffy2026
     name: North Dakota SNAP E&T State Plan FFY 2026
@@ -84308,29 +84475,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/or-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/or-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/or-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/or-abawd-response-fy2026-b.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/or-abawd-response-fy2026-b.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/or-abawd-response-fy2026-b.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-or/regulation/chapter-461
     name: 'Oregon Administrative Rules Chapter 461: Department of Human Services, Self-Sufficiency Programs'
@@ -84375,10 +84519,10 @@ layers:
     part: Household and eligibility
 - jurisdiction: us-pa
   screener:
-  - key: us-pa/manual/dhs/snap/560-income-deductions-560-6-child-support-deduction
-    name: 'Pennsylvania SNAP Handbook: 560.6 Child Support Deduction'
+  - key: us-pa/manual/dhs/560-6-child-support-deduction
+    name: PA SNAP Handbook 560.6 child support deduction
     layer: state
-    citation_path: us-pa/manual/dhs/snap/560-income-deductions-560-6-child-support-deduction
+    citation_path: us-pa/manual/dhs/560-6-child-support-deduction
     source_url: null
     sources:
     - policyengine-references
@@ -84386,7 +84530,21 @@ layers:
     scope: in
     part: Deductions
     cited:
-    - path: us-pa/manual/dhs/snap/560-income-deductions-560-6-child-support-deduction
+    - path: us-pa/manual/dhs/560-6-child-support-deduction
+      references: 1
+      part: Deductions
+  - key: us-pa/manual/dhs/560-appendix-a
+    name: 'Pennsylvania Department of Human Services: 560_Appendix_A.htm'
+    layer: state
+    citation_path: us-pa/manual/dhs/560-appendix-a
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-pa/manual/dhs/560-appendix-a
       references: 1
       part: Deductions
   - key: us-pa/manual/dhs/snap/560-income-deductions-560-appendix-a
@@ -84396,12 +84554,12 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 3
+    references: 2
     scope: in
     part: Deductions
     cited:
     - path: us-pa/manual/dhs/snap/560-income-deductions-560-appendix-a
-      references: 3
+      references: 2
       part: Deductions
   - key: us-pa/manual/dhs/snap/560-income-deductions-snap-560-title
     name: 'Pennsylvania SNAP Handbook: Chapter 560: Income Deductions'
@@ -84430,15 +84588,24 @@ layers:
     reason: 'Back-year table: not current law'
     part: Work requirements
   full:
-  - key: us-pa/manual/dhs/snap/560-income-deductions-560-6-child-support-deduction
-    name: 'Pennsylvania SNAP Handbook: 560.6 Child Support Deduction'
+  - key: us-pa/manual/dhs/560-6-child-support-deduction
+    name: PA SNAP Handbook 560.6 child support deduction
     layer: state
-    citation_path: us-pa/manual/dhs/snap/560-income-deductions-560-6-child-support-deduction
+    citation_path: us-pa/manual/dhs/560-6-child-support-deduction
     source_url: null
     part: Deductions
     sources:
     - screener
-    - manifests/us-pa-snap-handbook.yaml
+    - manifests/us-pa-hhapi-wayback-current-manual-2026-12-18.yaml
+    scope: in
+  - key: us-pa/manual/dhs/560-appendix-a
+    name: 'Pennsylvania Department of Human Services: 560_Appendix_A.htm'
+    layer: state
+    citation_path: us-pa/manual/dhs/560-appendix-a
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
     scope: in
   - key: us-pa/manual/dhs/snap/560-income-deductions-560-appendix-a
     name: 'Pennsylvania SNAP Handbook: Appendix A: Tables of Maximum Allowable Deductions'
@@ -87704,19 +87871,7 @@ layers:
     scope: in
     part: Other
 - jurisdiction: us-sd
-  screener:
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/sd-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/sd-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/sd-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
+  screener: []
   full:
   - key: us-sd/policy/snap-et-state-plan/ffy2026
     name: South Dakota SNAP E&T State Plan FFY 2026
@@ -89254,6 +89409,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-tx/regulation/tac/1/372.601
+    name: 1 TAC §372.601. SNAP Benefits for Disaster Victims
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.601
+    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141508
+    sources:
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    manifest: manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+    part: Benefit amount
   - key: us-tx/manual/hhs/texas-works-handbook/a-110-application-procedures
     name: 'Texas Works Handbook: A-110, Application Procedures'
     layer: state
@@ -93591,18 +93756,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/wa-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/wa-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/wa-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 3
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
   - key: us-wa/regulation/388/388-414/388-414-0001
     name: WAC 388-414-0001 Broad-based categorical eligibility (BBCE)
@@ -93758,6 +93911,17 @@ layers:
     part: Other
 - jurisdiction: us-wi
   screener:
+  - key: us-wi/guidance/dhs/dms-ops-2025-13
+    name: 'Wisconsin Department of Health Services: dms-ops-2025-13.pdf'
+    layer: state
+    citation_path: us-wi/guidance/dhs/dms-ops-2025-13
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Deductions
   - key: us-wi/guidance/dhs/dms/ops-memo/2026-30
     name: DMS Operations Memo 2026-30 (Wisconsin DHS)
     layer: state
@@ -93773,31 +93937,16 @@ layers:
     - path: us-wi/guidance/dhs/dms/ops-memo/2026-30
       references: 1
       part: Deductions
-  - key: https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2025-13.pdf
-    name: dhs.wisconsin.gov/dms/memos/ops/dms-ops-2025-13.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2025-13.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Deductions
-  - key: https://www.fns.usda.gov/sites/default/files/resource-files/wi-abawd-response-fy2025.pdf
-    name: fns.usda.gov/sites/default/files/resource-files/wi-abawd-response-fy2025.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.fns.usda.gov/sites/default/files/resource-files/wi-abawd-response-fy2025.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: excluded
-    reason: 'Back-year table: not current law'
-    part: Work requirements
   full:
+  - key: us-wi/guidance/dhs/dms-ops-2025-13
+    name: 'Wisconsin Department of Health Services: dms-ops-2025-13.pdf'
+    layer: state
+    citation_path: us-wi/guidance/dhs/dms-ops-2025-13
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
   - key: us-wi/guidance/dhs/dms/ops-memo/2026-30
     name: DMS Operations Memo 2026-30 (Wisconsin DHS)
     layer: state

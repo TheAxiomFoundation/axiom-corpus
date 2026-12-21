@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "form",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/form/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "5895c5d9378801e985b413947e5bfd26ddc2ade1f8156ad55b716004a472ef59", "size": 341},
+    {"path": "data/corpus/inventory/us-sc/form/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "bad552de20fc704992c5b5ed4ecd3d2f4e64cb5aea7b6872621dd8a58e576df9", "size": 13629},
+    {"path": "data/corpus/provisions/us-sc/form/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "111d11850663c686c8c96e94d18df937bec23c11d4fad51a6513440e4dd890fe", "size": 28125},
+    {"path": "data/corpus/sources/us-sc/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-sc-form-dor-ty2023-sc1040es.pdf", "sha256": "7a3b026fa0db5d5b7150bfeff0fdeec87c1f72c546293b675b74f94e123abf99", "size": 156708}
+  ]
+}

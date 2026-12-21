@@ -1,0 +1,63 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-il-statute-public-act-102-0700
+  jurisdiction: us-il
+  document_class: statute
+  title: Public Act 102-0700 (SB 157, 102nd General Assembly)
+  source_url: https://ilga.gov/documents/legislation/publicacts/102/102-0700.htm
+  download_url: https://web.archive.org/web/20250811151213id_/https://ilga.gov/documents/legislation/publicacts/102/102-0700.htm
+  source_format: html
+  source_as_of: '2025-08-11'
+  expression_date: '2025-08-11'
+  citation_path: us-il/statute/public-act/102-0700
+  metadata:
+    primary_source: true
+    source_authority: Illinois General Assembly
+    program: state income tax
+    document_subtype: public_act
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250811151213/https://ilga.gov/documents/legislation/publicacts/102/102-0700.htm
+    archive_timestamp: '20250811151213'
+    archive_payload_sha1_base32: KGY27NUYSCYOGMZIB4IRRU77BI2EDE4Q
+    archive_payload_sha256: 306365f0a7a25f2f8921eee2f8873d4c84f4ea466c33f8689eb4be4d6af324f9
+    archive_payload_content_encoding: none
+    source_access_note: ilga.gov fails TLS certificate verification for the corpus client (checked 2026-12-20; wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://ilga.gov/documents/legislation/publicacts/102/102-0700.htm
+- source_id: us-il-statute-bills-103-hb-4917
+  jurisdiction: us-il
+  document_class: statute
+  title: HB 4917 (103rd General Assembly), as introduced
+  source_url: https://www.ilga.gov/Documents/legislation/103/HB/10300HB4917.htm
+  download_url: https://web.archive.org/web/20251223024015id_/https://www.ilga.gov/documents/legislation/103/HB/10300HB4917.htm
+  source_format: html
+  source_as_of: '2025-12-23'
+  expression_date: '2024-02-07'
+  citation_path: us-il/statute/bills/103/hb-4917
+  metadata:
+    primary_source: true
+    source_authority: Illinois General Assembly
+    program: state income tax
+    document_subtype: bill_text
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251223024015/https://www.ilga.gov/Documents/legislation/103/HB/10300HB4917.htm
+    archive_timestamp: '20251223024015'
+    archive_payload_sha1_base32: EZT6P7TXMUR7WMJ5QVCIEOJBOMDCGRTH
+    archive_payload_sha256: 3c09c657df5d8c3275189dbdbf1b12eb4fd773f54b942b9d36c3bb37f0542bd8
+    archive_payload_content_encoding: none
+    source_access_note: ilga.gov fails TLS certificate verification for the corpus client (checked 2026-12-20; wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.ilga.gov/Documents/legislation/103/HB/10300HB4917.htm

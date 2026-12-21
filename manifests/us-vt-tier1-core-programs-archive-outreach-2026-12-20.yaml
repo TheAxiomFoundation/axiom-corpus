@@ -1,0 +1,35 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-vt-guidance-vsac-vt529-benefits
+  jurisdiction: us-vt
+  document_class: guidance
+  title: VT529 Benefits
+  source_url: https://vt529.org/benefits
+  download_url: https://web.archive.org/web/20260411074302id_/https://vt529.org/benefits
+  source_format: html
+  source_as_of: '2026-04-11'
+  expression_date: '2026-04-11'
+  citation_path: us-vt/guidance/vsac/vt529-benefits
+  extraction:
+    html_content_selector: main
+  metadata:
+    primary_source: true
+    source_authority: Vermont Student Assistance Corporation (VT529, Vermont's 529 plan)
+    program: state income tax
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260411074302/https://vt529.org/benefits
+    archive_timestamp: '20260411074302'
+    archive_payload_sha1_base32: EHDQ6DNDF5HCPG7M6OEZR4AL6RZ6GJ3E
+    archive_payload_sha256: 9a54674fe9904e1bcc07e9814a267e497555b724d7a79944099c33565a3f7eb2
+    archive_payload_content_encoding: none
+    source_access_note: vt529.org refuses unattended HTTP clients (403; wave 6 OUTREACH, 2026-10-06). download_url is the
+      Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of
+      is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://vt529.org/benefits

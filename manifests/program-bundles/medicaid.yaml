@@ -44,8 +44,8 @@ tiers:
     fiscal_year: 2027
     outside_the_states: {}
     in_scope_by_layer:
-      federal: 88
-      state: 148
+      federal: 98
+      state: 188
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -61,8 +61,8 @@ tiers:
     state_manifests: medicaid|ahcccs|medi-cal|masshealth|medical-assistance|msp-income
     known_sources: 0
     in_scope_by_layer:
-      federal: 495
-      state: 10541
+      federal: 497
+      state: 10632
 layers:
 - jurisdiction: us
   screener:
@@ -704,6 +704,160 @@ layers:
     - path: us/regulation/42/435/222
       references: 1
       part: Household and eligibility
+  - key: us/regulation/42/435/300
+    name: 42 CFR 435.300
+    layer: federal
+    citation_path: us/regulation/42/435/300
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/300
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/301
+    name: 42 CFR 435.301
+    layer: federal
+    citation_path: us/regulation/42/435/301
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/301
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/308
+    name: 42 CFR 435.308
+    layer: federal
+    citation_path: us/regulation/42/435/308
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/308
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/310
+    name: 42 CFR 435.310
+    layer: federal
+    citation_path: us/regulation/42/435/310
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/310
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/320
+    name: 42 CFR 435.320
+    layer: federal
+    citation_path: us/regulation/42/435/320
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/320
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/322
+    name: 42 CFR 435.322
+    layer: federal
+    citation_path: us/regulation/42/435/322
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/322
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/324
+    name: 42 CFR 435.324
+    layer: federal
+    citation_path: us/regulation/42/435/324
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/324
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/326
+    name: 42 CFR 435.326
+    layer: federal
+    citation_path: us/regulation/42/435/326
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/326
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/330
+    name: 42 CFR 435.330
+    layer: federal
+    citation_path: us/regulation/42/435/330
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/330
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/340
+    name: 42 CFR 435.340
+    layer: federal
+    citation_path: us/regulation/42/435/340
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/340
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/42/435/350
+    name: 42 CFR 435.350
+    layer: federal
+    citation_path: us/regulation/42/435/350
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/42/435/350
+      references: 1
+      part: Household and eligibility
   - key: us/regulation/42/435/4
     name: 42 CFR 435.4
     layer: federal
@@ -795,20 +949,6 @@ layers:
       part: Income
     - path: us/regulation/42/435/603/f/3/iv
       references: 3
-      part: Household and eligibility
-  - key: us/regulation/42/435/subpart-D
-    name: 42 CFR 435.subpart-D
-    layer: federal
-    citation_path: us/regulation/42/435/subpart-D
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-    cited:
-    - path: us/regulation/42/435/subpart-D
-      references: 1
       part: Household and eligibility
   - key: us/regulation/42/440/255
     name: 42 CFR 440.255
@@ -1486,17 +1626,6 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Other
-  - key: https://www.govinfo.gov/content/pkg/PLAW-111publ3/pdf/PLAW-111publ3.pdf
-    name: govinfo.gov/content/pkg/PLAW-111publ3/pdf/PLAW-111publ3.pdf
-    layer: federal
-    citation_path: null
-    source_url: https://www.govinfo.gov/content/pkg/PLAW-111publ3/pdf/PLAW-111publ3.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: excluded
-    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
-    part: Household and eligibility
   - key: https://www.kff.org/affordable-care-act/state-indicator/medicaid-and-chip-income-eligibility-limits-for-pregnant-women-as-a-percent-of-the-federal-poverty-level/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D
     name: kff.org/affordable-care-act/state-indicator/medicaid-and-chip-income-eligibility-limits-fo
     layer: federal
@@ -2762,6 +2891,17 @@ layers:
     reason: 'Plan-only: definitions or household inputs from another program; not cited by the reference model;
       counted in the full bundle (Tier 2)'
     part: Benefit amount
+  - key: us/statute/public-law/111-3
+    name: public-law USC 111-3
+    layer: federal
+    citation_path: us/statute/public-law/111-3
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
+    part: Household and eligibility
   full:
   - key: us/form/cms/medicaid-chip-bhp-eligibility-levels
     name: Medicaid, CHIP, and BHP Eligibility Levels
@@ -3216,6 +3356,113 @@ layers:
     - screener
     - schema:M-435-222
     scope: in
+  - key: us/regulation/42/435/300
+    name: 42 CFR 435.300
+    layer: federal
+    citation_path: us/regulation/42/435/300
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - schema:M-435-300
+    scope: in
+  - key: us/regulation/42/435/301
+    name: 42 CFR 435.301
+    layer: federal
+    citation_path: us/regulation/42/435/301
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/42/435/308
+    name: 42 CFR 435.308
+    layer: federal
+    citation_path: us/regulation/42/435/308
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/42/435/310
+    name: 42 CFR 435.310
+    layer: federal
+    citation_path: us/regulation/42/435/310
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/42/435/320
+    name: 42 CFR 435.320
+    layer: federal
+    citation_path: us/regulation/42/435/320
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - schema:M-435-320
+    scope: in
+  - key: us/regulation/42/435/322
+    name: 42 CFR 435.322
+    layer: federal
+    citation_path: us/regulation/42/435/322
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - schema:M-435-322
+    scope: in
+  - key: us/regulation/42/435/324
+    name: 42 CFR 435.324
+    layer: federal
+    citation_path: us/regulation/42/435/324
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - schema:M-435-324
+    scope: in
+  - key: us/regulation/42/435/326
+    name: 42 CFR 435.326
+    layer: federal
+    citation_path: us/regulation/42/435/326
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - schema:M-435-326
+    scope: in
+  - key: us/regulation/42/435/330
+    name: 42 CFR 435.330
+    layer: federal
+    citation_path: us/regulation/42/435/330
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - schema:M-435-330
+    scope: in
+  - key: us/regulation/42/435/340
+    name: 42 CFR 435.340
+    layer: federal
+    citation_path: us/regulation/42/435/340
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - schema:M-435-340
+    scope: in
+  - key: us/regulation/42/435/350
+    name: 42 CFR 435.350
+    layer: federal
+    citation_path: us/regulation/42/435/350
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - schema:M-435-350
+    scope: in
   - key: us/regulation/42/435/4
     name: 42 CFR 435.4
     layer: federal
@@ -3254,15 +3501,6 @@ layers:
     sources:
     - screener
     - schema:M-ST-1396a-e14
-    scope: in
-  - key: us/regulation/42/435/subpart-D
-    name: 42 CFR 435.subpart-D
-    layer: federal
-    citation_path: us/regulation/42/435/subpart-D
-    source_url: null
-    part: Household and eligibility
-    sources:
-    - screener
     scope: in
   - key: us/regulation/42/440/255
     name: 42 CFR 440.255
@@ -4786,78 +5024,6 @@ layers:
     - schema:M-435-234
     scope: in
     part: Other
-  - key: us/regulation/42/435/300
-    name: 42 CFR 435.300
-    layer: federal
-    citation_path: us/regulation/42/435/300
-    source_url: null
-    sources:
-    - schema:M-435-300
-    scope: in
-    part: Other
-  - key: us/regulation/42/435/320
-    name: 42 CFR 435.320
-    layer: federal
-    citation_path: us/regulation/42/435/320
-    source_url: null
-    sources:
-    - schema:M-435-320
-    scope: in
-    part: Household and eligibility
-  - key: us/regulation/42/435/322
-    name: 42 CFR 435.322
-    layer: federal
-    citation_path: us/regulation/42/435/322
-    source_url: null
-    sources:
-    - schema:M-435-322
-    scope: in
-    part: Household and eligibility
-  - key: us/regulation/42/435/324
-    name: 42 CFR 435.324
-    layer: federal
-    citation_path: us/regulation/42/435/324
-    source_url: null
-    sources:
-    - schema:M-435-324
-    scope: in
-    part: Household and eligibility
-  - key: us/regulation/42/435/326
-    name: 42 CFR 435.326
-    layer: federal
-    citation_path: us/regulation/42/435/326
-    source_url: null
-    sources:
-    - schema:M-435-326
-    scope: in
-    part: Household and eligibility
-  - key: us/regulation/42/435/330
-    name: 42 CFR 435.330
-    layer: federal
-    citation_path: us/regulation/42/435/330
-    source_url: null
-    sources:
-    - schema:M-435-330
-    scope: in
-    part: Household and eligibility
-  - key: us/regulation/42/435/340
-    name: 42 CFR 435.340
-    layer: federal
-    citation_path: us/regulation/42/435/340
-    source_url: null
-    sources:
-    - schema:M-435-340
-    scope: in
-    part: Household and eligibility
-  - key: us/regulation/42/435/350
-    name: 42 CFR 435.350
-    layer: federal
-    citation_path: us/regulation/42/435/350
-    source_url: null
-    sources:
-    - schema:M-435-350
-    scope: in
-    part: Household and eligibility
   - key: us/regulation/42/435/400
     name: 42 CFR 435.400
     layer: federal
@@ -7451,12 +7617,11 @@ layers:
     part: Income
 - jurisdiction: us-al
   screener:
-  - key: https://www.alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
-    name: Alabama Department of Public Health, "ALL Babies Eligible Counties, August 2023" county map (enumerates
-      the 36 eligible counties; archived February 27, 2024)
+  - key: us-al/guidance/adph/income
+    name: ALL Babies monthly income guidelines (eff 2/1/2026)
     layer: state
-    citation_path: null
-    source_url: https://www.alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
+    citation_path: us-al/guidance/adph/income
+    source_url: null
     sources:
     - plan
     scope: in
@@ -7503,12 +7668,11 @@ layers:
       references: 1
       part: Household and eligibility
   full:
-  - key: https://www.alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
-    name: Alabama Department of Public Health, "ALL Babies Eligible Counties, August 2023" county map (enumerates
-      the 36 eligible counties; archived February 27, 2024)
+  - key: us-al/guidance/adph/income
+    name: ALL Babies monthly income guidelines (eff 2/1/2026)
     layer: state
-    citation_path: null
-    source_url: https://www.alabamapublichealth.gov/allbabies/assets/allbabies-map.pdf
+    citation_path: us-al/guidance/adph/income
+    source_url: null
     part: Assets
     sources:
     - screener
@@ -7544,6 +7708,16 @@ layers:
     - screener
     - manifests/us-al-health-w6-regulation.yaml
     scope: in
+  - key: us-al/policy/cms/medicaid-state-plan/spa/al-22-0007/approval-document
+    name: AL state plan amendment AL-22-0007 (CMS approval package)
+    layer: state
+    citation_path: us-al/policy/cms/medicaid-state-plan/spa/al-22-0007/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/AL-22-0007.pdf
+    sources:
+    - manifests/us-al-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-al-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-al/policy/cms/magi-verification-plan/alabama-verification-plan-template-final
     name: Alabama MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -7904,6 +8078,17 @@ layers:
 - jurisdiction: us-ak
   screener: []
   full:
+  - key: us-ak/policy/cms/medicaid-state-plan/spa/ak-24-0001/approval-document
+    name: AK state plan amendment AK-24-0001 (CMS approval package)
+    layer: state
+    citation_path: us-ak/policy/cms/medicaid-state-plan/spa/ak-24-0001/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2024-02/AK-24-0001_0.pdf
+    sources:
+    - manifests/us-ak-hhapi-allstates-policy-2026-12-18.yaml
+    - manifests/us-ak-medicaid-state-plan.yaml
+    manifest: manifests/us-ak-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ak/policy/cms/1115-service-authority/behavioral-health-reform
     name: 'Alaska section 1115 demonstration "Alaska Behavioral Health Reform": CMS technical correction approval,
       waiver and expenditure authorities and special terms and conditions, approval period 2024-03-26 to 2028-12-31
@@ -9253,17 +9438,6 @@ layers:
     manifest: manifests/us-ak-medicaid-state-plan.yaml
     scope: in
     part: Other
-  - key: us-ak/policy/cms/medicaid-state-plan/spa/ak-24-0001/approval-document
-    name: 'Alaska Medicaid SPA AK-24-0001: Approval Document (approved February 23, 2024, effective February 1,
-      2024)'
-    layer: state
-    citation_path: us-ak/policy/cms/medicaid-state-plan/spa/ak-24-0001/approval-document
-    source_url: https://www.medicaid.gov/medicaid/spa/downloads/AK-24-0001.pdf
-    sources:
-    - manifests/us-ak-medicaid-state-plan.yaml
-    manifest: manifests/us-ak-medicaid-state-plan.yaml
-    scope: in
-    part: Other
   - key: us-ak/policy/cms/medicaid-state-plan/spa/ak-23-0011/approval-document
     name: 'Alaska Medicaid SPA AK-23-0011: Approval Document (approved January 5, 2024, effective January 1, 2024)'
     layer: state
@@ -9593,6 +9767,16 @@ layers:
 - jurisdiction: us-az
   screener: []
   full:
+  - key: us-az/policy/cms/medicaid-state-plan/spa/az-22-0009/approval-document
+    name: AZ state plan amendment AZ-22-0009 (CMS approval package)
+    layer: state
+    citation_path: us-az/policy/cms/medicaid-state-plan/spa/az-22-0009/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/AZ-22-0009.pdf
+    sources:
+    - manifests/us-az-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-az-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-az/manual/ahcccs/medicaid/introduction-home
     name: 'Arizona AHCCCS Eligibility Policy Manual: Home'
     layer: state
@@ -17944,67 +18128,6 @@ layers:
     - plan
     scope: in
     part: Assets
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    name: dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    name: California DHCS Former Foster Youth Program
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    sources:
-    - plan
-    scope: in
-    part: Household and eligibility
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    name: DHCS ACWDL 23-03, 2023 Federal Poverty Levels, Enclosure 3, Program Descriptions by FPL, "Above 266% to
-      322% FPL = County Children's Health Initiative Program (C-CHIP)"
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    sources:
-    - plan
-    scope: in
-    part: Income
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    name: dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://www.dhcs.ca.gov/services/working-disabled-program/
-    name: dhcs.ca.gov/services/working-disabled-program/
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/working-disabled-program/
-    sources:
-    - policyengine-references
-    - plan
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/california/10-CCR-2699.200
-    name: CA reg 10-CCR-2699.200
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/california/10-CCR-2699.200
-    sources:
-    - plan
-    scope: in
-    part: Other
   - key: us-ca/form/official-forms/dhcs.ca.gov/formsandpubs/forms/forms/mced/mc-forms/mc250a-eng
     name: 'MC 250A: Application for Medi-Cal for Former Foster Care Youth (English)'
     layer: state
@@ -18030,6 +18153,15 @@ layers:
     - path: us-ca/guidance/dhcs/acwdl/20-10
       references: 1
       part: Income
+  - key: us-ca/guidance/dhcs/acwdl/23-03
+    name: 'DHCS All County Welfare Directors Letter 23-03: 2023 federal poverty levels for Medi-Cal programs'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/23-03
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
   - key: us-ca/guidance/dhcs/acwdl/25-01
     name: 'DHCS All County Welfare Directors Letter 25-01: 2025 Federal Poverty Levels (January 21, 2025)'
     layer: state
@@ -18039,6 +18171,46 @@ layers:
     - plan
     scope: in
     part: Income
+  - key: us-ca/guidance/dhcs/acwdl/25-14
+    name: 'DHCS All County Welfare Directors Letter 25-14: reinstatement of the asset limit for Non-MAGI Medi-Cal
+      programs (AB 116)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/25-14
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-ca/guidance/dhcs/acwdl/25-14
+      references: 1
+      part: Assets
+  - key: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    name: 'DHCS: Asset Limit Changes for Non-MAGI Medi-Cal'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+      references: 1
+      part: Assets
+  - key: us-ca/guidance/dhcs/former-foster-youth
+    name: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/former-foster-youth
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Household and eligibility
   - key: us-ca/guidance/dhcs/haccp/income-eligibility-comparison-chart-2025
     name: 'DHCS Income Eligibility Comparison Chart: Medi-Cal, HACCP and CCS eligibility by household size (2025
       FPL)'
@@ -18071,6 +18243,21 @@ layers:
     - path: us-ca/guidance/dhcs/magi-household-size-flowchart
       references: 1
       part: Household and eligibility
+  - key: us-ca/guidance/dhcs/working-disabled-program
+    name: 'DHCS: Working Disabled Program'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/working-disabled-program
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/guidance/dhcs/working-disabled-program
+      references: 1
+      part: Household and eligibility
   - key: us-ca/policy/cms/chip-state-plan/spa/ca-24-0012/approval-package
     name: 'California CHIP SPA CA-24-0012: Approval Package (approved April 17, 2025, effective January 1, 2025)'
     layer: state
@@ -18080,6 +18267,15 @@ layers:
     - plan
     scope: in
     part: Household and eligibility
+  - key: us-ca/regulation/10-ccr/2699.200
+    name: 10 CCR § 2699.200. Basis of Eligibility.
+    layer: state
+    citation_path: us-ca/regulation/10-ccr/2699.200
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Other
   - key: us-ca/statute/wic/14007.8
     name: us-ca/statute/wic/14007.8
     layer: state
@@ -18089,46 +18285,10 @@ layers:
     - plan
     scope: in
     part: Other
-  - key: us-ca/statute/wic/15833
-    name: us-ca/statute/wic/15833
+  - key: us-ca/statute/wic/15810
+    name: us-ca/statute/wic/15810
     layer: state
-    citation_path: us-ca/statute/wic/15833
-    source_url: null
-    sources:
-    - plan
-    scope: in
-    part: Other
-  - key: us-ca/statute/wic/15834
-    name: us-ca/statute/wic/15834
-    layer: state
-    citation_path: us-ca/statute/wic/15834
-    source_url: null
-    sources:
-    - plan
-    scope: in
-    part: Other
-  - key: us-ca/statute/wic/15850.1
-    name: us-ca/statute/wic/15850.1
-    layer: state
-    citation_path: us-ca/statute/wic/15850.1
-    source_url: null
-    sources:
-    - plan
-    scope: in
-    part: Other
-  - key: us-ca/statute/wic/15850.5
-    name: us-ca/statute/wic/15850.5
-    layer: state
-    citation_path: us-ca/statute/wic/15850.5
-    source_url: null
-    sources:
-    - plan
-    scope: in
-    part: Other
-  - key: us-ca/statute/wic/node-16.7.2
-    name: us-ca/statute/wic/node-16.7.2
-    layer: state
-    citation_path: us-ca/statute/wic/node-16.7.2
+    citation_path: us-ca/statute/wic/15810
     source_url: null
     sources:
     - policyengine-references
@@ -18137,13 +18297,577 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-ca/statute/wic/node-16.7.2
+    - path: us-ca/statute/wic/15810
       references: 1
       part: Household and eligibility
-  - key: us-ca/statute/wic/node-16.7.3
-    name: us-ca/statute/wic/node-16.7.3
+  - key: us-ca/statute/wic/15811
+    name: us-ca/statute/wic/15811
     layer: state
-    citation_path: us-ca/statute/wic/node-16.7.3
+    citation_path: us-ca/statute/wic/15811
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15811
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15814
+    name: us-ca/statute/wic/15814
+    layer: state
+    citation_path: us-ca/statute/wic/15814
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15814
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15818
+    name: us-ca/statute/wic/15818
+    layer: state
+    citation_path: us-ca/statute/wic/15818
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15818
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15822
+    name: us-ca/statute/wic/15822
+    layer: state
+    citation_path: us-ca/statute/wic/15822
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15822
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15824
+    name: us-ca/statute/wic/15824
+    layer: state
+    citation_path: us-ca/statute/wic/15824
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15824
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15826
+    name: us-ca/statute/wic/15826
+    layer: state
+    citation_path: us-ca/statute/wic/15826
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15826
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15827
+    name: us-ca/statute/wic/15827
+    layer: state
+    citation_path: us-ca/statute/wic/15827
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15827
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15828
+    name: us-ca/statute/wic/15828
+    layer: state
+    citation_path: us-ca/statute/wic/15828
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15828
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15830
+    name: us-ca/statute/wic/15830
+    layer: state
+    citation_path: us-ca/statute/wic/15830
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15830
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15832
+    name: us-ca/statute/wic/15832
+    layer: state
+    citation_path: us-ca/statute/wic/15832
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15832
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15833
+    name: us-ca/statute/wic/15833
+    layer: state
+    citation_path: us-ca/statute/wic/15833
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15833
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15834
+    name: us-ca/statute/wic/15834
+    layer: state
+    citation_path: us-ca/statute/wic/15834
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15834
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15835
+    name: us-ca/statute/wic/15835
+    layer: state
+    citation_path: us-ca/statute/wic/15835
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15835
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15836
+    name: us-ca/statute/wic/15836
+    layer: state
+    citation_path: us-ca/statute/wic/15836
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15836
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15838
+    name: us-ca/statute/wic/15838
+    layer: state
+    citation_path: us-ca/statute/wic/15838
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15838
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15839
+    name: us-ca/statute/wic/15839
+    layer: state
+    citation_path: us-ca/statute/wic/15839
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15839
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15840
+    name: us-ca/statute/wic/15840
+    layer: state
+    citation_path: us-ca/statute/wic/15840
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15840
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15841
+    name: us-ca/statute/wic/15841
+    layer: state
+    citation_path: us-ca/statute/wic/15841
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15841
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15842
+    name: us-ca/statute/wic/15842
+    layer: state
+    citation_path: us-ca/statute/wic/15842
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15842
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15844
+    name: us-ca/statute/wic/15844
+    layer: state
+    citation_path: us-ca/statute/wic/15844
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15844
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15846
+    name: us-ca/statute/wic/15846
+    layer: state
+    citation_path: us-ca/statute/wic/15846
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15846
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15847
+    name: us-ca/statute/wic/15847
+    layer: state
+    citation_path: us-ca/statute/wic/15847
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15847
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15847.3
+    name: us-ca/statute/wic/15847.3
+    layer: state
+    citation_path: us-ca/statute/wic/15847.3
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15847.3
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15847.5
+    name: us-ca/statute/wic/15847.5
+    layer: state
+    citation_path: us-ca/statute/wic/15847.5
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15847.5
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15847.7
+    name: us-ca/statute/wic/15847.7
+    layer: state
+    citation_path: us-ca/statute/wic/15847.7
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15847.7
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15848
+    name: us-ca/statute/wic/15848
+    layer: state
+    citation_path: us-ca/statute/wic/15848
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15848
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15848.5
+    name: us-ca/statute/wic/15848.5
+    layer: state
+    citation_path: us-ca/statute/wic/15848.5
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15848.5
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15849
+    name: us-ca/statute/wic/15849
+    layer: state
+    citation_path: us-ca/statute/wic/15849
+    source_url: null
+    sources:
+    - policyengine-references
+    - plan
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ca/statute/wic/15849
+      references: 1
+      part: Household and eligibility
+  - key: us-ca/statute/wic/15850
+    name: us-ca/statute/wic/15850
+    layer: state
+    citation_path: us-ca/statute/wic/15850
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15850.1
+    name: us-ca/statute/wic/15850.1
+    layer: state
+    citation_path: us-ca/statute/wic/15850.1
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15850.5
+    name: us-ca/statute/wic/15850.5
+    layer: state
+    citation_path: us-ca/statute/wic/15850.5
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15852
+    name: us-ca/statute/wic/15852
+    layer: state
+    citation_path: us-ca/statute/wic/15852
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15853
+    name: us-ca/statute/wic/15853
+    layer: state
+    citation_path: us-ca/statute/wic/15853
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15854
+    name: us-ca/statute/wic/15854
+    layer: state
+    citation_path: us-ca/statute/wic/15854
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15854.5
+    name: us-ca/statute/wic/15854.5
+    layer: state
+    citation_path: us-ca/statute/wic/15854.5
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15855
+    name: us-ca/statute/wic/15855
+    layer: state
+    citation_path: us-ca/statute/wic/15855
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15856
+    name: us-ca/statute/wic/15856
+    layer: state
+    citation_path: us-ca/statute/wic/15856
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15857
+    name: us-ca/statute/wic/15857
+    layer: state
+    citation_path: us-ca/statute/wic/15857
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15858
+    name: us-ca/statute/wic/15858
+    layer: state
+    citation_path: us-ca/statute/wic/15858
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15859
+    name: us-ca/statute/wic/15859
+    layer: state
+    citation_path: us-ca/statute/wic/15859
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15860
+    name: us-ca/statute/wic/15860
+    layer: state
+    citation_path: us-ca/statute/wic/15860
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15861
+    name: us-ca/statute/wic/15861
+    layer: state
+    citation_path: us-ca/statute/wic/15861
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15862
+    name: us-ca/statute/wic/15862
+    layer: state
+    citation_path: us-ca/statute/wic/15862
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15863
+    name: us-ca/statute/wic/15863
+    layer: state
+    citation_path: us-ca/statute/wic/15863
+    source_url: null
+    sources:
+    - plan
+    scope: in
+    part: Income
+  - key: us-ca/statute/wic/15864
+    name: us-ca/statute/wic/15864
+    layer: state
+    citation_path: us-ca/statute/wic/15864
     source_url: null
     sources:
     - plan
@@ -18157,61 +18881,6 @@ layers:
     citation_path: null
     source_url: https://www.dhcs.ca.gov/services/medi-cal-resources/medi-cal-eligibility-division/all-county-welfare-directors-medi-cal-eligibility-division-information-letters/program-descriptions-by-fpl-enclosure-3/
     part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    name: dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/Asset-Limit-Changes-for-Non-MAGI-Medi-Cal.aspx
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    name: California DHCS Former Foster Youth Program
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/Pages/FFY_Bene.aspx
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    name: DHCS ACWDL 23-03, 2023 Federal Poverty Levels, Enclosure 3, Program Descriptions by FPL, "Above 266% to
-      322% FPL = County Children's Health Initiative Program (C-CHIP)"
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/23-03.pdf
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    name: dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/medi-cal/eligibility/letters/Documents/25-14.pdf
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.dhcs.ca.gov/services/working-disabled-program/
-    name: dhcs.ca.gov/services/working-disabled-program/
-    layer: state
-    citation_path: null
-    source_url: https://www.dhcs.ca.gov/services/working-disabled-program/
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/california/10-CCR-2699.200
-    name: CA reg 10-CCR-2699.200
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/california/10-CCR-2699.200
-    part: Other
     sources:
     - screener
     scope: in
@@ -18236,6 +18905,16 @@ layers:
     - screener
     - manifests/us-ca-health-w6-guidance.yaml
     scope: in
+  - key: us-ca/guidance/dhcs/acwdl/23-03
+    name: 'DHCS All County Welfare Directors Letter 23-03: 2023 federal poverty levels for Medi-Cal programs'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/23-03
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    - manifests/us-ca-tier1-core-programs-archive-guidance-2026-12-20.yaml
+    scope: in
   - key: us-ca/guidance/dhcs/acwdl/25-01
     name: 'DHCS All County Welfare Directors Letter 25-01: 2025 Federal Poverty Levels (January 21, 2025)'
     layer: state
@@ -18244,6 +18923,37 @@ layers:
     part: Income
     sources:
     - screener
+    scope: in
+  - key: us-ca/guidance/dhcs/acwdl/25-14
+    name: 'DHCS All County Welfare Directors Letter 25-14: reinstatement of the asset limit for Non-MAGI Medi-Cal
+      programs (AB 116)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/acwdl/25-14
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    - manifests/us-ca-tier1-core-programs-archive-guidance-2026-12-20.yaml
+    scope: in
+  - key: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    name: 'DHCS: Asset Limit Changes for Non-MAGI Medi-Cal'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/asset-limit-changes-non-magi-medi-cal
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    - manifests/us-ca-tier1-core-programs-archive-guidance-2026-12-20.yaml
+    scope: in
+  - key: us-ca/guidance/dhcs/former-foster-youth
+    name: 'DHCS: Medi-Cal for Former Foster Youth (FFY)'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/former-foster-youth
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-ca-tier1-core-programs-archive-outreach-guidance-2026-12-20.yaml
     scope: in
   - key: us-ca/guidance/dhcs/haccp/income-eligibility-comparison-chart-2025
     name: 'DHCS Income Eligibility Comparison Chart: Medi-Cal, HACCP and CCS eligibility by household size (2025
@@ -18267,6 +18977,15 @@ layers:
     - screener
     - manifests/us-ca-health-w6-guidance.yaml
     scope: in
+  - key: us-ca/guidance/dhcs/working-disabled-program
+    name: 'DHCS: Working Disabled Program'
+    layer: state
+    citation_path: us-ca/guidance/dhcs/working-disabled-program
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
   - key: us-ca/policy/cms/chip-state-plan/spa/ca-24-0012/approval-package
     name: 'California CHIP SPA CA-24-0012: Approval Package (approved April 17, 2025, effective January 1, 2025)'
     layer: state
@@ -18275,6 +18994,16 @@ layers:
     part: Household and eligibility
     sources:
     - screener
+    scope: in
+  - key: us-ca/regulation/10-ccr/2699.200
+    name: 10 CCR § 2699.200. Basis of Eligibility.
+    layer: state
+    citation_path: us-ca/regulation/10-ccr/2699.200
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    - manifests/us-ca-medicaid-ccr-sections.yaml
     scope: in
   - key: us-ca/statute/wic/14007.8
     name: us-ca/statute/wic/14007.8
@@ -18285,12 +19014,111 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ca/statute/wic/15810
+    name: us-ca/statute/wic/15810
+    layer: state
+    citation_path: us-ca/statute/wic/15810
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15811
+    name: us-ca/statute/wic/15811
+    layer: state
+    citation_path: us-ca/statute/wic/15811
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15814
+    name: us-ca/statute/wic/15814
+    layer: state
+    citation_path: us-ca/statute/wic/15814
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15818
+    name: us-ca/statute/wic/15818
+    layer: state
+    citation_path: us-ca/statute/wic/15818
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15822
+    name: us-ca/statute/wic/15822
+    layer: state
+    citation_path: us-ca/statute/wic/15822
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15824
+    name: us-ca/statute/wic/15824
+    layer: state
+    citation_path: us-ca/statute/wic/15824
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15826
+    name: us-ca/statute/wic/15826
+    layer: state
+    citation_path: us-ca/statute/wic/15826
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15827
+    name: us-ca/statute/wic/15827
+    layer: state
+    citation_path: us-ca/statute/wic/15827
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15828
+    name: us-ca/statute/wic/15828
+    layer: state
+    citation_path: us-ca/statute/wic/15828
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15830
+    name: us-ca/statute/wic/15830
+    layer: state
+    citation_path: us-ca/statute/wic/15830
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15832
+    name: us-ca/statute/wic/15832
+    layer: state
+    citation_path: us-ca/statute/wic/15832
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
   - key: us-ca/statute/wic/15833
     name: us-ca/statute/wic/15833
     layer: state
     citation_path: us-ca/statute/wic/15833
     source_url: null
-    part: Other
+    part: Household and eligibility
     sources:
     - screener
     scope: in
@@ -18299,7 +19127,160 @@ layers:
     layer: state
     citation_path: us-ca/statute/wic/15834
     source_url: null
-    part: Other
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15835
+    name: us-ca/statute/wic/15835
+    layer: state
+    citation_path: us-ca/statute/wic/15835
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15836
+    name: us-ca/statute/wic/15836
+    layer: state
+    citation_path: us-ca/statute/wic/15836
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15838
+    name: us-ca/statute/wic/15838
+    layer: state
+    citation_path: us-ca/statute/wic/15838
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15839
+    name: us-ca/statute/wic/15839
+    layer: state
+    citation_path: us-ca/statute/wic/15839
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15840
+    name: us-ca/statute/wic/15840
+    layer: state
+    citation_path: us-ca/statute/wic/15840
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15841
+    name: us-ca/statute/wic/15841
+    layer: state
+    citation_path: us-ca/statute/wic/15841
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15842
+    name: us-ca/statute/wic/15842
+    layer: state
+    citation_path: us-ca/statute/wic/15842
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15844
+    name: us-ca/statute/wic/15844
+    layer: state
+    citation_path: us-ca/statute/wic/15844
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15846
+    name: us-ca/statute/wic/15846
+    layer: state
+    citation_path: us-ca/statute/wic/15846
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15847
+    name: us-ca/statute/wic/15847
+    layer: state
+    citation_path: us-ca/statute/wic/15847
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15847.3
+    name: us-ca/statute/wic/15847.3
+    layer: state
+    citation_path: us-ca/statute/wic/15847.3
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15847.5
+    name: us-ca/statute/wic/15847.5
+    layer: state
+    citation_path: us-ca/statute/wic/15847.5
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15847.7
+    name: us-ca/statute/wic/15847.7
+    layer: state
+    citation_path: us-ca/statute/wic/15847.7
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15848
+    name: us-ca/statute/wic/15848
+    layer: state
+    citation_path: us-ca/statute/wic/15848
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15848.5
+    name: us-ca/statute/wic/15848.5
+    layer: state
+    citation_path: us-ca/statute/wic/15848.5
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15849
+    name: us-ca/statute/wic/15849
+    layer: state
+    citation_path: us-ca/statute/wic/15849
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15850
+    name: us-ca/statute/wic/15850
+    layer: state
+    citation_path: us-ca/statute/wic/15850
+    source_url: null
+    part: Income
     sources:
     - screener
     scope: in
@@ -18308,7 +19289,7 @@ layers:
     layer: state
     citation_path: us-ca/statute/wic/15850.1
     source_url: null
-    part: Other
+    part: Income
     sources:
     - screener
     scope: in
@@ -18317,23 +19298,131 @@ layers:
     layer: state
     citation_path: us-ca/statute/wic/15850.5
     source_url: null
-    part: Other
+    part: Income
     sources:
     - screener
     scope: in
-  - key: us-ca/statute/wic/node-16.7.2
-    name: us-ca/statute/wic/node-16.7.2
+  - key: us-ca/statute/wic/15852
+    name: us-ca/statute/wic/15852
     layer: state
-    citation_path: us-ca/statute/wic/node-16.7.2
+    citation_path: us-ca/statute/wic/15852
     source_url: null
-    part: Household and eligibility
+    part: Income
     sources:
     - screener
     scope: in
-  - key: us-ca/statute/wic/node-16.7.3
-    name: us-ca/statute/wic/node-16.7.3
+  - key: us-ca/statute/wic/15853
+    name: us-ca/statute/wic/15853
     layer: state
-    citation_path: us-ca/statute/wic/node-16.7.3
+    citation_path: us-ca/statute/wic/15853
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15854
+    name: us-ca/statute/wic/15854
+    layer: state
+    citation_path: us-ca/statute/wic/15854
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15854.5
+    name: us-ca/statute/wic/15854.5
+    layer: state
+    citation_path: us-ca/statute/wic/15854.5
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15855
+    name: us-ca/statute/wic/15855
+    layer: state
+    citation_path: us-ca/statute/wic/15855
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15856
+    name: us-ca/statute/wic/15856
+    layer: state
+    citation_path: us-ca/statute/wic/15856
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15857
+    name: us-ca/statute/wic/15857
+    layer: state
+    citation_path: us-ca/statute/wic/15857
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15858
+    name: us-ca/statute/wic/15858
+    layer: state
+    citation_path: us-ca/statute/wic/15858
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15859
+    name: us-ca/statute/wic/15859
+    layer: state
+    citation_path: us-ca/statute/wic/15859
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15860
+    name: us-ca/statute/wic/15860
+    layer: state
+    citation_path: us-ca/statute/wic/15860
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15861
+    name: us-ca/statute/wic/15861
+    layer: state
+    citation_path: us-ca/statute/wic/15861
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15862
+    name: us-ca/statute/wic/15862
+    layer: state
+    citation_path: us-ca/statute/wic/15862
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15863
+    name: us-ca/statute/wic/15863
+    layer: state
+    citation_path: us-ca/statute/wic/15863
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/wic/15864
+    name: us-ca/statute/wic/15864
+    layer: state
+    citation_path: us-ca/statute/wic/15864
     source_url: null
     part: Income
     sources:
@@ -18349,16 +19438,16 @@ layers:
     manifest: manifests/us-ca-health-w6-manual.yaml
     scope: in
     part: Other
-  - key: us-ca/regulation/10-ccr/2699.200
-    name: 10 CCR § 2699.200. Basis of Eligibility.
+  - key: us-ca/policy/cms/medicaid-state-plan/spa/ca-22-0030/approval-document
+    name: 'California Medicaid SPA CA-22-0030: Approval Document'
     layer: state
-    citation_path: us-ca/regulation/10-ccr/2699.200
-    source_url: https://govt.westlaw.com/calregs/Document/IEC9BE2315C2F11EC9C68000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default)
+    citation_path: us-ca/policy/cms/medicaid-state-plan/spa/ca-22-0030/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/CA-22-0030.pdf
     sources:
-    - manifests/us-ca-medicaid-ccr-sections.yaml
-    manifest: manifests/us-ca-medicaid-ccr-sections.yaml
+    - manifests/us-ca-hhapi-partner-gaps-policy-2026-12-18.yaml
+    manifest: manifests/us-ca-hhapi-partner-gaps-policy-2026-12-18.yaml
     scope: in
-    part: Household and eligibility
+    part: Other
   - key: us-ca/policy/cms/magi-verification-plan/california-verification-plan-final
     name: California MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -19375,6 +20464,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-co/policy/cms/medicaid-state-plan/spa/co-22-0009/approval-document
+    name: 'Colorado Medicaid SPA CO-22-0009: Approval Document'
+    layer: state
+    citation_path: us-co/policy/cms/medicaid-state-plan/spa/co-22-0009/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/CO-22-0009.pdf
+    sources:
+    - manifests/us-co-hhapi-partner-gaps-policy-2026-12-18.yaml
+    manifest: manifests/us-co-hhapi-partner-gaps-policy-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-co/policy/cms/magi-verification-plan/colorado-verification-plan-template-final
     name: Colorado MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -19970,6 +21069,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ct/policy/cms/medicaid-state-plan/spa/ct-22-0016/approval-document
+    name: CT state plan amendment CT-22-0016 (CMS approval package)
+    layer: state
+    citation_path: us-ct/policy/cms/medicaid-state-plan/spa/ct-22-0016/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/CT-22-0016.pdf
+    sources:
+    - manifests/us-ct-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ct-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ct/manual/dss/medicaid/0100
     name: 'Connecticut Department of Social Services Uniform Policy Manual: 0100 Purpose and Scope'
     layer: state
@@ -38377,6 +39486,16 @@ layers:
     manifest: manifests/us-de-dssm-13000.yaml
     scope: in
     part: Benefit amount
+  - key: us-de/policy/cms/medicaid-state-plan/spa/de-22-0011/approval-document
+    name: DE state plan amendment DE-22-0011 (CMS approval package)
+    layer: state
+    citation_path: us-de/policy/cms/medicaid-state-plan/spa/de-22-0011/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/DE-22-0011.pdf
+    sources:
+    - manifests/us-de-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-de-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-de/manual/dss/medicaid/dssm-14000
     name: 'Delaware Administrative Code Title 16 DSSM 14000: 14000 Medicaid General Eligibility Requirements'
     layer: state
@@ -38981,6 +40100,16 @@ layers:
     manifest: manifests/us-de-msp-income-standards-2026.yaml
     scope: in
     part: Income
+  - key: us-de/guidance/dmma/dhcp
+    name: Delaware Healthy Children Program (DHCP), Division of Medicaid and Medical Assistance
+    layer: state
+    citation_path: us-de/guidance/dmma/dhcp
+    source_url: https://dhss.delaware.gov/dmma/home/services/dhcp/
+    sources:
+    - manifests/us-de-tier1-core-programs-guidance-2026-12-20.yaml
+    manifest: manifests/us-de-tier1-core-programs-guidance-2026-12-20.yaml
+    scope: in
+    part: Other
 - jurisdiction: us-dc
   screener:
   - key: us-dc/guidance/hbx/proposed-extension-loss-of-medicaid-sep-2025-11
@@ -39009,6 +40138,16 @@ layers:
     - screener
     - manifests/us-dc-health-w6-guidance.yaml
     scope: in
+  - key: us-dc/policy/cms/medicaid-state-plan/spa/dc-22-0001/approval-document
+    name: DC state plan amendment DC-22-0001 (CMS approval package)
+    layer: state
+    citation_path: us-dc/policy/cms/medicaid-state-plan/spa/dc-22-0001/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/DC-22-0001.pdf
+    sources:
+    - manifests/us-dc-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-dc-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-dc/manual/dhcf/medicaid/29-9500
     name: DCMR 29-9500 GENERAL PROVISIONS
     layer: state
@@ -40107,6 +41246,16 @@ layers:
     manifest: manifests/us-ga-health-w6-guidance.yaml
     scope: in
     part: Other
+  - key: us-ga/policy/cms/medicaid-state-plan/spa/ga-22-005/approval-document
+    name: GA state plan amendment GA-22-005 (CMS approval package)
+    layer: state
+    citation_path: us-ga/policy/cms/medicaid-state-plan/spa/ga-22-005/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/GA-22-005.pdf
+    sources:
+    - manifests/us-ga-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ga-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ga/manual/dfcs/medicaid/2000
     name: 'Georgia Medicaid Policy Manual: 2000 General Program Overview'
     layer: state
@@ -42954,6 +44103,16 @@ layers:
     - screener
     - manifests/us-hi-medicaid-eligibility-manual.yaml
     scope: in
+  - key: us-hi/policy/cms/medicaid-state-plan/spa/hi-22-0008/approval-document
+    name: HI state plan amendment HI-22-0008 (CMS approval package)
+    layer: state
+    citation_path: us-hi/policy/cms/medicaid-state-plan/spa/hi-22-0008/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/HI-22-0008.pdf
+    sources:
+    - manifests/us-hi-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-hi-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-hi/regulation/har/17/1700-1
     name: HAR Title 17 Chapter 17-1700.1 Definitions
     layer: state
@@ -43758,6 +44917,26 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-id/guidance/dhw/medicaid-program-income-limits
+    name: 'Idaho Department of Health and Welfare: medicaid-program-income-limits'
+    layer: state
+    citation_path: us-id/guidance/dhw/medicaid-program-income-limits
+    source_url: https://healthandwelfare.idaho.gov/medicaid-program-income-limits
+    sources:
+    - manifests/us-id-hhapi-allstates-guidance-2026-12-18.yaml
+    manifest: manifests/us-id-hhapi-allstates-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-id/policy/cms/medicaid-state-plan/spa/id-18-0002/approval-document
+    name: ID state plan amendment ID-18-0002 (CMS approval package)
+    layer: state
+    citation_path: us-id/policy/cms/medicaid-state-plan/spa/id-18-0002/approval-document
+    source_url: https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/ID/ID-18-0002.pdf
+    sources:
+    - manifests/us-id-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-id-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-id/policy/cms/1115-service-authority/behavioral-health-transformation
     name: 'Idaho section 1115 demonstration "Idaho Behavioral Health Transformation": CMS amended and restated approval,
       waiver and expenditure authorities and special terms and conditions (2024-03-29)'
@@ -43789,16 +44968,6 @@ layers:
     sources:
     - manifests/us-id-medicaid-1115-service-authority.yaml
     manifest: manifests/us-id-medicaid-1115-service-authority.yaml
-    scope: in
-    part: Other
-  - key: us-id/policy/dhw/medicaid/program-income-limits
-    name: 'Idaho Department of Health and Welfare: Medicaid Program Income Limits (2026)'
-    layer: state
-    citation_path: us-id/policy/dhw/medicaid/program-income-limits
-    source_url: https://healthandwelfare.idaho.gov/medicaid-program-income-limits
-    sources:
-    - manifests/us-id-medicaid-income-table.yaml
-    manifest: manifests/us-id-medicaid-income-table.yaml
     scope: in
     part: Other
   - key: us-id/policy/cms/magi-verification-plan/idaho-verification-plan-template-final
@@ -45076,6 +46245,16 @@ layers:
     manifest: manifests/us-in-health-w6-guidance.yaml
     scope: in
     part: Household and eligibility
+  - key: us-in/policy/cms/medicaid-state-plan/spa/in-22-0001/approval-document
+    name: IN state plan amendment IN-22-0001 (CMS approval package)
+    layer: state
+    citation_path: us-in/policy/cms/medicaid-state-plan/spa/in-22-0001/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/IN-22-0001.pdf
+    sources:
+    - manifests/us-in-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-in-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-in/manual/fssa/medicaid/ihcppm-chapter-1000
     name: 'Indiana Health Coverage Program Policy Manual (IHCPPM): Chapter 1000 Introduction to IHCPPM'
     layer: state
@@ -45820,6 +46999,26 @@ layers:
     - screener
     - manifests/us-ia-health-w6-regulation.yaml
     scope: in
+  - key: us-ia/policy/cms/medicaid-state-plan/spa/ia-25-0018/approval-document
+    name: IA state plan amendment IA-25-0018 (CMS approval package)
+    layer: state
+    citation_path: us-ia/policy/cms/medicaid-state-plan/spa/ia-25-0018/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/IA-25-0018.pdf
+    sources:
+    - manifests/us-ia-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ia-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-ia/policy/cms/medicaid-state-plan/spa/ia-25-0019/approval-document
+    name: IA state plan amendment IA-25-0019 (CMS approval package)
+    layer: state
+    citation_path: us-ia/policy/cms/medicaid-state-plan/spa/ia-25-0019/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/IA-25-0019.pdf
+    sources:
+    - manifests/us-ia-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ia-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ia/manual/hhs/medicaid/employees-manual-8-a
     name: 'Iowa HHS Employees'' Manual, Title 8 Medicaid: Chapter 8-A Administration'
     layer: state
@@ -46582,6 +47781,36 @@ layers:
     sources:
     - manifests/us-ks-health-w6-guidance.yaml
     manifest: manifests/us-ks-health-w6-guidance.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-ks/policy/cms/medicaid-state-plan/spa/ks-22-0015/approval-document
+    name: KS state plan amendment KS-22-0015 (CMS approval package)
+    layer: state
+    citation_path: us-ks/policy/cms/medicaid-state-plan/spa/ks-22-0015/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/KS-22-0015.pdf
+    sources:
+    - manifests/us-ks-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ks-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-ks/policy/cms/medicaid-state-plan/spa/ks-22-0016/approval-document
+    name: KS state plan amendment KS-22-0016 (CMS approval package)
+    layer: state
+    citation_path: us-ks/policy/cms/medicaid-state-plan/spa/ks-22-0016/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/KS-22-0016.pdf
+    sources:
+    - manifests/us-ks-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ks-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-ks/policy/cms/medicaid-state-plan/spa/ks-25-0019/approval-document
+    name: KS state plan amendment KS-25-0019 (CMS approval package)
+    layer: state
+    citation_path: us-ks/policy/cms/medicaid-state-plan/spa/ks-25-0019/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/KS-25-0019.pdf
+    sources:
+    - manifests/us-ks-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ks-hhapi-allstates-policy-2026-12-18.yaml
     scope: in
     part: Household and eligibility
   - key: us-ks/manual/dcf/keesm/keesm5720
@@ -48184,6 +49413,16 @@ layers:
 - jurisdiction: us-ky
   screener: []
   full:
+  - key: us-ky/policy/cms/medicaid-state-plan/spa/ky-22-0002/approval-document
+    name: KY state plan amendment KY-22-0002 (CMS approval package)
+    layer: state
+    citation_path: us-ky/policy/cms/medicaid-state-plan/spa/ky-22-0002/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/KY-22-0002.pdf
+    sources:
+    - manifests/us-ky-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ky-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ky/policy/cms/1115-stc/teamky
     name: 'Kentucky section 1115 demonstration "TEAMKY (formerly KY HEALTH)": CMS approval document and special
       terms and conditions (2025-03-20)'
@@ -48555,6 +49794,16 @@ layers:
     manifest: manifests/us-la-benefits-w6-policy.yaml
     scope: in
     part: Other
+  - key: us-la/policy/cms/medicaid-state-plan/spa/la-22-0009/approval-document
+    name: LA state plan amendment LA-22-0009 (CMS approval package)
+    layer: state
+    citation_path: us-la/policy/cms/medicaid-state-plan/spa/la-22-0009/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/LA-22-0009.pdf
+    sources:
+    - manifests/us-la-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-la-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-la/manual/ldh/medicaid/preface-explanatory-notes
     name: 'Louisiana Medicaid Eligibility Manual (LDH): Preface / Explanatory Notes'
     layer: state
@@ -50096,6 +51345,16 @@ layers:
 - jurisdiction: us-me
   screener: []
   full:
+  - key: us-me/policy/cms/medicaid-state-plan/spa/me-22-0016/approval-document
+    name: ME state plan amendment ME-22-0016 (CMS approval package)
+    layer: state
+    citation_path: us-me/policy/cms/medicaid-state-plan/spa/me-22-0016/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/ME-22-0016.pdf
+    sources:
+    - manifests/us-me-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-me-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-me/regulation/dhhs/ofi/chapter-332/part-1
     name: 'Maine 10-144 C.M.R. Chapter 332 MaineCare Eligibility Manual, Part 1: General Information'
     layer: state
@@ -50693,6 +51952,16 @@ layers:
 - jurisdiction: us-md
   screener: []
   full:
+  - key: us-md/policy/cms/medicaid-state-plan/spa/md-22-0014/approval-document
+    name: MD state plan amendment MD-22-0014 (CMS approval package)
+    layer: state
+    citation_path: us-md/policy/cms/medicaid-state-plan/spa/md-22-0014/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/MD-22-0014.pdf
+    sources:
+    - manifests/us-md-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-md-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-md/manual/mdh/medicaid/beginning-of-manual
     name: 'Maryland Medical Assistance Eligibility Manual: Beginning of Manual'
     layer: state
@@ -51672,6 +52941,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ma/policy/cms/medicaid-state-plan/spa/ma-22-0014/approval-document
+    name: 'Massachusetts Medicaid SPA MA-22-0014: Approval Document'
+    layer: state
+    citation_path: us-ma/policy/cms/medicaid-state-plan/spa/ma-22-0014/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/MA-22-0014.pdf
+    sources:
+    - manifests/us-ma-hhapi-partner-gaps-policy-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-partner-gaps-policy-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-ma/manual/eohhs/medicaid/130-cmr-501
     name: 'MassHealth Member Regulations: 130 CMR 501.000 General Policies'
     layer: state
@@ -52441,6 +53720,16 @@ layers:
     manifest: manifests/us-mi-bridges-manual.yaml
     scope: in
     part: Household and eligibility
+  - key: us-mi/policy/cms/medicaid-state-plan/spa/mi-22-0100/approval-document
+    name: MI state plan amendment MI-22-0100 (CMS approval package)
+    layer: state
+    citation_path: us-mi/policy/cms/medicaid-state-plan/spa/mi-22-0100/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2022-04/MI-22-0100.pdf
+    sources:
+    - manifests/us-mi-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-mi-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-mi/policy/cms/magi-verification-plan/michigan-medicaid-and-chip-verification-plan
     name: Michigan MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -53023,6 +54312,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-mn/policy/cms/medicaid-state-plan/spa/mn-22-0008/approval-document
+    name: MN state plan amendment MN-22-0008 (CMS approval package)
+    layer: state
+    citation_path: us-mn/policy/cms/medicaid-state-plan/spa/mn-22-0008/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2022-06/MN-22-0008.pdf
+    sources:
+    - manifests/us-mn-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-mn-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-mn/manual/dhs/medicaid/1
     name: 'Minnesota Health Care Programs Eligibility Policy Manual (EPM): 1 Minnesota Health Care Programs (MHCP)'
     layer: state
@@ -57429,6 +58728,26 @@ layers:
     - screener
     - manifests/us-ms-health-w6-regulation.yaml
     scope: in
+  - key: us-ms/policy/cms/medicaid-state-plan/spa/ms-23-0015/approval-document
+    name: MS state plan amendment MS-23-0015 (CMS approval package)
+    layer: state
+    citation_path: us-ms/policy/cms/medicaid-state-plan/spa/ms-23-0015/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2023-12/MS-23-0015.pdf
+    sources:
+    - manifests/us-ms-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ms-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-ms/regulation/admin-code/00000226c
+    name: 'Mississippi Administrative Code Title 23: Division of Medicaid, Part 103: Resources'
+    layer: state
+    citation_path: us-ms/regulation/admin-code/00000226c
+    source_url: https://www.sos.ms.gov/adminsearch/ACCode/00000226c.pdf
+    sources:
+    - manifests/us-ms-hhapi-ms-regulation-2026-12-19.yaml
+    manifest: manifests/us-ms-hhapi-ms-regulation-2026-12-19.yaml
+    scope: in
+    part: Assets
   - key: us-ms/manual/dom/medicaid/chapter-100
     name: 'Mississippi Division of Medicaid Eligibility Policy and Procedures Manual: Chapter 100 – General Provisions'
     layer: state
@@ -58276,11 +59595,10 @@ layers:
     - path: us-mo/manual/dss/medicaid/mhabd/0805-000-00/0805-015-00/0805-015-45-income-maximum
       references: 1
       part: Household and eligibility
-  - key: us-mo/manual/dss/medicaid/mhabd/appendix-j
-    name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix J – Eligibility Standards
-      for Non-MAGI Programs'
+  - key: us-mo/manual/dss/mhabd-appendix-j
+    name: 'Missouri Department of Social Services: mhabd-appendix-j.pdf'
     layer: state
-    citation_path: us-mo/manual/dss/medicaid/mhabd/appendix-j
+    citation_path: us-mo/manual/dss/mhabd-appendix-j
     source_url: null
     sources:
     - policyengine-references
@@ -58289,7 +59607,7 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-mo/manual/dss/medicaid/mhabd/appendix-j
+    - path: us-mo/manual/dss/mhabd-appendix-j
       references: 1
       part: Household and eligibility
   full:
@@ -58422,17 +59740,45 @@ layers:
     - screener
     - manifests/us-mo-medicaid-eligibility-manual.yaml
     scope: in
-  - key: us-mo/manual/dss/medicaid/mhabd/appendix-j
-    name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix J – Eligibility Standards
-      for Non-MAGI Programs'
+  - key: us-mo/manual/dss/mhabd-appendix-j
+    name: 'Missouri Department of Social Services: mhabd-appendix-j.pdf'
     layer: state
-    citation_path: us-mo/manual/dss/medicaid/mhabd/appendix-j
+    citation_path: us-mo/manual/dss/mhabd-appendix-j
     source_url: null
     part: Household and eligibility
     sources:
     - screener
-    - manifests/us-mo-medicaid-eligibility-manual.yaml
     scope: in
+  - key: us-mo/guidance/dhss/medicaid-resource-limitspenddown-amount
+    name: 'Missouri Department of Health and Senior Services: medicaid-resource-limitspenddown-amount'
+    layer: state
+    citation_path: us-mo/guidance/dhss/medicaid-resource-limitspenddown-amount
+    source_url: https://health.mo.gov/care-providing/long-term-care/medicaid-resource-limitspenddown-amount
+    sources:
+    - manifests/us-mo-hhapi-allstates-guidance-2026-12-18.yaml
+    manifest: manifests/us-mo-hhapi-allstates-guidance-2026-12-18.yaml
+    scope: in
+    part: Assets
+  - key: us-mo/guidance/dhss/medicaid-spend-down-limit-changes
+    name: 'Missouri Department of Health and Senior Services: medicaid-spend-down-limit-changes'
+    layer: state
+    citation_path: us-mo/guidance/dhss/medicaid-spend-down-limit-changes
+    source_url: https://health.mo.gov/care-providing/long-term-care/medicaid-spend-down-limit-changes
+    sources:
+    - manifests/us-mo-hhapi-allstates-guidance-2026-12-18.yaml
+    manifest: manifests/us-mo-hhapi-allstates-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-mo/policy/cms/medicaid-state-plan/spa/mo-23-0022/approval-document
+    name: MO state plan amendment MO-23-0022 (CMS approval package)
+    layer: state
+    citation_path: us-mo/policy/cms/medicaid-state-plan/spa/mo-23-0022/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2023-11/MO-23-0022.pdf
+    sources:
+    - manifests/us-mo-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-mo-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-mo/manual/dss/medicaid/magi
     name: Missouri Family MO HealthNet (MAGI) Manual
     layer: state
@@ -63946,6 +65292,17 @@ layers:
     manifest: manifests/us-mo-medicaid-eligibility-manual.yaml
     scope: in
     part: Deductions
+  - key: us-mo/manual/dss/medicaid/mhabd/appendix-j
+    name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix J – Eligibility Standards
+      for Non-MAGI Programs'
+    layer: state
+    citation_path: us-mo/manual/dss/medicaid/mhabd/appendix-j
+    source_url: https://dssmanuals.mo.gov/wp-content/uploads/2022/07/mhabd-appendix-j.pdf
+    sources:
+    - manifests/us-mo-medicaid-eligibility-manual.yaml
+    manifest: manifests/us-mo-medicaid-eligibility-manual.yaml
+    scope: in
+    part: Benefit amount
   - key: us-mo/manual/dss/medicaid/mhabd/appendix-k
     name: 'Missouri MO HealthNet for the Aged, Blind, and Disabled (MHABD) Manual: Appendix K – MO HealthNet Eligibility
       for Non-MAGI Programs'
@@ -64409,6 +65766,16 @@ layers:
     - screener
     - manifests/us-mt-medicaid-eligibility-manual.yaml
     scope: in
+  - key: us-mt/policy/cms/medicaid-state-plan/spa/mt-23-0018/approval-document
+    name: MT state plan amendment MT-23-0018 (CMS approval package)
+    layer: state
+    citation_path: us-mt/policy/cms/medicaid-state-plan/spa/mt-23-0018/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2023-10/MT-23-0018.pdf
+    sources:
+    - manifests/us-mt-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-mt-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-mt/policy/cms/1115-stc/plan-first
     name: 'Montana section 1115 demonstration "Montana Plan First": CMS approval document and special terms and
       conditions (2019-03-29)'
@@ -66417,6 +67784,16 @@ layers:
 - jurisdiction: us-ne
   screener: []
   full:
+  - key: us-ne/policy/cms/medicaid-state-plan/spa/ne-24-0003/approval-document
+    name: NE state plan amendment NE-24-0003 (CMS approval package)
+    layer: state
+    citation_path: us-ne/policy/cms/medicaid-state-plan/spa/ne-24-0003/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2023-12/NE-24-0003.pdf
+    sources:
+    - manifests/us-ne-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ne-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ne/regulation/title-477/chapter-1
     name: 'Nebraska Title 477 NAC Chapter 1: General Definitions'
     layer: state
@@ -68294,6 +69671,16 @@ layers:
     manifest: manifests/us-nv-eligibility-payments-manual.yaml
     scope: in
     part: Benefit amount
+  - key: us-nv/policy/cms/medicaid-state-plan/spa/nv-23-0033/approval-document
+    name: NV state plan amendment NV-23-0033 (CMS approval package)
+    layer: state
+    citation_path: us-nv/policy/cms/medicaid-state-plan/spa/nv-23-0033/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2024-05/NV-23-0033_0.pdf
+    sources:
+    - manifests/us-nv-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-nv-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-nv/manual/dss/medicaid/table-of-contents
     name: 'Nevada Medical Assistance Manual (MAM): Table of Contents'
     layer: state
@@ -69125,6 +70512,16 @@ layers:
     - screener
     - manifests/us-nh-medicaid-state-plan.yaml
     scope: in
+  - key: us-nh/policy/cms/medicaid-state-plan/spa/nh-23-0005/approval-document
+    name: NH state plan amendment NH-23-0005 (CMS approval package)
+    layer: state
+    citation_path: us-nh/policy/cms/medicaid-state-plan/spa/nh-23-0005/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2023-11/NH-23-0005.pdf
+    sources:
+    - manifests/us-nh-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-nh-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-nh/manual/dhhs/mam/introduction-mam
     name: 'New Hampshire DHHS Medical Assistance Manual (MAM): Introduction'
     layer: state
@@ -75741,6 +77138,16 @@ layers:
 - jurisdiction: us-nj
   screener: []
   full:
+  - key: us-nj/policy/cms/medicaid-state-plan/spa/nj-13-0018-mc1/approval-document
+    name: NJ state plan amendment NJ-13-0018-MC1 (CMS approval package)
+    layer: state
+    citation_path: us-nj/policy/cms/medicaid-state-plan/spa/nj-13-0018-mc1/approval-document
+    source_url: https://www.medicaid.gov/CHIP/Downloads/NJ/NJ-13-0018-MC1.pdf
+    sources:
+    - manifests/us-nj-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-nj-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-nj/manual/dhs/medicaid/njac-10-69
     name: 'New Jersey Medicaid Eligibility Manuals: N.J.A.C. 10:69 AFDC-Related Medicaid'
     layer: state
@@ -76330,6 +77737,16 @@ layers:
 - jurisdiction: us-nm
   screener: []
   full:
+  - key: us-nm/policy/cms/medicaid-state-plan/spa/nm-22-0013/approval-document
+    name: NM state plan amendment NM-22-0013 (CMS approval package)
+    layer: state
+    citation_path: us-nm/policy/cms/medicaid-state-plan/spa/nm-22-0013/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/NM-22-0013.pdf
+    sources:
+    - manifests/us-nm-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-nm-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-nm/manual/hca/medicaid/8-291-400
     name: 'New Mexico Medical Assistance Program Manual (NMAC Title 8, Chapters 200-299): 8.291.400 NMAC'
     layer: state
@@ -77539,6 +78956,16 @@ layers:
 - jurisdiction: us-ny
   screener: []
   full:
+  - key: us-ny/policy/cms/medicaid-state-plan/spa/ny-23-0006/approval-document
+    name: NY state plan amendment NY-23-0006 (CMS approval package)
+    layer: state
+    citation_path: us-ny/policy/cms/medicaid-state-plan/spa/ny-23-0006/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/NY-23-0006.pdf
+    sources:
+    - manifests/us-ny-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ny-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ny/manual/doh/medicaid/introduction
     name: 'New York Medicaid Reference Guide: Introduction to the Medicaid Reference Guide and Instructions for
       Use'
@@ -78256,6 +79683,16 @@ layers:
 - jurisdiction: us-nc
   screener: []
   full:
+  - key: us-nc/policy/cms/medicaid-state-plan/spa/nc-22-0012/approval-document
+    name: 'North Carolina Medicaid SPA NC-22-0012: Approval Document'
+    layer: state
+    citation_path: us-nc/policy/cms/medicaid-state-plan/spa/nc-22-0012/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/NC-22-0012.pdf
+    sources:
+    - manifests/us-nc-hhapi-partner-gaps-policy-2026-12-18.yaml
+    manifest: manifests/us-nc-hhapi-partner-gaps-policy-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-nc/manual/dhb/medicaid/abd-adult-medicaid-table-of-contents
     name: 'North Carolina Aged, Blind and Disabled Medicaid Manual: ADULT MEDICAID TABLE OF CONTENTS'
     layer: state
@@ -80317,6 +81754,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-nd/policy/cms/medicaid-state-plan/spa/nd-22-0025/approval-document
+    name: ND state plan amendment ND-22-0025 (CMS approval package)
+    layer: state
+    citation_path: us-nd/policy/cms/medicaid-state-plan/spa/nd-22-0025/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/ND-22-0025.pdf
+    sources:
+    - manifests/us-nd-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-nd-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-nd/manual/hhs/medicaid/510-05-05
     name: Definitions 510-05-05
     layer: state
@@ -82667,6 +84114,16 @@ layers:
     - screener
     - manifests/us-oh-medicaid-eligibility-manual.yaml
     scope: in
+  - key: us-oh/policy/cms/medicaid-state-plan/spa/oh-22-0018/approval-document
+    name: OH state plan amendment OH-22-0018 (CMS approval package)
+    layer: state
+    citation_path: us-oh/policy/cms/medicaid-state-plan/spa/oh-22-0018/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/OH-22-0018.pdf
+    sources:
+    - manifests/us-oh-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-oh-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-oh/manual/odm/medicaid/5160-1-1-01
     name: 'OAC 5160:1-1-01 Medicaid: definitions.'
     layer: state
@@ -84862,6 +86319,16 @@ layers:
 - jurisdiction: us-ok
   screener: []
   full:
+  - key: us-ok/policy/cms/medicaid-state-plan/spa/ok-22-0042/approval-document
+    name: OK state plan amendment OK-22-0042 (CMS approval package)
+    layer: state
+    citation_path: us-ok/policy/cms/medicaid-state-plan/spa/ok-22-0042/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/OK-22-0042.pdf
+    sources:
+    - manifests/us-ok-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ok-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ok/manual/ohca/medicaid/317-35-1-1
     name: OAC 317:35-1-1. Purpose
     layer: state
@@ -88964,6 +90431,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-or/policy/cms/medicaid-state-plan/spa/or-22-0008/approval-document
+    name: OR state plan amendment OR-22-0008 (CMS approval package)
+    layer: state
+    citation_path: us-or/policy/cms/medicaid-state-plan/spa/or-22-0008/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/OR-22-0008.pdf
+    sources:
+    - manifests/us-or-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-or-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-or/policy/cms/magi-verification-plan/oregon-verification-plan-template-final
     name: Oregon MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -89240,6 +90717,16 @@ layers:
 - jurisdiction: us-pa
   screener: []
   full:
+  - key: us-pa/policy/cms/medicaid-state-plan/spa/pa-22-0016/approval-document
+    name: PA state plan amendment PA-22-0016 (CMS approval package)
+    layer: state
+    citation_path: us-pa/policy/cms/medicaid-state-plan/spa/pa-22-0016/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/PA-22-0016.pdf
+    sources:
+    - manifests/us-pa-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-pa-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-pa/policy/cms/1115-stc/former-foster-care-youth-sud
     name: 'Pennsylvania section 1115 demonstration "Pennsylvania Medicaid Coverage Former Foster Care Youth From
       a Different State & SUD Demonstration": CMS approval document and special terms and conditions (2024-11-14)'
@@ -94531,6 +96018,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-sc/policy/cms/medicaid-state-plan/spa/sc-22-0004/approval-document
+    name: Medicaid SPA SC-22-0004
+    layer: state
+    citation_path: us-sc/policy/cms/medicaid-state-plan/spa/sc-22-0004/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2022-05/SC%2022-0004.pdf
+    sources:
+    - manifests/us-sc-hhapi-partner-gaps-federal-policy-2026-12-18.yaml
+    manifest: manifests/us-sc-hhapi-partner-gaps-federal-policy-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-sc/manual/scdhhs/medicaid/section-100
     name: 'South Carolina Medicaid Policy and Procedures Manual (MPPM): Section 100 General Information'
     layer: state
@@ -95086,6 +96583,16 @@ layers:
 - jurisdiction: us-sd
   screener: []
   full:
+  - key: us-sd/policy/cms/medicaid-state-plan/spa/sd-23-0008/approval-document
+    name: SD state plan amendment SD-23-0008 (CMS approval package)
+    layer: state
+    citation_path: us-sd/policy/cms/medicaid-state-plan/spa/sd-23-0008/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2023-06/SD-23-0008_0.pdf
+    sources:
+    - manifests/us-sd-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-sd-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-sd/policy/cms/1115-stc/former-foster-care-youth
     name: 'South Dakota section 1115 demonstration "South Dakota Former Foster Care Youth Demonstration": CMS approval
       document and special terms and conditions (2023-10-30)'
@@ -96843,6 +98350,17 @@ layers:
     - screener
     - manifests/us-tx-medicaid-eligibility-manual.yaml
     scope: in
+  - key: us-tx/policy/cms/medicaid-state-plan/spa/tx-23-0028/approval-document
+    name: Medicaid SPA TX-23-0028
+    layer: state
+    citation_path: us-tx/policy/cms/medicaid-state-plan/spa/tx-23-0028/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2024-01/TX-23-0028_0.pdf
+    sources:
+    - manifests/us-tx-hhapi-partner-gaps-federal-policy-2026-12-18.yaml
+    - manifests/us-tx-medicaid-state-plan.yaml
+    manifest: manifests/us-tx-hhapi-partner-gaps-federal-policy-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-tx/manual/hhsc/medicaid/mepd-a-1000
     name: 'Medicaid for the Elderly and People with Disabilities Handbook: A-1000, General Information'
     layer: state
@@ -104219,16 +105737,6 @@ layers:
     manifest: manifests/us-tx-medicaid-state-plan.yaml
     scope: in
     part: Other
-  - key: us-tx/policy/cms/medicaid-state-plan/spa/tx-23-0028/approval-document
-    name: 'Texas Medicaid SPA TX-23-0028: Approval Document (approved January 17, 2024, effective March 1, 2024)'
-    layer: state
-    citation_path: us-tx/policy/cms/medicaid-state-plan/spa/tx-23-0028/approval-document
-    source_url: https://www.medicaid.gov/medicaid/spa/downloads/TX-23-0028.pdf
-    sources:
-    - manifests/us-tx-medicaid-state-plan.yaml
-    manifest: manifests/us-tx-medicaid-state-plan.yaml
-    scope: in
-    part: Other
   - key: us-tx/policy/cms/medicaid-state-plan/spa/tx-21-0048/approval-document
     name: 'Texas Medicaid SPA TX-21-0048: Approval Document (approved December 14, 2021, effective September 1,
       2021)'
@@ -104474,6 +105982,38 @@ layers:
 - jurisdiction: us-ut
   screener: []
   full:
+  - key: us-ut/policy/cms/section-1115/medicaid-reform-appvl-11132025
+    name: 'CMS section 1115 demonstration document (UT): ut-medicaid-reform-appvl-11132025'
+    layer: state
+    citation_path: us-ut/policy/cms/section-1115/medicaid-reform-appvl-11132025
+    source_url: https://www.medicaid.gov/medicaid/section-1115-demonstrations/downloads/ut-medicaid-reform-appvl-11132025.pdf
+    sources:
+    - manifests/us-ut-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-ut-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-ut/policy/cms/medicaid-state-plan/spa/ut-23-0017/approval-document
+    name: UT state plan amendment UT-23-0017 (CMS approval package)
+    layer: state
+    citation_path: us-ut/policy/cms/medicaid-state-plan/spa/ut-23-0017/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2024-03/UT-23-0017.pdf
+    sources:
+    - manifests/us-ut-hhapi-allstates-policy-2026-12-18.yaml
+    - manifests/us-ut-medicaid-state-plan.yaml
+    manifest: manifests/us-ut-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-ut/regulation/admin-rules/r414/304/9
+    name: 'Utah Administrative Code R414-304-9: Aged, Blind and Disabled Non-Institutional Medicaid and Medically
+      Needy Family, Pregnant Woman and Child Non-Institutional Medicaid Income Deductions'
+    layer: state
+    citation_path: us-ut/regulation/admin-rules/r414/304/9
+    source_url: https://adminrules.utah.gov/Rule/975/51/7246/undefined
+    sources:
+    - manifests/us-ut-hhapi-ut-regulation-2026-12-19.yaml
+    manifest: manifests/us-ut-hhapi-ut-regulation-2026-12-19.yaml
+    scope: in
+    part: Deductions
   - key: us-ut/manual/dws/eligibility-manual/600-issuances-and-payments-630-4-non-emergency-transportation-reimbursement-for-medicaid-eligible-in
     name: 630-4 Non-Emergency Transportation Reimbursement for Medicaid Eligible Individuals
     layer: state
@@ -111009,16 +112549,6 @@ layers:
     manifest: manifests/us-ut-medicaid-state-plan.yaml
     scope: in
     part: Other
-  - key: us-ut/policy/cms/medicaid-state-plan/spa/ut-23-0017/approval-document
-    name: 'Utah Medicaid SPA UT-23-0017: Approval Document (approved March 8, 2024, effective January 1, 2024)'
-    layer: state
-    citation_path: us-ut/policy/cms/medicaid-state-plan/spa/ut-23-0017/approval-document
-    source_url: https://www.medicaid.gov/medicaid/spa/downloads/UT-23-0017.pdf
-    sources:
-    - manifests/us-ut-medicaid-state-plan.yaml
-    manifest: manifests/us-ut-medicaid-state-plan.yaml
-    scope: in
-    part: Other
   - key: us-ut/policy/cms/medicaid-state-plan/spa/ut-23-0012/approval-document
     name: 'Utah Medicaid SPA UT-23-0012: Approval Document (approved October 31, 2023, effective July 1, 2023)'
     layer: state
@@ -111298,6 +112828,16 @@ layers:
 - jurisdiction: us-vt
   screener: []
   full:
+  - key: us-vt/policy/cms/medicaid-state-plan/spa/vt-23-0004/approval-document
+    name: VT state plan amendment VT-23-0004 (CMS approval package)
+    layer: state
+    citation_path: us-vt/policy/cms/medicaid-state-plan/spa/vt-23-0004/approval-document
+    source_url: https://www.medicaid.gov/sites/default/files/2023-08/VT-23-0004.pdf
+    sources:
+    - manifests/us-vt-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-vt-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-vt/manual/dvha/medicaid/hbee-part-1
     name: Health Benefits Eligibility and Enrollment Rules, Part 1 General Provisions and Definitions
     layer: state
@@ -112436,16 +113976,6 @@ layers:
     part: Other
 - jurisdiction: us-wa
   screener:
-  - key: https://app.leg.wa.gov/wac/default.aspx?cite=182-525-0300
-    name: app.leg.wa.gov/wac/default.aspx
-    layer: state
-    citation_path: null
-    source_url: https://app.leg.wa.gov/wac/default.aspx?cite=182-525-0300
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
   - key: us-wa/guidance/hca/apple-health-expansion
     name: 'Washington HCA: Apple Health Expansion'
     layer: state
@@ -112562,6 +114092,21 @@ layers:
     - path: us-wa/regulation/182/182-512/182-512-0100
       references: 1
       part: Income
+  - key: us-wa/rulemaking/wsr/26-19-077
+    name: Washington State Register WSR 26-19-077 (emergency rules, chapters 182-525, 182-525A and 182-525B WAC,
+      Apple Health expansion)
+    layer: state
+    citation_path: us-wa/rulemaking/wsr/26-19-077
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wa/rulemaking/wsr/26-19-077
+      references: 1
+      part: Household and eligibility
   - key: us-wa/statute/74/74.09
     name: us-wa/statute/74/74.09
     layer: state
@@ -112592,15 +114137,6 @@ layers:
       references: 1
       part: Household and eligibility
   full:
-  - key: https://app.leg.wa.gov/wac/default.aspx?cite=182-525-0300
-    name: app.leg.wa.gov/wac/default.aspx
-    layer: state
-    citation_path: null
-    source_url: https://app.leg.wa.gov/wac/default.aspx?cite=182-525-0300
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
   - key: us-wa/guidance/hca/apple-health-expansion
     name: 'Washington HCA: Apple Health Expansion'
     layer: state
@@ -112670,6 +114206,16 @@ layers:
     citation_path: us-wa/regulation/182/182-512/182-512-0100
     source_url: null
     part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-wa/rulemaking/wsr/26-19-077
+    name: Washington State Register WSR 26-19-077 (emergency rules, chapters 182-525, 182-525A and 182-525B WAC,
+      Apple Health expansion)
+    layer: state
+    citation_path: us-wa/rulemaking/wsr/26-19-077
+    source_url: null
+    part: Household and eligibility
     sources:
     - screener
     scope: in
@@ -112760,6 +114306,16 @@ layers:
     sources:
     - manifests/us-wa-eaz-manual.yaml
     manifest: manifests/us-wa-eaz-manual.yaml
+    scope: in
+    part: Other
+  - key: us-wa/policy/cms/medicaid-state-plan/spa/wa-22-0012/approval-document
+    name: 'Washington Medicaid SPA WA-22-0012: Approval Document'
+    layer: state
+    citation_path: us-wa/policy/cms/medicaid-state-plan/spa/wa-22-0012/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/WA-22-0012.pdf
+    sources:
+    - manifests/us-wa-hhapi-partner-gaps-policy-2026-12-18.yaml
+    manifest: manifests/us-wa-hhapi-partner-gaps-policy-2026-12-18.yaml
     scope: in
     part: Other
   - key: us-wa/manual/hca/medicaid/address-confidentiality-program-acp-domestic-violence-victims
@@ -115313,6 +116869,26 @@ layers:
 - jurisdiction: us-wv
   screener: []
   full:
+  - key: us-wv/policy/cms/medicaid-state-plan/spa/wv-19-0004/approval-document
+    name: WV state plan amendment WV-19-0004 (CMS approval package)
+    layer: state
+    citation_path: us-wv/policy/cms/medicaid-state-plan/spa/wv-19-0004/approval-document
+    source_url: https://www.medicaid.gov/State-resource-center/Medicaid-State-Plan-Amendments/Downloads/WV/WV-19-0004.pdf
+    sources:
+    - manifests/us-wv-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-wv-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-wv/policy/cms/medicaid-state-plan/spa/wv-22-0007/approval-document
+    name: WV state plan amendment WV-22-0007 (CMS approval package)
+    layer: state
+    citation_path: us-wv/policy/cms/medicaid-state-plan/spa/wv-22-0007/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/WV-22-0007.pdf
+    sources:
+    - manifests/us-wv-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-wv-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-wv/policy/cms/magi-verification-plan/west-virginia-verification-plan-final
     name: West Virginia MAGI-based eligibility verification plan (42 CFR 435.945(j)) as posted by CMS
     layer: state
@@ -115623,6 +117199,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-wi/policy/cms/medicaid-state-plan/spa/wi-26-0014/approval-document
+    name: WI state plan amendment WI-26-0014 (CMS approval package)
+    layer: state
+    citation_path: us-wi/policy/cms/medicaid-state-plan/spa/wi-26-0014/approval-document
+    source_url: https://www.medicaid.gov/medicaid/spa/downloads/WI-26-0014.pdf
+    sources:
+    - manifests/us-wi-hhapi-allstates-policy-2026-12-18.yaml
+    manifest: manifests/us-wi-hhapi-allstates-policy-2026-12-18.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-wi/policy/cms/1115-stc/badgercare-reform
     name: 'Wisconsin section 1115 demonstration "Wisconsin BadgerCare Reform": CMS approval document and special
       terms and conditions (2025-05-12)'

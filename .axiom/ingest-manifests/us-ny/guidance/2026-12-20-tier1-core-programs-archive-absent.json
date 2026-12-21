@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "2b53f6cc9081d3a692346cf02a01c43fca41800a2264fe8670f996fdfbe893b0"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "0d2f0d8c43f5beacbc7c5aa3e5fa8f3e29bcf9c6b37b072e0c671f0c1e2fd09f"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "fdfe0616ed17b4ab8acff342af8bda68a6b0ac218588744106c418a0fa3de690"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ny-guidance-dtf-additional-child-and-earned-income-tax-payments.html",
+      "sha256": "46e14dffcd20cb52dddd6a788d685c72a7c2adab74dfad1db8110b8be700e43e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-ny-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 17,
+    "missing_count": 0,
+    "provision_count": 17,
+    "source_count": 17
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:19:20.359340+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+jZfwJJUj8s/OJZSFIIXjxQK7JVApGwSUEq7q2kjrDacUtulbEgK8H9ehUgJ3X1SE3H1wLwYD44ikCWF005IAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

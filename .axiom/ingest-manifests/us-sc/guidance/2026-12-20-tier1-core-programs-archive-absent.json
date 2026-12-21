@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "17ec5b0d01ee6dc9b11e360fd768e4149ca64060013d75d7065ca712c68208b2"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "a39b04ae3d415d415d83cbead82ce97a1cd81b50b6e07c9ffb97fbbf5153235e"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "df53f5cd34cd2751e758b50eaa9c931f4104054156ed506e15c887ffb01f2b3b"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-sc-guidance-dor-income-tax-rebate-2022.html",
+      "sha256": "d1955e4c17f6cf26028b2bda1357b7d1fabed326940239dd7bcd118d74ab29eb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "088f682b7d5e2548bb0d7b577e62dc1b8f68e8d6",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-sc-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 13,
+    "missing_count": 0,
+    "provision_count": 13,
+    "source_count": 13
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:23:04.055953+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "6oISqe3x5sFTQjnU+94Wv/YAVRkEKH+EUcGVY60ij0eeBuSJ4LyoKOYs3JYtVZQkO+C+7WORPRMJmJs3Wi8GAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

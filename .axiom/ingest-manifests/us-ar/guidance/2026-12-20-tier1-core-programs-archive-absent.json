@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "cb7c62964d106a61d8008ab54b10095ecd848b5ff538e7d0b4a7186c59d51d5a"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "5e50d8fe1b4b34674cfed2e1d204dca28e733de0502038bc4c190073d8311366"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "795b2c4b0d543f967147532a99538c35f287c66201e2b14af43b074ce42b2c4f"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ar-guidance-dfa-individual-income-tax-brackets-2014.pdf",
+      "sha256": "701f7feb10fa519635fb2e150026f28b4f8b9fe855bd4ee4c8ad1b46fdd4c907"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-ar-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:18:20.398520+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "BC17VQGzWjniyCWZTxKoioCY2Q1W4ecbDOLneZvvlUOgYv3UBQeZUJZBve/CU0XDVgem8PisA+xnTkGuWJrqCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

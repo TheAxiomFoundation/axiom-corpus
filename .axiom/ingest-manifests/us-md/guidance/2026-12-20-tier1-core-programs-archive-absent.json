@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "719b0291774624b7df96721351ca26f23e772fb4734c69ce05311bd411add3bc"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "20fc5b2533fdc418d9ba67d2ee5d52ee1b27cdcbda88081c2b8f1a1152ec7bc8"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "42d82e8d865602610d20d378dacbac70123e8a8685c0e2c4a256f9eaaf7790ca"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-guidance-msde-child-care-information-session-2025-01-23.pdf",
+      "sha256": "05155964082a8a54dc1182318c45cd0af7d5c5220f4af9e66686d530421856a8"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-guidance-msde-child-care-scholarship-brochure.pdf",
+      "sha256": "4ae33ad6396d979d1412312036a0c6c85afcd1d4bd06ef74d5bc1a1bc81d0186"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-md-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 18,
+    "missing_count": 0,
+    "provision_count": 18,
+    "source_count": 18
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:18:51.950626+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "GE94pnb/RQNmzvPHkOHw0rhYzH6cny/7P/BZjIpwVphmTvloix/XIYazjiz/zS9DJ3KOUdVNch0F/XgTuGC5Cw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

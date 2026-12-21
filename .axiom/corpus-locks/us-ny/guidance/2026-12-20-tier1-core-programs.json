@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/guidance/2026-12-20-tier1-core-programs.json", "sha256": "3677892774e048fc09a41d9409b367bde880a2563ef7882cbd3986338a68f232", "size": 330},
+    {"path": "data/corpus/inventory/us-ny/guidance/2026-12-20-tier1-core-programs.json", "sha256": "8e960975022ae344bf93634632cf5f2149ed4d5126316d7553af36cb43bfc9d2", "size": 12139},
+    {"path": "data/corpus/provisions/us-ny/guidance/2026-12-20-tier1-core-programs.jsonl", "sha256": "192ce955632dcadb121bd17bde3ac1ce5392e55ebf0ef15e98dbcce3fad4d4b3", "size": 20367},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs/official-documents/us-ny-nysoh-child-health-plus-desk-aid-2026.pdf", "sha256": "adc190fe12736d0f1607bcc4d944ef06e33c6c279eecee4ab241055779a8ba37", "size": 184797},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs/official-documents/us-ny-nysoh-income-levels-medicaid-chplus-ep-2026.pdf", "sha256": "56a4451f671d748b3bd5a5173282fb8565a857e755088530f69c5347915b79e9", "size": 199023},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs/official-documents/us-ny-nysoh-income-levels-qhp-2026-plan-year.pdf", "sha256": "5d59a3c4f57ee862ee2d59bf451dd1f2f1ae54d349867d17b9954406c85d655e", "size": 161759}
+  ]
+}

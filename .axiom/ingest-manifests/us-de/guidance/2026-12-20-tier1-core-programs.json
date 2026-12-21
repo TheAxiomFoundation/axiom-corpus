@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-de/guidance/2026-12-20-tier1-core-programs.json",
+      "sha256": "121db2cb285cda8a51550c50ce5b4a58c71d07741b13eb0ccfd600d5f6c59d7f"
+    },
+    {
+      "path": "data/corpus/inventory/us-de/guidance/2026-12-20-tier1-core-programs.json",
+      "sha256": "97f1740ad60a7a3f98cde50b3fe586b58ab9685846eb82b21339ed00a0e70552"
+    },
+    {
+      "path": "data/corpus/provisions/us-de/guidance/2026-12-20-tier1-core-programs.jsonl",
+      "sha256": "73b2ccd9dcf06c4ab0bf034ed240fc65ab6c6035dc8af9e4552fe2b8e5acfc31"
+    },
+    {
+      "path": "data/corpus/sources/us-de/guidance/2026-12-20-tier1-core-programs/official-documents/us-de-guidance-dmma-dhcp.html",
+      "sha256": "8f8b22f22ac6c3a09e9dd5e8198772f932b3dcfec7185d01bdfbf7b11084d7b2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "39cf034d4833ac9b5e8eddfe6bd51f1f9171dc5d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs --manifest manifests/us-de-tier1-core-programs-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T22:00:14.861265+00:00",
+  "jurisdiction": "us-de",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "pLhDivcYbBqtAENfDwBeVkUiHSHE4HogbeJ4QcqHMabs5xhf7l5ADUr2dTU92nAkN6frQ2aPWZEd9QqXFjefCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs"
+}
