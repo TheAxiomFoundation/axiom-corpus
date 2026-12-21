@@ -62,7 +62,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 497
-      state: 10632
+      state: 10638
 layers:
 - jurisdiction: us
   screener:
@@ -58765,6 +58765,58 @@ layers:
     manifest: manifests/us-ms-hhapi-allstates-policy-2026-12-18.yaml
     scope: in
     part: Household and eligibility
+  - key: us-ms/guidance/dom/annual-report-fy1997
+    name: Mississippi Division of Medicaid annual report, fiscal year 1997
+    layer: state
+    citation_path: us-ms/guidance/dom/annual-report-fy1997
+    source_url: https://medicaid.ms.gov/wp-content/uploads/2020/11/1997.pdf
+    sources:
+    - manifests/us-ms-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-ms-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Other
+  - key: us-ms/manual/dom/medicaid/appendix-a-4-2016-12
+    name: Mississippi Medicaid Eligibility Policy and Procedures Manual, Appendix A-4 (December 2016 file)
+    layer: state
+    citation_path: us-ms/manual/dom/medicaid/appendix-a-4-2016-12
+    source_url: https://medicaid.ms.gov/wp-content/uploads/2016/12/appendix-a-4.pdf
+    sources:
+    - manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    manifest: manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-ms/manual/dom/medicaid/section-101-02-2016-12
+    name: Mississippi Medicaid Eligibility Policy and Procedures Manual, section 101.02 (December 2016 file)
+    layer: state
+    citation_path: us-ms/manual/dom/medicaid/section-101-02-2016-12
+    source_url: https://medicaid.ms.gov/wp-content/uploads/2016/12/section-101.02.pdf
+    sources:
+    - manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    manifest: manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    scope: in
+    part: Household and eligibility
+  - key: us-ms/manual/dom/medicaid-eligibility-manual-1999/volume-3/pages-5400-5401
+    name: 'Mississippi Medicaid Eligibility Manual, Volume III (revised 1999-07-01), pages 5400-5401: countable
+      income'
+    layer: state
+    citation_path: us-ms/manual/dom/medicaid-eligibility-manual-1999/volume-3/pages-5400-5401
+    source_url: https://www.medicaid.ms.gov/wp-content/uploads/2014/03/pages-5400-5401-countable-income.pdf
+    sources:
+    - manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    manifest: manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ms/manual/dom/medicaid-eligibility-manual-1999/volume-3/pages-7220-7223
+    name: 'Mississippi Medicaid Eligibility Manual, Volume III (revised 1999-07-01), pages 7220-7223: qualified
+      Medicare beneficiaries'
+    layer: state
+    citation_path: us-ms/manual/dom/medicaid-eligibility-manual-1999/volume-3/pages-7220-7223
+    source_url: https://www.medicaid.ms.gov/wp-content/uploads/2014/03/pages-7220-7223-qualified-medicare-beneficiaries.pdf
+    sources:
+    - manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    manifest: manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ms/regulation/admin-code/00000226c
     name: 'Mississippi Administrative Code Title 23: Division of Medicaid, Part 103: Resources'
     layer: state
@@ -77175,6 +77227,16 @@ layers:
     manifest: manifests/us-nj-hhapi-allstates-policy-2026-12-18.yaml
     scope: in
     part: Household and eligibility
+  - key: us-nj/guidance/dmahs/medically-needy-fact-sheet
+    name: 'New Jersey Care Special Medicaid Programs: Medically Needy fact sheet (DMAHS)'
+    layer: state
+    citation_path: us-nj/guidance/dmahs/medically-needy-fact-sheet
+    source_url: https://www.nj.gov/humanservices/dmahs/clients/medicaid/medically_needy_fact_sheet.pdf
+    sources:
+    - manifests/us-nj-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-nj-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Other
   - key: us-nj/manual/dhs/medicaid/njac-10-69
     name: 'New Jersey Medicaid Eligibility Manuals: N.J.A.C. 10:69 AFDC-Related Medicaid'
     layer: state

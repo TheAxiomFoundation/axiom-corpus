@@ -60,7 +60,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 74
-      state: 1023
+      state: 1033
 layers:
 - jurisdiction: us
   screener:
@@ -14686,6 +14686,129 @@ layers:
     sources:
     - manifests/us-tx-ccdf-state-plan-fy2025-2027.yaml
     manifest: manifests/us-tx-ccdf-state-plan-fy2025-2027.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/twc/child-care-maximum-reimbursement-rates-2016
+    name: TWC child care maximum reimbursement rates by workforce board (2016)
+    layer: state
+    citation_path: us-tx/guidance/twc/child-care-maximum-reimbursement-rates-2016
+    source_url: http://twc.texas.gov/files/partners/board-maximum-daily-rates-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-tx/guidance/twc/wd-letter/27-16
+    name: TWC Workforce Development Letter 27-16 (child care)
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/27-16
+    source_url: https://twc.texas.gov/files/partners/27-16-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/twc/wd-letter/12-18
+    name: TWC Workforce Development Letter 12-18 (child care)
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/12-18
+    source_url: https://twc.texas.gov/files/partners/12-18-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/twc/wd-letter/12-18/attachment-1
+    name: 'TWC WD Letter 12-18, Attachment 1: child care provider reimbursement rates effective 2018-08-01'
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/12-18/attachment-1
+    source_url: https://twc.texas.gov/files/partners/12-18att1-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-tx/guidance/twc/wd-letter/23-19/attachment-1
+    name: 'TWC WD Letter 23-19, Attachment 1: child care provider reimbursement rates effective 2019-10-01'
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/23-19/attachment-1
+    source_url: https://www.twc.texas.gov/files/policy_letters/attachments/wd-23-19att1-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-tx/guidance/twc/wd-letter/25-20/attachment-1
+    name: 'TWC WD Letter 25-20, Attachment 1: FY 2021 child care provider reimbursement rates effective 2020-10-01'
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/25-20/attachment-1
+    source_url: https://www.twc.texas.gov/files/policy_letters/attachments/wd-25-20-att.1-wfed.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-tx/guidance/twc/child-care-rates-bcy21
+    name: TWC child care provider reimbursement rates, board contract year 2021 (spreadsheet)
+    layer: state
+    citation_path: us-tx/guidance/twc/child-care-rates-bcy21
+    source_url: https://www.twc.texas.gov/files/partners/bcy21-child-care-rates-twc.xlsx
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-tx/guidance/twc/wd-letter/24-21
+    name: TWC Workforce Development Letter 24-21 (child care; rescinded 2022-10-01, replaced by WD 22-22)
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/24-21
+    source_url: https://www.twc.texas.gov/files/policy_letters/24-21-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/twc/wd-letter/24-21/attachment-1
+    name: 'TWC WD Letter 24-21, Attachment 1: FY 2022 child care provider reimbursement rates effective 2021-10-01'
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/24-21/attachment-1
+    source_url: https://www.twc.texas.gov/files/policy_letters/attachments/24-21-att1-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Benefit amount
+  - key: us-tx/guidance/wfs-greater-dallas/policy-s0408-change-5
+    name: 'Workforce Solutions Greater Dallas policy S0408, change 5: parent co-payment for child care services
+      (effective 2016-10-01)'
+    layer: state
+    citation_path: us-tx/guidance/wfs-greater-dallas/policy-s0408-change-5
+    source_url: https://www.wfsdallas.com/resources/docs/policies/scanovacopy17010518040.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-tx/guidance/twc/wd-letter/24-23
+    name: TWC Workforce Development Letter 24-23 (child care; TWIST)
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/24-23
+    source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Other
+  - key: us-tx/guidance/twc/wd-letter/20-24
+    name: TWC Workforce Development Letter 20-24 (child care; TX3C; TWIST)
+    layer: state
+    citation_path: us-tx/guidance/twc/wd-letter/20-24
+    source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/20-24-twc.pdf
+    sources:
+    - manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-tx-hhapi-final-gaps-guidance-2026-12-20.yaml
     scope: in
     part: Other
   - key: us-tx/guidance/workforce-solutions-alamo/final-agenda-packet-child-care-committee-01-11-21-v3

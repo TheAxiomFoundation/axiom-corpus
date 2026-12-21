@@ -1230,17 +1230,6 @@ layers:
     scope: excluded
     reason: 'Secondary source: not law'
     part: Deductions
-  - key: https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-covid-emergency-allotments-phase-3-guidance.pdf
-    name: fns-prod.azureedge.us/sites/default/files/resource-files/snap-covid-emergency-allotments-p
-    layer: federal
-    citation_path: null
-    source_url: https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-covid-emergency-allotments-phase-3-guidance.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: Emergency allotments ended with the February 2023 issuance (Consolidated Appropriations Act, 2023)
-    part: Benefit amount
   - key: https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-fy-2023-cola-adjustments.pdf
     name: SNAP FY2023 Cost-of-Living Adjustments
     layer: federal
@@ -1732,17 +1721,6 @@ layers:
     references: 1
     scope: excluded
     reason: 'Back-year table: not current law'
-    part: Benefit amount
-  - key: https://www.fns.usda.gov/snap/covid-19-emergency-allotments-guidance
-    name: fns.usda.gov/snap/covid-19-emergency-allotments-guidance
-    layer: federal
-    citation_path: null
-    source_url: https://www.fns.usda.gov/snap/covid-19-emergency-allotments-guidance
-    sources:
-    - policyengine-references
-    references: 1
-    scope: excluded
-    reason: Emergency allotments ended with the February 2023 issuance (Consolidated Appropriations Act, 2023)
     part: Benefit amount
   - key: https://www.fns.usda.gov/snap/fy-2015-snap-resource-limit-memo
     name: fns.usda.gov/snap/fy-2015-snap-resource-limit-memo
@@ -2269,6 +2247,28 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Work requirements
+  - key: us/guidance/usda/fns/snap-covid-19-emergency-allotments-guidance
+    name: 'FNS web page: SNAP COVID-19 emergency allotments guidance'
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-covid-19-emergency-allotments-guidance
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: Emergency allotments ended with the February 2023 issuance (Consolidated Appropriations Act, 2023)
+    part: Benefit amount
+  - key: us/guidance/usda/fns/snap-covid-emergency-allotments-phase-3-guidance
+    name: FNS SNAP COVID-19 emergency allotments guidance, phase 3 (2021-04-01)
+    layer: federal
+    citation_path: us/guidance/usda/fns/snap-covid-emergency-allotments-phase-3-guidance
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: Emergency allotments ended with the February 2023 issuance (Consolidated Appropriations Act, 2023)
+    part: Benefit amount
   - key: us/guidance/usda/fns/snap-fy2024-cola
     name: SNAP FY 2024 Cost-of-Living Adjustments
     layer: federal
