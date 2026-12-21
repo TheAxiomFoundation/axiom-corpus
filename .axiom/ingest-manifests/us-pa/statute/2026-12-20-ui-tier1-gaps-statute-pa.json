@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/statute/2026-12-20-ui-tier1-gaps-statute-pa.json",
+      "sha256": "a3e3f0eb27d5b26a5f209e8f26a24dd8540d605ba7b9f86735a3f2bae2b1b745"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/statute/2026-12-20-ui-tier1-gaps-statute-pa.json",
+      "sha256": "8fb019f9c35b360104b279f6379c323e834325ac5d25aae496fe08a38adfc4e0"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/statute/2026-12-20-ui-tier1-gaps-statute-pa.jsonl",
+      "sha256": "6af9ac07348711da96d0eabb0e2660201d64500537a82e123b6726b79607c1a6"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/statute/2026-12-20-ui-tier1-gaps-statute-pa/official-documents/us-pa-statute-session-laws-2025-act-55.pdf",
+      "sha256": "8ba4f81150043db79a04544e78609c6df8f6e5c8a82ddb0b65a36864af92aa8e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:56:44.628757+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "5WgSspaxIPubl4jKi8Pkxk22/+pW1OzIrKm0qwoe1h6+MDrSMpMh/YMAjIL36/BnTLF62tLoL/4nwN+VvCL2Aw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-pa"
+}

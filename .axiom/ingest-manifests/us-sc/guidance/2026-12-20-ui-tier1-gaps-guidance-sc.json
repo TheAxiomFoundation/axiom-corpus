@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc.json",
+      "sha256": "b02d1f7606a51ba9a104a9a65f6287916d1fe174e14ebc0f64b6172e17632951"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc.json",
+      "sha256": "d600d868a6b72b194faec09bb03e6e0f5b26b063692628ebdc871a6cccee8ed1"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc.jsonl",
+      "sha256": "dd6e215e0757a4fadfef8ca8623b1d768f9aaa6ff3826fb10bbd96e58c74eea8"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc/official-documents/us-sc-guidance-dew-employer-changes-faq.pdf",
+      "sha256": "222ef9d2bd459a16ce55a6af5e90bb93257c316a33b9efd774ba401bb936360b"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc/official-documents/us-sc-guidance-dew-how-unemployment-insurance-works.html",
+      "sha256": "529e3f9f2be8008a72c80eb9f4cefda07edcd8b6dc5ad60682dd2a305c632f3c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:56:54.338916+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "vIiPAhSC9MEDNZZSlLDPCdGBTEBkNMP30Ywmviw9l5OfYOl5JVBX2eUis1qHHvg3PtGI4tN7rjGKn6IUNdf2Cw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-sc"
+}

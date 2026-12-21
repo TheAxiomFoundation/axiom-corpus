@@ -1,0 +1,51 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-ri
+documents:
+- source_id: us-ri-guidance-dlt-eb0625
+  jurisdiction: us-ri
+  document_class: guidance
+  title: RI DLT Employment Bulletin, June 2025
+  source_url: https://dlt.ri.gov/sites/g/files/xkgbur571/files/2025-06/eb0625.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ri/guidance/dlt/eb0625
+  metadata:
+    primary_source: true
+    source_authority: Rhode Island Department of Labor and Training
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ri-guidance-dlt-final-ui-benefit-rights-nov-2025
+  jurisdiction: us-ri
+  document_class: guidance
+  title: RI DLT Unemployment Insurance Benefit Rights, November 2025
+  source_url: https://dlt.ri.gov/sites/g/files/xkgbur571/files/2025-11/FINAL%20UI%20Benefit%20Rights%20-%20Nov.%202025.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ri/guidance/dlt/final-ui-benefit-rights-nov-2025
+  metadata:
+    primary_source: true
+    source_authority: Rhode Island Department of Labor and Training
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ri-guidance-dlt-eb0626
+  jurisdiction: us-ri
+  document_class: guidance
+  title: RI DLT Employment Bulletin, June 2026
+  source_url: https://dlt.ri.gov/sites/g/files/xkgbur571/files/2026-06/eb0626.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ri/guidance/dlt/eb0626
+  metadata:
+    primary_source: true
+    source_authority: Rhode Island Department of Labor and Training
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

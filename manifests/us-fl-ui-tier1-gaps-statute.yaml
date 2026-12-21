@@ -1,0 +1,17 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-fl
+documents:
+- source_id: us-fl-statute-session-laws-2011-ch-2011-235
+  jurisdiction: us-fl
+  document_class: statute
+  title: Laws of Florida ch. 2011-235
+  source_url: https://laws.flrules.org/2011/235
+  source_as_of: '2026-12-20'
+  expression_date: '2011-01-01'
+  citation_path: us-fl/statute/session-laws/2011/ch-2011-235
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

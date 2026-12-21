@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-id/regulation/2026-11-24-ui-benefits-regulation-id.json",
+      "sha256": "9bbcc50e658a06c6f717b79d4a3b68687e0bee7a3dcb0cf151d42e8cdea28900"
+    },
+    {
+      "path": "data/corpus/inventory/us-id/regulation/2026-11-24-ui-benefits-regulation-id.json",
+      "sha256": "4fc86f09c5e409dab6fef495e85dfa4888e5cbdd40684626aa57c5127dd98588"
+    },
+    {
+      "path": "data/corpus/provisions/us-id/regulation/2026-11-24-ui-benefits-regulation-id.jsonl",
+      "sha256": "dfff3245f31ec58e848bb2f6a84f59720232affbecd6d5d5ce9c5f6029657fc7"
+    },
+    {
+      "path": "data/corpus/sources/us-id/regulation/2026-11-24-ui-benefits-regulation-id/official-documents/us-id-regulation-idapa-09-09-01-30.pdf",
+      "sha256": "c470c18ffddc5a629885426f3cb97b1e057eda4807611aef8870cd85316275aa"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:18:15.274844+00:00",
+  "jurisdiction": "us-id",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "fdWPLQcqGOOP4cxB6Uy1hz4mGl2PQy+xqzf8q7N+N6xKrAc5MvSvrBkfcCBK+/v7KONf7MaIAzq1cGPW8fT5Cw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-id"
+}

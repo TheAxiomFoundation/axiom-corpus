@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-usc-title-42",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-11-24-ui-benefits-usc-title-42.json", "sha256": "716f7891994a3dbe03bd0d60ccf91694a2111c9c3d8e1ab549a0dee2daeea131", "size": 337},
+    {"path": "data/corpus/inventory/us/statute/2026-11-24-ui-benefits-usc-title-42.json", "sha256": "ae904da6f578ea14e0792b79659283e89659d51e2eb5c2b1e92e68d2b71dd539", "size": 144079},
+    {"path": "data/corpus/provisions/us/statute/2026-11-24-ui-benefits-usc-title-42.jsonl", "sha256": "38279e58a8b6d69cedfb5ddeb3728e7ca0c932c91f11cc2255c478bad45ee34e", "size": 304086},
+    {"path": "data/corpus/sources/us/statute/2026-11-24-ui-benefits-usc-title-42/olrc/xml_usc42@119-142.zip", "sha256": "25738c82e501e6844f7744c492f091500da1497dd3e2074a7882c889c2b14de6", "size": 18163115}
+  ]
+}

@@ -1,0 +1,47 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-dc
+documents:
+- source_id: us-dc-statute-session-laws-act-23-286
+  jurisdiction: us-dc
+  document_class: statute
+  title: D.C. Act 23-286
+  source_url: https://code.dccouncil.gov/us/dc/council/acts/23-286
+  source_as_of: '2026-12-20'
+  expression_date: '2020-01-01'
+  citation_path: us-dc/statute/session-laws/act-23-286
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-dc-statute-session-laws-law-21-160
+  jurisdiction: us-dc
+  document_class: statute
+  title: D.C. Law 21-160
+  source_url: https://code.dccouncil.gov/us/dc/council/laws/21-160
+  source_as_of: '2026-12-20'
+  expression_date: '2016-01-01'
+  citation_path: us-dc/statute/session-laws/law-21-160
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-dc-statute-session-laws-law-10-15
+  jurisdiction: us-dc
+  document_class: statute
+  title: D.C. Law 10-15
+  source_url: https://code.dccouncil.gov/us/dc/council/laws/docs/10-15.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1993-01-01'
+  citation_path: us-dc/statute/session-laws/law-10-15
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

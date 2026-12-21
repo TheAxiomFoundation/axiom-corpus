@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-hi",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-hi",
+  "files": [
+    {"path": "data/corpus/coverage/us-hi/regulation/2026-11-24-ui-benefits-regulation-hi.json", "sha256": "0206eb4dd844acb5a3dc084228e50b9a3729ef2bb811da7a9e0fdadd963c96f8", "size": 341},
+    {"path": "data/corpus/inventory/us-hi/regulation/2026-11-24-ui-benefits-regulation-hi.json", "sha256": "b5cd3ca8c9ef9857f3c24bbc76f66d9194aad9c2676df39ede2536c4e2feb0b4", "size": 63271},
+    {"path": "data/corpus/provisions/us-hi/regulation/2026-11-24-ui-benefits-regulation-hi.jsonl", "sha256": "8f8dab0b6665186fd727b6018bf5f9504bc70c6b45b8196a826f0af234c55c7f", "size": 251839},
+    {"path": "data/corpus/sources/us-hi/regulation/2026-11-24-ui-benefits-regulation-hi/official-documents/us-hi-regulation-har-12-5.pdf", "sha256": "35a6f11e0add3a3fe393f7cbfe5bb357d2e2e468f797f4b13164a75709c89540", "size": 265531}
+  ]
+}

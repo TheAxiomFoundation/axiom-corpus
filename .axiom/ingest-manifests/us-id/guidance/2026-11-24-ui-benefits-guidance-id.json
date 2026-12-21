@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-id/guidance/2026-11-24-ui-benefits-guidance-id.json",
+      "sha256": "5cabb8365597f03f156e68973682de7a80d027664dd2f9688e709d3641bac8fa"
+    },
+    {
+      "path": "data/corpus/inventory/us-id/guidance/2026-11-24-ui-benefits-guidance-id.json",
+      "sha256": "51c8b8b0c55aa52f5f2779bd60638398faebc70398311a05ee76f7aba57b6fe4"
+    },
+    {
+      "path": "data/corpus/provisions/us-id/guidance/2026-11-24-ui-benefits-guidance-id.jsonl",
+      "sha256": "d0b8486daa769e95d25fa79c52805909654941e6fc662e1cca5ebea6df38decb"
+    },
+    {
+      "path": "data/corpus/sources/us-id/guidance/2026-11-24-ui-benefits-guidance-id/official-documents/us-id-guidance-idol-administrative-order-683.pdf",
+      "sha256": "ab6597a38d59b961e2b57921b5b88a8635a0f321be9934af77b982db75d0caeb"
+    },
+    {
+      "path": "data/corpus/sources/us-id/guidance/2026-11-24-ui-benefits-guidance-id/official-documents/us-id-guidance-idol-ui-claimant-guide.pdf",
+      "sha256": "c80aacd25d2be0b8720c3cae6620a87d9e4857e2d0a7f74bb766b8a4343bfaaf"
+    },
+    {
+      "path": "data/corpus/sources/us-id/guidance/2026-11-24-ui-benefits-guidance-id/official-documents/us-id-guidance-idol-ui-facts-2026-03.pdf",
+      "sha256": "52af4cba2fa90234cd0a694a7d312783632eb4a6f1e59ac1166b60547e374196"
+    },
+    {
+      "path": "data/corpus/sources/us-id/guidance/2026-11-24-ui-benefits-guidance-id/official-documents/us-id-guidance-idol-unemployment-benefits-monetary-eligibility.html",
+      "sha256": "68bace7f20dfb159c1d2a802239a510699c2adee0e2a388e0f8f63938619e5e8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 62,
+    "missing_count": 0,
+    "provision_count": 62,
+    "source_count": 62
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:18:11.436134+00:00",
+  "jurisdiction": "us-id",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "w3FaKhtLNXBwYo9Ad/wYEq9zPMxjcPnKhXEIhbG67LPFvU5UfnPj9JZVWhnzdYjX3b3+w8EmkHeSnf7vF+0nDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-id"
+}

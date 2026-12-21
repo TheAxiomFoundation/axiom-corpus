@@ -67,15 +67,18 @@ Total: 4,029 provisions in 46 scope versions.
 
 | Family | Value on this branch | Increase from `main` |
 |---|---:|---:|
-| `block_n` | 110,762 | +395 |
-| `page_n` | 216,633 | +1,354 |
+| `block_n` | 112,341 | +395 |
+| `page_n` | 231,661 | +1,354 |
+| `uppercase_segments` | 21,042 | +1 |
 | Every other family | unchanged | +0 |
 
-The description of `known_irregulars_ratchet.baselines` has one sentence for each raise.
+The values are those on `main` after the merge of `main` into this branch on 2026-12-20, plus the new paths of this branch. The description of `known_irregulars_ratchet.baselines` has one sentence for each raise.
 
 ## Provenance of archive captures and the OCR read (90 documents)
 
 For each document below, `source_url` in the manifest is the official address, and `download_url` is the Internet Archive capture (`https://web.archive.org/web/<timestamp>id_/<official address>`). The manifest metadata holds `archive_url`, `archive_timestamp`, `archive_payload_sha1_base32` (the CDX digest, which matches the SHA-1 of the stored payload), `archive_payload_sha256` and a `source_access_note` that says why the publisher's own copy was not used. `source_as_of` is the capture date. No copy site (Cornell, Justia, FindLaw, Lexis, Westlaw, LegiScan, amlegal, DocHub) was used as a source.
+
+For 10 documents the captured address differs from `source_url` only in form (http or https, `www.` or none, letter case, query order, or `%2E` for a dot), on the same official host: Illinois HB 4917, Kentucky Schedule P 1999 and 2000, Maryland 502CR 2022 and the 2016 tax table, Minnesota CM 0018.18, and Montana ARM 42.15.215, 42.15.217, 42.15.523 and 42.4.502. Their `archive_url` is written with the `source_url` form; the Internet Archive treats the two forms as one address, so the link opens the same capture. `download_url` holds the captured form.
 
 The archive-absent scopes hold 48 documents. Commit b22d9d17a and the first messages to the coordinator said 50; 48 is the correct count.
 

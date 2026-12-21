@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/guidance/2026-12-20-ui-tier1-gaps-guidance-tx.json",
+      "sha256": "47ee799d4951a2edaa71c926510cafc56ab044963347e59c6fe1dd2e26c8587c"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/guidance/2026-12-20-ui-tier1-gaps-guidance-tx.json",
+      "sha256": "a6a9777394e78a5f75c4f99c8798b4e878933b337321c7594aed6bae094b9a95"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/guidance/2026-12-20-ui-tier1-gaps-guidance-tx.jsonl",
+      "sha256": "7c06683c2b282614ffa0bdee37bc8a4adfeb8265aea5314abbcc016d413e0989"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-20-ui-tier1-gaps-guidance-tx/official-documents/us-tx-guidance-twc-calculate-report-earnings-twc.pdf",
+      "sha256": "ae481f100d2e98ecfe026289918f8522795a99cb4dca351bdb65fc1232fadc47"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 17,
+    "missing_count": 0,
+    "provision_count": 17,
+    "source_count": 17
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:57:11.118797+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "B41/kaebt7QNDWrHjHgIUE6gybuMpNkSN6PntMREqfXsbTVNpGHOaBuNEI3kFcQG6zO3QFVDbTE+LqWNqoa8BQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-tx"
+}

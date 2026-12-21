@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35.json",
+      "sha256": "58d3069d720945229aa7ace2962ea302caad71f5b66da70d48e0341dcb22fb61"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35.json",
+      "sha256": "5effb09438ee5a92186c9e8035448b40bd7e42cf5b59a3f7574f2764a557b7ef"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35.jsonl",
+      "sha256": "6d28b6371ad6a365e6d44ff4d12e8ba0d8e23728d0ed4957c27d28abd1fbf5f8"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/statmast.html",
+      "sha256": "b0cbb5d067484f10e0f017ffb6efb798d576dfd17358791d4239e208e646f682"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/title-41/chapter-35.html",
+      "sha256": "221e6f375361bda1bc738eed331ac9bff01adec0d4cd977a84e20110bd452a03"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/title-41.html",
+      "sha256": "c1c4cba88101b175d2e306d619d03f48e539f296daa47f9200b2887527d85e61"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0870a9100cd3a663f07cad57387635f2ff061d60",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 52,
+    "missing_count": 0,
+    "provision_count": 52,
+    "source_count": 52
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:10:45.557188+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "bVCdhXlt/YgVbcC8LlZQ7kaLoEUGpOqDD2h1bAxpBsipQZaesIb4u623Jl9VAxVhiFMMJmw19B8QTd1I560sBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35"
+}

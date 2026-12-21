@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/regulation/2026-11-24-ui-benefits-regulation-tx.json",
+      "sha256": "36bab50c8275688dc79e86b7448ec552083ea9883afbc3d6b3e70ca633f8ff68"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/regulation/2026-11-24-ui-benefits-regulation-tx.json",
+      "sha256": "dd408ab570dbb1a488bf0a2e420825c6250645d706ef63d761efb8265670127d"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/regulation/2026-11-24-ui-benefits-regulation-tx.jsonl",
+      "sha256": "9d9351d863b7013667ebbf4800144ff30f680e78f96806ab1a2030dfffe7fffc"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/regulation/2026-11-24-ui-benefits-regulation-tx/official-documents/us-tx-regulation-twc-rules-chapter-815.pdf",
+      "sha256": "0b8aace4efc465d1f89a49c466b07211fa0e878e32934e45683fa5bb3b7d3712"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 91,
+    "missing_count": 0,
+    "provision_count": 91,
+    "source_count": 91
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:19:41.838694+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "k0COuVvHv8FlOwQwk9ZV6JfFGgfw05kad3w/z5WVcCTEZYymEylfHsQUTvje4/zf0fGJZawxXbsTX+miIAiKDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-tx"
+}

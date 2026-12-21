@@ -1,0 +1,63 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-sc
+documents:
+- source_id: us-sc-statute-session-laws-2010-advance-sheet-3
+  jurisdiction: us-sc
+  document_class: statute
+  title: South Carolina Acts and Joint Resolutions 2010, Advance Sheet No. 3 (Act No. 234)
+  source_url: https://www.scstatehouse.gov/AdvanceSheets/2010/AdvanceSheetNumber3.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2010-01-01'
+  citation_path: us-sc/statute/session-laws/2010/advance-sheet-3
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-sc-statute-session-laws-2011-advance-sheet-1
+  jurisdiction: us-sc
+  document_class: statute
+  title: South Carolina Acts and Joint Resolutions 2011, Advance Sheet No. 1 (Act No. 63)
+  source_url: https://www.scstatehouse.gov/AdvanceSheets/2011/AdvanceSheetNumber1.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2011-01-01'
+  citation_path: us-sc/statute/session-laws/2011/advance-sheet-1
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-sc-statute-session-laws-1983-act-62
+  jurisdiction: us-sc
+  document_class: statute
+  title: 1983 Act No. 62 (S.249) (South Carolina)
+  source_url: https://www.scstatehouse.gov/sess105_1983-1984/bills/249
+  source_as_of: '2026-12-20'
+  expression_date: '1983-01-01'
+  citation_path: us-sc/statute/session-laws/1983/act-62
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-sc-statute-session-laws-2022-act-229
+  jurisdiction: us-sc
+  document_class: statute
+  title: 2022 Act No. 229 (S.1090) (South Carolina)
+  source_url: https://www.scstatehouse.gov/sess124_2021-2022/bills/1090.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2022-01-01'
+  citation_path: us-sc/statute/session-laws/2022/act-229
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

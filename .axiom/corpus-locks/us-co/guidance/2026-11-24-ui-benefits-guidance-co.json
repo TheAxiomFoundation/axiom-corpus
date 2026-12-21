@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-co",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/guidance/2026-11-24-ui-benefits-guidance-co.json", "sha256": "a7d56b42722752c2151e6354bb3e765bf2d6bf8e227c007cb5692c096cceeeaa", "size": 337},
+    {"path": "data/corpus/inventory/us-co/guidance/2026-11-24-ui-benefits-guidance-co.json", "sha256": "2268aff37a49b1e0aaf0b276ee8f5167bb540c717e794ef64b39ebd724cd2006", "size": 18096},
+    {"path": "data/corpus/provisions/us-co/guidance/2026-11-24-ui-benefits-guidance-co.jsonl", "sha256": "027f9f5dba52f04c5cd1b52ced2b0c00a639c9683ffdff8bd2d597a5b8b832e0", "size": 31237},
+    {"path": "data/corpus/sources/us-co/guidance/2026-11-24-ui-benefits-guidance-co/official-documents/us-co-guidance-cdle-ui-benefits-estimator.html", "sha256": "78aa0651ea5e9c18dc88f7dd876a2c4c7422e7a3424e23742ed41c187231a14d", "size": 24183},
+    {"path": "data/corpus/sources/us-co/guidance/2026-11-24-ui-benefits-guidance-co/official-documents/us-co-guidance-cdle-ui-claimant-guide.html", "sha256": "9322989f73b9032b6a5c4455c770db8844ad9ee080f50ce1120cac70602e62ae", "size": 98060}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-de",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de.json", "sha256": "592401a86c38c681e328debbbc9bcec744673d62cd6d4b141e6fe1d7749f3ba7", "size": 337},
+    {"path": "data/corpus/inventory/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de.json", "sha256": "c49e422b3dc938d5dfdb16b2009dc53309f26a26df452395c9d54155eea3d426", "size": 15024},
+    {"path": "data/corpus/provisions/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de.jsonl", "sha256": "1e4ba8c3119192529e3f8eb260d48664c805fa806a6c074a2830f355538c19c5", "size": 52540},
+    {"path": "data/corpus/sources/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de/official-documents/us-de-statute-session-laws-volume-55-chapter-358.html", "sha256": "15471ef752f4c36d4ebb63d01d0556006ce21f927329af72ad26b6fc88be6993", "size": 48405},
+    {"path": "data/corpus/sources/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de/official-documents/us-de-statute-session-laws-volume-57-chapter-521.html", "sha256": "45ff226e5e8bf1ad8067d6636652546deff37f82c7e722a2778d3ec6dedb2efc", "size": 47517},
+    {"path": "data/corpus/sources/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de/official-documents/us-de-statute-session-laws-volume-71-chapter-147.html", "sha256": "1f41c3e93471833ee02e507d5bec8484ff47db69e9c20ff11b876e4c96888b3a", "size": 50755},
+    {"path": "data/corpus/sources/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de/official-documents/us-de-statute-session-laws-volume-74-chapter-143.html", "sha256": "b8fb2ffc4d5d5e05b7315c5cbcb949a96a517766845c6d3db42b0bfbc3133fe2", "size": 46746},
+    {"path": "data/corpus/sources/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de/official-documents/us-de-statute-session-laws-volume-79-chapter-173.html", "sha256": "f9fce22f6b066a8c09510bc7a711ccfbd252c6a4632838ff0220d50537f96165", "size": 57497},
+    {"path": "data/corpus/sources/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de/official-documents/us-de-statute-session-laws-volume-82-chapter-80.html", "sha256": "ece859cd757961ce1c1522972113969827acdbf724a3e12bc7d3679cd3eb7a8c", "size": 53794},
+    {"path": "data/corpus/sources/us-de/statute/2026-12-20-ui-tier1-gaps-statute-de/official-documents/us-de-statute-session-laws-volume-84-chapter-2.html", "sha256": "6e8d33b26d86c009b5be6b16100ef23c2f3a0d445ea3fd686c1a2f69ccfe6d49", "size": 58379}
+  ]
+}

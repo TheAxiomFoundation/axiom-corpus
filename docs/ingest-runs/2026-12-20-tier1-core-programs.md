@@ -142,7 +142,7 @@ cites it. The corpus and the rulespec use that section too.
 | `us-ca/guidance/2026-12-20-tier1-core-programs-archive` | 55 | DHCS letters 23-03 (2023 FPL) and 25-14 (Non-MAGI asset limit), the Asset Limit Changes page and the Working Disabled Program page, from Internet Archive captures |
 | `us-la/guidance/2026-12-20-tier1-core-programs-archive` | 3 | LDH FAQ: LaCHIP Affordable Plan, from an Internet Archive capture |
 | `us-ny/guidance/2026-12-20-tier1-core-programs-archive` | 8 | OTDA 16-ADM-06, from an Internet Archive capture |
-| `*/2026-12-20-tier1-core-programs-archive-outreach` (13 scopes) | 671 | 32 documents of wave 6 OUTREACH rows and the DHCS Former Foster Youth page, from Internet Archive captures; see "The archive route" below |
+| `*/2026-12-20-tier1-core-programs-archive-outreach` (13 scopes) | 671 | 32 documents: 31 of wave 6 OUTREACH rows and the DHCS Former Foster Youth page, from Internet Archive captures; see "The archive route" below |
 | `us-ks/guidance`, `us-tx/guidance`, `us-az/manual` `/2026-12-20-tier1-core-programs-archive-remaining` | 15 | Topeka and Wichita utility allowance schedules and the Houston Housing Authority payment standards (Internet Archive captures), and the 2023-11-27 Arizona DES "What's Changed" notice read by OCR (`force_ocr`, 300 dpi) |
 | `*/2026-12-20-tier1-core-programs-archive-absent` (18 scopes) | 972 | 48 documents of wave 6 ABSENT rows (no longer served by their publishers), from Internet Archive captures; see "The archive route" below |
 
@@ -161,16 +161,16 @@ uploaded the new objects to R2 (0 failed).
 
 ## Citation-path grammar ratchet
 
-`schema/citation-path.v1.json` raises `block_n` 110367 to 110373 (the five
-Delaware page blocks and the Virginia section block), `page_n` 215279 to
-215388 (the pages of the New York and DOE PDFs) and `uppercase_segments` 20843
-to 20844 (`us/regulation/24/888/subpart-A`). The three archive scopes then
-raise `block_n` to 110395 (22 blocks of three HTML pages) and `page_n` to
-215426 (38 pages of the two DHCS letters and 16-ADM-06). The thirteen
-archive-outreach scopes raise `block_n` to 110724 (329 blocks) and `page_n` to
-215736 (310 pages). The eighteen archive-absent scopes raise `block_n` to
-110761 (37 blocks) and `page_n` to 216623 (887 pages); the three
-archive-remaining scopes to 110762 and 216633. The counts are the paths of these
+This change raises three families of `schema/citation-path.v1.json` above
+the values on `main` (after the merge of `main` on 2026-12-20): `block_n` +395
+to 112341, `page_n` +1,354 to 231661 and `uppercase_segments` +1 to 21042
+(`us/regulation/24/888/subpart-A`). Every other family is +0. By scope group:
+the first nine scopes add 6 blocks (the five Delaware page blocks and the
+Virginia section block) and 109 pages (the New York and DOE PDFs); the three
+archive scopes add 22 blocks of three HTML pages and 38 pages (the two DHCS
+letters and 16-ADM-06); the thirteen archive-outreach scopes add 329 blocks
+and 310 pages; the eighteen archive-absent scopes add 37 blocks and 887 pages;
+the three archive-remaining scopes add 1 block and 10 pages. The counts are the paths of these
 scopes that no other fetched locked scope holds, measured with the
 validator's predicates. The merged-tree scan runs in PR CI. Grammar,
 jurisdiction, document-class and identity-drift checks on these scopes give 0

@@ -1,0 +1,19 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-me
+documents:
+- source_id: us-me-statute-39-a-102
+  jurisdiction: us-me
+  document_class: statute
+  title: 39-A MRSA §102, Definitions (Maine Workers' Compensation Act)
+  source_url: https://www.legislature.maine.gov/statutes/39-A/title39-Asec102.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-me/statute/39-a/102
+  metadata:
+    primary_source: true
+    source_authority: Maine Legislature, Office of the Revisor of Statutes
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    html_content_selector: div.MRSSection

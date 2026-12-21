@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ms/guidance/2026-11-24-ui-benefits-guidance-ms.json",
+      "sha256": "0b7cb024cdbd7a1327067cd517b684bb844fddbafd747d8f5ce0ac17ba8edd20"
+    },
+    {
+      "path": "data/corpus/inventory/us-ms/guidance/2026-11-24-ui-benefits-guidance-ms.json",
+      "sha256": "5fcee6c907d3d90862f737d7dc2ce842c5a5ec0ee7e686e23c0873cdbef8cfd0"
+    },
+    {
+      "path": "data/corpus/provisions/us-ms/guidance/2026-11-24-ui-benefits-guidance-ms.jsonl",
+      "sha256": "206a5801b3beb0349d556251fd0edfb04524d1afb2512f75abbcc8fa9da03fed"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/guidance/2026-11-24-ui-benefits-guidance-ms/official-documents/us-ms-guidance-mdes-benefit-eligibility-requirements.html",
+      "sha256": "bc8086961f5bec1e46e0b8b96aa7fa14056311378bc277b920ca722373bee1a9"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/guidance/2026-11-24-ui-benefits-guidance-ms/official-documents/us-ms-guidance-mdes-form-ui-505-a.pdf",
+      "sha256": "52ecf470823f15eae04c2f01915a2a5e7e3edefb79d90facd396a228f48df60a"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/guidance/2026-11-24-ui-benefits-guidance-ms/official-documents/us-ms-guidance-mdes-ui-claimant-handbook.html",
+      "sha256": "978045a0ab6121b46fd718788eb8973cc8754a2d2593c18be46b0e3ca89e8b56"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 20,
+    "missing_count": 0,
+    "provision_count": 20,
+    "source_count": 20
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:28:08.257958+00:00",
+  "jurisdiction": "us-ms",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "RHQKERJdExh61W86I3qPLEf9HmG/eS6b6dexZ7ZiGmnAKdjZsBqovQbY8Ai7x+X2VtlkdI3LUcx2ZSsUHCFBCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-ms"
+}

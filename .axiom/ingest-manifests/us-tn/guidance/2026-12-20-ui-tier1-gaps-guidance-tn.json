@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tn/guidance/2026-12-20-ui-tier1-gaps-guidance-tn.json",
+      "sha256": "43c369249907a618d62df69d4b2f8afda2f8904b9378d4478bb685e41ee49c94"
+    },
+    {
+      "path": "data/corpus/inventory/us-tn/guidance/2026-12-20-ui-tier1-gaps-guidance-tn.json",
+      "sha256": "a6e3f13a360365da9851cb8424e59c5f64241e9b87a0c14e4abf257fd53337b1"
+    },
+    {
+      "path": "data/corpus/provisions/us-tn/guidance/2026-12-20-ui-tier1-gaps-guidance-tn.jsonl",
+      "sha256": "99166b880c63f913ace2b44a2efb54fa5c367afbde06c92863c9234d29426c45"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/guidance/2026-12-20-ui-tier1-gaps-guidance-tn/official-documents/us-tn-guidance-tdlwd-apply-for-benefits.html",
+      "sha256": "a099e78e4320314f9857f2958e4a6d972e05f198da14ba34c7523042be2b4c5c"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/guidance/2026-12-20-ui-tier1-gaps-guidance-tn/official-documents/us-tn-guidance-tdlwd-certify-weekly.html",
+      "sha256": "51b0e3d2057108bbd40f92cc29d3bb297327cc4bb8ee9c2367e14a3605c59f97"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/guidance/2026-12-20-ui-tier1-gaps-guidance-tn/official-documents/us-tn-guidance-tdlwd-do-i-qualify.html",
+      "sha256": "6b0507d509362f3914454bcf8608a9ca5ddfe4988ccadd71fb063e990ac18a66"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/guidance/2026-12-20-ui-tier1-gaps-guidance-tn/official-documents/us-tn-guidance-tdlwd-employmentsecurity.html",
+      "sha256": "e103e18ad7b948e8357be68c17ba61e3ffa5d24df8ecf6caeaef026ea1460a29"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 16,
+    "missing_count": 0,
+    "provision_count": 16,
+    "source_count": 16
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:57:04.250415+00:00",
+  "jurisdiction": "us-tn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ODVFrJbo3/T+ymyILSlVpQ+UgS78UP2o4pJ7tUU2czUjJ5JiV/rbBnB4aGJhujC7/fXYCyhwmXCvUM3LIzQ+AA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-tn"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-sc",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc.json", "sha256": "b02d1f7606a51ba9a104a9a65f6287916d1fe174e14ebc0f64b6172e17632951", "size": 336},
+    {"path": "data/corpus/inventory/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc.json", "sha256": "d600d868a6b72b194faec09bb03e6e0f5b26b063692628ebdc871a6cccee8ed1", "size": 4546},
+    {"path": "data/corpus/provisions/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc.jsonl", "sha256": "dd6e215e0757a4fadfef8ca8623b1d768f9aaa6ff3826fb10bbd96e58c74eea8", "size": 22349},
+    {"path": "data/corpus/sources/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc/official-documents/us-sc-guidance-dew-employer-changes-faq.pdf", "sha256": "222ef9d2bd459a16ce55a6af5e90bb93257c316a33b9efd774ba401bb936360b", "size": 70544},
+    {"path": "data/corpus/sources/us-sc/guidance/2026-12-20-ui-tier1-gaps-guidance-sc/official-documents/us-sc-guidance-dew-how-unemployment-insurance-works.html", "sha256": "529e3f9f2be8008a72c80eb9f4cefda07edcd8b6dc5ad60682dd2a305c632f3c", "size": 129780}
+  ]
+}

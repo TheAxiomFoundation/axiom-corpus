@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc.json",
+      "sha256": "01f3020d2080cc631a31a4d7d40e1623e6e90c3c4069684c2a9c4c2edefaa1c5"
+    },
+    {
+      "path": "data/corpus/inventory/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc.json",
+      "sha256": "d7880a77cc7d5b57a895ffdff4a7c5563a844063255678eb834a505bcd97d10c"
+    },
+    {
+      "path": "data/corpus/provisions/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc.jsonl",
+      "sha256": "350d27d233dac3147f3b3fbca533b30820d15dccc52e79d58982b53fdde4c66a"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc/official-documents/us-dc-guidance-does-information-for-claimants.html",
+      "sha256": "f033f708fd8671007e1fbc13949c403ada2e3d9405e3aba73b186b5b08283456"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc/official-documents/us-dc-guidance-does-ui-claimants-rights-and-responsibilities.pdf",
+      "sha256": "c1381a0bd549cf6038582983408ee829274dab2cbef9bfb433106aa831e15411"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/guidance/2026-11-24-ui-benefits-guidance-dc/official-documents/us-dc-guidance-does-ui-taxes.html",
+      "sha256": "4a3f0d8b84a06a6d5d05aca54c2d2a825b9623028d2cead0a57a40161cc180de"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 35,
+    "missing_count": 0,
+    "provision_count": 35,
+    "source_count": 35
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:17:33.226277+00:00",
+  "jurisdiction": "us-dc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "FhxbhSmPDNOdJZmp1xbz7MhE2rwIP3/Y0GCyx+tqotduJtBrFNLIiVJ+HOPobiLN9i7qm++szG07Ust6F/hnDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-dc"
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky.json",
+      "sha256": "ee61b4381923cfd85a41b1a9e89bd19f028bb0f27b85aed8b665900020947db9"
+    },
+    {
+      "path": "data/corpus/inventory/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky.json",
+      "sha256": "804a77ad632feb9e4546b5e31c0e7ba5b648dd05444c8815ef33e96cd4534e0c"
+    },
+    {
+      "path": "data/corpus/provisions/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky.jsonl",
+      "sha256": "916c598c1f22efa3af751441b914d9b3e9e5d61cf9d3cabb67d7837268a77e16"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky/official-documents/us-ky-guidance-oui-benefits-calculator.html",
+      "sha256": "bc3d872ca6d67ba1893a44a970a96bf345477cc8cf83457a7ce84706669cf38a"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky/official-documents/us-ky-guidance-oui-pam-ui-400-claimant-handbook.pdf",
+      "sha256": "d712ae99a5c6991bd4fc651b4fa7ece22801c7a689b06297b7ffb9b913ef0398"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 66,
+    "missing_count": 0,
+    "provision_count": 66,
+    "source_count": 66
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:18:30.330616+00:00",
+  "jurisdiction": "us-ky",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ym9kgyUhN6z+9FXg3awU2aW+ktdg+FS6k5Zmw79O5Ps34G+s+21Ell+r7weLp6Npy15Y3vrRb0ZgmCdDh09AAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-ky"
+}

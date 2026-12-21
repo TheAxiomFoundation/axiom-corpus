@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ks/guidance/2026-11-24-ui-benefits-guidance-ks.json",
+      "sha256": "9074e36798397907f49fef551484e803ab6fb88c716005ab458221fc88542a32"
+    },
+    {
+      "path": "data/corpus/inventory/us-ks/guidance/2026-11-24-ui-benefits-guidance-ks.json",
+      "sha256": "20e7e898fdd7c21799e5ff1bcec11675f64a29366f696da281e724a2381a7660"
+    },
+    {
+      "path": "data/corpus/provisions/us-ks/guidance/2026-11-24-ui-benefits-guidance-ks.jsonl",
+      "sha256": "d09950abebca141344cb52295af2b5a9985301490945f54ea35346d2373f4ae1"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/guidance/2026-11-24-ui-benefits-guidance-ks/official-documents/us-ks-guidance-kdol-unemployment-overview.html",
+      "sha256": "a4cdf52aa2e82dca4cf8fa097d0827d1e3c60381654f31522bce6f580c03e136"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:23:18.684391+00:00",
+  "jurisdiction": "us-ks",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "n5OHNVEi/duxJQCn5adeR1zf3kZxgLqdcFrQBXmIonRskZxox/BQGMNmbMw8qY3sp/kPlxmsAiJu0xqUBbMzCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-ks"
+}

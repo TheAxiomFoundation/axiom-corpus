@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi.json",
+      "sha256": "e4923cdba4005fba1af169e9e553244cf4fd7e533680e9a016b54110c312fc57"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi.json",
+      "sha256": "71b98cad137537a7aa5c435b791fea04cd0dfbbbe679f13607a861817980ffc5"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi.jsonl",
+      "sha256": "959bb43f87e92105336ec44d6bae9b6a0549a315c82b5e83abcee89aec3e1df1"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi/official-documents/us-wi-regulation-dwd-127.pdf",
+      "sha256": "5aea475f18293d1ce63d1e9618dbeb1ad603d0a42f7ff05692af0db1d3447dc7"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi/official-documents/us-wi-regulation-dwd-128.pdf",
+      "sha256": "d45f1494282820a25625084227490c78fa68a337f31ef928579e8f3062321d0e"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/regulation/2026-11-24-ui-benefits-regulation-wi/official-documents/us-wi-regulation-dwd-129.pdf",
+      "sha256": "15d512baf0b06c3c91566b6f751b8c24b7da4bbf80f1d14eb2266b33a8ad53a7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:20:06.278739+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "8lpkOOo+6RvETMJWDeMrhBU88fnE3c/XQJReuLl2U50qS5Dz2tHafbNgLaas+Tv1yv6tm3ODAHezYPr2iRlGAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-wi"
+}

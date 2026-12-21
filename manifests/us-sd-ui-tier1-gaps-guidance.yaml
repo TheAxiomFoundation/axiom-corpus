@@ -1,0 +1,35 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-sd
+documents:
+- source_id: us-sd-guidance-dlr-wage-requirements
+  jurisdiction: us-sd
+  document_class: guidance
+  title: South Dakota DLR Benefit Amount/Wage Requirements (2025 snapshot)
+  source_url: https://dlr.sd.gov/ra/individuals/wage_requirements.aspx/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-sd/guidance/dlr/wage-requirements
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Labor and Regulation
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    html_content_selector: '#secondarycontent'
+- source_id: us-sd-guidance-dlr-work-and-earnings
+  jurisdiction: us-sd
+  document_class: guidance
+  title: South Dakota DLR Report Work and Earnings
+  source_url: https://dlr.sd.gov/ra/individuals/work_and_earnings.aspx
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-sd/guidance/dlr/work-and-earnings
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Department of Labor and Regulation
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    html_content_selector: '#secondarycontent'

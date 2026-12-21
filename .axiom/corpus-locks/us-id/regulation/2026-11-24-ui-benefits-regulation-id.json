@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-id",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-id",
+  "files": [
+    {"path": "data/corpus/coverage/us-id/regulation/2026-11-24-ui-benefits-regulation-id.json", "sha256": "9bbcc50e658a06c6f717b79d4a3b68687e0bee7a3dcb0cf151d42e8cdea28900", "size": 338},
+    {"path": "data/corpus/inventory/us-id/regulation/2026-11-24-ui-benefits-regulation-id.json", "sha256": "4fc86f09c5e409dab6fef495e85dfa4888e5cbdd40684626aa57c5127dd98588", "size": 8567},
+    {"path": "data/corpus/provisions/us-id/regulation/2026-11-24-ui-benefits-regulation-id.jsonl", "sha256": "dfff3245f31ec58e848bb2f6a84f59720232affbecd6d5d5ce9c5f6029657fc7", "size": 30427},
+    {"path": "data/corpus/sources/us-id/regulation/2026-11-24-ui-benefits-regulation-id/official-documents/us-id-regulation-idapa-09-09-01-30.pdf", "sha256": "c470c18ffddc5a629885426f3cb97b1e057eda4807611aef8870cd85316275aa", "size": 301026}
+  ]
+}

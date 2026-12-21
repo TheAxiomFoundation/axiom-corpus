@@ -1,0 +1,267 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-wv
+documents:
+- source_id: us-wv-statute-21A-1A-27
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-1A-27
+  source_url: https://code.wvlegislature.gov/21A-1A-27/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-1A-27
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-1A-28
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-1A-28
+  source_url: https://code.wvlegislature.gov/21A-1A-28/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-1A-28
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-1A-5
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-1A-5
+  source_url: https://code.wvlegislature.gov/21A-1A-5/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-1A-5
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-1A-7
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-1A-7
+  source_url: https://code.wvlegislature.gov/21A-1A-7/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-1A-7
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-1A-8
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-1A-8
+  source_url: https://code.wvlegislature.gov/21A-1A-8/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-1A-8
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-6-10
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-6-10
+  source_url: https://code.wvlegislature.gov/21A-6-10/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-6-10
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-6-11
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-6-11
+  source_url: https://code.wvlegislature.gov/21A-6-11/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-6-11
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-6-13
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-6-13
+  source_url: https://code.wvlegislature.gov/21A-6-13/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-6-13
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-6-1d
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-6-1d
+  source_url: https://code.wvlegislature.gov/21A-6-1D/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-6-1d
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-21A-6-2
+  jurisdiction: us-wv
+  document_class: statute
+  title: W. Va. Code §21A-6-2
+  source_url: https://code.wvlegislature.gov/21A-6-2/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/statute/21A-6-2
+  metadata:
+    primary_source: true
+    source_authority: West Virginia Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-session-laws-1979-hb-1286
+  jurisdiction: us-wv
+  document_class: statute
+  title: Enrolled Committee Substitute for HB 1286 (1979) (West Virginia)
+  source_url: https://code.wvlegislature.gov/signed_bills/1979/1979-RS-HB1286-SUB%20ENR_signed.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1979-01-01'
+  citation_path: us-wv/statute/session-laws/1979/hb-1286
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wv-statute-session-laws-1981-hb-1255
+  jurisdiction: us-wv
+  document_class: statute
+  title: Enrolled Committee Substitute for HB 1255 (1981) (West Virginia)
+  source_url: https://code.wvlegislature.gov/signed_bills/1981/1981-RS-HB1255-SUB%20ENR_signed.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1981-01-01'
+  citation_path: us-wv/statute/session-laws/1981/hb-1255
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wv-statute-session-laws-1985-hb-1904
+  jurisdiction: us-wv
+  document_class: statute
+  title: Enrolled HB 1904 (1985) (West Virginia)
+  source_url: https://code.wvlegislature.gov/signed_bills/1985/1985-RS-HB1904-ENR_signed.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1985-01-01'
+  citation_path: us-wv/statute/session-laws/1985/hb-1904
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wv-statute-session-laws-1985-sb-195
+  jurisdiction: us-wv
+  document_class: statute
+  title: Enrolled Committee Substitute for SB 195 (1985) (West Virginia)
+  source_url: https://code.wvlegislature.gov/signed_bills/1985/1985-RS-SB195-SUB1%20ENR_signed.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1985-01-01'
+  citation_path: us-wv/statute/session-laws/1985/sb-195
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wv-statute-session-laws-1996-hb-4862
+  jurisdiction: us-wv
+  document_class: statute
+  title: Enrolled Committee Substitute for HB 4862 (1996) (West Virginia)
+  source_url: https://code.wvlegislature.gov/signed_bills/1996/1996-RS-HB4862-SUB%20ENR_signed.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1996-01-01'
+  citation_path: us-wv/statute/session-laws/1996/hb-4862
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wv-statute-session-laws-1994-sb-377
+  jurisdiction: us-wv
+  document_class: statute
+  title: Enrolled Committee Substitute for SB 377 (1994) (West Virginia)
+  source_url: https://www.wvlegislature.gov/Bill_Status/bills_text.cfm?billdoc=SB377%20SUB1%20ENR.htm&yr=1994&sesstype=RS&i=377
+  source_as_of: '2026-12-20'
+  expression_date: '1994-01-01'
+  citation_path: us-wv/statute/session-laws/1994/sb-377
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-session-laws-2009-sb-246
+  jurisdiction: us-wv
+  document_class: statute
+  title: Enrolled Committee Substitute for SB 246 (2009) (West Virginia)
+  source_url: https://www.wvlegislature.gov/Bill_Text_HTML/2009_SESSIONS/RS/Bills/SB246%20SUB1%20enr.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2009-01-01'
+  citation_path: us-wv/statute/session-laws/2009/sb-246
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-wv-statute-session-laws-2024-sb-841
+  jurisdiction: us-wv
+  document_class: statute
+  title: Enrolled Committee Substitute for SB 841 (2024) (West Virginia)
+  source_url: https://www.wvlegislature.gov/Bill_Text_HTML/2024_SESSIONS/RS/bills/sb841%20sub1%20enr.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2024-01-01'
+  citation_path: us-wv/statute/session-laws/2024/sb-841
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

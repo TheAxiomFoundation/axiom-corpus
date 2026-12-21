@@ -1,0 +1,81 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa.json",
+      "sha256": "489ec857044e8d436a4579a986eda2ed44d9641ae7ba84d5dd3c09fc4963588b"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa.json",
+      "sha256": "b38f329ecda0d0722e15177a9ba9a42e9024419829d8038d82c44cdab3a757e1"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa.jsonl",
+      "sha256": "720a7a9e3fc31393d9fc4bb5606531c959586855e990c48f074efa2b16cd0c7f"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-1943-ch-127.pdf",
+      "sha256": "ce3c3ac35a0a3d3a4025c4e59cd33a6c2d3df7b90b08e4dde8272ae54ac0bbd7"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-1943-explanatory-notes.pdf",
+      "sha256": "385e0b7a583958d99b18e80e40ccdc5dccdcee27c4db97825d235415073ef8cf"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-1970-1ex-ch-2.pdf",
+      "sha256": "60359c4c559c7686d4c4284346009c6d8557c48175cd8e9ba393a208cec13db3"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-1973-2ex-ch-7.pdf",
+      "sha256": "7663c2da8215720ad4f547e7d549f0828d9066c8ba275a669c147cdce464f2b0"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-1977-1ex-ch-33.pdf",
+      "sha256": "841536f5c31732904564caa1daba534fa8a38ccf2b2c4d8054757a11d71b49ab"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-1991-ch-117.pdf",
+      "sha256": "fbbe3ffc7791ae675db0890a6ce7fe5a304927c3285308c5045f01c16c2accaa"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-2005-ch-133.html",
+      "sha256": "67a8207e3b28cb5e1559f8871dd8089ffa68e4b851498650221b49d076c2427d"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-2009-ch-3.pdf",
+      "sha256": "bee09008b34f3c8e29a6b5aff1cf8eb30889cf93aab031906bd61157b1474b1f"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-tier1-gaps-statute-wa/official-documents/us-wa-statute-session-laws-2011-ch-4.pdf",
+      "sha256": "c092ec69aeee51561e750acf13bd7711387247c31f864ce8e70b4f86c05f92d6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1265,
+    "missing_count": 0,
+    "provision_count": 1265,
+    "source_count": 1265
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:57:50.611516+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "gCpivp661hv+gCdxcS181tKpecmZMCrjKdJVoW/w1JJe3V8XSr893eGas9SlRrStKcnF9ZfEy/jOclnX28SSBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-wa"
+}

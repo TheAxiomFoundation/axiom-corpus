@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-pa",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa.json", "sha256": "1885a5b6ae6c61ea118b18986ad4c398f39543b845bfb77a6c01132a9ec8b3ae", "size": 339},
+    {"path": "data/corpus/inventory/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa.json", "sha256": "dd61425b54b4b7dcd98759e6ec7d329fd35ed4bf6da28a12ca41822ffc38ba4b", "size": 109778},
+    {"path": "data/corpus/provisions/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa.jsonl", "sha256": "a4060f4743f176c5099b34e626008065855d3925c027bd5a5f0aab4beff2629b", "size": 233385},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa/official-documents/us-pa-guidance-dli-benefit-guide.html", "sha256": "484b2833fc6907d674abfd73e9fe569e2c8d547bf2113cea886156a9f13d2615", "size": 266620},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa/official-documents/us-pa-guidance-dli-computation-of-rates.html", "sha256": "25b926e2453b728f2bf6f01b1560f56458756c2a325adaafb2b6abb719e504b2", "size": 281357},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa/official-documents/us-pa-guidance-dli-eligibility-faqs.html", "sha256": "d8b9d8b560c67beb170b53886a67f56cd89355cfe8363d68b5d4f2711311e603", "size": 244085},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa/official-documents/us-pa-guidance-dli-eligibility-information.html", "sha256": "ed09598254b9c38ecfe4b22aed47e1f8805e579b0bb7a0796d42017c8384c79c", "size": 575054},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa/official-documents/us-pa-guidance-dli-reduced-work-hours-faqs.html", "sha256": "54f0e8b87faf57e7948230aa65522ce4c292ea029f504803eb09939954bb6c84", "size": 223555},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-ui-tier1-gaps-guidance-pa/official-documents/us-pa-guidance-dli-weekly-benefit-rate-faqs.html", "sha256": "a043f2982e27362cdb813cb31e173e895c860578d3677602d2b138ab22640786", "size": 218459}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-vt",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-vt",
+  "files": [
+    {"path": "data/corpus/coverage/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt.json", "sha256": "017b7845e68b563c910c898434b5beeaade9207719730f6a0cf048149ae1d778", "size": 337},
+    {"path": "data/corpus/inventory/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt.json", "sha256": "45215f949593cde09ab9f361096e1397f06e621ff9d70d268be60f956afb2baa", "size": 37493},
+    {"path": "data/corpus/provisions/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt.jsonl", "sha256": "43a58376a63c84c2e1f6b0a408e503d5c051c636347ae5130e638ca01d1d4faa", "size": 105979},
+    {"path": "data/corpus/sources/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt/official-documents/us-vt-guidance-vdol-calculating-your-ui-benefits.html", "sha256": "53eebf4279aa9c45e883c72d2c707de62f88c0b0314931c3699f71416a16d78f", "size": 51835},
+    {"path": "data/corpus/sources/us-vt/guidance/2026-11-24-ui-benefits-guidance-vt/official-documents/us-vt-guidance-vdol-ui-claimant-handbook-b-11.pdf", "sha256": "fce36ffadd82c66549cc52fc0adc29807ae3d46e202c84bcc671f4d9cde79ab2", "size": 865334}
+  ]
+}

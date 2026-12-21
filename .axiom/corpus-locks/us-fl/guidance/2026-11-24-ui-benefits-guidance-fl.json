@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-fl",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/guidance/2026-11-24-ui-benefits-guidance-fl.json", "sha256": "fa786b808143706518a9ac9044b965268dff65ab6c76c837580a551d150ff3a1", "size": 337},
+    {"path": "data/corpus/inventory/us-fl/guidance/2026-11-24-ui-benefits-guidance-fl.json", "sha256": "632f23caf669c30854f537dc054da371c7be5cb82a12a5627b26e6bf0a429fdf", "size": 113914},
+    {"path": "data/corpus/provisions/us-fl/guidance/2026-11-24-ui-benefits-guidance-fl.jsonl", "sha256": "f9ec293e2e0e82dca81673442bed2fa3243a934c681d295f136f81b0d8a573eb", "size": 224981},
+    {"path": "data/corpus/sources/us-fl/guidance/2026-11-24-ui-benefits-guidance-fl/official-documents/us-fl-guidance-floridacommerce-benefit-rights-information-handbook.pdf", "sha256": "776e9e660da4586d4f1e14162e0019ed6c35711746c3b5cc3c8791c136b9f27b", "size": 1654014},
+    {"path": "data/corpus/sources/us-fl/guidance/2026-11-24-ui-benefits-guidance-fl/official-documents/us-fl-guidance-floridacommerce-claimant-faq.html", "sha256": "31d10a01d31ba02f93595b34e06a92eff9af3882b60705d55da24ba13a476fc4", "size": 149016}
+  ]
+}

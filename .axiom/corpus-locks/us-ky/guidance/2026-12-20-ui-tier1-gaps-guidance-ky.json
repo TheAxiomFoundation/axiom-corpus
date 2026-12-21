@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ky",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ky",
+  "files": [
+    {"path": "data/corpus/coverage/us-ky/guidance/2026-12-20-ui-tier1-gaps-guidance-ky.json", "sha256": "6332dd438f485c985e22b3322b03a4a5bd19ad662b0d7561817730757bfa94f2", "size": 336},
+    {"path": "data/corpus/inventory/us-ky/guidance/2026-12-20-ui-tier1-gaps-guidance-ky.json", "sha256": "b254169c14abd27b3761a2197b76ab027cb66822d495b11e2a14c78668a96fcc", "size": 2406},
+    {"path": "data/corpus/provisions/us-ky/guidance/2026-12-20-ui-tier1-gaps-guidance-ky.jsonl", "sha256": "8890a39c4a2c5ad527aef92f0c9848876d4686aabc1d3763fbbe58cef7e52701", "size": 3694},
+    {"path": "data/corpus/sources/us-ky/guidance/2026-12-20-ui-tier1-gaps-guidance-ky/official-documents/us-ky-guidance-oui-2026-eligible-weeks-flyer-digital.pdf", "sha256": "2b773d2c04e2b1c6effd925cf900452fdd80946ad0f68080d25f7abb45abe114", "size": 748100}
+  ]
+}

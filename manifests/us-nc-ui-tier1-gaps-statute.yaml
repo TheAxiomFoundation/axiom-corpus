@@ -1,0 +1,59 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-nc
+documents:
+- source_id: us-nc-statute-session-laws-2013-sl-2013-2
+  jurisdiction: us-nc
+  document_class: statute
+  title: North Carolina S.L. 2013-2
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2013-2014/SL2013-2.html
+  source_as_of: '2026-12-20'
+  expression_date: '2013-01-01'
+  citation_path: us-nc/statute/session-laws/2013/sl-2013-2
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-nc-statute-session-laws-2015-sl-2015-238
+  jurisdiction: us-nc
+  document_class: statute
+  title: North Carolina S.L. 2015-238
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2015-2016/SL2015-238.html
+  source_as_of: '2026-12-20'
+  expression_date: '2015-01-01'
+  citation_path: us-nc/statute/session-laws/2015/sl-2015-238
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-nc-statute-session-laws-2017-sl-2017-8
+  jurisdiction: us-nc
+  document_class: statute
+  title: North Carolina S.L. 2017-8
+  source_url: https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2017-2018/SL2017-8.html
+  source_as_of: '2026-12-20'
+  expression_date: '2017-01-01'
+  citation_path: us-nc/statute/session-laws/2017/sl-2017-8
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-nc-statute-96-96-9-3
+  jurisdiction: us-nc
+  document_class: statute
+  title: N.C. Gen. Stat. § 96-9.3, Determination of State unemployment tax rates
+  source_url: https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_96/GS_96-9.3.html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-nc/statute/96/96-9.3
+  metadata:
+    primary_source: true
+    source_authority: North Carolina General Assembly
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

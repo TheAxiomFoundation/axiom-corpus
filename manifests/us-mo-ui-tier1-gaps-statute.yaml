@@ -1,0 +1,87 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-mo
+documents:
+- source_id: us-mo-statute-288-288-036
+  jurisdiction: us-mo
+  document_class: statute
+  title: RSMo 288.036, Wages defined
+  source_url: https://revisor.mo.gov/main/OneSection.aspx?bid=33833&section=288.036
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/statute/288/288.036
+  metadata:
+    primary_source: true
+    source_authority: Missouri Revisor of Statutes
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-statute-288-288-060
+  jurisdiction: us-mo
+  document_class: statute
+  title: RSMo 288.060, Benefit amounts
+  source_url: https://revisor.mo.gov/main/OneSection.aspx?bid=33834&section=288.060
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/statute/288/288.060
+  metadata:
+    primary_source: true
+    source_authority: Missouri Revisor of Statutes
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-statute-288-288-040-version-2019-08-28
+  jurisdiction: us-mo
+  document_class: statute
+  title: RSMo 288.040, Eligibility for benefits (version effective August 28, 2019)
+  source_url: https://revisor.mo.gov/main/OneSection.aspx?bid=47677&section=288.040
+  source_as_of: '2026-12-20'
+  expression_date: '2019-08-28'
+  citation_path: us-mo/statute/288/288.040/version-2019-08-28
+  metadata:
+    primary_source: true
+    source_authority: Missouri Revisor of Statutes
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-statute-288-288-030
+  jurisdiction: us-mo
+  document_class: statute
+  title: RSMo 288.030, Definitions
+  source_url: https://revisor.mo.gov/main/OneSection.aspx?section=288.030
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/statute/288/288.030
+  metadata:
+    primary_source: true
+    source_authority: Missouri Revisor of Statutes
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-statute-288-288-038
+  jurisdiction: us-mo
+  document_class: statute
+  title: RSMo 288.038, Average weekly insured wage
+  source_url: https://revisor.mo.gov/main/OneSection.aspx?section=288.038
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/statute/288/288.038
+  metadata:
+    primary_source: true
+    source_authority: Missouri Revisor of Statutes
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mo-statute-288-288-040
+  jurisdiction: us-mo
+  document_class: statute
+  title: RSMo 288.040, Eligibility for benefits
+  source_url: https://revisor.mo.gov/main/OneSection.aspx?section=288.040
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/statute/288/288.040
+  metadata:
+    primary_source: true
+    source_authority: Missouri Revisor of Statutes
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

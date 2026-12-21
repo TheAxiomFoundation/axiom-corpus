@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-fl/statute/2026-12-20-ui-tier1-gaps-statute-fl.json",
+      "sha256": "156b562317cc420074cc804aa7b716242e1316eddd7fd6838493e3916ba48bcc"
+    },
+    {
+      "path": "data/corpus/inventory/us-fl/statute/2026-12-20-ui-tier1-gaps-statute-fl.json",
+      "sha256": "60883ba07245012faddb3ce876e8be1adb9802419b116688eb79e1243095a107"
+    },
+    {
+      "path": "data/corpus/provisions/us-fl/statute/2026-12-20-ui-tier1-gaps-statute-fl.jsonl",
+      "sha256": "a9f4012bcaf4090efab6c08990dc046a9cc2fb069008b5e228f8790c3718f581"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-12-20-ui-tier1-gaps-statute-fl/official-documents/us-fl-statute-session-laws-2011-ch-2011-235.pdf",
+      "sha256": "a1226f29ad034ea8258d6dd6078890e3264d2597248f6939f9b22649ab13804f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 25,
+    "missing_count": 0,
+    "provision_count": 25,
+    "source_count": 25
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:54:02.858225+00:00",
+  "jurisdiction": "us-fl",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "D/KXnTwtlB/ZrXIVcTqj3F/Xq1yJA1eBbSQBOlARPPcvOqD12BZgkAQr8YpYp+++8HvweZ8seJuqtytWI629DQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-fl"
+}

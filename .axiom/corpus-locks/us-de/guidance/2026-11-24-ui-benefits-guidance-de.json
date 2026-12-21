@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-de",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/guidance/2026-11-24-ui-benefits-guidance-de.json", "sha256": "671293fa98d77177243e24bd4716ba01f219ef5fc4063916e2b43669516219b8", "size": 337},
+    {"path": "data/corpus/inventory/us-de/guidance/2026-11-24-ui-benefits-guidance-de.json", "sha256": "c1b0ca657b70aa11297c6d05d3e0ca8f5a15e1b4d1de33918dc2a4a0b0678bcb", "size": 40708},
+    {"path": "data/corpus/provisions/us-de/guidance/2026-11-24-ui-benefits-guidance-de.jsonl", "sha256": "fce704867cbbb5736664fdfe94060526b86c1f98c265c640a22b4a7d4a07f786", "size": 138380},
+    {"path": "data/corpus/sources/us-de/guidance/2026-11-24-ui-benefits-guidance-de/official-documents/us-de-guidance-dol-ui-claimant-handbook.pdf", "sha256": "7793b32387e89b5c83c8446eb4ac96865a575ab5ea733081c12f909a6785169a", "size": 1517062}
+  ]
+}

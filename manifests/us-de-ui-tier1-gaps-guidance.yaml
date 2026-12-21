@@ -1,0 +1,31 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-de
+documents:
+- source_id: us-de-guidance-dol-claimant-faqs
+  jurisdiction: us-de
+  document_class: guidance
+  title: Delaware Division of Unemployment Insurance, Claimant FAQs
+  source_url: https://labor.delaware.gov/divisions/unemployment-insurance/claimant-faqs/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-de/guidance/dol/claimant-faqs
+  metadata:
+    primary_source: true
+    source_authority: Delaware Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-de-guidance-dol-employer-faqs
+  jurisdiction: us-de
+  document_class: guidance
+  title: Delaware Division of Unemployment Insurance, Employer FAQs
+  source_url: https://labor.delaware.gov/divisions/unemployment-insurance/employer-faqs/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-de/guidance/dol/employer-faqs
+  metadata:
+    primary_source: true
+    source_authority: Delaware Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

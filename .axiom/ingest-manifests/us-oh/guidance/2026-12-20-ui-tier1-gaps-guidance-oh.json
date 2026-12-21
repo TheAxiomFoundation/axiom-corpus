@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh.json",
+      "sha256": "278f3b8d91cdd40181c4591b6c42aebfe366b41c19c85e0aa65bd2a0112b2580"
+    },
+    {
+      "path": "data/corpus/inventory/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh.json",
+      "sha256": "1c205eae162e26d7e4e4fdf24647d4c89238e692648254cdd1ebecd0e849bbf8"
+    },
+    {
+      "path": "data/corpus/provisions/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh.jsonl",
+      "sha256": "fcaf24652ec8932259a627c97020900520cdff65a86cc262d6f7e3f2107809b3"
+    },
+    {
+      "path": "data/corpus/sources/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh/official-documents/us-oh-guidance-bwc-comprates.pdf",
+      "sha256": "df35683f342017c42cc4589f8d1c72e82f8d5bd0616fe68614f9e9c7d439dd43"
+    },
+    {
+      "path": "data/corpus/sources/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh/official-documents/us-oh-guidance-odjfs-dependency-status-final.pdf",
+      "sha256": "a0ea6fbebdaaf1f2c6d261aa61855e7c263aaa2d501ea3a7c6b042c56f70ad4e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:56:24.900217+00:00",
+  "jurisdiction": "us-oh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nPBnVEVYdRwUs07zZVJIxlKOXza6KY+g1WFEv5dpw6DkWBG9Aw68LfV44KDHdCXpWo1LwtsqgxVFYcDHxAJjAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-oh"
+}

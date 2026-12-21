@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-me/regulation/2026-11-24-ui-benefits-regulation-me.json",
+      "sha256": "5d374c1bd3ee7adb61a7be688a885f0758f66bd54cb8e0f9e35ef5764027f3d4"
+    },
+    {
+      "path": "data/corpus/inventory/us-me/regulation/2026-11-24-ui-benefits-regulation-me.json",
+      "sha256": "5d30d1af0ed0da520aa148c2551895924b9b897ba9aa6c48bae6315adeaf5ac2"
+    },
+    {
+      "path": "data/corpus/provisions/us-me/regulation/2026-11-24-ui-benefits-regulation-me.jsonl",
+      "sha256": "0020ccb300e80f1c1f09effebe0ecbb6c791dc2923a497c4aa4b680f2167752c"
+    },
+    {
+      "path": "data/corpus/sources/us-me/regulation/2026-11-24-ui-benefits-regulation-me/official-documents/us-me-regulation-12-172-cmr-10.docx",
+      "sha256": "7c6f9d0e24e3b87eff7086b5579cace1f7c50251356c649250675831d9b9684f"
+    },
+    {
+      "path": "data/corpus/sources/us-me/regulation/2026-11-24-ui-benefits-regulation-me/official-documents/us-me-regulation-12-172-cmr-3.doc",
+      "sha256": "d2b128950a443724a8610e8335c539bd703e59a2641c95dc91c9d08e5297df37"
+    },
+    {
+      "path": "data/corpus/sources/us-me/regulation/2026-11-24-ui-benefits-regulation-me/official-documents/us-me-regulation-12-172-cmr-9.doc",
+      "sha256": "e5bbc7339b8171847c4b73f90163b38e1038b00c39593a80808e754a4f5dccb4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:18:53.434921+00:00",
+  "jurisdiction": "us-me",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "QcfK11sX7USc+y5WOHovPLQOvYm91YTgzTvmS0NbKx6x9nnA+FurvESXlAFh1YKHRZS7CZV9vdyIBDB71j5EAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-me"
+}

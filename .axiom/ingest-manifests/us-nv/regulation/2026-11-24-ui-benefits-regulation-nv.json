@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nv/regulation/2026-11-24-ui-benefits-regulation-nv.json",
+      "sha256": "9d4efb2fc6cc2bf0ace4e2b4a2388d6de3d2f32438c341030090511ceff80da7"
+    },
+    {
+      "path": "data/corpus/inventory/us-nv/regulation/2026-11-24-ui-benefits-regulation-nv.json",
+      "sha256": "8b3f81a7f0fb0c5f6907cb4c1e169bd80bab16e4ed9a3ae1eb947b9971f48f0a"
+    },
+    {
+      "path": "data/corpus/provisions/us-nv/regulation/2026-11-24-ui-benefits-regulation-nv.jsonl",
+      "sha256": "27371cf82d38f7e1ed3452eaf3e7ab63dd9abc67322076202f3ccbe374f4f626"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/regulation/2026-11-24-ui-benefits-regulation-nv/official-documents/us-nv-regulation-nac-612.html",
+      "sha256": "3fa663a31c001aaf7704068851d86c176f9e4369b97bb569e9b44d1919618c7b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:24:13.639291+00:00",
+  "jurisdiction": "us-nv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "tAVuR8Wiza4ai5VRPyOk+PvHVlHj+pcFBL8SS+gjQ3PiAUvmbYRduJIbShmwq3jSh6YGMGTgr7RgqUYlgA9mDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-nv"
+}

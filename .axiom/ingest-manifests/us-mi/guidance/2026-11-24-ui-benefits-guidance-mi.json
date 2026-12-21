@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/guidance/2026-11-24-ui-benefits-guidance-mi.json",
+      "sha256": "7e1755c8690392963465cfc44dd17490ca86532c2b36fee90ac386af60da0d74"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/guidance/2026-11-24-ui-benefits-guidance-mi.json",
+      "sha256": "c8c6edf41d185abefe7a3f7bec8930a474bcb4d3fe79c23b82e617f3c2b29a9d"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/guidance/2026-11-24-ui-benefits-guidance-mi.jsonl",
+      "sha256": "361b503bad0e8addb54163390f875e18b0343855d1ae498f6a39f3e161f7cd38"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-11-24-ui-benefits-guidance-mi/official-documents/us-mi-guidance-uia-uia-1901.pdf",
+      "sha256": "5068f065320773b9e5a89e31b39a166fca15bdcee64aca22dbb90261cc29ff19"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 31,
+    "missing_count": 0,
+    "provision_count": 31,
+    "source_count": 31
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:18:57.652082+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "eGaK3VA0pJO0fPOHTQfdNC5uRX+MMOYG5o9v2E3OBA3Zw+B5+3gyoV2Wum6KV/6SiWNobB5YskprGmkI0YmHCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-mi"
+}
