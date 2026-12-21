@@ -85,6 +85,19 @@ as before.
 | Archive capture unusable | 2 | MO DSS manual 1010.000.00 (the capture is the password page); OKDHS form C-1 (an XFA form whose captures hold only the "requires Adobe Reader" stub) |
 | In an open PR | 1 | SSA 2027 COLA fact sheet (axiom-corpus#1037) |
 
+## Terms and robots rules for the non-archive routes
+
+I checked these on 2026-12-21, after the fetch. The fetch used the plain corpus user agent with no browser impersonation, and no page showed a bot check.
+
+| Route | robots.txt | Site terms |
+|---|---|---|
+| SD rules API (`sdlegislature.gov/api/Rules`), ARSD 67:46:01:02 | Disallows only browser logos, `Unsupported.js` and `/pdfviewer`. The site lists `Rules.xml` as a sitemap. `/api/Rules` is not disallowed. | `/Disclaimer` is a warranty and accuracy disclaimer. It has no clause on automated access or reuse. |
+| Texas statutes site (`statutes.capitol.texas.gov`), Utilities Code ch. 55 | None: `/robots.txt` returns the application page. | The Texas Legislative Council site information and privacy policy cover log collection and prohibit attempts to upload, change or damage content. They have no clause on automated reading or reuse. The site also offers a bulk download page. |
+| DART fare pages (`www.dart.org/fare/...`), 3 pages | Disallows only `/docs/`. `/fare/` is allowed. | The legal notice has no clause on automated access. It says that "commercial use of the materials ... is prohibited without the written permission of DART", to the extent that Texas law allows. **Flag:** the fare amounts are facts that a public transit authority publishes, and the corpus use is non-commercial. The reviewer can still drop these 3 documents if the reuse clause is a concern. |
+| Maine statute page (`legislature.maine.gov/statutes/20-A/...`), 20-A M.R.S. 6602 | Disallows only bill-search pages and `LawMakerWeb`. `/statutes` is allowed. | The disclaimer gives a warranty disclaimer and says that "All copyrights and other rights to statutory text are reserved by the State of Maine". It has no clause on automated access. Other `us-me/statute` scopes on `main` already use the same site and route. |
+
+None of the four forbids automated access, so no scope was taken out.
+
 ## Checks
 
 - Citation paths: 419 new paths, 0 pattern failures; block_n +62 (112342 to 112404), page_n
