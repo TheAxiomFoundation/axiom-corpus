@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/rulemaking/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "ab2280a2dbc8f682a71adbb9fb1f40ac0331f578b6b3ad0d55003f7c34083a25"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/rulemaking/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "deaaf762a4370b562e219018c970c1ada610ff60fe20ae5fcc245204b3c81c5e"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/rulemaking/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "0a66f19114b1a12eaa6d62520c01a764efeef4e1dd24e553d755e704c0273bc0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/rulemaking/2026-12-20-hhapi-final-gaps/official-documents/us-tx-rulemaking-texreg-2016-09-23-title-40-adopted-rules.html",
+      "sha256": "42bf22519f441f40c2551fb97c2733a2772b36d4684d13a036d00f2cf3f75c17"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/rulemaking/2026-12-20-hhapi-final-gaps/official-documents/us-tx-rulemaking-texreg-2022-09-30-title-40-adopted-rules.html",
+      "sha256": "5ef063485b10c314593d77e2bd665a5588a9110448b7927f25cdd61477b26e95"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/rulemaking/2026-12-20-hhapi-final-gaps/official-documents/us-tx-rulemaking-texreg-2024-12-27-title-10-adopted-rules.html",
+      "sha256": "1a15580b5f9d3288259043f1b3375721272b9ddbc6702c7e4459abfcb5097cfe"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-tx-hhapi-final-gaps-rulemaking-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-21T04:56:06.829817+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wVFdZLeqc2I7THG7wzhIz5/fC/gIG1ClePwrnTHOcuyfgG2ARR5vnoaKlrTXrYCeOkYn8rgZ/1WAKWxmOQVfCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

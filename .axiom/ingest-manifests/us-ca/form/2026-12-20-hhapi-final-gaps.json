@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/form/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "3dbed4f967ff1d47db346fe5892d286b1928c08e7f1929896c955a185c895369"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/form/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "b3c022573c6908374673ed5daa6b43bbf5066f19f77c8dffeb9f7e4ca97cebe9"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/form/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "ec27b12c8531b95996cdc12aa45c84bfe3b56c845687a09594cb5466d6ae9e92"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-hhapi-final-gaps/official-documents/us-ca-form-sfhsa-working-families-credit-application-ty2022.pdf",
+      "sha256": "e2c62b244029249fd0f051338301574dd86c63ceb6fff4d7abbc9e8a3915719a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-ca-hhapi-final-gaps-form-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-21T04:55:01.844409+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hKzuEdXCObiWG4VtZH5IaslEly6JZ7O8Li0dK7K92hEVtPAkWa2Ql0iRaxA6am1TM5W51RMIzSJ2qWWofZgbCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

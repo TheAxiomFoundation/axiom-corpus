@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "60927865590736375ba063e3de962a98307e95de5c1f826b9af82159a8acf1c6"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "c98b4f126c8f38a8c7016afbe1968d77a111b20d7918ccb44c2bd0e78949bb34"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/guidance/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "903ae2169cab081df8d9f09acfe62355203680b7865820163440c768b44bb7cd"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-mo-guidance-dss-im-memo-2021-im-70.html",
+      "sha256": "cbb0229a348baa5fa7262942435bb0212f9db2bce6ec4200507b9d116e34d1b2"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-mo-guidance-dss-im-memo-2022-im-143.html",
+      "sha256": "fd080635a93b2845b948d924433e3d3e1d6e29b9e571a952d3b6423525f37ba5"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-mo-guidance-dss-im-memo-2022-im-77.html",
+      "sha256": "79b8040002897f0a7320992e48dd33505ebbd7596a199fd29d935ef3d86f967e"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-mo-guidance-dss-im-memo-2023-im-57.html",
+      "sha256": "4dccad317409c020dece74c7041dffd23bf4fb46e165b690d67b72e793d5584a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-mo-hhapi-final-gaps-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 16,
+    "missing_count": 0,
+    "provision_count": 16,
+    "source_count": 16
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T04:55:20.946483+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "awJIgmDBqsndmgDKoNqRmY/DzJ0NUVnDcJBKs7xpZOlAAXR2hK6QxoqD33+KXkucJ8nJBQ9BLivVAAQhpOC0AQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

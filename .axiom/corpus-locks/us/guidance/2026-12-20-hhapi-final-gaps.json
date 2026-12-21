@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "guidance",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "f714ef7bbd29e961e95e85ba3e0741a1dda353ced7d15c4aadfefdb9a727acb1", "size": 327},
+    {"path": "data/corpus/inventory/us/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "d9de26312eb5f23a5b7b2afa646719ca38b5820dadd1164e5c1b12ffa61287b9", "size": 38369},
+    {"path": "data/corpus/provisions/us/guidance/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "c63c54a817bfb1b35b1c38c538e0052873d74e855612523a5d8e9252f8e9acfe", "size": 62328},
+    {"path": "data/corpus/sources/us/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-guidance-usda-fns-csfp-program-fact-sheet-2019.pdf", "sha256": "49636dac08a54a6553e1c8f3ee7e291241afd086ab44ec6f4ea1eb471cf81215", "size": 199504},
+    {"path": "data/corpus/sources/us/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-guidance-usda-fns-csfp-revised-income-guidelines-2024.pdf", "sha256": "f0ea22856a6c39c15c2993d8c1c5cb956f8b27a0441bfceb56c3a5514e639294", "size": 103447},
+    {"path": "data/corpus/sources/us/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-guidance-usda-fns-snap-covid-19-emergency-allotments-guidance.html", "sha256": "8ae42873900bef41059ff2ad9f507b93853e58dad473c0bb3980ed9e1f2a1efd", "size": 181688},
+    {"path": "data/corpus/sources/us/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-guidance-usda-fns-snap-covid-emergency-allotments-phase-3-guidance.pdf", "sha256": "b8bd959911bf6e014d66a0a67f6bf63286f99982d30d749eeaa24b40f659e95e", "size": 264619}
+  ]
+}

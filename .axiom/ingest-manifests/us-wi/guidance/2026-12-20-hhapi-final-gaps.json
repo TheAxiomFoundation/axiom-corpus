@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "341d06309ea3b2cb01417e64843908204def501169b63a9b0c5943476982f15c"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "b175cd40ad2666aa207198e69a42de6bc053a2c78d313885e446364b9708c4b6"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/guidance/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "7931e9b35ba80ab31033cfef9881d28e964868959054bdeceb4ce4e9016564e3"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-wi-guidance-dhs-dms-operations-memo-19-26.pdf",
+      "sha256": "a99c6113abc58130d87b669f72755b92bc47f3140641b31c3e0971985463d9df"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-wi-hhapi-final-gaps-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T04:56:18.317005+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hPp8fBZmtNLuyyCNlXtejFlnMdbppBJmgyP4HrG1fcmCo63f8IHOPzGpLG4KVA3br+xcYeptFIQlS6jTFZepBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}
