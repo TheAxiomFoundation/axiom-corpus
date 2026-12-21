@@ -40,7 +40,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 12
-      state: 460
+      state: 459
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -56,7 +56,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 61
-      state: 464
+      state: 463
 layers:
 - jurisdiction: us
   screener:
@@ -2749,16 +2749,6 @@ layers:
     scope: in
 - jurisdiction: us-ma
   screener:
-  - key: https://www.mass.gov/doc/2022-form-1-instructions/download
-    name: mass.gov/doc/2022-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2022-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-ma/statute/62/6
     name: us-ma/statute/62/6
     layer: state
@@ -2773,6 +2763,17 @@ layers:
     - path: us-ma/statute/62/6
       references: 1
       part: Credits
+  - key: us-ma/form/dor/ty2022/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2022
+    layer: state
+    citation_path: us-ma/form/dor/ty2022/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ma/form/dor/ty2023/form-1-instructions
     name: 2023 Massachusetts Form 1 Resident Income Tax Return Instructions
     layer: state
@@ -2796,15 +2797,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://www.mass.gov/doc/2022-form-1-instructions/download
-    name: mass.gov/doc/2022-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2022-form-1-instructions/download
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-ma/statute/62/6
     name: us-ma/statute/62/6
     layer: state

@@ -26,13 +26,13 @@ release does not are counted as missing. Most of the starting gap is that:
 | Program | Pin release, main bundles | Main corpus, main bundles | This change |
 |---|---:|---:|---:|
 | federal-income-tax | 119 | 2 | 0 |
-| state-income-tax | 1,445 | 244 | 98 |
+| state-income-tax | 1,445 | 244 | 54 |
 | snap | 3 | 3 | 1 |
 | medicaid | 13 | 12 | 1 |
 | chip | 14 | 13 | 1 |
 | wic | 2 | 0 | 0 |
-| tanf | 363 | 85 | 27 |
-| ccdf | 316 | 31 | 6 |
+| tanf | 363 | 85 | 26 |
+| ccdf | 316 | 31 | 1 |
 | liheap | 18 | 0 | 0 |
 | ui | 3 | 3 | 3 |
 | medicare | 7 | 0 | 0 |
@@ -50,13 +50,13 @@ tax has 9,126 units and state income tax 16,491.
 | Program | Pin release, main bundles | Main corpus, main bundles | This change |
 |---|---:|---:|---:|
 | federal-income-tax | 5,206 | 9,126 | 7,949 |
-| state-income-tax | 774 | 14,704 | 13,959 |
+| state-income-tax | 774 | 14,704 | 14,213 |
 | snap | 6,747 | 6,920 | 6,945 |
 | medicaid | 8,212 | 8,471 | 8,571 |
 | chip | 5,893 | 5,976 | 6,082 |
 | wic | 234 | 857 | 857 |
-| tanf | 7,730 | 15,139 | 15,711 |
-| ccdf | 3,108 | 14,447 | 14,797 |
+| tanf | 7,730 | 15,139 | 15,779 |
+| ccdf | 3,108 | 14,447 | 14,851 |
 | liheap | 107 | 415 | 422 |
 | ui | 1,562 | 1,832 | 1,832 |
 | head-start | no bundle | no bundle | 107 |
@@ -98,7 +98,9 @@ to a release cut from main after this change.
   copy-site addresses (Cornell LII, Justia, OSCN) of sections that the corpus
   holds from the official publisher (21 Texas Administrative Code sections,
   Cal. Rev. & Tax. Code 24344, 68 O.S. 2355 and 2357) and two other ilga.gov
-  addresses of Public Act 102-0700: 181 in all.
+  addresses of Public Act 102-0700. Two more join an archived rules.mt.gov
+  address of ARM 42.15.524 to its held edition and an older Iowa address to
+  its page in the archive-absent scopes: 183 in all.
 - 4 `not_sources`, each repealed: 26 U.S.C. 199 (Cornell), 26 U.S.C. 222
   (Bloomberg Tax), La. R.S. 47:298 (Justia) and La. R.S. 47:79 (legis.la.gov).
 - 1 `path_move`: 45 CFR 1305.2 to 45 CFR 1301.20 (part 1305 is reserved).
@@ -138,6 +140,7 @@ cites it. The corpus and the rulespec use that section too.
 | `us-la/guidance/2026-12-20-tier1-core-programs-archive` | 3 | LDH FAQ: LaCHIP Affordable Plan, from an Internet Archive capture |
 | `us-ny/guidance/2026-12-20-tier1-core-programs-archive` | 8 | OTDA 16-ADM-06, from an Internet Archive capture |
 | `*/2026-12-20-tier1-core-programs-archive-outreach` (13 scopes) | 671 | 32 documents of wave 6 OUTREACH rows and the DHCS Former Foster Youth page, from Internet Archive captures; see "The archive route" below |
+| `*/2026-12-20-tier1-core-programs-archive-absent` (18 scopes) | 972 | 50 documents of wave 6 ABSENT rows (no longer served by their publishers), from Internet Archive captures; see "The archive route" below |
 
 The DC title 47 coverage reports 2 source items without a provision:
 `47-4683` and `47-4684`, which the source carries as bracketed placeholders.
@@ -149,7 +152,7 @@ each one):
 - `uv run axiom-corpus-ingest inventory-ecfr --base data/corpus --version 2026-12-20-tier1-core-programs-ecfr --as-of 2026-12-16 --only-title 24 --only-part <part> --section <section>`, then `extract-ecfr` with the same selectors, `--expression-date 2026-12-16 --workers 2`.
 - `git clone --depth 1 https://github.com/DCCouncil/law-xml-codified.git` (commit `6231fae42de60c3c498548c489b0ca84ef60353a`, 2026-05-19), then `uv run axiom-corpus-ingest extract-dc-code --base data/corpus --version 2026-12-20-tier1-core-programs --source-dir <clone>/us/dc/council/code/titles --only-title 47 --source-as-of 2026-12-20 --expression-date 2026-05-19`.
 
-Checks: `content-check` on the twenty-five scopes gives 0 findings. `corpus push`
+Checks: `content-check` on the forty-three scopes gives 0 findings. `corpus push`
 uploaded the new objects to R2 (0 failed).
 
 ## Citation-path grammar ratchet
@@ -161,7 +164,8 @@ to 20844 (`us/regulation/24/888/subpart-A`). The three archive scopes then
 raise `block_n` to 110395 (22 blocks of three HTML pages) and `page_n` to
 215426 (38 pages of the two DHCS letters and 16-ADM-06). The thirteen
 archive-outreach scopes raise `block_n` to 110724 (329 blocks) and `page_n` to
-215736 (310 pages). The counts are the paths of these
+215736 (310 pages). The eighteen archive-absent scopes raise `block_n` to
+110761 (37 blocks) and `page_n` to 216623 (887 pages). The counts are the paths of these
 scopes that no other fetched locked scope holds, measured with the
 validator's predicates. The merged-tree scan runs in PR CI. Grammar,
 jurisdiction, document-class and identity-drift checks on these scopes give 0
@@ -169,13 +173,13 @@ failures.
 
 ## Remaining documents
 
-`2026-12-20-tier1-core-programs-remaining.csv` lists the 141 documents that
+`2026-12-20-tier1-core-programs-remaining.csv` lists the 91 documents that
 stay missing, with program, jurisdiction, status, blocker and decision date:
 
 | Status | Count | Meaning |
 |---|---:|---|
 | OUTREACH | 60 | The publisher blocks the fetcher or publishes only through a paid service (wave 6 decision, 2026-10-06), and the archive route gives no official copy (checked 2026-12-20; the row says why) |
-| ABSENT | 64 | The document is gone at the publisher (404 or removed); wave 6 decision (2026-10-06) |
+| ABSENT | 14 | The document is gone at the publisher (404 or removed; wave 6 decision, 2026-10-06), and the archive route gives no official copy (checked 2026-12-20; the row says why) |
 | WHOLE-TITLE | 6 | Indiana titles 6 and 12, New Mexico chapter 7, Oklahoma title 68, and 35 ILCS 5 at two ilga.gov addresses |
 | BLOCKED | 4 | Housing: PIH-2026-15 (HTTP 520), Topeka utility allowances (404, moved), Wichita utility allowances (403), Houston payment standards (no connection) |
 | DROPPED-IN-1088 | 3 | UI documents that PolicyEngine-US 2.239.12 no longer cites; the ui.yaml of axiom-corpus#1088 drops them |
@@ -234,6 +238,31 @@ match and are joined in `addresses.yaml` (above), with the two OSCN pages.
 An archive copy of a copy site is not an official source, so none was used
 for the other copy-site rows. The OUTREACH rows that stay have no capture,
 only challenge or error captures, or a copy-site address.
+
+Last, the same route went through the ABSENT rows (64 addresses that their
+publishers no longer serve). 50 documents came in, in the
+`2026-12-20-tier1-core-programs-archive-absent` scopes:
+
+| Scope | Documents |
+|---|---|
+| `us-ma/form` | Form 1 instructions 2011 to 2020 and 2022; 2021 Schedule B and Schedule NTS-L-NR/PY |
+| `us-ma/guidance` | EEC interim income eligible child care financial assistance policies (2023-10-01) |
+| `us-mi/form`, `us-mi/manual`, `us-mi/guidance` | MI-1040CR-7 claim and booklet, 2021 to 2024; Taxpayer Assistance Manual, 2021 and 2023 editions; Table A 2022 home heating standard allowance; Michigan standard deduction page |
+| `us-md/form`, `us-md/guidance` | Form 502CR 2020 to 2022; the 2016 tax table and computation worksheet served at the current_forms address (the PDF's text layer holds the worksheet; the 90,000 to 100,000 table rows are not in it); MSDE scholarship brochure and January 2025 information session |
+| `us-ky/form` | Schedule P 1999 and 2000 |
+| `us-mt/form`, `us-mt/regulation` | MPTR22, Form 2441-M 2021; ARM 42.15.215, 42.15.217, 42.15.523 (effective 2010-04-30) and 42.4.502 (effective 2017-11-10) |
+| `us-sc/form`, `us-sc/guidance` | SC1040ES 2023; the 2022 income tax rebate page |
+| `us-ny/guidance` | DTF page on additional child and earned income tax payments |
+| `us-ia/guidance` | 2023 changes to Iowa individual income tax |
+| `us-ar/guidance` | Arkansas individual income tax brackets, 2014 |
+| `us-pa/guidance` | OCDEL maximum child care allowance daily rates (2025-01-01) |
+| `us-tx/guidance` | TWC Workforce Development Letter 19-24, Change 1 |
+| `us-la/policy` | Louisiana TANF State Plan (2014-01-01) |
+
+Under the forms rule (decision B) the form editions of past tax years leave
+the screener tier once they are held, as other back-year editions do; they
+stay in the full tier. None of the new paths is held by another locked scope
+of the same jurisdiction and class.
 
 Still missing:
 

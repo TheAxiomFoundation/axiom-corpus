@@ -24315,16 +24315,6 @@ layers:
     part: Other
 - jurisdiction: us-la
   screener:
-  - key: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    name: dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: us-la/manual/dcfs/economic-independence/b-640-fitap-income-limits-398921
     name: B-640-FITAP Income Limits
     layer: state
@@ -24354,6 +24344,20 @@ layers:
     - path: us-la/policy/dcfs/tanf/louisiana-to-increase-tanf-cash-assistance-benefits-2022
       references: 1
       part: Benefit amount
+  - key: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+    name: Louisiana TANF State Plan, effective 2014-01-01
+    layer: state
+    citation_path: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+      references: 1
+      part: Benefit amount
   - key: us-la/regulation/lac/67
     name: 'Louisiana Administrative Code Title 67: Social Services (Office of the State Register)'
     layer: state
@@ -24369,15 +24373,6 @@ layers:
       references: 3
       part: Household and eligibility
   full:
-  - key: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    name: dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
   - key: us-la/manual/dcfs/economic-independence/b-640-fitap-income-limits-398921
     name: B-640-FITAP Income Limits
     layer: state
@@ -24397,6 +24392,16 @@ layers:
     sources:
     - screener
     - manifests/us-la-tanf-ccdf-w6-docs.yaml
+    scope: in
+  - key: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+    name: Louisiana TANF State Plan, effective 2014-01-01
+    layer: state
+    citation_path: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-la-tier1-core-programs-archive-absent-policy-2026-12-20.yaml
     scope: in
   - key: us-la/regulation/lac/67
     name: 'Louisiana Administrative Code Title 67: Social Services (Office of the State Register)'

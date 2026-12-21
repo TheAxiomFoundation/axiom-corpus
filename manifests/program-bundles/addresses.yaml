@@ -198,6 +198,10 @@ document_paths:
   "https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=92568": "us-ok/statute/68-2357"
   "https://www.ilga.gov/Documents/legislation/publicacts/102/PDF/102-0700.pdf": "us-il/statute/public-act/102-0700"
   "https://www.ilga.gov/Legislation/PublicActs/Fulltext.asp?Name=102-0700&GA=102": "us-il/statute/public-act/102-0700"
+  # ABSENT rows: an archived rules.mt.gov address of a held rule edition, and
+  # an older address of an Iowa page in the archive-absent scopes.
+  "https://rules.mt.gov/gateway/ruleno.asp?RN=42.15.524": "us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-524--effective-2010-04-30"
+  "https://revenue.iowa.gov/2023-changes-iowa-individual-income-tax": "us-ia/guidance/idr/2023-changes-individual-income-tax"
 
 not_sources:
   "https://www.law.cornell.edu/uscode/text/26/199": "Repealed: 26 U.S.C. 199 (domestic production activities) was repealed for tax years after 2017 (Pub. L. 115-97, sec. 13305); not current law"

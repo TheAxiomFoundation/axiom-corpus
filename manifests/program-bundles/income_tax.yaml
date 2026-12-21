@@ -40,7 +40,7 @@ tiers:
     outside_the_states: {}
     in_scope_by_layer:
       federal: 157
-      state: 2268
+      state: 2237
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -56,7 +56,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 253
-      state: 4770
+      state: 4750
 layers:
 - jurisdiction: us
   screener:
@@ -10430,16 +10430,6 @@ layers:
     part: Income
 - jurisdiction: us-ar
   screener:
-  - key: http://www.dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
-    name: dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
-    layer: state
-    citation_path: null
-    source_url: http://www.dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
   - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0954ab2a-1066-40fc-aa88-6afd57a184fa&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=7gf5kkk&prid=408f4fea-f101-4bf2-8722-f2b4fb0ba181
     name: advance.lexis.com/documentpage/
     layer: state
@@ -10649,6 +10639,20 @@ layers:
     cited:
     - path: us-ar/form/dfa/ty2025/tax-tables
       references: 2
+      part: Rates
+  - key: us-ar/guidance/dfa/individual-income-tax-brackets-2014
+    name: Arkansas individual income tax brackets, 2014
+    layer: state
+    citation_path: us-ar/guidance/dfa/individual-income-tax-brackets-2014
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Rates
+    cited:
+    - path: us-ar/guidance/dfa/individual-income-tax-brackets-2014
+      references: 1
       part: Rates
   - key: us-ar/guidance/dfa/legislative-impact-statements/2022s3-hb1002
     name: Department of Finance and Administration Legislative Impact Statement, HB1002 (2022 Third Extraordinary
@@ -11478,15 +11482,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Rates
   full:
-  - key: http://www.dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
-    name: dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
-    layer: state
-    citation_path: null
-    source_url: http://www.dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
-    part: Rates
-    sources:
-    - screener
-    scope: in
   - key: https://advance.lexis.com/documentpage/?pdmfid=1000516&crid=0954ab2a-1066-40fc-aa88-6afd57a184fa&nodeid=ABAAAFAACAAFABU&nodepath=%2FROOT%2FABA%2FABAAAF%2FABAAAFAAC%2FABAAAFAACAAF%2FABAAAFAACAAFABU&level=5&haschildren=&populated=false&title=26-51-447.+Deductions+%E2%80%94+Tuition+to+postsecondary+educational+institutions+%E2%80%94+Definition.&config=00JAA2ZjZiM2VhNS0wNTVlLTQ3NzUtYjQzYy0yYWZmODJiODRmMDYKAFBvZENhdGFsb2fXiYCnsel0plIgqpYkw9PK&pddocfullpath=%2Fshared%2Fdocument%2Fstatutes-legislation%2Furn%3AcontentItem%3A4WVP-0VS0-R03J-S4PK-00008-00&ecomp=7gf5kkk&prid=408f4fea-f101-4bf2-8722-f2b4fb0ba181
     name: advance.lexis.com/documentpage/
     layer: state
@@ -11662,6 +11657,16 @@ layers:
     sources:
     - screener
     - manifests/us-ar-income-tax-w6-forms.yaml
+    scope: in
+  - key: us-ar/guidance/dfa/individual-income-tax-brackets-2014
+    name: Arkansas individual income tax brackets, 2014
+    layer: state
+    citation_path: us-ar/guidance/dfa/individual-income-tax-brackets-2014
+    source_url: null
+    part: Rates
+    sources:
+    - screener
+    - manifests/us-ar-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml
     scope: in
   - key: us-ar/guidance/dfa/legislative-impact-statements/2022s3-hb1002
     name: Department of Finance and Administration Legislative Impact Statement, HB1002 (2022 Third Extraordinary
@@ -23131,26 +23136,20 @@ layers:
     part: Other
 - jurisdiction: us-ia
   screener:
-  - key: https://revenue.iowa.gov/2023-changes-iowa-individual-income-tax
-    name: revenue.iowa.gov/2023-changes-iowa-individual-income-tax
+  - key: us-ia/guidance/idr/2023-changes-individual-income-tax
+    name: 2023 Changes to Iowa Individual Income Tax
     layer: state
-    citation_path: null
-    source_url: https://revenue.iowa.gov/2023-changes-iowa-individual-income-tax
+    citation_path: us-ia/guidance/idr/2023-changes-individual-income-tax
+    source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Rates
-  - key: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-income-tax
-    name: revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-inc
-    layer: state
-    citation_path: null
-    source_url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-income-tax
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
+    cited:
+    - path: us-ia/guidance/idr/2023-changes-individual-income-tax
+      references: 2
+      part: Rates
   - key: us-ia/guidance/idr/press-releases/2023-2024-individual-income-tax-brackets
     name: IDR Announces 2024 Individual Income Tax Brackets and Interest Rates (Iowa Department of Revenue bulletin)
     layer: state
@@ -23533,23 +23532,15 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://revenue.iowa.gov/2023-changes-iowa-individual-income-tax
-    name: revenue.iowa.gov/2023-changes-iowa-individual-income-tax
+  - key: us-ia/guidance/idr/2023-changes-individual-income-tax
+    name: 2023 Changes to Iowa Individual Income Tax
     layer: state
-    citation_path: null
-    source_url: https://revenue.iowa.gov/2023-changes-iowa-individual-income-tax
+    citation_path: us-ia/guidance/idr/2023-changes-individual-income-tax
+    source_url: null
     part: Rates
     sources:
     - screener
-    scope: in
-  - key: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-income-tax
-    name: revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-inc
-    layer: state
-    citation_path: null
-    source_url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-income-tax
-    part: Rates
-    sources:
-    - screener
+    - manifests/us-ia-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml
     scope: in
   - key: us-ia/guidance/idr/press-releases/2023-2024-individual-income-tax-brackets
     name: IDR Announces 2024 Individual Income Tax Brackets and Interest Rates (Iowa Department of Revenue bulletin)
@@ -25289,26 +25280,6 @@ layers:
     part: Other
 - jurisdiction: us-ky
   screener:
-  - key: https://revenue.ky.gov/Forms/1999_42a740p.pdf
-    name: revenue.ky.gov/Forms/1999_42a740p.pdf
-    layer: state
-    citation_path: null
-    source_url: https://revenue.ky.gov/Forms/1999_42a740p.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://revenue.ky.gov/Forms/2000_42a740p.pdf
-    name: revenue.ky.gov/Forms/2000_42a740p.pdf
-    layer: state
-    citation_path: null
-    source_url: https://revenue.ky.gov/Forms/2000_42a740p.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: us-ky/form/dor/ty2025/form-740
     name: 2025 Form 740 Kentucky Individual Income Tax Return
     layer: state
@@ -25522,6 +25493,28 @@ layers:
     - path: us-ky/statute/session-laws/2025/hb1-record
       references: 1
       part: Rates
+  - key: us-ky/form/dor/ty1999/schedule-p
+    name: Kentucky Schedule P (pension income exclusion), 1999
+    layer: state
+    citation_path: us-ky/form/dor/ty1999/schedule-p
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ky/form/dor/ty2000/schedule-p
+    name: Kentucky Schedule P (pension income exclusion), 2000
+    layer: state
+    citation_path: us-ky/form/dor/ty2000/schedule-p
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
   - key: us-ky/form/dor/ty2001/schedule-p
     name: 2001 Schedule P (42A740-P) Kentucky Pension Income Exclusion
     layer: state
@@ -25787,24 +25780,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://revenue.ky.gov/Forms/1999_42a740p.pdf
-    name: revenue.ky.gov/Forms/1999_42a740p.pdf
-    layer: state
-    citation_path: null
-    source_url: https://revenue.ky.gov/Forms/1999_42a740p.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://revenue.ky.gov/Forms/2000_42a740p.pdf
-    name: revenue.ky.gov/Forms/2000_42a740p.pdf
-    layer: state
-    citation_path: null
-    source_url: https://revenue.ky.gov/Forms/2000_42a740p.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: us-ky/form/dor/ty2025/form-740
     name: 2025 Form 740 Kentucky Individual Income Tax Return
     layer: state
@@ -30687,46 +30662,6 @@ layers:
     references: 2
     scope: in
     part: Deductions
-  - key: https://marylandtaxes.gov/forms/22_forms/502CR.pdf
-    name: marylandtaxes.gov/forms/22_forms/502CR.pdf
-    layer: state
-    citation_path: null
-    source_url: https://marylandtaxes.gov/forms/22_forms/502CR.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-  - key: https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
-    name: marylandtaxes.gov/forms/20_forms/502CR.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://www.marylandtaxes.gov/forms/21_forms/502CR.pdf
-    name: marylandtaxes.gov/forms/21_forms/502CR.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.marylandtaxes.gov/forms/21_forms/502CR.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://www.marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
-    name: marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
   - key: us-md/form/comptroller/ty2025/502cr
     name: 2025 Maryland Form 502CR Income Tax Credits for Individuals
     layer: state
@@ -31046,10 +30981,43 @@ layers:
     scope: excluded
     reason: 'Secondary source: not law'
     part: Rates
+  - key: us-md/form/comptroller/ty2016/tax-table
+    name: Maryland tax table, 2016 (served at the current_forms tax computation address)
+    layer: state
+    citation_path: us-md/form/comptroller/ty2016/tax-table
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Rates
+  - key: us-md/form/comptroller/ty2020/502cr
+    name: Maryland Form 502CR, 2020
+    layer: state
+    citation_path: us-md/form/comptroller/ty2020/502cr
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-md/form/comptroller/ty2020/resident-booklet
     name: 2020 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
     layer: state
     citation_path: us-md/form/comptroller/ty2020/resident-booklet
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-md/form/comptroller/ty2021/502cr
+    name: Maryland Form 502CR, 2021
+    layer: state
+    citation_path: us-md/form/comptroller/ty2021/502cr
     source_url: null
     sources:
     - policyengine-references
@@ -31068,6 +31036,17 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Income
+  - key: us-md/form/comptroller/ty2022/502cr
+    name: Maryland Form 502CR, 2022
+    layer: state
+    citation_path: us-md/form/comptroller/ty2022/502cr
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-md/form/comptroller/ty2022/resident-booklet
     name: 2022 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
     layer: state
@@ -31150,42 +31129,6 @@ layers:
     citation_path: null
     source_url: https://govt.westlaw.com/mdc/Document/NF59A76006EA511E8ABBEE50DE853DFF4?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default)
     part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://marylandtaxes.gov/forms/22_forms/502CR.pdf
-    name: marylandtaxes.gov/forms/22_forms/502CR.pdf
-    layer: state
-    citation_path: null
-    source_url: https://marylandtaxes.gov/forms/22_forms/502CR.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
-    name: marylandtaxes.gov/forms/20_forms/502CR.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.marylandtaxes.gov/forms/20_forms/502CR.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.marylandtaxes.gov/forms/21_forms/502CR.pdf
-    name: marylandtaxes.gov/forms/21_forms/502CR.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.marylandtaxes.gov/forms/21_forms/502CR.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
-    name: marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.marylandtaxes.gov/forms/current_forms/Md_Tax_Computation.pdf
-    part: Rates
     sources:
     - screener
     scope: in
@@ -31514,106 +31457,6 @@ layers:
     part: Other
 - jurisdiction: us-ma
   screener:
-  - key: https://www.mass.gov/doc/2011-form-1-instructions/download
-    name: mass.gov/doc/2011-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2011-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2012-form-1-instructions/download
-    name: mass.gov/doc/2012-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2012-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2013-form-1-instructions/download
-    name: mass.gov/doc/2013-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2013-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2014-form-1-instructions/download
-    name: mass.gov/doc/2014-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2014-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2015-form-1-instructions/download
-    name: mass.gov/doc/2015-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2015-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2016-form-1-instructions/download
-    name: mass.gov/doc/2016-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2016-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2017-form-1-instructions/download
-    name: mass.gov/doc/2017-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2017-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2018-form-1-instructions/download
-    name: mass.gov/doc/2018-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2018-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2019-form-1-instructions/download
-    name: mass.gov/doc/2019-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2019-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.mass.gov/doc/2020-form-1-instructions/download
-    name: mass.gov/doc/2020-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2020-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://www.mass.gov/doc/2021-form-1-instructions/download
     name: mass.gov/doc/2021-form-1-instructions/download
     layer: state
@@ -31634,36 +31477,6 @@ layers:
     references: 1
     scope: in
     part: Deductions
-  - key: https://www.mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download
-    name: mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/downl
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
-  - key: https://www.mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
-    name: mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://www.mass.gov/doc/2022-form-1-instructions/download
-    name: mass.gov/doc/2022-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2022-form-1-instructions/download
-    sources:
-    - policyengine-references
-    references: 8
-    scope: in
-    part: Credits
   - key: us-ma/form/dor/ty2025/form-1-instructions
     name: 2025 Form 1 Instructions, Massachusetts Resident Income Tax
     layer: state
@@ -31931,6 +31744,138 @@ layers:
     scope: excluded
     reason: 'Secondary source: not law'
     part: Rates
+  - key: us-ma/form/dor/ty2011/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2011
+    layer: state
+    citation_path: us-ma/form/dor/ty2011/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2012/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2012
+    layer: state
+    citation_path: us-ma/form/dor/ty2012/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2013/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2013
+    layer: state
+    citation_path: us-ma/form/dor/ty2013/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2014/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2014
+    layer: state
+    citation_path: us-ma/form/dor/ty2014/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2015/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2015
+    layer: state
+    citation_path: us-ma/form/dor/ty2015/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2016/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2016
+    layer: state
+    citation_path: us-ma/form/dor/ty2016/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2017/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2017
+    layer: state
+    citation_path: us-ma/form/dor/ty2017/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2018/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2018
+    layer: state
+    citation_path: us-ma/form/dor/ty2018/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2019/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2019
+    layer: state
+    citation_path: us-ma/form/dor/ty2019/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2020/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2020
+    layer: state
+    citation_path: us-ma/form/dor/ty2020/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
+  - key: us-ma/form/dor/ty2021/schedule-b
+    name: Massachusetts Schedule B (interest, dividends and certain capital gains and losses), 2021
+    layer: state
+    citation_path: us-ma/form/dor/ty2021/schedule-b
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Rates
+  - key: us-ma/form/dor/ty2021/schedule-nts-l-nr-py
+    name: Massachusetts Schedule NTS-L-NR/PY (no tax status and limited income credit), 2021
+    layer: state
+    citation_path: us-ma/form/dor/ty2021/schedule-nts-l-nr-py
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ma/form/dor/ty2022/form-1
     name: 2022 Form 1 Massachusetts Resident Income Tax Return
     layer: state
@@ -31942,6 +31887,17 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Deductions
+  - key: us-ma/form/dor/ty2022/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2022
+    layer: state
+    citation_path: us-ma/form/dor/ty2022/form-1-instructions
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 8
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ma/form/dor/ty2022/schedule-cb
     name: 2022 Schedule CB Circuit Breaker Credit
     layer: state
@@ -32009,96 +31965,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://www.mass.gov/doc/2011-form-1-instructions/download
-    name: mass.gov/doc/2011-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2011-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2012-form-1-instructions/download
-    name: mass.gov/doc/2012-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2012-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2013-form-1-instructions/download
-    name: mass.gov/doc/2013-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2013-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2014-form-1-instructions/download
-    name: mass.gov/doc/2014-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2014-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2015-form-1-instructions/download
-    name: mass.gov/doc/2015-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2015-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2016-form-1-instructions/download
-    name: mass.gov/doc/2016-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2016-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2017-form-1-instructions/download
-    name: mass.gov/doc/2017-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2017-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2018-form-1-instructions/download
-    name: mass.gov/doc/2018-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2018-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2019-form-1-instructions/download
-    name: mass.gov/doc/2019-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2019-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2020-form-1-instructions/download
-    name: mass.gov/doc/2020-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2020-form-1-instructions/download
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: https://www.mass.gov/doc/2021-form-1-instructions/download
     name: mass.gov/doc/2021-form-1-instructions/download
     layer: state
@@ -32114,33 +31980,6 @@ layers:
     citation_path: null
     source_url: https://www.mass.gov/doc/2021-form-1-massachusetts-resident-income-tax-return/download
     part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download
-    name: mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/downl
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download
-    part: Rates
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
-    name: mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.mass.gov/doc/2022-form-1-instructions/download
-    name: mass.gov/doc/2022-form-1-instructions/download
-    layer: state
-    citation_path: null
-    source_url: https://www.mass.gov/doc/2022-form-1-instructions/download
-    part: Credits
     sources:
     - screener
     scope: in
@@ -32528,6 +32367,116 @@ layers:
     manifest: manifests/us-ma-individual-income-tax-forms-ty2025-closure.yaml
     scope: in
     part: Income
+  - key: us-ma/form/dor/ty2011/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2011
+    layer: state
+    citation_path: us-ma/form/dor/ty2011/form-1-instructions
+    source_url: https://www.mass.gov/doc/2011-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2012/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2012
+    layer: state
+    citation_path: us-ma/form/dor/ty2012/form-1-instructions
+    source_url: https://www.mass.gov/doc/2012-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2013/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2013
+    layer: state
+    citation_path: us-ma/form/dor/ty2013/form-1-instructions
+    source_url: https://www.mass.gov/doc/2013-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2014/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2014
+    layer: state
+    citation_path: us-ma/form/dor/ty2014/form-1-instructions
+    source_url: https://www.mass.gov/doc/2014-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2015/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2015
+    layer: state
+    citation_path: us-ma/form/dor/ty2015/form-1-instructions
+    source_url: https://www.mass.gov/doc/2015-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2016/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2016
+    layer: state
+    citation_path: us-ma/form/dor/ty2016/form-1-instructions
+    source_url: https://www.mass.gov/doc/2016-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2017/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2017
+    layer: state
+    citation_path: us-ma/form/dor/ty2017/form-1-instructions
+    source_url: https://www.mass.gov/doc/2017-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2018/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2018
+    layer: state
+    citation_path: us-ma/form/dor/ty2018/form-1-instructions
+    source_url: https://www.mass.gov/doc/2018-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2019/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2019
+    layer: state
+    citation_path: us-ma/form/dor/ty2019/form-1-instructions
+    source_url: https://www.mass.gov/doc/2019-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2020/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2020
+    layer: state
+    citation_path: us-ma/form/dor/ty2020/form-1-instructions
+    source_url: https://www.mass.gov/doc/2020-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
+  - key: us-ma/form/dor/ty2022/form-1-instructions
+    name: Massachusetts Form 1 resident income tax instructions, 2022
+    layer: state
+    citation_path: us-ma/form/dor/ty2022/form-1-instructions
+    source_url: https://www.mass.gov/doc/2022-form-1-instructions/download
+    sources:
+    - manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    manifest: manifests/us-ma-tier1-core-programs-archive-absent-form-2026-12-20.yaml
+    scope: in
+    part: Income
   - key: us-ma/form/dor/ty2022/form-1
     name: 2022 Form 1 Massachusetts Resident Income Tax Return
     layer: state
@@ -32610,96 +32559,6 @@ layers:
     part: Other
 - jurisdiction: us-mi
   screener:
-  - key: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
-    name: michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
-    sources:
-    - policyengine-references
-    references: 3
-    scope: in
-    part: Credits
-  - key: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf?rev=84f72df3f8664b96903aa6b655dc34d2
-    name: michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf?rev=84f72df3f8664b96903aa6b655dc34d2
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-  - key: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.pdf
-    name: michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.p
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.pdf
-    sources:
-    - policyengine-references
-    references: 6
-    scope: in
-    part: Deductions
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=d765b421bc7343c0a54793499dc550db&hash=0B10BE7DD0B91D7F609230E8F636EBC8
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=d765b421bc7343c0a54793499dc550db&hash=0B10BE7DD0B91D7F609230E8F636EBC8
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=048b871ae3294dec8ca7761afb2d8f78&hash=C3FFD92D4D764FFFE75A88FE25F09C97
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=048b871ae3294dec8ca7761afb2d8f78&hash=C3FFD92D4D764FFFE75A88FE25F09C97
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
-    sources:
-    - policyengine-references
-    references: 3
-    scope: in
-    part: Credits
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040CR-7-Book.pdf
     name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040CR-7-Book.pdf
     layer: state
@@ -32710,36 +32569,6 @@ layers:
     references: 1
     scope: in
     part: Credits
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistance_Manual.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistan
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistance_Manual.pdf
-    sources:
-    - policyengine-references
-    references: 7
-    scope: in
-    part: Deductions
-  - key: https://www.michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-standard-allowance
-    name: michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-stan
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-standard-allowance
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
-    name: michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://www.semcoenergygas.com/wp-content/uploads/2022-MI-1040CR7.pdf
     name: semcoenergygas.com/wp-content/uploads/2022-MI-1040CR7.pdf
     layer: state
@@ -32820,6 +32649,20 @@ layers:
     - path: us-mi/guidance/legislature/taxpayers-guide-2025
       references: 4
       part: Deductions
+  - key: us-mi/guidance/treasury/home-heating-credit-table-a-2022
+    name: 'Table A: 2022 Home Heating Credit (MI-1040CR-7) standard allowance'
+    layer: state
+    citation_path: us-mi/guidance/treasury/home-heating-credit-table-a-2022
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-mi/guidance/treasury/home-heating-credit-table-a-2022
+      references: 1
+      part: Credits
   - key: us-mi/guidance/treasury/income-tax-rate-change-overview
     name: 'Income Tax Rate Change: Overview (Michigan Treasury FAQ)'
     layer: state
@@ -32834,6 +32677,20 @@ layers:
     - path: us-mi/guidance/treasury/income-tax-rate-change-overview
       references: 1
       part: Rates
+  - key: us-mi/guidance/treasury/michigan-standard-deduction
+    name: Michigan Standard Deduction
+    layer: state
+    citation_path: us-mi/guidance/treasury/michigan-standard-deduction
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-mi/guidance/treasury/michigan-standard-deduction
+      references: 1
+      part: Deductions
   - key: us-mi/guidance/treasury/rab/2026-1
     name: Revenue Administrative Bulletin 2026-1
     layer: state
@@ -32945,6 +32802,34 @@ layers:
     cited:
     - path: us-mi/guidance/treasury/withholding-faqs/personal-exemption-amount
       references: 1
+      part: Deductions
+  - key: us-mi/manual/treasury/taxpayer-assistance-manual/2021
+    name: Michigan Taxpayer Assistance Manual, 2021 edition
+    layer: state
+    citation_path: us-mi/manual/treasury/taxpayer-assistance-manual/2021
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 6
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-mi/manual/treasury/taxpayer-assistance-manual/2021
+      references: 6
+      part: Deductions
+  - key: us-mi/manual/treasury/taxpayer-assistance-manual/2023
+    name: Michigan Taxpayer Assistance Manual, 2023 edition
+    layer: state
+    citation_path: us-mi/manual/treasury/taxpayer-assistance-manual/2023
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 7
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-mi/manual/treasury/taxpayer-assistance-manual/2023
+      references: 7
       part: Deductions
   - key: us-mi/statute/206.1
     name: us-mi/statute/206.1
@@ -36507,6 +36392,28 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Deductions
+  - key: us-mi/form/treasury/ty2021/mi-1040cr-7
+    name: Michigan MI-1040CR-7 Home Heating Credit claim, 2021
+    layer: state
+    citation_path: us-mi/form/treasury/ty2021/mi-1040cr-7
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-mi/form/treasury/ty2021/mi-1040cr-7-book
+    name: Michigan MI-1040CR-7 Home Heating Credit claim booklet, 2021
+    layer: state
+    citation_path: us-mi/form/treasury/ty2021/mi-1040cr-7-book
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-mi/form/treasury/ty2022/form-4884
     name: 2022 Form 4884 Michigan Pension Schedule
     layer: state
@@ -36563,6 +36470,28 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Deductions
+  - key: us-mi/form/treasury/ty2022/mi-1040cr-7
+    name: Michigan MI-1040CR-7 Home Heating Credit claim, 2022
+    layer: state
+    citation_path: us-mi/form/treasury/ty2022/mi-1040cr-7
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-mi/form/treasury/ty2022/mi-1040cr-7-book
+    name: Michigan MI-1040CR-7 Home Heating Credit claim booklet, 2022
+    layer: state
+    citation_path: us-mi/form/treasury/ty2022/mi-1040cr-7-book
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-mi/form/treasury/ty2022/schedule-1
     name: 2022 Michigan Schedule 1 Additions and Subtractions
     layer: state
@@ -36607,6 +36536,28 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Deductions
+  - key: us-mi/form/treasury/ty2023/mi-1040cr-7
+    name: Michigan MI-1040CR-7 Home Heating Credit claim, 2023
+    layer: state
+    citation_path: us-mi/form/treasury/ty2023/mi-1040cr-7
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-mi/form/treasury/ty2023/mi-1040cr-7-book
+    name: Michigan MI-1040CR-7 Home Heating Credit claim booklet, 2023
+    layer: state
+    citation_path: us-mi/form/treasury/ty2023/mi-1040cr-7-book
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-mi/form/treasury/ty2024/form-4884-instructions
     name: 2024 Form 4884 Pension Schedule Instructions
     layer: state
@@ -36640,121 +36591,35 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Deductions
+  - key: us-mi/form/treasury/ty2024/mi-1040cr-7
+    name: Michigan MI-1040CR-7 Home Heating Credit claim, 2024
+    layer: state
+    citation_path: us-mi/form/treasury/ty2024/mi-1040cr-7
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us-mi/form/treasury/ty2024/mi-1040cr-7-book
+    name: Michigan MI-1040CR-7 Home Heating Credit claim booklet, 2024
+    layer: state
+    citation_path: us-mi/form/treasury/ty2024/mi-1040cr-7-book
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   full:
-  - key: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
-    name: michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf?rev=84f72df3f8664b96903aa6b655dc34d2
-    name: michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf?rev=84f72df3f8664b96903aa6b655dc34d2
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.pdf
-    name: michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.p
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=d765b421bc7343c0a54793499dc550db&hash=0B10BE7DD0B91D7F609230E8F636EBC8
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=d765b421bc7343c0a54793499dc550db&hash=0B10BE7DD0B91D7F609230E8F636EBC8
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=048b871ae3294dec8ca7761afb2d8f78&hash=C3FFD92D4D764FFFE75A88FE25F09C97
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=048b871ae3294dec8ca7761afb2d8f78&hash=C3FFD92D4D764FFFE75A88FE25F09C97
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040CR-7-Book.pdf
     name: michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040CR-7-Book.pdf
     layer: state
     citation_path: null
     source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040CR-7-Book.pdf
     part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistance_Manual.pdf
-    name: michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistan
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistance_Manual.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-standard-allowance
-    name: michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-stan
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-standard-allowance
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
-    name: michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
-    layer: state
-    citation_path: null
-    source_url: https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
-    part: Deductions
     sources:
     - screener
     scope: in
@@ -36818,6 +36683,15 @@ layers:
     - screener
     - manifests/us-mi-w6-income-tax-guidance.yaml
     scope: in
+  - key: us-mi/guidance/treasury/home-heating-credit-table-a-2022
+    name: 'Table A: 2022 Home Heating Credit (MI-1040CR-7) standard allowance'
+    layer: state
+    citation_path: us-mi/guidance/treasury/home-heating-credit-table-a-2022
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
   - key: us-mi/guidance/treasury/income-tax-rate-change-overview
     name: 'Income Tax Rate Change: Overview (Michigan Treasury FAQ)'
     layer: state
@@ -36827,6 +36701,15 @@ layers:
     sources:
     - screener
     - manifests/us-mi-w6-income-tax-guidance.yaml
+    scope: in
+  - key: us-mi/guidance/treasury/michigan-standard-deduction
+    name: Michigan Standard Deduction
+    layer: state
+    citation_path: us-mi/guidance/treasury/michigan-standard-deduction
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
     scope: in
   - key: us-mi/guidance/treasury/rab/2026-1
     name: Revenue Administrative Bulletin 2026-1
@@ -36907,6 +36790,24 @@ layers:
     sources:
     - screener
     - manifests/us-mi-w6-income-tax-guidance.yaml
+    scope: in
+  - key: us-mi/manual/treasury/taxpayer-assistance-manual/2021
+    name: Michigan Taxpayer Assistance Manual, 2021 edition
+    layer: state
+    citation_path: us-mi/manual/treasury/taxpayer-assistance-manual/2021
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-mi/manual/treasury/taxpayer-assistance-manual/2023
+    name: Michigan Taxpayer Assistance Manual, 2023 edition
+    layer: state
+    citation_path: us-mi/manual/treasury/taxpayer-assistance-manual/2023
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
     scope: in
   - key: us-mi/statute/206.1
     name: us-mi/statute/206.1
@@ -46484,26 +46385,6 @@ layers:
     part: Income
 - jurisdiction: us-mt
   screener:
-  - key: https://mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form-MPTR22.pdf
-    name: mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form
-    layer: state
-    citation_path: null
-    source_url: https://mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form-MPTR22.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
-    name: mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
-    layer: state
-    citation_path: null
-    source_url: https://mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://regulations.justia.com/states/montana/department-42/chapter-42-15/subchapter-42-15-4/rule-42-15-402/
     name: regulations.justia.com/states/montana/department-42/chapter-42-15/subchapter-42-15-4/rule-
     layer: state
@@ -46524,56 +46405,6 @@ layers:
     references: 1
     scope: in
     part: Deductions
-  - key: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E215
-    name: rules.mt.gov/gateway/RuleNo.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E215
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E217
-    name: rules.mt.gov/gateway/RuleNo.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E217
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E523
-    name: rules.mt.gov/gateway/RuleNo.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E523
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E4%2E502
-    name: rules.mt.gov/gateway/RuleNo.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E4%2E502
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: https://rules.mt.gov/gateway/ruleno.asp?RN=42.15.524
-    name: rules.mt.gov/gateway/ruleno.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/ruleno.asp?RN=42.15.524
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
   - key: https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-42.15.322
     name: law.cornell.edu/regulations/montana/Mont-Admin-r-42.15.322
     layer: state
@@ -46697,6 +46528,76 @@ layers:
     - path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2
       references: 1
       part: Income
+  - key: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-215--effective-2010-04-30
+    name: ARM 42.15.215 Senior interest income exclusion (effective 2010-04-30)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-215--effective-2010-04-30
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-215--effective-2010-04-30
+      references: 1
+      part: Deductions
+  - key: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-217--effective-2010-04-30
+    name: ARM 42.15.217 Disability income exclusion (effective 2010-04-30)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-217--effective-2010-04-30
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-217--effective-2010-04-30
+      references: 1
+      part: Income
+  - key: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-523--effective-2010-04-30
+    name: ARM 42.15.523 Standard deduction (effective 2010-04-30)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-523--effective-2010-04-30
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-523--effective-2010-04-30
+      references: 1
+      part: Deductions
+  - key: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-524--effective-2010-04-30
+    name: ARM 42.15.524, Itemized deductions of married taxpayers (effective 4/30/2010 through 1/24/2025)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-524--effective-2010-04-30
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Rates
+    cited:
+    - path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-524--effective-2010-04-30
+      references: 1
+      part: Rates
+  - key: us-mt/regulation/title-42/chapter-42-4/subchapter-42-4-5/rule-42-4-502--effective-2017-11-10
+    name: ARM 42.4.502 Capital gain credit (effective 2017-11-10)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-4/subchapter-42-4-5/rule-42-4-502--effective-2017-11-10
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-mt/regulation/title-42/chapter-42-4/subchapter-42-4-5/rule-42-4-502--effective-2017-11-10
+      references: 1
+      part: Credits
   - key: us-mt/statute/15-30-2103
     name: us-mt/statute/15-30-2103
     layer: state
@@ -46918,6 +46819,17 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Income
+  - key: us-mt/form/mtdor/ty2021/form-2441-m
+    name: Montana Form 2441-M (child and dependent care expense deductions), 2021
+    layer: state
+    citation_path: us-mt/form/mtdor/ty2021/form-2441-m
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Deductions
   - key: us-mt/form/mtdor/ty2022/form-2
     name: 2022 Montana Individual Income Tax Return (Form 2)
     layer: state
@@ -46951,6 +46863,17 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Deductions
+  - key: us-mt/form/mtdor/ty2022/form-mptr
+    name: Montana Property Tax Rebate claim (Form MPTR22), 2022
+    layer: state
+    citation_path: us-mt/form/mtdor/ty2022/form-mptr
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-mt/form/mtdor/ty2023/form-2
     name: 2023 Montana Individual Income Tax Return (Form 2)
     layer: state
@@ -47018,24 +46941,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form-MPTR22.pdf
-    name: mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form
-    layer: state
-    citation_path: null
-    source_url: https://mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form-MPTR22.pdf
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
-    name: mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
-    layer: state
-    citation_path: null
-    source_url: https://mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: https://regulations.justia.com/states/montana/department-42/chapter-42-15/subchapter-42-15-4/rule-42-15-402/
     name: regulations.justia.com/states/montana/department-42/chapter-42-15/subchapter-42-15-4/rule-
     layer: state
@@ -47051,51 +46956,6 @@ layers:
     citation_path: null
     source_url: https://regulations.justia.com/states/montana/department-42/chapter-42-15/subchapter-42-15-4/rule-42-15-403/
     part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E215
-    name: rules.mt.gov/gateway/RuleNo.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E215
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E217
-    name: rules.mt.gov/gateway/RuleNo.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E217
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E523
-    name: rules.mt.gov/gateway/RuleNo.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E523
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E4%2E502
-    name: rules.mt.gov/gateway/RuleNo.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E4%2E502
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: https://rules.mt.gov/gateway/ruleno.asp?RN=42.15.524
-    name: rules.mt.gov/gateway/ruleno.asp
-    layer: state
-    citation_path: null
-    source_url: https://rules.mt.gov/gateway/ruleno.asp?RN=42.15.524
-    part: Rates
     sources:
     - screener
     scope: in
@@ -47188,6 +47048,51 @@ layers:
     sources:
     - screener
     - manifests/us-mt-income-tax-regulations.yaml
+    scope: in
+  - key: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-215--effective-2010-04-30
+    name: ARM 42.15.215 Senior interest income exclusion (effective 2010-04-30)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-215--effective-2010-04-30
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-217--effective-2010-04-30
+    name: ARM 42.15.217 Disability income exclusion (effective 2010-04-30)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-217--effective-2010-04-30
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-523--effective-2010-04-30
+    name: ARM 42.15.523 Standard deduction (effective 2010-04-30)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-523--effective-2010-04-30
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-524--effective-2010-04-30
+    name: ARM 42.15.524, Itemized deductions of married taxpayers (effective 4/30/2010 through 1/24/2025)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-524--effective-2010-04-30
+    source_url: null
+    part: Rates
+    sources:
+    - screener
+    scope: in
+  - key: us-mt/regulation/title-42/chapter-42-4/subchapter-42-4-5/rule-42-4-502--effective-2017-11-10
+    name: ARM 42.4.502 Capital gain credit (effective 2017-11-10)
+    layer: state
+    citation_path: us-mt/regulation/title-42/chapter-42-4/subchapter-42-4-5/rule-42-4-502--effective-2017-11-10
+    source_url: null
+    part: Credits
+    sources:
+    - screener
     scope: in
   - key: us-mt/statute/15-30-2103
     name: us-mt/statute/15-30-2103
@@ -50032,16 +49937,6 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    name: tax.ny.gov/pit/child-earned-payments.htm
-    layer: state
-    citation_path: null
-    source_url: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-ny/form/tax/it-201-instructions
     name: New York State IT-201 Instructions
     layer: state
@@ -50196,6 +50091,20 @@ layers:
     - path: us-ny/form/tax/ty2025/it-272
       references: 2
       part: Income
+  - key: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    name: Additional New York State child and earned income tax payments
+    layer: state
+    citation_path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+      references: 1
+      part: Credits
   - key: us-ny/guidance/governor/governor-hochul-announces-inflation-refund-checks-400-coming-fall-82-million-hou
     name: NY 2025 inflation refund checks
     layer: state
@@ -50643,15 +50552,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    name: tax.ny.gov/pit/child-earned-payments.htm
-    layer: state
-    citation_path: null
-    source_url: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-ny/form/tax/it-201-instructions
     name: New York State IT-201 Instructions
     layer: state
@@ -50761,6 +50661,16 @@ layers:
     sources:
     - screener
     - manifests/us-ny-income-tax-w6-forms.yaml
+    scope: in
+  - key: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    name: Additional New York State child and earned income tax payments
+    layer: state
+    citation_path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    - manifests/us-ny-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml
     scope: in
   - key: us-ny/guidance/governor/governor-hochul-announces-inflation-refund-checks-400-coming-fall-82-million-hou
     name: NY 2025 inflation refund checks
@@ -75290,26 +75200,6 @@ layers:
     part: Rates
 - jurisdiction: us-sc
   screener:
-  - key: https://dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
-    name: dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
-    layer: state
-    citation_path: null
-    source_url: https://dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Rates
-  - key: https://dor.sc.gov/rebate-2022
-    name: dor.sc.gov/rebate-2022
-    layer: state
-    citation_path: null
-    source_url: https://dor.sc.gov/rebate-2022
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-sc/form/dor/ty2025/sc1040
     name: 2025 SC1040 South Carolina Individual Income Tax Return
     layer: state
@@ -75353,6 +75243,20 @@ layers:
     - path: us-sc/guidance/dor/income-tax-irc-conformity-update
       references: 1
       part: Deductions
+  - key: us-sc/guidance/dor/income-tax-rebate-2022
+    name: South Carolina Income Tax Rebate 2022
+    layer: state
+    citation_path: us-sc/guidance/dor/income-tax-rebate-2022
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-sc/guidance/dor/income-tax-rebate-2022
+      references: 1
+      part: Credits
   - key: us-sc/guidance/treasurer/529-updates-one-big-beautiful-bill
     name: 529 updates in 'One Big, Beautiful Bill' give South Carolina families even more flexibility for educational
       savings (State Treasurer news release)
@@ -77920,6 +77824,17 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Income
+  - key: us-sc/form/dor/ty2023/sc1040es
+    name: South Carolina SC1040ES individual declaration of estimated tax, 2023
+    layer: state
+    citation_path: us-sc/form/dor/ty2023/sc1040es
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Rates
   - key: us-sc/form/dor/ty2024/sc4972
     name: SC4972, Tax on Lump-Sum Distributions (Rev. 7/11/24)
     layer: state
@@ -78020,24 +77935,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Rates
   full:
-  - key: https://dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
-    name: dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
-    layer: state
-    citation_path: null
-    source_url: https://dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
-    part: Rates
-    sources:
-    - screener
-    scope: in
-  - key: https://dor.sc.gov/rebate-2022
-    name: dor.sc.gov/rebate-2022
-    layer: state
-    citation_path: null
-    source_url: https://dor.sc.gov/rebate-2022
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-sc/form/dor/ty2025/sc1040
     name: 2025 SC1040 South Carolina Individual Income Tax Return
     layer: state
@@ -78068,6 +77965,16 @@ layers:
     sources:
     - screener
     - manifests/us-sc-income-tax-w6-guidance.yaml
+    scope: in
+  - key: us-sc/guidance/dor/income-tax-rebate-2022
+    name: South Carolina Income Tax Rebate 2022
+    layer: state
+    citation_path: us-sc/guidance/dor/income-tax-rebate-2022
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    - manifests/us-sc-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml
     scope: in
   - key: us-sc/guidance/treasurer/529-updates-one-big-beautiful-bill
     name: 529 updates in 'One Big, Beautiful Bill' give South Carolina families even more flexibility for educational

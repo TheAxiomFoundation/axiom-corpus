@@ -1988,16 +1988,6 @@ layers:
     scope: in
 - jurisdiction: us-ny
   screener:
-  - key: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    name: tax.ny.gov/pit/child-earned-payments.htm
-    layer: state
-    citation_path: null
-    source_url: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-ny/form/tax/it-201-instructions
     name: New York State IT-201 Instructions
     layer: state
@@ -2038,6 +2028,20 @@ layers:
     part: Credits
     cited:
     - path: us-ny/form/tax/ty2025/it-213-i
+      references: 1
+      part: Credits
+  - key: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    name: Additional New York State child and earned income tax payments
+    layer: state
+    citation_path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
       references: 1
       part: Credits
   - key: us-ny/guidance/tax/additional-empire-state-child-credit-payments
@@ -2119,15 +2123,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Credits
   full:
-  - key: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    name: tax.ny.gov/pit/child-earned-payments.htm
-    layer: state
-    citation_path: null
-    source_url: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-ny/form/tax/it-201-instructions
     name: New York State IT-201 Instructions
     layer: state
@@ -2150,6 +2145,15 @@ layers:
     name: 2025 Instructions for Form IT-213, Claim for Empire State Child Credit
     layer: state
     citation_path: us-ny/form/tax/ty2025/it-213-i
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    name: Additional New York State child and earned income tax payments
+    layer: state
+    citation_path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
     source_url: null
     part: Credits
     sources:
