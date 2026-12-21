@@ -1,0 +1,36 @@
+# Tier 1 documents of the core programs that their publishers refuse or no longer serve (BLOCKED and EXTRACTOR rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-remaining
+documents:
+- source_id: us-az-manual-des-archived-policy-2023-11-27-whats-changed
+  jurisdiction: us-az
+  document_class: manual
+  title: 'DES Cash Assistance policy: What''s Changed (2023-11-27)'
+  source_url: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+  download_url: https://web.archive.org/web/20251031024707id_/https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '2023-11-27'
+  citation_path: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+  extraction:
+    force_ocr: true
+    ocr_dpi: 300
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Economic Security (DES)
+    program: TANF
+    document_subtype: policy_change_notice
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031024707/https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+    archive_timestamp: '20251031024707'
+    archive_payload_sha1_base32: TFGS4CIOXHGG2JQWML45Q46ZBCBVREBH
+    archive_payload_sha256: fce23a25d386f0583ee9a292fdeb1913a83877959c8ccb73c793408f7094374f
+    archive_payload_content_encoding: none
+    source_access_note: dbmefaapolicy.azdes.gov refuses unattended HTTP clients (wave 6 OUTREACH, 2026-10-06). The PDF is
+      an image print with no text layer, so it is read by OCR. download_url is the Internet Archive capture of the official
+      document; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (BLOCKED or EXTRACTOR row); newest Internet Archive capture
+      with the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
