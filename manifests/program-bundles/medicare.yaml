@@ -59,7 +59,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 1064
-      state: 45
+      state: 47
 layers:
 - jurisdiction: us
   screener:
@@ -11549,6 +11549,17 @@ layers:
 - jurisdiction: us-ms
   screener: []
   full:
+  - key: us-ms/manual/dom/medicaid-eligibility-manual-1999/volume-3/pages-7220-7223
+    name: 'Mississippi Medicaid Eligibility Manual, Volume III (revised 1999-07-01), pages 7220-7223: qualified
+      Medicare beneficiaries'
+    layer: state
+    citation_path: us-ms/manual/dom/medicaid-eligibility-manual-1999/volume-3/pages-7220-7223
+    source_url: https://www.medicaid.ms.gov/wp-content/uploads/2014/03/pages-7220-7223-qualified-medicare-beneficiaries.pdf
+    sources:
+    - manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    manifest: manifests/us-ms-hhapi-final-gaps-manual-2026-12-20.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ms/guidance/dom/medicare-cost-sharing-eligibility-guide/2026-03
     name: Medicaid Eligibility Guide for Medicare Cost-Sharing Coverage (revised 3/1/2026)
     layer: state
@@ -11722,6 +11733,16 @@ layers:
 - jurisdiction: us-ok
   screener: []
   full:
+  - key: us-ok/guidance/okdhs/policy-library/oac-317-35-7-40
+    name: 'OKDHS policy library: OAC 317:35-7-40, eligibility as Qualified Medicare Beneficiary Plus (2015 capture)'
+    layer: state
+    citation_path: us-ok/guidance/okdhs/policy-library/oac-317-35-7-40
+    source_url: http://www.okdhs.org/library/policy/oac317/035/07/0040000.htm
+    sources:
+    - manifests/us-ok-hhapi-final-gaps-guidance-2026-12-20.yaml
+    manifest: manifests/us-ok-hhapi-final-gaps-guidance-2026-12-20.yaml
+    scope: in
+    part: Household and eligibility
   - key: us-ok/regulation/ohca/eligibility-as-qualified-medicare-beneficiary-plus
     name: OAC 317:35-7-40 Eligibility as Qualified Medicare Beneficiary Plus
     layer: state
