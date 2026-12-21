@@ -2529,7 +2529,14 @@ def _extract_dated_pdf_section_blocks(
         if page != previous_page:
             run: list[int] = []
             cursor = index
+            run_labels: set[str] = set()
             while cursor < len(lines) and lines[cursor][1] == page and label_of(cursor):
+                run_label = label_of(cursor).group("label")  # type: ignore[union-attr]
+                # A label already in the run is the section's own heading,
+                # printed again under the breadcrumbs: the run ends there.
+                if run_label in run_labels:
+                    break
+                run_labels.add(run_label)
                 run.append(cursor)
                 cursor += 1
             # A page's breadcrumb run names the section it continues.

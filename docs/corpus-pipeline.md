@@ -492,7 +492,10 @@ several sections in one unit and records none of their numbers;
 with the number as the path segment and `section_label`.
 
 - `section_label_line_pattern` fully matches a heading line and names a
-  `label` group (and may name a `heading` group).
+  `label` group (and may name a `heading` group). End the label with
+  `(?![\d.])`: without it, a cross-reference that continues a sentence at a
+  page top (`4602.`) reads as label `460` with heading `2.` and is dropped as
+  a breadcrumb.
 - `section_date_line_pattern` fully matches the revision line; its optional
   `heading` group takes the end of a heading printed on that line.
 - A numbered line opens a section only when a revision line follows it within
@@ -504,7 +507,14 @@ with the number as the path segment and `section_label`.
   number and stays in its section's text.
 - The run of numbered lines at the top of a page (breadcrumbs) and numbered
   lines right before a section's heading (parent headings) are not text: they
-  are recorded once in the section's `context_headings`.
+  are recorded once in the section's `context_headings`. Breadcrumbs name the
+  sections printed on that page, so `context_headings` can also name the
+  section itself or the next one; it is not a parent chain. The run ends at a
+  label it already holds: that line is the section's own heading printed
+  again under the breadcrumbs.
+- The running header must go wherever it sits in the page's text stream. A
+  PDF can emit one breadcrumb before the header, which `page_header_patterns`
+  (first lines only) then misses; add the header to `drop_line_patterns` too.
 - `section_outline_labels: true` also reads the PDF's outline (bookmarks):
   its labels count as known headings for the page-top rule, and a numbered
   line the outline lists on that page (or the one before or after) opens a

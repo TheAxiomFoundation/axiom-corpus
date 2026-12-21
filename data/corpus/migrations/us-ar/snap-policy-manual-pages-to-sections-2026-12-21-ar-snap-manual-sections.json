@@ -12,7 +12,7 @@
   "version": "2026-12-21-ar-snap-manual-sections"
  },
  "legacy_page_count": 589,
- "canonical_section_count": 888,
+ "canonical_section_count": 890,
  "entries": [
   {
    "legacy": {
@@ -1884,8 +1884,8 @@
      "version": "2026-12-21-ar-snap-manual-sections",
      "section_label": "1500",
      "page_start": 56,
-     "page_end": 57,
-     "body_sha256": "db6e08e8f52b02f0a79e2dd03dd68fc576c510d805f497bd90ee059ce089e9c6"
+     "page_end": 56,
+     "body_sha256": "d9555a3a40dfa5187419d1dc1dd0a93d0fdea1397a89e08cf5bf371a180fd1a1"
     }
    ]
   },
@@ -1902,15 +1902,6 @@
    "disposition": "superseded",
    "mapping_basis": "same-pdf-page-to-dated-section",
    "canonical": [
-    {
-     "citation_path": "us-ar/manual/dhs/snap-policy-manual/1500",
-     "id": "4b38f5bd-510f-5ada-8319-2d3478aad85a",
-     "version": "2026-12-21-ar-snap-manual-sections",
-     "section_label": "1500",
-     "page_start": 56,
-     "page_end": 57,
-     "body_sha256": "db6e08e8f52b02f0a79e2dd03dd68fc576c510d805f497bd90ee059ce089e9c6"
-    },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/1600",
      "id": "0e6c2e93-0958-511e-ac47-c1ff949b93bd",
@@ -3589,7 +3580,7 @@
      "section_label": "1920",
      "page_start": 103,
      "page_end": 104,
-     "body_sha256": "1d95516343595705ace20cf2ad2bb0d460fcc3faf3cb1fae04dd4c29bfbe7d20"
+     "body_sha256": "ee1d6be86cc5d7a923c864c48e3a391c83044a02cf2ebaec570907162b05dea7"
     }
    ]
   },
@@ -3613,7 +3604,7 @@
      "section_label": "1920",
      "page_start": 103,
      "page_end": 104,
-     "body_sha256": "1d95516343595705ace20cf2ad2bb0d460fcc3faf3cb1fae04dd4c29bfbe7d20"
+     "body_sha256": "ee1d6be86cc5d7a923c864c48e3a391c83044a02cf2ebaec570907162b05dea7"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/1920.1",
@@ -3631,7 +3622,7 @@
      "section_label": "1920.2",
      "page_start": 104,
      "page_end": 105,
-     "body_sha256": "028e1cb6b297c4640c8c0b0152eef2c305ff82ec5fe5783cef9fde2253cd45fd"
+     "body_sha256": "4e5d2d73a1866c0429a45d8ede7278e1a50fe7d82dd92c1675571ed1b408fc61"
     }
    ]
   },
@@ -3655,7 +3646,7 @@
      "section_label": "1920.2",
      "page_start": 104,
      "page_end": 105,
-     "body_sha256": "028e1cb6b297c4640c8c0b0152eef2c305ff82ec5fe5783cef9fde2253cd45fd"
+     "body_sha256": "4e5d2d73a1866c0429a45d8ede7278e1a50fe7d82dd92c1675571ed1b408fc61"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/1921",
@@ -3673,7 +3664,7 @@
      "section_label": "1922",
      "page_start": 105,
      "page_end": 106,
-     "body_sha256": "8afe523e9654bf11c80b5d77678ea8dba8a071fccccb959358033289e8e3e18a"
+     "body_sha256": "e3226e42a75e3ad919a00e10e2ddbefb3b2b2d93729818b92ba325388598cfe0"
     }
    ]
   },
@@ -3697,7 +3688,7 @@
      "section_label": "1922",
      "page_start": 105,
      "page_end": 106,
-     "body_sha256": "8afe523e9654bf11c80b5d77678ea8dba8a071fccccb959358033289e8e3e18a"
+     "body_sha256": "e3226e42a75e3ad919a00e10e2ddbefb3b2b2d93729818b92ba325388598cfe0"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/1923",
@@ -3715,7 +3706,7 @@
      "section_label": "1924",
      "page_start": 106,
      "page_end": 107,
-     "body_sha256": "1d81b52704c17d5aaf4879fad36fb81f98b5c610024920b743ecf8323cc95d98"
+     "body_sha256": "98592bead54d9a9661b07717bc34c15aa8cb10841b85dc8500b6828c8d3ec194"
     }
    ]
   },
@@ -3739,7 +3730,7 @@
      "section_label": "1924",
      "page_start": 106,
      "page_end": 107,
-     "body_sha256": "1d81b52704c17d5aaf4879fad36fb81f98b5c610024920b743ecf8323cc95d98"
+     "body_sha256": "98592bead54d9a9661b07717bc34c15aa8cb10841b85dc8500b6828c8d3ec194"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/1925",
@@ -3856,7 +3847,7 @@
      "section_label": "2220",
      "page_start": 110,
      "page_end": 111,
-     "body_sha256": "edcdf608fdca0241cc84e74e7131d9a6c1d1c3edd8c245223c898e3a02fe06d5"
+     "body_sha256": "6984a552b55e0deacf04821fcccc7336036aa487b7be15d900e3a5bc7b2e5ab0"
     }
    ]
   },
@@ -3880,7 +3871,7 @@
      "section_label": "2220",
      "page_start": 110,
      "page_end": 111,
-     "body_sha256": "edcdf608fdca0241cc84e74e7131d9a6c1d1c3edd8c245223c898e3a02fe06d5"
+     "body_sha256": "6984a552b55e0deacf04821fcccc7336036aa487b7be15d900e3a5bc7b2e5ab0"
     }
    ]
   },
@@ -4705,7 +4696,7 @@
      "section_label": "3400",
      "page_start": 133,
      "page_end": 134,
-     "body_sha256": "e7f8d09b8625e3c06d8cd813c854f480a127fd3c00e306c85b814bbfb7932595"
+     "body_sha256": "f41178be52bb3096421fd1d4288c2f8a0afd01751ddb7e2ba4ba609cf72b0f92"
     }
    ]
   },
@@ -4729,7 +4720,7 @@
      "section_label": "3400",
      "page_start": 133,
      "page_end": 134,
-     "body_sha256": "e7f8d09b8625e3c06d8cd813c854f480a127fd3c00e306c85b814bbfb7932595"
+     "body_sha256": "f41178be52bb3096421fd1d4288c2f8a0afd01751ddb7e2ba4ba609cf72b0f92"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/3401",
@@ -5038,7 +5029,7 @@
      "section_label": "3500",
      "page_start": 142,
      "page_end": 144,
-     "body_sha256": "7331cdab68ab1ebf8ac731669e072aebf246873a63f4bdcfcb867bd38f57b441"
+     "body_sha256": "2cff24e1aa017ba1c188f5c2210459c600315a289c16a8237bb7e5ebdf7b0a37"
     }
    ]
   },
@@ -5062,7 +5053,7 @@
      "section_label": "3500",
      "page_start": 142,
      "page_end": 144,
-     "body_sha256": "7331cdab68ab1ebf8ac731669e072aebf246873a63f4bdcfcb867bd38f57b441"
+     "body_sha256": "2cff24e1aa017ba1c188f5c2210459c600315a289c16a8237bb7e5ebdf7b0a37"
     }
    ]
   },
@@ -5086,7 +5077,7 @@
      "section_label": "3500",
      "page_start": 142,
      "page_end": 144,
-     "body_sha256": "7331cdab68ab1ebf8ac731669e072aebf246873a63f4bdcfcb867bd38f57b441"
+     "body_sha256": "2cff24e1aa017ba1c188f5c2210459c600315a289c16a8237bb7e5ebdf7b0a37"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/3501",
@@ -5821,7 +5812,7 @@
      "section_label": "4420",
      "page_start": 163,
      "page_end": 164,
-     "body_sha256": "99b5ecee4ef4c994665443957b066e9b297630b7637a510d1bc864880d9fb3c7"
+     "body_sha256": "8f39ba99b575bb17df8fe67636cb97b46903443b1a1dce66a6c82156c470c4f4"
     }
    ]
   },
@@ -5845,7 +5836,7 @@
      "section_label": "4420",
      "page_start": 163,
      "page_end": 164,
-     "body_sha256": "99b5ecee4ef4c994665443957b066e9b297630b7637a510d1bc864880d9fb3c7"
+     "body_sha256": "8f39ba99b575bb17df8fe67636cb97b46903443b1a1dce66a6c82156c470c4f4"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/4421",
@@ -6823,7 +6814,7 @@
      "section_label": "4840",
      "page_start": 195,
      "page_end": 197,
-     "body_sha256": "12b7c2eb114121f9e410970c5988f4f281fc2510ed73ba36c7ad850438e31cef"
+     "body_sha256": "64156f7ce5fa622a7e8417d8669732a324f901cca76ced2d1663418c74a70a44"
     }
    ]
   },
@@ -6847,7 +6838,7 @@
      "section_label": "4840",
      "page_start": 195,
      "page_end": 197,
-     "body_sha256": "12b7c2eb114121f9e410970c5988f4f281fc2510ed73ba36c7ad850438e31cef"
+     "body_sha256": "64156f7ce5fa622a7e8417d8669732a324f901cca76ced2d1663418c74a70a44"
     }
    ]
   },
@@ -6871,7 +6862,7 @@
      "section_label": "4840",
      "page_start": 195,
      "page_end": 197,
-     "body_sha256": "12b7c2eb114121f9e410970c5988f4f281fc2510ed73ba36c7ad850438e31cef"
+     "body_sha256": "64156f7ce5fa622a7e8417d8669732a324f901cca76ced2d1663418c74a70a44"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/4850",
@@ -7810,7 +7801,7 @@
      "section_label": "5410",
      "page_start": 226,
      "page_end": 227,
-     "body_sha256": "5450254dd302f0d87d96f2400197f5c748b0e0f494db6b0f0d686f6dc195e18f"
+     "body_sha256": "71600e76c76c3155c1217301d0757c8198b442fe1dbe2311bf15ba01582277fd"
     }
    ]
   },
@@ -7834,7 +7825,7 @@
      "section_label": "5410",
      "page_start": 226,
      "page_end": 227,
-     "body_sha256": "5450254dd302f0d87d96f2400197f5c748b0e0f494db6b0f0d686f6dc195e18f"
+     "body_sha256": "71600e76c76c3155c1217301d0757c8198b442fe1dbe2311bf15ba01582277fd"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/5411",
@@ -7843,7 +7834,7 @@
      "section_label": "5411",
      "page_start": 227,
      "page_end": 228,
-     "body_sha256": "3fe33240e1975d396efca3eabb59583be5de0cf7438e3bdb0278655b3e0fe455"
+     "body_sha256": "28476d06e9bb85899aad0bb60c9c623a1a94fc61bd6e6a038fb56921e62412da"
     }
    ]
   },
@@ -7867,7 +7858,7 @@
      "section_label": "5411",
      "page_start": 227,
      "page_end": 228,
-     "body_sha256": "3fe33240e1975d396efca3eabb59583be5de0cf7438e3bdb0278655b3e0fe455"
+     "body_sha256": "28476d06e9bb85899aad0bb60c9c623a1a94fc61bd6e6a038fb56921e62412da"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/5412",
@@ -8266,7 +8257,7 @@
      "section_label": "5511",
      "page_start": 239,
      "page_end": 239,
-     "body_sha256": "6f939763ba77468877b9e23d2d45f32abea45691cda1a13e20b8c341abc89c7e"
+     "body_sha256": "d0fdc64854c084dcb529d29f447a2c68d0f0d27c08816f65b65480c055e1eb57"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/5512",
@@ -9610,7 +9601,7 @@
      "section_label": "5719",
      "page_start": 277,
      "page_end": 277,
-     "body_sha256": "779ecf0f4ee98ee7369c7c2f1bba8bd1e1bd7110628e6f500d3a1db0fcd32645"
+     "body_sha256": "764617e08cdc31ae8db71b8b7e80deb52676bc10b789f8aed6e2a820bf3ec5d6"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/5720",
@@ -10821,8 +10812,8 @@
      "version": "2026-12-21-ar-snap-manual-sections",
      "section_label": "7100",
      "page_start": 314,
-     "page_end": 316,
-     "body_sha256": "493eb3612099f22b1567559532887c9eefeb0be1210b192f6f30b0bd370b537a"
+     "page_end": 314,
+     "body_sha256": "b9039fb5c84f20760a714da7e73c8f2aba5cfc6b36d94ad946c0f44c466b49cd"
     }
    ]
   },
@@ -10840,13 +10831,13 @@
    "mapping_basis": "same-pdf-page-to-dated-section",
    "canonical": [
     {
-     "citation_path": "us-ar/manual/dhs/snap-policy-manual/7100",
-     "id": "c72bc0fa-3f95-5f02-9d4a-8494b5869349",
+     "citation_path": "us-ar/manual/dhs/snap-policy-manual/7200",
+     "id": "a863c74f-7762-5eda-a4e9-8eb0388cfd1b",
      "version": "2026-12-21-ar-snap-manual-sections",
-     "section_label": "7100",
-     "page_start": 314,
+     "section_label": "7200",
+     "page_start": 315,
      "page_end": 316,
-     "body_sha256": "493eb3612099f22b1567559532887c9eefeb0be1210b192f6f30b0bd370b537a"
+     "body_sha256": "d77aa87836959877801cd283ecbb881ba2f3c42df9346cefbba9c0eb842894fb"
     }
    ]
   },
@@ -10864,13 +10855,13 @@
    "mapping_basis": "same-pdf-page-to-dated-section",
    "canonical": [
     {
-     "citation_path": "us-ar/manual/dhs/snap-policy-manual/7100",
-     "id": "c72bc0fa-3f95-5f02-9d4a-8494b5869349",
+     "citation_path": "us-ar/manual/dhs/snap-policy-manual/7200",
+     "id": "a863c74f-7762-5eda-a4e9-8eb0388cfd1b",
      "version": "2026-12-21-ar-snap-manual-sections",
-     "section_label": "7100",
-     "page_start": 314,
+     "section_label": "7200",
+     "page_start": 315,
      "page_end": 316,
-     "body_sha256": "493eb3612099f22b1567559532887c9eefeb0be1210b192f6f30b0bd370b537a"
+     "body_sha256": "d77aa87836959877801cd283ecbb881ba2f3c42df9346cefbba9c0eb842894fb"
     }
    ]
   },
@@ -13225,7 +13216,7 @@
      "section_label": "8960",
      "page_start": 389,
      "page_end": 389,
-     "body_sha256": "41617601dc452f7dd8e1ea591209bc41c198c2b1b865772998cd99cb5dee5a2f"
+     "body_sha256": "03caddd0a423d3ddae9730174ef9ec9a6f002ff39b1a1d915eef66e07372cbcb"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/8961",
@@ -14578,7 +14569,7 @@
      "section_label": "11200",
      "page_start": 427,
      "page_end": 429,
-     "body_sha256": "5a25d8a44f3351fea714adced1c4ed33e96b28841d6cdb40dde3962fc3b62fd0"
+     "body_sha256": "f72b94b8e949eff4e73a89f70c5854b1807bda6e3c194d54dca2699a3e268f5d"
     }
    ]
   },
@@ -14602,7 +14593,7 @@
      "section_label": "11200",
      "page_start": 427,
      "page_end": 429,
-     "body_sha256": "5a25d8a44f3351fea714adced1c4ed33e96b28841d6cdb40dde3962fc3b62fd0"
+     "body_sha256": "f72b94b8e949eff4e73a89f70c5854b1807bda6e3c194d54dca2699a3e268f5d"
     }
    ]
   },
@@ -14626,7 +14617,7 @@
      "section_label": "11200",
      "page_start": 427,
      "page_end": 429,
-     "body_sha256": "5a25d8a44f3351fea714adced1c4ed33e96b28841d6cdb40dde3962fc3b62fd0"
+     "body_sha256": "f72b94b8e949eff4e73a89f70c5854b1807bda6e3c194d54dca2699a3e268f5d"
     }
    ]
   },
@@ -14719,7 +14710,7 @@
      "section_label": "11342",
      "page_start": 431,
      "page_end": 432,
-     "body_sha256": "f3f4902cc4579bc65d9990bd2f75dce0ef0d9eb5c71744ba71bb0d29c9a20c9c"
+     "body_sha256": "b48305b0c3613712e6cadcf5796723fe2c0f6844099c7399a4fcd8ddf7e4610b"
     }
    ]
   },
@@ -14743,7 +14734,7 @@
      "section_label": "11342",
      "page_start": 431,
      "page_end": 432,
-     "body_sha256": "f3f4902cc4579bc65d9990bd2f75dce0ef0d9eb5c71744ba71bb0d29c9a20c9c"
+     "body_sha256": "b48305b0c3613712e6cadcf5796723fe2c0f6844099c7399a4fcd8ddf7e4610b"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/11350",
@@ -15135,8 +15126,8 @@
      "version": "2026-12-21-ar-snap-manual-sections",
      "section_label": "11660",
      "page_start": 442,
-     "page_end": 443,
-     "body_sha256": "b487bd6d47167a2734b0a3c0121ec39194349ce7ecdfb1012831249fa406eea7"
+     "page_end": 442,
+     "body_sha256": "dfa5f3ef1c5c8ef0b2b199cae3063b77b05cc92e3c289b174af60cccf60988b7"
     }
    ]
   },
@@ -15154,13 +15145,13 @@
    "mapping_basis": "same-pdf-page-to-dated-section",
    "canonical": [
     {
-     "citation_path": "us-ar/manual/dhs/snap-policy-manual/11660",
-     "id": "39fb8b23-3bd0-5392-8881-736d5b0309a3",
+     "citation_path": "us-ar/manual/dhs/snap-policy-manual/11700",
+     "id": "fe5082f2-0b8a-5667-88ed-d44cd58af1f0",
      "version": "2026-12-21-ar-snap-manual-sections",
-     "section_label": "11660",
-     "page_start": 442,
+     "section_label": "11700",
+     "page_start": 443,
      "page_end": 443,
-     "body_sha256": "b487bd6d47167a2734b0a3c0121ec39194349ce7ecdfb1012831249fa406eea7"
+     "body_sha256": "db11bb45d0c23645b2768c47d1b677bdaca389deade2e95a75860d147ba9e1e5"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/11710",
@@ -16405,7 +16396,7 @@
      "section_label": "13300",
      "page_start": 481,
      "page_end": 483,
-     "body_sha256": "145dead8c9ccf9a83a150db0c0c103881e1a60096be2b9ef3004ce66d7c485e5"
+     "body_sha256": "f708d89b36ff2b1e0b39974078d562b30f42698c7e5f3868c64af8b71b197748"
     }
    ]
   },
@@ -16429,7 +16420,7 @@
      "section_label": "13300",
      "page_start": 481,
      "page_end": 483,
-     "body_sha256": "145dead8c9ccf9a83a150db0c0c103881e1a60096be2b9ef3004ce66d7c485e5"
+     "body_sha256": "f708d89b36ff2b1e0b39974078d562b30f42698c7e5f3868c64af8b71b197748"
     }
    ]
   },
@@ -16453,7 +16444,7 @@
      "section_label": "13300",
      "page_start": 481,
      "page_end": 483,
-     "body_sha256": "145dead8c9ccf9a83a150db0c0c103881e1a60096be2b9ef3004ce66d7c485e5"
+     "body_sha256": "f708d89b36ff2b1e0b39974078d562b30f42698c7e5f3868c64af8b71b197748"
     },
     {
      "citation_path": "us-ar/manual/dhs/snap-policy-manual/13310",
@@ -16975,7 +16966,7 @@
      "section_label": "14135",
      "page_start": 498,
      "page_end": 498,
-     "body_sha256": "726c2ac286d40d0b7b738080146b45c1cbdf97ec82689283c23233d8426a3065"
+     "body_sha256": "b6e178f763012245bfc416b2978c8726509c431b38097de200e48be652c2c578"
     }
    ]
   },
@@ -19225,7 +19216,7 @@
      "section_label": "16793",
      "page_start": 564,
      "page_end": 564,
-     "body_sha256": "e401cc9b6aa51d38918072eb70d8f5ac222bb62779f9fa637b692808e27a7e7f"
+     "body_sha256": "bc7f34f899db50c64db84c4273714a9f2d6152486b22dc300efe6d01c428f55e"
     }
    ]
   },
@@ -19831,7 +19822,7 @@
      "section_label": "17370",
      "page_start": 581,
      "page_end": 581,
-     "body_sha256": "cdc067b5e546b1be609b3f476931cce5c7705861159a8dc5ef33f0878361ad16"
+     "body_sha256": "471bc6fcc2d8603fa033b52f4980342313f1771fe85c2b46eda7499e81a267a1"
     }
    ]
   },

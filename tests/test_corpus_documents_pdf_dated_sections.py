@@ -153,6 +153,43 @@ def test_the_outline_does_not_open_a_section_at_a_page_top_breadcrumb() -> None:
     ]
 
 
+def test_a_heading_printed_again_under_the_breadcrumbs_opens_its_section() -> None:
+    # The page's breadcrumbs name the section that starts on it; the heading
+    # under them repeats a breadcrumb label and prints no date line.
+    pages = [
+        [HEADER, "7100 Eligibility", "Manual 10/01/03", "Text a."],
+        [HEADER, "7200 Factors", "7210 Residency", "7200 Factors", "Text b.",
+         "7210 Residency", "Manual 10/01/03", "Text c."],
+    ]
+    toc = [[1, "7100 Eligibility", 1], [1, "7200 Factors", 2], [1, "7210 Residency", 2]]
+
+    sections = _cut(_pdf(pages, toc), section_outline_labels=True)
+
+    assert [(heading, body) for heading, body, _m in sections] == [
+        ("7100 Eligibility", "Manual 10/01/03 Text a."),
+        ("7200 Factors", "Text b."),
+        ("7210 Residency", "Manual 10/01/03 Text c."),
+    ]
+
+
+def test_a_label_must_not_lend_its_digits_to_the_heading() -> None:
+    # Body text that continues at a page top with a cross-reference such as
+    # "4602." is not a breadcrumb: the label pattern must not read it as
+    # label 460 with heading "2.".
+    pattern = r"(?P<label>\d{3,5}(?:\.\d+)*)(?![\d.])\s*(?P<heading>[A-Z(0-9].*)?"
+    pages = [
+        [HEADER, "4420 Vehicles", "Manual 01/01/20", "Text a. See SNAP"],
+        [HEADER, "4420 Vehicles", "4602.", "4430 Other", "Manual 01/01/20", "Text b."],
+    ]
+
+    loose = _cut(_pdf(pages))
+    strict = _cut(_pdf(pages), section_label_line_pattern=pattern)
+
+    assert loose[0][1] == "Manual 01/01/20 Text a. See SNAP"
+    assert strict[0][1] == "Manual 01/01/20 Text a. See SNAP 4602."
+    assert [heading for heading, _b, _m in strict] == ["4420 Vehicles", "4430 Other"]
+
+
 def test_a_label_that_opens_two_sections_is_refused() -> None:
     content = _pdf(
         [[HEADER, "1110 Summary", "Manual 10/01/97", "Text a.", "1110 Summary again",

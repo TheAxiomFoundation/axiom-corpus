@@ -18,9 +18,9 @@ section-heading numbers, and pages with no rule, came from this cut.
   `docs/corpus-pipeline.md`). A numbered heading opens a section only when the
   revision line (`SNAP Manual MM/DD/YY`) follows it; page-top breadcrumbs and
   parent headings are recorded as `context_headings`, not text. With
-  `section_outline_labels: true` the PDF outline also opens the 9 numbered
+  `section_outline_labels: true` the PDF outline also opens the 11 numbered
   sections that print no revision line.
-- `snap-policy-manual`: 589 page units become 888 section units
+- `snap-policy-manual`: 589 page units become 890 section units
   (`.../snap-policy-manual/<label>`, for example `.../4860`, `.../1621.1`).
   Each unit's text starts with its printed revision line.
 - The other 7 documents (appendices, final filing, quick reference, basis of
@@ -28,7 +28,7 @@ section-heading numbers, and pages with no rule, came from this cut.
   the same settings: 224 rows, the same paths and the same text. The 3 HTML
   documents now record `content_type: text/html` without the charset, as every
   retained copy does.
-- Scope total: 1,112 provisions (813 - 589 + 888).
+- Scope total: 1,114 provisions (813 - 589 + 890).
 
 ## Sources
 
@@ -42,17 +42,51 @@ impersonation setting.
 
 ## Checks on the manual
 
-- Labels against the PDF outline: 878 of the 883 outline labels are section
-  units. The 5 others are parent titles or deleted entries with no text of
-  their own (100, 430, 3780, 7200, 11700). 10 section units are dated
-  sections the outline does not list.
+- Labels against the PDF outline: 880 of the 883 outline labels are section
+  units. The other 3 have no text of their own: 100 is a chapter title (it
+  stays in the `context_headings` of 110, 120 and 121), 430 is a deleted
+  section named only in a table on page 17, and 3780 is the end of the
+  deleted range in 3700's text ("Sections 3700-3780 deleted"). 10 section
+  units are dated sections the outline does not list.
 - No label opens two sections.
-- Text: every word of every non-heading line of the PDF is in a section body,
+- Text, checked against the raw PDF text with no label rule: every PDF line
+  except the running header is in a body, a heading or `context_headings`,
   except the two `Section 430` lines of a deleted-section table, which the
-  shared PDF line filter already drops for every PDF cut (`^Section \d{3}$`).
+  shared PDF line filter drops for every PDF cut (`^Section \d{3}$`). No body
+  holds the running header or another section's heading. Every word in the
+  cut is in the PDF; two headings keep the missing space of the PDF text
+  layer (`6524 AnticipatingMonthly ...`, `6528 DocumentationofMedicalDeductions`),
+  and one date line keeps its spaced digits (`SNAP MANUAL 0 4/ 01/ 202 4`,
+  11200).
 - One dated sub-heading has no number (`Medicare-Part D` under 6524, page
   297); it stays in 6524's text.
+- Independent review: a fresh agent compared 30 sampled sections (labels,
+  headings, date lines, complete bodies, no neighbour text) with the PDF.
+  It found one defect, a page-top cross-reference (`4602.`) dropped from
+  4420. The fix (the label lookahead and the repeated-label rule above)
+  restored text in 14 sections and opened 7200 and 11700, whose text had
+  gone to 7100 and 11660.
 - Citation-path ratchet: no change (the new paths add no irregular path).
+
+## Size against the encode limits
+
+Floor 150 characters, manual limit 3,000 characters per unit:
+
+| Class | Sections |
+|---|---|
+| unit (150 to 3,000) | 766 |
+| too_small (under 150) | 67, of them 43 deleted-section stubs |
+| needs_split (over 3,000) | 57 (longest 16,969) |
+
+## Classification carry
+
+The PDF has no front matter or contents pages: page 1 opens sections 100 and
+110, so no section unit is front matter. The queue's `unit-classes.jsonl`
+excludes 95 page units. Carried by page: 153 sections lie only on excluded
+pages (6 of them only on `heading_or_toc` pages, which are deleted-section
+stubs: 2800, 2805, 2900, 2910, 2920, 6628), 44 lie partly on excluded pages,
+and 693 lie on no classified page. The queue classifies the section units
+again before any pool; a page class is not a section class.
 
 ## Former page paths
 
