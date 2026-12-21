@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "form",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/form/2026-12-20-hhapi-final-gaps.json", "sha256": "3dbed4f967ff1d47db346fe5892d286b1928c08e7f1929896c955a185c895369", "size": 323},
+    {"path": "data/corpus/inventory/us-ca/form/2026-12-20-hhapi-final-gaps.json", "sha256": "b3c022573c6908374673ed5daa6b43bbf5066f19f77c8dffeb9f7e4ca97cebe9", "size": 11841},
+    {"path": "data/corpus/provisions/us-ca/form/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "ec27b12c8531b95996cdc12aa45c84bfe3b56c845687a09594cb5466d6ae9e92", "size": 19397},
+    {"path": "data/corpus/sources/us-ca/form/2026-12-20-hhapi-final-gaps/official-documents/us-ca-form-sfhsa-working-families-credit-application-ty2022.pdf", "sha256": "e2c62b244029249fd0f051338301574dd86c63ceb6fff4d7abbc9e8a3915719a", "size": 2087108}
+  ]
+}

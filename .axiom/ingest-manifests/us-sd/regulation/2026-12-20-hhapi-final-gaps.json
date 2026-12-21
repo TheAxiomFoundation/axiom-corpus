@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sd/regulation/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "83ea353c4cc064809bc5d08a778a82b3c087c89bc09cc497c020e6ebd0b861cc"
+    },
+    {
+      "path": "data/corpus/inventory/us-sd/regulation/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "45260e061b712f32c4a5d95a826c2f0af26a4ff011f5455a6088fe61e5f622e0"
+    },
+    {
+      "path": "data/corpus/provisions/us-sd/regulation/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "d0e40978ff8ae7678ac7f90ab49398f7d6bab47a16838ab3f26b960f6c35ca6d"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/regulation/2026-12-20-hhapi-final-gaps/official-documents/us-sd-regulation-arsd-67-46-01-02.json",
+      "sha256": "14d5b7eeae1c9defa881c8800a1f3a35f7fa0b157d48c7eefca87243b9a73866"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-sd-hhapi-final-gaps-regulation-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-21T04:55:54.160851+00:00",
+  "jurisdiction": "us-sd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "4oKOu4eVkfB8tH91aoHqDh1GYtpb1z4E4M9Cc6Ksi8nSiyUZ+L/zvfJeTWA/Wa+wpti0vaRm78T8R6WOYuoaCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}
