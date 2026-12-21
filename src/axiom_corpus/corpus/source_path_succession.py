@@ -136,15 +136,18 @@ def moved_rows(
 
     Only scopes the predecessor selects and ``release`` does not (dropped) and
     scopes ``release`` adds of the same (jurisdiction, document class) are
-    compared. A row moves when the added scope holds its citation path with a
-    different relative source path and a source file of the same sha256.
+    compared. A row moves when an added scope holds its citation path with a
+    different relative source path and a source file of the same sha256, and no
+    added scope holds it at the same relative source path. Each citation path
+    counts once.
     """
     kept = {scope.key for scope in release.scopes}
     previous = {scope.key for scope in predecessor.scopes}
     dropped = [scope for scope in predecessor.scopes if scope.key not in kept]
     added = [scope for scope in release.scopes if scope.key not in previous]
     reader = _ScopeRows(store)
-    moves: list[MovedRow] = []
+    moves: dict[str, MovedRow] = {}
+    kept_rest: set[str] = set()
     missing: dict[tuple[str, str, str], ReleaseScope] = {}
     for old in dropped:
         candidates = [
@@ -168,20 +171,29 @@ def moved_rows(
                     continue
                 new_source = new_rows[citation_path]
                 old_rest, new_rest = _rest(old_source, old), _rest(new_source, new)
-                if old_rest is None or new_rest is None or old_rest == new_rest:
+                if old_rest is not None and old_rest == new_rest:
+                    kept_rest.add(citation_path)
+                    continue
+                if old_rest is None or new_rest is None or citation_path in moves:
                     continue
                 assert old_source is not None and new_source is not None
                 old_digest = reader.digest(old, old_source)
                 if old_digest is None or old_digest != reader.digest(new, new_source):
                     continue
-                moves.append(MovedRow(citation_path, old, new, old_rest, new_rest))
-    return moves, list(missing.values())
+                moves[citation_path] = MovedRow(citation_path, old, new, old_rest, new_rest)
+    return (
+        [move for path, move in moves.items() if path not in kept_rest],
+        list(missing.values()),
+    )
 
 
 def load_recorded_moves(path: str | Path) -> dict[str, RecordedMoves]:
     """Parse ``manifests/successor-source-paths.yaml``; one entry per selector."""
     where = str(path)
-    data: Any = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    try:
+        data: Any = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    except yaml.YAMLError as exc:
+        raise SourcePathRecordError(f"{where}: not valid YAML: {exc}") from exc
     if not isinstance(data, Mapping):
         raise SourcePathRecordError(f"{where}: expected a mapping")
     if set(data) - {"schema_version", "selectors"}:

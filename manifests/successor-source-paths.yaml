@@ -3,21 +3,22 @@
 # each such row as successor_source_path_moved unless its selector is listed here,
 # pinned to its predecessor, selector digest and exact row count. accepted: history
 # cut before the rule (2026-12-21); no signed attestation cites a moved row's
-# predecessor. known_bad: never activate or pin. New selectors are not listed: a cut
+# predecessor. known_bad: never activate or pin (scripts/check_release_gate.py refuses
+# to activate it: known_bad_selector). New selectors are not listed: a cut
 # keeps incumbent paths (scripts/consolidate_release_scopes.py --incumbent).
 schema_version: axiom-corpus/successor-source-paths/v1
 selectors:
 - selector: gh-rulespec-2026-07-21
   predecessor: gh-rulespec-2026-07-12
   selector_sha256: c64deae7cf1a870d907cbf2c02c04ff9c33e82d3bbc085eb72168cfefd3434b8
-  moved_rows: 27
+  moved_rows: 24
   status: accepted
   reason: Cut before the rule; consolidation nested source trees under the source version.
   run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
 - selector: us-rulespec-2026-07-19-dedup
   predecessor: us-rulespec-2026-07-19
   selector_sha256: 6b18a3e3842b5cfa0736fc0352fada4d07d2417912383e0847b84a1e121552d6
-  moved_rows: 2312
+  moved_rows: 2310
   status: accepted
   reason: Cut before the rule; consolidation nested source trees under the source version.
   run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md

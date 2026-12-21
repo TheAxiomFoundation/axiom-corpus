@@ -3,13 +3,14 @@
 The corrected pin release for rulespec-us. It holds the scope set of
 `us-rulespec-2026-12-22-tier1-hhapi-gaps` (909 scopes) and supersedes it. **12-22 is never
 activated or pinned.** It stays registered (publish run 50858606623, content_sha256
-`be5e738e…2ebd`) and `manifests/successor-source-paths.yaml` records it as `known_bad`.
+`be5e738e…2ebd`) and `manifests/successor-source-paths.yaml` records it as `known_bad`, so the
+activation gate refuses it (`known_bad_selector`).
 
 ## Why
 
 The rulespec-us re-pin guard proof found that rulespec-us cannot carry six signed attestations
-from 12-20 to 12-22: `us-ar/policies/dhs/snap-policy-manual` page-120, 371, 383, 393, 514 and
-527 were refused with `successor-source-document-differs`. The rows and the source PDF bytes
+from 12-20 to 12-22: the corpus rows `us-ar/manual/dhs/snap-policy-manual/page-N` for pages 120,
+371, 383, 393, 514 and 527 were refused with `successor-source-document-differs`. The rows and the source PDF bytes
 (`c0caf435…`) are the same, but `scripts/consolidate_release_scopes.py` had moved every source
 tree to `<target>/<source_version>/`, so the source path relative to the scope root changed from
 `official-documents/ar-dhs-snap-policy-manual.pdf` to
@@ -20,8 +21,8 @@ Measured against 12-20 with the new check (`axiom_corpus.corpus.source_path_succ
 moves 825 rows with the same bytes: the Arkansas page scope 810, eCFR 24 CFR 5 9 and 24 CFR 982 6.
 Only the Arkansas page scope has signed manifests on rulespec-us `main` (6 manifests, 12 rows).
 The Texas no-DART copy is nested too, but its source scope is new in 12-22, so no row moves.
-Earlier selectors moved rows the same way (19 lineage steps, 12-20 itself 2,589 rows); no
-signed manifest cites their predecessors, so they are recorded as `accepted` history.
+18 earlier lineage steps moved rows the same way (12-20 itself 2,589 rows); no signed manifest
+cites their predecessors, so they are recorded as `accepted` history.
 
 ## The rule
 
@@ -34,8 +35,10 @@ signed manifest cites their predecessors, so they are recorded as `accepted` his
 - `validate-release` error `successor_source_path_moved`: every row a selector moves against
   its lineage predecessor with the same source bytes and a new relative path. It checks all rows,
   not only rows cited by signed manifests (the corpus repository cannot see them).
-  `manifests/successor-source-paths.yaml` records the 19 earlier selectors (`accepted`) and 12-22
-  (`known_bad`, 825 rows). See docs/release-gate-policy.md, "Successor source paths".
+  `manifests/successor-source-paths.yaml` records 19 selectors: 18 earlier ones (`accepted`) and
+  12-22 (`known_bad`, 825 rows). Each citation path counts once.
+- The activation gate (`scripts/check_release_gate.py`, check `known_bad_selector`) refuses to
+  activate a `known_bad` selector. See docs/release-gate-policy.md, "Successor source paths".
 - `tests/test_source_path_succession.py` pins the known-bad case: without its record, 12-22 fails
   with exactly 825 errors (810 + 9 + 6), and the six refused pages are among them.
 

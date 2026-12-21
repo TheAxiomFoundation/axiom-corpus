@@ -462,9 +462,16 @@ The check compares source digests from the two scopes' inventories.
 `manifests/successor-source-paths.yaml` records the selectors that moved rows before the rule
 (2026-12-21), each pinned to its predecessor, selector digest and exact moved-row count:
 `accepted` for history, `known_bad` for a selector that must never be activated or pinned
-(`us-rulespec-2026-12-22-tier1-hhapi-gaps`, 825 rows). A recorded selector gives one notice; a
-record whose predecessor, digest or count no longer matches fails as
-`successor_source_path_record_stale`. New selectors are never listed.
+(`us-rulespec-2026-12-22-tier1-hhapi-gaps`, 825 rows). A recorded selector gives one notice in
+`validate-release`; a record whose predecessor, digest or count no longer matches fails as
+`successor_source_path_record_stale`. The activation gate (`scripts/check_release_gate.py
+--mode activate`, check `known_bad_selector`) refuses a `known_bad` selector. Pinning it in
+rulespec-us is not checked here. New selectors are never listed.
+
+Each citation path counts once. A row is not moved when another added scope of the pair holds it
+at the same relative source path. The check does not model layer precedence (which of a base and
+a primary scope serves a path), so a path that a primary serves unchanged while a base copy moves
+can still be reported.
 
 To keep paths when consolidating, name each source that the base release selects with
 `scripts/consolidate_release_scopes.py --incumbent SOURCE_VERSION`: its tree stays at the target

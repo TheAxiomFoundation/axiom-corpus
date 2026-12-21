@@ -209,3 +209,41 @@ def test_the_recorded_known_bad_cut_is_a_notice_and_a_wrong_count_is_stale(monke
     codes = collections.Counter(issue.code for issue in stale.issues)
     assert codes["successor_source_path_record_stale"] == 1
     assert codes["successor_source_path_moved"] == 825
+
+
+def test_a_record_that_is_not_yaml_is_a_record_error(tmp_path):
+    with pytest.raises(SourcePathRecordError, match="not valid YAML"):
+        load_recorded_moves(_record(tmp_path, "selectors: [\n"))
+
+
+def test_activation_refuses_the_known_bad_selector_and_allows_its_successor(tmp_path):
+    from scripts import check_release_gate as gate
+
+    refused = gate._known_bad_check(release=KNOWN_BAD, repo_root=REPO)
+    assert not refused.passed and "never activate" in refused.evidence
+    fixed = "us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources"
+    assert gate._known_bad_check(release=fixed, repo_root=REPO).passed
+    assert gate._known_bad_check(release=BASE, repo_root=REPO).passed  # accepted history
+    assert gate._known_bad_check(release=KNOWN_BAD, repo_root=tmp_path).passed  # no record
+    broken = tmp_path / SOURCE_PATH_RECORD_PATH
+    broken.parent.mkdir(parents=True)
+    broken.write_text("selectors: [\n", encoding="utf-8")
+    assert not gate._known_bad_check(release=fixed, repo_root=tmp_path).passed
+
+
+def test_a_row_counts_once_and_not_when_another_added_scope_keeps_its_path(tmp_path):
+    store = CorpusArtifactStore(tmp_path)
+    old = _scope(store, "old", {"us/statute/1": ("docs/a.xml", "a")})
+    nested_1 = _scope(store, "n1", {"us/statute/1": ("x/docs/a.xml", "a")})
+    nested_2 = _scope(store, "n2", {"us/statute/1": ("y/docs/a.xml", "a")})
+    kept = _scope(store, "kept", {"us/statute/1": ("docs/a.xml", "a")})
+    predecessor = ReleaseManifest(name="line-1", scopes=(old,))
+
+    twice, _ = moved_rows(
+        store, ReleaseManifest(name="line-2", scopes=(nested_1, nested_2)), predecessor
+    )
+    assert [move.citation_path for move in twice] == ["us/statute/1"]
+    served, _ = moved_rows(
+        store, ReleaseManifest(name="line-2", scopes=(nested_1, kept)), predecessor
+    )
+    assert served == []

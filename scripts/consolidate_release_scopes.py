@@ -98,6 +98,14 @@ def _stage_source_trees(
         for path in sorted(source_directory.rglob("*")):
             relative = path.relative_to(source_directory)
             target = staged_sources / relative
+            if path.is_symlink():
+                raise ValueError(
+                    f"incumbent source holds a symbolic link at {relative.as_posix()}"
+                )
+            if path.is_dir() != target.is_dir() and target.exists():
+                raise ValueError(
+                    f"incumbent sources hold a file and a folder at {relative.as_posix()}"
+                )
             if path.is_dir():
                 target.mkdir(parents=True, exist_ok=True)
                 continue

@@ -17,6 +17,11 @@ from typing import Any, cast
 
 from axiom_corpus.corpus.releases import LAYER_BASE, LAYER_PRIMARY, parse_release_scope
 from axiom_corpus.corpus.selector_lineage import LineageBaseline
+from axiom_corpus.corpus.source_path_succession import (
+    SOURCE_PATH_RECORD_PATH,
+    SourcePathRecordError,
+    load_recorded_moves,
+)
 from axiom_corpus.corpus.supabase import (
     DEFAULT_ACCESS_TOKEN_ENV,
     DEFAULT_AXIOM_SUPABASE_URL,
@@ -253,6 +258,29 @@ def _provenance_check(
         "; ".join(failures)
         if failures
         else f"{plan_path.relative_to(repo_root)} exactly matches; {evidence}",
+    )
+
+
+def _known_bad_check(*, release: str, repo_root: Path) -> CheckResult:
+    """Refuse a selector that manifests/successor-source-paths.yaml records as known_bad."""
+    path = repo_root / SOURCE_PATH_RECORD_PATH
+    if not path.is_file():
+        return CheckResult("known_bad_selector", True, f"{SOURCE_PATH_RECORD_PATH} is absent")
+    try:
+        entry = load_recorded_moves(path).get(release)
+    except (OSError, SourcePathRecordError) as exc:
+        return CheckResult(
+            "known_bad_selector", False, f"cannot read {SOURCE_PATH_RECORD_PATH}: {exc}"
+        )
+    if entry is not None and entry.status == "known_bad":
+        return CheckResult(
+            "known_bad_selector",
+            False,
+            f"{SOURCE_PATH_RECORD_PATH} records {release} as known_bad: {entry.reason} "
+            f"({entry.run_note}); never activate it",
+        )
+    return CheckResult(
+        "known_bad_selector", True, f"{release} is not known_bad in {SOURCE_PATH_RECORD_PATH}"
     )
 
 
@@ -1238,6 +1266,7 @@ def run_gate(
         _provenance_check(release_object, release=release, repo_root=repo_root),
     ]
     if mode == "activate":
+        results.append(_known_bad_check(release=release, repo_root=repo_root))
         if active_state_provider is None:
             results.extend(
                 [

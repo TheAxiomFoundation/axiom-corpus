@@ -422,6 +422,28 @@ def test_two_incumbents_cannot_hold_different_bytes_at_one_path(tmp_path):
     assert not (store.root / "sources" / "us" / "statute" / "stable").exists()
 
 
+def test_two_incumbents_cannot_hold_a_file_and_a_folder_at_one_path(tmp_path):
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    _two_schedule_scopes(store)
+    store.write_text(
+        store.source_path("us", "statute", "current-schedule", "annex"), "a file named annex"
+    )
+    store.write_text(
+        store.source_path("us", "statute", "new-schedule", "annex/part.txt"),
+        "a folder named annex",
+    )
+
+    with pytest.raises(ValueError, match="hold a file and a folder at annex"):
+        consolidate_release_scopes(
+            base=store.root,
+            jurisdiction="us",
+            document_class="statute",
+            source_versions=("current-schedule", "new-schedule"),
+            target_version="stable",
+            incumbent_versions=("current-schedule", "new-schedule"),
+        )
+
+
 def test_a_nested_source_cannot_reuse_an_incumbent_root_entry(tmp_path):
     store = CorpusArtifactStore(tmp_path / "corpus")
     _two_schedule_scopes(store)

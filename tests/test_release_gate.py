@@ -1208,6 +1208,7 @@ _LATEST = "2026-07-30T00:00:00Z"
 _ACTIVATE_NAMES = [
     "object_identity",
     "cut_plan_provenance",
+    "known_bad_selector",
     "scope_monotonicity",
     "no_orphan",
     "base_carry_forward",
@@ -1749,7 +1750,7 @@ def test_provider_failure_fails_every_state_check(release_repo, failure: str) ->
         active_state_provider=raising if failure == "raises" else None,
     )
     assert [result.name for result in results] == _ACTIVATE_NAMES
-    state = {result.name: result for result in results[2:]}
+    state = {result.name: result for result in results[3:]}
     assert not any(result.passed or result.warning for result in state.values())
     if failure == "raises":
         expected = {
@@ -1991,6 +1992,7 @@ def test_base_only_pair_fails_the_cli_under_allow_regression(
     assert re.findall(r"^\| (\w+) \| (PASS|FAIL|WARN) \|", output, re.MULTILINE) == [
         ("object_identity", "PASS"),
         ("cut_plan_provenance", "PASS"),
+        ("known_bad_selector", "PASS"),
         ("scope_monotonicity", "WARN"),
         ("no_orphan", "PASS"),
         ("base_carry_forward", "PASS"),
@@ -2230,6 +2232,7 @@ def test_primary_frontier_regression_in_the_cli(
     assert re.findall(r"^\| (\w+) \| (PASS|FAIL|WARN) \|", output, re.MULTILINE) == [
         ("object_identity", "PASS"),
         ("cut_plan_provenance", "PASS"),
+        ("known_bad_selector", "PASS"),
         ("scope_monotonicity", "PASS"),
         ("no_orphan", "PASS"),
         ("base_carry_forward", "PASS"),
@@ -2684,7 +2687,7 @@ def test_a_stored_object_that_is_not_its_rows_signed_object_fails_every_state_ch
     results = _provider_results(release_repo, monkeypatch, name, obj, path, rows, details)
     assert [result.name for result in results] == _ACTIVATE_NAMES
     by_name = _by_name(results)
-    for check in ("object_identity", "cut_plan_provenance"):
+    for check in ("object_identity", "cut_plan_provenance", "known_bad_selector"):
         assert by_name[check].passed, by_name[check].evidence
     monotonicity = by_name["scope_monotonicity"]
     assert (monotonicity.passed, monotonicity.warning) == (False, False)
@@ -2692,7 +2695,7 @@ def test_a_stored_object_that_is_not_its_rows_signed_object_fails_every_state_ch
         f"active-state lookup failed: stored release object of {refused} "
     ), monotonicity.evidence
     assert refusal in monotonicity.evidence
-    for result in results[3:]:
+    for result in results[4:]:
         assert (result.passed, result.warning, result.evidence) == (
             False,
             False,
@@ -2738,7 +2741,7 @@ def _assert_lookup_failed(results, message: str) -> None:
     """The provider raised: identity checks pass and every active-state check fails."""
     assert [result.name for result in results] == _ACTIVATE_NAMES
     by_name = _by_name(results)
-    for check in ("object_identity", "cut_plan_provenance"):
+    for check in ("object_identity", "cut_plan_provenance", "known_bad_selector"):
         assert by_name[check].passed, by_name[check].evidence
     monotonicity = by_name["scope_monotonicity"]
     assert (monotonicity.passed, monotonicity.warning, monotonicity.evidence) == (
@@ -2746,7 +2749,7 @@ def _assert_lookup_failed(results, message: str) -> None:
         False,
         f"active-state lookup failed: {message}",
     )
-    for result in results[3:]:
+    for result in results[4:]:
         assert (result.passed, result.warning, result.evidence) == (
             False,
             False,
@@ -3161,9 +3164,9 @@ def test_a_displaced_object_signed_under_a_retired_key_needs_that_key(
         "active-state lookup failed: stored release object of 'us-active' does not verify: "
         "release object signature is invalid"
     )
-    for result in results[2:]:
-        assert (result.passed, result.warning) == (False, False), result.evidence
     for result in results[3:]:
+        assert (result.passed, result.warning) == (False, False), result.evidence
+    for result in results[4:]:
         assert result.evidence == "active-state evidence unavailable"
 
 
@@ -3197,7 +3200,7 @@ def test_an_incoming_stored_object_signed_under_a_retired_key_is_refused(
     assert "of 'us-next' does not verify: release object signature is invalid" in (
         by_name["scope_monotonicity"].evidence
     )
-    for result in results[2:]:
+    for result in results[3:]:
         assert (result.passed, result.warning) == (False, False), result.evidence
 
 
@@ -3379,6 +3382,7 @@ def test_a_contradictory_offline_preview_fails_the_cli(release_repo, capsys, mon
     assert re.findall(r"^\| (\w+) \| (PASS|FAIL|WARN) \|", output, re.MULTILINE) == [
         ("object_identity", "PASS"),
         ("cut_plan_provenance", "PASS"),
+        ("known_bad_selector", "PASS"),
         ("scope_monotonicity", "PASS"),
         ("no_orphan", "PASS"),
         ("base_carry_forward", "FAIL"),
