@@ -121,21 +121,23 @@ to a release cut from main after this change.
 - 4 `not_sources`, each repealed: 26 U.S.C. 199 (Cornell), 26 U.S.C. 222
   (Bloomberg Tax), La. R.S. 47:298 (Justia) and La. R.S. 47:79 (legis.la.gov).
 - 1 `path_move`: 45 CFR 1305.2 to 45 CFR 1301.20 (part 1305 is reserved).
-- 18 `container_sections` (1,568 sections in all): 42 CFR 435 subpart D;
+- 20 `container_sections` (1,624 sections in all): 42 CFR 435 subpart D;
   California WIC code nodes 16.7.2 and 16.7.3; Connecticut chapter 319t; DC
   4/chapter-2/subchapter-i and 47/chapter-18/subchapter-iii; Delaware 30/11
   subchapters I and II; Indiana 4-10-22; Michigan chapter 206; Missouri
   chapter 143; Oregon chapters 315 and 316; Rhode Island 40-5.2; South Carolina
-  12/6 and 59/2; West Virginia 11/21 and 9/9.
-- Whole titles are not expanded: Indiana titles 6 and 12, New Mexico chapter 7
-  and Oklahoma title 68. They stay on the remaining list until the cited
+  12/6 and 59/2; West Virginia 11/21 and 9/9; Indiana 6-3-2 and 6-3.1-21.
+- A whole title or article is not expanded. A reference to Indiana titles 6
+  or 12, New Mexico chapter 7 or Oklahoma title 68 that names a section
+  resolves to it (`reference_sections`); one that names no section, or names
+  a whole Indiana article, stays on the remaining list until the cited
   sections are named.
 
 Note for review: the container expansion raises the screener document counts
 of the bundles that cite those chapters (before the forms rule: income_tax
 state 1,620 to 2,962; eitc 195 to 561; ctc 85 to 284), because chapters such as
 ORS 316 are cited by the EITC and CTC references too. With the forms rule the
-counts are income_tax state 2,270, eitc 460 and ctc 247.
+counts are income_tax state 2,317, eitc 467 and ctc 247 (with `reference_sections`).
 
 Note for review: the Head Start bundle names 45 CFR 1302.12 as PolicyEngine-US
 cites it. The corpus and the rulespec use that section too.
