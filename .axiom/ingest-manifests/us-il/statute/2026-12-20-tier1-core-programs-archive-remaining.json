@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/statute/2026-12-20-tier1-core-programs-archive-remaining.json",
+      "sha256": "ab3c944cfa735325110a3a264936094f3588c0731c9adf4c81830e13522f97df"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/statute/2026-12-20-tier1-core-programs-archive-remaining.json",
+      "sha256": "c8762232b732da452a1df5cb3e8122ed13901307b8d652b1f8fffc56daad445a"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/statute/2026-12-20-tier1-core-programs-archive-remaining.jsonl",
+      "sha256": "0542feccd0adf538e79857ff45fc67b44731589a3af0f050f1839096118b92dc"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-12-20-tier1-core-programs-archive-remaining/official-documents/us-il-statute-35-5-502.html",
+      "sha256": "11a1fadb3ded3bd832375034ba298646428a7d4988d31bd0360f27eefb0eac7d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "27418c5e1090d4fca7c3ff74bd06b15e9b0f9ab0",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-remaining --manifest manifests/us-il-tier1-core-programs-archive-remaining-statute-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-21T02:08:20.291268+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "PMWGjIJ0u9gAY6aSqfCs1DMY+VqZkcyZF53D5nWGevBMMR5s6h1fiRU4nkhMpCI+j0MMe9VlybhMWkjdOpi1Dw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-remaining"
+}
