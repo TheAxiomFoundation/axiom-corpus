@@ -98,6 +98,7 @@ selector_digests:
   us-2026-07-27-usc-amt-ftc-sections: ee3604924ed794b4f21293ec462ef3631e88af0d855ffe628b54ea44efc13113
   us-az-snap-ece-2026-10-23-manual-union: 78433f540ff7b037a449192885a10eff20d4cacdf7c157db4fd96e7cae348cc4
   us-ca-2026-07-28-calfresh-bbce-authority: ce350c84459eb104a4b3f9241da149231eb4fc9d30511bd0dcd831bdba08be63
+  us-grant-compliance-2026-12-21: e8b63a9319cb95700bfc4e2a804c58b90831a6cfe621156bb4c4f76aa0b0fd69
   us-rulespec-2026-07-13: 6c98bfd3939049d1231112f1ea91c0825cd1ef4d43d19bf31eadfce2a049507a
   us-rulespec-2026-07-16: 9c7654f832aa4ee584b3c1f6b1a8a89b87e7a441a2d8ebc3e2d61e4881e12bcf
   us-rulespec-2026-07-17: f0b56dc5945b32c324391f027e5f3a4e42f0a626710536002715277a86c97ed7
@@ -385,6 +386,13 @@ first_cuts:
       exists.
     selectors:
       - tw-rulespec-2026-11-25
+  - listed_on: 2026-12-21
+    reason: >-
+      First release of the federal grant rules: the Uniform Guidance (2 CFR part 200)
+      and NSF PAPPG 24-1 chapter X with GC-1 (axiom-corpus#1087). No earlier selector
+      holds either scope.
+    selectors:
+      - us-grant-compliance-2026-12-21
 
 # Unambiguous prose bases, in selector order; both endpoints are pinned above.
 # A later succession supersedes the historical first-cut claim without removing it.
