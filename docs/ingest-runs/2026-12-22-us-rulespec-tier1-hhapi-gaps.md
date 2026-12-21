@@ -78,8 +78,11 @@ directory without their three HTML files (17 of 20 files).
   before signing.
 - **Open:** the base release also selects one DART page from another DART site,
   `us-tx/guidance/dart/ask-dart-what-is-the-discount-gopass-tap-card` (4 rows, dartdaily.dart.org)
-  in `us-tx/guidance/2026-12-18-hhapi-local-docs`. This cut keeps it; the same decision would
-  replace that scope too.
+  in `us-tx/guidance/2026-12-18-hhapi-local-docs`. This cut keeps it. Checked 2026-12-21: no
+  rulespec-us, axiom-api or axiom-encode file cites it, but the commercial-use clause is in the
+  legal notice of www.DART.org and names that site only; dartdaily.dart.org has no legal or terms
+  page and its robots.txt returns 404. The notice does not apply to it, so the reason above does
+  not cover it.
 
 ### Consolidated scopes
 
