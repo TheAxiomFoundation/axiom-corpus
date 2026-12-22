@@ -32,6 +32,7 @@ INVENTORY_PATH = (
 COVERAGE_PATH = (
     ROOT / "data" / "corpus" / "coverage" / "us" / "statute" / f"{VERSION}.json"
 )
+LOCK_PATH = ROOT / ".axiom" / "corpus-locks" / "us" / "statute" / f"{VERSION}.json"
 
 
 def _local_name(tag: str) -> str:
@@ -145,7 +146,9 @@ def _metadata(
     parent_citation_path: str | None = None,
 ) -> dict[str, object]:
     metadata: dict[str, object] = {
-        "created_date": EXPRESSION_DATE,
+        # The day the law was enacted. ``created_date`` is the creation date of a
+        # USLM file in the extract-usc scopes, so it is not used here.
+        "enacted_date": EXPRESSION_DATE,
         "heading": heading,
         "identifier": identifier,
         "kind": kind,
@@ -298,6 +301,9 @@ def _write_artifacts(records: list[dict[str, object]], source_hash: str) -> None
 
 
 def main() -> None:
+    if LOCK_PATH.exists():
+        # The locked rows carry ``created_date``; a rerun would not reproduce them.
+        raise SystemExit(f"{VERSION} is locked; set VERSION to a new version first")
     _download_source()
     source_hash = _source_sha256()
     root = ET.parse(SOURCE_PATH).getroot()
