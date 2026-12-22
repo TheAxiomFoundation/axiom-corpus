@@ -1,0 +1,1 @@
+Added `metadata.text_unchanged_since` to the 7 U.S.C. chapter 51 rows: the first day since when the annual US Code editions show the same text in the same place, or, for a text that is new in the newest edition, the enactment day of the only new law in the source credit, with its own `compared` value.
