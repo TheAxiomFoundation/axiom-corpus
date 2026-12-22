@@ -36,9 +36,10 @@ import contextlib
 import os
 import re
 from collections import Counter
-from collections.abc import Iterable, Iterator
+from collections.abc import Callable, Generator, Iterator
 from dataclasses import dataclass, field, replace
 from datetime import date, datetime
+from functools import partial
 from pathlib import Path
 from typing import Literal, cast
 from xml.etree import ElementTree as ET
@@ -116,21 +117,65 @@ class NZRenderedText:
     marks: tuple[NZPublisherMark, ...] = ()
     positions_hold: bool = True
 
-    @classmethod
-    def joined(cls, parts: Iterable[NZRenderedText], separator: str) -> NZRenderedText:
-        """Join the parts that have text, moving each part's marks with it."""
-        text = ""
-        marks: list[NZPublisherMark] = []
-        positions_hold = True
-        for part in parts:
-            if not part.text:
-                continue
-            if text:
-                text += separator
-            marks.extend(mark.moved(len(text)) for mark in part.marks)
-            text += part.text
-            positions_hold = positions_hold and part.positions_hold
-        return cls(text, tuple(marks), positions_hold)
+
+class NZTextBuilder:
+    """Joins rendered pieces with one separator, moving each piece's marks with it."""
+
+    def __init__(self, separator: str) -> None:
+        self._separator = separator
+        self._pieces: list[str] = []
+        self._length = 0
+        self._marks: list[NZPublisherMark] = []
+        self._positions_hold = True
+
+    @property
+    def piece_count(self) -> int:
+        return len(self._pieces)
+
+    def append(self, part: NZRenderedText) -> None:
+        if not part.text:
+            return
+        if self._pieces:
+            self._length += len(self._separator)
+        self._marks.extend(mark.moved(self._length) for mark in part.marks)
+        self._pieces.append(part.text)
+        self._length += len(part.text)
+        self._positions_hold = self._positions_hold and part.positions_hold
+
+    def mark_pieces_from(self, first: int, kind: str) -> None:
+        """Mark everything appended since ``piece_count`` was ``first``, if anything was."""
+        if first < len(self._pieces) and kind in NZ_PUBLISHER_MARK_TAGS:
+            text = self._separator.join(self._pieces[first:])
+            self._marks.append(NZPublisherMark(self._length - len(text), self._length, kind, text))
+
+    def build(self) -> NZRenderedText:
+        return NZRenderedText(
+            self._separator.join(self._pieces), tuple(self._marks), self._positions_hold
+        )
+
+
+def walk_nz_pco_tree[T](
+    visit: Callable[[ET.Element], Generator[ET.Element, T, T]], root: ET.Element
+) -> T:
+    """Run a recursive visit of a tree without Python's recursion limit.
+
+    ``visit`` is a generator: it yields a child to visit it and receives what
+    that visit returned. Each open element costs a list entry, not a stack frame.
+    """
+    open_visits = [visit(root)]
+    advance: Callable[[], ET.Element] = open_visits[-1].__next__
+    while True:
+        try:
+            child = advance()
+        except StopIteration as finished:
+            result = cast(T, finished.value)
+            open_visits.pop()
+            if not open_visits:
+                return result
+            advance = partial(open_visits[-1].send, result)
+        else:
+            open_visits.append(visit(child))
+            advance = open_visits[-1].__next__
 
 
 def render_nz_pco_legal_text(
@@ -230,7 +275,11 @@ def render_nz_pco_marked_text(
         )
         return settled(text, output, marks), marks
 
-    def render(node: ET.Element) -> tuple[str, list[NZPublisherMark]]:
+    def render(
+        node: ET.Element,
+    ) -> Generator[
+        ET.Element, tuple[str, list[NZPublisherMark]], tuple[str, list[NZPublisherMark]]
+    ]:
         if node in excluded_elements or node.tag in skipped_tags:
             return "", []
         if node.tag == "brk":
@@ -240,7 +289,7 @@ def render_nz_pco_marked_text(
             row_text = ""
             row_marks: list[NZPublisherMark] = []
             for cell in cells:
-                cell_text, cell_marks = render(cell)
+                cell_text, cell_marks = yield cell
                 # A cell prints on one line, so each line break becomes one space.
                 one_line = cell_text.replace("\n", " ")
                 rendered_cell = settled(" ".join(cell_text.split()), one_line, cell_marks)
@@ -261,7 +310,7 @@ def render_nz_pco_marked_text(
         if value := clean(node.text):
             parts.append((value, False, []))
         for child in node:
-            child_text, child_marks = render(child)
+            child_text, child_marks = yield child
             if child_text.strip():
                 parts.append((child_text, child.tag in block_tags, child_marks))
             if tail := clean(child.tail):
@@ -271,7 +320,7 @@ def render_nz_pco_marked_text(
             marks.append(NZPublisherMark(0, len(text), node.tag, text))
         return text, marks
 
-    rendered, marks = render(element)
+    rendered, marks = walk_nz_pco_tree(render, element)
     text = settled(rendered.strip(), rendered, marks)
     return NZRenderedText(text, tuple(marks), positions_hold)
 

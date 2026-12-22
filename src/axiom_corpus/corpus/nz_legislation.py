@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Generator, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -12,14 +12,14 @@ from typing import cast
 from xml.etree import ElementTree as ET
 
 from axiom_corpus.converters.nz_pco import (
-    NZ_PUBLISHER_MARK_TAGS,
     NZLegislation,
     NZLegislationSubtype,
     NZPCOConverter,
     NZProvision,
-    NZPublisherMark,
     NZRenderedText,
+    NZTextBuilder,
     render_nz_pco_marked_text,
+    walk_nz_pco_tree,
 )
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import (
@@ -706,28 +706,23 @@ def _direct_child_text(element: ET.Element, tag: str) -> str:
 
 def _render_definition(element: ET.Element) -> NZRenderedText:
     """Render a definition on one line, dropping only its amendment notes."""
-    text = ""
-    marks: list[NZPublisherMark] = []
+    text = NZTextBuilder(" ")
 
     def append(value: str | None) -> None:
-        nonlocal text
-        if piece := " ".join((value or "").split()):
-            text = f"{text} {piece}" if text else piece
+        text.append(NZRenderedText(" ".join((value or "").split())))
 
-    def collect(node: ET.Element) -> None:
+    def collect(node: ET.Element) -> Generator[ET.Element]:
         if node.tag in {"notes", "history", "history-note"}:
             return
-        before = len(text)
+        first = text.piece_count
         append(node.text)
         for child in node:
-            collect(child)
+            yield child
             append(child.tail)
-        if len(text) > before and node.tag in NZ_PUBLISHER_MARK_TAGS:
-            start = before + 1 if before else 0  # past the space that joins it on
-            marks.append(NZPublisherMark(start, len(text), node.tag, text[start:]))
+        text.mark_pieces_from(first, node.tag)
 
-    collect(element)
-    return NZRenderedText(text, tuple(marks))
+    walk_nz_pco_tree(collect, element)
+    return text.build()
 
 
 def _structural_own_body(element: ET.Element) -> str | None:
@@ -755,26 +750,31 @@ def _render_structural_own_body(element: ET.Element) -> NZRenderedText:
         "subpart",
     }
 
-    def collect(node: ET.Element) -> NZRenderedText:
-        if node.tag in excluded_subtrees:
-            return NZRenderedText("")
-        if node.tag in body_tags:
-            return render_nz_pco_marked_text(
-                node,
-                excluded={
-                    descendant
-                    for descendant in node.iter()
-                    if descendant is not node and descendant.tag in excluded_subtrees
-                },
-            )
-        owned = NZRenderedText.joined(map(collect, node), separator="\n")
-        if not owned.text or node.tag not in NZ_PUBLISHER_MARK_TAGS:
-            return owned
-        # A label or reference around owned paragraphs holds all of their text.
-        mark = NZPublisherMark(0, len(owned.text), node.tag, owned.text)
-        return NZRenderedText(owned.text, (*owned.marks, mark), owned.positions_hold)
+    body = NZTextBuilder("\n")
 
-    return NZRenderedText.joined(map(collect, element), separator="\n")
+    def collect(node: ET.Element) -> Generator[ET.Element]:
+        if node is not element and node.tag in excluded_subtrees:
+            return
+        if node is not element and node.tag in body_tags:
+            body.append(
+                render_nz_pco_marked_text(
+                    node,
+                    excluded={
+                        descendant
+                        for descendant in node.iter()
+                        if descendant is not node and descendant.tag in excluded_subtrees
+                    },
+                )
+            )
+            return
+        first = body.piece_count
+        yield from node
+        if node is not element:
+            # A label or reference around owned paragraphs holds all of their text.
+            body.mark_pieces_from(first, node.tag)
+
+    walk_nz_pco_tree(collect, element)
+    return body.build()
 
 
 def _normalized_element_text(element: ET.Element) -> str:

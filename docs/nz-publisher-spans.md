@@ -47,38 +47,157 @@ decides what a row may carry.
    So spans of one kind never overlap.
 4. **An element with no text gives no entry**, such as `<label/>`, or one whose
    whole content is amendment history.
-5. **A mark that contradicts itself refuses the row.** PCO sometimes marks an
-   amount or a date with these elements. A reader that trusts such a mark would
-   skip a legal value without a trace.
+5. **A mark that may state a quantity needs proof.** PCO marks a few amounts and
+   dates with these elements, and a reader that trusts such a mark would skip a
+   legal value without a trace. So a mark whose text holds a digit, any other
+   numeric character (`½`, `Ⅷ`), a number word or a sign (`$`, `£`, `€`, `¢`, `%`)
+   must read, as a whole, as a label or a reference in one of the forms below. If
+   it doesn't, the row is refused. A mark with none of these passes, and so does
+   every `heading`, because a heading never settles a number. A web address and
+   `COVID-19` count as words.
 
 | Reason | When | Example in the saved XML |
 | --- | --- | --- |
 | `positions_not_confirmed` | A check in rule 2 fails. | none |
-| `label_is_not_an_enumerator` | A label states an amount or a date, or holds a digit but doesn't read as a number or a list of numbers, after at most one capitalized word (`2A`, `Part 1`, `(4), (5)`). | the formula term `next 40 years` |
-| `reference_states_an_amount_or_date` | A `citation`, `extref`, `intref` or `leg-title` states an amount or a date. | `<citation>1 December 2020</citation>` |
+| `label_is_not_an_enumerator` | A label fails rule 5. | the formula term `next 40 years` |
+| `reference_is_not_a_citation` | A `citation`, `extref`, `intref` or `leg-title` fails rule 5. | `<citation>1 December 2020</citation>` |
 
-An amount or a date is recognized by its form: `$`, `£`, `€` or `%`; a fraction
-character (`½`); a thousands comma (`1,000`); a number, in digits or words,
-before a unit (per cent, cents, dollars, minutes, hours, days, weeks, fortnights,
-months, quarters, years, times, hundred, thousand, million), with "working",
-"consecutive", "continuous" or "calendar" between them if present; a month beside
-a number, in full or short (`1 Jan`); or `1/4/2020`. The line around the mark
-counts too, so `<extref>28</extref> working days` refuses the row.
+## Forms that pass rule 5
+
+The forms are the ones found in the saved XML, with two additions: `SL` numbers,
+and lists of labels joined by more than a dash. A form that isn't here refuses its
+row.
+
+**An enumerator** is a number from 1 to 999 with at most four capital letters
+after it (`65`, `2A`). It may have a decimal part of one or two digits (`21.14`)
+or two of one digit (`2.1.7`). Neither it nor a decimal part starts with a zero.
+So `1965`, `05`, `0.25` and `5c` aren't enumerators.
+
+**A label** is one enumerator or a list of them, after the word `Article` or
+`Part` if there is one. Each enumerator may follow two capital letters (`EX 99B`),
+stand in round brackets, follow an opening quotation mark or end in a full stop.
+A list is joined by a comma, a comma with `and` or `or`, an en dash, `and`, `or`
+or `to` (`(1), (2), or (3)`). The line ends after the label or goes on with a
+capital letter, so `3 children` fails. 29,124 labels pass this way, and 27,730 of
+them are plain numbers.
+
+**A reference** is read piece by piece:
+
+| Piece | Forms | Times seen |
+| --- | --- | --- |
+| Citation word, in any letter case | section, subsection | 48,308 |
+| | part, subpart | 4,719 |
+| | clause, subclause | 2,960 |
+| | schedule | 2,890 |
+| | regulation | 2,067 |
+| | table 67, form 60, row 35, rule 8, item 4, article 3, column 2, principle 2 | 181 |
+| | `s`, `ss`, `cl`, `cls`, `r`, `reg`, `regs`, in small letters | 117 |
+| Enumerator | `65` 41,418, `2A` 10,952, `MB 13` 20,843, `EX 99B` 2,881, `O1` 5, with a decimal part 7 | 76,106 |
+| | `(1)`, `(2A)` | 22,588 |
+| Joiner | comma, and, or, nor, to, en dash | 13,099 |
+| Title with its kind and year | `… Act 2007`, `… Act (No 2) 2007`, `the 1964 Act`, `… Act 2009 Amendment Act 2010` | 7,865 |
+| | the same with Regulations, Order, Rules or Notice | 337 |
+| Year inside such a title | `Annual Rates for 2017–18`, `Budget 2019`, `Increase for 2018`, `2025/` | 113 |
+| Series number | `2004 No 35`, `SR 1998/277`, `LI 2014/209`, `SL 2023/6`, `2020–go2811` | 30 |
+
+Times seen covers every passing mark in the stored rows of the 36 files under
+"Elements considered". A citation word is counted where an enumerator comes right
+after it, and a joiner where it follows an enumerator or a closing bracket. The
+other pieces are counted wherever they stand. The pieces of a `citation` that holds
+an `intref` count twice. The citation words may be plural, except article, column,
+form, item and principle.
+
+- **An enumerator needs a citation word.** It passes only right after one, or
+  after a joiner that follows an enumerator of the same list. It may have one or
+  two capital letters before it. One in brackets has at most three letters and no
+  decimal part, may follow another directly (`72(1)`), and may lack its closing
+  bracket at the end of a mark. A list goes on after words in brackets (`sections
+  CB 24 (Disposal of timber) and CB 25`).
+- **A short citation word** (`s`, `cl`, `r` and the like) counts only after a blank,
+  after an opening round bracket or at the start of a line, and never after an
+  apostrophe. So the `s` of `the partner’s 65 shares` or `the 90s` opens no list.
+- **After an enumerator** only a joiner, a bracket, `of`, `in`, `respectively`,
+  `for the purposes of`, `.`, `:` or `;` may follow. `section 5 people` fails.
+- **The line may open the list or the title.** In `sections 65, 72 and 80` a mark
+  on `72` passes, because the line reads as a list up to it. This holds for 6,004
+  marks, and 28 marks go on with a title in the same way (`Social Security Act`,
+  then `2018` marked). `aged 65 or over` has no citation word, so `65` fails.
+- **A number word or a unit from the lists below fails** anywhere in a reference
+  that needs proof, in a title too.
+
+**The line around a passing mark is read as well**, because a mark may cover part
+of a value. It refuses the row when the marked number belongs to one of these:
+
+- a number after `$`, `£`, `€` or `¢`, with the thousands and the two-digit cents
+  that go on after it, even when a blank splits them (`$1,` and a marked `500`)
+- a number or a range before one of these signs, `%` or `½`
+- a number that goes on past the mark (`1,000`, `1 000`, `1 .5`, `1/2`, `5:30`,
+  `1/4/2020`, `1-4-2020`), or an ordinal (`1st`)
+- a number or a range before a unit, with at most one word between them: per,
+  percent, cent, dollar, pound, point, hundred, thousand, million, billion, times,
+  second, minute, hour, day, week, fortnight, month, quarter, year, metre,
+  kilometre, litre, kilolitre, gram, kilogram, hectare or tonne
+- a month beside a number or after a range, in full or short, in any letter case
+  (`may` in small letters only when a number follows)
+- `age`, `ages`, `aged` or `age of` before a number, or a number before `or` or
+  `and` and one of more, less, fewer, over, older, younger, above, below
+
+A range is two numbers joined by an en dash, a hyphen, `to`, `or` or `and`. Either
+number may stand in round brackets. The second may have thousands, a decimal part, a
+currency sign or a `½` (`1–3`, `1 to 2.5`, `1 to $1,000`). A year starts no range
+before a sign, as in `the Example Act 1989 or 100% of the shares`.
+
+Spaces, U+FEFF and other characters that print nothing don't hide these forms when
+they stand between two parts of one, with two exceptions. After a comma or a point
+they end the number, unless a currency sign stands before it: `1, 000` reads as a
+list. Before a closing bracket they mean that the bracket belongs to the words around
+the number, as in `(under section 45 ) each year`.
+
+Number words are nil, zero to nineteen, the tens, hundred to billion, dozen, half,
+third, quarter, the ordinals, once and twice.
+
+### What the rule costs
+
+It refuses 52 of the 10,370 stored rows that have text (0.5%): 50 for a reference
+and 2 for a label. The rows hold these marks:
+
+- **13 schedules that list bare section numbers**, most of them comparison tables,
+  such as Schedule 52 of the Income Tax Act 2007 and Schedule 12 of the Social
+  Security Act 2018. They hold 15,159 of the 15,227 refused marks.
+- **19 amending instructions** with a bare number (`replace EX 43 with EX 43B`).
+- **13 other rows** with a bare or unusual reference or label, such as `applying
+  EX 21E`.
+- **4 rows with a date, a period or a number word in a cited title**, one of them
+  the definitions section of the Income Tax Act 2007.
+- **3 rows with a marked value:** `1 April 2020`, `1 December 2020` and
+  `next 40 years`.
 
 ## What a reader may conclude
 
 - A number inside a `label`, `citation`, `extref`, `intref` or `leg-title` span
-  is one the publisher marked as a label or a reference.
+  is one that the publisher marked as a label or a reference and that also reads
+  as one in the forms above.
 - A number inside only a `heading` span may still be an amount ("Combined income
   not more than $569.40 for week").
 - A number outside every span is not thereby an amount. PCO leaves some
   references unmarked, prints table row numbers as plain cells, and marks no
   amounts at all.
-- Rule 5 looks for amounts, periods and dates by their form. It can't see one
-  that looks like an enumerator, such as a formula term `40`, `0.25` or `Age 65`
-  marked as a label, a bare number in a section title that a citation quotes, or
-  a marked number with another word before its unit (`28 sitting days`). The
-  saved XML has no such label.
+- A refused row says nothing about its numbers. Read its text as if it had no
+  positions.
+- Rule 5 reads the form of the text, so it can't tell these values from an
+  enumerator:
+  - a label that is only a number and stands for a quantity, such as a formula
+    term `40` or `1.5`, unless its line goes on in small letters
+  - a marked number that goes on with a list of references but counts something,
+    such as the `100` in "under section 5 or 100 employees", unless the line
+    around it has one of the forms above; the `1` in "under section 5 or 1, 2 or 3
+    days" passes, because a range has only two numbers
+  - a marked number after a short citation word that stands for something else, such
+    as a variable `r` in a formula
+
+  None of these was found in the saved XML.
+- Quantity words outside the list above, such as "double" or "a couple", don't
+  refuse a mark.
 - A row built from part of another row's body must not copy these keys. The
   offsets are only valid for the body they were stored with.
 
