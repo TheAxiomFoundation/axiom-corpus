@@ -99,10 +99,11 @@ These are left out:
   and "Other Information" that follow it.
 - Schedule D lines 18b, 18c, 19, 20, 26 and 45, with the text of Part IV on the capital loss limit
   and of Part V on the tax computation. The worksheets for lines 18b and 18c have their own rows.
-- Schedule A, Schedule J and Schedule K-1.
+- Schedule A, Schedule J and Schedule K-1, and what follows them: the Paperwork Reduction Act notice
+  and the index.
 
-A printed worksheet cuts the text for line 18b in two. A row that joined the pieces would show text
-that the page does not print in that order. The rest is left out because no encoding needs it yet.
+Two printed worksheets cut the text for line 18b in three. A row that joined the pieces would show
+text that the page does not print in that order. The rest is left out because no encoding needs it yet.
 
 The instructions print nothing of their own for Form 1041 lines 9, 13, 16, 17, 22, 24, 26 and 29.
 
@@ -148,20 +149,25 @@ against the release that rulespec-us pins.
 
 Result, 2026-12-22: no new refusal. A one-off GitHub job built this release and its predecessor,
 `us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources`, with the publish code and a key made in
-the job. It built them from commit `f41c54e9d`; the commit after it changes only this note, a test
+the job. It built them from commit `f41c54e9d`; the commits after it change only this note, a test
 and the changelog. The job then ran `axiom-encode corpus-attestation-carry` for each, with
 axiom-encode `63ae16cdb` (the verifier that rulespec-us holds) against rulespec-us `9d7e3ab8e`.
-Both releases gave the same status for each of the 1,971 encoding manifests:
+The 1,970 encoding manifests give 1,971 results, because one holds two attestations. Both releases
+gave the same status for each result:
 
-| Status | Manifests |
+| Status | Results |
 | --- | ---: |
 | Attestation carried | 661 |
 | No attestation | 1,309 |
 | Malformed | 1 |
 
-The malformed one is `us/policies/usda/snap/fy-2024-cola/income-eligibility-standards.json`. Its
-record of `known-validation-gaps.yaml` differs from the file in rulespec-us, whichever release is
-the target.
+The malformed one is the outer attestation of
+`us/policies/usda/snap/fy-2024-cola/income-eligibility-standards.json`. Its record of
+`known-validation-gaps.yaml` differs from the file in rulespec-us, whichever release is the target.
+The attestation nested in the same file's `replacement_manifest` carries.
+
+rulespec-us pins an older release, `us-rulespec-2026-10-29-ecfr-section-text`. The result holds
+against that one too, because the only refusal does not depend on the target release.
 
 ## After merge
 

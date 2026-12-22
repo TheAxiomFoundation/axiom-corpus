@@ -113,7 +113,7 @@ def test_the_replacement_keeps_every_row_and_adds_only_the_named_ones() -> None:
 def test_the_instructions_hold_the_same_parts_for_both_years() -> None:
     """Each part is a document row without text. The text is one level below it.
 
-    A worksheet has one such row, and the other four parts have one per form line.
+    A worksheet has one such row, and the other four parts have one per printed heading.
     """
     rows = _rows(INSTRUCTIONS)
     parts = {"lines", "schedule-b", "schedule-d", "schedule-g"}
