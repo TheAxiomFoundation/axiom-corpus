@@ -1128,6 +1128,24 @@ def _legal_identifier(section: ProvisionRecord, relative: str) -> str | None:
 is_ecfr_paragraph_row = is_span_row
 
 
+def _row_id_version(section: ProvisionRecord) -> str | None:
+    """The release version in a section's id, or ``None`` for a path-only id.
+
+    Paragraph rows take their section's form, so that ``parent_id`` names the
+    section's row. An id of any other form is refused.
+    """
+    if section.id == deterministic_provision_id(section.citation_path):
+        return None
+    if section.version and section.id == deterministic_provision_id(
+        section.citation_path, section.version
+    ):
+        return section.version
+    raise ValueError(
+        f"{section.citation_path}: section id is neither its path-only id nor the id of "
+        f"its version, so its paragraph rows could not name it as parent"
+    )
+
+
 def paragraph_record(
     section: ProvisionRecord,
     unit: BlockSpan,
@@ -1140,6 +1158,7 @@ def paragraph_record(
     relative = unit.paragraph_id
     citation_path = f"{section.citation_path}/{relative}"
     parent_path = citation_path.rsplit("/", 1)[0]
+    id_version = _row_id_version(section)
     metadata = {
         key: value
         for key, value in (section.metadata or {}).items()
@@ -1171,7 +1190,7 @@ def paragraph_record(
     if identifiers:
         identifiers["ecfr:paragraph"] = "".join(f"({label})" for label in relative.split("/"))
     return ProvisionRecord(
-        id=deterministic_provision_id(citation_path),
+        id=deterministic_provision_id(citation_path, id_version),
         jurisdiction=section.jurisdiction,
         document_class=section.document_class,
         citation_path=citation_path,
@@ -1188,7 +1207,7 @@ def paragraph_record(
         source_as_of=section.source_as_of,
         expression_date=section.expression_date,
         parent_citation_path=parent_path,
-        parent_id=deterministic_provision_id(parent_path),
+        parent_id=deterministic_provision_id(parent_path, id_version),
         level=(section.level or 0) + unit.depth + 1,
         ordinal=ordinal,
         kind="paragraph",
@@ -1351,11 +1370,7 @@ def materialize_paragraph_records(
                 )
             )
             continue
-        if section.id != deterministic_provision_id(section.citation_path):
-            raise ValueError(
-                f"{section.citation_path}: section id is not the path-only id its "
-                "paragraph rows would name as parent"
-            )
+        _row_id_version(section)  # refuses an unknown id, with or without evidence
         emitted, outcome = section_paragraph_records(
             section, evidence.sections.get(section.citation_path), policy
         )

@@ -23,6 +23,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.nz_legislation import extract_nz_legislation
+from axiom_corpus.corpus.nz_publisher_spans import carries_publisher_spans
 from axiom_corpus.corpus.releases import ReleaseManifest
 
 BASE_VERSION = "2026-10-20-rulespec-nz-pco"
@@ -345,6 +346,8 @@ def reproduce_scope(
             source_dir=source_root,
             source_as_of=source_as_of,
             expression_date=expression_date,
+            # A predecessor locked before rows carried positions has none.
+            publisher_spans=carries_publisher_spans(baseline),
         ).class_reports[0]
         generated = [
             report.inventory_path,

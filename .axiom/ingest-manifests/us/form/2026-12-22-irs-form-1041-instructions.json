@@ -1,0 +1,117 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/form/2026-12-22-irs-form-1041-instructions.json",
+      "sha256": "af7147813348e8677f501ddc871564b132974228486c0558b05824e18c14eed9"
+    },
+    {
+      "path": "data/corpus/inventory/us/form/2026-12-22-irs-form-1041-instructions.json",
+      "sha256": "e71a4f19050fb3566b4df11dbe6086b8eb697aadb6f4338541d9cba65c2d691f"
+    },
+    {
+      "path": "data/corpus/provisions/us/form/2026-12-22-irs-form-1041-instructions.jsonl",
+      "sha256": "6cf3dc57f49a4353190fff5c419bf241acc54a3debd6019624462382268df3e9"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-28-percent-rate-gain-worksheet-ty2022.pdf",
+      "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-28-percent-rate-gain-worksheet-ty2025.pdf",
+      "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-capital-loss-carryover-worksheet-ty2022.pdf",
+      "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-capital-loss-carryover-worksheet-ty2025.pdf",
+      "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-lines-ty2022.pdf",
+      "sha256": "83bbe0628f977125dd24327598127c2fb1380685e58223559228ae10a471d806"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-lines-ty2025.pdf",
+      "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-qualified-dividends-tax-worksheet-ty2022.pdf",
+      "sha256": "83bbe0628f977125dd24327598127c2fb1380685e58223559228ae10a471d806"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-qualified-dividends-tax-worksheet-ty2025.pdf",
+      "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-b-ty2022.pdf",
+      "sha256": "83bbe0628f977125dd24327598127c2fb1380685e58223559228ae10a471d806"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-b-ty2025.pdf",
+      "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-d-tax-worksheet-ty2022.pdf",
+      "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-d-tax-worksheet-ty2025.pdf",
+      "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-d-ty2022.pdf",
+      "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-d-ty2025.pdf",
+      "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-g-ty2022.pdf",
+      "sha256": "83bbe0628f977125dd24327598127c2fb1380685e58223559228ae10a471d806"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-schedule-g-ty2025.pdf",
+      "sha256": "46b0412208e267bc26c3fd1542983a9a376c2685279286f5e285773b3196ffbb"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-unrecaptured-section-1250-gain-worksheet-ty2022.pdf",
+      "sha256": "dd2201f461241c59659bd0e2c5157b3224e1f43b42361cb840ec0f1be54f9645"
+    },
+    {
+      "path": "data/corpus/sources/us/form/2026-12-22-irs-form-1041-instructions/official-documents/irs-i1041-unrecaptured-section-1250-gain-worksheet-ty2025.pdf",
+      "sha256": "edd9b0d88fac965c62da8e9ba5fb8f7ee18a90a3b57f03bac3cc6ea0fdec97c8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "fa33365e9721d6d050eb836efa7a6d19ea1940b1",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-22-irs-form-1041-instructions --manifest manifests/us-irs-trust-income-tax-instructions.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 114,
+    "missing_count": 0,
+    "provision_count": 114,
+    "source_count": 114
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-22T20:10:58.501704+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ndlLSHknOSqksp3bFAorrQ7iBC5xRy6gcS+ljZtHCbu0J56xUVuUEENOPaT538eMhFi6jIweCOX+fVsLJ5IEBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-22-irs-form-1041-instructions"
+}
