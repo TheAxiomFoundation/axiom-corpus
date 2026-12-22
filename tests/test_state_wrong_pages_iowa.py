@@ -98,6 +98,72 @@ def test_iowa_blank_page_gap(tmp_path):
     _assert_iowa_gap(tmp_path, _pdf([], running=None, footer=None))
 
 
+def test_iowa_blank_page_of_another_section_gap(tmp_path):
+    _assert_iowa_gap(tmp_path, _pdf([], [], running="422.3", footer="422.3"))
+
+
+@pytest.mark.parametrize("lines", [["422.2"], ["§422.2"], ["422.2."], ["422.2", HISTORY]])
+def test_iowa_section_number_alone_gap(tmp_path, lines):
+    _assert_iowa_gap(tmp_path, _pdf(lines, running=None, footer=None))
+
+
+@pytest.mark.parametrize(
+    "caption", ["422.1 and 422.2 Definitions.", "422.2 and 422.3 Definitions."]
+)
+def test_iowa_joint_caption_without_text_gap(tmp_path, caption):
+    _assert_iowa_gap(tmp_path, _pdf([caption, HISTORY]))
+
+
+NOTICE = "Service Unavailable"
+LONG_NOTICE = [
+    NOTICE,
+    "The server is temporarily unable to service your request due to",
+    "maintenance downtime or capacity problems. Please try again later.",
+]
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        [NOTICE],
+        LONG_NOTICE,
+        ["503 Service Temporarily Unavailable"],
+        ["Scheduled maintenance on Sunday from 8 pm to 10 pm."],
+        ["404 - Page not found."],
+        [CAPTION, NOTICE],
+        [NOTICE, CAPTION, HISTORY],
+    ],
+    ids=["notice", "long", "status", "maintenance", "not-found", "below", "above"],
+)
+@pytest.mark.parametrize("frame", [None, "422.2"])
+def test_iowa_notice_alone_gap(tmp_path, lines, frame):
+    _assert_iowa_gap(tmp_path, _pdf(lines, running=frame, footer=frame))
+
+
+def test_iowa_notice_for_a_section_without_text_gap(tmp_path):
+    # The index caption explains a missing text, not another page.
+    _assert_iowa_gap(tmp_path, _pdf([NOTICE], running=None, footer=None), "Reserved.")
+
+
+@pytest.mark.parametrize(
+    "lines",
+    [
+        ["Scheduled maintenance on Sunday.", CAPTION, "A taxpayer means an individual."],
+        [CAPTION, "A taxpayer means an individual.", NOTICE],
+        [CAPTION, "The service is unavailable to a taxpayer."],
+    ],
+    ids=["above", "below", "law"],
+)
+def test_iowa_notice_words_beside_law_kept(tmp_path, lines):
+    assert "taxpayer" in _kept(tmp_path, _pdf(lines)).body
+
+
+def test_iowa_notice_beside_a_printed_status_kept(tmp_path):
+    pdf = _pdf(["422.2 Reserved.", "Scheduled maintenance."])
+    section = _kept(tmp_path, pdf, "Reserved.")
+    assert section.body is None and section.metadata["status"] == "reserved"
+
+
 @pytest.mark.parametrize("heading", ["Definitions.", "Reserved."])
 def test_iowa_cut_off_pdf_gap(tmp_path, heading):
     # Half of a real download opens as a PDF without pages, so the caption
@@ -161,10 +227,80 @@ def test_iowa_bracketed_text_kept(tmp_path):
         "§422.1 – 422.3 Reserved.",
         "422.1, 422.2, and 422.3 Reserved.",
         "§422.1 and §422.2 Reserved.",
+        "422.1A to 422.10 Reserved.",
+        "422.1, 422.1A through 422.3, and 422.5 Reserved.",
+        "422.1 and\n422.2 Reserved.",
+        "422.1\nand 422.2 Reserved.",
+        "422.1 through\n422.3 Reserved.",
+        "422.1 and 422.2\nReserved.",
     ],
 )
 def test_iowa_joint_caption_kept(tmp_path, caption):
     # No running head or footer, so the caption is the only evidence.
+    pdf = _pdf(caption.splitlines(), running=None, footer=None)
+    section = _kept(tmp_path, pdf, "Reserved.")
+    assert section.body is None and section.metadata["status"] == "reserved"
+
+
+@pytest.mark.parametrize(
+    "caption",
+    ["422.1 and\n422.2 Rates.", "422.1 through\n422.3 Rates.", "422.1 and 422.2 Rates."],
+)
+@pytest.mark.parametrize("frame", [None, "422.1", "422.2"])
+def test_iowa_text_below_a_joint_caption_kept(tmp_path, caption, frame):
+    text = "The rate is four percent."
+    pdf = _pdf([*caption.splitlines(), text], running=frame, footer=frame)
+    assert _kept(tmp_path, pdf, "Rates.").body == text
+
+
+def test_iowa_text_below_a_reworded_joint_caption_kept(tmp_path):
+    lines = ["422.1 and", "422.2 Rates.", "The rate is four percent."]
+    section = _kept(tmp_path, _pdf(lines, running=None, footer=None), "Rate of tax.")
+    assert section.body.endswith("The rate is four percent.")
+
+
+def test_iowa_left_running_head_is_not_text(tmp_path):
+    lines = ["§422.1, INCOME TAXES", "422.1 and 422.2 Rates.", "The rate is four percent."]
+    section = _kept(tmp_path, _pdf(lines, running=None, footer=None, top=47), "Rates.")
+    assert section.body == "The rate is four percent."
+
+
+@pytest.mark.parametrize(
+    "caption",
+    [
+        "422.1 and 422.3 Reserved.",
+        "422.3 through 422.5 Reserved.",
+        "422.3 – 422.5 Reserved.",
+        "422.1, 422.3, and 422.4 Reserved.",
+        "§422.1, §422.3 Reserved.",
+        "422.2A to 422.3 Reserved.",
+        "422.1, 422.3 to 422.5 Reserved.",
+        "422.1 and\n422.3 Reserved.",
+        "422.1\nand 422.3 Reserved.",
+        "422.3 through\n422.5 Reserved.",
+        "422.1, 422.3,\n422.4, and\n422.5 Reserved.",
+    ],
+)
+@pytest.mark.parametrize("bold", [True, False])
+def test_iowa_joint_caption_of_other_sections_gap(tmp_path, caption, bold):
+    # In a plain font the index caption after the list corroborates the heading.
+    pdf = _pdf(caption.splitlines(), bold=bold, running=None, footer=None)
+    _assert_iowa_gap(tmp_path, pdf, "Reserved.")
+
+
+@pytest.mark.parametrize(
+    "caption",
+    [
+        "422.1 and 3 Reserved.",
+        "422.1 to .3 Reserved.",
+        "422.1A, B, and C Reserved.",
+        "422.1 et seq. Reserved.",
+        "422.1 and other sections Reserved.",
+        "422.1(2) and 422.3(1) Reserved.",
+    ],
+)
+def test_iowa_unreadable_joint_caption_kept(tmp_path, caption):
+    # The list can include the listed section, so it decides nothing.
     section = _kept(tmp_path, _pdf([caption], running=None, footer=None), "Reserved.")
     assert section.body == caption
 
@@ -207,10 +343,11 @@ def test_iowa_number_after_caption_line_text_kept(tmp_path):
         (OTHER, {"bold": False, "running": "422.1", "footer": None}),
         (OTHER, {"bold": False, "running": None, "footer": "422.1"}),
         ("422.1 Definitions.", {"bold": False, "running": None, "footer": None}),
+        ("422.1 – Definitions.", {"bold": False, "running": None, "footer": None}),
         # "To" joins two sections only when a number follows it.
         ("422.1 To whom this chapter applies.", {"running": None, "footer": None}),
     ],
-    ids=["bold", "sign", "running-head", "footer", "index-caption", "to"],
+    ids=["bold", "sign", "running-head", "footer", "index-caption", "dash", "to"],
 )
 def test_iowa_wrong_section_gap(tmp_path, caption, frame):
     # Each kind of evidence is enough by itself.
@@ -222,6 +359,9 @@ def test_iowa_wrong_section_gap(tmp_path, caption, frame):
     [
         # Plain text that starts with another number is not a heading.
         (["422.1 does not apply to a taxpayer who files here."], {"bold": False}),
+        (["422.1 and 422.3 do not apply to a taxpayer who files here."], {"bold": False}),
+        # Nor can text that names the listed section lose its first words.
+        (["422.1 and 422.2 apply to a taxpayer who files here."], {"bold": False}),
         # A reference inside a bold first line is not one either.
         (["Section 422.1 does not apply to a taxpayer who files here."], {}),
         # Nor is a numbered bold line further down the page.
@@ -230,7 +370,15 @@ def test_iowa_wrong_section_gap(tmp_path, caption, frame):
         ([OTHER, OTHER_TEXT], {"running": "422.2"}),
         ([OTHER, OTHER_TEXT], {"footer": "422.2"}),
     ],
-    ids=["plain", "reference", "lower", "own-running-head", "own-footer"],
+    ids=[
+        "plain",
+        "plain-list",
+        "plain-own-list",
+        "reference",
+        "lower",
+        "own-running-head",
+        "own-footer",
+    ],
 )
 def test_iowa_uncertain_heading_kept(tmp_path, lines, frame):
     section = _kept(tmp_path, _pdf(lines, **{"running": None, "footer": None} | frame))

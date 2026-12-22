@@ -70,6 +70,12 @@ def _law(location):
         ("A22", "<title>Service unavailable</title><main>Sorry</main>", "unavailable: .+"),
         ("A22", "<h1>Down for maintenance</h1>", "unavailable: .+"),
         ("601", "<title>503 Service Unavailable</title>", "unavailable: .+"),
+        # An outage notice where the law text belongs, and nothing else.
+        ("601", _page("SECTION 601", text=DOWN), "unavailable: .+"),
+        ("601", _page("SECTION 601", text="Service<br>unavailable"), "unavailable: .+"),
+        ("601", _page("SECTION 601", text="502 Bad Gateway"), "unavailable: .+"),
+        ("A22", _page("ARTICLE 22", text="Scheduled maintenance"), "unavailable: .+"),
+        ("601", _page(text=" ", main="<h1>Down for maintenance</h1>"), "unavailable: .+"),
         ("", MAINTENANCE, "unavailable: .+"),
         # The law code in the title location.
         ("A22P1", _page("PART 1", where="Education (EDN) CHAPTER 16, ARTICLE 22"), "law EDN"),
@@ -99,6 +105,28 @@ def _law(location):
         ("A2-AP1", _page("PART 2"), "headed PART 2"),
         ("A22P1", _page("SECTION 601-A", text="Text."), "headed SECTION 601-A"),
         ("A2", _page("SECTION 3-1.1", text="Text."), "headed SECTION 3-1.1"),
+        ("A22", _page("SECTIONS 601 AND 602", text="Text."), "headed SECTIONS 601 AND 602"),
+        # The headline against a section's address, whatever the page's forms say.
+        ("601", _page("SECTION 602", text="Text."), "headed SECTION 602"),
+        ("601", _page("Section 602.", forms=[_law("search")], text="T."), "headed Section 602."),
+        ("601", _page("SECTION 602", forms=[_law("TAX/602/2014-09-22")]), "headed SECTION 602"),
+        (
+            "601",
+            _page("SECTION 602", forms=[_law("TAX/602"), _law("TAX/603")], text="Text."),
+            "headed SECTION 602",
+        ),
+        ("601", _page("SECTION 601-A", text="Text."), "headed SECTION 601-A"),
+        ("601-A", _page("SECTION 601", text="Text."), "headed SECTION 601"),
+        ("606*2", _page("SECTION 606*1", text="Text."), r"headed SECTION 606\*1"),
+        ("3-1.1", _page("SECTION 3-1.10", text="Text."), "headed SECTION 3-1.10"),
+        ("A1S1", _page("SECTION 11", text="Text."), "headed SECTION 11"),
+        ("A1S11", _page("SECTION 1", text="Text."), "headed SECTION 1"),
+        ("601", _page("ARTICLE 22", text="Text."), "headed ARTICLE 22"),
+        ("601", _page("PART 1", children=["602"]), "headed PART 1"),
+        ("601", _page("SECTIONS 602, 603 AND 604", text="T."), "headed SECTIONS 602, .+ 604"),
+        ("601", _page("SECTIONS 602 TO 605", text="Text."), "headed SECTIONS 602 TO 605"),
+        ("606", _page("SECTIONS 602-605", text="Text."), "headed SECTIONS 602-605"),
+        ("3-106", _page("SECTIONS 3-101 TO 3-105", text="Text."), "headed SECTIONS 3-101 .+"),
         # The article above a part, from a label, the title location or a link.
         ("A22P1", _page("PART 1", crumbs=["ARTICLE 22-A"]), "ARTICLE 22-A"),
         ("A22P1", _page("PART 1", where="Tax (TAX) CHAPTER 60, ARTICLE 22-A"), "ARTICLE 22-A"),
@@ -130,15 +158,35 @@ def test_senate_page_rejected(location, page, reason):
         ("A22", _page("ARTICLE 22", where="Tax (TAX) CHAPTER 60, ARTICLE (NEW)")),
         ("A22", _page("ARTICLE 22", where="Tax (1965) CHAPTER 60")),
         # No own address, several, or the requested one in another spelling.
-        ("601", _page("SECTION 602", forms=[_law("search"), "https://[", ""], text="Text.")),
-        ("601", _page("SECTION 602", forms=[_law("CONSOLIDATED")], text="Text.")),
-        ("601", _page("SECTION 602", forms=[_law("EDN")], text="Text.")),
-        ("601", _page("SECTION 602", forms=[_law("TAX/602/2014-09-22")], text="Text.")),
+        ("601", _page("SECTION 601", forms=[_law("search"), "https://[", ""], text="Text.")),
+        ("601", _page("SECTION 601", forms=[_law("CONSOLIDATED")], text="Text.")),
+        ("601", _page("SECTION 601", forms=[_law("EDN")], text="Text.")),
+        ("601", _page("SECTION 601", forms=[_law("TAX/602/2014-09-22")], text="Text.")),
         ("601", _page("SECTION 601", forms=[_law("TAX/602"), _law("TAX/603")], text="Text.")),
         ("606*2", _page("SECTION 606*2", forms=[_law("TAX/606%2A2?a=1")], text="Text.")),
         ("620-a", _page("SECTION 620-A", forms=[f"{LAWS_URL}/TAX/620-A"], text="Text.")),
         ("620-A", _page("SECTION 620-A", forms=[_law("TAX/620-a")], text="Text.")),
         ("", _page("CHAPTER 60", forms=[_law("TAX/-CH60")], children=["A22"])),
+        # A headline that names the section, in any spelling, alone or with others.
+        ("601", _page("Section 601.", text="Text.")),
+        ("606*2", _page("SECTION 606", text="Text.")),
+        ("606", _page("SECTION 606*2", text="Text.")),
+        ("11-0101", _page("SECTION 11-0101", text="Text.")),
+        ("A1S1", _page("SECTION 1", text="Text.")),
+        ("A22P1S5", _page("SECTION 5", text="Text.")),
+        ("603", _page("SECTIONS 601, 602, AND 603", text="Text.")),
+        ("603", _page("SECTIONS 601 TO 605", text="Text.")),
+        ("603-A", _page("SECTIONS 601 THROUGH 605", text="Text.")),
+        ("605-A", _page("SECTIONS 601 \u2013 605", text="Text.")),
+        ("603", _page("SECTIONS 601-605", text="Text.")),
+        ("3-103", _page("SECTIONS 3-101 TO 3-105", text="Text.")),
+        # Section numbers that can't be read, or compared with a lettered address.
+        ("601", _page("SECTION 602 [REPEALED]", text="Text.")),
+        ("601", _page("SECTION SIX HUNDRED TWO", text="Text.")),
+        ("A1S3", _page("SECTIONS 1 TO 5", text="Text.")),
+        # Law that mentions an outage, and a notice beside law content.
+        ("601", _page("SECTION 601", text="§ 601. Filing. If the site is temporarily unavailable, file by mail.")),
+        ("A22", _page("ARTICLE 22", text=DOWN, children=["601"])),
         # A missing or unplain headline, or an address that isn't a plain article or part.
         ("A22", _page(children=["601"])),
         ("A22", _page("ARTICLE XXII")),
@@ -440,6 +488,117 @@ def test_openleg_rejected_answer_leaves_cache(tmp_path, monkeypatch):
     _, report = _sections(tmp_path, api_key="mock", **options)
     assert report.coverage.complete and not report.errors
     assert calls == ["api/3/laws/TAX/601"]
+
+
+OPENLEG = "new-york-openleg-json/TAX"
+
+
+@pytest.fixture
+def api(tmp_path, monkeypatch):
+    """Run with a cache and a mock key. A download serves the requested section."""
+    calls = []
+
+    def download(base_url, api_path, params):
+        calls.append(api_path.rsplit("/", 1)[1])
+        return _answer(calls[-1]).encode()
+
+    monkeypatch.setattr(new_york, "_download_openleg_json", download)
+    folder = tmp_path / "cache" / OPENLEG
+
+    def run(*locations, cached=None):
+        _write_pages(folder, {f"{name}.json": text for name, text in (cached or {}).items()})
+        _, report = _sections(
+            tmp_path,
+            [f"TAX:{location}" for location in locations],
+            api_key="mock",
+            download_dir=tmp_path / "cache",
+        )
+        rows = [(r.citation_path, r.body) for r in load_provisions(report.provisions_path)]
+        return report, rows, {path.stem: path.read_text() for path in folder.iterdir()}
+
+    return run, calls
+
+
+@pytest.mark.parametrize("sections", [("614.1", "614-1"), ("614-1", "614.1")])
+def test_openleg_accepted_historical_answer_stays_cached(api, sections):
+    # The one saved file has the name of 614-1 and holds the answer for 614.1.
+    run, calls = api
+    answer, name = _answer("614.1"), new_york._openleg_location_token("614.1")
+    report, rows, saved = run(*sections, cached={"614-1": answer})
+    assert rows == [(f"{LAW}/614.1", "TAX text.")] and calls == []
+    assert report.coverage.missing_from_provisions == (f"{LAW}/614-1",)
+    assert report.errors == ("TAX 614-1: response names section 614.1",)
+    assert saved == {name: answer}
+    report, _, saved = run(*sections)
+    assert report.coverage.complete and calls == ["614-1"]
+    assert saved == {name: answer, "614-1": _answer("614-1")}
+
+
+def test_openleg_each_refused_answer_leaves_cache(api):
+    # 602 is covered by the answer to 601, but its own answer is still refused.
+    run, calls = api
+    answer = _answer("602", text="Tax credit.")
+    report, rows, saved = run("601", "602", cached={"601": answer, "602": '{"result":null}'})
+    assert rows == [(f"{LAW}/602", "Tax credit.")]
+    assert report.coverage.missing_from_provisions == (f"{LAW}/601",)
+    assert report.errors == (
+        "TAX 601: response names section 602",
+        "TAX 602: no document result",
+    )
+    assert saved == {"602": answer} and calls == []
+    report, _, _ = run("601", "602")
+    assert report.coverage.complete and not report.errors and calls == ["601"]
+
+
+def test_openleg_answer_for_an_unrequested_section(api):
+    run, calls = api
+    answer = _answer("616")
+    report, rows, saved = run("615", cached={"615": answer})
+    assert rows == [(f"{LAW}/616", "TAX text.")]
+    assert report.coverage.missing_from_provisions == (f"{LAW}/615",)
+    assert report.errors == ("TAX 615: response names section 616",)
+    assert saved == {"616": answer}
+    # A file for 616 that the run did not read stays as it is.
+    other = _answer("616", text="Other.")
+    assert run("615", cached={"615": answer, "616": other})[2] == {"616": other}
+    assert calls == []
+
+
+def test_openleg_own_answer_first(api):
+    run, _ = api
+    own, other = _answer("602", text="Own."), _answer("602", text="Other.")
+    report, rows, saved = run("601", "602", "603", cached={"601": other, "602": own, "603": other})
+    assert rows == [(f"{LAW}/602", "Own.")] and saved == {"602": own}
+    assert len(report.errors) == 2
+
+
+def test_openleg_exchanged_answers(api):
+    run, _ = api
+    first, second = _answer("602"), _answer("601")
+    report, rows, saved = run("601", "602", cached={"601": first, "602": second})
+    assert [path for path, _ in rows] == [f"{LAW}/602", f"{LAW}/601"]
+    assert report.coverage.complete and len(report.errors) == 2
+    assert saved == {"601": second, "602": first}
+
+
+def test_openleg_unusable_law_leaves_cache(tmp_path):
+    laws = [{"lawId": law, "name": law, "lawType": "CONSOLIDATED"} for law in ("PEN", "TAX")]
+    section = {**json.loads(_answer("1", "PEN"))["result"], "docLevelId": "1"}
+    pages = {
+        "laws.json": json.dumps({"result": {"items": laws}}),
+        "PEN.json": json.dumps({"result": {"documents": {"documents": {"items": [section]}}}}),
+        "TAX.json": '{"result":null}',
+    }
+    folder = tmp_path / "cache/new-york-openleg-json"
+    _write_pages(folder, pages)
+    report = new_york.extract_new_york_openleg_api(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="v1",
+        api_key="mock",
+        download_dir=tmp_path / "cache",
+    )
+    assert report.coverage.missing_from_provisions == (LAW,)
+    assert {path.name for path in folder.iterdir()} == {"laws.json", "PEN.json"}
 
 
 @pytest.mark.parametrize(("location", "name"), [("601", "601"), ("125.25", "125-25")])

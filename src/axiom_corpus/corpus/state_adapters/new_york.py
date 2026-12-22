@@ -7,6 +7,7 @@ import re
 import shutil
 import subprocess
 import time
+from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date
@@ -37,18 +38,26 @@ NEW_YORK_OPENLEG_SOURCE_FORMAT = "new-york-openleg-json"
 
 _LAW_HREF_RE = re.compile(r"^/legislation/laws/(?P<law>[A-Z0-9]+)$")
 _LAW_PATH_RE = re.compile(r"^/legislation/laws/(?P<law>[A-Z0-9]+)(?:/(?P<location>[^/?#]+))?$")
-_SECTION_HEADLINE_RE = re.compile(r"^SECTION\s+(?P<section>.+)$", re.I)
+_SECTION_HEADLINE_RE = re.compile(r"^SECTIONS?\s+(?P<section>.+)$", re.I)
 # An article or part number: 22, 22-A, 29-CC. The second group is the repeated letter.
 _SENATE_NUMBER = r"(\d+(?:-([A-Z])\2*)?)"
 # A22 is ARTICLE 22 and A22P1 is its PART 1. The third group is what follows the P.
 _SENATE_LOCATION_RE = re.compile(rf"A{_SENATE_NUMBER}(?:P([\dA-Z-]+))?", re.I)
 _SENATE_ARTICLE_RE = re.compile(rf"ARTICLE\s+{_SENATE_NUMBER}", re.I)
-_SENATE_HEADLINE_RE = re.compile(
-    rf"(?:CHAPTER|TITLE|ARTICLE|PART) {_SENATE_NUMBER}|SECTION \d\S*", re.I
+_SENATE_CONTAINER_RE = re.compile(rf"(?:CHAPTER|TITLE|ARTICLE|PART) {_SENATE_NUMBER}", re.I)
+# A headline of section numbers alone: "SECTION 601-A", "SECTIONS 601, 602 AND 603" or
+# "SECTIONS 601 TO 605".
+_SENATE_LIST_RE = re.compile(r", ?(?:AND |OR )?| (?:AND|OR|&) ", re.I)
+_SENATE_RANGE_RE = re.compile(r" (?:TO|THROUGH|[-\u2013\u2014]) |[\u2013\u2014]", re.I)
+_SENATE_SECTIONS_RE = re.compile(
+    r"SECTIONS? (?P<numbers>\d[\dA-Z.*-]*"
+    rf"(?:(?:{_SENATE_LIST_RE.pattern}|{_SENATE_RANGE_RE.pattern})\d[\dA-Z.*-]*)*)[:;]?",
+    re.I,
 )
 _SENATE_OUTAGE_RE = re.compile(
     r"\b(?:scheduled maintenance|(?:under(?:going)?|down for) maintenance"
-    r"|(?:temporarily|service) unavailable)\b"
+    r"|(?:temporarily|currently|service) unavailable|technical difficulties"
+    r"|internal server error|bad gateway|gateway time-?out)\b"
     r"|^(?:(?:site|system|website) )?maintenance[.!]?$",
     re.I,
 )
@@ -147,6 +156,20 @@ class _NewYorkOpenLegFetchResult:
     source_url: str
     data: bytes
     historical_path: str | None = None
+
+
+@dataclass(frozen=True)
+class _NewYorkOpenLegAnswer:
+    """One response to a request for a section."""
+
+    ordinal: int
+    law_id: str
+    location_id: str
+    fetched: _NewYorkOpenLegFetchResult
+    # Why the response doesn't answer the request. With a ``doc`` it answers another one.
+    refusal: str | None
+    doc: dict[str, Any] | None = None
+    answered: str = ""
 
 
 @dataclass(frozen=True)
@@ -261,13 +284,14 @@ class _NewYorkOpenLegFetcher:
     def fetch_law_document(
         self, law_id: str, location_id: str
     ) -> _NewYorkOpenLegFetchResult:
-        folder = f"{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}"
-        relative_path = f"{folder}/{_openleg_location_token(location_id)}.json"
+        relative_path = _openleg_document_path(law_id, location_id)
         api_path = f"api/3/laws/{law_id}/{location_id}"
         params = {"full": "true"}
         if self._read_saved(relative_path) is None:
             # Older runs gave 614-1 and 614.1 one file name, so check which one it holds.
-            historical_path = f"{folder}/{_openleg_legacy_token(location_id)}.json"
+            historical_path = (
+                f"{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}/{_openleg_legacy_token(location_id)}.json"
+            )
             data = self._read_saved(historical_path)
             if data is not None and _openleg_answers(data, location_id):
                 return _NewYorkOpenLegFetchResult(
@@ -288,11 +312,30 @@ class _NewYorkOpenLegFetcher:
             pass
         return None
 
-    def discard(self, page: _NewYorkOpenLegFetchResult) -> None:
-        """Drop an unusable answer from the download cache, if a key can fetch it again."""
-        if self.source_dir is None and self.download_dir is not None and self.api_key:
-            cached_path = page.historical_path or page.relative_path
-            (self.download_dir / cached_path).unlink(missing_ok=True)
+    def discard(
+        self,
+        refused: Iterable[_NewYorkOpenLegFetchResult],
+        accepted: Iterable[tuple[str, _NewYorkOpenLegFetchResult]] = (),
+    ) -> None:
+        """Drop refused answers from the download cache, if a key can fetch them again.
+
+        A refused answer can be a section's accepted answer under another section's name.
+        Such an answer is saved under its own name before the other name is freed.
+        """
+        if self.source_dir is not None or self.download_dir is None or not self.api_key:
+            return
+        dropped = {page.historical_path or page.relative_path for page in refused}
+        kept = {
+            own_path: page.data
+            for own_path, page in accepted
+            if (page.historical_path or page.relative_path) in dropped
+        }
+        for own_path, data in kept.items():
+            # A file that this run did not read is left alone.
+            if own_path in dropped or not (self.download_dir / own_path).exists():
+                _write_cache_bytes(self.download_dir / own_path, data)
+        for relative_path in dropped - kept.keys():
+            (self.download_dir / relative_path).unlink(missing_ok=True)
 
     def fetch_json(
         self,
@@ -858,6 +901,7 @@ def extract_new_york_openleg_api(
         except ValueError as exc:
             skipped_source_count += 1
             errors.append(f"{law.law_id}: {exc}")
+            fetcher.discard([fetched])
             append_law_gap(law, fetched, sha256)
             continue
         if law.citation_path not in seen:
@@ -974,7 +1018,8 @@ def extract_new_york_openleg_sections(
     source_paths: list[Path] = []
     errors: list[str] = []
     seen_citation_paths: set[str] = set()
-    responses: list[tuple[int, str, str, _NewYorkOpenLegFetchResult]] = []
+    responses: list[_NewYorkOpenLegAnswer] = []
+    accepted: list[tuple[str, _NewYorkOpenLegFetchResult]] = []
     unfetched: list[str] = []
     section_count = 0
 
@@ -986,34 +1031,25 @@ def extract_new_york_openleg_sections(
             errors.append(error)
             unfetched.append(error)
             continue
-        responses.append((ordinal, law_id, location_id, fetched))
-        try:
-            doc = _openleg_document_result(fetched.data)
-        except ValueError as exc:
-            errors.append(f"{law_id} {location_id}: unreadable document response: {exc}")
-            continue
-        if doc is None:
-            errors.append(f"{law_id} {location_id}: no document result")
-            continue
-        doc_law = str(doc.get("lawId") or law_id).strip().upper()
-        if doc_law != law_id:
-            errors.append(f"{law_id} {location_id}: response belongs to law {doc_law}")
-            continue
-        doc_location = str(doc.get("locationId") or location_id).strip()
-        doc_type = str(doc.get("docType") or "section").strip().lower()
-        if doc_type != "section":
-            errors.append(
-                f"{law_id} {location_id}: expected a section, got {doc_type!r}"
-            )
-            continue
-        body = _api_document_text(doc)
-        if not body:
-            errors.append(f"{law_id} {location_id}: section has no text")
+        response = _openleg_section_answer(ordinal, law_id, location_id, fetched)
+        responses.append(response)
+        if response.refusal is not None:
+            errors.append(f"{law_id} {location_id}: {response.refusal}")
+
+    # A section's own answer comes before one that names it in reply to another request.
+    own = {(r.law_id, r.location_id.casefold()) for r in responses if r.refusal is None}
+    for response in responses:
+        doc, fetched, law_id = response.doc, response.fetched, response.law_id
+        doc_location = response.answered
+        if doc is None or (
+            response.refusal is not None and (law_id, doc_location.casefold()) in own
+        ):
             continue
         citation_path = f"us-ny/statute/{law_id}/{doc_location}"
         if citation_path in seen_citation_paths:
             continue
         seen_citation_paths.add(citation_path)
+        accepted.append((_openleg_document_path(law_id, doc_location), fetched))
         artifact_path = store.source_path(
             jurisdiction,
             DocumentClass.STATUTE,
@@ -1038,13 +1074,13 @@ def extract_new_york_openleg_sections(
             expression_date=expression_date_text,
             kind="section",
             heading=heading,
-            body=body,
+            body=_api_document_text(doc),
             legal_identifier=_api_legal_identifier(
                 law_id, kind="section", display_number=display
             ),
             parent_citation_path=f"us-ny/statute/{law_id}",
             level=1,
-            ordinal=ordinal,
+            ordinal=response.ordinal,
             identifiers=_api_document_identifiers(
                 law_id,
                 location_id=doc_location,
@@ -1060,14 +1096,7 @@ def extract_new_york_openleg_sections(
         )
         section_count += 1
 
-    written = {citation.casefold() for citation in seen_citation_paths}
-    unusable = [
-        response
-        for response in responses
-        if f"us-ny/statute/{response[1]}/{response[2]}".casefold() not in written
-    ]
-    for *_, fetched in unusable:
-        fetcher.discard(fetched)
+    fetcher.discard([r.fetched for r in responses if r.refusal is not None], accepted)
     if not items:
         if errors:
             raise ValueError(
@@ -1083,11 +1112,15 @@ def extract_new_york_openleg_sections(
             + "; ".join(unfetched[:3])
         )
 
-    for ordinal, law_id, location_id, fetched in unusable:
+    written = {citation.casefold() for citation in seen_citation_paths}
+    for response in responses:
+        law_id, location_id, fetched = response.law_id, response.location_id, response.fetched
         citation_path = f"us-ny/statute/{law_id}/{location_id}"
+        if citation_path.casefold() in written:
+            continue
         # Gap paths already have a unique ordinal. Preserve their historical names.
         relative_path = (
-            f"unusable/{ordinal}/{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}/"
+            f"unusable/{response.ordinal}/{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}/"
             f"{_openleg_legacy_token(location_id)}.json"
         )
         artifact_path = store.source_path(jurisdiction, DocumentClass.STATUTE, run_id, relative_path)
@@ -1189,6 +1222,42 @@ def _openleg_legacy_token(location_id: str) -> str:
     return re.sub(r"[^A-Za-z0-9]+", "-", location_id.strip()).strip("-").upper()
 
 
+def _openleg_document_path(law_id: str, location_id: str) -> str:
+    return f"{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}/{_openleg_location_token(location_id)}.json"
+
+
+def _openleg_section_answer(
+    ordinal: int, law_id: str, location_id: str, fetched: _NewYorkOpenLegFetchResult
+) -> _NewYorkOpenLegAnswer:
+    """Decide what one response is, from that response alone."""
+
+    def answer(
+        refusal: str | None, doc: dict[str, Any] | None = None, answered: str = ""
+    ) -> _NewYorkOpenLegAnswer:
+        return _NewYorkOpenLegAnswer(
+            ordinal, law_id, location_id, fetched, refusal, doc=doc, answered=answered
+        )
+
+    try:
+        doc = _openleg_document_result(fetched.data)
+    except ValueError as exc:
+        return answer(f"unreadable document response: {exc}")
+    if doc is None:
+        return answer("no document result")
+    doc_law = str(doc.get("lawId") or law_id).strip().upper()
+    if doc_law != law_id:
+        return answer(f"response belongs to law {doc_law}")
+    doc_type = str(doc.get("docType") or "section").strip().lower()
+    if doc_type != "section":
+        return answer(f"expected a section, got {doc_type!r}")
+    if not _api_document_text(doc):
+        return answer("section has no text")
+    answered = str(doc.get("locationId") or "").strip() or location_id
+    if answered.casefold() != location_id.casefold():
+        return answer(f"response names section {answered}", doc, answered)
+    return answer(None, doc, answered)
+
+
 def _openleg_document_result(data: bytes) -> dict[str, Any] | None:
     payload = json.loads(data.decode("utf-8"))
     if not isinstance(payload, dict):
@@ -1262,6 +1331,41 @@ def _senate_locations(soup: BeautifulSoup, selector: str, attribute: str) -> set
     return locations
 
 
+def _senate_headline_excludes(numbers: str, location_id: str) -> bool:
+    """Whether a headline's section numbers leave out the section at an address.
+
+    An address can put letters before the number, as A1S1 does for section 1 of article 1.
+    A range is read by whole numbers. At a lettered address it settles nothing.
+    """
+    address, _, version = location_id.upper().partition("*")
+
+    def is_address(printed: str) -> bool:
+        number, _, printed_version = printed.partition("*")
+        return (
+            address == number
+            or (address.endswith(number) and address[-len(number) - 1].isalpha())
+        ) and not (version and printed_version and version != printed_version)
+
+    def digits(number: str) -> tuple[int, ...]:
+        return tuple(int(run) for run in re.findall(r"\d+", number.partition("*")[0]))
+
+    at = digits(address)
+    for item in _SENATE_LIST_RE.split(numbers.upper()):
+        ends = [end.rstrip(".") for end in _SENATE_RANGE_RE.split(item)]
+        if any(is_address(end) for end in ends):
+            return False
+        # "601-605" may be a range too, if the address is a whole number.
+        if len(ends) == 1 and address.isdigit() and re.fullmatch(r"\d+-\d+", ends[0]):
+            ends = ends[0].split("-")
+        if len(ends) > 1:
+            low, high = digits(ends[0]), digits(ends[-1])
+            if not address[:1].isdigit() or (
+                low <= at[: len(low)] and at[: len(high)] <= high
+            ):
+                return False
+    return True
+
+
 def _check_senate_page(
     soup: BeautifulSoup,
     law_id: str,
@@ -1274,12 +1378,15 @@ def _check_senate_page(
 
     Each comparison needs one plain value on the page. Without it the page is kept.
     """
-    if not headline and not soup.select_one(
-        ".nys-openleg-result-item-link[href], .nys-openleg-result-text"
-    ):
-        # The page holds no law, so an outage notice in its main area is about the page.
-        for node in (*soup.select("title, h1, h2"), soup.select_one("main") or soup):
-            if notice := _SENATE_OUTAGE_RE.search(_node_text(node)):
+    if not soup.select_one(".nys-openleg-result-item-link[href]"):
+        # A notice is about the page only if the page holds no law. Law text cites its section.
+        text = _clean_text(_node_text(soup.select_one(".nys-openleg-result-text")))
+        nodes = [text] if len(text) <= 300 and "§" not in text else []
+        if not headline and not text:
+            nodes = [_node_text(node) for node in soup.select("title, h1, h2")]
+            nodes.append(_node_text(soup.select_one("main") or soup))
+        for node in nodes:
+            if notice := _SENATE_OUTAGE_RE.search(node):
                 raise ValueError(f"Senate page unavailable: {notice[0]}")
     # The title location prints the law code, as in "Tax (TAX) CHAPTER 60, ARTICLE 22".
     codes = re.findall(r"\(([A-Z]{3})\)", location_text)
@@ -1292,15 +1399,18 @@ def _check_senate_page(
     if len(own) == 1 and (law_id, location_id.upper()) not in own:
         raise ValueError(f"Senate page identifies {'/'.join(own.pop())}")
     location = _SENATE_LOCATION_RE.fullmatch(location_id)
-    if location is None:
-        return
-    article, _, part = location.groups()
+    article, part = (location[1], location[3]) if location else ("", None)
     expected = f"PART {part}" if part else f"ARTICLE {article}"
-    if (
-        _SENATE_HEADLINE_RE.fullmatch(expected)
-        and _SENATE_HEADLINE_RE.fullmatch(headline)
-        and headline.upper() != expected.upper()
-    ):
+    container = _SENATE_CONTAINER_RE.fullmatch(headline)
+    sections = _SENATE_SECTIONS_RE.fullmatch(headline)
+    if _SENATE_CONTAINER_RE.fullmatch(expected):
+        wrong = bool(container or sections) and headline.upper() != expected.upper()
+    elif sections:
+        wrong = _senate_headline_excludes(sections["numbers"], location_id)
+    else:
+        # Only a section's address starts with a digit.
+        wrong = bool(container) and location_id[0].isdigit()
+    if wrong:
         raise ValueError(f"Senate page {location_id} is headed {headline}")
     if part is None:
         return

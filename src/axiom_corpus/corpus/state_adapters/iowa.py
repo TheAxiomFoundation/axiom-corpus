@@ -68,6 +68,49 @@ _NO_TEXT_CAPTION_RE = re.compile(
     re.I,
 )
 
+# The section numbers a heading opens with, such as "422.1", "422.1 through 422.3" or
+# "§422.1, §422.2, and §422.4". Lines are joined with one blank or line break first.
+_HEADING_NUMBER_PATTERN = r"\d{1,6}[A-Z]{0,2}(?:\.\d{1,6}[A-Z]{0,2})+(?![\w(]|\.\w)"
+_HEADING_NUMBER_RE = re.compile(_HEADING_NUMBER_PATTERN, re.I)
+_HEADING_RANGE_RE = re.compile(r"[-\u2010-\u2015]|\b(?:to|through|thru)\b", re.I)
+_HEADING_LIST_RE = re.compile(
+    rf"(?:\u00a7\s?){{0,2}}{_HEADING_NUMBER_PATTERN}"
+    r"(?:(?:\s?[,;](?:\s?(?:(?:and|or)\b|&))?|\s?[-\u2010-\u2015&]|\s(?:and|or|to|through|thru)\b)"
+    rf"\s?(?:\u00a7\s?){{0,2}}{_HEADING_NUMBER_PATTERN})*",
+    re.I,
+)
+# What follows a list that goes on in a form the pattern above can't read, as in "422.1 and 3".
+_HEADING_LIST_GOES_ON_RE = re.compile(
+    r"\s?(?:(?:[,;]\s?)?(?:and|or|through|thru|et)\b|&"
+    r"|(?:[-\u2010-\u2015,;/]|to\b)\s?(?:\u00a7|\.?\d|(?-i:[A-Z])\b|$))",
+    re.I,
+)
+# Iowa's running heads: "INCOME TAXES, §422.2" and, on left-hand pages, "§422.2, INCOME TAXES".
+_RUNNING_HEAD_RE = re.compile(
+    rf"\u00a7(?P<left>{_HEADING_NUMBER_PATTERN}), (?!(?:and |or |& ?)?\u00a7?\s?\d).+"
+    rf"|(?!\u00a7?\s?{_HEADING_NUMBER_PATTERN}).+,\s*\u00a7(?P<right>{_HEADING_NUMBER_PATTERN})",
+)
+_RUNNING_FOOTER_RE = re.compile(
+    rf"Iowa Code (?P<year>\d{{4}}), Section (?P<section>{_HEADING_NUMBER_PATTERN})"
+    r"(?P<sheet> \(\d+, \d+\))?"
+)
+
+# A page is a notice of the server or the site if it has no words but these and numbers,
+# and at least one word of the first group.
+_NOTICE_KEY_RE = re.compile(
+    r"denied|error|forbidden|found|gateway|maintenance|offline|outage|overloaded|timeout"
+    r"|unavailable"
+)
+_NOTICE_WORD_RE = re.compile(
+    _NOTICE_KEY_RE.pattern + r"|\d+|a|access|again|am|an|and|are|at|back|bad|be|been|but|by|can"
+    r"|cannot|capacity|complete|could|currently|directory|down|downtime|due|during|encountered"
+    r"|file|for|from|has|have|http|inconvenience|internal|is|it|later|may|minutes|moment|not|of"
+    r"|on|or|our|page|performing|please|pm|problems?|request|requested|resource|scheduled"
+    r"|server|service|shortly|site|soon|sorry|system|t|temporar(?:il)?y|the|this|to|too|try"
+    r"|unable|undergoing|under|until|url|was|we|website|web|while|will|with|your?"
+    r"|(?:mon|tues|wednes|thurs|fri|satur|sun)day"
+)
+
 
 @dataclass(frozen=True)
 class IowaTitle:
@@ -830,17 +873,23 @@ def parse_iowa_section_pdf(
 ) -> IowaParsedSectionText:
     """Extract section body text and official notes from one Iowa section PDF."""
     lines = _pdf_text_lines(data, section=section, heading=heading, source_year=source_year)
+    lines = _read_joint_caption_as_own(lines, section=section, heading=heading)
     caption, content_lines = _drop_section_heading(lines, section=section, heading=heading)
     body_lines, note_lines = _split_body_and_notes(content_lines)
     body = _join_statute_lines(body_lines)
     printed = " ".join([caption, *body_lines]).strip()
-    printed = re.sub(rf"^§\s*{re.escape(section)}\s+", "", printed)
-    has_text = _words(printed) not in {"", _words(heading or "")}
-    if not has_text and not _explains_missing_text(heading, note_lines):
-        raise ValueError(f"Iowa PDF has no statute text for section {section}")
-    # The caption line is all the page has, but it is not the index caption,
-    # so it can hold the text itself.
-    if heading and has_text and body is None and not _NO_TEXT_CAPTION_RE.search(heading):
+    words = _words_beyond_caption(printed, heading)
+    is_notice = any(map(_NOTICE_KEY_RE.fullmatch, words)) and all(
+        map(_NOTICE_WORD_RE.fullmatch, words)
+    )
+    if is_notice or not words:
+        # The index caption can't explain a notice that stands in for the section's own page.
+        if (is_notice and not caption) or not _explains_missing_text(heading, note_lines):
+            raise ValueError(f"Iowa PDF has no statute text for section {section}")
+        body = None
+    elif heading and body is None and not _NO_TEXT_CAPTION_RE.search(heading):
+        # The caption line is all the page has, but it is not the index caption,
+        # so it can hold the text itself.
         body = printed
     notes = _join_note_lines(note_lines)
     source_history, source_notes = _split_history_notes(notes)
@@ -860,6 +909,17 @@ def _words(text: str) -> str:
     return re.sub(r"\W+", "", text).casefold()
 
 
+def _words_beyond_caption(printed: str, heading: str | None) -> list[str]:
+    """The words a page prints besides section numbers and the index caption."""
+    text = printed.casefold()
+    if numbers := _HEADING_LIST_RE.match(text):
+        text = text[numbers.end() :]
+    # The index and the page can use other dashes and quotation marks.
+    if caption := re.match(r"\W*" + r"\W*".join(_words(heading or "")), text):
+        text = text[caption.end() :]
+    return re.findall(r"\w+", text)
+
+
 def _explains_missing_text(heading: str | None, note_lines: list[str]) -> bool:
     """Whether the caption or a note accounts for a section without statute text."""
     if _NO_TEXT_CAPTION_RE.search(heading or ""):
@@ -870,8 +930,30 @@ def _explains_missing_text(heading: str | None, note_lines: list[str]) -> bool:
     return bool(note_lines and re.match(r"\[(?![A-Z]{0,2}\d)", note_lines[0]))
 
 
-def _iowa_pdf_heading(page: fitz.Page, *, section: str, heading: str | None) -> str | None:
-    """Read the section number the page's first heading gives, if that is certain."""
+def _heading_list_covers(numbers: str, section: str) -> bool:
+    """Whether a heading's list names a section or has a range that holds it."""
+    wanted = _section_key(section)
+    previous: tuple[tuple[int, int, str], ...] = ()
+    end = 0
+    for match in _HEADING_NUMBER_RE.finditer(numbers):
+        key = _section_key(match[0])
+        if key == wanted:
+            return True
+        in_range = previous and previous < wanted < key
+        if in_range and _HEADING_RANGE_RE.search(numbers, end, match.start()):
+            return True
+        previous, end = key, match.end()
+    return False
+
+
+def _section_key(section: str) -> tuple[tuple[int, int, str], ...]:
+    """Order numbers as the Code does: 422.9, 422.11, 422.11A, 422.12."""
+    parts = re.findall(r"(\d+)([A-Z]*)", section.upper())
+    return tuple((int(digits), len(letters), letters) for digits, letters in parts)
+
+
+def _check_iowa_pdf_heading(page: fitz.Page, *, section: str, heading: str | None) -> set[str]:
+    """Reject the file of other sections. Return the sections its running text names."""
     rows = []
     for block in page.get_text("dict", flags=fitz.TEXTFLAGS_TEXT)["blocks"]:
         for line in block.get("lines", ()):
@@ -881,45 +963,41 @@ def _iowa_pdf_heading(page: fitz.Page, *, section: str, heading: str | None) -> 
                 rows.append((text, spans[0]["origin"][1], spans[0]["flags"] & fitz.TEXT_FONT_BOLD))
 
     # Iowa prints a page number and a smaller running head above the caption.
-    running = None
-    for text, y, is_bold in rows:
+    file_sections: set[str] = set()
+    if rows and (footer := _RUNNING_FOOTER_RE.fullmatch(rows[-1][0])) and footer["sheet"]:
+        file_sections.add(footer["section"])
+    first = None
+    for index, (text, y, _) in enumerate(rows):
         if y >= page.rect.height / 4:
-            return None
-        if match := re.fullmatch(rf".+,\s*§({_SECTION_NUMBER_RE.pattern})", text):
-            running = match[1]
-        elif not text.isdigit():
-            first, bold = text, is_bold
             break
-    else:
-        return None
-
-    match = re.match(rf"^§?\s*({_SECTION_NUMBER_RE.pattern})(?:\s|$)", first, re.I)
-    if not match:
-        return None
-    number = match[1].upper()
-    label = first[match.end() :].strip()
-    # The first number of a joint or range caption is not the only section
-    # the page holds.
-    if re.match(r"(?:[-–&]|(?:and|through|to)\b)\s*§*\s*\d", label, re.I):
-        return None
-    footer = re.fullmatch(
-        rf"Iowa Code \d{{4}}, Section ({_SECTION_NUMBER_RE.pattern}) \(\d+, \d+\)", rows[-1][0]
-    )
-    file_sections = {running, footer and footer[1]}
+        if running := _RUNNING_HEAD_RE.fullmatch(text):
+            file_sections.add(running["left"] or running["right"])
+        elif not text.isdigit():
+            first = index
+            break
     # A file whose own running head or footer names the listed section is that
     # section's file, whatever its first line says.
-    if section in file_sections:
-        return None
+    if first is None or section.upper() in file_sections:
+        return file_sections
+
+    # A joint caption can wrap inside its list, so read on over the lines below.
+    printed = " ".join(text for text, _, _ in rows[first:])
+    numbers = _HEADING_LIST_RE.match(printed)
+    if numbers is None or _heading_list_covers(numbers[0], section):
+        return file_sections
+    label = printed[numbers.end() :]
+    if _HEADING_LIST_GOES_ON_RE.match(label):
+        return file_sections
     # In a uniform-font rendition require corroboration. Never search for
     # citations in the body or infer a section from a wrapped sentence.
-    if not (
-        bold
-        or first.startswith("§")
-        or number in file_sections
-        or (heading and label.startswith(heading))
+    if (
+        rows[first][2]
+        or printed.startswith("§")
+        or file_sections.intersection(_HEADING_NUMBER_RE.findall(numbers[0].upper()))
+        or (heading and label.lstrip(" .:-\u2013\u2014").startswith(heading))
     ):
-        return None
-    return number
+        raise ValueError(f"Iowa PDF heading identifies section {numbers[0]}")
+    return file_sections
 
 
 def _pdf_text_lines(
@@ -939,32 +1017,51 @@ def _pdf_text_lines(
         # A download that stopped early can open as a PDF without pages.
         if not len(document):
             raise ValueError("invalid Iowa section PDF: no pages")
-        number = _iowa_pdf_heading(document[0], section=section, heading=heading)
-        if number and number != section.upper():
-            raise ValueError(f"Iowa PDF heading identifies section {number}")
+        file_sections = _check_iowa_pdf_heading(document[0], section=section, heading=heading)
+        file_sections |= {section, section.upper()}
         for page in document:
             for raw_line in page.get_text("text").splitlines():
                 line = _clean_text(raw_line)
                 if not line:
                     continue
-                if _is_iowa_pdf_running_text(line, section=section, source_year=source_year):
+                if _is_iowa_pdf_running_text(line, file_sections, source_year=source_year):
                     continue
                 lines.append(line)
     return lines
 
 
-def _is_iowa_pdf_running_text(line: str, *, section: str, source_year: int) -> bool:
+def _is_iowa_pdf_running_text(line: str, sections: set[str], *, source_year: int) -> bool:
     if line.isdigit():
         return True
     if re.match(r"^[A-Z][a-z]{2}\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}$", line):
         return True
-    if re.fullmatch(
-        rf"Iowa Code {source_year}, Section {re.escape(section)}(?: \(\d+, \d+\))?", line
+    if footer := _RUNNING_FOOTER_RE.fullmatch(line):
+        is_own_edition = bool(footer["sheet"]) or int(footer["year"]) == source_year
+        return is_own_edition and footer["section"] in sections
+    running = _RUNNING_HEAD_RE.fullmatch(line)
+    return running is not None and (running["left"] or running["right"]) in sections
+
+
+def _read_joint_caption_as_own(lines: list[str], *, section: str, heading: str | None) -> list[str]:
+    """Print a joint caption, which can wrap inside its list, as the listed section's own.
+
+    Only the index caption after the list shows that the line is a caption. Without it
+    the line can be statute text that starts with section numbers.
+    """
+    text = "\n".join(lines)
+    numbers = _HEADING_LIST_RE.match(text)
+    if (
+        not heading
+        or numbers is None
+        or len(_HEADING_NUMBER_RE.findall(numbers[0])) < 2
+        or not _heading_list_covers(numbers[0], section)
     ):
-        return True
-    if re.fullmatch(rf"\u00a7{re.escape(section)}, .+", line):
-        return True
-    return bool(re.fullmatch(rf".+,\s*\u00a7{re.escape(section)}", line))
+        return lines
+    caption, *others = text[numbers.end() :].lstrip("\n .:").split("\n")
+    wrapped = bool(_words(caption)) and _words(heading).startswith(_words(caption))
+    if not wrapped and not caption.startswith(f"{heading} "):
+        return lines
+    return [f"{section} {caption}", *others]
 
 
 def _drop_section_heading(

@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
 from datetime import date
 from functools import partial
+from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -16,7 +17,7 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
-from bs4.element import Tag
+from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
@@ -55,12 +56,19 @@ _SECTION_HEADING_PREFIX_RE = re.compile(
     re.I | re.S,
 )
 _SECTION_JOINER_PATTERN = r"(?:\s*,\s*|\s+(?:to|through|and|&)\s+)\u00a7?"
-_JOINT_HEADING_RE = re.compile(
-    rf"\u00a7?(?P<sections>{_SECTION_NUMBER_PATTERN}"
-    rf"(?:{_SECTION_JOINER_PATTERN}{_SECTION_NUMBER_PATTERN})+)\s+\D+",
+_FULL_SECTION_NUMBER_RE = re.compile(rf"\b{_SECTION_NUMBER_PATTERN}(?![\w-]|\.\d)", re.I)
+# A line or bold run that ends inside a joint heading's list, such as "\u00a7\u00a7235-2 and".
+_UNFINISHED_LIST_RE = re.compile(
+    rf"\u00a7?{_SECTION_NUMBER_PATTERN}(?:{_SECTION_JOINER_PATTERN}{_SECTION_NUMBER_PATTERN})*"
+    r"(?:,(?: and)?| (?:to|through|and|&))",
     re.I,
 )
+# A line such as "\u00a7235-2 applies" goes on as a sentence, "\u00a7235-2 and \u00a7235-3" as a list.
+_SENTENCE_RE = re.compile(r"(?!(?:to|through|and)\s+\u00a7?\d)[a-z]")
 _CHAPTER_ROW_RE = re.compile(r"CHAPTER\s+\d+[A-Z]?\b", re.I)
+_DIVISION_RE = re.compile(
+    r"\[?(?:SUB)?(?:TITLE|CHAPTER|ARTICLE|PART)\s+(?:[IVXLCDM]+|\d+[A-Z]?|[A-Z])\b", re.I
+)
 _SECTION_REFERENCE_RE = re.compile(
     rf"(?:\bsections?\s+|\u00a7+\s*)(?P<section>{_SECTION_NUMBER_PATTERN})",
     re.I,
@@ -825,13 +833,13 @@ def parse_hawaii_section_page(
         raise ValueError("empty section page")
 
     section = listing.fallback_section.upper()
-    found, first_index = _find_section_heading(paragraphs, expected=section)
-    heading, heading_index = found.heading, found.index
-    part_heading = _part_heading_before(paragraphs[:heading_index])
-    body, source_history, source_notes = _read_section_text(paragraphs[heading_index:], found)
+    found, own_paragraphs, old_notices = _find_section_heading(paragraphs, expected=section)
+    heading = found.heading
+    part_heading = _part_heading_before(paragraphs[: found.index])
+    body, source_history, source_notes = _read_section_text(own_paragraphs, found)
     status = _section_status(heading, body, source_history, source_notes)
     # An old notice above the heading is history. It says nothing about the status.
-    source_history = [text for _, text in paragraphs[first_index:heading_index]] + source_history
+    source_history = old_notices + source_history
     references_to = tuple(
         _extract_references("\n".join([heading, body or "", *source_notes]))
     )
@@ -1224,14 +1232,43 @@ def _download_hawaii_source(
 
 
 def _paragraphs(container: Any) -> list[tuple[Tag, str]]:
+    tags = container.find_all("p") if hasattr(container, "find_all") else []
+    _join_wrapped_headings(tags)
     paragraphs: list[tuple[Tag, str]] = []
-    for tag in container.find_all("p") if hasattr(container, "find_all") else []:
+    for tag in tags:
         if not isinstance(tag, Tag):
             continue
         text = _clean_text(tag)
         if text:
             paragraphs.append((tag, text))
     return paragraphs
+
+
+def _join_wrapped_headings(tags: list[Tag]) -> None:
+    """Move the rest of a joint heading's list up into the paragraph that starts it."""
+    unfinished: Tag | None = None
+    for tag in tags:
+        printed = _normalize_section_heading_candidate(_printed_text(tag))
+        if not printed:
+            continue
+        heading = tag
+        if unfinished is not None and re.match(r"\u00a7?\d", printed):
+            heading = unfinished
+            heading.append(" ")
+            heading.extend(list(tag.contents))
+        # Only the new line decides, so a list over many lines is read once.
+        unfinished = heading if _UNFINISHED_LIST_RE.fullmatch(printed) else None
+
+
+def _printed_text(tag: Tag) -> str:
+    """The line as a browser shows it: markup alone doesn't separate two characters."""
+    pieces: list[str] = []
+    for node in tag.descendants:
+        if type(node) is NavigableString:
+            pieces.append(node)
+        elif isinstance(node, Tag) and node.name == "br":
+            pieces.append(" ")
+    return _clean_text("".join(pieces))
 
 
 def _part_heading_before(paragraphs: list[tuple[Tag, str]]) -> str | None:
@@ -1246,11 +1283,13 @@ class _NumberedLine:
     """A line that reads as a section heading."""
 
     index: int
+    text: str
     printed_section: str
     printed_heading: str
     section: str
     heading: str
     covers: bool  # Whether its numbers can include the listed section.
+    alone: bool  # Whether it names the listed section and no other.
     bold: bool = False
 
 
@@ -1258,8 +1297,8 @@ def _find_section_heading(
     paragraphs: list[tuple[Tag, str]],
     *,
     expected: str,
-) -> tuple[_NumberedLine, int]:
-    """Find the listed section's heading, and the index of the first notice above it.
+) -> tuple[_NumberedLine, list[tuple[Tag, str]], list[str]]:
+    """Find the listed section's heading, its own paragraphs, and the notices above it.
 
     The publisher opens a section heading with a section sign, bold type or both. The
     marked heading that names the listed section alone is the section's own, also below
@@ -1269,7 +1308,7 @@ def _find_section_heading(
     """
     marked: list[_NumberedLine] = []
     unmarked: list[_NumberedLine] = []
-    in_contents = False
+    in_contents = bold_above = own_is_bold = False
     for index, (tag, text) in enumerate(paragraphs):
         bold_runs = [_clean_text(bold) for bold in tag.find_all("b")]
         opening = text.lstrip("[ ")
@@ -1278,26 +1317,45 @@ def _find_section_heading(
         is_bold = bool(bold_opening) and opening.lstrip("\u00a7 ").startswith(bold_opening)
         is_marked = is_bold or opening.startswith("\u00a7")
         in_contents = in_contents or bool(is_marked and _CHAPTER_ROW_RE.match(opening))
-        line = _read_numbered_line(index, (*bold_runs[:1], text), expected)
+        if _is_note(tag):
+            continue
+        line = _read_numbered_line(index, tag, text, "".join(bold_runs[:1]), expected)
         if line is None:
             continue
-        # Below a bold heading, a line without bold type is text or a note.
-        if is_marked and (is_bold or not any(heading.bold for heading in marked)):
+        # Below a bold heading, a line without bold type is text or a note. So is, below any
+        # heading, a line that goes on in lower case, and one such as "10-20 Years" that has
+        # neither a section sign nor a number of the listed chapter.
+        is_text = (bold_above and not is_bold) or (
+            bool(marked)
+            and (
+                bool(_SENTENCE_RE.match(line.heading))
+                or not opening.startswith(("\u00a7", f"{expected.partition('-')[0]}-"))
+            )
+        )
+        if is_marked and not is_text:
             marked.append(replace(line, bold=is_bold))
+            bold_above = bold_above or is_bold
+            own_is_bold = own_is_bold or (is_bold and line.alone)
         elif line.covers and not (marked or in_contents):
             unmarked.append(line)
 
-    own = next((line for line in unmarked if line.section == expected), None)
+    # A section's text ends at the next heading, whichever section that one names.
+    ends = [*(line.index for line in marked), len(paragraphs)][1:]
+    sections = [
+        (line, _section_paragraphs(paragraphs, line.index, end))
+        for line, end in zip(marked, ends, strict=True)
+    ]
+    own = next((line for line in unmarked if line.alone), None)
+    own_is_marked = False
     joint: _NumberedLine | None = None
     joint_has_text = False
-    own_is_bold = any(line.bold and line.section == expected for line in marked)
-    ends = [*(line.index for line in marked), len(paragraphs)][1:]
-    for line, end in zip(marked, ends, strict=True):
-        has_text = _has_law_text(paragraphs[line.index : end], line)
-        if line.section == expected:
+    for line, lines in sections:
+        has_text = _has_law_text(lines, line)
+        if line.alone:
+            if has_text or not own_is_marked:
+                own, own_is_marked = line, True
             if has_text:
-                return line, marked[0].index
-            own = own if own in marked else line
+                break
         elif line.covers:
             joint = joint or line
             joint_has_text = joint_has_text or has_text
@@ -1305,61 +1363,125 @@ def _find_section_heading(
             # The page is this other section's. Below its text, the listed number is a quote,
             # unless it is in bold type and the line above it is not.
             raise ValueError(f"HRS heading identifies {line.section}, expected {expected}")
-    if found := own or joint:
-        return found, marked[0].index if found in marked else found.index
-    if marked:
+    found = own or joint
+    if found is None and marked:
         raise ValueError(f"HRS heading identifies {marked[0].section}, expected {expected}")
-    if unmarked:
-        return unmarked[0], unmarked[0].index
-    raise ValueError("missing section heading")
+    if found is None and unmarked:
+        found = unmarked[0]
+    if found is None:
+        raise ValueError("missing section heading")
+    end = next((line.index for line in marked if line.index > found.index), len(paragraphs))
+    # A notice that leaves the listed section out belongs to other sections.
+    old_notices = [
+        text
+        for line, lines in sections
+        if line.covers and line.index < found.index
+        for _, text in lines
+    ]
+    return found, _section_paragraphs(paragraphs, found.index, end), old_notices
+
+
+def _section_paragraphs(
+    paragraphs: list[tuple[Tag, str]], start: int, next_heading: int
+) -> list[tuple[Tag, str]]:
+    """Cut a section's paragraphs out of the page, without the name of the next part.
+
+    A part or chapter can be named above the next heading or at the end of the page. Such
+    a name with text below it belongs to the section: a compact has articles, and a form
+    has parts.
+    """
+    end = next_heading
+    for index in range(end - 1, start, -1):
+        tag, text = paragraphs[index]
+        bold = tag.find("b")
+        is_display_line = tag.get("align") == "center" or (
+            bold is not None and _clean_text(bold) == text
+        )
+        # Without that layout, only a line right above a heading can be a name, and not if
+        # it ends like a sentence.
+        is_name = is_display_line or (
+            index + 1 == next_heading < len(paragraphs) and not text.endswith((".", ",", ";", ":"))
+        )
+        if is_name and _DIVISION_RE.match(text):
+            end = index
+        elif not is_display_line:
+            break
+    return paragraphs[start:end]
 
 
 def _read_numbered_line(
-    index: int, candidates: tuple[str, ...], expected: str
+    index: int, tag: Tag, text: str, first_bold_run: str, expected: str
 ) -> _NumberedLine | None:
-    line: _NumberedLine | None = None
-    # The whole line comes last and decides, since a bold run can stop inside the heading.
-    for candidate in filter(None, candidates):
-        match = _match_section_heading(candidate)
-        if match is None:
-            continue
-        prefix_heading = _strip_terminal_period(match.group("heading"))
-        section, heading = _repair_split_section_suffix(
-            section=match.group("section"),
-            heading=prefix_heading,
-            fallback_section=expected,
-        )
-        covers = section == expected or not _heading_excludes_section(candidate, match, expected)
-        if line is None or covers != line.covers:
-            line = _NumberedLine(
-                index, match.group("section").upper(), prefix_heading, section, heading, covers
-            )
-        if section == expected:
-            return line
-    return line
+    """Read which sections a line names, and where its heading ends.
 
-
-def _heading_excludes_section(candidate: str, match: re.Match[str], expected: str) -> bool:
-    """Tell whether a heading printed with another number leaves out ``expected``.
-
-    A joint heading decides it only when it spells out every number. Ranges are
-    compared by whole section number, since 55.8 can precede or follow 55.76.
+    The whole line as printed decides the first, since a bold run can stop inside a number
+    or a list. The first bold run comes first for the second, since a heading can lack its
+    period.
     """
+    printed = _printed_text(tag)
+    if _UNFINISHED_LIST_RE.fullmatch(_normalize_section_heading_candidate(first_bold_run)):
+        first_bold_run = ""
+    readings = [
+        _read_heading(index, line, candidate, expected)
+        for line, candidate in ((printed, printed), (text, first_bold_run), (text, text))
+    ]
+    whole = readings[0] or readings[2] or readings[1]
+    if whole is None:
+        return None
+    for line in readings[1:]:
+        if line and (line.covers, line.alone) == (whole.covers, whole.alone):
+            return replace(line, section=whole.section)
+    return whole
+
+
+def _read_heading(index: int, text: str, candidate: str, expected: str) -> _NumberedLine | None:
+    match = _match_section_heading(candidate)
+    if match is None:
+        return None
+    printed_section = match.group("section").upper()
+    printed_heading = _strip_terminal_period(match.group("heading"))
+    section, heading = _repair_split_section_suffix(
+        section=printed_section,
+        heading=printed_heading,
+        fallback_section=expected,
+    )
     title = match.string[: match.end("heading")]
-    joint = _JOINT_HEADING_RE.fullmatch(title)
-    if joint is None:
-        tail = title[match.end("section") :]
-        return not (
-            re.match(r"\u00a7\s*\u00a7", candidate.lstrip("[ "))
-            or re.match(rf"{_SECTION_JOINER_PATTERN}\d", tail, re.I)
-        )
-    parts = re.split(rf"({_SECTION_JOINER_PATTERN})", joint.group("sections").upper(), flags=re.I)
-    sections, joiners = parts[::2], parts[1::2]
+    after_number = title[match.end("section") :] if section == printed_section else f" {heading}"
+    # A second section sign or a list announces more sections than the first one.
+    is_joint = bool(
+        re.match(r"\u00a7\s*\u00a7", candidate.lstrip("[ "))
+        or re.match(rf"{_SECTION_JOINER_PATTERN}\d", after_number, re.I)
+    )
+    is_first = section == expected
+    return _NumberedLine(
+        index,
+        text,
+        printed_section,
+        printed_heading,
+        section,
+        heading,
+        covers=is_first or (is_joint and not _joint_heading_excludes_section(title, expected)),
+        alone=is_first and not is_joint,
+    )
+
+
+def _joint_heading_excludes_section(title: str, expected: str) -> bool:
+    """Tell whether a heading for several sections leaves out ``expected``.
+
+    It decides that only when it spells out every number. Ranges are compared by whole
+    section number, since 55.8 can precede or follow 55.76.
+    """
+    # A heading without a period runs on into its session law.
+    title = re.split(r"\bL\s+(?:Sp\s+)?\d{4}\b", title, maxsplit=1)[0]
+    numbers = list(_FULL_SECTION_NUMBER_RE.finditer(title))
+    if len(numbers) < 2 or re.search(r"\d", _FULL_SECTION_NUMBER_RE.sub("", title)):
+        return False
     wanted = _whole_section_key(expected)
-    return expected not in sections and not any(
-        re.search(r"\bTO\b|\bTHROUGH\b", joiner)
-        and _whole_section_key(first) <= wanted <= _whole_section_key(last)
-        for first, joiner, last in zip(sections, joiners, sections[1:], strict=False)
+    keys = [_whole_section_key(number[0].upper()) for number in numbers]
+    joiners = [title[a.end() : b.start()] for a, b in pairwise(numbers)]
+    return all(number[0].upper() != expected for number in numbers) and not any(
+        re.fullmatch(r"\s+(?:to|through)\s+\u00a7?", joiner, re.I) and first <= wanted <= last
+        for joiner, (first, last) in zip(joiners, pairwise(keys), strict=True)
     )
 
 
@@ -1402,9 +1524,9 @@ def _repair_split_section_suffix(
     suffix = normalized_fallback.removeprefix(normalized_section)
     if not suffix:
         return normalized_section, heading
-    # Markup can put spaces inside the suffix. More digits mean another section.
+    # Blanks can stand inside the suffix. More digits mean another section.
     split = re.match(
-        r"\s*".join(map(re.escape, suffix)) + r"(?!\d|\s*\.\d)",
+        r"\s*".join(map(re.escape, suffix)) + r"(?!\s*\.?\d)",
         heading,
         re.I,
     )
@@ -1425,15 +1547,13 @@ def _read_section_text(
     for index, (tag, text) in enumerate(paragraphs):
         if index == 0:
             text = _remove_heading_prefix(
-                text,
+                line.text,
                 section=line.printed_section,
                 heading=line.printed_heading,
             )
         if not text:
             continue
-        classes = set(tag.get("class", [])) if isinstance(tag, Tag) else set()
-        is_note_class = any(str(class_name).lower().startswith("xnotes") for class_name in classes)
-        if is_note_class or _NOTES_HEADING_RE.match(text):
+        if _is_note(tag) or _NOTES_HEADING_RE.match(text):
             in_notes = True
             source_notes.append(text)
             continue
@@ -1451,6 +1571,10 @@ def _read_section_text(
         source_history.append(body)
         body = None
     return body, source_history, source_notes
+
+
+def _is_note(tag: Tag) -> bool:
+    return any(str(name).lower().startswith("xnotes") for name in tag.get("class") or ())
 
 
 def _has_law_text(paragraphs: list[tuple[Tag, str]], line: _NumberedLine) -> bool:

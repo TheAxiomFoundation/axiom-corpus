@@ -1,11 +1,15 @@
 """South Carolina pages the checks must turn into gaps, and pages they must keep."""
 
+import time
+
 import pytest
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions
 from axiom_corpus.corpus.state_adapters.south_carolina import (
     SOUTH_CAROLINA_SOURCE_FORMAT,
+    SouthCarolinaChapter,
+    _chapter_status,
     extract_south_carolina_code,
     parse_south_carolina_chapter_html,
     parse_south_carolina_title_html,
@@ -118,6 +122,26 @@ def test_page_without_a_chapter(tmp_path, page, name):
         "<div>[Repealed]</div><div>ARTICLE 3</div><div>Taxes</div>",
         "<div>CHAPTER 6</div><div>Old Act</div><div>ARTICLE 1</div><div>General</div>"
         "<div>PART 1</div><div>Taxes [Repealed]</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>ARTICLE I.</div><div>General</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>ARTICLE I, General</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>PART A - General</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>part a</div><div>General</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>PART ONE</div><div>General</div>",
+        # A service notice is not text, in any of the usual wordings or places.
+        "<div>CHAPTER 6</div><div>Old Act</div><div>Service Unavailable</div>",
+        "<div>CHAPTER 6</div><div>Service Unavailable</div><div>Old Act</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>Our site is having technical difficulties.</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>An error has occurred.</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><p>Error 503.</p>"
+        "<p>We're sorry. Please try again later.</p>",
+        "<div>CHAPTER 6</div><div>Old Act</div>Editor's Note<br />Service Unavailable",
+        "<b>CHAPTER 6</b><br />Old Act<br />Service Unavailable",
+        "<b>CHAPTER 6</b><br />Old Act",
+        # Neither are a section's bare number and the text of another chapter.
+        "<div>CHAPTER 6</div><div>Old Act</div><b>SECTION 12-6-10.</b><br />Service Unavailable",
+        "<div>CHAPTER 6</div><div>Old Act</div><b>SECTION 12-6-10.</b>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>CHAPTER 8</div><div>Withholding</div>"
+        "<p>This chapter expired in 2004.</p>",
     ],
 )
 def test_chapter_heading_alone(tmp_path, content):
@@ -145,13 +169,25 @@ def test_chapter_heading_and_site_text(tmp_path, page):
         _page("<div>CHAPTER 8</div><div>Withholding [Repealed]</div>"),
         _page("<div>CHAPTER 8<br />Withholding [Repealed]</div>"),
         _page("<div>CHAPTER 8 - Withholding [Repealed]</div>"),
+        _page("<div>CHAPTERS 7 AND 8</div><div>Withholding [Repealed]</div>"),
+        _page("<div>CHAPTERS 7 TO 9</div><div>Withholding [Repealed]</div>"),
         _page(_section("12-8-10") + _section("12-8-20")),
         _page("<div>ARTICLE 8</div><div>Withholding</div>" + _section("12-8-10")),
         _page(
             "<div>CHAPTER 8</div><div>Withholding</div>" + _section("12-8-10") + _section("12-9-10")
         ),
     ],
-    ids=["sections", "repealed", "one-block", "one-line", "no-caption", "article", "mixed"],
+    ids=[
+        "sections",
+        "repealed",
+        "one-block",
+        "one-line",
+        "joint",
+        "range",
+        "no-caption",
+        "article",
+        "mixed",
+    ],
 )
 def test_another_chapter(tmp_path, page):
     store, report = _run(tmp_path, page)
@@ -189,6 +225,9 @@ def test_another_chapter(tmp_path, page):
         (_section("12-6-10") + _section("11-6-10"), ["12-6-10", "11-6-10"]),
         ("<div>SECTION 11-6-10. Text.</div>", ["11-6-10"]),
         (NOTICE + _section("12-6-10"), ["12-6-10"]),
+        ("<b>SECTION 12-6-</b><b>10.</b> Short title.<br />Text.", ["12-6-10"]),
+        # A bare number does not take the next section for its caption.
+        ("<b>SECTION 12-6-10.</b><br />" + _section("12-6-20"), ["12-6-10", "12-6-20"]),
     ],
     ids=[
         "one-foreign-heading",
@@ -208,6 +247,8 @@ def test_another_chapter(tmp_path, page):
         "one-foreign-title",
         "unmarked-other-title",
         "notice",
+        "split-number",
+        "bare-number",
     ],
 )
 def test_keep_chapter_page(content, sections):
@@ -281,6 +322,8 @@ def test_labelled_chapter_without_sections(tmp_path, caption, status, start):
         ("<div>CHAPTER <b>6</b></div><div>Old Act [Repealed]</div>", NAME, "repealed"),
         ("<div>CHAPTER 06</div><div>Old Act [Repealed]</div>", NAME, "repealed"),
         ("<div>ARTICLE 6</div><div>Old Act [Repealed]</div>", NAME, "repealed"),
+        ("<div>CHAPTERS 5 AND 6</div><div>Old Acts [Repealed]</div>", NAME, "repealed"),
+        ("<div>CHAPTERS 5 TO 9 - Old Acts [Repealed]</div>", NAME, "repealed"),
         # An article number need not be the number in the chapter's link.
         ("<div>ARTICLE 8</div><div>Old Act [Repealed]</div>", NAME, None),
         # No label, but the publisher's own note stands in for the sections.
@@ -331,6 +374,20 @@ def test_labelled_chapter_without_sections(tmp_path, caption, status, start):
             None,
         ),
         ("<div>CHAPTER 6</div><div>Act</div><div>PART 1</div><div>[Repealed]</div>", NAME, None),
+        ("<div>CHAPTER 6</div><div>Act</div><div>Article I. [Repealed]</div>", NAME, None),
+        # A notice beside a reason does not cost the page.
+        (
+            "<div>CHAPTER 6</div><div>Old Act</div><p>Service Unavailable</p>"
+            "<p>This chapter expired in 2004.</p>",
+            NAME,
+            None,
+        ),
+        (
+            "<div>CHAPTER 6</div><div>Old Act</div>"
+            "<p>This chapter expired. The site is under maintenance.</p>",
+            NAME,
+            None,
+        ),
     ],
     ids=[
         "listing-label",
@@ -340,6 +397,8 @@ def test_labelled_chapter_without_sections(tmp_path, caption, status, start):
         "number-in-its-own-tag",
         "leading-zero",
         "article",
+        "joint-caption",
+        "range-caption",
         "other-article",
         "note",
         "unknown-label",
@@ -355,6 +414,9 @@ def test_labelled_chapter_without_sections(tmp_path, caption, status, start):
         "article-labels",
         "roman-article-label",
         "part-label",
+        "inline-article-label",
+        "notice-and-text",
+        "notice-after-text",
     ],
 )
 def test_keep_chapter_without_sections(tmp_path, content, name, status):
@@ -455,6 +517,119 @@ def test_status_of_chapter_with_sections(tmp_path, content, name, status):
     _, report = _run(tmp_path, _page(content), name=name)
     assert _chapter(report).metadata.get("status") == status
     assert "12-8-10" in _parents(report)
+
+
+@pytest.mark.parametrize(
+    "heading",
+    [
+        "ARTICLE I.",
+        "Article I - General",
+        "ARTICLE I, General",
+        "ARTICLES 1 AND 3",
+        "PART A - General",
+        "PART A General",
+        "part a",
+        "Part One",
+        "SUBPART 2:",
+        "SUBARTICLE 1",
+    ],
+)
+def test_division_label_is_not_the_chapters(tmp_path, heading):
+    for name in ("<div>Old Act</div>", ""):
+        page = _page(f"<div>CHAPTER 6</div>{name}<div>{heading}</div><div>[Reserved]</div>{ACTIVE}")
+        _, report = _run(tmp_path, page)
+        assert _chapter(report).metadata.get("status") is None
+
+
+@pytest.mark.parametrize(
+    "heading",
+    [
+        "ARTICLE 3",
+        "Article III.",
+        "ARTICLE 3 Taxes",
+        "PART A - General",
+        "part a",
+        "SUBPART 2",
+        "CHAPTER 8",
+        "SECTIONS 12-6-12 to 12-6-18.",
+        "Sections 12-6-12, 12-6-14, and 12-6-16.",
+    ],
+)
+def test_section_ends_at_the_next_heading(heading):
+    # The next heading's label is neither the section's text nor its status.
+    page = _page(
+        _section("12-6-10", "Short title.") + f"<div>{heading}</div><div>[Reserved]</div>" + ACTIVE
+    )
+    first, second = parse_south_carolina_chapter_html(page, title=12, chapter=6)
+    assert (first.section, first.heading) == ("12-6-10", "Short title")
+    assert (first.body, first.status) == ("HISTORY: 1995 Act No. 76.", None)
+    assert (second.section, second.status) == ("12-6-20", None)
+
+
+def test_last_section_ends_at_the_footer():
+    (section,) = parse_south_carolina_chapter_html(_page(ACTIVE), title=12, chapter=6)
+    assert section.body == "HISTORY: 1995 Act No. 76."
+
+
+def test_section_with_articles_of_its_own():
+    # An interstate compact prints its articles above the section's history line.
+    compact = (
+        "<b>SECTION 12-6-10.</b> Tax compact.<br />ARTICLE I.<br />Purpose.<br />"
+        "The <i>party</i> states agree.<br />ARTICLE II<br />Terms.<br />"
+        "HISTORY: 1995 Act No. 76.<br /><div>ARTICLE 3</div><div>TAXES</div>"
+    )
+    first, second = parse_south_carolina_chapter_html(
+        _page(compact + ACTIVE), title=12, chapter=6
+    )
+    assert first.body.splitlines() == [
+        "ARTICLE I.",
+        "Purpose.",
+        "The party states agree.",
+        "ARTICLE II",
+        "Terms.",
+        "HISTORY: 1995 Act No. 76.",
+    ]
+    assert first.article is None
+    assert (second.article, second.article_heading) == ("3", "Taxes")
+
+
+def test_section_number_without_text(tmp_path):
+    # The rest of the page holds law, so only the bare number is a gap.
+    folder = f"cache/{SOUTH_CAROLINA_SOURCE_FORMAT}"
+    page = _page("<div>CHAPTER 6</div><div>Act</div>" + ACTIVE + "<b>SECTION 12-6-30.</b>")
+    store, report = _run(tmp_path, page)
+    _assert_gap(store, report, "us-sc/statute/12-6-30", "title-12/chapter-6.html")
+    assert set(_parents(report)) == {"12-6-20", "12-8-10", "12-8-20"}
+    # The page may have been cut off, so it is not read from the cache again.
+    (tmp_path / "source").rename(tmp_path / "cache")
+    extract_south_carolina_code(
+        store, version="v2", download_dir=tmp_path / "cache", only_title=12, only_chapter=6
+    )
+    assert not (tmp_path / folder / "title-12/chapter-6.html").exists()
+    assert (tmp_path / folder / "title-12.html").exists()
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        f"<h2>Code of Laws{' ' * 120_000}X</h2>",
+        f"<p>SECTION 12-6-10.{' ' * 120_000}\nText.\nText.</p>",
+        f"<div>{'<b>Old</b> ' * 20_000}</div>",
+        "<div>ARTICLE 1</div><div></div>" * 15_000,
+        f"<div>CHAPTER {'6 AND ' * 30_000}</div><div>CHAPTERS {'6, ' * 60_000}</div>",
+        f"<div>SECTIONS {'12-6-10, ' * 20_000}</div>",
+        f"<div>{'(Repealed by ' * 20_000}</div>",
+        f"<div>{'please try ' * 20_000}</div>",
+    ],
+    ids=["title", "section", "runs", "articles", "chapters", "sections", "labels", "notice"],
+)
+def test_long_page_takes_linear_time(content):
+    page = _page(f"<div>CHAPTER 6</div><div>Act</div>{content}{ACTIVE}")
+    chapter = SouthCarolinaChapter(12, "6", "Act [Repealed]", 1)
+    started = time.process_time()
+    assert parse_south_carolina_chapter_html(page, title=12, chapter=6)
+    assert _chapter_status(page.encode(), chapter, ()) == "repealed"
+    assert time.process_time() - started < 8
 
 
 @pytest.mark.parametrize("name", ["Act", "Act [Repealed eff. July 1, 2030]"])
