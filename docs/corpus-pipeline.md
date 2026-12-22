@@ -580,6 +580,21 @@ The content-check baseline is keyed by scope and digest. If the predecessor has
 findings in `manifests/release-content-baseline.json`, the successor needs its
 own entry before a release can select it.
 
+### Federal documents about one state (`governed_jurisdiction`)
+
+`jurisdiction` and the first segment of the citation path say where a document is
+filed. Some documents filed under `us` state one state's rule: a state plan
+amendment that CMS approved, the terms of one state's section 1115
+demonstration, or an FNS response to one state's SNAP waiver request.
+`metadata.governed_jurisdiction` (`us-<state>`) names that state on each row of the
+document. Read this field, not `state` or `state_abbr`: a row can lack those, or hold
+the state in another form. The successor scopes of
+`scripts/repro/us_state_documents_governed_jurisdiction.py` carry it. Other documents,
+such as the regional POMS sections, do not, so its absence does not mean that a document is federal. A reader
+that sorts documents into federal and state layers uses the field where it is present.
+The field does not say that a document was approved or is in force. Never move the
+document to a state path to say the same thing: signed manifests cite its path.
+
 ### Amended rule text in PDFs
 
 Register orders and agency letters often print amended rule text with deleted
