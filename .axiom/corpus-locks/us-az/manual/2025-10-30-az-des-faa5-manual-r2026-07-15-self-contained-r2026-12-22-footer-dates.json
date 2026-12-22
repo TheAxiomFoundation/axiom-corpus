@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "manual",
+  "version": "2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates.json", "sha256": "64e7402fde29e260f701ef409c0b455da0c79946924915e721ef7a2942f00daa", "size": 379},
+    {"path": "data/corpus/inventory/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates.json", "sha256": "5fb39b6c448e73cee79d9efee394b16c36169d0ffd053d492678adee16867164", "size": 8442},
+    {"path": "data/corpus/provisions/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates.jsonl", "sha256": "53bf6da3df925418d684fceaed28b2c8b77592728376f6ccecf6aea103fd364e", "size": 34123},
+    {"path": "data/corpus/sources/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates/official-documents/release-scope-us-az-manual-2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained", "sha256": "1c9206a4fc109bcb5f747f55a72e1837a51548acd44c61f7f634a9d290152194", "size": 179322},
+    {"path": "data/corpus/sources/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates/provenance/release-scope-us-az-manual-2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained.json", "sha256": "1ba80e1ed1139340207a2f4f5ac42311b8675b7033be796dbdcc36080eabf1f8", "size": 6092}
+  ]
+}

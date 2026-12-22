@@ -38,7 +38,7 @@ state manuals already use. Bodies, headings, citation paths, `expression_date` a
 | faa4/income-eligibility-requirements | 2026-09-28 |  |
 
 17 pages have the line: 98 rows get both dates and 105 rows get only the revision
-date. 35 rows of 18 pages without the line get nothing.
+date. 35 rows of 19 pages without the line get nothing.
 
 | Successor | Rows | Dated |
 | --- | ---: | ---: |
