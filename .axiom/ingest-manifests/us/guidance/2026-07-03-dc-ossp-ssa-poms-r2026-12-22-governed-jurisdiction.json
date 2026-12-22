@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-07-03-dc-ossp-ssa-poms-r2026-12-22-governed-jurisdiction.json",
+      "sha256": "88a8e9274b6ad573471e235eadd8cefb0bb478c36b660357f526de79854d2dbd"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-07-03-dc-ossp-ssa-poms-r2026-12-22-governed-jurisdiction.json",
+      "sha256": "25e42daa23ab96a90788a65a214df84cc3952bd18a8c4425a421041215ac244d"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-07-03-dc-ossp-ssa-poms-r2026-12-22-governed-jurisdiction.jsonl",
+      "sha256": "a8aeed18b4be402aef065da3f9da6695525ffb6607e40a6f68606dde418ffdb4"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-07-03-dc-ossp-ssa-poms-r2026-12-22-governed-jurisdiction/official-documents/ssa-poms-si-01415-058-2026-federally-administered-optional-supplements.html",
+      "sha256": "8e8a734c7161ddb344c1dc3736eabd91d5a32150d7201e815f9001e44a8e5ce0"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-07-03-dc-ossp-ssa-poms-r2026-12-22-governed-jurisdiction/official-documents/ssa-poms-si-phi01415-009-dc-state-supplement.html",
+      "sha256": "bb7c433d812ee3b20cdb2a80abcf27471a70d1bf6ea27e2902e4ac4309f562cc"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a6c26d8add7c76448737e95c29dfe9e02a8d0e21",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python scripts/repro/us_state_documents_governed_jurisdiction.py"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 72,
+    "missing_count": 0,
+    "provision_count": 72,
+    "source_count": 72
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-22T15:23:06.799893+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wq3PFEmqCrNakcVHPUemQL6SMla7aPDe+7n/56Wr1dn47Ld2HV+79M7vk+OK3XZb80Bi+zXAf6URfprPm9BgBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-03-dc-ossp-ssa-poms-r2026-12-22-governed-jurisdiction"
+}
