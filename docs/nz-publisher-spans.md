@@ -69,17 +69,22 @@ and lists of labels joined by more than a dash. A form that isn't here refuses i
 row.
 
 **An enumerator** is a number from 1 to 999 with at most four capital letters
-after it (`65`, `2A`). It may have a decimal part of one or two digits (`21.14`)
-or two of one digit (`2.1.7`). Neither it nor a decimal part starts with a zero.
-So `1965`, `05`, `0.25` and `5c` aren't enumerators.
+after it (`65`, `2A`). Instead of letters it may have a decimal part of one or two
+digits (`21.14`) or two of one digit (`2.1.7`). Neither it nor a decimal part starts
+with a zero. So `1965`, `05`, `0.25`, `5c` and `5.30PM` aren't enumerators.
 
 **A label** is one enumerator or a list of them, after the word `Article` or
 `Part` if there is one. Each enumerator may follow two capital letters (`EX 99B`),
 stand in round brackets, follow an opening quotation mark or end in a full stop.
 A list is joined by a comma, a comma with `and` or `or`, an en dash, `and`, `or`
 or `to` (`(1), (2), or (3)`). The line ends after the label or goes on with a
-capital letter, so `3 children` fails. 29,124 labels pass this way, and 27,730 of
+capital letter, so `3 children` fails. 29,109 labels pass this way, and 27,729 of
 them are plain numbers.
+
+**A label stands where a label can.** It opens its line or its table cell, after an
+opening quotation mark at most. It may also close its line, if it is a plain number
+(a subheading, then `4`) or follows a full stop, as `101P` does where an amending act
+quotes a new section. So the `20L` of `a drum of 20L` isn't a label.
 
 **A reference** is read piece by piece:
 
@@ -103,9 +108,10 @@ them are plain numbers.
 Times seen covers every passing mark in the stored rows of the 36 files under
 "Elements considered". A citation word is counted where an enumerator comes right
 after it, and a joiner where it follows an enumerator or a closing bracket. The
-other pieces are counted wherever they stand. The pieces of a `citation` that holds
-an `intref` count twice. The citation words may be plural, except article, column,
-form, item and principle.
+other pieces are counted wherever they stand. A year in a title is 1900 to 2099, so
+a marked title such as `English Laws Act 1858` refuses its row. The pieces of a
+`citation` that holds an `intref` count twice. The citation words may be plural,
+except article, column, form, item and principle.
 
 - **An enumerator needs a citation word.** It passes only right after one, or
   after a joiner that follows an enumerator of the same list. It may have one or
@@ -115,7 +121,8 @@ form, item and principle.
   CB 24 (Disposal of timber) and CB 25`).
 - **A short citation word** (`s`, `cl`, `r` and the like) counts only after a blank,
   after an opening round bracket or at the start of a line, and never after an
-  apostrophe. So the `s` of `the partner’s 65 shares` or `the 90s` opens no list.
+  apostrophe, even with blanks between the two. So the `s` of `the partner’s 65
+  shares` or `the 90s` opens no list.
 - **After an enumerator** only a joiner, a bracket, `of`, `in`, `respectively`,
   `for the purposes of`, `.`, `:` or `;` may follow. `section 5 people` fails.
 - **The line may open the list or the title.** In `sections 65, 72 and 80` a mark
@@ -129,18 +136,21 @@ form, item and principle.
 of a value. It refuses the row when the marked number belongs to one of these:
 
 - a number after `$`, `£`, `€` or `¢`, with the thousands and the two-digit cents
-  that go on after it, even when a blank splits them (`$1,` and a marked `500`)
+  that go on after it, even when blanks split them (`$1,` and a marked `500`)
 - a number or a range before one of these signs, `%` or `½`
 - a number that goes on past the mark (`1,000`, `1 000`, `1 .5`, `1/2`, `5:30`,
   `1/4/2020`, `1-4-2020`), or an ordinal (`1st`)
 - a number or a range before a unit, with at most one word between them: per,
-  percent, cent, dollar, pound, point, hundred, thousand, million, billion, times,
+  percent, cent, dollar, pound, point, hundred, thousand, million, billion, trillion, times,
   second, minute, hour, day, week, fortnight, month, quarter, year, metre,
   kilometre, litre, kilolitre, gram, kilogram, hectare or tonne
 - a month beside a number or after a range, in full or short, in any letter case
   (`may` in small letters only when a number follows)
-- `age`, `ages`, `aged` or `age of` before a number, or a number before `or` or
-  `and` and one of more, less, fewer, over, older, younger, above, below
+- `age`, `ages` or `aged` before a number, which may stand in round brackets, with
+  only these words between them: of, at, about, from, between, over, under, above,
+  below, no, not, more, less, than, least, most
+- a number before `or` or `and` and one of more, less, fewer, over, older, younger,
+  above, below
 
 A range is two numbers joined by an en dash, a hyphen, `to`, `or` or `and`. Either
 number may stand in round brackets. The second may have thousands, a decimal part, a
@@ -153,22 +163,25 @@ they end the number, unless a currency sign stands before it: `1, 000` reads as 
 list. Before a closing bracket they mean that the bracket belongs to the words around
 the number, as in `(under section 45 ) each year`.
 
-Number words are nil, zero to nineteen, the tens, hundred to billion, dozen, half,
+Number words are nil, zero to nineteen, the tens, hundred to trillion, dozen, half,
 third, quarter, the ordinals, once and twice.
 
 ### What the rule costs
 
-It refuses 52 of the 10,370 stored rows that have text (0.5%): 50 for a reference
-and 2 for a label. The rows hold these marks:
+It refuses 64 of the 10,370 stored rows that have text (0.6%): 50 for a reference
+and 14 for a label. The rows hold these marks:
 
 - **13 schedules that list bare section numbers**, most of them comparison tables,
   such as Schedule 52 of the Income Tax Act 2007 and Schedule 12 of the Social
-  Security Act 2018. They hold 15,159 of the 15,227 refused marks.
+  Security Act 2018. They hold 15,159 of the 15,242 refused marks.
 - **19 amending instructions** with a bare number (`replace EX 43 with EX 43B`).
 - **13 other rows** with a bare or unusual reference or label, such as `applying
   EX 21E`.
 - **4 rows with a date, a period or a number word in a cited title**, one of them
   the definitions section of the Income Tax Act 2007.
+- **12 rows whose label follows words on its line**, 11 of them with letters, such as
+  `Definition of items in formula 3C`. These are real labels. The words before them
+  can't be told from `a drum of 20L`.
 - **3 rows with a marked value:** `1 April 2020`, `1 December 2020` and
   `next 40 years`.
 
@@ -186,8 +199,10 @@ and 2 for a label. The rows hold these marks:
   positions.
 - Rule 5 reads the form of the text, so it can't tell these values from an
   enumerator:
-  - a label that is only a number and stands for a quantity, such as a formula
-    term `40` or `1.5`, unless its line goes on in small letters
+  - a label that opens its line and stands for a quantity, such as a formula term
+    `40` or `1.5`, or `20L`, unless its line goes on in small letters
+  - a label that closes its line, is a plain number and stands for a quantity, unless
+    the words before it have one of the forms above
   - a marked number that goes on with a list of references but counts something,
     such as the `100` in "under section 5 or 100 employees", unless the line
     around it has one of the forms above; the `1` in "under section 5 or 1, 2 or 3

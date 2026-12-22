@@ -637,6 +637,8 @@ NOT_CONTINUED = [
     "the cardholder\u2019\ufeffs <citation>9</citation> digit number",
     "the cardholder'<text>s</text> <citation>9</citation> digit number",
     "the partner\u2019<citation>s 65</citation> shares",
+    "the partner\u2019<text>\ufeffs</text> <citation>65</citation> shares",
+    "the partner\u2019\ufeff<citation>s 65</citation> shares",
     "in the 90s <citation>65</citation> people",
     # A mark may not begin inside a number.
     "under section YA <citation>1</citation>",
@@ -664,11 +666,12 @@ NUMBER_WORDS = [
     "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth",
     "eighteenth", "nineteenth", "twentieth", "thirtieth", "fortieth", "fiftieth", "sixtieth",
     "seventieth", "eightieth", "ninetieth", "hundredth", "hundredths", "thousandth", "millionth",
-    "Zero", "FIFTY",
+    "billionth", "billionths", "trillion", "trillions", "trillionth", "Zero", "FIFTY",
 ]  # fmt: skip
 UNITS = [
     "per", "per cent", "percent", "cent", "cents", "dollar", "dollars", "pound", "pounds", "point",
-    "points", "hundred", "thousand", "million", "billion", "times", "second", "seconds", "minute",
+    "points", "hundred", "thousand", "million", "billion", "trillion", "times", "second", "seconds",
+    "minute",
     "minutes", "hour", "hours", "day", "days", "week", "weeks", "fortnight", "fortnights", "month",
     "months", "quarter", "quarters", "year", "years", "metre", "metres", "kilometre", "kilometres",
     "litre", "litres", "kilolitres", "gram", "grams", "kilogram", "kilograms", "hectare",
@@ -677,7 +680,7 @@ UNITS = [
 MONTHS = [
     "January", "February", "March", "April", "May", "June", "July", "August", "September",
     "October", "November", "December", "Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep",
-    "Sept", "Oct", "Nov", "Dec", "MAY", "APRIL", "april",
+    "Sept", "Oct", "Nov", "Dec", "MAY", "MaY", "mAY", "APRIL", "april",
 ]  # fmt: skip
 LABELS = [
     "1", "65", "300", "2A", "1AAB", "2ABCD", "DI 9", "EX 99B", "9.", "7.1", "2.1.7", "12.10",
@@ -690,7 +693,7 @@ NOT_LABELS = [
     "next 40 years", "40 years", "$40", "\u00a240", "40%", "5 per cent", "26 weeks", "1.5 times",
     "3 or more", "age 65", "Age 65", "aged 65", "week 26", "Day 28", "1,000", "2,697.43",
     "April 2026", "April 20", "1 April", "2026", "1.4.2020", "1.4.20", "1/2", "1/4/2020",
-    "1-4-2020", "\u00bd", "1\u00bd", "0", "0.5", "5c", "5ABCDE", "RMA 2", "Schedule 3", "1(a)",
+    "1-4-2020", "\u00bd", "1\u00bd", "0", "0.5", "5c", "5.30PM", "2.5L", "5ABCDE", "RMA 2", "Schedule 3", "1(a)",
     "1 2", "B. (1)", "1; 2", "next forty years", "Twenty weeks", "one-half per cent",
     "First Schedule",
 ]  # fmt: skip
@@ -701,6 +704,8 @@ LABEL_PARTS = [
     "pays $1,<label>500</label>",
     "pays $1,000,<label>500</label>",
     "pays $1.<label>50</label>",
+    "pays $1.\ufeff<label>50</label>",
+    "pays $ ( <label>50</label>",
     "pays $<label>(500)</label>",
     "from April <label>5</label>",
     "from APRIL <label>5</label>",
@@ -710,12 +715,45 @@ LABEL_PARTS = [
     "at ages <label>65</label>",
     "aged <label>65</label>",
     "at the age of <label>65</label>",
+    "at age <label>(65)</label>",
+    "aged <label>(65)</label>",
+    "aged about <label>65</label>",
+    "aged between <label>65</label>",
+    "aged at least <label>65</label>",
+    "aged not less than <label>65</label>",
     # A label never goes on in the middle of a sentence.
+    "<label>3</label> children",
     "for <label>3</label> children",
     "for <label>28</label> consecutive working days",
     "at <label>65</label> or under",
     "for <label>5</label> (five) people",
     "for <label>5</label> 2 rates",
+]
+OUT_OF_PLACE = [
+    # A label opens its line or cell, or closes its line. One that closes the line
+    # is a plain number or follows a full stop.
+    "a drum of <label>20L</label>",
+    "a drum of <label>20L</label> The drum",
+    "a plant of <label>10MW</label>",
+    "a supply at <label>230V</label> The supply",
+    "at <label>5.30PM</label>",
+    "a drum of <label>(20L)</label>",
+    "a drum of <label>1.5</label>",
+    "a drum, <label>20L</label>",
+    "a rate of <label>5</label> The rate",
+    "the income exceeds $200. <label>120</label> If",
+    "the drum is full. <label>20L</label> The drum",
+]
+IN_PLACE = [
+    ("<label>101P</label>", "101P"),
+    ("<label>101P</label> The rate", "101P"),
+    ("<para>The rate ends.</para><label>101P</label> The rate", "101P"),
+    ("<para>The rate ends</para>\u201c<label>101P</label> The rate", "101P"),
+    ("<para>The rate ends</para>\ufeff<label>101P</label>", "101P"),
+    ("the Commissioner calculates. <label>101P</label>", "101P"),
+    ("the Commissioner calculates. \u201c<label>101P</label>", "101P"),
+    ("Definition of items in formula <label>4</label>", "4"),
+    ("Definition of items in formula <label>(4)</label>", "(4)"),
 ]
 PARTS = [
     # What stands after the mark <m> makes it part of an amount, an age, a period or
@@ -826,9 +864,9 @@ LEFT_ALONE = [
     ("section <citation>6</citation> or 7", "6"),
     ("the wage <label>7</label>", "7"),
     ("the package <label>8</label>", "8"),
-    ("the income is less $1,386.71. <label>5</label> If", "5"),
-    ("the income exceeds $200. <label>120</label> If", "120"),
-    ("the rates are $5, <label>10</label> If", "10"),
+    ("the income is less $1,386.71. <label>5</label>", "5"),
+    ("<para>the income exceeds $200</para><label>120</label> If", "120"),
+    ("the rates are $5, <label>10</label>", "10"),
     ("the Example Act <citation>1989</citation> or 100% of the shares", "1989"),
     ("the Trojan <label>5</label>", "5"),
     ("section <citation>5</citation> or overtime", "5"),
@@ -880,14 +918,14 @@ def test_a_unit_in_a_numbered_reference_or_after_a_mark_refuses_the_row(unit):
     reason = "reference_is_not_a_citation"
     assert _refused(f"the <citation>section 5 (each {unit})</citation> applies") == reason
     assert _refused(f"within section <citation>28</citation> {unit}") == reason
-    label = f"within <label>28</label> {unit.capitalize()}"
+    label = f"<label>28</label> {unit.capitalize()}"
     assert _refused(label) == "label_is_not_an_enumerator"
 
 
 @pytest.mark.parametrize("month", MONTHS)
 def test_a_month_beside_a_marked_number_refuses_the_row(month):
     reason = "label_is_not_an_enumerator"
-    assert _refused(f"from <label>1</label> {month} each year") == reason
+    assert _refused(f"<label>1</label> {month} each year") == reason
     assert _refused(f"from {month} <label>1</label>") == reason
     assert _refused(f"from section <citation>1</citation> {month} 2020") == (
         "reference_is_not_a_citation"
@@ -913,14 +951,48 @@ def test_a_label_that_may_state_a_quantity_refuses_the_row(label):
     )
 
 
-@pytest.mark.parametrize("fragment", LABEL_PARTS)
-def test_a_label_on_part_of_a_value_refuses_the_row(fragment):
+@pytest.mark.parametrize("fragment", LABEL_PARTS + OUT_OF_PLACE)
+def test_a_label_on_part_of_a_value_or_inside_a_sentence_refuses_the_row(fragment):
     assert _refused(fragment) == "label_is_not_an_enumerator"
+
+
+@pytest.mark.parametrize(("fragment", "marked"), IN_PLACE)
+def test_a_label_passes_where_the_publisher_prints_one(fragment, marked):
+    # Tax Administration Act 1994, s 101P is quoted with its label after the end of
+    # the line before, and Income Tax Act 2007 subheadings have no full stop.
+    _, spans = _read(f"<text>{fragment}</text>")
+    assert [text for _, text in spans] == [marked]
+
+
+def test_a_label_may_open_a_table_cell():
+    body, spans = _read(
+        "<table><tbody><row><entry>Rate</entry><entry><label>101P</label> The rate</entry></row>"
+        "</tbody></table>"
+    )
+    assert body == "Rate | 101P The rate"
+    assert spans == [("label", "101P")]
+
+
+@pytest.mark.parametrize(
+    ("fragment", "reason"),
+    [
+        (
+            "<citation>Taxation (<citation>Budget 2019</citation>) Act 2019</citation>",
+            "reference_is_not_a_citation",
+        ),
+        ("<label>Part <label>5c</label> and 2</label>", "label_is_not_an_enumerator"),
+        ("<label>Part <label>1</label> and 2</label>", "label_is_not_an_enumerator"),
+    ],
+)
+def test_a_mark_inside_one_of_its_kind_needs_its_own_proof(fragment, reason):
+    """The inner mark gives no span of its own, and still may not state a quantity."""
+    assert _refused(fragment) == reason
 
 
 @pytest.mark.parametrize("fragment", PARTS)
 def test_a_mark_that_a_value_goes_on_after_refuses_the_row(fragment):
-    label = fragment.replace("m>", "label>")
+    # The label opens its line, so what follows it is all that can refuse the row.
+    label = fragment[fragment.index("<m>") :].replace("m>", "label>")
     section = fragment.replace("<m>", "section <citation>").replace("</m>", "</citation>")
     assert _refused(label) == "label_is_not_an_enumerator"
     assert _refused(section) == "reference_is_not_a_citation"
@@ -972,7 +1044,7 @@ def test_a_long_line_is_read_in_linear_time(piece, end, count, kind):
     A section number and a numbered label both pass, so the line is read to its end.
     """
     filler = piece * count
-    before = f"{filler}{end} section "
+    before = f"{filler}{end} section " if kind == "citation" else ""  # A label opens its line.
     body = f"{before}5 A {end}{filler}"
     start = len(before)
     for mark in (
@@ -1188,6 +1260,33 @@ def test_the_body_builders_have_no_depth_limit():
         assert publisher_spans_metadata(rendered, rendered.text) == {
             "publisher_spans": [[0, 1, "label"], [8, 17, "citation"]]
         }
+
+
+def test_marks_inside_marks_are_placed_once_each(monkeypatch):
+    """Moving every inner mark again at each level would take 2,000 times 2,000 steps."""
+    depth = 2_000
+    made = 0
+    make = NZPublisherMark.__init__
+
+    def counted(self, *args, **kwargs):
+        nonlocal made
+        made += 1
+        make(self, *args, **kwargs)
+
+    monkeypatch.setattr(NZPublisherMark, "__init__", counted)
+    kinds = ["citation", "extref", "intref", "leg-title"]
+    tags = [kinds[level % len(kinds)] for level in range(depth)]
+    opened = "".join(f"<{tag}>" for tag in tags)
+    closed = "".join(f"</{tag}>" for tag in reversed(tags))
+    rendered = render_nz_pco_marked_text(
+        ET.fromstring(f"<text>under {opened}section 5{closed} it may</text>")
+    )
+    assert {(mark.start, mark.end) for mark in rendered.marks} == {(6, 15)}
+    assert Counter(mark.kind for mark in rendered.marks) == Counter(tags)
+    assert made <= 4 * depth
+    assert publisher_spans_metadata(rendered, rendered.text) == {
+        "publisher_spans": [[6, 15, kind] for kind in kinds]
+    }
 
 
 def test_a_definition_of_many_pieces_keeps_every_position():

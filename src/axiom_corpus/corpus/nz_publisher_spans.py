@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from bisect import bisect_left, bisect_right
+from collections import Counter
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
@@ -34,21 +35,22 @@ PUBLISHER_SPANS_REFUSED_KEY = "publisher_spans_refused"
 _NUMBER_WORD = (
     r"nil|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|"
     r"(?:thir|four|fif|six|seven|eigh|nine)teen|(?:twen|thir|for|fif|six|seven|eigh|nine)ty|"
-    r"(?:hundred|thousand|million|billion|dozen)s?|once|twice|"
+    r"(?:hundred|thousand|million|billion|trillion|dozen)s?|once|twice|"
     r"half|halves|(?:quarter|third)s?|first|second|"
     r"(?:(?:four|fif|six|seven|eigh|nine)(?:teen)?|nin|ten|eleven|twelf|thirteen|"
-    r"(?:twent|thirt|fort|fift|sixt|sevent|eight|ninet)ie|hundred|thousand|million)ths?"
+    r"(?:twent|thirt|fort|fift|sixt|sevent|eight|ninet)ie|hundred|thousand|(?:m|b|tr)illion)ths?"
 )
 _UNIT = (
-    r"per|percent|cents?|dollars?|pounds?|points?|hundred|thousand|million|billion|times|"
+    r"per|percent|cents?|dollars?|pounds?|points?|hundred|thousand|million|billion|trillion|times|"
     r"(?:second|minute|hour|day|week|fortnight|month|quarter|year)s?|"
     r"(?:(?:kilo)?(?:met|lit)re|(?:kilo)?gram|hectare|tonne)s?"
 )
 _MAY_STATE_A_QUANTITY = re.compile(rf"(?i)[\d$%½]|\b(?:{_NUMBER_WORD})\b")
 _QUANTITY_WORD = re.compile(rf"(?i)\b(?:{_NUMBER_WORD}|{_UNIT})\b")
 
-# ``65``, ``2A``, ``8.5``. A year, a leading zero or a small letter isn't an enumerator.
-_NUMBER = r"[1-9]\d{0,2}(?:\.[1-9]\d?|(?:\.[1-9]){2})?[A-Z]{0,4}(?!\.\d)"
+# ``65``, ``2A``, ``8.5``. A year, a leading zero or a small letter isn't an enumerator,
+# and neither is a decimal with letters, such as ``5.30PM``.
+_NUMBER = r"[1-9]\d{0,2}(?:\.[1-9]\d?|(?:\.[1-9]){2}|[A-Z]{1,4})?(?!\.\d)"
 _LABEL_NUMBER = rf"“?(?:[A-Z]{{2}} )?\(?{_NUMBER}\)?\.?"
 _LABEL = re.compile(
     rf"(?:(?:Article|Part) )?{_LABEL_NUMBER}"
@@ -56,9 +58,11 @@ _LABEL = re.compile(
 )
 
 # The pieces of a reference. At each place the first form that fits is taken. The
-# ``s`` of ``the partner’s 65`` or ``the 90s`` isn't short for section.
+# ``s`` of ``the partner’s 65`` or ``the 90s`` isn't short for section. The rendering
+# can put blanks between an apostrophe and its ``s``, so ``_Lines`` closes that gap.
 _YEAR = r"(?:19|20)\d\d"
-_ABBREVIATION = r"(?<![^\s(])(?<!['’]\ )(?:ss?|cls?|regs?|r)"
+_ABBREVIATION = r"(?<![^\s(])(?:ss?|cls?|regs?|r)"
+_SPLIT_POSSESSIVE = re.compile(r"(?<=['’]) +(?=(?:ss?|cls?|regs?|r)\b)")
 _PIECE = re.compile(
     rf"""
     (?P<title>(?:Act\ {_YEAR}\ Amendment\ )?
@@ -86,7 +90,7 @@ _PIECE = re.compile(
 # first number of a range (``1 to 2.5``). A year starts no range before a sign, as in
 # ``the Example Act 1989 or 100% of the shares``.
 _MONTH = (
-    r"(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|(?-i:May|MAY)|June?|July?|"
+    r"(?:(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|(?!(?-i:may))May|June?|July?|"
     r"Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\b|may(?=\ *\d))"
 )
 _RANGE = (
@@ -95,7 +99,7 @@ _RANGE = (
 )
 _AMOUNT_OR_DATE = re.compile(
     rf"""(?i)(?=(
-    \$\ *\(?\d+(?:\ *,\ *\d{{3}})*(?:\.\ \d\d(?!\d))?
+    \$\ *\(?\ *\d+(?:\ *,\ *\d{{3}})*(?:\ *\.\ *\d\d(?!\d))?
     |(?:\d\)?|\d(?<!\d{{4}})\)?{_RANGE})\ *[$%½]
     |\d(?:\ *,|\ +)\d{{3}}(?!\d)
     |\d\ +\.\d
@@ -105,7 +109,8 @@ _AMOUNT_OR_DATE = re.compile(
     |\d\)?{_RANGE}[\ -]*(?:[^\W\d_]{{1,20}}[\ -]+)?(?:{_UNIT})\b
     |\d\)?{_RANGE}\ *{_MONTH}
     |\b{_MONTH}\.?\ *\d{{1,3}}
-    |\bage[ds]?(?:\ +of)?\ +\d{{1,3}}
+    |\bage[ds]?(?:\ +(?:of|at|about|from|between|over|under|above|below|not?|more|less|than|least
+      |most))*\ *\(?\ *\d{{1,3}}
     |\d\)?\ *(?:or|and)\ +(?:more|less|fewer|over|older|younger|above|below)\b
     ))""",
     re.VERBOSE,
@@ -141,6 +146,7 @@ def _confirmed_spans(rendered: NZRenderedText | None, body: str) -> list[list[in
     lines = _Lines(body)
     spans: list[list[int | str]] = []
     enclosing: list[NZPublisherMark] = []
+    enclosing_kinds: Counter[str] = Counter()
     for mark in sorted(rendered.marks, key=lambda mark: (mark.start, -mark.end)):
         if (
             mark.kind not in NZ_PUBLISHER_MARK_TAGS
@@ -149,14 +155,15 @@ def _confirmed_spans(rendered: NZRenderedText | None, body: str) -> list[list[in
         ):
             raise _RefusedError("positions_not_confirmed")
         while enclosing and enclosing[-1].end <= mark.start:
-            enclosing.pop()
+            enclosing_kinds[enclosing.pop().kind] -= 1
         if enclosing and mark.end > enclosing[-1].end:
             raise _RefusedError("positions_not_confirmed")
         _refuse_unproven_mark(mark, lines)
         # An element inside one of its own kind adds nothing the outer span lacks.
-        if all(outer.kind != mark.kind for outer in enclosing):
+        if not enclosing_kinds[mark.kind]:
             spans.append([mark.start, mark.end, mark.kind])
         enclosing.append(mark)
+        enclosing_kinds[mark.kind] += 1
     return sorted(spans)
 
 
@@ -172,6 +179,7 @@ def _refuse_unproven_mark(mark: NZPublisherMark, lines: _Lines) -> None:
         if (
             not _LABEL.fullmatch(text)
             or not (after == "" or after.isupper())  # ``3 children`` counts; ``3 The rate`` labels.
+            or not lines.hold_a_label(mark)
             or lines.state_an_amount_or_date(mark)
         ):
             raise _RefusedError("label_is_not_an_enumerator")
@@ -227,7 +235,8 @@ class _Lines:
     """The lines of a body, read once each and only when a mark needs them."""
 
     def __init__(self, body: str) -> None:
-        self.plain = _UNUSUAL.sub(_plain_sign, body)
+        plain = _UNUSUAL.sub(_plain_sign, body)
+        self.plain = _SPLIT_POSSESSIVE.sub(lambda gap: "’" * len(gap.group()), plain)
         self._starts = [0, *(found.end() for found in re.finditer("\n", body))]
         self._pieces: dict[int, list[tuple[int, int, str, str]]] = {}
         self._scanned: set[int] = set()
@@ -243,6 +252,22 @@ class _Lines:
         while self.plain[end : end + 1] == " ":
             end += 1
         return self.plain[end : end + 1].strip("\n")
+
+    def hold_a_label(self, mark: NZPublisherMark) -> bool:
+        """Whether the mark stands where a label does, and not inside a sentence.
+
+        A label opens its line or its table cell. It may also close a line, after a
+        subheading without a full stop or after the end of a sentence. ``20L`` after
+        words may be a measurement, so only a plain number may follow a subheading.
+        """
+        place = mark.start
+        while place and self.plain[place - 1] in ' “"':
+            place -= 1
+        before = self.plain[place - 1 : place] if place else ""
+        if before in {"", "\n", "|"}:
+            return True
+        closes_a_line = not self.next_character(mark)
+        return closes_a_line and (before == "." or mark.text.strip("()").isdecimal())
 
     def _pieces_of(self, number: int) -> list[tuple[int, int, str, str]]:
         """A line's pieces: start, end, kind, and what a reader has just taken after it."""

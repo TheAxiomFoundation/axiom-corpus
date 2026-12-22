@@ -118,6 +118,36 @@ class NZRenderedText:
     positions_hold: bool = True
 
 
+@dataclass(frozen=True, slots=True)
+class _MovedMarks:
+    """The marks of a child, with the distance its text moved.
+
+    Each move is added up once, in ``_placed_marks``. Moving every mark at every
+    level took time in proportion to the square of the depth.
+    """
+
+    distance: int
+    marks: list[NZPublisherMark | _MovedMarks]
+    on_one_line: bool = False
+
+
+def _placed_marks(marks: list[NZPublisherMark | _MovedMarks]) -> Iterator[NZPublisherMark]:
+    """Yield the marks at their final places, in the order they were made."""
+    open_groups = [(0, False, iter(marks))]
+    while open_groups:
+        distance, on_one_line, group = open_groups[-1]
+        item = next(group, None)
+        if item is None:
+            open_groups.pop()
+        elif isinstance(item, _MovedMarks):
+            open_groups.append(
+                (distance + item.distance, on_one_line or item.on_one_line, iter(item.marks))
+            )
+        else:
+            text = item.text.replace("\n", " ") if on_one_line else item.text
+            yield replace(item.moved(distance), text=text)
+
+
 class NZTextBuilder:
     """Joins rendered pieces with one separator, moving each piece's marks with it."""
 
@@ -245,7 +275,7 @@ def render_nz_pco_marked_text(
     def clean(value: str | None) -> str:
         return " ".join((value or "").split())
 
-    def settled(after: str, before: str, marks: list[NZPublisherMark]) -> str:
+    def settled(after: str, before: str, marks: list[NZPublisherMark | _MovedMarks]) -> str:
         """Return the normalized text; it must not have moved text already marked."""
         nonlocal positions_hold
         if marks and after != before:
@@ -253,10 +283,10 @@ def render_nz_pco_marked_text(
         return after
 
     def join(
-        parts: list[tuple[str, bool, list[NZPublisherMark]]],
-    ) -> tuple[str, list[NZPublisherMark]]:
+        parts: list[tuple[str, bool, list[NZPublisherMark | _MovedMarks]]],
+    ) -> tuple[str, list[NZPublisherMark | _MovedMarks]]:
         output = ""
-        marks: list[NZPublisherMark] = []
+        marks: list[NZPublisherMark | _MovedMarks] = []
         prior_block = False
         for value, is_block, value_marks in parts:
             value = settled(value.strip(), value, value_marks)
@@ -267,7 +297,8 @@ def render_nz_pco_marked_text(
                 if output.rsplit("\n", 1)[-1].strip().startswith("(") and is_block:
                     separator = " "
                 output += separator
-            marks.extend(mark.moved(len(output)) for mark in value_marks)
+            if value_marks:
+                marks.append(_MovedMarks(len(output), value_marks))
             output += value
             prior_block = is_block
         text = "\n".join(
@@ -278,7 +309,9 @@ def render_nz_pco_marked_text(
     def render(
         node: ET.Element,
     ) -> Generator[
-        ET.Element, tuple[str, list[NZPublisherMark]], tuple[str, list[NZPublisherMark]]
+        ET.Element,
+        tuple[str, list[NZPublisherMark | _MovedMarks]],
+        tuple[str, list[NZPublisherMark | _MovedMarks]],
     ]:
         if node in excluded_elements or node.tag in skipped_tags:
             return "", []
@@ -287,7 +320,7 @@ def render_nz_pco_marked_text(
         if node.tag == "row":
             cells = [child for child in node if child.tag == "entry"] or list(node)
             row_text = ""
-            row_marks: list[NZPublisherMark] = []
+            row_marks: list[NZPublisherMark | _MovedMarks] = []
             for cell in cells:
                 cell_text, cell_marks = yield cell
                 # A cell prints on one line, so each line break becomes one space.
@@ -296,17 +329,12 @@ def render_nz_pco_marked_text(
                 if rendered_cell:
                     if row_text:
                         row_text += " | "
-                    row_marks.extend(
-                        replace(
-                            mark.moved(len(row_text)),
-                            text=mark.text.replace("\n", " "),
-                        )
-                        for mark in cell_marks
-                    )
+                    if cell_marks:
+                        row_marks.append(_MovedMarks(len(row_text), cell_marks, on_one_line=True))
                     row_text += rendered_cell
             return row_text, row_marks
 
-        parts: list[tuple[str, bool, list[NZPublisherMark]]] = []
+        parts: list[tuple[str, bool, list[NZPublisherMark | _MovedMarks]]] = []
         if value := clean(node.text):
             parts.append((value, False, []))
         for child in node:
@@ -322,7 +350,7 @@ def render_nz_pco_marked_text(
 
     rendered, marks = walk_nz_pco_tree(render, element)
     text = settled(rendered.strip(), rendered, marks)
-    return NZRenderedText(text, tuple(marks), positions_hold)
+    return NZRenderedText(text, tuple(_placed_marks(marks)), positions_hold)
 
 
 @dataclass
