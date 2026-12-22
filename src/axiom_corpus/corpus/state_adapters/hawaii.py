@@ -1523,7 +1523,11 @@ def _repair_split_section_suffix(
         return normalized_section, heading
     suffix = normalized_fallback.removeprefix(normalized_section)
     if not suffix:
-        return normalized_section, heading
+        # A decimal after a blank belongs to the number, so this is another section.
+        longer = re.match(r"\.\s*(\d+)", heading.lstrip())
+        if longer is None:
+            return normalized_section, heading
+        return f"{normalized_section}.{longer[1]}", heading.lstrip()[longer.end() :].strip()
     # Blanks can stand inside the suffix. More digits mean another section.
     split = re.match(
         r"\s*".join(map(re.escape, suffix)) + r"(?!\s*\.?\d)",

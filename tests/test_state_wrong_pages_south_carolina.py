@@ -136,6 +136,9 @@ def test_page_without_a_chapter(tmp_path, page, name):
         "<p>We're sorry. Please try again later.</p>",
         "<div>CHAPTER 6</div><div>Old Act</div>Editor's Note<br />Service Unavailable",
         "<b>CHAPTER 6</b><br />Old Act<br />Service Unavailable",
+        "<div>CHAPTER 6</div><div>Old Act</div><p>The server is temporarily unable to service your"
+        " request due to maintenance downtime or capacity problems. Please try again later.</p>",
+        "<div>CHAPTER 6</div><div>Old Act</div><p>No server is available to handle this request.</p>",
         "<b>CHAPTER 6</b><br />Old Act",
         # Neither are a section's bare number and the text of another chapter.
         "<div>CHAPTER 6</div><div>Old Act</div><b>SECTION 12-6-10.</b><br />Service Unavailable",
@@ -591,6 +594,24 @@ def test_section_with_articles_of_its_own():
     ]
     assert first.article is None
     assert (second.article, second.article_heading) == ("3", "Taxes")
+
+
+def test_list_of_sections_in_the_law_is_text():
+    # In mixed case and above the history line, the words of a joint heading are the law's.
+    law = (
+        "<b>SECTION 12-6-10.</b> Repeals.<br />ARTICLE I.<br />The following are repealed:<br />"
+        "Sections 12-7-10 and 12-7-20.<br />The rest remains in force.<br />"
+        "HISTORY: 1995 Act No. 76.<br />"
+    )
+    first, second = parse_south_carolina_chapter_html(_page(law + ACTIVE), title=12, chapter=6)
+    assert first.body.splitlines() == [
+        "ARTICLE I.",
+        "The following are repealed:",
+        "Sections 12-7-10 and 12-7-20.",
+        "The rest remains in force.",
+        "HISTORY: 1995 Act No. 76.",
+    ]
+    assert second.section == "12-6-20"
 
 
 def test_section_number_without_text(tmp_path):

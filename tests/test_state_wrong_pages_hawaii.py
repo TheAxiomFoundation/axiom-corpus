@@ -545,6 +545,7 @@ def test_long_heading_is_read_in_linear_time(heading):
     ("heading", "section"),
     [
         ("<b>&sect;235-55</b><b>.7</b><b>7 Other section.</b>", "235-55.76"),
+        ("<b>&sect;235-55 .76 Other section.</b>", "235-55"),
         ("<b>&sect;235-55 .75 Other section.</b>", "235-55.7"),
         ("<b>&sect;235-55 .7</b><b>6 Other section.</b>", "235-55.7"),
         ("<b>&sect;235-55.7</b><b>6 Other section.</b>", "235-55.7"),

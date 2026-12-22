@@ -279,7 +279,9 @@ only on a page with nothing else.
 heading, joint section heading, chapter, article or part caption, or the site's
 footer. Its text, history and status are read from there alone. The history line
 comes last in a section, so a caption with that line still to come belongs to
-the section. An interstate compact prints its own articles that way. A note for a
+the section. An interstate compact prints its own articles that way. For the same
+reason, a line such as “Sections 12-7-10 and 12-7-20.” above the history line is
+text. In capitals it is a joint heading anywhere. A note for a
 range of sections is no section's text and is not stored when the chapter has
 sections. After the history line, a line in a note that looks like a caption
 also ends the section.

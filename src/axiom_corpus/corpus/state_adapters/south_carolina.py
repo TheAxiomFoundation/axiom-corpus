@@ -754,7 +754,9 @@ _OUTAGE_RE = re.compile(
     r"|\b(?:service|temporarily|currently) (?:unavailable|down|offline|out of service)\b"
     r"|\b(?:page|server|service|site|system|website) is (?:down|offline|unavailable)\b"
     r"|\b(?:internal server error|bad gateway|gateway time-?out|error (?:404|50[0-4]))\b"
-    r"|\b(?:error (?:has )?occurred|page (?:was )?not found|technical difficulties)\b",
+    r"|\b(?:error (?:has )?occurred|page (?:was )?not found|technical difficulties)\b"
+    r"|\bunable to (?:service|handle|process|complete) (?:your|this|the) request\b"
+    r"|\bno server is available\b",
     re.I,
 )
 _NOTICE_REST_RE = re.compile(
@@ -903,7 +905,7 @@ def _read_sc_lines(
     history_ahead = [False] * len(lines)
     ahead = False
     for index in range(len(lines) - 1, -1, -1):
-        if _SECTION_RE.match(lines[index]) or _SECTIONS_RE.match(lines[index]):
+        if _SECTION_RE.match(lines[index]) or _is_joint_heading(lines[index], ended=False):
             ahead = False
         ahead = ahead or _is_history(lines[index])
         history_ahead[index] = ahead
@@ -919,7 +921,7 @@ def _read_sc_lines(
             sections.append(section)
             division = article = None
             continue
-        joint = _SECTIONS_RE.match(line)
+        joint = _is_joint_heading(line, ended=section is None or section.ended)
         heading = None if joint else _sc_division(line)
         footer = _footer_noise(line)
         if section is not None:
@@ -938,9 +940,17 @@ def _read_sc_lines(
         elif footer:
             division = None
         elif division is not None:
-            division.has_text |= bool(joint)
+            division.has_text |= joint
             division.read(line)
     return divisions, sections
+
+
+def _is_joint_heading(line: str, *, ended: bool) -> bool:
+    """Whether a line is a heading for several sections, such as "SECTIONS 12-6-12 to 12-6-18."
+
+    In mixed case, the same words can be a list in the law of a section that has not ended.
+    """
+    return bool(_SECTIONS_RE.match(line)) and (ended or line.startswith("SECTIONS"))
 
 
 def _is_history(line: str) -> bool:
