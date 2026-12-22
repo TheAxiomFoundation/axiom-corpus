@@ -1200,12 +1200,13 @@ def _openleg_document_result(data: bytes) -> dict[str, Any] | None:
 
 
 def _openleg_answers(data: bytes, location_id: str) -> bool:
-    """Whether a saved response names exactly this location."""
+    """Whether a saved response names this location. Only the letter case can differ."""
     try:
         doc = _openleg_document_result(data)
     except ValueError:
         return False
-    return doc is not None and doc.get("locationId") == location_id
+    answered = doc.get("locationId") if doc is not None else None
+    return isinstance(answered, str) and answered.casefold() == location_id.casefold()
 
 
 def _hashlib_sha256(text: str) -> str:

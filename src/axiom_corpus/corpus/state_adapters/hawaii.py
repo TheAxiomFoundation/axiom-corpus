@@ -263,6 +263,11 @@ class _HawaiiFetcher:
         self._last_request_at = 0.0
         self._request_lock = Lock()
 
+    def discard(self, page: _HawaiiSource) -> None:
+        """Drop a page that became a gap from the download cache, so the next run fetches it again."""
+        if self.source_dir is None and self.download_dir is not None:
+            (self.download_dir / page.relative_path).unlink(missing_ok=True)
+
     def fetch_root_index(self) -> _HawaiiSource:
         relative_path = f"{HAWAII_ROOT_INDEX_SOURCE_FORMAT}/index.html"
         data = self._fetch(relative_path, self.base_url)
@@ -461,6 +466,7 @@ def extract_hawaii_revised_statutes(
         )
         if not chapter_directories:
             errors.append(f"volume {volume.number}: no chapters listed in volume directory")
+            fetcher.discard(volume_source)
             _append_inventory_gap(
                 seen, items, _resourced(_volume_inventory_item(volume), volume_recorded)
             )
@@ -551,6 +557,9 @@ def extract_hawaii_revised_statutes(
                 errors.append(
                     f"chapter {directory.chapter}: no section files listed in chapter directory"
                 )
+                # Either page can be the wrong one: the index says whether it is repealed.
+                fetcher.discard(chapter_directory_source)
+                fetcher.discard(chapter_index_source)
                 _append_inventory_gap(
                     seen,
                     items,
@@ -601,6 +610,7 @@ def extract_hawaii_revised_statutes(
                     )
                 except ValueError as exc:
                     errors.append(f"section {listing.fallback_section}: {exc}")
+                    fetcher.discard(source)
                     attempts.defer_gap(citation, (listing, source, chapter_directory_recorded))
                     continue
                 if section.citation_path in seen:
@@ -815,45 +825,13 @@ def parse_hawaii_section_page(
         raise ValueError("empty section page")
 
     section = listing.fallback_section.upper()
-    found = _find_section_heading(paragraphs, expected=section)
-    if found is None:
-        raise ValueError("missing section heading")
-    heading_index, prefix_section, prefix_heading, heading = found
-
+    found, first_index = _find_section_heading(paragraphs, expected=section)
+    heading, heading_index = found.heading, found.index
     part_heading = _part_heading_before(paragraphs[:heading_index])
-    body_lines: list[str] = []
-    source_history: list[str] = []
-    source_notes: list[str] = []
-    in_notes = False
-    for index, (tag, text) in enumerate(paragraphs[heading_index:]):
-        if index == 0:
-            text = _remove_heading_prefix(
-                text,
-                section=prefix_section,
-                heading=prefix_heading,
-            )
-        if not text:
-            continue
-        classes = set(tag.get("class", [])) if isinstance(tag, Tag) else set()
-        is_note_class = any(str(class_name).lower().startswith("xnotes") for class_name in classes)
-        if is_note_class or _NOTES_HEADING_RE.match(text):
-            in_notes = True
-            source_notes.append(text)
-            continue
-        if _POSSIBLE_HISTORY_RE.search(text):
-            source_history.append(text)
-            continue
-        if in_notes:
-            source_notes.append(text)
-        else:
-            body_lines.append(text)
-    body = _normalize_body("\n".join(body_lines))
-    body, inline_history = _pop_inline_history(body)
-    source_history.extend(inline_history)
-    if body is not None and re.match(r"^L\s+\d{4}\b", body):
-        source_history.append(body)
-        body = None
+    body, source_history, source_notes = _read_section_text(paragraphs[heading_index:], found)
     status = _section_status(heading, body, source_history, source_notes)
+    # An old notice above the heading is history. It says nothing about the status.
+    source_history = [text for _, text in paragraphs[first_index:heading_index]] + source_history
     references_to = tuple(
         _extract_references("\n".join([heading, body or "", *source_notes]))
     )
@@ -1263,57 +1241,102 @@ def _part_heading_before(paragraphs: list[tuple[Tag, str]]) -> str | None:
     return None
 
 
+@dataclass(frozen=True)
+class _NumberedLine:
+    """A line that reads as a section heading."""
+
+    index: int
+    printed_section: str
+    printed_heading: str
+    section: str
+    heading: str
+    covers: bool  # Whether its numbers can include the listed section.
+    bold: bool = False
+
+
 def _find_section_heading(
     paragraphs: list[tuple[Tag, str]],
     *,
     expected: str,
-) -> tuple[int, str, str, str] | None:
-    """Find the heading of the listed section: its index, printed number and texts.
+) -> tuple[_NumberedLine, int]:
+    """Find the listed section's heading, and the index of the first notice above it.
 
-    The publisher opens a section heading with a section sign, bold type or both.
-    A marked heading for other sections contradicts the listing. A numbered line
-    with neither mark may be a cross-reference, and below the chapter row of a
-    contents page it is an entry, so it contradicts nothing.
+    The publisher opens a section heading with a section sign, bold type or both. The
+    marked heading that names the listed section alone is the section's own, also below
+    a notice for a range of old sections. A numbered line with neither mark may be a
+    cross-reference, and below the chapter row of a contents page it is an entry, so it
+    contradicts nothing.
     """
-    unmarked_notice = None
+    marked: list[_NumberedLine] = []
+    unmarked: list[_NumberedLine] = []
     in_contents = False
     for index, (tag, text) in enumerate(paragraphs):
-        bold = tag.find("b")
-        bold_text = _clean_text(bold) if isinstance(bold, Tag) else ""
-        opening, bold_opening = text.lstrip("[ "), bold_text.lstrip("[ ")
-        marked = opening.startswith("\u00a7") or bool(
-            bold_opening and opening.startswith(bold_opening)
-        )
-        in_contents = in_contents or bool(marked and _CHAPTER_ROW_RE.match(opening))
-        if in_contents and not marked:
+        bold_runs = [_clean_text(bold) for bold in tag.find_all("b")]
+        opening = text.lstrip("[ ")
+        # The first bold run can hold no more than a space or a bracket.
+        bold_opening = next(filter(None, (run.lstrip("[ \u00a7") for run in bold_runs)), "")
+        is_bold = bool(bold_opening) and opening.lstrip("\u00a7 ").startswith(bold_opening)
+        is_marked = is_bold or opening.startswith("\u00a7")
+        in_contents = in_contents or bool(is_marked and _CHAPTER_ROW_RE.match(opening))
+        line = _read_numbered_line(index, (*bold_runs[:1], text), expected)
+        if line is None:
             continue
-        notice = other_section = None
-        # The whole line decides, since a bold run can stop inside the heading.
-        for candidate in filter(None, (bold_text, text)):
-            match = _match_section_heading(candidate)
-            if match is None:
-                continue
-            prefix_heading = _strip_terminal_period(match.group("heading"))
-            section, heading = _repair_split_section_suffix(
-                section=match.group("section"),
-                heading=prefix_heading,
-                fallback_section=expected,
+        # Below a bold heading, a line without bold type is text or a note.
+        if is_marked and (is_bold or not any(heading.bold for heading in marked)):
+            marked.append(replace(line, bold=is_bold))
+        elif line.covers and not (marked or in_contents):
+            unmarked.append(line)
+
+    own = next((line for line in unmarked if line.section == expected), None)
+    joint: _NumberedLine | None = None
+    joint_has_text = False
+    own_is_bold = any(line.bold and line.section == expected for line in marked)
+    ends = [*(line.index for line in marked), len(paragraphs)][1:]
+    for line, end in zip(marked, ends, strict=True):
+        has_text = _has_law_text(paragraphs[line.index : end], line)
+        if line.section == expected:
+            if has_text:
+                return line, marked[0].index
+            own = own if own in marked else line
+        elif line.covers:
+            joint = joint or line
+            joint_has_text = joint_has_text or has_text
+        elif has_text and not (own or joint_has_text) and (line.bold or not own_is_bold):
+            # The page is this other section's. Below its text, the listed number is a quote,
+            # unless it is in bold type and the line above it is not.
+            raise ValueError(f"HRS heading identifies {line.section}, expected {expected}")
+    if found := own or joint:
+        return found, marked[0].index if found in marked else found.index
+    if marked:
+        raise ValueError(f"HRS heading identifies {marked[0].section}, expected {expected}")
+    if unmarked:
+        return unmarked[0], unmarked[0].index
+    raise ValueError("missing section heading")
+
+
+def _read_numbered_line(
+    index: int, candidates: tuple[str, ...], expected: str
+) -> _NumberedLine | None:
+    line: _NumberedLine | None = None
+    # The whole line comes last and decides, since a bold run can stop inside the heading.
+    for candidate in filter(None, candidates):
+        match = _match_section_heading(candidate)
+        if match is None:
+            continue
+        prefix_heading = _strip_terminal_period(match.group("heading"))
+        section, heading = _repair_split_section_suffix(
+            section=match.group("section"),
+            heading=prefix_heading,
+            fallback_section=expected,
+        )
+        covers = section == expected or not _heading_excludes_section(candidate, match, expected)
+        if line is None or covers != line.covers:
+            line = _NumberedLine(
+                index, match.group("section").upper(), prefix_heading, section, heading, covers
             )
-            found = (index, match.group("section").upper(), prefix_heading, heading)
-            if section == expected:
-                return found
-            if _heading_excludes_section(candidate, match, expected):
-                other_section = section
-            else:
-                other_section = None
-                notice = notice or found
-        if other_section is None:
-            if marked and notice is not None:
-                return notice
-            unmarked_notice = unmarked_notice or notice
-        elif marked:
-            raise ValueError(f"HRS heading identifies {other_section}, expected {expected}")
-    return unmarked_notice
+        if section == expected:
+            return line
+    return line
 
 
 def _heading_excludes_section(candidate: str, match: re.Match[str], expected: str) -> bool:
@@ -1389,6 +1412,56 @@ def _repair_split_section_suffix(
         return normalized_section, heading
     repaired_heading = heading[split.end() :].strip()
     return normalized_fallback, repaired_heading or heading
+
+
+def _read_section_text(
+    paragraphs: list[tuple[Tag, str]], line: _NumberedLine
+) -> tuple[str | None, list[str], list[str]]:
+    """Split the paragraphs from a heading on into law text, source history and notes."""
+    body_lines: list[str] = []
+    source_history: list[str] = []
+    source_notes: list[str] = []
+    in_notes = False
+    for index, (tag, text) in enumerate(paragraphs):
+        if index == 0:
+            text = _remove_heading_prefix(
+                text,
+                section=line.printed_section,
+                heading=line.printed_heading,
+            )
+        if not text:
+            continue
+        classes = set(tag.get("class", [])) if isinstance(tag, Tag) else set()
+        is_note_class = any(str(class_name).lower().startswith("xnotes") for class_name in classes)
+        if is_note_class or _NOTES_HEADING_RE.match(text):
+            in_notes = True
+            source_notes.append(text)
+            continue
+        if _POSSIBLE_HISTORY_RE.search(text):
+            source_history.append(text)
+            continue
+        if in_notes:
+            source_notes.append(text)
+        else:
+            body_lines.append(text)
+    body = _normalize_body("\n".join(body_lines))
+    body, inline_history = _pop_inline_history(body)
+    source_history.extend(inline_history)
+    if body is not None and re.match(r"^L\s+(?:Sp\s+)?\d{4}\b", body):
+        source_history.append(body)
+        body = None
+    return body, source_history, source_notes
+
+
+def _has_law_text(paragraphs: list[tuple[Tag, str]], line: _NumberedLine) -> bool:
+    """Tell a heading with law text from a notice that gives no more than its history."""
+    # The publisher centers the names of chapters and parts.
+    rows = [
+        (tag, text)
+        for index, (tag, text) in enumerate(paragraphs)
+        if index == 0 or tag.get("align") != "center"
+    ]
+    return _read_section_text(rows, line)[0] is not None
 
 
 def _remove_heading_prefix(text: str, *, section: str, heading: str) -> str:

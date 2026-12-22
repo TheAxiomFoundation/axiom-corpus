@@ -64,6 +64,21 @@ def test_iowa_no_statute_text_gap(tmp_path, pages):
     _assert_iowa_gap(tmp_path, _pdf(*pages))
 
 
+@pytest.mark.parametrize(
+    "caption",
+    [
+        "Reserved name.",
+        "Transferred employees.",
+        "Assessment of omitted property.",
+        "Expired, lost, or stolen licenses.",
+        "Omitted May payments.",
+    ],
+)
+def test_iowa_name_with_a_status_word_gap(tmp_path, caption):
+    # The word is part of the name, so it does not explain the missing text.
+    _assert_iowa_gap(tmp_path, _pdf([f"422.2 {caption}", HISTORY]), caption)
+
+
 def test_iowa_wrapped_caption_without_text_gap(tmp_path):
     pdf = _pdf(["422.2 Definitions of", "terms.", HISTORY])
     _assert_iowa_gap(tmp_path, pdf, "Definitions of terms.")
@@ -100,6 +115,14 @@ def test_iowa_cut_off_pdf_gap(tmp_path, heading):
         "Omitted.",
         "Renumbered as §422.3.",
         "Expired July 1, 2020.",
+        "RESERVED",
+        "Credit for wages. Repealed.",
+        "Repealed, effective July 1, 2005; see §422.3.",
+        "Repealed. 2003 Acts, ch 145, §291.",
+        "Repealed 2003 Acts, ch 145, §291.",
+        "Expired on June 30, 2004.",
+        "Reserved for future use.",
+        "Repealed and replaced by 2003 Acts, ch 145, §291.",
     ],
 )
 def test_iowa_caption_only_section_kept(tmp_path, caption):
@@ -155,6 +178,12 @@ def test_iowa_reworded_caption_line_text_kept(tmp_path, line):
     section = _kept(tmp_path, _pdf([f"422.2 {line}", HISTORY], bold=False))
     assert section.body == line
     assert section.metadata.get("status") == ("repealed" if "Repealed" in line else None)
+
+
+def test_iowa_text_on_the_caption_line_under_a_name_kept(tmp_path):
+    line = "Property left off the roll is assessed at once."
+    section = _kept(tmp_path, _pdf([f"422.2 {line}", HISTORY]), "Assessment of omitted property.")
+    assert section.body == line
 
 
 def test_iowa_caption_without_index_caption_is_not_text():

@@ -3,10 +3,12 @@
 import hashlib
 import json
 from dataclasses import replace
+from functools import partial
 from itertools import product
 from unittest.mock import Mock
 
 import pytest
+import requests
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
@@ -327,11 +329,12 @@ def test_sc_chapter_gap(tmp_path, response):
     "response",
     [
         MAINTENANCE,
+        "<p>Code of Laws</p><p>This page is temporarily unavailable.</p>",
         SAMPLE_TITLE_HTML,
         '<h2 class="barheader">South Carolina Code of Laws<br>Title 12 - TAXATION</h2>'
         + SAMPLE_TITLE_HTML.replace("/t12", "/t11"),
     ],
-    ids=["maintenance", "foreign-links", "foreign-heading"],
+    ids=["maintenance", "notice", "foreign-links", "foreign-heading"],
 )
 def test_sc_title_gap(tmp_path, response):
     source = tmp_path / "source" / south_carolina.SOUTH_CAROLINA_SOURCE_FORMAT
@@ -420,6 +423,103 @@ def test_sc_overlay_gap(tmp_path, title):
     assert "overlay 12-6-510 not applied" in report.errors[-1]
     page_report = replace(report, errors=report.errors[:-1])
     _assert_gap(store, page_report, f"us-sc/statute/{citation}", f"{citation}.html")
+
+
+IA_PAGES = {
+    "iowa-code-title-index-html/2026.html": ia.SAMPLE_TITLE_INDEX_HTML,
+    "iowa-code-chapter-index-html/title-X.html": ia.SAMPLE_CHAPTER_INDEX_HTML,
+    "iowa-code-section-index-html/chapter-422.html": ia.SAMPLE_SECTION_INDEX_HTML,
+    "iowa-code-section-pdf/chapter-422/422.1.pdf": ia._sample_pdf(),
+}
+HI_PAGES = {
+    "hawaii-hrs-root-index-html/index.html": hi.SAMPLE_ROOT_HTML,
+    "hawaii-hrs-volume-directory-html/volume-04.html": hi.SAMPLE_VOLUME_HTML,
+    "hawaii-hrs-chapter-directory-html/volume-04/HRS0235.html": hi.SAMPLE_CHAPTER_DIRECTORY_HTML,
+    "hawaii-hrs-chapter-index-html/volume-04/HRS0235.html": hi.SAMPLE_CHAPTER_INDEX_HTML,
+    "hawaii-hrs-section-html/volume-04/HRS0235/HRS_0235-0055_0007_0005.htm": hi.SAMPLE_SECTION_HTML,
+}
+SC_PAGES = {
+    f"{south_carolina.SOUTH_CAROLINA_SOURCE_FORMAT}/{name}": page
+    for name, page in {
+        "statmast.html": SAMPLE_MASTER_HTML,
+        "title-12.html": SAMPLE_TITLE_HTML,
+        "title-12/chapter-6.html": SAMPLE_CHAPTER_HTML,
+        "title-12/chapter-8.html": SAMPLE_CHAPTER_HTML.replace("12-6-", "12-8-").replace(
+            "CHAPTER 6", "CHAPTER 8"
+        ),
+    }.items()
+}
+EXTRACT_SC = partial(south_carolina.extract_south_carolina_code, only_title=12)
+
+
+@pytest.mark.parametrize(
+    ("extract", "pages", "response", "dropped", "gap"),
+    [
+        # The only title or volume lists nothing, so these runs extract nothing and stop.
+        (iowa.extract_iowa_code, IA_PAGES, MAINTENANCE, ["title-X.html"], None),
+        (hawaii.extract_hawaii_revised_statutes, HI_PAGES, MAINTENANCE, ["volume-04.html"], None),
+        (iowa.extract_iowa_code, IA_PAGES, MAINTENANCE, ["chapter-422.html"], "us-ia/chapter-422"),
+        (iowa.extract_iowa_code, IA_PAGES, MAINTENANCE, ["422.1.pdf"], "us-ia/422.1"),
+        # Either of the chapter's two pages can be the reason that it lists nothing.
+        (
+            hawaii.extract_hawaii_revised_statutes,
+            HI_PAGES,
+            MAINTENANCE,
+            ["chapter-directory-html/volume-04/HRS0235.html", "HRS0235.html"],
+            "us-hi/chapter-235",
+        ),
+        (
+            hawaii.extract_hawaii_revised_statutes,
+            HI_PAGES,
+            MAINTENANCE,
+            ["HRS_0235-0055_0007_0005.htm"],
+            "us-hi/235-55.75",
+        ),
+        (EXTRACT_SC, SC_PAGES, MAINTENANCE, ["title-12.html"], "us-sc/title-12"),
+        (EXTRACT_SC, SC_PAGES, "<p>Sorry.</p>", ["title-12.html"], "us-sc/title-12"),
+        (EXTRACT_SC, SC_PAGES, "", ["title-12.html"], "us-sc/title-12"),
+        (
+            partial(EXTRACT_SC, only_chapter=6),
+            SC_PAGES,
+            "<p>Sorry.</p>",
+            ["title-12.html"],
+            "us-sc/title-12",
+        ),
+        (EXTRACT_SC, SC_PAGES, MAINTENANCE, ["chapter-6.html"], "us-sc/title-12/chapter-6"),
+    ],
+)
+def test_wrong_page_leaves_cache(tmp_path, monkeypatch, extract, pages, response, dropped, gap):
+    monkeypatch.setattr(requests.Session, "request", Mock(side_effect=AssertionError("network")))
+    wrong = next(name for name in pages if name.endswith(dropped[0]))
+    cache = tmp_path / "cache"
+    _write_pages(cache, {**pages, wrong: response})
+
+    def run(**folders):
+        store = CorpusArtifactStore(tmp_path / "corpus")
+        if gap is None:
+            with pytest.raises(ValueError, match="^no .+ provisions extracted$"):
+                extract(store, version="v1", **folders)
+        else:
+            report = extract(store, version="v1", **folders)
+            _assert_gap(store, report, gap.replace("/", "/statute/", 1), wrong)
+        return {path.relative_to(cache).as_posix() for path in cache.rglob("*") if path.is_file()}
+
+    # A source folder is never changed, and a good page is never dropped.
+    assert run(source_dir=cache, download_dir=cache) == set(pages)
+    assert run(download_dir=cache) == {n for n in pages if not n.endswith(tuple(dropped))}
+
+
+def test_sc_page_without_the_selected_chapter_stays_in_cache(tmp_path):
+    # The title page is good. It is the caller who asked for a chapter it doesn't list.
+    _write_pages(tmp_path / "cache", SC_PAGES)
+    with pytest.raises(ValueError, match="provisions extracted: title 12: no chapters selected$"):
+        EXTRACT_SC(
+            CorpusArtifactStore(tmp_path / "corpus"),
+            version="v1",
+            download_dir=tmp_path / "cache",
+            only_chapter=9,
+        )
+    assert all((tmp_path / "cache" / name).exists() for name in SC_PAGES)
 
 
 def test_unmarked_pages():

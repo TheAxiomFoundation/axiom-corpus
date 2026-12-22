@@ -48,6 +48,11 @@ _ARTICLE_RE = re.compile(r"^ARTICLE\s+(?P<article>[0-9A-Z]+)$", re.I)
 _CAPTION_RE = re.compile(
     r"^(?P<kind>(?i:CHAPTER|ARTICLE))\s+(?P<number>\d+[A-Za-z]?)\b(?!,|\s+[a-z])[\s.:\u2013\u2014-]*"
 )
+# The caption of a part inside a chapter, such as "PART 1", "SUBPART A" or "SUBCHAPTER II".
+_PART_RE = re.compile(
+    r"^(?i:(?:SUB)?PART|SUBCHAPTER)\s+(?:\d+[A-Za-z]?|[IVXLC]+|[A-Z](?=[\s.:\u2013\u2014-]*$))"
+    r"\b(?!,|\s+[a-z])[\s.:\u2013\u2014-]*"
+)
 # "[Repealed]", "(Repealed by 1994 Act No. 355)" or "Reserved for future use", but not
 # a name such as "Reserved Funds".
 _CHAPTER_LABEL_RE = re.compile(
@@ -197,6 +202,11 @@ class _SouthCarolinaFetcher:
         self._last_request_at = 0.0
         self._session = requests.Session()
         self._session.headers.update({"User-Agent": SOUTH_CAROLINA_USER_AGENT})
+
+    def discard(self, page: _SouthCarolinaSourcePage) -> None:
+        """Drop a page that became a gap from the download cache, so the next run fetches it again."""
+        if self.source_dir is None and self.download_dir is not None:
+            (self.download_dir / page.relative_path).unlink(missing_ok=True)
 
     def fetch_master(self) -> _SouthCarolinaSourcePage:
         return self.fetch(
@@ -421,6 +431,7 @@ def extract_south_carolina_code(
             listed = parse_south_carolina_title_html(title_page.data, title=title.number)
         except ValueError as exc:
             rejected_titles.add(title.number)
+            fetcher.discard(title_page)
             skipped_source_count += 1
             errors.append(f"title {title.number}: {exc}")
             _append_inventory_gap(
@@ -431,7 +442,12 @@ def extract_south_carolina_code(
         if not chapters:
             skipped_source_count += 1
             errors.append(f"title {title.number}: no chapters selected")
-            if chapter_filter is None:
+            if listed:
+                continue
+            fetcher.discard(title_page)
+            if title_filter is not None:
+                rejected_titles.add(title.number)
+            if title_filter is not None or chapter_filter is None:
                 _append_inventory_gap(
                     seen, items, replace(title_gap, source_path=title_source_key, sha256=title_sha)
                 )
@@ -507,6 +523,7 @@ def extract_south_carolina_code(
                 chapter_status = _chapter_status(chapter_page.data, chapter, parsed_sections)
             except ValueError as exc:
                 rejected_chapters.add((title.number, chapter.number))
+                fetcher.discard(chapter_page)
                 skipped_source_count += 1
                 errors.append(f"title {title.number} chapter {chapter.number}: {exc}")
                 _append_inventory_gap(
@@ -705,6 +722,13 @@ def parse_south_carolina_master_index_html(html: str | bytes) -> tuple[SouthCaro
     return tuple(titles)
 
 
+_OUTAGE_RE = re.compile(
+    r"^(?:(?:site|system|website|scheduled|under) )*maintenance(?:[.!]|$)"
+    r"|\b(?:under maintenance|temporarily unavailable)\b",
+    re.I,
+)
+
+
 def _check_sc_page(soup: BeautifulSoup, title: int) -> None:
     """Check the publisher's page heading and breadcrumb, not references in the law."""
     for node in soup.select("title, h1, h2, #contentsection > div:first-of-type"):
@@ -714,15 +738,6 @@ def _check_sc_page(soup: BeautifulSoup, title: int) -> None:
         )
         if match and int(match[1]) != title:
             raise ValueError(f"page heading identifies title {match[1]}")
-    for node in soup.select("title, h1, h2, main > p:only-child, body > p:only-child"):
-        label = node.get_text(" ", strip=True)
-        if re.search(
-            r"^(?:(?:site|system|website|scheduled|under) )*maintenance(?:[.!]|$)"
-            r"|\b(?:under maintenance|temporarily unavailable)\b",
-            label,
-            re.I,
-        ):
-            raise ValueError(f"page unavailable: {label}")
     for anchor in soup.select("#breadcrumbs a[href]"):
         match = re.search(r"/code/title(\d+)\.php$", str(anchor["href"]), re.I)
         if match and int(match[1]) != title:
@@ -732,7 +747,7 @@ def _check_sc_page(soup: BeautifulSoup, title: int) -> None:
 def _sc_captions(soup: BeautifulSoup) -> list[tuple[str, str, list[str]]]:
     """Return each caption block's kind and number, and up to three lines of its name."""
     captions: list[tuple[str, str, list[str]]] = []
-    stops = (_CAPTION_RE, _ARTICLE_RE, _CHAPTER_ENTRY_RE)
+    stops = (_CAPTION_RE, _ARTICLE_RE, _PART_RE, _CHAPTER_ENTRY_RE)
     for node in soup.select("div, h2, h3, p"):
         text = "\n".join(_clean_text(line) for line in node.stripped_strings)
         match = _CAPTION_RE.match(text)
@@ -762,8 +777,8 @@ def _chapter_status(
 ) -> str | None:
     """Read the publisher's label from the chapter caption or the title listing.
 
-    A page without sections needs a caption, and then a label, an editor's note or a
-    heading for a range of sections. Without them it is a heading alone or no chapter.
+    A page without sections needs a caption, and then a label, a note, other text or a
+    label on every article. Without them it is a heading alone or no chapter.
     """
     soup = BeautifulSoup(html, "lxml")
     captions = _sc_captions(soup)
@@ -790,7 +805,39 @@ def _chapter_status(
             return status
     if sections or label or unread or soup.find(string=_CHAPTER_ENTRY_RE):
         return None
-    raise ValueError(f"{kind} {number} has no sections, status label or note")
+    if _explains_no_sections(html):
+        return None
+    raise ValueError(f"{kind} {number} has no sections, status label or text")
+
+
+def _explains_no_sections(html: bytes) -> bool:
+    """Whether text below the chapter's name, or a label on every article, stands in for sections."""
+    soup = BeautifulSoup(html, "lxml")
+    _replace_tables_with_text(soup)
+    content = soup.select_one("#contentsection") or soup.body or soup
+    # A line ends where a block or a line break does, not where the type changes.
+    for tag in content.find_all(["a", "b", "em", "font", "i", "span", "strong", "sub", "sup", "u"]):
+        tag.unwrap()
+    content.smooth()
+    lines = [_clean_text(text) for text in content.stripped_strings]
+    name: list[str] | None = None
+    divisions: list[tuple[str, list[str]]] = []
+    for line in takewhile(lambda line: not _footer_noise(line), lines):
+        captions = (pattern.match(line) for pattern in (_CAPTION_RE, _ARTICLE_RE, _PART_RE))
+        if caption := next(filter(None, captions), None):
+            name = [rest] if (rest := line[caption.end() :]) else []
+            kind = line.split()[0].upper()
+            if kind != "CHAPTER":
+                divisions.append((kind, name))
+        elif name is None:
+            continue
+        elif not name or _CHAPTER_LABEL_RE.match(line):
+            name.append(line)
+        elif not _OUTAGE_RE.search(line):
+            return True
+    # The first kind of caption is the outer one, so a part's label can't speak for its article.
+    outer = [name for kind, name in divisions if kind == divisions[0][0]]
+    return bool(outer) and all(_chapter_label(name) for name in outer)
 
 
 def _may_be_chapter(number: str, chapter: str) -> bool:
@@ -835,6 +882,11 @@ def parse_south_carolina_title_html(
         )
     if len(linked_titles) == 1 and title not in linked_titles:
         raise ValueError(f"chapter links identify title {linked_titles.pop()}")
+    if not linked_titles:
+        # The page lists no chapter at all, so an outage notice is about the page.
+        for node in (*soup.select("title, h1, h2"), soup.select_one("main") or soup.body or soup):
+            if notice := _OUTAGE_RE.search(_clean_text(node.get_text(" ", strip=True))):
+                raise ValueError(f"page unavailable: {notice[0]}")
     return tuple(chapters)
 
 

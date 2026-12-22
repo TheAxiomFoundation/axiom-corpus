@@ -10,6 +10,7 @@ from tests.test_state_wrong_pages import _assert_gap, _write_pages
 
 SECTIONS = "hawaii-hrs-section-html/volume-04/HRS0235"
 REAL = "<p><b>&sect;235-55.76 Other credit.</b> The credit is refundable.</p>"
+OTHER = "<p><b>&sect;235-1 Definitions.</b> Terms.</p>"
 CHAPTER_ROW = "<p align='center'><b>CHAPTER 235</b></p><p align='center'><b>INCOME TAX LAW</b></p>"
 
 
@@ -225,6 +226,150 @@ def test_page_that_can_be_the_listed_section(page, heading):
 def test_first_unmarked_notice_is_the_heading():
     page = _parse("<p>235-55.70 to 235-55.79 REPEALED.</p><p>235-55.75 and 235-55.76 Notes.</p>")
     assert (page.heading, page.body) == ("REPEALED", "235-55.75 and 235-55.76 Notes.")
+
+
+OLD = "&sect;&sect;346-51 to 346-62  [OLD] REPEALED."
+PAGE_346_51 = f"""
+<p align="center"><b>PART II.  SPECIFIC PROVISIONS COVERING PUBLIC ASSISTANCE</b></p>
+<p align="center"><b>AND CHILD WELFARE SERVICES</b></p>
+<p>&nbsp;</p>
+<p>     <b>{OLD}</b>  L 1975, c 145, &sect;1(3).</p>
+<p>&nbsp;</p>
+<p>     <b>&sect;346-51  Public assistance.</b>  The department shall administer it.</p>
+<p>[L 1975, c 145, pt of &sect;1(3)]</p>"""
+
+
+def test_section_in_force_below_an_old_notice():
+    # The layout of the publisher's page for 346-51. Its old range starts with that number.
+    page = _parse(PAGE_346_51, "346-51")
+    assert (page.section, page.heading) == ("346-51", "Public assistance")
+    assert page.body == "The department shall administer it."
+    assert page.status is None
+    assert page.source_history == (
+        "\u00a7\u00a7346-51 to 346-62 [OLD] REPEALED. L 1975, c 145, \u00a71(3).",
+        "[L 1975, c 145, pt of \u00a71(3)]",
+    )
+    assert page.part_heading.startswith("PART II.")
+
+
+@pytest.mark.parametrize(
+    "notice",
+    [
+        pytest.param("<b>&sect;&sect;235-81 to 235-89 [OLD] REPEALED.</b>", id="other range"),
+        pytest.param("<b>&sect;235-55.70 Old section repealed.</b>", id="other section"),
+        pytest.param("<b>&sect;235-55.76 [OLD] REPEALED.</b> L 1975, c 145.", id="same number"),
+        pytest.param("<b>&sect;235-81 REPEALED.</b> L Sp 1977 1st, c 10.", id="special session"),
+        pytest.param("<b>&sect;235-81 REPEALED.</b></p><p>Note</p><p>See L 1975.", id="note"),
+        pytest.param(
+            "<b>&sect;235-81 REPEALED.</b></p><p align='center'><b>PART II. CREDITS</b>", id="part"
+        ),
+        pytest.param(
+            "<b>&sect;235-81 REPEALED.</b></p><p><b>&sect;&sect;235-55 to 235-60 [OLD]</b> REPEALED.",
+            id="two notices",
+        ),
+    ],
+)
+@pytest.mark.parametrize(
+    "heading",
+    ["<b>&sect;235-55.76 Other credit.</b>", "<b>[</b><b>&sect;235-55.76] Other credit.</b>"],
+    ids=["heading", "bracketed heading"],
+)
+def test_notice_above_the_heading(notice, heading):
+    page = _parse(f"<p>{notice}</p><p>{heading} Text.</p>")
+    assert (page.heading, page.body, page.status) == ("Other credit", "Text.", None)
+    assert "\u00a7235-" in page.source_history[0]
+
+
+@pytest.mark.parametrize(
+    ("page", "section", "other"),
+    [
+        pytest.param(f"{OTHER}{REAL}", "235-55.76", "235-1", id="quote"),
+        pytest.param(
+            f"{OTHER}<p>&sect;235-55.76 Other credit. Text.</p>",
+            "235-55.76",
+            "235-1",
+            id="quote without bold type",
+        ),
+        pytest.param(
+            f"<p><b>&sect;235-1 Definitions.</b></p><p>Terms.</p>{REAL}",
+            "235-55.76",
+            "235-1",
+            id="quote below a paragraph",
+        ),
+        pytest.param(
+            "<p><b>&sect;235-1 REPEALED.</b></p><p><b>&sect;235-2 REPEALED.</b> L 1988, c 1.</p>",
+            "235-55.76",
+            "235-1",
+            id="notices alone",
+        ),
+        # The old range includes 346-53, but the page holds 346-51.
+        pytest.param(PAGE_346_51, "346-53", "346-51", id="section in the old range"),
+    ],
+)
+def test_page_of_another_section(page, section, other):
+    with pytest.raises(ValueError, match=f"^HRS heading identifies {other}, expected {section}$"):
+        _parse(page, section)
+
+
+def test_line_without_bold_type_above_the_heading():
+    line = "<p>&sect;235-1 Definitions apply. See there.</p><p>More.</p>"
+    page = _parse(f"{line}{REAL}")
+    assert (page.section, page.heading, page.status) == ("235-55.76", "Other credit", None)
+    assert page.body == "The credit is refundable."
+    assert page.source_history[0].startswith("\u00a7235-1 Definitions apply.")
+    with pytest.raises(ValueError, match="identifies 235-1, expected 235-55.76"):
+        _parse(f"{line}<p>&sect;235-55.76 Other credit. Text.</p>")
+
+
+@pytest.mark.parametrize("number", ["235-55.75", "235-55.76", "235-1"])
+@pytest.mark.parametrize(
+    ("heading", "printed"),
+    [
+        ("&sect;&sect;235-55.75 to 235-55.79 Rates.</b> Text.", "Rates"),
+        ("&sect;&sect;235-55.75 to 235-55.79 REPEALED.</b> L 1988, c 1.", "REPEALED"),
+        ("&sect;235-55.76 REPEALED.</b> L 1988, c 1.", "REPEALED"),
+    ],
+    ids=["joint heading", "joint notice", "notice"],
+)
+def test_plain_line_below_a_bold_heading(heading, printed, number):
+    # All the publisher's headings are bold, so the line below is text or a note.
+    line = f"&sect;{number} applies to estates. It does not apply to trusts."
+    page = _parse(f"<p><b>{heading}</p><p>{line}</p>")
+    assert page.heading == printed
+    assert "apply to trusts." in "".join((page.body or "", *page.source_history))
+
+
+OLD_RANGE = "<p><b>&sect;&sect;235-55 to 235-60 [OLD] REPEALED.</b> L 1975, c 145.</p>"
+RESERVED = "<p><b>&sect;235-55.76 Reserved.</b></p>"
+
+
+@pytest.mark.parametrize(
+    ("page", "heading", "history"),
+    [
+        pytest.param(OLD_RANGE + RESERVED, "Reserved", ["\u00a7\u00a7235-55 to"], id="own"),
+        pytest.param(RESERVED + OTHER, "Reserved", [], id="own above another section"),
+        pytest.param(
+            f"<p>235-55.76 applies here.</p>{RESERVED}", "Reserved", [], id="own below a reference"
+        ),
+        pytest.param(f"<p>235-55.76 Credit. Text.</p>{OTHER}", "Credit", [], id="own, unmarked"),
+        pytest.param(
+            f"<p><b>&sect;235-1 REPEALED.</b></p>{OLD_RANGE}",
+            "OLD REPEALED",
+            ["\u00a7235-1 REPEALED.", "L 1975, c 145."],
+            id="old range",
+        ),
+    ],
+)
+def test_heading_without_text(page, heading, history):
+    parsed = _parse(page)
+    assert parsed.heading == heading
+    for line, start in zip(parsed.source_history, history, strict=True):
+        assert line.startswith(start)
+
+
+def test_joint_heading_with_text_above_another_section():
+    page = _parse(f"<p><b>&sect;235-55.70 to 235-55.79 Rates.</b> Text.</p>{OTHER}")
+    assert page.heading == "Rates" and page.body.startswith("Text.\n")
 
 
 @pytest.mark.parametrize(

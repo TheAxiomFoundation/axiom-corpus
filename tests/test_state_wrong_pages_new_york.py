@@ -335,10 +335,16 @@ def _sections(tmp_path, sections, **options):
 
 @pytest.mark.parametrize("option", ["source_dir", "download_dir"])
 @pytest.mark.parametrize(
-    ("location", "name"), [("125.25", "125-25"), ("131-a", "131-A"), ("614.1", "614-1")]
+    ("location", "name", "answered"),
+    [
+        ("125.25", "125-25", "125.25"),
+        ("131-a", "131-A", "131-a"),
+        ("131-a", "131-A", "131-A"),
+        ("614.1", "614-1", "614.1"),
+    ],
 )
-def test_openleg_historical_name(tmp_path, option, location, name):
-    saved = {f"new-york-openleg-json/PEN/{name}.json": _answer(location, "PEN")}
+def test_openleg_historical_name(tmp_path, option, location, name, answered):
+    saved = {f"new-york-openleg-json/PEN/{name}.json": _answer(answered, "PEN")}
     _write_pages(tmp_path / "saved", saved)
     store, report = _sections(tmp_path, [f"PEN:{location}"], **{option: tmp_path / "saved"})
     assert report.coverage.complete and report.section_count == 1
@@ -351,16 +357,24 @@ def test_openleg_historical_name(tmp_path, option, location, name):
 
 
 @pytest.mark.parametrize(
-    "saved", [_answer("614-1"), _answer(None), '{"result":null}', "<h1>Down</h1>"]
+    ("location", "saved"),
+    [
+        ("614.1", _answer("614-1")),
+        ("614.a", _answer("614-A")),
+        ("614.1", _answer(None)),
+        ("614.1", '{"result":null}'),
+        ("614.1", "<h1>Down</h1>"),
+    ],
 )
 @pytest.mark.parametrize("option", ["source_dir", "download_dir"])
-def test_openleg_historical_name_refused(tmp_path, option, saved):
-    # Without the exact id, 614-1's answer would be read as 614.1's.
-    _write_pages(tmp_path / "saved", {"new-york-openleg-json/TAX/614-1.json": saved})
+def test_openleg_historical_name_refused(tmp_path, option, location, saved):
+    # Unless the ids are compared, 614-1's answer would be read as 614.1's.
+    name = new_york._openleg_legacy_token(location)
+    _write_pages(tmp_path / "saved", {f"new-york-openleg-json/TAX/{name}.json": saved})
     with pytest.raises(
-        ValueError, match="no New York OpenLegislation sections extracted; TAX 614.1"
+        ValueError, match=f"no New York OpenLegislation sections extracted; TAX {location}"
     ):
-        _sections(tmp_path, ["TAX:614.1"], **{option: tmp_path / "saved"})
+        _sections(tmp_path, [f"TAX:{location}"], **{option: tmp_path / "saved"})
 
 
 def test_openleg_new_name_first(tmp_path):

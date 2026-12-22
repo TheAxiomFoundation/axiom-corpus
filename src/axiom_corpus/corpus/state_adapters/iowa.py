@@ -58,6 +58,15 @@ _SECTION_SYMBOL_REFERENCE_RE = re.compile(
 
 # Captions of sections that have no text of their own.
 _NO_TEXT_RE = re.compile(r"\b(?:repealed|reserved|transferred|omitted|renumbered|expired)\b", re.I)
+# In a caption the word is a status at the end of a statement, or with an act, a target or a
+# date after it. "Assessment of omitted property." and "Reserved name." are names.
+_NO_TEXT_CAPTION_RE = re.compile(
+    _NO_TEXT_RE.pattern + r"(?=(?:\s+and\s+\w+ed\b)?(?:[\s\])]*(?:$|[.;:(\u2013\u2014])"
+    r"|,?\s+(?:by|to|as|eff|effective|for\s+future)\b"
+    r"|,?\s+(?:(?:on|in)\s+)?(?:\d{4}\b"
+    r"|(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*\.?\s+\d)))",
+    re.I,
+)
 
 
 @dataclass(frozen=True)
@@ -190,6 +199,11 @@ class _IowaFetcher:
         self.request_attempts = max(1, request_attempts)
         self._last_request_at = 0.0
         self._request_lock = Lock()
+
+    def discard(self, page: _IowaSource) -> None:
+        """Drop a page that became a gap from the download cache, so the next run fetches it again."""
+        if self.source_dir is None and self.download_dir is not None:
+            (self.download_dir / page.relative_path).unlink(missing_ok=True)
 
     def fetch_title_index(self) -> _IowaSource:
         relative_path = f"{IOWA_TITLE_INDEX_SOURCE_FORMAT}/{self.source_year}.html"
@@ -380,6 +394,7 @@ def extract_iowa_code(
         chapters = parse_iowa_chapter_index(chapter_index.data, title=title, base_url=base_url)
         if not chapters and not _lists_reserved_chapter(chapter_index.data):
             errors.append(f"title {title.roman}: no chapters listed in chapter index")
+            fetcher.discard(chapter_index)
             _append_inventory_gap(
                 items,
                 seen,
@@ -457,6 +472,7 @@ def extract_iowa_code(
             )
             if not sections:
                 errors.append(f"chapter {chapter.chapter}: no sections listed in section index")
+                fetcher.discard(section_index)
                 _append_inventory_gap(
                     items,
                     seen,
@@ -506,6 +522,8 @@ def extract_iowa_code(
                 section = result.section
                 if result.error is not None:
                     errors.append(f"section {section.section}: {result.error}")
+                    if result.source is not None:
+                        fetcher.discard(result.source)
                     attempts.defer_gap(
                         section.citation_path, (section, result.source, section_index_recorded)
                     )
@@ -822,7 +840,7 @@ def parse_iowa_section_pdf(
         raise ValueError(f"Iowa PDF has no statute text for section {section}")
     # The caption line is all the page has, but it is not the index caption,
     # so it can hold the text itself.
-    if heading and has_text and body is None and not _NO_TEXT_RE.search(heading):
+    if heading and has_text and body is None and not _NO_TEXT_CAPTION_RE.search(heading):
         body = printed
     notes = _join_note_lines(note_lines)
     source_history, source_notes = _split_history_notes(notes)
@@ -844,7 +862,9 @@ def _words(text: str) -> str:
 
 def _explains_missing_text(heading: str | None, note_lines: list[str]) -> bool:
     """Whether the caption or a note accounts for a section without statute text."""
-    if _NO_TEXT_RE.search(heading or "") or any(_NO_TEXT_RE.match(line) for line in note_lines):
+    if _NO_TEXT_CAPTION_RE.search(heading or ""):
+        return True
+    if any(_NO_TEXT_RE.match(line) for line in note_lines):
         return True
     # The note splitter also takes bracketed text that is not a history note.
     return bool(note_lines and re.match(r"\[(?![A-Z]{0,2}\d)", note_lines[0]))

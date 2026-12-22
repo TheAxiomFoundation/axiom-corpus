@@ -1,10 +1,21 @@
 # Checking downloaded state statute pages
 
-A response can contradict its listing even when it parses. A rejected response
-leaves the listed citation in the inventory without a provision. The gap cites
-the saved response in Iowa, Hawaii and South Carolina. The New York Senate
-crawl cites the parent listing and can recover on a later visit. Unrecognized
-layouts alone do not establish a mismatch.
+A response can contradict its listing even when it parses. Iowa, Hawaii, New
+York and South Carolina compare each page with markers the publisher puts on
+it. A page that contradicts its listing, or that the checks can tell holds no
+law, leaves the listed citation in the inventory without a provision, and the
+run goes on. A layout the checks don't recognize is not evidence of a wrong
+page.
+
+The gap cites the saved response in Iowa, Hawaii, South Carolina and the New
+York OpenLegislation crawl. The New York Senate crawl cites the parent listing
+and keeps no copy of the rejected page.
+
+A page that became a gap is also removed from the download cache, so the next
+run fetches it again. OpenLegislation answers have one exception, described
+below. A run that reads from a source folder removes nothing. An Iowa or Hawaii
+run that extracts nothing at all still stops with an error. The South Carolina
+part says when a run there stops.
 
 The examples below use paths relative to `data/corpus/sources/<state>/statute/`.
 All the saved pages used here were read offline.
@@ -16,28 +27,109 @@ In `us-ia`, open
 On page 1 the page number and running head are at y = 47 points.
 The bold 8.97 pt line at y = 97.5 reads “422.1 Classification of chapter.”
 The first regular text is at y = 108.4. The smaller footer is at y = 711.8.
-The first numbered heading in the top quarter identifies the section.
-A plain-font heading needs corroboration from the index caption, a section
-sign or a matching running head or final footer.
+
+**What is compared.** The first line in the top quarter of page 1, after the
+page number and running head, identifies the section if it starts with a
+section number. A plain-font heading needs corroboration from the index
+caption, a section sign, or a running head or final footer that names the same
+number. A heading that identifies another section is a gap.
 
 The section index in `iowa-code-section-index-html/chapter-422.html` supplies
-the caption. Only an isolated caption on a single page with no statute text
-counts as empty. A heading can wrap (422.16). A repeal notice can begin at
-the same height as the heading in a separate text span (422.5A). A reference
-at the start of a wrapped body line cannot change the page identity.
+the caption. A PDF that prints nothing beyond that caption, once the running
+text and official notes are set aside, is a gap on any number of pages.
+
+The words repealed, reserved, transferred, omitted, renumbered and expired can
+explain the missing text. In a caption the word has to end a statement, as in
+“Reserved.”, or have “by”, “to”, “as”, “effective”, “for future” or a date after
+it, as in “Transferred to §422.3.” A second such word can come between, as in
+“Repealed and replaced by”. “Reserved name.” and “Assessment of omitted
+property.” are names and explain nothing. A note that starts with one of the
+words explains the missing text too. So does bracketed text that is not a
+history note.
+
+**When the page is kept.** A running head or footer that names the listed
+section settles that the file is its own. The first number of a joint or range
+caption, such as “422.1 through 422.3”, does not identify the page. A caption
+line worded differently from the index is kept as text. A heading can wrap
+(422.16), and a repeal notice can begin at the same height as the heading in a
+separate text span (422.5A). A reference at the start of a wrapped body line
+cannot change the page identity.
+
+**Outage pages.** An HTML page served in place of the PDF is a gap, because it
+has no PDF header. So is a PDF without pages, which is how most cut-off
+downloads open. A chapter index that lists no chapter, not even a reserved
+one, is a gap for its title. A section index that lists no section is a gap
+for its chapter.
 
 ## Hawaii
 
 In `us-hi`, under
 `2026-07-16-pit-east-us-hi-volume-04-chapter-235/hawaii-hrs-section-html/volume-04/HRS0235/`,
 the directory filename `HRS_0235-0055_0007_0005.htm` gives 235-55.75.
-The bold heading in `.WordSection1 p.RegularParagraphs` starts
+The heading in `.WordSection1 p.RegularParagraphs` starts
 “§235-55.75 Refundable earned income tax credit.”
-Check the heading number after repairing suffixes split by Word markup.
-A single repeal heading also identifies its section. The bold heading in
-`HRS_0235-0110_0004.htm` reads “§§235-110.4 and 235-110.45 REPEALED.”
-Either number belongs to that notice. A range or abbreviated list cannot
-be disproved by its first number alone.
+All 423 saved section headings open with a section sign and use bold type.
+Word splits 62 of them over several bold runs, so the check reads the whole
+line and repairs a number split by markup before comparing it.
+
+**What is compared.** A line that opens with a section sign or bold type is
+marked. Below a bold heading, a line needs bold type to be another heading. All
+marked section headings on the page are read:
+
+1. The heading that names the listed section alone is the section's own,
+   above or below others. If two do, the first one with law text counts, or the
+   first one if neither has any.
+2. Without one, a joint heading or notice that covers the listed section with
+   others is used.
+3. If the marked headings name only other sections, the page is a gap.
+
+A heading with nothing but history and notes below it is a notice. Centered
+rows such as part names don't count as law text.
+
+The page belongs to another section, and is a gap, when that section's heading
+has law text and no heading for the listed section stands above it. A bold line
+with the listed number below that text is a quote. If the other section's line
+has a section sign but no bold type, a bold heading for the listed section
+below it still counts. An old notice above the other section's heading makes no
+difference: the page for 346-51 is not the page for 346-53, although its notice
+covers both numbers.
+
+One notice can cover several sections: the heading in
+`HRS_0235-0110_0004.htm` reads “§§235-110.4 and 235-110.45 REPEALED.” When a
+joint heading spells out every number, the listed section must be one of them
+or fall in a range. Ranges are compared by whole section number, so the notice
+for 346-37.4 to 346-37.6 would also be accepted for 346-37.3.
+
+**An old notice above the section in force.** In
+`2026-07-03-hi-hrs-us-hi-chapter-346/hawaii-hrs-section-html/volume-07/HRS0346/`,
+`HRS_0346-0051.htm` prints “§§346-51 to 346-62 [OLD] REPEALED.” and, below it,
+“§346-51 Public assistance and child welfare services administered by
+department.” No other saved page has two marked headings. The reader gives the
+section in force, with its own text and without the status “repealed”. Notices
+above the heading stay in the source history.
+
+The stored text of 346-51 was read from the old notice, so it is wrong today.
+It has the heading “OLD REPEALED”, the status “repealed” and no body. It
+changes when chapter 346 is extracted again, and not before.
+
+**When the page is kept.** A line that starts with the listed number is
+accepted without a mark if no marked heading stands above it and none below it
+names the section alone. Any other numbered line without a mark may be a
+cross-reference, so it contradicts nothing. An abbreviated list, or one
+followed by text with more digits, cannot exclude a section. An unmarked joint
+notice that can include the listed section is used when no marked heading
+follows. An accepted page is always filed under the listed number. A page with
+the right heading and no text below it is not checked further.
+
+A contents page is not a section page. In `HRS0235.html` under
+`hawaii-hrs-chapter-index-html/volume-04/`, the bold row “CHAPTER 235” precedes
+unmarked entries for every section, the listed one included. Unmarked lines
+below such a row are never headings.
+
+**Outage pages.** A section page without a heading is a gap, whatever its words
+say. A volume directory that lists no chapter is a gap for its volume. A
+chapter directory that lists no section file is a gap for its chapter, unless
+the chapter index says the chapter is repealed.
 
 ## New York
 
@@ -47,21 +139,56 @@ The `.nys-openleg-result-breadcrumb-link` links end in `/TAX/A22` and
 `/TAX/A22P1`. Their `.nys-openleg-result-breadcrumb-name` labels are
 “ARTICLE 22” and “PART 1”. The `.nys-openleg-result-title-location`
 also gives “Tax (TAX) CHAPTER 60, ARTICLE 22, PART 1”.
-Compare an unambiguous article marker on a part with the article in its URL.
-A shared part can have several referring pages. An outage heading with no
-legislative links or text is a gap. No Senate article or part responses
-were saved here, so the container tests use synthetic pages.
+
+**What is compared on Senate pages.** Each page is compared with its address
+before its links are followed or an earlier copy is replaced.
+
+- A form posts back to the page's own address, such as
+  `/legislation/laws/TAX/601-A`. If the page has exactly one such address, it
+  must be the requested one.
+- The title location prints the law code, as in “Tax (TAX)”. The law's own page
+  is compared too.
+- `A22` is headed “ARTICLE 22” and `A22P1` “PART 1”.
+- A part's labels, title location and breadcrumb links name the article above
+  it, letters included (“ARTICLE 22-A”).
+- A page that lists itself or a page above it as a child is the wrong page.
+
+**When a Senate page is kept.** Each comparison needs one plain value on the
+page. Without it the page is kept. Roman numerals are not compared. A section
+page with a headline and no law text is not checked for its missing text. A
+shared part can have several referring pages. Its first usable answer is saved,
+and later answers don't replace it.
+
+**Outage pages.** An outage notice on a Senate page counts only when the page
+has no headline, item links or law text. An OpenLegislation answer that is not
+a readable document leaves its section as a gap. If no requested section can
+be used, the run stops with an error.
+
+All 11 saved Senate section pages carry their own form address and law code.
+No Senate article or part responses were saved here, so the container tests use
+synthetic pages.
 
 In `2026-07-06-ny-tax-article22-core-us-ny-sections-tax-601-tax-606-tax-614-tax-615-tax-616/new-york-openleg-json/TAX/614.json`,
 `result.lawId` is `TAX`, `result.docType` is `SECTION` and `result.locationId`
-is `614`. The request location distinguishes cache entries before the
-response can be read. IDs matching `[A-Z0-9]+(?:-[A-Z0-9]+)*` keep their
-names, including all five released names (601, 606, 614, 615 and 616).
-Every other ID becomes an underscore followed by the hexadecimal encoding
-of its UTF-8 bytes. The underscore separates the two sets. Even after case
-folding, uppercasing the first set or decoding the second recovers the
-original ID. This left inverse proves distinct IDs have distinct filenames.
-Run IDs and ordinal-qualified gap paths retain their historical spelling.
+is `614`. A `result.lawId` for another law leaves the section as a gap. An
+answer with another `result.locationId` is filed under the section it names,
+and the requested section is a gap.
+
+The request location distinguishes cache entries before the response can be
+read. IDs matching `[A-Z0-9]+(?:-[A-Z0-9]+)*` keep their names, including all
+five released names (601, 606, 614, 615 and 616). Every other ID becomes an
+underscore followed by the hexadecimal encoding of its UTF-8 bytes. The
+underscore separates the two sets. Even after case folding, uppercasing the
+first set or decoding the second recovers the original ID. This left inverse
+proves distinct IDs have distinct filenames.
+
+A run ID uses the same names, so runs for `614-1` and `614.1` have different
+files. Gap paths carry an ordinal and retain their historical spelling. A
+response saved under its historical name is still read when its
+`result.locationId` is the requested ID in any letter case. An answer for
+`131-A` serves a request for `131-a`, but one for `614-1` doesn't serve `614.1`.
+An unusable answer leaves the download cache only if an API key is set, because
+without one nothing could replace it.
 
 ## South Carolina
 
@@ -72,11 +199,51 @@ In `title-12/chapter-6.html`, the breadcrumb under `#breadcrumbs` links to
 `/code/title12.php`. Inside `#contentsection`, a title block precedes the
 centered “CHAPTER 6” and “South Carolina Income Tax Act” blocks. Bold
 section spans start with “SECTION 12-6-10.” and identify the title again.
-Check these before chapter selection or section exclusions. A maintenance
-notice in place of the law or a contradictory title leaves a gap.
 
-For a chapter without sections, look at the caption immediately following
-the chapter number. A standalone or bracketed repeal or reservation label
-can explain an empty chapter. A copyright footer or historical reference
-cannot. The saved chapters are active. Status-only examples use synthetic
-pages, including the existing “Zoning and Planning [Repealed]” fixture.
+**What is compared.** The page heading and breadcrumb must not name another
+title. Neither may the chapter links of a title page or the section headings
+of a chapter page, when they all agree. A “CHAPTER n” caption names the page's
+chapter. Without one, the section headings name it when they all agree. A page
+that names only another chapter is a gap. These checks run before chapter
+selection and section exclusions.
+
+A chapter without sections needs a reason on the page. The publisher's label
+gives one: “[Repealed]” at the end of the caption or on a line of its own after
+it. Repealed, reserved, transferred and renumbered are read, in square or round
+brackets, and an act or a date can follow the word. The label can also end the
+chapter's line in the title listing. A chapter's name ends at the next chapter,
+article, part, subpart or subchapter caption, so “[Reserved]” below “PART 1” is
+the part's label and gives the chapter no status.
+
+Text below the chapter's name is a reason too, however it is worded. It can be
+an editor's note, a heading for a range of sections or “This chapter was
+repealed by 1995 Act No. 76.” So is a label on every article, or on every part
+if the chapter has no articles. Captions, an outage notice and the site's own
+text around the law are not. A chapter with nothing else is a gap.
+
+**When the page is kept.** A lettered chapter (“CHAPTER 2A”) and an “ARTICLE n”
+caption can't be compared with the digits in the link, so neither counts as
+another chapter. A chapter line outside the usual caption blocks keeps the page
+if text follows it. A label with a date or an act sets no status while the page
+has a section still in force. “Reserved Funds” is a name, not a label.
+
+**Outage pages.** A chapter page with no sections and no chapter or article
+line is a gap, whatever its words say. A notice beside listed chapters or
+sections is ignored, since it can be about another service of the site.
+
+A title page that lists no chapter leaves the download cache in every run. It
+is a gap when the run selects its title or covers every chapter, or when the
+page carries an outage notice. In a run over all titles for one chapter number,
+a page without a notice is named in the run's errors instead, because nothing
+shows that its title has that chapter.
+
+A South Carolina run that extracts nothing stops with an error, with two
+exceptions. It goes on if a title page was an outage page or named another
+title, and if the run selects one title whose page lists no chapter.
+
+A session-law overlay for a section of a rejected page is named in the run's
+errors. An overlay for a section missing from a usable page still stops the
+run.
+
+The saved chapters are active. Status-only examples use synthetic pages,
+including the existing “Zoning and Planning [Repealed]” fixture.

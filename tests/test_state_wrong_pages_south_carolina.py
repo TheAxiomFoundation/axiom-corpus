@@ -21,6 +21,8 @@ from tests.test_state_wrong_pages import MAINTENANCE, _assert_gap, _write_pages
 CHAPTER = "us-sc/statute/title-12/chapter-6"
 NAME = "SOUTH CAROLINA INCOME TAX ACT"
 NOTE = "Editor's Note<br />This Chapter, which included SECTIONS 12-6-10 to 12-6-90, was repealed."
+# A notice about another service of the site.
+NOTICE = "<h2>Bill search is temporarily unavailable</h2>"
 
 
 def _frame(content):
@@ -106,10 +108,33 @@ def test_page_without_a_chapter(tmp_path, page, name):
         "<div>CHAPTER 6</div><div>Taxation (Reserved Funds)</div>",
         "<div>CHAPTER 6</div><div>Transferred Property</div>",
         "<div>ARTICLE 6</div><div>General Provisions</div>",
+        "<div>CHAPTER 6<br />An <i>Old</i> <b>Act</b></div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><p>This page is temporarily unavailable.</p>",
+        # Captions of the chapter's divisions are not text, and one without a label
+        # should have sections.
+        "<div>CHAPTER 6</div><div>Old Act</div><div>PART 1</div><div>General</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>ARTICLE I</div><div>General</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>ARTICLE 1</div><div>General</div>"
+        "<div>[Repealed]</div><div>ARTICLE 3</div><div>Taxes</div>",
+        "<div>CHAPTER 6</div><div>Old Act</div><div>ARTICLE 1</div><div>General</div>"
+        "<div>PART 1</div><div>Taxes [Repealed]</div>",
     ],
 )
 def test_chapter_heading_alone(tmp_path, content):
     store, report = _run(tmp_path, _page(content))
+    _assert_gap(store, report, CHAPTER, "title-12/chapter-6.html")
+
+
+@pytest.mark.parametrize(
+    "page",
+    [
+        _page("<div>CHAPTER 6</div><div>Old Act</div>").replace('<div id="footer">', "Print page"),
+        "<div>CHAPTER 6</div><div>Old Act</div>South Carolina Legislative Services Agency * 1105",
+    ],
+    ids=["outside-the-law", "footer"],
+)
+def test_chapter_heading_and_site_text(tmp_path, page):
+    store, report = _run(tmp_path, page)
     _assert_gap(store, report, CHAPTER, "title-12/chapter-6.html")
 
 
@@ -163,6 +188,7 @@ def test_another_chapter(tmp_path, page):
         ("<div>SECTION 12-8-10. Text.</div>", ["12-8-10"]),
         (_section("12-6-10") + _section("11-6-10"), ["12-6-10", "11-6-10"]),
         ("<div>SECTION 11-6-10. Text.</div>", ["11-6-10"]),
+        (NOTICE + _section("12-6-10"), ["12-6-10"]),
     ],
     ids=[
         "one-foreign-heading",
@@ -181,6 +207,7 @@ def test_another_chapter(tmp_path, page):
         "unmarked-other-heading",
         "one-foreign-title",
         "unmarked-other-title",
+        "notice",
     ],
 )
 def test_keep_chapter_page(content, sections):
@@ -194,10 +221,11 @@ def test_keep_chapter_page(content, sections):
         '<a href="/code/t11c001.php">Title 11, Chapter 1</a>',
         "<h2>Bonds issued under Title 11</h2>",
         "<h2>Maintenance of Records</h2>",
+        NOTICE,
         '<div id="breadcrumbs"><a href="/code/t11c001.php">Title 11, Chapter 1</a></div>',
         '<p>See <a href="/code/title11.php">Title 11</a>.</p>',
     ],
-    ids=["one-foreign-link", "heading", "name", "breadcrumb-chapter", "link-in-text"],
+    ids=["one-foreign-link", "heading", "name", "notice", "breadcrumb-chapter", "link-in-text"],
 )
 def test_keep_title_page(extra):
     page = SAMPLE_TITLE_HTML.replace("<body>", f"<body>{extra}")
@@ -244,6 +272,7 @@ def test_labelled_chapter_without_sections(tmp_path, caption, status, start):
     [
         ("<div>CHAPTER 6</div><div>Old Act</div>", "OLD ACT [REPEALED]", "repealed"),
         ("<div>CHAPTER 6 - Old Act [Repealed]</div>", NAME, "repealed"),
+        (f"{NOTICE}<div>CHAPTER 6</div><div>Old Act [Repealed]</div>", NAME, "repealed"),
         (
             "<div><div>CHAPTER 6</div><div>An <i>Old</i> <b>Act</b> [Repealed]</div></div>",
             NAME,
@@ -276,10 +305,37 @@ def test_labelled_chapter_without_sections(tmp_path, caption, status, start):
         ("<b>CHAPTER 6</b><br />Old Act<br />Repealed in 1994.", NAME, None),
         ("<b>CHAPTER 6</b><br />Old Act", "OLD ACT [REPEALED]", "repealed"),
         ("<b>CHAPTER 6</b><br />Act<div>ARTICLE 6</div><div>[Reserved]</div>", NAME, None),
+        # Any text below the name can be the reason, however it is worded.
+        (
+            "<div>CHAPTER 6</div><div>Old Act</div>This chapter was repealed by 1995 Act No. 76.",
+            NAME,
+            None,
+        ),
+        (
+            "<div>CHAPTER 6</div><div>Old Act [Expired]</div><p>This chapter expired in 2004.</p>",
+            NAME,
+            None,
+        ),
+        ("<div>CHAPTER 6<br />Maintenance<br />This chapter expired in 2004.</div>", NAME, None),
+        # The labels cover every article, but none is the chapter's own.
+        (
+            "<div>CHAPTER 6</div><div>Old Act</div><div>ARTICLE 1</div>"
+            "<div>General [Repealed]</div><div>ARTICLE 3</div><div>Taxes [Repealed]</div>",
+            NAME,
+            None,
+        ),
+        (
+            "<div>CHAPTER 6<br />Old Act<br />ARTICLE I<br />General<br />[Reserved]</div>"
+            "<div>PART 1</div><div>Taxes</div>",
+            NAME,
+            None,
+        ),
+        ("<div>CHAPTER 6</div><div>Act</div><div>PART 1</div><div>[Repealed]</div>", NAME, None),
     ],
     ids=[
         "listing-label",
         "one-line",
+        "notice",
         "wrapped",
         "number-in-its-own-tag",
         "leading-zero",
@@ -293,6 +349,12 @@ def test_labelled_chapter_without_sections(tmp_path, caption, status, start):
         "unusual-caption",
         "unusual-caption-listing-label",
         "unusual-caption-article-label",
+        "text",
+        "text-under-unknown-label",
+        "text-in-one-block",
+        "article-labels",
+        "roman-article-label",
+        "part-label",
     ],
 )
 def test_keep_chapter_without_sections(tmp_path, content, name, status):
@@ -337,6 +399,19 @@ ACTIVE = _section("12-6-20")
         # The label belongs to the article or section it follows.
         ("<div>CHAPTER 6</div><div>ARTICLE I</div><div>[Reserved]</div>" + ACTIVE, NAME, None),
         ("<div>CHAPTER 6<br />Act<br />ARTICLE 1<br />[Reserved]</div>" + ACTIVE, NAME, None),
+        (
+            "<div>CHAPTER 6</div><div>Sales</div><div>PART 1</div><div>[Reserved]</div>" + ACTIVE,
+            NAME,
+            None,
+        ),
+        ("<div>CHAPTER 6<br />Act<br />SUBPART A<br />[Repealed]</div>" + ACTIVE, NAME, None),
+        (
+            "<div>CHAPTER 6</div><div>Act</div><div>SUBCHAPTER II.</div><div>[Reserved]</div>"
+            + ACTIVE,
+            NAME,
+            None,
+        ),
+        ("<div>CHAPTER 6</div><div>Part Payment [Repealed]</div>" + REPEALED, NAME, "repealed"),
         ("<div>CHAPTER 6</div><span>SECTION 12-6-10.</span> [Repealed]<br />" + ACTIVE, NAME, None),
         ("<div>ARTICLE 6</div><div>[Reserved]</div>" + ACTIVE, NAME, None),
         (
@@ -365,6 +440,10 @@ ACTIVE = _section("12-6-20")
         "mixed-case-heading",
         "article-label",
         "article-label-in-one-block",
+        "part-label",
+        "subpart-label",
+        "subchapter-label",
+        "name-that-starts-with-part",
         "section-label",
         "article-caption",
         "later-chapter-label",
