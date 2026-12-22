@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from dataclasses import replace
 from itertools import product
 from unittest.mock import Mock
 
@@ -117,6 +118,13 @@ def test_iowa_body_layout(tmp_path, layout):
         ("&sect;&sect;235-55.77 and 235-55.78 REPEALED.", False),
         ("&sect;&sect;235-55.75 and 235-55.76 REPEALED.", True),
         ("&sect;&sect;235-55.75 to 235-55.77 REPEALED.", True),
+        ("&sect;235-55.75 and &sect;235-55.76 REPEALED.", True),
+        ("&sect;235-55.70 to &sect;235-55.79 REPEALED.", True),
+        ("&sect;235-55.75 through 235-55.77 REPEALED.", True),
+        ("&sect;&sect;235-55.75 and 235-55.76 Reserved.", True),
+        ("&sect;&sect;235-81 to 235-89 REPEALED.", False),
+        ("&sect;&sect;235-2, 235-2.1, and 235-2.2 REPEALED.", False),
+        ("&sect;&sect;235-10 to 235-12 Reserved.", False),
     ],
 )
 def test_hawaii_section_marker(tmp_path, marker, joint):
@@ -201,7 +209,8 @@ def test_senate_container_gap(tmp_path, location, response):
     assert report.skipped_source_count == 1
 
 
-def test_senate_retry(tmp_path, monkeypatch):
+@pytest.mark.parametrize("bad_first", [True, False])
+def test_senate_retry(tmp_path, monkeypatch, bad_first):
     source = _write_new_york_fixture_tree(tmp_path)
     index = source / "new-york-senate-html/TAX/index.html"
     index.write_text(
@@ -212,13 +221,15 @@ def test_senate_retry(tmp_path, monkeypatch):
     )
     part = index.with_name("A22P1.html")
     good = part.read_bytes()
-    part.write_bytes(good.replace(b"ARTICLE 22", b"ARTICLE 21"))
+    bad = good.replace(b"ARTICLE 22", b"ARTICLE 21")
+    first, second = (bad, good) if bad_first else (good, bad)
+    part.write_bytes(first)
     read = new_york._NewYorkFetcher.fetch
 
     def fetch(self, url):
         result = read(self, url)
         if url.endswith("/A22P1"):
-            part.write_bytes(good)
+            part.write_bytes(second)
         return result
 
     monkeypatch.setattr(new_york._NewYorkFetcher, "fetch", fetch)
@@ -279,8 +290,16 @@ def test_openleg_filename_round_trip():
         + SAMPLE_CHAPTER_HTML,
         "<div>CHAPTER 6</div><div>Taxation</div>All rights reserved.",
         "<div>CHAPTER 6</div><div>Taxation</div>An earlier section was repealed.",
+        "<div>CHAPTER 6</div><div>Reserved Funds</div>",
     ],
-    ids=["maintenance", "foreign-sections", "foreign-breadcrumb", "copyright", "past-repeal"],
+    ids=[
+        "maintenance",
+        "foreign-sections",
+        "foreign-breadcrumb",
+        "copyright",
+        "past-repeal",
+        "name",
+    ],
 )
 def test_sc_chapter_gap(tmp_path, response):
     source = tmp_path / "source" / south_carolina.SOUTH_CAROLINA_SOURCE_FORMAT
@@ -334,6 +353,7 @@ def test_sc_title_gap(tmp_path, response):
     )
     _assert_gap(store, report, "us-sc/statute/title-11", "title-11.html")
     assert report.section_count == 3
+    assert report.skipped_source_count == 1
 
 
 @pytest.mark.parametrize(
@@ -397,7 +417,9 @@ def test_sc_overlay_gap(tmp_path, title):
         session_law_section="12-6-510",
     )
     citation = "title-12" if title else "title-12/chapter-6"
-    _assert_gap(store, report, f"us-sc/statute/{citation}", f"{citation}.html")
+    assert "overlay 12-6-510 not applied" in report.errors[-1]
+    page_report = replace(report, errors=report.errors[:-1])
+    _assert_gap(store, page_report, f"us-sc/statute/{citation}", f"{citation}.html")
 
 
 def test_unmarked_pages():

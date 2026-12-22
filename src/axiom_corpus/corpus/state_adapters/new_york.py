@@ -38,6 +38,20 @@ NEW_YORK_OPENLEG_SOURCE_FORMAT = "new-york-openleg-json"
 _LAW_HREF_RE = re.compile(r"^/legislation/laws/(?P<law>[A-Z0-9]+)$")
 _LAW_PATH_RE = re.compile(r"^/legislation/laws/(?P<law>[A-Z0-9]+)(?:/(?P<location>[^/?#]+))?$")
 _SECTION_HEADLINE_RE = re.compile(r"^SECTION\s+(?P<section>.+)$", re.I)
+# An article or part number: 22, 22-A, 29-CC. The second group is the repeated letter.
+_SENATE_NUMBER = r"(\d+(?:-([A-Z])\2*)?)"
+# A22 is ARTICLE 22 and A22P1 is its PART 1. The third group is what follows the P.
+_SENATE_LOCATION_RE = re.compile(rf"A{_SENATE_NUMBER}(?:P([\dA-Z-]+))?", re.I)
+_SENATE_ARTICLE_RE = re.compile(rf"ARTICLE\s+{_SENATE_NUMBER}", re.I)
+_SENATE_HEADLINE_RE = re.compile(
+    rf"(?:CHAPTER|TITLE|ARTICLE|PART) {_SENATE_NUMBER}|SECTION \d\S*", re.I
+)
+_SENATE_OUTAGE_RE = re.compile(
+    r"\b(?:scheduled maintenance|(?:under(?:going)?|down for) maintenance"
+    r"|(?:temporarily|service) unavailable)\b"
+    r"|^(?:(?:site|system|website) )?maintenance[.!]?$",
+    re.I,
+)
 _REVISION_RE = re.compile(r"Viewing\s+most\s+recent\s+revision\s+\(from\s+(?P<date>[^)]+)\)", re.I)
 # OpenLegislation law text is fixed-width: a paragraph the publisher starts on its
 # own line is indented by exactly two spaces (labels it runs in after a heading or a
@@ -132,6 +146,7 @@ class _NewYorkOpenLegFetchResult:
     relative_path: str
     source_url: str
     data: bytes
+    historical_path: str | None = None
 
 
 @dataclass(frozen=True)
@@ -142,6 +157,7 @@ class _NewYorkQueueItem:
     parent_citation_path: str | None
     level: int
     ordinal: int
+    ancestors: tuple[str | None, ...] = ()
 
     @property
     def citation_path(self) -> str:
@@ -198,6 +214,11 @@ class _NewYorkFetcher:
             _write_cache_bytes(cached_path, data)
         return _NewYorkFetchResult(relative_path=relative_path, source_url=source_url, data=data)
 
+    def discard(self, page: _NewYorkFetchResult) -> None:
+        """Drop a rejected page from the download cache, so that a later visit fetches it again."""
+        if self.source_dir is None and self.download_dir is not None:
+            (self.download_dir / page.relative_path).unlink(missing_ok=True)
+
     def wait_for_request_slot(self) -> None:  # pragma: no cover
         if self.request_delay_seconds <= 0:
             return
@@ -240,14 +261,38 @@ class _NewYorkOpenLegFetcher:
     def fetch_law_document(
         self, law_id: str, location_id: str
     ) -> _NewYorkOpenLegFetchResult:
-        location_token = _openleg_location_token(location_id)
-        return self.fetch_json(
-            relative_path=(
-                f"{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}/{location_token}.json"
-            ),
-            api_path=f"api/3/laws/{law_id}/{location_id}",
-            params={"full": "true"},
-        )
+        folder = f"{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}"
+        relative_path = f"{folder}/{_openleg_location_token(location_id)}.json"
+        api_path = f"api/3/laws/{law_id}/{location_id}"
+        params = {"full": "true"}
+        if self._read_saved(relative_path) is None:
+            # Older runs gave 614-1 and 614.1 one file name, so check which one it holds.
+            historical_path = f"{folder}/{_openleg_legacy_token(location_id)}.json"
+            data = self._read_saved(historical_path)
+            if data is not None and _openleg_answers(data, location_id):
+                return _NewYorkOpenLegFetchResult(
+                    relative_path=relative_path,
+                    source_url=_openleg_api_url(self.api_base_url, api_path, params),
+                    data=data,
+                    historical_path=historical_path,
+                )
+        return self.fetch_json(relative_path=relative_path, api_path=api_path, params=params)
+
+    def _read_saved(self, relative_path: str) -> bytes | None:
+        try:
+            if self.source_dir is not None:
+                return _find_local_source(self.source_dir, relative_path).read_bytes()
+            if self.download_dir is not None:
+                return (self.download_dir / relative_path).read_bytes()
+        except FileNotFoundError:
+            pass
+        return None
+
+    def discard(self, page: _NewYorkOpenLegFetchResult) -> None:
+        """Drop an unusable answer from the download cache, if a key can fetch it again."""
+        if self.source_dir is None and self.download_dir is not None and self.api_key:
+            cached_path = page.historical_path or page.relative_path
+            (self.download_dir / cached_path).unlink(missing_ok=True)
 
     def fetch_json(
         self,
@@ -350,6 +395,7 @@ def extract_new_york_consolidated_laws(
     errors: list[str] = []
     remaining_sections = limit
 
+    rejected: set[str] = set()
     listings: dict[str | None, tuple[str, str]] = {
         None: (index_page.source_url, _state_source_key(jurisdiction, run_id, index_page.relative_path))
     }
@@ -363,28 +409,34 @@ def extract_new_york_consolidated_laws(
         fetched: _NewYorkFetchResult,
     ) -> NewYorkParsedPage | None:
         nonlocal title_count, container_count, section_count, remaining_sections
-        # A shared part may already have a usable snapshot. Check before overwriting it.
         try:
             parsed = parse_new_york_law_page(
                 fetched.data,
                 source_url=current.source_url,
                 base_url=base_url,
             )
+            lineage = (*current.ancestors, current.location_id)
+            if any(child.location_id in lineage for child in parsed.child_links):
+                # Following such a page would never end.
+                raise ValueError(f"Senate page {current.location_id} lists itself or its parent")
         except ValueError as exc:
+            rejected.add(current.citation_path)
+            fetcher.discard(fetched)
             record_unfetched_page(current, exc)
             return None
-        artifact_path = store.source_path(
-            jurisdiction,
-            DocumentClass.STATUTE,
-            run_id,
-            fetched.relative_path,
-        )
-        sha256 = store.write_bytes(artifact_path, fetched.data)
-        source_paths.append(artifact_path)
         source_key = _state_source_key(jurisdiction, run_id, fetched.relative_path)
         if parsed.child_links:
             listings[parsed.citation_path] = (fetched.source_url, source_key)
         if parsed.citation_path not in attempts.written:
+            # Save a shared part once: the inventory records the hash of this answer.
+            artifact_path = store.source_path(
+                jurisdiction,
+                DocumentClass.STATUTE,
+                run_id,
+                fetched.relative_path,
+            )
+            sha256 = store.write_bytes(artifact_path, fetched.data)
+            source_paths.append(artifact_path)
             attempts.record_success(parsed.citation_path)
             if parsed.kind == "law":
                 title_count += 1
@@ -448,6 +500,7 @@ def extract_new_york_consolidated_laws(
                     parent_citation_path=page.citation_path,
                     level=current.level + 1,
                     ordinal=child.ordinal,
+                    ancestors=(*current.ancestors, current.location_id),
                 )
             )
         return next_items
@@ -526,11 +579,11 @@ def extract_new_york_consolidated_laws(
         if executor is not None:
             executor.shutdown()
 
-    if not items:
+    if not items and not rejected:
         raise ValueError("no New York provisions extracted")
 
     for citation_path, current in attempts.pending.items():
-        # A shared parent can be fetched again. Hash the final saved listing.
+        # Hash the parent's saved listing.
         source_url, source_path = listings[current.parent_citation_path]
         metadata = {
             "law_id": current.law_id,
@@ -942,6 +995,10 @@ def extract_new_york_openleg_sections(
         if doc is None:
             errors.append(f"{law_id} {location_id}: no document result")
             continue
+        doc_law = str(doc.get("lawId") or law_id).strip().upper()
+        if doc_law != law_id:
+            errors.append(f"{law_id} {location_id}: response belongs to law {doc_law}")
+            continue
         doc_location = str(doc.get("locationId") or location_id).strip()
         doc_type = str(doc.get("docType") or "section").strip().lower()
         if doc_type != "section":
@@ -1003,6 +1060,14 @@ def extract_new_york_openleg_sections(
         )
         section_count += 1
 
+    written = {citation.casefold() for citation in seen_citation_paths}
+    unusable = [
+        response
+        for response in responses
+        if f"us-ny/statute/{response[1]}/{response[2]}".casefold() not in written
+    ]
+    for *_, fetched in unusable:
+        fetcher.discard(fetched)
     if not items:
         if errors:
             raise ValueError(
@@ -1018,11 +1083,8 @@ def extract_new_york_openleg_sections(
             + "; ".join(unfetched[:3])
         )
 
-    written = {citation.casefold() for citation in seen_citation_paths}
-    for ordinal, law_id, location_id, fetched in responses:
+    for ordinal, law_id, location_id, fetched in unusable:
         citation_path = f"us-ny/statute/{law_id}/{location_id}"
-        if citation_path.casefold() in written:
-            continue
         # Gap paths already have a unique ordinal. Preserve their historical names.
         relative_path = (
             f"unusable/{ordinal}/{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}/"
@@ -1108,7 +1170,7 @@ def _new_york_sections_run_id(
     version: str, sections: tuple[tuple[str, str], ...]
 ) -> str:
     scope = "-".join(
-        f"{law_id.lower()}-{_openleg_legacy_token(section)}" for law_id, section in sections
+        f"{law_id.lower()}-{_openleg_location_token(section)}" for law_id, section in sections
     )
     if len(scope) > 120:
         scope = _hashlib_sha256(scope)[:16]
@@ -1123,7 +1185,7 @@ def _openleg_location_token(location_id: str) -> str:
 
 
 def _openleg_legacy_token(location_id: str) -> str:
-    """Preserve existing run IDs and ordinal-qualified gap paths only."""
+    """Name older saved files and ordinal-qualified gap paths. Distinct IDs can share a name."""
     return re.sub(r"[^A-Za-z0-9]+", "-", location_id.strip()).strip("-").upper()
 
 
@@ -1135,6 +1197,15 @@ def _openleg_document_result(data: bytes) -> dict[str, Any] | None:
     if isinstance(result, dict):
         return result
     return None
+
+
+def _openleg_answers(data: bytes, location_id: str) -> bool:
+    """Whether a saved response names exactly this location."""
+    try:
+        doc = _openleg_document_result(data)
+    except ValueError:
+        return False
+    return doc is not None and doc.get("locationId") == location_id
 
 
 def _hashlib_sha256(text: str) -> str:
@@ -1177,36 +1248,71 @@ def parse_new_york_law_index(
     return tuple(links)
 
 
-def _check_senate_container(
+def _senate_locations(soup: BeautifulSoup, selector: str, attribute: str) -> set[tuple[str, str]]:
+    """Read the law and location from each address that names a law's location."""
+    locations: set[tuple[str, str]] = set()
+    for node in soup.select(selector):
+        try:
+            law_id, location_id = _law_location_from_url(str(node[attribute]))
+        except ValueError:
+            continue
+        if location_id:
+            locations.add((law_id, location_id.upper()))
+    return locations
+
+
+def _check_senate_page(
     soup: BeautifulSoup,
-    location_id: str,
+    law_id: str,
+    location_id: str | None,
+    headline: str,
     location_text: str,
     breadcrumbs: tuple[str, ...],
 ) -> None:
-    """Compare the article in an A22P1-style URL with the part's own ancestry."""
-    if not soup.select_one(".nys-openleg-result-item-link[href], .nys-openleg-result-text"):
-        for node in soup.select("title, h1, h2, main > p:only-child, body > p:only-child"):
-            if re.search(
-                r"\b(?:scheduled maintenance|under maintenance|temporarily unavailable)\b"
-                r"|^(?:(?:site|system|website) )?maintenance[.!]?$",
-                _node_text(node),
-                re.I,
-            ):
-                raise ValueError(f"Senate page unavailable: {_node_text(node)}")
-    part = re.fullmatch(r"A(\d+)P[\dA-Z-]+", location_id, re.I)
-    if not part:
+    """Compare what a Senate page says it is with the requested address.
+
+    Each comparison needs one plain value on the page. Without it the page is kept.
+    """
+    if not headline and not soup.select_one(
+        ".nys-openleg-result-item-link[href], .nys-openleg-result-text"
+    ):
+        # The page holds no law, so an outage notice in its main area is about the page.
+        for node in (*soup.select("title, h1, h2"), soup.select_one("main") or soup):
+            if notice := _SENATE_OUTAGE_RE.search(_node_text(node)):
+                raise ValueError(f"Senate page unavailable: {notice[0]}")
+    # The title location prints the law code, as in "Tax (TAX) CHAPTER 60, ARTICLE 22".
+    codes = re.findall(r"\(([A-Z]{3})\)", location_text)
+    if codes and law_id not in codes:
+        raise ValueError(f"Senate page belongs to law {codes[-1]}")
+    if not location_id:
         return
+    # The search and history forms post back to the page's own address.
+    own = _senate_locations(soup, "form[action]", "action")
+    if len(own) == 1 and (law_id, location_id.upper()) not in own:
+        raise ValueError(f"Senate page identifies {'/'.join(own.pop())}")
+    location = _SENATE_LOCATION_RE.fullmatch(location_id)
+    if location is None:
+        return
+    article, _, part = location.groups()
+    expected = f"PART {part}" if part else f"ARTICLE {article}"
+    if (
+        _SENATE_HEADLINE_RE.fullmatch(expected)
+        and _SENATE_HEADLINE_RE.fullmatch(headline)
+        and headline.upper() != expected.upper()
+    ):
+        raise ValueError(f"Senate page {location_id} is headed {headline}")
+    if part is None:
+        return
+    # A part's labels, title location and breadcrumb links name the article above it.
     articles = {
-        int(match[1])
+        match[1].upper()
         for label in (*breadcrumbs, *location_text.split(","))
-        if (match := re.fullmatch(r"ARTICLE\s+(\d+)", label.strip(), re.I))
+        if (match := _SENATE_ARTICLE_RE.fullmatch(label.strip()))
     }
-    for link in soup.select(".nys-openleg-result-breadcrumb-link[href]"):
-        if match := re.fullmatch(
-            r"/legislation/laws/[^/]+/A(\d+)", urlparse(str(link["href"])).path
-        ):
-            articles.add(int(match[1]))
-    if len(articles) == 1 and int(part[1]) not in articles:
+    for _, linked in _senate_locations(soup, ".nys-openleg-result-breadcrumb-link[href]", "href"):
+        if match := _SENATE_LOCATION_RE.fullmatch(linked):
+            articles.add(match[1])
+    if len(articles) == 1 and article.upper() not in articles:
         raise ValueError(f"Senate part {location_id} belongs to ARTICLE {articles.pop()}")
 
 
@@ -1231,8 +1337,7 @@ def parse_new_york_law_page(
         for node in soup.select(".nys-openleg-result-breadcrumb-name")
         if _clean_text(node.get_text(" ", strip=True))
     )
-    if location_id and kind != "section":
-        _check_senate_container(soup, location_id, location_text, breadcrumbs)
+    _check_senate_page(soup, law_id, location_id, headline, location_text, breadcrumbs)
     return NewYorkParsedPage(
         law_id=law_id,
         location_id=location_id,

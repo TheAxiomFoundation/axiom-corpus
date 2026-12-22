@@ -41,7 +41,7 @@ _HRS_FILE_RE = re.compile(
 )
 _SECTION_NUMBER_PATTERN = r"\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?"
 _SECTION_RANGE_TAIL_PATTERN = (
-    rf"(?:(?:\s+to\s+|\s*,\s*)(?:{_SECTION_NUMBER_PATTERN}|\d+(?:\.\d+)?))*"
+    rf"(?:(?:\s+to\s+|\s*,\s*)\u00a7?(?:{_SECTION_NUMBER_PATTERN}|\d+(?:\.\d+)?))*"
 )
 _SECTION_RANGE_PATTERN = rf"(?P<section>{_SECTION_NUMBER_PATTERN}){_SECTION_RANGE_TAIL_PATTERN}"
 _SECTION_HEADING_RE = re.compile(
@@ -54,6 +54,13 @@ _SECTION_HEADING_PREFIX_RE = re.compile(
     r"\s+(?P<heading>.+?\.)(?:\s+(?P<body>.*))?$",
     re.I | re.S,
 )
+_SECTION_JOINER_PATTERN = r"(?:\s*,\s*|\s+(?:to|through|and|&)\s+)\u00a7?"
+_JOINT_HEADING_RE = re.compile(
+    rf"\u00a7?(?P<sections>{_SECTION_NUMBER_PATTERN}"
+    rf"(?:{_SECTION_JOINER_PATTERN}{_SECTION_NUMBER_PATTERN})+)\s+\D+",
+    re.I,
+)
+_CHAPTER_ROW_RE = re.compile(r"CHAPTER\s+\d+[A-Z]?\b", re.I)
 _SECTION_REFERENCE_RE = re.compile(
     rf"(?:\bsections?\s+|\u00a7+\s*)(?P<section>{_SECTION_NUMBER_PATTERN})",
     re.I,
@@ -807,42 +814,11 @@ def parse_hawaii_section_page(
     if not paragraphs:
         raise ValueError("empty section page")
 
-    heading_index = None
-    section = listing.fallback_section
-    prefix_section = section
-    prefix_heading = f"Section {listing.fallback_section}"
-    heading = f"Section {listing.fallback_section}"
-    for index, (tag, text) in enumerate(paragraphs):
-        bold = tag.find("b") if isinstance(tag, Tag) else None
-        candidates = [text]
-        if isinstance(bold, Tag):
-            candidates.insert(0, _clean_text(bold))
-        for candidate in candidates:
-            match = _match_section_heading(candidate)
-            if match is None:
-                continue
-            prefix_section = match.group("section").upper()
-            section = prefix_section
-            prefix_heading = _strip_terminal_period(match.group("heading"))
-            heading = prefix_heading
-            section, heading = _repair_split_section_suffix(
-                section=section,
-                heading=heading,
-                fallback_section=listing.fallback_section,
-            )
-            expected = listing.fallback_section.upper()
-            if section != expected:
-                # A paragraph that only resembles a heading may be a cross-reference.
-                if isinstance(bold, Tag) or candidate.lstrip("[ ").startswith("§"):
-                    _check_hawaii_heading(candidate, section, expected)
-                if "REPEALED" in heading.upper():
-                    section = expected
-            heading_index = index
-            break
-        if heading_index is not None:
-            break
-    if heading_index is None:
+    section = listing.fallback_section.upper()
+    found = _find_section_heading(paragraphs, expected=section)
+    if found is None:
         raise ValueError("missing section heading")
+    heading_index, prefix_section, prefix_heading, heading = found
 
     part_heading = _part_heading_before(paragraphs[:heading_index])
     body_lines: list[str] = []
@@ -1287,24 +1263,86 @@ def _part_heading_before(paragraphs: list[tuple[Tag, str]]) -> str | None:
     return None
 
 
-def _check_hawaii_heading(candidate: str, section: str, expected: str) -> None:
-    """A single heading identifies one file. Joint notices can cover several."""
-    normalized = _normalize_section_heading_candidate(candidate)
-    pair = re.match(
-        rf"^§?({_SECTION_NUMBER_PATTERN})\s+and\s+({_SECTION_NUMBER_PATTERN})\s+REPEALED\b",
-        normalized,
-        re.I,
+def _find_section_heading(
+    paragraphs: list[tuple[Tag, str]],
+    *,
+    expected: str,
+) -> tuple[int, str, str, str] | None:
+    """Find the heading of the listed section: its index, printed number and texts.
+
+    The publisher opens a section heading with a section sign, bold type or both.
+    A marked heading for other sections contradicts the listing. A numbered line
+    with neither mark may be a cross-reference, and below the chapter row of a
+    contents page it is an entry, so it contradicts nothing.
+    """
+    unmarked_notice = None
+    in_contents = False
+    for index, (tag, text) in enumerate(paragraphs):
+        bold = tag.find("b")
+        bold_text = _clean_text(bold) if isinstance(bold, Tag) else ""
+        opening, bold_opening = text.lstrip("[ "), bold_text.lstrip("[ ")
+        marked = opening.startswith("\u00a7") or bool(
+            bold_opening and opening.startswith(bold_opening)
+        )
+        in_contents = in_contents or bool(marked and _CHAPTER_ROW_RE.match(opening))
+        if in_contents and not marked:
+            continue
+        notice = other_section = None
+        # The whole line decides, since a bold run can stop inside the heading.
+        for candidate in filter(None, (bold_text, text)):
+            match = _match_section_heading(candidate)
+            if match is None:
+                continue
+            prefix_heading = _strip_terminal_period(match.group("heading"))
+            section, heading = _repair_split_section_suffix(
+                section=match.group("section"),
+                heading=prefix_heading,
+                fallback_section=expected,
+            )
+            found = (index, match.group("section").upper(), prefix_heading, heading)
+            if section == expected:
+                return found
+            if _heading_excludes_section(candidate, match, expected):
+                other_section = section
+            else:
+                other_section = None
+                notice = notice or found
+        if other_section is None:
+            if marked and notice is not None:
+                return notice
+            unmarked_notice = unmarked_notice or notice
+        elif marked:
+            raise ValueError(f"HRS heading identifies {other_section}, expected {expected}")
+    return unmarked_notice
+
+
+def _heading_excludes_section(candidate: str, match: re.Match[str], expected: str) -> bool:
+    """Tell whether a heading printed with another number leaves out ``expected``.
+
+    A joint heading decides it only when it spells out every number. Ranges are
+    compared by whole section number, since 55.8 can precede or follow 55.76.
+    """
+    title = match.string[: match.end("heading")]
+    joint = _JOINT_HEADING_RE.fullmatch(title)
+    if joint is None:
+        tail = title[match.end("section") :]
+        return not (
+            re.match(r"\u00a7\s*\u00a7", candidate.lstrip("[ "))
+            or re.match(rf"{_SECTION_JOINER_PATTERN}\d", tail, re.I)
+        )
+    parts = re.split(rf"({_SECTION_JOINER_PATTERN})", joint.group("sections").upper(), flags=re.I)
+    sections, joiners = parts[::2], parts[1::2]
+    wanted = _whole_section_key(expected)
+    return expected not in sections and not any(
+        re.search(r"\bTO\b|\bTHROUGH\b", joiner)
+        and _whole_section_key(first) <= wanted <= _whole_section_key(last)
+        for first, joiner, last in zip(sections, joiners, sections[1:], strict=False)
     )
-    if pair:
-        if expected not in (pair[1].upper(), pair[2].upper()):
-            raise ValueError(f"HRS heading identifies {pair[1]} and {pair[2]}, expected {expected}")
-        return
-    # Other joint headings include ranges and abbreviated numbers. The first
-    # number alone cannot disprove membership. Normalization collapses §§ to §.
-    tail = normalized.upper().removeprefix("§").removeprefix(section)
-    if re.match(r"§\s*§", candidate.lstrip("[ ")) or re.match(r"(?:,|\s+(?:TO|AND)\s+\d)", tail):
-        return
-    raise ValueError(f"HRS heading identifies {section}, expected {expected}")
+
+
+def _whole_section_key(section: str) -> tuple[int, str, int]:
+    match = re.match(r"(\d+)([A-Z]?)-(\d+)", section)
+    return (int(match[1]), match[2], int(match[3])) if match else (0, "", 0)
 
 
 def _match_section_heading(text: str) -> re.Match[str] | None:
@@ -1341,9 +1379,15 @@ def _repair_split_section_suffix(
     suffix = normalized_fallback.removeprefix(normalized_section)
     if not suffix:
         return normalized_section, heading
-    if not heading.upper().startswith(suffix):
+    # Markup can put spaces inside the suffix. More digits mean another section.
+    split = re.match(
+        r"\s*".join(map(re.escape, suffix)) + r"(?!\d|\s*\.\d)",
+        heading,
+        re.I,
+    )
+    if split is None:
         return normalized_section, heading
-    repaired_heading = heading[len(suffix) :].strip()
+    repaired_heading = heading[split.end() :].strip()
     return normalized_fallback, repaired_heading or heading
 
 

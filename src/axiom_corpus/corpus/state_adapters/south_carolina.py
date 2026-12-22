@@ -8,6 +8,7 @@ import time
 from contextlib import suppress
 from dataclasses import dataclass, replace
 from datetime import date
+from itertools import chain, islice, takewhile
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
@@ -43,6 +44,22 @@ _SECTION_RE = re.compile(
     re.I,
 )
 _ARTICLE_RE = re.compile(r"^ARTICLE\s+(?P<article>[0-9A-Z]+)$", re.I)
+# A caption line, not a sentence such as "Chapter 8 of this title applies".
+_CAPTION_RE = re.compile(
+    r"^(?P<kind>(?i:CHAPTER|ARTICLE))\s+(?P<number>\d+[A-Za-z]?)\b(?!,|\s+[a-z])[\s.:\u2013\u2014-]*"
+)
+# "[Repealed]", "(Repealed by 1994 Act No. 355)" or "Reserved for future use", but not
+# a name such as "Reserved Funds".
+_CHAPTER_LABEL_RE = re.compile(
+    r"(?:\[\s*(?P<bracketed>Repealed|Reserved|Transferred|Renumbered)\b(?P<terms>[^\[\]]*)\]"
+    r"|(?:^|\()\s*(?P<plain>Repealed|Reserved|Transferred|Renumbered)"
+    r"(?P<plain_terms>,?\s+(?:by|eff|effective|for future|to|as)\b.*?)?\)?)\.?$",
+    re.I,
+)
+# The publisher's notes, and the heading of a section or a range of sections.
+_CHAPTER_ENTRY_RE = re.compile(
+    r"^\s*(?:(?i:(?:Editor|Code Commissioner).s Note)|SECTIONS?\s+\d{1,2}-)"
+)
 _REFERENCE_RE = re.compile(r"\b(?P<section>\d{1,2}-\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?)\b")
 _SESSION_LAW_AMENDMENT_RE = re.compile(
     r"^SECTION\s+(?P<amendment_section>\d+)\.\s+Section\s+"
@@ -487,7 +504,7 @@ def extract_south_carolina_code(
                     title=title.number,
                     chapter=chapter.number,
                 )
-                chapter_status = None if parsed_sections else _chapter_status(chapter_page.data)
+                chapter_status = _chapter_status(chapter_page.data, chapter, parsed_sections)
             except ValueError as exc:
                 rejected_chapters.add((title.number, chapter.number))
                 skipped_source_count += 1
@@ -617,14 +634,18 @@ def extract_south_carolina_code(
                 if remaining_sections is not None:
                     remaining_sections -= 1
 
-    # A rejected target's title/chapter is already a coverage gap. Continue to
-    # fail for overlay targets missing from otherwise usable pages.
+    # A rejected target's title/chapter is already a coverage gap, so name the overlay
+    # there. Continue to fail for overlay targets missing from otherwise usable pages.
     unapplied_session_law_sections = set()
     for overlay in session_law_overlays:
+        if overlay.section in session_law_applied:
+            continue
         number, chapter_id, _ = overlay.section.split("-", 2)
         if int(number) in rejected_titles or (int(number), chapter_id) in rejected_chapters:
-            continue
-        if overlay.section not in session_law_applied:
+            errors.append(
+                f"session-law overlay {overlay.section} not applied: its page was rejected"
+            )
+        else:
             unapplied_session_law_sections.add(overlay.section)
     detail = f": {'; '.join(errors)}" if not records and errors else ""
     if unapplied_session_law_sections:
@@ -708,21 +729,73 @@ def _check_sc_page(soup: BeautifulSoup, title: int) -> None:
             raise ValueError(f"breadcrumb identifies title {match[1]}")
 
 
-def _chapter_status(html: bytes) -> str | None:
-    """On a chapter without sections, look for a status in its own caption."""
-    soup = BeautifulSoup(html, "lxml")
+def _sc_captions(soup: BeautifulSoup) -> list[tuple[str, str, list[str]]]:
+    """Return each caption block's kind and number, and up to three lines of its name."""
+    captions: list[tuple[str, str, list[str]]] = []
+    stops = (_CAPTION_RE, _ARTICLE_RE, _CHAPTER_ENTRY_RE)
     for node in soup.select("div, h2, h3, p"):
-        if not re.fullmatch(r"CHAPTER\s+\d+[A-Z]?", node.get_text(strip=True), re.I):
+        text = "\n".join(_clean_text(line) for line in node.stripped_strings)
+        match = _CAPTION_RE.match(text)
+        # Skip blocks that only wrap a caption, and the list of chapters on a title page.
+        if not match or node.find(["div", "h2", "h3", "p", "table"]):
             continue
-        labels = (s.get_text(" ", strip=True) for s in node.next_siblings)
-        label = next((text for text in labels if text), "")
-        match = re.fullmatch(
-            r"(?:.*\[\s*(Repealed|Reserved)\s*\]|(Repealed|Reserved))\.?", label, re.I
+        own = text[match.end() :].split("\n")
+        following = (_clean_text(s.get_text(" ", strip=True)) for s in node.next_siblings)
+        name = takewhile(
+            lambda line: not any(stop.match(line) for stop in stops),
+            (line for line in chain(own, following) if line),
         )
-        if match:
-            return (match[1] or match[2]).lower()
-        raise ValueError(f"{node.get_text(strip=True)} has no sections or status caption")
-    return None
+        number = match["number"].upper().lstrip("0")
+        captions.append((match["kind"].upper(), number, list(islice(name, 3))))
+    return captions
+
+
+def _chapter_label(name: list[str]) -> re.Match[str] | None:
+    """Find a label at the end of a chapter's name or on a line of its own."""
+    found = [_CHAPTER_LABEL_RE.search(line) for line in name[:1]]
+    found += [_CHAPTER_LABEL_RE.match(line) for line in name[1:]]
+    return next(filter(None, found), None)
+
+
+def _chapter_status(
+    html: bytes, chapter: SouthCarolinaChapter, sections: tuple[SouthCarolinaSection, ...]
+) -> str | None:
+    """Read the publisher's label from the chapter caption or the title listing.
+
+    A page without sections needs a caption, and then a label, an editor's note or a
+    heading for a range of sections. Without them it is a heading alone or no chapter.
+    """
+    soup = BeautifulSoup(html, "lxml")
+    captions = _sc_captions(soup)
+    own = [c for c in captions if c[0] == "CHAPTER" and _may_be_chapter(c[1], chapter.number)]
+    # A chapter line outside the usual blocks. Its text is kept, but no label is read there.
+    unread = not own and bool(_chapter_note_lines(html))
+    if not (sections or captions or unread):
+        raise ValueError("page has no sections and no chapter caption")
+    # Some titles have articles in place of chapters. Elsewhere an article caption is one
+    # of the chapter's own articles, so its label is not the chapter's.
+    if not (sections or own or unread):
+        own = captions
+    kind, number, name = own[0] if own else ("", "", [])
+    label = _chapter_label(name)
+    listed = _chapter_label([chapter.heading or ""])
+    # A label under another number, such as 2A, keeps the page but gives no status.
+    for match in (label if number == chapter.number else None, listed):
+        if match is None:
+            continue
+        status = (match["bracketed"] or match["plain"]).lower()
+        # A label with a date or an act can still lie ahead of a section in force.
+        dated = (match["terms"] or match["plain_terms"] or "").strip(" .")
+        if not dated or all(section.status == status for section in sections):
+            return status
+    if sections or label or unread or soup.find(string=_CHAPTER_ENTRY_RE):
+        return None
+    raise ValueError(f"{kind} {number} has no sections, status label or note")
+
+
+def _may_be_chapter(number: str, chapter: str) -> bool:
+    """A lettered chapter such as 2A can't be compared with the digits in its link."""
+    return number == chapter or not number.isdigit()
 
 
 def parse_south_carolina_title_html(
@@ -775,13 +848,18 @@ def parse_south_carolina_chapter_html(
     chapter_number = str(int(str(chapter)))
     soup = BeautifulSoup(html, "lxml")
     _check_sc_page(soup, title)
-    section_titles = {
-        int(match["section"].split("-")[0])
+    marked = {
+        tuple(match["section"].upper().split("-")[:2])
         for node in soup.select("span, p, b, strong")
         if (match := _SECTION_RE.match(node.get_text(" ", strip=True)))
     }
+    section_titles = {int(prefix[0]) for prefix in marked}
     if len(section_titles) == 1 and title not in section_titles:
         raise ValueError(f"section headings identify title {section_titles.pop()}")
+    # The page's own caption names its chapter; its section headings do when it has none.
+    named = {number for kind, number, _ in _sc_captions(soup) if kind == "CHAPTER"}
+    if not named and len(marked) == 1:
+        named = {prefix[1] for prefix in marked}
     _replace_tables_with_text(soup)
     lines = [_clean_text(line) for line in soup.get_text("\n", strip=True).splitlines()]
     lines = [line for line in lines if line]
@@ -877,6 +955,9 @@ def parse_south_carolina_chapter_html(
         i += 1
 
     finish_current()
+    listed = {section.section.upper().split("-")[1] for section in sections}
+    if named and not any(_may_be_chapter(number, chapter_number) for number in named | listed):
+        raise ValueError(f"page identifies chapter {', '.join(sorted(named))}")
     return tuple(sections)
 
 
