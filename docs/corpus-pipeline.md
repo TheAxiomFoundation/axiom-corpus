@@ -288,6 +288,10 @@ file's own creation date (`dcterms:created`). `metadata.enacted_date` is the day
 a public law was enacted, for rows read from the law itself. Never put one in the
 other's key.
 
+`metadata.manual_effective_date` and `metadata.manual_revision_date` are the dates a
+manual page states for itself, for example in its footer. They belong on every row
+of the page, not only on the block that prints them.
+
 `--source-zip` takes the publisher's single-member release-point zip
 (`xml_usc42@119-103.zip`) instead of `--source-xml`. The zip is then retained
 byte-for-byte as the inventoried source under `sources/us/statute/{run_id}/olrc/`
