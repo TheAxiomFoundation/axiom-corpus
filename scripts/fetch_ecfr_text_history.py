@@ -20,7 +20,9 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import html
 import json
+import re
 import sys
 import time
 from collections.abc import Callable
@@ -52,6 +54,16 @@ def cached_fetch(cache: Path | None, *, delay: float) -> Callable[[str], str]:
     return fetch
 
 
+_STAMP = re.compile(r"data-hierarchy-metadata='([^']*)'")
+
+
+def check_page_version(page: str, *, title: str, number: str, date: str) -> None:
+    """Refuse a page that does not say it is this section on this date."""
+    stamps = [json.loads(html.unescape(stamp)).get("path") for stamp in _STAMP.findall(page)]
+    if stamps != [f"/on/{date}/title-{title}/section-{number}"]:
+        raise ValueError(f"asked for section {number} on {date}, the page says {stamps}")
+
+
 def collect_history(
     *,
     title: str,
@@ -72,7 +84,9 @@ def collect_history(
         own = [entry for entry in entries if entry["identifier"] == number]
         for date in change_dates(own, through=section.source_as_of):
             page_url = renderer_url(title, part, number, date)
-            evidence.append(section_evidence(path, date, page_url, today, fetch(page_url), number))
+            page = fetch(page_url)
+            check_page_version(page, title=title, number=number, date=date)
+            evidence.append(section_evidence(path, date, page_url, today, page, number))
     return build_history(
         title=title,
         part=part,

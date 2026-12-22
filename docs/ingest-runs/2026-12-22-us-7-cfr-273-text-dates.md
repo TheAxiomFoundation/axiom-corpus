@@ -40,15 +40,20 @@ proved for January 2026.
 - **The text above counts:** the comparison of a paragraph covers the text of each
   paragraph above it. A changed lead-in starts the period again, as in
   273.24(g)(3)(i) and (ii).
-- **Same text, other label:** 273.7(c)(17)(vii)(A) to (D) and 273.24(c)(5) moved in
+- **Same text, other label:** 273.7(c)(17)(vii)(A) to (D) were (viii)(A) to (D) until
   January 2025, so they count from then.
-- **Notices left out:** while an amendment is pending, eCFR prints a box "Link to an
-  amendment published at ..." above the section (`fr-cross-reference`, 151 boxes in
-  the 245 pages, all of this form). The page parser now skips it, as it skips
+- **Punctuation counts:** many dates are the day on which eCFR replaced a hyphen with
+  a dash, for example in the lead-in of 273.7(m) on 2022-06-14, and not the day of
+  a new rule. If dashes counted as equal, 657 rows would have an earlier date and
+  1,278 rows, not 873, would go back to 2017-01-01. The strict comparison stays: a
+  date can be too late, never too early, and January 2026 is covered either way.
+- **Notices left out:** eCFR prints a box above a section for a published amendment
+  (106 of the 151 boxes in the 245 pages), its delay (42) or a correction (3), with
+  the class `fr-cross-reference`. The page parser now skips it, as it skips
   editorial notes. The evidence of the capture days does not change.
-- **Section rows** are compared up to their notes. Seven of them (273.1, .2, .8,
-  .11, .12, .13, .21) lack the bracketed source line that eCFR prints before the
-  editorial note. The rule text is equal.
+- **Section rows** are compared up to their notes. No section row holds the bracketed
+  source line that eCFR prints after the text of 27 of the 30 sections. The rule
+  text of the 29 dated sections is equal.
 
 ## Scopes
 
@@ -66,6 +71,10 @@ successor in place of its predecessor, never both.
 - The dates were compared with eCFR's XML of the part on six days (2017-01-03 to
   2025-10-01), which is another service than the renderer: no paragraph has a date
   on which the XML lacks its text.
+- An independent review computed all dates again with its own parsers, from the
+  renderer pages and from the XML of 11 days, and found the same dates.
+- Every page states the section and the date that were asked for; the fetcher now
+  checks this.
 - The tests plant a changed word, a moved label, a moved block, a repeated id and a
   text that left and came back.
 

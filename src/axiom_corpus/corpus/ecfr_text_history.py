@@ -12,8 +12,10 @@ its subparagraphs, or a whole section. Its digest covers, in order, every run of
 text with the id of the paragraph that owns it, and how the blocks nest. So a
 unit is equal in two versions only if it has the same text in the same place: a
 paragraph that moved to another label is not equal. The digest of a paragraph
-also covers the text of each paragraph above it, outside that paragraph's other
-subparagraphs, because a changed lead-in changes what the paragraph says.
+also covers the text of each paragraph above it and of the section itself,
+outside their other paragraphs, because a changed lead-in changes what the
+paragraph says. The comparison is strict: where eCFR replaced a hyphen with a
+dash, the text counts as changed. A date can so be too late, never too early.
 
 Equal text on two dates does not prove the time between them. Every date of
 eCFR's change list for the section is therefore a compared version, both the
@@ -37,6 +39,7 @@ from typing import Any
 from axiom_corpus.corpus.ecfr_paragraphs import (
     EVIDENCE_KIND,
     NORMALIZATION,
+    TEXT_UNCHANGED_SINCE,
     SectionParagraphIds,
     TextRun,
     normalize_text,
@@ -45,7 +48,7 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
 )
 
 HISTORY_SCHEMA = "axiom-corpus/ecfr-text-history/v1"
-FIELD = "text_unchanged_since"
+FIELD = TEXT_UNCHANGED_SINCE
 #: The first day eCFR's renderer serves. The change list's first entries are
 #: dated 2016-12-22 and issued on this day; 2016-12-22 itself answers 404.
 FIRST_SERVED = "2017-01-01"

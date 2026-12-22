@@ -7,6 +7,7 @@ history of 7 CFR part 273 and the locked rows it dates.
 from __future__ import annotations
 
 import copy
+import dataclasses
 import json
 from collections import Counter
 from pathlib import Path
@@ -17,7 +18,9 @@ import pytest
 from axiom_corpus.corpus.ecfr_paragraphs import (
     ParagraphIdEvidence,
     SectionParagraphIds,
+    is_ecfr_paragraph_row,
     load_paragraph_id_evidence,
+    materialize_paragraph_records,
     renderer_url,
     section_evidence,
 )
@@ -33,7 +36,7 @@ from axiom_corpus.corpus.ecfr_text_history import (
 )
 from axiom_corpus.corpus.io import load_provisions
 from axiom_corpus.corpus.metadata_successor import MetadataSuccessorError
-from scripts.fetch_ecfr_text_history import collect_history
+from scripts.fetch_ecfr_text_history import check_page_version, collect_history
 from scripts.repro import ecfr_text_unchanged_since as build
 from tests.test_metadata_successor import _rows, _write_locked_scope
 from tests.test_metadata_successor import _write as write_successor
@@ -166,6 +169,52 @@ def test_an_id_printed_twice_or_a_bad_id_proves_nothing() -> None:
     assert unit_digests(_evidence(*now, '<div id="p-9.1(c"><p>(c) x</p></div>')) == {}
 
 
+def test_a_paragraph_under_an_id_printed_twice_has_no_digest() -> None:
+    # The two (a) blocks hold other subparagraphs, so (a)(1) itself is printed once.
+    digests = unit_digests(_evidence(_a(A1), _a(A2), B))
+    assert "a/1" not in digests and "a/2" not in digests
+    assert "b" in digests
+
+
+def test_the_nesting_above_a_paragraph_counts() -> None:
+    inner = '<div id="p-9.1(a)(1)(i)"><p>(i) Cents.</p></div>'
+    now = (_a(f'<div id="p-9.1(a)(1)">{inner}</div>'), B)
+    # (a)(1) holds no text of its own; only its place differs.
+    flat = (_a('<div id="p-9.1(a)(1)"></div>', inner), B)
+    outside = (_a(), f'<div id="p-9.1(a)(1)">{inner}</div>', B)
+    assert _date(_history(flat, flat, now, now), "a/1/i", *now) == DATES[2]
+    before, after = (unit_digests(_evidence(*blocks)) for blocks in (outside, now))
+    assert before.get("a/1/i") != after["a/1/i"]
+
+
+def _table(*rows: tuple[str, ...]) -> str:
+    cells = ("".join(f"<td>{cell}</td>" for cell in row) for row in rows)
+    return f"<table>{''.join(f'<tr>{row}</tr>' for row in cells)}</table>"
+
+
+def test_the_cells_of_a_table_count() -> None:
+    # The same text, with the empty cell in another column.
+    old_table, new_table = _table(("1", "", "2")), _table(("1", "2", ""))
+    own = '<div id="p-9.1(a)(1)"><p>(1) Table.</p>{}</div>'
+
+    def blocks(table: str, *, above: bool) -> tuple[str, ...]:
+        return (_a(own.format("" if above else table), A2, table if above else ""), B)
+
+    for above in (False, True):
+        now, old = blocks(new_table, above=above), blocks(old_table, above=above)
+        history = _history(old, old, now, now)
+        assert _date(history, "a/1", *now) == DATES[2]
+        assert _date(history, SECTION_UNIT, *now) == DATES[2]
+        assert _date(history, "b", *now) == DATES[0]
+
+
+def test_a_history_of_another_format_is_refused() -> None:
+    data = dict(_history(*[(B,)] * 4).data)
+    for key, message in (("schema", "unknown text history"), ("normalization", "another normal")):
+        with pytest.raises(TextHistoryError, match=message):
+            TextHistory({**data, key: "other"})
+
+
 def test_a_changed_heading_dates_the_section_and_not_the_paragraph() -> None:
     now = (_a(A1, A2), "<h5>New</h5>", B)
     old = (_a(A1, A2), "<h5>Old</h5>", B)
@@ -250,6 +299,26 @@ def test_a_section_body_must_be_the_published_text_and_nothing_more() -> None:
     assert not section_body_matches(body.removesuffix("(b) Other rules."), runs)
 
 
+def _stamped(date: str, blocks: tuple[str, ...], number: str = "9.1") -> str:
+    stamp = f'{{"path":"/on/{date}/title-7/section-{number}"}}'
+    return (
+        f'<div class="section" id="9.1"><h4 data-hierarchy-metadata=\'{stamp}\'>Head</h4>'
+        f"{''.join(blocks)}</div>"
+    )
+
+
+def test_a_page_of_another_date_or_section_is_refused() -> None:
+    check = {"title": "7", "number": "9.1", "date": DATES[1]}
+    check_page_version(_stamped(DATES[1], (B,)), **check)
+    for page in (
+        _stamped(DATES[2], (B,)),
+        _stamped(DATES[1], (B,), "9.2"),
+        f'<div class="section" id="9.1">{B}</div>',
+    ):
+        with pytest.raises(ValueError, match="asked for section 9.1 on 2020-03-01"):
+            check_page_version(page, **check)
+
+
 def test_the_fetcher_reads_every_version_up_to_the_capture_date() -> None:
     now = (_a(A1, A2), B)
     asked: list[str] = []
@@ -259,7 +328,7 @@ def test_the_fetcher_reads_every_version_up_to_the_capture_date() -> None:
         if "/versions/" in url:
             other = _entry("2030-01-01", identifier="9.2")
             return json.dumps({"content_versions": [*ENTRIES, other]})
-        return f'<div class="section" id="9.1">{"".join(now)}</div>'
+        return _stamped(url.split("/enhanced/")[1].split("/")[0], now)
 
     history = collect_history(
         title="7",
@@ -305,6 +374,59 @@ def part_273() -> dict[str, dict[str, Any] | None]:
     return out
 
 
+@pytest.fixture(scope="module")
+def small_scope() -> tuple[list[Any], ParagraphIdEvidence, TextHistory]:
+    """The rows, evidence and history of the smaller scope."""
+    version = build.SOURCE_VERSIONS[1]
+    return (
+        list(load_provisions(CORPUS / f"provisions/{SCOPE}/{version}.jsonl")),
+        load_paragraph_id_evidence(CORPUS / f"sources/{SCOPE}/{version}/{build.EVIDENCE}"),
+        TextHistory(json.loads((ROOT / "sources" / build.HISTORY).read_text())),
+    )
+
+
+def test_a_row_that_is_not_its_evidence_stops_the_build(
+    small_scope: tuple[list[Any], ParagraphIdEvidence, TextHistory],
+) -> None:
+    rows, evidence, history = small_scope
+    at = next(i for i, row in enumerate(rows) if is_ecfr_paragraph_row(row))
+    edited = [*rows]
+    edited[at] = dataclasses.replace(rows[at], body=f"{rows[at].body} More.")
+    with pytest.raises(ValueError, match="differ from what their evidence gives"):
+        build.text_dates(edited, evidence, history)
+    # A section without paragraph rows is not covered by that check.
+    parents = {(row.metadata or {}).get("assertion_frontier") for row in rows}
+    at = next(
+        i
+        for i, row in enumerate(rows)
+        if row.kind == "section"
+        and row.citation_path.startswith(f"{build.PART}/")
+        and row.citation_path not in parents
+        and (row.body or "").strip()
+    )
+    edited = [*rows]
+    edited[at] = dataclasses.replace(rows[at], source_as_of="2026-01-01")
+    with pytest.raises(ValueError, match="another date|source_as_of"):
+        build.text_dates(edited, evidence, history)
+
+
+def test_a_dated_scope_can_be_an_input_and_a_section_date_does_not_leak(
+    small_scope: tuple[list[Any], ParagraphIdEvidence, TextHistory],
+) -> None:
+    rows, evidence, history = small_scope
+    dates = build.text_dates(rows, evidence, history)
+    dated = [
+        dataclasses.replace(row, metadata={**(row.metadata or {}), FIELD: value})
+        if (value := dates.get(row.citation_path))
+        else row
+        for row in rows
+    ]
+    sections = [row for row in dated if not is_ecfr_paragraph_row(row)]
+    made = materialize_paragraph_records(sections, evidence).records
+    assert made and not any(FIELD in (row.metadata or {}) for row in made)
+    assert build.text_dates(dated, evidence, history) == dates
+
+
 def test_part_273_dates(part_273: dict[str, dict[str, Any] | None]) -> None:
     assert len(part_273) == 2427
     # The stored 273.4 body is an older rendering, kept on purpose.
@@ -317,8 +439,10 @@ def test_part_273_dates(part_273: dict[str, dict[str, Any] | None]) -> None:
         if date > "2025-01-01" and path.count("/") > 4
     )
     assert changed_last == {"7": 44, "9": 34, "24": 24, "10": 2}
-    # The text of 273.24(c)(5) stood at another label until 2025-01-16.
+    # 273.24(c)(5) ended with "or" until 2025-01-16.
     assert dates["us/regulation/7/273/24/c/5"] == "2025-01-16"
+    # The text of 273.7(c)(17)(vii)(A) stood under (viii) until 2025-01-17.
+    assert dates["us/regulation/7/273/7/c/17/vii/A"] == "2025-01-17"
     # Its own text is older, the text of 273.24(g)(3) above it is not.
     assert dates["us/regulation/7/273/24/g/3/i"] == "2025-01-16"
 
