@@ -283,6 +283,11 @@ USLM file's `dcterms:created` date when present. Targeted smoke runs can use
 `--limit`; that produces a scoped run id such as `2026-04-29-title-26-limit-25`
 and only certifies coverage for that scoped inventory.
 
+Two metadata keys hold different dates. `metadata.created_date` is the USLM
+file's own creation date (`dcterms:created`). `metadata.enacted_date` is the day
+a public law was enacted, for rows read from the law itself. Never put one in the
+other's key.
+
 `--source-zip` takes the publisher's single-member release-point zip
 (`xml_usc42@119-103.zip`) instead of `--source-xml`. The zip is then retained
 byte-for-byte as the inventoried source under `sources/us/statute/{run_id}/olrc/`
@@ -609,6 +614,32 @@ and `scripts/repair_local_file_download_urls.py` writes a successor scope from a
 locked scope's own bytes, by re-extraction with the committed manifest or, for
 recovery-batch scopes, by rewriting only the leaked URL. It then checks that the
 successor differs only in those URLs, their media types and the version.
+
+### Metadata-only successor scopes
+
+When only row metadata is wrong or missing, build the successor from the locked
+scope's own files with
+`axiom_corpus.corpus.metadata_successor.write_metadata_successor`. The caller
+passes one function that takes a citation path and its metadata and returns the
+new metadata. `scripts/repro/us_pl_119_21_1396a_xx_enacted_date.py` is an example.
+
+- Bodies, citation paths and source bytes do not change, and each source file
+  keeps its path after the version, so `validate-release` reports no
+  `successor_source_path_moved` row.
+- Fields that name the version are mapped: `version`, `source_path`, ids that
+  hold the version, the inventory's own `version`, and metadata values that are
+  paths of the scope's own source files. `migration_provenance` keeps its paths.
+- Each row gets `successor_of_version` and `successor_of_source_path`. The
+  predecessor's own `successor_of_*` keys are dropped.
+- The function runs for the provision row and for the inventory item. The build
+  fails if a key it changes ends with different values in the two. The report
+  counts items and rows that have no partner to compare with.
+- Nothing is written if a locked file differs from its lock, or if the new
+  version already holds or locks other content.
+
+The content-check baseline is keyed by scope and digest. If the predecessor has
+findings in `manifests/release-content-baseline.json`, the successor needs its
+own entry before a release can select it.
 
 ### Amended rule text in PDFs
 

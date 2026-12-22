@@ -1,0 +1,1 @@
+A successor of the Pub. L. 119-21 rows of 42 U.S.C. 1396a(xx) records the enactment date as `metadata.enacted_date`, not `created_date`, the key for a USLM file's own creation date. `metadata_successor.write_metadata_successor` builds such metadata-only successor scopes.
