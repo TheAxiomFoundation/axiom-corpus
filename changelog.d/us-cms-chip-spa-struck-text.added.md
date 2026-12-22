@@ -1,1 +1,1 @@
-`metadata.struck_spans`, `struck_line_count` and `struck_text_source` record which text of the CMS CHIP state plan amendment PDFs is struck through: 179 printed lines on 14 pages. The successor scope changes no body.
+`metadata.struck_spans`, `struck_line_count` and `struck_text_source` record which text of the CMS CHIP state plan amendment PDFs is struck through: 179 lines of the PDF text layer on 14 pages. The successor scope changes no body.

@@ -14,6 +14,7 @@ from axiom_corpus.corpus.metadata_successor import MetadataSuccessorError
 from scripts.repro.us_cms_chip_spa_struck_text import (
     REPO_ROOT,
     SCANNED_STRUCK_LINES,
+    SEEN_BY_EYE_ONLY,
     SOURCE_SCOPE,
     VERSION,
     body_spans,
@@ -103,7 +104,16 @@ def test_the_reading_must_agree_with_the_rule(monkeypatch: pytest.MonkeyPatch) -
         scanned_reading("a/page", struck)
     monkeypatch.setitem(SCANNED_STRUCK_LINES, "a/page", dict.fromkeys(range(words)))
     assert len(scanned_reading("a/page", struck)) == words
-    with pytest.raises(MetadataSuccessorError, match="the rule finds no strike"):
+    with pytest.raises(MetadataSuccessorError, match="the rule does not find"):
+        scanned_reading("a/page", clean)
+    # A line that only the reading by eye has must be named, and only while that is true.
+    monkeypatch.setitem(SEEN_BY_EYE_ONLY, "a/page", tuple(range(words)))
+    assert len(scanned_reading("a/page", clean)) == words
+    with pytest.raises(MetadataSuccessorError, match="the rule does not find"):
+        scanned_reading("a/page", struck)
+    monkeypatch.delitem(SEEN_BY_EYE_ONLY, "a/page")
+    monkeypatch.setitem(SCANNED_STRUCK_LINES, "a/page", {0: (0, 500)})
+    with pytest.raises(MetadataSuccessorError, match="no such span"):
         scanned_reading("a/page", clean)
     monkeypatch.setitem(SCANNED_STRUCK_LINES, "a/page", {})
     assert scanned_reading("a/page", clean) == {}
@@ -112,12 +122,22 @@ def test_the_reading_must_agree_with_the_rule(monkeypatch: pytest.MonkeyPatch) -
 def test_spans_follow_the_lines_into_a_body_with_another_order() -> None:
     lines = text_lines(_page("1. one month", "1. two months", "e.", "e.", "Income: old rule new"))
     body = "e. 1. one month e. 1. two months\n\nIncome: old rule new"
-    spans = body_spans(body, lines, {3: [(0, 2)], 4: [(8, 16)]})
-    assert [body[start:end] for start, end in spans] == ["e.", "old rule"]
-    # Of two equal lines, the lower one comes second.
-    assert spans[0] == [16, 18]
+    spans = body_spans(body, lines, {2: [(0, 2)], 3: [(0, 2)], 4: [(8, 16)]})
+    assert [body[start:end] for start, end in spans] == ["e.", "e.", "old rule"]
     # Struck lines that follow each other join into one span.
-    assert body_spans(body, lines, {0: [(0, 12)], 3: [(0, 2)]}) == [[3, 18]]
+    assert body_spans(body, lines, {0: [(0, 12)], 1: [(0, 13)], 2: [(0, 2)], 3: [(0, 2)]}) == [
+        [0, 32]
+    ]
+
+
+def test_struck_text_that_the_body_also_holds_live_is_refused() -> None:
+    lines = text_lines(_page("income limit", "other", "income limit"))
+    with pytest.raises(MetadataSuccessorError, match="on the page twice"):
+        body_spans("income limit other income limit", lines, {2: [(0, 12)]})
+    # The struck words are also a piece of a live line that the body splits.
+    lines = text_lines(_page("old rule applies", "and", "old rule"))
+    with pytest.raises(MetadataSuccessorError, match="in the body twice"):
+        body_spans("old rule and applies old rule", lines, {2: [(0, 8)]})
 
 
 def test_a_line_of_live_text_can_be_split_in_the_body_but_a_struck_one_cannot() -> None:
@@ -181,7 +201,15 @@ def test_the_successor_adds_struck_text_to_14_pages_and_nothing_else(tmp_path: P
     }
     assert pages["mn/mn-chipspa-4/pdf/page-26"][2] == ["the month of birth"]
     assert pages["mo/mo-15-0009/pdf/page-91"][2] == ["and"]
+    assert pages["al/al-23-0026-rim2/pdf/page-38"][2] == ["aed the RlM HSI"]
     assert pages["al/al-23-0026-rim2/pdf/page-42"][2] == ["and the RIM HSI"]
+    # The OCR of these two pages is damaged; the marks end where the live words begin.
+    first, second = pages["sd/sd-16-0006/pdf/page-9"][2]
+    assert first == "li+atewide."
+    assert second.startswith("lJi;") and second.endswith("+..")
+    south_dakota = pages["sd/sd-16-0006/pdf/page-10"][2]
+    assert [text[:12] for text in south_dakota] == ["f+H.klrefl-f", "Children muJ", "The Departnt"]
+    assert [text[-12:] for text in south_dakota][1] == "to Medicnid."
     assert pages["al/al-24-0031-fcep-and-al-24-0031-absc/pdf/page-18"][2] == [
         "Reducing Infant Mortality",
         "Birth",

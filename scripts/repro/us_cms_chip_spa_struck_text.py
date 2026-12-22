@@ -7,7 +7,9 @@ same way. This builds a metadata-only successor of the CHIP plan amendment scope
 page with struck text gets, on its row and its inventory item:
 
 - ``struck_spans``: ``[start, end]`` character offsets into ``body``, end exclusive;
-- ``struck_line_count``: the number of printed lines with at least one struck word;
+- ``struck_line_count``: the number of lines of the PDF text layer with struck text. A
+  list marker or a table cell can be a line of its own, so this can exceed the number
+  of printed lines;
 - ``struck_text_source``: ``drawn-line`` or ``scanned-image``.
 
 Bodies, citation paths and source files do not change.
@@ -15,9 +17,9 @@ Bodies, citation paths and source files do not change.
 Digital pages draw the strike as a line, which the ``amendment_markup`` classifier of
 ``axiom_corpus.corpus.documents`` reads. Scanned pages hold it only in the picture.
 Every scanned page of the scope was read by eye, and ``SCANNED_STRUCK_LINES`` is that
-reading. ``find_scanned_strikes`` finds struck words in the picture by rule. It checks
-the reading: the build fails if the rule finds a word that the reading does not have, or
-finds none on a page where the reading has some.
+reading. ``find_scanned_strikes`` finds struck words in the picture by rule, and the build
+fails unless the two agree: the rule finds no word outside the reading, and it finds
+every line of the reading except those in ``SEEN_BY_EYE_ONLY``.
 
     uv run --extra dev python scripts/repro/us_cms_chip_spa_struck_text.py
 """
@@ -88,6 +90,15 @@ SCANNED_STRUCK_LINES: dict[str, dict[int, Span | None]] = {
         **dict.fromkeys((44, 45)),
     },
 }
+# The struck lines that the rule does not find. The reading by eye is all there is for them.
+SEEN_BY_EYE_ONLY: dict[str, tuple[int, ...]] = {
+    f"{_AL}20": (36, 38, 41),
+    f"{_AL}21": (1, 3, 5, 7, 11, 13, 14, 15, 18, 19, 20, 21, 22, 25, 29, 39, 50),
+    f"{_AL}22": (26,),
+    f"{_AL}23": (3, 4, 6, 9, 26, 30, 31),
+    f"{_SD}9": (41,),
+    f"{_SD}10": (2, 4, 5, 10, 11, 43),
+}
 
 
 @dataclass(frozen=True)
@@ -126,11 +137,13 @@ def find_drawn_strikes(page: fitz.Page) -> dict[int, list[Span]]:
     """The struck characters of each line, from the lines drawn on a digital page.
 
     A run counts only with two letters or more: a line that touches a page number, a
-    bullet or a chart label is not a deletion.
+    bullet or a chart label is not a deletion. This also leaves out one struck letter,
+    the "s" of "has" on page 43 of al-19-0017-rim and of al-21-0022.
     """
     markup = _pdf_amendment_markup_config({"amendment_markup": True})
     with warnings.catch_warnings():
-        # Each page found here was read by eye.
+        # The warnings name lines near a glyph's edge that count as an underline. All 183
+        # in this scope were checked: each is an underline or a border, none a strike.
         warnings.simplefilter("ignore", PdfAmendmentMarkupWarning)
         marked, _metadata = _pdf_page_layered_text(
             page, extraction={}, markup=markup, page_number=(page.number or 0) + 1
@@ -268,12 +281,22 @@ def body_spans(body: str, lines: list[TextLine], struck: dict[int, list[Span]]) 
 
     Every line is placed in the body, the longest first and equal ones from top to bottom.
     A line without struck text that the body does not hold in one piece is placed word by
-    word. The placing is refused unless it fills the body exactly.
+    word. The placing is refused unless it fills the body exactly, and if a struck
+    line could also stand at a place that is not struck.
     """
+    readings: dict[str, tuple[Span, ...]] = {}
+    for number, line in enumerate(lines):
+        spans = tuple(struck.get(number, ()))
+        if readings.setdefault(line.text, spans) != spans:
+            raise MetadataSuccessorError(
+                f"{line.text[:40]!r} is on the page twice, struck and live"
+            )
     places = [index for index, character in enumerate(body) if not character.isspace()]
     solid = _solid(body)
     filled = [False] * len(solid)
     marked: set[int] = set()
+    # For each struck line: its text and the struck characters at each other free place.
+    others: list[tuple[str, set[int]]] = []
     # Pieces still to place: longest first, then by place on the page.
     queue: list[tuple[int, float, float, int, str]] = [
         (-len(_solid(line.text)), line.box[1], line.box[0], number, _solid(line.text))
@@ -286,23 +309,32 @@ def body_spans(body: str, lines: list[TextLine], struck: dict[int, list[Span]]) 
         while at >= 0 and any(filled[at : at + len(text)]):
             at = solid.find(text, at + 1)
         line = lines[number]
-        spans = struck.get(number, ())
+        spans = tuple(struck.get(number, ()))
         if at < 0:
             if spans or len(line.words) == 1 or text != _solid(line.text):
                 raise MetadataSuccessorError(f"the body does not hold {text[:40]!r}")
             for word in line.words:
                 heapq.heappush(queue, (-len(word[4]), word[1], word[0], number, word[4]))
             continue
-        filled[at : at + len(text)] = [True] * len(text)
         if spans:
             printed = [index for index, char in enumerate(line.text) if not char.isspace()]
-            marked.update(
-                at + position
+            marks = [
+                position
                 for position, index in enumerate(printed)
                 if any(start <= index < end for start, end in spans)
-            )
+            ]
+            marked.update(at + position for position in marks)
+            other = solid.find(text, at + 1)
+            while other >= 0:
+                if not any(filled[other : other + len(text)]):
+                    others.append((text, {other + position for position in marks}))
+                other = solid.find(text, other + 1)
+        filled[at : at + len(text)] = [True] * len(text)
     if not all(filled):
         raise MetadataSuccessorError("the body holds text that no line has")
+    for text, place in others:
+        if not place <= marked:
+            raise MetadataSuccessorError(f"{text[:40]!r} is in the body twice, struck and live")
     joined: list[Span] = []
     for position in sorted(marked):
         _extend(joined, places[position], body)
@@ -316,6 +348,9 @@ def scanned_reading(citation_path: str, page: fitz.Page) -> dict[int, list[Span]
         number: [span or (0, len(lines[number].text))]
         for number, span in SCANNED_STRUCK_LINES.get(citation_path, {}).items()
     }
+    for number, spans in reading.items():
+        if not all(0 <= start < end <= len(lines[number].text) for start, end in spans):
+            raise MetadataSuccessorError(f"{citation_path}: line {number} has no such span")
     found = find_scanned_strikes(page)
     for number, words in found.items():
         for index in words:
@@ -326,8 +361,9 @@ def scanned_reading(citation_path: str, page: fitz.Page) -> dict[int, list[Span]
                     f"{citation_path}: the rule finds a strike on line {number} "
                     f"({lines[number].words[index][4]!r}) that the reading does not have"
                 )
-    if reading and not found:
-        raise MetadataSuccessorError(f"{citation_path}: the rule finds no strike")
+    unseen = reading.keys() - found.keys()
+    if unseen != set(SEEN_BY_EYE_ONLY.get(citation_path, ())):
+        raise MetadataSuccessorError(f"{citation_path}: the rule does not find {sorted(unseen)}")
     return reading
 
 

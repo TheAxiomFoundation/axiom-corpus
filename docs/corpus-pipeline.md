@@ -603,13 +603,15 @@ strike is only in the picture, the deletion is recorded in metadata and the body
 as it is:
 
 - `metadata.struck_spans`: `[start, end]` character offsets into `body`, end exclusive;
-- `metadata.struck_line_count`: the number of printed lines with at least one struck word;
+- `metadata.struck_line_count`: the number of lines of the PDF text layer with struck text
+  (a list marker or a table cell can be a line of its own);
 - `metadata.struck_text_source`: `drawn-line` (a digital page) or `scanned-image`.
 
 Struck text is not the rule: do not quote or encode it. Only
 `scripts/repro/us_cms_chip_spa_struck_text.py` (the CHIP state plan amendments) writes
-these keys. In its scope, a page without them has no struck text that the rules or the
-reading by eye found. In any other scope, their absence says nothing. The OCR text of
+these keys. In its scope, a page without them has no struck text that is known, except one
+struck letter on two pages that its run note names. In any other scope, their absence says
+nothing. The OCR text of
 struck words in a scan is often damaged, because the strike runs through the letters.
 
 ### Amended rule text in PDFs
