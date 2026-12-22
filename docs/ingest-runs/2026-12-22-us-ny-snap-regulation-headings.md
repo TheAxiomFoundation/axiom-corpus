@@ -49,7 +49,13 @@ are not in the body, so they stay.
 
 ## Checks run
 
-CHECKS
+- `tests/test_us_ny_snap_regulation_headings.py`, `tests/test_corpus_nycrr.py` and
+  `tests/test_metadata_successor.py` (`AXIOM_CORPUS_PARTIAL_TESTS=1`): 40 passed. They compare every row
+  with its predecessor and the build with the locked bytes.
+- `moved_rows` of the successor against its predecessor: none.
+- `guard-ingested`, `corpus verify --attest`, `content-check --check-baseline`, ruff and mypy: clean. The
+  recorded content findings of the predecessor carry over: the bodies are the same.
+- Not run: the guard carry dry run, and `validate-release` on a selector with the swap.
 
 ## Release limit
 
