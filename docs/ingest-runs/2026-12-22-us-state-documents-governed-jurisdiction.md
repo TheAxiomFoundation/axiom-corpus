@@ -60,12 +60,13 @@ Also not covered:
 
 The CHIP scope has 40 recorded content findings (20 hollow summary roots and 20 navigation blocks, all on the HTML summary pages). The
 bodies are the same, so its successor has the same findings, recorded in
-`manifests/release-content-baseline.json`. The other four scopes have none.
+`manifests/release-content-baseline.json`. The consolidated guidance scope
+has 2, also carried over and recorded. The other three scopes have none.
 
 ## Checks run
 
 - `tests/test_us_state_documents_governed_jurisdiction.py` and `tests/test_metadata_successor.py`
-  (`AXIOM_CORPUS_PARTIAL_TESTS=1`): 36 passed. They compare every row with its predecessor and the
+  (`AXIOM_CORPUS_PARTIAL_TESTS=1`): 43 passed. They compare every row with its predecessor and the
   build with the locked bytes.
 - `moved_rows` of the five successors against their predecessors: none.
 - `validate_release` on a scratch selector of the five successors: 0 errors, 0 warnings.
