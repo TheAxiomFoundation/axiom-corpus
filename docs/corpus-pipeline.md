@@ -647,7 +647,8 @@ own entry before a release can select it.
 that a federal source sets, so a state rule for it would copy the federal one.
 `federal_sources` lists the citation paths of those sources, and `checked_by`
 names the script that compared the values. `verified_equal` is the result of
-that script and is never set by hand. A script that finds a difference writes
+that script and is never set by hand. A container row carries the summary of
+the rows below it. A script that finds a difference writes
 no scope. `scripts/repro/us_va_snap_allotment_restates_federal.py` is the first
 one, for the SNAP allotment tables of the Virginia manual.
 

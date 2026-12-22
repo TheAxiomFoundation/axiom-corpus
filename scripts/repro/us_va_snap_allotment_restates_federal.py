@@ -3,10 +3,11 @@
 
 Part XXIII.B of the Virginia SNAP manual is 90 pages of allotments by net income
 and household size. Virginia sets none of these amounts: each is the federal
-maximum allotment less 30 percent of net income. This script checks every
-printed amount against the federal value and writes the result on the 90 table
-units, and a summary on their parent, as ``metadata.restates_federal``. The
-result is a metadata-only successor of the locked scope.
+maximum allotment less 30 percent of net income, or the federal minimum benefit.
+This script checks every printed amount against the federal value and writes the
+result on the 90 table units, and a summary on their parent, as
+``metadata.restates_federal``. The result is a metadata-only successor of the
+locked scope.
 
 For each table page the check
 
@@ -24,7 +25,9 @@ one-person maximum to the nearest dollar (paragraph (C)).
 
 ``verified_equal`` is the result of this check. If one amount differs, no scope
 is written. A blank cell is not an amount and is not compared; the metadata says
-where the blank cells start and what the federal value is there.
+where the blank cells start and what the federal value is there for an eligible
+household. A blank where the federal value of three or more persons is above zero
+is a difference.
 
     uv run --extra dev python scripts/repro/us_va_snap_allotment_restates_federal.py
 """
@@ -44,7 +47,6 @@ import fitz
 
 from axiom_corpus.corpus.corpus_locks import lock_path_for_scope, parse_lock
 from axiom_corpus.corpus.metadata_successor import (
-    MetadataSuccessorError,
     MetadataSuccessorReport,
     write_metadata_successor,
 )
@@ -206,6 +208,11 @@ def check_table(body: str, page: fitz.Page, federal: Federal, *, first_income: i
             values = {federal.allotment(size, income) for income in (band.low, band.high)}
             if size not in band.amounts:
                 result.blanks.setdefault(size, []).append((band.low, max(values)))
+                if size > 2 and values != {0}:
+                    result.errors.append(
+                        f"net income {band.low}-{band.high}, {size} persons: blank, "
+                        f"federal {sorted(values)}"
+                    )
             elif values != {band.amounts[size]}:
                 result.errors.append(
                     f"net income {band.low}-{band.high}, {size} persons: {band.amounts[size]}, "
@@ -224,6 +231,8 @@ def check_tables(
         path = f"{PARENT}/table-page-{number}"
         results[path] = check_table(bodies[path], pages[path], federal, first_income=first_income)
         first_income = results[path].bands[-1].high + 1
+    if federal.allotment(SIZES[-1], first_income) > 0:
+        results[path].errors.append(f"the tables stop before net income {first_income}")
     return results
 
 
@@ -256,7 +265,7 @@ def _blank_columns(results: list[TableResult]) -> list[dict[str, Any]]:
             {
                 "household_size": size,
                 "from_net_income": cells[0][0],
-                "federal_values": sorted({value for _low, value in cells}),
+                "federal_values_if_eligible": sorted({value for _low, value in cells}),
             }
         )
     return columns
@@ -321,8 +330,6 @@ def build_scope(*, source_base: Path, base: Path) -> MetadataSuccessorReport:
     facts = restates_federal(results)
 
     def revise(citation_path: str, metadata: dict[str, Any]) -> dict[str, Any]:
-        if "restates_federal" in metadata:
-            raise MetadataSuccessorError(f"{citation_path}: restates_federal is present")
         if citation_path in facts:
             metadata["restates_federal"] = facts[citation_path]
         return metadata

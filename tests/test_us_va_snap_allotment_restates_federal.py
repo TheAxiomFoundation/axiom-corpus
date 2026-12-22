@@ -99,6 +99,18 @@ def test_a_gap_between_bands_fails() -> None:
     assert _check([GOOD[0], (2, high, amounts)]) == ["band 2-3 does not start at 1"]
 
 
+def test_a_value_must_hold_for_the_low_end_of_the_band() -> None:
+    low, high, amounts = GOOD[1]
+    assert any("federal" in error for error in _check([(0, high, amounts)]))
+    assert _check([GOOD[0], (low, high, amounts)]) == []
+
+
+def test_a_blank_where_a_larger_household_gets_an_amount_fails() -> None:
+    low, high, amounts = GOOD[1]
+    rows = [GOOD[0], (low, high, {size: v for size, v in amounts.items() if size != 4})]
+    assert _check(rows) == ["net income 1-3, 4 persons: blank, federal [993]"]
+
+
 def test_an_amount_under_another_household_size_fails() -> None:
     """The text is the same with a blank for 1 person or for 10; only the page tells them apart."""
     low, high, amounts = GOOD[1]
@@ -107,7 +119,8 @@ def test_an_amount_under_another_household_size_fails() -> None:
     right = [GOOD[0], (low, high, dict(zip(range(2, 11), values, strict=True)))]
     assert _text(shifted) == _text(right)
     assert _check(right) == []
-    assert len(_check(shifted)) == 9
+    # Nine amounts are wrong, and 10 persons have none.
+    assert len(_check(shifted)) == 10
 
 
 def test_a_blank_cell_is_counted_and_not_compared() -> None:
@@ -144,9 +157,15 @@ def test_a_federal_table_of_another_form_is_refused() -> None:
     row = " ".join(f"${n}" for n in range(1, 8))
     body = FEDERAL_HEADER + " ".join(f"{size} {row}" for size in range(1, 9))
     assert read_federal(f"{body} Each Additional Member {row}").maximum[10] == 3
-    for other in (body, body.replace("Alaska (Urban) ", ""), body.replace("5 $1", "5 $1 $1")):
+    last = f"Each Additional Member {row}"
+    for other in (
+        f"{body} Each Member {row}",
+        f"{body} {last}".replace("Alaska (Urban) ", ""),
+        f"{body} {last}".replace("5 $1", "5 $1 $1"),
+        f"{body} {last}x",
+    ):
         with pytest.raises(AllotmentCheckError, match="another form"):
-            read_federal(f"{other} Each Member {row}")
+            read_federal(other)
 
 
 @pytest.fixture(scope="module")
@@ -170,8 +189,46 @@ def test_every_printed_amount_is_the_federal_value(inputs: tuple) -> None:
     for key in ("band_count", "cell_count", "blank_cell_count"):
         assert sum(unit[key] for unit in facts.values()) == parent[key]
     # Where the table is blank for one and two persons, the minimum benefit still applies.
-    blanks = {c["household_size"]: c["federal_values"] for c in parent["blank_columns"]}
+    blanks = {c["household_size"]: c["federal_values_if_eligible"] for c in parent["blank_columns"]}
     assert blanks == {1: [24], 2: [24], **{size: [0] for size in range(3, 10)}}
+    assert [c["from_net_income"] for c in parent["blank_columns"]] == [
+        2154, 2911, 2614, 3311, 3941, 4734, 5234, 5961, 6687,
+    ]  # fmt: skip
+
+
+def test_a_missing_page_or_a_missing_end_is_not_verified(inputs: tuple) -> None:
+    bodies, pages, federal = inputs
+    page = f"{PARENT}/table-page-"
+    # Pages 7 and 8 are each right, but page 8 stands in both places.
+    twice = check_tables(
+        {**bodies, f"{page}7": bodies[f"{page}8"]},
+        {**pages, f"{page}7": pages[f"{page}8"]},
+        federal,
+    )
+    assert twice[f"{page}7"].errors and twice[f"{page}8"].errors
+    # The last page repeats the page before it, so the last incomes are absent.
+    short = check_tables(
+        {**bodies, f"{page}90": bodies[f"{page}89"]},
+        {**pages, f"{page}90": pages[f"{page}89"]},
+        federal,
+    )
+    assert any("the tables stop before" in error for error in short[f"{page}90"].errors)
+
+
+def test_a_blank_above_an_amount_is_refused(inputs: tuple) -> None:
+    results = check_tables(*inputs)
+    results[f"{PARENT}/table-page-1"].blanks[1] = [(0, 298)]
+    with pytest.raises(AllotmentCheckError, match="1 persons: a blank cell stands above"):
+        restates_federal(results)
+
+
+def test_a_file_that_differs_from_its_lock_is_refused(tmp_path: Path) -> None:
+    jurisdiction, document_class, version = tables.FEDERAL_SCOPE
+    path = tmp_path / "provisions" / jurisdiction / document_class / f"{version}.jsonl"
+    path.parent.mkdir(parents=True)
+    path.write_bytes((CORPUS / path.relative_to(tmp_path)).read_bytes().replace(b"$298", b"$299"))
+    with pytest.raises(AllotmentCheckError, match="differs from its lock"):
+        tables._locked_file(tmp_path, tables.FEDERAL_SCOPE, ".jsonl")
 
 
 def test_a_planted_wrong_cell_is_not_verified_and_stops_the_build(

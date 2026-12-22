@@ -28,7 +28,8 @@ its household size. Both must have the same rows. It then compares each amount w
 | Printed amounts, all equal to the federal value | 13,496 |
 | Blank cells | 8,754 |
 
-The run note of 2026-12-21 said 7,465 cells. That count lost the rows with blank cells and is corrected there.
+The run note of 2026-12-21 said 7,465 cells. That count was wrong and is corrected there. An independent review
+counted the tables again with its own code and another PDF reader and got the counts above.
 
 ## What the rows say
 
@@ -38,7 +39,7 @@ differs, the script writes no scope.
 **Blank cells.** A blank cell is not an amount, so the check does not cover it. For 3 to 9 persons the federal value
 there is 0. For one and two persons the table is blank from net income 2,154 and 2,911, but the federal value is still
 the minimum benefit of $24 for a household that is eligible. Part XXIII.A of the manual says the same. The parent
-records this in `blank_columns`.
+records this in `blank_columns`. A blank where three or more persons would get an amount is a difference.
 
 ## Limits
 
@@ -47,7 +48,7 @@ records this in `blank_columns`.
 
 ## Checks run
 
-- `tests/test_us_va_snap_allotment_restates_federal.py`: 26 passed. One wrong amount fails for each household size, also
+- `tests/test_us_va_snap_allotment_restates_federal.py`: 31 passed. One wrong amount fails for each household size, also
   when the page and the text agree with each other. A wrong amount planted in table page 45 gives
   `verified_equal: false` and stops the build.
 - `guard-ingested`, `content-check` and `corpus verify --attest`: clean. No row moved to another source path.
