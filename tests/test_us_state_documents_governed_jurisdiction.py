@@ -53,6 +53,9 @@ def test_a_federal_guidance_document_keeps_its_metadata() -> None:
         ("us/policy/cms/medicaid-spa/zz/zz-1", {"title": "Z"}, "no known state segment"),
         ("us/policy/cms/smd-letters/ga/x", {"title": "Georgia"}, "no known state segment"),
         (ABAWD, {"title": "FNS response to AL SNAP ABAWD waiver request"}, "not name Alaska"),
+        # A code matches only as an upper-case word of its own.
+        (ABAWD.replace("-ak-", "-or-"), {"title": "The state or county"}, "not name Oregon"),
+        (ABAWD, {"title": "FNS response to OAK"}, "not name Alaska"),
         (f"{ABAWD}x", {"title": "AK"}, "no known state segment"),
         ("us/guidance/usda/fns/snap-abawd-response-zz-fy2026", {"title": "ZZ"}, "no known state"),
         ("us/policy/cms/medicaid-spa/ga", {"title": "Georgia"}, "no known state segment"),

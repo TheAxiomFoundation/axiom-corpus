@@ -586,8 +586,9 @@ own entry before a release can select it.
 filed. Some documents filed under `us` state one state's rule: a state plan
 amendment that CMS approved, the terms of one state's section 1115
 demonstration, or an FNS response to one state's SNAP waiver request.
-`metadata.governed_jurisdiction` (`us-<state>`), with `state` and
-`state_abbr`, names that state on each row of the document. The successor scopes of
+`metadata.governed_jurisdiction` (`us-<state>`) names that state on each row of the
+document. Read this field, not `state` or `state_abbr`: a row can lack those, or hold
+the state in another form. The successor scopes of
 `scripts/repro/us_state_documents_governed_jurisdiction.py` carry it. Other documents,
 such as the regional POMS sections, do not, so its absence does not mean that a document is federal. A reader
 that sorts documents into federal and state layers uses the field where it is present.

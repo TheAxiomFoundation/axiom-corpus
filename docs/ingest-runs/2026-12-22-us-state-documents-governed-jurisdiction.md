@@ -19,7 +19,8 @@ such a document gets `governed_jurisdiction` (`us-<state>`), `state` and `state_
 | `guidance/2026-07-03-dc-ossp-ssa-poms` | 1 POMS section, on the District of Columbia | 20 | 72 | `DC` on every row |
 
 The successor versions add `-r2026-12-22-governed-jurisdiction`. Bodies, citation paths, source
-bytes and the paths after the version do not change. No publisher traffic.
+bytes and the paths after the version do not change. In the consolidated guidance scope, row ids are
+made from the path and the version, so `id` changes on all 240 rows and `parent_id` on 223. No publisher traffic.
 
 The build fails if a row already names another state. Where the row named none, it fails if the
 document's title does not name the state of its path. The other rows of the `us/guidance` scopes keep
@@ -35,10 +36,12 @@ uv run --extra dev python scripts/repro/us_state_documents_governed_jurisdiction
 ## Which CHIP scope is the predecessor
 
 `2026-07-05-cms-chip-fcep-spa` has another locked successor, `-r2026-10-13-hollow-roots`, which
-corrects 36 summary bodies. No tracked selector selects it. This run starts from the original, which
+corrects 36 summary bodies. No selector in
+`manifests/releases/` selects it; two draft selectors in `docs/ingest-runs/` do. This run starts from the original, which
 the current US release selects, so that the swap changes no body. A release can select only one
 successor of a scope. A cut that takes the corrected bodies needs a governed successor of the
-hollow-roots scope: add that version to `SOURCE_SCOPES` and build it.
+hollow-roots scope: add that version to `SOURCE_SCOPES`
+and to the counts in the test, then build, sign and lock it and record its content baseline.
 
 ## Not covered
 
@@ -66,7 +69,7 @@ has 2, also carried over and recorded. The other three scopes have none.
 ## Checks run
 
 - `tests/test_us_state_documents_governed_jurisdiction.py` and `tests/test_metadata_successor.py`
-  (`AXIOM_CORPUS_PARTIAL_TESTS=1`): 43 passed. They compare every row with its predecessor and the
+  (`AXIOM_CORPUS_PARTIAL_TESTS=1`): 45 passed. They compare every row with its predecessor and the
   build with the locked bytes.
 - `moved_rows` of the five successors against their predecessors: none.
 - `validate_release` on a scratch selector of the five successors: 0 errors, 0 warnings.
