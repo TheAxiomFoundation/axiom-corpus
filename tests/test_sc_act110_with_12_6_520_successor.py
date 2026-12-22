@@ -51,6 +51,15 @@ OVERLAID = ("12-6-510", "12-6-50", "12-6-1140", "12-6-4910", "12-6-1720", "12-6-
 HEADING = "Annual adjustments to individual state income tax brackets; inflation adjustments"
 BODY_SHA256 = "74a4b7ac7883d9b0972cfa27dad8918271efe30c7b9ce61c235fe9133381328c"
 CHAPTER_HTML_SHA256 = "ae31dbc10579d61076ca1b6a48a5a240eab85547ad42df8642e99affbf31909d"
+# Both committed scopes were read before the reader stopped at the site's footer, so
+# the text of 12-6-5600, the page's last section, ends with it. A rebuild differs
+# from them in this and nothing else.
+FOOTER = (
+    "\nSouth Carolina Legislative Services Agency * 223 Blatt Building * "
+    "1105 Pendleton Street * Columbia, SC 29201\nDisclaimer\n*\nPolicies\n*\nPhoto Credits"
+    "\n*\nContact Us\nLegislative Services Agency"
+    "\nh t t p : / / w w w . s c s t a t e h o u s e . g o v"
+)
 # Fields that name the scope's version and nothing else.
 VERSION_FIELDS = ("id", "parent_id", "version", "source_path")
 
@@ -63,6 +72,20 @@ def _artifacts(base: Path, version: str) -> dict[str, bytes]:
         *sorted(p for p in (base / f"sources/us-sc/statute/{version}").rglob("*") if p.is_file()),
     ]
     return {str(path.relative_to(base)): path.read_bytes() for path in paths}
+
+
+def _provisions_without_footer(version: str) -> bytes:
+    """The committed provisions as the reader gives them now."""
+    committed = (CORPUS / f"provisions/us-sc/statute/{version}.jsonl").read_bytes()
+    after = '", "citation_label": "S.C. Code Section 12-6-5600"'
+    stored = (json.dumps(FOOTER)[1:-1] + after).encode()
+    assert committed.count(stored) == 1
+    return committed.replace(stored, after.encode())
+
+
+def _committed(version: str) -> dict[str, bytes]:
+    provisions = {f"provisions/us-sc/statute/{version}.jsonl": _provisions_without_footer(version)}
+    return _artifacts(CORPUS, version) | provisions
 
 
 def _rows(version: str) -> list[dict[str, Any]]:
@@ -141,7 +164,7 @@ def test_the_manifest_rebuilds_the_committed_scope_offline(
     _extract(tmp_path / "out", MANIFEST)
     rebuilt = _artifacts(tmp_path / "out", NEW)
     assert len(rebuilt) == 7
-    assert rebuilt == _artifacts(CORPUS, NEW)
+    assert rebuilt == _committed(NEW)
 
 
 def _entry_manifest(directory: Path, *, version: str | None, excluded: list[str]) -> Path:
@@ -168,7 +191,7 @@ def test_the_same_entry_with_the_exclusion_rebuilds_the_act110_scope(
     """Differential check: the predecessor is this entry plus ``excluded_sections``."""
     copy = _entry_manifest(tmp_path, version="2026-07-24-sc-act110", excluded=["12-6-520"])
     _extract(tmp_path / "out", copy)
-    assert _artifacts(tmp_path / "out", ACT110) == _artifacts(CORPUS, ACT110)
+    assert _artifacts(tmp_path / "out", ACT110) == _committed(ACT110)
 
 
 def _section_key(row: dict[str, Any]) -> str | None:
@@ -196,7 +219,7 @@ def test_excluding_sections_drops_exactly_their_rows(excluded: set[str]) -> None
         provisions = (out / f"provisions/us-sc/statute/{NEW}.jsonl").read_text(encoding="utf-8")
         inventory = json.loads((out / f"inventory/us-sc/statute/{NEW}.json").read_text())
         coverage = json.loads((out / f"coverage/us-sc/statute/{NEW}.json").read_text())
-    committed = (CORPUS / f"provisions/us-sc/statute/{NEW}.jsonl").read_text(encoding="utf-8")
+    committed = _provisions_without_footer(NEW).decode("utf-8")
     assert provisions.splitlines() == [
         line for line in committed.splitlines() if _section_key(json.loads(line)) not in excluded
     ]
