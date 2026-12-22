@@ -111,7 +111,10 @@ def test_the_replacement_keeps_every_row_and_adds_only_the_named_ones() -> None:
 
 
 def test_the_instructions_hold_the_same_parts_for_both_years() -> None:
-    """Four parts have one row per form line. A worksheet is one document with one body."""
+    """Each part is a document row without text. The text is one level below it.
+
+    A worksheet has one such row, and the other four parts have one per form line.
+    """
     rows = _rows(INSTRUCTIONS)
     parts = {"lines", "schedule-b", "schedule-d", "schedule-g"}
     worksheets = {
@@ -124,10 +127,16 @@ def test_the_instructions_hold_the_same_parts_for_both_years() -> None:
     names = parts | {f"{name}-worksheet" for name in worksheets}
     roots = {f"us/form/irs/ty{year}/i1041-{name}" for year in (2022, 2025) for name in names}
     assert {path for path in rows if path.count("/") == 4} == roots
+    texts: dict[str, list[str]] = {root: [] for root in roots}
     for path, row in rows.items():
         body = str(row.get("body") or "").strip()
-        if path not in roots:
-            assert path.rsplit("/", 1)[0] in roots, path
+        if path in roots:
+            assert not body, path
+        else:
             assert body, path
-        elif path.endswith("-worksheet"):
-            assert body, path
+            texts[path.rsplit("/", 1)[0]].append(path)
+    for root, paths in texts.items():
+        if root.endswith("-worksheet"):
+            assert paths == [f"{root}/document-1"]
+        else:
+            assert len(paths) > 1, root

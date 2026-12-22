@@ -80,18 +80,29 @@ and joins unrelated ones, so this scope reads the document again, by form line.
 Each tax year has nine documents:
 
 - `i1041-lines`, `i1041-schedule-b`, `i1041-schedule-g` and `i1041-schedule-d` have one row per
-  form line: Form 1041 lines 1 to 8 and 18 to 30, Schedule B, Schedule G Part I lines 1a to 2b,
-  and Schedule D lines 1a to 18a.
+  printed heading, for one form line or a few: Form 1041 lines 1 to 8 and 18 to 30, Schedule B,
+  Schedule G Part I lines 1a to 2b, and Schedule D lines 1a to 18a.
 - Five worksheets are one document each, with the whole worksheet in one row: Qualified Dividends
   Tax, Schedule D Tax, Unrecaptured Section 1250 Gain, 28% Rate Gain and Capital Loss Carryover.
 
+The scope's 114 rows are 86 rows for form lines, 10 for worksheets and 18 document rows, which hold
+no text themselves.
+
 These are left out:
 
-- Form 1041 lines 10 to 15b, Schedule G from Part I line 2c on, and the text for Schedule D lines
-  18b, 18c, 19, 20, 26 and 45. The printed worksheets interrupt some of this text, and a row that
-  joins the pieces would show text that the page does not print in that order. The worksheets for
-  lines 18b and 18c have their own rows.
-- Schedule A, Schedule J and Schedule K-1. No encoding needs them yet.
+- Everything printed before line 1 of Form 1041, of Schedule B and of Schedule D, general
+  instructions included. Schedule B's general instructions hold the separate share rule and the
+  rule for pooled income funds.
+- The general text on deductions and their limits that stands before Form 1041 line 10, and lines 10
+  to 15b.
+- Schedule G from Part I line 2c to the end of Part II, and the sections "Net Investment Income Tax"
+  and "Other Information" that follow it.
+- Schedule D lines 18b, 18c, 19, 20, 26 and 45, with the text of Part IV on the capital loss limit
+  and of Part V on the tax computation. The worksheets for lines 18b and 18c have their own rows.
+- Schedule A, Schedule J and Schedule K-1.
+
+A printed worksheet cuts the text for line 18b in two. A row that joined the pieces would show text
+that the page does not print in that order. The rest is left out because no encoding needs it yet.
 
 The instructions print nothing of their own for Form 1041 lines 9, 13, 16, 17, 22, 24, 26 and 29.
 
@@ -124,12 +135,33 @@ Publish and mirror it; do not activate it.
   the text of its section.
 - `tests/test_us_rulespec_2026_12_24_trust_income_tax_sources.py` checks the selector, the replaced
   scope and the added rows against the locked files.
-- `content-check` finds nothing in any of the four scopes, so the content baseline doesn't change.
+- All 96 instruction rows with text were read against the PDF pages. No number, line or footnote is
+  wrong or missing. Four small marks of the page layout remain: the heading of the row for Schedule D
+  lines 1b, 2, 3, 8b, 9 and 10 lacks the word "Column" before "(h)", Schedule G line 1a has
+  "Work- sheet", the 2025 row `making-a-payment` has a space inside a web address, and each 28% Rate
+  Gain Worksheet has a line that holds only a period.
 
 ## Gate before the pull request leaves draft
 
 The cut replaces a scope, so the guard carry dry run of rulespec-us must report no new refusal
-against the release that rulespec-us pins. Result: not run yet.
+against the release that rulespec-us pins.
+
+Result, 2026-12-22: no new refusal. A one-off GitHub job built this release and its predecessor,
+`us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources`, with the publish code and a key made in
+the job. It built them from commit `f41c54e9d`; the commit after it changes only this note, a test
+and the changelog. The job then ran `axiom-encode corpus-attestation-carry` for each, with
+axiom-encode `63ae16cdb` (the verifier that rulespec-us holds) against rulespec-us `9d7e3ab8e`.
+Both releases gave the same status for each of the 1,971 encoding manifests:
+
+| Status | Manifests |
+| --- | ---: |
+| Attestation carried | 661 |
+| No attestation | 1,309 |
+| Malformed | 1 |
+
+The malformed one is `us/policies/usda/snap/fy-2024-cola/income-eligibility-standards.json`. Its
+record of `known-validation-gaps.yaml` differs from the file in rulespec-us, whichever release is
+the target.
 
 ## After merge
 
