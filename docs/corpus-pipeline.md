@@ -585,10 +585,13 @@ own entry before a release can select it.
 `jurisdiction` and the first segment of the citation path say where a document is
 filed. Some documents filed under `us` state one state's rule: a state plan
 amendment that CMS approved, or the terms of one state's section 1115
-demonstration. Each row of such a document carries `metadata.governed_jurisdiction`
-(`us-<state>`), with `state` and `state_abbr`. A reader that sorts documents into
-federal and state layers uses this field first and the citation path second. The
-field does not say that a document was approved or is in force. Never move the
+demonstration. `metadata.governed_jurisdiction` (`us-<state>`), with `state` and
+`state_abbr`, names that state on each row of the document. The successors of the two
+CMS state document scopes carry it
+(`scripts/repro/us_cms_state_documents_governed_jurisdiction.py`). Other documents do
+not have it yet, so its absence does not mean that a document is federal. A reader
+that sorts documents into federal and state layers uses the field where it is present.
+The field does not say that a document was approved or is in force. Never move the
 document to a state path to say the same thing: signed manifests cite its path.
 
 ### Amended rule text in PDFs
