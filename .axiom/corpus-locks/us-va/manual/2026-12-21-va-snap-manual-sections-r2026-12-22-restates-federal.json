@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "manual",
+  "version": "2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/manual/2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal.json", "sha256": "f212cc9824ef205de551a5277a9a228ef1f69e21d8dcc04ebe3ecb71029d9561", "size": 367},
+    {"path": "data/corpus/inventory/us-va/manual/2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal.json", "sha256": "72df3f8b1a1a8f3025359922945a26b3a00d2e153ef77611e9bd91d83741da3e", "size": 1301595},
+    {"path": "data/corpus/provisions/us-va/manual/2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal.jsonl", "sha256": "a99b3dd2011ed46a0ea763b7850a2f2c7c89d0a727fe3367ef0044673dd85e2a", "size": 2813753},
+    {"path": "data/corpus/sources/us-va/manual/2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal/official-documents/va-dss-snap-full-manual-2025-10-01.pdf", "sha256": "9868c25c0d17685234301783bc1833b4dab494d2380b050ab0dffb73dc4e8d8a", "size": 8147430}
+  ]
+}
