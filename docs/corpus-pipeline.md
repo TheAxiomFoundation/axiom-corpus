@@ -560,12 +560,24 @@ When only row metadata is wrong or missing, build the successor from the locked
 scope's own files with
 `axiom_corpus.corpus.metadata_successor.write_metadata_successor`. The caller
 passes one function that takes a citation path and its metadata and returns the
-new metadata. Every file is first checked against its lock. The source files keep
-their bytes and their relative paths, so `validate-release` reports no
-`successor_source_path_moved` row. Bodies, citation paths and all other fields
-are carried over, and each row gains `successor_of_version` and
-`successor_of_source_path`. `scripts/repro/us_pl_119_21_1396a_xx_enacted_date.py`
-is an example.
+new metadata. `scripts/repro/us_pl_119_21_1396a_xx_enacted_date.py` is an example.
+
+- Bodies, citation paths and source bytes do not change, and each source file
+  keeps its path after the version, so `validate-release` reports no
+  `successor_source_path_moved` row.
+- Fields that name the version are mapped: `version`, `source_path`, ids that
+  hold the version, the inventory's own `version`, and metadata values that are
+  paths of the scope's own source files. `migration_provenance` keeps its paths.
+- Each row gets `successor_of_version` and `successor_of_source_path`. The
+  predecessor's own `successor_of_*` keys are dropped.
+- The function runs for the provision row and for the inventory item. The build
+  fails if a key it changes ends with different values in the two.
+- Nothing is written if a locked file differs from its lock, or if the new
+  version already holds or locks other content.
+
+The content-check baseline is keyed by scope and digest. If the predecessor has
+findings in `manifests/release-content-baseline.json`, the successor needs its
+own entry before a release can select it.
 
 ### Amended rule text in PDFs
 

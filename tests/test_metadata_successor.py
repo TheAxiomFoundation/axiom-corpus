@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import date
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
-from axiom_corpus.corpus.corpus_locks import CorpusLock, LockEntry, write_lock
+from axiom_corpus.corpus.corpus_locks import CorpusLock, LockEntry, parse_lock, write_lock
 from axiom_corpus.corpus.metadata_successor import (
     MetadataSuccessorError,
     write_metadata_successor,
@@ -45,7 +46,15 @@ def _rows() -> list[dict[str, Any]]:
             "citation_path": DOCUMENT,
             "body": "Root “text”.",
             "id": deterministic_provision_id(DOCUMENT, OLD),
-            "metadata": {"title": "Letter"},
+            "metadata": {
+                "title": "Letter",
+                "metadata_source_path": f"sources/{SCOPE}/{OLD}/official/letter.pdf",
+                "components": [{"source_path": f"sources/{SCOPE}/{OLD}/official/letter.pdf"}],
+                "elsewhere_source_path": f"sources/{SCOPE}/{OLD}-other/letter.pdf",
+                "migration_provenance": {"from": f"sources/{SCOPE}/{OLD}/official/letter.pdf"},
+                "successor_of_version": "2025-01-01-older",
+                "successor_of_citation_path": "us/policy/agency",
+            },
         },
         {
             **common,
@@ -58,7 +67,13 @@ def _rows() -> list[dict[str, Any]]:
     ]
 
 
-def _write_locked_scope(repo: Path, rows: list[dict[str, Any]]) -> Path:
+def _write_locked_scope(
+    repo: Path,
+    rows: list[dict[str, Any]],
+    *,
+    inventory_only: dict[str, Any] | None = None,
+    coverage_version: str = OLD,
+) -> Path:
     base = repo / "data/corpus"
     source = b"%PDF source bytes"
     items = [
@@ -66,13 +81,15 @@ def _write_locked_scope(repo: Path, rows: list[dict[str, Any]]) -> Path:
             "citation_path": row["citation_path"],
             "source_path": row["source_path"],
             "sha256": hashlib.sha256(source).hexdigest(),
-            **({"metadata": row["metadata"]} if "metadata" in row else {}),
+            "metadata": {**row.get("metadata", {}), **(inventory_only or {})},
         }
         for row in rows
     ]
     files = {
-        f"coverage/{SCOPE}/{OLD}.json": json.dumps({"complete": True, "version": OLD}).encode(),
-        f"inventory/{SCOPE}/{OLD}.json": json.dumps({"items": items}).encode(),
+        f"coverage/{SCOPE}/{OLD}.json": json.dumps(
+            {"complete": True, "version": coverage_version}
+        ).encode(),
+        f"inventory/{SCOPE}/{OLD}.json": json.dumps({"items": items, "version": OLD}).encode(),
         f"provisions/{SCOPE}/{OLD}.jsonl": "".join(json.dumps(row) + "\n" for row in rows).encode(),
         f"sources/{SCOPE}/{OLD}/official/letter.pdf": source,
     }
@@ -126,16 +143,26 @@ def test_only_metadata_version_and_version_bearing_fields_change(tmp_path: Path)
         "successor_of_version": OLD,
         "successor_of_source_path": rows[0]["source_path"],
     }
+    root_metadata = {
+        "title": "Letter",
+        "metadata_source_path": new_source,
+        "components": [{"source_path": new_source}],
+        "elsewhere_source_path": f"sources/{SCOPE}/{OLD}-other/letter.pdf",
+        "migration_provenance": {"from": rows[0]["source_path"]},
+        **lineage,
+    }
     new_root_id = deterministic_provision_id(DOCUMENT, NEW)
     mapped = {"source_path": new_source, "version": NEW}
     assert _load_rows(base, SCOPE, NEW) == [
-        {**rows[0], **mapped, "id": new_root_id, "metadata": {"title": "Letter", **lineage}},
+        {**rows[0], **mapped, "id": new_root_id, "metadata": root_metadata},
         {**rows[1], **mapped, "parent_id": new_root_id, "metadata": lineage},
     ]
     assert [item["metadata"] for item in _load_items(base, SCOPE, NEW)] == [
-        {"title": "Letter", **lineage},
+        root_metadata,
         lineage,
     ]
+    inventory = json.loads((base / f"inventory/{SCOPE}/{NEW}.json").read_text())
+    assert inventory["version"] == NEW
     assert {item["source_path"] for item in _load_items(base, SCOPE, NEW)} == {new_source}
     assert (base / new_source).read_bytes() == b"%PDF source bytes"
     coverage = json.loads((base / f"coverage/{SCOPE}/{NEW}.json").read_text())
@@ -166,6 +193,115 @@ def test_an_unlocked_scope_and_a_reused_version_are_refused(tmp_path: Path) -> N
         _write(tmp_path, base, source_version="2026-01-01-other")
     with pytest.raises(MetadataSuccessorError, match="own version"):
         _write(tmp_path, base, version=OLD)
+
+
+@pytest.mark.parametrize("version", ["a/b", "", "v:1", "V1"])
+def test_a_version_that_is_not_a_scope_name_is_refused(tmp_path: Path, version: str) -> None:
+    base = _write_locked_scope(tmp_path, _rows())
+    before = sorted(base.rglob("*"))
+    with pytest.raises(MetadataSuccessorError, match="invalid scope component"):
+        _write(tmp_path, base, version=version)
+    assert sorted(base.rglob("*")) == before
+
+
+def test_a_used_version_is_refused_unless_the_bytes_are_the_same(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path, _rows())
+    _write(tmp_path, base)
+    assert _write(tmp_path, base).row_count == 2
+
+    provisions = base / f"provisions/{SCOPE}/{NEW}.jsonl"
+    built = provisions.read_bytes()
+    provisions.write_bytes(b"other\n")
+    with pytest.raises(MetadataSuccessorError, match="already exists with other content"):
+        _write(tmp_path, base)
+    assert provisions.read_bytes() == b"other\n"
+
+    provisions.write_bytes(built)
+    extra = base / f"sources/{SCOPE}/{NEW}/official/extra.pdf"
+    extra.write_bytes(b"extra")
+    with pytest.raises(MetadataSuccessorError, match="extra.pdf already exists"):
+        _write(tmp_path, base)
+
+
+def test_a_version_locked_with_other_content_is_refused(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path, _rows())
+    path = f"data/corpus/provisions/{SCOPE}/{NEW}.jsonl"
+    write_lock(tmp_path, CorpusLock("us", "policy", NEW, (LockEntry(path, "0" * 64, 1),)))
+    with pytest.raises(MetadataSuccessorError, match="locked with other content"):
+        _write(tmp_path, base)
+    assert not list(base.rglob(f"{NEW}*"))
+
+
+@pytest.mark.parametrize("value", [date(2025, 7, 4), float("inf")])
+def test_a_value_that_is_not_json_writes_nothing(tmp_path: Path, value: object) -> None:
+    base = _write_locked_scope(tmp_path, _rows())
+    with pytest.raises(MetadataSuccessorError, match="not JSON"):
+        _write(tmp_path, base, revise=lambda _path, metadata: {**metadata, "fact": value})
+    assert not list(base.rglob(f"{NEW}*"))
+
+
+def test_a_fact_on_one_side_only_is_refused(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path, _rows(), inventory_only={"kind": "letter"})
+
+    def one_side(_path: str, metadata: dict[str, Any]) -> dict[str, Any]:
+        return {**metadata, "fact": True} if "kind" in metadata else metadata
+
+    with pytest.raises(MetadataSuccessorError, match="revised fact differs"):
+        _write(tmp_path, base, revise=one_side)
+    assert not list(base.rglob(f"{NEW}*"))
+    # Metadata that already differed is no reason to refuse.
+    assert _write(tmp_path, base).revised_row_count == 2
+
+
+def test_a_scope_without_a_locked_inventory_is_refused(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path, _rows())
+    lock = parse_lock((tmp_path / f".axiom/corpus-locks/{SCOPE}/{OLD}.json").read_bytes())
+    files = tuple(entry for entry in lock.files if "/inventory/" not in entry.path)
+    write_lock(tmp_path, CorpusLock("us", "policy", OLD, files))
+    with pytest.raises(MetadataSuccessorError, match="inventory/.* is not in the lock"):
+        _write(tmp_path, base)
+
+
+def test_revised_rows_are_counted(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path, _rows())
+    report = _write(
+        tmp_path,
+        base,
+        revise=lambda path, metadata: {**metadata, "fact": 1} if path == DOCUMENT else metadata,
+    )
+    assert (report.row_count, report.revised_row_count) == (2, 1)
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"version": "2026-01-01-other"}, "row has another version"),
+        ({"source_path": f"sources/{SCOPE}/{OLD}/official/gone.pdf"}, "is not in the lock"),
+        (
+            {"metadata": {"index_source_path": f"sources/{SCOPE}/{OLD}/gone.html"}},
+            "which is not in the lock",
+        ),
+    ],
+)
+def test_a_row_that_does_not_fit_its_scope_is_refused(
+    tmp_path: Path, change: dict[str, Any], message: str
+) -> None:
+    rows = _rows()
+    rows[1].update(change)
+    base = _write_locked_scope(tmp_path, rows)
+    with pytest.raises(MetadataSuccessorError, match=message):
+        _write(tmp_path, base)
+    assert not list(base.rglob(f"{NEW}*"))
+
+
+def test_another_coverage_version_and_an_absent_file_are_refused(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path / "a", _rows(), coverage_version="2026-01-01-other")
+    with pytest.raises(MetadataSuccessorError, match="coverage has another version"):
+        _write(tmp_path / "a", base)
+    base = _write_locked_scope(tmp_path / "b", _rows())
+    (base / f"sources/{SCOPE}/{OLD}/official/letter.pdf").unlink()
+    with pytest.raises(MetadataSuccessorError, match="is absent"):
+        _write(tmp_path / "b", base)
 
 
 def test_a_source_path_outside_the_scope_is_refused(tmp_path: Path) -> None:
