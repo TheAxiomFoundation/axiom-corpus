@@ -75,5 +75,16 @@ has 2, also carried over and recorded. The other three scopes have none.
 - `validate_release` on a scratch selector of the five successors: 0 errors, 0 warnings.
 - `guard-ingested`, `corpus verify --attest`, `content-check --check-baseline` on the five scopes, ruff
   and mypy: clean.
-- Not run: `validate-release` on a full selector with the swap, and the guard carry against the
-  pinned release.
+- Guard carry dry run on a local test release (verifier axiom-encode 207f6e06): 0 new refusals for
+  four scopes, 1 for the CHIP scope. See "Release limit".
+- Not run: `validate-release` on a full selector with the swap.
+
+## Release limit
+
+The rulespec-us module `us/policies/cms/chip-spa/ca/ca-21-0032/summary/block-1` goes from carried to
+unit-changed when a release takes the CHIP successor. The carry compares row metadata whole, so the
+new keys change the unit although its body is the same. The module is to be re-encoded on the
+release that first holds this successor.
+
+No release selector may select these successors until the encoding coordinator confirms that the
+re-encode is queued for that release. They do not go into the 2026-12-23 release.
