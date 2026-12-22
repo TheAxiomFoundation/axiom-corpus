@@ -361,8 +361,18 @@ def extract_new_york_consolidated_laws(
     def handle_fetched_page(
         current: _NewYorkQueueItem,
         fetched: _NewYorkFetchResult,
-    ) -> NewYorkParsedPage:
+    ) -> NewYorkParsedPage | None:
         nonlocal title_count, container_count, section_count, remaining_sections
+        # A shared part may already have a usable snapshot. Check before overwriting it.
+        try:
+            parsed = parse_new_york_law_page(
+                fetched.data,
+                source_url=current.source_url,
+                base_url=base_url,
+            )
+        except ValueError as exc:
+            record_unfetched_page(current, exc)
+            return None
         artifact_path = store.source_path(
             jurisdiction,
             DocumentClass.STATUTE,
@@ -372,11 +382,6 @@ def extract_new_york_consolidated_laws(
         sha256 = store.write_bytes(artifact_path, fetched.data)
         source_paths.append(artifact_path)
         source_key = _state_source_key(jurisdiction, run_id, fetched.relative_path)
-        parsed = parse_new_york_law_page(
-            fetched.data,
-            source_url=current.source_url,
-            base_url=base_url,
-        )
         if parsed.child_links:
             listings[parsed.citation_path] = (fetched.source_url, source_key)
         if parsed.citation_path not in attempts.written:
@@ -492,7 +497,7 @@ def extract_new_york_consolidated_laws(
                 continue
 
             parsed = handle_fetched_page(current, fetched)
-            if remaining_sections is not None and remaining_sections <= 0:
+            if parsed is None or (remaining_sections is not None and remaining_sections <= 0):
                 continue
 
             next_items = child_queue_items(parsed, current)
@@ -511,7 +516,8 @@ def extract_new_york_consolidated_laws(
                         record_unfetched_page(child_item, child_error)
                         continue
                     child_page = handle_fetched_page(child_item, child_fetched)
-                    unexpected_children.extend(child_queue_items(child_page, child_item))
+                    if child_page is not None:
+                        unexpected_children.extend(child_queue_items(child_page, child_item))
                 stack.extend(reversed(unexpected_children))
                 continue
 
@@ -1017,9 +1023,11 @@ def extract_new_york_openleg_sections(
         citation_path = f"us-ny/statute/{law_id}/{location_id}"
         if citation_path.casefold() in written:
             continue
-        # Distinct requests such as 614-1 and 614.1 share a source filename.
-        # Keep each gap separate from section files and from other gaps.
-        relative_path = f"unusable/{ordinal}/{fetched.relative_path}"
+        # Gap paths already have a unique ordinal. Preserve their historical names.
+        relative_path = (
+            f"unusable/{ordinal}/{NEW_YORK_OPENLEG_SOURCE_FORMAT}/{law_id}/"
+            f"{_openleg_legacy_token(location_id)}.json"
+        )
         artifact_path = store.source_path(jurisdiction, DocumentClass.STATUTE, run_id, relative_path)
         sha256 = store.write_bytes(artifact_path, fetched.data)
         source_paths.append(artifact_path)
@@ -1100,8 +1108,7 @@ def _new_york_sections_run_id(
     version: str, sections: tuple[tuple[str, str], ...]
 ) -> str:
     scope = "-".join(
-        f"{law_id.lower()}-{_openleg_location_token(section)}"
-        for law_id, section in sections
+        f"{law_id.lower()}-{_openleg_legacy_token(section)}" for law_id, section in sections
     )
     if len(scope) > 120:
         scope = _hashlib_sha256(scope)[:16]
@@ -1109,6 +1116,14 @@ def _new_york_sections_run_id(
 
 
 def _openleg_location_token(location_id: str) -> str:
+    """Use disjoint, reversible names even on case-insensitive filesystems."""
+    if re.fullmatch(r"[A-Z0-9]+(?:-[A-Z0-9]+)*", location_id):
+        return location_id
+    return "_" + location_id.encode("utf-8").hex()
+
+
+def _openleg_legacy_token(location_id: str) -> str:
+    """Preserve existing run IDs and ordinal-qualified gap paths only."""
     return re.sub(r"[^A-Za-z0-9]+", "-", location_id.strip()).strip("-").upper()
 
 
@@ -1162,6 +1177,39 @@ def parse_new_york_law_index(
     return tuple(links)
 
 
+def _check_senate_container(
+    soup: BeautifulSoup,
+    location_id: str,
+    location_text: str,
+    breadcrumbs: tuple[str, ...],
+) -> None:
+    """Compare the article in an A22P1-style URL with the part's own ancestry."""
+    if not soup.select_one(".nys-openleg-result-item-link[href], .nys-openleg-result-text"):
+        for node in soup.select("title, h1, h2, main > p:only-child, body > p:only-child"):
+            if re.search(
+                r"\b(?:scheduled maintenance|under maintenance|temporarily unavailable)\b"
+                r"|^(?:(?:site|system|website) )?maintenance[.!]?$",
+                _node_text(node),
+                re.I,
+            ):
+                raise ValueError(f"Senate page unavailable: {_node_text(node)}")
+    part = re.fullmatch(r"A(\d+)P[\dA-Z-]+", location_id, re.I)
+    if not part:
+        return
+    articles = {
+        int(match[1])
+        for label in (*breadcrumbs, *location_text.split(","))
+        if (match := re.fullmatch(r"ARTICLE\s+(\d+)", label.strip(), re.I))
+    }
+    for link in soup.select(".nys-openleg-result-breadcrumb-link[href]"):
+        if match := re.fullmatch(
+            r"/legislation/laws/[^/]+/A(\d+)", urlparse(str(link["href"])).path
+        ):
+            articles.add(int(match[1]))
+    if len(articles) == 1 and int(part[1]) not in articles:
+        raise ValueError(f"Senate part {location_id} belongs to ARTICLE {articles.pop()}")
+
+
 def parse_new_york_law_page(
     html: str | bytes,
     *,
@@ -1183,6 +1231,8 @@ def parse_new_york_law_page(
         for node in soup.select(".nys-openleg-result-breadcrumb-name")
         if _clean_text(node.get_text(" ", strip=True))
     )
+    if location_id and kind != "section":
+        _check_senate_container(soup, location_id, location_text, breadcrumbs)
     return NewYorkParsedPage(
         law_id=law_id,
         location_id=location_id,

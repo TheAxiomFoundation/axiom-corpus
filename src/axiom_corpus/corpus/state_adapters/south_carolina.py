@@ -302,6 +302,8 @@ def extract_south_carolina_code(
     container_count = 0
     section_count = 0
     skipped_source_count = 0
+    rejected_titles: set[int] = set()
+    rejected_chapters: set[tuple[int, str]] = set()
     remaining_sections = limit
 
     session_law_page: _SouthCarolinaSourcePage | None = None
@@ -398,11 +400,17 @@ def extract_south_carolina_code(
         title_sha = store.write_bytes(title_path, title_page.data)
         source_paths.append(title_path)
         title_source_key = _state_source_key(jurisdiction, run_id, title_page.relative_path)
-        chapters = tuple(
-            chapter
-            for chapter in parse_south_carolina_title_html(title_page.data, title=title.number)
-            if chapter_filter is None or chapter.number == chapter_filter
-        )
+        try:
+            listed = parse_south_carolina_title_html(title_page.data, title=title.number)
+        except ValueError as exc:
+            rejected_titles.add(title.number)
+            skipped_source_count += 1
+            errors.append(f"title {title.number}: {exc}")
+            _append_inventory_gap(
+                seen, items, replace(title_gap, source_path=title_source_key, sha256=title_sha)
+            )
+            continue
+        chapters = tuple(c for c in listed if chapter_filter is None or c.number == chapter_filter)
         if not chapters:
             skipped_source_count += 1
             errors.append(f"title {title.number}: no chapters selected")
@@ -445,30 +453,23 @@ def extract_south_carolina_code(
         for chapter in chapters:
             if remaining_sections is not None and remaining_sections <= 0:
                 break
+            chapter_gap = SourceInventoryItem(
+                citation_path=chapter.citation_path,
+                source_url=urljoin(
+                    fetcher.base_url,
+                    f"/code/t{title.number:02d}c{int(chapter.number):03d}.php",
+                ),
+                source_path=title_source_key,
+                source_format=SOUTH_CAROLINA_SOURCE_FORMAT,
+                sha256=title_sha,
+                metadata={"kind": "chapter", "title": str(title.number), "chapter": chapter.number},
+            )
             try:
                 chapter_page = fetcher.fetch_chapter(title.number, chapter.number)
             except (requests.RequestException, ValueError) as exc:
                 skipped_source_count += 1
                 errors.append(f"title {title.number} chapter {chapter.number}: {exc}")
-                _append_inventory_gap(
-                    seen,
-                    items,
-                    SourceInventoryItem(
-                        citation_path=chapter.citation_path,
-                        source_url=urljoin(
-                            fetcher.base_url,
-                            f"/code/t{title.number:02d}c{int(chapter.number):03d}.php",
-                        ),
-                        source_path=title_source_key,
-                        source_format=SOUTH_CAROLINA_SOURCE_FORMAT,
-                        sha256=title_sha,
-                        metadata={
-                            "kind": "chapter",
-                            "title": str(title.number),
-                            "chapter": chapter.number,
-                        },
-                    ),
-                )
+                _append_inventory_gap(seen, items, chapter_gap)
                 continue
 
             chapter_path = store.source_path(
@@ -480,18 +481,28 @@ def extract_south_carolina_code(
             chapter_sha = store.write_bytes(chapter_path, chapter_page.data)
             source_paths.append(chapter_path)
             chapter_source_key = _state_source_key(jurisdiction, run_id, chapter_page.relative_path)
-            sections = tuple(
-                section
-                for section in parse_south_carolina_chapter_html(
+            try:
+                parsed_sections = parse_south_carolina_chapter_html(
                     chapter_page.data,
                     title=title.number,
                     chapter=chapter.number,
                 )
-                if section.section.lower() not in excluded_section_keys
+                chapter_status = None if parsed_sections else _chapter_status(chapter_page.data)
+            except ValueError as exc:
+                rejected_chapters.add((title.number, chapter.number))
+                skipped_source_count += 1
+                errors.append(f"title {title.number} chapter {chapter.number}: {exc}")
+                _append_inventory_gap(
+                    seen,
+                    items,
+                    replace(chapter_gap, source_path=chapter_source_key, sha256=chapter_sha),
+                )
+                continue
+            sections = tuple(
+                s for s in parsed_sections if s.section.lower() not in excluded_section_keys
             )
             chapter_body_lines = _chapter_note_lines(chapter_page.data) if not sections else []
             chapter_body = "\n".join(chapter_body_lines).strip() or None
-            chapter_status = _status(chapter.heading, chapter_body_lines)
 
             if chapter.citation_path not in seen:
                 seen.add(chapter.citation_path)
@@ -606,16 +617,22 @@ def extract_south_carolina_code(
                 if remaining_sections is not None:
                     remaining_sections -= 1
 
-    unapplied_session_law_sections = {
-        overlay.section for overlay in session_law_overlays
-    } - session_law_applied
+    # A rejected target's title/chapter is already a coverage gap. Continue to
+    # fail for overlay targets missing from otherwise usable pages.
+    unapplied_session_law_sections = set()
+    for overlay in session_law_overlays:
+        number, chapter_id, _ = overlay.section.split("-", 2)
+        if int(number) in rejected_titles or (int(number), chapter_id) in rejected_chapters:
+            continue
+        if overlay.section not in session_law_applied:
+            unapplied_session_law_sections.add(overlay.section)
     detail = f": {'; '.join(errors)}" if not records and errors else ""
     if unapplied_session_law_sections:
         raise ValueError(
             "South Carolina session-law overlay targets were not extracted: "
             f"{', '.join(sorted(unapplied_session_law_sections))}{detail}"
         )
-    if not records:
+    if not records and not rejected_titles:
         raise ValueError(f"no South Carolina provisions extracted{detail}")
 
     inventory_path = store.inventory_path(jurisdiction, DocumentClass.STATUTE, run_id)
@@ -667,6 +684,47 @@ def parse_south_carolina_master_index_html(html: str | bytes) -> tuple[SouthCaro
     return tuple(titles)
 
 
+def _check_sc_page(soup: BeautifulSoup, title: int) -> None:
+    """Check the publisher's page heading and breadcrumb, not references in the law."""
+    for node in soup.select("title, h1, h2, #contentsection > div:first-of-type"):
+        label = node.get_text(" ", strip=True)
+        match = re.match(
+            r"^(?:(?:South Carolina )?Code of Laws\s*-?\s*)?Title\s+(\d+)\b", label, re.I
+        )
+        if match and int(match[1]) != title:
+            raise ValueError(f"page heading identifies title {match[1]}")
+    for node in soup.select("title, h1, h2, main > p:only-child, body > p:only-child"):
+        label = node.get_text(" ", strip=True)
+        if re.search(
+            r"^(?:(?:site|system|website|scheduled|under) )*maintenance(?:[.!]|$)"
+            r"|\b(?:under maintenance|temporarily unavailable)\b",
+            label,
+            re.I,
+        ):
+            raise ValueError(f"page unavailable: {label}")
+    for anchor in soup.select("#breadcrumbs a[href]"):
+        match = re.search(r"/code/title(\d+)\.php$", str(anchor["href"]), re.I)
+        if match and int(match[1]) != title:
+            raise ValueError(f"breadcrumb identifies title {match[1]}")
+
+
+def _chapter_status(html: bytes) -> str | None:
+    """On a chapter without sections, look for a status in its own caption."""
+    soup = BeautifulSoup(html, "lxml")
+    for node in soup.select("div, h2, h3, p"):
+        if not re.fullmatch(r"CHAPTER\s+\d+[A-Z]?", node.get_text(strip=True), re.I):
+            continue
+        labels = (s.get_text(" ", strip=True) for s in node.next_siblings)
+        label = next((text for text in labels if text), "")
+        match = re.fullmatch(
+            r"(?:.*\[\s*(Repealed|Reserved)\s*\]|(Repealed|Reserved))\.?", label, re.I
+        )
+        if match:
+            return (match[1] or match[2]).lower()
+        raise ValueError(f"{node.get_text(strip=True)} has no sections or status caption")
+    return None
+
+
 def parse_south_carolina_title_html(
     html: str | bytes,
     *,
@@ -674,12 +732,17 @@ def parse_south_carolina_title_html(
 ) -> tuple[SouthCarolinaChapter, ...]:
     """Parse one official title table of contents page."""
     soup = BeautifulSoup(html, "lxml")
+    _check_sc_page(soup, title)
     chapters: list[SouthCarolinaChapter] = []
+    linked_titles: set[int] = set()
     seen: set[str] = set()
     for anchor in soup.find_all("a", href=True):
         href = str(anchor.get("href") or "")
         match = _CHAPTER_HREF_RE.search(href)
-        if not match or int(match.group("title")) != int(title):
+        if not match:
+            continue
+        linked_titles.add(int(match.group("title")))
+        if int(match.group("title")) != int(title):
             continue
         chapter = str(int(match.group("chapter")))
         if chapter in seen:
@@ -697,6 +760,8 @@ def parse_south_carolina_title_html(
                 ordinal=len(chapters) + 1,
             )
         )
+    if len(linked_titles) == 1 and title not in linked_titles:
+        raise ValueError(f"chapter links identify title {linked_titles.pop()}")
     return tuple(chapters)
 
 
@@ -709,6 +774,14 @@ def parse_south_carolina_chapter_html(
     """Parse sections from one official chapter page."""
     chapter_number = str(int(str(chapter)))
     soup = BeautifulSoup(html, "lxml")
+    _check_sc_page(soup, title)
+    section_titles = {
+        int(match["section"].split("-")[0])
+        for node in soup.select("span, p, b, strong")
+        if (match := _SECTION_RE.match(node.get_text(" ", strip=True)))
+    }
+    if len(section_titles) == 1 and title not in section_titles:
+        raise ValueError(f"section headings identify title {section_titles.pop()}")
     _replace_tables_with_text(soup)
     lines = [_clean_text(line) for line in soup.get_text("\n", strip=True).splitlines()]
     lines = [line for line in lines if line]

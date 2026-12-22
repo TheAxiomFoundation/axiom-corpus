@@ -808,7 +808,7 @@ def parse_iowa_section_pdf(
     source_year: int = IOWA_CODE_DEFAULT_YEAR,
 ) -> IowaParsedSectionText:
     """Extract section body text and official notes from one Iowa section PDF."""
-    lines = _pdf_text_lines(data, section=section, source_year=source_year)
+    lines = _pdf_text_lines(data, section=section, heading=heading, source_year=source_year)
     content_lines = _drop_section_heading(lines, section=section)
     body_lines, note_lines = _split_body_and_notes(content_lines)
     body = _join_statute_lines(body_lines)
@@ -826,7 +826,72 @@ def parse_iowa_section_pdf(
     )
 
 
-def _pdf_text_lines(data: bytes, *, section: str, source_year: int) -> list[str]:
+def _iowa_pdf_heading(page: fitz.Page, heading: str | None, source_year: int) -> str | None:
+    """Check the first heading block, including a possible second line."""
+    rows = []
+    for block in page.get_text("dict", flags=fitz.TEXTFLAGS_TEXT)["blocks"]:
+        for line in block.get("lines", ()):
+            spans = line["spans"]
+            text = _clean_text("".join(span["text"] for span in spans))
+            if text:
+                rows.append((text, spans[0]["origin"][1], spans[0]["flags"] & fitz.TEXT_FONT_BOLD))
+
+    # Iowa prints a page number and a smaller running head above the caption.
+    running = None
+    for index, (text, y, is_bold) in enumerate(rows):
+        if y >= page.rect.height / 4:
+            return None
+        if match := re.fullmatch(rf".+,\s*§({_SECTION_NUMBER_RE.pattern})", text):
+            running = match[1]
+        elif not text.isdigit():
+            first, bold = text, is_bold
+            rest = rows[index + 1 :]
+            break
+    else:
+        return None
+
+    match = re.match(rf"^§?\s*({_SECTION_NUMBER_RE.pattern})(?:\s|$)", first, re.I)
+    if not match:
+        return None
+    number = match[1].upper()
+    label = first[match.end() :].strip()
+    # In a uniform-font rendition require corroboration. Never search for
+    # citations in the body or infer a section from a wrapped sentence.
+    footer = re.fullmatch(
+        rf"Iowa Code \d{{4}}, Section {re.escape(number)} \(\d+, \d+\)", rows[-1][0]
+    )
+    if not (
+        bold
+        or first.startswith("§")
+        or running == number
+        or footer
+        or (heading and label.startswith(heading))
+    ):
+        return None
+
+    # Only a complete, isolated caption proves emptiness. An inline body
+    # or an unrecognized continuation means the evidence is inconclusive.
+    if page.parent.page_count != 1 or not heading or _section_status(number, heading, None, ()):
+        return number
+    if label != heading:
+        if not rest or f"{label} {rest[0][0]}" != heading:
+            return number
+        rest = rest[1:]
+    if footer and rest:
+        rest = rest[:-1]
+    for text, y, _ in rest:
+        if y > page.rect.height * 0.9 and _is_iowa_pdf_running_text(
+            text, section=number, source_year=source_year
+        ):
+            continue
+        if not re.fullmatch(r"\[C\d+[^\]]*\]", text):
+            return number
+    raise ValueError(f"Iowa PDF has only the heading {first!r} and no statute text")
+
+
+def _pdf_text_lines(
+    data: bytes, *, section: str, heading: str | None, source_year: int
+) -> list[str]:
     # PyMuPDF reads an HTML page (a maintenance or error page served in place
     # of the PDF) as text, so require the PDF header the file format puts in
     # its first 1024 bytes.
@@ -837,14 +902,22 @@ def _pdf_text_lines(data: bytes, *, section: str, source_year: int) -> list[str]
     except Exception as exc:  # pragma: no cover - PyMuPDF exception classes vary.
         raise ValueError(f"invalid Iowa section PDF: {exc}") from exc
     lines: list[str] = []
-    for page in document:
-        for raw_line in page.get_text("text").splitlines():
-            line = _clean_text(raw_line)
-            if not line:
-                continue
-            if _is_iowa_pdf_running_text(line, section=section, source_year=source_year):
-                continue
-            lines.append(line)
+    with document:
+        number = _iowa_pdf_heading(document[0], heading, source_year) if len(document) else None
+        if number and number != section.upper():
+            raise ValueError(f"Iowa PDF heading identifies section {number}")
+        for page in document:
+            for raw_line in page.get_text("text").splitlines():
+                line = _clean_text(raw_line)
+                if not line:
+                    continue
+                if _is_iowa_pdf_running_text(line, section=section, source_year=source_year):
+                    continue
+                lines.append(line)
+    # The historical heading remover drops an entire numbered line. Retain
+    # any inline statute text after the exact caption from the index.
+    if number and heading and lines and lines[0].startswith(f"{number} {heading} "):
+        lines[0] = lines[0].removeprefix(f"{number} {heading} ")
     return lines
 
 
@@ -853,7 +926,9 @@ def _is_iowa_pdf_running_text(line: str, *, section: str, source_year: int) -> b
         return True
     if re.match(r"^[A-Z][a-z]{2}\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}$", line):
         return True
-    if re.fullmatch(rf"Iowa Code {source_year}, Section {re.escape(section)}.*", line):
+    if re.fullmatch(
+        rf"Iowa Code {source_year}, Section {re.escape(section)}(?: \(\d+, \d+\))?", line
+    ):
         return True
     if re.fullmatch(rf"\u00a7{re.escape(section)}, .+", line):
         return True

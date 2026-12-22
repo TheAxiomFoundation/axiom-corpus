@@ -830,11 +830,13 @@ def parse_hawaii_section_page(
                 heading=heading,
                 fallback_section=listing.fallback_section,
             )
-            if (
-                "REPEALED" in heading.upper()
-                and listing.fallback_section.upper() != section
-            ):
-                section = listing.fallback_section.upper()
+            expected = listing.fallback_section.upper()
+            if section != expected:
+                # A paragraph that only resembles a heading may be a cross-reference.
+                if isinstance(bold, Tag) or candidate.lstrip("[ ").startswith("§"):
+                    _check_hawaii_heading(candidate, section, expected)
+                if "REPEALED" in heading.upper():
+                    section = expected
             heading_index = index
             break
         if heading_index is not None:
@@ -1283,6 +1285,26 @@ def _part_heading_before(paragraphs: list[tuple[Tag, str]]) -> str | None:
         if re.match(r"^PART\s+[IVXLCDM0-9A-Z]+\.?\s+", text, re.I):
             return text
     return None
+
+
+def _check_hawaii_heading(candidate: str, section: str, expected: str) -> None:
+    """A single heading identifies one file. Joint notices can cover several."""
+    normalized = _normalize_section_heading_candidate(candidate)
+    pair = re.match(
+        rf"^§?({_SECTION_NUMBER_PATTERN})\s+and\s+({_SECTION_NUMBER_PATTERN})\s+REPEALED\b",
+        normalized,
+        re.I,
+    )
+    if pair:
+        if expected not in (pair[1].upper(), pair[2].upper()):
+            raise ValueError(f"HRS heading identifies {pair[1]} and {pair[2]}, expected {expected}")
+        return
+    # Other joint headings include ranges and abbreviated numbers. The first
+    # number alone cannot disprove membership. Normalization collapses §§ to §.
+    tail = normalized.upper().removeprefix("§").removeprefix(section)
+    if re.match(r"§\s*§", candidate.lstrip("[ ")) or re.match(r"(?:,|\s+(?:TO|AND)\s+\d)", tail):
+        return
+    raise ValueError(f"HRS heading identifies {section}, expected {expected}")
 
 
 def _match_section_heading(text: str) -> re.Match[str] | None:
