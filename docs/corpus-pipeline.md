@@ -595,6 +595,23 @@ that sorts documents into federal and state layers uses the field where it is pr
 The field does not say that a document was approved or is in force. Never move the
 document to a state path to say the same thing: signed manifests cite its path.
 
+### Struck text recorded beside the body (`struck_spans`)
+
+`amendment_markup` (next section) marks deleted text in the body, so it is for a new
+extraction. Where a locked scope already holds the plain text, and in a scan, where the
+strike is only in the picture, the deletion is recorded in metadata and the body stays
+as it is:
+
+- `metadata.struck_spans`: `[start, end]` character offsets into `body`, end exclusive;
+- `metadata.struck_line_count`: the number of printed lines with at least one struck word;
+- `metadata.struck_text_source`: `drawn-line` (a digital page) or `scanned-image`.
+
+Struck text is not the rule: do not quote or encode it. Only
+`scripts/repro/us_cms_chip_spa_struck_text.py` (the CHIP state plan amendments) writes
+these keys. In its scope, a page without them has no struck text that the rules or the
+reading by eye found. In any other scope, their absence says nothing. The OCR text of
+struck words in a scan is often damaged, because the strike runs through the letters.
+
 ### Amended rule text in PDFs
 
 Register orders and agency letters often print amended rule text with deleted
