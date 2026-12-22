@@ -11,8 +11,11 @@ Fetch each predecessor first, record eCFR's paragraph ids for its sections
 
 Every predecessor row is kept: the same citation path, id, body and fields,
 with only the scope version and the scope's source prefix moved, as in
-``scripts/repro/ecfr_section_text_successors.py``. The script fails if any
-predecessor row would change otherwise. After each eCFR section it inserts
+``scripts/repro/ecfr_section_text_successors.py``. A key marked
+``version_ids`` names a scope whose ids are made from the scope version, as
+``scripts/consolidate_release_scopes.py`` writes them: there every id moves
+with the version, and the new rows' ids are made the same way. The script
+fails if any predecessor row would change otherwise. After each eCFR section it inserts
 the section's confirmed paragraph rows (``axiom_corpus.corpus.ecfr_paragraphs``)
 and one inventory item per row. A section whose paragraph rows were made by an
 earlier run must still match its body and the evidence those rows were made
@@ -67,17 +70,27 @@ _RECOVERY_TEXT = f"{_RECOVERY}-{_TEXT_REVISION}"
 # The snap-273 successor that re-renders 273.2 and 273.8 only and keeps the
 # stored 273.4 body (key snap-273-2-8 of that script).
 _SNAP_273_TEXT_2_8 = f"{_SNAP_273}-r2026-12-14-ecfr-273-2-8-text"
+# The 26 CFR part 1 scope that the rulespec-us pin line selects.
+_TITLE_26_PART_1 = (
+    "2026-07-24-1401-coordination-repair-title-26-part-1"
+    "-r2026-12-19-trust-income-tax-consolidated-r2026-12-20-ui-hhapi-consolidated"
+)
 # Sections a key adds no paragraph rows below. rulespec-us's 273.4 module
 # pins the stored 273.4 body and has no replacement yet; its source
 # attestation carries to a successor file only when no row is added, dropped
 # or changed below the section it cites, so 273.4 gets no rows here.
 _WITHOUT_ROWS = {"snap-273-2-8-text": frozenset({"us/regulation/7/273/4"})}
-SCOPES = {
+SCOPES: dict[str, dict[str, Any]] = {
     "snap-273": {"old": _SNAP_273, "new": f"{_SNAP_273}-{REVISION}"},
     "recovery": {"old": _RECOVERY, "new": f"{_RECOVERY}-{REVISION}"},
     "snap-273-text": {"old": _SNAP_273_TEXT, "new": f"{_SNAP_273_TEXT}-{REVISION}"},
     "recovery-text": {"old": _RECOVERY_TEXT, "new": f"{_RECOVERY_TEXT}-{REVISION}"},
     "snap-273-2-8-text": {"old": _SNAP_273_TEXT_2_8, "new": f"{_SNAP_273_TEXT_2_8}-{REVISION}"},
+    "title-26-part-1": {
+        "old": _TITLE_26_PART_1,
+        "new": f"{_TITLE_26_PART_1}-r2026-12-22-ecfr-paragraphs",
+        "version_ids": True,
+    },
 }
 # Fields a successor may move on a kept row; every other field must be equal.
 _MOVED_FIELDS = ("version", "source_path")
@@ -204,6 +217,7 @@ def build(
     if key not in SCOPES:
         raise ValueError(f"unknown paragraph successor key: {key}")
     old, new = SCOPES[key]["old"], SCOPES[key]["new"]
+    version_ids = bool(SCOPES[key].get("version_ids"))
     targets = successor_targets(base, new)
     _require(not any(path.exists() for path in targets.values()), "successor output already exists")
     locked_files = _locked_files(base, lock_dir, old)
@@ -241,9 +255,14 @@ def build(
         result = rewrite(deepcopy(row), old, new)
         result["version"] = new
         moved = _move_identity(result, old, new)
-        # The promise is that every kept row keeps its id; a version-scoped id
-        # would move, so refuse instead of counting it.
-        _require(not moved, f"kept row has a version-scoped id: {row['citation_path']}")
+        # Every kept row keeps its id, unless the key says that the scope's ids
+        # are made from its version; then every one of them must move.
+        _require(
+            moved or not version_ids, f"kept row has a path-only id: {row['citation_path']}"
+        )
+        _require(
+            version_ids or not moved, f"kept row has a version-scoped id: {row['citation_path']}"
+        )
         moved_ids += int(moved)
         identity = ("id", "parent_id")
         _require(
@@ -268,6 +287,7 @@ def build(
         for record in paragraph_rows:
             mapping = rewrite(record.to_mapping(), old, new)
             mapping["version"] = new
+            _move_identity(mapping, old, new)
             updated.append(mapping)
             item = deepcopy(section_item)
             item["citation_path"] = record.citation_path
