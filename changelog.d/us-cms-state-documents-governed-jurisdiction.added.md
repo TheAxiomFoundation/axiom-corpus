@@ -1,1 +1,0 @@
-`metadata.governed_jurisdiction` (`us-<state>`) records which state a federal document governs. Successors of the two CMS state document scopes (state plan amendments and section 1115 documents, 3,001 rows) carry it.

@@ -1,0 +1,1 @@
+`metadata.governed_jurisdiction` (`us-<state>`) records which state a federal document governs. Successors of five `us` scopes carry it on 3,185 rows: state plan amendments, section 1115 documents, FNS responses to SNAP time-limit waiver requests, and a POMS section on the District of Columbia supplement.
