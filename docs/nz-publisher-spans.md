@@ -86,8 +86,9 @@ on with a capital letter, so `3 children` fails. 29,109 labels pass this way, an
 **A label stands where a label can.** It opens its line or its table cell, after an
 opening quotation mark at most. It may also close one, if it follows a full stop, as
 `101P` does where an amending act quotes a new section, or if it is a plain number
-after a letter, a digit or a closing bracket (a subheading, then `4`). So the `20L` of
-`a drum of 20L` isn't a label, and neither is the `365` of `item a × 365`.
+after a letter, a digit, a fraction sign such as `½` or a closing bracket (a
+subheading, then `4`). So the `20L` of `a drum of 20L` isn't a label, and neither is
+the `365` of `item a × 365`.
 
 **A reference** is read piece by piece:
 
@@ -178,7 +179,7 @@ third, quarter, the ordinals, once and twice.
 
 ### What the rule costs
 
-It refuses 64 of the 10,371 stored rows that have text (0.6%): 50 for a reference
+It refuses 64 of the 10,371 stored rows that have a body (0.6%): 50 for a reference
 and 14 for a label. The rows hold these marks:
 
 - **13 schedules that list bare section numbers**, most of them comparison tables,
@@ -222,8 +223,9 @@ and 14 for a label. The rows hold these marks:
     such as the `100` in "under section 5 or 100 employees", unless the line
     around it has one of the forms above; the `1` in "under section 5 or 1, 2 or 3
     days" passes, because a range has only two numbers
-  - a marked number after a short citation word that stands for something else, such
-    as a variable `r` in a formula
+  - a marked number after a citation word that stands for something else, such as a
+    variable `r` in a formula, `part` in `is paid in part 65 people`, or the end of
+    `counterpart` when markup splits it as `counter<b>part</b>`
   - a marked decimal with one capital letter after a citation word that isn't a rule
     number, such as the `2.5L` of `item 2.5L` (`5.30PM` still fails)
 
