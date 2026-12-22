@@ -39,3 +39,15 @@ uv run --extra dev python scripts/repro/us_cms_state_documents_governed_jurisdic
 The CHIP scope has 40 recorded content findings (20 hollow PDF roots and 20 navigation blocks). The
 bodies are the same, so its successor has the same findings, recorded in
 `manifests/release-content-baseline.json`. The other scope has none.
+
+## Checks run
+
+- `tests/test_us_cms_state_documents_governed_jurisdiction.py` and `tests/test_metadata_successor.py`
+  (`AXIOM_CORPUS_PARTIAL_TESTS=1`): 36 passed. They compare every row with its predecessor and the
+  build with the locked bytes.
+- `moved_rows` of the two successors against their predecessors: none.
+- `validate_release` on a scratch selector of the two successors: 0 errors, 0 warnings.
+- `guard-ingested`, `corpus verify --attest`, `content-check --check-baseline` on both scopes, ruff
+  and mypy: clean.
+- Not run: `validate-release` on a full selector with the swap, and the guard carry against the
+  pinned release.
