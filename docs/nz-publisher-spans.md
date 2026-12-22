@@ -178,7 +178,7 @@ third, quarter, the ordinals, once and twice.
 
 ### What the rule costs
 
-It refuses 64 of the 10,370 stored rows that have text (0.6%): 50 for a reference
+It refuses 64 of the 10,371 stored rows that have text (0.6%): 50 for a reference
 and 14 for a label. The rows hold these marks:
 
 - **13 schedules that list bare section numbers**, most of them comparison tables,
