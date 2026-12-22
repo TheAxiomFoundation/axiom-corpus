@@ -1,1 +1,1 @@
-NYCRR paragraphs get a `heading` only where the source marks a title. The extractor used the first sentence of the body, cut at 240 characters. A successor of the New York SNAP regulation scope drops 1,402 such headings; no body changes.
+NYCRR paragraphs get a `heading` only where the source marks a title. The extractor used the first sentence of the body, cut at 240 characters. A successor of the New York SNAP regulation scope drops 1,389 such headings; no body changes.

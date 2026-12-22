@@ -9,11 +9,12 @@ This successor keeps a heading only where it is a title:
 
 - the source page marks it as one (``co_headtext``); or
 - it is in ``TITLES``. The publisher prints most paragraph titles as plain text ("(1)
-  Residency. An applicant must ..."), so these were picked by reading every candidate.
+  Residency. An applicant must ..."), so these were picked by reading the candidates.
   A title names text that follows it in the same unit. A line that is all the text of its
   unit is not a title, however short.
 
-Four adopted clauses have a title that their body does not hold; they are in ``TITLES``.
+387.12(f)(3)(v), from a State Register notice, has a title that its body does not hold. It
+is in ``TITLES``. Two titles stand before a colon in a longer sentence; ``SHORTENED`` has them.
 Bodies, metadata facts, citation paths and source files do not change.
 
     uv run --extra dev python scripts/repro/us_ny_snap_regulation_headings.py
@@ -57,6 +58,7 @@ TITLES = frozenset(
         "385/8/b/3",
         "385/8/b/3/i",
         "385/8/b/3/ii",
+        "385/8/c",
         "385/8/c/9",
         "385/8/c/9/i",
         "385/8/c/9/ii",
@@ -128,8 +130,10 @@ TITLES = frozenset(
         "387/16/b/1/i",
         "387/16/b/1/ii",
         "387/16/b/2",
+        "387/16/c/1",
         "387/16/c/1/i",
         "387/16/c/1/ii",
+        "387/16/c/2",
         "387/16/c/2/i",
         "387/16/c/2/ii",
         "387/16/c/2/iii",
@@ -144,6 +148,8 @@ TITLES = frozenset(
         "387/16/e/2",
         "387/16/e/2/ii",
         "387/16/f",
+        "387/16/f/2/i",
+        "387/16/f/2/ii",
         "387/16/f/2/ii/b",
         "387/17/d/6",
         "387/17/d/7",
@@ -158,7 +164,10 @@ TITLES = frozenset(
         "387/20/a/2",
         "387/20/a/3",
         "387/20/a/4",
+        "387/24/a/1",
         "387/24/a/2",
+        "387/24/a/2/ii/a",
+        "387/24/a/2/ii/b",
         "387/24/a/3",
         "387/24/c/2",
         "387/24/c/4",
@@ -175,6 +184,7 @@ TITLES = frozenset(
         "387/25/a/2",
     ]
 )
+SHORTENED = {f"{_ROOT}387/24/j/2": "Interim report:", f"{_ROOT}387/24/j/3": "Recertification:"}
 
 
 def marked_titles(source_base: Path) -> dict[str, str]:
@@ -215,6 +225,11 @@ def build_scope(*, source_base: Path, base: Path) -> MetadataSuccessorReport:
             if heading != marked[citation_path]:
                 raise MetadataSuccessorError(f"{citation_path}: the marked title is another one")
             return heading
+        if citation_path in SHORTENED:
+            title = SHORTENED[citation_path]
+            if not (heading or "").startswith(f"{title} "):
+                raise MetadataSuccessorError(f"{citation_path}: no such title")
+            return title
         if citation_path not in TITLES:
             return None
         body = " ".join(bodies[citation_path].split())

@@ -15,6 +15,7 @@ from axiom_corpus.corpus.models import ProvisionRecord
 from axiom_corpus.corpus.nycrr import _nested_nycrr_provisions
 from scripts.repro.us_ny_snap_regulation_headings import (
     REPO_ROOT,
+    SHORTENED,
     SOURCE_VERSION,
     TITLES,
     VERSION,
@@ -38,6 +39,7 @@ def test_the_extractor_takes_only_marked_titles_as_headings() -> None:
           It can apply by mail.</div></div>
         <div class="co_paragraph"><div class="co_paragraphText co_indentLeft2">(1) Residency.
           An applicant must live here.</div></div>
+        <div class="co_contentBlock co_subsection"><div class="co_headtext">(c)</div></div>
         </div></div>""",
         "html.parser",
     )
@@ -55,6 +57,7 @@ def test_the_extractor_takes_only_marked_titles_as_headings() -> None:
         ("a", "Standard deductions. Amounts."),
         ("b", None),
         ("b/1", None),
+        ("c", None),
     ]
     assert nested[1].body.startswith("(b) A household must apply. It can apply by mail.")
     assert "heading" not in nested[1].to_mapping()
@@ -68,12 +71,12 @@ def _rows(base: Path, version: str) -> dict[str, dict[str, Any]]:
 
 def test_the_successor_drops_headings_that_are_not_titles_and_nothing_else(tmp_path: Path) -> None:
     report = build_scope(source_base=CORPUS, base=tmp_path)
-    assert (report.row_count, report.revised_row_count) == (1678, 1415)
+    assert (report.row_count, report.revised_row_count) == (1678, 1407)
     assert (report.source_file_count, report.unpaired_count) == (46, 0)
 
     old, new = _rows(CORPUS, SOURCE_VERSION), _rows(tmp_path, VERSION)
     assert list(old) == list(new)
-    kept = 0
+    kept = emptied = dropped = 0
     for path, row in new.items():
         skipped = {"heading", "metadata", "source_path", "version"}
         assert {k: v for k, v in row.items() if k not in skipped} == {
@@ -85,15 +88,21 @@ def test_the_successor_drops_headings_that_are_not_titles_and_nothing_else(tmp_p
             assert row.get("heading") == old[path].get("heading")
         elif "heading" in row:
             kept += 1
-            assert row["heading"] == old[path]["heading"]
-        elif old[path]["heading"]:
+            assert row["heading"] == SHORTENED.get(path, old[path]["heading"])
+        elif not old[path]["heading"]:
+            emptied += 1
+        else:
+            dropped += 1
             # No text is lost: the body holds every heading that goes.
             body = " ".join(row["body"].split())
             assert body.partition(") ")[2].startswith(old[path]["heading"])
-    assert kept == len(TITLES) + len(marked_titles(CORPUS)) == 219
+    marked = len(marked_titles(CORPUS))
+    assert (marked, len(TITLES), len(SHORTENED), dropped, emptied) == (92, 135, 2, 1389, 16)
+    assert kept == marked + len(TITLES) + len(SHORTENED)
 
     assert new[f"{ROOT}387/9/a/1"]["heading"] == "Residency."
     assert new[f"{ROOT}387/12/a"]["heading"] == "Standard deductions."
+    assert new[f"{ROOT}387/24/j/2"]["heading"] == "Interim report:"
     assert new[f"{ROOT}387/12/f/3/v/a"]["heading"] == "Standard allowance for heating/cooling"
     for paragraph in ("387/1/c", "387/9/b/1", "387/10/b", "387/11/c", "387/14/g/1"):
         assert "heading" not in new[ROOT + paragraph]
@@ -118,3 +127,16 @@ def test_a_wrong_title_is_refused(
     with pytest.raises(MetadataSuccessorError, match=message):
         build_scope(source_base=CORPUS, base=tmp_path)
     assert not any(tmp_path.iterdir())
+
+
+def test_a_marked_or_shortened_title_that_the_row_does_not_have_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with monkeypatch.context() as patch:
+        patch.setattr(headings, "SHORTENED", {f"{ROOT}387/24/j/2": "Other title:"})
+        with pytest.raises(MetadataSuccessorError, match="no such title"):
+            build_scope(source_base=CORPUS, base=tmp_path)
+    marked = {**marked_titles(CORPUS), f"{ROOT}387/12/a": "Other title."}
+    monkeypatch.setattr(headings, "marked_titles", lambda _base: marked)
+    with pytest.raises(MetadataSuccessorError, match="the marked title is another one"):
+        build_scope(source_base=CORPUS, base=tmp_path)
