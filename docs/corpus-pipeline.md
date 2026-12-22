@@ -576,6 +576,25 @@ new metadata. `scripts/repro/us_pl_119_21_1396a_xx_enacted_date.py` is an exampl
 - Nothing is written if a locked file differs from its lock, or if the new
   version already holds or locks other content.
 
+- `added_sources` puts new source files in the successor: the evidence that the
+  new metadata rests on. A path that the scope already holds is refused.
+
+`metadata.text_unchanged_since` is the first day of the unbroken period in which
+an eCFR row's text stood as the row holds it, up to the capture day (`through`).
+`scripts/fetch_ecfr_text_history.py` reads the section on every date of eCFR's
+change list and `scripts/repro/ecfr_text_unchanged_since.py` writes the field.
+
+- The comparison covers text and place: a paragraph that moved to another label
+  starts again. A paragraph's text includes its subparagraphs, not the lead-in of
+  the paragraph above it.
+- `start_of_history` marks 2017-01-01, the first day eCFR serves. The text can be
+  older.
+- `without_section_notes` is on section rows: citation lists and editorial notes
+  at the end of a section are not compared.
+- A row without the field is not proved. Do not fill it by hand.
+- It is a fact about text, not an effective date and not proof that the rule was
+  the law. A statute can override a regulation whose text did not change.
+
 The content-check baseline is keyed by scope and digest. If the predecessor has
 findings in `manifests/release-content-baseline.json`, the successor needs its
 own entry before a release can select it.

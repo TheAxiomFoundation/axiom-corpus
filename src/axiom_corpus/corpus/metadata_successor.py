@@ -6,7 +6,8 @@ correction is a new version of the same scope. :func:`write_metadata_successor`
 builds it from the locked scope's own files:
 
 - the source files are copied byte for byte to the same relative paths, so
-  ``validate-release`` finds no ``successor_source_path_moved`` row;
+  ``validate-release`` finds no ``successor_source_path_moved`` row; the caller
+  can add a new source file, never replace one;
 - each inventory item and provision row is the locked one with the metadata that
   ``revise`` returns, plus ``successor_of_version`` and
   ``successor_of_source_path``;
@@ -25,7 +26,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
-from collections.abc import Callable, Collection
+from collections.abc import Callable, Collection, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -159,12 +160,16 @@ def write_metadata_successor(
     source_version: str,
     version: str,
     revise: ReviseMetadata,
+    added_sources: Mapping[str, bytes] | None = None,
 ) -> MetadataSuccessorReport:
     """Write ``version`` under ``base`` from the locked ``source_version``.
 
     ``repo`` holds the lock files and ``source_base`` the locked scope's bytes.
     Nothing is written unless every check passes. A second run that builds the
     same bytes is allowed; a version that holds or locks anything else is refused.
+
+    ``added_sources`` are new source files by path below the version's source
+    directory: the evidence that the new metadata rests on. No row cites them.
     """
     if version == source_version:
         raise MetadataSuccessorError("the successor needs its own version")
@@ -264,6 +269,10 @@ def write_metadata_successor(
         if path.startswith(old_prefix)
     }
     source_file_count = len(outputs)
+    for name, content in (added_sources or {}).items():
+        if Path(name).is_absolute() or ".." in Path(name).parts or new_prefix + name in outputs:
+            raise MetadataSuccessorError(f"{name} is not the path of a new source file")
+        outputs[new_prefix + name] = content
     outputs[relative(store.inventory_path(jurisdiction, document_class, version))] = (
         _dump(new_inventory, indent=2) + "\n"
     ).encode()

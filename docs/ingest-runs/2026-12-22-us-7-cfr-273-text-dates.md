@@ -1,0 +1,69 @@
+# Since when the text of 7 CFR part 273 stood unchanged
+
+Date: 2026-12-22. Branch `claude/ecfr-text-unchanged-since`, cut from
+`claude/pl-119-21-enacted-date` (PR #1108), whose metadata successor writer it uses.
+
+## Why
+
+The rows of 7 CFR part 273 carry one date, the day they were captured (2026-04-29
+or 2026-07-13). A rule encoded from a paragraph that states no date could not
+start before that day, so SNAP had no value for January 2026.
+
+## Source
+
+- eCFR change list: <https://www.ecfr.gov/api/versioner/v1/versions/title-7.json?part=273>,
+  186 section entries on 30 dates, 2016-12-22 to 2025-01-17.
+- eCFR renderer page of each section on each `date` and `issue_date` of its
+  entries, up to the capture day: 245 pages for 32 sections, read on 2026-12-22.
+  2016-12-22 answers 404. Those first versions were issued on 2017-01-01, which is
+  served.
+
+`sources/ecfr-text-history/title-7-part-273.json` keeps dates, URLs and digests,
+no source text. Each successor holds a copy.
+
+## Result
+
+| First day of the unchanged text | Rows |
+| --- | ---: |
+| 2017-01-01 (start of eCFR's history) | 1,503 |
+| 2017-05-08 to 2019-06-14 | 592 |
+| 2020-07-14 to 2023-09-26 | 225 |
+| 2025-01-16 | 20 |
+| 2025-01-17 | 86 |
+| Not proved | 1 |
+
+So 2,426 of 2,427 rows with text (2,397 paragraphs and 29 of 30 sections) are
+proved for January 2026.
+
+- **Not proved:** the section row of 273.4. It holds an older rendering that was kept
+  on purpose (`snap-273-2-8-text`), 12 characters shorter than eCFR's text.
+- **Same text, other label:** 273.7(c)(17)(vii)(A) to (D) and 273.24(c)(5) moved in
+  January 2025, so they count from then.
+- **Section rows** are compared up to their notes. Seven of them (273.1, .2, .8,
+  .11, .12, .13, .21) lack the bracketed source line that eCFR prints before the
+  editorial note. The rule text is equal.
+
+## Scopes
+
+| Successor | Rows | Dated |
+| --- | ---: | ---: |
+| `us/regulation/snap-273` scope | 1,318 | 1,311 |
+| `us/regulation/recovery` scope | 2,168 | 1,115 |
+
+Both add `-r2026-12-22-text-dates` to their predecessor. Bodies, headings, citation
+paths, `expression_date` and `source_as_of` do not change. A release takes a
+successor in place of its predecessor, never both.
+
+## Checks
+
+- The dates were compared with eCFR's XML of the part on six days (2017-01-03 to
+  2025-10-01), which is another service than the renderer: no paragraph has a date
+  on which the XML lacks its text.
+- The tests plant a changed word, a moved label, a moved block, a repeated id and a
+  text that left and came back.
+
+## Limit
+
+The field proves that the text stood. Public Law 119-21 changed SNAP on 2025-07-04
+and eCFR shows no change to part 273 since 2025-01-17, so the text of 273.7, 273.9
+or 273.24 can be unchanged and overridden by 7 U.S.C. chapter 51.

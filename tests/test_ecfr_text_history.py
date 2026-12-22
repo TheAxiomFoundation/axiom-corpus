@@ -1,0 +1,311 @@
+"""Since when a row's text stood unchanged (``axiom_corpus.corpus.ecfr_text_history``).
+
+The rules run on small, hand-written renderer pages. The last tests read the
+history of 7 CFR part 273 and the locked rows it dates.
+"""
+
+from __future__ import annotations
+
+import copy
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from axiom_corpus.corpus.ecfr_paragraphs import (
+    ParagraphIdEvidence,
+    SectionParagraphIds,
+    load_paragraph_id_evidence,
+    renderer_url,
+    section_evidence,
+)
+from axiom_corpus.corpus.ecfr_text_history import (
+    FIELD,
+    SECTION_UNIT,
+    TextHistory,
+    TextHistoryError,
+    build_history,
+    change_dates,
+    section_body_matches,
+    unit_digests,
+)
+from axiom_corpus.corpus.io import load_provisions
+from axiom_corpus.corpus.metadata_successor import MetadataSuccessorError
+from scripts.fetch_ecfr_text_history import collect_history
+from scripts.repro import ecfr_text_unchanged_since as build
+from tests.test_metadata_successor import _rows, _write_locked_scope
+from tests.test_metadata_successor import _write as write_successor
+
+ROOT = Path(__file__).resolve().parents[1]
+SECTION = "us/regulation/7/9/1"
+CHANGES = {"url": "https://example.test/versions", "retrieved": "2026-12-22", "sha256": "0" * 64}
+DATES = ("2017-01-01", "2020-03-01", "2024-06-01", "2026-04-01")
+
+A1 = '<div id="p-9.1(a)(1)"><p>(1) One dollar.</p></div>'
+A2 = '<div id="p-9.1(a)(2)"><p>(2) Two dollars.</p></div>'
+B = '<div id="p-9.1(b)"><p>(b) Other rules.</p></div>'
+
+
+def _a(*inside: str, lead: str = "(a) Amounts.") -> str:
+    return f'<div id="p-9.1(a)"><p>{lead}</p>{"".join(inside)}</div>'
+
+
+def _evidence(*blocks: str, date: str = DATES[-1]) -> SectionParagraphIds:
+    page = f'<div class="section" id="9.1"><h4>Head</h4>{"".join(blocks)}</div>'
+    return section_evidence(
+        SECTION, date, renderer_url(7, "9", "9.1", date), "2026-12-22", page, "9.1"
+    )
+
+
+def _entry(date: str, issue_date: str | None = None, **extra: Any) -> dict[str, Any]:
+    return {
+        "identifier": "9.1",
+        "date": date,
+        "issue_date": issue_date or date,
+        "substantive": True,
+        "removed": False,
+        **extra,
+    }
+
+
+ENTRIES = [_entry("2016-12-22", "2017-01-01"), _entry(DATES[1]), _entry(DATES[2])]
+
+
+def _history(*versions: tuple[str, ...]) -> TextHistory:
+    return build_history(
+        title="7",
+        part="9",
+        evidence=[
+            _evidence(*blocks, date=date) for date, blocks in zip(DATES, versions, strict=True)
+        ],
+        change_list=CHANGES,
+        entries=ENTRIES,
+    )
+
+
+def _date(history: TextHistory, unit: str, *now: str) -> str | None:
+    value = history.unchanged_since(
+        SECTION, unit, digest=unit_digests(_evidence(*now))[unit], as_of=DATES[-1]
+    )
+    return value["date"] if value else None
+
+
+def test_a_unit_gets_the_first_day_of_its_unbroken_period() -> None:
+    now = (_a(A1, A2), B)
+    changed = (_a(A1, A2.replace("Two", "Six")), B)
+    history = _history(changed, changed, now, now)
+    assert _date(history, "a/1", *now) == DATES[0]
+    assert _date(history, "a/2", *now) == DATES[2]
+    # A paragraph changes with each of its subparagraphs, a sibling does not.
+    assert _date(history, "a", *now) == DATES[2]
+    assert _date(history, "b", *now) == DATES[0]
+    assert _date(history, SECTION_UNIT, *now) == DATES[2]
+
+
+def test_text_that_left_and_came_back_counts_from_its_return() -> None:
+    now = (_a(A1, A2), B)
+    other = (_a(A1.replace("One", "Ten"), A2), B)
+    history = _history(now, other, now, now)
+    assert _date(history, "a/1", *now) == DATES[2]
+    assert _date(history, "a/2", *now) == DATES[0]
+
+
+def test_the_same_text_in_another_place_is_not_the_same() -> None:
+    now = (_a(A1, A2), B)
+    relabeled = (_a(A1, A2.replace("p-9.1(a)(2)", "p-9.1(a)(3)")), B)
+    assert _date(_history(relabeled, relabeled, relabeled, now), "a/2", *now) == DATES[3]
+    # The id stays, but the block stands outside its parent.
+    outside = (_a(A1), A2, B)
+    history = _history(outside, outside, now, now)
+    assert _date(history, "a/2", *now) == DATES[2]
+    assert _date(history, "a", *now) == DATES[2]
+
+
+def test_an_id_printed_twice_or_a_bad_id_proves_nothing() -> None:
+    now = (_a(A1, A2), B)
+    twice = (_a(A1, A2, A2), B)
+    assert "a/2" not in unit_digests(_evidence(*twice))
+    assert "a" not in unit_digests(_evidence(*twice))
+    history = _history(twice, now, now, now)
+    assert _date(history, "a/2", *now) == DATES[1]
+    assert _date(history, "a/1", *now) == DATES[0]
+    assert unit_digests(_evidence(*now, '<div id="p-9.1(c"><p>(c) x</p></div>')) == {}
+
+
+def test_a_changed_heading_dates_the_section_and_not_the_paragraph() -> None:
+    now = (_a(A1, A2), "<h5>New</h5>", B)
+    old = (_a(A1, A2), "<h5>Old</h5>", B)
+    history = _history(old, old, now, now)
+    assert _date(history, "a", *now) == DATES[0]
+    assert _date(history, "b", *now) == DATES[0]
+    assert _date(history, SECTION_UNIT, *now) == DATES[2]
+
+
+def test_text_the_history_does_not_end_with_gets_no_date() -> None:
+    now = (_a(A1, A2), B)
+    history = _history(now, now, now, now)
+    assert _date(history, "a/1", _a(A1.replace("One", "Ten"), A2), B) is None
+    assert history.unchanged_since(SECTION, "z", digest="0" * 32, as_of=DATES[-1]) is None
+    with pytest.raises(TextHistoryError, match="the history ends on"):
+        history.unchanged_since(SECTION, "b", digest="0" * 32, as_of="2026-04-02")
+
+
+def test_the_value_names_the_compared_version() -> None:
+    now = (_a(A1, A2), B)
+    old = (_a(A1, A2.replace("Two", "Six")), B)
+    history = _history(old, now, now, now)
+    digests = unit_digests(_evidence(*now))
+    assert history.unchanged_since(SECTION, "a/2", digest=digests["a/2"], as_of=DATES[-1]) == {
+        "date": DATES[1],
+        "through": DATES[-1],
+        "compared_version": {
+            "kind": "ecfr-renderer-paragraph-blocks",
+            "renderer_url": renderer_url(7, "9", "9.1", DATES[1]),
+            "content_sha256": _evidence(*now, date=DATES[1]).content_sha256(),
+            "retrieved": "2026-12-22",
+        },
+        "change_list": CHANGES,
+    }
+    first = history.unchanged_since(SECTION, "b", digest=digests["b"], as_of=DATES[-1])
+    assert first is not None and first["start_of_history"] is True
+    section = history.unchanged_since(
+        SECTION, SECTION_UNIT, digest=digests[SECTION_UNIT], as_of=DATES[-1]
+    )
+    assert section is not None and section["without_section_notes"] is True
+
+
+def test_every_date_of_the_change_list_is_compared() -> None:
+    late_issue = [_entry("2016-12-22", "2017-01-01"), _entry("2020-03-01", "2026-02-09")]
+    assert change_dates(late_issue, through="2026-04-01") == (
+        "2017-01-01",
+        "2020-03-01",
+        "2026-02-09",
+        "2026-04-01",
+    )
+    assert change_dates(late_issue, through="2025-01-01")[-1] == "2025-01-01"
+    with pytest.raises(TextHistoryError, match="was removed"):
+        change_dates([_entry("2020-03-01", removed=True)], through="2026-04-01")
+    with pytest.raises(TextHistoryError, match="no entry"):
+        change_dates([], through="2026-04-01")
+    now = (_a(A1, A2), B)
+    with pytest.raises(TextHistoryError, match="are not the dates"):
+        build_history(
+            title="7",
+            part="9",
+            evidence=[_evidence(*now, date=date) for date in (DATES[0], DATES[2], DATES[3])],
+            change_list=CHANGES,
+            entries=ENTRIES,
+        )
+    data = copy.deepcopy(dict(_history(now, now, now, now).data))
+    del data["sections"][0]["versions"][1]
+    with pytest.raises(TextHistoryError, match="is not compared"):
+        _date(TextHistory(data), "b", *now)
+
+
+def test_a_section_body_must_be_the_published_text_and_nothing_more() -> None:
+    runs = _evidence(_a(A1, A2), B).text_runs
+    runs = tuple(run for run in runs if not run.heading)
+    body = "(a) Amounts.\n\n(1) One dollar.\n\n(2) Two dollars.\n\n(b) Other rules."
+    assert section_body_matches(body, runs)
+    assert section_body_matches(f"{body}\n\nEditorial Note: For Federal Register citations.", runs)
+    assert not section_body_matches(body.replace("Two", "Six"), runs)
+    assert not section_body_matches(f"{body} More.", runs)
+    assert not section_body_matches(f"Head {body}", runs)
+    assert not section_body_matches(body.removesuffix("(b) Other rules."), runs)
+
+
+def test_the_fetcher_reads_every_version_up_to_the_capture_date() -> None:
+    now = (_a(A1, A2), B)
+    asked: list[str] = []
+
+    def fetch(url: str) -> str:
+        asked.append(url)
+        if "/versions/" in url:
+            other = _entry("2030-01-01", identifier="9.2")
+            return json.dumps({"content_versions": [*ENTRIES, other]})
+        return f'<div class="section" id="9.1">{"".join(now)}</div>'
+
+    history = collect_history(
+        title="7",
+        part="9",
+        captured=ParagraphIdEvidence({SECTION: _evidence(*now)}),
+        fetch=fetch,
+        today="2026-12-22",
+    )
+    assert asked[1:] == [renderer_url(7, "9", "9.1", date) for date in DATES]
+    assert _date(history, "a", *now) == DATES[0]
+
+
+def test_a_successor_can_add_a_source_file_but_not_replace_one(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path, _rows())
+    for name in ("official/letter.pdf", "../x.json", "/x.json"):
+        with pytest.raises(MetadataSuccessorError, match="not the path of a new source file"):
+            write_successor(tmp_path, base, added_sources={name: b"{}"})
+    report = write_successor(tmp_path, base, added_sources={"proof/history.json": b"{}"})
+    added = base / "sources/us/policy" / report.version / "proof/history.json"
+    assert added.read_bytes() == b"{}"
+    # The same build again is allowed, one with another proof is not.
+    write_successor(tmp_path, base, added_sources={"proof/history.json": b"{}"})
+    with pytest.raises(MetadataSuccessorError, match="already exists with other content"):
+        write_successor(tmp_path, base, added_sources={"proof/history.json": b"[]"})
+
+
+CORPUS = ROOT / "data" / "corpus"
+SCOPE = "us/regulation"
+
+
+@pytest.fixture(scope="module")
+def part_273() -> dict[str, dict[str, Any] | None]:
+    history = TextHistory(json.loads((ROOT / "sources" / build.HISTORY).read_text()))
+    out: dict[str, dict[str, Any] | None] = {}
+    for version in build.SOURCE_VERSIONS:
+        rows = list(load_provisions(CORPUS / f"provisions/{SCOPE}/{version}.jsonl"))
+        evidence = load_paragraph_id_evidence(
+            CORPUS / f"sources/{SCOPE}/{version}/{build.EVIDENCE}"
+        )
+        dates = build.text_dates(rows, evidence, history)
+        assert not out.keys() & dates.keys()
+        out.update(dates)
+    return out
+
+
+def test_part_273_dates(part_273: dict[str, dict[str, Any] | None]) -> None:
+    assert len(part_273) == 2427
+    # The stored 273.4 body is an older rendering, kept on purpose.
+    assert [path for path, value in part_273.items() if value is None] == ["us/regulation/7/273/4"]
+    dates = {path: value["date"] for path, value in part_273.items() if value}
+    assert max(dates.values()) <= "2025-01-17"
+    changed_last = Counter(
+        path.split("/")[4]
+        for path, date in dates.items()
+        if date > "2025-01-01" and path.count("/") > 4
+    )
+    assert changed_last == {"7": 44, "9": 34, "24": 22, "10": 2}
+    # The text of 273.24(c)(5) stood at another label until 2025-01-16.
+    assert dates["us/regulation/7/273/24/c/5"] == "2025-01-16"
+
+
+@pytest.mark.parametrize("source_version", build.SOURCE_VERSIONS)
+def test_the_locked_successor_is_what_the_script_builds(
+    source_version: str, tmp_path: Path
+) -> None:
+    version = f"{source_version}-{build.REVISION}"
+    report = build.build_scope(source_version, source_base=CORPUS, base=tmp_path)
+    lock = json.loads((ROOT / f".axiom/corpus-locks/{SCOPE}/{version}.json").read_text())
+    assert len(lock["files"]) == report["source_file_count"] + 4
+    old = load_provisions(CORPUS / f"provisions/{SCOPE}/{source_version}.jsonl")
+    new = load_provisions(tmp_path / f"provisions/{SCOPE}/{version}.jsonl")
+    dated = 0
+    for before, after in zip(old, new, strict=True):
+        assert (before.citation_path, before.body, before.heading, before.expression_date) == (
+            after.citation_path,
+            after.body,
+            after.heading,
+            after.expression_date,
+        )
+        added = (after.metadata or {}).keys() - (before.metadata or {}).keys()
+        assert added <= {FIELD, "successor_of_version", "successor_of_source_path"}
+        dated += FIELD in added
+    assert dated == report["revised_row_count"] > 0
