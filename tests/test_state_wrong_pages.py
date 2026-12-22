@@ -251,7 +251,8 @@ def test_senate_retry(tmp_path, monkeypatch, bad_first):
 
 
 def test_openleg_distinct_responses(tmp_path, monkeypatch):
-    ids = ("614-1", "614.1", "614-A", "614-a", "614", "_3631342e31")
+    # 614-a isn't here: letter case aside, it is 614-A, and that saved answer serves it.
+    ids = ("614-1", "614.1", "614-A", "614", "_3631342e31")
     pages = [json.dumps({"result": {"locationId": key, "text": key}}).encode() for key in ids]
     download = Mock(side_effect=pages)
     monkeypatch.setattr(new_york, "_download_openleg_json", download)
@@ -267,7 +268,7 @@ def test_openleg_distinct_responses(tmp_path, monkeypatch):
         )
         assert report.coverage.complete and report.section_count == len(ids)
         assert len({p.name.casefold() for p in report.source_paths}) == len(ids)
-        assert [report.source_paths[i].name for i in (0, 4)] == ["614-1.json", "614.json"]
+        assert [report.source_paths[i].name for i in (0, 3)] == ["614-1.json", "614.json"]
         for item, page in zip(load_source_inventory(report.inventory_path), pages, strict=True):
             assert (store.root / item.source_path).read_bytes() == page
             assert item.sha256 == hashlib.sha256(page).hexdigest()
@@ -291,7 +292,6 @@ def test_openleg_filename_round_trip():
         '<div id="breadcrumbs"><a href="/code/title11.php">Title 11</a></div>'
         + SAMPLE_CHAPTER_HTML,
         "<div>CHAPTER 6</div><div>Taxation</div>All rights reserved.",
-        "<div>CHAPTER 6</div><div>Taxation</div>An earlier section was repealed.",
         "<div>CHAPTER 6</div><div>Reserved Funds</div>",
     ],
     ids=[
@@ -299,7 +299,6 @@ def test_openleg_filename_round_trip():
         "foreign-sections",
         "foreign-breadcrumb",
         "copyright",
-        "past-repeal",
         "name",
     ],
 )

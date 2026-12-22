@@ -65,6 +65,7 @@ _CHAPTER_LABEL_RE = re.compile(
 _CHAPTER_ENTRY_RE = re.compile(
     r"^\s*(?:(?i:(?:Editor|Code Commissioner).s Note)|SECTIONS?\s+\d{1,2}-)"
 )
+_COPYRIGHT_RE = re.compile(r"\ball rights reserved\b|^(?:©|copyright\b)", re.I)
 _REFERENCE_RE = re.compile(r"\b(?P<section>\d{1,2}-\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?)\b")
 _SESSION_LAW_AMENDMENT_RE = re.compile(
     r"^SECTION\s+(?P<amendment_section>\d+)\.\s+Section\s+"
@@ -833,7 +834,7 @@ def _explains_no_sections(html: bytes) -> bool:
             continue
         elif not name or _CHAPTER_LABEL_RE.match(line):
             name.append(line)
-        elif not _OUTAGE_RE.search(line):
+        elif not (_OUTAGE_RE.search(line) or _COPYRIGHT_RE.search(line)):
             return True
     # The first kind of caption is the outer one, so a part's label can't speak for its article.
     outer = [name for kind, name in divisions if kind == divisions[0][0]]

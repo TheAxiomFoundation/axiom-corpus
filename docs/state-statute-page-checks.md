@@ -218,8 +218,8 @@ the part's label and gives the chapter no status.
 Text below the chapter's name is a reason too, however it is worded. It can be
 an editor's note, a heading for a range of sections or “This chapter was
 repealed by 1995 Act No. 76.” So is a label on every article, or on every part
-if the chapter has no articles. Captions, an outage notice and the site's own
-text around the law are not. A chapter with nothing else is a gap.
+if the chapter has no articles. Captions, an outage notice, a copyright line and
+the site's own text around the law are not. A chapter with nothing else is a gap.
 
 **When the page is kept.** A lettered chapter (“CHAPTER 2A”) and an “ARTICLE n”
 caption can't be compared with the digits in the link, so neither counts as
