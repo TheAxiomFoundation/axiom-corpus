@@ -811,7 +811,7 @@ def _nested_nycrr_provisions(
     if body is None or section_record.citation_label is None:
         return ()
 
-    blocks: list[tuple[int, str | None, str]] = []
+    blocks: list[tuple[int, str | None, str, bool]] = []
     for text_block in body.select(
         ".co_subsection > .co_headtext, .co_paragraphText"
     ):
@@ -820,11 +820,12 @@ def _nested_nycrr_provisions(
             continue
         depth = _paragraph_depth(text_block.get("class", ()))
         marker = re.match(r"^\(\s*(?P<label>[A-Za-z0-9-]+)\s*\)", text)
-        blocks.append((depth, marker.group("label").lower() if marker else None, text))
+        label = marker.group("label").lower() if marker else None
+        blocks.append((depth, label, text, "co_headtext" in text_block.get("class", ())))
 
     output: list[ProvisionRecord] = []
     labels: list[str] = []
-    for index, (raw_depth, label, text) in enumerate(blocks):
+    for index, (raw_depth, label, text, is_title) in enumerate(blocks):
         if label is None:
             continue
         depth = min(raw_depth, len(labels) + 1)
@@ -832,7 +833,7 @@ def _nested_nycrr_provisions(
         path_labels = tuple(labels)
         end = len(blocks)
         for next_index in range(index + 1, len(blocks)):
-            next_depth, next_label, _ = blocks[next_index]
+            next_depth, next_label, _, _ = blocks[next_index]
             if next_label is not None and next_depth <= depth:
                 end = next_index
                 break
@@ -860,7 +861,7 @@ def _nested_nycrr_provisions(
                 citation_path=citation_path,
                 id=deterministic_provision_id(citation_path),
                 body=provision_body,
-                heading=_nested_heading(text, label),
+                heading=_without_label(text, label) if is_title else None,
                 citation_label=citation_label,
                 version=section_record.version,
                 source_url=section_record.source_url,
@@ -903,13 +904,11 @@ def _paragraph_depth(classes: Sequence[str]) -> int:
     return 1
 
 
-def _nested_heading(text: str, label: str) -> str:
-    without_marker = re.sub(
-        rf"^\(\s*{re.escape(label)}\s*\)\s*", "", text, count=1
+def _without_label(text: str, label: str) -> str | None:
+    return (
+        re.sub(rf"^\(\s*{re.escape(label)}\s*\)\s*", "", text, count=1, flags=re.IGNORECASE)
+        or None
     )
-    first_line = without_marker.split("\n", 1)[0]
-    sentence = re.split(r"(?<=[.!?])\s+", first_line, maxsplit=1)[0]
-    return sentence[:240].rstrip()
 
 
 def _outline_kind(depth: int) -> str:

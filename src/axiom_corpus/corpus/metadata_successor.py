@@ -1,4 +1,4 @@
-"""Write a successor scope that differs from a locked scope only in row metadata.
+"""Write a successor scope that differs from a locked scope only in metadata or headings.
 
 Some corrections touch no source byte and no body: a metadata key was misnamed,
 or a fact about each row was never recorded. A locked scope is immutable, so the
@@ -10,6 +10,7 @@ builds it from the locked scope's own files:
 - each inventory item and provision row is the locked one with the metadata that
   ``revise`` returns, plus ``successor_of_version`` and
   ``successor_of_source_path``;
+- with ``revise_heading``, a provision row can also get another ``heading``, or none;
 - every field that names the version is mapped to the new one: ``version``,
   ``source_path``, a version-bearing ``id`` or ``parent_id``, the top-level
   ``version`` of the inventory and the coverage report, and each metadata value
@@ -47,6 +48,9 @@ It is called for the provision row and for the inventory item of a citation
 path, whose metadata can differ. Both must get the same result for every key it
 changes.
 """
+
+ReviseHeading = Callable[[str, str | None], str | None]
+"""Takes a citation path and the row's heading, returns its new heading, ``None`` for none."""
 
 _LINEAGE_PREFIX = "successor_of_"
 # History of where the bytes came from: these paths name the scope they named then.
@@ -159,6 +163,7 @@ def write_metadata_successor(
     source_version: str,
     version: str,
     revise: ReviseMetadata,
+    revise_heading: ReviseHeading | None = None,
 ) -> MetadataSuccessorReport:
     """Write ``version`` under ``base`` from the locked ``source_version``.
 
@@ -237,6 +242,17 @@ def write_metadata_successor(
         return new, changes
 
     rows = [successor_row(row) for row in provisions]
+    reheaded: set[int] = set()
+    if revise_heading is not None:
+        for index, (row, _changes) in enumerate(rows):
+            heading = revise_heading(str(row["citation_path"]), row.get("heading"))
+            if heading == row.get("heading"):
+                continue
+            reheaded.add(index)
+            if heading is None:
+                del row["heading"]
+            else:
+                row["heading"] = heading
     items = [successor_row(item) for item in inventory["items"]]
     by_path = {row["citation_path"]: (row, changes) for row, changes in rows}
     for item, item_changes in items:
@@ -279,7 +295,9 @@ def write_metadata_successor(
     return MetadataSuccessorReport(
         version=version,
         row_count=len(rows),
-        revised_row_count=sum(bool(changes) for _row, changes in rows),
+        revised_row_count=sum(
+            bool(changes) or index in reheaded for index, (_row, changes) in enumerate(rows)
+        ),
         source_file_count=source_file_count,
         unpaired_count=len(by_path.keys() ^ {item["citation_path"] for item, _changes in items}),
     )

@@ -576,6 +576,9 @@ new metadata. `scripts/repro/us_pl_119_21_1396a_xx_enacted_date.py` is an exampl
 - Nothing is written if a locked file differs from its lock, or if the new
   version already holds or locks other content.
 
+With the optional `revise_heading`, the same function also gives provision rows another
+`heading`, or none. `scripts/repro/us_ny_snap_regulation_headings.py` uses it.
+
 The content-check baseline is keyed by scope and digest. If the predecessor has
 findings in `manifests/release-content-baseline.json`, the successor needs its
 own entry before a release can select it.
