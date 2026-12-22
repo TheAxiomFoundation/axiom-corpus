@@ -84,7 +84,9 @@ The 40 recorded content findings of the predecessor carry over: the bodies are t
 - `guard-ingested`, `corpus verify --attest`, `content-check --check-baseline`, ruff and mypy: clean.
 - An independent review looked at all 14 pages and found every mark right. Its corrections to the build
   checks and to this note are in.
-- Not run: the guard carry dry run, and `validate-release` on a selector with the swap.
+- Guard carry dry run on a local test release (verifier axiom-encode 207f6e06), with this scope in place of
+  `2026-07-05-cms-chip-fcep-spa` in the 2026-12-23 release: 1 new refusal, the module under "Release limit".
+- Not run: `validate-release` on a selector with the swap.
 
 ## Release limit
 
