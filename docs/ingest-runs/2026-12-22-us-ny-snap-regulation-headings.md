@@ -64,11 +64,17 @@ not in its body, so it stays. The titles of its (a), (b) and (c) stay too.
 - `guard-ingested`, `corpus verify --attest`, `content-check --check-baseline`, ruff and mypy: clean. The
   two recorded content findings of the predecessor (the Notes rows) carry over, and `387/refs` stays a
   reviewed empty node.
-- Not run: the guard carry dry run, and `validate-release` on a selector with the swap.
+- Guard carry dry run on a local test release (verifier axiom-encode 207f6e06), with this scope in place of its
+  predecessor in the 2026-12-23 release: 0 new refusals. The validation fingerprints of the 12 modules that cite
+  these parts do not change.
+- Not run: `validate-release` on a selector with the swap.
 
 ## Release limit
 
 The guard carry compares row metadata whole, and every successor row gets new lineage keys. So it refuses each
 module with a corpus attestation on this scope. On rulespec-us main 9d7e3ab8e, 12 modules cite these
-parts and none has such an attestation. The dry run must confirm that before a release selects this
-successor.
+parts and none has such an attestation, and the dry run refuses none. Modules added after that commit need a new
+dry run.
+
+The dry run does not show if the text that an encoder reads changes. It does: a unit is read as heading plus
+body, and the heading changes in 1,407 rows.
