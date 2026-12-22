@@ -1,14 +1,19 @@
 # US recovery signing runbook
 
-This runbook stops before publication unless the recovery report accounts for all
-711 planned citations and every remainder is an explicit documented exclusion.
-Run it from the repository root on the reviewed signing commit. Publication is a
-networked production operation and is intentionally not part of recovery generation.
+This runbook covers the July 2026 US recovery release. It stops before publication
+unless the recovery report accounts for all 711 planned citations and every
+remainder is an explicit documented exclusion. For any other release, follow
+[docs/named-release-publication.md](docs/named-release-publication.md).
+
+Run sections 1 and 2 from the repository root on the reviewed signing commit.
+Sections 3 and 4 run in GitHub Actions, which holds the credentials: don't load a
+signing key, a Supabase token or R2 keys into a local shell.
 
 ## 1. Verify the reviewed checkout
 
 ```bash
-git switch recovery/us-ingested-batch1
+git switch main
+git pull --ff-only
 test -z "$(git status --porcelain)"
 test "$(jq -r '._summary.targets' recovered-coverage-report.json)" = 711
 test "$(jq -r '._summary.signing_checklist.ready_to_sign' recovered-coverage-report.json)" = true
@@ -49,74 +54,61 @@ UV_CACHE_DIR=/tmp/uv-cache uv run python scripts/publish_corpus.py \
 The dry run performs deep local validation but does not upload, stage database
 rows, sign, or activate the release.
 
-## 3. Load publication credentials without writing them to the repository
+## 3. Publish, sign, and mirror (does not move serving)
 
-After corpus #329, signing requires independently configured private and public
-Ed25519 key material. Each value may be a 32-byte raw key encoded as base64 or a
-PEM value (literal newlines or `\\n` escapes). The public key is mandatory and is
-used to verify the newly signed object before upload.
+This is the production publication boundary. Dispatch it only after the reviewed
+selector is on `main`:
 
 ```bash
-export AXIOM_CORPUS_RELEASE_PRIVATE_KEY='REPLACE_WITH_PRIVATE_ED25519_KEY'
-export AXIOM_CORPUS_RELEASE_PUBLIC_KEY='REPLACE_WITH_MATCHING_PUBLIC_ED25519_KEY'
-export SUPABASE_ACCESS_TOKEN='REPLACE_WITH_MANAGEMENT_API_TOKEN'
-export SUPABASE_SERVICE_ROLE_KEY='REPLACE_WITH_SERVICE_ROLE_KEY'
-export R2_ACCESS_KEY_ID='REPLACE_WITH_R2_ACCESS_KEY_ID'
-export R2_SECRET_ACCESS_KEY='REPLACE_WITH_R2_SECRET_ACCESS_KEY'
-export R2_ACCOUNT_ID='REPLACE_WITH_CLOUDFLARE_ACCOUNT_ID'
-export R2_BUCKET='axiom-corpus'
+gh workflow run publish.yml -f release="$RELEASE"
 ```
 
-`SUPABASE_SERVICE_ROLE_KEY` may be omitted only when `SUPABASE_ACCESS_TOKEN` can
-retrieve it through the Supabase Management API. R2 credentials may instead be
-supplied with `--credentials-file`; do not commit that file.
+The workflow deep-validates the release, uploads and reads back content-addressed
+R2 artifacts, stages and verifies the exact Supabase provision and navigation
+projections, signs the release object, verifies it with the public key and
+registers it. It does NOT activate: serving is unchanged. Its log prints the
+release's `content_sha256`, and the signed object is kept for 30 days as the run's
+`signed-corpus-release-object` artifact.
 
-Fail closed if any required signing/publication value is empty:
+If the run fails, the release is not approved. Rerun the failed run rather than
+dispatching a new one from a later commit: the commit is part of the signed object,
+so a new commit gives the same name different content, and that is refused.
+
+After the run succeeds, copy the signed object to the public bucket:
 
 ```bash
-: "${AXIOM_CORPUS_RELEASE_PRIVATE_KEY:?missing private signing key}"
-: "${AXIOM_CORPUS_RELEASE_PUBLIC_KEY:?missing independent public verification key}"
-: "${SUPABASE_ACCESS_TOKEN:?missing Supabase management token}"
-: "${R2_ACCESS_KEY_ID:?missing R2 access key id}"
-: "${R2_SECRET_ACCESS_KEY:?missing R2 secret access key}"
+gh workflow run mirror-release.yml \
+  -f publish_run_id=<publish-run-id> \
+  -f release="$RELEASE" \
+  -f content-sha256=<sha256>
 ```
 
-## 4. Publish, sign, and verify (does not move serving)
-
-This is the production publication boundary. The controller deep-validates locally,
-uploads and reads back content-addressed R2 artifacts, stages and verifies exact
-Supabase provision/navigation projections, and signs and public-key-verifies the
-release object. It does NOT activate: serving is unchanged.
-
-```bash
-test -z "$(git status --porcelain)"
-UV_CACHE_DIR=/tmp/uv-cache uv run python scripts/publish_corpus.py \
-  --release "$RELEASE" \
-  --repo-root . \
-  --base data/corpus \
-  --output "/tmp/${RELEASE}-signed-release.json"
-```
-
-Retain `/tmp/${RELEASE}-signed-release.json` as the operator copy of the exact
-signed release object. Any command failure means the release is not approved;
-do not manually advance a pointer or bypass the controller.
-
-## 5. Activate (move serving) — separate, deliberate step
+## 4. Activate (move serving): a separate, deliberate step
 
 Activation repoints the per-`(jurisdiction, document_class)` serving map and can
 displace another jurisdiction's release (axiom-corpus#408), so it is decided and
-run separately from publication. Always preview the takeover first.
+run separately from publication. Always preview the takeover first:
 
 ```bash
-# Preview: what would this release displace? (read-only, moves nothing)
-UV_CACHE_DIR=/tmp/uv-cache uv run python scripts/activate_release.py \
-  --release-object "/tmp/${RELEASE}-signed-release.json" \
-  --dry-run
+# Preview: what would this release displace? (moves nothing)
+gh workflow run activate-release.yml \
+  -f publish_run_id=<publish-run-id> \
+  -f release="$RELEASE" \
+  -f content_sha=<sha256> \
+  -f request_activation=false
 
-# Activate after reviewing every changed pair:
-UV_CACHE_DIR=/tmp/uv-cache uv run python scripts/activate_release.py \
-  --release-object "/tmp/${RELEASE}-signed-release.json"
+# Request activation after reviewing every changed pair:
+gh workflow run activate-release.yml \
+  -f publish_run_id=<publish-run-id> \
+  -f release="$RELEASE" \
+  -f content_sha=<sha256> \
+  -f request_activation=true
 ```
+
+The second run previews again, then waits for a reviewer to approve the
+`release-activation` deployment. Don't run `scripts/activate_release.py` or
+`publish_corpus.py --activate` by hand instead: neither waits for that reviewer or
+runs the activation gate (`scripts/check_release_gate.py`).
 
 Serving follows the per-scope map; only the pairs this release carries move, and
 each takeover is recorded in `corpus.scope_activation_history`.
