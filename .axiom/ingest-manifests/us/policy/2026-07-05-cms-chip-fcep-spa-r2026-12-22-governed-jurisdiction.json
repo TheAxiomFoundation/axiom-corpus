@@ -318,13 +318,13 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "974a716e8d54381c0be37806757fdd4b4e857720",
+    "commit": "7233ae8febd803b035af15f0a7b32afa425a7f07",
     "dirty_tracked": false,
     "root": "."
   },
   "axiom_corpus_version": "0.1.0",
   "command": {
-    "text": "uv run --extra dev python scripts/repro/us_cms_state_documents_governed_jurisdiction.py"
+    "text": "uv run --extra dev python scripts/repro/us_state_documents_governed_jurisdiction.py"
   },
   "coverage": {
     "complete": true,
@@ -335,14 +335,14 @@
     "source_count": 2347
   },
   "document_class": "policy",
-  "generated_at": "2026-12-22T14:56:25.004456+00:00",
+  "generated_at": "2026-12-22T15:22:10.961089+00:00",
   "jurisdiction": "us",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "X77VbDVFf+D3j+zE80nX9IElnYLj+Z4JvZsKind7BSovCA2oOCXmoTTaRfIXdCKDjYkwUxL2PFSXR6F3qUvEBA=="
+    "value": "2AM8Pwj9t3sXyBkJaO92VZtcOndigaJ8Odo5PVq2wVpLCoQY/0vnJ0hazTrWK8S4gVnvU1UkvdmRPFHtyvHSAA=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-07-05-cms-chip-fcep-spa-r2026-12-22-governed-jurisdiction"
