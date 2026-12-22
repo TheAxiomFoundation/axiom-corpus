@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Generator, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -16,7 +16,10 @@ from axiom_corpus.converters.nz_pco import (
     NZLegislationSubtype,
     NZPCOConverter,
     NZProvision,
-    render_nz_pco_legal_text,
+    NZRenderedText,
+    NZTextBuilder,
+    render_nz_pco_marked_text,
+    walk_nz_pco_tree,
 )
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import (
@@ -28,6 +31,7 @@ from axiom_corpus.corpus.models import (
     ProvisionRecord,
     SourceInventoryItem,
 )
+from axiom_corpus.corpus.nz_publisher_spans import publisher_spans_metadata
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 NZ_SOURCE_FORMAT = "legislation.govt.nz-pco-xml"
@@ -57,6 +61,8 @@ class _StructuralFragment:
     body: str | None
     level: int
     ordinal: int | None
+    # The rendering ``body`` came from, with its publisher marks.
+    rendered: NZRenderedText
 
 
 @dataclass(frozen=True)
@@ -102,12 +108,17 @@ def extract_nz_legislation(
     source_as_of: str | None = None,
     expression_date: date | str | None = None,
     limit: int | None = None,
+    publisher_spans: bool = True,
 ) -> NZLegislationExtractReport:
     """Extract NZ PCO XML into normalized corpus artifacts.
 
     The live legislation.govt.nz XML endpoint is WAF-prone. This adapter is
     intentionally local-file first so full-country ingestion can run from the
     official data.govt.nz bulk XML release.
+
+    Rows with a body carry the publisher's label and reference positions
+    (docs/nz-publisher-spans.md). Pass ``publisher_spans=False`` only to
+    reproduce the bytes of a scope extracted before rows carried them.
     """
     if not source_xmls and source_dir is None:
         raise ValueError("at least one source XML path or source directory is required")
@@ -176,6 +187,7 @@ def extract_nz_legislation(
                 source_path=source_key,
                 source_as_of=source_as_of_text,
                 expression_date=expression_date_text,
+                publisher_spans=publisher_spans,
             )
             grouped_records[document_class].append(record)
             grouped_inventory[document_class].append(
@@ -211,6 +223,7 @@ def extract_nz_legislation(
                 source_path=source_key,
                 source_as_of=source_as_of_text,
                 expression_date=expression_date_text,
+                publisher_spans=publisher_spans,
             )
             grouped_records[document_class].append(record)
             grouped_inventory[document_class].append(
@@ -368,6 +381,7 @@ def _structural_record(
     source_path: str,
     source_as_of: str,
     expression_date: str,
+    publisher_spans: bool,
 ) -> ProvisionRecord:
     document_path = _parent_citation_path(legislation)
     citation_path = f"{document_path}/{fragment.path_suffix}"
@@ -415,6 +429,11 @@ def _structural_record(
             "administering_ministry": legislation.administering_ministry,
             "source_element_id": fragment.source_element_id,
             "structural_label": fragment.label,
+            **(
+                publisher_spans_metadata(fragment.rendered, fragment.body)
+                if publisher_spans and fragment.body is not None
+                else {}
+            ),
         },
     )
 
@@ -429,6 +448,7 @@ def _provision_record(
     source_path: str,
     source_as_of: str,
     expression_date: str,
+    publisher_spans: bool,
 ) -> ProvisionRecord:
     document_path = _parent_citation_path(legislation)
     parent_path = (
@@ -437,6 +457,7 @@ def _provision_record(
         else document_path
     )
     legal_identifier = _citation_label(legislation, provision)
+    body = _provision_body(provision)
     identifiers = {
         "legislation.govt.nz:document": _source_document_id(legislation),
         "legislation.govt.nz:provision": provision.id,
@@ -453,7 +474,7 @@ def _provision_record(
         citation_path=citation_path,
         citation_label=legal_identifier,
         heading=provision.heading,
-        body=_provision_body(provision),
+        body=body,
         version=version,
         source_url=_provision_url(legislation, provision),
         source_path=source_path,
@@ -480,6 +501,7 @@ def _provision_record(
             "provision_label": provision.label,
             "provision_path_token": provision.path_token,
             "schedule_path_suffix": provision.citation_path_suffix,
+            **(publisher_spans_metadata(provision.rendered, body) if publisher_spans else {}),
         },
     )
 
@@ -505,7 +527,7 @@ def _schedule_hierarchy(
         )
         parent_map = {child: parent for parent in schedule.iter() for child in list(parent)}
         hierarchy_tags = {"head1", "head2", "part", "subpart"}
-        schedule_body = _structural_own_body(schedule)
+        schedule_rendered = _render_structural_own_body(schedule)
         fragments.append(
             _StructuralFragment(
                 path_suffix=schedule_suffix,
@@ -514,9 +536,10 @@ def _schedule_hierarchy(
                 kind="schedule",
                 label=f"Schedule {schedule_label}",
                 heading=_direct_child_text(schedule, "heading") or None,
-                body=schedule_body,
+                body=schedule_rendered.text or None,
                 level=2,
                 ordinal=_provision_ordinal(schedule_label),
+                rendered=schedule_rendered,
             )
         )
         hierarchy_suffixes: dict[ET.Element, str] = {schedule: schedule_suffix}
@@ -549,7 +572,7 @@ def _schedule_hierarchy(
             )
             hierarchy_suffixes[element] = suffix
             hierarchy_levels[element] = parent_level + 1
-            body = _structural_own_body(element)
+            rendered = _render_structural_own_body(element)
             fragments.append(
                 _StructuralFragment(
                     path_suffix=suffix,
@@ -558,9 +581,10 @@ def _schedule_hierarchy(
                     kind=kind,
                     label=structural_name,
                     heading=element_heading or None,
-                    body=body,
+                    body=rendered.text or None,
                     level=parent_level + 1,
                     ordinal=(_provision_ordinal(token) if element_label else None),
+                    rendered=rendered,
                 )
             )
 
@@ -573,7 +597,8 @@ def _schedule_hierarchy(
             ):
                 continue
             definition_id = definition.get("id", "").strip()
-            definition_body = _source_element_text(definition)
+            definition_rendered = _render_definition(definition)
+            definition_body = definition_rendered.text
             if not definition_id or not definition_body:
                 continue
             definition_label = _definition_label(definition, definition_body)
@@ -609,6 +634,7 @@ def _schedule_hierarchy(
                     body=definition_body,
                     level=parent_level + 1,
                     ordinal=None,
+                    rendered=definition_rendered,
                 )
             )
 
@@ -678,24 +704,33 @@ def _direct_child_text(element: ET.Element, tag: str) -> str:
     return _normalized_element_text(child)
 
 
-def _source_element_text(element: ET.Element) -> str:
-    parts: list[str] = []
+def _render_definition(element: ET.Element) -> NZRenderedText:
+    """Render a definition on one line, dropping only its amendment notes."""
+    text = NZTextBuilder(" ")
 
-    def collect(node: ET.Element) -> None:
+    def append(value: str | None) -> None:
+        text.append(NZRenderedText(" ".join((value or "").split())))
+
+    def collect(node: ET.Element) -> Generator[ET.Element]:
         if node.tag in {"notes", "history", "history-note"}:
             return
-        if node.text and node.text.strip():
-            parts.append(node.text.strip())
+        first = text.piece_count
+        append(node.text)
         for child in node:
-            collect(child)
-            if child.tail and child.tail.strip():
-                parts.append(child.tail.strip())
+            yield child
+            append(child.tail)
+        text.mark_pieces_from(first, node.tag)
 
-    collect(element)
-    return " ".join(" ".join(parts).split())
+    walk_nz_pco_tree(collect, element)
+    return text.build()
 
 
 def _structural_own_body(element: ET.Element) -> str | None:
+    """Return the text asserted directly by a schedule hierarchy node, if any."""
+    return _render_structural_own_body(element).text or None
+
+
+def _render_structural_own_body(element: ET.Element) -> NZRenderedText:
     """Render only text asserted directly by a schedule hierarchy node.
 
     Parts, subparts, and heads are containers. Their body may contain direct
@@ -715,34 +750,31 @@ def _structural_own_body(element: ET.Element) -> str | None:
         "subpart",
     }
 
-    owned_body_nodes: list[ET.Element] = []
+    body = NZTextBuilder("\n")
 
-    def collect(node: ET.Element) -> None:
-        if node.tag in excluded_subtrees:
+    def collect(node: ET.Element) -> Generator[ET.Element]:
+        if node is not element and node.tag in excluded_subtrees:
             return
-        if node.tag in body_tags:
-            owned_body_nodes.append(node)
-            return
-        for child in node:
-            collect(child)
-
-    for child in element:
-        collect(child)
-    body = "\n".join(
-        rendered
-        for node in owned_body_nodes
-        if (
-            rendered := render_nz_pco_legal_text(
-                node,
-                excluded={
-                    descendant
-                    for descendant in node.iter()
-                    if descendant is not node and descendant.tag in excluded_subtrees
-                },
+        if node is not element and node.tag in body_tags:
+            body.append(
+                render_nz_pco_marked_text(
+                    node,
+                    excluded={
+                        descendant
+                        for descendant in node.iter()
+                        if descendant is not node and descendant.tag in excluded_subtrees
+                    },
+                )
             )
-        )
-    )
-    return body or None
+            return
+        first = body.piece_count
+        yield from node
+        if node is not element:
+            # A label or reference around owned paragraphs holds all of their text.
+            body.mark_pieces_from(first, node.tag)
+
+    walk_nz_pco_tree(collect, element)
+    return body.build()
 
 
 def _normalized_element_text(element: ET.Element) -> str:
