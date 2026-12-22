@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-va/manual/2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal.json",
+      "sha256": "f212cc9824ef205de551a5277a9a228ef1f69e21d8dcc04ebe3ecb71029d9561"
+    },
+    {
+      "path": "data/corpus/inventory/us-va/manual/2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal.json",
+      "sha256": "72df3f8b1a1a8f3025359922945a26b3a00d2e153ef77611e9bd91d83741da3e"
+    },
+    {
+      "path": "data/corpus/provisions/us-va/manual/2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal.jsonl",
+      "sha256": "a99b3dd2011ed46a0ea763b7850a2f2c7c89d0a727fe3367ef0044673dd85e2a"
+    },
+    {
+      "path": "data/corpus/sources/us-va/manual/2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal/official-documents/va-dss-snap-full-manual-2025-10-01.pdf",
+      "sha256": "9868c25c0d17685234301783bc1833b4dab494d2380b050ab0dffb73dc4e8d8a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "9e9e1522f18af1deae613eb2bd7f06f49685c19c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python scripts/repro/us_va_snap_allotment_restates_federal.py"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 632,
+    "missing_count": 0,
+    "provision_count": 632,
+    "source_count": 632
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-22T17:24:28.375142+00:00",
+  "jurisdiction": "us-va",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "/HrMvjNqHY5uxyNpw+L6G6j/eYwVKXBkcY3eA/1uty24xM+TH7EXRt9o1FNSphF6rJXtJK87tbrVXHbLC8phAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-21-va-snap-manual-sections-r2026-12-22-restates-federal"
+}
