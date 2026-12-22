@@ -25,10 +25,10 @@ no source text. Each successor holds a copy.
 
 | First day of the unchanged text | Rows |
 | --- | ---: |
-| 2017-01-01 (start of eCFR's history) | 1,503 |
-| 2017-05-08 to 2019-06-14 | 592 |
-| 2020-07-14 to 2023-09-26 | 225 |
-| 2025-01-16 | 20 |
+| 2017-01-01 (start of eCFR's history) | 873 |
+| 2017-05-08 to 2019-06-14 | 765 |
+| 2020-07-14 to 2023-09-26 | 680 |
+| 2025-01-16 | 22 |
 | 2025-01-17 | 86 |
 | Not proved | 1 |
 
@@ -37,8 +37,15 @@ proved for January 2026.
 
 - **Not proved:** the section row of 273.4. It holds an older rendering that was kept
   on purpose (`snap-273-2-8-text`), 12 characters shorter than eCFR's text.
+- **The text above counts:** the comparison of a paragraph covers the text of each
+  paragraph above it. A changed lead-in starts the period again, as in
+  273.24(g)(3)(i) and (ii).
 - **Same text, other label:** 273.7(c)(17)(vii)(A) to (D) and 273.24(c)(5) moved in
   January 2025, so they count from then.
+- **Notices left out:** while an amendment is pending, eCFR prints a box "Link to an
+  amendment published at ..." above the section (`fr-cross-reference`, 151 boxes in
+  the 245 pages, all of this form). The page parser now skips it, as it skips
+  editorial notes. The evidence of the capture days does not change.
 - **Section rows** are compared up to their notes. Seven of them (273.1, .2, .8,
   .11, .12, .13, .21) lack the bracketed source line that eCFR prints before the
   editorial note. The rule text is equal.

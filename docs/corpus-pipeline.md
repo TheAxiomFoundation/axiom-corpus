@@ -585,12 +585,12 @@ an eCFR row's text stood as the row holds it, up to the capture day (`through`).
 change list and `scripts/repro/ecfr_text_unchanged_since.py` writes the field.
 
 - The comparison covers text and place: a paragraph that moved to another label
-  starts again. A paragraph's text includes its subparagraphs, not the lead-in of
-  the paragraph above it.
-- `start_of_history` marks 2017-01-01, the first day eCFR serves. The text can be
-  older.
-- `without_section_notes` is on section rows: citation lists and editorial notes
-  at the end of a section are not compared.
+  starts again. It covers the paragraph with its subparagraphs, and the text of each
+  paragraph above it: a changed lead-in starts the period again.
+- The value is one object with fixed keys. `compared` says what was compared: for a
+  section row, citation lists and editorial notes at its end are left out.
+  `start_of_history` is true for 2017-01-01, the first day eCFR serves: the text can
+  be older.
 - A row without the field is not proved. Do not fill it by hand.
 - It is a fact about text, not an effective date and not proof that the rule was
   the law. A statute can override a regulation whose text did not change.

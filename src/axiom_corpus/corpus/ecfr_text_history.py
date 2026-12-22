@@ -11,7 +11,9 @@ What is compared is the publisher's own structure, the evidence of
 its subparagraphs, or a whole section. Its digest covers, in order, every run of
 text with the id of the paragraph that owns it, and how the blocks nest. So a
 unit is equal in two versions only if it has the same text in the same place: a
-paragraph that moved to another label is not equal.
+paragraph that moved to another label is not equal. The digest of a paragraph
+also covers the text of each paragraph above it, outside that paragraph's other
+subparagraphs, because a changed lead-in changes what the paragraph says.
 
 Equal text on two dates does not prove the time between them. Every date of
 eCFR's change list for the section is therefore a compared version, both the
@@ -47,6 +49,8 @@ FIELD = "text_unchanged_since"
 #: The first day eCFR's renderer serves. The change list's first entries are
 #: dated 2016-12-22 and issued on this day; 2016-12-22 itself answers 404.
 FIRST_SERVED = "2017-01-01"
+COMPARED_PARAGRAPH = "paragraph_with_the_text_above_it"
+COMPARED_SECTION = "section_without_its_notes"
 SECTION_UNIT = ""
 """The unit that is the whole section."""
 
@@ -65,8 +69,13 @@ def _within(owner: str, unit: str) -> bool:
     return owner == unit or owner.startswith(unit + "/")
 
 
+def _above(owner: str, unit: str) -> bool:
+    """Whether ``owner`` is the section or a paragraph that holds ``unit``."""
+    return not owner or unit.startswith(owner + "/")
+
+
 def unit_digests(evidence: SectionParagraphIds) -> dict[str, str]:
-    """A digest of text and place per paragraph id, and one for the section.
+    """A digest of text, place and text above per paragraph id, and one for the section.
 
     An id that eCFR prints twice has no digest: it names no single place. A
     section with an id error has none at all. Headings are left out, because the
@@ -84,13 +93,18 @@ def unit_digests(evidence: SectionParagraphIds) -> dict[str, str]:
     out: dict[str, str] = {}
     for unit in evidence.paragraph_ids:
         inside = [block for block in blocks if _within(block[0], unit)]
-        if len({block[0] for block in inside}) != len(inside):
+        above = [block for block in blocks if _above(block[0], unit)]
+        if len({block[0] for block in above + inside}) != len(above + inside):
             continue
         out[unit] = _digest(
             {
-                "blocks": inside,
-                "runs": [run for owner, run in runs if _within(owner, unit)],
-                "tables": [table for table in tables if _within(str(table[0]), unit)],
+                "blocks": above + inside,
+                "runs": [run for owner, run in runs if _within(owner, unit) or _above(owner, unit)],
+                "tables": [
+                    table
+                    for table in tables
+                    if _within(str(table[0]), unit) or _above(str(table[0]), unit)
+                ],
             }
         )
     out[SECTION_UNIT] = _digest(
@@ -220,7 +234,7 @@ class TextHistory:
         if unit == SECTION_UNIT:
             date = max(date, section["headings"][-1][0])
         version = versions[date]
-        value: dict[str, Any] = {
+        return {
             "date": date,
             "through": as_of,
             "compared_version": {
@@ -230,13 +244,10 @@ class TextHistory:
                 "retrieved": version["retrieved"],
             },
             "change_list": dict(self.data["change_list"]),
-        }
-        if date == section["versions"][0]["date"]:
+            "compared": COMPARED_SECTION if unit == SECTION_UNIT else COMPARED_PARAGRAPH,
             # The text can be older: eCFR has no earlier version to compare.
-            value["start_of_history"] = True
-        if unit == SECTION_UNIT:
-            value["without_section_notes"] = True
-        return value
+            "start_of_history": date == section["versions"][0]["date"],
+        }
 
 
 def build_history(

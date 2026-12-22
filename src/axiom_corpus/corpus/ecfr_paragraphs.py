@@ -124,7 +124,9 @@ _PIPE = "|"
 # Headings cannot own paragraphs. Those between blocks can verify section text.
 _HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _SKIP_TAGS = _HEADING_TAGS | {"script", "style"}
-_SKIP_CLASSES = frozenset({"citation", "editorial-note"})
+# ``fr-cross-reference`` is the box eCFR shows while an amendment is pending
+# ("Link to an amendment published at ..."). It is not text of the rule.
+_SKIP_CLASSES = frozenset({"citation", "editorial-note", "fr-cross-reference"})
 _VOID_TAGS = frozenset(
     {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 )

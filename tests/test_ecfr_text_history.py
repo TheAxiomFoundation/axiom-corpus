@@ -104,6 +104,38 @@ def test_a_unit_gets_the_first_day_of_its_unbroken_period() -> None:
     assert _date(history, SECTION_UNIT, *now) == DATES[2]
 
 
+@pytest.mark.parametrize(
+    "old_parent",
+    [
+        _a(A1, A2, lead="(a) Amounts for 2016."),
+        _a(A1, A2, "<p>The amounts end in 2016.</p>"),
+    ],
+)
+def test_a_changed_text_above_a_paragraph_starts_its_period_again(old_parent: str) -> None:
+    now = (_a(A1, A2), B)
+    history = _history((old_parent, B), (old_parent, B), now, now)
+    assert _date(history, "a/1", *now) == DATES[2]
+    assert _date(history, "a/2", *now) == DATES[2]
+    assert _date(history, "b", *now) == DATES[0]
+
+
+def test_changed_text_of_the_section_itself_starts_every_period_again() -> None:
+    now = ("<p>For this section:</p>", _a(A1, A2), B)
+    old = ("<p>For this part:</p>", _a(A1, A2), B)
+    history = _history(old, now, now, now)
+    assert {_date(history, unit, *now) for unit in ("a", "a/1", "b")} == {DATES[1]}
+
+
+def test_the_notice_of_a_pending_amendment_is_not_text() -> None:
+    now = (_a(A1, A2), B)
+    notice = (
+        '<div class="fr-cross-reference"><div class="box"><h6>Cross Reference</h6>'
+        '<div class="content-block">Link to an amendment published at 89 FR 1.</div></div></div>'
+    )
+    history = _history((notice, *now), now, (notice, *now), now)
+    assert {_date(history, unit, *now) for unit in ("a", "a/2", "b", SECTION_UNIT)} == {DATES[0]}
+
+
 def test_text_that_left_and_came_back_counts_from_its_return() -> None:
     now = (_a(A1, A2), B)
     other = (_a(A1.replace("One", "Ten"), A2), B)
@@ -167,13 +199,15 @@ def test_the_value_names_the_compared_version() -> None:
             "retrieved": "2026-12-22",
         },
         "change_list": CHANGES,
+        "compared": "paragraph_with_the_text_above_it",
+        "start_of_history": False,
     }
     first = history.unchanged_since(SECTION, "b", digest=digests["b"], as_of=DATES[-1])
     assert first is not None and first["start_of_history"] is True
     section = history.unchanged_since(
         SECTION, SECTION_UNIT, digest=digests[SECTION_UNIT], as_of=DATES[-1]
     )
-    assert section is not None and section["without_section_notes"] is True
+    assert section is not None and section["compared"] == "section_without_its_notes"
 
 
 def test_every_date_of_the_change_list_is_compared() -> None:
@@ -282,9 +316,11 @@ def test_part_273_dates(part_273: dict[str, dict[str, Any] | None]) -> None:
         for path, date in dates.items()
         if date > "2025-01-01" and path.count("/") > 4
     )
-    assert changed_last == {"7": 44, "9": 34, "24": 22, "10": 2}
+    assert changed_last == {"7": 44, "9": 34, "24": 24, "10": 2}
     # The text of 273.24(c)(5) stood at another label until 2025-01-16.
     assert dates["us/regulation/7/273/24/c/5"] == "2025-01-16"
+    # Its own text is older, the text of 273.24(g)(3) above it is not.
+    assert dates["us/regulation/7/273/24/g/3/i"] == "2025-01-16"
 
 
 @pytest.mark.parametrize("source_version", build.SOURCE_VERSIONS)
