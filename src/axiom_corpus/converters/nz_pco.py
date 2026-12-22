@@ -36,8 +36,8 @@ import contextlib
 import os
 import re
 from collections import Counter
-from collections.abc import Iterator
-from dataclasses import dataclass, field
+from collections.abc import Iterable, Iterator
+from dataclasses import dataclass, field, replace
 from datetime import date, datetime
 from pathlib import Path
 from typing import Literal, cast
@@ -84,6 +84,55 @@ def _provision_path_component(value: str) -> str:
     return token or "unnumbered"
 
 
+# The PCO elements whose text is a structural label, a heading or a reference.
+# See docs/nz-publisher-spans.md for the elements considered and left out.
+NZ_PUBLISHER_MARK_TAGS = frozenset(
+    {"citation", "extref", "heading", "intref", "label", "leg-title"}
+)
+
+
+@dataclass(frozen=True, slots=True)
+class NZPublisherMark:
+    """Where one publisher element's own text sits in a rendered text."""
+
+    start: int
+    end: int
+    kind: str  # The element's tag, one of NZ_PUBLISHER_MARK_TAGS.
+    text: str
+
+    def moved(self, offset: int) -> NZPublisherMark:
+        return replace(self, start=self.start + offset, end=self.end + offset)
+
+
+@dataclass(frozen=True, slots=True)
+class NZRenderedText:
+    """A rendered text with the marks of every publisher element that has text in it.
+
+    ``positions_hold`` is false when a whitespace step changed text whose marks
+    were already placed, so their offsets can no longer be trusted.
+    """
+
+    text: str
+    marks: tuple[NZPublisherMark, ...] = ()
+    positions_hold: bool = True
+
+    @classmethod
+    def joined(cls, parts: Iterable[NZRenderedText], separator: str) -> NZRenderedText:
+        """Join the parts that have text, moving each part's marks with it."""
+        text = ""
+        marks: list[NZPublisherMark] = []
+        positions_hold = True
+        for part in parts:
+            if not part.text:
+                continue
+            if text:
+                text += separator
+            marks.extend(mark.moved(len(text)) for mark in part.marks)
+            text += part.text
+            positions_hold = positions_hold and part.positions_hold
+        return cls(text, tuple(marks), positions_hold)
+
+
 def render_nz_pco_legal_text(
     element: ET.Element,
     *,
@@ -95,6 +144,19 @@ def render_nz_pco_legal_text(
     later text/tail siblings are retained. Tables use stable row/cell
     formatting. Editorial, accessibility, and amendment-history metadata are
     excluded from every caller, including schedule hierarchy bodies.
+    """
+    return render_nz_pco_marked_text(element, excluded=excluded).text
+
+
+def render_nz_pco_marked_text(
+    element: ET.Element,
+    *,
+    excluded: set[ET.Element] | None = None,
+) -> NZRenderedText:
+    """Render the text of ``render_nz_pco_legal_text`` and mark its publisher elements.
+
+    Offsets are carried through every join, never found by searching the text:
+    a label ``1`` can occur many times in one body.
     """
     excluded_elements = excluded or set()
     skipped_tags = {
@@ -133,14 +195,26 @@ def render_nz_pco_legal_text(
         "variable-def",
     }
 
+    positions_hold = True
+
     def clean(value: str | None) -> str:
         return " ".join((value or "").split())
 
-    def join(parts: list[tuple[str, bool]]) -> str:
+    def settled(after: str, before: str, marks: list[NZPublisherMark]) -> str:
+        """Return the normalized text; it must not have moved text already marked."""
+        nonlocal positions_hold
+        if marks and after != before:
+            positions_hold = False
+        return after
+
+    def join(
+        parts: list[tuple[str, bool, list[NZPublisherMark]]],
+    ) -> tuple[str, list[NZPublisherMark]]:
         output = ""
+        marks: list[NZPublisherMark] = []
         prior_block = False
-        for value, is_block in parts:
-            value = value.strip()
+        for value, is_block, value_marks in parts:
+            value = settled(value.strip(), value, value_marks)
             if not value:
                 continue
             if output:
@@ -148,38 +222,58 @@ def render_nz_pco_legal_text(
                 if output.rsplit("\n", 1)[-1].strip().startswith("(") and is_block:
                     separator = " "
                 output += separator
+            marks.extend(mark.moved(len(output)) for mark in value_marks)
             output += value
             prior_block = is_block
-        return "\n".join(
+        text = "\n".join(
             line for line in (" ".join(line.split()) for line in output.splitlines()) if line
         )
+        return settled(text, output, marks), marks
 
-    def render(node: ET.Element) -> str:
+    def render(node: ET.Element) -> tuple[str, list[NZPublisherMark]]:
         if node in excluded_elements or node.tag in skipped_tags:
-            return ""
+            return "", []
         if node.tag == "brk":
-            return "\n"
+            return "\n", []
         if node.tag == "row":
             cells = [child for child in node if child.tag == "entry"] or list(node)
-            rendered_cells: list[str] = []
+            row_text = ""
+            row_marks: list[NZPublisherMark] = []
             for cell in cells:
-                rendered_cell = " ".join(render(cell).split())
+                cell_text, cell_marks = render(cell)
+                # A cell prints on one line, so each line break becomes one space.
+                one_line = cell_text.replace("\n", " ")
+                rendered_cell = settled(" ".join(cell_text.split()), one_line, cell_marks)
                 if rendered_cell:
-                    rendered_cells.append(rendered_cell)
-            return " | ".join(rendered_cells)
+                    if row_text:
+                        row_text += " | "
+                    row_marks.extend(
+                        replace(
+                            mark.moved(len(row_text)),
+                            text=mark.text.replace("\n", " "),
+                        )
+                        for mark in cell_marks
+                    )
+                    row_text += rendered_cell
+            return row_text, row_marks
 
-        parts: list[tuple[str, bool]] = []
+        parts: list[tuple[str, bool, list[NZPublisherMark]]] = []
         if value := clean(node.text):
-            parts.append((value, False))
+            parts.append((value, False, []))
         for child in node:
-            child_text = render(child)
+            child_text, child_marks = render(child)
             if child_text.strip():
-                parts.append((child_text, child.tag in block_tags))
+                parts.append((child_text, child.tag in block_tags, child_marks))
             if tail := clean(child.tail):
-                parts.append((tail, False))
-        return join(parts)
+                parts.append((tail, False, []))
+        text, marks = join(parts)
+        if text and node.tag in NZ_PUBLISHER_MARK_TAGS:
+            marks.append(NZPublisherMark(0, len(text), node.tag, text))
+        return text, marks
 
-    return render(element).strip()
+    rendered, marks = render(element)
+    text = settled(rendered.strip(), rendered, marks)
+    return NZRenderedText(text, tuple(marks), positions_hold)
 
 
 @dataclass
@@ -197,6 +291,8 @@ class NZProvision:
     parent_citation_path_suffix: str | None = None
     corpus_level: int = 2
     corpus_kind: str | None = None
+    # The rendering ``text`` came from, with its publisher marks.
+    rendered: NZRenderedText | None = field(default=None, repr=False)
 
 
 @dataclass
@@ -500,13 +596,13 @@ class NZPCOConverter:
         # Render the complete body once, in source order. The structured
         # subprovision and paragraph models below are metadata views only; the
         # corpus body is never rebuilt from them.
-        text = ""
+        rendered = NZRenderedText("")
         subprovisions = []
         paragraphs = []
 
         prov_body = elem.find("prov.body")
         if prov_body is not None:
-            text = self._render_legal_text(prov_body)
+            rendered = render_nz_pco_marked_text(prov_body)
 
             for subprov in self._immediate_structural_descendants(
                 prov_body,
@@ -525,6 +621,7 @@ class NZPCOConverter:
                 if parsed:
                     paragraphs.append(parsed)
 
+        text = rendered.text
         if not label and not heading and not text.strip() and not subprovisions:
             return None  # pragma: no cover
 
@@ -535,6 +632,7 @@ class NZPCOConverter:
             text=text.strip(),
             subprovisions=subprovisions,
             paragraphs=paragraphs,
+            rendered=rendered,
         )
 
     def _is_nonoperative_or_nested_provision(
