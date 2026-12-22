@@ -457,7 +457,8 @@ def test_an_element_around_owned_schedule_paragraphs_is_marked_whole():
 
 # --- Rule 5: a mark that may state a quantity reads whole as a label or a reference ---
 
-# Every form in the code has a case here that fails when the form is taken out.
+# Every word and every blank in the forms of the code has a case here that fails when it
+# is taken out.
 
 REFERENCES = [
     # A citation word and its enumerators.
@@ -475,6 +476,7 @@ REFERENCES = [
     "regulations 4 to 6",
     "rule 21.14",
     "rules 2.1.7 and 3",
+    "rules 7.43A, 7.44 and 2.1.7B",
     "table 3",
     "tables 3 and 4",
     "row 7C",
@@ -552,6 +554,27 @@ CONTINUED_REFERENCES = [
     ("under section 4 <citation>section 5</citation>", "section 5"),
     ("<para>under</para><para><citation>s 5</citation> it may</para>", "s 5"),
     ("under the partner\u2019s section <citation>5</citation>", "5"),
+    ("under rules 7.43A and <citation>7.44</citation>", "7.44"),
+    # A short citation word after a sign, a word or a number that can't take its letters.
+    ("(\ufeffs <citation>5</citation>)", "5"),
+    ("<para>The rate ends</para>\ufeffs <citation>5</citation>", "5"),
+    ("the Example Act, s <citation>5</citation>", "5"),
+    ("the Example Act; ss <citation>5</citation>", "5"),
+    ("the Example Act: s <citation>5</citation>", "5"),
+    ("under s <citation>5</citation>", "5"),
+    ("Under\ufeffs <citation>5</citation>", "5"),
+    ("as inserted by s <citation>5</citation>", "5"),
+    ("the example rate in s <citation>5</citation>", "5"),
+    ("the example rate of s <citation>5</citation>", "5"),
+    ("subject to s <citation>5</citation>", "5"),
+    ("section 4 and s <citation>5</citation>", "5"),
+    ("section 4 or s <citation>5</citation>", "5"),
+    ("section 4 nor s <citation>5</citation>", "5"),
+    ("2016 No 36 s <citation>32</citation>", "32"),
+    ("SR 2007/229 r <citation>5</citation>", "5"),
+    ("2020\u2013go2811 cl <citation>5</citation>", "5"),
+    ("the Example Grants Act 2007 s <citation>5</citation>", "5"),
+    ("the Example Rules (No 2) 2007 r <citation>5</citation>", "5"),
     (
         "the Example Grants Act <citation>(No 2) 2018 and section 5</citation>",
         "(No 2) 2018 and section 5",
@@ -580,6 +603,7 @@ NOT_REFERENCES = [
     "section 5.0",
     "section 1965",
     "section 2.1.70",
+    "rule 5.30PM",
     "section 1.4.2020",
     "section ABC 5",
     "section 5ABCDE",
@@ -640,6 +664,20 @@ NOT_CONTINUED = [
     "the partner\u2019<text>\ufeffs</text> <citation>65</citation> shares",
     "the partner\u2019\ufeff<citation>s 65</citation> shares",
     "in the 90s <citation>65</citation> people",
+    # The rendering or an invisible character splits it off the word before.
+    "in the 90\ufeffs <citation>65</citation> people",
+    "in the 1990<insertwords>s</insertwords> <citation>65</citation> people",
+    "pay the officer<insertwords>s</insertwords> <citation>65</citation> shares",
+    "pay the officer<citation>s 65</citation> shares",
+    "the officer see<insertwords>s</insertwords> <citation>65</citation> people",
+    "pay the officer\u00ad\ufeffs <citation>65</citation> shares",
+    "pay the attache\u0301s <citation>65</citation> shares",
+    "pay the doctor\ufeffs <citation>65</citation> shares",
+    "at the drop-in<insertwords>s</insertwords> <citation>65</citation> people",
+    "the 1964 Act<insertwords>s</insertwords> <citation>65</citation> people",
+    "count the ca<insertwords>r</insertwords> <citation>65</citation> wheels",
+    "the M.P.<insertwords>s</insertwords> <citation>65</citation> votes",
+    "the item t \u00d7 r <citation>65</citation>",
     # A mark may not begin inside a number.
     "under section YA <citation>1</citation>",
 ]
@@ -705,6 +743,12 @@ LABEL_PARTS = [
     "pays $1,000,<label>500</label>",
     "pays $1.<label>50</label>",
     "pays $1.\ufeff<label>50</label>",
+    "pays $1 . <label>50</label>",
+    "pays $1,000.<label>50</label>",
+    "pays $1\ufeff,000.<label>50</label>",
+    "pays $1,\ufeff000.<label>50</label>",
+    "pays $\ufeff1.<label>50</label>",
+    "pays $(\ufeff1.<label>50</label>",
     "pays $ ( <label>50</label>",
     "pays $<label>(500)</label>",
     "from April <label>5</label>",
@@ -718,9 +762,23 @@ LABEL_PARTS = [
     "at age <label>(65)</label>",
     "aged <label>(65)</label>",
     "aged about <label>65</label>",
+    "aged \ufeffabout <label>65</label>",
     "aged between <label>65</label>",
     "aged at least <label>65</label>",
     "aged not less than <label>65</label>",
+    "aged no more than <label>65</label>",
+    "aged at most <label>65</label>",
+    "aged from <label>65</label>",
+    "aged over <label>65</label>",
+    "aged under <label>65</label>",
+    "aged above <label>65</label>",
+    "aged below <label>65</label>",
+    # The second number of a range of ages.
+    "between the ages of 16 and <label>65</label>",
+    "aged 16 to <label>65</label>",
+    "aged (16) or <label>(65)</label>",
+    "aged (\ufeff16) or <label>65</label>",
+    "aged 16\u2013<label>65</label>",
     # A label never goes on in the middle of a sentence.
     "<label>3</label> children",
     "for <label>3</label> children",
@@ -730,8 +788,8 @@ LABEL_PARTS = [
     "for <label>5</label> 2 rates",
 ]
 OUT_OF_PLACE = [
-    # A label opens its line or cell, or closes its line. One that closes the line
-    # is a plain number or follows a full stop.
+    # A label opens its line or cell, or closes it. One that closes it follows a full
+    # stop, or is a plain number after a letter, a digit or a closing bracket.
     "a drum of <label>20L</label>",
     "a drum of <label>20L</label> The drum",
     "a plant of <label>10MW</label>",
@@ -740,6 +798,11 @@ OUT_OF_PLACE = [
     "a drum of <label>(20L)</label>",
     "a drum of <label>1.5</label>",
     "a drum, <label>20L</label>",
+    "the rates are $5, <label>10</label>",
+    "the item a \u00d7 <label>365</label>",
+    "the item a \u00f7 <label>365</label>",
+    "the item a + <label>365</label>",
+    "the item a = \u201c<label>365</label>",
     "a rate of <label>5</label> The rate",
     "the income exceeds $200. <label>120</label> If",
     "the drum is full. <label>20L</label> The drum",
@@ -752,8 +815,11 @@ IN_PLACE = [
     ("<para>The rate ends</para>\ufeff<label>101P</label>", "101P"),
     ("the Commissioner calculates. <label>101P</label>", "101P"),
     ("the Commissioner calculates. \u201c<label>101P</label>", "101P"),
+    ('the Commissioner calculates. "<label>101P</label>', "101P"),
     ("Definition of items in formula <label>4</label>", "4"),
     ("Definition of items in formula <label>(4)</label>", "(4)"),
+    ("Definition of items in formula in subsection (10) <label>11</label>", "11"),
+    ("the example grant is 399.01 <label>2</label>", "2"),
 ]
 PARTS = [
     # What stands after the mark <m> makes it part of an amount, an age, a period or
@@ -763,13 +829,19 @@ PARTS = [
     "pays <m>1</m>\u00bd shares",
     "pays <m>1</m>,000 people",
     "pays <m>10</m> 000 people",
+    "pays <m>10</m> \ufeff000 people",
     "pays <m>1</m>.5 shares",
+    "pays <m>1</m> \ufeff.5 shares",
     "pays <m>1</m>/2 of it",
     "on <m>1</m>/4/2020",
+    "on <m>1</m>/\ufeff4/2020",
     "at <m>5</m>:30 today",
     "pays <m>1</m>\u20442 of it",
     "pays <m>1</m>\u22152 of it",
     "on <m>1</m>-4-2020",
+    "on <m>1</m>-\ufeff4-2020",
+    "on <m>1</m>-4\ufeff-2020",
+    "on <m>1</m>-4-\ufeff2020",
     "on <m>1</m>\u20134\u20132020",
     "on <m>1</m>\u22124\u22122020",
     "the <m>1</m>st person",
@@ -808,6 +880,7 @@ PARTS = [
     "from <m>(1)</m> April",
     "from <m>1</m> may 2020",
     "at <m>65</m> or more",
+    "at <m>65</m> or \ufeffmore",
     "at <m>65</m> or less",
     "at <m>65</m> or fewer",
     "at <m>65</m> or over",
@@ -866,7 +939,6 @@ LEFT_ALONE = [
     ("the package <label>8</label>", "8"),
     ("the income is less $1,386.71. <label>5</label>", "5"),
     ("<para>the income exceeds $200</para><label>120</label> If", "120"),
-    ("the rates are $5, <label>10</label>", "10"),
     ("the Example Act <citation>1989</citation> or 100% of the shares", "1989"),
     ("the Trojan <label>5</label>", "5"),
     ("section <citation>5</citation> or overtime", "5"),
@@ -964,13 +1036,22 @@ def test_a_label_passes_where_the_publisher_prints_one(fragment, marked):
     assert [text for _, text in spans] == [marked]
 
 
-def test_a_label_may_open_a_table_cell():
-    body, spans = _read(
-        "<table><tbody><row><entry>Rate</entry><entry><label>101P</label> The rate</entry></row>"
-        "</tbody></table>"
-    )
-    assert body == "Rate | 101P The rate"
-    assert spans == [("label", "101P")]
+@pytest.mark.parametrize(
+    ("cells", "body", "marked"),
+    [
+        (["Rate", "<label>101P</label> The rate"], "Rate | 101P The rate", "101P"),
+        (["<label>1</label>", "The rate"], "1 | The rate", "1"),
+        (["<label>1</label>", "a rate"], "1 | a rate", "1"),
+        (["Rate", "<label>101P</label>", "$40"], "Rate | 101P | $40", "101P"),
+        (["Items in formula <label>4</label>", "$40"], "Items in formula 4 | $40", "4"),
+        (["Act", "s <citation>5</citation>"], "Act | s 5", "5"),
+    ],
+)
+def test_a_mark_passes_at_either_end_of_a_table_cell(cells, body, marked):
+    entries = "".join(f"<entry>{cell}</entry>" for cell in cells)
+    rendered, spans = _read(f"<table><tbody><row>{entries}</row></tbody></table>")
+    assert rendered == body
+    assert [text for _, text in spans] == [marked]
 
 
 @pytest.mark.parametrize(
@@ -1033,6 +1114,9 @@ LONG_LINES = [
     ("\ufeff", "1\u2013", 50_000),
     (" 111", "1\u2013", 10_000),
     (", 111", "$1", 10_000),
+    ("s ", "", 20_000),
+    ("\ufeff", "$", 150_000),
+    ("\ufeff", "aged", 150_000),
 ]
 
 

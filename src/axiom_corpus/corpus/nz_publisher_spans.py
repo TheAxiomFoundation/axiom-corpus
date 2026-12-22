@@ -49,8 +49,11 @@ _MAY_STATE_A_QUANTITY = re.compile(rf"(?i)[\d$%½]|\b(?:{_NUMBER_WORD})\b")
 _QUANTITY_WORD = re.compile(rf"(?i)\b(?:{_NUMBER_WORD}|{_UNIT})\b")
 
 # ``65``, ``2A``, ``8.5``. A year, a leading zero or a small letter isn't an enumerator,
-# and neither is a decimal with letters, such as ``5.30PM``.
-_NUMBER = r"[1-9]\d{0,2}(?:\.[1-9]\d?|(?:\.[1-9]){2}|[A-Z]{1,4})?(?!\.\d)"
+# and neither is a decimal with letters, such as ``5.30PM``. Only behind a citation word
+# may a decimal end in one capital, as in ``rule 7.43A``: a label ``2.5L`` may be a volume.
+_DECIMAL_PART = r"\.[1-9]\d?|(?:\.[1-9]){2}"
+_NUMBER = rf"[1-9]\d{{0,2}}(?:{_DECIMAL_PART}|[A-Z]{{1,4}})?(?!\.\d)"
+_CITED_NUMBER = rf"[1-9]\d{{0,2}}(?:(?:{_DECIMAL_PART})[A-Z]?|[A-Z]{{1,4}})?(?!\.\d)"
 _LABEL_NUMBER = rf"“?(?:[A-Z]{{2}} )?\(?{_NUMBER}\)?\.?"
 _LABEL = re.compile(
     rf"(?:(?:Article|Part) )?{_LABEL_NUMBER}"
@@ -58,20 +61,20 @@ _LABEL = re.compile(
 )
 
 # The pieces of a reference. At each place the first form that fits is taken. The
-# ``s`` of ``the partner’s 65`` or ``the 90s`` isn't short for section. The rendering
-# can put blanks between an apostrophe and its ``s``, so ``_Lines`` closes that gap.
+# ``s`` of ``the partner’s 65`` or ``the 90s`` isn't short for section.
 _YEAR = r"(?:19|20)\d\d"
-_ABBREVIATION = r"(?<![^\s(])(?:ss?|cls?|regs?|r)"
-_SPLIT_POSSESSIVE = re.compile(r"(?<=['’]) +(?=(?:ss?|cls?|regs?|r)\b)")
+_TITLE_END = rf"(?:Act|Regulations|Rules|Order|Notice)\)?\ (?:\(No\ \d\)\ )?{_YEAR}"
+_SERIES = rf"(?:SR|LI|SL)\ {_YEAR}/\d{{1,3}}|{_YEAR}\ No\ \d{{1,3}}|{_YEAR}–go\d{{1,5}}"
+_SHORT_WORD = r"(?:ss?|cls?|regs?|r)"
+_ABBREVIATION = rf"(?<![^\s(]){_SHORT_WORD}"
 _PIECE = re.compile(
     rf"""
-    (?P<title>(?:Act\ {_YEAR}\ Amendment\ )?
-      (?:Act|Regulations|Rules|Order|Notice)\)?\ (?:\(No\ \d\)\ )?{_YEAR}|{_YEAR}\ Act)
+    (?P<title>(?:Act\ {_YEAR}\ Amendment\ )?{_TITLE_END}|{_YEAR}\ Act)
     |(?P<title_part>Annual\ Rates\ for\ {_YEAR}–\d\d|(?:Budget|Increase\ for)\ {_YEAR}|{_YEAR}/)
-    |(?P<series>(?:SR|LI|SL)\ {_YEAR}/\d{{1,3}}|{_YEAR}\ No\ \d{{1,3}}|{_YEAR}–go\d{{1,5}})
+    |(?P<series>{_SERIES})
     |(?P<opener>(?:(?i:(?:sub)?(?:section|part|clause)s?|schedules?|regulations?|rules?|tables?
       |rows?|article|column|form|item|principle)|{_ABBREVIATION})\b)
-    |(?P<number>(?:[A-Z]{{1,2}}\ ?)?{_NUMBER})
+    |(?P<number>(?:[A-Z]{{1,2}}\ ?)?{_CITED_NUMBER})
     |(?P<bracket>\([1-9]\d{{0,2}}[A-Z]{{0,3}}(?:\ ?\)|$))
     |(?P<joiner>,|–|(?:and|or|nor|to)\b)
     |(?P<link>(?:of|in|respectively|for\ the\ purposes\ of)\b)
@@ -82,6 +85,15 @@ _PIECE = re.compile(
     |(?P<other>\w+|\S)
     """,
     re.VERBOSE,
+)
+
+# A blank before a short citation word may stand inside a word: the rendering puts one
+# at every edge of an element, and U+FEFF is read as one, so ``officer<b>s</b>`` reads
+# ``officer s``. Such a word counts only where its letters can't end the word before:
+# after one of these signs, and after the text that ``_ENDS_BEFORE_SHORT_WORD`` lists.
+_SHORT_WORD_AFTER_BLANK = re.compile(rf"(?<=[^\s(,;:|])( +)({_SHORT_WORD})\b")
+_ENDS_BEFORE_SHORT_WORD = re.compile(
+    rf"(?:(?<![\w-])(?i:and|or|nor|to|of|in|by|under)|{_TITLE_END}|{_SERIES})\Z"
 )
 
 # The forms of an amount, a period, an age or a date on one line. They catch a
@@ -99,7 +111,7 @@ _RANGE = (
 )
 _AMOUNT_OR_DATE = re.compile(
     rf"""(?i)(?=(
-    \$\ *\(?\ *\d+(?:\ *,\ *\d{{3}})*(?:\ *\.\ *\d\d(?!\d))?
+    \$\ *(?:\(\ *)?\d+(?:\ *,\ *\d{{3}})*(?:\ *\.\ *\d\d(?!\d))?
     |(?:\d\)?|\d(?<!\d{{4}})\)?{_RANGE})\ *[$%½]
     |\d(?:\ *,|\ +)\d{{3}}(?!\d)
     |\d\ +\.\d
@@ -110,7 +122,7 @@ _AMOUNT_OR_DATE = re.compile(
     |\d\)?{_RANGE}\ *{_MONTH}
     |\b{_MONTH}\.?\ *\d{{1,3}}
     |\bage[ds]?(?:\ +(?:of|at|about|from|between|over|under|above|below|not?|more|less|than|least
-      |most))*\ *\(?\ *\d{{1,3}}
+      |most))*\ *(?:\(\ *)?\d{{1,3}}\)?{_RANGE}
     |\d\)?\ *(?:or|and)\ +(?:more|less|fewer|over|older|younger|above|below)\b
     ))""",
     re.VERBOSE,
@@ -236,7 +248,7 @@ class _Lines:
 
     def __init__(self, body: str) -> None:
         plain = _UNUSUAL.sub(_plain_sign, body)
-        self.plain = _SPLIT_POSSESSIVE.sub(lambda gap: "’" * len(gap.group()), plain)
+        self.plain = _SHORT_WORD_AFTER_BLANK.sub(_plain_short_word, plain)
         self._starts = [0, *(found.end() for found in re.finditer("\n", body))]
         self._pieces: dict[int, list[tuple[int, int, str, str]]] = {}
         self._scanned: set[int] = set()
@@ -247,18 +259,19 @@ class _Lines:
         return self.plain[self._starts[number] : ends]
 
     def next_character(self, mark: NZPublisherMark) -> str:
-        """The first character after the mark on its line that isn't blank, if any."""
+        """The first character after the mark in its line or table cell that isn't blank."""
         end = mark.end
         while self.plain[end : end + 1] == " ":
             end += 1
-        return self.plain[end : end + 1].strip("\n")
+        return self.plain[end : end + 1].strip("\n|")
 
     def hold_a_label(self, mark: NZPublisherMark) -> bool:
         """Whether the mark stands where a label does, and not inside a sentence.
 
-        A label opens its line or its table cell. It may also close a line, after a
+        A label opens its line or its table cell. It may also close one, after a
         subheading without a full stop or after the end of a sentence. ``20L`` after
-        words may be a measurement, so only a plain number may follow a subheading.
+        words may be a measurement, so only a plain number may follow a subheading,
+        and not after a sign, as in ``item a × 365``.
         """
         place = mark.start
         while place and self.plain[place - 1] in ' “"':
@@ -266,8 +279,10 @@ class _Lines:
         before = self.plain[place - 1 : place] if place else ""
         if before in {"", "\n", "|"}:
             return True
-        closes_a_line = not self.next_character(mark)
-        return closes_a_line and (before == "." or mark.text.strip("()").isdecimal())
+        after_words = before.isalnum() or before == ")"  # ``formula in subsection (10) 11``
+        return not self.next_character(mark) and (
+            before == "." or (after_words and mark.text.strip("()").isdecimal())
+        )
 
     def _pieces_of(self, number: int) -> list[tuple[int, int, str, str]]:
         """A line's pieces: start, end, kind, and what a reader has just taken after it."""
@@ -322,6 +337,14 @@ class _Lines:
                     start, end = (self._starts[number] + place for place in found.span(1))
                     self._amounts[start:end] = b"\x01" * (end - start)
         return 1 in self._amounts[mark.start : mark.end]
+
+
+def _plain_short_word(found: re.Match[str]) -> str:
+    """Write a short citation word that may end the word before it as ``x``."""
+    start = found.start()
+    if _ENDS_BEFORE_SHORT_WORD.search(found.string[max(0, start - 40) : start]):
+        return found.group()
+    return found[1] + "x" * len(found[2])
 
 
 # An address and COVID-19 hold digits but no number. Every other character here is

@@ -64,27 +64,30 @@ decides what a row may carry.
 
 ## Forms that pass rule 5
 
-The forms are the ones found in the saved XML, with two additions: `SL` numbers,
-and lists of labels joined by more than a dash. A form that isn't here refuses its
-row.
+The forms are the ones found in the saved XML, with three additions: `SL` numbers,
+lists of labels joined by more than a dash, and rule numbers such as `7.43A`. A form
+that isn't here refuses its row.
 
 **An enumerator** is a number from 1 to 999 with at most four capital letters
 after it (`65`, `2A`). Instead of letters it may have a decimal part of one or two
 digits (`21.14`) or two of one digit (`2.1.7`). Neither it nor a decimal part starts
-with a zero. So `1965`, `05`, `0.25`, `5c` and `5.30PM` aren't enumerators.
+with a zero. So `1965`, `05`, `0.25`, `5c` and `5.30PM` aren't enumerators. In a
+reference, one capital letter may also follow the decimal part, as in `rule 7.43A`. In
+a label it may not, because `2.5L` may be a volume, so a label `7.43A` refuses its row.
 
 **A label** is one enumerator or a list of them, after the word `Article` or
 `Part` if there is one. Each enumerator may follow two capital letters (`EX 99B`),
 stand in round brackets, follow an opening quotation mark or end in a full stop.
 A list is joined by a comma, a comma with `and` or `or`, an en dash, `and`, `or`
-or `to` (`(1), (2), or (3)`). The line ends after the label or goes on with a
-capital letter, so `3 children` fails. 29,109 labels pass this way, and 27,729 of
-them are plain numbers.
+or `to` (`(1), (2), or (3)`). The line or the table cell ends after the label or goes
+on with a capital letter, so `3 children` fails. 29,109 labels pass this way, and
+27,729 of them are plain numbers.
 
 **A label stands where a label can.** It opens its line or its table cell, after an
-opening quotation mark at most. It may also close its line, if it is a plain number
-(a subheading, then `4`) or follows a full stop, as `101P` does where an amending act
-quotes a new section. So the `20L` of `a drum of 20L` isn't a label.
+opening quotation mark at most. It may also close one, if it follows a full stop, as
+`101P` does where an amending act quotes a new section, or if it is a plain number
+after a letter, a digit or a closing bracket (a subheading, then `4`). So the `20L` of
+`a drum of 20L` isn't a label, and neither is the `365` of `item a × 365`.
 
 **A reference** is read piece by piece:
 
@@ -96,8 +99,8 @@ quotes a new section. So the `20L` of `a drum of 20L` isn't a label.
 | | schedule | 2,890 |
 | | regulation | 2,067 |
 | | table 67, form 60, row 35, rule 8, item 4, article 3, column 2, principle 2 | 181 |
-| | `s`, `ss`, `cl`, `cls`, `r`, `reg`, `regs`, in small letters | 117 |
-| Enumerator | `65` 41,418, `2A` 10,952, `MB 13` 20,843, `EX 99B` 2,881, `O1` 5, with a decimal part 7 | 76,106 |
+| | `s`, `ss`, `cl`, `cls`, `r`, `reg`, `regs`, in small letters | 115 |
+| Enumerator | `65` 41,418, `2A` 10,950, `MB 13` 20,843, `EX 99B` 2,881, `O1` 5, with a decimal part 7 | 76,104 |
 | | `(1)`, `(2A)` | 22,588 |
 | Joiner | comma, and, or, nor, to, en dash | 13,099 |
 | Title with its kind and year | `… Act 2007`, `… Act (No 2) 2007`, `the 1964 Act`, `… Act 2009 Amendment Act 2010` | 7,865 |
@@ -119,10 +122,17 @@ except article, column, form, item and principle.
   decimal part, may follow another directly (`72(1)`), and may lack its closing
   bracket at the end of a mark. A list goes on after words in brackets (`sections
   CB 24 (Disposal of timber) and CB 25`).
-- **A short citation word** (`s`, `cl`, `r` and the like) counts only after a blank,
-  after an opening round bracket or at the start of a line, and never after an
-  apostrophe, even with blanks between the two. So the `s` of `the partner’s 65
-  shares` or `the 90s` opens no list.
+- **A short citation word** (`s`, `cl`, `r` and the like) counts only where its
+  letters can't end the word before it. The rendering puts a blank at every edge of an
+  element, so `officer<insertwords>s</insertwords> 65` reads `officer s 65`, and U+FEFF
+  counts as a blank. Such a word therefore counts at the start of a line, after an
+  opening round bracket, or after a blank that follows one of these:
+  - a comma, a semicolon, a colon or a cell bar
+  - and, or, nor, to, of, in, by or under
+  - a series number, or a title that ends in its year, as in `2016 No 36 s 32`
+
+  So the `s` of `the partner’s 65 shares`, `the 90s` or `officer s 65` opens no list.
+  Neither does the one of `see s 5`, since `sees` is a word.
 - **After an enumerator** only a joiner, a bracket, `of`, `in`, `respectively`,
   `for the purposes of`, `.`, `:` or `;` may follow. `section 5 people` fails.
 - **The line may open the list or the title.** In `sections 65, 72 and 80` a mark
@@ -146,9 +156,9 @@ of a value. It refuses the row when the marked number belongs to one of these:
   kilometre, litre, kilolitre, gram, kilogram, hectare or tonne
 - a month beside a number or after a range, in full or short, in any letter case
   (`may` in small letters only when a number follows)
-- `age`, `ages` or `aged` before a number, which may stand in round brackets, with
-  only these words between them: of, at, about, from, between, over, under, above,
-  below, no, not, more, less, than, least, most
+- `age`, `ages` or `aged` before a number or a range, with only these words between
+  them: of, at, about, from, between, over, under, above, below, no, not, more, less,
+  than, least, most
 - a number before `or` or `and` and one of more, less, fewer, over, older, younger,
   above, below
 
@@ -173,7 +183,7 @@ and 14 for a label. The rows hold these marks:
 
 - **13 schedules that list bare section numbers**, most of them comparison tables,
   such as Schedule 52 of the Income Tax Act 2007 and Schedule 12 of the Social
-  Security Act 2018. They hold 15,159 of the 15,242 refused marks.
+  Security Act 2018. They hold 15,161 of the 15,244 refused marks.
 - **19 amending instructions** with a bare number (`replace EX 43 with EX 43B`).
 - **13 other rows** with a bare or unusual reference or label, such as `applying
   EX 21E`.
@@ -199,16 +209,23 @@ and 14 for a label. The rows hold these marks:
   positions.
 - Rule 5 reads the form of the text, so it can't tell these values from an
   enumerator:
-  - a label that opens its line and stands for a quantity, such as a formula term
-    `40` or `1.5`, or `20L`, unless its line goes on in small letters
-  - a label that closes its line, is a plain number and stands for a quantity, unless
-    the words before it have one of the forms above
+  - a label that opens its line or its table cell and stands for a quantity, such as a
+    formula term `40` or `1.5`, or `20L`, unless the line or the cell goes on in small
+    letters. The rule doesn't read the next cell, so `28` passes beside a cell that says
+    `days`
+  - a label that closes its line or its table cell, is a plain number and stands for a
+    quantity, unless the words before it have one of the forms above
+  - a label with letters or a decimal part that closes its line or its table cell after a
+    full stop and stands for a quantity. The full stop of an abbreviation counts too, so
+    the `20L` of `a drum of approx. 20L` passes
   - a marked number that goes on with a list of references but counts something,
     such as the `100` in "under section 5 or 100 employees", unless the line
     around it has one of the forms above; the `1` in "under section 5 or 1, 2 or 3
     days" passes, because a range has only two numbers
   - a marked number after a short citation word that stands for something else, such
     as a variable `r` in a formula
+  - a marked decimal with one capital letter after a citation word that isn't a rule
+    number, such as the `2.5L` of `item 2.5L` (`5.30PM` still fails)
 
   None of these was found in the saved XML.
 - Quantity words outside the list above, such as "double" or "a couple", don't
