@@ -124,6 +124,7 @@ Publish and mirror it; do not activate it.
   the text of its section.
 - `tests/test_us_rulespec_2026_12_24_trust_income_tax_sources.py` checks the selector, the replaced
   scope and the added rows against the locked files.
+- `content-check` finds nothing in any of the four scopes, so the content baseline doesn't change.
 
 ## Gate before the pull request leaves draft
 
