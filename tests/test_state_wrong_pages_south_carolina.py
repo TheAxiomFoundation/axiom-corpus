@@ -614,6 +614,17 @@ def test_list_of_sections_in_the_law_is_text():
     assert second.section == "12-6-20"
 
 
+def test_joint_heading_below_a_section_without_history_ends_it():
+    # No history line follows in the section, so the words are a heading of their own.
+    law = (
+        "<b>SECTION 12-6-10.</b> Short title.<br />This is the act.<br />"
+        "Sections 12-6-12 to 12-6-18. Repealed.<br />"
+    )
+    first, second = parse_south_carolina_chapter_html(_page(law + ACTIVE), title=12, chapter=6)
+    assert (first.body, first.status) == ("This is the act.", None)
+    assert (second.section, second.status) == ("12-6-20", None)
+
+
 def test_section_number_without_text(tmp_path):
     # The rest of the page holds law, so only the bare number is a gap.
     folder = f"cache/{SOUTH_CAROLINA_SOURCE_FORMAT}"

@@ -921,7 +921,9 @@ def _read_sc_lines(
             sections.append(section)
             division = article = None
             continue
-        joint = _is_joint_heading(line, ended=section is None or section.ended)
+        joint = _is_joint_heading(
+            line, ended=section is None or section.ended or not history_ahead[index]
+        )
         heading = None if joint else _sc_division(line)
         footer = _footer_noise(line)
         if section is not None:
