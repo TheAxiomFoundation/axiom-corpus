@@ -80,7 +80,7 @@ size from 1 to 10. The first row equals the federal FY 2026 maximum
 allotments for the 48 states and DC (298, 546, 785, 994, 1183, 1421, 1571,
 1789, then +218), which rulespec-us encodes in
 `us/policies/usda/snap/fy-2026-cola/maximum-allotments.yaml`. Every one of
-the 7,465 cells equals the federal formula: maximum allotment minus 30% of
+the 13,496 printed cells equals the federal formula: maximum allotment minus 30% of
 the top of the net-income band, rounded up, with the $24 minimum for
 households of 1 and 2. The tables hold no Virginia-specific values.
 

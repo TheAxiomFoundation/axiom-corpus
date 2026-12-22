@@ -641,6 +641,16 @@ The content-check baseline is keyed by scope and digest. If the predecessor has
 findings in `manifests/release-content-baseline.json`, the successor needs its
 own entry before a release can select it.
 
+#### `restates_federal`
+
+`metadata.restates_federal` on a state row says that the row only prints values
+that a federal source sets, so a state rule for it would copy the federal one.
+`federal_sources` lists the citation paths of those sources, and `checked_by`
+names the script that compared the values. `verified_equal` is the result of
+that script and is never set by hand. A script that finds a difference writes
+no scope. `scripts/repro/us_va_snap_allotment_restates_federal.py` is the first
+one, for the SNAP allotment tables of the Virginia manual.
+
 ### Amended rule text in PDFs
 
 Register orders and agency letters often print amended rule text with deleted
