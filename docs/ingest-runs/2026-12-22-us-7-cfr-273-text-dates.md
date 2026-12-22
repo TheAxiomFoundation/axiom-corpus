@@ -47,8 +47,8 @@ proved for January 2026.
 
 | Successor | Rows | Dated |
 | --- | ---: | ---: |
-| `us/regulation/snap-273` scope | 1,318 | 1,311 |
-| `us/regulation/recovery` scope | 2,168 | 1,115 |
+| `us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates` | 1,318 | 1,311 |
+| `us/regulation/2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text-r2026-12-04-ecfr-273-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates` | 2,168 | 1,115 |
 
 Both add `-r2026-12-22-text-dates` to their predecessor. Bodies, headings, citation
 paths, `expression_date` and `source_as_of` do not change. A release takes a
