@@ -73,6 +73,8 @@ def _write_locked_scope(
     *,
     inventory_only: dict[str, Any] | None = None,
     coverage_version: str = OLD,
+    inventory_version: str = OLD,
+    inventory_rows: list[dict[str, Any]] | None = None,
 ) -> Path:
     base = repo / "data/corpus"
     source = b"%PDF source bytes"
@@ -83,13 +85,15 @@ def _write_locked_scope(
             "sha256": hashlib.sha256(source).hexdigest(),
             "metadata": {**row.get("metadata", {}), **(inventory_only or {})},
         }
-        for row in rows
+        for row in (rows if inventory_rows is None else inventory_rows)
     ]
     files = {
         f"coverage/{SCOPE}/{OLD}.json": json.dumps(
             {"complete": True, "version": coverage_version}
         ).encode(),
-        f"inventory/{SCOPE}/{OLD}.json": json.dumps({"items": items, "version": OLD}).encode(),
+        f"inventory/{SCOPE}/{OLD}.json": json.dumps(
+            {"items": items, "version": inventory_version}
+        ).encode(),
         f"provisions/{SCOPE}/{OLD}.jsonl": "".join(json.dumps(row) + "\n" for row in rows).encode(),
         f"sources/{SCOPE}/{OLD}/official/letter.pdf": source,
     }
@@ -246,11 +250,46 @@ def test_a_fact_on_one_side_only_is_refused(tmp_path: Path) -> None:
     def one_side(_path: str, metadata: dict[str, Any]) -> dict[str, Any]:
         return {**metadata, "fact": True} if "kind" in metadata else metadata
 
-    with pytest.raises(MetadataSuccessorError, match="revised fact differs"):
-        _write(tmp_path, base, revise=one_side)
+    def other_side(_path: str, metadata: dict[str, Any]) -> dict[str, Any]:
+        return metadata if "kind" in metadata else {**metadata, "fact": True}
+
+    for revise in (one_side, other_side):
+        with pytest.raises(MetadataSuccessorError, match="revised fact differs"):
+            _write(tmp_path, base, revise=revise)
     assert not list(base.rglob(f"{NEW}*"))
     # Metadata that already differed is no reason to refuse.
     assert _write(tmp_path, base).revised_row_count == 2
+
+
+def test_a_lock_that_names_only_some_built_files_is_refused(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path, _rows())
+    _write(tmp_path, base)
+    path = f"data/corpus/coverage/{SCOPE}/{NEW}.json"
+    content = (tmp_path / path).read_bytes()
+    entry = LockEntry(path, hashlib.sha256(content).hexdigest(), len(content))
+    write_lock(tmp_path, CorpusLock("us", "policy", NEW, (entry,)))
+    with pytest.raises(MetadataSuccessorError, match="locked with other content"):
+        _write(tmp_path, base)
+
+
+@pytest.mark.parametrize("unpaired", ["item", "row"])
+def test_an_item_or_row_without_a_partner_is_built_and_counted(
+    tmp_path: Path, unpaired: str
+) -> None:
+    rows = _rows()
+    extra = {**rows[1], "citation_path": f"{DOCUMENT}/page-2", "metadata": {}}
+    base = _write_locked_scope(
+        tmp_path,
+        [*rows, extra] if unpaired == "row" else rows,
+        inventory_rows=[*rows, extra] if unpaired == "item" else rows,
+    )
+    assert _write(tmp_path, base).unpaired_count == 1
+
+
+def test_another_inventory_version_is_refused(tmp_path: Path) -> None:
+    base = _write_locked_scope(tmp_path, _rows(), inventory_version="2026-01-01-other")
+    with pytest.raises(MetadataSuccessorError, match="inventory has another version"):
+        _write(tmp_path, base)
 
 
 def test_a_scope_without_a_locked_inventory_is_refused(tmp_path: Path) -> None:

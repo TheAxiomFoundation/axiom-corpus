@@ -64,6 +64,8 @@ class MetadataSuccessorReport:
     row_count: int
     revised_row_count: int
     source_file_count: int
+    unpaired_count: int
+    """Inventory items without a row plus rows without an item: not compared with each other."""
 
 
 def _load_lock(
@@ -279,4 +281,5 @@ def write_metadata_successor(
         row_count=len(rows),
         revised_row_count=sum(bool(changes) for _row, changes in rows),
         source_file_count=source_file_count,
+        unpaired_count=len(by_path.keys() ^ {item["citation_path"] for item, _changes in items}),
     )

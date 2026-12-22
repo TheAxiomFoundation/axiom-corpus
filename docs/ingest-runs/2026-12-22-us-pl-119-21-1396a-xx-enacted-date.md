@@ -39,14 +39,18 @@ scope against its lock.
 
 ## Checks run
 
-- `pytest tests/test_metadata_successor.py` (`AXIOM_CORPUS_PARTIAL_TESTS=1`): 23 passed. One test
+- `pytest tests/test_metadata_successor.py` (`AXIOM_CORPUS_PARTIAL_TESTS=1`): 27 passed. One test
   compares all 12 rows and 12 inventory items with the locked ones, key for key, and rebuilds the
   scope byte for byte.
 - `source_path_succession.moved_rows`, this scope against the locked one: 0 moved rows.
 - `validate_release` on a scratch selector with this scope alone: 0 errors, 0 warnings.
 - `release_policy.scan_scope` (content check): 0 findings.
 - The builder with a one-key revision, in memory, on every locked scope of at most 8 MB held
-  locally: 2,386 built. 36 refused, because the lock names no source file or no inventory for them.
+  locally: 2,386 built, 36 refused. For 33 of them the lock names no source file or no inventory.
+  In the other three, a metadata path is not in the lock
+  (`us-co/regulation/2026-04-29-10-ccr-2506-1-r2026-07-15-self-contained`), a row cites another
+  version's source (`uk/statute/2026-05-29-uk-pe-parity`), and `source_path` starts with
+  `data/corpus/` (`us/statute/2026-06-29-pl-119-21-medicaid-community-engagement`).
 - Not run: `validate-release` on a full release selector with the swap.
 
 ## Release line

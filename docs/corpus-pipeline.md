@@ -571,7 +571,8 @@ new metadata. `scripts/repro/us_pl_119_21_1396a_xx_enacted_date.py` is an exampl
 - Each row gets `successor_of_version` and `successor_of_source_path`. The
   predecessor's own `successor_of_*` keys are dropped.
 - The function runs for the provision row and for the inventory item. The build
-  fails if a key it changes ends with different values in the two.
+  fails if a key it changes ends with different values in the two. The report
+  counts items and rows that have no partner to compare with.
 - Nothing is written if a locked file differs from its lock, or if the new
   version already holds or locks other content.
 
