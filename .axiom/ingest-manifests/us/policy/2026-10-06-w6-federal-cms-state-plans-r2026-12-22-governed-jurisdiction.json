@@ -54,13 +54,13 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "974a716e8d54381c0be37806757fdd4b4e857720",
+    "commit": "6b26aaaae418dc67b385cdd7c7a8bf2641b260c1",
     "dirty_tracked": false,
     "root": "."
   },
   "axiom_corpus_version": "0.1.0",
   "command": {
-    "text": "uv run --extra dev python scripts/repro/us_cms_state_documents_governed_jurisdiction.py"
+    "text": "uv run --extra dev python scripts/repro/us_state_documents_governed_jurisdiction.py"
   },
   "coverage": {
     "complete": true,
@@ -71,14 +71,14 @@
     "source_count": 654
   },
   "document_class": "policy",
-  "generated_at": "2026-12-22T14:56:36.590126+00:00",
+  "generated_at": "2026-12-22T15:22:48.012250+00:00",
   "jurisdiction": "us",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "e+QlTi2I6Y0VprsaGW1RotcuvSZNOtPCPYWM0IcSiJxvifFYHrOVOUotlKuvSxhfXo+c212DhRDL5ANAYloCAA=="
+    "value": "3lpHD2LP9hIV1Zee4sb+pC77OhH5n6lgu1gE2blzAC5anz1v8LeAIBYloItnFOKhASXeMs3wBWKKolqCYUpLBw=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-10-06-w6-federal-cms-state-plans-r2026-12-22-governed-jurisdiction"
