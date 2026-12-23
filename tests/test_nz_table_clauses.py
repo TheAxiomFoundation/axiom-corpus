@@ -136,6 +136,48 @@ def test_each_clause_of_the_table_gets_a_row(tmp_path: Path) -> None:
     assert row["citation_path"] in {item["citation_path"] for item in items}
 
 
+# Social Security Act 2018, Schedule 4: the eleven parts that print their clauses as a table.
+STORED_ACT = (
+    Path(__file__).resolve().parents[1]
+    / "data/corpus/sources/nz/statute/2026-06-16-rulespec-nz-pco-r2026-12-23-history-notes"
+    / "act/public/2018/0032/wholeof.xml"
+)
+BENEFIT_TABLES = [
+    f"LMS{number}" for number in (118447, 118449, 118450, *range(118453, 118459), 118466, 118467)
+]
+
+
+@pytest.mark.timeout(600)
+@pytest.mark.skipif(not STORED_ACT.is_file(), reason="this checkout doesn't hold the Act")
+def test_the_benefit_rate_tables_of_the_stored_act(tmp_path: Path) -> None:
+    (report,) = extract_nz_legislation(
+        CorpusArtifactStore(tmp_path / "out"),
+        version="2026-06-16",
+        source_xmls=[STORED_ACT],
+        table_clauses=BENEFIT_TABLES,
+    ).class_reports
+    rows = [json.loads(line) for line in report.provisions_path.read_text("utf-8").splitlines()]
+    whole = {row["citation_path"]: row for row in rows}
+    printed: dict[str, list[str]] = {}
+    numbers: dict[str, list[str]] = {}
+    for row in rows:
+        if table := row["identifiers"].get(NZ_TABLE_ROW):
+            number = row["citation_label"].rsplit(" ", 1)[-1]
+            numbers.setdefault(table, []).append(number)
+            printed.setdefault(table, []).extend([row["heading"] or "", number, row["body"]])
+            notes = {note["text"] for note in row["metadata"][NOTES]}
+            assert notes <= {note["text"] for note in whole[table]["metadata"][NOTES]}
+    assert {path.rsplit("/", 1)[-1].upper() for path in printed} == set(BENEFIT_TABLES)
+    for table, texts in printed.items():
+        joined, body = (
+            "".join(text.replace("|", "").split())
+            for text in ("".join(texts), whole[table]["body"])
+        )
+        assert joined == body, table
+    (part_7,) = (held for table, held in numbers.items() if table.endswith("/lms118453"))
+    assert part_7 == [str(number) for number in range(1, 9)]
+
+
 def test_the_clauses_hold_the_whole_table_once(tmp_path: Path) -> None:
     rows, _ = _extract(tmp_path, _act(), "T1", "T2")
     for table in ("1/clause/t1", "2/clause/t2"):
