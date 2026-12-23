@@ -86,6 +86,21 @@ _NOTES_HEADING_RE = re.compile(
     r"Case Notes|Rules of Court|Rules|COMMENTARY)\s*$",
     re.I,
 )
+# A name that ends with the status, as in "Day Care Center--Repealed". Captions are in
+# sentence case, so in "Laws repealed" the word belongs to the caption.
+_STATUS_LABEL_RE = re.compile(r"\W(?:Repealed|REPEALED|Renumbered|RENUMBERED)$")
+# Nothing but a notice: "REPEALED", "and 235-110.45 REPEALED", "Renumbered as \u00a7235-20" or
+# "Section repealed. L 1998, c 11, \u00a72." Beside the status there are only section numbers,
+# session laws, dates and the words that join them.
+_NUMBER_WORD = r"(?=\w*\d)\w+"
+_STATUS_NOTICE_RE = re.compile(
+    rf"(?:\W|\b(?:old|to|through|and|{_NUMBER_WORD})\b)*"
+    r"(?:section\s+)?\b(?:repealed|renumbered)\b"
+    r"(?:\W|\b(?:repealed|renumbered|effective|as|by|to|through|and|on|of|pt|am|sp|[a-z]"
+    r"|(?:sections?|chapter|act|january|february|march|april|may|june|july|august|september"
+    rf"|october|november|december)(?=\W+\d)|{_NUMBER_WORD})\b)*",
+    re.I,
+)
 
 
 @dataclass(frozen=True)
@@ -837,8 +852,7 @@ def parse_hawaii_section_page(
     heading = found.heading
     part_heading = _part_heading_before(paragraphs[: found.index])
     body, source_history, source_notes = _read_section_text(own_paragraphs, found)
-    status = _section_status(heading, body, source_history, source_notes)
-    # An old notice above the heading is history. It says nothing about the status.
+    status = _section_status(heading, body)
     source_history = old_notices + source_history
     references_to = tuple(
         _extract_references("\n".join([heading, body or "", *source_notes]))
@@ -1639,18 +1653,20 @@ def _strip_leading_zeroes(value: str) -> str:
     return str(int(value)) if value.isdigit() else value.lstrip("0") or "0"
 
 
-def _section_status(
-    heading: str,
-    body: str | None,
-    history: list[str],
-    notes: list[str],
-) -> str | None:
-    text = "\n".join([heading, body or "", *history, *notes])
-    if re.search(r"\bRepealed\b", text, re.I):
-        return "repealed"
-    if re.search(r"\bRenumbered\b", text, re.I):
-        return "renumbered"
-    return None
+def _section_status(heading: str, body: str | None) -> str | None:
+    """Read a section's status from its heading, or from a body that is only a notice.
+
+    Other law text, the history and the notes can mention a repeal without saying
+    anything about the section itself, and so can a caption such as "Laws repealed".
+    """
+    notice = (
+        _STATUS_LABEL_RE.search(heading)
+        or _STATUS_NOTICE_RE.fullmatch(heading)
+        or _STATUS_NOTICE_RE.fullmatch(body or "")
+    )
+    if notice is None:
+        return None
+    return "repealed" if "repealed" in notice[0].lower() else "renumbered"
 
 
 def _status_from_heading(heading: str) -> str | None:
