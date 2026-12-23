@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "nz",
+  "document_class": "statute",
+  "version": "2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes",
+  "files": [
+    {"path": "data/corpus/coverage/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes.json", "sha256": "5a25ebc06f031b7e53ca8c3b08fadabc3a954360c0a8992565d82d14a53184e5", "size": 354},
+    {"path": "data/corpus/inventory/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes.json", "sha256": "e5a6895740dc10c7932117cb077450f533c1b64a3949a6614ebe377b34b6389b", "size": 411108},
+    {"path": "data/corpus/provisions/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes.jsonl", "sha256": "c7b948f3bf7be3d0b4696a8b7d199a5fda406b88347470735918932ac4b0cc9b", "size": 1409513},
+    {"path": "data/corpus/sources/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes/act/public/2014/56/act_public_2014_56_en_2022-11-26.xml", "sha256": "11a003fc89b6c7b9d7e165e86e3c70efb11fe8bc4b7cd43721100eff77a99999", "size": 881770},
+    {"path": "data/corpus/sources/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes/act/public/2025/26/act_public_2025_26_en_2026-03-31.xml", "sha256": "b0d564ac7b24cbfa7bb1a5d86df005cb285d0be74afe3b5fe5aa09cf40dd7f57", "size": 70059},
+    {"path": "data/corpus/sources/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes/act/public/2025/27/act_public_2025_27_en_2025-05-29.xml", "sha256": "bf09086ddf3383058477555f1b9aef426602d3af6560d95a29dbdcd8af789146", "size": 71075}
+  ]
+}

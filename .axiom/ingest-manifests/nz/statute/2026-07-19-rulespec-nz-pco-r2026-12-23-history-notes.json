@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes.json",
+      "sha256": "5a25ebc06f031b7e53ca8c3b08fadabc3a954360c0a8992565d82d14a53184e5"
+    },
+    {
+      "path": "data/corpus/inventory/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes.json",
+      "sha256": "e5a6895740dc10c7932117cb077450f533c1b64a3949a6614ebe377b34b6389b"
+    },
+    {
+      "path": "data/corpus/provisions/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes.jsonl",
+      "sha256": "c7b948f3bf7be3d0b4696a8b7d199a5fda406b88347470735918932ac4b0cc9b"
+    },
+    {
+      "path": "data/corpus/sources/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes/act/public/2014/56/act_public_2014_56_en_2022-11-26.xml",
+      "sha256": "11a003fc89b6c7b9d7e165e86e3c70efb11fe8bc4b7cd43721100eff77a99999"
+    },
+    {
+      "path": "data/corpus/sources/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes/act/public/2025/26/act_public_2025_26_en_2026-03-31.xml",
+      "sha256": "b0d564ac7b24cbfa7bb1a5d86df005cb285d0be74afe3b5fe5aa09cf40dd7f57"
+    },
+    {
+      "path": "data/corpus/sources/nz/statute/2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes/act/public/2025/27/act_public_2025_27_en_2025-05-29.xml",
+      "sha256": "bf09086ddf3383058477555f1b9aef426602d3af6560d95a29dbdcd8af789146"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2da18ea2fa5ebf009881b208a085790888bf78e5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.nz_history_notes_successors --scope statute/2026-07-19-rulespec-nz-pco"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 463,
+    "missing_count": 0,
+    "provision_count": 463,
+    "source_count": 463
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T05:43:42.188564+00:00",
+  "jurisdiction": "nz",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "fBiSbzo7e4GEqjIOEtCYfrea7/Rk/7Tc1MY9owqbB0VnuVv3O3MMbDVMbOMc4bdKN1w6xspYyMJjHRlHO1oWAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-19-rulespec-nz-pco-r2026-12-23-history-notes"
+}
