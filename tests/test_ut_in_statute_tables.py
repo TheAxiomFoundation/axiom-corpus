@@ -39,6 +39,14 @@ def test_utah_table_has_a_line_for_each_row(tag: str) -> None:
     ]
 
 
+def test_utah_text_around_a_table_keeps_its_place() -> None:
+    section = ET.fromstring(
+        f'<section number="1-1-1"><format>Before.{TABLE.format("table")}After.</format></section>'
+    )
+    lines = (utah._section_body(section, "1-1-1") or "").split("\n")
+    assert lines == ["Before.", "| Age | Fee", "| 12 or more | $5", "After."]
+
+
 def test_indiana_table_has_a_line_for_each_row() -> None:
     html = (
         '<div class="section" id="6-1-1-1"></div><p>The rates are:</p>'
@@ -47,7 +55,7 @@ def test_indiana_table_has_a_line_for_each_row() -> None:
     )
     heading = BeautifulSoup(html, "lxml").find(id="6-1-1-1")
     lines, *_ = indiana._section_content(heading)
-    assert lines == ["The rates are:", "1st | | 75%", "2nd | | 50%", "As added by P.L.1."]
+    assert lines == ["The rates are:", "1st |  | 75%", "2nd |  | 50%", "As added by P.L.1."]
 
 
 def _rows(state: str, version: str) -> list[dict[str, Any]]:

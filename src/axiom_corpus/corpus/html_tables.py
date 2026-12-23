@@ -56,22 +56,33 @@ def html_table_lines(
 
 def _outside_cells(node: Tag, *, rows: tuple[str, ...], cells: tuple[str, ...]) -> list[str]:
     """Return the text of ``node`` that stands in no cell: a caption, a title, loose text."""
-    lines = [""]
+    lines: list[str] = []
+    loose: list[str] = []
+
+    def end_loose() -> None:
+        lines.append(" ".join(" ".join(loose).replace("\u200b", "").split()))
+        loose.clear()
+
     for child in node.children:
         if isinstance(child, Tag):
             if child.name == "table":
-                lines += [*html_table_lines(child, rows=rows, cells=cells), ""]
+                end_loose()
+                # Finished rows: the spaces of an empty cell stay.
+                lines += html_table_lines(child, rows=rows, cells=cells)
             elif child.name in cells:
-                lines.append("")
+                end_loose()
             elif child.name in rows or child.find([*cells, "table"]):
-                lines += [*_outside_cells(child, rows=rows, cells=cells), ""]
+                end_loose()
+                lines += _outside_cells(child, rows=rows, cells=cells)
             elif child.name in ("caption", "title", "p"):
-                lines += [_text(child), ""]
+                end_loose()
+                lines.append(_text(child))
             else:
-                lines[-1] += f" {_text(child)}"
+                loose.append(_text(child))
         elif type(child) is NavigableString:
-            lines[-1] += f" {child}"
-    return [clean for line in lines if (clean := " ".join(line.replace("\u200b", "").split()))]
+            loose.append(str(child))
+    end_loose()
+    return [line for line in lines if line]
 
 
 def _text(tag: Tag) -> str:

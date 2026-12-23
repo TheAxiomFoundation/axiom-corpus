@@ -636,7 +636,11 @@ def _text_lines(element: ET.Element) -> list[str]:
                 parts.append(child.tail)
             continue
         if tag in _TABLE_TAGS or any(_local_name(node.tag) in _TABLE_TAGS for node in child.iter()):
-            lines += [_clean_text(" ".join(parts)), *_table_lines(child)]
+            is_table = tag != "format" and tag in _TABLE_TAGS
+            is_table = is_table or any(_local_name(node.tag) == "row" for node in child)
+            # Text around a table in a ``format`` keeps its place before or after it.
+            inner = _table_lines(child) if is_table else _text_lines(child)
+            lines += [_clean_text(" ".join(parts)), *inner]
             parts = []
         elif tag == "tab":
             parts.append(" ")
@@ -649,7 +653,7 @@ def _text_lines(element: ET.Element) -> list[str]:
 
 
 def _table_lines(element: ET.Element) -> list[str]:
-    """The rows of the table in ``element``, which can be a ``format`` around it."""
+    """The rows of a table, which can be a ``format`` with rows of its own."""
     markup = BeautifulSoup("<table/>", "xml")
     table = markup.table
     assert table is not None
