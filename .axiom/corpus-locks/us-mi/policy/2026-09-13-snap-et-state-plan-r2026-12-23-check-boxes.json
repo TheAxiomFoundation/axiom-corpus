@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "48b913dc2088395bd502df29fd759f8290150cd91a9b33e2b075cefd538ca49c", "size": 357},
+    {"path": "data/corpus/inventory/us-mi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "49f10d2b53ff768b7636994d3e28513c50c23f2c581b240d7ae37e18c7672d48", "size": 322457},
+    {"path": "data/corpus/provisions/us-mi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "ddd1179aabbdff73ff9e572e8caf5e9d9cdff04519053048a127de4bc1ed9d8c", "size": 594188},
+    {"path": "data/corpus/sources/us-mi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/mi-snap-et-state-plan-ffy2026.pdf", "sha256": "b9257f3a5cdca3a36885ddc78681c3cc76a1ab7e3cfe7af8ca592b038c288493", "size": 2745448}
+  ]
+}
