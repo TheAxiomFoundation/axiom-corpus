@@ -3,8 +3,8 @@
 
 The Maryland SNAP manual (Word files) and the Utah Medicaid and CHIP manuals (HTML) print
 many rules with a heading style. The readers gave a heading that another heading follows no
-row, so that text was lost. ``docx_keep_bare_headings`` and ``html_keep_bare_headings`` put
-it before the body of the next block.
+row, so that text was lost. ``docx_keep_bare_headings`` and ``html_keep_bare_headings`` keep
+it in the section that its heading level gives.
 
 Each successor holds the same rows and the same retained files as its predecessor: nothing
 is downloaded. Only bodies change, and only by added text. For every file of these formats
