@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/statute/2026-12-23-ui-followup-statute-us-ca-title-uic.json",
+      "sha256": "05ac838615e9a2f200600d8331b60441b3bdcf45306d28282747fcc78943f836"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/statute/2026-12-23-ui-followup-statute-us-ca-title-uic.json",
+      "sha256": "314cb01794f08eb74bbdb3db7be8e4e1746f3bf452e1f83cb818ae8f5643c8fe"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/statute/2026-12-23-ui-followup-statute-us-ca-title-uic.jsonl",
+      "sha256": "c312e74bf73d69448a4ee41a60eefb922639df6be7706d512e256de39653e30c"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-23-ui-followup-statute-us-ca-title-uic/california-leginfo-bulk/pubinfo_2025.zip",
+      "sha256": "2b443092fc6ad7fbee78d694dd885ec9a44337ebc2b9557980c8846d27978f2c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a2788964b0e27d051fbe5b6a45645b141deb19f5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_ui_followup_statutes"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1271,
+    "missing_count": 0,
+    "provision_count": 1271,
+    "source_count": 1271
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T19:49:03.219199+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "/bpshuNnv6EKRKECUto8dBSlbDFQF5Nq1Ni4lPcCGsMY98v4wZa0UJEltgmZkhpFRiRwAHSsADFuVSe/leVvDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-ui-followup-statute-us-ca-title-uic"
+}

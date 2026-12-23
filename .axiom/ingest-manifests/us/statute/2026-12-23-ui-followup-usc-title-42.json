@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-23-ui-followup-usc-title-42.json",
+      "sha256": "dc47fc91d841b61859c141b9293c3a63ce094d74123f1b92992af17b2bcb4a95"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-23-ui-followup-usc-title-42.json",
+      "sha256": "00662fb2fb20f02381011b35b76af27b72ef3173a551111b5137006cce692399"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-23-ui-followup-usc-title-42.jsonl",
+      "sha256": "94e2832b4aa02048adbafca8f874e7d32372f25fa6ee5de8a8569df37973d0d4"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-23-ui-followup-usc-title-42/olrc/xml_usc42@119-154.zip",
+      "sha256": "0727cf35d5ef5f6520b1c15f3bdb70c9feb9b17eb12f37b36be67c566948423f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a2788964b0e27d051fbe5b6a45645b141deb19f5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_ui_followup_statutes"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 286,
+    "missing_count": 0,
+    "provision_count": 286,
+    "source_count": 286
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T19:48:30.400896+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "SnRPd7RoRHM2Qd1SnYEuBy7vDSC90L/Wfwrw3MnT/c4UyWTIk2InIu5nRid0KmsUwnU1uHWM6kuAqUkFsphXAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-ui-followup-usc-title-42"
+}

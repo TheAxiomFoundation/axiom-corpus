@@ -5,6 +5,7 @@ from xml.sax.saxutils import escape
 import pytest
 import requests
 
+from axiom_corpus.corpus import states
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.cli import main
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
@@ -819,6 +820,42 @@ def test_extract_texas_tcas_writes_state_records(tmp_path):
     assert "Code Construction Act" in records[-1].body
 
 
+def test_extract_texas_tcas_keeps_the_rows_of_a_table(tmp_path):
+    source_dir = tmp_path / "texas"
+    _write_texas_fixture(source_dir)
+    page = next((source_dir / "html/TX/htm").glob("*.htm"))
+    html = page.read_text()
+    cut = html.rindex("</p>") + len("</p>")
+    table = "<table><tr><th></th></tr><tr><td>1.00</td><td></td><td><p>0.10</p></td></tr></table>"
+    page.write_text(html[:cut] + table + "<p>the rate is:</p>" + html[cut:])
+
+    report = extract_texas_tcas(
+        CorpusArtifactStore(tmp_path / "corpus"), version="2026-05-01", source_dir=source_dir
+    )
+
+    body = load_provisions(report.provisions_path)[-1].body or ""
+    assert body.splitlines()[-2:] == ["1.00 |  | 0.10", "the rate is:"]
+
+
+def test_extract_texas_tcas_names_the_scope_of_one_code_in_lower_case(tmp_path):
+    source_dir = tmp_path / "texas"
+    _write_texas_fixture(source_dir)
+
+    report = extract_texas_tcas(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_dir=source_dir,
+        only_title="TX",
+    )
+
+    assert report.coverage.complete
+    assert report.section_count == 2
+    assert report.provisions_path.stem == "2026-05-01-us-tx-title-tx"
+    assert {record.version for record in load_provisions(report.provisions_path)} == {
+        "2026-05-01-us-tx-title-tx"
+    }
+
+
 def test_extract_ohio_revised_code_writes_state_records(tmp_path):
     source_dir = tmp_path / "ohio"
     _write_ohio_fixture(source_dir)
@@ -1191,6 +1228,8 @@ def test_extract_california_codes_bulk_writes_state_records(tmp_path):
     assert report.section_count == 1
     assert report.skipped_source_count == 1
     inventory = load_source_inventory(report.inventory_path)
+    # A lock refuses a scope name with upper-case letters.
+    assert report.provisions_path.stem == "2026-05-01-us-ca-title-rtc"
     records = load_provisions(report.provisions_path)
     assert [record.citation_path for record in records] == [
         "us-ca/statute/rtc",
@@ -1208,6 +1247,156 @@ def test_extract_california_codes_bulk_writes_state_records(tmp_path):
     assert records[-1].source_as_of == "2026-04-26"
     assert records[-1].metadata["references_to"] == ["us-ca/statute/rtc/17053"]
     assert "A credit is allowed" in (records[-1].body or "")
+
+
+def _california_bulk_with_versions(path, *versions):
+    """Replace the section table with several active versions of RTC 17052."""
+    _write_california_bulk_fixture(path)
+    with zipfile.ZipFile(path) as archive:
+        members = {name: archive.read(name) for name in archive.namelist()}
+    members["LAW_SECTION_TBL.dat"] = "".join(
+        "\t".join(
+            [str(index), "RTC", "17052.", "2025", "772", act_section, "2026-01-01", "1001"]
+            + ["2", "10", "10.2", "3", "2", history, f"v{index}.xml", "Y", "", ""]
+        )
+        + "\n"
+        for index, (act_section, history) in enumerate(versions, start=1)
+    ).encode()
+    for index in range(1, len(versions) + 1):
+        members[f"v{index}.xml"] = SAMPLE_CALIFORNIA_SECTION_XML.replace(
+            "A credit is allowed", f"Version {index}. A credit is allowed"
+        ).encode()
+    with zipfile.ZipFile(path, "w") as archive:
+        for name, data in members.items():
+            archive.writestr(name, data)
+
+
+def test_california_bulk_gives_each_concurrent_version_its_own_path(tmp_path):
+    source_zip = tmp_path / "pubinfo_2025.zip"
+    # The later version stands first in the table, as UIC 3303 does.
+    _california_bulk_with_versions(
+        source_zip,
+        ("6", "Added by Stats. 2025, Ch. 772, Sec. 6. Operative July 1, 2028, by its own provisions."),
+        ("5", "Amended by Stats. 2025, Ch. 772, Sec. 5. Repealed as of July 1, 2028, by its own provisions."),
+    )
+
+    report = extract_california_codes_bulk(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_zip=source_zip,
+        only_title="RTC",
+    )
+
+    assert report.coverage.complete
+    assert not report.errors
+    sections = {
+        record.citation_path: record
+        for record in load_provisions(report.provisions_path)
+        if record.kind == "section"
+    }
+    later = "us-ca/statute/rtc/17052--operative-2028-07-01"
+    current = "us-ca/statute/rtc/17052--repealed-2028-07-01"
+    assert set(sections) == {later, current}
+    assert "Version 1." in (sections[later].body or "")
+    assert "Version 2." in (sections[current].body or "")
+    for record in sections.values():
+        assert record.metadata["canonical_citation_path"] == "us-ca/statute/rtc/17052"
+        assert record.metadata["variant_citation_paths"] == [later, current]
+        assert "op_section=" in record.source_url
+
+
+def test_california_bulk_names_versions_with_one_date_by_their_act(tmp_path):
+    source_zip = tmp_path / "pubinfo_2025.zip"
+    note = "Operative July 1, 2028, by its own provisions."
+    _california_bulk_with_versions(source_zip, ("5", note), ("6", note), ("7", "Repealed as of July 1, 2028."))
+
+    report = extract_california_codes_bulk(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_zip=source_zip,
+        only_title="RTC",
+    )
+
+    assert not report.errors
+    assert {
+        record.citation_path.split("--")[1]
+        for record in load_provisions(report.provisions_path)
+        if record.kind == "section"
+    } == {"stats-2025-ch-772-sec-5", "stats-2025-ch-772-sec-6", "repealed-2028-07-01"}
+
+
+def test_california_bulk_body_prints_a_fraction_with_its_slash():
+    fraction = (
+        "<f:Fraction><f:Numerator>{}</f:Numerator><f:Denominator>{}</f:Denominator></f:Fraction>"
+    )
+    _, body = states._california_section_heading_body(
+        f'<c xmlns:f="urn:caml"><p>the rate shall be{fraction.format(1, 40)}th, and 1 '
+        f"{fraction.format(2, 3)} percent.</p></c>".encode(),
+        section="515",
+    )
+
+    assert body == "the rate shall be 1/40 th, and 1 2/3 percent."
+
+
+def test_california_bulk_leaves_versions_without_a_name_as_a_gap(tmp_path):
+    source_zip = tmp_path / "pubinfo_2025.zip"
+    _california_bulk_with_versions(
+        source_zip, ("5", "Operative February 31, 2028, by its own provisions."), ("6", "Amended.")
+    )
+
+    report = extract_california_codes_bulk(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_zip=source_zip,
+        only_title="RTC",
+    )
+
+    assert report.section_count == 0
+    assert not report.coverage.complete
+    assert report.coverage.missing_from_provisions == ("us-ca/statute/rtc/17052",)
+    assert len(report.errors) == 1 and "impossible" in report.errors[0]
+
+
+def test_california_bulk_body_keeps_repeats_tables_and_loose_text():
+    table = (
+        "<table><caption>Rates</caption><tbody><tr><td><p>A</p></td><td/><td>B</td></tr>"
+        "<tr><td>1</td><td></td><td>2</td></tr><tr><td/><td/></tr></tbody></table>"
+    )
+    heading, body = states._california_section_heading_body(
+        f"<c><p>(a) Claims<br/>before 2003:</p>{table}loose <i>text</i> here"
+        f"<p>(b) Claims after:</p>{table}<p>(1) Discharged.</p><p>(1) Discharged.</p></c>".encode(),
+        section="1280",
+    )
+
+    assert heading is None
+    assert (body or "").splitlines() == [
+        "(a) Claims before 2003:",
+        "Rates",
+        "A |  | B",
+        "1 |  | 2",
+        "loose text here",
+        "(b) Claims after:",
+        "Rates",
+        "A |  | B",
+        "1 |  | 2",
+        "(1) Discharged.",
+        "(1) Discharged.",
+    ]
+
+
+def test_california_bulk_reports_a_version_that_the_table_holds_twice(tmp_path):
+    source_zip = tmp_path / "pubinfo_2025.zip"
+    _california_bulk_with_versions(source_zip, ("5", "Amended."), ("5", "Amended."))
+
+    report = extract_california_codes_bulk(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_zip=source_zip,
+        only_title="RTC",
+    )
+
+    assert report.section_count == 1
+    assert len(report.errors) == 1 and "twice" in report.errors[0]
 
 
 def test_extract_california_code_sections_writes_selected_leginfo_records(tmp_path):
