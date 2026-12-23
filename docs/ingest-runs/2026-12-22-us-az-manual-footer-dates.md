@@ -51,6 +51,9 @@ date. 35 rows of 19 pages without the line get nothing.
 Each adds `-r2026-12-22-footer-dates` to its predecessor. A release takes a successor
 in place of its predecessor, never both.
 
+The lineage is in the coverage report (`successor_of_version`), not in the rows: a new key
+in a row would refuse the signed units of each encoded rule that cites it.
+
 ## Checks
 
 - Every date equals the line in the saved HTML page.
