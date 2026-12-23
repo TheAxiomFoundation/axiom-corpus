@@ -242,6 +242,7 @@ and 14 for a label. The rows hold these marks:
 | Row | How its body is built |
 | --- | --- |
 | Section, regulation or clause, schedule clauses included | The provision's `prov.body`. A provision without one has the body `""` and an empty list. |
+| Clause that a table prints as rows (`docs/nz-table-clauses.md`) | The clause's own table rows, one line each, without the clause number. |
 | Schedule, part, subpart and head | The paragraphs and tables the node holds directly, one after the other. An element around such a paragraph is marked whole. |
 | Schedule definition outside any provision | The definition on one line. This body keeps struck-out words, as it did before. |
 
