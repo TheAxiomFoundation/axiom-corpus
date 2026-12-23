@@ -26,5 +26,5 @@ All four passages that the module quotes stand in the new body.
 ## Known limits, not changed here
 
 - `…/57-38-01.28/page-N` is a page of the chapter, not of this section. Use the section rows for all other sections.
-- In the other scope 19 sections have a title of two lines, and the second line stands at the start of the body
+- In the other scope 22 sections have a title of two lines, and the second line stands at the start of the body
   (§ 57-38-01.14 starts with "transfer."). The words are there; only the place is wrong.
