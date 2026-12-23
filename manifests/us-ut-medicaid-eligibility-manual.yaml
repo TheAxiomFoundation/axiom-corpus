@@ -11,6 +11,7 @@ documents:
   citation_path: us-ut/manual/dhhs/medicaid/whats-new
   extraction: &id001
     html_content_selector: body
+    html_keep_bare_headings: true
     html_drop_selectors:
     - '#rh-topic-header'
     - '#rh-topic-header-shadow'

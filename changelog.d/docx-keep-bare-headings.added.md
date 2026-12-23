@@ -1,0 +1,1 @@
+`docx_keep_bare_headings: true` keeps a heading of a Word file that another heading follows. The Maryland SNAP manual and the Utah Medicaid and CHIP manuals have the rule text back that their publishers format as headings.

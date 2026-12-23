@@ -3079,6 +3079,15 @@ def _extract_labeled_pdf_section_blocks(
 def _extract_docx_blocks(
     content: bytes, *, extraction: dict[str, Any] | None
 ) -> tuple[_DocumentBlock, ...]:
+    """Read a DOCX file: one block for each heading with text below it.
+
+    A heading that another heading follows starts no block, so its text is in no row.
+    ``docx_keep_bare_headings: true`` puts such a heading before the body of the next
+    block, or after the last body at the end of the file. Block numbers do not change.
+    """
+    keep_bare_headings = bool((extraction or {}).get("docx_keep_bare_headings"))
+    if keep_bare_headings and (extraction or {}).get("segmentation"):
+        raise ValueError("docx_keep_bare_headings works only without a segmentation")
     if (extraction or {}).get("segmentation") == "styled_labeled_sections":
         return _extract_styled_labeled_docx_section_blocks(
             content,
@@ -3099,11 +3108,14 @@ def _extract_docx_blocks(
     blocks: list[_DocumentBlock] = []
     heading: str | None = None
     parts: list[str] = []
+    bare_headings: list[str] = []
 
     def flush() -> None:
-        nonlocal parts
+        nonlocal parts, bare_headings
         body_text = _normalize_text("\n\n".join(parts))
         if body_text:
+            body_text = "\n\n".join([*bare_headings, body_text])
+            bare_headings = []
             blocks.append(
                 _DocumentBlock(
                     kind="block",
@@ -3113,6 +3125,8 @@ def _extract_docx_blocks(
                     metadata={},
                 )
             )
+        elif keep_bare_headings and heading is not None:
+            bare_headings.append(heading)
         parts = []
 
     for child in body:
@@ -3130,6 +3144,10 @@ def _extract_docx_blocks(
             if table_text:
                 parts.append(table_text)
     flush()
+    if bare_headings and blocks:
+        blocks[-1] = replace(
+            blocks[-1], body="\n\n".join([str(blocks[-1].body), *bare_headings])
+        )
     return tuple(blocks)
 
 

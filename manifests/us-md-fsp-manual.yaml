@@ -9,6 +9,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -54,6 +56,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -99,6 +103,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -122,6 +128,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -145,6 +153,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -190,6 +200,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -213,6 +225,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -236,6 +250,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -259,6 +275,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -282,6 +300,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2024-09-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -351,6 +371,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -374,6 +396,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -441,6 +465,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -464,6 +490,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -509,6 +537,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -532,6 +562,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -578,6 +610,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -601,6 +635,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -623,6 +659,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -669,6 +707,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -715,6 +755,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -783,6 +825,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -806,6 +850,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -829,6 +875,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-02-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -852,6 +900,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -875,6 +925,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -898,6 +950,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -921,6 +975,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -944,6 +1000,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -967,6 +1025,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -1013,6 +1073,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -1036,6 +1098,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -1059,6 +1123,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -1082,6 +1148,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
@@ -1150,6 +1218,8 @@ documents:
   source_format: docx
   source_as_of: '2026-07-17'
   expression_date: '2023-07-01'
+  extraction:
+    docx_keep_bare_headings: true
   metadata:
     expression_date_precision: month
     expression_date_normalization: first_day_of_month
