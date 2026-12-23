@@ -10,7 +10,7 @@
     },
     {
       "path": "data/corpus/provisions/nz/statute/2026-06-16-rulespec-nz-pco-r2026-12-23-history-notes.jsonl",
-      "sha256": "9549f01beaae427c493f1de24ee408d350172b47c7bedf1026d8c94d82af4989"
+      "sha256": "387b09dbb7eaecbc254597aa957806b7a196b1297ea0f446cf099aad16b75985"
     },
     {
       "path": "data/corpus/sources/nz/statute/2026-06-16-rulespec-nz-pco-r2026-12-23-history-notes/act/public/1955/0092/wholeof.xml",
@@ -94,7 +94,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "2da18ea2fa5ebf009881b208a085790888bf78e5",
+    "commit": "4c2e9ec85795421e5c3e35d62f3138b4c195bdd8",
     "dirty_tracked": false,
     "root": "."
   },
@@ -111,14 +111,14 @@
     "source_count": 9519
   },
   "document_class": "statute",
-  "generated_at": "2026-12-23T05:43:46.084381+00:00",
+  "generated_at": "2026-12-23T07:02:51.100494+00:00",
   "jurisdiction": "nz",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "UIUuxWj14AWSc8jJoEqicXGfSNfjuvhuBMQf1skwcce/6SNXhrsUT+DGVwGqHQKtAWhChRiY8qJjCnlvzUkCBQ=="
+    "value": "n7V1+wG01eFO4JLybQJikfbUkQTxBI6nT+usWTzeTT8xu0O8MSwpJtAt+88SUTFx1UrHJAGMTDg6Ni9AtCpTAA=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-06-16-rulespec-nz-pco-r2026-12-23-history-notes"
