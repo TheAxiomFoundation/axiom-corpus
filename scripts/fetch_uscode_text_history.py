@@ -2,7 +2,8 @@
 """Record in which annual US Code editions the text of each provision stood.
 
 Reads one chapter from each annual edition of the US Code that the Government
-Publishing Office serves as HTML. The output holds dates, URLs, laws and digests,
+Publishing Office serves as HTML, and each law that entered a source credit of the
+chapter after the oldest edition. The output holds dates, URLs, laws and digests,
 no source text. ``scripts/repro/uscode_text_unchanged_since.py`` reads it.
 
     uv run python scripts/fetch_uscode_text_history.py --title 7 --chapter 51 \\
@@ -23,16 +24,23 @@ import time
 import urllib.request
 from pathlib import Path
 
-from axiom_corpus.corpus.uscode_text_history import Edition, build_history, read_edition
+from axiom_corpus.corpus.uscode_effective_dates import law_record
+from axiom_corpus.corpus.uscode_text_history import (
+    Edition,
+    build_history,
+    laws_to_read,
+    read_edition,
+)
 
 EDITION_URL = (
     "https://www.govinfo.gov/content/pkg/USCODE-{year}-title{title}/html/"
     "USCODE-{year}-title{title}-chap{chapter}.htm"
 )
+LAW_URL = "https://www.govinfo.gov/content/pkg/{package}/html/{package}.htm"
 USER_AGENT = "axiom-corpus/1.0"
 
 
-def fetch_edition(url: str, page: Path | None, *, delay: float) -> bytes:
+def fetch_page(url: str, page: Path | None, *, delay: float) -> bytes:
     if page is not None and page.exists():
         return page.read_bytes()
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
@@ -64,18 +72,32 @@ def main(argv: list[str] | None = None) -> int:
         page = args.page_cache / f"{year}.htm" if args.page_cache else None
         editions.append(
             read_edition(
-                fetch_edition(url, page, delay=args.delay),
+                fetch_page(url, page, delay=args.delay),
                 title=args.title,
                 year=str(year),
                 url=url,
                 retrieved=today,
             )
         )
-    history = build_history(title=args.title, chapter=args.chapter, editions=editions)
+    laws = []
+    for number, cited in laws_to_read(editions).items():
+        package = "PLAW-{}publ{}".format(*number.split("-"))
+        url = LAW_URL.format(package=package)
+        page = args.page_cache / f"{package}.htm" if args.page_cache else None
+        content = fetch_page(url, page, delay=args.delay)
+        laws.append(law_record(number, content, cited, url=url, retrieved=today))
+    history = build_history(title=args.title, chapter=args.chapter, editions=editions, laws=laws)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(history, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8"
     )
+    for law in laws:
+        found = [item["statements"] for item in law["sections"].values()]
+        print(
+            f"Public Law {law['public_law']}: {len(found)} sections, {sum(map(len, found))} "
+            f"statements in them, {len(law['general_statements'])} general statements",
+            file=sys.stderr,
+        )
     for edition in editions:
         print(
             f"{edition.year}: current through {edition.current_through}, "

@@ -29,6 +29,10 @@ current through.
 `sources/uscode-text-history/title-7-chapter-51.json` keeps dates, URLs, laws and
 digests, no source text. The successor holds a copy.
 
+Also read: the nine laws that entered a source credit of the chapter after
+2018-01-12, as <https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm>
+and the same address for the others.
+
 ## Rules
 
 1. **Editions.** A row's date is the current-through day of the oldest edition in the
@@ -40,13 +44,19 @@ digests, no source text. The successor holds a copy.
    enactment day. These rows have their own `compared` value
    (`uscode_edition_…_and_enactment_day_of_its_only_new_law`), the hash of the credit
    and the law's number. If the credit gained no law, two or more, or cannot be read,
-   or if a note gives that year's amendment its own effective date, the row gets the
-   edition's day.
+   or if rule 5 is not settled, the row gets the edition's day.
 3. **After the last edition.** From 2026-01-23 to 2026-06-26 the proof is the credit:
    the row's own source file has the same text and the same credit as the 2025
    edition, so no law was added.
 4. **Left out:** footnotes and their marks, by the publisher's own markup, and soft
    hyphens. Everything else counts, captions and punctuation included.
+5. **Does a law apply later?** The Code prints an amendment from its enactment, also
+   when it applies later. `effective_date_check` says whether a law or a note states a
+   later day for the section: `none_later`, or `stated` with the day and its place.
+   For the laws it covers each section that the credit names and every provision on
+   when the law, or the title or division around that section, takes effect. For
+   older laws it covers the effective-date notes that the edition prints. If a
+   statement has no recorded finding, the row has no check.
 
 ## Result
 
@@ -59,6 +69,8 @@ digests, no source text. The successor holds a copy.
 | 2025-01-06 | 9 | editions |
 | 2025-07-04 | 28 | enactment day of Public Law 119-21 |
 | Not proved | 13 | |
+
+`effective_date_check` is `none_later` on all 810 dated rows.
 
 So 810 of the 823 rows with text (781 of 791 subsections and paragraphs, 29 of 32
 sections) are proved for January 2026.
@@ -73,6 +85,21 @@ sections) are proved for January 2026.
   another label. A moved paragraph starts again, also where its words are equal.
 - No credit gained more than one law in a year, and every change of a credit could
   be read.
+
+## The effective-date statements
+
+`sources/uscode-text-history/title-7-chapter-51-effective-date-review.json` has one
+finding for each of the 50 statements. **Claude Opus 5.6 read them, not a person.**
+
+- **Public Law 119-21:** sections 10101 to 10108 state no effective date outside the
+  text they put into the Act. Their later days are in that text and so in the rows,
+  for example "for fiscal year 2027" in 2025(a) and "beginning in fiscal year 2028" in
+  2013(a)(2).
+- **Public Law 118-5:** section 311(b) applies the change of 2015(o)(3) to applications
+  from 2023-09-01, before the first edition with that text (2024-01-03). It ends on
+  2030-10-01. Section 305 delays "this title" to 2024 and 2025; that title is on TANF.
+- **The other seven laws** state no later day for a section of the chapter.
+- **Notes for older laws:** the last day any of them states is 2015-07-01.
 
 ## Scope
 
@@ -95,13 +122,17 @@ successor in place of its predecessor, never both. The 35 rows of sections 1928 
   citation, a name of an act, a caption or a footnote.
 - The tests plant a changed word, a moved caption, a text that left and came back,
   two laws in one year, a law without its date, a credit that was rewritten, a
-  missing section, a missing year and an unknown label.
+  missing section, a missing year, an unknown label, a later effective day and a
+  statement without a finding.
 
 ## Limits
 
 - The field proves that the text stood. It is not an effective date. Where the text
   states its own later date, as the cost shares in 2013(a)(2) and 2025(a) do, that date
   is for the encoder to read.
+- `none_later` covers what the laws and notes say about the whole amendment. It does not
+  cover a day inside the row's own text. For laws from before 2018 it rests on the
+  notes that the editors of the Code chose to print.
 - The editions prove single days. A temporary amendment that began and ended between
   two editions would not show, but the credit would list its law.
 - Text older than 2018-01-12 has that date, because no older edition was read.

@@ -2,11 +2,26 @@ from __future__ import annotations
 
 import html
 import json
+from pathlib import Path
 from typing import Any
 
 import pytest
 
 from axiom_corpus.corpus.models import ProvisionRecord
+from axiom_corpus.corpus.uscode_effective_dates import (
+    NONE_LATER,
+    REVIEW_SCHEMA,
+    STATED,
+    CitedLaw,
+    EffectiveDateError,
+    cited_laws,
+    general_statements,
+    law_record,
+    note_records,
+    read_law,
+    section_statements,
+    text_sha256,
+)
 from axiom_corpus.corpus.uscode_text_history import (
     COMPARED_PARAGRAPH,
     COMPARED_SECTION,
@@ -17,6 +32,7 @@ from axiom_corpus.corpus.uscode_text_history import (
     USCodeTextError,
     build_history,
     edition_section,
+    laws_to_read,
     new_laws,
     normalize,
     read_edition,
@@ -67,7 +83,7 @@ def page(
         f"<!-- field-start:statute -->\n{blocks}<!-- field-end:statute -->"
         f'<!-- field-start:sourcecredit --><p class="source-credit">{credit}.)</p>'
         "<!-- field-end:sourcecredit -->"
-        f'<h4 class="note-head">{note}</h4></html>'
+        f'<h4 class="note-head">{note}</h4><p>Its text.</p></html>'
     ).encode()
 
 
@@ -81,9 +97,51 @@ def edition(year: int, *args: Any, **kwargs: Any) -> Any:
     )
 
 
-def field(editions: list[Any], unit: str = "a/1", current: SectionText | None = None) -> Any:
-    history = json.loads(json.dumps(build_history(title="7", chapter="51", editions=editions)))
-    return unchanged_since(history, current or editions[-1].sections["2013"], unit, as_of=AS_OF)
+def law_page(number: str, body: str = "") -> bytes:
+    """A law whose sections 1 to 10200 the credits of these tests can name."""
+    sections = "".join(
+        f"\nSEC. {name}. A CHANGE.\n\n    Section 4 is amended by adding ``(z) effective on May 1, 2030''.\n"
+        for name in ("2", "7", "10103", "10104")
+    )
+    return f"[Page]\nPublic Law {number}\n[[Page 1 STAT. 1]]\n{sections}{body}\n".encode()
+
+
+def history_of(editions: list[Any], bodies: dict[str, str] | None = None) -> dict[str, Any]:
+    laws = [
+        law_record(
+            number, law_page(number, (bodies or {}).get(number, "")), [], url="l", retrieved="d"
+        )
+        | {
+            "sections": {
+                name: {"sha256": name, "statements": []} for law in cited for name in law.sections
+            }
+        }
+        for number, cited in laws_to_read(editions).items()
+    ]
+    history = build_history(title="7", chapter="51", editions=editions, laws=laws)
+    out: dict[str, Any] = json.loads(json.dumps(history))
+    return out
+
+
+def review(*findings: dict[str, Any]) -> dict[str, Any]:
+    return {"schema": REVIEW_SCHEMA, "findings": list(findings)}
+
+
+def field(
+    editions: list[Any],
+    unit: str = "a/1",
+    current: SectionText | None = None,
+    *,
+    bodies: dict[str, str] | None = None,
+    findings: dict[str, Any] | None = None,
+) -> Any:
+    return unchanged_since(
+        history_of(editions, bodies),
+        current or editions[-1].sections["2013"],
+        unit,
+        as_of=AS_OF,
+        review=findings or review(),
+    )
 
 
 def test_text_equal_in_every_edition_stood_since_the_oldest() -> None:
@@ -96,6 +154,7 @@ def test_text_equal_in_every_edition_stood_since_the_oldest() -> None:
     assert value["compared_version"]["edition"] == "2022"
     assert value["compared_version"]["current_through"] == value["date"]
     assert value["change_list"]["sha256"] == editions[-1].sections["2013"].credit_sha256()
+    assert value["change_list"]["text_compared_through"] == "2026-01-05"
     assert "only_new_law" not in value["change_list"]
     assert field(editions, "")["compared"] == COMPARED_SECTION
 
@@ -125,7 +184,6 @@ def test_a_text_that_left_and_came_back_counts_from_its_return() -> None:
         ("", "2024-01-05"),
         (LAW_25, "2024-01-05"),
         (LAW_25 + LAW_25B, "2026-01-05"),
-        ("; Pub. L. 119–21, title I, July 4, 2025", "2026-01-05"),
         ("; June 4, 1975, ch. 3, 9 Stat. 1", "2026-01-05"),
     ],
 )
@@ -171,10 +229,8 @@ def test_a_new_text_with_one_new_law_starts_on_its_enactment_day() -> None:
     [
         (OLD, ""),
         (OLD + LAW_25 + LAW_25B, ""),
-        (OLD + "; Pub. L. 119–21, title I, July 4, 2025", ""),
         (OLD + LAW_20, ""),
         (OLD + LAW_25, "Effective Date of 2025 Amendment"),
-        (OLD + LAW_25, "Effective and Termination Dates of 2025 Amendment"),
     ],
 )
 def test_a_new_text_without_one_sure_law_has_only_the_editions_day(credit: str, note: str) -> None:
@@ -197,14 +253,17 @@ def test_no_date_if_our_section_is_not_the_newest_edition() -> None:
     assert field(editions, current=later_law) is None
     assert field(editions, "b/1", current=edition(2025, NEW).sections["2013"]) is None
     assert field(editions, "z") is None
-    history = build_history(title="7", chapter="51", editions=editions)
     section = editions[-1].sections["2013"]
-    assert unchanged_since(history, section, "a", as_of="2026-01-04") is None
+    history = history_of(editions)
+    assert unchanged_since(history, section, "a", as_of="2026-01-04", review=review()) is None
 
 
 def test_editions_must_be_consecutive_and_of_their_year() -> None:
     with pytest.raises(USCodeTextError, match="one per year"):
-        build_history(title="7", chapter="51", editions=[edition(2022), edition(2024)])
+        build_history(title="7", chapter="51", editions=[edition(2022), edition(2024)], laws=[])
+    with pytest.raises(USCodeTextError, match="the laws are not"):
+        changed = [edition(2024), edition(2025, credit=OLD + LAW_25)]
+        build_history(title="7", chapter="51", editions=changed, laws=[])
     with pytest.raises(USCodeTextError, match="current through"):
         read_edition(page(2023), title="7", year="2024", url="u", retrieved="d")
 
@@ -351,14 +410,14 @@ def row(unit: str, body: str, heading: str | None = None, **changes: Any) -> Pro
 
 
 def test_a_row_is_dated_only_if_it_is_what_its_source_holds() -> None:
-    history = build_history(title="7", chapter="51", editions=[edition(2024), edition(2025)])
+    history = history_of([edition(2024), edition(2025)])
     rows = [
         row("a/1", "apply; 1 1 So in original. and"),
         row("a/2/A", "be eligible;1 or"),
         row("a/2/B", "be exempted."),
         row("b/1", "The rule is simple.", "In general"),
     ]
-    dates = text_dates(rows, USLM.encode(), history, source_path="usc7.xml")
+    dates = text_dates(rows, USLM.encode(), history, review(), source_path="usc7.xml")
     assert {path.rsplit("2013/")[1]: bool(value) for path, value in dates.items()} == {
         "a/1": True,
         "a/2/A": True,
@@ -366,15 +425,171 @@ def test_a_row_is_dated_only_if_it_is_what_its_source_holds() -> None:
         "b/1": True,
     }
     renamed = [row("b/1", "The rule is simple.", "In other cases")]
-    assert text_dates(renamed, USLM.encode(), history, source_path="usc7.xml") == {
+    assert text_dates(renamed, USLM.encode(), history, review(), source_path="usc7.xml") == {
         "us/statute/7/2013/b/1": None
     }
     other = [row("a/1", "x", source_path="other.xml"), row("a/2", "")]
-    assert text_dates(other, USLM.encode(), history, source_path="usc7.xml") == {}
+    assert text_dates(other, USLM.encode(), history, review(), source_path="usc7.xml") == {}
     with pytest.raises(USCodeTextError, match="the row is for"):
         text_dates(
             [row("a/1", "x", citation_path="us/statute/7/2013/a/2")],
             USLM.encode(),
             history,
+            review(),
             source_path="usc7.xml",
         )
+
+
+NOTE = "Effective Date of 2025 Amendment"
+NOTE_FINDING = {
+    "place": "note under section 2013",
+    "sha256": text_sha256(f"{NOTE} Its text."),
+    "covers": ["2013"],
+    "starts": "2026-10-01",
+}
+
+
+def test_a_later_effective_day_goes_with_the_row() -> None:
+    editions = [edition(2024), edition(2025, NEW, credit=OLD + LAW_25, note=NOTE)]
+    settled = field(editions, "b/1", findings=review(NOTE_FINDING))
+    assert settled["date"] == "2025-07-04"
+    assert settled["compared"] == ENACTED_PARAGRAPH
+    check = settled["effective_date_check"]
+    assert (check["result"], check["date"]) == (STATED, "2026-10-01")
+    assert check["place"] == "note under section 2013"
+    assert check["notes_read"]["edition"] == "2025"
+    assert [law["public_law"] for law in check["laws_read"]] == ["119-21"]
+    assert set(check["laws_read"][0]["sections"]) == {"10103", "10104"}
+    for changes in ({"starts": "2025-07-04"}, {"starts": None}, {"covers": ["2014"]}):
+        same = field(editions, "b/1", findings=review({**NOTE_FINDING, **changes}))
+        check = same["effective_date_check"]
+        assert (check["result"], check["date"], check["place"]) == (NONE_LATER, None, None)
+
+
+def test_a_statement_without_a_finding_leaves_the_check_out() -> None:
+    editions = [edition(2024), edition(2025, NEW, credit=OLD + LAW_25, note=NOTE)]
+    for other in ({"place": "note under section 2014"}, {"sha256": "0"}):
+        value = field(editions, "b/1", findings=review({**NOTE_FINDING, **other}))
+        assert "effective_date_check" not in value
+        assert value["date"] == "2026-01-05"
+        assert value["compared"] == COMPARED_PARAGRAPH
+
+
+def test_a_general_statement_of_a_later_law_counts_from_its_edition_on() -> None:
+    body = "\nSEC. 9. DATES.\n\n    This title shall take effect on October 1, 2026.\n"
+    bodies = {"119-21": body}
+    editions = [edition(2024), edition(2025, NEW, credit=OLD + LAW_25)]
+    assert "effective_date_check" not in field(editions, "b/1", bodies=bodies)
+    # The unchanged text was there before that law.
+    old = field(editions, "a/1", bodies=bodies)
+    assert old["effective_date_check"]["result"] == NONE_LATER
+    assert old["effective_date_check"]["laws_read"] == []
+    finding = {
+        "place": "Public Law 119-21, section 9",
+        "sha256": text_sha256("This title shall take effect on October 1, 2026."),
+        "covers": ["2013"],
+        "starts": "2026-10-01",
+    }
+    value = field(editions, "b/1", bodies=bodies, findings=review(finding))
+    assert value["effective_date_check"]["result"] == STATED
+
+
+def test_cited_laws_names_the_sections_and_refuses_what_it_cannot_read() -> None:
+    credit = normalize(
+        "(Pub. L. 113–79, title IV, §4001, Feb. 7, 2014, 128 Stat. 782; Pub. L. 115–334, title IV, "
+        "§§4002(b)–(d), 4006(f)–4008, 4022(1), Dec. 20, 2018, 132 Stat. 4637–4639, 4653.)"
+    )
+    assert cited_laws(credit, after="2018-01-12") == (
+        CitedLaw("115-334", "2018-12-20", ("4002", "4006", "4007", "4008", "4022"), (4637, 4653)),
+    )
+    assert cited_laws(credit, after="2018-12-20") == ()
+    for bad in (
+        "June 4, 2019, ch. 3, 9 Stat. 1",
+        "Pub. L. 116–1, title I, June 4, 2019, 9 Stat. 1",
+    ):
+        with pytest.raises(EffectiveDateError):
+            cited_laws(normalize(credit.replace(".)", f"; {bad}.)")), after="2018-01-12")
+
+
+LAW = """[118th Congress Public Law 5]
+Public Law 118-5
+[[Page 7 STAT. 12]]
+SEC. 2. EFFECTIVE DATE OF THIS ACT.
+
+    Except as provided, it begins on January 1, 2024.
+
+                        DIVISION A--ONE
+SEC. 311. OTHER.
+
+    This title shall take effect on October 1, 2024.
+
+                        DIVISION B--TWO
+[[Page 7 STAT. 30]]
+SEC. 311. WORK.
+
+    (a) Section 6 is amended by adding ``(p) shall take effect on May 1, 2031''.
+    (b) Subsection (a) shall apply to applications received 90 days after the date of the
+[[Page 7 STAT. 31]]
+enactment of this Act.
+    (c) The report is due 1 year after the date of enactment of this Act.
+SEC. 312. GENERAL.
+
+    The amendments made by this title shall take effect on October 1, 2025.
+    A grant made after the date of enactment of this Act shall be effective.
+"""
+
+
+def test_a_law_is_read_at_the_cited_page_without_what_it_puts_into_the_code() -> None:
+    law = read_law(LAW.encode(), "118-5")
+    start, end = law.section("311", CitedLaw("118-5", "2023-06-03", ("311",), (31, 31)))
+    assert law.division(start) == "B"
+    found = section_statements(law.text[start:end])
+    assert len(found) == 1
+    assert found[0].startswith("(b) Subsection (a) shall apply")
+    assert found[0].endswith("the enactment of this Act.")
+    assert [(name, text[:21]) for name, text in general_statements(law, {"B"})] == [
+        ("2", "EFFECTIVE DATE OF THI"),
+        ("2", "Except as provided, i"),
+        ("312", "The amendments made b"),
+    ]
+    with pytest.raises(EffectiveDateError, match="2 times"):
+        law.section("311", CitedLaw("118-5", "2023-06-03", ("311",), (12, 31)))
+    with pytest.raises(EffectiveDateError, match="0 times"):
+        law.section("311", CitedLaw("118-5", "2023-06-03", ("311",), (40, 41)))
+    with pytest.raises(EffectiveDateError, match="is not Public Law"):
+        read_law(LAW.encode(), "118-6")
+
+
+def test_a_note_counts_its_longest_term() -> None:
+    part = (
+        '<h4 class="note-head">Effective Date of 2014 Amendment</h4><p>Not later than two years '
+        'after Feb. 7, 2014.</p><h4 class="note-head">Short Title</h4><p>2030</p>'
+    )
+    assert [note["latest_year"] for note in note_records(part)] == [2016]
+    assert note_records(part.replace("two years", "90 days"))[0]["latest_year"] == 2015
+
+
+def test_every_statement_of_chapter_51_has_one_finding_that_is_used() -> None:
+    folder = Path(__file__).resolve().parents[1] / "sources" / "uscode-text-history"
+    history = json.loads((folder / "title-7-chapter-51.json").read_text())
+    findings = json.loads((folder / "title-7-chapter-51-effective-date-review.json").read_text())[
+        "findings"
+    ]
+    stated = set()
+    for law in history["laws"]:
+        name = f"Public Law {law['public_law']}"
+        for number, section in law["sections"].items():
+            stated |= {(f"{name}, section {number}", found) for found in section["statements"]}
+        for found in law["general_statements"]:
+            stated.add((f"{name}, section {found['section']}", found["sha256"]))
+    oldest = int(history["editions"][0]["current_through"][:4])
+    for section in history["sections"]:
+        for entry in section["editions"]:
+            stated |= {
+                (f"note under section {section['section']}", note["sha256"])
+                for note in entry["effective_date_notes"]
+                if note["latest_year"] >= oldest
+            }
+    reviewed = [(finding["place"], finding["sha256"]) for finding in findings]
+    assert len(reviewed) == len(set(reviewed))
+    assert set(reviewed) == stated

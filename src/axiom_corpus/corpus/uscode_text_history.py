@@ -21,8 +21,12 @@ period starts at the later edition.
 gained exactly one law since the edition before, that law made the change, and
 the period starts on its enactment day. This is a weaker basis: the edition proves
 the text, the credit proves the day. It has its own ``compared`` value and names
-the law. It is not used if a note of the section gives that amendment an effective
-date, because the Code may then show the text later than the enactment.
+the law.
+
+**A law can apply later than it is printed.** The Code prints an amendment from its
+enactment. ``effective_date_check`` records whether a law or a note states a later
+day for the section (:mod:`axiom_corpus.corpus.uscode_effective_dates`). A row for
+which this is not settled has no such key, and never an enactment day.
 
 What is compared is text and place: the runs of text of a unit, each with the
 label path that owns it, and the text and captions of every unit above it.
@@ -44,6 +48,14 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from typing import Any
+
+from axiom_corpus.corpus.uscode_effective_dates import (
+    CitedLaw,
+    cited_laws,
+    effective_date_check,
+    note_records,
+    text_sha256,
+)
 
 HISTORY_SCHEMA = "axiom-corpus/uscode-text-history/v1"
 NORMALIZATION = "nfkc-no-space-no-soft-hyphen-straight-quotes/v1"
@@ -84,8 +96,8 @@ class SectionText:
     runs: list[tuple[str, str]] = field(default_factory=list)
     units: list[str] = field(default_factory=list)
     credit: str = ""
-    notes: str = ""
-    """The whole printed section, notes included. Only the reader of an edition sets it."""
+    notes: list[dict[str, Any]] = field(default_factory=list)
+    """The effective-date notes. Only the reader of an edition sets them."""
 
     def add(self, owner: str, text: str) -> None:
         text = normalize(text)
@@ -249,7 +261,6 @@ _HEAD_LEVEL = {
 }
 _BODY = re.compile(r"statutory-body(?:-block)?(?:-(\d+)em)?\Z")
 _ROMAN = re.compile(r"(?=[ivxl])(?:xl|l?x{0,3})(?:ix|iv|v?i{0,3})\Z")
-_EFFECTIVE_NOTE = re.compile(r"Effective(?: and Termination)? Dates? of (\d{4}) Amendment")
 
 
 class _Blocks(HTMLParser):
@@ -467,7 +478,7 @@ def read_edition(page: bytes, *, title: str, year: str, url: str, retrieved: str
             refused[number] = str(exc)
             continue
         section.credit = normalize(_plain(credits[0]))
-        section.notes = " ".join(_plain(part).split())
+        section.notes = note_records(part)
         sections[number] = section
     if len(dates) != 1:
         raise USCodeTextError(f"{url}: not one current-through date: {sorted(dates)}")
@@ -590,27 +601,50 @@ def _section_history(number: str, ordered: Sequence[Edition]) -> dict[str, Any]:
                     "new_laws": None
                     if laws is None
                     else [{"public_law": law.number, "enacted": law.enacted} for law in laws],
-                    "amendments_with_effective_date_note": sorted(
-                        set(_EFFECTIVE_NOTE.findall(section.notes))
-                    ),
+                    "laws_since_the_oldest_edition": [
+                        {"public_law": law.number, "sections": list(law.sections)}
+                        for law in cited_laws(section.credit, after=ordered[0].current_through)
+                    ],
+                    "effective_date_notes": section.notes,
                 }
             )
         previous = section
     return {"section": number, "editions": entries, "units": units}
 
 
-def build_history(*, title: str, chapter: str, editions: Sequence[Edition]) -> dict[str, Any]:
+def laws_to_read(editions: Sequence[Edition]) -> dict[str, list[CitedLaw]]:
+    """The laws in the source credits that were enacted after the oldest edition's day."""
+    oldest = min(edition.current_through for edition in editions)
+    out: dict[str, list[CitedLaw]] = {}
+    for edition in editions:
+        for section in edition.sections.values():
+            for law in cited_laws(section.credit, after=oldest):
+                if law not in out.setdefault(law.number, []):
+                    out[law.number].append(law)
+    return dict(sorted(out.items(), key=lambda item: item[1][0].enacted))
+
+
+def build_history(
+    *,
+    title: str,
+    chapter: str,
+    editions: Sequence[Edition],
+    laws: Sequence[Mapping[str, Any]],
+) -> dict[str, Any]:
     """What the row dates need from the editions: dates, URLs, laws and digests."""
     ordered = sorted(editions, key=lambda edition: edition.current_through)
     years = [int(edition.year) for edition in ordered]
     if years != list(range(years[0], years[0] + len(years))):
         raise USCodeTextError(f"the editions are not one per year: {years}")
+    if [law["public_law"] for law in laws] != list(laws_to_read(ordered)):
+        raise USCodeTextError("the laws are not the laws of the source credits")
     sections = [_section_history(number, ordered) for number in sorted(ordered[-1].sections)]
     return {
         "schema": HISTORY_SCHEMA,
         "normalization": NORMALIZATION,
         "title": title,
         "chapter": chapter,
+        "laws": list(laws),
         "editions": [
             {
                 "edition": edition.year,
@@ -627,7 +661,12 @@ def build_history(*, title: str, chapter: str, editions: Sequence[Edition]) -> d
 
 
 def unchanged_since(
-    history: Mapping[str, Any], current: SectionText, unit: str, *, as_of: str
+    history: Mapping[str, Any],
+    current: SectionText,
+    unit: str,
+    *,
+    as_of: str,
+    review: Mapping[str, Any],
 ) -> dict[str, Any] | None:
     """The field's value for a unit of ``current``, the section our row was read from.
 
@@ -674,14 +713,31 @@ def unchanged_since(
             "url": newest["url"],
             "retrieved": newest["retrieved"],
             "sha256": credit,
+            "text_compared_through": newest["current_through"],
         },
         "compared": COMPARED_PARAGRAPH if unit else COMPARED_SECTION,
         "start_of_history": at == 0,
     }
+    entry = entries[edition["edition"]]
+
+    def check(date: str) -> dict[str, Any] | None:
+        notes = entry["effective_date_notes"]
+        return effective_date_check(
+            section=current.section,
+            date=date,
+            laws=history["laws"],
+            cited=entry["laws_since_the_oldest_edition"],
+            notes={
+                "edition": edition["edition"],
+                "sha256": text_sha256(json.dumps(notes)),
+                "notes": notes,
+            },
+            review=review,
+        )
+
     if edition is newest and at and editions[at - 1]["edition"] in entries:
-        entry = entries[newest["edition"]]
         law = _only_new_law(entry, editions[at - 1]["current_through"], newest["current_through"])
-        if law is not None and texts[at - 1] != digest:
+        if law is not None and texts[at - 1] != digest and check(law["enacted"]) is not None:
             value["date"] = law["enacted"]
             value["compared"] = ENACTED_PARAGRAPH if unit else ENACTED_SECTION
             value["change_list"]["only_new_law"] = {
@@ -689,6 +745,9 @@ def unchanged_since(
                 "enacted": law["enacted"],
                 "since_edition": editions[at - 1]["edition"],
             }
+    settled = check(value["date"])
+    if settled is not None:
+        value["effective_date_check"] = settled
     return value
 
 
@@ -710,7 +769,5 @@ def _only_new_law(entry: Mapping[str, Any], before: str, after: str) -> Mapping[
         return None
     law: Mapping[str, str] = laws[0]
     if not before < law["enacted"] <= after:
-        return None
-    if law["enacted"][:4] in entry["amendments_with_effective_date_note"]:
         return None
     return law

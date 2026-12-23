@@ -11,7 +11,9 @@ annual editions of the US Code, by
 - the newest edition holds the same text in the same place, with the same source
   credit.
 
-Any other row gets no field. The history file is added to the successor's
+Any other row gets no field. ``effective_date_check`` in the field needs a finding,
+recorded by hand in ``title-7-chapter-51-effective-date-review.json``, for every
+statement on effect in the laws and notes. Both files are added to the successor's
 sources, so the signed scope holds the proof.
 
     uv run --extra dev python -m scripts.repro.uscode_text_unchanged_since
@@ -51,10 +53,16 @@ SOURCE_VERSION = "2026-07-22-rulespec-title-7-consolidated"
 SOURCE_FILE = "2026-07-21-snap-chapter-51-title-7-title-7/uslm/usc7.xml"
 TITLE = "7"
 HISTORY = "uscode-text-history/title-7-chapter-51.json"
+REVIEW = "uscode-text-history/title-7-chapter-51-effective-date-review.json"
 
 
 def text_dates(
-    rows: Sequence[ProvisionRecord], xml: bytes, history: Mapping[str, Any], *, source_path: str
+    rows: Sequence[ProvisionRecord],
+    xml: bytes,
+    history: Mapping[str, Any],
+    review: Mapping[str, Any],
+    *,
+    source_path: str,
 ) -> dict[str, dict[str, Any] | None]:
     """The field per row with text from this source file, ``None`` where not proved."""
     prefix = f"/us/usc/t{TITLE}/s"
@@ -71,7 +79,7 @@ def text_dates(
             raise USCodeTextError(f"{row.citation_path}: the row is for {identifier}")
         element, section = sections[number]
         out[row.citation_path] = (
-            unchanged_since(history, section, unit, as_of=str(row.source_as_of))
+            unchanged_since(history, section, unit, as_of=str(row.source_as_of), review=review)
             if _row_is_its_source(row, element, section, identifier)
             else None
         )
@@ -92,12 +100,13 @@ def _row_is_its_source(
 
 def build_scope(*, source_base: Path, base: Path) -> dict[str, Any]:
     scope = f"{JURISDICTION}/{DOCUMENT_CLASS}"
-    history_bytes = (REPO_ROOT / "sources" / HISTORY).read_bytes()
+    proof = {name: (REPO_ROOT / "sources" / name).read_bytes() for name in (HISTORY, REVIEW)}
     source_path = f"sources/{scope}/{SOURCE_VERSION}/{SOURCE_FILE}"
     dates = text_dates(
         list(load_provisions(source_base / f"provisions/{scope}/{SOURCE_VERSION}.jsonl")),
         (source_base / source_path).read_bytes(),
-        json.loads(history_bytes),
+        json.loads(proof[HISTORY]),
+        json.loads(proof[REVIEW]),
         source_path=source_path,
     )
 
@@ -116,7 +125,7 @@ def build_scope(*, source_base: Path, base: Path) -> dict[str, Any]:
         source_version=SOURCE_VERSION,
         version=f"{SOURCE_VERSION}-{REVISION}",
         revise=add_date,
-        added_sources={HISTORY: history_bytes},
+        added_sources=proof,
     )
     proved = [value for value in dates.values() if value]
     if report.revised_row_count != len(proved):
@@ -129,6 +138,9 @@ def build_scope(*, source_base: Path, base: Path) -> dict[str, Any]:
                 Counter((value["date"], value["compared"]) for value in proved).items()
             )
         },
+        "effective_date_check": dict(
+            Counter(value.get("effective_date_check", {}).get("result", "none") for value in proved)
+        ),
         "not_proved": sorted(path for path, value in dates.items() if value is None),
     }
 

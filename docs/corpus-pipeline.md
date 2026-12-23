@@ -589,6 +589,10 @@ and `scripts/repro/uscode_text_unchanged_since.py` writes the same field. The da
 the day the oldest edition of the unbroken run is current through. A text that is
 new in the newest edition starts on the enactment day of the only law that its
 source credit gained; `compared` names this weaker basis and `change_list` the law.
+The Code prints an amendment before it applies, so `effective_date_check` says whether
+a law or a note states a later day for the section. A row without that key has no
+settled first day of the rule. Every statement on effect that the fetcher finds needs
+a finding in `sources/uscode-text-history/*-effective-date-review.json`.
 
 - The comparison covers text and place: a paragraph that moved to another label
   starts again. It covers the paragraph with its subparagraphs, and the text of each
