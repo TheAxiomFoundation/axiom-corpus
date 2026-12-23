@@ -39,8 +39,8 @@ Changed rows (each `/block-1`), by chapter:
 ## Checks
 
 - The 48 bodies are the only fields that change, apart from `version` and `source_path`. Each keeps all old words in order.
-- Every printed line that begins with "106 CMR" and is not a page header is in a new body, except one: the first line of
-  106 CMR 365.030. That section has no `block-1` row. Its text is in the row `us-ma/regulation/106-cmr/365/030`, which
+- Every printed line that begins with "106 CMR" and is not a page header is in a new body. There are two
+  exceptions: the chapter title line on page 1 of each file, and the first line of 106 CMR 365.030. That section has no `block-1` row. Its text is in the row `us-ma/regulation/106-cmr/365/030`, which
   comes from the newer file.
 - No text of a rule file on rulespec-us `main` 5a61bc42e that matched one of the 48 old bodies stops matching the new one.
 
@@ -48,5 +48,13 @@ Changed rows (each `/block-1`), by chapter:
 
 These rows are the older of two renditions. The parent row of each section comes from a file of 2026-07-17 and already
 has the words. Sections 361.050 and 365.030 still have no `block-1` row, as before.
+
+The new scope keeps these older faults of the predecessor:
+
+- 106 CMR 364.360 has no row. Its printed heading has no colon, so its text is in 364/350 and `364/350/block-1`.
+- `365/650/block-1` lacks its "(A)" label.
+- About 15 block rows, `362/050/block-1` among them, have two words joined that the file prints apart.
+- The formula in 366/620 is read across its columns, so its words are mixed.
+- 361/370, 362/110 and 367/025 hold a page line such as "362.370: continued".
 
 No release selector uses this scope yet. 43 selectors use its predecessor.
