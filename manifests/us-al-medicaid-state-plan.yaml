@@ -242,13 +242,14 @@ documents:
   extraction:
     text_replacements:
       "\x13\x10\x12\x12\x10\x13\x13": "2/11/22"
-      "\x10": "-"
       "\x12": "/"
       "\x13": "0"
       "\x14": "1"
       "\x15": "2"
       "\x1b": "8"
       "\x1c": "9"
+      "Attachment 4.22-8, Page 2": "Attachment 4.22-B, Page 2"
+      "12,21,21": "12/21/21"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

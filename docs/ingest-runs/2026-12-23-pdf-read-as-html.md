@@ -43,11 +43,14 @@ the corrections below. Pages 2, 4 and 6 of the Trustees Report are blank.
 
 ## Corrections in the manifests
 
-`text_replacements` hold exact strings. Each value was compared with the image of the page.
+`text_replacements` hold exact strings. Each value was compared with the image of the page. The build stops when one of them
+finds no match, for example because another Tesseract version reads other characters.
 
 - Alabama, Mississippi and New Hampshire: a font without a character map gave dates and numbers as codes, on 20 pages.
   They now read as printed, for example "approved on December 6, 2021".
-- Nevada pages 3 and 7, New Hampshire page 3 and Wisconsin pages 3 and 5: transmittal and page numbers, item numbers and
+- Wyoming: the font gives the wrong letters for ff, ffi, fi and fl, in 30 words on ten pages ("Eſective Date").
+- Alabama page 4: "Attachment 4.22-B, Page 2" and the date 12/21/21.
+- Nevada pages 3 and 7, New Hampshire page 3 (also the address and the date of submission) and Wisconsin pages 3 and 5: transmittal and page numbers, item numbers and
   citations that OCR misread.
 - San Mateo media 156974 is read with `ocr_psm: 4`, which keeps the tables apart, at 250 dpi.
 
@@ -59,8 +62,13 @@ the corrections below. Pages 2, 4 and 6 of the Trustees Report are blank.
   WY-21-0009 pages 7 to 9 (covered groups, and "Yes No" for the medically needy); NV-21-0015 page 6 (waived requirements),
   page 8 (eligible groups), page 9 (payers) and page 10 (item 8). Read the PDF before you encode one of them.
 - OCR still misreads or drops some form text: item letters and numbers on Nevada page 7 and Wisconsin pages 4 and 9, both
-  "$0K" amounts and the date of submission on Wisconsin page 3, form labels on the transmittal pages. The text layers of
-  Alabama pages 1 and 7, Nevada page 2 and Wisconsin page 2 are the publisher's own OCR and have wrong letters.
+  "$0K" amounts and the date of submission on Wisconsin page 3, form labels on the transmittal pages. Not in the rows: the
+  footer of Nevada page 7 ("TN No. 21-0015 Supersedes TN No. 21-0001"), the typed name Ann H. Landry on New Hampshire page 3,
+  and the title of the approving official on Wisconsin page 3. The text layers of Alabama pages 1, 4 and 7, Nevada page 2 and
+  Wisconsin page 2 are the publisher's own OCR and have wrong letters.
+- Wisconsin pages 11 and 12: the figures of the cost examples are right, but OCR changed their order. "$378.33 + $431.67 =
+  $810.00" stands under "Calculate HIPP Cost" and is the average ForwardHealth cost. "$463.96" stands under "Calculate Cost
+  Savings" and is the HIPP cost.
 - The San Mateo table is one run of text, with three tables side by side in places. Compare a figure with the retained PDF.
 - Dates and titles come from the manifests of the first ingest. The memo of South Carolina is dated 2026-09-09 (the row says
   2026-01-01), and the letter of the Trustees Report 2026-06-09 (the row says 2026-06-18). They are not changed here.

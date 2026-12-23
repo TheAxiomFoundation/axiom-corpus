@@ -466,7 +466,13 @@ documents:
   expression_date: '2021-04-01'
   citation_path: us-wy/policy/cms/medicaid-state-plan/spa/wy-21-0009/approval-document
   request: *id001
-  extraction: {}
+  extraction:
+    # The font of these pages gives its ligatures the wrong letters.
+    text_replacements:
+      "\u017F": ff
+      "\u0170": ffi
+      "\u0163": fi
+      "\u0164": fl
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

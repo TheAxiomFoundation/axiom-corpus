@@ -99,7 +99,18 @@ def test_no_page_row_holds_font_codes(key: str) -> None:
     item = successor.SUCCESSORS[key]
     for row in _rows(item.scope, item.new):
         if row["source_id"] in item.source_ids and row.get("body"):
-            assert not re.search(r"[\x00-\x08\x0b-\x1f]", row["body"]), row["citation_path"]
+            assert not re.search(r"[\x00-\x08\x0b-\x1f\u0100-\u024f]", row["body"]), row[
+                "citation_path"
+            ]
+
+
+def test_a_correction_that_finds_nothing_is_refused() -> None:
+    extraction = {"text_replacements": {"0ne": "One", "tw0": "two"}}
+    with (
+        pytest.raises(ValueError, match="without a match: \\['tw0'\\]"),
+        successor._each_replacement_used("x", extraction),
+    ):
+        assert successor.reader._replace_text("0ne", extraction["text_replacements"]) == "One"
 
 
 def test_a_row_with_font_codes_or_a_page_without_a_row_is_refused(tmp_path: Path) -> None:
@@ -124,6 +135,9 @@ def test_a_row_with_font_codes_or_a_page_without_a_row_is_refused(tmp_path: Path
         ("us-al", "al-21-0009/approval-document", 5, "Approval Date: 2/11/22"),
         ("us-ms", "ms-21-0016/approval-document", 2, "approved on December 6, 2021"),
         ("us-nh", "nh-21-0026/approval-document", 4, "07/16/2021"),
+        ("us-nh", "nh-21-0026/approval-document", 3, "DATE SUBMITTED 6/30/21"),
+        # Letters of a font with a wrong map.
+        ("us-wy", "wy-21-0009/approval-document", 7, "Effective Date 4/1/2021"),
         # Citations that OCR misread, corrected against the page image.
         ("us-nv", "nv-21-0015/approval-document", 7, "(iii) is subject to regular auditing"),
         ("us-wi", "wi-16-0014/approval-document", 5, "42 CFR 433.139 (f)(2)"),

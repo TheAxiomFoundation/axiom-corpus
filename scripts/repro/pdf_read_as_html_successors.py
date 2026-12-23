@@ -21,14 +21,17 @@ import json
 import shutil
 import tempfile
 import unicodedata
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, NamedTuple
+from unittest import mock
 
 import fitz
 import yaml
 
+from axiom_corpus.corpus import documents as reader
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.documents import OfficialDocumentManifest, extract_official_documents
@@ -128,6 +131,24 @@ def _moved(value: Any, item: Successor) -> Any:
     return value
 
 
+@contextmanager
+def _each_replacement_used(source_id: str, extraction: dict[str, Any] | None) -> Iterator[None]:
+    """Refuse a correction that finds nothing, for example because OCR read other characters."""
+    unused = set((extraction or {}).get("text_replacements") or {})
+    replace_text = reader._replace_text
+
+    def recorded(text: str, replacements: dict[str, str] | None) -> str:
+        for old, new in (replacements or {}).items():
+            if old in text:
+                unused.discard(old)
+            text = replace_text(text, {old: new})
+        return text
+
+    with mock.patch.object(reader, "_replace_text", recorded):
+        yield
+    _require(not unused, f"{source_id}: corrections without a match: {sorted(unused)}")
+
+
 def read_document(
     item: Successor, source_id: str, retained: Path
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -145,9 +166,10 @@ def read_document(
         path = Path(folder) / "manifest.yaml"
         text = yaml.safe_dump({"documents": [entry]}, sort_keys=False)
         path.write_text(text, encoding="utf-8")
-        report = extract_official_documents(
-            CorpusArtifactStore(Path(folder) / "corpus"), manifest_path=path, version=item.new
-        )
+        with _each_replacement_used(source_id, source.extraction):
+            report = extract_official_documents(
+                CorpusArtifactStore(Path(folder) / "corpus"), manifest_path=path, version=item.new
+            )
         lines = report.provisions_path.read_text(encoding="utf-8").splitlines()
         inventory = json.loads(report.inventory_path.read_text(encoding="utf-8"))
     return [json.loads(line) for line in lines], inventory["items"]
