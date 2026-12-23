@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-al/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "77a5fe0159963a9afeaf1496b16f93d58cfe3d3f768125b3a0afd85617d598e7"
+    },
+    {
+      "path": "data/corpus/inventory/us-al/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "7f7ca040f68a70e004d7f4c63c07dc4d542d50c2f05d1a58d37b2dcee668bf10"
+    },
+    {
+      "path": "data/corpus/provisions/us-al/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "e0e8ec31eb0adbf516d4b23e0689e047a22082ca489c91c972dee75138379582"
+    },
+    {
+      "path": "data/corpus/sources/us-al/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/al-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "0e3d2ea190e399052f74ad06f093aa3a9ef8198b954baf1c3072895073eabf9d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "035c3698f918c5cbb2708b1f65910f8cf51cdf94",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-al"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 193,
+    "missing_count": 0,
+    "provision_count": 193,
+    "source_count": 193
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-23T23:58:13.771811+00:00",
+  "jurisdiction": "us-al",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "rrsVh9QR2ApVm8mSY4HLjPIMeZR6il+4k8B2BiY0N1V6SZgKLjMTROl48HsyLYOb+FwsLCnidDeyYiwn6KVFDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
