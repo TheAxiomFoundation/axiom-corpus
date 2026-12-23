@@ -53,14 +53,18 @@ SOURCE_VERSION = "2026-07-22-rulespec-title-7-consolidated"
 SOURCE_FILE = "2026-07-21-snap-chapter-51-title-7-title-7/uslm/usc7.xml"
 TITLE = "7"
 HISTORY = "uscode-text-history/title-7-chapter-51.json"
-REVIEW = "uscode-text-history/title-7-chapter-51-effective-date-review.json"
+# Two readers, the second without sight of the first.
+REVIEWS = (
+    "uscode-text-history/title-7-chapter-51-effective-date-review.json",
+    "uscode-text-history/title-7-chapter-51-effective-date-second-reading.json",
+)
 
 
 def text_dates(
     rows: Sequence[ProvisionRecord],
     xml: bytes,
     history: Mapping[str, Any],
-    review: Mapping[str, Any],
+    reviews: Sequence[Mapping[str, Any]],
     *,
     source_path: str,
 ) -> dict[str, dict[str, Any] | None]:
@@ -79,7 +83,7 @@ def text_dates(
             raise USCodeTextError(f"{row.citation_path}: the row is for {identifier}")
         element, section = sections[number]
         out[row.citation_path] = (
-            unchanged_since(history, section, unit, as_of=str(row.source_as_of), review=review)
+            unchanged_since(history, section, unit, as_of=str(row.source_as_of), reviews=reviews)
             if _row_is_its_source(row, element, section, identifier)
             else None
         )
@@ -100,13 +104,13 @@ def _row_is_its_source(
 
 def build_scope(*, source_base: Path, base: Path) -> dict[str, Any]:
     scope = f"{JURISDICTION}/{DOCUMENT_CLASS}"
-    proof = {name: (REPO_ROOT / "sources" / name).read_bytes() for name in (HISTORY, REVIEW)}
+    proof = {name: (REPO_ROOT / "sources" / name).read_bytes() for name in (HISTORY, *REVIEWS)}
     source_path = f"sources/{scope}/{SOURCE_VERSION}/{SOURCE_FILE}"
     dates = text_dates(
         list(load_provisions(source_base / f"provisions/{scope}/{SOURCE_VERSION}.jsonl")),
         (source_base / source_path).read_bytes(),
         json.loads(proof[HISTORY]),
-        json.loads(proof[REVIEW]),
+        [json.loads(proof[name]) for name in REVIEWS],
         source_path=source_path,
     )
 
@@ -140,6 +144,9 @@ def build_scope(*, source_base: Path, base: Path) -> dict[str, Any]:
         },
         "effective_date_check": dict(
             Counter(value.get("effective_date_check", {}).get("result", "none") for value in proved)
+        ),
+        "no_effective_date_check": sorted(
+            path for path, value in dates.items() if value and "effective_date_check" not in value
         ),
         "not_proved": sorted(path for path, value in dates.items() if value is None),
     }

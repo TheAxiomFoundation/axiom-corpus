@@ -95,7 +95,8 @@ def main(argv: list[str] | None = None) -> int:
         found = [item["statements"] for item in law["sections"].values()]
         print(
             f"Public Law {law['public_law']}: {len(found)} sections, {sum(map(len, found))} "
-            f"statements in them, {len(law['general_statements'])} general statements",
+            f"statements in them, {len(law['general_statements'])} general statements"
+            + ("" if law["complete"] else "; THE PAGE IS CUT OFF"),
             file=sys.stderr,
         )
     for edition in editions:

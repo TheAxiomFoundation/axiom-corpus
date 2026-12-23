@@ -666,7 +666,7 @@ def unchanged_since(
     unit: str,
     *,
     as_of: str,
-    review: Mapping[str, Any],
+    reviews: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any] | None:
     """The field's value for a unit of ``current``, the section our row was read from.
 
@@ -732,7 +732,7 @@ def unchanged_since(
                 "sha256": text_sha256(json.dumps(notes)),
                 "notes": notes,
             },
-            review=review,
+            reviews=reviews,
         )
 
     if edition is newest and at and editions[at - 1]["edition"] in entries:

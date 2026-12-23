@@ -1,0 +1,488 @@
+{
+  "schema": "axiom-corpus/uscode-effective-date-review/v1",
+  "title": "7",
+  "chapter": "51",
+  "read_on": "2026-12-23",
+  "read_by": "Claude Opus, a language model, as a second reader that did not see the first reading; no person has read them",
+  "missed_statements": [],
+  "findings": [
+    {
+      "place": "Public Law 115-334, section 4005",
+      "sha256": "8cfe2b9d6a898fb7608ded761392c715d875cbe9694de366e05af4d37fa3d0c4",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Only the heading and opening of an amendment that deletes an expired paragraph of section 2026(b). It has no rule on when the amendment takes effect."
+    },
+    {
+      "place": "Public Law 115-334, section 4208",
+      "sha256": "00024744ad05ebf86e37e473f283e4c7fd822a548f88eccef11e8303e6947061",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "A design rule for the evaluation of fluid milk incentive projects; 'effective' describes activities, not a date."
+    },
+    {
+      "place": "Public Law 115-334, section 2504",
+      "sha256": "34db6c789960d4911b2b96506892236598f20e11c46d7b8abc1567dff33b9366",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Concerns administration of the conservation title (title II) of the 2018 farm law; no section of chapter 51 is affected."
+    },
+    {
+      "place": "Public Law 116-94, section 790",
+      "sha256": "b86feefc09ccf8df2f6d7f7a7805724a3887ee7b34d96997dd9c9562bc579476",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Labelling of engineered animals; the date belongs to a food disclosure standard."
+    },
+    {
+      "place": "Public Law 116-260, section 778",
+      "sha256": "b86feefc09ccf8df2f6d7f7a7805724a3887ee7b34d96997dd9c9562bc579476",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Labelling of engineered animals; the date belongs to a food disclosure standard."
+    },
+    {
+      "place": "Public Law 116-260, section 799",
+      "sha256": "6929a42822dceb8aa5ea56a00a36632c45b0d05f84260d00a6585b8b3f630a22",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Delays use of disaster block-grant balances for farm producers; unrelated to chapter 51."
+    },
+    {
+      "place": "Public Law 117-103, section 772",
+      "sha256": "b86feefc09ccf8df2f6d7f7a7805724a3887ee7b34d96997dd9c9562bc579476",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Labelling of engineered animals; the date belongs to a food disclosure standard."
+    },
+    {
+      "place": "Public Law 117-286, section 4",
+      "sha256": "b9bca097f4337646a5dfbd1c0e7366325ac3736fab9a801bbee780f39fd0b9f5",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "The start of a citation update to a reports law outside chapter 51; no rule on effect."
+    },
+    {
+      "place": "Public Law 117-328, section 501",
+      "sha256": "e83735864922e26661f8666e1592a7ea63e6091e9162c0ca5c8cf9128539dfdf",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Describes the content of guidance on theft prevention; 'effective' is a quality, not a date."
+    },
+    {
+      "place": "Public Law 117-328, section 501",
+      "sha256": "cc6918d55be2600bb05366aab0cfbfeb2dc3da551bfcced7af6bc33ffe047357",
+      "covers": [
+        "2016a"
+      ],
+      "starts": "2022-10-01",
+      "confidence": "sure",
+      "finding": "Section 501 of division HH is itself classified as 7 U.S.C. 2016a. Its replacement duty reaches only benefits stolen in a window with a stated first and last day; Public Law 118-83 section 105 later moved the last day to 2024-12-20."
+    },
+    {
+      "place": "Public Law 117-328, section 501",
+      "sha256": "8d7cd73c24ae1cfab0bdb00baea57f30472cee8537c84f5c85ba8bc33241aac4",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Says how long approved State replacement plans last (until a later rule takes effect). It does not say when section 501, classified as 7 U.S.C. 2016a, or any amendment first applies."
+    },
+    {
+      "place": "Public Law 117-328, section 708",
+      "sha256": "7a2345c3bfcb4042990e3e00244387c8b94fc599b87fd9f1adc78071b5c12910",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Delays pesticide registration fee increases; not a chapter 51 matter."
+    },
+    {
+      "place": "Public Law 118-5, section 311",
+      "sha256": "f2a979264e0d1fd346b7a32f7476bf93432817d35bec352c2ea5dd92ef891ee8",
+      "covers": [
+        "2015"
+      ],
+      "starts": "2023-09-01",
+      "confidence": "sure",
+      "finding": "State agencies apply the amended section 2015(o)(3) to applications received from 90 days after enactment on 2023-06-03."
+    },
+    {
+      "place": "Public Law 118-5, section 311",
+      "sha256": "1332c49e92ccb72b7564af116fd6a7d5df653de31bc90a7de5cabb5971980788",
+      "covers": [
+        "2015"
+      ],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "States only the end of the section 311(a) amendments to section 2015(o)(3). They stop having effect on 2030-10-01, so the last day of effect is the day before."
+    },
+    {
+      "place": "Public Law 118-5, section 305",
+      "sha256": "a00bb5510a8c7982a0a07addb5de8eba014b5309f18d0ca0f578436749e78d57",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Covers the title that holds sections 301 to 305 (TANF, Social Security Act). The SNAP sections 311 to 314 are in the next title, so the dates do not reach them."
+    },
+    {
+      "place": "Public Law 119-21, section 100001",
+      "sha256": "f97c85738031e1e9c93d3c9e074d2512d43c198fb3743746d84ceb0d9452c10b",
+      "covers": [],
+      "starts": null,
+      "confidence": "sure",
+      "finding": "Scope of immigration fees; no chapter 51 section and no date."
+    },
+    {
+      "place": "note under section 2012",
+      "sha256": "f0718ae197075e87775ac4beb597da17909d37362679c08251270344506ea2d4",
+      "covers": [
+        "2012"
+      ],
+      "starts": "1994-09-01",
+      "confidence": "sure",
+      "finding": "One stated day for the 1993 amendment of section 2012."
+    },
+    {
+      "place": "note under section 2012",
+      "sha256": "211c402041fb85ef41d707a3eb3ce975994968fb8277df4cad090bef68584491",
+      "covers": [
+        "2012"
+      ],
+      "starts": "1992-02-01",
+      "starts_is": "the latest day the text allows",
+      "confidence": "unsure",
+      "finding": "Section 2012 was amended by sections 1712, 1713(a) and 1747(b). The last took effect on enactment, 1990-11-28; the other two follow the general rule, which depends on publication of regulations due by 1991-10-01. The latest day is computed from that deadline plus 120 days, then the first of the month."
+    },
+    {
+      "place": "note under section 2012",
+      "sha256": "bf97a50d379c40c7cbbacd809e70fe30cb201b605a8329f41d11e328341a0954",
+      "covers": [
+        "2012"
+      ],
+      "starts": "1989-10-01",
+      "confidence": "unsure",
+      "finding": "Section 120 started on 1988-10-01 and section 350 on 1989-07-01. The note also gives 1989-10-01 for section 350, but only if a fiscal year 1989 sequestration order issued; without that order the last day is 1989-07-01."
+    },
+    {
+      "place": "note under section 2012",
+      "sha256": "7f9ca9651a51ceed467d04e60939177a2a2492dde2bbe0524a792b03b3527d73",
+      "covers": [
+        "2012"
+      ],
+      "starts": "1987-04-01",
+      "starts_is": "the latest day the text allows",
+      "confidence": "sure",
+      "finding": "The amendments of section 2012 start through final regulations, for which only a latest day is stated. The 1990 end date excludes subsections (a) to (c), which are the ones that amend section 2012."
+    },
+    {
+      "place": "note under section 2012",
+      "sha256": "a8b62e53c4aba5ef3e8b642dd5d6f87afad72f075a4387c43394887d5327beb7",
+      "covers": [
+        "2012"
+      ],
+      "starts": "1982-09-08",
+      "confidence": "sure",
+      "finding": "The amendments of section 2012 (sections 142 to 145) follow the general rule, the enactment date. The October 1982 exception is for sections 180 and 188, which do not amend section 2012."
+    },
+    {
+      "place": "note under section 2012",
+      "sha256": "cd444f0c3a707a0048f2368f64cc53d3b3ecf4bdc8ecbf7faadf41daacdda0b5",
+      "covers": [
+        "2012"
+      ],
+      "starts": "1982-09-08",
+      "starts_is": "the latest day the text allows",
+      "confidence": "unsure",
+      "finding": "Section 116(a) has the fixed day 1982-07-01. The other 1981 amendments of section 2012 start on the earlier of a day set by the Secretary or 1982-09-08, so only the latest day is certain."
+    },
+    {
+      "place": "note under section 2012",
+      "sha256": "de027c761604c93eed352d23ce8315f8a43e866a8811f1f6027a3de8e8fd5c6c",
+      "covers": [
+        "2012"
+      ],
+      "starts": "1980-07-01",
+      "confidence": "sure",
+      "finding": "Section 3 had to be implemented by 1980-01-01 and section 7 by 1980-07-01; both amend section 2012, so the later implementation day is given."
+    },
+    {
+      "place": "note under section 2012",
+      "sha256": "45f7047dda3c5f53adb3892cc50f730a1a38d5cef4bc768e5eb9cbc5e0de8464",
+      "covers": [
+        "2012"
+      ],
+      "starts": "1974-01-01",
+      "confidence": "sure",
+      "finding": "The section 411(a) amendment of section 2012(e) has its own day in 1974; the other amendment of section 2012 started on 1973-01-01."
+    },
+    {
+      "place": "note under section 2014",
+      "sha256": "226e2a8c124e42cf7660b4013a74eefd8dcd78d2cecfafaeb6a8c698590b7230",
+      "covers": [
+        "2014"
+      ],
+      "starts": "2015-07-01",
+      "confidence": "sure",
+      "finding": "Several 2014 amendments: 2014-02-07, 30 days later (2014-03-09, with an optional State delay of up to five months), and the workforce law on 2015-07-01, which is the last."
+    },
+    {
+      "place": "note under section 2014",
+      "sha256": "67c2e3844b83867b5565fd1b21cba6c73f17d7978c2bba67553477eafe6266b9",
+      "covers": [
+        "2014"
+      ],
+      "starts": "1997-01-01",
+      "confidence": "sure",
+      "finding": "Days from 1993-10-01 to 1997-01-01 for different amendments; section 13912(b)(2) is the last."
+    },
+    {
+      "place": "note under section 2014",
+      "sha256": "6d4ba7f4ac3ebe34c83ca778755715eece4dba38e8d4c27d748a2ebcac8f7288",
+      "covers": [
+        "2014"
+      ],
+      "starts": "1993-07-01",
+      "confidence": "sure",
+      "finding": "The Public Law 102-367 amendment has the last stated day. The other amendment starts on the earliest of several days, none later than 1991-12-13."
+    },
+    {
+      "place": "note under section 2015",
+      "sha256": "7fb1de5907adfdebc83c6334f33fe3f183682db53531fc2ca58d90102cea56e7",
+      "covers": [
+        "2015"
+      ],
+      "starts": "2002-10-01",
+      "confidence": "sure",
+      "finding": "Section 4121 started on 2002-05-13; sections 4109 and 4115(b)(2) started on 2002-10-01, the later day."
+    },
+    {
+      "place": "note under section 2015",
+      "sha256": "514240dbb5eb982633db2042e3edf1a20ffbde034c392fd89b5a9dffbd3eb406",
+      "covers": [
+        "2015"
+      ],
+      "starts": "1997-10-01",
+      "confidence": "sure",
+      "finding": "One fixed day, whether or not regulations were issued."
+    },
+    {
+      "place": "note under section 2015",
+      "sha256": "f0718ae197075e87775ac4beb597da17909d37362679c08251270344506ea2d4",
+      "covers": [
+        "2015"
+      ],
+      "starts": "1994-09-01",
+      "confidence": "sure",
+      "finding": "One stated day for the 1993 amendment of section 2015."
+    },
+    {
+      "place": "note under section 2015",
+      "sha256": "6606b4ac638d8a5203f3a7c375d70e29e298bf72d2b6b8aeae12fbe4f994dad9",
+      "covers": [
+        "2015"
+      ],
+      "starts": "2023-09-01",
+      "confidence": "sure",
+      "finding": "Applications received from 90 days after enactment on 2023-06-03. The amendments stop having effect on 2030-10-01, so the last day of effect is the day before."
+    },
+    {
+      "place": "note under section 2016",
+      "sha256": "c7b3dcf890f14bde57a71a3cb4625fcbdbeea3451ac293519deed37e594f63a1",
+      "covers": [
+        "2016"
+      ],
+      "starts": "1989-01-01",
+      "confidence": "sure",
+      "finding": "One stated day, with an exception and no other day for States that do not implement section 203(a)."
+    },
+    {
+      "place": "note under section 2017",
+      "sha256": "f0718ae197075e87775ac4beb597da17909d37362679c08251270344506ea2d4",
+      "covers": [
+        "2017"
+      ],
+      "starts": "1994-09-01",
+      "confidence": "sure",
+      "finding": "One stated day for the 1993 amendment of section 2017."
+    },
+    {
+      "place": "note under section 2020",
+      "sha256": "9eb2eba7a25d46be81e033ac2b68358ee244c4170707a0b3872af783b6bdcb42",
+      "covers": [
+        "2020"
+      ],
+      "starts": "1993-10-01",
+      "confidence": "sure",
+      "finding": "One stated day for the 1993 amendment of section 2020."
+    },
+    {
+      "place": "note under section 2021",
+      "sha256": "9eb2eba7a25d46be81e033ac2b68358ee244c4170707a0b3872af783b6bdcb42",
+      "covers": [
+        "2021"
+      ],
+      "starts": "1993-10-01",
+      "confidence": "sure",
+      "finding": "One stated day for the 1993 amendment of section 2021."
+    },
+    {
+      "place": "note under section 2022",
+      "sha256": "052cecae5f082fc60e691168c8448fe2b6deb1902efec030cc232b016a278f4a",
+      "covers": [
+        "2022"
+      ],
+      "starts": "2002-10-01",
+      "confidence": "sure",
+      "finding": "The error-rate amendments apply from fiscal year 2003, which starts on 2002-10-01; the general day for the 2002 law is the same."
+    },
+    {
+      "place": "note under section 2022",
+      "sha256": "b1a3bbdfff5aa438f5c78a81af77210cd7e698b988212cb09d4d8b74b5fe9f9b",
+      "covers": [
+        "2022"
+      ],
+      "starts": "1993-10-01",
+      "confidence": "sure",
+      "finding": "Section 13951(a) started on 1991-10-01 and section 13941(b) on 1993-10-01, the later day."
+    },
+    {
+      "place": "note under section 2022",
+      "sha256": "218c508375908d83d8ee13c36be3375cc7c90f4e75b7b6ead4bd86d61bb6fc0a",
+      "covers": [
+        "2022"
+      ],
+      "starts": "1985-10-01",
+      "confidence": "sure",
+      "finding": "Applies to claims for quality control review periods after this day; older law stays for earlier periods."
+    },
+    {
+      "place": "note under section 2023",
+      "sha256": "66d85426ad23a8ef8246ac4ca884d51946306291cfdba8feb73513d4f34580bd",
+      "covers": [
+        "2023"
+      ],
+      "starts": "1991-10-01",
+      "confidence": "sure",
+      "finding": "One stated day, before the enactment of the 1993 law."
+    },
+    {
+      "place": "note under section 2023",
+      "sha256": "9f016839f15c02c1abb7ea93c525f6e3d0dbd0d21ae2a0dbcec0d103d1ead799",
+      "covers": [
+        "2023"
+      ],
+      "starts": "1985-10-01",
+      "confidence": "sure",
+      "finding": "Applies to claims for quality control review periods after this day; the exceptions only keep older law for earlier periods."
+    },
+    {
+      "place": "note under section 2025",
+      "sha256": "2498ad2f40efcc8047839472f6ff8b18a934796cf0375ab78560a91680c74ad5",
+      "covers": [
+        "2025"
+      ],
+      "starts": "2002-10-01",
+      "confidence": "sure",
+      "finding": "Sections 4119 to 4121 started on 2002-05-13. Section 4122(a), and section 4118 through fiscal year 2003, start on 2002-10-01."
+    },
+    {
+      "place": "note under section 2025",
+      "sha256": "0db0b1d5ef1743c8eab96a08d6bd5fa14a42cec0220c336d4dcd88e74a176250",
+      "covers": [
+        "2025"
+      ],
+      "starts": "1994-09-01",
+      "confidence": "sure",
+      "finding": "Days run from 1991-10-01; the last fixed one that reaches section 2025 is for section 13922, whose subsection (c) amends it. Some States could get a longer delay of the section 13961 amendments, with no fixed day."
+    },
+    {
+      "place": "note under section 2025",
+      "sha256": "e154b96a5c92f49d0d50e9a8ac4f934d407211a3c12045126aca452df609abf9",
+      "covers": [
+        "2025"
+      ],
+      "starts": "1992-02-01",
+      "starts_is": "the latest day the text allows",
+      "confidence": "unsure",
+      "finding": "Sections 1750 and 1753 have fixed days in 1990 (the last is 1990-11-28), but section 1752(a) depends on publication of regulations due by 1991-10-01. The latest day is computed from that deadline plus 120 days, then the first of the month."
+    },
+    {
+      "place": "note under section 2026",
+      "sha256": "9eb2eba7a25d46be81e033ac2b68358ee244c4170707a0b3872af783b6bdcb42",
+      "covers": [
+        "2026"
+      ],
+      "starts": "1993-10-01",
+      "confidence": "sure",
+      "finding": "One stated day for the 1993 amendment of section 2026."
+    },
+    {
+      "place": "note under section 2026",
+      "sha256": "818fdbc05ab70c6c85f657ddd12913d0497c91a2830bb70622bcea1e52bac27c",
+      "covers": [
+        "2026"
+      ],
+      "starts": "1980-05-26",
+      "confidence": "sure",
+      "finding": "The cost-sharing provision in section 2026(b)(2) started on enactment."
+    },
+    {
+      "place": "note under section 2027",
+      "sha256": "4e80309441edf0adb6314ce60ebc8ea23e51a474cdaa7c8c0750df81958b668e",
+      "covers": [
+        "2027"
+      ],
+      "starts": "2002-10-01",
+      "confidence": "sure",
+      "finding": "Section 4118(c) applies from fiscal year 2003 and section 4122(c) from 2002-10-01, the same day."
+    },
+    {
+      "place": "note under section 2028",
+      "sha256": "cca74ad2c7689826245d554e05e9328e41811dc6c745fa0f3a95c97ce6e44c8c",
+      "covers": [
+        "2028"
+      ],
+      "starts": "2002-10-01",
+      "confidence": "sure",
+      "finding": "The amendments took effect on 2002-05-13, but in general they apply from 2002-10-01; two subparagraphs apply from the earlier day."
+    },
+    {
+      "place": "note under section 2028",
+      "sha256": "9eb2eba7a25d46be81e033ac2b68358ee244c4170707a0b3872af783b6bdcb42",
+      "covers": [
+        "2028"
+      ],
+      "starts": "1993-10-01",
+      "confidence": "sure",
+      "finding": "One stated day for the 1993 amendment of section 2028."
+    },
+    {
+      "place": "note under section 2028",
+      "sha256": "7780fda63e73e0337e14632166597adcb27c419de43b03ebea3c4a611fbd3fe4",
+      "covers": [
+        "2028"
+      ],
+      "starts": "1984-01-01",
+      "confidence": "unsure",
+      "finding": "The general day is 1982-09-08. The section 184(a) amendment does not apply to Puerto Rico plans for payments through the first quarter of fiscal year 1984, so I infer that it first applies on 1984-01-01; the note does not print that day."
+    },
+    {
+      "place": "note under section 2031",
+      "sha256": "533874ffa74490bec8d8007d2fda4d88465aa91d2cf9934abc950890cae4947d",
+      "covers": [
+        "2031"
+      ],
+      "starts": "2002-10-01",
+      "confidence": "sure",
+      "finding": "Applies from fiscal year 2003, and the general day for the 2002 law is also 2002-10-01."
+    }
+  ]
+}

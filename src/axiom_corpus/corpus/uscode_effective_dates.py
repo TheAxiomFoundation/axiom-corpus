@@ -14,7 +14,11 @@ day of the rule. This module looks for such a statement in two places:
 A program cannot decide what such a statement covers. It finds the statements. A
 reader records for each, by hash, which sections it covers and the last first day it
 states, and the review file names the reader. A statement without a record means no
-result, never "none".
+result, never "none". With more than one reader, a row has a result only if each
+statement is later than the row's date for all readers or for none.
+
+The Government Publishing Office serves some laws cut off before their end. Such a law
+gives no result either, because the missing part can hold the statement.
 """
 
 from __future__ import annotations
@@ -116,6 +120,7 @@ def _cited_sections(place: str) -> tuple[str, ...]:
 _PAGE = re.compile(r"\[\[Page \d+ STAT\. (\d+)\]\]")
 _DIVISION = re.compile(r"(?m)^ *DIVISION ([A-Z]+)--")
 _SECTION = re.compile(r"(?m)^ *(?:SEC(?:TION)?|Sec)\. (\d+)\. ")
+_END_OF_LAW = re.compile(r"(?m)^ *LEGISLATIVE HISTORY\b")
 _QUOTED = re.compile(r"``.*?''(?!')", re.S)
 _WHEN = re.compile(
     r"(?i)\b(?:takes? effect|taking effect|effective (?:date|on|as of|beginning|upon|for|with)"
@@ -147,6 +152,7 @@ class LawText:
     sections: tuple[tuple[str, int, int], ...]
     pages: tuple[tuple[int, int], ...]
     divisions: tuple[tuple[int, str], ...]
+    complete: bool
 
     def page(self, at: int) -> int | None:
         before = bisect.bisect_left(self.pages, (at,))
@@ -182,12 +188,15 @@ def read_law(page: bytes, number: str) -> LawText:
         raise EffectiveDateError(f"the page is not Public Law {number}")
     text = re.sub(r"<<NOTE:.*?>>", "", text, flags=re.S)
     starts = [(match[1], match.start()) for match in _SECTION.finditer(text)]
+    last = starts[-1][1] if starts else len(text)
     ends = [start for _name, start in starts[1:]] + [len(text)]
     return LawText(
         text,
         tuple((name, start, end) for (name, start), end in zip(starts, ends, strict=True)),
         tuple((match.start(), int(match[1])) for match in _PAGE.finditer(text)),
         tuple((match.start(), match[1]) for match in _DIVISION.finditer(text)),
+        # Every law ends with this list, after its last section.
+        _END_OF_LAW.search(text, last) is not None,
     )
 
 
@@ -249,6 +258,7 @@ def law_record(
         "url": url,
         "retrieved": retrieved,
         "content_sha256": hashlib.sha256(page).hexdigest(),
+        "complete": law.complete,
         "sections": sections,
         "general_statements": [
             {"section": name, "sha256": text_sha256(found)}
@@ -305,21 +315,27 @@ def effective_date_check(
     laws: Sequence[Mapping[str, Any]],
     cited: Sequence[Mapping[str, Any]],
     notes: Mapping[str, Any],
-    review: Mapping[str, Any],
+    reviews: Sequence[Mapping[str, Any]],
 ) -> dict[str, Any] | None:
     """Whether a law or a note states a day later than ``date`` for ``section``.
 
     ``none_later`` has no day; ``stated`` has the last day stated, with its place.
-    ``None`` if a statement has no record in ``review``.
+    ``None`` if a law is cut off, if a statement has no record in one of ``reviews``, or
+    if the readers put a statement on different sides of ``date``. If they agree on the
+    side but not on the day, the later day counts.
     """
-    if review.get("schema") != REVIEW_SCHEMA:
+    if not reviews or any(review.get("schema") != REVIEW_SCHEMA for review in reviews):
         raise EffectiveDateError("unknown review")
-    findings = {(item["place"], item["sha256"]): item for item in review["findings"]}
+    readings = [
+        {(item["place"], item["sha256"]): item for item in review["findings"]} for review in reviews
+    ]
     records = {law["public_law"]: law for law in laws}
     statements: list[tuple[str, str]] = []
     read = []
     for item in cited:
         law = records[item["public_law"]]
+        if not law["complete"]:
+            return None
         name = f"Public Law {item['public_law']}"
         for number in item["sections"]:
             statements += [
@@ -347,11 +363,14 @@ def effective_date_check(
     ]
     later: list[tuple[str, str]] = []
     for place, digest in statements:
-        finding = findings.get((place, digest))
-        if finding is None:
+        found = [findings.get((place, digest)) for findings in readings]
+        if None in found:
             return None
-        if section in finding["covers"] and (finding["starts"] or "") > date:
-            later.append((finding["starts"], place))
+        days = [item["starts"] or "" if section in item["covers"] else "" for item in found if item]
+        if len({day > date for day in days}) > 1:
+            return None
+        if max(days) > date:
+            later.append((max(days), place))
     last = max(later, default=None)
     return {
         "result": STATED if last else NONE_LATER,

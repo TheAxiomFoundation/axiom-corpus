@@ -97,13 +97,16 @@ def edition(year: int, *args: Any, **kwargs: Any) -> Any:
     )
 
 
+END = "\nApproved January 1, 2020.\n\nLEGISLATIVE HISTORY--H.R. 1:\n"
+
+
 def law_page(number: str, body: str = "") -> bytes:
     """A law whose sections 1 to 10200 the credits of these tests can name."""
     sections = "".join(
         f"\nSEC. {name}. A CHANGE.\n\n    Section 4 is amended by adding ``(z) effective on May 1, 2030''.\n"
         for name in ("2", "7", "10103", "10104")
     )
-    return f"[Page]\nPublic Law {number}\n[[Page 1 STAT. 1]]\n{sections}{body}\n".encode()
+    return f"[Page]\nPublic Law {number}\n[[Page 1 STAT. 1]]\n{sections}{body}\n{END}".encode()
 
 
 def history_of(editions: list[Any], bodies: dict[str, str] | None = None) -> dict[str, Any]:
@@ -123,8 +126,8 @@ def history_of(editions: list[Any], bodies: dict[str, str] | None = None) -> dic
     return out
 
 
-def review(*findings: dict[str, Any]) -> dict[str, Any]:
-    return {"schema": REVIEW_SCHEMA, "findings": list(findings)}
+def review(*findings: dict[str, Any]) -> list[dict[str, Any]]:
+    return [{"schema": REVIEW_SCHEMA, "findings": list(findings)}]
 
 
 def field(
@@ -133,14 +136,14 @@ def field(
     current: SectionText | None = None,
     *,
     bodies: dict[str, str] | None = None,
-    findings: dict[str, Any] | None = None,
+    findings: list[dict[str, Any]] | None = None,
 ) -> Any:
     return unchanged_since(
         history_of(editions, bodies),
         current or editions[-1].sections["2013"],
         unit,
         as_of=AS_OF,
-        review=findings or review(),
+        reviews=findings or review(),
     )
 
 
@@ -255,7 +258,7 @@ def test_no_date_if_our_section_is_not_the_newest_edition() -> None:
     assert field(editions, "z") is None
     section = editions[-1].sections["2013"]
     history = history_of(editions)
-    assert unchanged_since(history, section, "a", as_of="2026-01-04", review=review()) is None
+    assert unchanged_since(history, section, "a", as_of="2026-01-04", reviews=review()) is None
 
 
 def test_editions_must_be_consecutive_and_of_their_year() -> None:
@@ -560,6 +563,52 @@ def test_a_law_is_read_at_the_cited_page_without_what_it_puts_into_the_code() ->
         read_law(LAW.encode(), "118-6")
 
 
+def test_a_law_page_without_its_end_gives_no_check() -> None:
+    # The page of Public Law 117-286 stops like this, inside section 4.
+    cut = LAW + "SEC. 313. NAMES.\n\n    (41) Sec\n</pre></body></html>\n"
+    assert not read_law(cut.encode(), "118-5").complete
+    assert read_law((LAW + END).encode(), "118-5").complete
+    # The list must follow the last section.
+    assert not read_law((LAW + END + "SEC. 313. NAMES.\n").encode(), "118-5").complete
+
+    editions = [edition(2024), edition(2025, NEW, credit=OLD + LAW_25)]
+    history = history_of(editions)
+    section = editions[-1].sections["2013"]
+
+    def value(unit: str) -> Any:
+        return unchanged_since(history, section, unit, as_of=AS_OF, reviews=review())
+
+    assert value("b/1")["effective_date_check"]["result"] == NONE_LATER
+    history["laws"][0]["complete"] = False
+    assert "effective_date_check" not in value("b/1")
+    assert value("b/1")["date"] == "2026-01-05"
+    # This text is older than the law, so the law does not count.
+    assert value("a/1")["effective_date_check"]["result"] == NONE_LATER
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "result"),
+    [
+        ("2026-10-01", "2026-12-01", (STATED, "2026-12-01")),
+        ("2026-12-01", "2026-10-01", (STATED, "2026-12-01")),
+        ("2020-01-01", "2024-01-01", (NONE_LATER, None)),
+        ("2020-01-01", None, (NONE_LATER, None)),
+        ("2025-07-04", "2026-10-01", None),
+        # Not settled on the enactment day: the row gets the edition's day, after both.
+        ("2025-07-04", "2025-07-05", (NONE_LATER, None)),
+        (None, "2026-10-01", None),
+    ],
+)
+def test_two_readers_must_put_a_statement_on_the_same_side(
+    first: str | None, second: str | None, result: tuple[str, str | None] | None
+) -> None:
+    editions = [edition(2024), edition(2025, NEW, credit=OLD + LAW_25, note=NOTE)]
+    readings = [review({**NOTE_FINDING, "starts": day})[0] for day in (first, second)]
+    check = field(editions, "b/1", findings=readings).get("effective_date_check")
+    assert (check and (check["result"], check["date"])) == result
+    assert "effective_date_check" not in field(editions, "b/1", findings=[readings[0], *review()])
+
+
 def test_a_note_counts_its_longest_term() -> None:
     part = (
         '<h4 class="note-head">Effective Date of 2014 Amendment</h4><p>Not later than two years '
@@ -569,11 +618,25 @@ def test_a_note_counts_its_longest_term() -> None:
     assert note_records(part.replace("two years", "90 days"))[0]["latest_year"] == 2015
 
 
-def test_every_statement_of_chapter_51_has_one_finding_that_is_used() -> None:
-    folder = Path(__file__).resolve().parents[1] / "sources" / "uscode-text-history"
-    history = json.loads((folder / "title-7-chapter-51.json").read_text())
-    findings = json.loads((folder / "title-7-chapter-51-effective-date-review.json").read_text())[
-        "findings"
+SOURCES = Path(__file__).resolve().parents[1] / "sources" / "uscode-text-history"
+
+
+def test_only_the_page_of_one_law_of_chapter_51_is_cut_off() -> None:
+    history = json.loads((SOURCES / "title-7-chapter-51.json").read_text())
+    assert [law["public_law"] for law in history["laws"] if not law["complete"]] == ["117-286"]
+
+
+def test_both_readers_have_one_finding_for_every_statement_of_chapter_51() -> None:
+    history = json.loads((SOURCES / "title-7-chapter-51.json").read_text())
+    readings = [
+        {
+            (finding["place"], finding["sha256"]): (finding["covers"], finding["starts"])
+            for finding in json.loads((SOURCES / name).read_text())["findings"]
+        }
+        for name in (
+            "title-7-chapter-51-effective-date-review.json",
+            "title-7-chapter-51-effective-date-second-reading.json",
+        )
     ]
     stated = set()
     for law in history["laws"]:
@@ -590,6 +653,6 @@ def test_every_statement_of_chapter_51_has_one_finding_that_is_used() -> None:
                 for note in entry["effective_date_notes"]
                 if note["latest_year"] >= oldest
             }
-    reviewed = [(finding["place"], finding["sha256"]) for finding in findings]
-    assert len(reviewed) == len(set(reviewed))
-    assert set(reviewed) == stated
+    assert set(readings[0]) == set(readings[1]) == stated
+    # The run note lists the eight differences.
+    assert sum(readings[0][key] != readings[1][key] for key in stated) == 8

@@ -56,7 +56,8 @@ and the same address for the others.
    For the laws it covers each section that the credit names and every provision on
    when the law, or the title or division around that section, takes effect. For
    older laws it covers the effective-date notes that the edition prints. If a
-   statement has no recorded finding, the row has no check.
+   statement has no recorded finding, or if the page of a law is cut off before its
+   end, the row has no check.
 
 ## Result
 
@@ -70,7 +71,8 @@ and the same address for the others.
 | 2025-07-04 | 28 | enactment day of Public Law 119-21 |
 | Not proved | 13 | |
 
-`effective_date_check` is `none_later` on all 810 dated rows.
+`effective_date_check` is `none_later` on 807 of the 810 dated rows. 2020, 2020(o) and
+2020(o)(1) have none: the page of Public Law 117-286 stops inside its section 4.
 
 So 810 of the 823 rows with text (781 of 791 subsections and paragraphs, 29 of 32
 sections) are proved for January 2026.
@@ -89,7 +91,10 @@ sections) are proved for January 2026.
 ## The effective-date statements
 
 `sources/uscode-text-history/title-7-chapter-51-effective-date-review.json` has one
-finding for each of the 50 statements. **Claude Opus 5.6 read them, not a person.**
+finding for each of the 50 statements. **Claude Opus 5.6 read them, not a person.** A
+second reader, also a model, read all 50 without sight of the first findings
+(`…-effective-date-second-reading.json`) and searched the laws for statements that the
+scan missed. It found none.
 
 - **Public Law 119-21:** sections 10101 to 10108 state no effective date outside the
   text they put into the Act. Their later days are in that text and so in the rows,
@@ -100,6 +105,27 @@ finding for each of the 50 statements. **Claude Opus 5.6 read them, not a person
   2030-10-01. Section 305 delays "this title" to 2024 and 2025; that title is on TANF.
 - **The other seven laws** state no later day for a section of the chapter.
 - **Notes for older laws:** the last day any of them states is 2015-07-01.
+
+The readers agree on 42 statements and differ on these 8:
+
+| Place | Statement | First reader | Second reader |
+| --- | --- | --- | --- |
+| Public Law 117-328, section 501 | `cc6918d55be2` | no day, covers no section | 2022-10-01 |
+| note under section 2012 | `211c402041fb` | no day | 1992-02-01 (latest possible) |
+| note under section 2012 | `bf97a50d379c` | 1990-01-01 | 1989-10-01 |
+| note under section 2012 | `a8b62e53c4ab` | 1982-10-01 | 1982-09-08 |
+| note under section 2016 | `c7b3dcf890f1` | 1990-01-01 | 1989-01-01 |
+| note under section 2025 | `0db0b1d5ef17` | 1997-01-01 | 1994-09-01 |
+| note under section 2025 | `e154b96a5c92` | no day | 1992-02-01 (latest possible) |
+| note under section 2028 | `7780fda63e73` | 1984-07-01 | 1984-01-01 |
+
+Where the second reader found no fixed day but a latest possible one, that day counts. In
+two more statements (`7f9ca9651a51` and `cd444f0c3a70`, notes under section 2012) it is the
+day of the first reader, who gave it as the day itself.
+
+A row keeps its check only if every statement is later than the row's date for both
+readers or for neither. That holds for all rows: the days above are before the dates of
+the rows they touch.
 
 ## Scope
 
