@@ -18,13 +18,13 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "b02461b97130e511802102bbaba5d03e5c522b6a",
+    "commit": "01d41d41a5c143ca262e0cf6106e30f6e506a675",
     "dirty_tracked": false,
     "root": "."
   },
   "axiom_corpus_version": "0.1.0",
   "command": {
-    "text": "python -m scripts.repro.ut_admin_rule_page_box_successors"
+    "text": "python -m scripts.repro.ut_admin_rule_page_box_successors --key r414-304-9"
   },
   "coverage": {
     "complete": true,
@@ -35,14 +35,14 @@
     "source_count": 2
   },
   "document_class": "regulation",
-  "generated_at": "2026-12-23T20:13:30.564179+00:00",
+  "generated_at": "2026-12-23T20:26:49.740789+00:00",
   "jurisdiction": "us-ut",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "dXLh2im9cONa5wBB7N18jVyOGuJr1RZcR39xwqirt/q0+P5TgIt7PhTHIrjxQ/YdJDHRQKR9DAxOniIQHPlNCA=="
+    "value": "BDwMg6emTtBT9DMjvapaeSeLU9SioGs7vPyJcTfMW5UGQqTbellAa66F1XGPoDaINDbPUQ4uWxMESkTn6JyjDw=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-12-19-hhapi-ut-r2026-12-23-page-box-text"
