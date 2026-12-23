@@ -45,6 +45,7 @@ from axiom_corpus.corpus.content_quality import (
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.source_coverage import (
+    MISSING_RUN_LIMIT,
     SourceCoverageEntry,
     SourceCoverageReport,
     SourceRegion,
@@ -52,6 +53,12 @@ from axiom_corpus.corpus.source_coverage import (
     row_texts,
 )
 from axiom_corpus.corpus.supabase import deterministic_provision_id
+from axiom_corpus.corpus.text_loss_guard import (
+    AcceptedTextLoss,
+    SourceTextLoss,
+    TextLossReport,
+    check_text_loss,
+)
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
     "Axiom/1.0 (Legal Archive; contact@axiom-foundation.org) "
@@ -116,6 +123,7 @@ class OfficialDocumentSource:
     request: dict[str, Any] | None = None
     extraction: dict[str, Any] | None = None
     metadata: dict[str, Any] | None = None
+    accepted_text_loss: tuple[AcceptedTextLoss, ...] = ()
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> Self:
@@ -147,6 +155,7 @@ class OfficialDocumentSource:
             request=request,
             extraction=extraction,
             metadata=data.get("metadata"),
+            accepted_text_loss=AcceptedTextLoss.from_manifest(data.get("accepted_text_loss")),
         )
 
 
@@ -200,6 +209,7 @@ class OfficialDocumentExtractReport:
     source_paths: tuple[Path, ...]
     # Optional diagnostic, kept out of the four locked artifacts.
     source_coverage: SourceCoverageReport | None = None
+    text_loss: TextLossReport = TextLossReport(sources=())
 
 
 @dataclass(frozen=True)
@@ -262,8 +272,14 @@ def extract_official_documents(
     limit: int | None = None,
     progress_stream: TextIO | None = None,
     measure_source: bool = False,
+    refuse_text_loss: bool = True,
 ) -> OfficialDocumentExtractReport:
-    """Snapshot official HTML/PDF documents and extract normalized records."""
+    """Snapshot official HTML/PDF documents and extract normalized records.
+
+    Raise ``SourceTextLossError`` before any row is written when the rows lost a passage
+    of a source (``text_loss_guard``). Only a script that rebuilds a scope that is
+    already signed passes ``refuse_text_loss=False``.
+    """
     manifest = OfficialDocumentManifest.load(manifest_path)
     manifest.require_unique_sources()
     documents = _select_documents(manifest.documents, only_source_id=only_source_id, limit=limit)
@@ -289,6 +305,7 @@ def extract_official_documents(
     block_count = 0
     measured_sources: list[SourceCoverageEntry] = []
     unmeasured_sources: list[UnmeasuredSource] = []
+    text_losses: list[SourceTextLoss] = []
 
     for source in documents:
         _progress(progress_stream, f"extracting {source.source_id}")
@@ -305,7 +322,7 @@ def extract_official_documents(
         source_as_of_text = source.source_as_of or default_source_as_of
         expression_date_text = source.expression_date or default_expression_date
 
-        region = SourceRegion() if measure_source else None
+        region = SourceRegion()
         blocks = tuple(
             _extract_blocks(
                 content,
@@ -340,21 +357,33 @@ def extract_official_documents(
             final_url=downloaded.final_url,
         )
         records.extend(source_records)
-        if region is None:
-            continue
         if region.kind is None:
             unmeasured_sources.append(
                 UnmeasuredSource(source_path=source_key, source_format=source_format)
             )
         else:
+            figures = region.measure(row_texts(source_records), run_limit=None)
+            text_losses.append(
+                check_text_loss(source.source_id, figures, source.accepted_text_loss)
+            )
             measured_sources.append(
                 SourceCoverageEntry(
                     source_path=source_key,
                     source_format=source_format,
                     region=region.kind,
-                    figures=region.measure(row_texts(source_records)),
+                    figures=replace(
+                        figures,
+                        longest_missing_runs=figures.longest_missing_runs[:MISSING_RUN_LIMIT],
+                    ),
                 )
             )
+
+    text_loss = TextLossReport(
+        sources=tuple(text_losses),
+        not_checked=tuple(source.source_path for source in unmeasured_sources),
+    )
+    if refuse_text_loss:
+        text_loss.require_passed()
 
     inventory_path = store.inventory_path(jurisdiction, document_class, run_id)
     provisions_path = store.provisions_path(jurisdiction, document_class, run_id)
@@ -387,6 +416,7 @@ def extract_official_documents(
         coverage=coverage,
         source_paths=tuple(source_paths),
         source_coverage=source_coverage,
+        text_loss=text_loss,
     )
 
 

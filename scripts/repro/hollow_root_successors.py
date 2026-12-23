@@ -364,6 +364,7 @@ def build_official_documents(
             version=spec.version,
             source_as_of=spec.source_as_of or spec.original_version,
             expression_date=spec.expression_date,
+            refuse_text_loss=False,  # its scopes are signed
         )
     finally:
         documents._download_document = real_download

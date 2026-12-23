@@ -163,6 +163,7 @@ def _extract_sections(
             CorpusArtifactStore(scratch_path / "corpus"),
             manifest_path=local_manifest,
             version=VERSION,
+            refuse_text_loss=False,  # its scope is signed
         )
         if not report.coverage.complete:
             raise ValueError("8 CCR 1403-1 extraction does not have complete coverage")

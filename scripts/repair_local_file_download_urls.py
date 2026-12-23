@@ -264,7 +264,10 @@ def reextract(old: Scope, new: Scope, manifest: Path, work_dir: Path) -> None:
         yaml.safe_dump({"documents": documents}, sort_keys=False, allow_unicode=True)
     )
     extract_official_documents(
-        CorpusArtifactStore(new.base), manifest_path=runtime, version=new.version
+        CorpusArtifactStore(new.base),
+        manifest_path=runtime,
+        version=new.version,
+        refuse_text_loss=False,  # the successor keeps the text of a signed scope
     )
 
 

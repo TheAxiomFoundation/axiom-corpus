@@ -6,6 +6,48 @@ found losses that the release content check
 ([release gate policy](release-gate-policy.md#content-check)) cannot see, and the
 measurements in the [content-check v2 run note](ingest-runs/2026-10-13-content-check-v2.md).
 
+## The check on every new ingest
+
+`extract-official-documents` compares each HTML, PDF and DOCX source with the rows made
+from it. When a passage of 8 words or more is missing, the command prints the passage,
+writes no row and returns 2. There are two ways forward:
+
+1. Correct the extraction. If the passage is page furniture, drop it on purpose with a
+   selector or a line pattern, and it no longer counts as missing.
+2. Accept the loss in the manifest, on that document:
+
+   ```yaml
+   accepted_text_loss:
+     - starts_with: Click here to see this page in full context
+       words: 10
+       reason: Link text of the help viewer, not part of the policy.
+   ```
+
+   `starts_with` is the opening of the passage and `words` its number of missing words,
+   both as the command prints them. An entry that covers no passage is an error, so an
+   acceptance cannot outlive the page or the reader that it was written for.
+
+The JSON summary has the result in `text_loss`: every accepted passage with its reason,
+and the sources that were not checked because their format records no region.
+
+`--replay` rebuilds a scope that is already signed. It reports the missing passages and
+does not refuse them. The command accepts it only when the scope has a lock file. A
+script that rebuilds a signed scope passes `refuse_text_loss=False`; a test names the
+scripts that may do so.
+
+The limit comes from 1,593 documents of older scopes, read again on 2026-12-23: 7% had a
+missing passage of 8 words or more, 10% one of 5 or more. The shorter ones were mostly
+headings that a page repeats.
+
+What the check does not see:
+
+- a missing passage of fewer than 8 words, such as one amount or one date;
+- text that a selector, an anchor range or a page range leaves out of the region;
+- text that the manifest drops on purpose, also when its pattern is too wide;
+- order, table columns and punctuation;
+- CSV, spreadsheet, legacy Word, plain text and JSON sources without an HTML field;
+- the state code adapters, which do not use this reader.
+
 ## Run the optional report
 
 Run the usual official document extraction with the additional flag below.
@@ -33,9 +75,9 @@ Word table runs are read together for comparison. A difference in word counts
 can reveal a split amount, but equal counts cannot prove correct order,
 punctuation, table associations or the accuracy of a publisher's own number.
 
-Only the optional diagnostic uses these figures. They do not change the CLI
-exit status, locked artifacts, signing or release gates. The thresholds below
-are proposals. The optional report does not trigger them.
+The optional report does not change the CLI exit status, locked artifacts, signing or
+release gates. The thresholds below are proposals. The check on every new ingest uses
+the same figures with its own limit.
 
 ## The gap
 

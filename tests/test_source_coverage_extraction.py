@@ -29,6 +29,7 @@ from hypothesis import strategies as st
 
 from axiom_corpus.corpus import documents
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.corpus_locks import lock_path_for_scope
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.release_quality import validate_release
@@ -758,7 +759,11 @@ def _write_scope(
     )
     store = CorpusArtifactStore(tmp_path / "corpus")
     report = documents.extract_official_documents(
-        store, manifest_path=manifest, version="2026-10-13", measure_source=True
+        store,
+        manifest_path=manifest,
+        version="2026-10-13",
+        measure_source=True,
+        refuse_text_loss=False,
     )
     return store, report
 
@@ -1170,10 +1175,17 @@ def test_cross_page_numeric_loss(
             assert "3" in " ".join(run.text for run in figures.longest_missing_runs)
 
 
-def test_cli_report_is_opt_in(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_cli_report_is_opt_in(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
     from axiom_corpus.corpus.cli import main
 
-    _write_scope(tmp_path)
+    _, scope = _write_scope(tmp_path)
+    # The scope loses text, so only a replay of a signed scope writes it.
+    monkeypatch.chdir(tmp_path)
+    lock = lock_path_for_scope((scope.jurisdiction, scope.document_class, "2026-10-13"))
+    lock.parent.mkdir(parents=True)
+    lock.write_text("{}")
     base = tmp_path / "cli"
     args = [
         "extract-official-documents",
@@ -1183,6 +1195,7 @@ def test_cli_report_is_opt_in(tmp_path: Path, capsys: pytest.CaptureFixture[str]
         "2026-10-13",
         "--manifest",
         str(tmp_path / "manifest.yaml"),
+        "--replay",
     ]
     assert main(args) == 0
     before = json.loads(capsys.readouterr().out)

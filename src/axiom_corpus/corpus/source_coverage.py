@@ -36,8 +36,8 @@ although a heading's words recur inside it. Every missing word lies in exactly o
 runs' word counts sum to ``region_words - kept_words`` (only the ``MISSING_RUN_LIMIT``
 longest are recorded).
 
-The optional CLI summary reports each source separately. It never changes the
-locked artifacts, return code, signing or release checks.
+The optional CLI summary reports each source separately. ``text_loss_guard`` reads the
+same figures and stops a new ingest that lost a passage.
 """
 
 from __future__ import annotations
@@ -211,6 +211,7 @@ def measure_source_coverage(
     *,
     dropped: Iterable[str] = (),
     dropped_from_region: Iterable[str] = (),
+    run_limit: int | None = MISSING_RUN_LIMIT,
 ) -> SourceCoverage:
     """Measure how much of ``region`` the ``extracted`` texts keep.
 
@@ -219,7 +220,8 @@ def measure_source_coverage(
     one row's heading or body and is read on its own. ``dropped`` are texts the
     extractor removed on purpose before reading the region; ``dropped_from_region`` are
     texts it removed on purpose after reading them as part of ``region`` (a navigation
-    block, a repeated section heading), whose words leave the region.
+    block, a repeated section heading), whose words leave the region. ``run_limit`` is
+    how many missing runs to record, longest first; ``None`` records all of them.
     """
     region_text = normalized("\n".join(region))
     spans = [
@@ -265,7 +267,7 @@ def measure_source_coverage(
         kept_words=sum(kept.values()),
         deliberately_dropped_words=sum(len(words(text)) for text in dropped)
         + sum(set_aside.values()),
-        longest_missing_runs=tuple(runs[:MISSING_RUN_LIMIT]),
+        longest_missing_runs=tuple(runs[:run_limit]),
     )
 
 
@@ -446,7 +448,9 @@ class SourceRegion:
         """The region's pieces, in reading order."""
         return tuple(self._read)
 
-    def measure(self, extracted: Iterable[str]) -> SourceCoverage:
+    def measure(
+        self, extracted: Iterable[str], *, run_limit: int | None = MISSING_RUN_LIMIT
+    ) -> SourceCoverage:
         if self.kind is None:
             raise ValueError("no region was read from this source")
         return measure_source_coverage(
@@ -454,6 +458,7 @@ class SourceRegion:
             extracted,
             dropped=self._dropped,
             dropped_from_region=self._dropped_from_region,
+            run_limit=run_limit,
         )
 
 

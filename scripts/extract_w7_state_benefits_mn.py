@@ -85,6 +85,7 @@ def main() -> None:
         manifest_path=manifest_path,
         version=args.version,
         source_as_of="2026-10-12",
+        refuse_text_loss=False,  # its scopes are signed
     )
     print(report.provisions_path, report.provisions_written, report.coverage.complete)
 
