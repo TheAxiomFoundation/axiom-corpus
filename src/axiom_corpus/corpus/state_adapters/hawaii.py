@@ -849,10 +849,10 @@ def parse_hawaii_section_page(
 
     section = listing.fallback_section.upper()
     found, own_paragraphs, old_notices = _find_section_heading(paragraphs, expected=section)
-    heading = found.heading
+    heading, _ = _split_heading(found, _printed_text(own_paragraphs[0][0]))
     part_heading = _part_heading_before(paragraphs[: found.index])
     body, source_history, source_notes = _read_section_text(own_paragraphs, found)
-    status = _section_status(heading, body)
+    status = _section_status(found.heading, body)
     source_history = old_notices + source_history
     references_to = tuple(
         _extract_references("\n".join([heading, body or "", *source_notes]))
@@ -1562,13 +1562,10 @@ def _read_section_text(
     source_history: list[str] = []
     source_notes: list[str] = []
     in_notes = False
-    for index, (tag, text) in enumerate(paragraphs):
+    for index, (tag, _) in enumerate(paragraphs):
+        text = _printed_text(tag)
         if index == 0:
-            text = _remove_heading_prefix(
-                line.text,
-                section=line.printed_section,
-                heading=line.printed_heading,
-            )
+            _, text = _split_heading(line, text)
         if not text:
             continue
         if _is_note(tag) or _NOTES_HEADING_RE.match(text):
@@ -1606,18 +1603,53 @@ def _has_law_text(paragraphs: list[tuple[Tag, str]], line: _NumberedLine) -> boo
     return _read_section_text(rows, line)[0] is not None
 
 
-def _remove_heading_prefix(text: str, *, section: str, heading: str) -> str:
-    normalized = _normalize_section_heading_candidate(text)
-    pattern = re.compile(
-        rf"^\u00a7?\s*{re.escape(section)}"
+def _split_heading(line: _NumberedLine, printed: str) -> tuple[str, str]:
+    """Cut a section's heading, and the text after it, out of the line as printed.
+
+    Only the comparable form can be matched, and it has lost words and marks of the law:
+    the "and" of a list, brackets, dashes and section signs.
+    """
+    comparable = _normalize_section_heading_candidate(line.text)
+    match = re.match(
+        rf"\u00a7?\s*{re.escape(line.printed_section)}"
         rf"{_SECTION_RANGE_TAIL_PATTERN}"
-        rf"\s+{re.escape(heading)}\.?\s*",
+        rf"\s+(?P<heading>{re.escape(line.printed_heading)})(?P<period>\.?)",
+        comparable,
         re.I | re.S,
     )
-    match = pattern.match(normalized)
     if match is None:
-        return text
-    return normalized[match.end() :].strip()
+        return line.heading, printed
+    # The rest of a split section number can open the matched heading.
+    start = match.end("heading") - len(line.heading)
+    first, last, end = (
+        _same_place(line.text, _printed_end(line.text, part), printed)
+        for part in (comparable[:start].rstrip(), comparable[: match.end("heading")], match[0])
+    )
+    # A bracket that opens before the heading, as in "[\u00a71-2]", can close after it.
+    heading = re.sub(r"^[\]\s]+", "", printed[first:last])
+    rest = printed[end:]
+    if printed[:end].count("[") > printed[:end].count("]"):
+        rest = re.sub(r"^\s*\]", "", rest)
+    return heading, rest.strip()
+
+
+def _printed_end(text: str, comparable: str) -> int:
+    """Return where the shortest start of ``text`` with this comparable form ends."""
+    # The comparable form is never longer than the text that it comes from.
+    for end in range(len(comparable), len(text) + 1):
+        if _normalize_section_heading_candidate(text[:end]) == comparable:
+            return end
+    raise ValueError(f"the printed line has no part that reads {comparable!r}")
+
+
+def _same_place(text: str, end: int, printed: str) -> int:
+    """Return where ``text[:end]`` ends in the same line with its blanks as printed."""
+    marks = len(re.sub(r"\s", "", text[:end]))
+    for index, mark in enumerate(printed):
+        if marks == 0:
+            return index
+        marks -= not mark.isspace()
+    return len(printed)
 
 
 def _pop_inline_history(body: str | None) -> tuple[str | None, list[str]]:
