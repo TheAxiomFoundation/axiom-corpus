@@ -262,10 +262,13 @@ def test_a_hawaii_row_refers_to_the_sections_that_its_text_names() -> None:
 
 def test_the_hawaii_inventory_has_the_rows_metadata() -> None:
     items = _items("us-hi", HI_235_383 + SUFFIX)
+    before = _items("us-hi", HI_235_383)
+    # The two chapters' items never held the page of the index that their rows name.
     assert [_in_old_scope(item, "us-hi", HI_235_383, inventory=True) for item in items] == [
-        {**item, "metadata": after["metadata"]}
-        for item, (_, _, after) in zip(_items("us-hi", HI_235_383), _hawaii(), strict=True)
+        item if item["metadata"]["kind"] == "chapter" else {**item, "metadata": after["metadata"]}
+        for item, (_, _, after) in zip(before, _hawaii(), strict=True)
     ]
+    assert sum(item["metadata"]["kind"] == "chapter" for item in items) == 2
 
 
 def test_a_hawaii_status_changes_only_for_the_sections_in_force() -> None:
