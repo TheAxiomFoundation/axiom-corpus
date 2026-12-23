@@ -847,13 +847,22 @@ def test_cic_odt_keeps_the_later_of_two_printed_versions_at_a_variant_path(tmp_p
         ("[Effective until Smarch 1, 2024.] ", "[Effective Smarch 1, 2024.] "),
     ],
 )
-def test_cic_odt_reports_a_repeated_section_that_is_not_a_dated_pair(tmp_path, first, second):
+def test_cic_odt_reports_a_repeated_section_that_is_not_a_dated_pair(
+    tmp_path, capsys, first, second
+):
     report = _cic_odt_report(tmp_path, _odt_section_twice(first, second))
     assert len(report.errors) == 1
     assert "section 8.01-1 is printed again and is not kept" in report.errors[0]
     records = load_provisions(report.provisions_path)
     assert records[-1].citation_path == "us-va/statute/8.01/8.01-1"
     assert "New Civil" not in records[-1].body
+
+    # Coverage is complete without the lost section, so the command must read the errors.
+    command = ["extract-cic-state-odt", "--base", str(tmp_path / "cli"), "--version", "2023-03-01"]
+    command += ["--jurisdiction", "us-va", "--release-dir", str(tmp_path / "release90.2023.03")]
+    assert main(command) == 2
+    assert '"coverage_complete": true' in capsys.readouterr().out
+    assert main([*command, "--allow-incomplete"]) == 0
 
 
 def test_extract_texas_tcas_writes_state_records(tmp_path):

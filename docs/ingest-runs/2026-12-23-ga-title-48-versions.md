@@ -9,7 +9,7 @@ and dropped the second without a message.
 The reader now puts the later version at a path of its own, `SECTION--effective-YYYY-MM-DD`, as the
 [Idaho chapter 30 scope](2026-09-27-id-title-63-chapter-30-concurrent-versions.md) does. It does so only for a pair
 with one and the same day. Any other section that is printed again is an error in the run report. Coverage does
-not show it.
+not show it, so `extract-cic-state-odt` fails on an error too.
 
 ## Scope
 
