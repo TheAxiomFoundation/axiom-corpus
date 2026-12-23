@@ -49,6 +49,9 @@ may do so.
 
 The rules were tried on older scopes, read again on 2026-12-23. In a random sample of
 1,595 documents, 7% have a missing passage of 8 words or more and 2% a missing number.
+Of 30 documents drawn from those 7%, 3 lack text of the rule, 12 a section heading that
+stands directly above another heading, 1 an instruction of a form, and 14 navigation,
+contact details or an application cover form.
 Of 203 documents whose manifest drops lines, 78 drop a line that does not repeat: most
 are page headers that change from page to page. The third rule catches all 72 lines that
 a too wide pattern took from the Massachusetts SNAP rules (106 CMR 360 to 367).

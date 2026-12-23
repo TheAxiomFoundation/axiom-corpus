@@ -137,6 +137,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-09-10-tanf-state-policy-manual",
+        refuse_text_loss=False,
     )
 
     assert report.coverage.complete
