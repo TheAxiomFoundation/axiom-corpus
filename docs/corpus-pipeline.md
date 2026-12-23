@@ -594,6 +594,9 @@ a law or a note states a later day for the section. A row without that key has n
 settled first day of the rule. Every statement on effect that the fetcher finds needs
 a finding in `sources/uscode-text-history/*-effective-date-review.json`.
 
+`none_later` speaks only about the amending law's effective-date provisions, never
+about dates inside the row's own text.
+
 - The comparison covers text and place: a paragraph that moved to another label
   starts again. It covers the paragraph with its subparagraphs, and the text of each
   paragraph above it: a changed lead-in starts the period again.
