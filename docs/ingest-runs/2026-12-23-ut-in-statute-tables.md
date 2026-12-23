@@ -16,11 +16,11 @@ downloaded.
 
 ## What the reader must know
 
-- An empty cell stays. Both publishers use empty columns for spacing, so many rows start with " | ", and a dollar sign can
+- An empty cell stays. Both publishers use empty columns for spacing, so many rows start with "| ", and a dollar sign can
   stand in a cell of its own (§ 6-6-11-10).
 - A printed line can be a row. In §§ 6-1.1-3-24, 6-4.1-5-1, 6-6-6.5-13 and 6-6-14-4 one entry runs over two or more rows.
-- A heading over several columns stands over the first of them, so it can be left of its values: §§ 59-8-104, 6-1.1-3-23
-  and 6-6-14-4 ("Annual Fee").
+- A heading over several columns stands over the first of them, so it can be left of its values: §§ 59-8-104, 6-1.1-3-23,
+  6-6-11-10 ("AT LEAST") and 6-6-14-4 ("Annual Fee").
 - In Utah a subsection that is only a table has its label, for example "(3)(a)", on the line before the table.
 - Forms such as the tax deed in § 6-1.1-25-5 and the oath in § 6-1.1-28-2 are tables on the page and are now rows too.
 - §§ 59-2-214, 59-22-304 and 59-22-307 have no table. A form or notice text in them now starts on a line of its own.
