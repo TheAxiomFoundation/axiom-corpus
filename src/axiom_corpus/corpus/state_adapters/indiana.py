@@ -19,6 +19,7 @@ from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.html_tables import html_table_lines
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -597,7 +598,8 @@ def _section_content(
         text = _clean_text(sibling.get_text(" ", strip=True))
         if not text:
             continue
-        body_lines.append(text)
+        # A table keeps one line per printed row.
+        body_lines.extend(html_table_lines(sibling) if sibling.find("tr") else [text])
         if text.startswith("Note:"):
             notes.append(text)
         if "derivation" in set(sibling.get("class") or ()):
