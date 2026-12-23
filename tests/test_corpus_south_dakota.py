@@ -180,6 +180,8 @@ def test_a_decimal_section_does_not_replace_the_section_before_the_period():
         ("61-6-26 to 61-6-26 .2", ["61-6-26", "61-6-26.1", "61-6-26.2"]),
         ("61-6-18 , 61-6-18.1", ["61-6-18", "61-6-18.1"]),
         ("61-6-3, 61-6-4, and 61-6-6", ["61-6-3", "61-6-4", "61-6-6"]),
+        ("61-6-3 through 61-6-5, inclusive", ["61-6-3", "61-6-4", "61-6-5"]),
+        ("61-6-3; 61-6-4", ["61-6-3", "61-6-4"]),
     ],
 )
 def test_a_printed_group_gives_one_row_for_each_section(printed, labels):
@@ -225,3 +227,19 @@ def test_a_section_with_text_has_no_status_from_the_words_in_it():
 
     assert sections["61-6-1"].status is None
     assert sections["61-6-3"].status == "obsolete"
+
+
+def test_a_group_in_an_unknown_form_is_refused():
+    with pytest.raises(ValueError, match="cannot read the section group"):
+        _sections("61-6-3 Repealed.", "61-6-3 . Old.", "61-6-4 -- 61-6-5. Repealed by SL 1979.")
+
+
+def test_two_texts_of_one_section_are_refused():
+    with pytest.raises(ValueError, match="61-6-3 is printed twice with text"):
+        _sections("61-6-3 Rate.", "61-6-3 . Rate.", "Now.", "61-6-3 . Rate.", "Later.")
+
+
+def test_a_symbol_font_minus_sign_is_read():
+    sections = _sections("61-6-3 Rate.", "61-6-3 . Rate.", "Less than \uf021 7.00%")
+
+    assert sections["61-6-3"].body == "Less than -7.00%"

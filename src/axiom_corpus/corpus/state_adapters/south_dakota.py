@@ -30,15 +30,18 @@ SOUTH_DAKOTA_USER_AGENT = "axiom-corpus/0.1 (contact@axiom-foundation.org)"
 # Some pages print a space inside a label: "61-5-26 .4".
 _LABEL = r"\d+[A-Z]?-\d+[A-Z]?-[0-9A-Z]+(?:\.[0-9A-Z]+|\s\.\d[0-9A-Z]*)*"
 _SECTION_LABEL_RE = re.compile(rf"\b(?P<label>{_LABEL})\b", re.I)
+# 61-5-25.1 prints the minus sign of its rates as a symbol-font character. The same
+# table in 61-5-25.2 prints "-6.50%".
+_SYMBOL_FONT_MINUS_RE = re.compile(r"\uf021\s*(?=\d)")
 _CHAPTER_LABEL_RE = re.compile(r"^(?P<title>\d+[A-Z]?)-(?P<chapter>\d+[A-Z]?)$", re.I)
 # The period that ends a label is never followed by a digit. Without that rule
 # "61-6-1.2 , 61-6-1.3. Transferred" and "61-6-1.10 Transferred" both read as
 # section 61-6-1, and its text is lost.
-_LABELS = rf"(?P<label>{_LABEL})(?P<more>(?:\s*(?:,\s*and\b|,|and\b|to\b)\s*{_LABEL})*)"
+_AND = r"(?:[,;]\s*and\b|[,;]|and\b|to\b|through\b)"
+_LABELS = rf"(?P<label>{_LABEL})(?P<more>(?:\s*{_AND}\s*{_LABEL})*)(?:,?\s*inclusive)?"
 _BODY_HEADER_RE = re.compile(rf"^{_LABELS}\s*\.(?!\d)\s*(?P<heading>.*)$", re.I)
-_MORE_LABELS_RE = re.compile(
-    rf"(?P<separator>,\s*and\b|,|and\b|to\b)\s*(?P<label>{_LABEL})", re.I
-)
+_MORE_LABELS_RE = re.compile(rf"(?P<separator>{_AND})\s*(?P<label>{_LABEL})", re.I)
+_GROUP_START_RE = re.compile(rf"^{_LABEL}\s*(?:-+|{_AND})\s*{_LABEL}", re.I)
 _REPEATED_LABEL_RE = re.compile(rf"^{_LABELS}\s*\.(?!\d)\s*", re.I)
 
 
@@ -581,6 +584,8 @@ def parse_south_dakota_chapter_html(
     previous_label: str | None = None
     for parsed in _body_drafts(body_texts, chapter_label):
         existing = drafts.get(parsed.label)
+        if existing is not None and existing.body and parsed.body:
+            raise ValueError(f"section {parsed.label} is printed twice with text")
         if existing is None:
             # The contents list names only the first section of a printed group,
             # so the others follow it here.
@@ -663,6 +668,8 @@ def _body_drafts(texts: list[str], chapter_label: str) -> tuple[_SectionDraft, .
             flush()
             current_labels, current_heading = parsed
             continue
+        if _GROUP_START_RE.match(text) and _status(text, None):
+            raise ValueError(f"cannot read the section group {text[:60]!r}")
         if current_labels:
             current_lines.append(text)
     flush()
@@ -834,7 +841,7 @@ def _parse_body_header(
     labels = [label]
     for more in _MORE_LABELS_RE.finditer(match.group("more")):
         last = _normalize_label(more.group("label"))
-        between = _labels_between(labels[-1], last) if more.group("separator").lower() == "to" else ()
+        between = _labels_between(labels[-1], last) if more.group("separator").lower() in {"to", "through"} else ()
         labels.extend(item for item in (*between, last) if item not in labels)
     return tuple(labels), _clean_heading(match.group("heading"))
 
@@ -1190,7 +1197,8 @@ def _normalize_label(value: str) -> str:
 def _clean_whitespace(value: Any) -> str:
     if value is None:
         return ""
-    return re.sub(r"\s+", " ", str(value).replace("\xa0", " ")).strip()
+    text = _SYMBOL_FONT_MINUS_RE.sub("-", str(value))
+    return re.sub(r"\s+", " ", text.replace("\xa0", " ")).strip()
 
 
 def _strip_terminal_period(value: str) -> str:

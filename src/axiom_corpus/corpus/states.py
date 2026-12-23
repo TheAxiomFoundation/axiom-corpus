@@ -2504,7 +2504,7 @@ def extract_california_codes_bulk(
                 remaining -= 1
 
         if remaining is None or remaining > 0:
-            variants = _california_bulk_variants(
+            variants, problems = _california_bulk_variants(
                 archive,
                 sections_member,
                 law_codes=frozenset(code_by_code),
@@ -2541,6 +2541,22 @@ def extract_california_codes_bulk(
                     target=target,
                 )
                 version_metadata: dict[str, Any] = {}
+                problem = problems.get(_california_bulk_section_key(row))
+                if problem is not None:
+                    if section.citation_path not in seen_citation_paths:
+                        seen_citation_paths.add(section.citation_path)
+                        errors.append(f"{law_code} {section.section}: {problem}")
+                        items.append(
+                            SourceInventoryItem(
+                                citation_path=section.citation_path,
+                                source_url=section.source_url,
+                                source_path=zip_source_key,
+                                source_format=CALIFORNIA_BULK_SOURCE_FORMAT,
+                                sha256=zip_sha,
+                                metadata=_california_section_metadata(section),
+                            )
+                        )
+                    continue
                 same_number = variants.get(_california_bulk_section_key(row), {})
                 if len(same_number) > 1:
                     section, version_metadata = _california_bulk_version_section(
@@ -5621,14 +5637,17 @@ def _california_bulk_variants(
     *,
     law_codes: frozenset[str],
     include_inactive: bool,
-) -> dict[tuple[str, str], dict[tuple[str, str, str], str]]:
+) -> tuple[dict[tuple[str, str], dict[tuple[str, str, str], str]], dict[tuple[str, str], str]]:
     """Map each section to the variant slug of every version that the table holds.
 
     A section that has a current version and one that starts later stands in the
-    table twice, both marked active and in no fixed order. Two versions with one
-    slug raise :class:`CaliforniaVersionError`.
+    table twice, both marked active and in no fixed order. Versions that share a
+    dated slug take the slug of their act. The second mapping gives the reason for
+    each section whose versions still cannot be told apart: the caller must leave
+    such a section as a gap.
     """
     variants: dict[tuple[str, str], dict[tuple[str, str, str], str]] = {}
+    problems: dict[tuple[str, str], str] = {}
     histories: dict[tuple[str, str], list[tuple[LegInfoVersion, str | None]]] = {}
     for row in _california_table_rows(archive, sections_member, _CALIFORNIA_SECTION_COLUMNS):
         key = _california_bulk_section_key(row)
@@ -5643,18 +5662,23 @@ def _california_bulk_variants(
     for key, versions in histories.items():
         if len({version.normalized() for version, _ in versions}) < 2:
             continue
-        label = f"{key[0]} {key[1]}"
         try:
             slugs = {
                 version.normalized(): leginfo_variant_slug(history, version)
                 for version, history in versions
             }
         except ValueError as exc:
-            raise CaliforniaVersionError(f"{label}: {exc}") from exc
+            problems[key] = str(exc)
+            continue
+        taken = list(slugs.values())
+        for version, _ in versions:
+            if taken.count(slugs[version.normalized()]) > 1:
+                slugs[version.normalized()] = version.act_slug
         if len(set(slugs.values())) < len(slugs):
-            raise CaliforniaVersionError(f"{label}: two versions share a variant slug: {slugs}")
+            problems[key] = f"two versions share a variant slug: {sorted(slugs.values())}"
+            continue
         variants[key] = slugs
-    return variants
+    return variants, problems
 
 
 def _california_bulk_version_section(
@@ -6278,7 +6302,7 @@ def _california_html_section_body_with_tables(
             if elem.find_parent("table") is not None or id(elem) in emitted_tables:
                 continue
             blocks.extend(
-                _california_html_table_rows(elem, preserve_empty_cells=preserve_empty_cells)
+                _html_table_rows(elem, preserve_empty_cells=preserve_empty_cells)
             )
             continue
         if elem.find_parent("table") is not None:
@@ -6303,7 +6327,7 @@ def _california_html_section_body_with_tables(
     return "\n".join(blocks).strip() or None
 
 
-def _california_html_table_rows(table: Tag, *, preserve_empty_cells: bool) -> list[str]:
+def _html_table_rows(table: Tag, *, preserve_empty_cells: bool) -> list[str]:
     lines: list[str] = []
     for row in table.find_all("tr"):
         if row.find_parent("table") is not table:
@@ -6339,7 +6363,7 @@ def _california_html_block_with_tables(
             lines.append(text)
         if index < len(tables):
             lines.extend(
-                _california_html_table_rows(
+                _html_table_rows(
                     tables[index], preserve_empty_cells=preserve_empty_cells
                 )
             )
@@ -6436,33 +6460,72 @@ def _california_strip_section_prefix(value: str, section: str) -> str:
     return re.sub(pattern, "", text, flags=re.I).strip() or text
 
 
+_CALIFORNIA_XML_BLOCKS = frozenset(
+    {"p", "para", "paragraph", "subdivision", "subsection", "sectiontext", "content", "text"}
+)
+_CALIFORNIA_XML_HEADINGS = frozenset({"heading", "title", "catchline", "caption"})
+
+
 def _california_xml_body(root: ET.Element) -> str | None:
-    preferred_block_names = {
-        "p",
-        "para",
-        "paragraph",
-        "subdivision",
-        "subsection",
-        "sectiontext",
-    }
+    """Return the text of one section, one block or one table row on each line.
+
+    A section may print the same paragraph or the same table twice (UIC 1280
+    prints one wage table for each period), so nothing is dropped as a repeat.
+    A table row is one ``cell | cell`` line that keeps its empty cells.
+    """
     lines: list[str] = []
-    for elem in root.iter():
+    loose: list[str] = []
+
+    def flush() -> None:
+        text = _clean_text(" ".join(loose))
+        loose.clear()
+        if text:
+            lines.append(text)
+
+    def is_block(elem: ET.Element) -> bool:
+        return any(
+            _local_name(item.tag).lower() in _CALIFORNIA_XML_BLOCKS | {"table"}
+            for item in elem.iter()
+        )
+
+    def walk(elem: ET.Element) -> None:
+        loose.append(elem.text or "")
+        for child in elem:
+            name = _local_name(child.tag).lower()
+            if name == "table":
+                flush()
+                lines.extend(_california_xml_table_rows(child))
+            elif name in _CALIFORNIA_XML_HEADINGS:
+                flush()
+            elif is_block(child):
+                flush()
+                if any(is_block(item) for item in child):
+                    walk(child)
+                else:
+                    lines.append(_element_text(child))
+                flush()
+            else:
+                loose.append(_element_text(child))
+            loose.append(child.tail or "")
+
+    walk(root)
+    flush()
+    return "\n".join(line for line in lines if line).strip() or None
+
+
+def _california_xml_table_rows(table: ET.Element) -> list[str]:
+    lines: list[str] = []
+    for elem in table.iter():
         name = _local_name(elem.tag).lower()
-        if name in preferred_block_names:
-            value = _element_text(elem)
-            if value and value not in lines:
-                lines.append(value)
-    if not lines:
-        for elem in root.iter():
-            name = _local_name(elem.tag).lower()
-            if name in {"content", "text"}:
-                value = _element_text(elem)
-                if value and value not in lines:
-                    lines.append(value)
-    if not lines:
-        value = _element_text(root)
-        return value or None
-    return "\n".join(lines).strip() or None
+        if name == "caption":
+            lines.append(_element_text(elem))
+        elif name == "tr":
+            cells = [
+                _element_text(cell) for cell in elem if _local_name(cell.tag).lower() in {"td", "th"}
+            ]
+            if any(cells):
+                lines.append(" | ".join(cells))
+    return lines
 
 
 def _california_references(
@@ -6915,6 +6978,30 @@ def _load_texas_html_source(
         return document, None, str(exc)
 
 
+def _texas_blocks(soup: BeautifulSoup) -> list[Tag]:
+    """List the paragraphs and the data tables of a page in printed order.
+
+    A table that holds a section heading is page layout: its paragraphs are read
+    one by one.
+    """
+    tables = [
+        table
+        for table in soup.find_all("table")
+        if table.find_parent("table") is None
+        and not any(_texas_section_anchor(item) is not None for item in table.find_all("p"))
+    ]
+    data_tables = {id(table) for table in tables}
+    return [
+        tag
+        for tag in soup.find_all(["p", "table"])
+        if id(tag) in data_tables
+        or (
+            tag.name == "p"
+            and not any(id(parent) in data_tables for parent in tag.find_parents("table"))
+        )
+    ]
+
+
 def _parse_texas_html_document(
     html_bytes: bytes,
     *,
@@ -6965,7 +7052,12 @@ def _parse_texas_html_document(
         current_body = []
         current_tags = []
 
-    for paragraph in paragraphs:
+    for paragraph in _texas_blocks(soup):
+        if paragraph.name == "table":
+            if current_section is not None:
+                current_body.extend(_html_table_rows(paragraph, preserve_empty_cells=True))
+                current_tags.append(paragraph)
+            continue
         text = _clean_text(paragraph.get_text(" ", strip=True))
         anchor_names = _texas_anchor_names(paragraph)
         section_anchor = _texas_section_anchor(paragraph)

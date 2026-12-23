@@ -30,14 +30,25 @@ federal unemployment accounts from a file that the corpus holds. Nothing was dow
   UIC 1089, 1279.5, 3301, 3302 and 3303. The adapter kept the version that stands first. For 3303 that is the text
   that starts on 2028-07-01. Each version now has its own path, as in the scope
   `2026-09-26-ca-leginfo-concurrent-versions`, and the plain path has no row.
+- **California, found in review.** The bulk adapter dropped every paragraph and table cell whose text stood earlier in
+  the section, and every table cell without a paragraph. In seven UIC sections that removed law: 828, 977, 1030,
+  1088.5, 1280 (the wage tables of the later periods, with the current one), 2655 and 4003. The adapter now keeps
+  every block, and prints a table row as `cell | cell`.
+- **Texas, found in review.** Labor Code 204.042 is a rate table. The adapter read paragraphs only, so the row had
+  one line of it. Now it has the table.
+- **South Dakota 61-5-25.1.** The source prints the minus sign of 28 rates as a symbol-font character (U+F021). The
+  row has "-", as the same table in 61-5-25.2 prints it.
+
+The November rows had these losses too, so a comparison with them could not show them.
 
 ## Checks
 
 - South Dakota: in all 9 chapters, every printed paragraph is in exactly one section, every section number at the
   start of a paragraph has a row, and every section has a text or a status.
-- Texas: against the November rows, only `version` and `source_path` differ (2,132 rows).
-- California: the texts and headings of all sections with one version equal the November rows, which came from
-  another edition of the file.
+- Texas: against the November rows, only `version` and `source_path` differ (2,132 rows), and the text of 204.042.
+- California: the text of all 1,120 UIC rows equals the text of the source file (spaces and cell marks ignored). The
+  same check passes for all active rows of the Labor, Welfare and Institutions, and Revenue and Taxation Codes.
+- An independent reviewer compared every section of the four scopes with the sources by separate parsers.
 - The four scopes share no citation path with the 61 statute scopes for us, us-ca, us-sd and us-tx in the releases of
   2026-12-20, 2026-12-23 and 2026-12-24.
 
@@ -46,5 +57,11 @@ federal unemployment accounts from a file that the corpus holds. Nothing was dow
 - The source dates are the dates of the retained files. No later change to these laws was looked for.
 - The California file is older than the one of the November run, which is not retained.
 - The Texas site's note on how current the text is was kept only in the November rows. The build script repeats it.
+- South Dakota tables stand with one cell on each line, as before.
+- 42 U.S.C. 1101, 1103 and 1107 have the publisher's footnotes inside the sentence ("So in original").
+- UIC 3301 has the names of its acts as version names, because its note says "on or before July 1, 2028".
+- The released California scope `2026-10-06-w6-tanf-ccdf-statutes-ca-…-consolidated` came from the old reader: 92 of
+  its 7,126 sections differ from the source text, and 89 have one row where the file has two versions. It is not
+  changed here.
 - 42 U.S.C. 503 is not in this scope: `2026-11-24-ui-benefits-usc-title-42` has it.
 - Not signed, not in R2, in no release.

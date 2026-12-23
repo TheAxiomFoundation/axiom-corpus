@@ -5,6 +5,7 @@ from xml.sax.saxutils import escape
 import pytest
 import requests
 
+from axiom_corpus.corpus import states
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.cli import main
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
@@ -819,6 +820,23 @@ def test_extract_texas_tcas_writes_state_records(tmp_path):
     assert "Code Construction Act" in records[-1].body
 
 
+def test_extract_texas_tcas_keeps_the_rows_of_a_table(tmp_path):
+    source_dir = tmp_path / "texas"
+    _write_texas_fixture(source_dir)
+    page = next((source_dir / "html/TX/htm").glob("*.htm"))
+    html = page.read_text()
+    cut = html.rindex("</p>") + len("</p>")
+    table = "<table><tr><th></th></tr><tr><td>1.00</td><td></td><td><p>0.10</p></td></tr></table>"
+    page.write_text(html[:cut] + table + "<p>the rate is:</p>" + html[cut:])
+
+    report = extract_texas_tcas(
+        CorpusArtifactStore(tmp_path / "corpus"), version="2026-05-01", source_dir=source_dir
+    )
+
+    body = load_provisions(report.provisions_path)[-1].body or ""
+    assert body.splitlines()[-2:] == ["1.00 |  | 0.10", "the rate is:"]
+
+
 def test_extract_texas_tcas_names_the_scope_of_one_code_in_lower_case(tmp_path):
     source_dir = tmp_path / "texas"
     _write_texas_fixture(source_dir)
@@ -1287,18 +1305,70 @@ def test_california_bulk_gives_each_concurrent_version_its_own_path(tmp_path):
         assert "op_section=" in record.source_url
 
 
-def test_california_bulk_refuses_two_versions_with_one_name(tmp_path):
+def test_california_bulk_names_versions_with_one_date_by_their_act(tmp_path):
     source_zip = tmp_path / "pubinfo_2025.zip"
     note = "Operative July 1, 2028, by its own provisions."
-    _california_bulk_with_versions(source_zip, ("5", note), ("6", note))
+    _california_bulk_with_versions(source_zip, ("5", note), ("6", note), ("7", "Repealed as of July 1, 2028."))
 
-    with pytest.raises(ValueError, match="share a variant slug"):
-        extract_california_codes_bulk(
-            CorpusArtifactStore(tmp_path / "corpus"),
-            version="2026-05-01",
-            source_zip=source_zip,
-            only_title="RTC",
-        )
+    report = extract_california_codes_bulk(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_zip=source_zip,
+        only_title="RTC",
+    )
+
+    assert not report.errors
+    assert {
+        record.citation_path.split("--")[1]
+        for record in load_provisions(report.provisions_path)
+        if record.kind == "section"
+    } == {"stats-2025-ch-772-sec-5", "stats-2025-ch-772-sec-6", "repealed-2028-07-01"}
+
+
+def test_california_bulk_leaves_versions_without_a_name_as_a_gap(tmp_path):
+    source_zip = tmp_path / "pubinfo_2025.zip"
+    _california_bulk_with_versions(
+        source_zip, ("5", "Operative February 31, 2028, by its own provisions."), ("6", "Amended.")
+    )
+
+    report = extract_california_codes_bulk(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_zip=source_zip,
+        only_title="RTC",
+    )
+
+    assert report.section_count == 0
+    assert not report.coverage.complete
+    assert report.coverage.missing_from_provisions == ("us-ca/statute/rtc/17052",)
+    assert len(report.errors) == 1 and "impossible" in report.errors[0]
+
+
+def test_california_bulk_body_keeps_repeats_tables_and_loose_text():
+    table = (
+        "<table><caption>Rates</caption><tbody><tr><td><p>A</p></td><td/><td>B</td></tr>"
+        "<tr><td>1</td><td></td><td>2</td></tr><tr><td/><td/></tr></tbody></table>"
+    )
+    heading, body = states._california_section_heading_body(
+        f"<c><p>(a) Claims<br/>before 2003:</p>{table}loose <i>text</i> here"
+        f"<p>(b) Claims after:</p>{table}<p>(1) Discharged.</p><p>(1) Discharged.</p></c>".encode(),
+        section="1280",
+    )
+
+    assert heading is None
+    assert (body or "").splitlines() == [
+        "(a) Claims before 2003:",
+        "Rates",
+        "A |  | B",
+        "1 |  | 2",
+        "loose text here",
+        "(b) Claims after:",
+        "Rates",
+        "A |  | B",
+        "1 |  | 2",
+        "(1) Discharged.",
+        "(1) Discharged.",
+    ]
 
 
 def test_california_bulk_reports_a_version_that_the_table_holds_twice(tmp_path):
