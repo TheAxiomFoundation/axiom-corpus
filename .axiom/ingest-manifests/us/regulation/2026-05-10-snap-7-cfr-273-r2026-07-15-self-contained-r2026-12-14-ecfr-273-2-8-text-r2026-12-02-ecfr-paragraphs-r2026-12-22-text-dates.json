@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates.json",
+      "sha256": "d5892d164ece91e791679f625d90f39641b6bd8d1e84098e3164618934825c5a"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates.json",
+      "sha256": "4b514088d334ecb582c27040361fa9639742e3f1419b2d92cf14eae8f6c9ee4d"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates.jsonl",
+      "sha256": "efa90922f36ed2c8e6d9d435d7b9b03c8516361e0308d7a24e7f338ad8938dfc"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates/ecfr-paragraph-ids/title-7-part-273.json",
+      "sha256": "867d248e79a53526ec53fe9bf8edb599e02b3434f6220da8e92a2eafa0e5e4d4"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates/ecfr-text-history/title-7-part-273.json",
+      "sha256": "e0e7ebab0afc2d21013077641144c4a8335ed336b0cc4bdd4c4972b61050fa15"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates/official-documents/ecfr-title-7-part-273-2026-04-29.xml",
+      "sha256": "4aca400f3c19aaa680e061a6ba77ce5f20c4809caf74aa5def66fd91044615b2"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates/official-documents/release-scope-us-regulation-2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained",
+      "sha256": "8eae2d749ffb007fc304cd914f6f75022e3aa2dbbf30feb57e3744ec9a6156da"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates/provenance/ecfr-title-7-part-273-2026-04-29.xml.json",
+      "sha256": "38cbca7aafa9902ab85235d76fee2e724e6aa134684e70b7972d007650f3f527"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates/provenance/release-scope-us-regulation-2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained.json",
+      "sha256": "457b5e7d4c1f1cb11b115c5f875984489ccc98436455e293f5d635646f9e30bf"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6b45ca083d2436120f042c58ad785caf47f5c3d0",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.ecfr_text_unchanged_since"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1318,
+    "missing_count": 0,
+    "provision_count": 1318,
+    "source_count": 1318
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-23T17:08:00.650184+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "7iAaR69FK9eBy4qX4rItIU1GqkNCsB+iA4lINYtW5OQEXEM5TmFzdknBAKNOCFzcE6Lv4HCueCE9bvkvTzxkAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained-r2026-12-14-ecfr-273-2-8-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates"
+}

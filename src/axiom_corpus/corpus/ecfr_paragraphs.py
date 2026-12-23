@@ -124,11 +124,16 @@ _PIPE = "|"
 # Headings cannot own paragraphs. Those between blocks can verify section text.
 _HEADING_TAGS = frozenset({"h1", "h2", "h3", "h4", "h5", "h6"})
 _SKIP_TAGS = _HEADING_TAGS | {"script", "style"}
-_SKIP_CLASSES = frozenset({"citation", "editorial-note"})
+# ``fr-cross-reference`` is the box eCFR prints above a section for a published
+# amendment or correction, or for the delay of one. It is not text of the rule.
+_SKIP_CLASSES = frozenset({"citation", "editorial-note", "fr-cross-reference"})
 _VOID_TAGS = frozenset(
     {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 )
-#: Metadata keys this module derives; they are cleared on every row before the
+#: Set per row by :mod:`axiom_corpus.corpus.ecfr_text_history`, not derived here.
+#: A section's value is not its paragraphs' value.
+TEXT_UNCHANGED_SINCE = "text_unchanged_since"
+#: Metadata keys that belong to one row; they are cleared on every row before the
 #: validated values are set, so nothing leaks from the section's metadata.
 DERIVED_METADATA_KEYS = (
     "assertion_frontier",
@@ -142,6 +147,7 @@ DERIVED_METADATA_KEYS = (
     "paragraph_unit_rules",
     "parent_body_sha256",
     "paragraph_evidence",
+    TEXT_UNCHANGED_SINCE,
 )
 
 
@@ -1229,12 +1235,14 @@ def section_paragraph_records(
 
 
 def _comparable_row(row: ProvisionRecord) -> dict[str, Any]:
-    """A row's full mapping without its evidence retrieval date.
+    """A row's full mapping without its evidence retrieval date and text date.
 
-    The same blocks read again on a later date are the same evidence.
+    The same blocks read again on a later date are the same evidence. The text
+    date comes from other evidence and is added after the row is made.
     """
     mapping = row.to_mapping()
     metadata = dict(mapping.get("metadata") or {})
+    metadata.pop(TEXT_UNCHANGED_SINCE, None)
     evidence = dict(metadata.get("paragraph_evidence") or {})
     evidence.pop("retrieved", None)
     metadata["paragraph_evidence"] = evidence
