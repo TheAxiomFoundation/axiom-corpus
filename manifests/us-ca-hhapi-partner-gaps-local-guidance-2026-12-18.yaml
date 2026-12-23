@@ -348,6 +348,14 @@ documents:
   citation_path: us-ca/guidance/san-mateo-county-hsa/media-156974
   extraction:
     ocr: true
+    ocr_dpi: 250
+    ocr_psm: 4
+    text_replacements:
+      "NE Eff. 7/1/2025": "NE E Eff. 7/1/2025"
+      "Disabled eee": "Disabled Income Eligibility"
+      "Separate | Slo": "Separate | Sta"
+      "|dd $36 for each extra] PeTSOn": "| Add $36 for each extra Person"
+      "$1,222 (55% of 2,292": "$1,222 (55% of the FPL for a 2,292"
   metadata:
     primary_source: true
     source_authority: San Mateo County Human Services Agency

@@ -239,7 +239,16 @@ documents:
   expression_date: '2021-12-01'
   citation_path: us-al/policy/cms/medicaid-state-plan/spa/al-21-0009/approval-document
   request: *id001
-  extraction: {}
+  extraction:
+    text_replacements:
+      "\x13\x10\x12\x12\x10\x13\x13": "2/11/22"
+      "\x10": "-"
+      "\x12": "/"
+      "\x13": "0"
+      "\x14": "1"
+      "\x15": "2"
+      "\x1b": "8"
+      "\x1c": "9"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

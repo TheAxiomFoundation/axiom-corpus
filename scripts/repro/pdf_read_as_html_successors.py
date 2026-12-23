@@ -5,7 +5,8 @@ The manifests said ``source_format: html``, but the publisher served a PDF, and 
 reader trusts the manifest. Each document had one ``block-1`` row with binary data. The
 manifests now say ``pdf``, and this script reads the retained files again: every page
 with text gets a ``page-N`` row, as in the other PDF documents of the same scopes. Five
-files have scanned pages and use ``ocr: true``.
+files have pages without a text layer and use ``ocr: true``. ``text_replacements`` of the
+manifests decode the fonts that print a date as codes, and correct misread citations.
 
 Every other row, inventory item and retained file of a successor is the same as in its
 predecessor, except the ids of a scope whose ids hold the version. Nothing is downloaded. OCR needs the English Tesseract data.
@@ -19,11 +20,13 @@ import argparse
 import json
 import shutil
 import tempfile
+import unicodedata
 from collections.abc import Callable
 from dataclasses import replace
 from pathlib import Path
 from typing import Any, NamedTuple
 
+import fitz
 import yaml
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
@@ -140,13 +143,31 @@ def read_document(
     }
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder) / "manifest.yaml"
-        path.write_text(yaml.safe_dump({"documents": [entry]}), encoding="utf-8")
+        text = yaml.safe_dump({"documents": [entry]}, sort_keys=False)
+        path.write_text(text, encoding="utf-8")
         report = extract_official_documents(
             CorpusArtifactStore(Path(folder) / "corpus"), manifest_path=path, version=item.new
         )
         lines = report.provisions_path.read_text(encoding="utf-8").splitlines()
         inventory = json.loads(report.inventory_path.read_text(encoding="utf-8"))
     return [json.loads(line) for line in lines], inventory["items"]
+
+
+def _check_pages(source_id: str, retained: Path, pages: list[dict[str, Any]]) -> None:
+    """Refuse an empty or unreadable row, and a printed page that has no row."""
+    for row in pages:
+        _require(bool(row["body"].strip()), f"{source_id}: empty page")
+        codes = {
+            character
+            for character in row["body"]
+            if unicodedata.category(character) == "Cc" and character not in "\n\t"
+        }
+        _require(not codes, f"{source_id}: {row['citation_path']} holds codes, not text")
+    held = {row["metadata"]["page_number"] for row in pages}
+    with fitz.open(retained, filetype="pdf") as pdf:
+        for number, page in enumerate(pdf, start=1):
+            blank = not (page.get_text().strip() or page.get_images() or page.get_drawings())
+            _require(number in held or blank, f"{source_id}: page {number} has no row")
 
 
 def _spliced(
@@ -200,7 +221,7 @@ def build(key: str, base: Path = Path("data/corpus")) -> dict[str, int]:
             new["metadata"] == {**document["metadata"], "block_count": len(rows[root]) - 1},
             f"{source_id}: the metadata change",
         )
-        _require(all(row["body"].strip() for row in rows[root][1:]), f"{source_id}: empty page")
+        _check_pages(source_id, retained, rows[root][1:])
         renamed.append(retained.relative_to(before["sources"]))
 
     new_rows = _spliced(old_rows, rows, lambda entry: _moved(entry, item))
@@ -214,10 +235,6 @@ def build(key: str, base: Path = Path("data/corpus")) -> dict[str, int]:
             if row.get("parent_citation_path"):
                 row["parent_id"] = deterministic_provision_id(row["parent_citation_path"], item.new)
 
-    shutil.copytree(before["sources"], after["sources"])
-    for path in renamed:
-        copied = after["sources"] / path
-        copied.rename(copied.with_suffix(".pdf"))
     store = CorpusArtifactStore(base)
     store.write_json(after["inventory"], {**_moved(old_inventory, item), "items": new_items})
     text = "".join(json.dumps(row, sort_keys=True) + "\n" for row in new_rows)
@@ -232,6 +249,10 @@ def build(key: str, base: Path = Path("data/corpus")) -> dict[str, int]:
     )
     _require(coverage.complete, "the rows do not cover the inventory")
     store.write_json(after["coverage"], coverage.to_mapping())
+    shutil.copytree(before["sources"], after["sources"])
+    for path in renamed:
+        copied = after["sources"] / path
+        copied.rename(copied.with_suffix(".pdf"))
     return {root: len(document) - 1 for root, document in rows.items()}
 
 

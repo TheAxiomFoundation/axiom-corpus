@@ -814,6 +814,21 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    text_replacements:
+      "$XJXVW": "August"
+      "James *\x11 Scott": "James G. Scott"
+      "\x13\x1a\x12\x14\x19\x12\x15\x13\x15\x14": "07/16/2021"
+      "\x1a\x12\x14\x19\x12\x15\x13\x15\x14": "07/16/2021"
+      "\x13____": "____"
+      "\x12": "/"
+      "\x13": "0"
+      "\x14": "1"
+      "\x15": "2"
+      "\x19": "6"
+      "\x1a": "7"
+      "Pages 362.1, 36a.2": "Pages 36a.1, 36a.2"
+      "36a.5, 364.6": "36a.5, 36a.6"
+      "17. DATE RECEIVED 18. DATE APPROVED July 16, 2021": "18. DATE APPROVED July 16, 2021 17. DATE RECEIVED"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

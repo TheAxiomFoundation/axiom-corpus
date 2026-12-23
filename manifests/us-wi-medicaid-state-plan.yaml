@@ -890,6 +890,9 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    text_replacements:
+      "42 CFR 433.1389 (f)(2)": "42 CFR 433.139 (f)(2)"
+      "1902(a)(25)(H) and (1) of the": "1902(a)(25)(H) and (I) of the"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

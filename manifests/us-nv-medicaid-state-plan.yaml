@@ -494,6 +494,12 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    text_replacements:
+      "2-1 —0014": "21-0015"
+      "9d, Ye, 9g, Yh, Yi": "9d, 9e, 9g, 9h, 9i"
+      "9d, Ye, 9g, 9h, Yi": "9d, 9e, 9g, 9h, 9i"
+      "(ii) is subject to regular": "(iii) is subject to regular"
+      "(u) has oversight": "(ii) has oversight"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

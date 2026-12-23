@@ -34,16 +34,39 @@ Nothing was downloaded. All other rows, inventory items and files of each scope 
 own predecessor, `2026-09-13-medicaid-state-plan`. The October version has all of its rows and the text of the SPA index
 pages, so one swap brings both corrections.
 
-Each successor has the suffix `-r2026-12-23-pdf-text`. Every page row holds every letter of the text layer of its page.
-Pages 2, 4 and 6 of the Trustees Report are blank.
+That October build also reads 52 other page rows again with OCR (Alabama 3, New Hampshire 20, Nevada 15, Wisconsin 13,
+Wyoming 1), and its index pages give each amendment its own block: `block-1` of an index page now holds the first amendment
+only. See `2026-10-13-hollow-root-successors.md`.
+
+Each successor has the suffix `-r2026-12-23-pdf-text`. Every page row holds every letter of the text layer of its page, after
+the corrections below. Pages 2, 4 and 6 of the Trustees Report are blank.
+
+## Corrections in the manifests
+
+`text_replacements` hold exact strings. Each value was compared with the image of the page.
+
+- Alabama, Mississippi and New Hampshire: a font without a character map gave dates and numbers as codes, on 20 pages.
+  They now read as printed, for example "approved on December 6, 2021".
+- Nevada pages 3 and 7, New Hampshire page 3 and Wisconsin pages 3 and 5: transmittal and page numbers, item numbers and
+  citations that OCR misread.
+- San Mateo media 156974 is read with `ocr_psm: 4`, which keeps the tables apart, at 250 dpi.
 
 ## What to know when you use these rows
 
 - `block-1` of the ten documents does not exist any more; the text is in `page-N`. `page-N` counts the pages with text, and
   `metadata.page_number` is the page of the file. They differ only in the Trustees Report.
-- OCR misreads characters. Page 3 of NV-21-0015 reads the transmittal number as "2-1 —0014", and the San Mateo table (media
-  156974) has misread column heads. Compare a figure from an OCR page with the retained PDF before you encode it.
+- **Check marks are not in the rows.** They are drawings. These pages list all options, and the PDF shows which one applies:
+  WY-21-0009 pages 7 to 9 (covered groups, and "Yes No" for the medically needy); NV-21-0015 page 6 (waived requirements),
+  page 8 (eligible groups), page 9 (payers) and page 10 (item 8). Read the PDF before you encode one of them.
+- OCR still misreads or drops some form text: item letters and numbers on Nevada page 7 and Wisconsin pages 4 and 9, both
+  "$0K" amounts and the date of submission on Wisconsin page 3, form labels on the transmittal pages. The text layers of
+  Alabama pages 1 and 7, Nevada page 2 and Wisconsin page 2 are the publisher's own OCR and have wrong letters.
+- The San Mateo table is one run of text, with three tables side by side in places. Compare a figure with the retained PDF.
+- Dates and titles come from the manifests of the first ingest. The memo of South Carolina is dated 2026-09-09 (the row says
+  2026-01-01), and the letter of the Trustees Report 2026-06-09 (the row says 2026-06-18). They are not changed here.
 - #1109 has another successor of the `us` scope. The one that is released second must be built again on the first.
-- The two San Mateo titles are still "media 153295" and "media 156974".
+- The San Mateo titles are still "media 153295" (General Assistance Program Fact Sheet) and "media 156974" (Standards of
+  Assistance, C-335).
+- OCR ran with Tesseract 5.5.3. Another version can give other characters.
 
-The ingest guard of #1147 refuses a PDF that a manifest declares as another format, so a new ingest cannot repeat this.
+The ingest guard of #1147, when it is merged, refuses a PDF that a manifest declares as another format.
