@@ -34,7 +34,7 @@ re-renders only 273.2 and 273.8 and keeps the stored 273.4 body (see its
 entry in ``SCOPES``); it takes the same ``--xml``.
 
 Keys ``42-435`` and ``recovery-extract`` use the same recipe for five sections
-outside part 273 that lost the ``FP-1`` and ``FP-2`` lines of an ``EXTRACT``
+outside part 273 that lost the ``FP``, ``FP-1`` or ``FP-2`` lines of an ``EXTRACT``
 block: 42 CFR 435.3, 457.608, 457.618, 457.628 and 7 CFR 247.8. See
 ``docs/ingest-runs/2026-12-23-ecfr-extract-text.md``.
 
@@ -144,7 +144,7 @@ SCOPES: dict[str, dict[str, Any]] = {
         "as_of": "2026-07-13",
         "xml": None,
     },
-    # Sections whose EXTRACT block lost its FP-1 and FP-2 lines: formulas,
+    # Sections whose EXTRACT block lost its FP, FP-1 or FP-2 lines: formulas,
     # their terms, and lists of laws. Not part 273, but the same recipe.
     "42-435": {
         "old": _PART_435,
