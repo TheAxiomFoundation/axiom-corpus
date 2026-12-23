@@ -8,7 +8,8 @@ and dropped the second without a message.
 
 The reader now puts the later version at a path of its own, `SECTION--effective-YYYY-MM-DD`, as the
 [Idaho chapter 30 scope](2026-09-27-id-title-63-chapter-30-concurrent-versions.md) does. It does so only for a pair
-with one and the same day. Any other section that is printed again gives a warning.
+with one and the same day. Any other section that is printed again is an error in the run report. Coverage does
+not show it.
 
 ## Scope
 
@@ -33,6 +34,8 @@ Nothing was downloaded.
 
 - The 1,320 old rows differ only in `version` and `source_path`. Order, ids, bodies and parents are equal.
 - No other scope in the corpus uses a `cic-odt` file. In this file no other section is printed twice.
+- The nine new rows have `status: future_or_conditional`, as in the other state readers. This says how the file prints
+  them, not whether the day has come since.
 - A separate parser gives the same words for each of the nine new bodies, apart from the labels "Text", "History" and "Annotations".
 
 ## Limits
@@ -40,6 +43,8 @@ Nothing was downloaded.
 This is still the code as printed in November 2022, not the current code. Acts of 2023 and later changed some of these
 sections: the "effective January 1, 2024" text of §§ 48-7-26 and 48-7-27 must be read with the session laws.
 The plain rows of the nine sections hold text that has ended. Their headings say so.
+
+The reader leaves out the editorial notes that follow a chapter or article heading, as before.
 
 One difference matters for a landed rule: § 48-7-27(a)(5)(E)(i) limits earned income in retirement income to $4,000
 in the first version and to $5,000 in the version effective January 1, 2024.

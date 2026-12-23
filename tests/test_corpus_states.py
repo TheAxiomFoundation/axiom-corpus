@@ -801,7 +801,7 @@ def _odt_section_twice(first: str, second: str) -> str:
     )
 
 
-def _cic_odt_records(tmp_path, content):
+def _cic_odt_report(tmp_path, content):
     release_dir = tmp_path / "release90.2023.03"
     release_dir.mkdir()
     _write_odt(release_dir / "gov.va.code.title.08.01.odt", content)
@@ -812,17 +812,19 @@ def _cic_odt_records(tmp_path, content):
         release_dir=release_dir,
     )
     assert report.coverage.complete
-    return load_provisions(report.provisions_path)
+    return report
 
 
 def test_cic_odt_keeps_the_later_of_two_printed_versions_at_a_variant_path(tmp_path):
-    records = _cic_odt_records(
+    report = _cic_odt_report(
         tmp_path,
         _odt_section_twice(
             "[Effective until January 1, 2024. See note.] ",
             "[Effective January 1, 2024. Repealed effective December 31, 2024.] ",
         ),
     )
+    assert report.errors == ()
+    records = load_provisions(report.provisions_path)
     plain, later = records[-2:]
     assert plain.citation_path == "us-va/statute/8.01/8.01-1"
     assert "New Civil" not in plain.body
@@ -831,6 +833,7 @@ def test_cic_odt_keeps_the_later_of_two_printed_versions_at_a_variant_path(tmp_p
     assert "New Civil" in later.body
     assert later.metadata["canonical_citation_path"] == plain.citation_path
     assert later.metadata["variant"] == "effective-2024-01-01"
+    assert later.metadata["status"] == "future_or_conditional"
     assert later.metadata["effective_note"].startswith("Effective January 1, 2024.")
     assert later.id != plain.id
 
@@ -844,9 +847,11 @@ def test_cic_odt_keeps_the_later_of_two_printed_versions_at_a_variant_path(tmp_p
         ("[Effective until Smarch 1, 2024.] ", "[Effective Smarch 1, 2024.] "),
     ],
 )
-def test_cic_odt_warns_when_a_repeated_section_is_not_a_dated_pair(tmp_path, first, second):
-    with pytest.warns(UserWarning, match="printed again"):
-        records = _cic_odt_records(tmp_path, _odt_section_twice(first, second))
+def test_cic_odt_reports_a_repeated_section_that_is_not_a_dated_pair(tmp_path, first, second):
+    report = _cic_odt_report(tmp_path, _odt_section_twice(first, second))
+    assert len(report.errors) == 1
+    assert "section 8.01-1 is printed again and is not kept" in report.errors[0]
+    records = load_provisions(report.provisions_path)
     assert records[-1].citation_path == "us-va/statute/8.01/8.01-1"
     assert "New Civil" not in records[-1].body
 

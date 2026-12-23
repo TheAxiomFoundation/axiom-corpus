@@ -10,7 +10,6 @@ import inspect
 import json
 import re
 import time
-import warnings
 import zipfile
 from collections.abc import Iterator
 from concurrent.futures import ThreadPoolExecutor
@@ -1028,7 +1027,7 @@ def extract_cic_odt_release(
 
         try:
             paragraphs = _odt_paragraphs(odt_bytes)
-            containers, sections = _parse_cic_title_odt(
+            containers, sections, not_kept = _parse_cic_title_odt(
                 paragraphs,
                 jurisdiction=jurisdiction,
                 title=title,
@@ -1036,6 +1035,7 @@ def extract_cic_odt_release(
         except (ValueError, ET.ParseError, zipfile.BadZipFile, KeyError) as exc:
             errors.append(f"{odt_path.name}: {exc}")
             continue
+        errors.extend(f"{odt_path.name}: {message}" for message in not_kept)
 
         for container in containers:
             if remaining is not None and remaining <= 0:
@@ -7910,7 +7910,8 @@ def _parse_cic_title_odt(
     *,
     jurisdiction: str,
     title: str,
-) -> tuple[tuple[_StateContainer, ...], tuple[_CicSection, ...]]:
+) -> tuple[tuple[_StateContainer, ...], tuple[_CicSection, ...], tuple[str, ...]]:
+    """Return the containers, the sections, and a message for each section not kept."""
     title_path = f"{jurisdiction}/statute/{title}"
     title_heading = _odt_title_heading(paragraphs) or f"Title {title}"
     title_container = _StateContainer(
@@ -7935,6 +7936,7 @@ def _parse_cic_title_odt(
     current_by_kind: dict[str, _StateContainer] = {"title": title_container}
     seen_containers: set[str] = {title_path}
     seen_sections: dict[str, str | None] = {}
+    not_kept: list[str] = []
     section_styles = _odt_section_heading_styles(paragraphs)
     container_styles = _odt_container_heading_styles(paragraphs, section_styles)
     current_section: _CicSection | None = None
@@ -7967,10 +7969,8 @@ def _parse_cic_title_odt(
             seen_sections[section.citation_path] = section.heading
             sections.append(section)
         else:
-            warnings.warn(
-                f"ODT section {section.section} is printed again and is not kept: "
-                f"{section.heading!r}",
-                stacklevel=3,
+            not_kept.append(
+                f"section {section.section} is printed again and is not kept: {section.heading!r}"
             )
         current_section = None
         current_body = []
@@ -8040,7 +8040,7 @@ def _parse_cic_title_odt(
             current_body.append(paragraph.text)
 
     finish_section()
-    return tuple(containers), tuple(sections)
+    return tuple(containers), tuple(sections), tuple(not_kept)
 
 
 _ODT_EFFECTIVE_DATE = r"(?P<date>[A-Z][a-z]+ \d{1,2}, \d{4})\b"
@@ -8421,6 +8421,7 @@ def _cic_variant_metadata(section: _CicSection) -> dict[str, str]:
     return {
         "canonical_citation_path": section.canonical_citation_path,
         "variant": section.variant,
+        "status": "future_or_conditional",
         **({"effective_note": note[1]} if note else {}),
     }
 
