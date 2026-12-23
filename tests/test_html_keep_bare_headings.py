@@ -31,12 +31,34 @@ def test_without_the_option_the_rule_is_lost() -> None:
     assert NOTICE not in str(_blocks(PAGE))
 
 
-def test_the_rule_stands_before_the_next_body_and_blocks_keep_their_numbers() -> None:
-    before = _blocks(PAGE)
-    after = _blocks(PAGE, html_keep_bare_headings=True)
-    assert [block[:2] for block in after] == [block[:2] for block in before]
-    assert after[0] == before[0]
-    assert after[1][2] == f"{NOTICE}\n\n{before[1][2]}"
+def test_the_rule_stays_in_its_section_and_blocks_keep_their_numbers() -> None:
+    # The next heading has the same level, so the rule ends the section before it.
+    first, second = _blocks(PAGE)
+    assert _blocks(PAGE, html_keep_bare_headings=True) == [
+        (*first[:2], f"{first[2]}\n\n{NOTICE}"),
+        second,
+    ]
+
+
+@pytest.mark.parametrize(
+    ("headings", "first", "second"),
+    [
+        # A heading above the next one in rank opens its section.
+        ("<h2>Income</h2><h3>Earned</h3>", "x", "Income\n\ny"),
+        ("<h2>Income</h2><h3>Rule</h3><h3>Earned</h3>", "x", "Income\n\nRule\n\ny"),
+        # A heading of lower rank is a statement of the section before.
+        ("<h3>Rule</h3><h2>Earned</h2>", "x\n\nRule", "y"),
+        ("<h3>Rule</h3><h2>Income</h2><h3>Earned</h3>", "x\n\nRule", "Income\n\ny"),
+        # A whole section of headings ends before the next section.
+        ("<h2>Income</h2><h3>Rule</h3><h2>Earned</h2>", "x\n\nIncome\n\nRule", "y"),
+        # The next row already shows this heading.
+        ("<h2>Earned</h2><h2>Earned</h2>", "x", "y"),
+    ],
+)
+def test_the_levels_tell_the_section(headings: str, first: str, second: str) -> None:
+    html = f"<h2>A</h2><p>x</p>{headings}<p>y</p>"
+    bodies = [body for _ordinal, _heading, body in _blocks(html, html_keep_bare_headings=True)]
+    assert bodies == [first, second]
 
 
 def test_several_headings_and_one_at_the_end_keep_their_order() -> None:
@@ -47,6 +69,9 @@ def test_several_headings_and_one_at_the_end_keep_their_order() -> None:
 def test_the_manifest_title_and_declared_navigation_stay_out() -> None:
     html = "<h1>T</h1><h2 class='tabs'>Tabs</h2><h2>A</h2><p>Text.</p>"
     options = {"html_keep_bare_headings": True, "html_navigation_heading_selectors": ".tabs"}
+    assert _blocks(html, **options) == [(1, "A", "Text.")]
+    html = "<div class='tabs'><h2>Jump to</h2></div><h2>A</h2><p>Text.</p>"
+    options = {"html_keep_bare_headings": True, "html_navigation_selectors": ".tabs"}
     assert _blocks(html, **options) == [(1, "A", "Text.")]
 
 
