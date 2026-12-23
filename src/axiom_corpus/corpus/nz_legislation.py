@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Generator, Iterable, Mapping, Sequence
+from collections.abc import Collection, Generator, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path, PurePosixPath
@@ -20,6 +20,7 @@ from axiom_corpus.converters.nz_pco import (
     NZRenderedText,
     NZTextBuilder,
     read_nz_history_note,
+    read_nz_history_notes,
     render_nz_pco_marked_text,
     walk_nz_pco_tree,
 )
@@ -39,9 +40,13 @@ from axiom_corpus.corpus.nz_history_notes import (
     left_out_metadata,
 )
 from axiom_corpus.corpus.nz_publisher_spans import publisher_spans_metadata
+from axiom_corpus.corpus.nz_table_clauses import numbered_table_clauses
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 NZ_SOURCE_FORMAT = "legislation.govt.nz-pco-xml"
+# The identifier of a clause row that names the row of the whole table. The
+# database keeps identifiers and no metadata.
+NZ_TABLE_ROW = "corpus:table_row"
 
 
 # What a note names when it is about a clause of a schedule part, and not of a
@@ -81,6 +86,8 @@ class _StructuralFragment:
     rendered: NZRenderedText
     # The notes about the node. See ``_notes_outside_provisions``.
     history_notes: tuple[NZHistoryNote, ...] = ()
+    # The path of the provision whose table prints a clause. See ``_table_clauses``.
+    table_suffix: str | None = None
 
 
 @dataclass(frozen=True)
@@ -101,6 +108,8 @@ class _DocumentStructure:
     # The notes that no provision and no fragment holds.
     history_notes: tuple[NZHistoryNote, ...]
     provision_note_count: int
+    # A second view of text and notes that other rows hold.
+    table_clauses: tuple[_StructuralFragment, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -139,6 +148,7 @@ def extract_nz_legislation(
     limit: int | None = None,
     publisher_spans: bool = True,
     history_notes: bool = True,
+    table_clauses: Collection[str] = (),
 ) -> NZLegislationExtractReport:
     """Extract NZ PCO XML into normalized corpus artifacts.
 
@@ -151,6 +161,10 @@ def extract_nz_legislation(
     amendment notes (docs/nz-history-notes.md). Pass ``publisher_spans=False``
     or ``history_notes=False`` only to reproduce the bytes of a scope extracted
     before rows carried them.
+
+    ``table_clauses`` names schedule provisions that print numbered clauses as
+    the rows of one table. Each clause gets a row of its own beside the row of
+    the whole table (docs/nz-table-clauses.md).
     """
     if not source_xmls and source_dir is None:
         raise ValueError("at least one source XML path or source directory is required")
@@ -168,6 +182,12 @@ def extract_nz_legislation(
     grouped_inventory: dict[str, list[SourceInventoryItem]] = defaultdict(list)
     grouped_sources: dict[str, dict[str, Path]] = defaultdict(dict)
 
+    unknown = set(table_clauses).difference(
+        provision.id for item in prepared for provision in item.legislation.provisions
+    )
+    if unknown:
+        raise ValueError(f"no current NZ provision has the id {', '.join(sorted(unknown))}")
+
     for item in prepared:
         legislation = item.legislation
         document_class = nz_document_class(legislation)
@@ -180,7 +200,7 @@ def extract_nz_legislation(
         source_key = _source_key(version, document_class, item.relative_name)
         source_sha256 = store.write_bytes(source_artifact_path, item.raw_bytes)
         grouped_sources[document_class][item.relative_name] = source_artifact_path
-        structure = _document_structure(item.current_bytes)
+        structure = _document_structure(item.current_bytes, table_clauses)
 
         document_record = _document_record(
             legislation,
@@ -219,7 +239,7 @@ def extract_nz_legislation(
             )
         )
 
-        for fragment in structure.fragments:
+        for fragment in (*structure.fragments, *structure.table_clauses):
             record = _structural_record(
                 legislation,
                 fragment,
@@ -494,6 +514,11 @@ def _structural_record(
             "legislation.govt.nz:subtype": legislation.subtype,
             "legislation.govt.nz:year": str(legislation.year),
             "legislation.govt.nz:number": str(legislation.number),
+            **(
+                {NZ_TABLE_ROW: f"{document_path}/{fragment.table_suffix}"}
+                if fragment.table_suffix
+                else {}
+            ),
         },
         metadata={
             "title": legislation.title,
@@ -584,9 +609,12 @@ def _provision_record(
     )
 
 
-def _document_structure(source_bytes: bytes) -> _DocumentStructure:
+def _document_structure(
+    source_bytes: bytes, table_clauses: Collection[str] = ()
+) -> _DocumentStructure:
     root = ET.fromstring(source_bytes)
     fragments: list[_StructuralFragment] = []
+    clauses: list[_StructuralFragment] = []
     fragment_elements: list[ET.Element] = []
     provision_paths: dict[str, _ScheduleProvisionPath] = {}
     seen_paths: set[str] = set()
@@ -718,6 +746,7 @@ def _document_structure(source_bytes: bytes) -> _DocumentStructure:
                 )
             )
 
+        tables: list[ET.Element] = []
         for provision in schedule.iter("prov"):
             provision_id = (provision.get("id") or "").strip()
             provision_label = _direct_child_text(provision, "label")
@@ -753,6 +782,25 @@ def _document_structure(source_bytes: bytes) -> _DocumentStructure:
                 parent_suffix=parent_suffix,
                 level=parent_level + 1,
             )
+            if provision_id in table_clauses:
+                tables.append(provision)
+
+        for provision in tables:
+            clauses.extend(
+                _table_clauses(
+                    provision,
+                    provision_paths[(provision.get("id") or "").strip()],
+                    notes=read_nz_history_notes(schedule),
+                    seen_paths=seen_paths,
+                )
+            )
+
+    read = {clause.source_element_id for clause in clauses}
+    here = {(provision.get("id") or "").strip() for provision in root.iter("prov")}
+    if unread := here.intersection(table_clauses).difference(read):
+        raise ValueError(
+            f"NZ provision {', '.join(sorted(unread))} prints no clauses in a numbered schedule"
+        )
 
     notes, provision_note_count = _notes_outside_provisions(
         root,
@@ -769,7 +817,69 @@ def _document_structure(source_bytes: bytes) -> _DocumentStructure:
         provision_paths=provision_paths,
         history_notes=tuple(notes[root]),
         provision_note_count=provision_note_count,
+        table_clauses=tuple(clauses),
     )
+
+
+def _table_clauses(
+    provision: ET.Element,
+    path: _ScheduleProvisionPath,
+    *,
+    notes: Iterable[NZHistoryNote],
+    seen_paths: set[str],
+) -> list[_StructuralFragment]:
+    """Return a row for each numbered clause that a provision prints as table rows.
+
+    A clause carries the notes that name it. The rows of the table and of its
+    schedule part keep them too.
+    """
+    provision_id = (provision.get("id") or "").strip()
+    if _direct_child_text(provision, "label"):
+        raise ValueError(f"NZ provision {provision_id} is a numbered clause itself")
+    if not re.fullmatch(r"schedule/[^/]+/part/[^/]+", path.parent_suffix):
+        # The publisher's notes name a clause by its schedule part.
+        raise ValueError(f"NZ provision {provision_id} isn't directly in a schedule part")
+    named = [(note, _named_clause(note)) for note in notes]
+    names = [_structural_name(part) for part in re.findall(r"[^/]+/[^/]+", path.parent_suffix)]
+    fragments = []
+    for clause in numbered_table_clauses(provision):
+        suffix = f"{path.parent_suffix}/clause/{clause.number.lower()}"
+        if suffix in seen_paths:
+            raise ValueError(f"NZ provision {provision_id} repeats the clause at {suffix}")
+        seen_paths.add(suffix)
+        fragments.append(
+            _StructuralFragment(
+                path_suffix=suffix,
+                parent_suffix=path.parent_suffix,
+                source_element_id=provision_id,
+                kind="clause",
+                label=" ".join([*names, f"clause {clause.number}"]),
+                heading=clause.heading,
+                body=clause.rendered.text,
+                level=path.level,
+                ordinal=_provision_ordinal(clause.number),
+                rendered=clause.rendered,
+                history_notes=tuple(note for note, name in named if name == suffix),
+                table_suffix=path.path_suffix,
+            )
+        )
+    return fragments
+
+
+def _structural_name(part: str) -> str:
+    """Return the printed name of one step of a path suffix: ``part/7`` is ``Part 7``."""
+    kind, token = part.split("/")
+    return f"{kind.capitalize()} {token.upper()}"
+
+
+def _named_clause(note: NZHistoryNote) -> str | None:
+    """Return the path suffix of the clause of a schedule part that a note names, if it is one."""
+    before, _, after = note.text.partition(":")[0].partition(" clause ")
+    part = _part_of_named_clause(note)
+    found = re.match(r"(\d+[A-Z]*)(?=[\s(]|$)", after)
+    if part is None or found is None or re.search(r"clause|(?:and|to|or|,|–|-)\s*\d", after):
+        return None
+    return f"{part}/clause/{found[1].lower()}"
 
 
 def _schedule_hierarchy(
