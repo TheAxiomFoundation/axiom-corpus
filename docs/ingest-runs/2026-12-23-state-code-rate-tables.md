@@ -6,13 +6,15 @@ Six sections print tables that their rows did not have in the body. Most of them
 
 ## Cause
 
-- The Alabama, Idaho and Kansas readers took paragraphs only and left out every table.
+- The Alabama, Idaho and Kansas readers took paragraphs only and left out the tables. In Idaho 72-1367 the cells are set
+  in the font of the paragraphs, so the old row had them, one cell per line, without rows and without the first header
+  lines.
 - The Delaware reader put each table in the `source_history` metadata, as one line of text without columns. A table that
   repeats an earlier one was dropped there.
 
 The four readers now write a table in its printed place in the body: one line per row, ` | ` between the cells. An empty
-cell stays, and a cell that spans columns is followed by empty ones, so a value keeps its column. The shared code is
-`axiom_corpus.corpus.html_tables`.
+cell stays, and a cell that spans columns or rows leaves empty ones, so a value keeps its column. The shared code is
+`axiom_corpus.corpus.html_tables`. The Alabama reader also keeps text that stands beside the paragraphs.
 
 The Kansas reader writes the prose of a section as one line. That does not change, except that a table now starts and
 ends a line.
@@ -39,11 +41,14 @@ from the retained files of its predecessor. Nothing was downloaded.
   row in body and history.
 - In the six rows only the body changes, and in Delaware also `source_history`, which loses the tables. Every old word
   of a body stays, in order.
+- An Idaho or Kansas body with more letters than the page's own text is an error, so a table cannot stand in it twice.
 - A separate parser, which uses only the standard library, gives the same table rows in the same order, with spaces.
 - No rule file on rulespec-us `main` 5a61bc42e names one of the six sections.
 
 ## Limits
 
 - 19 Del. C. § 3350 is now 184,117 characters long, because the law prints 77 tables.
-- Other scopes from these four readers were not built again. They get the tables at their next extraction.
+- Other scopes from these four readers were not built again. At their next extraction 30 sections of Alabama title 40, 22
+  of title 16 and K.S.A. 79-32,143a gain tables or text. The corrected Alabama reader holds every letter of all 5,149
+  section texts of titles 16, 25, 38 and 40 on this machine.
 - No release selector uses the new scopes yet. 17 selectors use the Alabama predecessor and 4 use each of the others.

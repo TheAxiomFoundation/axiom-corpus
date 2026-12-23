@@ -1160,8 +1160,7 @@ def _section_body_and_references(section_tag: Tag, *, title: str) -> tuple[list[
             continue
         if paragraph.name == "div":
             if _is_code_table(paragraph):
-                for table in paragraph.find_all("table"):
-                    body_lines.extend(html_table_lines(table))
+                body_lines.extend(_code_table_lines(paragraph))
             continue
         text = _clean_text(paragraph.get_text(" ", strip=True))
         if not text:
@@ -1170,6 +1169,21 @@ def _section_body_and_references(section_tag: Tag, *, title: str) -> tuple[list[
         references.extend(_delaware_references(paragraph, current_title=title))
         references.extend(_delaware_text_references(text, current_title=title))
     return body_lines, tuple(dict.fromkeys(references))
+
+
+def _code_table_lines(container: Tag) -> list[str]:
+    """Return the table rows of a ``code-table`` div and the text beside the table."""
+    lines: list[str] = []
+    for child in container.children:
+        if isinstance(child, Tag) and child.name == "table":
+            lines.extend(html_table_lines(child))
+        elif isinstance(child, Tag) and child.find("table"):
+            lines.extend(_code_table_lines(child))
+        elif isinstance(child, Tag):
+            lines.append(_clean_text(child.get_text(" ", strip=True)))
+        elif type(child) is NavigableString:
+            lines.append(_clean_text(str(child)))
+    return [line for line in lines if line]
 
 
 def _is_code_table(tag: Tag) -> bool:

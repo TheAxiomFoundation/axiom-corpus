@@ -679,6 +679,11 @@ def parse_kansas_chapter_page(
     return chapter, tuple(articles), tuple(listings)
 
 
+def _is_statute_table(tag: Tag) -> bool:
+    """A table of the section, not one that the page puts around the whole section."""
+    return tag.name == "table" and tag.find(class_="stat_number") is None
+
+
 def parse_kansas_section_page(
     html: str | bytes,
     *,
@@ -706,8 +711,10 @@ def parse_kansas_section_page(
                 )
             )
             or (tag.name == "ul" and "leaders" in tag.get("class", []))
-            or (tag.name == "table" and tag.find_parent("table") is None)
+            or _is_statute_table(tag)
         )
+        # The paragraphs of a table cell are read with the table.
+        and not any(_is_statute_table(parent) for parent in tag.parents)
     ]
     statute_paragraphs = [
         tag

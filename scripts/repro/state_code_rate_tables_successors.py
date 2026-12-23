@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Add the lost tables to four unemployment insurance statute scopes.
 
-The Alabama, Idaho and Kansas readers left out every table of a section page. The
+The Alabama, Idaho and Kansas readers left out the tables of a section page; Idaho kept
+the cells that are set in the font of its paragraphs, one per line, without rows. The
 Delaware reader put the tables in the ``source_history`` metadata instead of the
 body.
 
@@ -92,6 +93,15 @@ def _read_delaware(row: dict[str, Any], page: Path) -> Text:
     return "\n".join(lines).strip() or None, list(delaware._section_history(section))
 
 
+def _letters(text: str) -> int:
+    return sum(character.isalnum() for character in text)
+
+
+def _printed_once(path: str, body: str | None, printed: str) -> None:
+    """A body with more letters than the page's own text holds some of it twice."""
+    _require(_letters(body or "") <= _letters(printed), f"{path}: the new body repeats text")
+
+
 def _read_idaho(row: dict[str, Any], page: Path) -> Text:
     section = idaho.parse_idaho_section_page(
         page.read_bytes(),
@@ -106,6 +116,8 @@ def _read_idaho(row: dict[str, Any], page: Path) -> Text:
         source=idaho._RecordedSource(row["source_url"], row["source_path"], "", ""),
         expression_date=row["expression_date"],
     )
+    printed = "".join(box.get_text() for box in _soup(page).find_all("div", class_="pgbrk"))
+    _printed_once(row["citation_path"], section.body, printed)
     return section.body, list(section.source_history)
 
 
@@ -122,6 +134,7 @@ def _read_kansas(row: dict[str, Any], page: Path) -> Text:
         ),
         source=kansas._RecordedSource(row["source_url"], row["source_path"], "", ""),
     )
+    _printed_once(row["citation_path"], section.body, _soup(page).find(id="print").get_text())
     return section.body, list(section.source_history)
 
 

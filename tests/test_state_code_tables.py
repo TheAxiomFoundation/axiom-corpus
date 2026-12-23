@@ -25,10 +25,24 @@ def test_table_lines_of_an_outer_table_leave_the_inner_rows_to_the_cell() -> Non
     assert html_table_lines(BeautifulSoup(html, "lxml").table) == ["A B | C"]
 
 
-def test_table_lines_refuse_a_cell_that_spans_rows() -> None:
-    html = '<table><tr><td rowspan="2">A</td><td>B</td></tr><tr><td>C</td></tr></table>'
-    with pytest.raises(ValueError, match="spans rows"):
-        html_table_lines(BeautifulSoup(html, "lxml").table)
+def test_table_lines_keep_cells_without_a_row() -> None:
+    # Code of Alabama § 40-12-53. The strict parser keeps the cells where the page has them.
+    html = "<table><td><table><tr><td>5,000</td></tr></table></td><td>$40.00</td></table>"
+    assert html_table_lines(BeautifulSoup(html, "html.parser").table) == ["5,000 | $40.00"]
+
+
+def test_table_lines_leave_an_empty_cell_below_a_cell_that_spans_rows() -> None:
+    html = (
+        '<table><caption>Rates</caption><tr><td rowspan="2">A</td><td colspan="100%">B</td></tr>'
+        "<tr><td>C</td></tr><tr><td>D</td><td>E</td></tr></table>"
+    )
+    assert html_table_lines(BeautifulSoup(html, "lxml").table) == ["Rates", "A | B", "| C", "D | E"]
+
+
+def test_table_lines_refuse_named_column_spans() -> None:
+    html = '<table><row><entry namest="c1" nameend="c3">A</entry></row></table>'
+    with pytest.raises(ValueError, match="named columns"):
+        html_table_lines(BeautifulSoup(html, "lxml").table, rows=("row",), cells=("entry",))
 
 
 def test_alabama_body_has_the_table_between_its_paragraphs() -> None:
@@ -39,6 +53,13 @@ def test_alabama_body_has_the_table_between_its_paragraphs() -> None:
     text = alabama._content_text(f"<p>Before.</p>{table}<p>After.</p>")
     assert text == "Before.\nLINE | A\n1 | 0.20\nAfter."
     assert alabama._content_text("Only text.") == "Only text."
+    assert alabama._content_text(f"Loose <b>text</b>.{table}") == "Loose text .\nLINE | A\n1 | 0.20"
+
+
+def test_alabama_body_has_html_tables_and_text_beside_paragraphs_once() -> None:
+    nested = "<table><tr><td><p>Fee</p></td><td>$13.00</td></tr></table>"
+    text = alabama._content_text(f"<div>Lead in: <p>One.</p>{nested}</div> tail")
+    assert text == "Lead in:\nOne.\nFee | $13.00\ntail"
 
 
 def test_delaware_table_is_in_the_body_and_not_in_the_history() -> None:
@@ -50,6 +71,13 @@ def test_delaware_table_is_in_the_body_and_not_in_the_history() -> None:
     body, _ = delaware._section_body_and_references(section, title="19")
     assert body == ["Before:", *LINES, "After."]
     assert delaware._section_history(section) == ("41 Del. Laws, c. 1;",)
+
+
+def test_delaware_text_beside_a_table_stays_and_a_nested_table_is_read_once() -> None:
+    html = """<div class="code-table"><b>Schedule A</b><div><table><tr><td>1</td>
+    <td><table><tr><td>2</td></tr></table></td></tr></table></div> Note.</div>"""
+    container = BeautifulSoup(html, "lxml").find("div")
+    assert delaware._code_table_lines(container) == ["Schedule A", "1 | 2", "Note."]
 
 
 def test_idaho_table_is_in_the_body() -> None:
@@ -66,6 +94,38 @@ def test_idaho_table_is_in_the_body() -> None:
     section = idaho.parse_idaho_section_page(html, listing=listing, source=source)
     assert section.body == "\n".join(["Before:", *LINES, "After."])
     assert section.source_history == ("[1-1, added 2000.]",)
+
+
+def test_idaho_table_with_cells_in_the_paragraph_font_is_read_once() -> None:
+    style = 'style="line-height: 12pt; text-align: justify"'
+    font = "<span style=\"font-family: 'Courier New'\">"
+    cells = "".join(f"<td><div {style}>{font}{text}</span></div></td>" for text in ("26", "20"))
+    html = (
+        f'<div class="pgbrk"><div {style}>{font}1-1. Rates. Before:</span></div>'
+        f"<div>Weeks: <table><tr>{cells}</tr></table></div>"
+        f"<div {style}>{font}After.</span></div><div {style}>{font}History:</span></div>"
+        f"<div {style}>{font}[1-1, added 2000.]</span></div></div>"
+    )
+    listing = idaho.IdahoSectionListing("1", "1", "1-1", "Rates", "https://example.test", 1)
+    source = idaho._RecordedSource("https://example.test", "page.html", "", "")
+    section = idaho.parse_idaho_section_page(html, listing=listing, source=source)
+    assert section.body == "Before:\nWeeks:\n26 | 20\nAfter."
+
+
+@pytest.mark.parametrize("around", [False, True])
+def test_kansas_paragraphs_in_a_table_are_read_once(around: bool) -> None:
+    table = '<table><tr><td><p class="ksa_stat">5</p></td><td>.075</td></tr></table>'
+    prose = (
+        '<p class="ksa_stat"><span class="stat_number">1-1.</span>'
+        f'<span class="stat_caption">Rates.</span> One.</p>{table}<p class="ksa_stat">Last.</p>'
+    )
+    if around:
+        prose = f"<table><tr><td>{prose}</td></tr></table>"
+    listing = kansas.KansasSectionListing("1", "1", "1-1", "Rates", "https://example.test", 1)
+    source = kansas._RecordedSource("https://example.test", "page.html", "", "")
+    html = f'<div id="print">{prose}</div>'
+    section = kansas.parse_kansas_section_page(html, listing=listing, source=source)
+    assert section.body == "One.\n5 | .075\nLast."
 
 
 def test_kansas_table_keeps_its_rows_between_lines_of_prose() -> None:

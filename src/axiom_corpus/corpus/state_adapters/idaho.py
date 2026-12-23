@@ -935,8 +935,11 @@ def _parse_section_divs(
             continue
 
         if _is_statute_table(div):
-            for table in div.find_all("table", recursive=False):
-                body_parts.extend(html_table_lines(table))
+            for child in div.children:
+                if isinstance(child, Tag) and child.name == "table":
+                    body_parts.extend(html_table_lines(child))
+                else:
+                    body_parts.append(_clean_text(child))
             continue
         body_parts.append(text)
 
@@ -1363,6 +1366,9 @@ def _section_content_divs(soup: BeautifulSoup) -> tuple[Tag, ...]:
     for div in soup.find_all("div"):
         if not isinstance(div, Tag):
             continue
+        if any(isinstance(parent, Tag) and _is_statute_table(parent) for parent in div.parents):
+            # The cells of a table are divs too, some in the font of the paragraphs.
+            continue
         if div.find(
             "span",
             recursive=False,
@@ -1379,7 +1385,8 @@ def _section_content_divs(soup: BeautifulSoup) -> tuple[Tag, ...]:
 def _is_statute_table(div: Tag) -> bool:
     """A table stands in a div of its own, without the font of the paragraphs."""
     return (
-        div.find("table", recursive=False) is not None
+        div.name == "div"
+        and div.find("table", recursive=False) is not None
         and div.find_parent("div", class_="pgbrk") is not None
     )
 
