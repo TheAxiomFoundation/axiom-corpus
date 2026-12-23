@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-dc",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-dc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "7ef7aead5c0dbc73569c5bb5db2649369cc18d5298ee99e727fc39bf4bd0809a", "size": 357},
+    {"path": "data/corpus/inventory/us-dc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "710b8f64403be0b46a01879ea0fd36f2c06ed99af5e941e06e7c606a08635f08", "size": 321251},
+    {"path": "data/corpus/provisions/us-dc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "2f306528d10f3e1ef4358116f7af359027a606b0086a275de5b7d0858a7f2e25", "size": 595976},
+    {"path": "data/corpus/sources/us-dc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/dc-snap-et-state-plan-ffy2026.pdf", "sha256": "c1c166ed8e06e552e4f7385c27bb92de1d090c1ec9c39359ae6e7504f31fe4f3", "size": 1927562}
+  ]
+}
