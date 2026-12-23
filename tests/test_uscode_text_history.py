@@ -323,6 +323,13 @@ def test_places_of_an_amendment_note() -> None:
         "As of October 1, 2027, section 5 is amended.",
         "The Secretary shall not carry out the amendment until October 1, 2027.",
         "Beginning in fiscal year 2027, the amendment made by subsection (a) counts.",
+        "The benefit shall be available beginning October 1, 2027.",
+        "The benefit shall not be made available until October 1, 2027.",
+        "Starting October 1, 2027, section 5 is amended.",
+        "After September 30, 2027, section 5 is amended.",
+        "In fiscal year 2028, section 5 is amended.",
+        "One year after the date of enactment of this Act, section 5 is amended.",
+        "Subsection (a) shall govern fiscal years 2028 and thereafter.",
     ],
 )
 def test_forms_of_a_statement_on_effect(sentence: str) -> None:

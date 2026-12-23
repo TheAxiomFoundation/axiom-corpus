@@ -126,13 +126,21 @@ _DAY = (
     r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
     r" \d{1,2}, \d{4}"
 )
-_FISCAL_YEAR = r"fiscal year \d{4}"
-# "available until" is about money, not about an amendment.
-_FROM = rf"(?<!available )\b(?:on|from|as of|until|beginning(?: on| in| with)?),? (?:{_DAY}|{_FISCAL_YEAR})"
+_FISCAL_YEAR = r"fiscal years? \d{4}"
+# "remain available until" is about money, not about an amendment.
+_FROM = (
+    r"\b(?:on|from|as of|(?<!remain available )until|(?:beginning|starting)(?: on| in| with)?),? "
+    rf"(?:{_DAY}|{_FISCAL_YEAR})"
+)
+# Too common to read in every section of a law; read in the sections that a credit names.
+_FROM_IN_A_CITED_SECTION = (
+    rf"{_FROM}|\bafter {_DAY}|\bin {_FISCAL_YEAR}|{_FISCAL_YEAR} and (?:thereafter|each)"
+    r"|\A(?:\(\w+\) )?(?:\S+ ){1,3}after the date of (?:the )?enactment\b"
+)
 _WHEN = re.compile(
     r"(?i)\btak(?:e|es|ing) effect|\beffective\b|\bappl(?:y|ies|icable|icability)\b"
     r"|\bimplemented\b|\bcommenc\w+|\bbegin(?:s|ning)? (?:on|with|after)|\bin force\b|\bon (?:or|and) after\b"
-    rf"|{_FROM}|\bnot (?:be \w+ )?(?:earlier|before|sooner|until)\b"
+    rf"|{_FROM_IN_A_CITED_SECTION}|\bnot (?:be \w+ )?(?:earlier|before|sooner|until)\b"
     r"|\bsunset|\bceas\w+|\bexpir\w+|\bterminat\w+"
 )
 _ENACTMENT = re.compile(
