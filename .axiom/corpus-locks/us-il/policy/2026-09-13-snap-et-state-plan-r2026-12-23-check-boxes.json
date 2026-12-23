@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "ed8aa7ddcd16a9faf152fa6366c7bc1ca0b9db6d60a05a5626c1528b321d5d02", "size": 357},
+    {"path": "data/corpus/inventory/us-il/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "aa8161db9437dcd3f36f5284bacd821c5becdef6bc84fe4c2dc8e91edd85420c", "size": 476708},
+    {"path": "data/corpus/provisions/us-il/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "b22a8378249566a31e0bff7f2890bc659a5a4f16c4e8970d3a77976c11c1f35d", "size": 827253},
+    {"path": "data/corpus/sources/us-il/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/il-snap-et-state-plan-ffy2026.pdf", "sha256": "4238ca1bbd2277f1d43acca9147d23539b37510a60b0db2e48fce4a47f6e4b31", "size": 4770795}
+  ]
+}
