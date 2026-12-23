@@ -3087,6 +3087,45 @@ documents:
     assert "Navigation text should be ignored" not in bodies
 
 
+def _anchor_range_body(html: str, *, stop: str | None = "#s2") -> str | None:
+    extraction: dict[str, object] = {
+        "segmentation": "anchor_range",
+        "html_start_selector": "#s1",
+        "section_label": "1",
+    }
+    if stop is not None:
+        extraction["html_stop_selector"] = stop
+    (block,) = _extract_anchor_range_html_blocks(
+        BeautifulSoup(html, "lxml").body,
+        title="Rule",
+        source_url="https://example.test/rule",
+        extraction=extraction,
+    )
+    return block.body
+
+
+def test_anchor_range_crosses_the_box_of_each_printed_page() -> None:
+    html = """
+    <div class="page"><div><p>Before.</p><p id="s1">Section 1.</p><p>(a) first;</p></div></div>
+    <div class="page"><div><p>(b) second;</p><!-- page 2 --></div></div>
+    <div class="page"><div><p>(c) third.</p><p id="s2">Section 2.</p><p>After.</p></div></div>
+    """
+    assert _anchor_range_body(html) == "Section 1. (a) first; (b) second; (c) third."
+
+
+def test_anchor_range_without_a_stop_ends_with_the_parent_of_the_start() -> None:
+    html = '<div><p id="s1">Section 1.</p><p>(a) first.</p></div><div><p>Footer.</p></div>'
+    assert _anchor_range_body(html, stop=None) == "Section 1. (a) first."
+
+
+def test_anchor_range_refuses_a_stop_that_does_not_follow_the_start() -> None:
+    before = '<div><p id="s2">Section 2.</p></div><div><p id="s1">Section 1.</p></div>'
+    with pytest.raises(ValueError, match="before the start"):
+        _anchor_range_body(before)
+    with pytest.raises(ValueError, match="inside the start"):
+        _anchor_range_body('<div id="s1">Section 1. <b id="s2">Section 2.</b></div>')
+
+
 def test_extract_official_documents_segments_html_anchor_range(tmp_path: Path) -> None:
     html_path = tmp_path / "be-program-law.html"
     html_path.write_text(

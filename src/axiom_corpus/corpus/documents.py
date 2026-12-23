@@ -15,7 +15,7 @@ import unicodedata
 import warnings
 import zipfile
 from collections import Counter
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
@@ -6892,15 +6892,7 @@ def _extract_anchor_range_html_block(
         if not isinstance(stop, Tag):
             raise ValueError(f"html stop selector did not match: {stop_selector!r}")
 
-    html_parts: list[str] = []
-    for node in (start, *start.next_siblings):
-        if isinstance(node, Comment):
-            continue
-        if stop is not None and _html_node_contains(node, stop):
-            break
-        html_parts.append(str(node))
-
-    text = _html_fragment_text("".join(html_parts))
+    text = _html_fragment_text("".join(_html_range_parts(root, start, stop)))
     if not text:
         return None
     label = extraction.get("section_label") or extraction.get("citation_suffix")
@@ -6916,6 +6908,41 @@ def _extract_anchor_range_html_block(
         body=text,
         metadata=metadata,
     )
+
+
+def _html_range_parts(root: Tag, start: Tag, stop: Tag | None) -> list[str]:
+    """Return the HTML from ``start`` up to ``stop``, in document order.
+
+    Without a stop the range is ``start`` and its following siblings. With a stop
+    it goes on past the end of the parent of ``start``, and into the element that
+    holds ``stop`` up to ``stop`` itself: a converted PDF page is a box of its own,
+    so a section that crosses a page end has its start and its stop in two boxes.
+    """
+    if stop is not None and _html_node_contains(start, stop):
+        raise ValueError("html stop selector matches inside the start element")
+    parts: list[str] = []
+
+    def take(nodes: Iterable[Any]) -> bool:
+        for node in nodes:
+            if isinstance(node, Comment):
+                continue
+            if stop is not None and _html_node_contains(node, stop):
+                if node is not stop:
+                    take(node.children)
+                return True
+            parts.append(str(node))
+        return False
+
+    parts.append(str(start))
+    anchor: Tag = start
+    while not take(anchor.next_siblings):
+        if stop is None:
+            break
+        parent = anchor.parent
+        if anchor is root or parent is None or parent is root:
+            raise ValueError("html stop selector matches before the start element")
+        anchor = parent
+    return parts
 
 
 def _html_node_contains(node: Any, target: Tag) -> bool:
