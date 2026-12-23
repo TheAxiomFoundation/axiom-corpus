@@ -32,6 +32,10 @@ Only two foundation releases of July 2026 select it, so it gets no successor.
 
 ## What is still open
 
+**Both scopes below are done since.** [The second note of the day](./2026-12-23-hi-ui-section-text-successors.md)
+covers them. It also says why the two Hawaii successors of this note must not be selected. The rest of
+this section is as it was written.
+
 The newest releases (`us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources` and
 `us-rulespec-2026-12-24-trust-income-tax-sources`) hold chapters 235 and 383 in one scope,
 `us-hi/statute/2026-07-16-pit-east-us-hi-volume-04-chapter-235-r2026-12-20-ui-hhapi-consolidated`.

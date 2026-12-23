@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
+import re
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
 
@@ -21,10 +22,10 @@ CORPUS = ROOT / "data/corpus"
 
 # Literal, so a change to the script's constants cannot also change what is checked.
 SUFFIX = "-r2026-12-23-section-text"
-HI_235 = "2026-07-16-pit-east-us-hi-volume-04-chapter-235"
-HI_235_346 = f"{HI_235}-r2026-10-07-chapter-346-consolidated"
+HI_235_383 = "2026-07-16-pit-east-us-hi-volume-04-chapter-235-r2026-12-20-ui-hhapi-consolidated"
 SC_12_6 = "2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6"
 SC_59_2 = "2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2"
+SC_41 = "2026-12-20-ui-statute-sc-consolidated"
 # The site's footer, which the stored text of the last section on a page went on into.
 FOOTER = (
     "\nSouth Carolina Legislative Services Agency * 223 Blatt Building * "
@@ -32,16 +33,16 @@ FOOTER = (
     "\n*\nContact Us\nLegislative Services Agency"
     "\nh t t p : / / w w w . s c s t a t e h o u s e . g o v"
 )
-IN_FORCE_235 = ("235-4", "235-110.91", "235-110.93")
-BODY_346_51 = (
-    "The department of human services shall administer public assistance and child welfare "
-    "services in the several counties except for payments administered under the federal "
-    "supplemental security income program or its successor agency. No person shall be denied "
-    "the right to petition the department for additional assistance as established under "
-    "section 346-53(f). L 1975, c 145, pt of \u00a71(3); am L 1980, c 120, \u00a72; am L 1983, "
-    "c 196, \u00a71; am L 1987, c 339, \u00a74 and c 344, \u00a71; am L 2008, c 16, \u00a715"
-)
-OLD_NOTICE_346_51 = "\u00a7\u00a7346-51 to 346-62 [OLD] REPEALED. L 1975, c 145, \u00a71(3)."
+# In force, and stored as repealed or renumbered.
+IN_FORCE = {
+    "235-4": "repealed",
+    "235-110.91": "repealed",
+    "235-110.93": "repealed",
+    "383-127": "renumbered",
+    "383-167": "repealed",
+}
+# Stored with the version that starts on April 1, 2027 below the one in force until then.
+TWO_VERSIONS = ("383-36", "383-38")
 
 
 def _rows(jurisdiction: str, version: str) -> list[dict[str, Any]]:
@@ -70,60 +71,27 @@ def _in_old_scope(
     if inventory:
         return back
     assert value["version"] == new
-    # The Hawaii reader's ids name no version. All other ids do.
-    version_in_ids = (None, None) if (jurisdiction, old) == ("us-hi", HI_235) else (new, old)
     for key, path in (("id", "citation_path"), ("parent_id", "parent_citation_path")):
         assert (key in value) == (path in value)
         if key in value:
-            assert value[key] == deterministic_provision_id(value[path], version_in_ids[0])
-            back[key] = deterministic_provision_id(value[path], version_in_ids[1])
+            assert value[key] == deterministic_provision_id(value[path], new)
+            back[key] = deterministic_provision_id(value[path], old)
     return {**back, "version": old}
 
 
-def _corrected_hawaii(row: dict[str, Any]) -> dict[str, Any]:
-    """The old row with its declared correction."""
-    section = row["citation_path"].removeprefix("us-hi/statute/")
-    metadata = dict(row["metadata"])
-    if section in (*IN_FORCE_235, "346-51", "346-153"):
-        assert metadata.pop("status") == "repealed"
-    if section != "346-51":
-        return {**row, "metadata": metadata}
-    assert (row["heading"], row["body"]) == ("OLD REPEALED", None)
-    return {
-        **row,
-        "heading": "Public assistance and child welfare services administered by department",
-        "body": BODY_346_51,
-        "metadata": {
-            **metadata,
-            "references_to": ["us-hi/statute/346-53"],
-            "source_history": [OLD_NOTICE_346_51],
-        },
-    }
-
-
 def _corrected_south_carolina(row: dict[str, Any]) -> dict[str, Any]:
-    if row["citation_path"] not in ("us-sc/statute/12-6-5600", "us-sc/statute/59-2-160"):
+    section = row["citation_path"].removeprefix("us-sc/statute/")
+    if section not in ("12-6-5600", "59-2-160", "41-27-760", "41-35-760"):
         return row
     assert row["body"].count(FOOTER) == 1
     return {**row, "body": row["body"].removesuffix(FOOTER)}
 
 
 @pytest.mark.parametrize(
-    ("jurisdiction", "old", "correct", "count", "changed"),
-    [
-        ("us-hi", HI_235, _corrected_hawaii, 156, 3),
-        ("us-hi", HI_235_346, _corrected_hawaii, 435, 5),
-        ("us-sc", SC_12_6, _corrected_south_carolina, 159, 1),
-        ("us-sc", SC_59_2, _corrected_south_carolina, 19, 1),
-    ],
+    ("old", "count", "changed"), [(SC_12_6, 159, 1), (SC_59_2, 19, 1), (SC_41, 113, 2)]
 )
-def test_only_the_wrong_rows_change(
-    jurisdiction: str,
-    old: str,
-    correct: Callable[[dict[str, Any]], dict[str, Any]],
-    count: int,
-    changed: int,
-) -> None:
+def test_only_the_wrong_south_carolina_rows_change(old: str, count: int, changed: int) -> None:
+    jurisdiction, correct = "us-sc", _corrected_south_carolina
     before = _rows(jurisdiction, old)
     after = [_in_old_scope(row, jurisdiction, old) for row in _rows(jurisdiction, old + SUFFIX)]
     assert after == [correct(row) for row in before]
@@ -137,28 +105,168 @@ def test_only_the_wrong_rows_change(
     ]
 
 
-# The entries marked "Repealed" on the publisher's contents pages for chapters 235 and 346, by the
-# section that their page is filed under. A notice for several sections has one page.
-REPEALED = (
-    "235-2 235-4.3 235-5.6 235-8 235-10 235-11 235-12 235-12.2 235-16 235-16.5 235-17.5 235-55.5 "
-    "235-55.8 235-55.9 235-56 235-58 235-60 235-65 235-81 235-91 235-93.5 235-94.5 235-103 "
-    "235-106 235-109.5 235-110.3 235-110.31 235-110.4 235-110.46 235-110.5 235-110.92 235-110.94 "
-    "235-110.97 235-111.5 346-1.7 346-4 346-18 346-19.6 346-20 346-27 346-28 346-37.4 346-47 "
-    "346-53.5 346-53.8 346-54 346-55 346-55.5 346-58 346-59.8 346-64 346-73 346-75 346-81 346-90 "
-    "346-91 346-121 346-159 346-184 346-201 346-262 346-311 346-331 346-341 346-377 346-407"
-)
+def _hawaii() -> list[tuple[str, dict[str, Any], dict[str, Any]]]:
+    """Each section or container with its old row and its new one, in the old scope's form."""
+    before = _rows("us-hi", HI_235_383)
+    after = [_in_old_scope(row, "us-hi", HI_235_383) for row in _rows("us-hi", HI_235_383 + SUFFIX)]
+    assert [row["citation_path"] for row in after] == [row["citation_path"] for row in before]
+    assert len(after) == 292
+    paths = [row["citation_path"].removeprefix("us-hi/statute/") for row in before]
+    return list(zip(paths, before, after, strict=True))
 
 
-def test_the_corrected_statuses_match_the_contents_pages() -> None:
-    rows = _rows("us-hi", HI_235_346 + SUFFIX)
-    repealed = [
-        row["citation_path"].removeprefix("us-hi/statute/")
-        for row in rows
-        if row["metadata"].get("status")
+def _parts(row: dict[str, Any]) -> list[list[str]]:
+    """Everything that a row takes from its page: heading and body, history, notes."""
+    metadata = row["metadata"]
+    body = [row.get("heading") or "", *(row.get("body") or "").splitlines()]
+    history, notes = metadata.get("source_history") or [], metadata.get("source_notes") or []
+    return [[line for line in part if line] for part in (body, history, notes)]
+
+
+def _lines(row: dict[str, Any]) -> list[str]:
+    return [line for part in _parts(row) for line in part]
+
+
+def _words(row: dict[str, Any]) -> str:
+    """The row's text without blanks and without each mark that the older reader changed."""
+    # A heading's period opened the text of 383-73, where it stands outside the bold type.
+    body = re.sub(r"^\. ", "", row.get("body") or "")
+    text = (
+        " ".join(_lines({**row, "body": body}))
+        .replace(", and ", ", ")
+        .replace("\u00a7\u00a7", "\u00a7")
+    )
+    text = re.sub("[\u2010-\u2015\u2212]", "-", text)
+    return re.sub(r"[\s\[\]]", "", text)
+
+
+def test_a_hawaii_row_only_regains_what_the_older_reader_changed() -> None:
+    changed = 0
+    for section, before, after in _hawaii():
+        changed += before != after
+        if section in TWO_VERSIONS:
+            # The version in force until March 31, 2027 stays. The text of the later one goes.
+            assert _words(before).startswith(_words({**after, "metadata": {}}))
+            assert after["body"].startswith("[Section effective until March 31, 2027.")
+            assert after["body"].count("Section effective") == 1
+            assert before["body"].count("Section effective") == 2
+        elif section == "235-105":
+            # The page prints the heading in two bold runs. The second one opened the text.
+            heading = "Failure to keep records, render returns, or make reports"
+            assert before["heading"] == heading
+            assert before["body"].startswith("by responsible persons. The penalties provided")
+            assert after["heading"] == f"{heading} by responsible persons"
+            assert after["body"].startswith(
+                "The penalties provided by sections 231-34, 231-35, and"
+            )
+            assert _words(after).replace(".", "") == _words(before).replace(".", "")
+        else:
+            assert _words(after) == _words(before), section
+        own = {"heading", "body", "metadata"}
+        assert {k: v for k, v in after.items() if k not in own} == {
+            k: v for k, v in before.items() if k not in own
+        }
+        taken = {"source_history", "source_notes", "references_to", "status"}
+        assert {k: v for k, v in after["metadata"].items() if k not in taken} == {
+            k: v for k, v in before["metadata"].items() if k not in taken
+        }
+    assert changed == 138
+
+
+def test_a_hawaii_status_changes_only_for_the_sections_in_force() -> None:
+    lost = {
+        section: before["metadata"].get("status")
+        for section, before, after in _hawaii()
+        if before["metadata"].get("status") != after["metadata"].get("status")
+    }
+    assert lost == IN_FORCE
+    for section, _, after in _hawaii():
+        if section in IN_FORCE:
+            assert "status" not in after["metadata"]
+            assert len(after["body"]) > 200, section
+
+
+class _Shown(HTMLParser):
+    """A page's text as a browser shows it, read without the reader's own code."""
+
+    APART = frozenset({"br", "p", "div", "td", "tr", "table", "li", "h1", "h2", "h3", "title"})
+
+    def __init__(self, page: bytes) -> None:
+        super().__init__(convert_charrefs=True)
+        self.pieces: list[str] = []
+        self.hidden = 0
+        try:
+            self.feed(page.decode("utf-8-sig"))
+        except UnicodeDecodeError:
+            self.feed(page.decode("cp1252", errors="replace"))
+        self.text = " ".join("".join(self.pieces).split())
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.hidden += tag in ("script", "style")
+        self.pieces += [" "] * (tag in self.APART)
+
+    def handle_endtag(self, tag: str) -> None:
+        self.hidden -= tag in ("script", "style")
+        self.pieces += [" "] * (tag in self.APART)
+
+    def handle_data(self, data: str) -> None:
+        self.pieces += [data] * (not self.hidden)
+
+
+def test_the_statuses_are_those_of_the_publishers_contents_pages() -> None:
+    """The contents pages were not read for the rows' statuses."""
+    folder = CORPUS / f"sources/us-hi/statute/{HI_235_383}{SUFFIX}"
+    pages = sorted(folder.rglob("hawaii-hrs-chapter-index-html/**/*.html"))
+    assert sorted(page.stem for page in pages) == ["HRS0235", "HRS0383"]
+    # An entry can name several sections: "235-10, 11 Repealed" or "235-81 to 89 Repealed".
+    entries = [
+        (chapter, re.findall(r"[\d.]*\d", numbers), word.lower())
+        for page in pages
+        for chapter, numbers, word in re.findall(
+            r"(?<![\d-])(\d+)-([\d.]*\d(?:(?:,| to|, and) [\d.]*\d)*),? (Repealed|Renumbered)\b",
+            _Shown(page.read_bytes()).text,
+        )
     ]
-    assert {row["metadata"].get("status") for row in rows} == {None, "repealed"}
-    assert all(row["body"] is None for row in rows if row["metadata"].get("status"))
-    assert sorted(repealed) == sorted(REPEALED.split())
+    rows = _hawaii()
+    sections = {section for section, _, _ in rows}
+    listed: dict[str, str] = {}
+    without_row = []
+    for chapter, numbers, word in entries:
+        # A page that covers several repealed sections gives one row.
+        named = {f"{chapter}-{n}": word for n in numbers if f"{chapter}-{n}" in sections}
+        listed |= named
+        without_row += [f"{chapter}-{numbers[0]}"] * (not named)
+    # The capture has no page for this section, so the older scope has no row for it either.
+    assert without_row == ["235-57"]
+    stored = {
+        section: after["metadata"]["status"]
+        for section, _, after in rows
+        if after["metadata"].get("status")
+    }
+    assert stored == listed
+    assert len(stored) == 34 + 4
+
+
+@pytest.mark.parametrize(("jurisdiction", "old"), [("us-hi", HI_235_383), ("us-sc", SC_41)])
+def test_every_stored_line_is_on_its_page_as_printed(jurisdiction: str, old: str) -> None:
+    pages: dict[str, str] = {}
+    lines = 0
+    for row in _rows(jurisdiction, old + SUFFIX):
+        if row["kind"] != "section":
+            continue
+        source = row["source_path"]
+        if source not in pages:
+            pages[source] = _Shown((CORPUS / source).read_bytes()).text
+        # South Carolina's body holds the history and the notes as well, so each part is
+        # looked for from the heading on.
+        start = pages[source].find(row.get("heading") or "")
+        for part in _parts(row):
+            place = start
+            for line in part:
+                place = pages[source].find(line, place)
+                assert place >= 0, (row["citation_path"], line[:160])
+                lines += 1
+    assert lines > 400
 
 
 def _example(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stored: dict[str, Any]) -> Path:
@@ -281,3 +389,40 @@ def test_changed_page_and_unlisted_section_stop_the_build(
     page.write_bytes(page.read_bytes() + b" ")
     with pytest.raises(ValueError, match="locked file differs"):
         _build(repo)
+
+
+@pytest.mark.parametrize(
+    ("body", "builds"),
+    [
+        ("(a) Each qualifying individual taxpayer may claim a refundable earned income tax ", True),
+        ("(a) Each qualifying individual taxpayer may claim a refundable income tax ", False),
+        (
+            "(a) Each qualifying  individual taxpayer [may] claim a refundable earned income tax ",
+            True,
+        ),
+        (
+            "(a) Each qualifying individual taxpayer may claim a refundable Earned income tax ",
+            False,
+        ),
+    ],
+)
+def test_a_row_may_regain_marks_and_never_words(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, body: str, builds: bool
+) -> None:
+    rest = "credit under section 235-93.\n(b) The credit shall be claimed against net income tax liability."
+    repo = _example(tmp_path, monkeypatch, {"status": "repealed", "body": body + rest})
+    key = ("us-hi", "v1-us-hi-volume-04-chapter-235")
+    declared = successors.SCOPES[key]
+    monkeypatch.setitem(
+        successors.SCOPES, key, successors.Scope(declared.pages, declared.changes, printed=True)
+    )
+    if not builds:
+        with pytest.raises(ValueError, match="'body', 'metadata.status'"):
+            _build(repo)
+        return
+    assert _build(repo)["scope"] == f"us-hi/statute/{key[1]}{SUFFIX}"
+    path = repo / f"data/corpus/provisions/us-hi/statute/{key[1]}{SUFFIX}.jsonl"
+    row = json.loads(path.read_text(encoding="utf-8").splitlines()[2])
+    assert row["body"].startswith(
+        "(a) Each qualifying individual taxpayer may claim a refundable earned income tax credit"
+    )
