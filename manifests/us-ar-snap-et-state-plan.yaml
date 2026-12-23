@@ -12,6 +12,8 @@ documents:
   request:
     browser_impersonation: safari17_0
     browser_impersonation_direct: true
+  extraction:
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Arkansas Department of Human Services, Division of County Operations

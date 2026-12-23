@@ -1,0 +1,1 @@
+The `pdf_check_boxes` extraction key writes the state of a PDF form's drawn boxes before their options: `[x]`, `[ ]`, or `[?]` when the state is not certain. The SNAP E&T state plans of 49 jurisdictions get successor scopes with the marked choices.
