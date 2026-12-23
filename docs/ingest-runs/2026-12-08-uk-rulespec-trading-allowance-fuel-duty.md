@@ -10,7 +10,10 @@ Date: 2026-12-08. Selector
 rulespec-uk's corpus pin, `uk-rulespec-2026-11-02-uc-retirement-pension-income` (195 scopes;
 rulespec-uk `.axiom/toolchain.toml` on `main` 268bf066c5), plus exactly three scopes. The pin is
 also the newest cut of the UK line, so the lineage check resolves it as this selector's
-predecessor and finds no fork. All three scopes carry signed ingest manifests and lock files, and
+predecessor and finds no fork. On 2026-12-23, when `main` was merged into this selector's branch,
+it was still rulespec-uk's pin and still the newest cut.
+
+All three scopes carry signed ingest manifests and lock files, and
 `manifests/withdrawn-scopes.yaml` lists none of them. axiom-corpus#759 ingested them
 (`docs/ingest-runs/2026-09-27-uk-trading-allowance-fuel-duty-orders.md`):
 
@@ -48,17 +51,24 @@ withdrawn-scope exception.
 - Each added scope has a signed ingest manifest whose applied files match its lock, holds exactly
   the citation paths the ingest run note lists, and validates alone.
 - No pin scope carries an added path.
-- `axiom-corpus-ingest validate-release` with corpus data on this selector: RESULT.
-- CI's `Validate named release selectors` job repeats the deep validation.
+- `axiom-corpus-ingest validate-release` with corpus data on this selector: `ok`, 198 scopes,
+  0 errors and 0 warnings. It reports one notice, the baselined `navigation_body` finding of
+  `uk-broxtowe/manual/2026-09-05-broxtowe-council-tax-reduction-2026-2027`, which the pin already
+  carries. The result is from CI's `Validate named release selectors` job on 2026-12-23
+  ([job 158833080131](https://github.com/TheAxiomFoundation/axiom-corpus/actions/runs/51404744318/job/158833080131),
+  axiom-corpus#1132 at 9af365f7ab), which passed all 182 tracked selectors. It was not run
+  locally: 12 of the release's 1,209 locked files are only in R2, which needs credentials.
+- That CI job repeats the deep validation on every push.
 
 ## After merge
 
 1. Dispatch `publish.yml`, then `mirror-release.yml`. **Publish only. Do not activate it.** It
    serves as a pin release for rulespec-uk; see `docs/named-release-publication.md`.
-2. Re-pin rulespec-uk to this release. Four files name the corpus: `.axiom/toolchain.toml`
+2. Re-pin rulespec-uk to this release. Three files pin the corpus: `.axiom/toolchain.toml`
    (`axiom_corpus_release` and `axiom_corpus_release_content_sha256`),
-   `.axiom/workflow-toolchain.toml` (`axiom_corpus_ref`), and the corpus commit in
-   `.github/workflows/repository-checks.yml` (`axiom-corpus-ref`) and
-   `.github/workflows/bulk-encode.yml` (`AXIOM_CORPUS_REF`).
+   `.axiom/workflow-toolchain.toml` (`axiom_corpus_ref`) and
+   `.github/workflows/repository-checks.yml` (`axiom-corpus-ref`).
+   `.github/workflows/bulk-encode.yml` reads the commit from `.axiom/workflow-toolchain.toml`, so
+   it needs no edit. `docs/uk-ctr/README.md` names the pinned release and its scope count.
 3. Encode the trading allowance and the fuel duty schedule, each through a signed-encoder
    dispatch.
