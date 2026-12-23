@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ga/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "c8b0959ee8750c9d4249ab6cffa9ffb99513a5ffdadcc2e8116fb92e0476232a"
+    },
+    {
+      "path": "data/corpus/inventory/us-ga/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "734b9fb33758ddb866dc76747c7f31544a88a7868e8dadadb7611b577a108fc1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ga/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "b624a31fa48d71152984ca384526991cce308cbb0e1d7af96e5acb32f2e6c7dc"
+    },
+    {
+      "path": "data/corpus/sources/us-ga/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ga-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "ce74cc100321e9bea48291d2830d6b1af9cf9c96231214398df4cb9801f93d20"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "ecc254584bf2ccedaed0ee1794fff64b4611b28d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-ga"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 109,
+    "missing_count": 0,
+    "provision_count": 109,
+    "source_count": 109
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-23T23:58:53.249836+00:00",
+  "jurisdiction": "us-ga",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "yC/KY4AxXDnHfX7aXwLsSigQogE+QUCfYpsGWkiUDGBcrgXbWK1nSGsVhlNIqMcvmf8HDrtNajljb9B0AY+5Cw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
