@@ -181,7 +181,7 @@ def test_the_benefit_rate_tables_of_the_stored_act(tmp_path: Path) -> None:
         )
         assert joined == body, table
     (part_7,) = (held for table, held in printed.items() if table.endswith("/lms118453"))
-    assert [number for number, _ in part_7] == [str(number) for number in range(1, 9)]
+    assert [number for number, _ in part_7] == ["1", "2", "3", "4", "5", "6", "6A", "7", "8"]
 
 
 def _as_counted(clause: tuple[str, str]) -> tuple[int, str]:
