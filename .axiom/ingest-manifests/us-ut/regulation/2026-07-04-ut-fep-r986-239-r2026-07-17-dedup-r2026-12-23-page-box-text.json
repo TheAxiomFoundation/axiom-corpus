@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ut/regulation/2026-07-04-ut-fep-r986-239-r2026-07-17-dedup-r2026-12-23-page-box-text.json",
+      "sha256": "e73c24a8939a62229502951ae0438a709e2e65995349578324413b918d9b70fc"
+    },
+    {
+      "path": "data/corpus/inventory/us-ut/regulation/2026-07-04-ut-fep-r986-239-r2026-07-17-dedup-r2026-12-23-page-box-text.json",
+      "sha256": "5d8e2b2a008c03fbf3b5964bac3284164bdee6b8e3fe89ba2f9861d1887d52b0"
+    },
+    {
+      "path": "data/corpus/provisions/us-ut/regulation/2026-07-04-ut-fep-r986-239-r2026-07-17-dedup-r2026-12-23-page-box-text.jsonl",
+      "sha256": "25f821e594bcd721913c3d53a108460648f2e16875aba13a89622a53211a18c7"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/regulation/2026-07-04-ut-fep-r986-239-r2026-07-17-dedup-r2026-12-23-page-box-text/official-documents/ut-admin-rules-r986-200-239-current.html",
+      "sha256": "dfeea52232106a22928363299ce010d5c3aa5e74c8b9cc49c5e07b6fdfe7ecf0"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b02461b97130e511802102bbaba5d03e5c522b6a",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.ut_admin_rule_page_box_successors"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1,
+    "missing_count": 0,
+    "provision_count": 1,
+    "source_count": 1
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-23T20:13:23.386874+00:00",
+  "jurisdiction": "us-ut",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xBV+LXDz8g3tCd66HBLM6dldXWpPu00j4NkBFdSVYCW+xbElf5WopQ/0Llva/EuGdzJnbeG/2HBDabiDZ5EhDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-04-ut-fep-r986-239-r2026-07-17-dedup-r2026-12-23-page-box-text"
+}
