@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates.json",
+      "sha256": "6170520340a8ce398ab0fc69330fb161995a174ccab603cba5c2970d7c291bc7"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates.json",
+      "sha256": "8bf2ddd4da7192b5a2f25124cf9e26ccc71aaec8d66ee39b4fb24c1a2f12840d"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates.jsonl",
+      "sha256": "a81dc2eaaa352544b75188bea93f732db12475bf726ecb370902e19e30bb18e2"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/2026-07-17-hr6644-dependency-closure-title-7-title-7/uslm/usc7.xml",
+      "sha256": "03564ccd721daff05f0f285704b542d80fd0d2df8967c6c2b6636fcc287547e9"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/2026-07-21-snap-chapter-51-title-7-title-7/uslm/usc7.xml",
+      "sha256": "1e85a2d4a9e3068671d2f444ad7faeccc9ed0e5f232ca6f1504dbdfc0a25a3d3"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/uscode-text-history/title-7-chapter-51-effective-date-review.json",
+      "sha256": "c347c30ba80826c6458e626a8c95520e5864b2626ba287e58a4d2912052283dd"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/uscode-text-history/title-7-chapter-51.json",
+      "sha256": "e0a6be810b039df9bbb0713a736d19e180cdb8e036ef7f42cc7f33d80df7940c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a4a8c117c170069624b161d66959b7904e53a0ce",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.uscode_text_unchanged_since"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 862,
+    "missing_count": 0,
+    "provision_count": 862,
+    "source_count": 862
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T03:18:58.161080+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "itZN1jHXcJZ4uG1VmPxi7suDnKTtkaaZCFLcracAoyIIazRbCXSLcLUyIVgsK96qdBSR3HEDJolNohUBMrjLDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates"
+}
