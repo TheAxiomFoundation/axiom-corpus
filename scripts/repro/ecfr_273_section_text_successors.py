@@ -33,6 +33,11 @@ Key ``snap-273-2-8`` builds a second successor of the snap-273 scope that
 re-renders only 273.2 and 273.8 and keeps the stored 273.4 body (see its
 entry in ``SCOPES``); it takes the same ``--xml``.
 
+Keys ``42-435`` and ``recovery-extract`` use the same recipe for five sections
+outside part 273 that lost the ``FP-1`` and ``FP-2`` lines of an ``EXTRACT``
+block: 42 CFR 435.3, 457.608, 457.618, 457.628 and 7 CFR 247.8. See
+``docs/ingest-runs/2026-12-23-ecfr-extract-text.md``.
+
 The script neither signs nor locks nor uploads its output.
 """
 
@@ -69,8 +74,12 @@ from scripts.repro.ecfr_section_text_successors import (
 REVISION = "r2026-12-04-ecfr-273-text"
 # The successor that re-renders 273.2 and 273.8 only (key snap-273-2-8).
 REVISION_2_8 = "r2026-12-14-ecfr-273-2-8-text"
+# Keys 42-435 and recovery-extract: lines inside an EXTRACT block.
+REVISION_EXTRACT = "r2026-12-23-ecfr-extract-text"
 _SNAP_273 = "2026-05-10-snap-7-cfr-273-r2026-07-15-self-contained"
 _RECOVERY = "2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text"
+_RECOVERY_PARAGRAPHS = f"{_RECOVERY}-{REVISION}-r2026-12-02-ecfr-paragraphs"
+_PART_435 = "2026-06-25-title-42-part-435"
 _SNAP_XML_NAME = "ecfr-title-7-part-273-2026-04-29.xml"
 _SNAP_XML_URL = "https://www.ecfr.gov/api/versioner/v1/full/2026-04-29/title-7.xml?part=273"
 # Each changed section with the SHA-256 of its stored body and of the
@@ -135,6 +144,44 @@ SCOPES: dict[str, dict[str, Any]] = {
         "as_of": "2026-07-13",
         "xml": None,
     },
+    # Sections whose EXTRACT block lost its FP-1 and FP-2 lines: formulas,
+    # their terms, and lists of laws. Not part 273, but the same recipe.
+    "42-435": {
+        "old": _PART_435,
+        "new": f"{_PART_435}-{REVISION_EXTRACT}",
+        "sections": {
+            "us/regulation/42/435/3": (
+                "f2bebedd77e08a3d58135b5ef09af89b9a8afe89e82c39468e8c35d018711f1b",
+                "32cdc487231fa0b1b9256bb37252c8fefb4856dddb74d73dfefe184172475372",
+            ),
+        },
+        "as_of": "2026-06-25",
+        "xml": None,
+    },
+    "recovery-extract": {
+        "old": _RECOVERY_PARAGRAPHS,
+        "new": f"{_RECOVERY_PARAGRAPHS}-{REVISION_EXTRACT}",
+        "sections": {
+            "us/regulation/42/457/608": (
+                "f44982ce5bba14c554dd7d3f6738053d511f7ec12d4d7762919f1e547601b198",
+                "a0cd8bc617c4ed13f6c7e3f656deb18913f2605b902cba2a3fab3374bb025625",
+            ),
+            "us/regulation/42/457/618": (
+                "df831db98cc6bd8b04afac1d629eee69e255235742ed8cad6371e71e27d4c5be",
+                "a81c574758996133de4a999ab0e7682a33498fe5c9366ceff5d47b99e2e1f412",
+            ),
+            "us/regulation/42/457/628": (
+                "4f0736f8efbe663bbe66415c1d48f316334e7c7c2a6356c6e39a3fc60a8e9d7d",
+                "544ae15771f7463db61429f2431945630eeaba9dd7ee4b98f7778bf46a4da6ff",
+            ),
+            "us/regulation/7/247/8": (
+                "80eac76b709a56a25a469c7719ec13ea51344776aa527f8751429cc27fdd0133",
+                "649f344aaf25bee5a6b0f7e7178b6969245facaf9759abfd11947ae317326cb7",
+            ),
+        },
+        "as_of": "2026-07-13",
+        "xml": None,
+    },
 }
 
 
@@ -170,10 +217,13 @@ def only_insertions(stored: str, rendered: str) -> bool:
 
 
 def _render(xml_path: Path, citations: set[str]) -> dict[str, tuple[str, str | None]]:
-    """Body and heading of each wanted section of one title 7 part 273 XML."""
+    """Body and heading of each wanted section of one CFR part's XML."""
+    parts = {tuple(citation.split("/")[2:4]) for citation in citations}
+    _require(len(parts) == 1, f"changed sections of one XML span several parts: {sorted(parts)}")
+    title, wanted_part = parts.pop()
     found: dict[str, tuple[str, str | None]] = {}
     for element in ET.parse(xml_path).getroot().iter("DIV8"):
-        identity = _section_citation_from_element(7, element, "273")
+        identity = _section_citation_from_element(int(title), element, wanted_part)
         if identity is None or identity[0] not in citations:
             continue
         citation, part, section = identity
@@ -228,6 +278,7 @@ def build(
         )
 
     new_source: str | None = None
+    rendered: dict[str, tuple[str, str | None]] = {}
     if config["xml"] is not None:
         _require(xml is not None, f"--xml is required for {key}")
         assert xml is not None
@@ -236,22 +287,20 @@ def build(
             xml.stat().st_size == spec["size"] and digest(xml) == spec["sha256"],
             f"XML differs from the pinned eCFR expression: {xml}",
         )
-        xml_path = xml
+        rendered = _render(xml, sections)
         new_source = f"sources/us/regulation/{new}/official-documents/{spec['name']}"
     else:
         _require(xml is None, f"{key} renders from its locked XML; do not pass --xml")
-        sources = {by_path[citation]["source_path"] for citation in sections}
-        _require(
-            len(sources) == 1, f"changed sections come from several sources: {sorted(sources)}"
-        )
-        source = sources.pop()
-        _require(
-            source in locked_files and source.endswith(".xml"),
-            f"source is not locked XML: {source}",
-        )
-        xml_path = base / source
+        for source in sorted({by_path[citation]["source_path"] for citation in sections}):
+            _require(
+                source in locked_files and source.endswith(".xml"),
+                f"source is not locked XML: {source}",
+            )
+            rendered |= _render(
+                base / source,
+                {citation for citation in sections if by_path[citation]["source_path"] == source},
+            )
 
-    rendered = _render(xml_path, sections)
     changes = []
     for citation in sorted(sections):
         body, heading = rendered[citation]
@@ -319,7 +368,8 @@ def build(
         spec = config["xml"]
         target = base / new_source
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(xml_path, target)
+        assert xml is not None
+        shutil.copyfile(xml, target)
         provenance = targets["sources"] / "provenance" / f"{spec['name']}.json"
         provenance.parent.mkdir(parents=True, exist_ok=True)
         provenance.write_text(
