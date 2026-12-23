@@ -11,7 +11,8 @@ The `montana-code` reader lost two kinds of text:
 The reader now gives each later version a path of its own, `SECTION--effective-YYYY-MM-DD`, or
 `SECTION--effective-on-occurrence-of-contingency` where the page gives no day. It writes a table as one line per row
 with ` | ` between the cells. An empty cell stays, so a value keeps its column. A later version whose clause gives no
-usable name is an error in the report; the first version of that section is still written.
+usable name is an error in the report; the first version of that section is still written. Coverage does not show the
+lost version, so `extract-montana-code` fails on an error too.
 
 A later version has `status: future_or_conditional`, as in the other state readers. This says how the page prints it on
 the retrieval date, not whether the day has come since.

@@ -803,7 +803,9 @@ def test_montana_section_keeps_table_rows_in_place():
     )
 
 
-def test_montana_extract_keeps_the_first_version_when_a_later_one_has_no_name(tmp_path):
+def test_montana_extract_keeps_the_first_version_when_a_later_one_has_no_name(
+    tmp_path, capsys
+):
     source_dir = tmp_path / "source"
     _write_montana_fixture_tree(source_dir)
     page = next(
@@ -825,3 +827,12 @@ def test_montana_extract_keeps_the_first_version_when_a_later_one_has_no_name(tm
     assert any("no effective clause" in error for error in report.errors)
     paths = [record.citation_path for record in load_provisions(report.provisions_path)]
     assert paths.count("us-mt/statute/15-30-2101") == 1
+
+    # Coverage is complete without the lost version, so the command must read the errors.
+    command = ["extract-montana-code", "--base", str(tmp_path / "cli"), "--version", "2026-05-05"]
+    command += ["--source-dir", str(source_dir), "--only-title", "15"]
+    assert main(command) == 2
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["coverage_complete"] is True
+    assert payload["error_count"] == len(report.errors)
+    assert main([*command, "--allow-incomplete"]) == 0
