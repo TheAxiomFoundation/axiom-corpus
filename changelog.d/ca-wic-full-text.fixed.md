@@ -1,0 +1,1 @@
+The California Welfare and Institutions Code scope holds the full text of every section: 112 rows get back about 10,200 words, and 89 sections with more than one version have one row for each version.

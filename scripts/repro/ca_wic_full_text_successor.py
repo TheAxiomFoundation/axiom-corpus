@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""Rebuild the California Welfare and Institutions Code scope with the corrected reader.
+
+The bulk reader of October 2026 dropped repeated paragraphs and table rows, printed a
+fraction without its slash, and kept only one of two versions of a section. The reader of
+this branch keeps the text and gives each version its own path. The source is the
+retained LegInfo file of the predecessor; nothing is downloaded.
+
+The predecessor leaves out the sections that other released scopes hold. The successor
+leaves out the same ones.
+
+    python -m scripts.repro.ca_wic_full_text_successor
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+from typing import Any
+
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.io import load_provisions, load_source_inventory
+from axiom_corpus.corpus.resolver import ensure_corpus_paths
+from axiom_corpus.corpus.states import extract_california_codes_bulk
+from axiom_corpus.corpus.supabase import deterministic_provision_id
+
+SCOPE = "us-ca/statute"
+OLD = (
+    "2026-10-06-w6-tanf-ccdf-statutes-ca-us-ca-title-wic"
+    "-r2026-10-07-without-released-sections-consolidated"
+)
+NEW = f"{OLD}-r2026-12-23-full-text"
+ARCHIVE = "california-leginfo-bulk/pubinfo_2025.zip"
+OLD_SOURCE = f"sources/{SCOPE}/{OLD}/2026-10-06-w6-tanf-ccdf-statutes-ca-us-ca-title-WIC/{ARCHIVE}"
+AS_OF = "2026-10-06"
+
+
+def section_path(citation_path: str) -> str:
+    """The path of the section that a row holds, without the version of the section."""
+    return citation_path.split("--")[0]
+
+
+def paths(base: Path, version: str) -> dict[str, Path]:
+    return {
+        "inventory": base / "inventory" / SCOPE / f"{version}.json",
+        "provisions": base / "provisions" / SCOPE / f"{version}.jsonl",
+        "coverage": base / "coverage" / SCOPE / f"{version}.json",
+    }
+
+
+def build(base: Path = Path("data/corpus")) -> dict[str, int]:
+    before, after = paths(base, OLD), paths(base, NEW)
+    archive = base / OLD_SOURCE
+    ensure_corpus_paths([archive.absolute(), before["provisions"].absolute()])
+    target = base / "sources" / SCOPE / NEW / ARCHIVE
+    if target.exists():
+        raise ValueError(f"{target} exists")
+    old_paths = {row.citation_path for row in load_provisions(before["provisions"])}
+    store = CorpusArtifactStore(base)
+    base.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=base.parent) as folder:
+        report = extract_california_codes_bulk(
+            CorpusArtifactStore(Path(folder)),
+            version=AS_OF,
+            source_zip=archive,
+            source_as_of=AS_OF,
+            expression_date=AS_OF,
+            only_title="WIC",
+        )
+        if report.errors or not report.coverage.complete:
+            raise ValueError(f"incomplete: {report.errors[:5]}")
+        rows = [
+            json.loads(line)
+            for line in report.provisions_path.read_text(encoding="utf-8").splitlines()
+        ]
+        items = json.loads(report.inventory_path.read_text(encoding="utf-8"))["items"]
+        (retained,) = report.source_paths
+        target.parent.mkdir(parents=True)
+        retained.rename(target)
+
+    def kept(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        return [entry for entry in entries if section_path(entry["citation_path"]) in old_paths]
+
+    rows, items = kept(rows), kept(items)
+    missing = {section_path(path) for path in old_paths} - {
+        section_path(row["citation_path"]) for row in rows
+    }
+    if missing:
+        raise ValueError(f"no row for {sorted(missing)[:5]}")
+    source_path = f"sources/{SCOPE}/{NEW}/{ARCHIVE}"
+    for entry in (*rows, *items):
+        entry["source_path"] = source_path
+    for row in rows:
+        row["version"] = NEW
+        row["id"] = deterministic_provision_id(row["citation_path"], NEW)
+        if row.get("parent_citation_path"):
+            row["parent_id"] = deterministic_provision_id(row["parent_citation_path"], NEW)
+    store.write_json(after["inventory"], {"items": items})
+    text = "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows)
+    store.write_text(after["provisions"], text)
+    coverage = compare_provision_coverage(
+        load_source_inventory(after["inventory"]),
+        load_provisions(after["provisions"]),
+        "us-ca",
+        "statute",
+        NEW,
+    )
+    if not coverage.complete:
+        raise ValueError("the rows do not cover the inventory")
+    store.write_json(after["coverage"], coverage.to_mapping())
+    return {"rows": len(rows), "versions": sum("--" in row["citation_path"] for row in rows)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base", type=Path, default=Path("data/corpus"))
+    print(json.dumps({"version": NEW, **build(parser.parse_args().base)}))
+
+
+if __name__ == "__main__":
+    main()
