@@ -195,6 +195,7 @@ def build(
         source_pattern=source_pattern,
         source_as_of=source_as_of,
         expression_date=expression_date,
+        history_notes=False,  # These scopes were locked before rows carried notes.
     )
     _require(set(extractor.rows) == {document_class}, "the XML gives rows of another class")
     extracted = [record.to_mapping() for record in extractor.rows[document_class]]
