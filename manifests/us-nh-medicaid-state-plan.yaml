@@ -807,12 +807,27 @@ documents:
   document_class: policy
   title: 'New Hampshire Medicaid SPA NH-21-0026: Approval Document (approved July 16, 2021, effective January 1, 2021)'
   source_url: https://www.medicaid.gov/Medicaid/spa/downloads/NH-21-0026
-  source_format: html
+  source_format: pdf
   source_as_of: '2026-09-13'
   expression_date: '2021-01-01'
   citation_path: us-nh/policy/cms/medicaid-state-plan/spa/nh-21-0026/approval-document
   request: *id001
-  extraction: {}
+  extraction:
+    ocr: true
+    text_replacements:
+      "$XJXVW": "August"
+      "29 Pleasant Street": "129 Pleasant Street"
+      "U[30/a\\": "6/30/21"
+      "U y FOR REGIONAL OFFICE": "FOR REGIONAL OFFICE"
+      "James *\x11 Scott": "James G. Scott"
+      "\x13\x1a\x12\x14\x19\x12\x15\x13\x15\x14": "07/16/2021"
+      "\x1a\x12\x14\x19\x12\x15\x13\x15\x14": "07/16/2021"
+      "\x13____": "____"
+      "\x13": "0"
+      "\x15": "2"
+      "Pages 362.1, 36a.2": "Pages 36a.1, 36a.2"
+      "36a.5, 364.6": "36a.5, 36a.6"
+      "17. DATE RECEIVED 18. DATE APPROVED July 16, 2021": "18. DATE APPROVED July 16, 2021 17. DATE RECEIVED"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

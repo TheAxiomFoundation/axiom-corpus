@@ -234,12 +234,22 @@ documents:
   document_class: policy
   title: 'Alabama Medicaid SPA AL-21-0009: Approval Document (approved February 11, 2022, effective December 1, 2021)'
   source_url: https://www.medicaid.gov/Medicaid/spa/downloads/AL-21-0009
-  source_format: html
+  source_format: pdf
   source_as_of: '2026-09-13'
   expression_date: '2021-12-01'
   citation_path: us-al/policy/cms/medicaid-state-plan/spa/al-21-0009/approval-document
   request: *id001
-  extraction: {}
+  extraction:
+    text_replacements:
+      "\x13\x10\x12\x12\x10\x13\x13": "2/11/22"
+      "\x12": "/"
+      "\x13": "0"
+      "\x14": "1"
+      "\x15": "2"
+      "\x1b": "8"
+      "\x1c": "9"
+      "Attachment 4.22-8, Page 2": "Attachment 4.22-B, Page 2"
+      "12,21,21": "12/21/21"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

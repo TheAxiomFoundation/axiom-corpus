@@ -167,12 +167,22 @@ documents:
   document_class: policy
   title: 'Mississippi Medicaid SPA MS-21-0016: Approval Document (approved December 6, 2021, effective July 1, 2021)'
   source_url: https://www.medicaid.gov/Medicaid/spa/downloads/MS-21-0016
-  source_format: html
+  source_format: pdf
   source_as_of: '2026-09-13'
   expression_date: '2021-07-01'
   citation_path: us-ms/policy/cms/medicaid-state-plan/spa/ms-21-0016/approval-document
   request: *id001
-  extraction: {}
+  extraction:
+    ocr: true
+    text_replacements:
+      "0LVVLVVLSSL": "Mississippi"
+      "\x10": "-"
+      "\x12": "/"
+      "\x13": "0"
+      "\x14": "1"
+      "\x15": "2"
+      "\x18": "5"
+      "\x19": "6"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

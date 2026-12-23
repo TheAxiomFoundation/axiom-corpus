@@ -883,12 +883,16 @@ documents:
   document_class: policy
   title: 'Wisconsin Medicaid SPA WI-16-0014: Approval Document (approved December 9, 2021, effective October 1, 2021)'
   source_url: https://www.medicaid.gov/Medicaid/spa/downloads/WI-16-0014
-  source_format: html
+  source_format: pdf
   source_as_of: '2026-09-13'
   expression_date: '2021-10-01'
   citation_path: us-wi/policy/cms/medicaid-state-plan/spa/wi-16-0014/approval-document
   request: *id001
-  extraction: {}
+  extraction:
+    ocr: true
+    text_replacements:
+      "42 CFR 433.1389 (f)(2)": "42 CFR 433.139 (f)(2)"
+      "1902(a)(25)(H) and (1) of the": "1902(a)(25)(H) and (I) of the"
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
