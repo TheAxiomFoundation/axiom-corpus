@@ -75,7 +75,8 @@ and adds the scope with the IRS instructions for Form 1041 from the second batch
 
 It is a side branch. The base is older than the newest release of rulespec-us's pin line, because
 the trust income tax encodings read only the base's scopes, and a successor of the newest release
-would make them load 469 more. rulespec-us shouldn't pin this release. The next cut of the pin line
+would make them load 469 more. `manifests/selector-lineage-baseline.yaml` records the split.
+rulespec-us shouldn't pin this release. The next cut of the pin line
 should merge the 82-row scope into its own part 1 scope. If it took the merged scope of this
 release, rows that it already holds would move to other source paths.
 
@@ -93,3 +94,16 @@ the locked files:
   relative source path.
 - The new scope adds the 81 sections, the five sections and the 35 paragraph rows, and nothing else.
   Each has the text and heading of the scope that it comes from.
+
+## Gate before the pull request leaves draft
+
+The cut replaces a scope, so the guard carry dry run of rulespec-us must report no new refusal.
+
+Result, 2026-12-23: no new refusal. A one-off GitHub job built this release and its predecessor
+with the publish code and a key made in the job. It built them from commit `e3d6ebafd`; the commit
+after it changes only this note and the record of the split. The job then ran
+`axiom-encode corpus-attestation-carry` for each, with axiom-encode `207f6e062` (the verifier that
+rulespec-us holds) against rulespec-us `88499b467`. Both releases gave the same status for each of
+the 1,971 results: 661 attestations carried, 1,309 manifests without one, and one malformed. The
+malformed one is the same as in the [2026-12-22 run](./2026-12-22-trust-income-tax-sources.md), and
+doesn't depend on the target release.
