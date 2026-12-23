@@ -8,11 +8,16 @@ in its first column. See docs/nz-table-clauses.md.
 from __future__ import annotations
 
 import re
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from xml.etree import ElementTree as ET
 
-from axiom_corpus.converters.nz_pco import NZRenderedText, render_nz_pco_marked_text
+from axiom_corpus.converters.nz_pco import (
+    NZRenderedText,
+    NZTextBuilder,
+    render_nz_pco_legal_text,
+    render_nz_pco_marked_text,
+)
 
 _NUMBER = re.compile(r"(\d+)([A-Z]*)")
 
@@ -41,8 +46,11 @@ def numbered_table_clauses(provision: ET.Element) -> tuple[NZTableClause, ...]:
     if body is None or len(tables) != 1:
         raise ValueError(f"NZ provision {name} has {len(tables)} tables, not one")
     table = tables[0]
-    if _text(body) != _text(table):
-        raise ValueError(f"NZ provision {name} has text outside its table")
+    if (columns := len(list(table.iter("tgroup")))) != 1:
+        raise ValueError(f"NZ provision {name} has a table with {columns} sets of columns, not one")
+    printed_rows = " ".join(render_nz_pco_legal_text(row) for row in table.iter("row"))
+    if render_nz_pco_legal_text(body).split() != printed_rows.split():
+        raise ValueError(f"NZ provision {name} has text outside the rows of its table")
 
     groups: list[tuple[str, ET.Element, list[ET.Element]]] = []
     headings: dict[str, ET.Element] = {}
@@ -64,18 +72,31 @@ def numbered_table_clauses(provision: ET.Element) -> tuple[NZTableClause, ...]:
             heading = row
         else:
             groups[-1][2].append(row)
-    if heading is not None or not groups:
+    if heading is not None:
         raise ValueError(f"NZ provision {name} has a row that belongs to no clause")
 
-    rows = set(table.iter("row"))
-    return tuple(
+    clauses = tuple(
         NZTableClause(
             number=number,
             heading=_text(headings[number]) if number in headings else None,
-            rendered=render_nz_pco_marked_text(body, excluded={printed, *rows.difference(own)}),
+            rendered=_lines(own, without=printed),
         )
         for number, printed, own in groups
     )
+    if empty := [clause.number for clause in clauses if not clause.rendered.text]:
+        raise ValueError(f"NZ provision {name} prints no text for clause {', '.join(empty)}")
+    return clauses
+
+
+def _lines(rows: Iterable[ET.Element], *, without: ET.Element) -> NZRenderedText:
+    """Render each row on its own line, without the element that prints the number.
+
+    The renderer would run a row that follows one starting with "(a)" into the same line.
+    """
+    text = NZTextBuilder("\n")
+    for row in rows:
+        text.append(render_nz_pco_marked_text(row, excluded={without}))
+    return text.build()
 
 
 def _rows(table: ET.Element, name: str) -> Iterator[tuple[ET.Element, ET.Element | None]]:
@@ -85,6 +106,12 @@ def _rows(table: ET.Element, name: str) -> Iterator[tuple[ET.Element, ET.Element
     over several rows fills its columns in the rows below, which leave it out.
     """
     columns = [column.get("colname") for column in table.iter("colspec")]
+
+    def place(column: str) -> int:
+        if column not in columns:
+            raise ValueError(f"NZ provision {name} has a cell in an unknown column {column!r}")
+        return columns.index(column)
+
     filled: dict[int, int] = {}
     for row in table.iter("row"):
         taken = {column for column, rows in filled.items() if rows > 0}
@@ -92,13 +119,15 @@ def _rows(table: ET.Element, name: str) -> Iterator[tuple[ET.Element, ET.Element
         first: ET.Element | None = None
         column = 0
         for cell in row:
+            if cell.get("spanname") is not None:
+                raise ValueError(f"NZ provision {name} has a cell with a named span")
             start = cell.get("namest") or cell.get("colname")
             if start is not None:
-                column = columns.index(start)
+                column = place(start)
             while start is None and column in taken:
                 column += 1
             end = cell.get("nameend")
-            last = columns.index(end) if end is not None else column
+            last = place(end) if end is not None else column
             if last < column or last >= len(columns) or taken.intersection(range(column, last + 1)):
                 raise ValueError(f"NZ provision {name} has a cell outside its columns")
             if column == 0 and _text(cell):
@@ -110,22 +139,23 @@ def _rows(table: ET.Element, name: str) -> Iterator[tuple[ET.Element, ET.Element
 
 
 def _number(cell: ET.Element, name: str) -> tuple[str, ET.Element]:
-    """Return a clause number and the element that prints it."""
-    label = cell.find("label-para/label")
-    printed = cell if label is None else label
+    """Return a clause number and the element that prints it: the cell or its leading label."""
+    label = next(cell.iter("label"), None)
+    leads = label is not None and _text(cell).startswith(_text(label))
+    printed = label if label is not None and leads else cell
     if not _NUMBER.fullmatch(number := _text(printed)):
         raise ValueError(f"NZ provision {name} has {number!r} where a clause number belongs")
     return number, printed
 
 
 def _follows(number: str, before: str | None) -> bool:
-    """Clauses count up from 1; an inserted one adds a letter to the number before it."""
+    """Clauses count up from 1; the ones inserted after 6 are 6A, 6B and so on."""
     count, letters = _parts(number)
     if before is None:
         return number == "1"
     last_count, last_letters = _parts(before)
     if count == last_count:
-        return letters > last_letters
+        return letters == chr(ord(last_letters or "@") + 1)
     return count == last_count + 1 and not letters
 
 
@@ -140,8 +170,9 @@ def _is_heading(row: ET.Element) -> bool:
     cells = [cell for cell in row if _text(cell)]
     if len(cells) != 1:
         return False
-    italic = cells[0].find("emphasis[@style='italic']")
-    return italic is not None and _text(italic) == _text(cells[0])
+    italics = cells[0].iter("emphasis")
+    italic = "".join(_text(part) for part in italics if part.get("style") == "italic")
+    return "".join(italic.split()) == "".join(_text(cells[0]).split())
 
 
 def _text(element: ET.Element) -> str:

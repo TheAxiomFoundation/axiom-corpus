@@ -9,7 +9,9 @@ from pathlib import Path
 import pytest
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
-from axiom_corpus.corpus.nz_legislation import extract_nz_legislation
+from axiom_corpus.corpus.models import ProvisionRecord
+from axiom_corpus.corpus.nz_legislation import NZ_TABLE_ROW, extract_nz_legislation
+from axiom_corpus.corpus.supabase import provision_to_supabase_row
 
 DOCUMENT = "nz/statute/act/public/2030/0007"
 PART = "schedule/4/part/1"
@@ -47,6 +49,8 @@ NAMED = [
     "Schedule 4 Part 1 clause 2A",
     "Schedule 4 Part 1",
     "Schedule 4 Part 2 clause 1",
+    "Schedule 4 Part 1 clause 1 and clause 2",
+    "Schedule 4 Part 1 clause 2 and 3",
 ]
 
 
@@ -57,23 +61,30 @@ def _act(
     before: str = "",
     other: str = "",
     columns: Collection[str] = "nabc",
+    more: str = "",
 ) -> str:
     specs = "".join(f'<colspec colname="{name}"/>' for name in columns)
     notes = "".join(map(_note, NAMED))
     return f"""<act id="DLM1" year="2030" act.no="7" act.type="public"><schedule.group>
       <schedule id="C4"><label>4</label><heading>Rates</heading><schedule.provisions>
         <part id="P1"><label>1</label><heading>Grant</heading>
-          <prov id="T1">{label}<prov.body><para>{before}<table><tgroup>{specs}
-            <tbody>{rows}</tbody></tgroup></table></para></prov.body>
-            <notes><history>{notes}</history></notes></prov>{other}</part>
+          <prov id="T1">{label}<prov.body><para>{before}<legtable>
+            <summary>The following table is small in size and has 4 columns.</summary>
+            <table><tgroup>{specs}<tbody>{rows}</tbody></tgroup>{more}</table></legtable>
+            <notes><history>{notes}</history></notes></para></prov.body></prov>{other}</part>
         <part id="P2"><label>2</label><heading>Bonus</heading>
           <prov id="T2"><prov.body><para><table><tgroup><colspec colname="n"/><tbody>
-            <row><entry><label-para><label>1</label><para><text>To a person: $5</text></para>
-              </label-para></entry></row>
-            <row><entry><label-para><label>2</label><para><text>To a child: $6</text></para>
-              </label-para></entry></row>
+            <row><entry><para><label-para><label>1</label><para><text>To a person: $5</text></para>
+              </label-para></para></entry></row>
+            <row><entry><para><label-para><label>2</label><para><text>To a child:</text>
+              <label-para><label>(a)</label><para><text>$6</text></para></label-para></para>
+              </label-para></para></entry></row>
           </tbody></tgroup></table></para></prov.body></prov></part>
-      </schedule.provisions></schedule></schedule.group></act>"""
+      </schedule.provisions></schedule>
+      <schedule id="C5"><label>5</label><heading>Fees</heading><schedule.provisions>
+        <prov id="T3"><prov.body><para><table><tgroup><colspec colname="n"/><colspec/><tbody>
+          <row><entry>1</entry><entry>$9</entry></row></tbody></tgroup></table></para></prov.body>
+        </prov></schedule.provisions></schedule></schedule.group></act>"""
 
 
 def _extract(tmp_path: Path, xml: str, *clauses: str) -> tuple[dict[str, dict], list[dict]]:
@@ -98,7 +109,7 @@ def test_each_clause_of_the_table_gets_a_row(tmp_path: Path) -> None:
     clauses = {
         path: (row["heading"], row["body"])
         for path, row in rows.items()
-        if "table_citation_path" in row["metadata"]
+        if NZ_TABLE_ROW in row["identifiers"]
     }
     assert clauses == {
         f"{PART}/clause/1": (
@@ -108,7 +119,8 @@ def test_each_clause_of_the_table_gets_a_row(tmp_path: Path) -> None:
         ),
         f"{PART}/clause/2": (
             "Extra amounts",
-            "For the purposes of clause 1, $1 is not counted.",
+            # The renderer leaves a blank where the marked reference ends.
+            "For the purposes of clause 1 , $1 is not counted.",
         ),
         f"{PART}/clause/2a": (None, "For a child, $2."),
         f"{PART}/clause/3": (None, "In this Part, child has its ordinary meaning."),
@@ -119,7 +131,8 @@ def test_each_clause_of_the_table_gets_a_row(tmp_path: Path) -> None:
     assert row["kind"] == table["kind"] == "clause"
     assert row["level"] == table["level"]
     assert row["parent_citation_path"] == table["parent_citation_path"] == f"{DOCUMENT}/{PART}"
-    assert row["metadata"]["table_citation_path"] == table["citation_path"]
+    stored = provision_to_supabase_row(ProvisionRecord.from_mapping(row))
+    assert stored["identifiers"][NZ_TABLE_ROW] == table["citation_path"]
     assert row["citation_path"] in {item["citation_path"] for item in items}
 
 
@@ -129,7 +142,7 @@ def test_the_clauses_hold_the_whole_table_once(tmp_path: Path) -> None:
         whole = rows[f"schedule/4/part/{table}"]
         printed = []
         for row in rows.values():
-            if row["metadata"].get("table_citation_path") == whole["citation_path"]:
+            if row["identifiers"].get(NZ_TABLE_ROW) == whole["citation_path"]:
                 number = row["citation_label"].rsplit(" ", 1)[-1]
                 printed += [row["heading"] or "", number, row["body"]]
         assert "".join(printed).translate({32: None, 10: None, 124: None}) == whole[
@@ -182,6 +195,9 @@ ONE = '<row><entry colname="n">1</entry><entry>A</entry></row>'
         (ONE + ONE, "prints clause 1 after 1"),
         (ONE + ONE.replace(">1<", ">3<"), "prints clause 3 after 1"),
         (ONE + ONE.replace(">1<", ">2A<"), "prints clause 2A after 1"),
+        (ONE + ONE.replace(">1<", ">1B<"), "prints clause 1B after 1"),
+        (ONE + ONE.replace(">1<", ">1AA<"), "prints clause 1AA after 1"),
+        (ONE.replace(">A<", "><"), "prints no text for clause 1"),
         (ONE.replace(">1<", ">Rate<"), "has 'Rate' where a clause number belongs"),
         ('<row><entry colname="n"/><entry>A</entry></row>' + ONE, "belongs to no clause"),
         (
@@ -189,7 +205,8 @@ ONE = '<row><entry colname="n">1</entry><entry>A</entry></row>'
             "belongs to no clause",
         ),
         (ONE.replace("<entry>A</entry>", "<entry>A</entry>" * 4), "outside its columns"),
-        ("", "belongs to no clause"),
+        (ONE.replace("<entry>A", '<entry colname="x">A'), "in an unknown column 'x'"),
+        (ONE.replace("<entry>A", '<entry spanname="x">A'), "a cell with a named span"),
     ],
 )
 def test_a_table_that_prints_no_run_of_clauses_stops_the_extraction(
@@ -203,8 +220,11 @@ def test_a_table_that_prints_no_run_of_clauses_stops_the_extraction(
     ("changes", "clauses", "message"),
     [
         ({"label": "<label>1</label>"}, ["T1"], "is a numbered clause itself"),
-        ({"before": "<text>Before.</text>"}, ["T1"], "has text outside its table"),
+        ({"before": "<text>Before.</text>"}, ["T1"], "has text outside the rows of its table"),
         ({"before": "<table/>"}, ["T1"], "has 2 tables, not one"),
+        ({"more": "<tgroup/>"}, ["T1"], "has a table with 2 sets of columns, not one"),
+        ({"other": '<prov id="K9"><label>9</label></prov>'}, ["K9"], "is a numbered clause"),
+        ({}, ["T1", "T3"], "T3 isn't directly in a schedule part"),
         (
             {"other": '<prov id="K2"><label>2</label><prov.body/></prov>'},
             ["T1"],

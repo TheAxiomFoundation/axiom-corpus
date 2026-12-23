@@ -44,6 +44,9 @@ from axiom_corpus.corpus.nz_table_clauses import numbered_table_clauses
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 NZ_SOURCE_FORMAT = "legislation.govt.nz-pco-xml"
+# The identifier of a clause row that names the row of the whole table. The
+# database keeps identifiers and no metadata.
+NZ_TABLE_ROW = "corpus:table_row"
 
 
 # What a note names when it is about a clause of a schedule part, and not of a
@@ -511,6 +514,11 @@ def _structural_record(
             "legislation.govt.nz:subtype": legislation.subtype,
             "legislation.govt.nz:year": str(legislation.year),
             "legislation.govt.nz:number": str(legislation.number),
+            **(
+                {NZ_TABLE_ROW: f"{document_path}/{fragment.table_suffix}"}
+                if fragment.table_suffix
+                else {}
+            ),
         },
         metadata={
             "title": legislation.title,
@@ -521,11 +529,6 @@ def _structural_record(
             "administering_ministry": legislation.administering_ministry,
             "source_element_id": fragment.source_element_id,
             "structural_label": fragment.label,
-            **(
-                {"table_citation_path": f"{document_path}/{fragment.table_suffix}"}
-                if fragment.table_suffix
-                else {}
-            ),
             **(
                 publisher_spans_metadata(fragment.rendered, fragment.body)
                 if publisher_spans and fragment.body is not None
@@ -792,6 +795,13 @@ def _document_structure(
                 )
             )
 
+    read = {clause.source_element_id for clause in clauses}
+    here = {(provision.get("id") or "").strip() for provision in root.iter("prov")}
+    if unread := here.intersection(table_clauses).difference(read):
+        raise ValueError(
+            f"NZ provision {', '.join(sorted(unread))} prints no clauses in a numbered schedule"
+        )
+
     notes, provision_note_count = _notes_outside_provisions(
         root,
         {
@@ -826,6 +836,9 @@ def _table_clauses(
     provision_id = (provision.get("id") or "").strip()
     if _direct_child_text(provision, "label"):
         raise ValueError(f"NZ provision {provision_id} is a numbered clause itself")
+    if not re.fullmatch(r"schedule/[^/]+/part/[^/]+", path.parent_suffix):
+        # The publisher's notes name a clause by its schedule part.
+        raise ValueError(f"NZ provision {provision_id} isn't directly in a schedule part")
     named = [(note, _named_clause(note)) for note in notes]
     names = [_structural_name(part) for part in re.findall(r"[^/]+/[^/]+", path.parent_suffix)]
     fragments = []
@@ -860,11 +873,13 @@ def _structural_name(part: str) -> str:
 
 
 def _named_clause(note: NZHistoryNote) -> str | None:
-    """Return the path suffix of the one clause of a schedule part that a note names."""
-    named = note.text.partition(":")[0]
+    """Return the path suffix of the clause of a schedule part that a note names, if it is one."""
+    before, _, after = note.text.partition(":")[0].partition(" clause ")
     part = _part_of_named_clause(note)
-    found = re.search(r" clause (\d+[A-Z]*)(?=[\s(]|$)", named)
-    return f"{part}/clause/{found[1].lower()}" if part is not None and found else None
+    found = re.match(r"(\d+[A-Z]*)(?=[\s(]|$)", after)
+    if part is None or found is None or re.search(r"clause|(?:and|to|or|,|–|-)\s*\d", after):
+        return None
+    return f"{part}/clause/{found[1].lower()}"
 
 
 def _schedule_hierarchy(

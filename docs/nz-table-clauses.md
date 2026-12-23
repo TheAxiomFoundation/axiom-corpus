@@ -16,31 +16,36 @@ table that no one names stays one row, and other New Zealand scopes don't change
 
 - **Path and parent:** `clause/<number>` below the schedule part, in lower case. The parent
   is the part, as for a clause that isn't in a table.
-- **Body:** the clause's own table rows, in the form that the whole table has: cells joined
-  by ` | `, one line for each row. The clause number isn't in the body.
+- **Body:** the clause's own table rows, one line for each row, with cells joined by ` | `.
+  The clause number isn't in the body. (The row of the whole table runs a row into the line
+  above it where that line starts with "(". That hasn't changed.)
 - **Heading:** the italic line directly above the clause, if there is one. The publisher's
   notes call it the clause's heading.
-- **`metadata.table_citation_path`:** the path of the row that holds the whole table. No
-  other row has this key.
+- **`identifiers["corpus:table_row"]`:** the path of the row that holds the whole table.
+  No other row has this key. It is an identifier because the database keeps no metadata.
 - **Notes:** the publisher's notes that name the clause (docs/nz-history-notes.md). The
   table's row keeps them too. A note that names several clauses stays on that row only.
 - **Link:** the publisher has no anchor for the clause, so `source_url` and
   `metadata.source_element_id` are those of the table's provision.
 
 The row of the whole table stays as it was. **A clause row is a second view of the same
-law, so don't count or search both.** Definitions and conditions in other clauses of the
+law, so don't count or search both.** Readers of the corpus database get both today; the
+identifier above tells them apart. Definitions and conditions in other clauses of the
 part apply to a clause as they do in the printed Act.
 
 ## Which tables qualify
 
 The extraction stops, and names the provision, unless all of this holds:
 
-1. The provision has no number of its own, holds one table, and has no text outside it.
-2. The first column holds clause numbers only. A cell belongs to the column that it names
+1. The provision stands directly in a numbered part of a schedule, because the publisher's
+   notes name a clause by its part. It has no number of its own.
+2. It holds one table with one set of columns, and prints no text outside the rows of that
+   table. The publisher's hidden description of a table's size isn't printed text.
+3. The first column holds clause numbers only. A cell belongs to the column that it names
    or to the next free one, and a cell that runs over several rows fills its column in the
    rows below. So "(b)" at the start of a continued row isn't read as a clause number.
-3. The numbers start at 1 and go up by one. An inserted clause adds letters to the number
-   before it, as 6A does after 6.
-4. Every other row belongs to the clause above it. The one exception is a row directly
+4. The numbers start at 1 and go up by one. The clauses inserted after 6 are 6A, 6B and so
+   on. Every clause prints some text.
+5. Every other row belongs to the clause above it. The one exception is a row directly
    above a number whose only text is one cell in italics: that is the next clause's heading.
-5. No other provision of the part has the same clause number.
+6. No other provision of the part has the same clause number.
