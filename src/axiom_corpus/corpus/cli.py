@@ -60,7 +60,11 @@ from axiom_corpus.corpus.district_plan import (
     extract_nz_district_plan,
 )
 from axiom_corpus.corpus.document_sections import split_document_body
-from axiom_corpus.corpus.documents import OfficialDocumentManifest, extract_official_documents
+from axiom_corpus.corpus.documents import (
+    OfficialDocumentManifest,
+    extract_official_documents,
+    official_documents_run_id,
+)
 from axiom_corpus.corpus.ecfr import (
     build_ecfr_inventory,
     ecfr_run_id,
@@ -4956,8 +4960,11 @@ def _cmd_extract_official_documents(args: argparse.Namespace) -> int:
     store = CorpusArtifactStore(args.base)
     expression_date = date.fromisoformat(args.expression_date) if args.expression_date else None
     if args.replay:
+        run_id = official_documents_run_id(
+            args.version, only_source_id=args.only_source_id, limit=args.limit
+        )
         for source in OfficialDocumentManifest.load(args.manifest).documents:
-            lock = lock_path_for_scope((source.jurisdiction, source.document_class, args.version))
+            lock = lock_path_for_scope((source.jurisdiction, source.document_class, run_id))
             if not lock.is_file():
                 print(f"--replay is for signed scopes only: no {lock}", file=sys.stderr)
                 return 2

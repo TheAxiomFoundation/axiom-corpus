@@ -14,9 +14,12 @@ from it. The command writes no row and returns 2 when it finds one of these loss
 - a **passage** of 8 words or more that no row of the source holds;
 - a **number** that no row of the source holds, for example one amount;
 - a **dropped line** that is not page furniture. A line pattern of the manifest may drop
-  a line only when that line repeats on 3 pages (2 in a two-page file). Lines that differ
-  only in their digits, such as "Page 3 of 9", count as the same line when they stand at
-  the same height on the page.
+  a line only when that line repeats on 3 pages of the file (2 in a two-page file). The
+  10 pages before and after the extracted ones count too. Lines that differ only in their
+  digits, such as "Page 3 of 9", count as the same line when they stand at the same height
+  on the page. A line without letters can be an amount: it counts only when it is the same
+  text at the same height, or when one of its numbers counts the pages. A Word file has no
+  pages, so nothing in it is page furniture.
 
 The command prints each loss. There are two ways forward:
 
@@ -27,44 +30,57 @@ The command prints each loss. There are two ways forward:
    accepted_text_loss:
      - starts_with: Click here to see this page in full context
        words: 10
+       digest: 5f0c7a1be2d4
        reason: Link text of the help viewer, not part of the policy.
      - starts_with: Page
        words: 2
        times: 141
+       digest: 90b1d2c43e5f
        reason: Page number of the printed manual; the DOCX file has no pages.
    ```
 
-   `starts_with` is the opening of the lost text and `words` its number of missing words,
-   both as the command prints them. `times` is the number of losses that the entry covers
-   (1 when absent). An entry that covers another number is an error, so an acceptance
-   cannot outlive the page or the reader that it was written for.
+   `starts_with` is the opening of the lost text and `words` its number of missing words.
+   `times` is the number of losses that the entry covers (1 when absent), and `digest`
+   stands for their whole text. The command prints all four. For an entry that covers
+   several different lines, write any digest first: the error gives the right one. An
+   entry that covers other losses is an error, so an acceptance cannot outlive the text or
+   the reader that it was written for.
 
 The JSON summary has the result in `text_loss`: every accepted loss with its reason, and
 the sources that were not checked because their format records no region.
 
 `--replay` rebuilds a scope that is already signed. It reports the losses and does not
-refuse them. The command accepts it only when the scope has a lock file. A script that
-rebuilds a signed scope passes `refuse_text_loss=False`; a test names the scripts that
-may do so.
+refuse them. The command accepts it only when the exact scope it writes has a lock file;
+it does not compare the manifest or the sources with that lock. Five scripts that read
+retained files pass `refuse_text_loss=False`, and they do not print the losses. A test
+names them.
+
+A refused run changes nothing on disk, also not the sources of an earlier run.
 
 The rules were tried on older scopes, read again on 2026-12-23. In a random sample of
 1,595 documents, 7% have a missing passage of 8 words or more and 2% a missing number.
 Of 30 documents drawn from those 7%, 3 lack text of the rule, 12 a section heading that
 stands directly above another heading, 1 an instruction of a form, and 14 navigation,
 contact details or an application cover form.
-Of 203 documents whose manifest drops lines, 78 drop a line that does not repeat: most
-are page headers that change from page to page. The third rule catches all 72 lines that
+Of 207 documents whose manifest drops lines, 73 drop a line that is not page furniture by
+this rule: all 22 Word files, and 51 PDFs, most of them with page headers that change from
+page to page. The third rule catches all 72 lines that
 a too wide pattern took from the Massachusetts SNAP rules (106 CMR 360 to 367).
 
 What the check does not see:
 
 - a missing passage of fewer than 8 words without a number of its own;
-- a missing number that the same source also prints in another place that has a row;
+- a missing number that the same source also prints in another place that has a row, or
+  that stands in the title of the document in the manifest;
 - a dropped line of the rule that repeats on 3 pages;
-- text that a selector, an anchor range or a page range leaves out of the region, and
-  HTML nodes that `html_drop_selectors` removes;
+- text that a selector, an anchor range, a page range or a start or stop pattern leaves
+  out of the region;
+- HTML nodes that the reader removes: `nav`, `header`, `footer`, `aside`, `button` and
+  similar elements, and those of `html_drop_selectors`;
+- the footnotes of a Word file, and a scanned PDF page that no OCR reads;
 - order, table columns and punctuation;
-- CSV, spreadsheet, legacy Word, plain text and JSON sources without an HTML field;
+- CSV, spreadsheet, legacy Word, plain text and JSON sources, except the HTML field of a
+  JSON source that is read as a page;
 - the state code adapters, which do not use this reader.
 
 ## Run the optional report

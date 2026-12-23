@@ -23,6 +23,7 @@ from io import BytesIO, StringIO
 from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
+from string import Formatter
 from typing import Any, NamedTuple, Self, TextIO, cast
 from xml.etree import ElementTree
 
@@ -35,7 +36,7 @@ from bs4.element import Comment, NavigableString, Tag
 from openpyxl import load_workbook
 from urllib3.exceptions import InsecureRequestWarning
 
-from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment, sha256_bytes
 from axiom_corpus.corpus.citation_segment import citation_segment
 from axiom_corpus.corpus.content_quality import (
     PageNavigation,
@@ -308,6 +309,8 @@ def extract_official_documents(
     measured_sources: list[SourceCoverageEntry] = []
     unmeasured_sources: list[UnmeasuredSource] = []
     text_losses: list[SourceTextLoss] = []
+    # A refused run must not change the sources of an earlier run.
+    staging = tempfile.TemporaryDirectory(prefix="axiom-ingest-sources-")
 
     for source in documents:
         _progress(progress_stream, f"extracting {source.source_id}")
@@ -318,7 +321,9 @@ def extract_official_documents(
             f"official-documents/{safe_segment(source.source_id)}{_extension(source_format)}"
         )
         artifact_path = store.source_path(jurisdiction, document_class, run_id, relative_source)
-        source_sha = store.write_bytes(artifact_path, content)
+        source_sha = sha256_bytes(content)
+        staged = Path(staging.name) / str(len(source_paths))
+        staged.write_bytes(content)
         source_paths.append(artifact_path)
         source_key = f"sources/{jurisdiction}/{document_class}/{run_id}/{relative_source}"
         source_as_of_text = source.source_as_of or default_source_as_of
@@ -391,6 +396,9 @@ def extract_official_documents(
     )
     if refuse_text_loss:
         text_loss.require_passed()
+    for index, artifact_path in enumerate(source_paths):
+        store.write_bytes(artifact_path, (Path(staging.name) / str(index)).read_bytes())
+    staging.cleanup()
 
     inventory_path = store.inventory_path(jurisdiction, document_class, run_id)
     provisions_path = store.provisions_path(jurisdiction, document_class, run_id)
@@ -3112,6 +3120,9 @@ def _extract_labeled_pdf_section_blocks(
                         current_body_pages.append(page)
                     index += 1
                     continue
+            _note_printed_label(
+                region, line, section_heading_re, section_label_re, label_template=label_template
+            )
             flush()
             # Count a replacement as used only once its label opens a section:
             # a label folded into body text above has not used it.
@@ -3634,7 +3645,7 @@ def _extract_labeled_docx_section_blocks(
             continue
         if _drop_pdf_line(line, drop_lines, drop_line_patterns):
             if region is not None:
-                region.drop_line(DroppedLine(reader_text, len(region.dropped_lines)))
+                region.drop_line(DroppedLine(reader_text))
             continue
         if stop_re is not None and stop_re.search(line):
             flush()
@@ -3650,6 +3661,9 @@ def _extract_labeled_docx_section_blocks(
         )
         if match:
             label, heading = match
+            _note_printed_label(
+                region, line, section_heading_re, section_label_re, label_template=label_template
+            )
             flush()
             current_label = label
             current_heading = heading or label
@@ -3744,7 +3758,7 @@ def _extract_styled_labeled_docx_section_blocks(
         if keep_line(line):
             region.read(reader_text)
         else:
-            region.drop_line(DroppedLine(reader_text, len(region.dropped_lines)))
+            region.drop_line(DroppedLine(reader_text))
 
     for child in body:
         if stopped:
@@ -3777,15 +3791,24 @@ def _extract_styled_labeled_docx_section_blocks(
                     match = None
                 if match is not None:
                     label, heading_text = match
+                    _note_printed_label(
+                        region, text, section_heading_re, None, label_template=label_template
+                    )
                     if label in sections:
                         if not merge_repeated:
                             raise ValueError(
                                 f"styled_labeled_sections: repeated section label {label!r}"
                             )
                         sections[label]["occurrences"] += 1
-                        # A heading restated after a page break is merged on purpose.
-                        if region is not None:
+                        # A heading restated after a page break is merged on purpose. One
+                        # with other words is not the same heading.
+                        restated = f"{label} {heading_text}".split()
+                        if region is None:
+                            pass
+                        elif restated == str(sections[label]["heading"]).split():
                             region.drop(text)
+                        else:
+                            region.read(text)
                     else:
                         sections[label] = {
                             "heading": f"{label} {heading_text}".strip(),
@@ -4008,6 +4031,32 @@ def _match_labeled_pdf_section(
     return None
 
 
+def _note_printed_label(
+    region: SourceRegion | None,
+    line: str,
+    section_heading_re: re.Pattern[str] | None,
+    section_label_re: re.Pattern[str] | None,
+    *,
+    label_template: object,
+) -> None:
+    """Tell the region how the source prints the label of a section.
+
+    ``section_label_template`` can leave a part of it out of the row: "343.010" becomes
+    "010" below the row of chapter 343. The heading text after the label is not included.
+    """
+    if region is None:
+        return
+    names = ["label"]
+    if label_template is not None:
+        names = [name for _, name, _, _ in Formatter().parse(str(label_template)) if name]
+    for pattern in (section_heading_re, section_label_re):
+        match = pattern.match(line) if pattern is not None else None
+        if match is not None:
+            end = max((match.end(name) for name in names if name in match.groupdict()), default=0)
+            region.printed_labels.append(line[: max(end, 0)])
+            return
+
+
 def _filtered_pdf_lines(
     content: bytes, *, extraction: dict[str, Any], region: SourceRegion | None = None
 ) -> tuple[tuple[str, int], ...]:
@@ -4049,6 +4098,7 @@ def _filtered_pdf_styled_lines(
         re.compile(str(start_after_pattern)) if start_after_pattern is not None else None
     )
     page_header_patterns = _page_header_patterns(extraction)
+    filters = _PdfLineFilters(page_header_patterns, drop_lines, drop_line_patterns)
     started = start_after_re is None
     lines: list[tuple[str, int, int]] = []
     headers: dict[int, tuple[_PdfLine, ...]] = {}
@@ -4067,17 +4117,17 @@ def _filtered_pdf_styled_lines(
             pages.append((page_index, body))
     bodies = dict(pages)
     if region is not None:
-        region.page_count = len(pages)
+        region.page_count = page_count
     for page_index, decisions in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
-        if region is not None and started:
+        if region is not None:
             for header in headers[page_index]:
-                region.drop_line(
-                    DroppedLine(header.text, page_index, _pdf_line_height(header)), in_header=True
-                )
+                _note_dropped_line(region, header, page_index, started=started)
         for (line, style, keep), page_line in zip(decisions, bodies[page_index], strict=True):
             if not keep:
-                if region is not None and started:
-                    region.drop_line(DroppedLine(line, page_index, _pdf_line_height(page_line)))
+                if region is not None:
+                    _note_dropped_line(
+                        region, page_line, page_index, started=started, may_be_cell=True
+                    )
                 continue
             if not started:
                 if start_after_re is not None and start_after_re.search(line):
@@ -4086,6 +4136,8 @@ def _filtered_pdf_styled_lines(
             lines.append((line, page_index, style))
             if region is not None:
                 region.read(line)
+    if region is not None:
+        _note_nearby_pages(region, content, set(bodies), filters, extraction=extraction)
     last_page = min(parsed_end_page or page_count, page_count)
     context = (
         f"PDF start_page {start_page} is beyond its {page_count} pages"
@@ -4175,6 +4227,7 @@ def _windowed_pdf_styled_lines(
         re.compile(str(pattern)) for pattern in extraction.get("drop_line_patterns", ())
     )
     page_header_patterns = _page_header_patterns(extraction)
+    filters = _PdfLineFilters(page_header_patterns, drop_lines, drop_line_patterns)
     window_by_page: dict[int, _PdfPageWindow] = {}
     for window in windows:
         for page_number in range(window.start_page, window.end_page + 1):
@@ -4198,20 +4251,26 @@ def _windowed_pdf_styled_lines(
                 pages.append((page_index, body))
     bodies = dict(pages)
     if region is not None:
-        region.page_count = len(pages)
+        region.page_count = page_count
     for page_index, decisions in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
         page_window = window_by_page[page_index]
         if stopped[id(page_window)]:
             continue
-        if region is not None and started[id(page_window)]:
+        if region is not None:
             for header in headers[page_index]:
-                region.drop_line(
-                    DroppedLine(header.text, page_index, _pdf_line_height(header)), in_header=True
+                _note_dropped_line(
+                    region, header, page_index, started=started[id(page_window)]
                 )
         for (line, style, keep), page_line in zip(decisions, bodies[page_index], strict=True):
             if not keep:
-                if region is not None and started[id(page_window)]:
-                    region.drop_line(DroppedLine(line, page_index, _pdf_line_height(page_line)))
+                if region is not None:
+                    _note_dropped_line(
+                        region,
+                        page_line,
+                        page_index,
+                        started=started[id(page_window)],
+                        may_be_cell=True,
+                    )
                 continue
             if not started[id(page_window)]:
                 if page_window.start_at_re is not None and page_window.start_at_re.search(line):
@@ -4226,6 +4285,8 @@ def _windowed_pdf_styled_lines(
             lines.append((line, page_index, style))
             if region is not None:
                 region.read(line)
+    if region is not None:
+        _note_nearby_pages(region, content, set(bodies), filters, extraction=extraction)
     for window in windows:
         if window.start_at_re is not None and not started[id(window)]:
             raise ValueError(
@@ -4248,6 +4309,69 @@ class _PdfLine(NamedTuple):
 def _pdf_line_height(line: _PdfLine) -> float | None:
     """The vertical centre of a line on its page, when the page gives it."""
     return None if line.extent is None else (line.extent[0] + line.extent[1]) / 2
+
+
+class _PdfLineFilters(NamedTuple):
+    page_header_patterns: tuple[re.Pattern[str], ...]
+    drop_lines: set[str]
+    drop_line_patterns: tuple[re.Pattern[str], ...]
+
+
+def _note_dropped_line(
+    region: SourceRegion,
+    line: _PdfLine,
+    page: int,
+    *,
+    started: bool,
+    may_be_cell: bool = False,
+) -> None:
+    """Tell the region a line that a filter dropped. Before the start marker it is no part
+    of the region, but it shows that the line repeats."""
+    dropped = DroppedLine(line.text, page, _pdf_line_height(line))
+    if started:
+        region.drop_line(dropped, may_be_cell=may_be_cell)
+    else:
+        region.other_lines.append(dropped)
+
+
+# How many pages before and after the pages of an extraction show whether a line repeats.
+_NEARBY_PAGES = 10
+
+
+def _note_nearby_pages(
+    region: SourceRegion,
+    content: bytes,
+    pages: set[int],
+    filters: _PdfLineFilters,
+    *,
+    extraction: dict[str, Any],
+) -> None:
+    """Tell the region which lines the same filters match on the pages next to ``pages``.
+
+    A page header repeats in the file, also when the extraction reads one page of it.
+    """
+    if not (region.dropped_lines or region.dropped_cells):
+        return
+    nearby = {
+        near
+        for page in pages
+        for near in range(page - _NEARBY_PAGES, page + _NEARBY_PAGES + 1)
+        if near not in pages
+    }
+    # Page furniture is in the text layer. Do not run OCR for it.
+    settings = {**extraction, "ocr": False, "force_ocr": False}
+    with fitz.open(stream=content, filetype="pdf") as document:
+        for page in sorted(near for near in nearby if 1 <= near <= document.page_count):
+            lines = _pdf_page_styled_lines(document[page - 1], extraction=settings)
+            body = _without_page_header(lines, filters.page_header_patterns)
+            header = lines[: len(lines) - len(body)]
+            matched = (
+                line
+                for line in body
+                if _drop_pdf_line(line.text, filters.drop_lines, filters.drop_line_patterns)
+            )
+            for line in (*header, *matched):
+                _note_dropped_line(region, line, page, started=False)
 
 
 def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_PdfLine, ...]:
@@ -7143,6 +7267,13 @@ def _extract_labeled_html_section_blocks(
         )
         if match is not None:
             label, heading, body_span = match
+            _note_printed_label(
+                page_region.region if page_region is not None else None,
+                text,
+                section_heading_re,
+                section_label_re,
+                label_template=label_template,
+            )
             if normalize_label_internal_whitespace:
                 label = re.sub(r"(?<=\.)\s+(?=\d)", "", label)
                 label = re.sub(r"(?<=\d)\s*-\s*(?=\d)", "-", label)

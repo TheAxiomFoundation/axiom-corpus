@@ -46,7 +46,7 @@ import re
 import unicodedata
 from collections import Counter
 from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Protocol
 
 SOURCE_COVERAGE_VERSION = "source-coverage-v1"
@@ -126,6 +126,8 @@ class MissingRun:
     words: int
     text: str
     before: str = ""
+    # The whole stretch, also where ``text`` leaves out its middle. Not in a report.
+    full_text: str = field(default="", compare=False, repr=False)
 
     def to_mapping(self) -> dict[str, Any]:
         return {
@@ -259,6 +261,7 @@ def measure_source_coverage(
                 words=count,
                 text=_excerpt(region_text[opens:closes]),
                 before=_tail(region_text[:opens]),
+                full_text=region_text[opens:closes],
             )
         )
     runs.sort(key=lambda run: (-run.words, run.offset))
@@ -298,41 +301,55 @@ def missing_numbers(
     region: Iterable[str],
     extracted: Iterable[str],
     *,
-    dropped_from_region: Iterable[str] = (),
+    set_aside: Iterable[str] = (),
     outside_runs_of: int,
 ) -> list[str]:
-    """The numbers the region prints and no extracted text holds, once each, in order.
+    """The numbers the region prints and no extracted text holds, in order.
 
-    A number inside a missing run of ``outside_runs_of`` words or more is left out: the
-    run itself tells of it.
+    A number comes back once for each time the region prints it. ``set_aside`` holds
+    texts of the region that were dropped on purpose: their numbers are not missing, but
+    they also do not stand for the same number elsewhere in the region. A number inside
+    a missing run of ``outside_runs_of`` words or more is left out: the run itself tells
+    of it.
     """
-    texts = [*extracted, *dropped_from_region]
-    held = {number for text in texts for number in numbers(text)}
+    extracted, set_aside = list(extracted), list(set_aside)
+    held = {number for text in extracted for number in numbers(text)}
+    allowed = Counter(number for text in set_aside for number in numbers(text))
     region_text = normalized("\n".join(region))
-    lost = [
+    printed = [
         (match.group(), match.start())
         for match in _NUMBER.finditer(region_text)
         if match.group() not in held
     ]
+    total = Counter(number for number, _position in printed)
+    lost = [(number, place) for number, place in printed if total[number] > allowed[number]]
     if not lost:
         return []
     spans = [
         (match.group().casefold(), match.start(), match.end())
         for match in _WORD.finditer(region_text)
     ]
-    matched = _matched([word for word, _start, _end in spans], [words(text) for text in texts])
+    matched = _matched(
+        [word for word, _start, _end in spans],
+        [words(text) for text in [*extracted, *set_aside]],
+    )
     runs = [
         (spans[start][1], spans[end - 1][2])
         for start, end, count in _missing_runs(matched)
         if count >= outside_runs_of
     ]
-    return list(
-        dict.fromkeys(
-            number
-            for number, position in lost
-            if not any(start <= position < end for start, end in runs)
-        )
-    )
+    outside = [
+        number for number, place in lost if not any(start <= place < end for start, end in runs)
+    ]
+    # Of a number that also stands in a text set aside, that many places are no loss.
+    skip = Counter({number: allowed[number] for number in outside})
+    result = []
+    for number in outside:
+        if skip[number] > 0:
+            skip[number] -= 1
+        else:
+            result.append(number)
+    return result
 
 
 def _counts(sequences: Iterable[Sequence[str]]) -> Counter[str]:
@@ -461,11 +478,11 @@ class DroppedLine:
     """A line that a filter of the manifest dropped, with its place in the source.
 
     ``height`` is the line's vertical centre on its page in points, when the page gives
-    it. A source without pages numbers the lines in order instead.
+    it. ``page`` is ``None`` in a source without pages.
     """
 
     text: str
-    page: int
+    page: int | None = None
     height: float | None = None
 
 
@@ -485,8 +502,15 @@ class SourceRegion:
         self._dropped: list[str] = []
         self._dropped_from_region: list[str] = []
         self.dropped_lines: list[DroppedLine] = []
-        # Pages of the region, when the source has pages.
+        # Bare numbers that a filter dropped; they are in the region.
+        self.dropped_cells: list[DroppedLine] = []
+        # Lines of the pages outside the region that the same filters match. They show
+        # that a dropped line repeats in the file.
+        self.other_lines: list[DroppedLine] = []
+        # Pages of the whole file, when the source has pages.
         self.page_count: int | None = None
+        # Section labels as the source prints them, where the row has another label.
+        self.printed_labels: list[str] = []
 
     @property
     def measured(self) -> bool:
@@ -508,21 +532,19 @@ class SourceRegion:
         if text:
             (self._dropped_from_region if read else self._dropped).append(text)
 
-    def drop_line(self, line: DroppedLine, *, in_header: bool = False) -> None:
+    def drop_line(self, line: DroppedLine, *, may_be_cell: bool = False) -> None:
         """Note a line that a filter of the manifest dropped.
 
-        A bare number may be a table cell, so it stays in the region, except in a page
-        header that the reader found by its place: there it is a page number.
+        A bare number ``may_be_cell`` of a table, so it stays in the region.
         """
         if not line.text.strip():
             return
-        number = line.text.strip().isdigit()
-        if number and not in_header:
+        if may_be_cell and line.text.strip().isdigit():
             self.read(line.text)
-        else:
-            self.drop(line.text)
-        if not (number and in_header):
-            self.dropped_lines.append(line)
+            self.dropped_cells.append(line)
+            return
+        self.drop(line.text)
+        self.dropped_lines.append(line)
 
     @property
     def set_aside(self) -> tuple[str, ...]:

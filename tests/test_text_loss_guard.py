@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import json
 import re
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
+import fitz
 import pytest
 import yaml
 
@@ -22,6 +24,7 @@ from axiom_corpus.corpus.source_coverage import DroppedLine, SourceRegion
 from axiom_corpus.corpus.text_loss_guard import (
     PASSAGE_WORDS,
     AcceptedTextLoss,
+    SourceTextLoss,
     SourceTextLossError,
     TextLoss,
     check_text_loss,
@@ -64,13 +67,20 @@ def _extract(tmp_path: Path, manifest: Path, **options: Any) -> OfficialDocument
     return extract_official_documents(store, manifest_path=manifest, version="v1", **options)
 
 
+def _digest(refusal: object) -> str:
+    """The digest that a refusal prints for its only loss."""
+    (digest,) = re.findall(r"digest ([0-9a-f]{12}): ", str(refusal))
+    return str(digest)
+
+
 def _rows(tmp_path: Path) -> list[Path]:
     return [path for path in (tmp_path / "corpus").rglob("v1.json*") if path.is_file()]
 
 
 def test_the_missouri_page_that_lost_a_sentence_is_refused(tmp_path: Path) -> None:
     with pytest.raises(
-        SourceTextLossError, match=f"mo-288-036: passage, {LOST_WORDS} words: {LOST}"
+        SourceTextLossError,
+        match=f"mo-288-036: passage, words {LOST_WORDS}, digest [0-9a-f]{{12}}: {LOST}",
     ):
         _extract(tmp_path, _manifest(tmp_path))
     assert _rows(tmp_path) == []
@@ -85,7 +95,14 @@ def test_a_page_that_keeps_its_text_passes(tmp_path: Path) -> None:
 
 
 def test_an_accepted_loss_passes_and_is_reported_with_its_reason(tmp_path: Path) -> None:
-    accepted = {"starts_with": LOST, "words": LOST_WORDS, "reason": "Known reader fault."}
+    with pytest.raises(SourceTextLossError) as refused:
+        _extract(tmp_path, _manifest(tmp_path))
+    accepted = {
+        "starts_with": LOST,
+        "words": LOST_WORDS,
+        "digest": _digest(refused.value),
+        "reason": "Known reader fault.",
+    }
     report = _extract(tmp_path, _manifest(tmp_path, accepted_text_loss=[accepted]))
     (finding,) = report.text_loss.to_mapping()["findings"]
     assert finding["refused"] == []
@@ -99,27 +116,50 @@ def test_an_accepted_loss_passes_and_is_reported_with_its_reason(tmp_path: Path)
 def test_an_acceptance_of_another_passage_does_not_help(
     tmp_path: Path, starts_with: str, count: int
 ) -> None:
-    accepted = {"starts_with": starts_with, "words": count, "reason": "Reason."}
-    with pytest.raises(SourceTextLossError, match="covers 0 losses, not 1"):
+    accepted = {"starts_with": starts_with, "words": count, "digest": "0", "reason": "Reason."}
+    with pytest.raises(SourceTextLossError, match="covers times 0"):
         _extract(tmp_path, _manifest(tmp_path, accepted_text_loss=[accepted]))
 
 
+ENTRY = {"starts_with": LOST, "words": LOST_WORDS, "digest": "0", "reason": "Reason."}
+
+
 @pytest.mark.parametrize(
-    "entry",
+    "entries",
     [
-        {"starts_with": LOST, "words": LOST_WORDS},
-        {"starts_with": LOST, "words": LOST_WORDS, "reason": " "},
-        {"starts_with": "", "words": LOST_WORDS, "reason": "Reason."},
-        {"starts_with": LOST, "words": 0, "reason": "Reason."},
-        {"starts_with": LOST, "words": LOST_WORDS, "reason": "Reason.", "times": 0},
-        {"starts_with": LOST, "words": LOST_WORDS, "reason": "Reason.", "count": 1},
-        {"starts_with": LOST, "words": True, "reason": "Reason."},
+        *([{key: value for key, value in ENTRY.items() if key != left_out}] for left_out in ENTRY),
+        [{**ENTRY, "reason": " "}],
+        [{**ENTRY, "starts_with": ""}],
+        [{**ENTRY, "digest": 5}],
+        [{**ENTRY, "words": 0}],
+        [{**ENTRY, "words": True}],
+        [{**ENTRY, "times": 0}],
+        [{**ENTRY, "count": 1}],
+        [ENTRY, {**ENTRY, "digest": "1"}],
+        ["all"],
         "all",
     ],
 )
-def test_an_acceptance_without_passage_or_reason_is_an_error(entry: object) -> None:
+def test_an_incomplete_or_repeated_acceptance_is_an_error(entries: object) -> None:
     with pytest.raises(ValueError, match="accepted_text_loss"):
-        AcceptedTextLoss.from_manifest([entry])
+        AcceptedTextLoss.from_manifest(entries)
+
+
+def _accept(
+    losses: Iterable[TextLoss], starts_with: str, count: int, **entry: Any
+) -> SourceTextLoss:
+    accepted = AcceptedTextLoss.from_manifest(
+        [{**ENTRY, "starts_with": starts_with, "words": count, **entry}]
+    )
+    return check_text_loss("source", losses, accepted)
+
+
+def _accept_all(losses: Sequence[TextLoss], starts_with: str, count: int) -> dict[str, Any]:
+    """The entry that covers every one of ``losses``."""
+    ((_entry, times, digest),) = _accept(losses, starts_with, count).mismatched
+    entry = {"times": times, "digest": digest}
+    assert _accept(losses, starts_with, count, **entry).passed
+    return entry
 
 
 def _losses(read: list[str], extracted: list[str]) -> tuple[TextLoss, ...]:
@@ -135,13 +175,30 @@ def test_more_passages_than_the_report_lists_are_all_checked() -> None:
     lost = [
         " ".join(f"w{'abcdefghijklmn'[part]}x{word}" for word in range(9)) for part in range(14)
     ]
-    accepted = AcceptedTextLoss.from_manifest(
-        [{"starts_with": lost[0], "words": 9, "reason": "Reason."}]
-    )
     losses = _losses([f" {kept} ".join(lost)], [kept] * 13)
-    loss = check_text_loss("source", losses, accepted)
+    entry = _accept_all(losses[:1], lost[0], 9)
+    loss = _accept(losses, lost[0], 9, **entry)
     assert len(loss.refused) == 13
     assert [found.text for found, _reason in loss.accepted] == [lost[0]]
+
+
+def test_an_acceptance_does_not_cover_another_text_with_the_same_opening() -> None:
+    words = " ".join(f"word{'abcdefghijklmnopqrstuvwxyz'[index % 26]}" for index in range(60))
+    text = f"Skip to content. {words} The limit is 500 dollars. {words}"
+    changed = _losses([text.replace("500", "900")], [])
+    losses = _losses([text], [])
+    # The printed text leaves out the middle, so the two look the same.
+    assert [loss.text for loss in losses] == [loss.text for loss in changed]
+    entry = _accept_all(losses, "Skip to content", losses[0].words)
+    assert not _accept(changed, "Skip to content", losses[0].words, **entry).passed
+
+
+def test_a_number_lost_in_more_places_needs_another_acceptance() -> None:
+    kept = ["The limit is dollars."] * 2
+    once, twice = (_losses(["The limit is 77 dollars."] * count, kept) for count in (1, 2))
+    assert (len(once), len(twice)) == (1, 2)
+    assert not _accept(twice, "77", 1, **_accept_all(once, "77", 1)).passed
+    _accept_all(twice, "77", 1)
 
 
 def test_a_shorter_passage_without_a_number_passes() -> None:
@@ -165,35 +222,151 @@ def test_a_lost_number_inside_a_lost_passage_is_told_once() -> None:
     assert loss.kind == "passage"
 
 
-def _dropped(*lines: tuple[str, int, float | None], pages: int = 9) -> list[TextLoss]:
+Line = tuple[str, int | None, float | None]
+
+
+def _dropped(*lines: Line, pages: int = 9, elsewhere: Sequence[Line] = ()) -> list[TextLoss]:
     region = SourceRegion()
     region.start("test")
     region.page_count = pages
     for text, page, height in lines:
         region.drop_line(DroppedLine(text, page, height))
+    region.other_lines.extend(DroppedLine(*line) for line in elsewhere)
     return list(find_text_losses(region, region.measure([], run_limit=None), []))
 
 
 def test_a_dropped_line_must_repeat_from_page_to_page() -> None:
-    header = [("DEPARTMENT OF LABOR", page, None) for page in (1, 2, 3)]
-    numbered = [(f"Page {page} of 9", page, 30.0 + page / 2) for page in (1, 2, 3)]
+    header: list[Line] = [("DEPARTMENT OF LABOR", page, None) for page in (1, 2, 3)]
+    numbered: list[Line] = [(f"Page {page} of 9", page, 30.0 + page / 2) for page in (1, 2, 3)]
     assert _dropped(*header, *numbered) == []
-    assert [loss.text for loss in _dropped(*header[:2])] == ["DEPARTMENT OF LABOR"]
+    assert [loss.text for loss in _dropped(*header[:2])] == ["DEPARTMENT OF LABOR"] * 2
     assert _dropped(*header[:2], pages=2) == []
+    # The other pages of the file count, also when the extraction reads one page.
+    assert _dropped(header[0], numbered[0], elsewhere=[*header[1:], *numbered[1:]]) == []
+
+
+def test_nothing_is_page_furniture_in_a_source_without_pages() -> None:
+    assert len(_dropped(*[("106 CMR 364.600 applies.", None, None)] * 4)) == 4
 
 
 def test_lines_that_differ_by_a_number_repeat_only_at_one_height() -> None:
-    lines = [(f"106 CMR 364.{page}00.", page, 100.0 * page) for page in (1, 2, 3)]
+    lines: list[Line] = [(f"106 CMR 364.{page}00.", page, 100.0 * page) for page in (1, 2, 3)]
     assert [loss.kind for loss in _dropped(*lines)] == ["dropped line"] * 3
     assert len(_dropped(*((text, page, None) for text, page, _height in lines))) == 3
 
 
+@pytest.mark.parametrize(
+    ("texts", "heights", "lost"),
+    [
+        (["$1,200", "$1,350", "$1,475", "$1,600"], [500.0] * 4, 4),
+        (["$1,200"] * 4, [100.0, 200.0, 300.0, 400.0], 4),
+        (["- 11 -", "- 12 -", "- 13 -", "- 14 -"], [500.0] * 4, 0),
+        (["7/1/2026"] * 4, [500.0] * 4, 0),
+    ],
+)
+def test_an_amount_at_the_same_height_is_no_page_number(
+    texts: list[str], heights: list[float], lost: int
+) -> None:
+    lines = [
+        (text, page, height)
+        for page, (text, height) in enumerate(zip(texts, heights, strict=True), 1)
+    ]
+    assert len(_dropped(*lines)) == lost
+
+
+def test_a_page_number_does_not_stand_for_a_lost_number() -> None:
+    region = SourceRegion()
+    region.start("test")
+    region.page_count = 40
+    region.read("Limit: 30 percent of the income.")
+    for page in range(1, 41):
+        region.read("The page has text of its own.")
+        region.drop_line(DroppedLine(str(page), page, 700.0), may_be_cell=True)
+    kept = ["The page has text of its own."] * 40
+    for limit, lost in (("Limit: percent of the income.", ["30"]), (region.texts[0], [])):
+        extracted = [limit, *kept]
+        losses = find_text_losses(region, region.measure(extracted, run_limit=None), extracted)
+        assert [loss.text for loss in losses] == lost
+
+
 def test_one_acceptance_covers_a_stated_number_of_lines() -> None:
-    losses = _dropped(*((f"Page {page}", page, None) for page in range(1, 5)))
-    entry = {"starts_with": "Page", "words": 2, "reason": "Page number."}
-    for times, passed in ((4, True), (3, False), (5, False)):
-        accepted = AcceptedTextLoss.from_manifest([{**entry, "times": times}])
-        assert check_text_loss("source", losses, accepted).passed is passed
+    losses = _dropped(*((f"Page {page}", None, None) for page in range(1, 5)))
+    entry = _accept_all(losses, "Page", 2)
+    assert entry["times"] == 4
+    assert not _accept(losses[:3], "Page", 2, **entry).passed
+
+
+def test_a_line_belongs_to_the_entry_that_quotes_most_of_it() -> None:
+    losses = _dropped(("106 CMR 1", None, None), ("106 CMR 12", None, None))
+    entries = [
+        {**ENTRY, "starts_with": loss.text, "words": 3, **_accept_all([loss], loss.text, 3)}
+        for loss in losses
+    ]
+    for order in (entries, entries[::-1]):
+        assert check_text_loss("source", losses, AcceptedTextLoss.from_manifest(order)).passed
+
+
+# Two headings in a row on the page "Acting on SNAP Changes" of the North Dakota SNAP
+# manual. The first one is a rule, and the reader gives a heading without text no row.
+NOTICE = (
+    "Note: If SNAP benefits decrease due to changes in HH composition, "
+    "a 10-day notice must be sent to the HH"
+)
+
+
+def test_a_rule_printed_as_a_heading_above_a_heading_is_refused(tmp_path: Path) -> None:
+    html = (
+        f"<html><body><h2>Changes</h2><p>Narrate all case action.</p><h2><b>{NOTICE}</b></h2>"
+        "<h2>Changes in Address</h2><p>Report it at recertification.</p></body></html>"
+    )
+    with pytest.raises(SourceTextLossError, match="Note: If SNAP benefits decrease"):
+        _extract(tmp_path, _manifest(tmp_path, html))
+
+
+def _pdf(pages: Sequence[Sequence[tuple[float, str]]]) -> bytes:
+    with fitz.open() as document:
+        for lines in pages:
+            page = document.new_page()
+            for height, text in lines:
+                page.insert_text((72, height), text)
+        return bytes(document.tobytes())
+
+
+def _pdf_losses(content: bytes, **extraction: Any) -> list[str]:
+    region = SourceRegion()
+    blocks = _extract_blocks(
+        content, "pdf", source_url="", title="Title", extraction=extraction, region=region
+    )
+    extracted = [text for block in blocks for text in (block.heading, block.body) if text]
+    figures = region.measure(extracted, run_limit=None)
+    return [loss.text for loss in find_text_losses(region, figures, extracted)]
+
+
+def test_a_header_repeats_in_the_file_when_the_extraction_reads_one_page() -> None:
+    content = _pdf(
+        [
+            [
+                (40, "STATE OF EXAMPLE"),
+                (100, f"343.0{page}0: Purpose"),
+                (130, "Text."),
+                (700, str(page)),
+            ]
+            for page in range(1, 10)
+        ]
+    )
+    settings = {
+        "segmentation": "labeled_sections",
+        "section_heading_pattern": r"^343\.(?P<section>\d{3}): (?P<heading>.+)$",
+        "section_label_template": "{section}",
+        "start_page": 5,
+        "end_page": 5,
+    }
+    rules = [r"^STATE OF EXAMPLE$", r"^\d+$"]
+    # The row is ".../050", so "343.050" stands in no row; the template says so.
+    assert _pdf_losses(content, **settings, drop_line_patterns=rules) == []
+    one_page = _pdf([[(40, "STATE OF EXAMPLE"), (100, "343.010: Purpose"), (130, "Text.")]])
+    settings |= {"start_page": 1, "end_page": 1}
+    assert _pdf_losses(one_page, **settings, drop_line_patterns=rules) == ["STATE OF EXAMPLE"]
 
 
 # The settings that made 48 rows of 106 CMR 360 to 367 incomplete: the second one takes
@@ -250,19 +423,30 @@ def test_the_command_refuses_and_replays_only_a_signed_scope(
     lock = tmp_path / ".axiom/corpus-locks/us-mo/statute/v1.json"
     lock.parent.mkdir(parents=True)
     lock.write_text("{}", encoding="utf-8")
+    assert _run(tmp_path, manifest, "--replay", "--limit", "1") == 2
+    assert "v1-limit-1" in capsys.readouterr().err
     assert _run(tmp_path, manifest, "--replay") == 0
     text_loss = json.loads(capsys.readouterr().out)["text_loss"]
     assert text_loss["passed"] is False
     assert text_loss["findings"][0]["refused"][0]["words"] == LOST_WORDS
 
 
-def test_only_scripts_that_rebuild_signed_scopes_switch_the_check_off() -> None:
+def test_a_refused_run_keeps_the_sources_of_an_earlier_run(tmp_path: Path) -> None:
+    html = MISSOURI_288_036.replace("<p>\u00ad</p>For", "</p><p>For")
+    (source,) = _extract(tmp_path, _manifest(tmp_path, html)).source_paths
+    before = source.read_bytes()
+    with pytest.raises(SourceTextLossError):
+        _extract(tmp_path, _manifest(tmp_path))
+    assert source.read_bytes() == before
+
+
+def test_only_scripts_that_read_retained_files_switch_the_check_off() -> None:
     root = Path(__file__).parents[1]
     users = {
         path.relative_to(root).as_posix()
         for folder in ("src", "scripts")
         for path in (root / folder).rglob("*.py")
-        if re.search(r"refuse_text_loss=(?!True)", path.read_text(encoding="utf-8"))
+        if re.search(r"refuse_text_loss|--replay", path.read_text(encoding="utf-8"))
     }
     assert users == {
         "scripts/extract_w7_state_benefits_mn.py",
