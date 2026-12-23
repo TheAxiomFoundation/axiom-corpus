@@ -6223,6 +6223,14 @@ def _extract_html_blocks(
     renumbers every block after it), they drop only whole blocks. They are
     independent of the filter: ``html_keep_navigation_blocks: true`` keeps the
     blocks the filter would drop and still drops the declared ones.
+
+    A heading that another heading follows starts no block, so its text is in no
+    row. ``html_keep_bare_headings: true`` keeps it in the section it belongs to
+    (``_BareHeadings``): before the body of the next kept block when it is a heading
+    above that block's own, else after the body of the kept block before it. Blocks
+    keep their numbers. A heading that a row already shows stays out: one that repeats
+    the manifest title, the heading of the next block, or the page title when that is
+    the heading of the first block. So does one that a manifest declares as navigation.
     """
     config = extraction or {}
     if config.get("segmentation") in {"labeled_sections", "anchor_range"}:
@@ -6248,15 +6256,16 @@ def _extract_html_blocks(
         for node in soup.select(selector):
             node.decompose()
     root = _html_content_root(soup, extraction=extraction)
-    if config.get("html_bare_text") and (
-        config.get("html_text_selector")
-        or config.get("segmentation") in {"labeled_sections", "anchor_range"}
-        or root.select_one("#page_content") is not None
-    ):
-        raise ValueError(
-            "html_bare_text works only with the heading walk, not with html_text_selector, "
-            "labeled_sections, anchor_range or a WebWorks page"
-        )
+    for option in ("html_bare_text", "html_keep_bare_headings"):
+        if config.get(option) and (
+            config.get("html_text_selector")
+            or config.get("segmentation") in {"labeled_sections", "anchor_range"}
+            or root.select_one("#page_content") is not None
+        ):
+            raise ValueError(
+                f"{option} works only with the heading walk, not with html_text_selector, "
+                "labeled_sections, anchor_range or a WebWorks page"
+            )
     title = _document_title(soup) or fallback_title
     if (extraction or {}).get("html_use_manifest_title") and fallback_title:
         # Pages whose <title> and h1 are site chrome (for example a portal name).
@@ -6293,14 +6302,28 @@ def _extract_html_blocks(
     heading_node: Tag | None = None
     parts: list[str] = []
     nodes: list[Tag] = []
+    keep_bare_headings = bool(config.get("html_keep_bare_headings"))
+    bare_headings = _BareHeadings()
 
     def flush() -> None:
         nonlocal parts, nodes
-        blocks.add(
-            heading,
-            _join_html_text_parts(parts),
-            declared=declared.drops(heading_node, nodes),
-        )
+        drops = declared.drops(heading_node, nodes)
+        if parts:
+            blocks.add(
+                heading,
+                _join_html_text_parts(parts),
+                declared=drops,
+                bare_headings=bare_headings,
+                level=_html_heading_level(heading_node),
+            )
+        elif (
+            keep_bare_headings
+            and heading_node is not None
+            and not declared.drops(heading_node, [heading_node])
+            and heading != fallback_title
+            and not (heading == title and blocks.has_heading(title))
+        ):
+            bare_headings.add(_html_heading_level(heading_node), str(heading))
         parts = []
         nodes = []
 
@@ -6339,6 +6362,7 @@ def _extract_html_blocks(
         parts.append(text)
         nodes.append(node)
     flush()
+    blocks.extend_last(bare_headings.take_all())
     if blocks.position and read_text_outside_pre:
         return blocks.kept()
     # The root fallback numbers its one block afresh: the ``pre`` blocks the walk
@@ -6427,6 +6451,55 @@ def _within(element: Any, ids: frozenset[int]) -> bool:
     return any(id(parent) in ids for parent in element.parents)
 
 
+def _html_heading_level(heading: Tag | None) -> int:
+    """1 for ``h1`` to 6 for ``h6``; 0 for the page title."""
+    return 0 if heading is None else int(heading.name[1])
+
+
+class _BareHeadings:
+    """Headings that another heading follows, until a block with text takes them.
+
+    Such a heading either opens the section of the next block ("Household income" above
+    "Earned income"), or it is a complete statement of the section before it: publishers
+    format some rules as headings. The levels tell which: a heading opens the next
+    block's section when it ranks above the heading of that block.
+    """
+
+    def __init__(self) -> None:
+        self._waiting: list[tuple[int, str]] = []
+
+    def add(self, level: int, text: str) -> None:
+        self._waiting.append((level, text))
+
+    def take(
+        self, level: int, heading: str | None, *, has_block: bool
+    ) -> tuple[tuple[str, ...], tuple[str, ...]]:
+        """The headings that belong after the block before, and those that belong before
+        the body of the next block, whose ``heading`` has this ``level``. What follows a
+        heading that opens the section stays with it, so the order never changes."""
+        waiting = self._waiting
+        if waiting and waiting[-1] == (level, heading):
+            waiting = waiting[:-1]
+        opening = 0
+        if has_block:
+            opening = next(
+                (
+                    index
+                    for index, (rank, _text) in enumerate(waiting)
+                    if rank < min([level, *(later for later, _ in waiting[index + 1 :])])
+                ),
+                len(waiting),
+            )
+        self._waiting = []
+        texts = [text for _level, text in waiting]
+        return tuple(texts[:opening]), tuple(texts[opening:])
+
+    def take_all(self) -> tuple[str, ...]:
+        texts = tuple(text for _level, text in self._waiting)
+        self._waiting = []
+        return texts
+
+
 class _PositionalBlocks:
     """Number a page's ``block-N`` blocks and drop the ones that are its navigation.
 
@@ -6452,9 +6525,20 @@ class _PositionalBlocks:
         self.position = 0
         self._kept: list[_DocumentBlock] = []
 
-    def add(self, heading: str | None, body: str, *, declared: bool = False) -> None:
+    def add(
+        self,
+        heading: str | None,
+        body: str,
+        *,
+        declared: bool = False,
+        bare_headings: _BareHeadings | None = None,
+        level: int = 0,
+    ) -> None:
         """Number a non-empty block; drop it when ``declared`` (the manifest names it
-        navigation, ``_DeclaredNavigation``) or when it is the page's navigation."""
+        navigation, ``_DeclaredNavigation``) or when it is the page's navigation.
+
+        A kept block takes its share of the ``bare_headings`` above it; ``level`` is the
+        level of its own heading."""
         if not body:
             return
         self.position += 1
@@ -6467,15 +6551,29 @@ class _PositionalBlocks:
             label=f"{self.label_title} {self.position}",
         ):
             return
+        before: tuple[str, ...] = ()
+        if bare_headings is not None:
+            after_last, before = bare_headings.take(level, heading, has_block=bool(self._kept))
+            self.extend_last(after_last)
         self._kept.append(
             _DocumentBlock(
                 kind="block",
                 ordinal=self.position,
                 heading=heading,
-                body=body,
+                body="\n\n".join([*before, body]),
                 metadata={"source_url": self.source_url},
             )
         )
+
+    def has_heading(self, heading: str | None) -> bool:
+        """Whether a kept block has this heading."""
+        return any(block.heading == heading for block in self._kept)
+
+    def extend_last(self, paragraphs: Sequence[str]) -> None:
+        """Print ``paragraphs`` below the body of the last kept block."""
+        if paragraphs and self._kept:
+            last = self._kept[-1]
+            self._kept[-1] = replace(last, body="\n\n".join([str(last.body), *paragraphs]))
 
     def kept(self) -> tuple[_DocumentBlock, ...]:
         return tuple(self._kept)

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text.json",
+      "sha256": "11089e0aebb363dad1c60d806f11bf491ccdf117a58f84d9bffdbbd5d76cb22f"
+    },
+    {
+      "path": "data/corpus/inventory/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text.json",
+      "sha256": "4faca356e95578d1f23a674b47c333572cad21802d3acdfc4eb7fbda8b589a27"
+    },
+    {
+      "path": "data/corpus/provisions/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text.jsonl",
+      "sha256": "86782eef7ab970782b6f82e54865523f08bc29f9766a7af0f32eec697eafff28"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text/official-documents/nd-hhs-snap-dhs-policymanuals-snap-content-acting-on-snap-changes-htm.html",
+      "sha256": "8897d75081391f5f163ba6cd1cf2bd4df4d43c2a54209de88f0e3dd8f342d77a"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text/official-documents/nd-hhs-snap-dhs-policymanuals-snap-content-snap-application-and-review-processing-htm.html",
+      "sha256": "ef03dd868563b4e1cc51dc0acbad11f2b8e22b264a1542c226a91b65ae49c40b"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text/official-documents/nd-hhs-snap-release-26-6.pdf",
+      "sha256": "5df78f7190de428d2c57c19b01212351bac6e55091286ffb5c4537375b0bf5e6"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text/official-documents/nd-hhs-snap-release-26-7.pdf",
+      "sha256": "b2f5e36c9e89eaac359be9e5eba0babcbbb4e0bd4ffec2101823f4077d7d1df2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d9a1c171740786cc136767ca07daf750d6822ffd",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.nd_snap_bare_text_successor --key completion"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 60,
+    "missing_count": 0,
+    "provision_count": 60,
+    "source_count": 60
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-23T22:16:42.836322+00:00",
+  "jurisdiction": "us-nd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "dYAxhgagR9lG/+hbWgBabnryjPlazAkrdQjNbtCFYuiE2/mk3I4fYVYYSOzD/+ZVCM93u2HTNXeRk7UeIKO5Cg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text"
+}
