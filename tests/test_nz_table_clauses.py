@@ -108,7 +108,7 @@ def _extract(tmp_path: Path, xml: str, *clauses: str) -> tuple[dict[str, dict], 
 def test_each_clause_of_the_table_gets_a_row(tmp_path: Path) -> None:
     rows, items = _extract(tmp_path, _act(), "T1")
     clauses = {
-        path: (row["heading"], row["body"])
+        path: (row.get("heading"), row["body"])
         for path, row in rows.items()
         if NZ_TABLE_ROW in row["identifiers"]
     }
@@ -168,7 +168,7 @@ def test_the_benefit_rate_tables_of_the_stored_act(tmp_path: Path) -> None:
         if table := row["identifiers"].get(NZ_TABLE_ROW):
             number = row["citation_label"].rsplit(" ", 1)[-1]
             numbers.setdefault(table, []).append(number)
-            printed.setdefault(table, []).extend([row["heading"] or "", number, row["body"]])
+            printed.setdefault(table, []).extend([row.get("heading") or "", number, row["body"]])
             notes = {note["text"] for note in row["metadata"][NOTES]}
             assert notes <= {note["text"] for note in whole[table]["metadata"][NOTES]}
     assert {path.rsplit("/", 1)[-1].upper() for path in printed} == set(BENEFIT_TABLES)
@@ -190,7 +190,7 @@ def test_the_clauses_hold_the_whole_table_once(tmp_path: Path) -> None:
         for row in rows.values():
             if row["identifiers"].get(NZ_TABLE_ROW) == whole["citation_path"]:
                 number = row["citation_label"].rsplit(" ", 1)[-1]
-                printed += [row["heading"] or "", number, row["body"]]
+                printed += [row.get("heading") or "", number, row["body"]]
         assert "".join(printed).translate({32: None, 10: None, 124: None}) == whole[
             "body"
         ].translate({32: None, 10: None, 124: None})
