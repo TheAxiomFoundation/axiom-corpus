@@ -160,6 +160,10 @@ def test_markup_inside_a_line_adds_no_blank() -> None:
         ("<b>\u00a7235-55.75 Credit</b> .5 percent is", "Credit", ".5 percent is"),
         ("<b>\u00a7235-55.75 Credit [old]</b> (a) A credit", "Credit [old]", "(a) A credit"),
         ("<b>[\u00a7235-55.75 Credit [old]]</b> (a) A credit", "Credit [old]", "(a) A credit"),
+        ("<b>[\u00a7235-55.75] Credit [old.]</b> (a) A credit", "Credit [old.]", "(a) A credit"),
+        # Without bold type, only a word in lower case shows that the heading goes on.
+        ("\u00a7235-55.75 Credit for U.S. citizens. (a) A", "Credit for U.S. citizens", "(a) A"),
+        ("\u00a7235-55.75 Property of the U.S. (a) A. B", "Property of the U.S", "(a) A. B"),
     ],
 )
 def test_the_heading_ends_where_the_page_ends_it(line: str, heading: str, body: str) -> None:
@@ -169,15 +173,19 @@ def test_the_heading_ends_where_the_page_ends_it(line: str, heading: str, body: 
 
 def test_a_reference_in_brackets_counts() -> None:
     # The pages of 346-402 and 383-79 print "section [346-396]" and "section [383-7(a)]".
-    law = "(a) See section [346-396] and section [383-7(a)(4)]."
+    law = "(a) See section [346-396], section [383-7(a)(4)] and section 235-4[235-4.5]."
     section = _page(f"<b>\u00a7235-55.75 Credit.</b> {law}")
-    assert section.references_to == ("us-hi/statute/346-396", "us-hi/statute/383-7")
+    assert section.references_to == tuple(
+        f"us-hi/statute/{number}" for number in ("346-396", "383-7", "235-4")
+    )
     assert section.body == law
 
 
 def test_a_raised_figure_stays_apart_from_the_figure_before_it() -> None:
     section = _page("<b>\u00a7235-55.75 Rate.</b> A rate of 1<sup>1</sup>/<sub>2</sub> per cent.")
     assert section.body == "A rate of 1 1/2 per cent."
+    section = _page("<b>\u00a7235-55.75 Rate.</b> The 21<sup>st</sup> century.")
+    assert section.body == "The 21st century."
 
 
 @pytest.mark.parametrize("dash", ["-", "\u2010", "\u2011", "\u2013"])
@@ -193,8 +201,27 @@ def test_a_line_that_cannot_be_cut_stops_the_read() -> None:
     assert hawaii._printed_end("[a, b, and c] d", "a, b, c") == 12
     with pytest.raises(ValueError, match="has no part that reads 'x'"):
         hawaii._printed_end("a, b, and c", "x")
-    with pytest.raises(ValueError, match="no heading 'Tax credit' at the start"):
-        _page("See <b>\u00a7235-55.75 Tax credit.</b> Text.")
+    line = hawaii._NumberedLine(
+        0, "See \u00a71-2 Tax.", "1-2", "Tax", "1-2", "Tax", covers=True, alone=True
+    )
+    with pytest.raises(ValueError, match="no heading 'Tax' at the start"):
+        hawaii._split_heading(line, line.text)
+
+
+@pytest.mark.parametrize(
+    "rest", ["; <b>place for filing.</b> A return", " of <b>income.</b> A", ", A"]
+)
+def test_a_heading_that_goes_on_without_bold_type_stops_the_read(rest: str) -> None:
+    with pytest.raises(ValueError, match="235-55.75 stops in the middle of a phrase"):
+        _page(f"<b>\u00a7235-55.75 Returns</b>{rest}")
+
+
+def test_bold_type_later_in_a_line_is_no_heading() -> None:
+    section = _page(
+        "\u00a7235-1 Definitions apply. See <b>235-2 Terms.</b>",
+        "<b>\u00a7235-55.75 Credit.</b> (a) A credit",
+    )
+    assert (section.heading, section.body) == ("Credit", "(a) A credit")
 
 
 @pytest.mark.parametrize(

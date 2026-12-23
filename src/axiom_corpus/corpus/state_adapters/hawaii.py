@@ -7,7 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
 from datetime import date
-from functools import partial
+from functools import lru_cache, partial
 from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -52,8 +52,8 @@ _SECTION_HEADING_RE = re.compile(
 )
 _SECTION_HEADING_PREFIX_RE = re.compile(
     rf"^\s*\u00a7?\s*{_SECTION_RANGE_PATTERN}\]?"
-    # The last period of "U.S." doesn't end a heading.
-    r"\s+(?P<heading>.+?(?<!\.(?-i:[A-Z]))\.)(?:\s+(?P<body>.*))?$",
+    # The last period of "U.S. citizens" doesn't end a heading.
+    r"\s+(?P<heading>.+?\.(?!(?<=(?-i:\.[A-Z]\.))\s+(?-i:[a-z])))(?:\s+(?P<body>.*))?$",
     re.I | re.S,
 )
 _SECTION_JOINER_PATTERN = r"(?:\s*,\s*|\s+(?:to|through|and|&)\s+)\u00a7?"
@@ -851,7 +851,10 @@ def parse_hawaii_section_page(
 
     section = listing.fallback_section.upper()
     found, own_paragraphs, old_notices = _find_section_heading(paragraphs, expected=section)
-    heading, _ = _split_heading(found, _printed_text(own_paragraphs[0][0]))
+    printed = _printed_text(own_paragraphs[0][0])
+    heading, law = _split_heading(found, printed)
+    if re.match("[a-z;,]", law) and not printed.removesuffix(law).rstrip("] ").endswith("."):
+        raise ValueError(f"the heading of HRS {section} stops in the middle of a phrase")
     part_heading = _part_heading_before(paragraphs[: found.index])
     body, source_history, source_notes = _read_section_text(own_paragraphs, found)
     status = _section_status(found.heading, body)
@@ -1286,7 +1289,12 @@ def _printed_text(tag: Tag) -> str:
         if type(node) is NavigableString:
             pieces.append(node)
         elif isinstance(node, Tag) and (
-            node.name == "br" or (node.name == "sup" and pieces and pieces[-1][-1:].isdigit())
+            node.name == "br"
+            or (
+                node.name == "sup"
+                and re.search(r"\d$", pieces[-1] if pieces else "")
+                and re.match(r"\d", node.get_text())
+            )
         ):
             pieces.append(" ")
     return _clean_text("".join(pieces))
@@ -1439,10 +1447,12 @@ def _opening_bold_text(tag: Tag) -> str:
     for node in tag.descendants:
         if type(node) is not NavigableString or not _clean_text(node):
             continue
-        is_bold = node.find_parent("b") is not None
-        if pieces and (not is_bold or _SUBSECTION_MARK_RE.match(_clean_text(node))):
+        if node.find_parent("b") is None:
+            if pieces or _clean_text(node).strip("[ \u00a7"):
+                break
+        elif pieces and _SUBSECTION_MARK_RE.match(_clean_text(node)):
             break
-        if is_bold:
+        else:
             pieces.append(node)
     return _clean_text(" ".join(pieces))
 
@@ -1650,12 +1660,14 @@ def _split_heading(line: _NumberedLine, printed: str) -> tuple[str, str]:
         _same_place(line.text, _printed_end(line.text, part), printed)
         for part in (comparable[:start].rstrip(), comparable[: match.end("heading")], match[0])
     )
-    # The shortest match stops before a bracket that closes the heading's last words.
-    closing = re.match(r"\s*\]", printed[last:])
+    # The shortest match stops before a bracket that closes the number, and before one that
+    # closes the heading's last words.
+    first += len(re.split(r"[^\]\s]", printed[first:], maxsplit=1)[0])
+    closing = re.match(r"\s*\.?\s*\]", printed[last:])
     if closing and printed[first:last].count("[") > printed[first:last].count("]"):
         last += closing.end()
         end = max(end, last)
-    heading = re.sub(r"^[\]\s]+", "", printed[first:last])
+    heading = printed[first:last]
     # A bracket that opens before the heading, as in "[\u00a71-2]", can close after it.
     rest = printed[end:]
     if printed[:end].count("[") > printed[:end].count("]"):
@@ -1663,6 +1675,7 @@ def _split_heading(line: _NumberedLine, printed: str) -> tuple[str, str]:
     return heading, rest.strip()
 
 
+@lru_cache(maxsize=8)
 def _printed_end(text: str, comparable: str) -> int:
     """Return where the shortest start of ``text`` with this comparable form ends."""
     # The comparable form is never longer than the text that it comes from, and one more
@@ -1743,7 +1756,7 @@ def _status_from_heading(heading: str) -> str | None:
 
 def _extract_references(text: str) -> list[str]:
     # Some pages print a number with a non-breaking hyphen or in brackets.
-    text = re.sub("[\u2010-\u2014]", "-", re.sub(r"[\[\]]", "", text))
+    text = re.sub("[\u2010-\u2014]", "-", re.sub(r"[\[\]]", " ", text))
     refs = [
         f"us-hi/statute/{match.group('section').upper()}"
         for match in _SECTION_REFERENCE_RE.finditer(text)
