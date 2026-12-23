@@ -138,6 +138,75 @@ def test_each_row_holds_its_own_notes_and_no_other(tmp_path: Path) -> None:
     }
 
 
+def _part_with_a_last(tag: str, *notes: str) -> str:
+    """An Act whose Schedule 4 Part 6 ends with a subpart or head that prints notes."""
+    return f"""<act id="DLM1" year="2030" act.no="7" act.type="public"><schedule.group>
+      <schedule id="C4"><label>4</label><heading>Rates</heading><schedule.misc>
+        <part id="C4P6"><label>6</label><heading>Youth</heading>
+          {_notes(_note("Schedule 4 Part 6 heading"))}
+          <subpart id="U1"><label>1</label><heading>Rates</heading>
+            <para><text>1 The rate is $1.</text></para></subpart>
+          <{tag} id="U2"><label>2</label><heading>Limits</heading>
+            <para><text>2 The limit is $2.</text>{_notes(*notes)}</para>
+            <def-para id="D1"><para><text><def-term id="T1">rate</def-term> means $1.</text></para>
+              {_notes(_note("Schedule 4 Part 6 clause 3 rate"))}</def-para>
+            <prov id="K1"><label>4</label><prov.body><para><text>A clause.</text></para></prov.body>
+              {_notes(_note("Schedule 4 Part 6 clause 4"))}</prov></{tag}>
+        </part></schedule.misc></schedule></schedule.group></act>"""
+
+
+# A head1 row is of kind part, and a head2 row of kind subpart.
+LAST_ROWS = [("subpart", "subpart/2"), ("head1", "part/2"), ("head2", "subpart/2")]
+
+
+@pytest.mark.parametrize(("tag", "last"), LAST_ROWS)
+def test_a_note_in_a_subpart_or_head_about_a_clause_of_the_part_stands_on_the_part(
+    tmp_path: Path, tag: str, last: str
+) -> None:
+    named = ["Schedule 4 Part 6 clause 1", "Schedule 4 Part 6 clause 5(a)"]
+    rows, _ = _extract(tmp_path, _part_with_a_last(tag, *map(_note, named)))
+    part = "schedule/4/part/6"
+    assert {path: _amended(row) for path, row in rows.items()} == {
+        "": [],
+        "schedule/4": [],
+        part: ["Schedule 4 Part 6 heading", *named],
+        f"{part}/subpart/1": [],
+        f"{part}/{last}": [],
+        # A definition or provision keeps its own notes, whatever they name.
+        f"{part}/{last}/definition/rate": ["Schedule 4 Part 6 clause 3 rate"],
+        f"{part}/{last}/clause/4": ["Schedule 4 Part 6 clause 4"],
+    }
+    assert rows[f"{part}/{last}"]["parent_citation_path"] == rows[part]["citation_path"]
+
+
+@pytest.mark.parametrize(("tag", "last"), LAST_ROWS)
+@pytest.mark.parametrize(
+    "named",
+    [
+        "Schedule 4 Part 6 subpart 2",
+        "Schedule 4 Part 6 subpart 2 clause 1",
+        "Schedule 4 Part 6 clause 1 subpart 2",
+        "Schedule 4 Part 6 head 2 clause 1",
+        "Schedule 4 Subpart 2",
+        "Heading",
+        # Not a clause of the part around the note.
+        "Schedule 4 Part 6",
+        "Schedule 4 Part 5 clause 1",
+        "Schedule 4 Part 6A clause 1",
+        "Schedule 3 Part 6 clause 1",
+        "Schedule 4 clause 1",
+    ],
+)
+def test_any_other_note_in_a_subpart_or_head_stays_there(
+    tmp_path: Path, tag: str, last: str, named: str
+) -> None:
+    # What follows the colon doesn't count.
+    note = f"<history-note>{named}: replaced, by Schedule 4 Part 6 clause 1.</history-note>"
+    rows, _ = _extract(tmp_path, _part_with_a_last(tag, note))
+    assert _amended(rows[f"schedule/4/part/6/{last}"]) == [named]
+    assert _amended(rows["schedule/4/part/6"]) == ["Schedule 4 Part 6 heading"]
+
+
 def test_the_document_row_counts_the_notes_that_no_row_holds(tmp_path: Path) -> None:
     rows, _ = _extract(tmp_path)
     left_out = {path: row["metadata"].get(LEFT_OUT) for path, row in rows.items()}

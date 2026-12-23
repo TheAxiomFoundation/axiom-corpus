@@ -44,6 +44,13 @@ from axiom_corpus.corpus.supabase import deterministic_provision_id
 NZ_SOURCE_FORMAT = "legislation.govt.nz-pco-xml"
 
 
+# What a note names when it is about a clause of a schedule part, and not of a
+# subpart or head in that part.
+_PART_CLAUSE = re.compile(
+    r"Schedule (\S+) Part (\S+) clauses? (?!.*\b(?:subpart|head)\b)", re.IGNORECASE
+)
+
+
 @dataclass(frozen=True)
 class _PreparedLegislation:
     """Parsed NZ legislation plus the raw source snapshot."""
@@ -72,7 +79,7 @@ class _StructuralFragment:
     ordinal: int | None
     # The rendering ``body`` came from, with its publisher marks.
     rendered: NZRenderedText
-    # The notes the node holds outside any node, definition or provision below it.
+    # The notes about the node. See ``_notes_outside_provisions``.
     history_notes: tuple[NZHistoryNote, ...] = ()
 
 
@@ -747,7 +754,13 @@ def _document_structure(source_bytes: bytes) -> _DocumentStructure:
                 level=parent_level + 1,
             )
 
-    notes, provision_note_count = _notes_outside_provisions(root, fragment_elements)
+    notes, provision_note_count = _notes_outside_provisions(
+        root,
+        {
+            element: fragment.path_suffix
+            for element, fragment in zip(fragment_elements, fragments, strict=True)
+        },
+    )
     return _DocumentStructure(
         fragments=tuple(
             replace(fragment, history_notes=tuple(notes[element]))
@@ -767,17 +780,19 @@ def _schedule_hierarchy(
 
 
 def _notes_outside_provisions(
-    root: ET.Element, row_elements: Iterable[ET.Element]
+    root: ET.Element, row_paths: Mapping[ET.Element, str]
 ) -> tuple[dict[ET.Element, list[NZHistoryNote]], int]:
     """Return the notes of the root and of each row element, and count the others.
 
-    A note goes to the nearest row element around it, or else to the root. The
-    count is of the notes in provisions, whose rows hold them, and in the end
-    matter, which prints provisions of other Acts and gives no row.
+    ``row_paths`` gives the path suffix of each row element. A note goes to the
+    nearest row element around it, or else to the root. The publisher may print
+    the notes of a whole schedule part in its last subpart or head, so a note
+    there that names a clause of the part goes to the part. The count is of the
+    notes in provisions, whose rows hold them, and in the end matter, which
+    prints provisions of other Acts and gives no row.
     """
-    notes: dict[ET.Element, list[NZHistoryNote]] = {
-        element: [] for element in (root, *row_elements)
-    }
+    notes: dict[ET.Element, list[NZHistoryNote]] = {element: [] for element in (root, *row_paths)}
+    rows = {path: element for element, path in row_paths.items()}
     provision_note_count = 0
     remaining = [(root, root)]
     while remaining:
@@ -785,11 +800,26 @@ def _notes_outside_provisions(
         if element.tag in {"end", "prov"}:
             provision_note_count += sum(1 for _ in element.iter("history-note"))
         elif element.tag == "history-note":
-            notes[holder].append(read_nz_history_note(element))
+            note = read_nz_history_note(element)
+            row = holder
+            if holder.tag in {"head1", "head2", "subpart"}:
+                part = _part_of_named_clause(note)
+                if part is not None and row_paths[holder].startswith(f"{part}/"):
+                    row = rows[part]
+            notes[row].append(note)
         else:
             holder = element if element in notes else holder
             remaining.extend((child, holder) for child in reversed(element))
     return notes, provision_note_count
+
+
+def _part_of_named_clause(note: NZHistoryNote) -> str | None:
+    """Return the path suffix of the schedule part whose clause a note names, if it names one."""
+    found = _PART_CLAUSE.match(note.text.partition(":")[0])
+    if found is None:
+        return None
+    schedule = _structural_token(found[1], prefix="schedule")
+    return f"schedule/{schedule}/part/{_structural_token(found[2], prefix='part')}"
 
 
 def _assign_schedule_provision_paths(

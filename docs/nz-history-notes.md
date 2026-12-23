@@ -59,6 +59,11 @@ the counts below.
   subsections and paragraphs included.
 - **A schedule, part, subpart, head or definition with a row of its own** holds the
   notes it prints outside any row below it. A row without a body holds its notes too.
+- **A part of a schedule** also holds the notes that one of its subparts or heads prints
+  but that name a clause of the part, such as `Schedule 4 Part 6 clause 1`, and no
+  subpart or head. The publisher can print the notes of a whole part once, after its last
+  subpart, so read the part's row for each of its subparts. The six scopes have one such
+  part: Schedule 4 Part 6 of the Social Security Act 2018, with 24 notes.
 - **The document row** holds the rest: notes on the cover, the title and the long
   title, and on parts and subparts of the body, which have no rows.
 
