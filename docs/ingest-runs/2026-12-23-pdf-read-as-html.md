@@ -68,7 +68,9 @@ finds no match, for example because another Tesseract version reads other charac
   Wisconsin page 2 are the publisher's own OCR and have wrong letters.
 - Wisconsin pages 11 and 12: the figures of the cost examples are right, but OCR changed their order. "$378.33 + $431.67 =
   $810.00" stands under "Calculate HIPP Cost" and is the average ForwardHealth cost. "$463.96" stands under "Calculate Cost
-  Savings" and is the HIPP cost.
+  Savings" and is the HIPP cost. "= $251.49 + $30.96 + $181.51", the sum of the HIPP cost, stands after "Decision
+  Recommendation = -$110.07", and "= $251.01" stands inside the footer of page 11.
+- Alabama page 5: three printed bullets read as "x". They are not check marks.
 - The San Mateo table is one run of text, with three tables side by side in places. Compare a figure with the retained PDF.
 - Dates and titles come from the manifests of the first ingest. The memo of South Carolina is dated 2026-09-09 (the row says
   2026-01-01), and the letter of the Trustees Report 2026-06-09 (the row says 2026-06-18). They are not changed here.
