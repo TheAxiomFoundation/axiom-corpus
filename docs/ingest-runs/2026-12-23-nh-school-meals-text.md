@@ -9,8 +9,10 @@ outside every text tag, so the reader dropped all of it.
 `us-nh/statute/2026-12-18-hhapi-allstates-r2026-12-23-bare-text` from the retained page. Nothing was downloaded.
 
 - One of four rows changes, `us-nh/statute/gc/189-11-a/block-1`: from 297 to 6,690 characters. It holds every letter
-  of the page below the three headings.
+  of the page below the headings.
 - The other rows, all paths and all ids of the predecessor stay.
 - No module in rulespec-us cites the section.
 
-Paragraph II-a, on color additives, is printed in the section but takes effect on July 1, 2028.
+Paragraph II-a, on color additives, is printed in the section but takes effect on July 1, 2028. The line "[Paragraph II-a
+effective July 1, 2028.]" stands above one run of text that holds II-a and also III to VIII. The date is for II-a only;
+III to VIII are in force.
