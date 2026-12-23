@@ -11,6 +11,7 @@ documents:
   citation_path: us-mo/statute/208.640
   extraction:
     html_content_selector: div.norm
+    html_bare_text: true
     segmentation: single_block
   metadata:
     primary_source: true
