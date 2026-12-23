@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import tempfile
 from pathlib import Path
 from typing import Any
@@ -58,6 +59,9 @@ def build(base: Path = Path("data/corpus")) -> dict[str, int]:
     target = base / "sources" / SCOPE / NEW / ARCHIVE
     if target.exists():
         raise ValueError(f"{target} exists")
+    # A copy of the bytes: the local archive can be a link into the cache.
+    target.parent.mkdir(parents=True)
+    shutil.copyfile(archive, target)
     old_paths = {row.citation_path for row in load_provisions(before["provisions"])}
     store = CorpusArtifactStore(base)
     base.mkdir(parents=True, exist_ok=True)
@@ -77,9 +81,6 @@ def build(base: Path = Path("data/corpus")) -> dict[str, int]:
             for line in report.provisions_path.read_text(encoding="utf-8").splitlines()
         ]
         items = json.loads(report.inventory_path.read_text(encoding="utf-8"))["items"]
-        (retained,) = report.source_paths
-        target.parent.mkdir(parents=True)
-        retained.rename(target)
 
     def kept(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
         return [entry for entry in entries if section_path(entry["citation_path"]) in old_paths]
