@@ -1,0 +1,47 @@
+"""The North Dakota SNAP successor only adds text that the retained pages print."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+from axiom_corpus.corpus.resolver import ensure_corpus_paths
+from scripts.repro import nd_snap_bare_text_successor as successor
+
+BASE = Path("data/corpus")
+CHANGED_BODIES = 60
+RESTORED = {
+    "902-benefit-determination-htm/block-1": "the benefit is less than $10, a zero benefit",
+    "603-countable-and-excluded-resources-htm/block-2": "their exemption for six months from",
+    "303-disqualification-htm/block-2": "Ineligibility Period One Person Household",
+}
+
+
+def _rows(version: str) -> list[dict[str, Any]]:
+    path = successor._paths(BASE, version)["provisions"]
+    ensure_corpus_paths([path.absolute()])
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def test_only_bodies_change_and_only_by_added_text() -> None:
+    changed, found = 0, set()
+    for before, after in zip(_rows(successor.OLD), _rows(successor.NEW), strict=True):
+        names = {name for name in before if before[name] != after[name]}
+        assert names <= {"body", "source_path", "version"}
+        if "body" not in names:
+            continue
+        changed += 1
+        assert successor.only_adds(before["body"], after["body"])
+        for end, phrase in RESTORED.items():
+            if after["citation_path"].endswith(end):
+                assert phrase in after["body"] and phrase not in before["body"]
+                found.add(end)
+    assert changed == CHANGED_BODIES
+    assert found == set(RESTORED)
+
+
+def test_only_adds_sees_a_lost_or_moved_paragraph() -> None:
+    assert successor.only_adds("a\n\nb", "a\n\nnote\n\nb")
+    assert not successor.only_adds("a\n\nb", "a\n\nnote")
+    assert not successor.only_adds("a\n\nb", "b\n\na")
