@@ -123,13 +123,17 @@ def _faults(section: HawaiiSection, page: _Printed) -> list[str]:
         printed = "".join(text.split())
         if not printed:
             continue
-        place = page.text.find(printed)
+        places = [
+            match.start()
+            for match in re.finditer(f"(?={re.escape(printed)})", page.text)
+            if not any(taken[match.start() : match.start() + len(printed)])
+        ]
         if kind == "heading":
             # A part heading can print the same words: "Day Care Center--Repealed".
-            while place >= 0 and not _is_numbered(section, page, place):
-                place = page.text.find(printed, place + 1)
-        while place >= 0 and any(taken[place : place + len(printed)]):
-            place = page.text.find(printed, place + 1)
+            places = [place for place in places if _is_numbered(section, page, place)]
+        # What stands above the heading comes last: a note on the whole part can have the
+        # same title, and a repeal of old sections stands only there.
+        place = min(places, key=lambda place: (place < start, place), default=-1)
         if place < 0:
             under = " under the section's number" if kind == "heading" else ""
             faults.append(f"{kind} not printed{under}: {text[:120]!r}")
