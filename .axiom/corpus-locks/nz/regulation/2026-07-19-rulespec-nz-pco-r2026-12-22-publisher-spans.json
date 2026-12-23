@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "nz",
+  "document_class": "regulation",
+  "version": "2026-07-19-rulespec-nz-pco-r2026-12-22-publisher-spans",
+  "files": [
+    {"path": "data/corpus/coverage/nz/regulation/2026-07-19-rulespec-nz-pco-r2026-12-22-publisher-spans.json", "sha256": "373fff14dad7c3383ea768b02873f6af172e143fdaa5237af4966a67b3c97174", "size": 356},
+    {"path": "data/corpus/inventory/nz/regulation/2026-07-19-rulespec-nz-pco-r2026-12-22-publisher-spans.json", "sha256": "85d1e28fb271a69eb4fb8170731d25adc5151735b84bb577719a95ecab693e71", "size": 46548},
+    {"path": "data/corpus/provisions/nz/regulation/2026-07-19-rulespec-nz-pco-r2026-12-22-publisher-spans.jsonl", "sha256": "e02db03fcd07bf12cfe61dc1545e49ade7a3b16bbee18b2254c13fbc3ecf91c8", "size": 137745},
+    {"path": "data/corpus/sources/nz/regulation/2026-07-19-rulespec-nz-pco-r2026-12-22-publisher-spans/secondary-legislation/pco-drafted/2016/68/secondary-legislation_pco-drafted_2016_68_en_2021-03-01.xml", "sha256": "535e0230df4118f0a77ba806c865408f3bdba34ca46c6ecf87f52811689d2fdc", "size": 91267},
+    {"path": "data/corpus/sources/nz/regulation/2026-07-19-rulespec-nz-pco-r2026-12-22-publisher-spans/secondary-legislation/pco-drafted/2018/173/secondary-legislation_pco-drafted_2018_173_en_2018-11-30.xml", "sha256": "fcb1d4c94af1af57ea31b384da955fde9778977d064b0602dba5f3ca71deaee5", "size": 26190}
+  ]
+}
