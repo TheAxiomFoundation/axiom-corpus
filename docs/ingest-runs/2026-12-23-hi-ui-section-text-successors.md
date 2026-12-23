@@ -41,9 +41,9 @@ The list of sections that a row refers to is read from its heading, text and not
 74 rows. 71 of them lose section numbers that were read from the history. 235-20.5, 383-68 and
 383-122 gain one that their text names.
 
-A row may only regain what its page prints. The script compares the old and the new row line by line
-and stops at a loss: every word stays in its field, paragraph and place, and the new row has every
-"and", bracket and section sign that the old one had.
+130 rows change only in these ways. The script holds one hash of all their results, so any other
+heading, text, status, reference, history or note stops the build, and so does a row more or less. It
+doesn't judge what those rows may differ in. The tests do that, on the stored rows.
 
 ## Hawaii: rows that change in another way
 
@@ -75,7 +75,8 @@ page lists by itself, is covered by the row of 235-56, whose page prints "§§23
 
 The South Carolina reader took the word "repealed" from the heading or the first three lines of a
 section's text, as the Hawaii reader once did. A status now comes from the heading, or from a text
-that is nothing but the notice. Two sections were stored as repealed, and their pages print law:
+that is nothing but the notice: "Repealed, June 30, 2023." or "Repealed by 2016 Act No. 270, SECTION
+7.", also above history or an editor's note. Two sections were stored as repealed, and their pages print law:
 
 | Section | What the page prints |
 | --- | --- |
@@ -118,7 +119,19 @@ python -m scripts.repro.hi_sc_section_text_successors --scope us-sc/<predecessor
 
 ## Checks
 
-`tests/test_hi_sc_section_text_successors.py` compares every old and new row, field by field, and tries
-the script's comparison on rows that lose or move something. It also finds every stored heading, line
-of text, history line and note on the saved page, in order and character for character apart from runs
-of blanks, with an HTML reader of its own.
+`tests/test_hi_sc_section_text_successors.py` reads the stored rows:
+
+- It compares every old and new row, field by field. In a Hawaii row every line keeps its words, with
+  each blank between two letters or digits. No "and" after a comma, bracket, section sign or dash that
+  the old row had is gone. Ten sections lose blanks beside a mark, as in "section ." or "member ' s",
+  and the test names them.
+- The history that left a text is a session-law citation, such as "[L 1957, c 1, §1]".
+- It counts what the list above says came back.
+- It looks for every stored heading, line, history line and note on the saved page with an HTML reader
+  of its own: below the line before it, and for South Carolina inside the section. Runs of blanks count
+  as one, and a table row's cells are stored with a bar between them. It covers
+  the three scopes of this note and the chapter 59-2 scope of the first one. Six rows of chapter 12-6 are left out: they combine the page with 2026 Act 110,
+  and they are the predecessor's own.
+
+Other tests build a small scope from a sample page. They change a word, a blank, the heading, the
+history or a note of the page, one at a time, and the build stops each time.

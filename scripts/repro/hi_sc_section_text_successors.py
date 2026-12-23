@@ -13,9 +13,10 @@ the printed ones, and a section's text ends where the next heading or the site's
 starts. The script reads each predecessor's saved pages again with today's readers.
 
 ``SCOPES`` declares each row that changes, with the fields that differ and a hash of the
-result. Any other Hawaii row may only regain what the older reader dropped or changed:
-every word stays, in its field, paragraph and place. Session-law history alone moves, from
-the end of the first paragraph into the source history. Anything else stops the build.
+result. The other Hawaii rows that change regain words and marks that their pages print and
+the older reader dropped or changed. One hash stands for all their results. Any other row,
+field or result stops the build. What those results may differ in is for the tests to show:
+they compare each row with the old one and with its page.
 
 A successor keeps its predecessor's rows, their order and the path of each source file
 below the scope. Only the scope's version, and the ids made from it, change with it. The
@@ -28,7 +29,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import shutil
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
@@ -40,10 +40,7 @@ from axiom_corpus.corpus.corpus_locks import LockEntry, parse_lock
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
-from axiom_corpus.corpus.state_adapters.hawaii import (
-    _extract_references,
-    extract_hawaii_revised_statutes,
-)
+from axiom_corpus.corpus.state_adapters.hawaii import extract_hawaii_revised_statutes
 from axiom_corpus.corpus.state_adapters.south_carolina import extract_south_carolina_code
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -125,8 +122,9 @@ class Scope:
     changes: Mapping[str, Change]
     # Sections that the pages give and the scope leaves out.
     left_out: frozenset[str] = field(default_factory=frozenset)
-    # Whether other rows may regain the words and marks that their pages print.
-    printed: bool = False
+    # Other rows regain the words and marks that their pages print. The hash of what they give
+    # today, from ``printed_digest``, so that a row more, a row less or another text is refused.
+    printed: str | None = None
     revision: str = REVISION
 
 
@@ -179,7 +177,11 @@ _HI_383_CHANGES = {
 # the reader kept the printed text. No release selects those two, and they can't be built here.
 SCOPES: dict[tuple[str, str], Scope] = {
     ("us-hi", f"{HI_235}-r2026-12-20-ui-hhapi-consolidated"): Scope(
-        (HI_235, HI_383), {**_HI_235_CHANGES, **_HI_383_CHANGES}, _HI_235_LEFT_OUT, printed=True
+        (HI_235, HI_383),
+        {**_HI_235_CHANGES, **_HI_383_CHANGES},
+        _HI_235_LEFT_OUT,
+        # 130 rows.
+        printed="04cb88b7df8ab8b6a9fdf3dcd3a595c3201031dcf8b9bbb8e98924c7534658a3",
     ),
     # A text that changes is the last on its page. It went on into the site's footer.
     ("us-sc", SC_12_6): Scope(
@@ -368,69 +370,10 @@ def result_digest(row: Mapping[str, Any]) -> str:
     return hashlib.sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
 
 
-# A line in pieces: each mark that the older reader could change, and everything else.
-_PIECE_RE = re.compile(
-    r"(?P<joint>, and )|(?P<signs>\u00a7\u00a7)|(?P<opened>\[)|(?P<closed>\])"
-    r"|(?P<dash>[\u2010-\u2015\u2212])|(?P<apart>(?<=\d)\s+(?=\d))|(?P<blank>\s+)|\d+|."
-)
-# What it could make of each: no "and" after a comma, no bracket, one section sign, a hyphen
-# for a dash. A blank inside "1 1/2" has to stay.
-_OLDER_FORMS = {
-    "joint": r",\s*(?:and)?",
-    "signs": r"\u00a7\s*\u00a7?",
-    "opened": r"\[?",
-    "closed": r"\]?",
-    "dash": "(?:-|{})",
-    "apart": r"\s",
-    "blank": "",
-}
-
-
-def _can_come_from(stored: str, printed: str) -> bool:
-    """Whether the older reader could make the stored line from the printed one.
-
-    It also put a blank wherever the page's markup divides a line.
-    """
-    pattern = "".join(
-        _OLDER_FORMS.get(piece.lastgroup or "", "{}").format(re.escape(piece[0])) + r"\s*"
-        for piece in _PIECE_RE.finditer(printed)
-    )
-    return stored == printed or re.fullmatch(pattern, stored) is not None
-
-
-def _printed_parts(row: Mapping[str, Any]) -> tuple[str, list[str], list[str], list[str]]:
-    """A row's heading, paragraphs, history and notes."""
-    metadata = row.get("metadata") or {}
-    history, notes = (list(metadata.get(f"source_{key}") or []) for key in ("history", "notes"))
-    return row.get("heading") or "", (row.get("body") or "").splitlines(), history, notes
-
-
-def only_regains(stored: Mapping[str, Any], again: Mapping[str, Any]) -> bool:
-    """Whether a Hawaii row only gets back what the older reader took from its page."""
-    heading, body, history, notes = _printed_parts(stored)
-    new_heading, new_body, new_history, new_notes = _printed_parts(again)
-    text = "\n".join([new_heading, again.get("body") or "", *new_notes])
-    if list((again.get("metadata") or {}).get("references_to") or []) != _extract_references(text):
-        return False
-    # History that closed the first paragraph was stored as law.
-    moved = new_history[: max(0, len(new_history) - len(history))]
-    if moved:
-        if not new_body or not all(re.fullmatch(r"\[L [^\[\]]+\]\.?", line) for line in moved):
-            return False
-        new_body = [" ".join([new_body[0], *moved]), *new_body[1:]]
-        new_history = new_history[len(moved) :]
-    if body:
-        # A heading's period opened the text where it stands outside the bold type.
-        body = [re.sub(r"^\.\s", "", body[0]), *body[1:]]
-    return all(
-        len(old) == len(new) and all(_can_come_from(*lines) for lines in zip(old, new, strict=True))
-        for old, new in (
-            ([heading], [new_heading]),
-            (body, new_body),
-            (history, new_history),
-            (notes, new_notes),
-        )
-    )
+def printed_digest(rows: Mapping[str, Mapping[str, Any]], paths: Iterable[str]) -> str:
+    """One hash for the results of several rows, by citation path."""
+    results = {path: result_digest(rows[path]) for path in paths}
+    return hashlib.sha256(json.dumps(results, sort_keys=True).encode()).hexdigest()
 
 
 def _moved_id(stored: str, path: str, old: str, new: str) -> str:
@@ -496,17 +439,24 @@ def build(
     )
     _require(set(scope.changes) <= set(by_path), "a declared row isn't in the scope")
     changes = {path: change.fields for path, change in scope.changes.items()}
-    if scope.printed:
-        changes |= {
+    regained = {}
+    if scope.printed is not None:
+        regained = {
             path: found
             for path, row in by_path.items()
             if path not in changes
-            and (found := differences(row, again[path])) <= _PRINTED
-            and found
-            and only_regains(row, again[path])
+            and (found := differences(row, again[path]))
+            and found <= _PRINTED
         }
+        changes |= regained
     undeclared = _undeclared(by_path, again, changes)
     _require(not undeclared, f"rows differ from what is declared: {undeclared}")
+    if scope.printed is not None:
+        found_digest = printed_digest(again, regained)
+        _require(
+            found_digest == scope.printed,
+            f"{len(regained)} rows that regain printed text have another result: {found_digest}",
+        )
     others = {
         path: found
         for path, change in scope.changes.items()

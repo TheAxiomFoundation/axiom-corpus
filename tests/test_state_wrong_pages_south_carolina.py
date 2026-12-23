@@ -553,6 +553,40 @@ def test_division_label_is_not_the_chapters(tmp_path, heading):
         ("Old credits.<br />Repealed by 2016 Act No. 270, SECTION 7.<br />", "repealed"),
         ("Repealed by 2016 Act No. 270, SECTION 7, eff June 30, 2023.<br />", "repealed"),
         ("Reserved.<br />", "reserved"),
+        ("Repealed, June 30, 2023.<br />", "repealed"),
+        ("REPEALED January 1, 2020.<br />", "repealed"),
+        ("Credits.<br />[Repealed effective July 1, 2016.]<br />", "repealed"),
+        ("Credits.<br />Reserved for future use.<br />", "reserved"),
+        ("Repealed by 2016 Act No. 270 (S.667), SECTIONS 7 and 8.<br />", "repealed"),
+        # Over two lines, and above history or an editor's note.
+        ("Repealed by 2016 Act No. 270,<br />SECTION 7.<br />", "repealed"),
+        ("Credits.<br />Repealed by 2016 Act No. 270,<br />SECTION 7.<br />", "repealed"),
+        (
+            "Repealed.<br />Editor's Note<br />Former Section 12-6-10 was titled Old credits.<br />",
+            "repealed",
+        ),
+        (
+            "Repealed by 2016 Act No. 270, SECTION 7.<br />HISTORY: 1995 Act No. 76.<br />"
+            "Editor's Note<br />The former section was titled Old credits.<br />",
+            "repealed",
+        ),
+        # Law that opens with the words of a notice.
+        (
+            "Credits.<br />Reserved for future use are funds collected under this section.<br />",
+            None,
+        ),
+        (
+            "Credits.<br />Repealed by the federal act, the former tax shall be refunded.<br />",
+            None,
+        ),
+        (
+            "Credits.<br />Repealed, June 30, 2023, the former tax shall be refunded.<br />",
+            None,
+        ),
+        ("Credits.<br />Repealed.<br />A credit is allowed.<br />", None),
+        ("Credits.<br />Reserved powers.<br />", None),
+        ("Credits.<br />Repealed by 2016 Act No. 270, section headings.<br />", None),
+        ("Repealed by 1988 Act No. 658, Part II, SECTION 8A.<br />", "repealed"),
         # 41-27-640, 12-6-515 and forms like them print law that is in force.
         (
             "Extension of coverage mandated by P.L. 94-566.<br />Any extension shall be continued "

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any
@@ -54,6 +56,38 @@ TWO_VERSIONS = {
         "am L 1965, c 96, \u00a769; HRS \u00a7383-38; am L 1971, c 179, \u00a71; am L 1977, c 48, \u00a71; "
         "gen ch 1985; am L 1997, c 22, \u00a71; am L 2002, c 3, \u00a71; am L 2013, c 15, \u00a71]"
     ),
+}
+
+
+# What stands in brackets below a Hawaii section: "[L 1957, c 1, \u00a71; am L Sp 1959, c 2, pt of \u00a73]".
+SESSION_LAWS = re.compile(r"\[L (?:Sp )?\d{4}, c \d+,? (?:\u00a7|pt )[^\[\]]+\]")
+# How many blanks beside a mark each section loses.
+BLANKS_GONE = Counter(
+    {
+        "235-2.4": 1,
+        "235-12.5": 1,
+        "235-17": 3,
+        "235-51.5": 2,
+        "235-55.75": 3,
+        "235-99": 1,
+        "235-110.9": 4,
+        "383-29.9": 1,
+        "383-73": 1,
+        "383-131": 2,
+    }
+)
+# Made of the page and of 2026 Act 110. Their rows are the predecessor's own.
+FROM_ACT_110 = ("12-6-50", "12-6-510", "12-6-1140", "12-6-1720", "12-6-3632", "12-6-4910")
+
+# The notes below the later version of each.
+LATER_NOTES: dict[str, list[str]] = {
+    "383-36": [],
+    "383-38": [
+        "Cross References",
+        "Appeals and hearings, see chapter 91.",
+        "Case Notes",
+        "Requirement concerning place of filing is jurisdictional. 67 H. 39, 675 P.2d 777 (1984).",
+    ],
 }
 
 
@@ -171,55 +205,86 @@ def _parts(row: dict[str, Any]) -> tuple[str, list[str], list[str], list[str]]:
     return row.get("heading") or "", (row.get("body") or "").splitlines(), history, notes
 
 
-def _words(line: str) -> str:
-    """A line without blanks and without each mark that the older reader changed."""
+def _marks_out(line: str) -> str:
+    """A line without each mark that the older reader changed."""
     line = line.replace(", and ", ", ").replace("\u00a7\u00a7", "\u00a7")
-    return re.sub(r"[\s\[\]]", "", re.sub("[\u2010-\u2015\u2212]", "-", line))
+    return re.sub(r"[\[\]]", "", re.sub("[\u2010-\u2015\u2212]", "-", line))
 
 
-def _assert_only_regained(section: str, before: list[str], after: list[str]) -> None:
-    """The same lines with the same words, and no mark that the older row had is gone."""
+def _words(line: str) -> str:
+    """The same line with each blank between two letters or digits, and without the others."""
+    return re.sub(r"(?<!\w)\s+|\s+(?!\w)", "", " ".join(_marks_out(line).split()))
+
+
+def _assert_only_regained(section: str, before: list[str], after: list[str]) -> int:
+    """The same lines with the same words, and no mark that the older row had is gone.
+
+    Returns how many blanks beside a mark are gone.
+    """
     assert [_words(line) for line in after] == [_words(line) for line in before], section
+    gone = 0
     for old, new in zip(before, after, strict=True):
         for mark in (", and ", "[", "]", "\u00a7", "\u2013", "\u2014"):
             assert new.count(mark) >= old.count(mark), (section, mark, new[:80])
-        apart = r"(?<=\d)\s+(?=\d)"
-        assert len(re.findall(apart, new)) == len(re.findall(apart, old)), (section, new[:80])
+        blanks = [len(re.findall(r"\s+", _marks_out(line).strip())) for line in (old, new)]
+        assert blanks[0] >= blanks[1], (section, new[:80])
+        gone += blanks[0] - blanks[1]
+    return gone
+
+
+Lines = tuple[list[str], list[str]]
+
+
+def _side_by_side(
+    section: str, before: dict[str, Any], after: dict[str, Any]
+) -> tuple[dict[str, Lines], str | None]:
+    """The old and the new lines of each field, and the history that was stored as law.
+
+    That history stands in the new row's text here, where the old row had it.
+    """
+    heading, body, history, notes = _parts(before)
+    new_heading, new_body, new_history, new_notes = _parts(after)
+    if section in TWO_VERSIONS:
+        # The later version has a heading of its own. Its history and the notes go with it.
+        (later,) = (i for i, line in enumerate(body) if line.startswith(f"\u00a7{section} "))
+        assert len(history) == 1 and notes == LATER_NOTES[section]
+        body, history, notes = body[:later], [], []
+        assert new_history == [TWO_VERSIONS[section]]
+        assert new_body[0].startswith("[Section effective until March 31, 2027.")
+    elif section == "235-105":
+        # The page prints the heading in two bold runs. The second one opened the text.
+        heading += " by responsible persons"
+        assert body[0].startswith("by responsible persons. The penalties")
+        body = [body[0].removeprefix("by responsible persons. ")]
+    elif section == "383-73":
+        # The heading's period stands outside the bold type.
+        body = [body[0].removeprefix(". "), *body[1:]]
+    moved = new_history[: len(new_history) - len(history)]
+    if moved:
+        # History closed the first paragraph, or 383-38's last one, and was stored as law.
+        assert len(moved) == 1 and SESSION_LAWS.fullmatch(moved[0]), section
+        closed = len(new_body) - 1 if section == "383-38" else 0
+        new_body = [
+            f"{line} {moved[0]}" if index == closed else line for index, line in enumerate(new_body)
+        ]
+    fields = {
+        "heading": ([heading], [new_heading]),
+        "text": (body, new_body),
+        "history": (history, new_history[len(moved) :]),
+        "notes": (notes, new_notes),
+    }
+    return fields, moved[0] if moved else None
 
 
 def test_a_hawaii_row_only_regains_what_the_older_reader_changed() -> None:
     changed = with_history = 0
+    blanks_gone: Counter[str] = Counter()
     for section, before, after in _hawaii():
         changed += before != after
-        heading, body, history, notes = _parts(before)
-        new_heading, new_body, new_history, new_notes = _parts(after)
-        if section in TWO_VERSIONS:
-            # The later version has a heading of its own. Its history and the notes go with it.
-            (later,) = (i for i, line in enumerate(body) if line.startswith(f"\u00a7{section} "))
-            body, history, notes = body[:later], [], []
-            assert new_history == [TWO_VERSIONS[section]]
-            assert new_body[0].startswith("[Section effective until March 31, 2027.")
-        elif section == "235-105":
-            # The page prints the heading in two bold runs. The second one opened the text.
-            heading += " by responsible persons"
-            assert body[0].startswith("by responsible persons. The penalties")
-            body = [body[0].removeprefix("by responsible persons. ")]
-        elif section == "383-73":
-            # The heading's period stands outside the bold type.
-            body = [body[0].removeprefix(". "), *body[1:]]
-        moved = new_history[: len(new_history) - len(history)]
-        if moved:
-            # History closed the first paragraph and was stored as law.
-            with_history += 1
-            assert len(moved) == 1 and re.fullmatch(r"\[L [^\[\]]+\]", moved[0]), section
-            closed = len(new_body) - 1 if section == "383-38" else 0
-            new_body = [
-                f"{line} {moved[0]}" if index == closed else line
-                for index, line in enumerate(new_body)
-            ]
-        _assert_only_regained(section, [heading, *body], [new_heading, *new_body])
-        _assert_only_regained(section, history, new_history[len(moved) :])
-        _assert_only_regained(section, notes, new_notes)
+        fields, moved = _side_by_side(section, before, after)
+        with_history += moved is not None
+        for old, new in fields.values():
+            blanks_gone[section] += _assert_only_regained(section, old, new)
         own = {"heading", "body", "metadata"}
         assert {k: v for k, v in after.items() if k not in own} == {
             k: v for k, v in before.items() if k not in own
@@ -229,6 +294,44 @@ def test_a_hawaii_row_only_regains_what_the_older_reader_changed() -> None:
             k: v for k, v in before["metadata"].items() if k not in taken
         }
     assert (changed, with_history) == (138, 89)
+    # The markup's blanks, as in "the individual ' s share" and "section ."
+    assert +blanks_gone == BLANKS_GONE
+
+
+def test_the_run_note_counts_what_came_back() -> None:
+    """The figures in docs/ingest-runs/2026-12-23-hi-ui-section-text-successors.md."""
+    back: dict[str, Counter[str]] = {}
+    for section, before, after in _hawaii():
+        fields, moved = _side_by_side(section, before, after)
+        # Which marks the history that stood in the law had lost there.
+        in_law = fields["text"][0]
+        lost = moved is not None and not any(moved in line for line in in_law)
+        for field, lines in fields.items():
+            old, new = ("\n".join(side) for side in lines)
+            for name, mark in (("and", ", and "), ("[", "["), ("section sign", "\u00a7")):
+                count = new.count(mark) - old.count(mark)
+                if field == "text" and lost and moved is not None and mark != "\u00a7":
+                    count -= moved.count(mark)
+                if count:
+                    back.setdefault(f"{field}: {name}", Counter())[section] += count
+    ands, headings = back.pop("text: and"), back.pop("heading: and")
+    assert (ands.total(), len(ands)) == (95, 66)
+    assert (headings.total(), len(headings)) == (7, 7)
+    assert {name: dict(count) for name, count in back.items()} == {
+        "text: [": dict.fromkeys(
+            ("235-17", "235-55.75", "235-110.8", "235-110.91", "383-36", "383-38", "383-79"), 1
+        ),
+        "text: section sign": {"383-74": 1, "383-104": 1},
+        "history: and": {"235-56": 1},
+        "history: section sign": {"235-2": 1, "235-110.4": 1},
+    }
+    spaced = {
+        section
+        for section, before, after in _hawaii()
+        for old, new in [_side_by_side(section, before, after)[0]["notes"]]
+        if [_marks_out(line) for line in old] != [_marks_out(line) for line in new]
+    }
+    assert spaced == {"235-2.4", "235-12.5", "235-55.75", "235-110.9"}
 
 
 def test_a_hawaii_row_refers_to_the_sections_that_its_text_names() -> None:
@@ -342,33 +445,100 @@ def test_the_statuses_are_those_of_the_publishers_contents_pages() -> None:
         if after["metadata"].get("status")
     }
     assert stored == listed
-    assert len(stored) == 34 + 4
+    assert Counter((section.split("-")[0], status) for section, status in stored.items()) == {
+        ("235", "repealed"): 34,
+        ("383", "repealed"): 3,
+        ("383", "renumbered"): 1,
+    }
 
 
-@pytest.mark.parametrize(("jurisdiction", "old"), [("us-hi", HI_235_383), ("us-sc", SC_41)])
-def test_every_stored_line_is_on_its_page_as_printed(jurisdiction: str, old: str) -> None:
+def _own_text(page: str, jurisdiction: str, section: str) -> str:
+    """The part of a page that holds a section, up to the next one's heading."""
+    if jurisdiction == "us-hi":
+        return page
+    heading = re.search(rf"SECTION {re.escape(section)}\. ", page)
+    assert heading, section
+    following = re.compile(r"SECTION \d+-\d+[A-Z]?-\d+\. ").search(page, heading.end())
+    return page[heading.start() : following.start() if following else len(page)]
+
+
+def _lines_missing(row: dict[str, Any], text: str) -> list[str]:
+    """The row's lines that the text doesn't print below the line before them.
+
+    A page prints the heading, the law, its history and the notes in this order. South
+    Carolina's body holds all but the heading, so there the other two are looked for in it.
+    """
+    heading, body, history, notes = _parts(row)
+    own_history = row["citation_path"].startswith("us-hi/")
+    missing = [] if own_history else [line for line in [*history, *notes] if line not in body]
+    place = 0
+    for line in filter(None, [heading, *body, *(history + notes if own_history else [])]):
+        # The cells of a table's row are stored with a bar between them.
+        shown = line.replace(" | ", " ")
+        found = text.find(shown, place)
+        if found < 0:
+            missing.append(line)
+        else:
+            place = found + len(shown)
+    return missing
+
+
+@pytest.mark.parametrize(
+    ("jurisdiction", "version", "count"),
+    [
+        ("us-hi", HI_235_383 + SUFFIX, 276),
+        ("us-sc", SC_41 + SUFFIX, 110),
+        ("us-sc", SC_12_6 + STATUS_SUFFIX, 157),
+        ("us-sc", SC_59_2 + SUFFIX, 17),
+    ],
+)
+def test_every_stored_line_is_on_its_page_as_printed(
+    jurisdiction: str, version: str, count: int
+) -> None:
     pages: dict[str, str] = {}
-    lines = 0
-    for row in _rows(jurisdiction, old + SUFFIX):
-        if row["kind"] != "section":
+    missing = {}
+    from_act = []
+    rows = [row for row in _rows(jurisdiction, version) if row["kind"] == "section"]
+    for row in rows:
+        source, section = row["source_path"], row["citation_path"].rsplit("/", 1)[1]
+        if "session_law_overlay" in row["metadata"]:
+            from_act.append(section)
             continue
-        source = row["source_path"]
         if source not in pages:
             pages[source] = _Shown((CORPUS / source).read_bytes()).text
-        # South Carolina's body holds the history and the notes as well, so each part is
-        # looked for from the heading on.
-        start = pages[source].find(row.get("heading") or "")
-        heading, body, history, notes = _parts(row)
-        for part in ([heading, *body], history, notes):
-            place = start
-            for line in filter(None, part):
-                place = pages[source].find(line, place)
-                assert place >= 0, (row["citation_path"], line[:160])
-                lines += 1
-    assert lines > 400
+        if lines := _lines_missing(row, _own_text(pages[source], jurisdiction, section)):
+            missing[section] = lines
+    assert not missing
+    assert len(rows) == count
+    assert sorted(from_act) == sorted(FROM_ACT_110 if version.startswith(SC_12_6) else ())
 
 
-def _example(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stored: dict[str, Any]) -> Path:
+def test_the_page_check_wants_each_line_once_and_in_order() -> None:
+    page = "\u00a71-1 Heading. Law. More law. [L 1957, c 1, \u00a71] Note."
+    row = {
+        "citation_path": "us-hi/statute/1-1",
+        "heading": "Heading",
+        "body": "Law.\nMore law.",
+        "metadata": {"source_history": ["[L 1957, c 1, \u00a71]"], "source_notes": ["Note."]},
+    }
+    assert _lines_missing(row, page) == []
+    for body, metadata, lines in (
+        ("Law.\nLaw.", {}, ["Law."]),
+        ("More law.\nLaw.", {}, ["Law."]),
+        ("Law.\nNote.", {}, ["[L 1957, c 1, \u00a71]", "Note."]),
+        ("Law.\nMorelaw.", {}, ["Morelaw."]),
+        ("Law.", {"source_history": ["Note."], "source_notes": ["More law."]}, ["More law."]),
+    ):
+        other = {**row, "body": body, "metadata": {**row["metadata"], **metadata}}
+        assert _lines_missing(other, page) == lines
+
+
+def _example(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    stored: dict[str, Any],
+    page: str = hi.SAMPLE_SECTION_HTML,
+) -> Path:
     """A locked Hawaii scope whose row for 235-55.75 was stored with ``stored``."""
     old = "v1-us-hi-volume-04-chapter-235"
     base = tmp_path / "data/corpus"
@@ -381,7 +551,7 @@ def _example(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stored: dict[str, 
             "hawaii-hrs-volume-directory-html/volume-04.html": hi.SAMPLE_VOLUME_HTML,
             f"hawaii-hrs-chapter-directory-html/{folder}.html": hi.SAMPLE_CHAPTER_DIRECTORY_HTML,
             f"hawaii-hrs-chapter-index-html/{folder}.html": hi.SAMPLE_CHAPTER_INDEX_HTML,
-            f"hawaii-hrs-section-html/{folder}/HRS_0235-0055_0007_0005.htm": hi.SAMPLE_SECTION_HTML,
+            f"hawaii-hrs-section-html/{folder}/HRS_0235-0055_0007_0005.htm": page,
         },
     )
     options = {"version": "v1", "only_title": "04", "only_chapter": "235"}
@@ -499,110 +669,107 @@ def test_changed_page_and_unlisted_section_stop_the_build(
         _build(repo)
 
 
-PRINTED: dict[str, Any] = {
-    "heading": "Wages, tips, and fees",
-    "body": (
-        "[Effective until 2027.] Wages, tips, and fees under \u00a7\u00a7235-1 and 235-2 "
-        "are taxed at 1 1/2 per cent.\nThe second paragraph\u2014the last one."
-    ),
-    "metadata": {
-        "references_to": ["us-hi/statute/235-1", "us-hi/statute/235-3"],
-        "source_history": ["[L 1957, c 1, \u00a71]"],
-        "source_notes": ["Case Notes", "See section 235-3, and chapter 9."],
-    },
-}
+ROW = "us-hi/statute/235-55.75"
+# The hash of what the sample page gives, taken from the page and not from the script.
+SAMPLE_RESULT = "13bcde5cb64a9ba9d3d143fb8d30fa045c398015abfc8ed86b7c165df122e355"
 
 
-def _with(row: dict[str, Any], **changes: Any) -> dict[str, Any]:
-    own = {key: value for key, value in changes.items() if key in ("heading", "body")}
-    rest = {key: value for key, value in changes.items() if key not in own}
-    return {**row, **own, "metadata": {**row["metadata"], **rest}}
+def _hash(value: Any) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
 
 
-def test_a_row_can_be_what_the_older_reader_made_of_its_page() -> None:
-    older = _with(
-        PRINTED,
-        heading="Wages, tips, fees",
-        body=(
-            "Effective until 2027. Wages, tips, fees under \u00a7235-1 and 235-2 are ta xed at "
-            "1 1/2 per cent. L 1957, c 1, \u00a7 1\nThe second paragraph-the last one."
-        ),
-        source_history=[],
-        source_notes=["Case Notes", "See section 235-3, chapter 9."],
-        references_to=["us-hi/statute/235-1"],
-    )
-    assert successors.only_regains(PRINTED, PRINTED)
-    assert successors.only_regains(older, PRINTED)
-    assert not successors.only_regains(PRINTED, older)
-
-
-FIRST, SECOND = PRINTED["body"].splitlines()
-
-
-@pytest.mark.parametrize(
-    "loss",
-    [
-        {"heading": "Wages, tips, fees"},
-        {"heading": "Wages, tips, and"},
-        {"body": PRINTED["body"].replace("tips, and", "tips,")},
-        {"body": PRINTED["body"].replace("[", "").replace("]", "")},
-        {"body": PRINTED["body"].replace("\u00a7\u00a7", "\u00a7")},
-        {"body": PRINTED["body"].replace("1 1/2", "11/2")},
-        {"body": PRINTED["body"].replace("\u2014", "-")},
-        {"body": PRINTED["body"].replace("taxed", "exempt")},
-        {"body": f"{FIRST} {SECOND}"},
-        {"body": FIRST},
-        {"body": FIRST, "source_history": [SECOND, "[L 1957, c 1, \u00a71]"]},
-        {"body": FIRST, "source_history": ["[L 1957, c 1, \u00a71]", SECOND]},
-        {"body": FIRST, "source_notes": [SECOND, *PRINTED["metadata"]["source_notes"]]},
-        {"body": None, "source_history": [FIRST, SECOND, "[L 1957, c 1, \u00a71]"]},
-        {"body": SECOND, "heading": f"{PRINTED['heading']} {FIRST}"},
-        {"body": f"{PRINTED['body']}\nCase Notes", "source_notes": ["See section 235-3."]},
-        {"source_history": []},
-        {"source_notes": []},
-        {"references_to": ["us-hi/statute/99-99"]},
-        {"references_to": []},
-    ],
-)
-def test_a_row_can_lose_and_move_nothing(loss: dict[str, Any]) -> None:
-    assert not successors.only_regains(PRINTED, _with(PRINTED, **loss))
-
-
-@pytest.mark.parametrize(
-    ("body", "builds"),
-    [
-        ("(a) Each qualifying individual taxpayer may claim a refundable earned income tax ", True),
-        (
-            "(a) Each qualifying  individual taxpayer may claim a refundable earned income tax ",
-            True,
-        ),
-        ("(a) Each qualifying individual taxpayer may claim a refundable income tax ", False),
-        (
-            "(a) Each qualifying individual taxpayer [may] claim a refundable earned income tax ",
-            False,
-        ),
-        (
-            "(a) Each qualifying individual taxpayer may claim a refundable Earned income tax ",
-            False,
-        ),
-    ],
-)
-def test_a_row_may_regain_marks_and_never_words(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, body: str, builds: bool
-) -> None:
-    rest = "credit under section 235-93.\n(b) The credit shall be claimed against net income tax liability."
-    repo = _example(tmp_path, monkeypatch, {"body": body + rest})
+def _build_with_regained_rows(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    stored: dict[str, Any],
+    page: str = hi.SAMPLE_SECTION_HTML,
+    printed: str = _hash({ROW: SAMPLE_RESULT}),
+) -> tuple[Path, dict[str, Any]]:
+    """Build the example with no declared row, and with a hash for the rows that regain text."""
+    repo = _example(tmp_path, monkeypatch, stored, page)
     key = ("us-hi", "v1-us-hi-volume-04-chapter-235")
-    monkeypatch.setitem(
-        successors.SCOPES, key, successors.Scope(successors.SCOPES[key].pages, {}, printed=True)
+    pages = successors.SCOPES[key].pages
+    monkeypatch.setitem(successors.SCOPES, key, successors.Scope(pages, {}, printed=printed))
+    return repo, _build(repo)
+
+
+# Stored without the word "refundable", and with a blank that the page doesn't have.
+OLDER = "(a) Each qualifying  individual taxpayer may claim a earned income tax credit"
+
+
+def test_a_row_regains_what_its_page_prints(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo, report = _build_with_regained_rows(tmp_path, monkeypatch, {"body": OLDER})
+    assert report["changed"] == {ROW: ["body"]}
+    row = json.loads(
+        (repo / f"data/corpus/provisions/{report['scope']}.jsonl")
+        .read_text("utf-8")
+        .splitlines()[2]
     )
-    if not builds:
-        with pytest.raises(ValueError, match=r"235-55.75': \['body'\]"):
-            _build(repo)
-        return
-    assert _build(repo)["scope"] == f"us-hi/statute/{key[1]}{SUFFIX}"
-    path = repo / f"data/corpus/provisions/us-hi/statute/{key[1]}{SUFFIX}.jsonl"
-    row = json.loads(path.read_text(encoding="utf-8").splitlines()[2])
+    assert _hash([row["heading"], row["body"], row["metadata"]]) == SAMPLE_RESULT
     assert row["body"].startswith(
         "(a) Each qualifying individual taxpayer may claim a refundable earned income tax credit"
     )
+
+
+@pytest.mark.parametrize(
+    ("printed", "now"),
+    [
+        ("individual taxpayer", "individualtaxpayer"),
+        ("individual taxpayer", "taxpayer"),
+        ("may claim", "shall claim"),
+        ("(b) The credit", "[L means liability.] (b) The credit"),
+        ("Refundable earned", "Earned"),
+        ("c 163, &sect;5", "c 163, &sect;6"),
+        ("see section 235-55.75", "see section 235-1"),
+    ],
+)
+def test_a_page_that_gives_another_text_stops_the_build(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, printed: str, now: str
+) -> None:
+    page = hi.SAMPLE_SECTION_HTML.replace(printed, now)
+    assert page != hi.SAMPLE_SECTION_HTML
+    with pytest.raises(ValueError, match="1 rows that regain printed text have another result"):
+        _build_with_regained_rows(tmp_path, monkeypatch, {"body": OLDER}, page)
+
+
+def test_a_row_more_or_less_stops_the_build(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with pytest.raises(ValueError, match="0 rows that regain printed text have another result"):
+        _build_with_regained_rows(tmp_path / "less", monkeypatch, {})
+    with pytest.raises(ValueError, match="1 rows that regain printed text have another result"):
+        _build_with_regained_rows(
+            tmp_path / "more", monkeypatch, {"body": OLDER}, printed=_hash({})
+        )
+    # Only what a page's text gives can be regained.
+    with pytest.raises(ValueError, match="rows differ from what is declared: .*'ordinal'"):
+        _build_with_regained_rows(tmp_path / "other", monkeypatch, {"body": OLDER, "ordinal": 9})
+
+
+def test_the_hash_covers_all_that_a_page_gives() -> None:
+    row: dict[str, Any] = {
+        "heading": "Heading",
+        "body": "Law.",
+        "metadata": {
+            "references_to": ["us-hi/statute/1-2"],
+            "source_history": ["[L 1957, c 1, \u00a71]"],
+            "source_notes": ["Note."],
+            "status": "repealed",
+        },
+    }
+    assert successors.result_digest(row) == _hash(["Heading", "Law.", row["metadata"]])
+    others = [{**row, "heading": "Other"}, {**row, "body": "Law"}, {**row, "metadata": {}}]
+    for name in row["metadata"]:
+        rest = {key: value for key, value in row["metadata"].items() if key != name}
+        others += [{**row, "metadata": rest}, {**row, "metadata": {**rest, name: "other"}}]
+    hashes = {successors.result_digest(value) for value in [row, *others]}
+    assert len(hashes) == 1 + len(others) == 12
+    rows = {"a": row, "b": others[0]}
+    assert successors.printed_digest(rows, ["a"]) == _hash({"a": successors.result_digest(row)})
+    assert successors.printed_digest(rows, "ab") == successors.printed_digest(rows, "ba")
+    # The hash leaves out where a page is stored. The comparison of the fields has it.
+    moved = {**row, "source_path": "another"}
+    assert successors.result_digest(moved) == successors.result_digest(row)
+    assert successors.differences({**row, "source_path": "one"}, moved) == {"source_path"}

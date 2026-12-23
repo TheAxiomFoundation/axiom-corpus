@@ -71,6 +71,19 @@ _CHAPTER_LABEL_RE = re.compile(
     r"(?P<plain_terms>,?\s+(?:by|eff|effective|for future|to|as)\b.*?)?\)?)\.?$",
     re.I,
 )
+# A section's whole text that only says what became of it: "Reserved.", "Repealed, June 30,
+# 2023." or "Repealed by 2016 Act No. 270, SECTION 7." Law can open with the same words.
+_SECTION_NOTICE_RE = re.compile(
+    r"\[? ?(?P<status>Repealed|Reserved)(?:\s+for\s+future\s+use)?"
+    r"(?:[,;]?\s+(?:"
+    r"(?:eff(?:ective|\.)?\s+)?(?:January|February|March|April|May|June|July|August|September"
+    r"|October|November|December)\s+\d{1,2},\s+\d{4}"
+    r"|by\s+\d{4}\s+Act\s+No\.\s*\d+(?:\s*\([^()]*\))?"
+    r"(?:,\s+(?:Part|Pt\.?|Sections?|§§?)\s*(?:\d[0-9A-Z.()-]*|[IVXLC]+\b|[A-Z]\b)"
+    r"(?:(?:,|,?\s+and)\s+\d[0-9A-Z.()-]*)*)*))*"
+    r" ?\]?\.? ?\]?",
+    re.I,
+)
 # The heading of a publisher's note, with or without the note.
 _NOTE_RE = re.compile(r"^(?:Editor|Code Commissioner).s Notes?\b[.:]?(?P<note>.*)$", re.I)
 _COPYRIGHT_RE = re.compile(r"\ball rights reserved\b|^(?:©|copyright\b)", re.I)
@@ -1685,11 +1698,16 @@ def _status(heading: str | None, body_lines: list[str]) -> str | None:
     """Read a section's status from its heading, or from a text that is only a notice.
 
     The law can mention the repeal of another law, or one of its own that is still to come.
+    History and notes stand below the law, so neither is law.
     """
-    law = list(takewhile(lambda line: not _is_history(line), body_lines))
+    law = list(
+        takewhile(lambda line: not _is_history(line) and not _NOTE_RE.match(line), body_lines)
+    )
+    # A section without a heading of its own has the notice, or its first line, in that place.
+    for text in (" ".join(law), " ".join([heading or "", *law]).strip()):
+        if notice := _SECTION_NOTICE_RE.fullmatch(text):
+            return notice["status"].lower()
     label = _CHAPTER_LABEL_RE.search(heading or "")
-    if label is None and len(law) == 1:
-        label, law = _CHAPTER_LABEL_RE.match(law[0]), []
     if label is None:
         return None
     # A section with a date or an act in its label can be in force until then.
