@@ -35,5 +35,14 @@ No rule in rulespec-us cites a row of this manual.
 - The page's pop-up definitions stand inside the sentences, as before.
 - A chapter title that stands directly above the page title is in no row on 26 pages. The reader leaves out a heading
   that another heading follows.
-- `us-nd/manual/2026-09-10-snap-state-manual-completion` (two topics of the new template, in no release) has the same
-  heading gap. One lost heading there is a rule: the 10-day notice when SNAP benefits decrease.
+
+## The two topics of the later scope
+
+`us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text`: 5 documents, built with `--key completion`.
+Its predecessor is in no release.
+
+These pages use the publisher's new template. They print some rules and conditions as a heading directly above another
+heading, and the reader gave such a heading no row. `html_keep_bare_headings` puts it before the body of the next block.
+8 bodies change: the 10-day notice when SNAP benefits decrease (Acting on SNAP Changes), and seven conditions such as "On
+the Last Calendar Day of the Application Month" (Application and Review Processing). Headings and bodies together now hold
+every letter of each page.

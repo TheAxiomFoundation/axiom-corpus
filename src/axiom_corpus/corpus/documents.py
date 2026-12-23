@@ -6223,6 +6223,13 @@ def _extract_html_blocks(
     renumbers every block after it), they drop only whole blocks. They are
     independent of the filter: ``html_keep_navigation_blocks: true`` keeps the
     blocks the filter would drop and still drops the declared ones.
+
+    A heading that another heading follows starts no block, so its text is in no
+    row. ``html_keep_bare_headings: true`` puts such a heading before the body of
+    the next kept block, or after the last body at the end of the page. Blocks keep
+    their numbers. A heading that a row already shows stays out: one that repeats the
+    manifest title, or the page title when that is the heading of the first block. So
+    does one that a manifest declares as navigation.
     """
     config = extraction or {}
     if config.get("segmentation") in {"labeled_sections", "anchor_range"}:
@@ -6248,15 +6255,16 @@ def _extract_html_blocks(
         for node in soup.select(selector):
             node.decompose()
     root = _html_content_root(soup, extraction=extraction)
-    if config.get("html_bare_text") and (
-        config.get("html_text_selector")
-        or config.get("segmentation") in {"labeled_sections", "anchor_range"}
-        or root.select_one("#page_content") is not None
-    ):
-        raise ValueError(
-            "html_bare_text works only with the heading walk, not with html_text_selector, "
-            "labeled_sections, anchor_range or a WebWorks page"
-        )
+    for option in ("html_bare_text", "html_keep_bare_headings"):
+        if config.get(option) and (
+            config.get("html_text_selector")
+            or config.get("segmentation") in {"labeled_sections", "anchor_range"}
+            or root.select_one("#page_content") is not None
+        ):
+            raise ValueError(
+                f"{option} works only with the heading walk, not with html_text_selector, "
+                "labeled_sections, anchor_range or a WebWorks page"
+            )
     title = _document_title(soup) or fallback_title
     if (extraction or {}).get("html_use_manifest_title") and fallback_title:
         # Pages whose <title> and h1 are site chrome (for example a portal name).
@@ -6293,14 +6301,25 @@ def _extract_html_blocks(
     heading_node: Tag | None = None
     parts: list[str] = []
     nodes: list[Tag] = []
+    keep_bare_headings = bool(config.get("html_keep_bare_headings"))
+    bare_headings: list[str] = []
 
     def flush() -> None:
-        nonlocal parts, nodes
-        blocks.add(
-            heading,
-            _join_html_text_parts(parts),
-            declared=declared.drops(heading_node, nodes),
-        )
+        nonlocal parts, nodes, bare_headings
+        drops = declared.drops(heading_node, nodes)
+        if parts:
+            if blocks.add(
+                heading, _join_html_text_parts(parts), declared=drops, before=bare_headings
+            ):
+                bare_headings = []
+        elif (
+            keep_bare_headings
+            and heading_node is not None
+            and not drops
+            and heading != fallback_title
+            and not (heading == title and blocks.has_heading(title))
+        ):
+            bare_headings.append(str(heading))
         parts = []
         nodes = []
 
@@ -6339,6 +6358,7 @@ def _extract_html_blocks(
         parts.append(text)
         nodes.append(node)
     flush()
+    blocks.extend_last(bare_headings)
     if blocks.position and read_text_outside_pre:
         return blocks.kept()
     # The root fallback numbers its one block afresh: the ``pre`` blocks the walk
@@ -6452,30 +6472,51 @@ class _PositionalBlocks:
         self.position = 0
         self._kept: list[_DocumentBlock] = []
 
-    def add(self, heading: str | None, body: str, *, declared: bool = False) -> None:
+    def add(
+        self,
+        heading: str | None,
+        body: str,
+        *,
+        declared: bool = False,
+        before: Sequence[str] = (),
+    ) -> bool:
         """Number a non-empty block; drop it when ``declared`` (the manifest names it
-        navigation, ``_DeclaredNavigation``) or when it is the page's navigation."""
+        navigation, ``_DeclaredNavigation``) or when it is the page's navigation.
+
+        ``before`` holds paragraphs to print above the body of a kept block. Returns
+        whether the block was kept."""
         if not body:
-            return
+            return False
         self.position += 1
         if declared:
-            return
+            return False
         if self.navigation and is_navigation_block(
             body,
             self.navigation,
             heading=heading,
             label=f"{self.label_title} {self.position}",
         ):
-            return
+            return False
         self._kept.append(
             _DocumentBlock(
                 kind="block",
                 ordinal=self.position,
                 heading=heading,
-                body=body,
+                body="\n\n".join([*before, body]),
                 metadata={"source_url": self.source_url},
             )
         )
+        return True
+
+    def has_heading(self, heading: str | None) -> bool:
+        """Whether a kept block has this heading."""
+        return any(block.heading == heading for block in self._kept)
+
+    def extend_last(self, paragraphs: Sequence[str]) -> None:
+        """Print ``paragraphs`` below the body of the last kept block."""
+        if paragraphs and self._kept:
+            last = self._kept[-1]
+            self._kept[-1] = replace(last, body="\n\n".join([str(last.body), *paragraphs]))
 
     def kept(self) -> tuple[_DocumentBlock, ...]:
         return tuple(self._kept)
