@@ -17,7 +17,8 @@ def _bodies(html: str, **extraction: object) -> list[str]:
     return [str(block.body) for block in blocks]
 
 
-# The Missouri Revisor closes a spacer paragraph twice, so the sentence after it has no tag.
+# The Missouri Revisor opens a second paragraph inside a spacer paragraph. The sentence after
+# it has no tag of its own.
 SPACER = (
     '<div class="norm"><p>(1) First.</p><p class="tiny">\u00ad<p>\u00ad</p>For any year, the '
     '<a href="/x">wage base</a> shall not be reduced.</p><p>(2) Second.</p></div>'
@@ -69,6 +70,25 @@ def test_punctuation_alone_makes_no_paragraph():
     assert _bodies(html, html_bare_text=True) == ["One\n\nTwo"]
 
 
-def test_the_option_refuses_a_text_selector():
-    with pytest.raises(ValueError, match="html_bare_text cannot be combined"):
-        _bodies(SPACER, html_bare_text=True, html_text_selector="div.norm")
+def test_a_rule_line_separates_two_runs():
+    html = '<div class="norm">One two.<hr>Three four.</div>'
+    assert _bodies(html, html_bare_text=True) == ["One two.\n\nThree four."]
+
+
+@pytest.mark.parametrize(
+    "extraction",
+    [
+        {"html_text_selector": "div.norm"},
+        {"segmentation": "labeled_sections", "section_heading_pattern": r"^\(\d\)"},
+        {"segmentation": "anchor_range", "anchor_start": "a"},
+    ],
+)
+def test_the_option_is_refused_where_it_would_not_be_read(extraction):
+    with pytest.raises(ValueError, match="html_bare_text works only"):
+        _bodies(SPACER, html_bare_text=True, **extraction)
+
+
+def test_the_option_is_refused_on_a_webworks_page():
+    html = '<div class="norm"><div id="page_content"><p>One</p>Bare text.</div></div>'
+    with pytest.raises(ValueError, match="html_bare_text works only"):
+        _bodies(html, html_bare_text=True)

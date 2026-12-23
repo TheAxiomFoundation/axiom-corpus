@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Rebuild two Missouri statute scopes that lost sentences outside every paragraph tag.
 
-The Missouri Revisor's page closes a spacer paragraph twice before some sentences, so
-these stand directly in the section's ``div``. The official-document reader read text
+The Missouri Revisor's page opens a second paragraph inside a spacer paragraph and prints
+some sentences after it, so these stand directly in the section's ``div``. The official-document reader read text
 tags only and dropped them. ``html_bare_text`` reads them in their place.
 
 Each successor holds the same rows and the same retained pages as its predecessor:
-nothing is downloaded. Only bodies change. Every body is read again from the section's
+nothing is downloaded. Only bodies change, and rows get the ``source_note`` of their
+document in the manifest. Every body is read again from the section's
 own ``div.norm``, so the site menu and the version table that the UI rows carried are
 left out. A line of an old body that is not in the new one must stand outside
 ``div.norm`` on the page, and the new bodies are pinned by hash.
@@ -24,6 +25,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
+import yaml
 from bs4 import BeautifulSoup
 
 from axiom_corpus.corpus.documents import _extract_html_blocks
@@ -36,6 +38,10 @@ PINS = Path(__file__).with_suffix(".sha256.json")
 OLD_VERSIONS = {
     "ui": "2026-12-20-ui-tier1-gaps-statute-mo",
     "chip": "2026-10-06-w6-health-statute-mo",
+}
+MANIFESTS = {
+    "ui": Path("manifests/us-mo-ui-tier1-gaps-statute.yaml"),
+    "chip": Path("manifests/us-mo-health-w6-statute.yaml"),
 }
 
 
@@ -107,11 +113,24 @@ def build(key: str, base: Path = Path("data/corpus")) -> dict[str, str]:
     ensure_corpus_paths([path.absolute() for path in before.values()])
     _require(not after["sources"].exists(), f"{after['sources']} exists")
 
+    documents = yaml.safe_load(MANIFESTS[key].read_text(encoding="utf-8"))["documents"]
+    _require(
+        all(document["extraction"].items() >= EXTRACTION.items() for document in documents),
+        f"{MANIFESTS[key]}: other extraction settings",
+    )
+    notes = {
+        document["source_id"]: document["metadata"]["source_note"]
+        for document in documents
+        if "source_note" in document["metadata"]
+    }
     pins: dict[str, str] = {}
     rows = []
     for line in before["provisions"].read_text(encoding="utf-8").splitlines():
         stored = json.loads(line)
         row = _moved(stored, old, new)
+        note = notes.get(Path(stored["source_path"]).stem)
+        if note:
+            row["metadata"]["source_note"] = note
         if stored["body"] is not None:
             page = (base / stored["source_path"]).read_bytes()
             body = section_body(page, source_url=row["source_url"], title=row["heading"])

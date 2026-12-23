@@ -18,7 +18,7 @@ documents:
     program: Unemployment insurance
     discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
     run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
-    source_note: "The page says that there are multiple enactments of this section; this is one of them."
+    source_note: "The page gives 1 October 2006 as the effective date of this text. The page says that there are multiple enactments of this section; this is one of them."
 - source_id: us-mo-statute-288-288-060
   jurisdiction: us-mo
   document_class: statute
@@ -36,7 +36,7 @@ documents:
     program: Unemployment insurance
     discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
     run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
-    source_note: "The page says that there are multiple enactments of this section; this is one of them."
+    source_note: "The page gives 13 April 2011 as the effective date of this text. The page says that there are multiple enactments of this section; this is one of them."
 - source_id: us-mo-statute-288-288-040-version-2019-08-28
   jurisdiction: us-mo
   document_class: statute
@@ -54,6 +54,7 @@ documents:
     program: Unemployment insurance
     discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
     run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+    source_note: "The page gives 28 August 2019 as the effective date of this text."
 - source_id: us-mo-statute-288-288-030
   jurisdiction: us-mo
   document_class: statute
@@ -71,6 +72,7 @@ documents:
     program: Unemployment insurance
     discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
     run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+    source_note: "The page gives 28 August 2014 as the effective date of this text."
 - source_id: us-mo-statute-288-288-038
   jurisdiction: us-mo
   document_class: statute
@@ -88,6 +90,7 @@ documents:
     program: Unemployment insurance
     discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
     run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+    source_note: "The page gives 1 October 2006 as the effective date of this text."
 - source_id: us-mo-statute-288-288-040
   jurisdiction: us-mo
   document_class: statute
@@ -105,4 +108,4 @@ documents:
     program: Unemployment insurance
     discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
     run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
-    source_note: "The official page prints this section under the heading of another one, '473.047. Certificate of probate or rejection.' The row keeps the page's text."
+    source_note: "The page gives 28 August 2026 as the effective date of this text. The official page prints this section under the heading of another one, '473.047. Certificate of probate or rejection.' The row keeps the page's text."

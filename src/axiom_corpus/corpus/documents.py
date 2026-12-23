@@ -6248,6 +6248,15 @@ def _extract_html_blocks(
         for node in soup.select(selector):
             node.decompose()
     root = _html_content_root(soup, extraction=extraction)
+    if config.get("html_bare_text") and (
+        config.get("html_text_selector")
+        or config.get("segmentation") in {"labeled_sections", "anchor_range"}
+        or root.select_one("#page_content") is not None
+    ):
+        raise ValueError(
+            "html_bare_text works only with the heading walk, not with html_text_selector, "
+            "labeled_sections, anchor_range or a WebWorks page"
+        )
     title = _document_title(soup) or fallback_title
     if (extraction or {}).get("html_use_manifest_title") and fallback_title:
         # Pages whose <title> and h1 are site chrome (for example a portal name).
@@ -6312,8 +6321,6 @@ def _extract_html_blocks(
     # stays in the row.
     read_text_outside_pre = bool((extraction or {}).get("html_text_selector"))
     if config.get("html_bare_text"):
-        if config.get("html_text_selector"):
-            raise ValueError("html_bare_text cannot be combined with html_text_selector")
         _wrap_bare_html_text(soup, root)
     for node in _html_text_nodes(root, extraction=extraction):
         if br_breaks and node.name not in _PREFORMATTED_TAGS:
@@ -7323,7 +7330,8 @@ def _wrap_bare_html_text(soup: BeautifulSoup, root: Tag) -> None:
     message, text that stands directly in a ``div``: a note box, or the words after a
     list or a stray ``</p>``. ``html_bare_text: true`` turns this on for a page whose
     content root holds such text. A run is a series of siblings that hold no text tag
-    and no container, so a sentence with links or bold words stays one paragraph.
+    and no container, so a sentence with links or bold words stays one paragraph. The
+    parser joins two runs that only a stray ``</p>`` separates; they stay one run.
     """
     if root.name in _TEXT_TAGS or _inside_text_tag(root, root):
         return
@@ -7342,7 +7350,7 @@ def _wrap_bare_html_text(soup: BeautifulSoup, root: Tag) -> None:
 
     for child in list(root.children):
         if isinstance(child, Tag):
-            if child.name in _TEXT_TAGS:
+            if child.name in _TEXT_TAGS or child.name == "hr":
                 close()
             elif child.name in _HTML_CONTAINER_TAGS or child.find(
                 [*_TEXT_TAGS, *_HTML_CONTAINER_TAGS]
