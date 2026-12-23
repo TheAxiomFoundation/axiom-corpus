@@ -787,6 +787,70 @@ def test_extract_cic_odt_release_writes_state_records(tmp_path):
     assert "Acts 2026" in records[-1].body
 
 
+def _odt_section_twice(first: str, second: str) -> str:
+    start = SAMPLE_CIC_ODT_CONTENT.rindex("8.01-1.")
+    start = SAMPLE_CIC_ODT_CONTENT.rindex("<text:", 0, start)
+    end = SAMPLE_CIC_ODT_CONTENT.index("</office:text>")
+    section = SAMPLE_CIC_ODT_CONTENT[start:end]
+    assert section.count("Short title.") == 1
+    return (
+        SAMPLE_CIC_ODT_CONTENT[:start]
+        + section.replace("Short title.", f"{first}Short title.")
+        + section.replace("Short title.", f"{second}Short title.").replace("Civil", "New Civil")
+        + SAMPLE_CIC_ODT_CONTENT[end:]
+    )
+
+
+def _cic_odt_records(tmp_path, content):
+    release_dir = tmp_path / "release90.2023.03"
+    release_dir.mkdir()
+    _write_odt(release_dir / "gov.va.code.title.08.01.odt", content)
+    report = extract_cic_odt_release(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        jurisdiction="us-va",
+        version="2023-03-01",
+        release_dir=release_dir,
+    )
+    assert report.coverage.complete
+    return load_provisions(report.provisions_path)
+
+
+def test_cic_odt_keeps_the_later_of_two_printed_versions_at_a_variant_path(tmp_path):
+    records = _cic_odt_records(
+        tmp_path,
+        _odt_section_twice(
+            "[Effective until January 1, 2024. See note.] ",
+            "[Effective January 1, 2024. Repealed effective December 31, 2024.] ",
+        ),
+    )
+    plain, later = records[-2:]
+    assert plain.citation_path == "us-va/statute/8.01/8.01-1"
+    assert "New Civil" not in plain.body
+    assert "variant" not in plain.metadata
+    assert later.citation_path == "us-va/statute/8.01/8.01-1--effective-2024-01-01"
+    assert "New Civil" in later.body
+    assert later.metadata["canonical_citation_path"] == plain.citation_path
+    assert later.metadata["variant"] == "effective-2024-01-01"
+    assert later.metadata["effective_note"].startswith("Effective January 1, 2024.")
+    assert later.id != plain.id
+
+
+@pytest.mark.parametrize(
+    ("first", "second"),
+    [
+        ("", ""),
+        ("[Effective until January 1, 2024.] ", "[Effective July 1, 2024.] "),
+        ("[Effective January 1, 2024.] ", "[Effective until January 1, 2024.] "),
+        ("[Effective until Smarch 1, 2024.] ", "[Effective Smarch 1, 2024.] "),
+    ],
+)
+def test_cic_odt_warns_when_a_repeated_section_is_not_a_dated_pair(tmp_path, first, second):
+    with pytest.warns(UserWarning, match="printed again"):
+        records = _cic_odt_records(tmp_path, _odt_section_twice(first, second))
+    assert records[-1].citation_path == "us-va/statute/8.01/8.01-1"
+    assert "New Civil" not in records[-1].body
+
+
 def test_extract_texas_tcas_writes_state_records(tmp_path):
     source_dir = tmp_path / "texas"
     _write_texas_fixture(source_dir)
