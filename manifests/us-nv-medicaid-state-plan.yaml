@@ -487,12 +487,13 @@ documents:
   document_class: policy
   title: 'Nevada Medicaid SPA NV-21-0015: Approval Document (approved December 9, 2021, effective December 1, 2021)'
   source_url: https://www.medicaid.gov/Medicaid/spa/downloads/NV-21-0015
-  source_format: html
+  source_format: pdf
   source_as_of: '2026-09-13'
   expression_date: '2021-12-01'
   citation_path: us-nv/policy/cms/medicaid-state-plan/spa/nv-21-0015/approval-document
   request: *id001
-  extraction: {}
+  extraction:
+    ocr: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

@@ -326,7 +326,7 @@ documents:
   document_class: guidance
   title: 'San Mateo County Human Services Agency: media 153295'
   source_url: https://www.smcgov.org/media/153295/download
-  source_format: html
+  source_format: pdf
   source_as_of: '2026-12-18'
   expression_date: '2026-12-18'
   citation_path: us-ca/guidance/san-mateo-county-hsa/media-153295
@@ -342,10 +342,12 @@ documents:
   document_class: guidance
   title: 'San Mateo County Human Services Agency: media 156974'
   source_url: https://www.smcgov.org/media/156974/download
-  source_format: html
+  source_format: pdf
   source_as_of: '2026-12-18'
   expression_date: '2026-12-18'
   citation_path: us-ca/guidance/san-mateo-county-hsa/media-156974
+  extraction:
+    ocr: true
   metadata:
     primary_source: true
     source_authority: San Mateo County Human Services Agency

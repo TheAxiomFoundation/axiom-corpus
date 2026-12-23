@@ -807,12 +807,13 @@ documents:
   document_class: policy
   title: 'New Hampshire Medicaid SPA NH-21-0026: Approval Document (approved July 16, 2021, effective January 1, 2021)'
   source_url: https://www.medicaid.gov/Medicaid/spa/downloads/NH-21-0026
-  source_format: html
+  source_format: pdf
   source_as_of: '2026-09-13'
   expression_date: '2021-01-01'
   citation_path: us-nh/policy/cms/medicaid-state-plan/spa/nh-21-0026/approval-document
   request: *id001
-  extraction: {}
+  extraction:
+    ocr: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
