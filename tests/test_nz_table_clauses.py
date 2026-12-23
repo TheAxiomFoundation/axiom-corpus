@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from collections.abc import Collection
 from pathlib import Path
 
@@ -162,24 +163,32 @@ def test_the_benefit_rate_tables_of_the_stored_act(tmp_path: Path) -> None:
     ).class_reports
     rows = [json.loads(line) for line in report.provisions_path.read_text("utf-8").splitlines()]
     whole = {row["citation_path"]: row for row in rows}
-    printed: dict[str, list[str]] = {}
-    numbers: dict[str, list[str]] = {}
+    printed: dict[str, list[tuple[str, str]]] = {}
     for row in rows:
         if table := row["identifiers"].get(NZ_TABLE_ROW):
             number = row["citation_label"].rsplit(" ", 1)[-1]
-            numbers.setdefault(table, []).append(number)
-            printed.setdefault(table, []).extend([row.get("heading") or "", number, row["body"]])
+            text = (row.get("heading") or "") + number + row["body"]
+            printed.setdefault(table, []).append((number, text))
             notes = {note["text"] for note in row["metadata"][NOTES]}
             assert notes <= {note["text"] for note in whole[table]["metadata"][NOTES]}
     assert {path.rsplit("/", 1)[-1].upper() for path in printed} == set(BENEFIT_TABLES)
-    for table, texts in printed.items():
+    for table, clauses in printed.items():
+        # The file sorts rows by path, so clause 10 stands before clause 2.
+        clauses.sort(key=_as_counted)
         joined, body = (
             "".join(text.replace("|", "").split())
-            for text in ("".join(texts), whole[table]["body"])
+            for text in ("".join(text for _, text in clauses), whole[table]["body"])
         )
         assert joined == body, table
-    (part_7,) = (held for table, held in numbers.items() if table.endswith("/lms118453"))
-    assert part_7 == [str(number) for number in range(1, 9)]
+    (part_7,) = (held for table, held in printed.items() if table.endswith("/lms118453"))
+    assert [number for number, _ in part_7] == [str(number) for number in range(1, 9)]
+
+
+def _as_counted(clause: tuple[str, str]) -> tuple[int, str]:
+    """Order clause numbers as an Act counts them: 6, 6A, 7, 10."""
+    found = re.fullmatch(r"(\d+)([A-Z]*)", clause[0])
+    assert found is not None, clause[0]
+    return int(found[1]), found[2]
 
 
 def test_the_clauses_hold_the_whole_table_once(tmp_path: Path) -> None:
