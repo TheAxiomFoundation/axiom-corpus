@@ -21,6 +21,7 @@ from bs4.element import Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.html_tables import html_table_lines
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -32,6 +33,7 @@ UTAH_CODE_HTML_SOURCE_FORMAT = "utah-code-html"
 UTAH_CODE_XML_SOURCE_FORMAT = "utah-code-xml"
 UTAH_USER_AGENT = "axiom-corpus/0.1 (contact@axiom-foundation.org)"
 
+_TABLE_TAGS = ("tbl", "table", "format")
 _SECTION_REF_RE = re.compile(r"\b(?P<label>\d+[A-Z]?-\d+[A-Z]?-\d+[A-Z0-9.]*)(?:\([^)]+\))*\b", re.I)
 _DATE_RE = re.compile(r"^(?P<month>\d{1,2})/(?P<day>\d{1,2})/(?P<year>\d{4})$")
 _STATUS_RE = re.compile(
@@ -597,10 +599,7 @@ def parse_utah_section_element(
 
 
 def _section_body(section_el: ET.Element, section_label: str) -> str | None:
-    lines: list[str] = []
-    direct = _inline_text(section_el)
-    if direct:
-        lines.append(direct)
+    lines = _text_lines(section_el)
     for subsection in _child_elements(section_el, "subsection"):
         _append_subsection_lines(subsection, lines, section_label=section_label)
     return "\n".join(lines) if lines else None
@@ -614,16 +613,19 @@ def _append_subsection_lines(
 ) -> None:
     number = _node_number(subsection)
     prefix = _subsection_suffix(number, section_label=section_label)
-    text = _inline_text(subsection)
-    if text:
-        lines.append(f"{prefix} {text}".strip() if prefix else text)
-    elif prefix:
-        lines.append(prefix)
+    text = _text_lines(subsection)
+    if prefix:
+        # A subsection that is only a table has its label on a line of its own.
+        first = text.pop(0) if text and " | " not in text[0] else ""
+        text.insert(0, f"{prefix} {first}".strip())
+    lines.extend(text)
     for child in _child_elements(subsection, "subsection"):
         _append_subsection_lines(child, lines, section_label=section_label)
 
 
-def _inline_text(element: ET.Element) -> str:
+def _text_lines(element: ET.Element) -> list[str]:
+    """The text of an element without its subsections, with one line per table row."""
+    lines: list[str] = []
     parts: list[str] = []
     if element.text:
         parts.append(element.text)
@@ -633,13 +635,33 @@ def _inline_text(element: ET.Element) -> str:
             if child.tail:
                 parts.append(child.tail)
             continue
-        if tag == "tab":
+        if tag in _TABLE_TAGS or any(_local_name(node.tag) in _TABLE_TAGS for node in child.iter()):
+            is_table = tag != "format" and tag in _TABLE_TAGS
+            is_table = is_table or any(_local_name(node.tag) == "row" for node in child)
+            # Text around a table in a ``format`` keeps its place before or after it.
+            inner = _table_lines(child) if is_table else _text_lines(child)
+            lines += [_clean_text(" ".join(parts)), *inner]
+            parts = []
+        elif tag == "tab":
             parts.append(" ")
         else:
             parts.append("".join(child.itertext()))
         if child.tail:
             parts.append(child.tail)
-    return _clean_text(" ".join(parts))
+    lines.append(_clean_text(" ".join(parts)))
+    return [line for line in lines if line]
+
+
+def _table_lines(element: ET.Element) -> list[str]:
+    """The rows of a table, which can be a ``format`` with rows of its own."""
+    markup = BeautifulSoup("<table/>", "xml")
+    table = markup.table
+    assert table is not None
+    for child in BeautifulSoup(ET.tostring(element, encoding="unicode"), "xml").contents:
+        table.append(child.extract())
+    for inner in table.find_all(list(_TABLE_TAGS)):
+        inner.unwrap()
+    return html_table_lines(table, rows=("row",), cells=("cell",))
 
 
 def _references_to(section_el: ET.Element, *, self_label: str) -> list[str]:
