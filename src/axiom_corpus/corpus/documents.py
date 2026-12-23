@@ -6917,6 +6917,7 @@ def _html_range_parts(root: Tag, start: Tag, stop: Tag | None) -> list[str]:
     it goes on past the end of the parent of ``start``, and into the element that
     holds ``stop`` up to ``stop`` itself: a converted PDF page is a box of its own,
     so a section that crosses a page end has its start and its stop in two boxes.
+    A box edge separates words, as an element edge does inside one box.
     """
     if stop is not None and _html_node_contains(start, stop):
         raise ValueError("html stop selector matches inside the start element")
@@ -6928,9 +6929,11 @@ def _html_range_parts(root: Tag, start: Tag, stop: Tag | None) -> list[str]:
                 continue
             if stop is not None and _html_node_contains(node, stop):
                 if node is not stop:
+                    parts.append(" ")
                     take(node.children)
                 return True
-            parts.append(str(node))
+            # Bare text is parsed again as HTML, so its "<" and "&" stay escaped.
+            parts.append(str(node) if isinstance(node, Tag) else node.output_ready())
         return False
 
     parts.append(str(start))
@@ -6940,8 +6943,9 @@ def _html_range_parts(root: Tag, start: Tag, stop: Tag | None) -> list[str]:
             break
         parent = anchor.parent
         if anchor is root or parent is None or parent is root:
-            raise ValueError("html stop selector matches before the start element")
+            raise ValueError("html stop selector does not match after the start element")
         anchor = parent
+        parts.append(" ")
     return parts
 
 

@@ -3113,6 +3113,18 @@ def test_anchor_range_crosses_the_box_of_each_printed_page() -> None:
     assert _anchor_range_body(html) == "Section 1. (a) first; (b) second; (c) third."
 
 
+def test_anchor_range_separates_bare_text_at_a_box_edge() -> None:
+    leaving = '<div><span id="s1">A</span> one</div><div>two <a id="s2">B</a></div>'
+    assert _anchor_range_body(leaving) == "A one two"
+    entering = '<p id="s1">A</p>head<div>tail<p id="s2">B</p></div>'
+    assert _anchor_range_body(entering) == "A head tail"
+
+
+def test_anchor_range_keeps_an_escaped_less_than_sign_in_bare_text() -> None:
+    html = '<div><b id="s1">A</b> income &lt;b 100 &amp;lt; more</div><p id="s2">B</p>'
+    assert _anchor_range_body(html) == "A income <b 100 &lt; more"
+
+
 def test_anchor_range_without_a_stop_ends_with_the_parent_of_the_start() -> None:
     html = '<div><p id="s1">Section 1.</p><p>(a) first.</p></div><div><p>Footer.</p></div>'
     assert _anchor_range_body(html, stop=None) == "Section 1. (a) first."
@@ -3120,7 +3132,7 @@ def test_anchor_range_without_a_stop_ends_with_the_parent_of_the_start() -> None
 
 def test_anchor_range_refuses_a_stop_that_does_not_follow_the_start() -> None:
     before = '<div><p id="s2">Section 2.</p></div><div><p id="s1">Section 1.</p></div>'
-    with pytest.raises(ValueError, match="before the start"):
+    with pytest.raises(ValueError, match="does not match after the start"):
         _anchor_range_body(before)
     with pytest.raises(ValueError, match="inside the start"):
         _anchor_range_body('<div id="s1">Section 1. <b id="s2">Section 2.</b></div>')
