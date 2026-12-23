@@ -97,9 +97,14 @@ def _letters(text: str) -> int:
     return sum(character.isalnum() for character in text)
 
 
-def _printed_once(path: str, body: str | None, printed: str) -> None:
-    """A body with more letters than the page's own text holds some of it twice."""
-    _require(_letters(body or "") <= _letters(printed), f"{path}: the new body repeats text")
+def _printed_once(row: dict[str, Any], text: Text, printed: str) -> None:
+    """A row with more letters than the page holds some of the page's text twice.
+
+    The heading and the history are counted too, so they leave no room for a table.
+    """
+    body, history = text
+    letters = sum(map(_letters, [row["heading"], body or "", *history]))
+    _require(letters <= _letters(printed), f"{row['citation_path']}: the new row repeats text")
 
 
 def _read_idaho(row: dict[str, Any], page: Path) -> Text:
@@ -117,8 +122,9 @@ def _read_idaho(row: dict[str, Any], page: Path) -> Text:
         expression_date=row["expression_date"],
     )
     printed = "".join(box.get_text() for box in _soup(page).find_all("div", class_="pgbrk"))
-    _printed_once(row["citation_path"], section.body, printed)
-    return section.body, list(section.source_history)
+    text = section.body, list(section.source_history)
+    _printed_once(row, text, printed)
+    return text
 
 
 def _read_kansas(row: dict[str, Any], page: Path) -> Text:
@@ -134,8 +140,9 @@ def _read_kansas(row: dict[str, Any], page: Path) -> Text:
         ),
         source=kansas._RecordedSource(row["source_url"], row["source_path"], "", ""),
     )
-    _printed_once(row["citation_path"], section.body, _soup(page).find(id="print").get_text())
-    return section.body, list(section.source_history)
+    text = section.body, list(section.source_history)
+    _printed_once(row, text, _soup(page).find(id="print").get_text())
+    return text
 
 
 SCOPES = {

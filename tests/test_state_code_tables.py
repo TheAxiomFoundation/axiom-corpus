@@ -39,6 +39,28 @@ def test_table_lines_leave_an_empty_cell_below_a_cell_that_spans_rows() -> None:
     assert html_table_lines(BeautifulSoup(html, "lxml").table) == ["Rates", "A | B", "| C", "D | E"]
 
 
+def test_table_lines_count_a_span_through_empty_and_short_rows() -> None:
+    html = (
+        '<table><tr><td rowspan="3">A</td><td>B</td></tr><tr></tr><tr><td>C</td></tr>'
+        "<tr><td>D</td></tr></table>"
+        '<table><tr><td>1</td><td>2</td><td rowspan="2">3</td></tr><tr><td>4</td></tr>'
+        "<tr><td>5</td><td>6</td><td>7</td></tr></table>"
+    )
+    first, second = BeautifulSoup(html, "lxml").find_all("table")
+    assert html_table_lines(first) == ["A | B", "| C", "D"]
+    assert html_table_lines(second) == ["1 | 2 | 3", "4 |  |", "5 | 6 | 7"]
+
+
+def test_table_lines_keep_text_outside_the_cells() -> None:
+    html = (
+        "<table><title>Rate schedule</title>Schedule <b>A</b><tbody><row><entry>L</entry></row>"
+        "</tbody><p>Note.</p></table>"
+    )
+    table = BeautifulSoup(html, "html.parser").table
+    lines = html_table_lines(table, rows=("row",), cells=("entry",))
+    assert lines == ["Rate schedule", "Schedule A", "Note.", "L"]
+
+
 def test_table_lines_refuse_named_column_spans() -> None:
     html = '<table><row><entry namest="c1" nameend="c3">A</entry></row></table>'
     with pytest.raises(ValueError, match="named columns"):

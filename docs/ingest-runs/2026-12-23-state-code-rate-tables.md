@@ -2,7 +2,7 @@
 
 Date: 2026-12-23 (America/New_York). Branch `claude/state-code-rate-tables`, cut from `main` 9f42147c0.
 
-Six sections print tables that their rows did not have in the body. Most of them set contribution rates.
+Six sections print tables that their rows did not have in the body, or had only as loose cells. Most of them set contribution rates.
 
 ## Cause
 
@@ -13,7 +13,8 @@ Six sections print tables that their rows did not have in the body. Most of them
   repeats an earlier one was dropped there.
 
 The four readers now write a table in its printed place in the body: one line per row, ` | ` between the cells. An empty
-cell stays, and a cell that spans columns or rows leaves empty ones, so a value keeps its column. The shared code is
+cell stays, and a cell that spans columns or rows leaves empty ones, so a value keeps its column. The text of a table inside a
+cell stays in that cell as one run of text, without rows of its own (Alabama 40-12-53 has such tables). The shared code is
 `axiom_corpus.corpus.html_tables`. The Alabama reader also keeps text that stands beside the paragraphs.
 
 The Kansas reader writes the prose of a section as one line. That does not change, except that a table now starts and
@@ -41,7 +42,9 @@ from the retained files of its predecessor. Nothing was downloaded.
   row in body and history.
 - In the six rows only the body changes, and in Delaware also `source_history`, which loses the tables. Every old word
   of a body stays, in order.
-- An Idaho or Kansas body with more letters than the page's own text is an error, so a table cannot stand in it twice.
+- An Idaho or Kansas row whose heading, body and history together have more letters than the page is an error. The
+  room that is left is 13 letters in 44-710a and 103 in each Idaho row. The tables have 85 to 790 letters, so of the
+  eight only the smallest, in 72-1350, could stand in its row twice without this error. It does not.
 - A separate parser, which uses only the standard library, gives the same table rows in the same order, with spaces.
 - No rule file on rulespec-us `main` 5a61bc42e names one of the six sections.
 

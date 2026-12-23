@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 
 from bs4 import Tag
+from bs4.element import NavigableString
 
 
 def html_table_lines(
@@ -17,31 +18,26 @@ def html_table_lines(
 
     An empty cell stays. A cell that spans columns is followed by empty ones, and a
     cell that spans rows leaves an empty one in each row below it, so a value keeps
-    its column. A caption is a line of its own before the rows. A row without any
-    text is left out. The text of a table inside a cell belongs to that cell.
+    its column. A caption, and any other text outside the cells, is a line of its own
+    before the rows. A row without any text is left out. The text of a table inside a
+    cell belongs to that cell, as one run of text.
     """
-    lines = [
-        _text(caption)
-        for caption in table.find_all("caption")
-        if caption.find_parent("table") is table
-    ]
-    spanned: dict[int, int] = {}
+    lines = _outside_cells(table, rows=rows, cells=cells)
     # A cell that stands in the table without a row makes one more row with its like.
     table_rows: dict[int, list[Tag]] = {}
-    for cell in table.find_all(list(cells)):
-        holder = cell.find_parent([*rows, "table"])
+    for part in table.find_all([*rows, *cells]):
+        holder = part if part.name in rows else part.find_parent([*rows, "table"])
         if holder is table or (holder is not None and holder.find_parent("table") is table):
-            table_rows.setdefault(id(holder), []).append(cell)
+            row_cells = table_rows.setdefault(id(holder), [])
+            if part is not holder:
+                row_cells.append(part)
+    spanned: dict[int, int] = {}
     for row_cells in table_rows.values():
         values: list[str] = []
-
-        def skip_spanned(values: list[str] = values) -> None:
-            while spanned.get(len(values), 0) > 0:
+        for cell in row_cells:
+            while spanned.get(len(values), 0):
                 spanned[len(values)] -= 1
                 values.append("")
-
-        for cell in row_cells:
-            skip_spanned()
             if cell.get("namest") != cell.get("nameend"):
                 raise ValueError("a table entry spans named columns")
             below = _count(cell.get("rowspan"), 1) - 1 + _count(cell.get("morerows"), 0)
@@ -49,10 +45,33 @@ def html_table_lines(
                 if below:
                     spanned[len(values)] = below
                 values.append("" if column else _text(cell))
-        skip_spanned()
+        for column in sorted(spanned):
+            if column >= len(values) and spanned[column]:
+                spanned[column] -= 1
+                values.extend([""] * (column + 1 - len(values)))
         if any(values):
             lines.append(" | ".join(values).strip())
     return [line for line in lines if line]
+
+
+def _outside_cells(node: Tag, *, rows: tuple[str, ...], cells: tuple[str, ...]) -> list[str]:
+    """Return the text of ``node`` that stands in no cell: a caption, a title, loose text."""
+    lines = [""]
+    for child in node.children:
+        if isinstance(child, Tag):
+            if child.name == "table":
+                lines += [*html_table_lines(child, rows=rows, cells=cells), ""]
+            elif child.name in cells:
+                lines.append("")
+            elif child.name in rows or child.find([*cells, "table"]):
+                lines += [*_outside_cells(child, rows=rows, cells=cells), ""]
+            elif child.name in ("caption", "title", "p"):
+                lines += [_text(child), ""]
+            else:
+                lines[-1] += f" {_text(child)}"
+        elif type(child) is NavigableString:
+            lines[-1] += f" {child}"
+    return [clean for line in lines if (clean := " ".join(line.replace("\u200b", "").split()))]
 
 
 def _text(tag: Tag) -> str:
