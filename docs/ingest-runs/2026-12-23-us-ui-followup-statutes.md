@@ -57,6 +57,9 @@ The November rows had these losses too, so a comparison with them could not show
 - The source dates are the dates of the retained files. No later change to these laws was looked for.
 - The California file is older than the one of the November run, which is not retained.
 - The Texas site's note on how current the text is was kept only in the November rows. The build script repeats it.
+- UIC 828: one header cell spans three columns in the source; the row shows it as one cell.
+- The released Texas scope with Human Resources Code 42.078 lacks both penalty tables of that section, from the same
+  reader defect. It is not changed here.
 - South Dakota tables stand with one cell on each line, as before.
 - 42 U.S.C. 1101, 1103 and 1107 have the publisher's footnotes inside the sentence ("So in original").
 - UIC 3301 has the names of its acts as version names, because its note says "on or before July 1, 2028".

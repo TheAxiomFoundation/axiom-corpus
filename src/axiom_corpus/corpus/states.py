@@ -6445,7 +6445,15 @@ def _california_section_heading_body(
 
 
 def _california_xml_heading(root: ET.Element, *, section: str) -> str | None:
+    in_tables = {
+        id(item)
+        for table in root.iter()
+        if _local_name(table.tag).lower() == "table"
+        for item in table.iter()
+    }
     for elem in root.iter():
+        if id(elem) in in_tables:
+            continue
         name = _local_name(elem.tag).lower()
         if name in {"heading", "title", "catchline", "caption"}:
             value = _element_text(elem)
@@ -6464,6 +6472,24 @@ _CALIFORNIA_XML_BLOCKS = frozenset(
     {"p", "para", "paragraph", "subdivision", "subsection", "sectiontext", "content", "text"}
 )
 _CALIFORNIA_XML_HEADINGS = frozenset({"heading", "title", "catchline", "caption"})
+
+
+def _california_xml_text(elem: ET.Element) -> str:
+    """Return the text of an element. A fraction reads "1/40", with a space before it."""
+    parts: list[str] = []
+
+    def walk(item: ET.Element) -> None:
+        if _local_name(item.tag).lower() == "fraction":
+            terms = [_element_text(term) for term in item]
+            parts.append("/".join(term for term in terms if term) or _element_text(item))
+            return
+        parts.append(item.text or "")
+        for child in item:
+            walk(child)
+            parts.append(child.tail or "")
+
+    walk(elem)
+    return _clean_text(" ".join(parts))
 
 
 def _california_xml_body(root: ET.Element) -> str | None:
@@ -6502,10 +6528,10 @@ def _california_xml_body(root: ET.Element) -> str | None:
                 if any(is_block(item) for item in child):
                     walk(child)
                 else:
-                    lines.append(_element_text(child))
+                    lines.append(_california_xml_text(child))
                 flush()
             else:
-                loose.append(_element_text(child))
+                loose.append(_california_xml_text(child))
             loose.append(child.tail or "")
 
     walk(root)
@@ -6518,10 +6544,10 @@ def _california_xml_table_rows(table: ET.Element) -> list[str]:
     for elem in table.iter():
         name = _local_name(elem.tag).lower()
         if name == "caption":
-            lines.append(_element_text(elem))
+            lines.append(_california_xml_text(elem))
         elif name == "tr":
             cells = [
-                _element_text(cell) for cell in elem if _local_name(cell.tag).lower() in {"td", "th"}
+                _california_xml_text(cell) for cell in elem if _local_name(cell.tag).lower() in {"td", "th"}
             ]
             if any(cells):
                 lines.append(" | ".join(cells))

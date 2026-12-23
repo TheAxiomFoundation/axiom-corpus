@@ -229,9 +229,14 @@ def test_a_section_with_text_has_no_status_from_the_words_in_it():
     assert sections["61-6-3"].status == "obsolete"
 
 
-def test_a_group_in_an_unknown_form_is_refused():
+@pytest.mark.parametrize("separator", ["--", "&", "or"])
+def test_a_group_in_an_unknown_form_is_refused(separator):
     with pytest.raises(ValueError, match="cannot read the section group"):
-        _sections("61-6-3 Repealed.", "61-6-3 . Old.", "61-6-4 -- 61-6-5. Repealed by SL 1979.")
+        _sections(
+            "61-6-3 Repealed.",
+            "61-6-3 . Old.",
+            f"61-6-4 {separator} 61-6-5. Repealed by SL 1979.",
+        )
 
 
 def test_two_texts_of_one_section_are_refused():

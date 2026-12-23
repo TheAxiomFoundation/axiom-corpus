@@ -1325,6 +1325,19 @@ def test_california_bulk_names_versions_with_one_date_by_their_act(tmp_path):
     } == {"stats-2025-ch-772-sec-5", "stats-2025-ch-772-sec-6", "repealed-2028-07-01"}
 
 
+def test_california_bulk_body_prints_a_fraction_with_its_slash():
+    fraction = (
+        "<f:Fraction><f:Numerator>{}</f:Numerator><f:Denominator>{}</f:Denominator></f:Fraction>"
+    )
+    _, body = states._california_section_heading_body(
+        f'<c xmlns:f="urn:caml"><p>the rate shall be{fraction.format(1, 40)}th, and 1 '
+        f"{fraction.format(2, 3)} percent.</p></c>".encode(),
+        section="515",
+    )
+
+    assert body == "the rate shall be 1/40 th, and 1 2/3 percent."
+
+
 def test_california_bulk_leaves_versions_without_a_name_as_a_gap(tmp_path):
     source_zip = tmp_path / "pubinfo_2025.zip"
     _california_bulk_with_versions(

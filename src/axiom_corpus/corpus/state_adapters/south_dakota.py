@@ -41,7 +41,7 @@ _AND = r"(?:[,;]\s*and\b|[,;]|and\b|to\b|through\b)"
 _LABELS = rf"(?P<label>{_LABEL})(?P<more>(?:\s*{_AND}\s*{_LABEL})*)(?:,?\s*inclusive)?"
 _BODY_HEADER_RE = re.compile(rf"^{_LABELS}\s*\.(?!\d)\s*(?P<heading>.*)$", re.I)
 _MORE_LABELS_RE = re.compile(rf"(?P<separator>{_AND})\s*(?P<label>{_LABEL})", re.I)
-_GROUP_START_RE = re.compile(rf"^{_LABEL}\s*(?:-+|{_AND})\s*{_LABEL}", re.I)
+_GROUP_START_RE = re.compile(rf"^{_LABEL}\s*(?:-+|&|or\b|{_AND})\s*{_LABEL}", re.I)
 _REPEATED_LABEL_RE = re.compile(rf"^{_LABELS}\s*\.(?!\d)\s*", re.I)
 
 
@@ -250,7 +250,9 @@ def extract_south_dakota_codified_laws(
     jurisdiction = "us-sd"
     title_filter = _title_filter(only_title)
     chapter_filter = _chapter_filter(only_chapter)
-    run_id = _south_dakota_run_id(version, title_filter=title_filter, chapter_filter=chapter_filter, limit=limit)
+    run_id = _south_dakota_run_id(
+        version, title_filter=title_filter, chapter_filter=chapter_filter, limit=limit
+    )
     source_as_of_text = source_as_of or version
 
     fetcher = _SouthDakotaFetcher(
@@ -313,7 +315,9 @@ def extract_south_dakota_codified_laws(
     # it was repealed, transferred or superseded lists nothing by law and stays
     # complete.
     chapter_targets: list[tuple[str, str, int, str, SouthDakotaSource]] = []
-    title_results = _fetch_south_dakota_statutes(fetcher, [title["Statute"] for title in title_rows], workers=workers)
+    title_results = _fetch_south_dakota_statutes(
+        fetcher, [title["Statute"] for title in title_rows], workers=workers
+    )
     for title_result, title_row in zip(title_results, title_rows, strict=True):
         title_label = str(title_row["Statute"])
         title = SouthDakotaTitle(
@@ -326,7 +330,11 @@ def extract_south_dakota_codified_laws(
         title_metadata = _title_metadata(title, effective_date_text=effective_date_text)
         if title_result.source is None:
             errors.append(f"title {title_label}: {title_result.error}")
-            _append_gap(seen, items, _inventory_item(title.citation_path, source=titles_source, metadata=title_metadata))
+            _append_gap(
+                seen,
+                items,
+                _inventory_item(title.citation_path, source=titles_source, metadata=title_metadata),
+            )
             continue
         title_source_doc = title_result.source
         title_source_path = store.source_path(
@@ -347,12 +355,20 @@ def extract_south_dakota_codified_laws(
             title_payload = _json_object(title_source_doc.data)
         except ValueError as exc:
             errors.append(f"title {title_label}: {exc}")
-            _append_gap(seen, items, _inventory_item(title.citation_path, source=title_source, metadata=title_metadata))
+            _append_gap(
+                seen,
+                items,
+                _inventory_item(title.citation_path, source=title_source, metadata=title_metadata),
+            )
             continue
         chapter_labels = _chapter_labels_from_title_html(_html_field(title_payload), title_label)
         if not chapter_labels and not _empty_by_law(title.heading):
             errors.append(f"title {title_label}: no chapters listed")
-            _append_gap(seen, items, _inventory_item(title.citation_path, source=title_source, metadata=title_metadata))
+            _append_gap(
+                seen,
+                items,
+                _inventory_item(title.citation_path, source=title_source, metadata=title_metadata),
+            )
             continue
         _append_unique(
             title.citation_path,
@@ -378,7 +394,9 @@ def extract_south_dakota_codified_laws(
         for ordinal, chapter_label in enumerate(chapter_labels, start=1):
             if chapter_filter is not None and _chapter_filter(chapter_label) != chapter_filter:
                 continue
-            chapter_targets.append((title_label, chapter_label, ordinal, title.citation_path, title_source))
+            chapter_targets.append(
+                (title_label, chapter_label, ordinal, title.citation_path, title_source)
+            )
 
     fetched_chapters = _fetch_south_dakota_statutes(
         fetcher,
@@ -386,7 +404,13 @@ def extract_south_dakota_codified_laws(
         workers=workers,
     )
     chapter_by_label = {result.label: result for result in fetched_chapters}
-    for title_label, chapter_label, chapter_ordinal, title_citation_path, title_source in chapter_targets:
+    for (
+        title_label,
+        chapter_label,
+        chapter_ordinal,
+        title_citation_path,
+        title_source,
+    ) in chapter_targets:
         # A spent limit stops before the next chapter, so a chapter whose
         # sections the limit leaves out is not taken for an empty chapter.
         if limit_remaining is not None and limit_remaining <= 0:
@@ -735,7 +759,9 @@ def _download_south_dakota_json(
         except (requests.RequestException, json.JSONDecodeError) as exc:
             last_error = exc
             if attempt < request_attempts:
-                time.sleep(_retry_delay(exc, request_delay_seconds=request_delay_seconds, attempt=attempt))
+                time.sleep(
+                    _retry_delay(exc, request_delay_seconds=request_delay_seconds, attempt=attempt)
+                )
     if last_error is not None:
         raise last_error
     raise ValueError(f"South Dakota source request failed: {source_url}")
@@ -809,9 +835,7 @@ def _body_start_index(texts: list[str], chapter_label: str) -> int | None:
     return None
 
 
-def _parse_toc_entry(
-    text: str, chapter_label: str
-) -> tuple[tuple[str, ...], str | None] | None:
+def _parse_toc_entry(text: str, chapter_label: str) -> tuple[tuple[str, ...], str | None] | None:
     """Read the sections that one contents entry names, and their heading."""
     if not text.startswith(chapter_label + "-"):
         return None
@@ -828,9 +852,7 @@ def _parse_toc_entry(
     return (label,), _clean_heading(rest)
 
 
-def _parse_body_header(
-    text: str, chapter_label: str
-) -> tuple[tuple[str, ...], str | None] | None:
+def _parse_body_header(text: str, chapter_label: str) -> tuple[tuple[str, ...], str | None] | None:
     """Read the sections that one printed header names, and their heading."""
     match = _BODY_HEADER_RE.match(text)
     if match is None:
@@ -841,7 +863,11 @@ def _parse_body_header(
     labels = [label]
     for more in _MORE_LABELS_RE.finditer(match.group("more")):
         last = _normalize_label(more.group("label"))
-        between = _labels_between(labels[-1], last) if more.group("separator").lower() in {"to", "through"} else ()
+        between = (
+            _labels_between(labels[-1], last)
+            if more.group("separator").lower() in {"to", "through"}
+            else ()
+        )
         labels.extend(item for item in (*between, last) if item not in labels)
     return tuple(labels), _clean_heading(match.group("heading"))
 
@@ -1187,7 +1213,9 @@ def _label_from_href(href: str | None) -> str | None:
 
 def _is_chapter_label_for_title(label: str, title_label: str) -> bool:
     match = _CHAPTER_LABEL_RE.match(label)
-    return match is not None and _normalize_label(match.group("title")) == _normalize_label(title_label)
+    return match is not None and _normalize_label(match.group("title")) == _normalize_label(
+        title_label
+    )
 
 
 def _normalize_label(value: str) -> str:
@@ -1222,7 +1250,11 @@ def _chapter_filter(value: str | None) -> str | None:
 
 
 def _label_sort_key(label: str) -> tuple[int, str, int, str, int, str]:
-    match = re.match(r"^(?P<title>\d+)(?P<title_letter>[A-Z]?)(?:-(?P<chapter>\d+)(?P<chapter_letter>[A-Z]?))?(?:-(?P<section>\d+)(?P<section_rest>.*))?$", label, re.I)
+    match = re.match(
+        r"^(?P<title>\d+)(?P<title_letter>[A-Z]?)(?:-(?P<chapter>\d+)(?P<chapter_letter>[A-Z]?))?(?:-(?P<section>\d+)(?P<section_rest>.*))?$",
+        label,
+        re.I,
+    )
     if match is None:
         return (10**9, label, 10**9, "", 10**9, "")
     return (
