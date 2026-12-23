@@ -757,6 +757,7 @@ def _versions(html: str, *, fallback: str = "15-30-2103"):
     [
         ("Effective January 1, 2027", "effective-2027-01-01"),
         ("Effective on occurrence of contingency", "effective-on-occurrence-of-contingency"),
+        ("Effective July 1, 2026 -- temporary", "effective-2026-07-01"),
     ],
 )
 def test_montana_section_keeps_each_printed_version(note, variant):
@@ -771,6 +772,7 @@ def test_montana_section_keeps_each_printed_version(note, variant):
     assert metadata["canonical_citation_path"] == plain.citation_path
     assert metadata["variant"] == variant
     assert metadata["effective_note"] == note
+    assert metadata["status"] == "future_or_conditional"
 
 
 def test_montana_section_refuses_a_second_version_it_cannot_name():
@@ -792,10 +794,34 @@ def test_montana_section_keeps_table_rows_in_place():
         <div class="table-container"><table>
         <tr><td></td><td>Sched. I</td><td>Sched. II</td></tr>
         <tr><td> </td><td></td><td></td></tr>
-        <tr><td>1</td><td><p>0.00%</p></td><td>0.02%</td></tr></table></div>
+        <tr><td>1</td><td><p>0.00%</p></td><td>the product of .006</td></tr></table></div>
         <p>(2) After.</p></div>""",
         fallback="39-51-1218",
     )
     assert section.body == (
-        "39-51-1218. Rates:\n| Sched. I | Sched. II\n1 | 0.00% | 0.02%\n(2) After."
+        "39-51-1218. Rates:\n| Sched. I | Sched. II\n1 | 0.00% | the product of .006\n(2) After."
     )
+
+
+def test_montana_extract_keeps_the_first_version_when_a_later_one_has_no_name(tmp_path):
+    source_dir = tmp_path / "source"
+    _write_montana_fixture_tree(source_dir)
+    page = next(
+        path
+        for path in sorted(source_dir.rglob("section_*/*.html"))
+        if "15-30-2101" in path.read_text(encoding="utf-8")
+    )
+    text = page.read_text(encoding="utf-8")
+    start = text.index('<div class="section-content">')
+    box = text[start : text.index("</div>", start) + len("</div>")]
+    page.write_text(text.replace(box, box + box), encoding="utf-8")
+
+    report = extract_montana_code(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-05",
+        source_dir=source_dir,
+        only_title="15",
+    )
+    assert any("no effective clause" in error for error in report.errors)
+    paths = [record.citation_path for record in load_provisions(report.provisions_path)]
+    assert paths.count("us-mt/statute/15-30-2101") == 1

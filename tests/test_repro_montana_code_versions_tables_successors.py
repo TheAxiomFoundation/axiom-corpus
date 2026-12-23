@@ -41,9 +41,10 @@ def test_check_successor_accepts_table_lines_and_later_versions() -> None:
     [
         (NEW[:2], "0 later versions"),
         (NEW[1:], "not the same rows"),
-        ((replace(NEW[0], body="1 | 5%\nAfter."), *NEW[1:]), "a line of the predecessor is lost"),
+        ((replace(NEW[0], body="1 | 5%\nAfter."), *NEW[1:]), "more than table lines differ"),
+        ((replace(NEW[0], body="Rates:\n1 | 5%\nNew.\nAfter."), *NEW[1:]), "more than table lines"),
         ((replace(NEW[0], heading="Changed"), *NEW[1:]), "more than the body differs"),
-        ((NEW[0], replace(NEW[1], body="Text.\nMore."), NEW[2]), "changed bodies"),
+        ((NEW[0], replace(NEW[1], body="Text.\n1 | 2"), NEW[2]), "changed bodies"),
     ],
 )
 def test_check_successor_refuses_other_changes(

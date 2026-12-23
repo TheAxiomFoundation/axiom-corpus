@@ -10,8 +10,11 @@ The `montana-code` reader lost two kinds of text:
 
 The reader now gives each later version a path of its own, `SECTION--effective-YYYY-MM-DD`, or
 `SECTION--effective-on-occurrence-of-contingency` where the page gives no day. It writes a table as one line per row
-with ` | ` between the cells. An empty cell stays, so a value keeps its column. A second version without an effective
-clause is an error.
+with ` | ` between the cells. An empty cell stays, so a value keeps its column. A later version whose clause gives no
+usable name is an error in the report; the first version of that section is still written.
+
+A later version has `status: future_or_conditional`, as in the other state readers. This says how the page prints it on
+the retrieval date, not whether the day has come since.
 
 ## Scopes
 
@@ -38,7 +41,8 @@ pages of its predecessor. Nothing was downloaded.
 
 - Each scope keeps all rows of its predecessor, in the same order. Only the bodies listed above change, and each keeps
   every old line in order. The script refuses any other change.
-- A separate parser gives the same characters as the stored body for every section page and version of both titles.
+- A separate parser gives the same characters as the stored body for every section page and version of both titles, when
+  spaces are ignored. The table lines are also equal with their spaces.
 - § 15-30-2318 stays out of the title 15 scope, as before, because `2026-07-13-recovery` holds that path.
 
 ## Limits
@@ -46,7 +50,10 @@ pages of its predecessor. Nothing was downloaded.
 The text has the retrieval date of the predecessor: March 24, 2026 for title 15 and November 24, 2026 for title 39.
 For the six sections with July 1, 2026 as the change day, the plain row therefore holds text that has since ended.
 
-The `status` field is not changed. It says "terminated" for some sections that are in force, because the reader looks
+The `status` field of the plain rows is not changed. It says "terminated" for some sections that are in force, because the reader looks
 for that word anywhere in the text (for example § 15-6-219).
+
+In a paragraph the reader still removes a space before a period, as before. Title 15 has 58 such places; those read are
+blanks in printed forms (for example § 15-17-323). In a table the space stays, so "of .006" is as printed.
 
 No release selector uses these scopes yet.

@@ -95,10 +95,10 @@ def check_successor(
         if before.body == after.body:
             continue
         changed.append(path.rsplit("/", 1)[-1])
-        lines = iter((after.body or "").split("\n"))
+        kept = [line for line in (after.body or "").split("\n") if " |" not in f" {line}"]
         _require(
-            all(line in lines for line in (before.body or "").split("\n")),
-            f"{path}: a line of the predecessor is lost",
+            kept == (before.body or "").split("\n"),
+            f"{path}: more than table lines differ",
         )
     _require(tuple(changed) == scope.changed_bodies, f"changed bodies: {changed}")
 

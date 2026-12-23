@@ -329,18 +329,26 @@ def extract_montana_code(
         if selected_section_page is None:  # pragma: no cover
             errors.append(f"section {link.source_id}: source page fetch failed")
             continue
+        parse_arguments: dict[str, Any] = {
+            "fallback_source_id": link.source_id,
+            "parent_source_id": _section_parent_source_id(link.source_id),
+            "source_year": source_year,
+            "ordinal": ordinal,
+        }
         try:
             versions = parse_montana_section_versions_html(
-                selected_section_page.data,
-                fallback_source_id=link.source_id,
-                parent_source_id=_section_parent_source_id(link.source_id),
-                source_year=source_year,
-                ordinal=ordinal,
+                selected_section_page.data, **parse_arguments
             )
         except ValueError as exc:
             errors.append(f"section {link.source_id}: {exc}")
-            unreadable_section_links.append(link)
-            continue
+            # A later version without a usable name must not take the first one with it.
+            try:
+                versions = (
+                    parse_montana_section_html(selected_section_page.data, **parse_arguments),
+                )
+            except ValueError:
+                unreadable_section_links.append(link)
+                continue
         provisions.extend(versions)
         ordinal += 1
 
@@ -451,13 +459,18 @@ def parse_montana_section_html(
     ordinal: int = 0,
 ) -> MontanaCodeProvision:
     """Parse the first printed version of one official MCA section HTML page."""
-    return parse_montana_section_versions_html(
-        html,
+    soup = BeautifulSoup(html, "lxml")
+    content = soup.find("div", class_="section-content")
+    if not isinstance(content, Tag):
+        raise ValueError("section content not found")
+    return _montana_section_version(
+        soup,
+        content,
         fallback_source_id=fallback_source_id,
         parent_source_id=parent_source_id,
         source_year=source_year,
         ordinal=ordinal,
-    )[0]
+    )
 
 
 def parse_montana_section_versions_html(
@@ -493,7 +506,12 @@ def parse_montana_section_versions_html(
             if version.source_id != versions[0].source_id:
                 raise ValueError(f"page holds a second section: {version.source_id}")
             note = _effective_note(content)
-            version = replace(version, variant=_effective_variant(note), effective_note=note)
+            version = replace(
+                version,
+                variant=_effective_variant(note),
+                effective_note=note,
+                status="future_or_conditional",
+            )
             if version.citation_path in {earlier.citation_path for earlier in versions}:
                 raise ValueError(f"two printed versions share a path: {version.citation_path}")
         versions.append(version)
@@ -509,22 +527,25 @@ def _effective_note(content: Tag) -> str | None:
 
 
 def _effective_variant(note: str | None) -> str:
-    match = re.fullmatch(r"Effective (?P<when>.+)", note or "")
+    """Name a later version by its day, or by its words where the page gives no day."""
+    match = re.fullmatch(r"Effective (?P<when>(?P<day>[A-Z][a-z]+ \d{1,2}, \d{4})?.*)", note or "")
     if match is None:
         raise ValueError(f"later printed version has no effective clause: {note!r}")
-    try:
-        day = datetime.strptime(match["when"], "%B %d, %Y").date()
-    except ValueError:
-        return citation_segment(f"effective-{match['when'].lower().replace(' ', '-')}")
-    return f"effective-{day.isoformat()}"
+    if match["day"]:
+        return f"effective-{datetime.strptime(match['day'], '%B %d, %Y').date().isoformat()}"
+    return citation_segment("effective-" + re.sub(r"\W+", "-", match["when"].lower()).strip("-"))
 
 
 def _table_lines(table: Tag) -> list[str]:
-    """One line per row. An empty cell stays, so a value keeps its column."""
+    """One line per row, with an empty cell kept so that the later cells do not shift.
+
+    The space before a decimal such as ".006" stays, which ``_clean_text`` removes.
+    A cell that spans columns is written once.
+    """
     lines: list[str] = []
     for row in table.find_all("tr"):
         cells = [
-            _clean_text(cell.get_text(" ", strip=True)) for cell in row.find_all(["td", "th"])
+            " ".join(cell.get_text(" ", strip=True).split()) for cell in row.find_all(["td", "th"])
         ]
         if any(cells):
             lines.append(" | ".join(cells).strip())
