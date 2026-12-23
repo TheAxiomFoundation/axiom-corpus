@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/guidance/2026-12-18-hhapi-allstates-r2026-12-23-pdf-text.json",
+      "sha256": "6efef87092a76447b95e9a4c9df53b048e370b435119e6121de6639c574ad5ec"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/guidance/2026-12-18-hhapi-allstates-r2026-12-23-pdf-text.json",
+      "sha256": "0aa0ad818219447fcaec7cd8bf35b4af6ab1da886888e04fda5eab3fd18730e1"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/guidance/2026-12-18-hhapi-allstates-r2026-12-23-pdf-text.jsonl",
+      "sha256": "999167198f4bef4195f1811a65188c057e053da02dd07f16ecaff3285bce3c23"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/guidance/2026-12-18-hhapi-allstates-r2026-12-23-pdf-text/official-documents/us-sc-guidance-sde-proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo.pdf",
+      "sha256": "73ed785739871ff277b058f1b86db8049e486aac5aeb12ed26f173e97ed5a73f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "3c6397ceedd86d97eb0ea30eabace95ca881afc2",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.pdf_read_as_html_successors --key us-sc"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-23T22:39:41.875643+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "fl7xQeIEMkMOYN8geK+cdBvfC6pNGcnwwKEskHuBWcZv2rf6wU0g1h2/lZJOAhE1dzwPtgiH+vfj/sIZb4YbCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates-r2026-12-23-pdf-text"
+}
