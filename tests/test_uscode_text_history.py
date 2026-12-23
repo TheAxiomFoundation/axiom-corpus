@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -30,6 +31,7 @@ from axiom_corpus.corpus.uscode_text_history import (
     Law,
     SectionText,
     USCodeTextError,
+    _units_of,
     build_history,
     edition_section,
     laws_to_read,
@@ -44,6 +46,7 @@ from scripts.repro.uscode_text_unchanged_since import text_dates
 AS_OF = "2026-06-26"
 OLD = "(Pub. L. 88–525, §3, Aug. 31, 1964, 78 Stat. 703"
 LAW_20 = "; Pub. L. 116–94, div. B, §7, Dec. 20, 2020, 133 Stat. 2535"
+LAW_24 = "; Pub. L. 118–83, div. B, §7, Sept. 26, 2024, 138 Stat. 1533"
 LAW_25 = "; Pub. L. 119–21, title I, §§10103, 10104, July 4, 2025, 139 Stat. 83"
 LAW_25B = "; Pub. L. 119–37, §2, Nov. 12, 2025, 139 Stat. 495"
 BODY: list[tuple[str, str]] = [
@@ -70,6 +73,7 @@ def page(
     credit: str = OLD,
     note: str = "",
     markup: str = "",
+    amendments: tuple[str, ...] = (),
 ) -> bytes:
     day = f"{year + 1}0105"
     blocks = markup
@@ -83,7 +87,10 @@ def page(
         f"<!-- field-start:statute -->\n{blocks}<!-- field-end:statute -->"
         f'<!-- field-start:sourcecredit --><p class="source-credit">{credit}.)</p>'
         "<!-- field-end:sourcecredit -->"
-        f'<h4 class="note-head">{note}</h4><p>Its text.</p></html>'
+        f'<h4 class="note-head">{note}</h4><p>Its text.</p>'
+        '<h4 class="note-head"><strong>Editorial Notes</strong></h4>'
+        '<h4 class="note-head">Amendments</h4>'
+        f"{''.join(f'<p>{entry}</p>' for entry in amendments)}</html>"
     ).encode()
 
 
@@ -191,7 +198,10 @@ def test_a_text_that_left_and_came_back_counts_from_its_return() -> None:
     ],
 )
 def test_a_year_is_unbroken_only_with_at_most_one_readable_law(added: str, date: str) -> None:
-    editions = [edition(2023), edition(2024), edition(2025, credit=OLD + added)]
+    amended = tuple(f"2025—Subsec. (b)(1). Pub. L. {n} did." for n in ("119–21", "119–37"))
+    body = NEW if added else BODY
+    editions = [edition(2023), edition(2024)]
+    editions.append(edition(2025, body, credit=OLD + added, amendments=amended))
     value = field(editions)
     assert value["date"] == date
     assert value["compared"] == COMPARED_PARAGRAPH
@@ -242,6 +252,77 @@ def test_a_new_text_without_one_sure_law_has_only_the_editions_day(credit: str, 
     assert value["date"] == "2026-01-05"
     assert value["compared"] == COMPARED_PARAGRAPH
     assert "only_new_law" not in value["change_list"]
+
+
+def test_the_enactment_day_is_not_used_for_a_text_that_an_older_edition_has() -> None:
+    editions = [edition(2023), edition(2024, NEW, credit=OLD + LAW_24)]
+    assert field(editions, "b/1")["date"] == "2024-09-26"
+    editions.append(edition(2025, NEW, credit=OLD + LAW_24))
+    value = field(editions, "b/1")
+    assert (value["date"], value["compared"]) == ("2025-01-05", COMPARED_PARAGRAPH)
+
+
+@pytest.mark.parametrize(
+    ("entries", "broken"),
+    [
+        (("2025—Subsec. (a)(1). Pub. L. 119–21 substituted words.",), {"", "a", "a/1"}),
+        (("2025—Subsec. (a). Pub. L. 119–21 substituted words.",), {"", "a", "a/1", "a/2"}),
+        (("2025—Pub. L. 119–21 substituted words.",), {"", "a", "a/1", "a/2", "b", "b/1"}),
+        ((), {"", "a", "a/1", "a/2", "b", "b/1"}),
+        # Another law and another year.
+        (
+            (
+                "2025—Subsec. (b)(1). Pub. L. 119–21, §1, did.",
+                "2020—Subsec. (a). Pub. L. 116–94 did.",
+            ),
+            {"", "b", "b/1"},
+        ),
+        # An entry without a place goes on with the place before it.
+        (
+            ("2025—Subsec. (b)(1). Pub. L. 118–1 did.", "Pub. L. 119–21, §2, did."),
+            {"", "b", "b/1"},
+        ),
+    ],
+)
+def test_words_that_the_code_printed_before_their_law_count_from_the_law(
+    entries: tuple[str, ...], broken: set[str]
+) -> None:
+    editions = [edition(2024), edition(2025, credit=OLD + LAW_25, amendments=entries)]
+    for unit in ("", "a", "a/1", "a/2", "b", "b/1"):
+        date = "2026-01-05" if unit in broken else "2025-01-05"
+        assert field(editions, unit)["date"] == date, unit
+
+
+def test_places_of_an_amendment_note() -> None:
+    known = {"o/6/F", "o/6/G", "o/6/H", "o/6/I", "h/14/B/iii", "x"}
+    for place, units in (
+        ("", {""}),
+        ("Subsec. (a).", {"a"}),
+        ("Subsecs. (a), (b).", {"a", "b"}),
+        ("Subsec. (a)(1), (2)(C).", {"a/1", "a/2/C"}),
+        ("Subsec. (h)(12)(B), (C).", {"h/12/B", "h/12/C"}),
+        ("Subsec. (h)(14)(B)(iii), (iv).", {"h/14/B/iii", "h/14/B/iv"}),
+        ("Subsec. (o)(6)(F) to (H).", {"o/6/F", "o/6/G", "o/6/H"}),
+    ):
+        assert _units_of(place, known) == units, place
+    for bad in ("Par. (3).", "Subsec. (b), (1x)."):
+        with pytest.raises(USCodeTextError, match="unknown place"):
+            _units_of(bad, known)
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Effective October 1, 2026, section 16(a) of the Act is amended.",
+        "On October 1, 2026, section 16 of the Act is amended.",
+        "The amendment shall be implemented not later than October 1, 2026.",
+        "This section shall not be implemented before October 1, 2026.",
+        "Effective 1 year after the date of enactment, section 16 is amended.",
+        "Subsection (a) applies to months that follow the enactment.",
+    ],
+)
+def test_forms_of_a_statement_on_effect(sentence: str) -> None:
+    assert section_statements(sentence) == [sentence]
 
 
 def test_the_enactment_day_is_used_for_the_newest_edition_only() -> None:
@@ -325,6 +406,13 @@ def test_a_label_without_a_place_and_unknown_markup_refuse_the_section() -> None
 def test_a_label_printed_twice_has_no_digest() -> None:
     twice = SectionText("1", runs=[("a", "x"), ("b", "y"), ("a", "z")], units=["a", "b", "a"])
     assert set(twice.digests()) == {"b"}
+
+
+def test_a_unit_that_holds_a_label_twice_has_no_digest() -> None:
+    section = SectionText("2013", units=["a", "a/1", "a/1", "a/2", "b"])
+    for unit in section.units:
+        section.add(unit, f"text of {unit}")
+    assert set(section.digests()) == {"a/2", "b"}
 
 
 def test_only_marked_footnotes_are_left_out() -> None:
@@ -433,6 +521,12 @@ def test_a_row_is_dated_only_if_it_is_what_its_source_holds() -> None:
     }
     other = [row("a/1", "x", source_path="other.xml"), row("a/2", "")]
     assert text_dates(other, USLM.encode(), history, review(), source_path="usc7.xml") == {}
+    b1 = [row("b/1", "The rule is simple.", "In general")]
+    twice = USLM.replace("</section>", '<p identifier="/us/usc/t7/s2013/b/1"/></section>')
+    no_credit = re.sub(r"<sourceCredit>.*</sourceCredit>", "", USLM)
+    for source in (twice, no_credit):
+        dated = text_dates(b1, source.encode(), history, review(), source_path="usc7.xml")
+        assert list(dated.values()) == [None]
     with pytest.raises(USCodeTextError, match="the row is for"):
         text_dates(
             [row("a/1", "x", citation_path="us/statute/7/2013/a/2")],
@@ -616,6 +710,8 @@ def test_a_note_counts_its_longest_term() -> None:
     )
     assert [note["latest_year"] for note in note_records(part)] == [2016]
     assert note_records(part.replace("two years", "90 days"))[0]["latest_year"] == 2015
+    open_ended = part.replace("Not later than two years after", "As the Secretary prescribes, not")
+    assert note_records(open_ended)[0]["latest_year"] == 9999
 
 
 SOURCES = Path(__file__).resolve().parents[1] / "sources" / "uscode-text-history"

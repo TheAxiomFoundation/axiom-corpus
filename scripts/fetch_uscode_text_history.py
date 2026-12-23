@@ -40,9 +40,11 @@ LAW_URL = "https://www.govinfo.gov/content/pkg/{package}/html/{package}.htm"
 USER_AGENT = "axiom-corpus/1.0"
 
 
-def fetch_page(url: str, page: Path | None, *, delay: float) -> bytes:
+def fetch_page(url: str, page: Path | None, *, delay: float) -> tuple[bytes, str]:
+    """The page and the day it was retrieved, for a cached page the day of its file."""
     if page is not None and page.exists():
-        return page.read_bytes()
+        day = dt.date.fromtimestamp(page.stat().st_mtime)
+        return page.read_bytes(), day.isoformat()
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=120) as response:
         content: bytes = response.read()
@@ -52,7 +54,7 @@ def fetch_page(url: str, page: Path | None, *, delay: float) -> bytes:
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_bytes(content)
     time.sleep(delay)
-    return content
+    return content, dt.date.today().isoformat()
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -65,27 +67,21 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--page-cache", type=Path)
     parser.add_argument("--delay", type=float, default=1.0)
     args = parser.parse_args(argv)
-    today = dt.date.today().isoformat()
     editions: list[Edition] = []
     for year in range(args.first_year, args.last_year + 1):
         url = EDITION_URL.format(year=year, title=args.title, chapter=args.chapter)
         page = args.page_cache / f"{year}.htm" if args.page_cache else None
+        content, day = fetch_page(url, page, delay=args.delay)
         editions.append(
-            read_edition(
-                fetch_page(url, page, delay=args.delay),
-                title=args.title,
-                year=str(year),
-                url=url,
-                retrieved=today,
-            )
+            read_edition(content, title=args.title, year=str(year), url=url, retrieved=day)
         )
     laws = []
     for number, cited in laws_to_read(editions).items():
         package = "PLAW-{}publ{}".format(*number.split("-"))
         url = LAW_URL.format(package=package)
         page = args.page_cache / f"{package}.htm" if args.page_cache else None
-        content = fetch_page(url, page, delay=args.delay)
-        laws.append(law_record(number, content, cited, url=url, retrieved=today))
+        content, day = fetch_page(url, page, delay=args.delay)
+        laws.append(law_record(number, content, cited, url=url, retrieved=day))
     history = build_history(title=args.title, chapter=args.chapter, editions=editions, laws=laws)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

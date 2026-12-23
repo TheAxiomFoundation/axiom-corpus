@@ -122,23 +122,27 @@ _DIVISION = re.compile(r"(?m)^ *DIVISION ([A-Z]+)--")
 _SECTION = re.compile(r"(?m)^ *(?:SEC(?:TION)?|Sec)\. (\d+)\. ")
 _END_OF_LAW = re.compile(r"(?m)^ *LEGISLATIVE HISTORY\b")
 _QUOTED = re.compile(r"``.*?''(?!')", re.S)
+_DAY = (
+    r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+    r" \d{1,2}, \d{4}"
+)
 _WHEN = re.compile(
-    r"(?i)\b(?:takes? effect|taking effect|effective (?:date|on|as of|beginning|upon|for|with)"
-    r"|(?:be|becomes?|is|are) effective|(?:shall|do|does)(?: only| not)? apply\b"
-    r"|applicable (?:to|with|begin|on|for)|begin(?:s|ning)? (?:on|with|after)|on (?:or|and) after|sunset|cease"
-    r"|expires?|terminat\w+)"
+    r"(?i)\btak(?:e|es|ing) effect|\beffective\b|\bappl(?:y|ies|icable|icability)\b"
+    r"|\bimplemented\b|\bcommenc\w+|\bbegin(?:s|ning)? (?:on|with|after)|\bon (?:or|and) after\b"
+    rf"|\bon {_DAY}|\bnot (?:be \w+ )?(?:earlier|before|sooner|until)\b"
+    r"|\bsunset|\bceas\w+|\bexpir\w+|\bterminat\w+"
 )
 _ENACTMENT = re.compile(
     r"(?i)\benactment of (?:this|such) (?:Act|division|title|subtitle|chapter|subchapter|part)\b"
 )
 _PART_OF_LAW = r"\b(?:this|such) (?:Act|division|title|subtitle|chapter|subchapter|part)\b"
 _EFFECT = (
-    r"\b(?:takes? effect|taking effect|(?:be|becomes?|is|are) effective|shall(?: not| only)? apply\b"
-    r"|ceases?\b|expires?\b|terminates?\b)"
+    r"\b(?:takes? effect|taking effect|(?:be|becomes?|is|are) (?:effective|implemented)"
+    r"|shall(?: not| only)? apply\b|appl(?:y|ies) beginning|ceases?\b|expires?\b|terminates?\b)"
 )
 _PART_IN_EFFECT = re.compile(
     rf"(?i){_PART_OF_LAW}[^.;:]{{0,100}}?{_EFFECT}"
-    rf"|\beffective (?:on|as of|beginning|upon|for|with)\b[^.;]{{0,160}}?{_PART_OF_LAW}"
+    rf"|\beffective\b[^.;]{{0,160}}?{_PART_OF_LAW}|\bon {_DAY}[^.;]{{0,160}}?{_PART_OF_LAW}"
     rf"|\b(?:sections? \d+|Food and Nutrition Act)\b[^.;]{{0,160}}?"
     r"\b(?:takes? effect|taking effect|(?:be|becomes?|is|are) effective)"
 )
@@ -278,13 +282,19 @@ _NOTE_HEADING = re.compile(r"(?i)\b(?:effective|termination|applicab\w+|transiti
 _NUMBERS = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
 _NUMBER_WORDS = {word: number for number, word in enumerate(_NUMBERS, 1)}
 _YEARS_AFTER = re.compile(rf"(?i)\b(\d+|{'|'.join(_NUMBER_WORDS)})[- ]years?\b")
+# The day depends on an act or an event that the note need not date.
+_OPEN_ENDED = re.compile(
+    r"(?i)\bprescrib|\bpromulgat|\bregulations\b|\bdetermin|\buntil\b|\bpracticable\b"
+    r"|\bas soon as\b|\bdate on which\b"
+)
 
 
 def note_records(part: str) -> list[dict[str, Any]]:
     """The effective-date notes of one printed section: hash and last possible year.
 
     ``latest_year`` is the last year the note names, and one year more, or as many as
-    the longest term of years it names, because a note can count from a date.
+    the longest term of years it names, because a note can count from a date. It is
+    9999 for a note whose day can depend on an act or an event.
     """
     out = []
     for match in _NOTE.finditer(re.sub(r"<!--.*?-->", "", part, flags=re.S)):
@@ -299,7 +309,8 @@ def note_records(part: str) -> list[dict[str, Any]]:
             int(term) if term.isdigit() else _NUMBER_WORDS[term.lower()]
             for term in _YEARS_AFTER.findall(text)
         ]
-        out.append({"sha256": text_sha256(text), "latest_year": max(years) + max([1, *terms])})
+        latest = 9999 if _OPEN_ENDED.search(text) else max(years) + max([1, *terms])
+        out.append({"sha256": text_sha256(text), "latest_year": latest})
     return out
 
 

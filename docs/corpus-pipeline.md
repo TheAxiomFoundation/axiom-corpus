@@ -589,10 +589,14 @@ and `scripts/repro/uscode_text_unchanged_since.py` writes the same field. The da
 the day the oldest edition of the unbroken run is current through. A text that is
 new in the newest edition starts on the enactment day of the only law that its
 source credit gained; `compared` names this weaker basis and `change_list` the law.
+If the amendment notes say that a new law amended a place whose text did not change,
+the period starts again there: the editors had printed words that were not yet law.
 The Code prints an amendment before it applies, so `effective_date_check` says whether
 a law or a note states a later day for the section. A row without that key has no
 settled first day of the rule. Every statement on effect that the fetcher finds needs
-a finding in `sources/uscode-text-history/*-effective-date-review.json`.
+a finding by two readers in `sources/uscode-text-history/`. The row has no key if a
+finding is missing, if the readers put a statement on different sides of the row's
+date, or if the page of a law is cut off.
 
 `none_later` speaks only about the amending law's effective-date provisions, never
 about dates inside the row's own text.

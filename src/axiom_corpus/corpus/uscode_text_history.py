@@ -44,7 +44,7 @@ import json
 import re
 import unicodedata
 import xml.etree.ElementTree as ET
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from typing import Any
@@ -98,6 +98,8 @@ class SectionText:
     credit: str = ""
     notes: list[dict[str, Any]] = field(default_factory=list)
     """The effective-date notes. Only the reader of an edition sets them."""
+    amended: dict[str, list[str]] = field(default_factory=dict)
+    """The places that each law amended, as the edition's amendment notes name them."""
 
     def add(self, owner: str, text: str) -> None:
         text = normalize(text)
@@ -479,6 +481,7 @@ def read_edition(page: bytes, *, title: str, year: str, url: str, retrieved: str
             continue
         section.credit = normalize(_plain(credits[0]))
         section.notes = note_records(part)
+        section.amended = amendment_notes(part)
         sections[number] = section
     if len(dates) != 1:
         raise USCodeTextError(f"{url}: not one current-through date: {sorted(dates)}")
@@ -574,6 +577,78 @@ def new_laws(old: str, new: str) -> tuple[Law, ...] | None:
 # --------------------------------------------------------------------------- #
 
 
+_AMENDMENTS = re.compile(
+    r'<h4 class="note-head">(?:<[^>]*>|\s)*Amendments\b.*?</h4>(.*?)(?=<h4 class="note-head"|\Z)',
+    re.S,
+)
+_AMENDMENT = re.compile(r"(\d{4}[—–-])?\s*((?:(?!Pub\. L\.).){0,80}?)\s*Pub\. L\. (\d+)[–-](\d+)")
+
+
+def amendment_notes(part: str) -> dict[str, list[str]]:
+    """The places each law amended, in the words of the note: ``Subsec. (o)(7), (8).``
+
+    An entry without a place continues the place before it; the first entry of a year
+    without a place is about the whole section.
+    """
+    out: dict[str, list[str]] = {}
+    for note in _AMENDMENTS.findall(re.sub(r"<!--.*?-->", "", part, flags=re.S)):
+        place = ""
+        for paragraph in re.findall(r"<p\b[^>]*>(.*?)</p>", note, re.S):
+            match = _AMENDMENT.match(" ".join(_plain(paragraph).split()))
+            if match is None:
+                continue
+            place = match[2] or ("" if match[1] else place)
+            out.setdefault(f"{match[3]}-{match[4]}", []).append(place)
+    return out
+
+
+def _units_of(place: str, known: Collection[str]) -> set[str]:
+    """The label paths in ``Subsecs. (a)(1), (2)(C) to (E).``, a range by the known labels."""
+    if not place:
+        return {SECTION_UNIT}
+    listed = re.fullmatch(r"Subsecs?\. ((?:\(\w+\)|, | to )+)\.", place)
+    if listed is None:
+        raise USCodeTextError(f"unknown place in an amendment note: {place!r}")
+    out: set[str] = set()
+    path: list[str] = []
+    for joint, item in re.findall(r"(, | to |^)((?:\(\w+\))+)", listed[1]):
+        labels = re.findall(r"\w+", item)
+        levels = [
+            level
+            for level in range(1, max(len(path), 1) + 1)
+            if (rank := _rank(labels[0], level)) is not None
+            and (not path or rank > (_rank(path[level - 1], level) or 0))
+        ]
+        if not levels:
+            raise USCodeTextError(f"unknown place in an amendment note: {place!r}")
+        first, path = path, [*path[: levels[-1] - 1], *labels]
+        out.add("/".join(path))
+        if joint == " to ":
+            level = len(path)
+            low, high = _rank(first[-1], level), _rank(path[-1], level)
+            for unit in known:
+                *above, label = unit.split("/")
+                rank = _rank(label, level) if above == path[:-1] else None
+                if None not in {low, high, rank} and low < rank < high:  # type: ignore[operator]
+                    out.add(unit)
+    return out
+
+
+def _printed_before(entry: Mapping[str, Any], unit: str, equal: Collection[str]) -> bool:
+    """Whether a new law amended this text into words that the last edition had already.
+
+    The editors of the Code can print what an earlier, defective law meant. ``equal`` has
+    the amended places whose text did not change: the law did amend them, so the words
+    are law only since then. It counts for the place, and for what is above and below.
+    """
+    return any(
+        SECTION_UNIT in {unit, name}
+        or f"{unit}/".startswith(f"{name}/")
+        or f"{name}/".startswith(f"{unit}/")
+        for name in equal
+    )
+
+
 def _section_history(number: str, ordered: Sequence[Edition]) -> dict[str, Any]:
     entries: list[dict[str, Any]] = []
     units: dict[str, list[list[str | None]]] = {}
@@ -606,6 +681,14 @@ def _section_history(number: str, ordered: Sequence[Edition]) -> dict[str, Any]:
                         for law in cited_laws(section.credit, after=ordered[0].current_through)
                     ],
                     "effective_date_notes": section.notes,
+                    "amended_units": sorted(
+                        {
+                            unit
+                            for law in laws or ()
+                            for place in section.amended.get(law.number, [""])
+                            for unit in _units_of(place, units)
+                        }
+                    ),
                 }
             )
         previous = section
@@ -681,7 +764,8 @@ def unchanged_since(
     if section is None or digest is None:
         return None
     entries = {entry["edition"]: entry for entry in section["editions"]}
-    texts = _by_edition(section["units"].get(unit, []), [item["edition"] for item in editions])
+    years = [item["edition"] for item in editions]
+    texts = _by_edition(section["units"].get(unit, []), years)
     newest = editions[-1]
     credit = entries[newest["edition"]]["credit_sha256"]
     if (
@@ -692,8 +776,15 @@ def unchanged_since(
         return None
     at = len(editions) - 1
     while at and texts[at - 1] == digest:
-        laws = entries[editions[at]["edition"]]["new_laws"]
-        if laws is None or len(laws) > 1:
+        entry = entries[editions[at]["edition"]]
+        laws = entry["new_laws"]
+        equal = {
+            name
+            for name in entry["amended_units"]
+            for found in [_by_edition(section["units"].get(name, []), years)]
+            if found[at] == found[at - 1]
+        }
+        if laws is None or len(laws) > 1 or _printed_before(entry, unit, equal):
             break
         at -= 1
     edition = editions[at]

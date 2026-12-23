@@ -38,7 +38,10 @@ and the same address for the others.
 1. **Editions.** A row's date is the current-through day of the oldest edition in the
    unbroken run of editions with the row's text in the row's place. A year between
    two editions is unbroken only if the text is equal at both ends and the source
-   credit gained at most one law, read with its date.
+   credit gained at most one law, read with its date. It is also broken if the
+   edition's amendment notes say that the new law amended this place, but the text is
+   equal: the editors had printed words that were not yet law. That applies to the
+   place, and to what is above and below it.
 2. **Enactment day, a weaker basis.** If the text is new in the 2025 edition and the
    credit gained exactly one law since the 2024 edition, the date is that law's
    enactment day. These rows have their own `compared` value
@@ -63,8 +66,8 @@ and the same address for the others.
 
 | First day of the unchanged text | Rows | Basis |
 | --- | ---: | --- |
-| 2018-01-12 (oldest edition read) | 600 | editions |
-| 2019-01-14 | 157 | editions |
+| 2018-01-12 (oldest edition read) | 596 | editions |
+| 2019-01-14 | 161 | editions |
 | 2023-01-05 | 14 | editions |
 | 2024-01-03 | 2 | editions |
 | 2025-01-06 | 9 | editions |
@@ -80,19 +83,24 @@ sections) are proved for January 2026.
 - **Not proved:** the 2025 edition prints a caption or a parenthesis that our source
   does not have, or the reverse: 2012(u) and (u)(1) to (4), 2014(k) and (k)(4),
   2015(f), (f)(1) and (f)(2), and the section rows 2012, 2014 and 2015 that hold them.
-- **The text above counts,** as in 7 CFR part 273. 2012(u)(1) to (3) are equal
-  themselves, but the caption of 2012(u) above them is not.
+- **The text above counts,** as in 7 CFR part 273. 2012(u)(2) and (3) are
+  equal themselves, but the caption of 2012(u) above them is not. 2012(u)(1) also has
+  another caption mark.
 - **2019-01-14** is the first edition after the Agriculture Improvement Act of 2018.
-  It holds new and changed paragraphs in 17 sections and paragraphs that moved to
+  It holds new and changed paragraphs in 18 sections and paragraphs that moved to
   another label. A moved paragraph starts again, also where its words are equal.
+- **Words printed before their law:** 2024(e) and 2035(b), with the section rows 2024 and
+  2035. The 2017 edition has the words that the Agriculture Improvement Act of 2018
+  enacted, because the editors carried out a defective amendment of 2008 as it was
+  meant. These rows count from 2019-01-14. No other amended place, of 183, has this.
 - No credit gained more than one law in a year, and every change of a credit could
   be read.
 
 ## The effective-date statements
 
 `sources/uscode-text-history/title-7-chapter-51-effective-date-review.json` has one
-finding for each of the 50 statements. **Claude Opus 5.6 read them, not a person.** A
-second reader, also a model, read all 50 without sight of the first findings
+finding for each of the 81 statements. **Claude Opus 5.6 read them, not a person.** A
+second reader, also a model, read all 81 without sight of the first findings
 (`…-effective-date-second-reading.json`) and searched the laws for statements that the
 scan missed. It found none.
 
@@ -104,9 +112,11 @@ scan missed. It found none.
   from 2023-09-01, before the first edition with that text (2024-01-03). It ends on
   2030-10-01. Section 305 delays "this title" to 2024 and 2025; that title is on TANF.
 - **The other seven laws** state no later day for a section of the chapter.
-- **Notes for older laws:** the last day any of them states is 2015-07-01.
+- **Notes for older laws:** the last day any of them states is 2015-07-01. In 31 notes
+  the day can depend on regulations or on the Secretary. Each has a latest day, the last
+  one 1999-08-05. That day assumes that regulations came out by their deadline.
 
-The readers agree on 42 statements and differ on these 8:
+The readers agree on 73 statements and differ on these 8:
 
 | Place | Statement | First reader | Second reader |
 | --- | --- | --- | --- |
@@ -119,9 +129,11 @@ The readers agree on 42 statements and differ on these 8:
 | note under section 2025 | `e154b96a5c92` | no day | 1992-02-01 (latest possible) |
 | note under section 2028 | `7780fda63e73` | 1984-07-01 | 1984-01-01 |
 
+The note under section 2028 supports the second reader: it leaves out three months of
+fiscal year 1984, not nine. Both findings stay as they were read.
+
 Where the second reader found no fixed day but a latest possible one, that day counts. In
-two more statements (`7f9ca9651a51` and `cd444f0c3a70`, notes under section 2012) it is the
-day of the first reader, who gave it as the day itself.
+the other notes with such a day it is also the day of the first reader.
 
 A row keeps its check only if every statement is later than the row's date for both
 readers or for neither. That holds for all rows: the days above are before the dates of
@@ -148,8 +160,12 @@ successor in place of its predecessor, never both. The 35 rows of sections 1928 
   citation, a name of an act, a caption or a footnote.
 - The tests plant a changed word, a moved caption, a text that left and came back,
   two laws in one year, a law without its date, a credit that was rewritten, a
-  missing section, a missing year, an unknown label, a later effective day and a
-  statement without a finding.
+  missing section, a missing year, an unknown label, a later effective day, a
+  statement without a finding, readers who disagree, a law page that is cut off and
+  words that an edition printed before their law.
+- An independent review recomputed the dates with its own parser and got the same date
+  for all 823 rows, before the rule on words printed before their law. That rule and
+  the reading of open-ended notes come from its findings.
 
 ## Limits
 

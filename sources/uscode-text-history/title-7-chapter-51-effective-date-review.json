@@ -2,7 +2,7 @@
   "schema": "axiom-corpus/uscode-effective-date-review/v1",
   "title": "7",
   "chapter": "51",
-  "read_on": "2026-12-22",
+  "read_on": "2026-12-22 and 2026-12-23",
   "read_by": "Claude Opus 5.6, a language model; no person has read them",
   "findings": [
     {
@@ -426,6 +426,285 @@
       ],
       "starts": "2002-10-01",
       "finding": "The 2002 amendments; error rates from fiscal year 2003."
+    },
+    {
+      "place": "note under section 2014",
+      "sha256": "40502a402fb28eee634684b78a1aa4d6094aa1967412a4698daef4b60e8e9aba",
+      "covers": [
+        "2014"
+      ],
+      "starts": "1983-10-01",
+      "finding": "The 1981 amendments, the last on October 1, 1983."
+    },
+    {
+      "place": "note under section 2014",
+      "sha256": "4f06c4bcda48f856c58fe5909e4ec01e4c77a10c55508e4a2ba22f0c083e4656",
+      "covers": [
+        "2014"
+      ],
+      "starts": "1988-07-01",
+      "finding": "The 1987 amendments, the last on July 1, 1988; one of them ended on September 30, 1990."
+    },
+    {
+      "place": "note under section 2014",
+      "sha256": "5a31cb243801dcf06f8efaf621b6260b64627fa3da4d6d8261a329259587e0a4",
+      "covers": [
+        "2014"
+      ],
+      "starts": "1992-08-01",
+      "finding": "The 1990 amendments; the latest possible day is the first of the month 120 days after regulations due by April 1, 1992."
+    },
+    {
+      "place": "note under section 2014",
+      "sha256": "6cc79fd2a114f7a2630251812364dfc2b2e57cf28b27c0c59fcce870b5bcf939",
+      "covers": [
+        "2014"
+      ],
+      "starts": "1980-01-01",
+      "finding": "The 1979 amendment, implemented by January 1, 1980."
+    },
+    {
+      "place": "note under section 2015",
+      "sha256": "10699a6918805d08ac65e655070ed93397f52ac1751661c79bcc14b109d03a4e",
+      "covers": [
+        "2015"
+      ],
+      "starts": "1980-01-11",
+      "finding": "The 1979 amendment; final regulations due within 150 days after August 14, 1979."
+    },
+    {
+      "place": "note under section 2015",
+      "sha256": "52ed090db03f97c2b7b9ff13b54d27635e577ccfe494e4e1cc7bdf8779fec9b5",
+      "covers": [
+        "2015"
+      ],
+      "starts": "1992-02-01",
+      "finding": "The 1990 amendment; the latest possible day is the first of the month 120 days after regulations due by October 1, 1991."
+    },
+    {
+      "place": "note under section 2015",
+      "sha256": "8331522c3096bd0ac75a93e31718b4a8aece59c11de1313f40216b89171dc52d",
+      "covers": [
+        "2015"
+      ],
+      "starts": "1983-10-01",
+      "finding": "The 1981 amendments, the last on October 1, 1983."
+    },
+    {
+      "place": "note under section 2016",
+      "sha256": "c55976da75fc08cb7c0fac0e21d5e58c20e6eb3cd6af14a29772a63ec4bbc460",
+      "covers": [
+        "2016"
+      ],
+      "starts": "1992-02-01",
+      "finding": "The 1990 amendments; the latest possible day is the first of the month 120 days after regulations due by October 1, 1991."
+    },
+    {
+      "place": "note under section 2016",
+      "sha256": "f207decbe4a77fea476b8270497f03892844d9d54630d925805683e5c769aa4a",
+      "covers": [
+        "2016"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2017",
+      "sha256": "5e3126c5718e684167d3c970e13d0cee38a56913077ae85406ba268ebb07d17c",
+      "covers": [
+        "2017"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2017",
+      "sha256": "67eef6d104a57b67009c82f7779cae5a2b091b341391d9aa74140a140aba7605",
+      "covers": [
+        "2017"
+      ],
+      "starts": "1992-02-01",
+      "finding": "The 1990 amendments; the latest possible day is the first of the month 120 days after regulations due by October 1, 1991."
+    },
+    {
+      "place": "note under section 2018",
+      "sha256": "52ed090db03f97c2b7b9ff13b54d27635e577ccfe494e4e1cc7bdf8779fec9b5",
+      "covers": [
+        "2018"
+      ],
+      "starts": "1992-02-01",
+      "finding": "The 1990 amendment; the latest possible day is the first of the month 120 days after regulations due by October 1, 1991."
+    },
+    {
+      "place": "note under section 2018",
+      "sha256": "b41cd06ac1bcf484f2a9c1ae9b64713d994c095a95b99ec35d6e26fc253b4e17",
+      "covers": [
+        "2018"
+      ],
+      "starts": "1987-04-01",
+      "finding": "The 1986 amendment, by April 1, 1987; it ended after September 30, 1990."
+    },
+    {
+      "place": "note under section 2018",
+      "sha256": "f207decbe4a77fea476b8270497f03892844d9d54630d925805683e5c769aa4a",
+      "covers": [
+        "2018"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2019",
+      "sha256": "48db40d25403d033474aa47f32ad25249e4bde21244137f74a49e575cc4f2d55",
+      "covers": [
+        "2019"
+      ],
+      "starts": "1980-07-01",
+      "finding": "The 1979 amendment, implemented by July 1, 1980."
+    },
+    {
+      "place": "note under section 2019",
+      "sha256": "b41cd06ac1bcf484f2a9c1ae9b64713d994c095a95b99ec35d6e26fc253b4e17",
+      "covers": [
+        "2019"
+      ],
+      "starts": "1987-04-01",
+      "finding": "The 1986 amendment, by April 1, 1987; it ended after September 30, 1990."
+    },
+    {
+      "place": "note under section 2019",
+      "sha256": "f207decbe4a77fea476b8270497f03892844d9d54630d925805683e5c769aa4a",
+      "covers": [
+        "2019"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2020",
+      "sha256": "35fceb30a8959c6107df4698cff4ae3ee388b753add3e26d9cfacb02ffc536ef",
+      "covers": [
+        "2020"
+      ],
+      "starts": "1992-02-01",
+      "finding": "The 1990 amendments; the latest possible day is the first of the month 120 days after regulations due by October 1, 1991."
+    },
+    {
+      "place": "note under section 2020",
+      "sha256": "5204ef878f21afcf7ee1ff0c027ac871559db93681865e286b3838262144758a",
+      "covers": [
+        "2020"
+      ],
+      "starts": "1999-08-05",
+      "finding": "The 1997 amendment: 1 year after August 5, 1997, or up to 2 years for a State with an extension."
+    },
+    {
+      "place": "note under section 2020",
+      "sha256": "a5866a9d100e3cb59e1bca7882ab11fe8e8b4153a61d1c5f2659a62e2ff09020",
+      "covers": [
+        "2020"
+      ],
+      "starts": "1987-12-29",
+      "finding": "The 1987 amendment, at most 160 days after July 22, 1987."
+    },
+    {
+      "place": "note under section 2020",
+      "sha256": "aa0f92807070ad3f0d5e68015d34d86e705a2a0932469c8f093b4c6ec492546b",
+      "covers": [
+        "2020"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendments, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2021",
+      "sha256": "52ed090db03f97c2b7b9ff13b54d27635e577ccfe494e4e1cc7bdf8779fec9b5",
+      "covers": [
+        "2021"
+      ],
+      "starts": "1992-02-01",
+      "finding": "The 1990 amendment; the latest possible day is the first of the month 120 days after regulations due by October 1, 1991."
+    },
+    {
+      "place": "note under section 2022",
+      "sha256": "5e3126c5718e684167d3c970e13d0cee38a56913077ae85406ba268ebb07d17c",
+      "covers": [
+        "2022"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2023",
+      "sha256": "f207decbe4a77fea476b8270497f03892844d9d54630d925805683e5c769aa4a",
+      "covers": [
+        "2023"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2024",
+      "sha256": "f207decbe4a77fea476b8270497f03892844d9d54630d925805683e5c769aa4a",
+      "covers": [
+        "2024"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2025",
+      "sha256": "18144d2a697e620991549b28846ccb1c7232d7b4e067d8e75e2b362147b142fd",
+      "covers": [
+        "2025"
+      ],
+      "starts": "1980-01-11",
+      "finding": "The 1979 amendment; final regulations due within 150 days after August 14, 1979."
+    },
+    {
+      "place": "note under section 2025",
+      "sha256": "aa0f92807070ad3f0d5e68015d34d86e705a2a0932469c8f093b4c6ec492546b",
+      "covers": [
+        "2025"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendments, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2025",
+      "sha256": "d6c0113648c47a98c908002b6ed4860ae47a87d3dee623631a9b6f9143f2acd9",
+      "covers": [
+        "2025"
+      ],
+      "starts": "1997-10-01",
+      "finding": "The 1997 amendment."
+    },
+    {
+      "place": "note under section 2026",
+      "sha256": "f207decbe4a77fea476b8270497f03892844d9d54630d925805683e5c769aa4a",
+      "covers": [
+        "2026"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2027",
+      "sha256": "f207decbe4a77fea476b8270497f03892844d9d54630d925805683e5c769aa4a",
+      "covers": [
+        "2027"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The 1981 amendment, on September 8, 1982 at the latest."
+    },
+    {
+      "place": "note under section 2029",
+      "sha256": "0644da8a09a45fa40ca1110b74bdd6232a15c513a0fff4ff2ecb17e92b651846",
+      "covers": [
+        "2029"
+      ],
+      "starts": "1982-09-08",
+      "finding": "The section itself, on September 8, 1982 at the latest."
     }
   ]
 }
