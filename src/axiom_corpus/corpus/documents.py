@@ -3079,6 +3079,17 @@ def _extract_labeled_pdf_section_blocks(
 def _extract_docx_blocks(
     content: bytes, *, extraction: dict[str, Any] | None
 ) -> tuple[_DocumentBlock, ...]:
+    """Read a DOCX file: one block for each heading with text below it.
+
+    A heading that another heading follows starts no block, so its text is in no row.
+    ``docx_keep_bare_headings: true`` keeps such a heading in the section it belongs to
+    (``_BareHeadings``): before the body of the next block when it is a heading above
+    that block's own, else after the body of the block before. Block numbers do not
+    change.
+    """
+    keep_bare_headings = bool((extraction or {}).get("docx_keep_bare_headings"))
+    if keep_bare_headings and (extraction or {}).get("segmentation"):
+        raise ValueError("docx_keep_bare_headings works only without a segmentation")
     if (extraction or {}).get("segmentation") == "styled_labeled_sections":
         return _extract_styled_labeled_docx_section_blocks(
             content,
@@ -3098,12 +3109,22 @@ def _extract_docx_blocks(
 
     blocks: list[_DocumentBlock] = []
     heading: str | None = None
+    level = 0
     parts: list[str] = []
+    bare_headings = _BareHeadings()
+
+    def extend_last(texts: Sequence[str]) -> None:
+        if texts and blocks:
+            body = "\n\n".join([str(blocks[-1].body), *texts])
+            blocks[-1] = replace(blocks[-1], body=body)
 
     def flush() -> None:
         nonlocal parts
         body_text = _normalize_text("\n\n".join(parts))
         if body_text:
+            after_last, before = bare_headings.take(level, heading, has_block=bool(blocks))
+            extend_last(after_last)
+            body_text = "\n\n".join([*before, body_text])
             blocks.append(
                 _DocumentBlock(
                     kind="block",
@@ -3113,6 +3134,8 @@ def _extract_docx_blocks(
                     metadata={},
                 )
             )
+        elif keep_bare_headings and heading is not None:
+            bare_headings.add(level, heading)
         parts = []
 
     for child in body:
@@ -3123,6 +3146,7 @@ def _extract_docx_blocks(
             if _docx_paragraph_is_heading(child):
                 flush()
                 heading = text
+                level = _docx_heading_level(child)
             else:
                 parts.append(text)
         elif child.tag == _word_tag("tbl"):
@@ -3130,6 +3154,7 @@ def _extract_docx_blocks(
             if table_text:
                 parts.append(table_text)
     flush()
+    extend_last(bare_headings.take_all())
     return tuple(blocks)
 
 
@@ -3723,6 +3748,16 @@ def _docx_paragraph_is_heading(paragraph: ElementTree.Element) -> bool:
         return False
     normalized = value.lower().replace(" ", "")
     return normalized.startswith("heading") or normalized in {"title", "subtitle"}
+
+
+def _docx_heading_level(paragraph: ElementTree.Element) -> int:
+    """The number of a ``Heading N`` style; 0 for a title, 1 for a style without number."""
+    style = paragraph.find("w:pPr/w:pStyle", _WORD_NS)
+    value = str(style.get(_word_tag("val"))).lower().replace(" ", "") if style is not None else ""
+    if not value.startswith("heading"):
+        return 0
+    number = re.match(r"heading(\d+)", value)
+    return int(number.group(1)) if number else 1
 
 
 def _docx_paragraph_text(paragraph: ElementTree.Element) -> str:

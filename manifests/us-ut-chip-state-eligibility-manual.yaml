@@ -11,6 +11,7 @@ documents:
   citation_path: us-ut/manual/dhhs/chip/100-general-provisions
   extraction: &id001
     html_content_selector: body
+    html_keep_bare_headings: true
     html_drop_selectors:
     - div.topic-header
     - div.topic-header-shadow
