@@ -47,11 +47,13 @@ came from an older reader. That reader dropped a paragraph or a table row that r
   `--operative-2026-07-01` is the later one. The opposite occurs too: 2200 `--repealed-2028-01-01` is still in force.
 - 45 versions are repealed on 2027-01-01. On that day the version of 5887 changes to `--operative-2027-01-01`.
 - **Five sections of `manifests/program-bundles/` keep a plain path, as a copy of one version.** `metadata.plain_path_version`
-  names the version and `metadata.source_note` gives the reason.
+  names the version and `metadata.source_note` gives the reason. The copy has the `ordinal` of that version.
   - 11323.2 (TANF): the version of July 1, 2026. All County Letter 26-31 of the Department of Social Services (May 1, 2026)
-    says that it is in force from that date.
+    says that its transportation changes are in force from that date. Subdivision (e) lets the version wait for the
+    automation of section 11320.1, and the Department plans pilots of that automation from fall 2026. No notice to the
+    Legislature was found, so the section is on the hold list too.
   - 11322.6 (TANF): the version of July 1, 2026. All County Letter 26-32 (May 8, 2026) says so for job search, and the
-    Department's table of SB 119 provisions gives the same date for the list of activities. No notice to the Legislature
+    Department's table "CalWORKs Reform Provisions" gives the same date for the list of activities. No notice to the Legislature
     about automation was found, and guidance on the list was still to come.
   - 15832, 15840 and 15853 (Medicaid and CHIP): the text that the release holds now. The later version waits for a
     declaration of the Department of Health Care Services, and none was found. It has the status `future_or_conditional`.

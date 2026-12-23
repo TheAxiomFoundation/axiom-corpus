@@ -68,12 +68,15 @@ PLAIN = {
     "11322.6": (
         "operative-2026-07-01",
         f"In force from July 1, 2026: {_CDSS}, All County Letter 26-32 (May 8, 2026), for job "
-        "search. Its table of SB 119 provisions gives the same date for the list of activities. "
+        'search. The Department\'s table "CalWORKs Reform Provisions" gives the same date as the '
+        "statutory deadline for the list of activities. "
         "No notice to the Legislature about automation was found.",
     ),
     "11323.2": (
         "operative-2026-07-01",
-        f"In force from July 1, 2026: {_CDSS}, All County Letter 26-31 (May 1, 2026).",
+        f"In force from July 1, 2026: {_CDSS}, All County Letter 26-31 (May 1, 2026), for the "
+        "transportation changes. Subdivision (e) also names the automation for section 11320.1. "
+        "No notice to the Legislature about that automation was found.",
     ),
     "15832": ("inoperative-2025-01-01", _NO_DECLARATION),
     "15840": ("inoperative-2025-01-01", _NO_DECLARATION),
