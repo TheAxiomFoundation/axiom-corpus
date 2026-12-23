@@ -79,6 +79,7 @@ selector_digests:
   us-rulespec-2026-12-20-ui-hhapi: 4459fad143394cdede1ab96b332dca18d1675378c117a331787341d845809346
   us-rulespec-2026-12-22-tier1-hhapi-gaps: 8a0f29ca818f90773640a613d7a6ab1f7da9127ac03697b7d5d06936d7b8042b
   us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources: b8293e471e5fb66ca5a8358c1e70c9a593dcbc17b09db894205343a411fe6532
+  us-rulespec-2026-12-23-trust-income-tax-sections: 490a3fcbc5341191e45cd31ac6086891d9357e3ebdcf907ec5fd5b284123d318
   us-rulespec-2026-12-24-trust-income-tax-sources: ccb387af83192732ae443d3cdf14be0a86e9f4ddf940d6e3d8378d5937335942
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
   us-rulespec-snap-2026-07-21: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
@@ -629,6 +630,12 @@ scopes:
           the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
           keeps the scope for the same reason; rulespec-us#1365 is still closed without a
           merge (checked 2026-12-21).
+      - selector: us-rulespec-2026-12-23-trust-income-tax-sections
+        reason: >-
+          Trust income tax section release recorded in
+          docs/ingest-runs/2026-12-23-trust-income-tax-sections.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-23).
       - selector: us-rulespec-2026-12-24-trust-income-tax-sources
         reason: >-
           Trust income tax source pin release recorded in
@@ -843,6 +850,12 @@ scopes:
           the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
           keeps the scope for the same reason; rulespec-us#1365 is still closed without a
           merge (checked 2026-12-21).
+      - selector: us-rulespec-2026-12-23-trust-income-tax-sections
+        reason: >-
+          Trust income tax section release recorded in
+          docs/ingest-runs/2026-12-23-trust-income-tax-sections.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-23).
       - selector: us-rulespec-2026-12-24-trust-income-tax-sources
         reason: >-
           Trust income tax source pin release recorded in
@@ -1059,6 +1072,12 @@ scopes:
           the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
           keeps the scope for the same reason; rulespec-us#1365 is still closed without a
           merge (checked 2026-12-21).
+      - selector: us-rulespec-2026-12-23-trust-income-tax-sections
+        reason: >-
+          Trust income tax section release recorded in
+          docs/ingest-runs/2026-12-23-trust-income-tax-sections.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-23).
       - selector: us-rulespec-2026-12-24-trust-income-tax-sources
         reason: >-
           Trust income tax source pin release recorded in
