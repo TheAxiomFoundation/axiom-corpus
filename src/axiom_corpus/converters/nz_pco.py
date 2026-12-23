@@ -184,6 +184,33 @@ class NZTextBuilder:
         )
 
 
+# The PCO elements inside a history note that name the provision changed, the
+# change, its date, and the provision and Act that made it. A few notes mark the
+# change as ``amending-instruction``.
+NZ_HISTORY_NOTE_MARK_TAGS = frozenset(
+    {
+        "amended-provision",
+        "amending-instruction",
+        "amending-leg",
+        "amending-operation",
+        "amending-provision",
+        "amendment-date",
+    }
+)
+
+
+@dataclass(frozen=True, slots=True)
+class NZHistoryNote:
+    """One amendment note, printed under the provision it is about.
+
+    A span is ``(start, end, tag)``: where the text of one marked element sits
+    in ``text``, half-open.
+    """
+
+    text: str
+    spans: tuple[tuple[int, int, str], ...] = ()
+
+
 def walk_nz_pco_tree[T](
     visit: Callable[[ET.Element], Generator[ET.Element, T, T]], root: ET.Element
 ) -> T:
@@ -206,6 +233,59 @@ def walk_nz_pco_tree[T](
         else:
             open_visits.append(visit(child))
             advance = open_visits[-1].__next__
+
+
+def read_nz_history_note(note: ET.Element) -> NZHistoryNote:
+    """Read a ``history-note`` as printed, each run of blanks as one space."""
+    pieces: list[str] = []
+    length = 0
+    marked: list[tuple[int, int, str]] = []
+
+    def take(value: str | None) -> None:
+        nonlocal length
+        if value:
+            pieces.append(value)
+            length += len(value)
+
+    def collect(node: ET.Element) -> Generator[ET.Element]:
+        start = length
+        take(node.text)
+        for child in node:
+            yield child
+            take(child.tail)
+        if node.tag in NZ_HISTORY_NOTE_MARK_TAGS:
+            marked.append((start, length, node.tag))
+
+    walk_nz_pco_tree(collect, note)
+    source = "".join(pieces)
+    text = " ".join(source.split())
+    # places[i] is where character i of the source stands in the text. A blank
+    # stands where the next printed character does.
+    places: list[int] = []
+    place = 0
+    blank = False
+    for character in source:
+        if character.isspace():
+            blank = place > 0
+            places.append(place + blank)
+        else:
+            place += blank
+            blank = False
+            places.append(place)
+            place += 1
+    spans = set()
+    for start, end, tag in marked:
+        inside = source[start:end]
+        if inside.strip():
+            first = start + len(inside) - len(inside.lstrip())
+            last = start + len(inside.rstrip()) - 1
+            spans.add((places[first], places[last] + 1, tag))
+    return NZHistoryNote(text, tuple(sorted(spans)))
+
+
+def read_nz_history_notes(element: ET.Element) -> tuple[NZHistoryNote, ...]:
+    """Read every history note at or below an element, in the publisher's order."""
+    return tuple(read_nz_history_note(note) for note in element.iter("history-note"))
 
 
 def render_nz_pco_legal_text(
@@ -370,6 +450,8 @@ class NZProvision:
     corpus_kind: str | None = None
     # The rendering ``text`` came from, with its publisher marks.
     rendered: NZRenderedText | None = field(default=None, repr=False)
+    # The publisher's amendment notes, which ``text`` leaves out.
+    history_notes: tuple[NZHistoryNote, ...] = field(default=(), repr=False)
 
 
 @dataclass
@@ -406,6 +488,8 @@ class NZLegislation:
     # Administrative
     administering_ministry: str | None = None
     version_date: date | None = None
+    # The root's ``date.first.valid``, where the publisher's versions of it begin.
+    first_valid_date: date | None = None
     document_number_token: str | None = None
     source_document_path: str | None = None
 
@@ -570,6 +654,7 @@ class NZPCOConverter:
         # Parse dates
         assent_date = self._parse_date(root.get("date.assent"))
         version_date = self._parse_date(root.get("date.as.at"))
+        first_valid_date = self._parse_date(root.get("date.first.valid"))
 
         # Extract title from cover
         title = ""
@@ -651,6 +736,7 @@ class NZPCOConverter:
             provisions=provisions,
             administering_ministry=ministry,
             version_date=version_date,
+            first_valid_date=first_valid_date,
             document_number_token=document_number_token,
         )
 
@@ -710,6 +796,7 @@ class NZPCOConverter:
             subprovisions=subprovisions,
             paragraphs=paragraphs,
             rendered=rendered,
+            history_notes=read_nz_history_notes(elem),
         )
 
     def _is_nonoperative_or_nested_provision(

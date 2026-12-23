@@ -65,6 +65,7 @@ def _example(tmp_path: Path) -> Path:
         source_xmls=[source],
         source_as_of="2030-01-01",
         publisher_spans=False,
+        history_notes=False,
     )
     _lock(tmp_path)
     return tmp_path
