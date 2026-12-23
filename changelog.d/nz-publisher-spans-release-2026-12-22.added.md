@@ -1,0 +1,1 @@
+Added successors of six New Zealand legislation scopes whose rows carry the publisher's label, heading, citation and reference positions, and the publish-only release `nz-rulespec-2026-12-22-publisher-spans`.

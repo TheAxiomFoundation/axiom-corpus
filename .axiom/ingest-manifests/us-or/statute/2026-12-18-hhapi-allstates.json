@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-or/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "29c7aeb314277b785f68d7f1f64e99749f0695123f0b89ac3146ec29407d4094"
+    },
+    {
+      "path": "data/corpus/inventory/us-or/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "889c7859d578e7fb4bff1f369b40c95b1c8aa3d593d8ba9caa65febbef6fc683"
+    },
+    {
+      "path": "data/corpus/provisions/us-or/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "505f279e999c895d93f905f9d2de12486265701bcfc869df08444a8f5e37e639"
+    },
+    {
+      "path": "data/corpus/sources/us-or/statute/2026-12-18-hhapi-allstates/official-documents/us-or-statute-legislature-2009orlaw0885.html",
+      "sha256": "d512470d8ebd6d84a92cad60711fa39e5c875329f78c49bfff0480fdc2521b0c"
+    },
+    {
+      "path": "data/corpus/sources/us-or/statute/2026-12-18-hhapi-allstates/official-documents/us-or-statute-legislature-2015orlaw0718.pdf",
+      "sha256": "26800898522b53f06a670c6a99e0e88be6aea5bdd068ad516ca400c405fff191"
+    },
+    {
+      "path": "data/corpus/sources/us-or/statute/2026-12-18-hhapi-allstates/official-documents/us-or-statute-legislature-2015ors327.pdf",
+      "sha256": "a1c424f4aa2c3e39cbcfe98760bda5cb8caa9ba39892b27c415422a7ef3f9e41"
+    },
+    {
+      "path": "data/corpus/sources/us-or/statute/2026-12-18-hhapi-allstates/official-documents/us-or-statute-legislature-2021orlaw0119.pdf",
+      "sha256": "c702dc79b9096aa809e6e450e2edf63510ea24e929ecf76cff2581ba1d222d2b"
+    },
+    {
+      "path": "data/corpus/sources/us-or/statute/2026-12-18-hhapi-allstates/official-documents/us-or-statute-legislature-ors327.html",
+      "sha256": "f02b39ecf12792080d333b6bd72fe1433d1e2dbb62596146b6a2a1d5fedab2b3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-or-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 58,
+    "missing_count": 0,
+    "provision_count": 58,
+    "source_count": 58
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:31:48.021115+00:00",
+  "jurisdiction": "us-or",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Hzr4lxLVr3AEs5xmwtpssoU9j5THPsmLdiLcQumlJQ3YhtrISel85TGgY8hVTnR0VsabbGgCyqG4UFRj7nfrCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

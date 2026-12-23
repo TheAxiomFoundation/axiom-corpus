@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ct",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-ct",
+  "files": [
+    {"path": "data/corpus/coverage/us-ct/regulation/2026-12-20-ui-tier1-gaps-regulation-ct.json", "sha256": "64f6ad447cccc98badd1753277e2d41e39d1043bfbc7ca29b545f315c1084ddb", "size": 340},
+    {"path": "data/corpus/inventory/us-ct/regulation/2026-12-20-ui-tier1-gaps-regulation-ct.json", "sha256": "5b2a7e303be0d42a1a1b2881340bbb04c40032da1b6e7204679dc907bdadcc49", "size": 2378},
+    {"path": "data/corpus/provisions/us-ct/regulation/2026-12-20-ui-tier1-gaps-regulation-ct.jsonl", "sha256": "820387ba1d1e14bc06c9284686a3ff0d69117cc452ef3debe9d04c22421b8db2", "size": 3665},
+    {"path": "data/corpus/sources/us-ct/regulation/2026-12-20-ui-tier1-gaps-regulation-ct/official-documents/us-ct-regulation-rcsa-31-222-15.pdf", "sha256": "1a8ee74b44a1dfd13a646696293634141f33a60e6b261bd25c41e8407ea438be", "size": 16393}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-wa-192-100",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100.json", "sha256": "7d56d62ed62eb148c0a2f2e30c9bbc0dcba1d98511a513116732a6b325e49d4d", "size": 351},
+    {"path": "data/corpus/inventory/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100.json", "sha256": "2c3095fba81472962e91eb3337cf0df11b20494903381430c47836de48e59d40", "size": 22504},
+    {"path": "data/corpus/provisions/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100.jsonl", "sha256": "47e777b683db4cda72aa75bd01cb99b06e7ae01ac2876fad22263dc9c6c8e439", "size": 38135},
+    {"path": "data/corpus/sources/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100/washington-wac-html/chapters/chapter-192-100-full.html", "sha256": "0c3a226ac7fd229941c4601968064d0bae9a9abb3083b18ae5c48ba5729236fe", "size": 144628},
+    {"path": "data/corpus/sources/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100/washington-wac-html/index.html", "sha256": "61eba07b29d7ba66d80bc127af33b1967642f666a87655a1cb133fe9a2b4b5e8", "size": 143369},
+    {"path": "data/corpus/sources/us-wa/regulation/2026-12-20-ui-tier1-gaps-regulation-wa-192-100/washington-wac-html/titles/title-192.html", "sha256": "28135d8242827794a33000f112cd66849f6503ac576f3ca6bb758c0e7a6c88da", "size": 122400}
+  ]
+}

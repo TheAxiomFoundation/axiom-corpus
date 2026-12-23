@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mo",
+  "document_class": "guidance",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-mo/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "60927865590736375ba063e3de962a98307e95de5c1f826b9af82159a8acf1c6", "size": 330},
+    {"path": "data/corpus/inventory/us-mo/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "c98b4f126c8f38a8c7016afbe1968d77a111b20d7918ccb44c2bd0e78949bb34", "size": 35783},
+    {"path": "data/corpus/provisions/us-mo/guidance/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "903ae2169cab081df8d9f09acfe62355203680b7865820163440c768b44bb7cd", "size": 50325},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-mo-guidance-dss-im-memo-2021-im-70.html", "sha256": "cbb0229a348baa5fa7262942435bb0212f9db2bce6ec4200507b9d116e34d1b2", "size": 27678},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-mo-guidance-dss-im-memo-2022-im-143.html", "sha256": "fd080635a93b2845b948d924433e3d3e1d6e29b9e571a952d3b6423525f37ba5", "size": 40369},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-mo-guidance-dss-im-memo-2022-im-77.html", "sha256": "79b8040002897f0a7320992e48dd33505ebbd7596a199fd29d935ef3d86f967e", "size": 28812},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-mo-guidance-dss-im-memo-2023-im-57.html", "sha256": "4dccad317409c020dece74c7041dffd23bf4fb46e165b690d67b72e793d5584a", "size": 28236}
+  ]
+}

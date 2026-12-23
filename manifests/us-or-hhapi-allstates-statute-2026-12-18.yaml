@@ -1,0 +1,84 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-or-statute-legislature-2015ors327
+  jurisdiction: us-or
+  document_class: statute
+  title: 'Oregon State Legislature: 2015ors327.pdf'
+  source_url: https://www.oregonlegislature.gov/bills_laws/archive/2015ors327.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2015-01-01'
+  citation_path: us-or/statute/legislature/2015ors327
+  metadata:
+    primary_source: true
+    source_authority: Oregon State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-or-statute-legislature-2009orlaw0885
+  jurisdiction: us-or
+  document_class: statute
+  title: 'Oregon State Legislature: 2009orLaw0885.html'
+  source_url: https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2009orLaw0885.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2009-01-01'
+  citation_path: us-or/statute/legislature/2009orlaw0885
+  metadata:
+    primary_source: true
+    source_authority: Oregon State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-or-statute-legislature-2015orlaw0718
+  jurisdiction: us-or
+  document_class: statute
+  title: 'Oregon State Legislature: 2015orlaw0718.pdf'
+  source_url: https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2015orlaw0718.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2015-01-01'
+  citation_path: us-or/statute/legislature/2015orlaw0718
+  metadata:
+    primary_source: true
+    source_authority: Oregon State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-or-statute-legislature-2021orlaw0119
+  jurisdiction: us-or
+  document_class: statute
+  title: 'Oregon State Legislature: 2021orlaw0119.pdf'
+  source_url: https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2021orlaw0119.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-01-01'
+  citation_path: us-or/statute/legislature/2021orlaw0119
+  metadata:
+    primary_source: true
+    source_authority: Oregon State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-or-statute-legislature-ors327
+  jurisdiction: us-or
+  document_class: statute
+  title: 'Oregon State Legislature: ors327.html'
+  source_url: https://www.oregonlegislature.gov/bills_laws/ors/ors327.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-or/statute/legislature/ors327
+  metadata:
+    primary_source: true
+    source_authority: Oregon State Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

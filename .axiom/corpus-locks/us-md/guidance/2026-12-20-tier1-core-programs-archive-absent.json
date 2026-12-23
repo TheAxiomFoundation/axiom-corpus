@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-md",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "719b0291774624b7df96721351ca26f23e772fb4734c69ce05311bd411add3bc", "size": 348},
+    {"path": "data/corpus/inventory/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "20fc5b2533fdc418d9ba67d2ee5d52ee1b27cdcbda88081c2b8f1a1152ec7bc8", "size": 44453},
+    {"path": "data/corpus/provisions/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "42d82e8d865602610d20d378dacbac70123e8a8685c0e2c4a256f9eaaf7790ca", "size": 58727},
+    {"path": "data/corpus/sources/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-guidance-msde-child-care-information-session-2025-01-23.pdf", "sha256": "05155964082a8a54dc1182318c45cd0af7d5c5220f4af9e66686d530421856a8", "size": 2333434},
+    {"path": "data/corpus/sources/us-md/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-guidance-msde-child-care-scholarship-brochure.pdf", "sha256": "4ae33ad6396d979d1412312036a0c6c85afcd1d4bd06ef74d5bc1a1bc81d0186", "size": 2462541}
+  ]
+}

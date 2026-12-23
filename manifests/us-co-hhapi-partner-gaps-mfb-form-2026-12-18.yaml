@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-co-form-cdor-ty2025-dr-0104cn
+  jurisdiction: us-co
+  document_class: form
+  title: DR 0104CN, Colorado Nonrefundable Credits Schedule (2025)
+  source_url: https://tax.colorado.gov/sites/tax/files/documents/DR_0104CN_2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-co/form/cdor/ty2025/dr-0104cn
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: Colorado Department of Revenue
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

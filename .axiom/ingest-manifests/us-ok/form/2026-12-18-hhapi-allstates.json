@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ok/form/2026-12-18-hhapi-allstates.json",
+      "sha256": "be92166954dedc3728a42307031a52c664f5d1e53bac77a28da1b07771150cd5"
+    },
+    {
+      "path": "data/corpus/inventory/us-ok/form/2026-12-18-hhapi-allstates.json",
+      "sha256": "26360dcd2711cb52f0530bfa1c9dfd2cbd13a04fe8db5db7016a3dccd6191bc4"
+    },
+    {
+      "path": "data/corpus/provisions/us-ok/form/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "47efc3af3977c638ad602af09ba6b33d4bdc7de1c55bf56521deca2953c2ef8e"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/form/2026-12-18-hhapi-allstates/official-documents/us-ok-form-okdhs-c-1.pdf",
+      "sha256": "6758fc74d2270805501c645e81fd6084e5838d9f731d3c4ee8785b3868b866ed"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ok-hhapi-allstates-form-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-18T19:31:24.049707+00:00",
+  "jurisdiction": "us-ok",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "GYFIvHtxxMA98aBxopWKoPm77+aET46ssYUwZAb4nMdjzTMgvr02zWwAUGcjAh2K/hk1iMyirb8aIfNttSatAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

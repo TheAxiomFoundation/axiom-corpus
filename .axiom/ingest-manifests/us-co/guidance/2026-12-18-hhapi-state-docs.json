@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-co/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "9e19511530bc66f22259354d61ef30fdf12895e0668ab61d0e8bd4ac45df7ea6"
+    },
+    {
+      "path": "data/corpus/inventory/us-co/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "21e959d3e6470e03338733b027dabf3cd557c2b0b41c2571bb196e33d2184400"
+    },
+    {
+      "path": "data/corpus/provisions/us-co/guidance/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "b332f45a6384ff84e33a74f7836031d1d2a9d7c4d989e9825692a87200d95d89"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-docs/official-documents/us-co-guidance-cde-school-nutrition-91bb5d24.pdf",
+      "sha256": "ba900c93bfcb7461c03b0bc1ee9ab04d27a59095a18afb4f3e29d21095d8f067"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-docs/official-documents/us-co-guidance-legislative-council-economic-forecast-2026-09.pdf",
+      "sha256": "96fa545c4b1e02c2a594b2e8f1db21596eab7c23d693ea992d8e8356df1b6732"
+    },
+    {
+      "path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-state-docs/official-documents/us-co-guidance-legislative-council-fiscal-notes-2022a-sb22-233-f1.pdf",
+      "sha256": "3b8cb86530b188e12e95d45c5ba9c32736ab63b19a424cf7ef171a8c9cea576b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-co-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 119,
+    "missing_count": 0,
+    "provision_count": 119,
+    "source_count": 119
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:22:42.145667+00:00",
+  "jurisdiction": "us-co",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hGTEDfJHPY+R0vmG5XxTH5pUNMtVm/DoVxDyXpxU2yJbaJKrZlSAXH03nIuX0QapfMkFP41bGtM5kdwkH1XXCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ut/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "acae298cf95fb710366eb751c4c502dc8ea7078b28dbb7e372e78917a09eb4f6"
+    },
+    {
+      "path": "data/corpus/inventory/us-ut/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "e895e97ef51efe4faa69092c2906eeca568b56d8a676a11a81a90e5d4fa12ebd"
+    },
+    {
+      "path": "data/corpus/provisions/us-ut/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "0020bae93f22ff071c000068c3643476fef184ef983444f6cccdb4f38ed7483a"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/statute/2026-12-18-hhapi-allstates/official-documents/us-ut-statute-legislature-c53f-2-s423-2025070120250507.html",
+      "sha256": "d96ede8225faac7ba10483925e116d9366c8196a45a6608cdfaf977a9f6d87ea"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/statute/2026-12-18-hhapi-allstates/official-documents/us-ut-statute-legislature-hb0100.pdf",
+      "sha256": "8d69fd311bf0c0fbc9d176fb45b28f6ca8c39610b9fffd8521a3fd22a517e78d"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/statute/2026-12-18-hhapi-allstates/official-documents/us-ut-statute-legislature-sb0002.pdf",
+      "sha256": "58400096c98dfdf12f4fe3c146bd7f0be3be447945ced55a190582968ab0f367"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/statute/2026-12-18-hhapi-allstates/official-documents/us-ut-statute-legislature-sb0003.pdf",
+      "sha256": "547c3268bc458776d8e5dfd8a2cc9ecc1c8a291508fd5f11784461bb7fb49d7f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ut-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 174,
+    "missing_count": 0,
+    "provision_count": 174,
+    "source_count": 174
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:33:38.950042+00:00",
+  "jurisdiction": "us-ut",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+VW79LFQFJdUVOp72FHjnFy1qiyKPM4pt8k34at5AcAapf5rN+Rq3RxJSeNjtFGk8pgfZheabiq+is/UxieECA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

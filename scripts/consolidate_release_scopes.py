@@ -60,14 +60,72 @@ def _rewritten_source_path(
     document_class: str,
     source_version: str,
     target_version: str,
+    incumbent: bool = False,
 ) -> str | None:
+    """Rewrite a source path into the target scope.
+
+    An incumbent source keeps its path relative to its scope's source root, so
+    a row that moves into the target keeps the relative source path that
+    attestation carry compares (``successor_source_path_moved``). Any other
+    source is placed under ``<target>/<source_version>/``.
+    """
     if value is None:
         return None
     source_prefix = f"sources/{jurisdiction}/{document_class}/{source_version}/"
     if not value.startswith(source_prefix):
         raise ValueError(f"source_path is outside source scope {source_version}: {value}")
     relative = value[len(source_prefix) :]
+    if incumbent:
+        return f"sources/{jurisdiction}/{document_class}/{target_version}/{relative}"
     return f"sources/{jurisdiction}/{document_class}/{target_version}/{source_version}/{relative}"
+
+
+def _stage_source_trees(
+    staged_sources: Path,
+    source_directories: list[tuple[str, Path]],
+    incumbents: frozenset[str],
+) -> None:
+    """Copy each source tree into ``staged_sources``: incumbents at the root, others nested.
+
+    Incumbent trees merge at the target root. A file that two incumbents both
+    hold must have the same bytes, because one path cannot name two
+    documents. A nested source's folder must not be an entry an incumbent
+    tree already holds at the root.
+    """
+    for source_version, source_directory in source_directories:
+        if source_version not in incumbents:
+            continue
+        for path in sorted(source_directory.rglob("*")):
+            relative = path.relative_to(source_directory)
+            target = staged_sources / relative
+            if path.is_symlink():
+                raise ValueError(
+                    f"incumbent source holds a symbolic link at {relative.as_posix()}"
+                )
+            if path.is_dir() != target.is_dir() and target.exists():
+                raise ValueError(
+                    f"incumbent sources hold a file and a folder at {relative.as_posix()}"
+                )
+            if path.is_dir():
+                target.mkdir(parents=True, exist_ok=True)
+                continue
+            if target.exists():
+                if target.read_bytes() != path.read_bytes():
+                    raise ValueError(
+                        f"incumbent sources hold different bytes at {relative.as_posix()}"
+                    )
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, target)
+    for source_version, source_directory in source_directories:
+        if source_version in incumbents:
+            continue
+        destination = staged_sources / source_version
+        if destination.exists():
+            raise ValueError(
+                f"an incumbent source tree already holds {source_version} at the target root"
+            )
+        shutil.copytree(source_directory, destination)
 
 
 def _portable_metadata(metadata: dict[str, Any] | None) -> dict[str, Any] | None:
@@ -132,6 +190,7 @@ def consolidate_release_scopes(
     included_citations_by_version: dict[str, frozenset[str]] | None = None,
     releases_dir: Path | None = None,
     holders_of: Iterable[Path] = (),
+    incumbent_versions: Iterable[str] = (),
 ) -> tuple[Path, ...]:
     """Create one immutable scope from ordered sources, deduping empty containers.
 
@@ -139,6 +198,11 @@ def consolidate_release_scopes(
     its complete scope. A source version present in the mapping contributes
     only the explicitly listed citations. This supports narrow successor
     overlays without importing unrelated historical provisions.
+
+    Each source version in ``incumbent_versions`` keeps its source tree at the
+    target root, so its rows keep their relative source paths; name there the
+    sources that the base release selects. Every other source is nested under
+    ``<target>/<source_version>/``.
 
     A source or target scope that a selector under ``releases_dir`` marks as a
     base (``layer: base``) is refused before any scope artifact is fetched,
@@ -170,6 +234,10 @@ def consolidate_release_scopes(
         raise ValueError("source versions must be unique")
     if target_version in source_versions:
         raise ValueError("target version must differ from source versions")
+    incumbents = frozenset(incumbent_versions)
+    unknown_incumbents = sorted(incumbents - set(source_versions))
+    if unknown_incumbents:
+        raise ValueError(f"incumbent versions must be source versions: {unknown_incumbents}")
     preferences = dict(preferred_duplicate_versions or {})
     shadowing = dict(shadowed_block_versions or {})
     included = dict(included_citations_by_version or {})
@@ -295,6 +363,7 @@ def consolidate_release_scopes(
                     document_class=document_class,
                     source_version=source_version,
                     target_version=target_version,
+                    incumbent=source_version in incumbents,
                 ),
             )
             inventory_candidates.setdefault(item.citation_path, []).append(
@@ -320,6 +389,7 @@ def consolidate_release_scopes(
                     document_class=document_class,
                     source_version=source_version,
                     target_version=target_version,
+                    incumbent=source_version in incumbents,
                 ),
             )
             provision_candidates.setdefault(record.citation_path, []).append(
@@ -433,8 +503,7 @@ def consolidate_release_scopes(
             staging_store.root / "sources" / jurisdiction / document_class / target_version
         )
         staged_sources.mkdir(parents=True)
-        for source_version, source_directory in source_directories:
-            shutil.copytree(source_directory, staged_sources / source_version)
+        _stage_source_trees(staged_sources, source_directories, incumbents)
         staged_inventory = staging_store.inventory_path(
             jurisdiction, document_class, target_version
         )
@@ -499,6 +568,16 @@ def main() -> int:
             "for every citation retained from that version."
         ),
     )
+    parser.add_argument(
+        "--incumbent",
+        action="append",
+        default=[],
+        metavar="SOURCE_VERSION",
+        help=(
+            "Keep this source's tree at the target root, so its rows keep their relative "
+            "source paths. Name every source that the base release selects."
+        ),
+    )
     args = parser.parse_args()
     preferences: dict[str, str] = {}
     for raw in args.prefer_duplicate_carrier:
@@ -548,6 +627,7 @@ def main() -> int:
         },
         releases_dir=repo / "manifests" / "releases",
         holders_of=(Path.cwd(),),
+        incumbent_versions=tuple(args.incumbent),
     )
     for path in generated:
         print(path)

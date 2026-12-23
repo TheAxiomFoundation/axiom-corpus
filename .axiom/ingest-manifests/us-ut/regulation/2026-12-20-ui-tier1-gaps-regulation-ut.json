@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ut/regulation/2026-12-20-ui-tier1-gaps-regulation-ut.json",
+      "sha256": "f4e7f43b18ee6492e17142f7a012591177bb7b1800e296e3633f2466d23ae564"
+    },
+    {
+      "path": "data/corpus/inventory/us-ut/regulation/2026-12-20-ui-tier1-gaps-regulation-ut.json",
+      "sha256": "9c11121b1dbe01798fe7e8529e2a74a36b30058e9681232eff98c3494bb66dbb"
+    },
+    {
+      "path": "data/corpus/provisions/us-ut/regulation/2026-12-20-ui-tier1-gaps-regulation-ut.jsonl",
+      "sha256": "c074523d3325c5427d1777a4dc442857bf43da7d8921ffd3bba121d3cdf02637"
+    },
+    {
+      "path": "data/corpus/sources/us-ut/regulation/2026-12-20-ui-tier1-gaps-regulation-ut/official-documents/us-ut-regulation-admin-rules-r994-401.html",
+      "sha256": "1943f37515a009045626393776912051d3cebb91f6a042753d06f55ff883c339"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:57:21.155953+00:00",
+  "jurisdiction": "us-ut",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "5BUI2VAF5ncr3qAdjGzEi6Y1b5iXvsywJvMf6IWmDOiocVf1fGBLvwnJEe9aXhtbSF86+NaF7H9h7fvTz/OhDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-ut"
+}

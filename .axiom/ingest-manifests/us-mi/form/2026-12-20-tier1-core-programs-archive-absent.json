@@ -1,0 +1,77 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "56af5a63dbd52689d5387ca5968b84fff9278adfeb61a9af221e51e0f76ba629"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "78be0bd55e78f957fe06f67561f60037eb004dfa4670f6c4d0e56a6bb8be2a1d"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/form/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "42ca8c0563e59b7bc17cf963015c9acd86305f38ecf796c9982e54342079e085"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-form-treasury-ty2021-mi-1040cr-7-book.pdf",
+      "sha256": "63877362f2e85ea94292c0a3cd02598cc89afc6b0e61b94d5efd44872cffb82e"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-form-treasury-ty2021-mi-1040cr-7.pdf",
+      "sha256": "378f9870d948f881324addc16d92b396baaa0c7479a0a63068787765ef1c0645"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-form-treasury-ty2022-mi-1040cr-7-book.pdf",
+      "sha256": "73d804b4e00fa1acbc98d47ff5bbdf7aa9d0a9f58e2618d58dc77c970048ee76"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-form-treasury-ty2022-mi-1040cr-7.pdf",
+      "sha256": "4fc5c8c9d0c6eb04c87e234e2128a9db18e40f067da749f4eaf611807fce1e53"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-form-treasury-ty2023-mi-1040cr-7-book.pdf",
+      "sha256": "0020f57c9466ed6677dc4d1d62f7e764b26debd2fb29b5c2484f4aa5fdec9fc7"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-form-treasury-ty2023-mi-1040cr-7.pdf",
+      "sha256": "13d9d987596ead61d902f8949cc90104088d2781d162529d73bb0e257b939a97"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-form-treasury-ty2024-mi-1040cr-7-book.pdf",
+      "sha256": "7849d5ef4f30bcb4c3448062975c04918e5dc8f487c83d23c3251a190fb65cb2"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-form-treasury-ty2024-mi-1040cr-7.pdf",
+      "sha256": "021fab23312509f60f413bb0d98597760fb44d22331828086571ffa46d6dc0bd"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-mi-tier1-core-programs-archive-absent-form-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 64,
+    "missing_count": 0,
+    "provision_count": 64,
+    "source_count": 64
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-21T00:18:56.554204+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "GMmfcQC5Q91IOV131pJ/gfxqaOPilSpsTMb2u1EEdpgAeGQveoD8ZIYDiS9LaUi+T6uXX6yfRDfVN8+nU+0yDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

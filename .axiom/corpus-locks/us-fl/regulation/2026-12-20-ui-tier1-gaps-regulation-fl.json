@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-fl",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/regulation/2026-12-20-ui-tier1-gaps-regulation-fl.json", "sha256": "8a1fc73b01de1a77cc9135983971aece043f17a72aa478d50330a9442cdcc6fa", "size": 343},
+    {"path": "data/corpus/inventory/us-fl/regulation/2026-12-20-ui-tier1-gaps-regulation-fl.json", "sha256": "2d6faff0f84726c6a59ca7a49e02148a8cf5feb2850e302cf463e54fad2f5a92", "size": 23724},
+    {"path": "data/corpus/provisions/us-fl/regulation/2026-12-20-ui-tier1-gaps-regulation-fl.jsonl", "sha256": "a7ad86cc5e74e33cc7e7412811e7b678b86e07caa40fb6ae2f5c23db6f89aa48", "size": 118285},
+    {"path": "data/corpus/sources/us-fl/regulation/2026-12-20-ui-tier1-gaps-regulation-fl/official-documents/us-fl-regulation-faw-2021-order-21-015.pdf", "sha256": "271a0da726c957486956d9d20dc4c10b21dc9386e7268eca4acd5b252da374e6", "size": 611957}
+  ]
+}

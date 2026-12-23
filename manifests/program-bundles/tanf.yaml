@@ -45,7 +45,7 @@ tiers:
       us-vi: 1
     in_scope_by_layer:
       federal: 15
-      state: 474
+      state: 529
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -61,7 +61,7 @@ tiers:
     known_sources: 0
     in_scope_by_layer:
       federal: 161
-      state: 5383
+      state: 5446
 layers:
 - jurisdiction: us
   screener:
@@ -76,7 +76,7 @@ layers:
     scope: in
     part: Work requirements
     cited:
-    - path: us/guidance/cms/cib/2025-12-08
+    - path: us/guidance/cms/cib/2025-12-08/page-6
       references: 1
       part: Work requirements
   - key: us/guidance/hhs/aspe/poverty-guidelines/2026
@@ -1820,6 +1820,28 @@ layers:
     - schema:tanf-f-cfr-265.10
     scope: in
     part: Other
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2024/federal-register
+    name: Annual Update of the HHS Poverty Guidelines (89 FR 2961, January 17, 2024)
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2024/federal-register
+    source_url: https://www.govinfo.gov/content/pkg/FR-2024-01-17/html/2024-00796.htm
+    sources:
+    - manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    manifest: manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
+  - key: us/guidance/hhs/aspe/poverty-guidelines/2025/federal-register
+    name: Annual Update of the HHS Poverty Guidelines (90 FR 5917, January 17, 2025)
+    layer: federal
+    citation_path: us/guidance/hhs/aspe/poverty-guidelines/2025/federal-register
+    source_url: https://www.govinfo.gov/content/pkg/FR-2025-01-17/html/2025-01377.htm
+    sources:
+    - manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    manifest: manifests/us-hhs-poverty-guidelines-2024-2025.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Income
 - jurisdiction: us-al
   screener:
   - key: us-al/policy/dhr/public-assistance-payment-manual/appendix-n/section-2
@@ -1964,86 +1986,6 @@ layers:
     part: Other
 - jurisdiction: us-ak
   screener:
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.280
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.280
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.280
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.400
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.400
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.400
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.470
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.470
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.470
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.480
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.480
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.480
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.485
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.485
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.485
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.520
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.520
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.520
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.523
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.523
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.523
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.525
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.525
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.525
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Other
   - key: us-ak/guidance/dpa/atap/standards/2026
     name: 'Alaska Temporary Assistance: 2026 Need and Maximum Payment Standards'
     layer: state
@@ -2072,6 +2014,41 @@ layers:
     - path: us-ak/policy/doh/tanf/alaska-temporary-assistance-program
       references: 1
       part: Household and eligibility
+  - key: us-ak/regulation/aac/title-7/chapter-45
+    name: 'Alaska Administrative Code Title 7, Chapter 45: Alaska Temporary Assistance Program'
+    layer: state
+    citation_path: us-ak/regulation/aac/title-7/chapter-45
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 8
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ak/regulation/aac/title-7/chapter-45/7 AAC 45.280
+      references: 1
+      part: Assets
+    - path: us-ak/regulation/aac/title-7/chapter-45/7 AAC 45.400
+      references: 1
+      part: Deductions
+    - path: us-ak/regulation/aac/title-7/chapter-45/7 AAC 45.470
+      references: 1
+      part: Household and eligibility
+    - path: us-ak/regulation/aac/title-7/chapter-45/7 AAC 45.480
+      references: 1
+      part: Income
+    - path: us-ak/regulation/aac/title-7/chapter-45/7 AAC 45.485
+      references: 1
+      part: Deductions
+    - path: us-ak/regulation/aac/title-7/chapter-45/7 AAC 45.520
+      references: 1
+      part: Benefit amount
+    - path: us-ak/regulation/aac/title-7/chapter-45/7 AAC 45.523
+      references: 1
+      part: Benefit amount
+    - path: us-ak/regulation/aac/title-7/chapter-45/7 AAC 45.525
+      references: 1
+      part: Other
   - key: https://www.akleg.gov/basis/statutes.asp
     name: akleg.gov/basis/statutes.asp
     layer: state
@@ -2085,78 +2062,6 @@ layers:
       47 titles with no rule text; the title it is cited for is taken as the Title 47 PDF (row 6)'
     part: Assets
   full:
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.280
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.280
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.280
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.400
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.400
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.400
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.470
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.470
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.470
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.480
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.480
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.480
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.485
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.485
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.485
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.520
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.520
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.520
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.523
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.523
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.523
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.525
-    name: law.cornell.edu/regulations/alaska/7-AAC-45.525
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/alaska/7-AAC-45.525
-    part: Other
-    sources:
-    - screener
-    scope: in
   - key: us-ak/guidance/dpa/atap/standards/2026
     name: 'Alaska Temporary Assistance: 2026 Need and Maximum Payment Standards'
     layer: state
@@ -2181,12 +2086,12 @@ layers:
     name: 'Alaska Administrative Code Title 7, Chapter 45: Alaska Temporary Assistance Program'
     layer: state
     citation_path: us-ak/regulation/aac/title-7/chapter-45
-    source_url: https://www.akleg.gov/basis/aac.asp?media=print&secStart=7.45&secEnd=7.45.990
+    source_url: null
+    part: Deductions
     sources:
+    - screener
     - manifests/us-ak-atap-regulations.yaml
-    manifest: manifests/us-ak-atap-regulations.yaml
     scope: in
-    part: Benefit amount
   - key: us-ak/policy/doh/ccdf/alaska-inclusive-child-care-program
     name: 'Alaska Department of Health: Alaska Inclusive Child Care Program (Alaska IN!)'
     layer: state
@@ -2239,36 +2144,48 @@ layers:
     part: Other
 - jurisdiction: us-az
   screener:
-  - key: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
-    name: dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+  - key: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+    name: 'DES Cash Assistance policy: What''s Changed (2023-11-27)'
     layer: state
-    citation_path: null
-    source_url: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+    citation_path: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Benefit amount
-  - key: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
-    name: des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+    cited:
+    - path: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+      references: 1
+      part: Benefit amount
+  - key: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+    name: Cash Assistance (CA) Income Eligibility Guidelines
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+    citation_path: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+    source_url: null
     sources:
     - policyengine-references
     references: 1
     scope: in
     part: Income
-  - key: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
-    name: des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+    cited:
+    - path: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+      references: 1
+      part: Income
+  - key: us-az/policy/des/tanf/state-plan-2023-10
+    name: Arizona TANF State Plan, effective 2023-10-01
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+    citation_path: us-az/policy/des/tanf/state-plan-2023-10
+    source_url: null
     sources:
     - policyengine-references
     references: 3
     scope: in
     part: Deductions
+    cited:
+    - path: us-az/policy/des/tanf/state-plan-2023-10
+      references: 3
+      part: Deductions
   - key: us-az/statute/46-207
     name: 'Arizona State Legislature: 46-207 - Grant plus income; uniform assistance plan; amount of assistance'
     layer: state
@@ -2334,32 +2251,35 @@ layers:
     reason: 'Secondary source: not law'
     part: Income
   full:
-  - key: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
-    name: dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+  - key: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+    name: 'DES Cash Assistance policy: What''s Changed (2023-11-27)'
     layer: state
-    citation_path: null
-    source_url: https://dbmefaapolicy.azdes.gov/Archived_Policy/baggage/2023-11-27_WhatChanged.pdf
+    citation_path: us-az/manual/des/archived-policy/2023-11-27-whats-changed
+    source_url: null
     part: Benefit amount
     sources:
     - screener
+    - manifests/us-az-tier1-core-programs-archive-remaining-manual-2026-12-20.yaml
     scope: in
-  - key: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
-    name: des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+  - key: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+    name: Cash Assistance (CA) Income Eligibility Guidelines
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/services/child-and-family/cash-assistance/income-eligibility-guidelines
+    citation_path: us-az/manual/des/cash-assistance/income-eligibility-guidelines
+    source_url: null
     part: Income
     sources:
     - screener
+    - manifests/us-az-tier1-core-programs-archive-outreach-manual-2026-12-20.yaml
     scope: in
-  - key: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
-    name: des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+  - key: us-az/policy/des/tanf/state-plan-2023-10
+    name: Arizona TANF State Plan, effective 2023-10-01
     layer: state
-    citation_path: null
-    source_url: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+    citation_path: us-az/policy/des/tanf/state-plan-2023-10
+    source_url: null
     part: Deductions
     sources:
     - screener
+    - manifests/us-az-tier1-core-programs-archive-outreach-policy-2026-12-20.yaml
     scope: in
   - key: us-az/statute/46-207
     name: 'Arizona State Legislature: 46-207 - Grant plus income; uniform assistance plan; amount of assistance'
@@ -2538,26 +2458,6 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
-    name: leginfo.legislature.ca.gov/faces/billNavClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
-    name: leginfo.legislature.ca.gov/faces/billNavClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: us-ca/form/official-forms/cdss.ca.gov/cdssweb/entres/forms/english/temp2250
     name: TEMP2250
     layer: state
@@ -3095,6 +2995,34 @@ layers:
     - path: us-ca/regulation/cdss/mpp-eas-pdf/4eas
       references: 2
       part: Household and eligibility
+  - key: us-ca/statute/bills/2019-20
+    name: us-ca/statute/bills/2019-20
+    layer: state
+    citation_path: us-ca/statute/bills/2019-20
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ca/statute/bills/2019-20/sb-80
+      references: 1
+      part: Deductions
+  - key: us-ca/statute/bills/2021-22
+    name: us-ca/statute/bills/2021-22
+    layer: state
+    citation_path: us-ca/statute/bills/2021-22
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ca/statute/bills/2021-22/ab-135
+      references: 1
+      part: Deductions
   - key: us-ca/statute/wic/11322.6
     name: us-ca/statute/wic/11322.6
     layer: state
@@ -3144,24 +3072,6 @@ layers:
     citation_path: null
     source_url: http://epolicy.dpss.lacounty.gov/epolicy/epolicy/server/general/projects_responsive/ePolicyMaster/index.htm?&area=general&type=responsivehelp&ctxid=&project=ePolicyMaster
     part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
-    name: leginfo.legislature.ca.gov/faces/billNavClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
-    name: leginfo.legislature.ca.gov/faces/billNavClient.xhtml
-    layer: state
-    citation_path: null
-    source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
-    part: Deductions
     sources:
     - screener
     scope: in
@@ -3550,6 +3460,24 @@ layers:
     - screener
     - manifests/us-ca-tanf-ccdf-w6-rules.yaml
     scope: in
+  - key: us-ca/statute/bills/2019-20
+    name: us-ca/statute/bills/2019-20
+    layer: state
+    citation_path: us-ca/statute/bills/2019-20
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ca/statute/bills/2021-22
+    name: us-ca/statute/bills/2021-22
+    layer: state
+    citation_path: us-ca/statute/bills/2021-22
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
   - key: us-ca/statute/wic/11322.6
     name: us-ca/statute/wic/11322.6
     layer: state
@@ -3577,6 +3505,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ca/guidance/marin-county-hhs/general-relief-cash-assistance
+    name: 'Marin County HHS: general relief cash assistance'
+    layer: state
+    citation_path: us-ca/guidance/marin-county-hhs/general-relief-cash-assistance
+    source_url: https://hhs.marincounty.gov/services/get-cash-assistance-myself-general-relief/general-relief-cash-assistance
+    sources:
+    - manifests/us-ca-hhapi-impersonation-guidance-2026-12-18.yaml
+    manifest: manifests/us-ca-hhapi-impersonation-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-ca/policy/acf/tanf-plan/2022
     name: California TANF State Plan (ACF approved 2022)
     layer: state
@@ -19824,116 +19762,6 @@ layers:
     part: Benefit amount
 - jurisdiction: us-dc
   screener:
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.05
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.05
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.05
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.10
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.10
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.10
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.11
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11
-    sources:
-    - policyengine-references
-    references: 4
-    scope: in
-    part: Deductions
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.15
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.15
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.15
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.18
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.18
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.18
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Work requirements
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19b
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.19b
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19b
-    sources:
-    - policyengine-references
-    references: 3
-    scope: in
-    part: Work requirements
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19f
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.19f
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19f
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Work requirements
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19g
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.19g
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19g
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Work requirements
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.24
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.37
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.37
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.37
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.63
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.63
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.63
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
   - key: us-dc/policy/acf/tanf-plan/2023
     name: District of Columbia TANF State Plan, effective October 1, 2023
     layer: state
@@ -19990,10 +19818,10 @@ layers:
     - path: us-dc/regulation/dcmr/29-7200
       references: 1
       part: Benefit amount
-  - key: us-dc/statute/4/chapter-2
-    name: us-dc/statute/4/chapter-2
+  - key: us-dc/statute/4/4-201.01
+    name: us-dc/statute/4/4-201.01
     layer: state
-    citation_path: us-dc/statute/4/chapter-2
+    citation_path: us-dc/statute/4/4-201.01
     source_url: null
     sources:
     - policyengine-references
@@ -20001,8 +19829,162 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-dc/statute/4/chapter-2/subchapter-i
+    - path: us-dc/statute/4/4-201.01
       references: 2
+      part: Household and eligibility
+  - key: us-dc/statute/4/4-205.05
+    name: us-dc/statute/4/4-205.05
+    layer: state
+    citation_path: us-dc/statute/4/4-205.05
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-dc/statute/4/4-205.05
+      references: 1
+      part: Income
+  - key: us-dc/statute/4/4-205.10
+    name: us-dc/statute/4/4-205.10
+    layer: state
+    citation_path: us-dc/statute/4/4-205.10
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-dc/statute/4/4-205.10
+      references: 1
+      part: Household and eligibility
+  - key: us-dc/statute/4/4-205.11
+    name: us-dc/statute/4/4-205.11
+    layer: state
+    citation_path: us-dc/statute/4/4-205.11
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 4
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-dc/statute/4/4-205.11
+      references: 4
+      part: Deductions
+  - key: us-dc/statute/4/4-205.15
+    name: us-dc/statute/4/4-205.15
+    layer: state
+    citation_path: us-dc/statute/4/4-205.15
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-dc/statute/4/4-205.15
+      references: 1
+      part: Household and eligibility
+  - key: us-dc/statute/4/4-205.18
+    name: us-dc/statute/4/4-205.18
+    layer: state
+    citation_path: us-dc/statute/4/4-205.18
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Work requirements
+    cited:
+    - path: us-dc/statute/4/4-205.18
+      references: 2
+      part: Work requirements
+  - key: us-dc/statute/4/4-205.19b
+    name: us-dc/statute/4/4-205.19b
+    layer: state
+    citation_path: us-dc/statute/4/4-205.19b
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Work requirements
+    cited:
+    - path: us-dc/statute/4/4-205.19b
+      references: 3
+      part: Work requirements
+  - key: us-dc/statute/4/4-205.19f
+    name: us-dc/statute/4/4-205.19f
+    layer: state
+    citation_path: us-dc/statute/4/4-205.19f
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Work requirements
+    cited:
+    - path: us-dc/statute/4/4-205.19f
+      references: 1
+      part: Work requirements
+  - key: us-dc/statute/4/4-205.19g
+    name: us-dc/statute/4/4-205.19g
+    layer: state
+    citation_path: us-dc/statute/4/4-205.19g
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Work requirements
+    cited:
+    - path: us-dc/statute/4/4-205.19g
+      references: 2
+      part: Work requirements
+  - key: us-dc/statute/4/4-205.24
+    name: us-dc/statute/4/4-205.24
+    layer: state
+    citation_path: us-dc/statute/4/4-205.24
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-dc/statute/4/4-205.24
+      references: 1
+      part: Household and eligibility
+  - key: us-dc/statute/4/4-205.37
+    name: us-dc/statute/4/4-205.37
+    layer: state
+    citation_path: us-dc/statute/4/4-205.37
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-dc/statute/4/4-205.37
+      references: 1
+      part: Assets
+  - key: us-dc/statute/4/4-205.63
+    name: us-dc/statute/4/4-205.63
+    layer: state
+    citation_path: us-dc/statute/4/4-205.63
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-dc/statute/4/4-205.63
+      references: 1
       part: Household and eligibility
   - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.52
     name: code.dccouncil.gov/us/dc/council/code/sections/4-205.52
@@ -20016,105 +19998,6 @@ layers:
     reason: 'Back-year table: not current law'
     part: Benefit amount
   full:
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.05
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.05
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.05
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.10
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.10
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.10
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.11
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.15
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.15
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.15
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.18
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.18
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.18
-    part: Work requirements
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19b
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.19b
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19b
-    part: Work requirements
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19f
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.19f
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19f
-    part: Work requirements
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19g
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.19g
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.19g
-    part: Work requirements
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.24
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.37
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.37
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.37
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.63
-    name: code.dccouncil.gov/us/dc/council/code/sections/4-205.63
-    layer: state
-    citation_path: null
-    source_url: https://code.dccouncil.gov/us/dc/council/code/sections/4-205.63
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
   - key: us-dc/policy/acf/tanf-plan/2023
     name: District of Columbia TANF State Plan, effective October 1, 2023
     layer: state
@@ -20154,10 +20037,109 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-dc/statute/4/chapter-2
-    name: us-dc/statute/4/chapter-2
+  - key: us-dc/statute/4/4-201.01
+    name: us-dc/statute/4/4-201.01
     layer: state
-    citation_path: us-dc/statute/4/chapter-2
+    citation_path: us-dc/statute/4/4-201.01
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.05
+    name: us-dc/statute/4/4-205.05
+    layer: state
+    citation_path: us-dc/statute/4/4-205.05
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.10
+    name: us-dc/statute/4/4-205.10
+    layer: state
+    citation_path: us-dc/statute/4/4-205.10
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.11
+    name: us-dc/statute/4/4-205.11
+    layer: state
+    citation_path: us-dc/statute/4/4-205.11
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.15
+    name: us-dc/statute/4/4-205.15
+    layer: state
+    citation_path: us-dc/statute/4/4-205.15
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.18
+    name: us-dc/statute/4/4-205.18
+    layer: state
+    citation_path: us-dc/statute/4/4-205.18
+    source_url: null
+    part: Work requirements
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.19b
+    name: us-dc/statute/4/4-205.19b
+    layer: state
+    citation_path: us-dc/statute/4/4-205.19b
+    source_url: null
+    part: Work requirements
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.19f
+    name: us-dc/statute/4/4-205.19f
+    layer: state
+    citation_path: us-dc/statute/4/4-205.19f
+    source_url: null
+    part: Work requirements
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.19g
+    name: us-dc/statute/4/4-205.19g
+    layer: state
+    citation_path: us-dc/statute/4/4-205.19g
+    source_url: null
+    part: Work requirements
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.24
+    name: us-dc/statute/4/4-205.24
+    layer: state
+    citation_path: us-dc/statute/4/4-205.24
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.37
+    name: us-dc/statute/4/4-205.37
+    layer: state
+    citation_path: us-dc/statute/4/4-205.37
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-dc/statute/4/4-205.63
+    name: us-dc/statute/4/4-205.63
+    layer: state
+    citation_path: us-dc/statute/4/4-205.63
     source_url: null
     part: Household and eligibility
     sources:
@@ -22473,20 +22455,76 @@ layers:
     - path: us-in/regulation/iac/470/10.3
       references: 6
       part: Household and eligibility
-  - key: us-in/statute/12
-    name: us-in/statute/12
+  - key: us-in/statute/12-14-1-1
+    name: us-in/statute/12-14-1-1
     layer: state
-    citation_path: us-in/statute/12
+    citation_path: us-in/statute/12-14-1-1
     source_url: null
     sources:
     - policyengine-references
-    references: 5
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-in/statute/12-14-1-1
+      references: 1
+      part: Assets
+  - key: us-in/statute/12-14-1-1.7
+    name: us-in/statute/12-14-1-1.7
+    layer: state
+    citation_path: us-in/statute/12-14-1-1.7
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
     scope: in
     part: Income
     cited:
-    - path: us-in/statute/12
-      references: 5
+    - path: us-in/statute/12-14-1-1.7
+      references: 1
       part: Income
+  - key: us-in/statute/12-14-2-1
+    name: us-in/statute/12-14-2-1
+    layer: state
+    citation_path: us-in/statute/12-14-2-1
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-in/statute/12-14-2-1
+      references: 1
+      part: Assets
+  - key: us-in/statute/12-14-2-3
+    name: us-in/statute/12-14-2-3
+    layer: state
+    citation_path: us-in/statute/12-14-2-3
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-in/statute/12-14-2-3
+      references: 1
+      part: Income
+  - key: us-in/statute/12-14-2-5
+    name: us-in/statute/12-14-2-5
+    layer: state
+    citation_path: us-in/statute/12-14-2-5
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-in/statute/12-14-2-5
+      references: 1
+      part: Benefit amount
   - key: https://wrd.urban.org/sites/default/files/documents/2023-09/311111-The-Welfare-Rules-Databook-State-Policies-as-of-July--.PDF
     name: wrd.urban.org/sites/default/files/documents/2023-09/311111-The-Welfare-Rules-Databook-Stat
     layer: state
@@ -22571,12 +22609,48 @@ layers:
     - screener
     - manifests/us-in-tanf-ccdf-w6-rules.yaml
     scope: in
-  - key: us-in/statute/12
-    name: us-in/statute/12
+  - key: us-in/statute/12-14-1-1
+    name: us-in/statute/12-14-1-1
     layer: state
-    citation_path: us-in/statute/12
+    citation_path: us-in/statute/12-14-1-1
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-in/statute/12-14-1-1.7
+    name: us-in/statute/12-14-1-1.7
+    layer: state
+    citation_path: us-in/statute/12-14-1-1.7
     source_url: null
     part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-in/statute/12-14-2-1
+    name: us-in/statute/12-14-2-1
+    layer: state
+    citation_path: us-in/statute/12-14-2-1
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-in/statute/12-14-2-3
+    name: us-in/statute/12-14-2-3
+    layer: state
+    citation_path: us-in/statute/12-14-2-3
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-in/statute/12-14-2-5
+    name: us-in/statute/12-14-2-5
+    layer: state
+    citation_path: us-in/statute/12-14-2-5
+    source_url: null
+    part: Benefit amount
     sources:
     - screener
     scope: in
@@ -24338,16 +24412,6 @@ layers:
     part: Other
 - jurisdiction: us-la
   screener:
-  - key: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    name: dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: us-la/manual/dcfs/economic-independence/b-640-fitap-income-limits-398921
     name: B-640-FITAP Income Limits
     layer: state
@@ -24377,6 +24441,20 @@ layers:
     - path: us-la/policy/dcfs/tanf/louisiana-to-increase-tanf-cash-assistance-benefits-2022
       references: 1
       part: Benefit amount
+  - key: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+    name: Louisiana TANF State Plan, effective 2014-01-01
+    layer: state
+    citation_path: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+      references: 1
+      part: Benefit amount
   - key: us-la/regulation/lac/67
     name: 'Louisiana Administrative Code Title 67: Social Services (Office of the State Register)'
     layer: state
@@ -24392,15 +24470,6 @@ layers:
       references: 3
       part: Household and eligibility
   full:
-  - key: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    name: dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    layer: state
-    citation_path: null
-    source_url: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
   - key: us-la/manual/dcfs/economic-independence/b-640-fitap-income-limits-398921
     name: B-640-FITAP Income Limits
     layer: state
@@ -24420,6 +24489,16 @@ layers:
     sources:
     - screener
     - manifests/us-la-tanf-ccdf-w6-docs.yaml
+    scope: in
+  - key: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+    name: Louisiana TANF State Plan, effective 2014-01-01
+    layer: state
+    citation_path: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-la-tier1-core-programs-archive-absent-policy-2026-12-20.yaml
     scope: in
   - key: us-la/regulation/lac/67
     name: 'Louisiana Administrative Code Title 67: Social Services (Office of the State Register)'
@@ -27963,6 +28042,56 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-ma/manual/dta/tafdc/employment/dependent-care-deduction
+    name: 'DTA Online Guide: Dependent Care Deduction (TAFDC), updated Mar 8 2024'
+    layer: state
+    citation_path: us-ma/manual/dta/tafdc/employment/dependent-care-deduction
+    source_url: https://eohhs.ehs.state.ma.us/DTA/PolicyOnline/BEACON5/assets/TAFDC/Employment/Dependent_Care_Deduction.htm
+    sources:
+    - manifests/us-ma-hhapi-moved-manual-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-moved-manual-2026-12-18.yaml
+    scope: in
+    part: Deductions
+  - key: us-ma/guidance/dta/table-of-need-payment-standards
+    name: TAFDC Table of Need and Payment Standards (106 CMR 704.410 and 704.420), September 2026
+    layer: state
+    citation_path: us-ma/guidance/dta/table-of-need-payment-standards
+    source_url: https://www.mass.gov/doc/table-of-need-payment-standards/download
+    sources:
+    - manifests/us-ma-hhapi-official-routes-guidance-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-official-routes-guidance-2026-12-18.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-ma/guidance/mass-gov/tafdc-and-eaedc-benefit-increase-report
+    name: DTA TAFDC and EAEDC benefit increase report
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/tafdc-and-eaedc-benefit-increase-report
+    source_url: https://www.mass.gov/doc/tafdc-and-eaedc-benefit-increase-report/download
+    sources:
+    - manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    scope: in
+    part: Benefit amount
+  - key: us-ma/guidance/mass-gov/tafdc-consolidated-report-march-2022
+    name: DTA TAFDC consolidated report, March 2022
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/tafdc-consolidated-report-march-2022
+    source_url: https://www.mass.gov/doc/tafdc-consolidated-report-march-2022/download
+    sources:
+    - manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-ma/guidance/mass-gov/transitional-aid-to-families-with-dependent-children-tafdc
+    name: Transitional Aid to Families with Dependent Children (TAFDC)
+    layer: state
+    citation_path: us-ma/guidance/mass-gov/transitional-aid-to-families-with-dependent-children-tafdc
+    source_url: https://www.mass.gov/how-to/transitional-aid-to-families-with-dependent-children-tafdc
+    sources:
+    - manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    manifest: manifests/us-ma-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-ma/regulation/dta/106-cmr/701
     name: 'Massachusetts DTA Regulations: Chapter 701: General Policies'
     layer: state
@@ -28423,16 +28552,6 @@ layers:
     part: Other
 - jurisdiction: us-mn
   screener:
-  - key: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
-    name: dhs.state.mn.us/main/idcplg
-    layer: state
-    citation_path: null
-    source_url: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_002009
     name: dhs.state.mn.us/main/idcplg
     layer: state
@@ -28543,76 +28662,6 @@ layers:
     references: 1
     scope: in
     part: Benefit amount
-  - key: https://www.revisor.mn.gov/statutes/cite/142G.02
-    name: revisor.mn.gov/statutes/cite/142G.02
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/142G.02
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.revisor.mn.gov/statutes/cite/142G.11
-    name: revisor.mn.gov/statutes/cite/142G.11
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/142G.11
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.revisor.mn.gov/statutes/cite/142G.16
-    name: revisor.mn.gov/statutes/cite/142G.16
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/142G.16
-    sources:
-    - policyengine-references
-    references: 3
-    scope: in
-    part: Income
-  - key: https://www.revisor.mn.gov/statutes/cite/142G.17
-    name: revisor.mn.gov/statutes/cite/142G.17
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/142G.17
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Income
-  - key: https://www.revisor.mn.gov/statutes/cite/256P.02
-    name: revisor.mn.gov/statutes/cite/256P.02
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/256P.02
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://www.revisor.mn.gov/statutes/cite/256P.03
-    name: revisor.mn.gov/statutes/cite/256P.03
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/256P.03
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.revisor.mn.gov/statutes/cite/256P.06
-    name: revisor.mn.gov/statutes/cite/256P.06
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/256P.06
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: us-mn/manual/dhs/combined-manual-2021-12
     name: Minnesota DHS Combined Manual (issue date 12/2021)
     layer: state
@@ -28667,6 +28716,20 @@ layers:
     part: Deductions
     cited:
     - path: us-mn/manual/dhs/combined-manual/0018.09
+      references: 1
+      part: Deductions
+  - key: us-mn/manual/dhs/combined-manual/cm-001818
+    name: Combined Manual 0018.18, Earned income disregards
+    layer: state
+    citation_path: us-mn/manual/dhs/combined-manual/cm-001818
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-mn/manual/dhs/combined-manual/cm-001818
       references: 1
       part: Deductions
   - key: us-mn/manual/dhs/mfip-employment-services-manual/3.9
@@ -28740,6 +28803,104 @@ layers:
     - path: us-mn/policy/house-research/tanf/mfip-short-subject-2025-08
       references: 1
       part: Household and eligibility
+  - key: us-mn/statute/142G.02
+    name: us-mn/statute/142G.02
+    layer: state
+    citation_path: us-mn/statute/142G.02
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-mn/statute/142G.02
+      references: 1
+      part: Household and eligibility
+  - key: us-mn/statute/142G.11
+    name: us-mn/statute/142G.11
+    layer: state
+    citation_path: us-mn/statute/142G.11
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-mn/statute/142G.11
+      references: 1
+      part: Household and eligibility
+  - key: us-mn/statute/142G.16
+    name: us-mn/statute/142G.16
+    layer: state
+    citation_path: us-mn/statute/142G.16
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Income
+    cited:
+    - path: us-mn/statute/142G.16
+      references: 3
+      part: Income
+  - key: us-mn/statute/142G.17
+    name: us-mn/statute/142G.17
+    layer: state
+    citation_path: us-mn/statute/142G.17
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Income
+    cited:
+    - path: us-mn/statute/142G.17
+      references: 2
+      part: Income
+  - key: us-mn/statute/256P.02
+    name: us-mn/statute/256P.02
+    layer: state
+    citation_path: us-mn/statute/256P.02
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-mn/statute/256P.02
+      references: 1
+      part: Assets
+  - key: us-mn/statute/256P.03
+    name: us-mn/statute/256P.03
+    layer: state
+    citation_path: us-mn/statute/256P.03
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-mn/statute/256P.03
+      references: 1
+      part: Deductions
+  - key: us-mn/statute/256P.06
+    name: us-mn/statute/256P.06
+    layer: state
+    citation_path: us-mn/statute/256P.06
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-mn/statute/256P.06
+      references: 1
+      part: Income
   - key: us-mn/statute/session-laws/2019-1st-special-session
     name: us-mn/statute/session-laws/2019-1st-special-session
     layer: state
@@ -28755,15 +28916,6 @@ layers:
       references: 1
       part: Benefit amount
   full:
-  - key: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
-    name: dhs.state.mn.us/main/idcplg
-    layer: state
-    citation_path: null
-    source_url: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_002009
     name: dhs.state.mn.us/main/idcplg
     layer: state
@@ -28863,69 +29015,6 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.revisor.mn.gov/statutes/cite/142G.02
-    name: revisor.mn.gov/statutes/cite/142G.02
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/142G.02
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.revisor.mn.gov/statutes/cite/142G.11
-    name: revisor.mn.gov/statutes/cite/142G.11
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/142G.11
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.revisor.mn.gov/statutes/cite/142G.16
-    name: revisor.mn.gov/statutes/cite/142G.16
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/142G.16
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.revisor.mn.gov/statutes/cite/142G.17
-    name: revisor.mn.gov/statutes/cite/142G.17
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/142G.17
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.revisor.mn.gov/statutes/cite/256P.02
-    name: revisor.mn.gov/statutes/cite/256P.02
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/256P.02
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.revisor.mn.gov/statutes/cite/256P.03
-    name: revisor.mn.gov/statutes/cite/256P.03
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/256P.03
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.revisor.mn.gov/statutes/cite/256P.06
-    name: revisor.mn.gov/statutes/cite/256P.06
-    layer: state
-    citation_path: null
-    source_url: https://www.revisor.mn.gov/statutes/cite/256P.06
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: us-mn/manual/dhs/combined-manual-2021-12
     name: Minnesota DHS Combined Manual (issue date 12/2021)
     layer: state
@@ -28958,6 +29047,15 @@ layers:
     name: Combined Manual 0018.09 Dependent Care Deduction
     layer: state
     citation_path: us-mn/manual/dhs/combined-manual/0018.09
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/manual/dhs/combined-manual/cm-001818
+    name: Combined Manual 0018.18, Earned income disregards
+    layer: state
+    citation_path: us-mn/manual/dhs/combined-manual/cm-001818
     source_url: null
     part: Deductions
     sources:
@@ -29012,6 +29110,69 @@ layers:
     sources:
     - screener
     - manifests/us-mn-tanf-ccdf-w6-docs.yaml
+    scope: in
+  - key: us-mn/statute/142G.02
+    name: us-mn/statute/142G.02
+    layer: state
+    citation_path: us-mn/statute/142G.02
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/142G.11
+    name: us-mn/statute/142G.11
+    layer: state
+    citation_path: us-mn/statute/142G.11
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/142G.16
+    name: us-mn/statute/142G.16
+    layer: state
+    citation_path: us-mn/statute/142G.16
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/142G.17
+    name: us-mn/statute/142G.17
+    layer: state
+    citation_path: us-mn/statute/142G.17
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/256P.02
+    name: us-mn/statute/256P.02
+    layer: state
+    citation_path: us-mn/statute/256P.02
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/256P.03
+    name: us-mn/statute/256P.03
+    layer: state
+    citation_path: us-mn/statute/256P.03
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-mn/statute/256P.06
+    name: us-mn/statute/256P.06
+    layer: state
+    citation_path: us-mn/statute/256P.06
+    source_url: null
+    part: Income
+    sources:
+    - screener
     scope: in
   - key: us-mn/statute/session-laws/2019-1st-special-session
     name: us-mn/statute/session-laws/2019-1st-special-session
@@ -44811,76 +44972,6 @@ layers:
     part: Other
 - jurisdiction: us-ny
   screener:
-  - key: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    name: otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Deductions
-  - key: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    name: otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    name: otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    sources:
-    - policyengine-references
-    references: 3
-    scope: in
-    part: Household and eligibility
-  - key: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
-    name: otda.ny.gov/policy/gis/2022/22DC052.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
   - key: https://www.law.cornell.edu/regulations/new-york/18-NYCRR-352
     name: law.cornell.edu/regulations/new-york/18-NYCRR-352
     layer: state
@@ -44921,6 +45012,104 @@ layers:
     references: 1
     scope: in
     part: Benefit amount
+  - key: us-ny/guidance/otda/adm/16-adm-06
+    name: OTDA Administrative Directive 16-ADM-06
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/16-adm-06
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ny/guidance/otda/adm/16-adm-06
+      references: 1
+      part: Income
+  - key: us-ny/guidance/otda/adm/22-adm-11
+    name: OTDA Administrative Directive 22-ADM-11
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/22-adm-11
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-ny/guidance/otda/adm/22-adm-11
+      references: 3
+      part: Household and eligibility
+  - key: us-ny/guidance/otda/adm/23-adm-04
+    name: OTDA Administrative Directive 23-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/23-adm-04
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/adm/23-adm-04
+      references: 1
+      part: Deductions
+  - key: us-ny/guidance/otda/adm/24-adm-04
+    name: OTDA Administrative Directive 24-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/24-adm-04
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/adm/24-adm-04
+      references: 1
+      part: Deductions
+  - key: us-ny/guidance/otda/adm/25-adm-04
+    name: OTDA Administrative Directive 25-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/25-adm-04
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/adm/25-adm-04
+      references: 1
+      part: Deductions
+  - key: us-ny/guidance/otda/adm/97-adm-23
+    name: OTDA Administrative Directive 97 ADM-23
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/97-adm-23
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/adm/97-adm-23
+      references: 2
+      part: Deductions
+  - key: us-ny/guidance/otda/gis/22-dc-052
+    name: OTDA General Information System message 22 DC052
+    layer: state
+    citation_path: us-ny/guidance/otda/gis/22-dc-052
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-ny/guidance/otda/gis/22-dc-052
+      references: 1
+      part: Deductions
   - key: us-ny/policy/otda/tanf-state-plan-2024-2026
     name: New York Temporary Assistance for Needy Families State Plan 2024-2026
     layer: state
@@ -44936,69 +45125,6 @@ layers:
       references: 3
       part: Benefit amount
   full:
-  - key: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    name: otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    name: otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    name: otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    name: otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
-    name: otda.ny.gov/policy/gis/2022/22DC052.pdf
-    layer: state
-    citation_path: null
-    source_url: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
-    part: Deductions
-    sources:
-    - screener
-    scope: in
   - key: https://www.law.cornell.edu/regulations/new-york/18-NYCRR-352
     name: law.cornell.edu/regulations/new-york/18-NYCRR-352
     layer: state
@@ -45032,6 +45158,69 @@ layers:
     citation_path: null
     source_url: https://www.law.cornell.edu/regulations/new-york/18-NYCRR-352.3
     part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/16-adm-06
+    name: OTDA Administrative Directive 16-ADM-06
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/16-adm-06
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/22-adm-11
+    name: OTDA Administrative Directive 22-ADM-11
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/22-adm-11
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/23-adm-04
+    name: OTDA Administrative Directive 23-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/23-adm-04
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/24-adm-04
+    name: OTDA Administrative Directive 24-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/24-adm-04
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/25-adm-04
+    name: OTDA Administrative Directive 25-ADM-04
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/25-adm-04
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/adm/97-adm-23
+    name: OTDA Administrative Directive 97 ADM-23
+    layer: state
+    citation_path: us-ny/guidance/otda/adm/97-adm-23
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/otda/gis/22-dc-052
+    name: OTDA General Information System message 22 DC052
+    layer: state
+    citation_path: us-ny/guidance/otda/gis/22-dc-052
+    source_url: null
+    part: Deductions
     sources:
     - screener
     scope: in
@@ -45174,6 +45363,26 @@ layers:
     - screener
     - manifests/us-nc-tanf-ccdf-w6-docs.yaml
     scope: in
+  - key: us-nc/manual/dhhs/work-first/efs-wf-06-2025a2
+    name: NC DHHS Work First change notice EFS-WF-06-2025 A2
+    layer: state
+    citation_path: us-nc/manual/dhhs/work-first/efs-wf-06-2025a2
+    source_url: https://www.ncdhhs.gov/efs-wf-06-2025a2/open
+    sources:
+    - manifests/us-nc-hhapi-partner-gaps-mfb-manual-2026-12-18.yaml
+    manifest: manifests/us-nc-hhapi-partner-gaps-mfb-manual-2026-12-18.yaml
+    scope: in
+    part: Other
+  - key: us-nc/regulation/10a-ncac-71w
+    name: 10A NCAC 71W (Work First) rules
+    layer: state
+    citation_path: us-nc/regulation/10a-ncac-71w
+    source_url: http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2071%20-%20adult%20and%20family%20support/subchapter%20w/subchapter%20w%20rules.pdf
+    sources:
+    - manifests/us-nc-hhapi-partner-gaps-mfb-regulation-2026-12-18.yaml
+    manifest: manifests/us-nc-hhapi-partner-gaps-mfb-regulation-2026-12-18.yaml
+    scope: in
+    part: Other
   - key: us-nc/policy/dcdee/ccdf/market-rate-study-report-2024-09
     name: 'North Carolina DCDEE: 2024 Child Care Market Rate Study Report (revised September 2024)'
     layer: state
@@ -50072,26 +50281,6 @@ layers:
     part: Other
 - jurisdiction: us-oh
   screener:
-  - key: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    name: emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    layer: state
-    citation_path: null
-    source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    name: emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    layer: state
-    citation_path: null
-    source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: us-oh/guidance/odjfs/cash-assistance-manual-actl-297
     name: 'ODJFS Cash Assistance Manual Action Change Transmittal Letter No. 297: January 1, 2026 Ohio Works First
       and Refugee Cash Assistance Cost-of-Living Increase (November 25, 2025)'
@@ -50105,6 +50294,35 @@ layers:
     part: Benefit amount
     cited:
     - path: us-oh/guidance/odjfs/cash-assistance-manual-actl-297
+      references: 1
+      part: Benefit amount
+  - key: us-oh/manual/odjfs/cash-assistance-manual/act
+    name: 'Cash Assistance Manual: Action Change Transmittal Letters (index)'
+    layer: state
+    citation_path: us-oh/manual/odjfs/cash-assistance-manual/act
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-oh/manual/odjfs/cash-assistance-manual/act
+      references: 1
+      part: Benefit amount
+  - key: us-oh/manual/odjfs/cash-assistance-manual/act-262
+    name: 'Cash Assistance Manual ACT 262 (2017-01-01: Ohio Works First and Refugee Cash Assistance cost-of-living
+      increase)'
+    layer: state
+    citation_path: us-oh/manual/odjfs/cash-assistance-manual/act-262
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-oh/manual/odjfs/cash-assistance-manual/act-262
       references: 1
       part: Benefit amount
   - key: us-oh/policy/acf/tanf-plan/2024
@@ -50167,24 +50385,6 @@ layers:
       references: 1
       part: Income
   full:
-  - key: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    name: emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    layer: state
-    citation_path: null
-    source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    name: emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    layer: state
-    citation_path: null
-    source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
   - key: us-oh/guidance/odjfs/cash-assistance-manual-actl-297
     name: 'ODJFS Cash Assistance Manual Action Change Transmittal Letter No. 297: January 1, 2026 Ohio Works First
       and Refugee Cash Assistance Cost-of-Living Increase (November 25, 2025)'
@@ -50195,6 +50395,27 @@ layers:
     sources:
     - screener
     - manifests/us-oh-tanf-ccdf-w6-guidance.yaml
+    scope: in
+  - key: us-oh/manual/odjfs/cash-assistance-manual/act
+    name: 'Cash Assistance Manual: Action Change Transmittal Letters (index)'
+    layer: state
+    citation_path: us-oh/manual/odjfs/cash-assistance-manual/act
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-oh-tier1-core-programs-archive-outreach-2026-12-20.yaml
+    scope: in
+  - key: us-oh/manual/odjfs/cash-assistance-manual/act-262
+    name: 'Cash Assistance Manual ACT 262 (2017-01-01: Ohio Works First and Refugee Cash Assistance cost-of-living
+      increase)'
+    layer: state
+    citation_path: us-oh/manual/odjfs/cash-assistance-manual/act-262
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-oh-tier1-core-programs-archive-outreach-2026-12-20.yaml
     scope: in
   - key: us-oh/policy/acf/tanf-plan/2024
     name: Ohio TANF State Title IV-A Plan, 2024 combined print
@@ -54453,10 +54674,10 @@ layers:
     - path: us-ri/regulation/218-ricr/20/00/2
       references: 2
       part: Deductions
-  - key: us-ri/statute/40-5.2
-    name: us-ri/statute/40-5.2
+  - key: us-ri/statute/40-5.2-1
+    name: us-ri/statute/40-5.2-1
     layer: state
-    citation_path: us-ri/statute/40-5.2
+    citation_path: us-ri/statute/40-5.2-1
     source_url: null
     sources:
     - policyengine-references
@@ -54464,7 +54685,539 @@ layers:
     scope: in
     part: Income
     cited:
-    - path: us-ri/statute/40-5.2
+    - path: us-ri/statute/40-5.2-1
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-10
+    name: us-ri/statute/40-5.2-10
+    layer: state
+    citation_path: us-ri/statute/40-5.2-10
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-10
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-11
+    name: us-ri/statute/40-5.2-11
+    layer: state
+    citation_path: us-ri/statute/40-5.2-11
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-11
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-12
+    name: us-ri/statute/40-5.2-12
+    layer: state
+    citation_path: us-ri/statute/40-5.2-12
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-12
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-13
+    name: us-ri/statute/40-5.2-13
+    layer: state
+    citation_path: us-ri/statute/40-5.2-13
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-13
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-14
+    name: us-ri/statute/40-5.2-14
+    layer: state
+    citation_path: us-ri/statute/40-5.2-14
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-14
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-15
+    name: us-ri/statute/40-5.2-15
+    layer: state
+    citation_path: us-ri/statute/40-5.2-15
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-15
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-16
+    name: us-ri/statute/40-5.2-16
+    layer: state
+    citation_path: us-ri/statute/40-5.2-16
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-16
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-17
+    name: us-ri/statute/40-5.2-17
+    layer: state
+    citation_path: us-ri/statute/40-5.2-17
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-17
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-18
+    name: us-ri/statute/40-5.2-18
+    layer: state
+    citation_path: us-ri/statute/40-5.2-18
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-18
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-19
+    name: us-ri/statute/40-5.2-19
+    layer: state
+    citation_path: us-ri/statute/40-5.2-19
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-19
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-2
+    name: us-ri/statute/40-5.2-2
+    layer: state
+    citation_path: us-ri/statute/40-5.2-2
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-2
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-20
+    name: us-ri/statute/40-5.2-20
+    layer: state
+    citation_path: us-ri/statute/40-5.2-20
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-20
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-21
+    name: us-ri/statute/40-5.2-21
+    layer: state
+    citation_path: us-ri/statute/40-5.2-21
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-21
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-22
+    name: us-ri/statute/40-5.2-22
+    layer: state
+    citation_path: us-ri/statute/40-5.2-22
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-22
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-23
+    name: us-ri/statute/40-5.2-23
+    layer: state
+    citation_path: us-ri/statute/40-5.2-23
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-23
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-24
+    name: us-ri/statute/40-5.2-24
+    layer: state
+    citation_path: us-ri/statute/40-5.2-24
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-24
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-25
+    name: us-ri/statute/40-5.2-25
+    layer: state
+    citation_path: us-ri/statute/40-5.2-25
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-25
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-26
+    name: us-ri/statute/40-5.2-26
+    layer: state
+    citation_path: us-ri/statute/40-5.2-26
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-26
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-27
+    name: us-ri/statute/40-5.2-27
+    layer: state
+    citation_path: us-ri/statute/40-5.2-27
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-27
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-28
+    name: us-ri/statute/40-5.2-28
+    layer: state
+    citation_path: us-ri/statute/40-5.2-28
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-28
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-29
+    name: us-ri/statute/40-5.2-29
+    layer: state
+    citation_path: us-ri/statute/40-5.2-29
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-29
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-3
+    name: us-ri/statute/40-5.2-3
+    layer: state
+    citation_path: us-ri/statute/40-5.2-3
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-3
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-30
+    name: us-ri/statute/40-5.2-30
+    layer: state
+    citation_path: us-ri/statute/40-5.2-30
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-30
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-31
+    name: us-ri/statute/40-5.2-31
+    layer: state
+    citation_path: us-ri/statute/40-5.2-31
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-31
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-32
+    name: us-ri/statute/40-5.2-32
+    layer: state
+    citation_path: us-ri/statute/40-5.2-32
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-32
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-33
+    name: us-ri/statute/40-5.2-33
+    layer: state
+    citation_path: us-ri/statute/40-5.2-33
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-33
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-34
+    name: us-ri/statute/40-5.2-34
+    layer: state
+    citation_path: us-ri/statute/40-5.2-34
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-34
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-35
+    name: us-ri/statute/40-5.2-35
+    layer: state
+    citation_path: us-ri/statute/40-5.2-35
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-35
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-36
+    name: us-ri/statute/40-5.2-36
+    layer: state
+    citation_path: us-ri/statute/40-5.2-36
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-36
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-37
+    name: us-ri/statute/40-5.2-37
+    layer: state
+    citation_path: us-ri/statute/40-5.2-37
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-37
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-38
+    name: us-ri/statute/40-5.2-38
+    layer: state
+    citation_path: us-ri/statute/40-5.2-38
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-38
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-39
+    name: us-ri/statute/40-5.2-39
+    layer: state
+    citation_path: us-ri/statute/40-5.2-39
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-39
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-4
+    name: us-ri/statute/40-5.2-4
+    layer: state
+    citation_path: us-ri/statute/40-5.2-4
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-4
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-5
+    name: us-ri/statute/40-5.2-5
+    layer: state
+    citation_path: us-ri/statute/40-5.2-5
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-5
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-6
+    name: us-ri/statute/40-5.2-6
+    layer: state
+    citation_path: us-ri/statute/40-5.2-6
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-6
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-7
+    name: us-ri/statute/40-5.2-7
+    layer: state
+    citation_path: us-ri/statute/40-5.2-7
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-7
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-8
+    name: us-ri/statute/40-5.2-8
+    layer: state
+    citation_path: us-ri/statute/40-5.2-8
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-8
+      references: 1
+      part: Income
+  - key: us-ri/statute/40-5.2-9
+    name: us-ri/statute/40-5.2-9
+    layer: state
+    citation_path: us-ri/statute/40-5.2-9
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-ri/statute/40-5.2-9
       references: 1
       part: Income
   - key: https://dhs.ri.gov/press-releases/rhode-island-works-families-see-increase-benefits-fy-2025-state-budget
@@ -54540,10 +55293,352 @@ layers:
     - screener
     - manifests/us-ri-tanf-state-policy-manual.yaml
     scope: in
-  - key: us-ri/statute/40-5.2
-    name: us-ri/statute/40-5.2
+  - key: us-ri/statute/40-5.2-1
+    name: us-ri/statute/40-5.2-1
     layer: state
-    citation_path: us-ri/statute/40-5.2
+    citation_path: us-ri/statute/40-5.2-1
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-10
+    name: us-ri/statute/40-5.2-10
+    layer: state
+    citation_path: us-ri/statute/40-5.2-10
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-11
+    name: us-ri/statute/40-5.2-11
+    layer: state
+    citation_path: us-ri/statute/40-5.2-11
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-12
+    name: us-ri/statute/40-5.2-12
+    layer: state
+    citation_path: us-ri/statute/40-5.2-12
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-13
+    name: us-ri/statute/40-5.2-13
+    layer: state
+    citation_path: us-ri/statute/40-5.2-13
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-14
+    name: us-ri/statute/40-5.2-14
+    layer: state
+    citation_path: us-ri/statute/40-5.2-14
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-15
+    name: us-ri/statute/40-5.2-15
+    layer: state
+    citation_path: us-ri/statute/40-5.2-15
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-16
+    name: us-ri/statute/40-5.2-16
+    layer: state
+    citation_path: us-ri/statute/40-5.2-16
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-17
+    name: us-ri/statute/40-5.2-17
+    layer: state
+    citation_path: us-ri/statute/40-5.2-17
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-18
+    name: us-ri/statute/40-5.2-18
+    layer: state
+    citation_path: us-ri/statute/40-5.2-18
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-19
+    name: us-ri/statute/40-5.2-19
+    layer: state
+    citation_path: us-ri/statute/40-5.2-19
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-2
+    name: us-ri/statute/40-5.2-2
+    layer: state
+    citation_path: us-ri/statute/40-5.2-2
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-20
+    name: us-ri/statute/40-5.2-20
+    layer: state
+    citation_path: us-ri/statute/40-5.2-20
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-21
+    name: us-ri/statute/40-5.2-21
+    layer: state
+    citation_path: us-ri/statute/40-5.2-21
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-22
+    name: us-ri/statute/40-5.2-22
+    layer: state
+    citation_path: us-ri/statute/40-5.2-22
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-23
+    name: us-ri/statute/40-5.2-23
+    layer: state
+    citation_path: us-ri/statute/40-5.2-23
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-24
+    name: us-ri/statute/40-5.2-24
+    layer: state
+    citation_path: us-ri/statute/40-5.2-24
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-25
+    name: us-ri/statute/40-5.2-25
+    layer: state
+    citation_path: us-ri/statute/40-5.2-25
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-26
+    name: us-ri/statute/40-5.2-26
+    layer: state
+    citation_path: us-ri/statute/40-5.2-26
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-27
+    name: us-ri/statute/40-5.2-27
+    layer: state
+    citation_path: us-ri/statute/40-5.2-27
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-28
+    name: us-ri/statute/40-5.2-28
+    layer: state
+    citation_path: us-ri/statute/40-5.2-28
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-29
+    name: us-ri/statute/40-5.2-29
+    layer: state
+    citation_path: us-ri/statute/40-5.2-29
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-3
+    name: us-ri/statute/40-5.2-3
+    layer: state
+    citation_path: us-ri/statute/40-5.2-3
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-30
+    name: us-ri/statute/40-5.2-30
+    layer: state
+    citation_path: us-ri/statute/40-5.2-30
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-31
+    name: us-ri/statute/40-5.2-31
+    layer: state
+    citation_path: us-ri/statute/40-5.2-31
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-32
+    name: us-ri/statute/40-5.2-32
+    layer: state
+    citation_path: us-ri/statute/40-5.2-32
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-33
+    name: us-ri/statute/40-5.2-33
+    layer: state
+    citation_path: us-ri/statute/40-5.2-33
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-34
+    name: us-ri/statute/40-5.2-34
+    layer: state
+    citation_path: us-ri/statute/40-5.2-34
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-35
+    name: us-ri/statute/40-5.2-35
+    layer: state
+    citation_path: us-ri/statute/40-5.2-35
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-36
+    name: us-ri/statute/40-5.2-36
+    layer: state
+    citation_path: us-ri/statute/40-5.2-36
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-37
+    name: us-ri/statute/40-5.2-37
+    layer: state
+    citation_path: us-ri/statute/40-5.2-37
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-38
+    name: us-ri/statute/40-5.2-38
+    layer: state
+    citation_path: us-ri/statute/40-5.2-38
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-39
+    name: us-ri/statute/40-5.2-39
+    layer: state
+    citation_path: us-ri/statute/40-5.2-39
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-4
+    name: us-ri/statute/40-5.2-4
+    layer: state
+    citation_path: us-ri/statute/40-5.2-4
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-5
+    name: us-ri/statute/40-5.2-5
+    layer: state
+    citation_path: us-ri/statute/40-5.2-5
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-6
+    name: us-ri/statute/40-5.2-6
+    layer: state
+    citation_path: us-ri/statute/40-5.2-6
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-7
+    name: us-ri/statute/40-5.2-7
+    layer: state
+    citation_path: us-ri/statute/40-5.2-7
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-8
+    name: us-ri/statute/40-5.2-8
+    layer: state
+    citation_path: us-ri/statute/40-5.2-8
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-ri/statute/40-5.2-9
+    name: us-ri/statute/40-5.2-9
+    layer: state
+    citation_path: us-ri/statute/40-5.2-9
     source_url: null
     part: Income
     sources:
@@ -56691,16 +57786,6 @@ layers:
     part: Benefit amount
 - jurisdiction: us-tx
   screener:
-  - key: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141498
-    name: texas-sos.appianportalsgov.com/rules-and-meetings
-    layer: state
-    citation_path: null
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141498
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: https://www.hhs.texas.gov/sites/default/files/documents/laws-regulations/handbooks/twh/bulletin2020/19-08.pdf
     name: hhs.texas.gov/sites/default/files/documents/laws-regulations/handbooks/twh/bulletin2020/19
     layer: state
@@ -56721,16 +57806,6 @@ layers:
     references: 1
     scope: in
     part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/1-TAC-372-601
-    name: law.cornell.edu/regulations/texas/1-TAC-372-601
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-TAC-372-601
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
   - key: https://www.law.cornell.edu/regulations/texas/1-TAC-372-605
     name: law.cornell.edu/regulations/texas/1-TAC-372-605
     layer: state
@@ -56741,136 +57816,6 @@ layers:
     references: 1
     scope: in
     part: Income
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Household and eligibility
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Assets
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Income
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Deductions
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Benefit amount
   - key: https://www.law.cornell.edu/regulations/texas/title-1/part-15/chapter-372/subchapter-B
     name: law.cornell.edu/regulations/texas/title-1/part-15/chapter-372/subchapter-B
     layer: state
@@ -57077,6 +58022,202 @@ layers:
     - path: us-tx/manual/hhsc/medicaid/twh-a-2420
       references: 1
       part: Household and eligibility
+  - key: us-tx/regulation/tac/1/372.102
+    name: 1 TAC §372.102. Caretaker
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.102
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-tx/regulation/tac/1/372.102
+      references: 1
+      part: Household and eligibility
+  - key: us-tx/regulation/tac/1/372.104
+    name: 1 TAC §372.104. Required TANF Certified Group Members
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.104
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-tx/regulation/tac/1/372.104
+      references: 1
+      part: Household and eligibility
+  - key: us-tx/regulation/tac/1/372.1503
+    name: 1 TAC §372.1503. Minimum Benefit Amounts
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.1503
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.1503
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/1/372.1505
+    name: 1 TAC §372.1505. Determining Monthly Benefits
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.1505
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.1505
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/1/372.2
+    name: 1 TAC §372.2. Definitions
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.2
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.2
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/1/372.201
+    name: 1 TAC §372.201. TANF Citizenship Requirements
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.201
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-tx/regulation/tac/1/372.201
+      references: 1
+      part: Household and eligibility
+  - key: us-tx/regulation/tac/1/372.354
+    name: 1 TAC §372.354. Treatment of Resources in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.354
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-tx/regulation/tac/1/372.354
+      references: 1
+      part: Assets
+  - key: us-tx/regulation/tac/1/372.401
+    name: 1 TAC §372.401. Overview of Income
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.401
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-tx/regulation/tac/1/372.401
+      references: 1
+      part: Income
+  - key: us-tx/regulation/tac/1/372.404
+    name: 1 TAC §372.404. Countable and Excluded Income in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.404
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-tx/regulation/tac/1/372.404
+      references: 1
+      part: Deductions
+  - key: us-tx/regulation/tac/1/372.408
+    name: 1 TAC §372.408. Determining Income Eligibility
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.408
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Income
+    cited:
+    - path: us-tx/regulation/tac/1/372.408
+      references: 2
+      part: Income
+  - key: us-tx/regulation/tac/1/372.409
+    name: 1 TAC §372.409. Allowable Deductions from Countable Income in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.409
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us-tx/regulation/tac/1/372.409
+      references: 1
+      part: Deductions
+  - key: us-tx/regulation/tac/1/372.601
+    name: 1 TAC §372.601. SNAP Benefits for Disaster Victims
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.601
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Income
+    cited:
+    - path: us-tx/regulation/tac/1/372.601
+      references: 1
+      part: Income
+  - key: us-tx/regulation/tac/1/372.801
+    name: 1 TAC §372.801. Overview of One-Time TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.801
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.801
+      references: 1
+      part: Benefit amount
+  - key: us-tx/regulation/tac/1/372.802
+    name: 1 TAC §372.802. One-Time TANF Eligibility Requirements
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.802
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/regulation/tac/1/372.802
+      references: 1
+      part: Benefit amount
   - key: us-tx/statute/session-laws/88r
     name: us-tx/statute/session-laws/88r
     layer: state
@@ -57092,15 +58233,6 @@ layers:
       references: 1
       part: Other
   full:
-  - key: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141498
-    name: texas-sos.appianportalsgov.com/rules-and-meetings
-    layer: state
-    citation_path: null
-    source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141498
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
   - key: https://www.hhs.texas.gov/sites/default/files/documents/laws-regulations/handbooks/twh/bulletin2020/19-08.pdf
     name: hhs.texas.gov/sites/default/files/documents/laws-regulations/handbooks/twh/bulletin2020/19
     layer: state
@@ -57119,138 +58251,12 @@ layers:
     sources:
     - screener
     scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-TAC-372-601
-    name: law.cornell.edu/regulations/texas/1-TAC-372-601
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-TAC-372-601
-    part: Income
-    sources:
-    - screener
-    scope: in
   - key: https://www.law.cornell.edu/regulations/texas/1-TAC-372-605
     name: law.cornell.edu/regulations/texas/1-TAC-372-605
     layer: state
     citation_path: null
     source_url: https://www.law.cornell.edu/regulations/texas/1-TAC-372-605
     part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-102
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-104
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1503
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-1505
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-2
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-201
-    part: Household and eligibility
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-354
-    part: Assets
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-401
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-404
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-408
-    part: Income
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-409
-    part: Deductions
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-801
-    part: Benefit amount
-    sources:
-    - screener
-    scope: in
-  - key: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    name: law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    layer: state
-    citation_path: null
-    source_url: https://www.law.cornell.edu/regulations/texas/1-Tex-Admin-Code-SS-372-802
-    part: Benefit amount
     sources:
     - screener
     scope: in
@@ -57391,6 +58397,139 @@ layers:
     part: Household and eligibility
     sources:
     - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.102
+    name: 1 TAC §372.102. Caretaker
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.102
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.104
+    name: 1 TAC §372.104. Required TANF Certified Group Members
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.104
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.1503
+    name: 1 TAC §372.1503. Minimum Benefit Amounts
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.1503
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.1505
+    name: 1 TAC §372.1505. Determining Monthly Benefits
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.1505
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.2
+    name: 1 TAC §372.2. Definitions
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.2
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.201
+    name: 1 TAC §372.201. TANF Citizenship Requirements
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.201
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.354
+    name: 1 TAC §372.354. Treatment of Resources in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.354
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.401
+    name: 1 TAC §372.401. Overview of Income
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.401
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.404
+    name: 1 TAC §372.404. Countable and Excluded Income in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.404
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.408
+    name: 1 TAC §372.408. Determining Income Eligibility
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.408
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.409
+    name: 1 TAC §372.409. Allowable Deductions from Countable Income in TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.409
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.601
+    name: 1 TAC §372.601. SNAP Benefits for Disaster Victims
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.601
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/regulation/tac/1/372.801
+    name: 1 TAC §372.801. Overview of One-Time TANF
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.801
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
+    scope: in
+  - key: us-tx/regulation/tac/1/372.802
+    name: 1 TAC §372.802. One-Time TANF Eligibility Requirements
+    layer: state
+    citation_path: us-tx/regulation/tac/1/372.802
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-tx-hhapi-tx-tac-regulation-2026-12-18.yaml
     scope: in
   - key: us-tx/statute/session-laws/88r
     name: us-tx/statute/session-laws/88r
@@ -59247,10 +60386,10 @@ layers:
     - path: us-wv/manual/bfa/income-maintenance-manual
       references: 6
       part: Assets
-  - key: us-wv/statute/chapter-9/article-9
-    name: us-wv/statute/chapter-9/article-9
+  - key: us-wv/statute/9-9-1
+    name: us-wv/statute/9-9-1
     layer: state
-    citation_path: us-wv/statute/chapter-9/article-9
+    citation_path: us-wv/statute/9-9-1
     source_url: null
     sources:
     - policyengine-references
@@ -59258,7 +60397,301 @@ layers:
     scope: in
     part: Household and eligibility
     cited:
-    - path: us-wv/statute/chapter-9/article-9
+    - path: us-wv/statute/9-9-1
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-10
+    name: us-wv/statute/9-9-10
+    layer: state
+    citation_path: us-wv/statute/9-9-10
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-10
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-11
+    name: us-wv/statute/9-9-11
+    layer: state
+    citation_path: us-wv/statute/9-9-11
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-11
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-12
+    name: us-wv/statute/9-9-12
+    layer: state
+    citation_path: us-wv/statute/9-9-12
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-12
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-13
+    name: us-wv/statute/9-9-13
+    layer: state
+    citation_path: us-wv/statute/9-9-13
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-13
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-14
+    name: us-wv/statute/9-9-14
+    layer: state
+    citation_path: us-wv/statute/9-9-14
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-14
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-15
+    name: us-wv/statute/9-9-15
+    layer: state
+    citation_path: us-wv/statute/9-9-15
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-15
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-16
+    name: us-wv/statute/9-9-16
+    layer: state
+    citation_path: us-wv/statute/9-9-16
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-16
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-17
+    name: us-wv/statute/9-9-17
+    layer: state
+    citation_path: us-wv/statute/9-9-17
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-17
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-18
+    name: us-wv/statute/9-9-18
+    layer: state
+    citation_path: us-wv/statute/9-9-18
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-18
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-19
+    name: us-wv/statute/9-9-19
+    layer: state
+    citation_path: us-wv/statute/9-9-19
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-19
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-2
+    name: us-wv/statute/9-9-2
+    layer: state
+    citation_path: us-wv/statute/9-9-2
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-2
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-20
+    name: us-wv/statute/9-9-20
+    layer: state
+    citation_path: us-wv/statute/9-9-20
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-20
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-21
+    name: us-wv/statute/9-9-21
+    layer: state
+    citation_path: us-wv/statute/9-9-21
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-21
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-22
+    name: us-wv/statute/9-9-22
+    layer: state
+    citation_path: us-wv/statute/9-9-22
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-22
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-3
+    name: us-wv/statute/9-9-3
+    layer: state
+    citation_path: us-wv/statute/9-9-3
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-3
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-4
+    name: us-wv/statute/9-9-4
+    layer: state
+    citation_path: us-wv/statute/9-9-4
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-4
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-5
+    name: us-wv/statute/9-9-5
+    layer: state
+    citation_path: us-wv/statute/9-9-5
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-5
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-6
+    name: us-wv/statute/9-9-6
+    layer: state
+    citation_path: us-wv/statute/9-9-6
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-6
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-7
+    name: us-wv/statute/9-9-7
+    layer: state
+    citation_path: us-wv/statute/9-9-7
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-7
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-8
+    name: us-wv/statute/9-9-8
+    layer: state
+    citation_path: us-wv/statute/9-9-8
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-8
+      references: 1
+      part: Household and eligibility
+  - key: us-wv/statute/9-9-9
+    name: us-wv/statute/9-9-9
+    layer: state
+    citation_path: us-wv/statute/9-9-9
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us-wv/statute/9-9-9
       references: 1
       part: Household and eligibility
   full:
@@ -59271,10 +60704,199 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-wv/statute/chapter-9/article-9
-    name: us-wv/statute/chapter-9/article-9
+  - key: us-wv/statute/9-9-1
+    name: us-wv/statute/9-9-1
     layer: state
-    citation_path: us-wv/statute/chapter-9/article-9
+    citation_path: us-wv/statute/9-9-1
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-10
+    name: us-wv/statute/9-9-10
+    layer: state
+    citation_path: us-wv/statute/9-9-10
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-11
+    name: us-wv/statute/9-9-11
+    layer: state
+    citation_path: us-wv/statute/9-9-11
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-12
+    name: us-wv/statute/9-9-12
+    layer: state
+    citation_path: us-wv/statute/9-9-12
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-13
+    name: us-wv/statute/9-9-13
+    layer: state
+    citation_path: us-wv/statute/9-9-13
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-14
+    name: us-wv/statute/9-9-14
+    layer: state
+    citation_path: us-wv/statute/9-9-14
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-15
+    name: us-wv/statute/9-9-15
+    layer: state
+    citation_path: us-wv/statute/9-9-15
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-16
+    name: us-wv/statute/9-9-16
+    layer: state
+    citation_path: us-wv/statute/9-9-16
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-17
+    name: us-wv/statute/9-9-17
+    layer: state
+    citation_path: us-wv/statute/9-9-17
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-18
+    name: us-wv/statute/9-9-18
+    layer: state
+    citation_path: us-wv/statute/9-9-18
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-19
+    name: us-wv/statute/9-9-19
+    layer: state
+    citation_path: us-wv/statute/9-9-19
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-2
+    name: us-wv/statute/9-9-2
+    layer: state
+    citation_path: us-wv/statute/9-9-2
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-20
+    name: us-wv/statute/9-9-20
+    layer: state
+    citation_path: us-wv/statute/9-9-20
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-21
+    name: us-wv/statute/9-9-21
+    layer: state
+    citation_path: us-wv/statute/9-9-21
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-22
+    name: us-wv/statute/9-9-22
+    layer: state
+    citation_path: us-wv/statute/9-9-22
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-3
+    name: us-wv/statute/9-9-3
+    layer: state
+    citation_path: us-wv/statute/9-9-3
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-4
+    name: us-wv/statute/9-9-4
+    layer: state
+    citation_path: us-wv/statute/9-9-4
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-5
+    name: us-wv/statute/9-9-5
+    layer: state
+    citation_path: us-wv/statute/9-9-5
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-6
+    name: us-wv/statute/9-9-6
+    layer: state
+    citation_path: us-wv/statute/9-9-6
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-7
+    name: us-wv/statute/9-9-7
+    layer: state
+    citation_path: us-wv/statute/9-9-7
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-8
+    name: us-wv/statute/9-9-8
+    layer: state
+    citation_path: us-wv/statute/9-9-8
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us-wv/statute/9-9-9
+    name: us-wv/statute/9-9-9
+    layer: state
+    citation_path: us-wv/statute/9-9-9
     source_url: null
     part: Household and eligibility
     sources:
@@ -62528,6 +64150,16 @@ layers:
 - jurisdiction: us-wy
   screener: []
   full:
+  - key: us-wy/guidance/dfs/cash-assistance-income-and-resource-requirements
+    name: 'Wyoming DFS: cash assistance income and resource requirements'
+    layer: state
+    citation_path: us-wy/guidance/dfs/cash-assistance-income-and-resource-requirements
+    source_url: https://dfs.wyo.gov/assistance-programs/cash-assistance/cash-assistance-income-and-resource-requirements/
+    sources:
+    - manifests/us-wy-hhapi-partner-gaps-extra-guidance-2026-12-18.yaml
+    manifest: manifests/us-wy-hhapi-partner-gaps-extra-guidance-2026-12-18.yaml
+    scope: in
+    part: Assets
   - key: us-wy/guidance/dfs/child-care-subsidy-policy-manual-page
     name: 'Wyoming DFS: Child Care Subsidy Policy Manual (policy manual page)'
     layer: state

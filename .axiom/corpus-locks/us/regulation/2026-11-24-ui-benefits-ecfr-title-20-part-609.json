@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-ecfr-title-20-part-609",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-609.json", "sha256": "3b9e295adbb86f74cead91b078a4afdaffd39a3ed93cbd98e487f2d13b67fd88", "size": 347},
+    {"path": "data/corpus/inventory/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-609.json", "sha256": "c67885089d719060654f138462208ed874f480c252aec60b07ae4df45f34bc60", "size": 23006},
+    {"path": "data/corpus/provisions/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-609.jsonl", "sha256": "b5a6b3b5ed53ceca25878565bfbd56c491852b8e96938c3e9804945343949291", "size": 72599},
+    {"path": "data/corpus/sources/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-609/ecfr/title-20-part-609.xml", "sha256": "0078b186063778c901bad8f446c119603f19d04346a514a1bbd7437c10e1a6f2", "size": 53682},
+    {"path": "data/corpus/sources/us/regulation/2026-11-24-ui-benefits-ecfr-title-20-part-609/ecfr/title-20.structure.json", "sha256": "006cf7fcf520fdf601b47c46c1f62c178f70120acd8a070c136d743192b2ea87", "size": 3980450}
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-va/guidance/2026-11-24-ui-benefits-guidance-va.json",
+      "sha256": "70d08916183336c723e7378ed87dddadb1d9c0c6d522c96306f3a028c52a59e8"
+    },
+    {
+      "path": "data/corpus/inventory/us-va/guidance/2026-11-24-ui-benefits-guidance-va.json",
+      "sha256": "597dc895ec8e00b5cbe8596b83a94c8aa6ac3c7868ca917ac0f5f9f7e5b2377a"
+    },
+    {
+      "path": "data/corpus/provisions/us-va/guidance/2026-11-24-ui-benefits-guidance-va.jsonl",
+      "sha256": "f22e31e54b5c67f1cf06d33ba6452e2a5e60ba3187de0f18168e74e9dded5eaa"
+    },
+    {
+      "path": "data/corpus/sources/us-va/guidance/2026-11-24-ui-benefits-guidance-va/official-documents/us-va-guidance-vec-claimant-handbook.pdf",
+      "sha256": "d55125aca86c3e4e556d8571fce002ffc235251f8e6e913c75a445898585d987"
+    },
+    {
+      "path": "data/corpus/sources/us-va/guidance/2026-11-24-ui-benefits-guidance-va/official-documents/us-va-guidance-vec-news-2026-06-25-unemployment-benefits-increasing-in-july.html",
+      "sha256": "e14b4a4e227e093229421a4be49311509b4e58a5a773cd77d2643cf22ca97a1f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 24,
+    "missing_count": 0,
+    "provision_count": 24,
+    "source_count": 24
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:28:28.367215+00:00",
+  "jurisdiction": "us-va",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "SjqmBUZyFlMPUP7cq3LX6Usxz4fs4h4BE0Pwb52W3ehU3/61P+KgwbangEVIPEOZ+a5DJOGhOtg3HJEqmbh8DA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-va"
+}

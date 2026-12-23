@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-20-ui-tier1-gaps-statute-us.json",
+      "sha256": "063895ea316e895ef6fb52f0e2c5aa61461fe665c0eea7fce64e45db967f1f7f"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-20-ui-tier1-gaps-statute-us.json",
+      "sha256": "64e0ae57c5ca38893851291bddc1d1c61618be920a575cd8f1515d9b46f13728"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-20-ui-tier1-gaps-statute-us.jsonl",
+      "sha256": "3da28a2c1542921ef4332f6663e0007b536c8ab51a81f0a6b247ef03b788c013"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-20-ui-tier1-gaps-statute-us/official-documents/us-statute-statutes-at-large-57-100.pdf",
+      "sha256": "d93f4ecc9345a35a5e70c453e04b3b86d24e5e38def436264c3166b224c54b20"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-20-ui-tier1-gaps-statute-us/official-documents/us-statute-statutes-at-large-68-988.pdf",
+      "sha256": "ca701c4edd5b96f17ee8ea97f18a596f3f7b95139adf5904547592c666edb288"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-20-ui-tier1-gaps-statute-us/official-documents/us-statute-statutes-at-large-76-46-2.pdf",
+      "sha256": "ea11240e7ad1aa7b237e2c21d35c0592a8ce69a54a9ec99e68bcc5bbe77bedef"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 44,
+    "missing_count": 0,
+    "provision_count": 44,
+    "source_count": 44
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:53:08.335550+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "JHeRmz3rwqbfykJS5rR2aMiUn6PMSGo4WZstoQY4KJ90yar69E+iNKCoxC2rWwEcLeA1V3xOo/l7iaYo0uZZCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-us"
+}

@@ -1,0 +1,35 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-tx-guidance-twc-wd-letter-19-24-change-1
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC Workforce Development Letter 19-24, Change 1
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/19-24-ch1-twc.pdf
+  download_url: https://web.archive.org/web/20260216110838id_/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/19-24-ch1-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-02-16'
+  expression_date: '2026-02-16'
+  citation_path: us-tx/guidance/twc/wd-letter/19-24-change-1
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: workforce_development_letter
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260216110838/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/19-24-ch1-twc.pdf
+    archive_timestamp: '20260216110838'
+    archive_payload_sha1_base32: WZQZS2JXPZMJTNKY2VRYXXGWREQN2WXW
+    archive_payload_sha256: 8875969ce25e1cfa1753f2c91bd54f1dcc5d1a4bdac6c1301f7c76bf45e218de
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      bundle address answers 404; WD Letter 19-24 (Change 1) is on neither TWC''s current nor its rescinded policy-letter
+      list (both read 2026-10-06); its Attachment 1, the BCY2025 maximum provider payment rates, is taken as us-tx/policy/ccdf/rate-schedules/board-max-provider-payment-rates-bcy2025).
+      download_url is the Internet Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s
+      CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/19-24-ch1-twc.pdf

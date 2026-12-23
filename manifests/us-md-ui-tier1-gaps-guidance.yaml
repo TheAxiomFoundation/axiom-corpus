@@ -1,0 +1,17 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-md
+documents:
+- source_id: us-md-guidance-mdol-do-i-qualify
+  jurisdiction: us-md
+  document_class: guidance
+  title: Maryland Department of Labor, Do I Qualify for Unemployment Insurance Benefits?
+  source_url: https://labor.maryland.gov/unemployment-insurance/claimants/do-i-qualify.shtml
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-md/guidance/mdol/do-i-qualify
+  metadata:
+    primary_source: true
+    source_authority: Maryland Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

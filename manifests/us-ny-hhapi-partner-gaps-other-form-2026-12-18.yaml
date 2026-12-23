@@ -1,0 +1,88 @@
+# Household-API partner demand gaps, state batch other (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-ny-form-dtf-ty2025-it196-2025
+  jurisdiction: us-ny
+  document_class: form
+  title: New York IT-196 (2025)
+  source_url: https://www.tax.ny.gov/pdf/2025/inc/it196_2025_fill_in.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ny/form/dtf/ty2025/it196-2025
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Taxation and Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ny-form-dtf-ty2025-it201i-2025
+  jurisdiction: us-ny
+  document_class: form
+  title: New York IT-201 instructions (2025)
+  source_url: https://www.tax.ny.gov/pdf/2025/inc/it201i_2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ny/form/dtf/ty2025/it201i-2025
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Taxation and Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ny-form-dtf-ty2025-it270-2025
+  jurisdiction: us-ny
+  document_class: form
+  title: New York IT-270 (2025)
+  source_url: https://www.tax.ny.gov/pdf/2025/inc/it270_2025_fill_in.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ny/form/dtf/ty2025/it270-2025
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Taxation and Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ny-form-dtf-ty2024-it221i-2024
+  jurisdiction: us-ny
+  document_class: form
+  title: New York IT-221 instructions (2024)
+  source_url: https://www.tax.ny.gov/pdf/2024/inc/it221i_2024.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2024-01-01'
+  citation_path: us-ny/form/dtf/ty2024/it221i-2024
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Taxation and Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ny-form-dtf-publications-pub718
+  jurisdiction: us-ny
+  document_class: form
+  title: New York Publication 718
+  source_url: https://www.tax.ny.gov/pdf/publications/sales/pub718.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ny/form/dtf/publications/pub718
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Taxation and Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

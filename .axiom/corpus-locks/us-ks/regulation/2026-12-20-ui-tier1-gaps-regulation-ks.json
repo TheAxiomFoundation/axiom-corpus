@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ks",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-ks",
+  "files": [
+    {"path": "data/corpus/coverage/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks.json", "sha256": "087701f0010d99f0fcca5c54edb6b5eae72ce86f60f10ef0164bd2d50cbdbfca", "size": 343},
+    {"path": "data/corpus/inventory/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks.json", "sha256": "b60dbce6e1435f9d745475f3121197ef99d198ec39a5065778e8e3586e9e1610", "size": 20700},
+    {"path": "data/corpus/provisions/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks.jsonl", "sha256": "11051cb97bb77beaccbf7caf933957d7a7e67d07f3def70e00f138e9fae42c27", "size": 32108},
+    {"path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-40-doc-049233.html", "sha256": "af22a9b500ddc4723292f53ec5eb70ff27eda222a5e194511d790ab96fbf8a3f", "size": 31789},
+    {"path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-41-doc-050229.html", "sha256": "59c5342988aa9a97f5b747cd413d78be29b0aaef98aab9ce459b54c730d55f85", "size": 31835},
+    {"path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-42-doc-051154.html", "sha256": "fa7e1fe79d6e825cb92b034bb35691ff0b9901d5dde0ab070d6c4fe68adb42b3", "size": 31873},
+    {"path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-43-doc-052162.html", "sha256": "9780ce7e3e90f47e13450cf278959d3defb317525c0d2118f11447490938d5f4", "size": 34337},
+    {"path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-44-doc-053200.html", "sha256": "5962b02b5784d9cfb90c787dc00a2f9b5b1226b13a3fb9d2c68b80ef184511df", "size": 34226},
+    {"path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-45-doc-054254.html", "sha256": "acea9862d929b2664eb796a78a0aad1087eb9c88803f0a5d8c664bd9806bc2a0", "size": 4986}
+  ]
+}

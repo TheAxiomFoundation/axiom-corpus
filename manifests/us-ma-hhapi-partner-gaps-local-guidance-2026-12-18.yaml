@@ -1,0 +1,51 @@
+# Household-API partner demand gaps, county, transit and utility batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-local-docs
+documents:
+- source_id: us-ma-guidance-mbta-income-eligible
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'Massachusetts Bay Transportation Authority: income eligible'
+  source_url: https://www.mbta.com/fares/reduced/income-eligible
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mbta/income-eligible
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Bay Transportation Authority
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mbta-senior-charliecard
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'Massachusetts Bay Transportation Authority: senior charliecard'
+  source_url: https://www.mbta.com/fares/reduced/senior-charliecard
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mbta/senior-charliecard
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Bay Transportation Authority
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ma-guidance-mbta-transportation-access-pass
+  jurisdiction: us-ma
+  document_class: guidance
+  title: 'Massachusetts Bay Transportation Authority: transportation access pass'
+  source_url: https://www.mbta.com/fares/reduced/transportation-access-pass
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ma/guidance/mbta/transportation-access-pass
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Bay Transportation Authority
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

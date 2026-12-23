@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ms/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "82bdc131864c729d1bff2ea310aefd69bf9bc3f0752dcce5fab265bfa6bf203d"
+    },
+    {
+      "path": "data/corpus/inventory/us-ms/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "4a07bddf167d9db18a05197d9ed4b2b1fa60b02ed3e4f538fff50216ae8d176a"
+    },
+    {
+      "path": "data/corpus/provisions/us-ms/guidance/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "f1ba89eec1cd47e6ee7ba2e85f99f688642f7d236040c81d75c8e837e7108eb5"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-ms-guidance-dom-annual-report-fy1997.pdf",
+      "sha256": "e818a319fd7c2691a7a20973ad018e9813f8c380d0905741ea1f9673b7e37e25"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-ms-hhapi-final-gaps-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 36,
+    "missing_count": 0,
+    "provision_count": 36,
+    "source_count": 36
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T04:55:26.604081+00:00",
+  "jurisdiction": "us-ms",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "9ZKDEbR0204tg3qXmQyIJ31lyZ+YCPLMt62Zjj8KThGdhoyIKZfvEaQTCqXUJWZa9qsA1RPQjN+h2NvviB7XDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

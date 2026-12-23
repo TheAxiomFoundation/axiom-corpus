@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "9f066b847213dfab4298e91a1874a0b38b57fdb80d24083c0654f759507fdf91"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "c89f542a9897c9155f3992bed1ce7b2a59e9bfab6f6a598e9f4fbb0a876b76b0"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "68a24651b494da57c46db3f69dc34c0c6c7c81816d29c08c92d5a878b731ed43"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-pa-guidance-department-of-revenue-answers-1470.html",
+      "sha256": "bf9127282fc6bc23219e92729f7031b6aac7cf20e69e9f712945751019893b3a"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-pa-guidance-department-of-revenue-answers-274.html",
+      "sha256": "fde12ea9deb4a67f5157fd0ecf7f77d44aeb04cedf16af8ddc2b5603cb6135a1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d5276874187141e0195bb4d8fac40bcf9a259561",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-pa-tier1-core-programs-archive-outreach-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T23:27:47.918418+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "lvutAukuQi9HZXIMfX76Ie3ZOo82CCpAq0rJYn8eQ/3sc5IRssNI9rsRDFsKxkBuIQypy1qD3/xvvr8i+h6FDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

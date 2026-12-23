@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "9f066b847213dfab4298e91a1874a0b38b57fdb80d24083c0654f759507fdf91", "size": 347},
+    {"path": "data/corpus/inventory/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "c89f542a9897c9155f3992bed1ce7b2a59e9bfab6f6a598e9f4fbb0a876b76b0", "size": 9401},
+    {"path": "data/corpus/provisions/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "68a24651b494da57c46db3f69dc34c0c6c7c81816d29c08c92d5a878b731ed43", "size": 17229},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-pa-guidance-department-of-revenue-answers-1470.html", "sha256": "bf9127282fc6bc23219e92729f7031b6aac7cf20e69e9f712945751019893b3a", "size": 39365},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-pa-guidance-department-of-revenue-answers-274.html", "sha256": "fde12ea9deb4a67f5157fd0ecf7f77d44aeb04cedf16af8ddc2b5603cb6135a1", "size": 77083}
+  ]
+}

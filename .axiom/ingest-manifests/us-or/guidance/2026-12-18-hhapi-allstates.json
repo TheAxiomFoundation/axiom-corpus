@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-or/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "a37be82ecd080b54051d64e3880a4f96e87ce2b3bd2c05301d256d5b3c2eba9d"
+    },
+    {
+      "path": "data/corpus/inventory/us-or/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "510154947235de10e0f1886142a7ace5d9a315d7d8dee7f174e8ea60a923d493"
+    },
+    {
+      "path": "data/corpus/provisions/us-or/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "40cec0d00056c284f32a03484ba0e89c5d21cec396654e3014f07f004ec108cd"
+    },
+    {
+      "path": "data/corpus/sources/us-or/guidance/2026-12-18-hhapi-allstates/official-documents/us-or-guidance-ode-at-a-glance-oregon-expanded-income-group-eligibility.pdf",
+      "sha256": "160a675d43081ff90b97194191308a11cd2494870322508bb8c710c60f3a80a6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-or-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:31:36.893394+00:00",
+  "jurisdiction": "us-or",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "T49AcvIN3Go0JCgFXNhwzstk24R92HxUyKsh4hTWVFyhTYf17Yq6c15X2wGVPml4n59+mAmrbn8XmybSNbXcBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,77 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-local-docs.json",
+      "sha256": "5705b09c8a6f7cc86275f0dfc3373fb733dbe04dd4f011e5295bba1397a3133c"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-local-docs.json",
+      "sha256": "7b0705d0d167648f29c4e09cbb62bedcd21495d5af287ee94c45e6e7a2f21a49"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-local-docs.jsonl",
+      "sha256": "60b798eb2e7616fed31059bd60aeff4ba4ed2b3983b306ae6717cf7b07c902e6"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-dart-ask-dart-what-is-the-discount-gopass-tap-card.html",
+      "sha256": "40be6e27a1bea4570412471336d240c50efca48cce080cfb7bfc3c7741395ba3"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-harris-county-rides-registration-information.html",
+      "sha256": "241f7c3b51b9c2665b6b4a5b3139a6180988ab740f49ce044753fbc7080305d0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-panhandle-regional-planning-commission-workforce-board-packet-2023-12-07.pdf",
+      "sha256": "76377b8819b149181e827256c3e6642da6cfe2e9e94e86c1756901f73b8cf78a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-alamo-apply-for-child-care.html",
+      "sha256": "6ac81b9c9bd170a0e5e2ee884d04a6e5faabf682116fd7d493b397e50b42e941"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-borderplex-care-force.html",
+      "sha256": "64bcd9c1ae629e59e23c6cb0c617080153b9733ef0c6202927d75eeb6e56cc48"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-brazos-valley-childcare.html",
+      "sha256": "ae90c926a40161adc504ab0873472007367b5919ac287dfaa44dad8ff1bf8f3f"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-dallas-system-policies.html",
+      "sha256": "34b76e2042bfe74fe10a024e448093384698bf802ec292f65eb05db48fbfbf08"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-south-texas-child-care-parents.html",
+      "sha256": "681a31445eed1288082495dae2ef8d371f448ef95c1d608e3db7c81ecedc1b98"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f1bb6e030cb9c66f40a7c9dc8612326c56d91e18",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-local-docs --manifest manifests/us-tx-hhapi-partner-gaps-local-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 208,
+    "missing_count": 0,
+    "provision_count": 208,
+    "source_count": 208
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:41:26.602838+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "1CErTmvVr2SvJRCOox3B3hy4A0PqbX79U4XlaaEgqETiDq91vs+ufIvDQ+Zzo/Ja2VuY8wtTh5vhrSDrqbqsCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-local-docs"
+}

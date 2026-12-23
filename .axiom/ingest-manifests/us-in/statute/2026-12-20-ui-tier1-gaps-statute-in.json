@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in.json",
+      "sha256": "f70d012b69f859f9fd00dc164d93b74b6270b844723cf5d105151d363b1ebf3d"
+    },
+    {
+      "path": "data/corpus/inventory/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in.json",
+      "sha256": "dd43b32bcfe190e8386d003468088c51b5f85a0f90aacf888650eb5b404e0062"
+    },
+    {
+      "path": "data/corpus/provisions/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in.jsonl",
+      "sha256": "91265ee85924e3f41a47c416e69a6e1e88b34c69225f6378cd4deacd832541f1"
+    },
+    {
+      "path": "data/corpus/sources/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in/official-documents/us-in-statute-session-laws-2015-hea-1186.pdf",
+      "sha256": "bee46a2c6e61b6a8413371b9fc56ff910a4a47dd50e9d161b5a3887c41106453"
+    },
+    {
+      "path": "data/corpus/sources/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in/official-documents/us-in-statute-session-laws-2023-hea-1451.pdf",
+      "sha256": "9b87ce3ac753ffd5113a3e1a8055bc4decf7e603b0a9a072f9514c261f015448"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 30,
+    "missing_count": 0,
+    "provision_count": 30,
+    "source_count": 30
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:54:38.435382+00:00",
+  "jurisdiction": "us-in",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "7dieQ2Nns4fWF4+Y9wj+TSWhe2dZgj7c7TwI3XHUmpfW+Nm7pqykypBE+Xem+toJUAyrPR00VWMHosP5iI0+AQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-in"
+}

@@ -1,0 +1,33 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-az-policy-des-tanf-state-plan-2023-10
+  jurisdiction: us-az
+  document_class: policy
+  title: Arizona TANF State Plan, effective 2023-10-01
+  source_url: https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+  download_url: https://web.archive.org/web/20251031002526id_/https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '2023-10-01'
+  citation_path: us-az/policy/des/tanf/state-plan-2023-10
+  metadata:
+    primary_source: true
+    source_authority: Arizona Department of Economic Security (DES)
+    program: TANF
+    document_subtype: state_plan
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031002526/https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf
+    archive_timestamp: '20251031002526'
+    archive_payload_sha1_base32: Z5YTQRD7SJI53ORPTNOXBTP6TWIABBDA
+    archive_payload_sha256: bbd9d4253dbec048d2d1105a60d3833e74418f727004e7203a66755cfd938e13
+    archive_payload_content_encoding: none
+    source_access_note: des.az.gov refuses unattended HTTP clients (403 behind a bot challenge; wave 6 OUTREACH, 2026-10-06).
+      download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's
+      CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://des.az.gov/sites/default/files/dl/tanf_state_plan_oct_2023.pdf

@@ -1,0 +1,35 @@
+# Tier 1 documents of the core programs that their publishers refuse or no longer serve (BLOCKED and EXTRACTOR rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-remaining
+documents:
+- source_id: us-tx-guidance-houston-housing-authority-hcv-payment-standards
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Houston Housing Authority: Housing Choice Voucher payment standards'
+  source_url: https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/
+  download_url: https://web.archive.org/web/20251109130455id_/https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/
+  source_format: html
+  source_as_of: '2025-11-09'
+  expression_date: '2025-11-09'
+  citation_path: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+  extraction:
+    html_content_selector: '#main-content'
+  metadata:
+    primary_source: true
+    source_authority: Houston Housing Authority
+    program: housing assistance
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251109130455/https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/
+    archive_timestamp: '20251109130455'
+    archive_payload_sha1_base32: XQJOBOGTMLPNBPSTJZ4DH3SYQUCD7ZZ2
+    archive_payload_sha256: 8f1427394f80b2518b2485a43a0d0a0c72eb6f50d7705a9f026a91ff55fb30e8
+    archive_payload_content_encoding: none
+    source_access_note: housingforhouston.com accepts no connection from the corpus client (2026-12-20). download_url is the
+      Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's CDX digest. source_as_of
+      is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (BLOCKED or EXTRACTOR row); newest Internet Archive capture
+      with the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://housingforhouston.com/residents/housing-choice-voucher/payment-standards/

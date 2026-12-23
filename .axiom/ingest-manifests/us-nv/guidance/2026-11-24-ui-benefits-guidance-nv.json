@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nv/guidance/2026-11-24-ui-benefits-guidance-nv.json",
+      "sha256": "ea82c829317e4afc07713a73db3ac451a272cc0f870af060f17201a107fe06f0"
+    },
+    {
+      "path": "data/corpus/inventory/us-nv/guidance/2026-11-24-ui-benefits-guidance-nv.json",
+      "sha256": "039123651e01488d5d601435a383e6b1287e533ec6a0bd3dc69700fd1979563e"
+    },
+    {
+      "path": "data/corpus/provisions/us-nv/guidance/2026-11-24-ui-benefits-guidance-nv.jsonl",
+      "sha256": "d7186940f4b26cbc2d0853df0c2ef169943d7e8ba4f31d3f2a2174415eecdad7"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/guidance/2026-11-24-ui-benefits-guidance-nv/official-documents/us-nv-guidance-detr-mwba-statewide-2026.pdf",
+      "sha256": "e2af4a3ed081d35d71e210cdf970338f3a146b1d153d302ea2b61a94d129ac5d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:24:09.723199+00:00",
+  "jurisdiction": "us-nv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "v6UsBs1JO7QQkqf0NEB38bxRNQ9iaM3b5DHPDRUPofymq76JtxorAwdv8ZQD9Ylvpimw9b6FtUDd/BQOZmaRDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-nv"
+}

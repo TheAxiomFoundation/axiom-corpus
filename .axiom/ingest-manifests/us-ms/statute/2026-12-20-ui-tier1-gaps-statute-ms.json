@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms.json",
+      "sha256": "336c6a285c752f236427c7849224b1641971fb21e989da91352d8a0dfeb0e5f6"
+    },
+    {
+      "path": "data/corpus/inventory/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms.json",
+      "sha256": "dcd3152d4667abeb17dad4c7ed727b14c752a7cb866c1301721307a2eaaaf77d"
+    },
+    {
+      "path": "data/corpus/provisions/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms.jsonl",
+      "sha256": "c3e8bf69bf7e920915a364a31f85f3ed3f660a293edb93418a0687fa289a32ae"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms/official-documents/us-ms-statute-session-laws-1998-hb-771.html",
+      "sha256": "c270069aad2ac3cbd71527e9e47ac7ac5233e7659620d30b2b2c9bb5c01574e1"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms/official-documents/us-ms-statute-session-laws-2001-hb-700.pdf",
+      "sha256": "fb73ba53328a295fa55a4e2ad2943812de9149b162d869d34223a8f2d12d5579"
+    },
+    {
+      "path": "data/corpus/sources/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms/official-documents/us-ms-statute-session-laws-2021-sb-2124.html",
+      "sha256": "0efc0b643ce66a77a0138454ce5f35c4d88d3c74b22eee5b2745f16689a7aba3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:55:38.936965+00:00",
+  "jurisdiction": "us-ms",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "a/LceNEZ0NvLWuGogy3hUqaLiq36FDhX5kVIe/zPtTEsMRzGTgfrNjYTg7wamrjKu03Gp1O81+bqy4RtP8BTAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-ms"
+}

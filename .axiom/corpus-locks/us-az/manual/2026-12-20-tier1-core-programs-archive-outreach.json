@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "manual",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "16a2dcfcf033663a2ec4bfac0dfd8962add520a33eadded208b05b8b60c88252", "size": 345},
+    {"path": "data/corpus/inventory/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "d1b5a3fceee082d6bf466425fe9f1ba1fe654babb29d3a96efd1f3f3ac33c3b7", "size": 21279},
+    {"path": "data/corpus/provisions/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "ed91448c1631b5e2339715d7a90c6509db4302362b7e53c6b2295f1a48c0993f", "size": 43895},
+    {"path": "data/corpus/sources/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-az-manual-des-cash-assistance-income-eligibility-guidelines.html", "sha256": "7f9f96f06e05c890197ed03090cad1f1171f3d5019da6f6bc116b660e9ec540e", "size": 153068},
+    {"path": "data/corpus/sources/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-az-manual-des-ccap-contracted-provider-resources.html", "sha256": "5da105cfb7bab21ad720df9e1a5aae043ba48958bcf77778ae38b63660cc7bdd", "size": 117906}
+  ]
+}

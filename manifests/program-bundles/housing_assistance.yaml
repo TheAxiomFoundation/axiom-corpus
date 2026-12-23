@@ -1,0 +1,936 @@
+schema: axiom-program-bundle/v2
+id: housing_assistance
+program: housing_assistance
+title: Housing assistance
+as_of: '2026-10-06'
+generator: scripts/build_program_bundle.py
+parts:
+- Household and eligibility
+- Income
+- Deductions
+- Assets
+- Work requirements
+- Benefit amount
+- Issuance and EBT
+- Definitions from other programs
+- Whole program
+- Other
+comparison: null
+tiers:
+- id: screener
+  title: Screener-level parity
+  definition: Every Tier 1 provision of the program in the state is encoded, or its document is excluded with a
+    recorded reason, and the screener-level parity run against the newest reference release has no unfixed Axiom
+    errors. Federal law in Tier 1 is shared by every state.
+  membership:
+    rule: The reference model's citations at the release it was built from (the newest, by default) and the plan's
+      documents, each in the layer of the law it names, grouped into documents
+    references: sources/policyengine-us/housing_assistance-references.json
+    policyengine_us_release: latest
+    policyengine_us_version: 2.239.12
+    policyengine_us_commit: 61671dedbb7224cc4e0d4f711a3b0043cd55441b
+    policyengine_us_folders:
+    - gov/hud
+    policyengine_us_state_folders: null
+    references_derived_by: scripts/export_policyengine_references.py
+    reference_count: 44
+    plan: sources/plans/m1-plan-documents.json
+    plan_source: TheAxiomFoundation/axiom-roadmap-dashboard@c93d4a62bb026df0ec8ba8745ec1fe96295d23b1:docs/strategy/m1-pe-parity-2026-09-29/document-sizing.json
+    plan_documents: 0
+    fiscal_year: 2027
+    outside_the_states: {}
+    in_scope_by_layer:
+      federal: 20
+      state: 8
+- id: full
+  title: Full document bundle
+  definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
+    the program (statute, regulations and federal guidance), and every primary source of the state''s own rules.
+    A document the corpus does not hold yet stays in the tier and counts as not in the corpus.'
+  membership:
+    rule: Every in-scope document of Tier 1; the federal law of the program, section by section, from its needs-closure
+      schema, and its federal guidance manifests; each state's own sources from its manifests for the program; and
+      the sources the config knows the corpus does not hold yet
+    federal_schema: null
+    federal_manifests: ^us-(hud|housing)
+    state_manifests: housing-choice|section-8|public-housing|hcv
+    known_sources: 0
+    in_scope_by_layer:
+      federal: 20
+      state: 8
+layers:
+- jurisdiction: us
+  screener:
+  - key: https://www.hud.gov/sites/dfiles/hudclips/documents/PIH-2026-15.pdf
+    name: hud.gov/sites/dfiles/hudclips/documents/PIH-2026-15.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.hud.gov/sites/dfiles/hudclips/documents/PIH-2026-15.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+  - key: us/guidance/doe/home-energy-rebates-program-requirements-2024-12
+    name: Home Energy Rebates Program Requirements and Application Instructions (U.S. Department of Energy, December
+      2024)
+    layer: federal
+    citation_path: us/guidance/doe/home-energy-rebates-program-requirements-2024-12
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/guidance/doe/home-energy-rebates-program-requirements-2024-12/page-11
+      references: 1
+      part: Household and eligibility
+  - key: us/guidance/hud/hcv-guidebook/calculating-rent-and-hap-payments
+    name: 'Housing Choice Voucher Program Guidebook: Calculating Rent and HAP Payments'
+    layer: federal
+    citation_path: us/guidance/hud/hcv-guidebook/calculating-rent-and-hap-payments
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/guidance/hud/hcv-guidebook/calculating-rent-and-hap-payments
+      references: 1
+      part: Household and eligibility
+  - key: us/guidance/hud/hotma-inflationary-adjustments-cy2026
+    name: CY 2026 HOTMA inflationary adjustments and passbook rate
+    layer: federal
+    citation_path: us/guidance/hud/hotma-inflationary-adjustments-cy2026
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us/guidance/hud/hotma-inflationary-adjustments-cy2026/page-2
+      references: 1
+      part: Deductions
+  - key: us/guidance/hud/pih/2023-27
+    name: 'PIH Notice 2023-27: HOTMA income and assets implementation'
+    layer: federal
+    citation_path: us/guidance/hud/pih/2023-27
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us/guidance/hud/pih/2023-27/page-37
+      references: 1
+      part: Deductions
+  - key: us/regulation/24/5/403
+    name: 24 CFR 5.403
+    layer: federal
+    citation_path: us/regulation/24/5/403
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/24/5/403
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/24/5/603
+    name: 24 CFR 5.603
+    layer: federal
+    citation_path: us/regulation/24/5/603
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Deductions
+    cited:
+    - path: us/regulation/24/5/603
+      references: 1
+      part: Deductions
+  - key: us/regulation/24/5/609
+    name: 24 CFR 5.609
+    layer: federal
+    citation_path: us/regulation/24/5/609
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Income
+    cited:
+    - path: us/regulation/24/5/609
+      references: 2
+      part: Income
+  - key: us/regulation/24/5/611
+    name: 24 CFR 5.611
+    layer: federal
+    citation_path: us/regulation/24/5/611
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 4
+    scope: in
+    part: Deductions
+    cited:
+    - path: us/regulation/24/5/611
+      references: 2
+      part: Deductions
+    - path: us/regulation/24/5/611/a/1
+      references: 1
+      part: Deductions
+    - path: us/regulation/24/5/611/a/2
+      references: 1
+      part: Deductions
+  - key: us/regulation/24/5/628
+    name: 24 CFR 5.628
+    layer: federal
+    citation_path: us/regulation/24/5/628
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Income
+    cited:
+    - path: us/regulation/24/5/628
+      references: 1
+      part: Other
+    - path: us/regulation/24/5/628/a/1
+      references: 1
+      part: Benefit amount
+    - path: us/regulation/24/5/628/a/2
+      references: 1
+      part: Income
+  - key: us/regulation/24/5/630
+    name: 24 CFR 5.630
+    layer: federal
+    citation_path: us/regulation/24/5/630
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us/regulation/24/5/630
+      references: 1
+      part: Benefit amount
+    - path: us/regulation/24/5/630/a
+      references: 1
+      part: Benefit amount
+  - key: us/regulation/24/5/632
+    name: 24 CFR 5.632
+    layer: federal
+    citation_path: us/regulation/24/5/632
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us/regulation/24/5/632
+      references: 1
+      part: Benefit amount
+  - key: us/regulation/24/81/17
+    name: 24 CFR 81.17
+    layer: federal
+    citation_path: us/regulation/24/81/17
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/regulation/24/81/17
+      references: 1
+      part: Household and eligibility
+  - key: us/regulation/24/888/113
+    name: 24 CFR 888.113
+    layer: federal
+    citation_path: us/regulation/24/888/113
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us/regulation/24/888/113/f/2
+      references: 1
+      part: Other
+  - key: us/regulation/24/982/503
+    name: 24 CFR 982.503
+    layer: federal
+    citation_path: us/regulation/24/982/503
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us/regulation/24/982/503
+      references: 1
+      part: Benefit amount
+  - key: us/regulation/24/982/514
+    name: 24 CFR 982.514
+    layer: federal
+    citation_path: us/regulation/24/982/514
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us/regulation/24/982/514
+      references: 1
+      part: Benefit amount
+  - key: us/regulation/24/982/517
+    name: 24 CFR 982.517
+    layer: federal
+    citation_path: us/regulation/24/982/517
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us/regulation/24/982/517
+      references: 1
+      part: Other
+  - key: us/regulation/24/982/604
+    name: 24 CFR 982.604
+    layer: federal
+    citation_path: us/regulation/24/982/604
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us/regulation/24/982/604
+      references: 2
+      part: Benefit amount
+    - path: us/regulation/24/982/604/a
+      references: 1
+      part: Benefit amount
+  - key: us/statute/42/1437a
+    name: 42 USC 1437a
+    layer: federal
+    citation_path: us/statute/42/1437a
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 3
+    scope: in
+    part: Income
+    cited:
+    - path: us/statute/42/1437a
+      references: 2
+      part: Income
+    - path: us/statute/42/1437a/a/3/A
+      references: 1
+      part: Benefit amount
+  - key: us/statute/42/18795a
+    name: 42 USC 18795a
+    layer: federal
+    citation_path: us/statute/42/18795a
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Household and eligibility
+    cited:
+    - path: us/statute/42/18795a
+      references: 1
+      part: Household and eligibility
+  - key: https://www.govinfo.gov/content/pkg/FR-1995-08-15/html/95-19834.htm
+    name: govinfo.gov/content/pkg/FR-1995-08-15/html/95-19834.htm
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/FR-1995-08-15/html/95-19834.htm
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
+    part: Other
+  - key: https://www.govinfo.gov/content/pkg/FR-2023-02-14/pdf/2023-01617.pdf
+    name: govinfo.gov/content/pkg/FR-2023-02-14/pdf/2023-01617.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.govinfo.gov/content/pkg/FR-2023-02-14/pdf/2023-01617.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Enacting text: the citing file also cites the codified section, which is the document'
+    part: Deductions
+  - key: https://www.huduser.gov/portal/datasets/fmr.html
+    name: huduser.gov/portal/datasets/fmr.html
+    layer: federal
+    citation_path: null
+    source_url: https://www.huduser.gov/portal/datasets/fmr.html
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Data series: not law'
+    part: Other
+  - key: https://www.huduser.gov/portal/datasets/il.html
+    name: huduser.gov/portal/datasets/il.html
+    layer: federal
+    citation_path: null
+    source_url: https://www.huduser.gov/portal/datasets/il.html
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Data series: not law'
+    part: Other
+  - key: https://www.huduser.gov/portal/datasets/il/il25/IncomeLimitsMethodology-FY25.pdf
+    name: huduser.gov/portal/datasets/il/il25/IncomeLimitsMethodology-FY25.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.huduser.gov/portal/datasets/il/il25/IncomeLimitsMethodology-FY25.pdf
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Household and eligibility
+  full:
+  - key: https://www.hud.gov/sites/dfiles/hudclips/documents/PIH-2026-15.pdf
+    name: hud.gov/sites/dfiles/hudclips/documents/PIH-2026-15.pdf
+    layer: federal
+    citation_path: null
+    source_url: https://www.hud.gov/sites/dfiles/hudclips/documents/PIH-2026-15.pdf
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us/guidance/doe/home-energy-rebates-program-requirements-2024-12
+    name: Home Energy Rebates Program Requirements and Application Instructions (U.S. Department of Energy, December
+      2024)
+    layer: federal
+    citation_path: us/guidance/doe/home-energy-rebates-program-requirements-2024-12
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/guidance/hud/hcv-guidebook/calculating-rent-and-hap-payments
+    name: 'Housing Choice Voucher Program Guidebook: Calculating Rent and HAP Payments'
+    layer: federal
+    citation_path: us/guidance/hud/hcv-guidebook/calculating-rent-and-hap-payments
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/guidance/hud/hotma-inflationary-adjustments-cy2026
+    name: CY 2026 HOTMA inflationary adjustments and passbook rate
+    layer: federal
+    citation_path: us/guidance/hud/hotma-inflationary-adjustments-cy2026
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us/guidance/hud/pih/2023-27
+    name: 'PIH Notice 2023-27: HOTMA income and assets implementation'
+    layer: federal
+    citation_path: us/guidance/hud/pih/2023-27
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/5/403
+    name: 24 CFR 5.403
+    layer: federal
+    citation_path: us/regulation/24/5/403
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/5/603
+    name: 24 CFR 5.603
+    layer: federal
+    citation_path: us/regulation/24/5/603
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/5/609
+    name: 24 CFR 5.609
+    layer: federal
+    citation_path: us/regulation/24/5/609
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/5/611
+    name: 24 CFR 5.611
+    layer: federal
+    citation_path: us/regulation/24/5/611
+    source_url: null
+    part: Deductions
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/5/628
+    name: 24 CFR 5.628
+    layer: federal
+    citation_path: us/regulation/24/5/628
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/5/630
+    name: 24 CFR 5.630
+    layer: federal
+    citation_path: us/regulation/24/5/630
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/5/632
+    name: 24 CFR 5.632
+    layer: federal
+    citation_path: us/regulation/24/5/632
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/81/17
+    name: 24 CFR 81.17
+    layer: federal
+    citation_path: us/regulation/24/81/17
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/888/113
+    name: 24 CFR 888.113
+    layer: federal
+    citation_path: us/regulation/24/888/113
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/982/503
+    name: 24 CFR 982.503
+    layer: federal
+    citation_path: us/regulation/24/982/503
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/982/514
+    name: 24 CFR 982.514
+    layer: federal
+    citation_path: us/regulation/24/982/514
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/982/517
+    name: 24 CFR 982.517
+    layer: federal
+    citation_path: us/regulation/24/982/517
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us/regulation/24/982/604
+    name: 24 CFR 982.604
+    layer: federal
+    citation_path: us/regulation/24/982/604
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us/statute/42/1437a
+    name: 42 USC 1437a
+    layer: federal
+    citation_path: us/statute/42/1437a
+    source_url: null
+    part: Income
+    sources:
+    - screener
+    scope: in
+  - key: us/statute/42/18795a
+    name: 42 USC 18795a
+    layer: federal
+    citation_path: us/statute/42/18795a
+    source_url: null
+    part: Household and eligibility
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-al
+  screener: []
+  full: []
+- jurisdiction: us-ak
+  screener: []
+  full: []
+- jurisdiction: us-az
+  screener: []
+  full: []
+- jurisdiction: us-ar
+  screener: []
+  full: []
+- jurisdiction: us-ca
+  screener:
+  - key: us-ca/guidance/lacda/lacda-utility-allowance-schedule-7-1-2025
+    name: 'Los Angeles County Development Authority: lacda-utility-allowance-schedule-7-1-2025.pdf'
+    layer: state
+    citation_path: us-ca/guidance/lacda/lacda-utility-allowance-schedule-7-1-2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ca/guidance/lacda/lacda-utility-allowance-schedule-7-1-2025
+      references: 1
+      part: Other
+  full:
+  - key: us-ca/guidance/lacda/lacda-utility-allowance-schedule-7-1-2025
+    name: 'Los Angeles County Development Authority: lacda-utility-allowance-schedule-7-1-2025.pdf'
+    layer: state
+    citation_path: us-ca/guidance/lacda/lacda-utility-allowance-schedule-7-1-2025
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-co
+  screener: []
+  full: []
+- jurisdiction: us-ct
+  screener: []
+  full: []
+- jurisdiction: us-de
+  screener: []
+  full: []
+- jurisdiction: us-dc
+  screener: []
+  full: []
+- jurisdiction: us-fl
+  screener: []
+  full: []
+- jurisdiction: us-ga
+  screener: []
+  full: []
+- jurisdiction: us-hi
+  screener: []
+  full: []
+- jurisdiction: us-id
+  screener: []
+  full: []
+- jurisdiction: us-il
+  screener: []
+  full: []
+- jurisdiction: us-in
+  screener: []
+  full: []
+- jurisdiction: us-ia
+  screener: []
+  full: []
+- jurisdiction: us-ks
+  screener:
+  - key: us-ks/guidance/johnson-county-housing/2026-utility-allowances-r
+    name: 'Johnson County Housing Authority: 2026 Utility Allowances-R.pdf'
+    layer: state
+    citation_path: us-ks/guidance/johnson-county-housing/2026-utility-allowances-r
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ks/guidance/johnson-county-housing/2026-utility-allowances-r
+      references: 1
+      part: Other
+  - key: us-ks/guidance/kckha/2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
+    name: 'Kansas City Kansas Housing Authority: 2026 Utility Schedules-Kansas City KS-HUD 52667-2026 (0-5 BR).pdf'
+    layer: state
+    citation_path: us-ks/guidance/kckha/2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ks/guidance/kckha/2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
+      references: 1
+      part: Other
+  - key: us-ks/guidance/tha/all-utility-allowances-2025
+    name: 'Topeka Housing Authority: allowances for tenant-furnished utilities and other services (2025 schedules)'
+    layer: state
+    citation_path: us-ks/guidance/tha/all-utility-allowances-2025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ks/guidance/tha/all-utility-allowances-2025
+      references: 1
+      part: Other
+  - key: us-ks/guidance/wichita-housing/2025-utility-allowances
+    name: 'City of Wichita Housing Authority: 2025 utility allowance schedules (HUD-52667)'
+    layer: state
+    citation_path: us-ks/guidance/wichita-housing/2025-utility-allowances
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Other
+    cited:
+    - path: us-ks/guidance/wichita-housing/2025-utility-allowances
+      references: 1
+      part: Other
+  full:
+  - key: us-ks/guidance/johnson-county-housing/2026-utility-allowances-r
+    name: 'Johnson County Housing Authority: 2026 Utility Allowances-R.pdf'
+    layer: state
+    citation_path: us-ks/guidance/johnson-county-housing/2026-utility-allowances-r
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/guidance/kckha/2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
+    name: 'Kansas City Kansas Housing Authority: 2026 Utility Schedules-Kansas City KS-HUD 52667-2026 (0-5 BR).pdf'
+    layer: state
+    citation_path: us-ks/guidance/kckha/2026-utility-schedules-kansas-city-ks-hud-52667-2026-0-5-br
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/guidance/tha/all-utility-allowances-2025
+    name: 'Topeka Housing Authority: allowances for tenant-furnished utilities and other services (2025 schedules)'
+    layer: state
+    citation_path: us-ks/guidance/tha/all-utility-allowances-2025
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+  - key: us-ks/guidance/wichita-housing/2025-utility-allowances
+    name: 'City of Wichita Housing Authority: 2025 utility allowance schedules (HUD-52667)'
+    layer: state
+    citation_path: us-ks/guidance/wichita-housing/2025-utility-allowances
+    source_url: null
+    part: Other
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ky
+  screener: []
+  full: []
+- jurisdiction: us-la
+  screener: []
+  full: []
+- jurisdiction: us-me
+  screener: []
+  full: []
+- jurisdiction: us-md
+  screener: []
+  full: []
+- jurisdiction: us-ma
+  screener: []
+  full: []
+- jurisdiction: us-mi
+  screener: []
+  full: []
+- jurisdiction: us-mn
+  screener: []
+  full: []
+- jurisdiction: us-ms
+  screener: []
+  full: []
+- jurisdiction: us-mo
+  screener: []
+  full: []
+- jurisdiction: us-mt
+  screener: []
+  full: []
+- jurisdiction: us-ne
+  screener: []
+  full: []
+- jurisdiction: us-nv
+  screener: []
+  full: []
+- jurisdiction: us-nh
+  screener: []
+  full: []
+- jurisdiction: us-nj
+  screener: []
+  full: []
+- jurisdiction: us-nm
+  screener: []
+  full: []
+- jurisdiction: us-ny
+  screener: []
+  full: []
+- jurisdiction: us-nc
+  screener: []
+  full: []
+- jurisdiction: us-nd
+  screener: []
+  full: []
+- jurisdiction: us-oh
+  screener: []
+  full: []
+- jurisdiction: us-ok
+  screener: []
+  full: []
+- jurisdiction: us-or
+  screener: []
+  full: []
+- jurisdiction: us-pa
+  screener: []
+  full: []
+- jurisdiction: us-ri
+  screener: []
+  full: []
+- jurisdiction: us-sc
+  screener: []
+  full: []
+- jurisdiction: us-sd
+  screener: []
+  full: []
+- jurisdiction: us-tn
+  screener: []
+  full: []
+- jurisdiction: us-tx
+  screener:
+  - key: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+    name: 'Houston Housing Authority: Housing Choice Voucher payment standards'
+    layer: state
+    citation_path: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+      references: 1
+      part: Benefit amount
+  - key: us-tx/guidance/tdhca/housing-choice-voucher-section8-housing
+    name: 'Texas Department of Housing and Community Affairs: housing-choice-voucher-section8-housing'
+    layer: state
+    citation_path: us-tx/guidance/tdhca/housing-choice-voucher-section8-housing
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Benefit amount
+    cited:
+    - path: us-tx/guidance/tdhca/housing-choice-voucher-section8-housing
+      references: 1
+      part: Benefit amount
+  - key: us-tx/guidance/tdhca/section-8-resources
+    name: 'Texas Department of Housing and Community Affairs: section-8-resources'
+    layer: state
+    citation_path: us-tx/guidance/tdhca/section-8-resources
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Assets
+    cited:
+    - path: us-tx/guidance/tdhca/section-8-resources
+      references: 1
+      part: Assets
+  full:
+  - key: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+    name: 'Houston Housing Authority: Housing Choice Voucher payment standards'
+    layer: state
+    citation_path: us-tx/guidance/houston-housing-authority/hcv-payment-standards
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    - manifests/us-tx-tier1-core-programs-archive-remaining-guidance-2026-12-20.yaml
+    scope: in
+  - key: us-tx/guidance/tdhca/housing-choice-voucher-section8-housing
+    name: 'Texas Department of Housing and Community Affairs: housing-choice-voucher-section8-housing'
+    layer: state
+    citation_path: us-tx/guidance/tdhca/housing-choice-voucher-section8-housing
+    source_url: null
+    part: Benefit amount
+    sources:
+    - screener
+    scope: in
+  - key: us-tx/guidance/tdhca/section-8-resources
+    name: 'Texas Department of Housing and Community Affairs: section-8-resources'
+    layer: state
+    citation_path: us-tx/guidance/tdhca/section-8-resources
+    source_url: null
+    part: Assets
+    sources:
+    - screener
+    scope: in
+- jurisdiction: us-ut
+  screener: []
+  full: []
+- jurisdiction: us-vt
+  screener: []
+  full: []
+- jurisdiction: us-va
+  screener: []
+  full: []
+- jurisdiction: us-wa
+  screener: []
+  full: []
+- jurisdiction: us-wv
+  screener: []
+  full: []
+- jurisdiction: us-wi
+  screener: []
+  full: []
+- jurisdiction: us-wy
+  screener: []
+  full: []

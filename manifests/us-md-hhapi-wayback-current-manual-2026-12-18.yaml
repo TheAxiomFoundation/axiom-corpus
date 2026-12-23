@@ -1,0 +1,39 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-md-manual-dhs-409-income-standard-rev-september-2026
+  jurisdiction: us-md
+  document_class: manual
+  title: MD SNAP Manual Section 409 Income Eligibility
+  source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/409%20Income%20Eligibility/409-Income-Standard-rev-September%202026.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-md/manual/dhs/409-income-standard-rev-september-2026
+  metadata:
+    primary_source: true
+    source_authority: Maryland Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - http://www.dhr.state.md.us/manuals/fstamp/409_inco.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-md-manual-dhs-212-deductions-rev.july.2023.mw
+  jurisdiction: us-md
+  document_class: manual
+  title: MD SNAP Manual Section 212 Deductions
+  source_url: https://dhs.maryland.gov/documents/FIA/Manuals/Supplemental%20Nutrition%20Assistance%20Program%20(SNAP)/212%20Deductions/212-Deductions-REV.JULY.2023.MW.docx
+  source_format: docx
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-md/manual/dhs/212-deductions-rev.july.2023.mw
+  metadata:
+    primary_source: true
+    source_authority: Maryland Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - http://dhr.maryland.gov/documents/manuals/fsp (food supplement program) manual/212 deductions/212 deductions.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

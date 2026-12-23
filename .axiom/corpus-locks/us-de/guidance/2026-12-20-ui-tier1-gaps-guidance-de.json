@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-de",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de.json", "sha256": "4b74adff8a924bceb3fdede2a2bd018c5a6f349d626205a0c9e2b1fa16a9f93e", "size": 336},
+    {"path": "data/corpus/inventory/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de.json", "sha256": "92fb12c82a4d8089308abcd296f64127821beab76a93443a942dee27d188cb0a", "size": 4498},
+    {"path": "data/corpus/provisions/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de.jsonl", "sha256": "12bd50c1bf78576c83531f76c91ae507f6a1b96565cd69e3ec63af2a777fe09e", "size": 34849},
+    {"path": "data/corpus/sources/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de/official-documents/us-de-guidance-dol-claimant-faqs.html", "sha256": "42a145690c4bbab339d1e977dbfbf28d59a1a70941a71016f6b00ddedb144a7a", "size": 136445},
+    {"path": "data/corpus/sources/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de/official-documents/us-de-guidance-dol-employer-faqs.html", "sha256": "7b7010813ecd549b8b868c99f23e615ed96ca65a59d39bc2767cb891a2148775", "size": 126312}
+  ]
+}

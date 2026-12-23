@@ -1,0 +1,251 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-mi-form-treasury-ty2021-mi-1040cr-7-book
+  jurisdiction: us-mi
+  document_class: form
+  title: Michigan MI-1040CR-7 Home Heating Credit claim booklet, 2021
+  source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
+  download_url: https://web.archive.org/web/20220523104347id_/https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
+  source_format: pdf
+  source_as_of: '2022-05-23'
+  expression_date: '2022-05-23'
+  citation_path: us-mi/form/treasury/ty2021/mi-1040cr-7-book
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20220523104347/https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
+    archive_timestamp: '20220523104347'
+    archive_payload_sha1_base32: 4DNJFPZ2ASCBXIJCNPWT2PYKZEEFMUUI
+    archive_payload_sha256: 63877362f2e85ea94292c0a3cd02598cc89afc6b0e61b94d5efd44872cffb82e
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      michigan.gov answers HTTP 404 to the chrome120 client (2026-10-06); no year''s forms index (2021-2025 read) lists the
+      MI-1040CR-7 home heating credit forms any more). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/BOOK_MI-1040CR-7.pdf?rev=d7990c15e0034d768a43c47b6d3ba0ac
+- source_id: us-mi-form-treasury-ty2021-mi-1040cr-7
+  jurisdiction: us-mi
+  document_class: form
+  title: Michigan MI-1040CR-7 Home Heating Credit claim, 2021
+  source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf?rev=84f72df3f8664b96903aa6b655dc34d2
+  download_url: https://web.archive.org/web/20220523121258id_/https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf?rev=84f72df3f8664b96903aa6b655dc34d2
+  source_format: pdf
+  source_as_of: '2022-05-23'
+  expression_date: '2022-05-23'
+  citation_path: us-mi/form/treasury/ty2021/mi-1040cr-7
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20220523121258/https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf?rev=84f72df3f8664b96903aa6b655dc34d2
+    archive_timestamp: '20220523121258'
+    archive_payload_sha1_base32: LCQ2I2DQGSRZ5TMZX5HMHU2QVQ27UVK3
+    archive_payload_sha256: 378f9870d948f881324addc16d92b396baaa0c7479a0a63068787765ef1c0645
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      michigan.gov answers HTTP 404 to the chrome120 client (2026-10-06); no year''s forms index (2021-2025 read) lists the
+      MI-1040CR-7 home heating credit forms any more). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/IIT/MI-1040CR7.pdf?rev=84f72df3f8664b96903aa6b655dc34d2
+- source_id: us-mi-form-treasury-ty2022-mi-1040cr-7-book
+  jurisdiction: us-mi
+  document_class: form
+  title: Michigan MI-1040CR-7 Home Heating Credit claim booklet, 2022
+  source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=d765b421bc7343c0a54793499dc550db&hash=0B10BE7DD0B91D7F609230E8F636EBC8
+  download_url: https://web.archive.org/web/20230330055124id_/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=d765b421bc7343c0a54793499dc550db&hash=0B10BE7DD0B91D7F609230E8F636EBC8
+  source_format: pdf
+  source_as_of: '2023-03-30'
+  expression_date: '2023-03-30'
+  citation_path: us-mi/form/treasury/ty2022/mi-1040cr-7-book
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230330055124/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=d765b421bc7343c0a54793499dc550db&hash=0B10BE7DD0B91D7F609230E8F636EBC8
+    archive_timestamp: '20230330055124'
+    archive_payload_sha1_base32: DNC3X6RLMMOVUD7FOH3FJALQFK2KN5GO
+    archive_payload_sha256: 73d804b4e00fa1acbc98d47ff5bbdf7aa9d0a9f58e2618d58dc77c970048ee76
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      michigan.gov answers HTTP 404 to the chrome120 client (2026-10-06); no year''s forms index (2021-2025 read) lists the
+      MI-1040CR-7 home heating credit forms any more). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=d765b421bc7343c0a54793499dc550db&hash=0B10BE7DD0B91D7F609230E8F636EBC8
+- source_id: us-mi-form-treasury-ty2022-mi-1040cr-7
+  jurisdiction: us-mi
+  document_class: form
+  title: Michigan MI-1040CR-7 Home Heating Credit claim, 2022
+  source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
+  download_url: https://web.archive.org/web/20230321124541id_/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
+  source_format: pdf
+  source_as_of: '2023-03-21'
+  expression_date: '2023-03-21'
+  citation_path: us-mi/form/treasury/ty2022/mi-1040cr-7
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230321124541/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
+    archive_timestamp: '20230321124541'
+    archive_payload_sha1_base32: M5F4F4V6F3LKX7YOURH3U5XSDGOAOTI6
+    archive_payload_sha256: 4fc5c8c9d0c6eb04c87e234e2128a9db18e40f067da749f4eaf611807fce1e53
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      michigan.gov answers HTTP 404 to the chrome120 client (2026-10-06); no year''s forms index (2021-2025 read) lists the
+      MI-1040CR-7 home heating credit forms any more). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2022/2022-IIT-Forms/MI-1040CR7.pdf
+- source_id: us-mi-form-treasury-ty2023-mi-1040cr-7-book
+  jurisdiction: us-mi
+  document_class: form
+  title: Michigan MI-1040CR-7 Home Heating Credit claim booklet, 2023
+  source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=048b871ae3294dec8ca7761afb2d8f78&hash=C3FFD92D4D764FFFE75A88FE25F09C97
+  download_url: https://web.archive.org/web/20240928005701id_/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=048b871ae3294dec8ca7761afb2d8f78&hash=C3FFD92D4D764FFFE75A88FE25F09C97
+  source_format: pdf
+  source_as_of: '2024-09-28'
+  expression_date: '2024-09-28'
+  citation_path: us-mi/form/treasury/ty2023/mi-1040cr-7-book
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240928005701/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=048b871ae3294dec8ca7761afb2d8f78&hash=C3FFD92D4D764FFFE75A88FE25F09C97
+    archive_timestamp: '20240928005701'
+    archive_payload_sha1_base32: WK37QNMLZTNQMTSHVLCMFWITQK7NNACX
+    archive_payload_sha256: 0020f57c9466ed6677dc4d1d62f7e764b26debd2fb29b5c2484f4aa5fdec9fc7
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      michigan.gov answers HTTP 404 to the chrome120 client (2026-10-06); no year''s forms index (2021-2025 read) lists the
+      MI-1040CR-7 home heating credit forms any more). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/BOOK_MI-1040CR-7.pdf?rev=048b871ae3294dec8ca7761afb2d8f78&hash=C3FFD92D4D764FFFE75A88FE25F09C97
+- source_id: us-mi-form-treasury-ty2023-mi-1040cr-7
+  jurisdiction: us-mi
+  document_class: form
+  title: Michigan MI-1040CR-7 Home Heating Credit claim, 2023
+  source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
+  download_url: https://web.archive.org/web/20240812191051id_/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
+  source_format: pdf
+  source_as_of: '2024-08-12'
+  expression_date: '2024-08-12'
+  citation_path: us-mi/form/treasury/ty2023/mi-1040cr-7
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240812191051/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
+    archive_timestamp: '20240812191051'
+    archive_payload_sha1_base32: IVPA5V3EVR27H3TVY5I7QLNLUTM7UMOY
+    archive_payload_sha256: 13d9d987596ead61d902f8949cc90104088d2781d162529d73bb0e257b939a97
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      michigan.gov answers HTTP 404 to the chrome120 client (2026-10-06); no year''s forms index (2021-2025 read) lists the
+      MI-1040CR-7 home heating credit forms any more). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/2023/2023-IIT-Forms/MI-1040CR7.pdf
+- source_id: us-mi-form-treasury-ty2024-mi-1040cr-7-book
+  jurisdiction: us-mi
+  document_class: form
+  title: Michigan MI-1040CR-7 Home Heating Credit claim booklet, 2024
+  source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
+  download_url: https://web.archive.org/web/20250202150154id_/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
+  source_format: pdf
+  source_as_of: '2025-02-02'
+  expression_date: '2025-02-02'
+  citation_path: us-mi/form/treasury/ty2024/mi-1040cr-7-book
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250202150154/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
+    archive_timestamp: '20250202150154'
+    archive_payload_sha1_base32: PLQ6MHHG5ZYWCL2KW3C4HIC2MRHV3VJV
+    archive_payload_sha256: 7849d5ef4f30bcb4c3448062975c04918e5dc8f487c83d23c3251a190fb65cb2
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      michigan.gov answers HTTP 404 to the chrome120 client (2026-10-06); no year''s forms index (2021-2025 read) lists the
+      MI-1040CR-7 home heating credit forms any more). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/BOOK_MI-1040CR-7.pdf
+- source_id: us-mi-form-treasury-ty2024-mi-1040cr-7
+  jurisdiction: us-mi
+  document_class: form
+  title: Michigan MI-1040CR-7 Home Heating Credit claim, 2024
+  source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
+  download_url: https://web.archive.org/web/20250202222033id_/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
+  source_format: pdf
+  source_as_of: '2025-02-02'
+  expression_date: '2025-02-02'
+  citation_path: us-mi/form/treasury/ty2024/mi-1040cr-7
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250202222033/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf
+    archive_timestamp: '20250202222033'
+    archive_payload_sha1_base32: BH33BJVXZXWAYUFRD4ISWNGUNNHPFWKW
+    archive_payload_sha256: 021fab23312509f60f413bb0d98597760fb44d22331828086571ffa46d6dc0bd
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      michigan.gov answers HTTP 404 to the chrome120 client (2026-10-06); no year''s forms index (2021-2025 read) lists the
+      MI-1040CR-7 home heating credit forms any more). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2024/MI-1040CR-7.pdf

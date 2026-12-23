@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/statute/2026-12-18-hhapi-recovery.json",
+      "sha256": "4b27b33df1ad0f8038a191d6aa591095424161a8c9bc37caa509e3023cbffdeb"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/statute/2026-12-18-hhapi-recovery.json",
+      "sha256": "f08e3ff8fa54943e57ce6a73c56089daaf4d102b130175ba6de60985397532e7"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/statute/2026-12-18-hhapi-recovery.jsonl",
+      "sha256": "0c5abbdfd834db68dbcc2a5c7fc31e7735d6d7f4a6b8ccad6805a859bbe930ff"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/statute/2026-12-18-hhapi-recovery/official-documents/us-wi-statute-legis-chapter-49.pdf",
+      "sha256": "4166dbb4e8ed8b799b3e7ef6252ae9506ffdc7b4c2c5d252ee36f497f425f03d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6dd952deef4eae42a23328dd48654a6f92878092",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-recovery --manifest manifests/us-wi-hhapi-recovery-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 177,
+    "missing_count": 0,
+    "provision_count": 177,
+    "source_count": 177
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T20:42:47.501616+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DCsM5f92FYJZcmGaNJlVmncJdqaMcNc8G0nDwr0Ya7U/ydm9+p636vcgqheP5fRCH7eo3+DWPjm4oErP/uhdAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-recovery"
+}

@@ -1,0 +1,32 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-wi-guidance-dhs-dms-operations-memo-19-26
+  jurisdiction: us-wi
+  document_class: guidance
+  title: 'Wisconsin DMS Operations Memo 19-26: medically needy income limit increase'
+  source_url: https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2019-26.pdf
+  download_url: https://web.archive.org/web/20251031224345id_/https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2019-26.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '2025-10-31'
+  citation_path: us-wi/guidance/dhs/dms-operations-memo/19-26
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services, Division of Medicaid Services
+    program: Medicaid
+    document_subtype: operations_memo
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031224345/https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2019-26.pdf
+    archive_timestamp: '20251031224345'
+    archive_payload_sha1_base32: C7EV6M5CL7IHK4QLXMSFT5DGBKASOS7Q
+    archive_payload_sha256: a99c6113abc58130d87b669f72755b92bc47f3140641b31c3e0971985463d9df
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://web.archive.org/web/20251031224345id_/https://www.dhs.wisconsin.gov/dms/memos/ops/dms-ops-2019-26.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

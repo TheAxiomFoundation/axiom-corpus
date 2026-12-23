@@ -1,0 +1,81 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60.json",
+      "sha256": "aadd2d79c33d9f08721c4afffde6a195078d1b8a492babce41b351bf456c0652"
+    },
+    {
+      "path": "data/corpus/inventory/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60.json",
+      "sha256": "ec9c9197051d4034e4527b24973ad75fc9f9f9a2adbc1dc9351a211fee316189"
+    },
+    {
+      "path": "data/corpus/provisions/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60.jsonl",
+      "sha256": "b43f2129d61dc73aed95beb79b83203dce829219c10587479dab3c485275f017"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/title-16/agencies.json",
+      "sha256": "c541ac589abf74df832334c1a6ffeffb74cad3b8f15b62735f065612b8686d50"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/title-16/agency-5/chapter-60/section-10.json",
+      "sha256": "528ad4212ba0e0a5c2d82a0eabc186e1a4d19c3ef58999f494cdb5f32c459e9f"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/title-16/agency-5/chapter-60/section-20.json",
+      "sha256": "ba3302bbe9d60b02feeb269c80f9be6c677e83a263d6964590492412d920f0c7"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/title-16/agency-5/chapter-60/section-30.json",
+      "sha256": "969c0382774804efa2f943e63cc0b2396d9e68c4994fa79d48e169a7941384fb"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/title-16/agency-5/chapter-60/section-40.json",
+      "sha256": "103779613e9031975b60823e0bca3b317fe0318c1b72dcbb616931dc0b9d06d6"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/title-16/agency-5/chapter-60/sections.json",
+      "sha256": "5ea10a6395f1e95aae86d3ff10d5905e6707e7afa1e35b497ad61180a5eb5866"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/title-16/agency-5/chapters.json",
+      "sha256": "8cce6823c777e1d83cb7af71974f8a545d26b553c289596fa739a25959d8f8f9"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/title-16/agency-5/preface.json",
+      "sha256": "cce40382c0d1225cd8afe3e3fdfbbfb643598b4033f378211061854390db5105"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60/virginia-vac-json/titles.json",
+      "sha256": "d6a3d25361e8c5cc2127e622047ea94881a7202a2a092c797c2542b146817b09"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:28:31.682696+00:00",
+  "jurisdiction": "us-va",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "++/TeUcykeDmCNiKSPqtMRWSPlYkzUM72DP671xor/6kB5HPuFveugiXYjip/vS7XCi/3kAx1lSrN8YAKplsAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-va-title-16-agency-5-chapter-60"
+}

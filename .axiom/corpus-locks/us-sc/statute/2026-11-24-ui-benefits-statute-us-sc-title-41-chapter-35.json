@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35.json", "sha256": "58d3069d720945229aa7ace2962ea302caad71f5b66da70d48e0341dcb22fb61", "size": 358},
+    {"path": "data/corpus/inventory/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35.json", "sha256": "5effb09438ee5a92186c9e8035448b40bd7e42cf5b59a3f7574f2764a557b7ef", "size": 44979},
+    {"path": "data/corpus/provisions/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35.jsonl", "sha256": "6d28b6371ad6a365e6d44ff4d12e8ba0d8e23728d0ed4957c27d28abd1fbf5f8", "size": 170570},
+    {"path": "data/corpus/sources/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/statmast.html", "sha256": "b0cbb5d067484f10e0f017ffb6efb798d576dfd17358791d4239e208e646f682", "size": 28131},
+    {"path": "data/corpus/sources/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/title-41.html", "sha256": "c1c4cba88101b175d2e306d619d03f48e539f296daa47f9200b2887527d85e61", "size": 24461},
+    {"path": "data/corpus/sources/us-sc/statute/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/title-41/chapter-35.html", "sha256": "221e6f375361bda1bc738eed331ac9bff01adec0d4cd977a84e20110bd452a03", "size": 131816}
+  ]
+}

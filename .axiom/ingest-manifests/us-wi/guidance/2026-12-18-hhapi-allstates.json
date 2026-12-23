@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "65b2011f21fc2bbaaf47c356db84b7049b422834c82c28dd64ff486198424d11"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "5602330fe355b676255ee79ff4d5f57393b74841690ec3b0dbc6e327435f4051"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "12c0237e572715f7f98a19edaadeed04ecdc2716820d300c013b796f8900310a"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/guidance/2026-12-18-hhapi-allstates/official-documents/us-wi-guidance-dhs-dms-ops-2020-13.pdf",
+      "sha256": "94fbaf7616e43beed3940395288e5afaf4008e26a4a71441c52e396cc35c232f"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/guidance/2026-12-18-hhapi-allstates/official-documents/us-wi-guidance-dhs-dms-ops-2025-13.pdf",
+      "sha256": "eb5b5fabb65769c60bf656cb547acf960e60474f05dfd09e5129b2e13f1d3e6f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-wi-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:34:24.574328+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "KbNozbKZhXiP+1HF2mwZ5r4DBad/+k2pPB1Gqc+PZYv0w94Y5oGe++AAQ2QwPAShCFf0Ws5UGujXWDrUki9VBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

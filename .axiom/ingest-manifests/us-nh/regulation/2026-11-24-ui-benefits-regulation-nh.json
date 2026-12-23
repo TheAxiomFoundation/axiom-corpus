@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nh/regulation/2026-11-24-ui-benefits-regulation-nh.json",
+      "sha256": "f500227190393e506e6dc20465a13a58d69e60bab50ee2c30842f741e8eff125"
+    },
+    {
+      "path": "data/corpus/inventory/us-nh/regulation/2026-11-24-ui-benefits-regulation-nh.json",
+      "sha256": "31f6522d658da648893e41b2aaf58e5f74b56b9b519a69c4bc58ea807af594ef"
+    },
+    {
+      "path": "data/corpus/provisions/us-nh/regulation/2026-11-24-ui-benefits-regulation-nh.jsonl",
+      "sha256": "b520358d99fd9a16fcad1492d10318924074558bcaf151b0c1238646faef9165"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/regulation/2026-11-24-ui-benefits-regulation-nh/official-documents/us-nh-regulation-emp-500.html",
+      "sha256": "d2def569b51cbbea1a086901f0f9c23b41917d4c6007b6c9ac589c3b1bc6a302"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:23:50.980974+00:00",
+  "jurisdiction": "us-nh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "fqQGG+rD8spRRk8kBxy3xQ5n0urcCD1xera4AjU1dDoB6ufFiZBqYApF8wOpa+vF7Nb5DI6KTH69+ZyAdHUkAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-nh"
+}

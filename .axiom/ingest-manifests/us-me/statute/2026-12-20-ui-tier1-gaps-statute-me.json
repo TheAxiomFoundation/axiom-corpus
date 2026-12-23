@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-me/statute/2026-12-20-ui-tier1-gaps-statute-me.json",
+      "sha256": "4b5182c5652414480c3a3787679e46accb58af9ab9a2c89f654eff61e476c8fc"
+    },
+    {
+      "path": "data/corpus/inventory/us-me/statute/2026-12-20-ui-tier1-gaps-statute-me.json",
+      "sha256": "ec16ef07ebedf2ec5e7ae3195bcef365e89e234de013ff87b4130776d5b36af3"
+    },
+    {
+      "path": "data/corpus/provisions/us-me/statute/2026-12-20-ui-tier1-gaps-statute-me.jsonl",
+      "sha256": "6dbe62913af6ffa67bdd4257e7c8a523c3e2e112912fb13285b18eb324a2f690"
+    },
+    {
+      "path": "data/corpus/sources/us-me/statute/2026-12-20-ui-tier1-gaps-statute-me/official-documents/us-me-statute-39-a-102.html",
+      "sha256": "8b3be102040e8f6e9fa1814638e972e4f17ccc0c249e82bf47a81dc0604f75e7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:55:10.262529+00:00",
+  "jurisdiction": "us-me",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "lY2GIMoNkDB0pDBr9leU7UwunN5H2hJgeijA1X/LJpssXAxDCRkTX9dhRiGfITLbly19qTH056nTUaeGq6xrDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-me"
+}

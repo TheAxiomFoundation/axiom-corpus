@@ -1,0 +1,63 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-wi-manual-dhs-meh-history-18-01-18-01-39.4
+  jurisdiction: us-wi
+  document_class: manual
+  title: 'Wisconsin Department of Health Services: 18-01_39.4.htm'
+  source_url: https://www.emhandbooks.wisconsin.gov/meh-ebd/history/18-01/18-01_39.4.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wi/manual/dhs-meh/history-18-01-18-01-39.4
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wi-manual-dhs-meh-history-19-02-19-02-39.4
+  jurisdiction: us-wi
+  document_class: manual
+  title: 'Wisconsin Department of Health Services: 19-02_39.4.htm'
+  source_url: https://www.emhandbooks.wisconsin.gov/meh-ebd/history/19-02/19-02_39.4.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wi/manual/dhs-meh/history-19-02-19-02-39.4
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wi-manual-dhs-meh-policy-files-24-24.1
+  jurisdiction: us-wi
+  document_class: manual
+  title: 'Wisconsin Department of Health Services: 24.1.htm'
+  source_url: https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/24/24.1.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wi/manual/dhs-meh/policy-files-24-24.1
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-wi-manual-dhs-meh-policy-files-39-39.4
+  jurisdiction: us-wi
+  document_class: manual
+  title: 'Wisconsin Department of Health Services: 39.4.htm'
+  source_url: https://www.emhandbooks.wisconsin.gov/meh-ebd/policy_files/39/39.4.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wi/manual/dhs-meh/policy-files-39-39.4
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Department of Health Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

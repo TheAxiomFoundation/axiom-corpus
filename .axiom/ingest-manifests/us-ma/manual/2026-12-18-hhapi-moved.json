@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/manual/2026-12-18-hhapi-moved.json",
+      "sha256": "640bd423c78e002cd7cccce773e354d20ed3c49c52970e3256281601d9eb686b"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/manual/2026-12-18-hhapi-moved.json",
+      "sha256": "90708218c4fdd707d24922c91bde0197d13d32ea00dc9a70e8bc4192550bd604"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/manual/2026-12-18-hhapi-moved.jsonl",
+      "sha256": "b80bf5f1ba64a8e97c16d6fdf8dcb08361d453cd3474c894bb3f9d1742c7b9a3"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/manual/2026-12-18-hhapi-moved/official-documents/us-ma-manual-dta-tafdc-employment-dependent-care-deduction.html",
+      "sha256": "9bf4fadb48e0b4aa298b29d79ad013429dd007926e9d0d5148273708c2f463ac"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "174d92805924a1a5a6681e7986d00def51f7eebb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-moved --manifest manifests/us-ma-hhapi-moved-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T21:38:20.569693+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "X1ThCws6uQswW2ZLivxhgLSPcjc7/JnVji96UkNrcJNUmDTZ0D+jp19oKh3LDXo09JL6CFiqEgAdAgZwat2qBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-moved"
+}

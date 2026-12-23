@@ -1,0 +1,33 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-statute-bills-101-s-3209
+  jurisdiction: us
+  document_class: statute
+  title: S. 3209 (101st Congress), Omnibus Budget Reconciliation Act of 1990, text
+  source_url: https://www.congress.gov/bill/101st-congress/senate-bill/3209/text
+  download_url: https://web.archive.org/web/20230426020035id_/https://www.congress.gov/bill/101st-congress/senate-bill/3209/text
+  source_format: html
+  source_as_of: '2023-04-26'
+  expression_date: '2023-04-26'
+  citation_path: us/statute/bills/101/s-3209
+  metadata:
+    primary_source: true
+    source_authority: Library of Congress (Congress.gov)
+    program: CCDF
+    document_subtype: bill_text
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230426020035/https://www.congress.gov/bill/101st-congress/senate-bill/3209/text
+    archive_timestamp: '20230426020035'
+    archive_payload_sha1_base32: 7PBWJ2G7DXZVSOIOEMCTWLL4MEK3UXWW
+    archive_payload_sha256: 24fa9dfbe5925346a537ebce2645cffcd7a12546f86affcdf7205388421247c4
+    archive_payload_content_encoding: gzip
+    source_access_note: www.congress.gov refuses unattended HTTP clients (Cloudflare challenge; wave 6 OUTREACH, 2026-10-06).
+      download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's
+      CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.congress.gov/bill/101st-congress/senate-bill/3209/text

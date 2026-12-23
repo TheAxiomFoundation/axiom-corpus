@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-12-19-trust-income-tax-title-26-part-1",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-12-19-trust-income-tax-title-26-part-1.json", "sha256": "4e02de44c2f524750ca3ecabeff9cd9d8280da8fe8b84bcef08f16715b03e194", "size": 342},
+    {"path": "data/corpus/inventory/us/regulation/2026-12-19-trust-income-tax-title-26-part-1.json", "sha256": "ee3303b4eaf9755e95082a47b0cb24cd6a4104605895ff2bae215e9cc7ab68b4", "size": 3231},
+    {"path": "data/corpus/provisions/us/regulation/2026-12-19-trust-income-tax-title-26-part-1.jsonl", "sha256": "ba8f9fe9d63f0efaeae1b55859c68b88d9aeea6f35b70a6d031835dbcc90e924", "size": 27856},
+    {"path": "data/corpus/sources/us/regulation/2026-12-19-trust-income-tax-title-26-part-1/ecfr/title-26-part-1.xml", "sha256": "2c8e1a5e7fc7bb7592d41b9dbca2b15ba4ee5624106d57e1fff21a84ab7ef630", "size": 70283305}
+  ]
+}

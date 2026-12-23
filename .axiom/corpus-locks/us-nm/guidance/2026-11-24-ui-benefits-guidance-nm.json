@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nm",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-nm",
+  "files": [
+    {"path": "data/corpus/coverage/us-nm/guidance/2026-11-24-ui-benefits-guidance-nm.json", "sha256": "d9abaacebe6f0e469b611ccc4afb783db2b795eb9598fd27e4e61da9ee689e31", "size": 337},
+    {"path": "data/corpus/inventory/us-nm/guidance/2026-11-24-ui-benefits-guidance-nm.json", "sha256": "e1497a2c8da15c3a10bce25b33301beb454c3f70be29ae02523ab6d0af9d1b8f", "size": 35219},
+    {"path": "data/corpus/provisions/us-nm/guidance/2026-11-24-ui-benefits-guidance-nm.jsonl", "sha256": "038cc7dbd71d521e91107ad5c18b23a7a70d4990ba2706b0acc4bc5f0a930a70", "size": 111847},
+    {"path": "data/corpus/sources/us-nm/guidance/2026-11-24-ui-benefits-guidance-nm/official-documents/us-nm-guidance-dws-ui-benefits-handbook.pdf", "sha256": "cb93b4e8e72d49a0d549528c6d810131b76557175ce88d446fe1b036a9a6a116", "size": 974036}
+  ]
+}

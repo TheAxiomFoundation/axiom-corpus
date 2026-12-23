@@ -21,7 +21,18 @@ one layer per state):
   With a ``plan_sections`` reason in the config's exclusions, a section that
   only a plan row naming whole parts of a code brings in (no reference cites
   it, no plan row names it on its own, and the program's own schema does not
-  name it) is excluded with that reason.
+  name it) is excluded with that reason. A path the config's
+  ``container_sections`` names (a CFR subpart, a code chapter node with no
+  text of its own) stands for its sections, wherever it is cited. A path the
+  config's ``reference_sections`` names (a whole code title or chapter that a
+  code host serves at one address) stands, for each reference, for the
+  sections that reference names in its address fragment or titles. A PDF
+  the corpus serves one unit per page under a fixed label
+  (``extraction.page_citation_prefix``) stands, for each reference, for the
+  pages that reference names (its ``#page=N`` fragment, ``#page N-M`` notes in
+  its titles). With
+  ``form_tax_years`` (N), a tax form edition of a tax year before the as-of
+  year's last N years is excluded with the back-year reason.
 - ``full``: the full document bundle. Every in-scope screener document of the
   layer, and the sections the ``plan_sections`` rule excludes from it; in the
   federal layer, the program's federal law section by section
@@ -329,6 +340,75 @@ def url_lookup(mapping: dict, key: tuple[str, str, str]):
     return found if found is not None or not key[2] else mapping.get((key[0], key[1], ""))
 
 
+def reference_sections(rule: dict, url: str, ref_titles: list[str], learned: dict) -> list[str]:
+    """The sections a reference names inside a whole code title or chapter.
+
+    A code host serves a whole title or chapter at one address and names the
+    section in the fragment (``.../titles/6#6-3-2-10``) or only in the
+    reference's titles (``7-2-18.15 - Working families tax credit``). The
+    rule's ``pattern`` (group 1 is the section) is read from the fragment
+    first, because it is the link target, and else from every title; the
+    rule's ``path`` puts each section in its citation path. A fragment that
+    names no section of its own takes the sections another reference with the
+    same address and fragment names in its titles (``learned``)."""
+    rx = re.compile(rule["pattern"])
+    fragment = urlsplit(url).fragment
+    found = rx.search(fragment) if fragment else None
+    if found:
+        ids = [found.group(1)]
+    else:
+        ids = list(dict.fromkeys(m.group(1) for t in ref_titles or [] for m in rx.finditer(t)))
+    if not ids and fragment:
+        return learned.get(fragment, [])
+    return [rule["path"].format(i) for i in ids]
+
+
+PAGE_FRAGMENT = re.compile(r"(?:^|&)page=(\d+)(?:&|$)")
+PAGE_TITLE = re.compile(
+    r"#page\s+(\d+(?:\s*[-\u2013]\s*\d+)?(?:\s*,\s*\d+(?:\s*[-\u2013]\s*\d+)?)*)"
+)
+
+
+def reference_pages(url: str, ref_titles: list[str] | None) -> list[int]:
+    """The PDF pages a reference names: the ``#page=N`` fragment of its link
+    and the ``#page N``, ``#page N-M`` and ``#page N,M`` notes in its titles
+    (a reference that cites several pages of one PDF names them there)."""
+    pages: set[int] = set()
+    found = PAGE_FRAGMENT.search(urlsplit(url).fragment)
+    if found:
+        pages.add(int(found.group(1)))
+    for title in ref_titles or []:
+        for note in PAGE_TITLE.finditer(title):
+            for part in note.group(1).split(","):
+                ends = [int(n) for n in re.split(r"[-\u2013]", part)]
+                if len(ends) == 2 and 0 < ends[1] - ends[0] <= 50:
+                    pages.update(range(ends[0], ends[1] + 1))
+                else:
+                    pages.add(ends[0])
+    return sorted(n for n in pages if n > 0)
+
+
+def page_documents(manifests: dict[str, list[dict]]) -> dict[str, str]:
+    """The PDF documents the corpus serves one unit per page under a fixed
+    label, by citation path: ``extraction.page_citation_prefix`` set and the
+    default per-page segmentation. Their page ``N`` unit is ``<path>/<prefix>-N``
+    for PDF page N. A per-page PDF without the prefix numbers its units by the
+    pages that have text, which can differ from the PDF page, so it is not one."""
+    out: dict[str, str] = {}
+    for docs in manifests.values():
+        for doc in docs:
+            ex = doc.get("extraction") if isinstance(doc.get("extraction"), dict) else {}
+            prefix = str(ex.get("page_citation_prefix") or "")
+            if (
+                doc.get("citation_path")
+                and re.fullmatch(r"[a-z][a-z0-9-]*", prefix)
+                and ex.get("segmentation") in (None, "pages")
+                and not ex.get("page_windows")
+            ):
+                out[doc["citation_path"]] = prefix
+    return out
+
+
 def fiscal_year(day: dt.date) -> int:
     """The federal fiscal year of a day: FY2027 runs from 1 October 2026."""
     return day.year + (1 if day.month >= 10 else 0)
@@ -350,6 +430,23 @@ def back_year(text: str, day: dt.date) -> bool:
         years = [int(y) for y in re.findall(r"(?<!\d)(20\d{2})(?!\d)", text)]
         return bool(years) and max(years) < day.year
     return False
+
+
+FORM_TAX_YEAR = re.compile(r"/ty(\d{4})(?:/|$)")
+NAMED_YEAR = re.compile(r"(?<!\d)((?:19|20)\d{2})(?!\d)")
+
+
+def form_back_year(key: str, name: str, day: dt.date, years: int | None) -> bool:
+    """A tax form edition (a path under form/) of a tax year before the
+    current ones: the as-of year and the ``years - 1`` years before it. The
+    year is the path's tyYYYY segment, else the latest year the title names;
+    a form with neither (an undated form page) is the current edition."""
+    if not years or "/form/" not in key:
+        return False
+    m = FORM_TAX_YEAR.search(key)
+    named = [int(y) for y in NAMED_YEAR.findall(name or "")]
+    year = int(m.group(1)) if m else max(named, default=None)
+    return year is not None and year <= day.year - years
 
 
 def document_key(citation: str, registered: list[str]) -> str:
@@ -566,6 +663,20 @@ def build_program(
     }
     moves = cfg.get("path_moves") or {}
     plan_sections = cfg.get("plan_sections") or {}
+    # A container path (a CFR subpart, a code chapter node) whose rows hold no
+    # text: its sections are the documents.
+    containers = cfg.get("container_sections") or {}
+    # A whole code title or chapter at one address: the sections a reference
+    # names in its fragment or titles are the documents (reference_sections).
+    section_rules = cfg.get("reference_sections") or {}
+    # A PDF served one unit per page: a reference's pages are the units.
+    pages = page_documents(manifests)
+    # A reference's units, resolved by hand inside the document it joins
+    # (reference_units): a section of a session law, a block of a manual, a
+    # page of a PDF whose page units count only the pages with text.
+    listed_units = cfg.get("reference_units") or {}
+    page_rule_off = set(cfg.get("page_rule_off") or [])
+    form_years = cfg.get("form_tax_years")
     rules = _rules(prog.get("part_rules"))
     overrides = prog.get("states") or {}
     layers = {j: Layer(j) for j in ["us", *jurisdictions]}
@@ -598,7 +709,25 @@ def build_program(
         name=None,
         ref_titles=None,
         whole_part=False,
+        same_reference=False,
+        doc_key=None,
     ):
+        sections = containers.get(citation) if citation else None
+        if sections:
+            for path in sections:
+                add(
+                    layer,
+                    source,
+                    url,
+                    path,
+                    reason,
+                    part,
+                    None,
+                    ref_titles,
+                    whole_part,
+                    same_reference,
+                )
+            return
         text = " ".join([url or "", *(ref_titles or [])])
         if url and not citation and reason is None and secondary.search(url):
             reason = reasons["secondary"]
@@ -606,7 +735,16 @@ def build_program(
             reason = reasons["data_series"]
         elif url and reason is None and back_year(text, day):
             reason = reasons["back_year"]
-        key = document_key(citation, registered) if citation else normalize_url(url or "")
+        key = (
+            doc_key or document_key(citation, registered) if citation else normalize_url(url or "")
+        )
+        if reason is None and form_back_year(
+            key,
+            (layer.docs.get(key) or {}).get("name") or name or document_name(key, titles),
+            day,
+            form_years,
+        ):
+            reason = reasons["back_year"]
         doc = layer.docs.setdefault(
             key,
             {
@@ -623,9 +761,12 @@ def build_program(
         )
         if source not in doc["sources"]:
             doc["sources"].append(source)
-        if source == "policyengine-references":
+        # Another page of a reference already counted (same_reference) adds
+        # its unit, not a reference or a part vote.
+        if source == "policyengine-references" and not same_reference:
             doc["references"] += 1
-        layer.parts[key][part] += 1
+        if not same_reference:
+            layer.parts[key][part] += 1
         # PolicyEngine's citations are the tier's units, a whole section
         # included; the plan names sections, which add a unit only below one.
         unit = citation and (citation != key or source == "policyengine-references")
@@ -658,8 +799,7 @@ def build_program(
     }
 
     # 1. PolicyEngine's references.
-    for ref in references["references"]:
-        files = ref.get("files") or []
+    def ref_citation(ref):
         url = ref["url"]
         url = url_lookup(same, url_key(normalize_url(url), aliases)) or url
         k = url_key(normalize_url(url), aliases)
@@ -668,6 +808,22 @@ def build_program(
             or url_lookup(by_url, k)
             or url_lookup(held, k)
         )
+        return url, k, citation
+
+    # The sections each whole-title address and fragment names in some
+    # reference's titles, for a reference that links the same fragment bare.
+    learned: dict[str, dict[str, list[str]]] = defaultdict(dict)
+    for ref in references["references"]:
+        _, _, citation = ref_citation(ref)
+        fragment = urlsplit(ref["url"]).fragment
+        if citation in section_rules and fragment and ref.get("titles"):
+            named = reference_sections(section_rules[citation], ref["url"], ref["titles"], {})
+            if named:
+                learned[citation].setdefault(fragment, named)
+
+    for ref in references["references"]:
+        files = ref.get("files") or []
+        url, k, citation = ref_citation(ref)
         reason = url_lookup(not_sources, k) or next(
             (why for rx, why in expired if any(rx.search(t) for t in [url, *files])), None
         )
@@ -683,15 +839,40 @@ def build_program(
             if votes
             else rule_part(rules, citation, url, *(ref.get("titles") or [])) or "Other"
         )
-        add(
-            layers[jur],
-            "policyengine-references",
-            url,
-            citation,
-            reason,
-            part,
-            ref_titles=ref.get("titles"),
+        named = (
+            reference_sections(
+                section_rules[citation], ref["url"], ref.get("titles"), learned[citation]
+            )
+            if citation in section_rules
+            else []
         )
+        page_cites = []
+        if not named and ref["url"] in listed_units:
+            page_cites = list(listed_units[ref["url"]])
+            outside = [u for u in page_cites if not (citation and u.startswith(citation + "/"))]
+            if outside:
+                raise ValueError(
+                    f"reference_units for {ref['url']}: {outside} not inside {citation}"
+                )
+        elif not named and citation in pages and ref["url"] not in page_rule_off:
+            page_cites = [
+                f"{citation}/{pages[citation]}-{n}"
+                for n in reference_pages(ref["url"], ref.get("titles"))
+            ]
+        # The units of one reference stay in the document the reference joins.
+        page_key = document_key(citation, registered) if page_cites else None
+        for i, cited in enumerate(named or page_cites or [citation]):
+            add(
+                layers[jur],
+                "policyengine-references",
+                url,
+                cited,
+                reason,
+                part,
+                ref_titles=ref.get("titles"),
+                same_reference=bool(page_cites) and i > 0,
+                doc_key=page_key,
+            )
 
     # 2. The plan's documents for the program.
     plan_docs = [
@@ -1059,6 +1240,25 @@ def build(config_path: Path) -> dict[str, dict]:
         joins = yaml.safe_load((REPO / cfg["joins"]).read_text()) or {}
         for field in ("same_document", "document_paths", "not_sources", "path_moves"):
             cfg[field] = {**(cfg.get(field) or {}), **(joins.get(field) or {})}
+    # The addresses file: the same fields, resolved by hand and reviewed, and the
+    # container paths that stand for their sections. Read after the joins.
+    # The reference units file: a reference's units inside its document,
+    # resolved by hand and reviewed (reference_units).
+    if cfg.get("reference_units_file"):
+        units_file = yaml.safe_load((REPO / cfg["reference_units_file"]).read_text()) or {}
+        cfg["reference_units"] = units_file.get("reference_units") or {}
+        cfg["page_rule_off"] = units_file.get("whole_document") or []
+    if cfg.get("addresses"):
+        addresses = yaml.safe_load((REPO / cfg["addresses"]).read_text()) or {}
+        for field in (
+            "same_document",
+            "document_paths",
+            "not_sources",
+            "path_moves",
+            "container_sections",
+            "reference_sections",
+        ):
+            cfg[field] = {**(cfg.get(field) or {}), **(addresses.get(field) or {})}
     aliases = cfg.get("host_aliases") or {}
     # A path an older manifest gives that a wave re-extracted at another path
     # (a slug the citation grammar rejects): the manifest entry names the new one.

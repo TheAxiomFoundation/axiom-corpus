@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-partner-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/policy/2026-12-18-hhapi-partner-gaps.json", "sha256": "c56d4181a05ba921f51a6b0e3db049234299cc92ff798e492fbdc3caf1d93f47", "size": 330},
+    {"path": "data/corpus/inventory/us-nc/policy/2026-12-18-hhapi-partner-gaps.json", "sha256": "e7fef0cc5be8774a2a4a9add5f57d976d3f9120815aa2a1256d5a605e374a35d", "size": 18579},
+    {"path": "data/corpus/provisions/us-nc/policy/2026-12-18-hhapi-partner-gaps.jsonl", "sha256": "e7bc7c4484705306e45d4580be8db253b15ddb5435a14e0cf4d3829111482df6", "size": 52256},
+    {"path": "data/corpus/sources/us-nc/policy/2026-12-18-hhapi-partner-gaps/official-documents/us-nc-cms-medicaid-state-plan-spa-nc-22-0012-approval-document.pdf", "sha256": "5c88f02a22e969a40efe98c18888f1f3777560c92526dab97c8fc0ee982d2fa7", "size": 321929}
+  ]
+}

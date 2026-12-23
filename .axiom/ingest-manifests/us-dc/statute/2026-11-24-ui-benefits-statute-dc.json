@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-dc/statute/2026-11-24-ui-benefits-statute-dc.json",
+      "sha256": "d7400ebcc6970a9f7cb74d1c75623bd017ae95da1a70b120bf35740329179763"
+    },
+    {
+      "path": "data/corpus/inventory/us-dc/statute/2026-11-24-ui-benefits-statute-dc.json",
+      "sha256": "b3b231dd2c8587b86fc64373e6d2eef0cc7c87a51d1dcef7a0d278f9d1dfa131"
+    },
+    {
+      "path": "data/corpus/provisions/us-dc/statute/2026-11-24-ui-benefits-statute-dc.jsonl",
+      "sha256": "fc3d49c0b3b5ca14cd806382ee3c89ead136edb98d47a5ecfc0ca65fbd6c13be"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/statute/2026-11-24-ui-benefits-statute-dc/official-documents/us-dc-statute-51-101.html",
+      "sha256": "76c15f7bf6d2677a6532737372d2bcad1324975a99eb04ee6ad83d8101417a7d"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/statute/2026-11-24-ui-benefits-statute-dc/official-documents/us-dc-statute-51-107.html",
+      "sha256": "b5f028996aa219da36bccabc5b83b96ecb8ec0b0916e1fa566dc4741b1638a6f"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/statute/2026-11-24-ui-benefits-statute-dc/official-documents/us-dc-statute-51-109.html",
+      "sha256": "15b76b5dbe8434c78b78d8f8c06ddf9fd7e601b8face50e724227d63eed3a1c2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:17:37.116392+00:00",
+  "jurisdiction": "us-dc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "y3TlLSmTWiSL4ZL6tDQPAYpnj3hV2uS6pNzvrbvt7ogDbkfIqJWIBD7p5kRX0nMx6J6H0L4GzwYWPF1UWhklDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-dc"
+}

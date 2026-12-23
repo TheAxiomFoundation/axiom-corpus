@@ -1,0 +1,34 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-al
+documents:
+- source_id: us-al-guidance-adow-2025-11-online-bri-eng-lrg-font
+  jurisdiction: us-al
+  document_class: guidance
+  title: 'Alabama Department of Workforce, Benefit Rights and Responsibilities: A Handbook for Alabama Unemployment
+    Compensation Claimants (Revised 10-2025)'
+  source_url: https://adol.alabama.gov/wp-content/uploads/2024/07/2025-11-Online-BRI-Eng-Lrg-Font.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-al/guidance/adow/2025-11-online-bri-eng-lrg-font
+  metadata:
+    primary_source: true
+    source_authority: Alabama Department of Workforce
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-al-guidance-adow-unemployment-faq
+  jurisdiction: us-al
+  document_class: guidance
+  title: Alabama Department of Workforce, Unemployment FAQ
+  source_url: https://workforce.alabama.gov/unemployment/faq/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-al/guidance/adow/unemployment-faq
+  metadata:
+    primary_source: true
+    source_authority: Alabama Department of Workforce
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

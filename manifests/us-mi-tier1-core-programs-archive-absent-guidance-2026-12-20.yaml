@@ -1,0 +1,74 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-mi-guidance-treasury-home-heating-credit-table-a-2022
+  jurisdiction: us-mi
+  document_class: guidance
+  title: 'Table A: 2022 Home Heating Credit (MI-1040CR-7) standard allowance'
+  source_url: https://www.michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-standard-allowance
+  download_url: https://web.archive.org/web/20230926185414id_/https://www.michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-standard-allowance
+  source_format: html
+  source_as_of: '2023-09-26'
+  expression_date: '2023-09-26'
+  citation_path: us-mi/guidance/treasury/home-heating-credit-table-a-2022
+  extraction:
+    html_content_selector: main
+    html_drop_selectors:
+    - .browser-detection-box
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230926185414/https://www.michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-standard-allowance
+    archive_timestamp: '20230926185414'
+    archive_payload_sha1_base32: CT7YDF33T254MMV4CDA7ST2E5YXQPQ4T
+    archive_payload_sha256: 8fa1221b29bee290282286f76524b99472e34e2665d79e15f5e761c0a388d543
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (chrome120); michigan.gov now publishes only the current-year Table A (/taxes/iit/tax-guidance/credits-exemptions/home-heating-credit/table-a-...);
+      the 2022 edition is gone). download_url is the Internet Archive capture of the official document; the stored payload''s
+      SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/iit/accordion/credits/table-a-2022-home-heating-credit-mi-1040cr-7-standard-allowance
+- source_id: us-mi-guidance-treasury-michigan-standard-deduction
+  jurisdiction: us-mi
+  document_class: guidance
+  title: Michigan Standard Deduction
+  source_url: https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
+  download_url: https://web.archive.org/web/20250202140014id_/https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
+  source_format: html
+  source_as_of: '2025-02-02'
+  expression_date: '2025-02-02'
+  citation_path: us-mi/guidance/treasury/michigan-standard-deduction
+  extraction:
+    html_content_selector: main
+    html_drop_selectors:
+    - .browser-detection-box
+    - div.com-wrapper:has(h2:-soup-contains('Additional Resources'))
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250202140014/https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction
+    archive_timestamp: '20250202140014'
+    archive_payload_sha1_base32: V2MDMD4CEJ3RW7S5HM3KPOFJB7XGFCF6
+    archive_payload_sha256: 46d4c451e328713117bd7e14ba79a46515b069c85e89c9835311fdee6d5b7eb8
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (chrome120); the retirement-and-pension guidance moved to /taxes/iit/tax-guidance/tax-situations/retirement-and-pension-benefits
+      (PRESENT), which links no standard-deduction subpage). download_url is the Internet Archive capture of the official
+      document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/iit/retirement-and-pension-benefits/michigan-standard-deduction

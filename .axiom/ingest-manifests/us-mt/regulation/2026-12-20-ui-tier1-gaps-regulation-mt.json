@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt.json",
+      "sha256": "cccc496365000b2a2ed29e9d20efdcffec493f283952d1c0a27f059f7da58649"
+    },
+    {
+      "path": "data/corpus/inventory/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt.json",
+      "sha256": "c4afe2b23986ff1139b7fb98d9b59f7e6ca5e67f4ba5c8d8b2c0b3c1a4b60358"
+    },
+    {
+      "path": "data/corpus/provisions/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt.jsonl",
+      "sha256": "0b6ecab499c0938b0a531130605fec37a04945b218f8d243e09217c0797f8df5"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt/official-documents/us-mt-regulation-proposals-24-40-414.pdf",
+      "sha256": "7bd39a7515f83e4d43a6820f33b63c1e686c2c8db0b1231b1e112fb321db1b83"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/regulation/2026-12-20-ui-tier1-gaps-regulation-mt/official-documents/us-mt-regulation-title-24-chapter-24-40-24-40-403.html",
+      "sha256": "1b1de0b865da0c7eef680b27b731f40dbe308b1bccb5ad3f3aacdf9f10925e2c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 71,
+    "missing_count": 0,
+    "provision_count": 71,
+    "source_count": 71
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:55:45.354114+00:00",
+  "jurisdiction": "us-mt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hXrIqBD/v6jVq7xvAkWS949AwRykB3ANKygumylEs9B/JfgY2Vdns5GUkp67k6N8YYGgHzEWkONq85dupAHkAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-mt"
+}

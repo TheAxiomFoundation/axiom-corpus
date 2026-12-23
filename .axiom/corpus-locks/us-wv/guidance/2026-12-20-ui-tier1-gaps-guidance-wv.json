@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wv",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-wv",
+  "files": [
+    {"path": "data/corpus/coverage/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv.json", "sha256": "38750c6c0baaedb94ccd3f2ec1ab6a6156660ae40454b30afcba8414ae0ecdc7", "size": 339},
+    {"path": "data/corpus/inventory/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv.json", "sha256": "f21dcde1d7f0924b54fd94f330acc43bf0b0e571bb877ef5c633f024d2ef0fe3", "size": 45258},
+    {"path": "data/corpus/provisions/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv.jsonl", "sha256": "92a8edcb9d3f1ea986153f6a5c4de9376294a9641f44c81b86a460ff6cb5246f", "size": 121478},
+    {"path": "data/corpus/sources/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv/official-documents/us-wv-guidance-workforce-benefit-rate-table-rev-5-23.pdf", "sha256": "7c56635976067cabbbb3e8b9be08a3392d7fae889b9612eb78055a93756d763f", "size": 206187},
+    {"path": "data/corpus/sources/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv/official-documents/us-wv-guidance-workforce-uc-benefit-rate-poster-for-website-updated-7-25.pdf", "sha256": "b62cc5d668e3f001acccc6c6879dc96082451f00252af497661a414fc85d3926", "size": 819748},
+    {"path": "data/corpus/sources/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv/official-documents/us-wv-guidance-workforce-wfwv-claimant-handbook-08-23-2.pdf", "sha256": "9c1c502a1cbcef1c0aaf0f7c18ed4a5c8860ffec265dd6580a42dfd9e7c8a0de", "size": 2211974}
+  ]
+}

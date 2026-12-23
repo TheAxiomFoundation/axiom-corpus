@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nv",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-nv",
+  "files": [
+    {"path": "data/corpus/coverage/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv.json", "sha256": "d4a8cdc38ba898688a7a8364f0d66f7025f550264e44db44806d7297109173a5", "size": 337},
+    {"path": "data/corpus/inventory/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv.json", "sha256": "5f6ea8ab3697f109de344d4fc525117883668267f38c0836aaa8858c0e00f976", "size": 59779},
+    {"path": "data/corpus/provisions/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv.jsonl", "sha256": "1ee0fb9055d757c2d86cc059c0ca9f7f2339482eb8d7ce364af66623dca68f04", "size": 629599},
+    {"path": "data/corpus/sources/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv/official-documents/us-nv-statute-session-laws-2020-32ss-ch-7.html", "sha256": "b9c669eeb47ddfc384734a3af3b6aaa9429613736679134fbe2a9f2d516bb18e", "size": 762205},
+    {"path": "data/corpus/sources/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv/official-documents/us-nv-statute-session-laws-2020-32ss-sb-3.pdf", "sha256": "353ecc5cc1bad23862c806137092b69be589ab8e95a31768a8a35789281f278f", "size": 407186},
+    {"path": "data/corpus/sources/us-nv/statute/2026-12-20-ui-tier1-gaps-statute-nv/official-documents/us-nv-statute-session-laws-2021-sb-75.pdf", "sha256": "b6ff661288b67e1795925f918a6392efbb84ef8c35f296435751dea11f76f1e2", "size": 434602}
+  ]
+}

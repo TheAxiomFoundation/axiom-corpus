@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/policy/2026-12-18-hhapi-federal-docs.json",
+      "sha256": "8f593e89c22434971222f40d3dccb8e958e27ae8d55c420230514722818350dc"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/policy/2026-12-18-hhapi-federal-docs.json",
+      "sha256": "6dafed43fec30b1bdfc1017ade8952fe5c74d3075119c6ee3ba6cfd3311acbc1"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/policy/2026-12-18-hhapi-federal-docs.jsonl",
+      "sha256": "a6571737759de90dcf0b0b2a7f82b6fba684fbc55e8719c2e3ff5c298d0363ac"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/policy/2026-12-18-hhapi-federal-docs/official-documents/us-sc-cms-medicaid-state-plan-spa-sc-22-0004.pdf",
+      "sha256": "bb5034e7cccb4c7494ad031997bb101dca7caba0891ea3861fa33e9425545b4e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "046512d06efa6e39bc0e1939ab0e340cedebbf8a",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-federal-docs --manifest manifests/us-sc-hhapi-partner-gaps-federal-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 15,
+    "missing_count": 0,
+    "provision_count": 15,
+    "source_count": 15
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T18:16:48.814255+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "U1wnjk0iIZmUCNs4FPGj0xgypvNw51ginJvrbuoM8wDBTvkHZp2oBVOV3zxpmtKl7HYP60Mde7qzgKkKR7WWCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-federal-docs"
+}

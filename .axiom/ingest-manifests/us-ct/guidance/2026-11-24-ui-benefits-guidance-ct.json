@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct.json",
+      "sha256": "55a260d1ea267bd304cd0538a7012a6fdf40c2ee387f338b3cb21282efefa732"
+    },
+    {
+      "path": "data/corpus/inventory/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct.json",
+      "sha256": "d2995f47a4e402eb3eaf0051792c2c702f0ee2e7518b917da9d5d35e21c6abcf"
+    },
+    {
+      "path": "data/corpus/provisions/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct.jsonl",
+      "sha256": "852ebc9e5304242b83260cb2b07cae6eb1be4370bc86dd744f848baf52f29bec"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct/official-documents/us-ct-guidance-ctdol-benefits-booklet-2025.html",
+      "sha256": "4e6e305bcc9c88bc7523f062adb20270162c24ccbbc21ecb59c9da7c4269f73f"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct/official-documents/us-ct-guidance-ctdol-unemployment-tax-rate-2026.html",
+      "sha256": "308a881aa38499c8306f3092b70d5db93a650348318a0916699b3c0a57572366"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 30,
+    "missing_count": 0,
+    "provision_count": 30,
+    "source_count": 30
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:23:02.691059+00:00",
+  "jurisdiction": "us-ct",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "PRQVoOB7YJY4iYf8ErrFKEXyeD9/R6yiuFR4KHqrelV05f2eqvRRryyhP2rMiRk8AKBlD7ThTeDelOmeN04KBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-ct"
+}

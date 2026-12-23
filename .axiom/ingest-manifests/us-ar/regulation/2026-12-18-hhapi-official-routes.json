@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/regulation/2026-12-18-hhapi-official-routes.json",
+      "sha256": "ca1219ca4083879b4aa92f4dbbea5c69a51f89fe453f3a6dec57cd906ac93375"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/regulation/2026-12-18-hhapi-official-routes.json",
+      "sha256": "dad4dcd6616f654382ce1be5d9e17619ea1c12158d969d9010676ade434f41bd"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/regulation/2026-12-18-hhapi-official-routes.jsonl",
+      "sha256": "b790dc147320d7d023c87d0aefa155f9ba984eac08cefa0be6499b86aafca337"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/regulation/2026-12-18-hhapi-official-routes/official-documents/us-ar-regulation-register-016.20.10-001.pdf",
+      "sha256": "b985681398c15b70f923a0a03892b702cf8ada369e0ebda48c39babaefac94c9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "84031de3edf09b7b234015943b87a40168728070",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-official-routes --manifest manifests/us-ar-hhapi-official-routes-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T23:40:11.198929+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "VCLViBACjidvWXDyTFArV3YvgxLAgAg5rkptWmJk/hv26xiDPqMdHLuW/OgklSj068NB1uQA2tfwfIcVC7UnDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-official-routes"
+}

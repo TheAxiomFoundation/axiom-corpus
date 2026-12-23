@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/guidance/2026-11-24-ui-benefits-guidance-md.json",
+      "sha256": "0f44115cca501ad7f87a688aa42671714b6505136e1450506f58e587a89064e7"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/guidance/2026-11-24-ui-benefits-guidance-md.json",
+      "sha256": "82daf04bb9ef128de8d6f79d88afc16f03c33886021411524b9088ca5b43e188"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/guidance/2026-11-24-ui-benefits-guidance-md.jsonl",
+      "sha256": "57a9a6463ecea902dafdee2c7e7038cb957f6ca9947f65676ecb505afa1bd4b7"
+    },
+    {
+      "path": "data/corpus/sources/us-md/guidance/2026-11-24-ui-benefits-guidance-md/official-documents/us-md-guidance-mdol-ui-claimant-pamphlet.pdf",
+      "sha256": "b635b989142c728ac8fde552dbbbe22269b78c477ceb1e49c3b2cc7af11f6191"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 25,
+    "missing_count": 0,
+    "provision_count": 25,
+    "source_count": 25
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:18:41.608993+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "tHlUHheu3Qy7oOvY0yKqkbHdHFuJwEGalVhEt8gS37jqYcARpMetFTAVVygGu0rp40U3RKRlBDW1FUtBCf+vAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-md"
+}

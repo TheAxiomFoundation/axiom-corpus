@@ -1,0 +1,81 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ct/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "b6e8d4180e2e5e7c44fb6106ad7c2251bfc6081ad12bba7c10a71592f57cb843"
+    },
+    {
+      "path": "data/corpus/inventory/us-ct/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "bbcc22ccb8322dda9329cf85e4b4fe483931a2c56bd6156443cd0ce1397f91b9"
+    },
+    {
+      "path": "data/corpus/provisions/us-ct/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "87241a4436be0cd11fb400da197f42cf550aa2fe221c458223c865b99f500b66"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-dss-dss-program-standards-chart-effective-010126.pdf",
+      "sha256": "bc1611861f6aaf2b090ee43274bdab0c28be6e440ce9c55bf7229b70754a99a9"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-dss-dss-program-standards-chart-effective-030126.pdf",
+      "sha256": "2796a7c38f0664a8eb8bd93fd3541dfba8e53fae5ed207ef39fcda0ac83bd793"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-dss-information-about-the-2024-husky-a-parents-and-caretaker-relatives-transition.html",
+      "sha256": "118adb1d5688b8ca96578cb145f581fa00a7dc642434939fc8334a8cd3d5c7c7"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-sde-om06-23.pdf",
+      "sha256": "c883bee25eb4aab98e65cf061a1972a261c512daa56c779b04062bfcb79b522f"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-sde-om13-26.pdf",
+      "sha256": "df726e54da335c9bf287434db0aebb217b1bc13105fd3dba5ac840b725e9b5bd"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-sde-om14-22.pdf",
+      "sha256": "96a795a0bfb66a4cd5c103c89cdb2cdb1ea808b152dc905c044e3d2275ee9e9f"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-sde-om16-24.pdf",
+      "sha256": "1d30e871a145fe56e7f7904eac9c49529d1ca7ad8dd6cd411452dc04b42a69e6"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-sde-om18-23.pdf",
+      "sha256": "e4143ac3b9ad742f72b5c2a00c28c1a4e4d785f335e245e48e0409d8535ef51e"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-18-hhapi-allstates/official-documents/us-ct-guidance-sde-slt-08-20-2025.pdf",
+      "sha256": "37642c36948d9a15aa4966736722f88218f31949b4d24faf6039e265a169d2b5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ct-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 85,
+    "missing_count": 0,
+    "provision_count": 85,
+    "source_count": 85
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:23:54.401229+00:00",
+  "jurisdiction": "us-ct",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "XUXBe1alviyEPE37w79huLLy0rtlH3QdtJTPmvk/60tSNIqb6K/CSETw+3OcJfJipmSqBcWP63on86Lrn+rGBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

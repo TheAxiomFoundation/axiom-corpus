@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/regulation/2026-12-20-ui-tier1-gaps-regulation-pa.json",
+      "sha256": "15d24ea15706a98c8724932182e1435ccb360d53f372165f7433828fbdc52b52"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/regulation/2026-12-20-ui-tier1-gaps-regulation-pa.json",
+      "sha256": "d2fa0fc366f503adf12b4c6fecf8c0798877686e51318bfc074dc89541907359"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/regulation/2026-12-20-ui-tier1-gaps-regulation-pa.jsonl",
+      "sha256": "836ad937549b97a08cde9cfabb95c34f08d3419b23a7eee91eba0113f9922053"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/regulation/2026-12-20-ui-tier1-gaps-regulation-pa/official-documents/us-pa-regulation-bulletin-vol-56-56-3-88.html",
+      "sha256": "4f850c15f45dccbf535d23591af5ea1bf3033d8c2fe3cd3d6660fa4f74319633"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:56:41.403986+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "W2ELQjvBMxwsa3hPehFVUSF+CCyi0JP2qCcEL0HFvoPg8+6wTqjkk8WNpG9WjOfA8MVNCpX4rotzcErOmlFFCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-pa"
+}

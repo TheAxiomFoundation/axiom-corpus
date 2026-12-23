@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-me",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-me",
+  "files": [
+    {"path": "data/corpus/coverage/us-me/guidance/2026-12-20-ui-tier1-gaps-guidance-me.json", "sha256": "b413a93036cca9f71775e55a2b84b893e86d2f9e238ea5ee9ec2cb8192769dd1", "size": 336},
+    {"path": "data/corpus/inventory/us-me/guidance/2026-12-20-ui-tier1-gaps-guidance-me.json", "sha256": "8f2de3b95366b92b3256a8ebf1bea97e29e264487890a8375ffb5a015179d05d", "size": 2515},
+    {"path": "data/corpus/provisions/us-me/guidance/2026-12-20-ui-tier1-gaps-guidance-me.jsonl", "sha256": "679fe2faf3e4b5d2dab748bb800f3681e008d9512ccac17865e270a6881c3e62", "size": 10025},
+    {"path": "data/corpus/sources/us-me/guidance/2026-12-20-ui-tier1-gaps-guidance-me/official-documents/us-me-guidance-mdol-maine-avg-weekly-wage.xlsx", "sha256": "0410ba88181ef127df474283685c1eeff31b4fb21e38c211f0e9511cc5b6349c", "size": 16883}
+  ]
+}

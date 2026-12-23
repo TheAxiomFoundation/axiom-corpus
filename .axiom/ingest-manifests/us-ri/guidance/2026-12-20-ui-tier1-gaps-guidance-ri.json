@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri.json",
+      "sha256": "7695bf39980bbeff405d479ed2126cd16ca798a20ea9068df8d97f7b9ed3c433"
+    },
+    {
+      "path": "data/corpus/inventory/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri.json",
+      "sha256": "1e54c92276dbedcc90c301ba3051670fe1f18ad4be56b759a11584f912587bae"
+    },
+    {
+      "path": "data/corpus/provisions/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri.jsonl",
+      "sha256": "1a9c5e2fd4e1bc467312376f95f850c9aa5075fa27cc7c080f3888f048abc2cc"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri/official-documents/us-ri-guidance-dlt-eb0625.pdf",
+      "sha256": "851bf13ec25f2481a81871a76b2fd9427cb9c4b962d841b87972a481e71841cd"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri/official-documents/us-ri-guidance-dlt-eb0626.pdf",
+      "sha256": "9a98af5cd024af5c79175d77bdd3311f1dcfeec2e6ab7ba4a1de054c6348c683"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri/official-documents/us-ri-guidance-dlt-final-ui-benefit-rights-nov-2025.pdf",
+      "sha256": "5cb5c5c9ee1b3202f23d64b7bccb6618ce9bf798a2bfcacc25107ce37a54548c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:56:47.873386+00:00",
+  "jurisdiction": "us-ri",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "l+V1PyEAOJH0h2cCaEtaASYhSCZPCVqVnuugfh0ml3WWW7N84nBpkbrtLr5cmH3+5oGNqqP6YWIsyeW4l+JHAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ri"
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-local-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-local-docs.json", "sha256": "5705b09c8a6f7cc86275f0dfc3373fb733dbe04dd4f011e5295bba1397a3133c", "size": 333},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-local-docs.json", "sha256": "7b0705d0d167648f29c4e09cbb62bedcd21495d5af287ee94c45e6e7a2f21a49", "size": 286893},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-local-docs.jsonl", "sha256": "60b798eb2e7616fed31059bd60aeff4ba4ed2b3983b306ae6717cf7b07c902e6", "size": 733319},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-dart-ask-dart-what-is-the-discount-gopass-tap-card.html", "sha256": "40be6e27a1bea4570412471336d240c50efca48cce080cfb7bfc3c7741395ba3", "size": 100872},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-harris-county-rides-registration-information.html", "sha256": "241f7c3b51b9c2665b6b4a5b3139a6180988ab740f49ce044753fbc7080305d0", "size": 33654},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-panhandle-regional-planning-commission-workforce-board-packet-2023-12-07.pdf", "sha256": "76377b8819b149181e827256c3e6642da6cfe2e9e94e86c1756901f73b8cf78a", "size": 5611733},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-alamo-apply-for-child-care.html", "sha256": "6ac81b9c9bd170a0e5e2ee884d04a6e5faabf682116fd7d493b397e50b42e941", "size": 150970},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-borderplex-care-force.html", "sha256": "64bcd9c1ae629e59e23c6cb0c617080153b9733ef0c6202927d75eeb6e56cc48", "size": 43899},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-brazos-valley-childcare.html", "sha256": "ae90c926a40161adc504ab0873472007367b5919ac287dfaa44dad8ff1bf8f3f", "size": 93479},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-dallas-system-policies.html", "sha256": "34b76e2042bfe74fe10a024e448093384698bf802ec292f65eb05db48fbfbf08", "size": 200009},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-local-docs/official-documents/us-tx-guidance-workforce-solutions-south-texas-child-care-parents.html", "sha256": "681a31445eed1288082495dae2ef8d371f448ef95c1d608e3db7c81ecedc1b98", "size": 316698}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "2b53f6cc9081d3a692346cf02a01c43fca41800a2264fe8670f996fdfbe893b0", "size": 348},
+    {"path": "data/corpus/inventory/us-ny/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "0d2f0d8c43f5beacbc7c5aa3e5fa8f3e29bcf9c6b37b072e0c671f0c1e2fd09f", "size": 40081},
+    {"path": "data/corpus/provisions/us-ny/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "fdfe0616ed17b4ab8acff342af8bda68a6b0ac218588744106c418a0fa3de690", "size": 54218},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ny-guidance-dtf-additional-child-and-earned-income-tax-payments.html", "sha256": "46e14dffcd20cb52dddd6a788d685c72a7c2adab74dfad1db8110b8be700e43e", "size": 39607}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/regulation/2026-11-24-ui-benefits-regulation-nc.json",
+      "sha256": "6129317ae0e020d13327facf6820e98a70ab69b169f7013c7044de944d51a75c"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/regulation/2026-11-24-ui-benefits-regulation-nc.json",
+      "sha256": "3b95b8a030e49b285e8efd8670d1d50cdffed11192113af120efac94a5de37fe"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/regulation/2026-11-24-ui-benefits-regulation-nc.jsonl",
+      "sha256": "352eab797d19168e8c41039f9e5113a4dd3fb7ea1016b4be8afd6468c58289c6"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/regulation/2026-11-24-ui-benefits-regulation-nc/official-documents/us-nc-regulation-04-ncac-24b.pdf",
+      "sha256": "23b1e696c0649d404a8d19c827927dd9261be23465ee8658c61fed7bd5ef7961"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 43,
+    "missing_count": 0,
+    "provision_count": 43,
+    "source_count": 43
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:28:21.810197+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "VUl0IxHu64mSNrpENiw6PH1KYJHCXSfDiKbq9X/GXHZ77Clu3NDKTJbNVKtp1K+9Df7WAMtIt2wMvc0Kg3CRAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-nc"
+}

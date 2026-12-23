@@ -1,0 +1,34 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-regulation-mt
+documents:
+- source_id: us-mt-regulation-proposals-24-40-414
+  jurisdiction: us-mt
+  document_class: regulation
+  title: Montana Department of Labor and Industry, proposal notice for ARM 24.40.414
+  source_url: https://dli.mt.gov/_docs/rules/24-40-414pro-arm.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mt/regulation/proposals/24-40-414
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Labor and Industry
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-mt-regulation-title-24-chapter-24-40-24-40-403
+  jurisdiction: us-mt
+  document_class: regulation
+  title: ARM 24.40.403, Cash value for wage calculation
+  source_url: https://rules.mt.gov/api/policy-library-public/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/35c05488-803c-4b1c-8a94-53aa7a9d9ae4/document/cfa4cca0-be0b-4aa4-8d35-db8288813f41
+  source_as_of: '2026-12-20'
+  expression_date: '2024-07-01'
+  citation_path: us-mt/regulation/title-24/chapter-24-40/24-40-403
+  metadata:
+    primary_source: true
+    source_authority: Montana Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+    cited_url: https://rules.mt.gov/browse/collections/aec52c46-128e-4279-9068-8af5d5432d74/policies/35c05488-803c-4b1c-8a94-53aa7a9d9ae4

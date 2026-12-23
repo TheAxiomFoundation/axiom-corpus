@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wv",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-wv/policy/2026-12-18-hhapi-allstates.json", "sha256": "dbbbf65cd038f46ce5784be422df3fade8d31c05d9968287f8a5d38c3cb2e1dc", "size": 327},
+    {"path": "data/corpus/inventory/us-wv/policy/2026-12-18-hhapi-allstates.json", "sha256": "1b4457bdbad8da3780b2fc0f82b9139317b4ac9dd82c2e67eb7fcd60d7cf4907", "size": 33824},
+    {"path": "data/corpus/provisions/us-wv/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "8a0b44c7ad8cb2cca968686c5b16981248a7d9fb3393f747292e7def54b34226", "size": 94151},
+    {"path": "data/corpus/sources/us-wv/policy/2026-12-18-hhapi-allstates/official-documents/us-wv-policy-cms-medicaid-state-plan-spa-wv-19-0004-approval-document.pdf", "sha256": "e62e2f543ec39c9f164f5270d7aa0df0689b02b7666de86a4ea5c13a0f9031fa", "size": 170692},
+    {"path": "data/corpus/sources/us-wv/policy/2026-12-18-hhapi-allstates/official-documents/us-wv-policy-cms-medicaid-state-plan-spa-wv-22-0007-approval-document.pdf", "sha256": "7499e7af8af810abc942e3d5c7ef0d5366d70d5e4094b4977681d16fb434f6a6", "size": 417711}
+  ]
+}

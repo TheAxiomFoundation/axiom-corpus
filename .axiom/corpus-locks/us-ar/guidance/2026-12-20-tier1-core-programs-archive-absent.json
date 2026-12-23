@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "cb7c62964d106a61d8008ab54b10095ecd848b5ff538e7d0b4a7186c59d51d5a", "size": 345},
+    {"path": "data/corpus/inventory/us-ar/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "5e50d8fe1b4b34674cfed2e1d204dca28e733de0502038bc4c190073d8311366", "size": 5159},
+    {"path": "data/corpus/provisions/us-ar/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "795b2c4b0d543f967147532a99538c35f287c66201e2b14af43b074ce42b2c4f", "size": 6599},
+    {"path": "data/corpus/sources/us-ar/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ar-guidance-dfa-individual-income-tax-brackets-2014.pdf", "sha256": "701f7feb10fa519635fb2e150026f28b4f8b9fe855bd4ee4c8ad1b46fdd4c907", "size": 221151}
+  ]
+}

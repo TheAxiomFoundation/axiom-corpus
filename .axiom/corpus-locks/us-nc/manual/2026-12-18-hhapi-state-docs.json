@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/manual/2026-12-18-hhapi-state-docs.json", "sha256": "3d61aedbc115af705c7de0591e7d2ab4bfdb7ffa7783cec9d87eda066ff048d6", "size": 328},
+    {"path": "data/corpus/inventory/us-nc/manual/2026-12-18-hhapi-state-docs.json", "sha256": "28d230545464161edda86baf565c336ea02605cf1adf29f834a2f3e150517b8b", "size": 83752},
+    {"path": "data/corpus/provisions/us-nc/manual/2026-12-18-hhapi-state-docs.jsonl", "sha256": "7cb8971d91bcec0570aebba46483228d1d17e2fa79c8fc23a87c2eb5c7552d72", "size": 316337},
+    {"path": "data/corpus/sources/us-nc/manual/2026-12-18-hhapi-state-docs/official-documents/us-nc-manual-dhhs-work-first-efs-wf-06-2025a2.pdf", "sha256": "0846ccfa9bc6c090f9358920f9f8e57fb6f968ec580ea45a75343bd5b9ad4dc6", "size": 759251}
+  ]
+}

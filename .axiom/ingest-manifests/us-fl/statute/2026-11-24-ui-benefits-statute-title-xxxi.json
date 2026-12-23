@@ -1,0 +1,93 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi.json",
+      "sha256": "bb1f0ee56d65238abdaccf37a255bce8370c66cc173631cd192d7981b24a8241"
+    },
+    {
+      "path": "data/corpus/inventory/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi.json",
+      "sha256": "10b8a89e8c3592e88366c86fc946f0a33942b5b5bb2d054d2f39d38c3a180737"
+    },
+    {
+      "path": "data/corpus/provisions/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi.jsonl",
+      "sha256": "eaa4903f05b9d0f120e528ead84700144eef800f0526c548ae3247943d0ca94e"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0435/0435.html",
+      "sha256": "407a576d5352b54c6f0c8573aa3e282eaa5ffa01d56e44d1803a2c61571a7165"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0440/0440.html",
+      "sha256": "481704aadb85fe079d7f6a7715f6577464a789961592f904eda8c5b9a0cdc4e4"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0441/0441.html",
+      "sha256": "497831328a450063f13aa9562603199390e346128b2829e1d0efbc0a71e0c4d2"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0443/0443.html",
+      "sha256": "a27602c4d66210956c120ddc7477b69a4bc76e8d6581cb9cfcbfb094af9ee35c"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0445/0445.html",
+      "sha256": "848d095229388da125f025a633fe1aedb4a06dada302a34eba423e03f537717d"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0446/0446.html",
+      "sha256": "421f4588c28a0b0c7023654940d657df4451ef28c0e45668b4281f8eedf1ef23"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0447/0447.html",
+      "sha256": "a9b83ae586502c98ef0f6c5e22d8acb31bdf464db66c28bbe0f2ae11f84f4bd5"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0448/0448.html",
+      "sha256": "268961be91725649805ac93135a1337279311dad0ac8c8fc005679bdde0831d6"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0450/0450.html",
+      "sha256": "1aff7992eb341205c5d60b49357ae0b5f66be693e2302e53a85381fb3b37bd73"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0451/0451.html",
+      "sha256": "5cc00091fe4717d35cd4110057a6a2ccf9dac3005ba313b93387cce5db6715ae"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-chapter-html/0400-0499/0452/0452.html",
+      "sha256": "a89dc8e0ea0a42179d0b696957c67b12ba760a91eef7fda8c70e50d38a28c586"
+    },
+    {
+      "path": "data/corpus/sources/us-fl/statute/2026-11-24-ui-benefits-statute-title-xxxi/florida-statutes-title-index-html/title-XXXI.html",
+      "sha256": "636f576df7130a9f392577493faaa1f902cb17bd52cc84b4a5dafd58818be1e8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0870a9100cd3a663f07cad57387635f2ff061d60",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 341,
+    "missing_count": 0,
+    "provision_count": 341,
+    "source_count": 341
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:09:48.616516+00:00",
+  "jurisdiction": "us-fl",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "4cYot4zH27+dYOq0wLXXKKQZiBLXfhuMGcl12fR1gnBz7HrK/cocMJ70AnR93FyZIpAZaoNipxUtgDbvOZ+bDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-title-xxxi"
+}

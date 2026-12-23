@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mt/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "80c52e80a036ca9e8debad9f32eed9f8895fa4a484fdecd005e9e5cc4c34ba65"
+    },
+    {
+      "path": "data/corpus/inventory/us-mt/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "d875006f5ac98fd3ff8cf4a54ca167e51b851ad00ff01297a771af1f3d110d27"
+    },
+    {
+      "path": "data/corpus/provisions/us-mt/form/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "0f7579d7c6da347a042879c6e396839d3e7a715dfd0afe46a8cc52a81af85f1f"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-form-mtdor-ty2021-form-2441-m.pdf",
+      "sha256": "af75c546735635e9d6a887ff9de1ca7205384f6a4ff08c28da1464c0955eb79a"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-form-mtdor-ty2022-form-mptr.pdf",
+      "sha256": "68ddcd025937ae5f64768ee390c75b3be3b26d3f2d4c7194889d07859f9ef86c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-mt-tier1-core-programs-archive-absent-form-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-21T00:19:10.768998+00:00",
+  "jurisdiction": "us-mt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "PV/ppFLlYPvw7XrqtrKcmmn05VRBfXLJUW34P82UZMq0A2jvD56q53M0ZVPWcNcGRSkQxESNz0tkUAjeB9EtBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

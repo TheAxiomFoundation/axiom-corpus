@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "1ded27839d31ac3cf0ec751efdb5bc58f159144a03558c0c730834ce0153e7ec"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "c384cbdbd7a64de3987a0b6a1975f97ec06beb8d72ec7f8aec93f0b93d5eea87"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/guidance/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "e0ecc9ea6434a12fcbf039018e9ad66aab25f15c46ef276131f22ee87717440f"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-pa-guidance-governor-universal-free-breakfast-announcement-2022-09-09.html",
+      "sha256": "035d5db3b22c7b884721fbcc096fe5d26487c7ddcea9b6e5f92416693f62026d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-pa-hhapi-final-gaps-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T04:55:48.701202+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "oWav2J/RNpKa7gJWDG8f3n9oJoWH8AspkxJvTdKNzwI0fMCCbrIctqUUV+1/TH4K2YQflpETrd7D8ZhiFy9xAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mn/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "c38e4e77fcbb526ad74edac39b215bbf262552c6fed6807c490b6a7e0c7b029e"
+    },
+    {
+      "path": "data/corpus/inventory/us-mn/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "b97e017729d9b02f4b7682b4674001071bc186d33a3d2ea006c40db7f5e47bca"
+    },
+    {
+      "path": "data/corpus/provisions/us-mn/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "568f56617bce0be20ff8882ff0d40062250515215620b77a4c3633e98d7f6804"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/policy/2026-12-18-hhapi-allstates/official-documents/us-mn-policy-cms-medicaid-state-plan-spa-mn-22-0008-approval-document.pdf",
+      "sha256": "81c94de1320474a9ea52be91a3a089c51e235a7a79f44bab1dbe754ea6ae96f1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-mn-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:27:45.169243+00:00",
+  "jurisdiction": "us-mn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "kCDRXPFUb0HzpuNIe4E72KoEzMPrJZJ6141eFZl2PkNKSdKwJtxtGxPolb+8wKHvUHnpHJZDO1inVWt+5+asBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

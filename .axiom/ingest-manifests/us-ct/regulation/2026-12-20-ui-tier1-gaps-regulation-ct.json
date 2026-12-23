@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ct/regulation/2026-12-20-ui-tier1-gaps-regulation-ct.json",
+      "sha256": "64f6ad447cccc98badd1753277e2d41e39d1043bfbc7ca29b545f315c1084ddb"
+    },
+    {
+      "path": "data/corpus/inventory/us-ct/regulation/2026-12-20-ui-tier1-gaps-regulation-ct.json",
+      "sha256": "5b2a7e303be0d42a1a1b2881340bbb04c40032da1b6e7204679dc907bdadcc49"
+    },
+    {
+      "path": "data/corpus/provisions/us-ct/regulation/2026-12-20-ui-tier1-gaps-regulation-ct.jsonl",
+      "sha256": "820387ba1d1e14bc06c9284686a3ff0d69117cc452ef3debe9d04c22421b8db2"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/regulation/2026-12-20-ui-tier1-gaps-regulation-ct/official-documents/us-ct-regulation-rcsa-31-222-15.pdf",
+      "sha256": "1a8ee74b44a1dfd13a646696293634141f33a60e6b261bd25c41e8407ea438be"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:53:40.285808+00:00",
+  "jurisdiction": "us-ct",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ygwKHQ3TJbbGN51CIRSR+g6WqcYm3PbixsUMQPOB6bzfKFj5mTc/Nm2FLChfnqZYikX3xOCrnotS6JU9pSgjCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-ct"
+}

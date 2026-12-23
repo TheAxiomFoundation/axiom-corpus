@@ -1,0 +1,93 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-ca
+documents:
+- source_id: us-ca-guidance-edd-miscellaneous-mi-15
+  jurisdiction: us-ca
+  document_class: guidance
+  title: EDD Benefit Determination Guide MI 15
+  source_url: https://edd.ca.gov/en/UIBDG/Miscellaneous_MI_15
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ca/guidance/edd/miscellaneous-mi-15
+  metadata:
+    primary_source: true
+    source_authority: California Employment Development Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ca-guidance-edd-miscellaneous-mi-20
+  jurisdiction: us-ca
+  document_class: guidance
+  title: EDD Benefit Determination Guide MI 20
+  source_url: https://edd.ca.gov/en/UIBDG/Miscellaneous_MI_20
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ca/guidance/edd/miscellaneous-mi-20
+  metadata:
+    primary_source: true
+    source_authority: California Employment Development Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ca-guidance-edd-total-and-partial-unemployment-tpu-5
+  jurisdiction: us-ca
+  document_class: guidance
+  title: EDD Benefit Determination Guide TPU 5
+  source_url: https://edd.ca.gov/en/UIBDG/Total_and_Partial_Unemployment_TPU_5
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ca/guidance/edd/total-and-partial-unemployment-tpu-5
+  metadata:
+    primary_source: true
+    source_authority: California Employment Development Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ca-guidance-edd-de44
+  jurisdiction: us-ca
+  document_class: guidance
+  title: California Employer's Guide (DE 44 Rev. 52, 4-26)
+  source_url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/DE44.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ca/guidance/edd/de44
+  metadata:
+    primary_source: true
+    source_authority: California Employment Development Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-edd-de1101bt5
+  jurisdiction: us-ca
+  document_class: guidance
+  title: EDD Unemployment Insurance Benefit Table (DE 1101BT5)
+  source_url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de1101bt5.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ca/guidance/edd/de1101bt5
+  metadata:
+    primary_source: true
+    source_authority: California Employment Development Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ca-guidance-edd-de2320
+  jurisdiction: us-ca
+  document_class: guidance
+  title: For Your Benefit (DE 2320 Rev. 67, 1-24)
+  source_url: https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de2320.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ca/guidance/edd/de2320
+  metadata:
+    primary_source: true
+    source_authority: California Employment Development Department
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

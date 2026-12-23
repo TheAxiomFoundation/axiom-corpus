@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-oh/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "de2adb4dea77b171f573e71f409e80454281611829cb80a8aa311afdec716b14"
+    },
+    {
+      "path": "data/corpus/inventory/us-oh/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "6ad61ada8f2ddace8cf7c95e9896c29e57775b4a07d177ee9db17c9f42f625de"
+    },
+    {
+      "path": "data/corpus/provisions/us-oh/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "8ef454765711d04a0d525ed927cffa5dcc36a352ebfe6735ace4d2502004ffee"
+    },
+    {
+      "path": "data/corpus/sources/us-oh/statute/2026-12-18-hhapi-allstates/official-documents/us-oh-statute-orc-section-3301.91.html",
+      "sha256": "ced4c03c5c620716b863b2b1ac4cf15e6408f54c8081b2e7b40133866ba88211"
+    },
+    {
+      "path": "data/corpus/sources/us-oh/statute/2026-12-18-hhapi-allstates/official-documents/us-oh-statute-orc-section-3313.819.html",
+      "sha256": "54b9686c146bfdeebede15f202d130cb1f688f1dda821a1d8b5198ffbcf63c3c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-oh-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:31:17.512664+00:00",
+  "jurisdiction": "us-oh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "gUsoRF3NkVVAyj4oc8sCbiRAc05bOlOghiEgXV//IYdyFtyfJ0APk+B1ZjA0U8pLAkntifGhEsoDaGM8lH6lBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

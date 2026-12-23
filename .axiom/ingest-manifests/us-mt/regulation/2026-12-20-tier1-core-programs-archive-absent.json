@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "5233f93e7d00b2217e8f0b18fac6cbe4554e7092fd4995a00b75a75b64e096c4"
+    },
+    {
+      "path": "data/corpus/inventory/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "1721f4ce780fe257abd18ec8d009d865b09ef21fa0c38c7f725dfce7ff94ee2d"
+    },
+    {
+      "path": "data/corpus/provisions/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "ea5bf2589e2e8efc1d8ee9d5d5575952cb33477cc763386594567692e56e6050"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-2-rule-42-15-215-effective-2010-04-30.html",
+      "sha256": "ec232ea9ec62d7e3291daba2b1d42face5d5b84c1bde4e5682793cc1b3ca7d90"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-2-rule-42-15-217-effective-2010-04-30.html",
+      "sha256": "e00c71a5d6aad25b72566a9a95813757274bf2176f9007a0bb22ed2f5877b21e"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-5-rule-42-15-523-effective-2010-04-30.html",
+      "sha256": "0d24cd62a3e127d9637b0421d711985fe07a5cfc3aa426e1c246cef2164579a2"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/regulation/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mt-regulation-title-42-chapter-42-4-subchapter-42-4-5-rule-42-4-502-effective-2017-11-10.html",
+      "sha256": "a67f359201dbadb2f5c1ca7f0959cf71e41cd5c2d1001a880ad501ea01f9b93c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-mt-tier1-core-programs-archive-absent-regulation-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-21T00:19:15.619420+00:00",
+  "jurisdiction": "us-mt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "8rpUuQt7/M5UJbFiOw7zuS4SiJw/vePlhSCNF3u/eSaW6FoB86VmwmfsGlewRY3M9YuwCWjyO5ZY3ZVgM61xBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

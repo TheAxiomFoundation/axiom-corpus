@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "guidance",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "e441a3cf08e6ac4a7cf4c6a16d16c1faacb50b371414a69c779ae06d34cd801b", "size": 327},
+    {"path": "data/corpus/inventory/us-nj/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "a6b07e497c0407501ecb1ed81f46be2cded22ec9fba4ded5c8eabbd11c34684d", "size": 7065},
+    {"path": "data/corpus/provisions/us-nj/guidance/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "a7ee45c825328924a32fea5e9b22b08798384cf25bf11ea85c48729436110253", "size": 13861},
+    {"path": "data/corpus/sources/us-nj/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-nj-guidance-dmahs-medically-needy-fact-sheet.pdf", "sha256": "3effacace9bd2f6aa7db08c55aa027b6dab8c01aa3929625b8fe741d975af784", "size": 41750}
+  ]
+}

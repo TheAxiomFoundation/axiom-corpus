@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "rulemaking",
+  "version": "2026-12-18-hhapi-state-extra",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/rulemaking/2026-12-18-hhapi-state-extra.json", "sha256": "0b6ab2dce534455ad61751009d2f8c93b0e4ae7bf514e0d8555f9f7e7a1f44dd", "size": 330},
+    {"path": "data/corpus/inventory/us-co/rulemaking/2026-12-18-hhapi-state-extra.json", "sha256": "88577952ffe99e93705e5d157c6d2589723aa8e0fce35ece731edac1e0285e4b", "size": 2474},
+    {"path": "data/corpus/provisions/us-co/rulemaking/2026-12-18-hhapi-state-extra.jsonl", "sha256": "f5388bda091943eac474bf34240d8d1ea0ba5d256fe00e3c23082470aee7534d", "size": 5983},
+    {"path": "data/corpus/sources/us-co/rulemaking/2026-12-18-hhapi-state-extra/official-documents/us-co-rulemaking-hcpf-proposed-rule-2022-00181.pdf", "sha256": "a7b6eff49a702a8ffd8eed1f8c9a90a3529d289dab24eb6a6c29ba1c399ad9fb", "size": 136249}
+  ]
+}

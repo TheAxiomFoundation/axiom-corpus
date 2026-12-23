@@ -1,0 +1,24 @@
+# Household-API partner demand gaps (2026-12-18): official documents that the
+# PolicyEngine-US files behind the axiom-api encoding queue (2026-11-10) cite and
+# that the corpus did not hold. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-partner-gaps
+# expression_date is the CMS approval date printed on the SPA submission summary.
+documents:
+- source_id: us-ca-cms-medicaid-state-plan-spa-ca-22-0030-approval-document
+  jurisdiction: us-ca
+  document_class: policy
+  title: 'California Medicaid SPA CA-22-0030: Approval Document'
+  source_url: https://www.medicaid.gov/medicaid/spa/downloads/CA-22-0030.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2022-05-25'
+  citation_path: us-ca/policy/cms/medicaid-state-plan/spa/ca-22-0030/approval-document
+  extraction:
+    force_ocr: true
+  metadata:
+    primary_source: true
+    source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
+    program: MEDICAID
+    source_discovery_group: cms-medicaid-state-plan-spa
+    discovered_via: policyengine-us 6eac550480 gov/hhs/medicaid reference; axiom-api encoding queue packages medi-cal-magi,
+      medicaid-eligibility

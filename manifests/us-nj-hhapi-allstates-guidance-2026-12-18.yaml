@@ -1,0 +1,54 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nj-guidance-njda-fy26-public-school-rates
+  jurisdiction: us-nj
+  document_class: guidance
+  title: 'New Jersey Department of Agriculture: FY26 Public School Rates.pdf'
+  source_url: https://www.nj.gov/agriculture/divisions/fn/pdf/FY26%20Public%20School%20Rates.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/guidance/njda/fy26-public-school-rates
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Department of Agriculture
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-guidance-njda-form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027
+  jurisdiction: us-nj
+  document_class: guidance
+  title: 'New Jersey Department of Agriculture: Form 427 Federal and State Income Eligibility Guidelines SY 2026-2027.pdf'
+  source_url: https://www.nj.gov/agriculture/divisions/fn/pdf/Form%20427%20Federal%20and%20State%20Income%20Eligibility%20Guidelines%20SY%202026-2027.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/guidance/njda/form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Department of Agriculture
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nj-guidance-njda-fy27-public-school-rates
+  jurisdiction: us-nj
+  document_class: guidance
+  title: 'New Jersey Department of Agriculture: FY27 Public School Rates.pdf'
+  source_url: https://www.nj.gov/agriculture/documents/forms/FY27%20Public%20School%20Rates.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nj/guidance/njda/fy27-public-school-rates
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Department of Agriculture
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

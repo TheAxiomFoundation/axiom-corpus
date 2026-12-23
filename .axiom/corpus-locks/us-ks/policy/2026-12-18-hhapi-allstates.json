@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ks",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ks/policy/2026-12-18-hhapi-allstates.json", "sha256": "a638fe1abad2e7f91a65e9127501e0a484c73fe20372763a1cefdf341a69a1c0", "size": 330},
+    {"path": "data/corpus/inventory/us-ks/policy/2026-12-18-hhapi-allstates.json", "sha256": "17c42cd90ff8fdfe2a70b5438beb03708f0676237cfd535c1da9e31070b11ce4", "size": 143966},
+    {"path": "data/corpus/provisions/us-ks/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "0739c64c20b794efa8cc34a606cd38f2d0a6e404b790d81aa1993c7a47e7778b", "size": 393599},
+    {"path": "data/corpus/sources/us-ks/policy/2026-12-18-hhapi-allstates/official-documents/us-ks-policy-cms-medicaid-state-plan-spa-ks-22-0015-approval-document.pdf", "sha256": "22ba1406d55f13c029916e24b056e1a56bfef8eb6785d4249fdae4be895e12d7", "size": 407641},
+    {"path": "data/corpus/sources/us-ks/policy/2026-12-18-hhapi-allstates/official-documents/us-ks-policy-cms-medicaid-state-plan-spa-ks-22-0016-approval-document.pdf", "sha256": "106cdbf2d6658df12de6e26dde583f8dfb30157c8a37f30bd78db24fa75297e6", "size": 3979806},
+    {"path": "data/corpus/sources/us-ks/policy/2026-12-18-hhapi-allstates/official-documents/us-ks-policy-cms-medicaid-state-plan-spa-ks-25-0019-approval-document.pdf", "sha256": "b1415e4b0808febe21266060cbdc1ce752fe1e9b9cfa5f978b68259c36495cbf", "size": 815685}
+  ]
+}

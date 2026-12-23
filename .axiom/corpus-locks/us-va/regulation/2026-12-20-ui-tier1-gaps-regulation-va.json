@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-va",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/regulation/2026-12-20-ui-tier1-gaps-regulation-va.json", "sha256": "90d36f9eada268f1c631e02e862dd3da8f37c3e31fc61cace5c3af06bc6488fa", "size": 340},
+    {"path": "data/corpus/inventory/us-va/regulation/2026-12-20-ui-tier1-gaps-regulation-va.json", "sha256": "e5ae729e71e7f3a724739d088d9ed0d4e9996d4d9ec097724b3f92d443eb2caf", "size": 2328},
+    {"path": "data/corpus/provisions/us-va/regulation/2026-12-20-ui-tier1-gaps-regulation-va.jsonl", "sha256": "2efee565b62e4b85aec017b2e44affa2a9d7b934436641ebbf09e4de16c475c6", "size": 13960},
+    {"path": "data/corpus/sources/us-va/regulation/2026-12-20-ui-tier1-gaps-regulation-va/official-documents/us-va-regulation-title-16-agency-5-chapter-10-section-10.html", "sha256": "0f957e5e5a9a83c85a44c0adffc5360e803f888fb8a843216464e0a6e9954a43", "size": 52347}
+  ]
+}

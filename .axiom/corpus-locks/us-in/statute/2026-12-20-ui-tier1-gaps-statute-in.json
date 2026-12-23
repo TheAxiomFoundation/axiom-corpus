@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-in",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-in",
+  "files": [
+    {"path": "data/corpus/coverage/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in.json", "sha256": "f70d012b69f859f9fd00dc164d93b74b6270b844723cf5d105151d363b1ebf3d", "size": 337},
+    {"path": "data/corpus/inventory/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in.json", "sha256": "dd43b32bcfe190e8386d003468088c51b5f85a0f90aacf888650eb5b404e0062", "size": 34030},
+    {"path": "data/corpus/provisions/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in.jsonl", "sha256": "91265ee85924e3f41a47c416e69a6e1e88b34c69225f6378cd4deacd832541f1", "size": 101989},
+    {"path": "data/corpus/sources/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in/official-documents/us-in-statute-session-laws-2015-hea-1186.pdf", "sha256": "bee46a2c6e61b6a8413371b9fc56ff910a4a47dd50e9d161b5a3887c41106453", "size": 345590},
+    {"path": "data/corpus/sources/us-in/statute/2026-12-20-ui-tier1-gaps-statute-in/official-documents/us-in-statute-session-laws-2023-hea-1451.pdf", "sha256": "9b87ce3ac753ffd5113a3e1a8055bc4decf7e603b0a9a072f9514c261f015448", "size": 134308}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-id",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-id",
+  "files": [
+    {"path": "data/corpus/coverage/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id.json", "sha256": "1348b9d8e3232a1d1425aa56d4e41c6c4b03d31e75bb1667377da8fb63a733ef", "size": 336},
+    {"path": "data/corpus/inventory/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id.json", "sha256": "5e677e88b7a61377a982111a958a48b437573eac921428c83afdcd7d86429338", "size": 4360},
+    {"path": "data/corpus/provisions/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id.jsonl", "sha256": "788831cc6a87888639d758b726b89a80fe7b607cc5342d121556072c9767e522", "size": 7822},
+    {"path": "data/corpus/sources/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id/official-documents/us-id-guidance-idol-ao-648-min-wba-memo-final.pdf", "sha256": "75d98ff79dde4dfd739ea46d4cdb99bd76d7513620df25ebf2e41d877bf85823", "size": 101347},
+    {"path": "data/corpus/sources/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id/official-documents/us-id-guidance-idol-ao-674.pdf", "sha256": "6d31d28621c82506fc629543fbee124aa251856d921c7884baf21386815192a7", "size": 145888}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-statute-sc-consolidated",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/statute/2026-12-20-ui-statute-sc-consolidated.json", "sha256": "f5a1e37dfcb6dcdcc1d36441b7fb17ee663bfd755ee9e0ab25f17b62965f0352", "size": 342},
+    {"path": "data/corpus/inventory/us-sc/statute/2026-12-20-ui-statute-sc-consolidated.json", "sha256": "75d118059abeec63bba818d9d26047c759a759e7ca2f07ec027b324b51815326", "size": 99785},
+    {"path": "data/corpus/provisions/us-sc/statute/2026-12-20-ui-statute-sc-consolidated.jsonl", "sha256": "cbea3ac6bd7defb5f5bb8f28091857e2c183509fdd6f3eb4d0ebeaad6c9f8301", "size": 355791},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-statute-sc-consolidated/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-27/south-carolina-code-html/statmast.html", "sha256": "713db7e4eecd4f1cc750e1f295f739831eee2efa7f6cabcbead6e71a1053d992", "size": 28131},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-statute-sc-consolidated/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-27/south-carolina-code-html/title-41.html", "sha256": "c1c4cba88101b175d2e306d619d03f48e539f296daa47f9200b2887527d85e61", "size": 24461},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-statute-sc-consolidated/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-27/south-carolina-code-html/title-41/chapter-27.html", "sha256": "b9c53c42b0ea620d6a5c7c1d09f35fc64d46962f2603e5519547c3b2dd511577", "size": 134086},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-statute-sc-consolidated/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/statmast.html", "sha256": "b0cbb5d067484f10e0f017ffb6efb798d576dfd17358791d4239e208e646f682", "size": 28131},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-statute-sc-consolidated/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/title-41.html", "sha256": "c1c4cba88101b175d2e306d619d03f48e539f296daa47f9200b2887527d85e61", "size": 24461},
+    {"path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-statute-sc-consolidated/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-35/south-carolina-code-html/title-41/chapter-35.html", "sha256": "221e6f375361bda1bc738eed331ac9bff01adec0d4cd977a84e20110bd452a03", "size": 131816}
+  ]
+}

@@ -1,0 +1,20 @@
+# Tier 1 documents of the core programs that the corpus did not hold (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs
+documents:
+- source_id: us-guidance-doe-home-energy-rebates-program-requirements-2024-12
+  jurisdiction: us
+  document_class: guidance
+  title: Home Energy Rebates Program Requirements and Application Instructions (U.S. Department of Energy, December 2024)
+  source_url: https://www.energy.gov/sites/default/files/2024-12/program-requirements-and-application-instructions_121624.pdf.pdf
+  source_format: pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2024-12-16'
+  citation_path: us/guidance/doe/home-energy-rebates-program-requirements-2024-12
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: U.S. Department of Energy, Office of State and Community Energy Programs
+    source_family: tier1-core-programs
+    discovered_via: housing assistance program bundle, PolicyEngine-US reference (area median income definition)
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md

@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi.json",
+      "sha256": "17680217a12530bd6456bf9dd34a2ce416e98e74bb8d05a1562706f13d4886eb"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi.json",
+      "sha256": "35ec799e2329dea17d975bec6092a73c690a19fa1b0eb6bf8c5a65ede16e3fac"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi.jsonl",
+      "sha256": "ccb4e9d795713ed2418bea1bf239c83b95a895eb8c2e538a317321f547fe65e2"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi/official-documents/us-wi-guidance-dwd-payments.html",
+      "sha256": "b318a4ae5bf97a5c42310b82aefdc61fc7f75d225509f88b614d1088cfb95945"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi/official-documents/us-wi-guidance-dwd-ucb201print.pdf",
+      "sha256": "f0003e6c5636468c8d0689252b640945d3c465af6244005293dcf9b37ac20e23"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi/official-documents/us-wi-guidance-dwd-wbrchart.pdf",
+      "sha256": "23225789c2b571dd3a8a3f3d2b4b8d85a69803e4a90d3d3be1743c0a320f61c4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 120,
+    "missing_count": 0,
+    "provision_count": 120,
+    "source_count": 120
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:57:54.112819+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "mmRABF6sOKqY5Q2Yon7wKWGRIyDvUNQdLDyzNR8v+5t4dE1KBiKPlmaY1GzknA6rWq2w/OVJ2c9pf2Kmn6jSDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-wi"
+}

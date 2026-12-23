@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/statute/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "e1655bdf27226e480a109d8734d8854a17cf1316059f675b59df4bf7de6b43ce"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/statute/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "6b2a7974eaf1b84fcbefe60166704e9a6f359193242fdf273e85f0550243c580"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/statute/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "b423ffd753c708a39fb4fa88701577440797cb5523d4c121843c106155d30fcd"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ca-statute-bills-2017-18-ab-99.html",
+      "sha256": "91df5514fb29282f74b2c40190b788c70df9e004934bc37761be84a97e846c5d"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ca-statute-bills-2019-20-sb-80.html",
+      "sha256": "63aa65fa94bf555ed149596f45f67c19df860bd75c478622e1b74a0f1ec77274"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ca-statute-bills-2021-22-ab-135.html",
+      "sha256": "00a2d2d69a9c5fa43241325ed65786f891e5e825cf0bdbce2627c867348fc6ba"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6f88851c425378164f823e9f468068443297af36",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-ca-tier1-core-programs-archive-outreach-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 278,
+    "missing_count": 0,
+    "provision_count": 278,
+    "source_count": 278
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T23:25:38.613012+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "8zP/hQT2llGLMdyWqmkDUMxrAvQ4PUiyDZaYQiWQPGACwcexH/1DHyMFyej9x6oEo9Vc/yqf4plTIiV3fuerAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

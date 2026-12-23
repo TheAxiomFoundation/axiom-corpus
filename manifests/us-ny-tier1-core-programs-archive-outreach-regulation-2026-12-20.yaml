@@ -1,0 +1,63 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-ny-regulation-18-nycrr-404
+  jurisdiction: us-ny
+  document_class: regulation
+  title: 18 NYCRR Part 404, Eligibility for child care services (OCFS publication)
+  source_url: https://ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
+  download_url: https://web.archive.org/web/20240522174247id_/https://ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
+  source_format: pdf
+  source_as_of: '2024-05-22'
+  expression_date: '2024-05-22'
+  citation_path: us-ny/regulation/18-nycrr/404
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Children and Family Services (OCFS)
+    program: CCDF
+    document_subtype: regulation_part
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240522174247/https://ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
+    archive_timestamp: '20240522174247'
+    archive_payload_sha1_base32: L6KF7IDFISYIHZLUTKVGUB23GQYR4EWA
+    archive_payload_sha256: f3cc17488879521144824f0de28fa441d0ab2def864e5972518174ef631950d5
+    archive_payload_content_encoding: none
+    source_access_note: ocfs.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://ocfs.ny.gov/programs/childcare/regulations/404-Eligibility.pdf
+- source_id: us-ny-regulation-18-nycrr-415
+  jurisdiction: us-ny
+  document_class: regulation
+  title: 18 NYCRR Part 415, Child care services (OCFS publication)
+  source_url: https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
+  download_url: https://web.archive.org/web/20240522174244id_/https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
+  source_format: pdf
+  source_as_of: '2024-05-22'
+  expression_date: '2024-05-22'
+  citation_path: us-ny/regulation/18-nycrr/415
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Children and Family Services (OCFS)
+    program: CCDF
+    document_subtype: regulation_part
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240522174244/https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf
+    archive_timestamp: '20240522174244'
+    archive_payload_sha1_base32: 4KQKPD6HU7Y2QFL3VAGCOVBFYRZ6HSMI
+    archive_payload_sha256: 4e4211b5c3042e441f7753c89694d08c0899525a4e87a644e09295670b51814c
+    archive_payload_content_encoding: none
+    source_access_note: ocfs.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://ocfs.ny.gov/programs/childcare/regulations/415-Child-Care-Services.pdf

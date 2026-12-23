@@ -88,8 +88,16 @@ exclusions:
   # U.S.C. 1397aa-1397mm). It leaves Tier 1 with this reason and stays in the
   # full bundle. Delete the line to count those sections in Tier 1 again.
   plan_sections: "Plan-only: definitions or household inputs from another program; not cited by the reference model; counted in the full bundle (Tier 2)"
+# Tax forms in Tier 1 (Pavel's decision, 2026-12-20, option B): only the
+# current editions. A form edition (a path under form/) of a tax year before
+# the as-of year's last form_tax_years years is excluded with the back_year
+# reason. Like any back_year exclusion it also leaves the full tier, unless the
+# program's manifests bring it in (the state form manifests do). With as_of
+# 2026 and 2, the tax years 2025 and 2026 stay. An undated form page is the
+# current edition.
+form_tax_years: 2
 secondary_hosts: "(?i)snapscreener|docs\\.google\\.com|benefitswiki|website-files\\.com|policyengine\\.org|github\\.com|state[-_ ]?options|ballotpedia|frac\\.org|liheapch\\.acf\\.gov|cbo\\.gov/publication|taxfoundation|taxpolicycenter|wikipedia|investopedia|nolo\\.com|smartasset|kff\\.org|cbpp\\.org"
-data_series_hosts: "(?i)snapqcdata\\.net|data\\.census\\.gov|data\\.bls\\.gov|fred\\.stlouisfed|cbo\\.gov/data|ers\\.usda\\.gov/data-products|ssa\\.gov/oact/cola|bls\\.gov/cpi"
+data_series_hosts: "(?i)snapqcdata\\.net|headstart\\.gov/program-data/|huduser\\.gov/portal/datasets/(fmr|il)\\.html|data\\.census\\.gov|data\\.bls\\.gov|fred\\.stlouisfed|cbo\\.gov/data|ers\\.usda\\.gov/data-products|ssa\\.gov/oact/cola|bls\\.gov/cpi"
 # Hosts of federal publishers: a page there is federal, whichever state's
 # PolicyEngine folder cites it.
 federal_hosts: "(?i)(^|\\.)(usda|hhs|acf\\.hhs|cms|ssa|irs|treasury|dol|ed|congress|govinfo|ecfr|federalregister|uscode\\.house|medicaid|medicare|healthcare|fns|fna)\\.gov$|law\\.cornell\\.edu$|fns-prod\\.azureedge\\.(us|net)$"
@@ -101,6 +109,11 @@ state_hosts:
   azsos.gov: az
   azahcccs.gov: az
   mass.gov: ma
+  # Public housing agencies the reference model takes payment standards or
+  # utility allowances from.
+  housingforhouston.com: tx
+  tha.gov: ks
+  wichita.gov: ks
 # Federal documents about one state: the state is the named group.
 state_url_patterns:
   - "/(?P<state>[a-z]{2})-abawd-response"
@@ -113,6 +126,16 @@ host_aliases:
 # What the ingestion waves decided for documents the bundles name by an
 # address or by a path they moved (scripts/apply_wave_decisions.py).
 joins: manifests/program-bundles/joins.yaml
+
+# Addresses, container paths and moved paths the Tier 1 completion of the
+# core programs (2026-12-20) resolved by hand, with the reason for each group:
+# same fields as the joins file, plus container_sections. Read after the joins.
+addresses: manifests/program-bundles/addresses.yaml
+
+# A reference's units inside the document it joins (a session-law section, a
+# manual block, a page of a PDF whose page units skip blank pages), resolved
+# by hand. Read after the addresses.
+reference_units_file: manifests/program-bundles/reference-units.yaml
 
 same_document:
   "https://www.congress.gov/119/bills/hr1/BILLS-119hr1enr.pdf": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf"
@@ -416,3 +439,33 @@ programs:
     parts: *tax_parts
     part_rules: *tax_part_rules
     comparison: {repo: TheAxiomFoundation/axiom-oracles, suite: "{st}-ctc-ecps"}
+
+  # Head Start: federal only. The reference model cites 45 CFR 1302.12 and
+  # 1305.2, Head Start policy memos and the federal poverty guidelines; it has
+  # no state Head Start folder (a grantee follows federal rules), so every
+  # state layer is empty and the federal layer is the program.
+  head_start:
+    title: Head Start
+    plan_programs: [head_start]
+    policyengine_folders: [gov/hhs/head_start, gov/hhs/fpg]
+    federal_manifests: "^us-(head-start|ohs|hhs-poverty)"
+    state_manifests: "head-start"
+    state_documents: "(?i)head start"
+    parts: *benefit_parts
+    part_rules: *benefit_part_rules
+
+  # Housing assistance: the HUD tenant-based and public housing rules the
+  # reference model computes (24 CFR 5 subpart F income and rent, 24 CFR 982
+  # vouchers, 42 U.S.C. 1437a), HUD notices and income limits, and the payment
+  # standards and utility allowances of the public housing agencies it models.
+  # The model has no gov/states folder for it: a local agency's schedule lands
+  # in its state's layer by its host.
+  housing_assistance:
+    title: Housing assistance
+    plan_programs: [housing_assistance]
+    policyengine_folders: [gov/hud]
+    federal_manifests: "^us-(hud|housing)"
+    state_manifests: "housing-choice|section-8|public-housing|hcv"
+    state_documents: "(?i)housing choice voucher|section 8|public housing"
+    parts: *benefit_parts
+    part_rules: *benefit_part_rules

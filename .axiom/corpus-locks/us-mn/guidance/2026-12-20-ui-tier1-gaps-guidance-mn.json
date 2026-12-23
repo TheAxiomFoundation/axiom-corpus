@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mn",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-mn",
+  "files": [
+    {"path": "data/corpus/coverage/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn.json", "sha256": "a9a4d5b3b43c8e7913756c8e8f35f9bdd08575a7e65f1555397bbf2b32bea60c", "size": 336},
+    {"path": "data/corpus/inventory/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn.json", "sha256": "40ada36c93f41642fb08fbc20552ae650e1da36c7b0de99fbc712ec5e0e272a0", "size": 8506},
+    {"path": "data/corpus/provisions/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn.jsonl", "sha256": "fc193b188273c6582b72b7ad156812c31a491ab56d9a4e6c3755d67a17658883", "size": 18274},
+    {"path": "data/corpus/sources/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn/official-documents/us-mn-guidance-deed-first-payment.html", "sha256": "03ef1a19bf7ce58d4803a3fbdb4880c4d25d2fc83219576187397be03ef1aa7a", "size": 90200},
+    {"path": "data/corpus/sources/us-mn/guidance/2026-12-20-ui-tier1-gaps-guidance-mn/official-documents/us-mn-guidance-deed-paid-leave-small-employer-premium-rate-designation-acc-tcm1045-716947.pdf", "sha256": "9ce78fb16796c38deee190ad3dce744458dcf71f5270c9c3b799ad5c4f93c279", "size": 246894}
+  ]
+}

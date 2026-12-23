@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/policy/2026-12-18-hhapi-partner-gaps.json",
+      "sha256": "49b756054b31d1ca57d9c967f9615c465af18516f242680c259debe1e99c7dfb"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/policy/2026-12-18-hhapi-partner-gaps.json",
+      "sha256": "906a5835441d5e3dd18322f9730e0912344a2401d5dc843cd8aebf4b2613f77e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/policy/2026-12-18-hhapi-partner-gaps.jsonl",
+      "sha256": "21dcdde860d93cc04b7c2ec1a07a99cba50c7f0952c22f4494a0157117361827"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/policy/2026-12-18-hhapi-partner-gaps/official-documents/us-ma-cms-medicaid-state-plan-spa-ma-22-0014-approval-document.pdf",
+      "sha256": "11a2a1eab9e7253b743bc0fbc4a5b5e68c0b2c5b37fbeed1fc33d85c11c0967f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e4898c685c3290577914ebc3e62f02d1ba02ed48",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-partner-gaps --manifest manifests/us-ma-hhapi-partner-gaps-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T17:43:45.375425+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+T+N2nRcNdcto0AKc23W4RyMnquTnRM4RrexjfUfY4qpNTay4oZHD0y2A1ctWxwXPcQck7w+qneEYYXcePHODw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-partner-gaps"
+}

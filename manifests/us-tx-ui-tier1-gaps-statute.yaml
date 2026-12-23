@@ -1,0 +1,17 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-tx
+documents:
+- source_id: us-tx-statute-session-laws-84r-hb-931
+  jurisdiction: us-tx
+  document_class: statute
+  title: H.B. 931, 84th Leg., R.S. (2015) (Texas), enrolled
+  source_url: https://capitol.texas.gov/tlodocs/84R/billtext/html/HB00931F.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2015-01-01'
+  citation_path: us-tx/statute/session-laws/84r/hb-931
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

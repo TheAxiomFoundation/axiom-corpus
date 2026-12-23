@@ -1,0 +1,20 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-guidance-usda-fns-csfp-factsheet
+  jurisdiction: us
+  document_class: guidance
+  title: CSFP program fact sheet
+  source_url: https://www.fna.usda.gov/csfp/factsheet
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/usda/fns/csfp-factsheet
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://fns-prod.azureedge.us/sites/default/files/resource-files/csfp-program-fact-sheet-2019.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

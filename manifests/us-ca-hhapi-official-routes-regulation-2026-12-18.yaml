@@ -1,0 +1,133 @@
+# Household-API partner demand gaps: CCR sections from the OAL-designated free public copy (govt.westlaw.com/calregs), replacing Cornell copies. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-official-routes
+documents:
+- source_id: ca-ccr-22-50420
+  jurisdiction: us-ca
+  document_class: regulation
+  citation_path: us-ca/regulation/22-ccr/50420
+  title: 22 CCR § 50420. Property Limit.
+  source_url: https://govt.westlaw.com/calregs/Document/I46E830AA5B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default)
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  request:
+    fresh_session: true
+    cookies:
+      bhCookieSess: '1'
+      bhCookiePerm: '1'
+    browser_impersonation: true
+  extraction:
+    html_content_selector: '#co_document'
+    html_text_selector: h1, h2, h3, .co_headtext, .co_paragraph, p, li, table
+  metadata:
+    primary_source: true
+    source_authority: California Office of Administrative Law
+    official_publisher: California Office of Administrative Law (CCR via govt.westlaw.com)
+    document_subtype: administrative_code_section
+    source_family: hhapi-partner-gaps
+    cited_url: law.cornell.edu/regulations/california/22-ccr-50420
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: ca-ccr-22-50511
+  jurisdiction: us-ca
+  document_class: regulation
+  citation_path: us-ca/regulation/22-ccr/50511
+  title: 22 CCR § 50511. Value of Income in Kind.
+  source_url: https://govt.westlaw.com/calregs/Document/I491857135B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default)
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  request:
+    fresh_session: true
+    cookies:
+      bhCookieSess: '1'
+      bhCookiePerm: '1'
+    browser_impersonation: true
+  extraction:
+    html_content_selector: '#co_document'
+    html_text_selector: h1, h2, h3, .co_headtext, .co_paragraph, p, li, table
+  metadata:
+    primary_source: true
+    source_authority: California Office of Administrative Law
+    official_publisher: California Office of Administrative Law (CCR via govt.westlaw.com)
+    document_subtype: administrative_code_section
+    source_family: hhapi-partner-gaps
+    cited_url: law.cornell.edu/regulations/california/22-ccr-50511
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: ca-ccr-22-50555.2
+  jurisdiction: us-ca
+  document_class: regulation
+  citation_path: us-ca/regulation/22-ccr/50555.2
+  title: 22 CCR § 50555.2. Health Insurance Premiums.
+  source_url: https://govt.westlaw.com/calregs/Document/I4A5C48C75B6111EC9451000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default)
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  request:
+    fresh_session: true
+    cookies:
+      bhCookieSess: '1'
+      bhCookiePerm: '1'
+    browser_impersonation: true
+  extraction:
+    html_content_selector: '#co_document'
+    html_text_selector: h1, h2, h3, .co_headtext, .co_paragraph, p, li, table
+  metadata:
+    primary_source: true
+    source_authority: California Office of Administrative Law
+    official_publisher: California Office of Administrative Law (CCR via govt.westlaw.com)
+    document_subtype: administrative_code_section
+    source_family: hhapi-partner-gaps
+    cited_url: law.cornell.edu/regulations/california/22-ccr-50555.2
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: ca-ccr-10-2699.200
+  jurisdiction: us-ca
+  document_class: regulation
+  citation_path: us-ca/regulation/10-ccr/2699.200
+  title: 10 CCR § 2699.200. Basis of Eligibility.
+  source_url: https://govt.westlaw.com/calregs/Document/IEC9BE2315C2F11EC9C68000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default)
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  request:
+    fresh_session: true
+    cookies:
+      bhCookieSess: '1'
+      bhCookiePerm: '1'
+    browser_impersonation: true
+  extraction:
+    html_content_selector: '#co_document'
+    html_text_selector: h1, h2, h3, .co_headtext, .co_paragraph, p, li, table
+  metadata:
+    primary_source: true
+    source_authority: California Office of Administrative Law
+    official_publisher: California Office of Administrative Law (CCR via govt.westlaw.com)
+    document_subtype: administrative_code_section
+    source_family: hhapi-partner-gaps
+    cited_url: https://law.cornell.edu/regulations/california/10-ccr-2699.200
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: ca-ccr-5-18078
+  jurisdiction: us-ca
+  document_class: regulation
+  citation_path: us-ca/regulation/5-ccr/18078
+  title: 5 CCR § 18078. Definitions.
+  source_url: https://govt.westlaw.com/calregs/Document/I474453A34C6911EC93A8000D3A7C4BC3?viewType=FullText&originationContext=documenttoc&transitionType=CategoryPageItem&contextData=(sc.Default)
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  request:
+    fresh_session: true
+    cookies:
+      bhCookieSess: '1'
+      bhCookiePerm: '1'
+    browser_impersonation: true
+  extraction:
+    html_content_selector: '#co_document'
+    html_text_selector: h1, h2, h3, .co_headtext, .co_paragraph, p, li, table
+  metadata:
+    primary_source: true
+    source_authority: California Office of Administrative Law
+    official_publisher: California Office of Administrative Law (CCR via govt.westlaw.com)
+    document_subtype: administrative_code_section
+    source_family: hhapi-partner-gaps
+    cited_url: law.cornell.edu/regulations/california/5-ccr-18078
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

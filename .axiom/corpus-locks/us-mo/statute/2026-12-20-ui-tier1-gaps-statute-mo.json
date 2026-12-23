@@ -1,0 +1,17 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mo",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-mo",
+  "files": [
+    {"path": "data/corpus/coverage/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo.json", "sha256": "4a80e570acd33d485127dd525596dcb6d9aa1ce61414bd68de08716b76bb6462", "size": 337},
+    {"path": "data/corpus/inventory/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo.json", "sha256": "89ec9ce3a020a7efe1cf35dcb42ed5aefd10401f9b40ad0f9d426eef4498f9fd", "size": 12810},
+    {"path": "data/corpus/provisions/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo.jsonl", "sha256": "7743aad7c9805a93af13676d71497d82884c939155621a2210c1ea4ffdf33f39", "size": 85222},
+    {"path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo/official-documents/us-mo-statute-288-288-030.html", "sha256": "1d783ee6395d5ec19d613d7aea8ae569b31dc2d87b1c7fb7abb9436783cb4bb5", "size": 45758},
+    {"path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo/official-documents/us-mo-statute-288-288-036.html", "sha256": "28ed9c602961658b379d9db11283fde75017df519f16bb0a45a45632bc44db69", "size": 40041},
+    {"path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo/official-documents/us-mo-statute-288-288-038.html", "sha256": "f29b5e7f9f423c4cb0f15bd56cd4cfdb2bf6625a242202866fdddfbaead5e8e0", "size": 31770},
+    {"path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo/official-documents/us-mo-statute-288-288-040-version-2019-08-28.html", "sha256": "b548b9e6e998ab6516c598d85a73b4f5168dfcac540bf007ebc83ea4226b8071", "size": 51847},
+    {"path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo/official-documents/us-mo-statute-288-288-040.html", "sha256": "b44341dde8ab0092dbe8301167b85c346a40640cb32d141cc7bf20f4bcb425db", "size": 51874},
+    {"path": "data/corpus/sources/us-mo/statute/2026-12-20-ui-tier1-gaps-statute-mo/official-documents/us-mo-statute-288-288-060.html", "sha256": "a87d050faa035e2d1d5c11f6a283dc3682919391c5389e4a5f53efd9a625e83e", "size": 38906}
+  ]
+}

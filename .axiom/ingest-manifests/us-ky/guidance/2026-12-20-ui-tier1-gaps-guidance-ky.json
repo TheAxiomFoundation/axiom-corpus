@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ky/guidance/2026-12-20-ui-tier1-gaps-guidance-ky.json",
+      "sha256": "6332dd438f485c985e22b3322b03a4a5bd19ad662b0d7561817730757bfa94f2"
+    },
+    {
+      "path": "data/corpus/inventory/us-ky/guidance/2026-12-20-ui-tier1-gaps-guidance-ky.json",
+      "sha256": "b254169c14abd27b3761a2197b76ab027cb66822d495b11e2a14c78668a96fcc"
+    },
+    {
+      "path": "data/corpus/provisions/us-ky/guidance/2026-12-20-ui-tier1-gaps-guidance-ky.jsonl",
+      "sha256": "8890a39c4a2c5ad527aef92f0c9848876d4686aabc1d3763fbbe58cef7e52701"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/guidance/2026-12-20-ui-tier1-gaps-guidance-ky/official-documents/us-ky-guidance-oui-2026-eligible-weeks-flyer-digital.pdf",
+      "sha256": "2b773d2c04e2b1c6effd925cf900452fdd80946ad0f68080d25f7abb45abe114"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:54:47.974315+00:00",
+  "jurisdiction": "us-ky",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "GhsmNe5Fv9naoFWaJVd4Wh+wJZ3DhZkW2T3FiLB7xDlYuA8hAvDY9M0MWh47N9Q1Hqax4/BISpw4LnlRjwWWBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ky"
+}

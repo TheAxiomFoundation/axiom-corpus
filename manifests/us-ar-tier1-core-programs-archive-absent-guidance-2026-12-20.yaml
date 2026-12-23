@@ -1,0 +1,35 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-ar-guidance-dfa-individual-income-tax-brackets-2014
+  jurisdiction: us-ar
+  document_class: guidance
+  title: Arkansas individual income tax brackets, 2014
+  source_url: http://www.dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
+  download_url: https://web.archive.org/web/20170207164349id_/http://www.dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
+  source_format: pdf
+  source_as_of: '2017-02-07'
+  expression_date: '2014-01-01'
+  citation_path: us-ar/guidance/dfa/individual-income-tax-brackets-2014
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Finance and Administration
+    program: state income tax
+    document_subtype: tax_table
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20170207164349/http://www.dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf
+    archive_timestamp: '20170207164349'
+    archive_payload_sha1_base32: OS5SWFTFQRKUJFIHZXC44K2ZJQIV7NQ7
+    archive_payload_sha256: 701f7feb10fa519635fb2e150026f28b4f8b9fe855bd4ee4c8ad1b46fdd4c907
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      The 2014 brackets sheet is gone: the old /offices/incomeTax path and the wp-content names TaxBrackets_2014.pdf, Tax_Brackets_2014.pdf,
+      TaxBrackets2014.pdf and 2014_Tax_Brackets.pdf answer 404 (2026-10-06). The 2014 long booklet with tax tables (row LongBookwTaxTables_2014.pdf)
+      is taken in us-ar/form/2026-10-06-w6-income-tax-forms-ar). download_url is the Internet Archive capture of the official
+      document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - http://www.dfa.arkansas.gov/offices/incomeTax/individual/Documents/TaxBrackets_2014.pdf

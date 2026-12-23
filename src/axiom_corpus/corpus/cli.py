@@ -1595,6 +1595,7 @@ def _cmd_extract_nz_legislation(args: argparse.Namespace) -> int:
         source_as_of=args.source_as_of,
         expression_date=expression_date,
         limit=args.limit,
+        table_clauses=tuple(args.table_clauses or ()),
     )
     print(json.dumps(_nz_legislation_report_json(report), indent=2, sort_keys=True))
     return (
@@ -6202,6 +6203,15 @@ def build_parser() -> argparse.ArgumentParser:
     extract_nz_cmd.add_argument("--source-as-of", "--as-of", dest="source_as_of")
     extract_nz_cmd.add_argument("--expression-date")
     extract_nz_cmd.add_argument("--limit", type=int)
+    extract_nz_cmd.add_argument(
+        "--table-clauses",
+        action="append",
+        metavar="PROVISION_ID",
+        help=(
+            "PCO id of a schedule provision that prints numbered clauses as the rows of one "
+            "table. Each clause also gets a row of its own."
+        ),
+    )
     extract_nz_cmd.add_argument("--allow-incomplete", action="store_true")
     extract_nz_cmd.set_defaults(func=_cmd_extract_nz_legislation)
 

@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc.json",
+      "sha256": "98f9e6457aa904368532f4367e602749ff04b06db60429af54657ea11eb0227d"
+    },
+    {
+      "path": "data/corpus/inventory/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc.json",
+      "sha256": "928ff5e413efb4fdc38d46ba9b4ed80150ec0635466009a85abf932405f0179c"
+    },
+    {
+      "path": "data/corpus/provisions/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc.jsonl",
+      "sha256": "221d2469692c25fe30405d385d5a211ec1db6a560ba9fda33a1f287a0d1457f6"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc/official-documents/us-dc-statute-session-laws-act-23-286.html",
+      "sha256": "54b71958eb8a6dfc2b7f8e6784f115ca14bfb45ecbdf75e7c78c31b21e955722"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc/official-documents/us-dc-statute-session-laws-law-10-15.pdf",
+      "sha256": "c3bf6ec89670471ea33160ac7317d7298cb54f40bb3867a3be0b598e9fe474ba"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/statute/2026-12-20-ui-tier1-gaps-statute-dc/official-documents/us-dc-statute-session-laws-law-21-160.html",
+      "sha256": "37b9b40c01e1887156d6742669326c9c0c42553e5fe5c0588fea92067df1393c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 168,
+    "missing_count": 0,
+    "provision_count": 168,
+    "source_count": 168
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:53:46.800838+00:00",
+  "jurisdiction": "us-dc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YZ2yQOWnF/Pg+82mYXDsyEB0UPIr0nT2RpFV3Td2GhJTGeQqajDDnl+cGD9KFeBS5zGQYn97SW9uJn74mJdDBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-dc"
+}

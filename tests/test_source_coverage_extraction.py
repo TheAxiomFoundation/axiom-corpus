@@ -600,6 +600,27 @@ def test_pdf_numbered_sections_leave_the_text_before_the_first_section_missing()
     assert [run.text for run in figures.longest_missing_runs] == ["Short title and preamble text."]
 
 
+def test_pdf_dated_sections_measure_the_filtered_page_range() -> None:
+    content = _pdf([
+        "Outside the selected range.",
+        "Manual page 2\nMissing preamble text.\n1100 Eligibility\nManual 10/01/97\nCount wages.",
+    ])
+    extraction = {
+        "segmentation": "dated_sections",
+        "start_page": 2,
+        "page_header_patterns": [r"Manual page \d+"],
+        "section_label_line_pattern": r"(?P<label>\d+) (?P<heading>.+)",
+        "section_date_line_pattern": r"Manual \d+/\d+/\d+",
+    }
+    blocks, region, figures = _measure(content, "pdf", extraction)
+
+    assert blocks == documents._extract_pdf_blocks(content, extraction=extraction)
+    assert region.kind == "pdf_page_range"
+    assert figures.deliberately_dropped_words == 3
+    assert figures.missing_words == 3
+    assert [run.text for run in figures.longest_missing_runs] == ["Missing preamble text."]
+
+
 # --------------------------------------------------------------------------- DOCX
 
 

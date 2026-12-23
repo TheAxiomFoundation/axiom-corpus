@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/guidance/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "4070b4998797f4ecb16dded0c41baf8056be4b30e20c671e9b28c5ecf6110265"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/guidance/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "2e614671d76ff24a58a94a9c3dd2355d3e1a3af6d2f7a8469d11d85538151b26"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/guidance/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "e887e844c7410da28d15d17638af6bd666534dc6ca887695a146a17ce063bd0e"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-vt-guidance-vsac-vt529-benefits.html",
+      "sha256": "9a54674fe9904e1bcc07e9814a267e497555b724d7a79944099c33565a3f7eb2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6f88851c425378164f823e9f468068443297af36",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-vt-tier1-core-programs-archive-outreach-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 16,
+    "missing_count": 0,
+    "provision_count": 16,
+    "source_count": 16
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T23:26:08.037464+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+w1Le3TIexfwq1gekq6W7wpwc9Fd4G5oEgX/CmDR2QTuxx7aNL9tYyhWYJ1ePUuBMdqaScaG0SoNOWexJn1KBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wy/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "d4b8c6590ec408ccfb2b7a011fe7a4b6fe5adeb134ae5711ac361abf726f400f"
+    },
+    {
+      "path": "data/corpus/inventory/us-wy/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "a275f7b5a408855813e74b31612a89d6d6a795f8186a91231cdec4b6fe8050a7"
+    },
+    {
+      "path": "data/corpus/provisions/us-wy/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "23004a06ea32a7e2e407d0f5f326a88a56648e8a7208e735fbb630189794eba6"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/guidance/2026-12-18-hhapi-allstates/official-documents/us-wy-guidance-wdh-chapter-18-1.pdf",
+      "sha256": "3ee2a82dd220dda429db92ca8942d48ef8ff5c1e2ca0c93ba5180f7710dd17ee"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/guidance/2026-12-18-hhapi-allstates/official-documents/us-wy-guidance-wdh-healthcare-coverage-options-in-wyoming-2026.pdf",
+      "sha256": "17c6a3aacf5d40c513d84972eacc8620bb9aec7a47af19225ca59a31e225a4e0"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-wy-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:34:55.603176+00:00",
+  "jurisdiction": "us-wy",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "KTOpTDwfcc/w4+U4I1/qVusXwzgWQ9Co2bqS/bANOsVvOixJAYv82VOyF/nnJ4dlPdO/H82ayJpzAFakmh5OBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id.json",
+      "sha256": "1348b9d8e3232a1d1425aa56d4e41c6c4b03d31e75bb1667377da8fb63a733ef"
+    },
+    {
+      "path": "data/corpus/inventory/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id.json",
+      "sha256": "5e677e88b7a61377a982111a958a48b437573eac921428c83afdcd7d86429338"
+    },
+    {
+      "path": "data/corpus/provisions/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id.jsonl",
+      "sha256": "788831cc6a87888639d758b726b89a80fe7b607cc5342d121556072c9767e522"
+    },
+    {
+      "path": "data/corpus/sources/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id/official-documents/us-id-guidance-idol-ao-648-min-wba-memo-final.pdf",
+      "sha256": "75d98ff79dde4dfd739ea46d4cdb99bd76d7513620df25ebf2e41d877bf85823"
+    },
+    {
+      "path": "data/corpus/sources/us-id/guidance/2026-12-20-ui-tier1-gaps-guidance-id/official-documents/us-id-guidance-idol-ao-674.pdf",
+      "sha256": "6d31d28621c82506fc629543fbee124aa251856d921c7884baf21386815192a7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:54:25.438111+00:00",
+  "jurisdiction": "us-id",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "gGHmw6dGpIeg3cM628bAdRcMypA2fTzeScDSH8VcHmC4uGfsJsgS9MQUKc9NaLnZSmaeXcXzvSNQf2toRrKXDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-id"
+}

@@ -1,0 +1,941 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405.json",
+      "sha256": "d1bae6ae63445c3b9e210cccf334cfc0368a10b68431f9c9d9eaf1699b6ea9c0"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405.json",
+      "sha256": "5caa6522027c4e79b0fa066255551008b5a8c3a29ed1f74d03dff1a070b3ba7f"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405.jsonl",
+      "sha256": "1b36c60839cd7fd0e30f72d9c2db6b667c0ba5775e25105ba7c3d9887ad91ecb"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050F.html",
+      "sha256": "e4dc0f1fb996f4667de8c768316ca81ed51e3b65a2992d5da64a2768170e4a72"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K100.html",
+      "sha256": "0cdd81135011243afa2f3836e51589acf291800a18ac80c6e2c1942df587d649"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1000.html",
+      "sha256": "26cf8f18742fa44d5348f5f7c24483eb11b4119c9208adcc09af7850d1ac153f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1001.html",
+      "sha256": "ed817de0075f01f027992b9ff179c0d73c610a4b3fbc696435f9278ee6673bd1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1002.html",
+      "sha256": "21f211e9ed58c02fc94f2c3a3f03cdb823c600ae456cb5bd55a03a42f6aa978d"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1003.html",
+      "sha256": "4ac11597467e2be1639c82122e3be4deacd489b5e874275484df0b5b1ca4a43c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1004.html",
+      "sha256": "8f5971d6c9b5453cabcb798f1f935967e19631e8e65e3162fbc52fd835590216"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1100.html",
+      "sha256": "44b8dd7c67136d1621daa163a94bd2497d31c9f03de6fe0fa8845d8631282cc1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1200.html",
+      "sha256": "89de064785d34317084adee9b09c4cff0297fb2e198a9483a74246f432db5532"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1300.html",
+      "sha256": "3bcdd546c960d186f7e0ffd82143fb9415dd76e008e19d4c24aef9cb54f64cc2"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1400.1.html",
+      "sha256": "a102dfa73d7f983c1ae7e02d0f92dda298088c7c30249600f862fbe545f48cc6"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1400.2.html",
+      "sha256": "dc31847e72f52d596d61c3c04ac3f86a3f2a10895aadfdded867dc88fcbd631e"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1400.html",
+      "sha256": "2d1a137a6d639a0cfa8525ac04c9c71f0ebfa3cf2e3519bda659831a6a50d536"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1401.html",
+      "sha256": "b0d51a2705e5e7762c260271261ad39b20a26875add8bc886898ca89635f8992"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1402.1.html",
+      "sha256": "50d3d4ea6d91009e6ce26a08725e89f35e82c63a791464953e279b70f9b4bc80"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1402.html",
+      "sha256": "9af4ff8bf4885e614c22310a2e5879e5be42bb5027802e3caaa9938ab179b664"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1403.html",
+      "sha256": "7ea22ef213970bfbb1a76f502ba77b3b8f31a1ad2f2aa0e5340a65e25d639c40"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1404.html",
+      "sha256": "7369a9a061e7bdb7e0203e71bfc31f940aafd82d565a24efb338d1c6a47e51e4"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1405.1.html",
+      "sha256": "b5e171b16ada7c81e5407ab6007ab17164ccd919f77948608a4b908c366cdaa5"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1405.html",
+      "sha256": "d35622987d60aaffb9ef991e15378214adb8c0c92371fbee9c0e209f99318d18"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1500.html",
+      "sha256": "c4bf68e9759a1bb563256ab48b8b4d15e275ec37b52e1fbd615c3db9d76d7786"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1501.1.html",
+      "sha256": "995ae563bb667f33ec5b378c424eb6a7eb18f7ec282e07480ae8e5927d300da4"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1501.html",
+      "sha256": "b02a1bf529342d543e16df799333abda0cccf6ec2f23769c469dbb12493f0c3e"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1502.1.html",
+      "sha256": "95fc2673fd939224ebc0b9a8c7f04f0d0f5e63cd41fd175388b18d87fb73f44c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1502.2.html",
+      "sha256": "56a176e1dbfa0b8cff9b91b7e854d7a570e3e486af1ab401552695ecca12b2f0"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1502.3.html",
+      "sha256": "1f11e6bd9624501ef5b75362ba6976ad60fc5ece51eecf122caa52a66a4eed8a"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1502.4.html",
+      "sha256": "e3bd52d90c5cabdaa0ffaf44ebcf96eb089705bcddd6bfc09c57e662f6f6a3c3"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1502.5.html",
+      "sha256": "aec2aaf7cde19ad7a19ec1554af7abe8736876581cd13a15d0fd4128689eda72"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1502.html",
+      "sha256": "8d3510fd4ad373450e4831b6917cc8ae656dfafe22b21cc36c881ac5f5b11ccd"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1503.1.html",
+      "sha256": "dfe0553cd8de5c08de5f394445094ba987ee0beb30c814a3cc2b4557f354d48b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1503.html",
+      "sha256": "f1ee587f3e1a09725b4a2ba7e8b305c964833c3bf21387db28150702b661e9cb"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1504.html",
+      "sha256": "f241014fd3d77b624a8440c54d869ae2ca3e5f8dcc1e5f4fd692c1f941daf321"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1505.html",
+      "sha256": "4c02e2a8557cadb780acd264f06ec1574d16ada9662c89861b461788bcae2da7"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1506.1.html",
+      "sha256": "feb87a5ae8da983f28c0141501ea7929c5e02b8a950c6918ebaac6102c3a2859"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1506.3.html",
+      "sha256": "d8d7ccf4269b4c6a84532200c19c155f8983ff577d4d0d1b6858efceb383caba"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1506.4.html",
+      "sha256": "08589e85646092a53d443070b1157a086b5658884f7f74b574aa34b17bf5d548"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1506.5.html",
+      "sha256": "6b819fa2517c7b7d5a1b84212445feb93ea17fa84d10e34f890fa32f1c8e1714"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1506.6.html",
+      "sha256": "dedc2f59434e62fd9efaa01e448d55d9a67713dd81fc8a9bab6bb5b33315f15e"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1507.1.html",
+      "sha256": "4f20bb333d8af0b6e7b02fb4b5d10b39f910ba379d7ebc4f58b16acd42a10694"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1507.html",
+      "sha256": "b1390a1b06e43af0449d34b1f75c4514b3dbe5027b6e57eeac2653204d341507"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1508.1.html",
+      "sha256": "af121a219b3563b6fd5dd42be424d83e24a148c348e9be165203d46deba52c2b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1508.html",
+      "sha256": "cad5eb22dbfd0e4acf790e744f7e6c492f178ba6f3ffdd8800f52b43a30e4fd3"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1509.html",
+      "sha256": "f843d3075a1293ff76fb8b7b83c470912de82d730db330a6b4d1ee194f4f8e3c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1510.html",
+      "sha256": "eb3757804aadc0129b92faa391b8e6d0b64e08fbc6983385c7e09620f535dcbf"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1511.1.html",
+      "sha256": "aeed875a98ec2c0afd8be7adcf1177dcf9bdb927a3951592adfaba2dec8e4258"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1511.html",
+      "sha256": "f07eee810e59adce98f3186d400544f645974a86f1d8a7117f7768de38ba58bc"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1600.html",
+      "sha256": "7281ff9bf0f8d150d287a9ecf456236eb9d5deaf1a3f506d61b205a469fee5b2"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1700.1.html",
+      "sha256": "472003e954075c59800b3fc741725f452698b13acfed96190cffeb3562911b78"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1700.html",
+      "sha256": "c8d344ba5b4f6bee814b8cf5eb4e6e1b64ad7a12fc5bdefc02a38ca6943d9f8c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1701.1.html",
+      "sha256": "ab806a826b17055d878e8e45ab795c8631d19a6bd6184db09e98db92bb590176"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1701.html",
+      "sha256": "8487aceafcf47dbe28b227378794a9d9f8a873d5b130ba355016689fd02b3dec"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1702.html",
+      "sha256": "8690c04e445fcd22c0ef6d6f3ba48953a5918ce46511855ee2374a1615561dcb"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1703.html",
+      "sha256": "8cea216e893018e931f7dff19e6e522863a77f30b1c213b3220df9d726512a8c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1704.1.html",
+      "sha256": "7a79c075cc59025eaed88185faacb59b5103460b3919f27881154620891d2a9f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1704.html",
+      "sha256": "5e13153191be5a423e6ea43399ea1ec9e71ddb74c69820ad69f1fd21dba22baa"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1705.html",
+      "sha256": "ff1e3184284bed69f403666f26f49016bae6a4f178c84891d7ea0186a5cf7ad1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1706.html",
+      "sha256": "d9850070cd08898c627467cfe25d410f8ae1f34dc47a78a3f6d4a4b309630929"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1800.html",
+      "sha256": "c8139c45d6b32937f4e46126cb00ae6ddb74e290c258b971bca79106d8a20821"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1801.1.html",
+      "sha256": "547636a2327a407716289567bb67e5186f9b0fde6f45c37bd17b28cd1a2115af"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1801.html",
+      "sha256": "cb5d6ed270c1afa51a3a9f4a5bc3037093322d7cf1ae048040439dafd5d6bdb8"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1900.1.html",
+      "sha256": "72e500bfd0eb63acad8d2908b6ab55ea61c17ca716a43a0b321afea7b825dda2"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1900.2.html",
+      "sha256": "ad364c6440f0165424d2155703ec3d295ece201acdac9a68f4081c1325bf826c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K1900.html",
+      "sha256": "8fe8a1beb3b731e3d12bd257ed31b41c3d214b2ef3efd004cf2009cb3872be8c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K200.html",
+      "sha256": "f066c410323f452dca8aac07fb86bc0d5ed0f5170f20164c4e24df405608f5c5"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K201.html",
+      "sha256": "8dec65f1cd0d6e7c4c0549a722513be73cadc42c9474c4434f667a4e327bde05"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K202.html",
+      "sha256": "e9a2074ee46a1228219f734f6d22cd0da020f1e59d8db17ade6abc8135763ebc"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K203.html",
+      "sha256": "b0b25f0495863268e613cc2361d3b470a852bb95e2f700e97eeb4801b5bce6f2"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K204.html",
+      "sha256": "b3ec77ce027a081e780c1424a360cca4546135b1bcf81dfac7ff14b1d0b81a6d"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K205.1.html",
+      "sha256": "84fa989c89b3c8d52d4c907d7cedb0920837f499db64b8316edac09fe4fef6e9"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K205.html",
+      "sha256": "d80f18da6e70e650c4e22c0a730cbcce3e1029c1e3a09765036b8e67c86ae06c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K206.1.html",
+      "sha256": "20fb68b821709bef179e580cab54f67f275fd2181dc623ebfe00ef5879881e6e"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K206.html",
+      "sha256": "6c4a9f0964f9be54e75fc3c14a116445ef1f1ed3f63b40b510bc01f721b89e11"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K207.html",
+      "sha256": "0b3c8fcdcae0644c882d5ade1f8f9c270df0a57df1475ab0f7e8bf059013b4c8"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K208.1.html",
+      "sha256": "e6b63a071899b44e56a63b6084b6ecd628fcb25ef4753cc3cc6f9e1dc148c7ed"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K208.2.html",
+      "sha256": "2e82d3369850c67e361eb7810c6d538f58c34aba36ab53044ca6f142a110ee48"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K208.html",
+      "sha256": "b2d7bb0ae3a45769ea0bfe166d033d7ab99b66079567cb210c26f8918595034c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K209.html",
+      "sha256": "e0f30d52b023f03bf40ad8d04d0967a1600286939322d2c3c259d386e8496fe1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K210.html",
+      "sha256": "e361b656763294796e41c011d9e1b0035759f6a50e8da71c29223257fcaf600c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2100.html",
+      "sha256": "d28a8de14304a4a9713819305a700233de340b25fa2f9278afc2839ba41392af"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2101.1.html",
+      "sha256": "2d0a2d2dc5d885d5a474ab9451da857a860fe2a8f4bfacfce43f1d8715e202bb"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2101.html",
+      "sha256": "74271e126c0720411ff61700acd784cfa76b07c8a4bd8d56586e8373f0eb4eff"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2102.html",
+      "sha256": "3d78f0049bf7eeb2d387cdca128abb4b4269167d17dee42daf9e0f9786ba473f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2103.1.html",
+      "sha256": "171c9803ef0ffdd9ce581ee1c984e68d2b0b3b26f90b34398c17448f0fa036fc"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2103.html",
+      "sha256": "62dd3c89a9f3bd2f47e21bb43b7ea7b24bf15d8db13b22efd7717650691b5937"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2104.html",
+      "sha256": "8682a66c30d1f22251886b0b00b1b46c747dfc83ab5f5c8afebac7af24ca2722"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2105.html",
+      "sha256": "5d78fa497bb402181da51b2d4a399db85b73bc9922c8672fe1482a016def2bd2"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2106.1.html",
+      "sha256": "3dad6c4e290cc29ad3322ddad075544b3470b792685aab3f3fed310d17a3c5db"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2107.html",
+      "sha256": "d512e4af03b0e0c26496337c202273e321b3b4a0ad68818b5e1909174e0a4f50"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2108.html",
+      "sha256": "deafc5b2093a7ad278666249f0e5589325683b815eee146c8c00e048b1a018ec"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K211.1.html",
+      "sha256": "4ba08bb10c77b91bf4125c34c1e0b4320e250054830f5c5503b12b2ca8f552ec"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K211.2.html",
+      "sha256": "a94d5923f215dd75355b5442d52f17e599a14d26d05569144dc0abc1d2e880bc"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K211.3.html",
+      "sha256": "11473f7243e92dfc861df91d091858d080bae512a057b3d71d68fc4c65f40a3d"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K211.4.html",
+      "sha256": "c12da5ce792c35ad1dc97492442710572cfdf7146d38edc09ce3f4bb684ee835"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K211.5.html",
+      "sha256": "e88635cdc0d33bbac7774a6f723ad0086b832782da98bd85c27060c27d4ef77b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K211.html",
+      "sha256": "ab4114373b517a24808dccc67aa7da835c9205f4ffadbc300a2d99583790818f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K212.1.html",
+      "sha256": "a5900829f80ce6981508daca71d509f838b918e4a4181aee7d7b530f542f5404"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K212.html",
+      "sha256": "c6a13939802802b31c0cc4a475f8fc135008170f5d0bb514e8c57a095cf70e75"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K213.html",
+      "sha256": "66d3bd1228376b0c48a862e76849bf4ea7f34f492e6147cc258205764b5f4c32"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K214.html",
+      "sha256": "285e74625407fa01fd347efbd3cd147a0d37cc2379c3b4727a534623a3beb949"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K215.html",
+      "sha256": "d944ada6bc3b824867cc1fdebe555343b65f0de712bd58bb96bf6fe9b965eff7"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K216.html",
+      "sha256": "ec82bda45589419620110d745f92d95365482fd273530acc77a41f585036021a"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K217.1.html",
+      "sha256": "2bfd7f4bcc5c21b345abdca6a493fc442a208e37a8f251af632143abd4562293"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K217.2.html",
+      "sha256": "66db026ad5ec1e0f2beda8082cba4a07693582cb11f9e61be255148306826fa7"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K217.html",
+      "sha256": "cee40b692904b7cdf5f5231bc2504cf9078198e23119352e4bbb55e2434ab66c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K218.html",
+      "sha256": "85d99f3987a0b674aa8940d4efe8673300bc2d94d51d3c78e56ba3122d96b328"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K219.html",
+      "sha256": "4d0b72d0e4b43f17bc5727c2d9e07d7d49ac7541cb7875cf54573a3bcb064de7"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K220.html",
+      "sha256": "fb9142bc88204038750744cfed83e62367ba651b0638c95c639f42e0ffb02b96"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2200.html",
+      "sha256": "dd6281f83fc2a1e715df0ea45a1859dc8b54786f0a8c65c492de45613bc89573"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2201.1.html",
+      "sha256": "927c6c6b97c8287f1ccdb6981dbcf834cee03856de51705cfbae08246ac0d9ef"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2201.html",
+      "sha256": "302ef49bb6ea94890148610d7aa4a7097c5f2027a39e390c2f57c61d02040ee1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2202.html",
+      "sha256": "ecc4b0ac86095f218f1b08f2357278d3e49fc49006b23e9c1f6e14f6fbb1f241"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2203.html",
+      "sha256": "5c4a62ea16ee8be9a49d85fbe143cf1aeffaf20612104cda2f8352c6de57bf06"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2204.html",
+      "sha256": "34f7e3a2f0e14a264d63fc17ba2dbb40e1c9d4cc8c3f960d859e098c05883f16"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2205.html",
+      "sha256": "a63a8ad5ad1bbd78922b6abebe404df13c097370af886df830866e4bfe34a57a"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2206.1.html",
+      "sha256": "b64951f55faed7c78da69063e471b13ad5c9c93db9e2a5048b5376548f9549a3"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2206.html",
+      "sha256": "9aeb440deb6a5e0949190a80c3aae02b5ba3195f1bda15e6a16b14d0332a1405"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2207.html",
+      "sha256": "bc29a75b6ed6175f349ec0b197c00b84e6e56e05f47a169ca3a81739ff51f6b0"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2208.1.html",
+      "sha256": "3476bbb7a89d132ff71e04387083dba83fbb5afc810487638e36060a2bff5a4d"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2208.html",
+      "sha256": "b67d067515e9dacb715933f1ee8017c6f2f8f28a6e501a80acaa109f9107216a"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K221.html",
+      "sha256": "28c79a059439d5e4fe1797276d545f1275566c66149db166db10f5c4680d95f1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K222.html",
+      "sha256": "1462650193c23c5ef61893f4560f773782dcd9fff774731ef1c94ff2e5ed186b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K223.html",
+      "sha256": "d04759ed13371ca42a4d19b22aa0d5caccfd4cfebc385f4ba6a93798eb62fb15"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K224.html",
+      "sha256": "b6efc4e1b6ef8a960e10afd281a21953d0d02fba4bdf1a46990aead0afecea13"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K225.html",
+      "sha256": "5ea39d8ef35da4070bdf5b2b35c78ad4ade3b3206809664dc78e6662efffcec1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K226.html",
+      "sha256": "31dd367bcbd959dbddef79f484231731f36420ec894e225f61cbc68be344a0ae"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K227.html",
+      "sha256": "f9576d49221b10e250da2ec43f2707b80905f98b7b704d9c3092854ce267d2b1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K228.html",
+      "sha256": "91f2c16111b1b5fd9ad8fb96d6aa6be78b323e818f57faa06994c62a6cbfcf75"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K229.html",
+      "sha256": "7434a9808fcb4a9cdae8eb195e1bc1f4ce6b0d4a1732a98c0b0c63c28d0a92bd"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K230.html",
+      "sha256": "47c97715c7f38189254b1e37ef85e45fbf529e03f2bb58c2f23653b5ac072bf4"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2300.html",
+      "sha256": "e5720e359618b5aa75c891a99c8df090550606ef6247417eca19cd1cebe3f891"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2301.html",
+      "sha256": "7e8d1d6598afb2207b1ce8e10f42f37ef1a65c8fda2f766b0b72bad19e07fa29"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2302.html",
+      "sha256": "55d5a2ec3ebb82b6679b8a6aa18cd29b293c94cfffef4bfcb3143b6620131d94"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2303.html",
+      "sha256": "2e48546d3786dc86993b0c25c1b40fae70fe784bacd35f9c794ef6b4ba58e472"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2304.html",
+      "sha256": "6a2f540b4587b8ef19ec06190f9c6af1c9d26c8d8ccefeec6728dee47c3936ea"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2305.html",
+      "sha256": "8a1cfbfab8a5c0f78aa628832edbe6e0d0ff3844b29c7e5c556e7be855632256"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2306.html",
+      "sha256": "f2aa54284589ab11b4f02d3b89b81cf2bd0475328310b795f6d9bd4d7fb78081"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K231.html",
+      "sha256": "6f2d14574ad3d0046aa50f0e4200a6aa122ee6573ddbff825ebf389aa8b1146e"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K232.1.html",
+      "sha256": "9fe5998e09d620c826c3284c1d5c56b7a3932b07914900b0b431971fa5b3176c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K232.2.html",
+      "sha256": "30377ef1c8187b5b2ddc268e1f43784d30b208ff5880108a6ee109e11fed81bd"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K232.html",
+      "sha256": "b1d217c947d5731f909c14959ad53acbea3e1522f6e9b5dc0d5cf10d21f0848d"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K233.html",
+      "sha256": "7bbff6900cf7f11d2678ab171d0f0c517260d25d360d438a7a371c03954cc3b0"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K234.html",
+      "sha256": "97de249de7560765ea4494cf1d3894eebf2da26bcdca783949fbb427f0451788"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K235.html",
+      "sha256": "32dbd9ab5144f646ac39a88cc7b862c7c6bfe71a0bea0077ec1ef01f8ea61df7"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K236.html",
+      "sha256": "b8b1ee78d30672185bfcca3520bfadc7f00b25a079efa2801ffc3f85d41f3975"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K237.html",
+      "sha256": "168fe0068bbba173cbfff1a0a22989616cbee3b009022f1a7506c0fd8c789aa9"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K238.html",
+      "sha256": "d55b2a67cfa79f286c7736259981e77aaf6037c4fa18b7b45dcf6ae50661bb20"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K239.html",
+      "sha256": "5dbb9f87bbe91ed0019e3445716afbf6e9339c96633da72692b99f3d59f438d4"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K240.1.html",
+      "sha256": "eb5d5dedf78e425e452ddaa70b92f7d802927dc44f99860b551cc3a20684bbea"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K240.html",
+      "sha256": "100fb0f7cc145bfc8a49bcd4f8df5b8114349baedff89d587371920629da1f64"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2400.html",
+      "sha256": "10e40d0039491edae46cad1d06b3bd0d8c020242bb4d4ef238339b4f1995777b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2401.1.html",
+      "sha256": "387869ba98b329f41c8f6af8de137c3eeb939e12b0d1b4bd2df5726a77a844d0"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2401.html",
+      "sha256": "acb0bd3f17e66e719df43dc5cc91cb573f3fd6a20b49046943c96e88537fb9cd"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2402.html",
+      "sha256": "9168cf09d9bb36ba864d97bec02d5afad085c01ec194e14d46c5b40db10cf2b1"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2403.html",
+      "sha256": "592450d7f516b6c77de17d989e46aa231f928e08fcbc707941d21876919e7aff"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2404.html",
+      "sha256": "adc6810b5500e248a9586b8e1ec8c0d2661eddd42273cf018acf2ac5a4e2e8aa"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2405.html",
+      "sha256": "846967f2b25cd397a775f9c2288aa652e2b766ac666c3fbe3eee9585d3466c80"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K241.html",
+      "sha256": "c9fc8905bcfa9e782a0b8c108c9d4c8a1541ccd6a62fe149d4ee4d6a69c21452"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K242.html",
+      "sha256": "ce5bfa7df649f0e1c70055b5a2cc74c52da821a132aed27d6766f62844c32876"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K243.html",
+      "sha256": "afd14ca64e2961e0fdc7ba945bb6a1db545eef71d0339408f984c4cef866d582"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K244.html",
+      "sha256": "cf4be548b307ab14b9b127f64256c7e309016a051dbc5d7658036f9c7fd1b503"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K245.html",
+      "sha256": "feb37a941e0f67dfdf5e2f8632acdedfd315035edf4d1fd1c45da362130cae7a"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K246.html",
+      "sha256": "13a82c86df25d28404aaf0aef219f5a4ce1ef9ab620acbdfe963e9a979182afc"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K247.html",
+      "sha256": "6e0afd7d85d3c705e99d7d4a79866153672ca2ea350a74e8ab22c2952c3782e6"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2500.html",
+      "sha256": "123a6d237709677ce73e68977449cb4745a5bdd1c4933b460f3aaf9b43e91d24"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2600.html",
+      "sha256": "485edf0c1dbf069a63d309cde23938435e256010441a26c51d5d027119a15713"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2700.html",
+      "sha256": "744a8c3efeb2da7ce397d7d725043ddea7dd91fbbdc7a867e9033a7d3c1ae09c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2701.html",
+      "sha256": "dedd039423af355bfd67dfd5bf5d72bf76453968f2848af01e3ee843adae4f18"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2702.html",
+      "sha256": "be75de0b770a2a9edfd6d9ba3e3a41f11c493c830a6d1fb575a84e633576cf71"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2800.html",
+      "sha256": "07776c8386f0c332c5b57b8134a73c02349110dba0d9fb063ab73a8bfcc71cfb"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K2900.html",
+      "sha256": "41abc39efd2dc10d0f229c42599154675d51f46e5718c725c2fb3c6251b88622"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K300.html",
+      "sha256": "fc7800fecaf828b6776133221382ec689c434d813cde96722e9c91a18b80751f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K3000.html",
+      "sha256": "f0bc689f5b7d1f94126e047943f77ec65207e5a3e131f72d613fddb48ca90ea8"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K301.html",
+      "sha256": "427f8eb446c07f86bb511202da0f74c7fa97c8ac36ed4c706ce6443b30ffa477"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K302.html",
+      "sha256": "fa6258eaaacd67ffbf8565fea419d99a3a85b565eac36dc133b465339ca14422"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K3100.html",
+      "sha256": "4eb6619ad911dc15c5cfca71eeb66428dc056dc271ca7744d6f3bd0b6b869d18"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K3200.html",
+      "sha256": "1f02ad171d623f9cd2932078e9905292cc4ce7ea2c9c1d2ec634679680427b45"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K400.html",
+      "sha256": "3f7798df07b4df934d60ede1b9fffa2464f9d62427f9d8adec1724d3631ee78c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K401.5.html",
+      "sha256": "1d39e1711673390dc4dec393c50154027fc9840d50abab8f1a82ddb17e4b4fce"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K401.html",
+      "sha256": "bf8c70ff17ad7d5131b23c312c9aaeb0c44d756676a7f27dad7ecf9083ca83eb"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K402.html",
+      "sha256": "435bb777c0aab512bb6446725f235a4f76c543ad75d43f64c024d26e5d8faf87"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K403.html",
+      "sha256": "690a93edf86e0b7a80f31b493b460fa4c2f176e9542685596047e36357fc5cd6"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K404.html",
+      "sha256": "adfb065e69faab88c1231d498f22545e753a8e23c2fd29c143aa44c41982af7b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K405.html",
+      "sha256": "9b6b09bd1ab70bc882a95e674231b8ab42250e47ee4cd0e133ad53cca544dfb4"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K406.html",
+      "sha256": "8ad060922c444b2347595d8274cb39ec5ca3c93c261bffcf615fe0a2dbff708f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K407.html",
+      "sha256": "8b7ba9e23aa2087c681f33610c4bd150edc7c0c2d34d960488e15a0eb4870276"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K408.5.html",
+      "sha256": "eb3f9386064bf943ca7ad86bb9e3421e1396f7e312f6e2fdd3d8b53bf47de73b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K409.html",
+      "sha256": "fcdbe0ed9507a709a949234531eaffe86b7e72152f920c7d1545ff16e785d38a"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K410.html",
+      "sha256": "22e42dd1911c073aa632bb4e6d4acb93a502e016ba484782a4f0442cfae09405"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K500.1.html",
+      "sha256": "85f09f8fe2b8da0dda5d8646f32b95ee5da4ebe66dcd0e52364ecc9ba4d76bf8"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K500.html",
+      "sha256": "32bbdf3848ad40aea3dd7aa0c113f6ba5b17547b6153188a10a1660bb807171f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K501.html",
+      "sha256": "c95d7847f08cb263312353eaa9bd4c08f77951829f886af409cfbab417f1613f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K502.html",
+      "sha256": "53b5f098842da8d26fbed83f355a22549584e68eeeaa1c437ef4a175d29fd6f3"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K600.html",
+      "sha256": "930d7a20b7ad179930dbb208de72466cda1940f9ff1fd9f1d0f25c8a7ddccccf"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K601.html",
+      "sha256": "593c865555a832ef90907456ad57ab67ef731bcfdbcbecdc4c5a1f9b6573a62f"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K602.html",
+      "sha256": "512472cfdce0836c20378cd2ae1a3580b0636f0ede2dd76aafab0fec43d5c4ef"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K603.html",
+      "sha256": "65c6fbb487c4b6aa2d63d8957ac286726f715b5d189ba2e562fae3dc296fb4bc"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K604.html",
+      "sha256": "c8962d60ba5cabee0eb150bbb9640cd4628f59ea3cc2e70da3d3ed3f706b83ba"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K605.html",
+      "sha256": "f59051ef41c81ba808393d2dadf9c5fd11524b113f3e06d0ab1b7697a2739482"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K606.html",
+      "sha256": "7db599be20bad7ce51d4fdba5aaf2553323410c36970e6b8ce4d92fe4b0a3c5d"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K607.html",
+      "sha256": "cc80ed85c47337cbc3efdc6605d3ab989da4a6644d7527b232b799cb1a6e9c50"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K609.html",
+      "sha256": "aea2332988051a26823ccc8820c4116c869ab7a77d4901bb5c01b9e031629ee9"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K610.html",
+      "sha256": "1fcb0564c4b0884db323b2eabaddb904d1cbecfc867773e79732e49b0b5a58b5"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K611.1.html",
+      "sha256": "4a71693f46e08d458b504707a7f6ea3dea366bd9b6b03b7c4c263893ccc48940"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K611.html",
+      "sha256": "591fdd89d0440b040126182a150db2c0867045938b40be35fc979c73fc1180c4"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K612.html",
+      "sha256": "b9f5563abb3c4d9a8551b1a0dbde3f726ab5a6acc321f19b250299d730bd326b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K613.html",
+      "sha256": "36327265f7de4f41e3102ddf5a72df4965f28816e2cb295a019e2cd2f8079039"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K614.html",
+      "sha256": "66fb1d7ad90fa88cedc0861e2e103d248c13241a55dead03e15c944a92d6cfb6"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K700.html",
+      "sha256": "71b3c4c036757672439cef96f5dc229b6f7142e4f7fcab481aa6a4aacbf4567d"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K701.html",
+      "sha256": "2a48e37f68e423d566b3452fd9aa41539652f524c2edb225303919847e68762c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K702.html",
+      "sha256": "58aea4e8a0098085bf456099bf2b117f100d6f5ea544e5840fe969e5166c6915"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K703.html",
+      "sha256": "48a43e9733f133b6b24d5d373e8d8fae9a1ecafef572915ffa381da66c760cdd"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K705.html",
+      "sha256": "f9aa89465080f02cf18424fbe1250fbb94dac6c94a43242ac10e6bf72fc9fe99"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K706.html",
+      "sha256": "ae1b749d625bfd5a1df53f9b225a55f6188d79afe6f493c4894c8f30bb6b9bc4"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K800.html",
+      "sha256": "c191253d6bef7dce37ae668bfff4c84962db067ec746c58e57bf28761ab60f3b"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K801.html",
+      "sha256": "696c93d784fd9a92f8272409452ec39b62230218b07230db3a5b4dc36040a0ce"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K802.html",
+      "sha256": "2131a8a194f1ad87d9c7276550847fb18788171a3c7fa47340b30beb88d4fb44"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K803.html",
+      "sha256": "6e4e575904e1d734838afb3f3e01eb2fdb2445f7e8f232424b6beb769e58da0c"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K804.html",
+      "sha256": "f7e4512a54fdecf0efb0c017282a9f5fd56199b4badaa8bb94c1c7ecdcd7f3df"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K805.html",
+      "sha256": "4df83e97c534294d861a4378330ff20ef2446ba88c14c1803e0d87647ab8120a"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K806.html",
+      "sha256": "360268f51628df259b8ea5a3490bfddbf88b043d561c4a1c947a3f40854baacb"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K900.html",
+      "sha256": "fe45fa863e543d1d470bd343496f983fc5ca8dd42a8f02d8b7a68373c9b46696"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K901.1.html",
+      "sha256": "68bf05e0f80ea8e62322d8e1270d58cb626d4d49583dafdc1fe05e3f34509f96"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K901.2.html",
+      "sha256": "d604c7dde766c0033da096c8d76a006ebb39d8bbae33ab35b7b8c5b8bd2cfdf0"
+    },
+    {
+      "path": "data/corpus/sources/us-il/statute/2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405/illinois-ilcs/Ch 0820/Act 0405/082004050K901.html",
+      "sha256": "58c58f421653d83dd500a78856e36ca429deb3243256ac6eb57b3a84178a8cf5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0870a9100cd3a663f07cad57387635f2ff061d60",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 225,
+    "missing_count": 0,
+    "provision_count": 225,
+    "source_count": 225
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:10:04.675097+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Xy1qCAYYrQp7GulB2mfUns+cEURMHhUgoB5JMGFZrm44QyMmJedUfW0RT6hx/pZi80vuGEXgoeM4VOyyFaCYCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-il-chapter-820-act-405"
+}

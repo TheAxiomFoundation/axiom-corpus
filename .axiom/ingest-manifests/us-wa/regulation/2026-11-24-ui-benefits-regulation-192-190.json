@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-190.json",
+      "sha256": "2f56c258791ed84899f5b527860e6e448d7a3f0229139c0c39a2afbf435604e2"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-190.json",
+      "sha256": "cfc03d5cde0534ef47b83b79ce47716710c0a785eb28354350b8570538b608a9"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-190.jsonl",
+      "sha256": "a17d8e66e1a91fd42a59d96267d053c79ef8db673d4c30f5004119644fdf27f9"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-190/washington-wac-html/chapters/chapter-192-190-full.html",
+      "sha256": "a2748325534aebe92cd86fd85d32576ad870d1a33b1de80a5a32f5ae288599a2"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-190/washington-wac-html/index.html",
+      "sha256": "d93e7c01e35bbaa5e9a07869bdedf0ebaa3932e69ffac10fb900d137ae16373f"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-190/washington-wac-html/titles/title-192.html",
+      "sha256": "41ef8b19fe875921c9db082ab5c221b503db672cdf115460950db53078fb1361"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:19:58.149451+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "fUy4cQLhVbwpU7w/7O4HsBbY2IBYqWWbVLN3WDsMARTNgLiR/Y5GV59RA397bPq9KcoHdybItW+4yXOW4iYaCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-192-190"
+}

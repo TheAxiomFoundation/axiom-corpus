@@ -1,0 +1,83 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-vt
+documents:
+- source_id: us-vt-statute-session-laws-2010-act-124
+  jurisdiction: us-vt
+  document_class: statute
+  title: 2010 Acts and Resolves No. 124 (Vermont)
+  source_url: https://legislature.vermont.gov/Documents/2010/Docs/ACTS/ACT124/ACT124%20As%20Enacted.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2010-01-01'
+  citation_path: us-vt/statute/session-laws/2010/act-124
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-statute-session-laws-2014-act-173
+  jurisdiction: us-vt
+  document_class: statute
+  title: 2014 Acts and Resolves No. 173 (Vermont)
+  source_url: https://legislature.vermont.gov/Documents/2014/Docs/ACTS/ACT173/ACT173%20As%20Enacted.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2014-01-01'
+  citation_path: us-vt/statute/session-laws/2014/act-173
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-statute-session-laws-2021-act-51
+  jurisdiction: us-vt
+  document_class: statute
+  title: 2021 Acts and Resolves No. 51 (Vermont)
+  source_url: https://legislature.vermont.gov/Documents/2022/Docs/ACTS/ACT051/ACT051%20As%20Enacted.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2021-01-01'
+  citation_path: us-vt/statute/session-laws/2021/act-51
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-statute-session-laws-2022-act-183
+  jurisdiction: us-vt
+  document_class: statute
+  title: 2022 Acts and Resolves No. 183 (Vermont)
+  source_url: https://legislature.vermont.gov/Documents/2022/Docs/ACTS/ACT183/ACT183%20As%20Enacted.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2022-01-01'
+  citation_path: us-vt/statute/session-laws/2022/act-183
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-vt-statute-session-laws-2025-act-40
+  jurisdiction: us-vt
+  document_class: statute
+  title: 2025 Acts and Resolves No. 40 (Vermont)
+  source_url: https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT040/ACT040%20As%20Enacted.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2025-01-01'
+  citation_path: us-vt/statute/session-laws/2025/act-40
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

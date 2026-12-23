@@ -1,0 +1,18 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/statute/2026-12-18-hhapi-allstates.json", "sha256": "4fe716634ae5db938b1bb6e8e9c17f50157f219694764248ee5edd6fe8b8c5fd", "size": 334},
+    {"path": "data/corpus/inventory/us-ny/statute/2026-12-18-hhapi-allstates.json", "sha256": "43c759befd9581276b94a79d403b5a2bf2794f385750b00859e31a34b27fc73c", "size": 9824230},
+    {"path": "data/corpus/provisions/us-ny/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "13bc3888b8f9d2210cdc97812b201375eb68127f8982f9be27072974c3e0a786", "size": 38246260},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-allstates/official-documents/us-ny-statute-bills-2019-s1503d.pdf", "sha256": "0bc788acd45f850dc3ea3722485094f67cb4092ed3913d146a8ee6d3ed7b5ebf", "size": 2378261},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-allstates/official-documents/us-ny-statute-bills-2020-s7503c.pdf", "sha256": "250788ee230a1c53015120fa32dc3980be3f29b1bcd72c67e356b8c997d92304", "size": 1966852},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-allstates/official-documents/us-ny-statute-bills-2021-s2503c.pdf", "sha256": "a1d80158987e9777431fcc9427befc30135b0cb2d34a3c7cb945dc5e9548f51a", "size": 2454248},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-allstates/official-documents/us-ny-statute-bills-2022-s8003d.pdf", "sha256": "a89d6208b3411961116be73bafe66964916676e054e272bd009695756498f84d", "size": 2643445},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-allstates/official-documents/us-ny-statute-bills-2023-s4003d.pdf", "sha256": "4d598df967343e672d8dc656a72400c91c910dd8503d55fe813a1717fe720d4c", "size": 2729681},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-allstates/official-documents/us-ny-statute-bills-2024-s8303d.pdf", "sha256": "610eeb5eabbc04c78d308cba3ccaa729fb6f6227493660d6930d1d9cd999cc8b", "size": 2889707},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-allstates/official-documents/us-ny-statute-bills-2025-s3003d.pdf", "sha256": "65e6adf26486bd116298af9c257bab6f5cc062e9eb3dc8a7e7ddfb18d68a26f9", "size": 3035930}
+  ]
+}

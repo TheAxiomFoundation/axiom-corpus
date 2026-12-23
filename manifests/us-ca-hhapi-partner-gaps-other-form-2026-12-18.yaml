@@ -1,0 +1,116 @@
+# Household-API partner demand gaps, state batch other (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-ca-form-ftb-2025-1001-publication
+  jurisdiction: us-ca
+  document_class: form
+  title: FTB Publication 1001 (2025)
+  source_url: https://www.ftb.ca.gov/forms/2025/2025-1001-publication.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/form/ftb/2025/1001-publication
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Franchise Tax Board
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-form-ftb-2025-3506
+  jurisdiction: us-ca
+  document_class: form
+  title: FTB 3506, Child and Dependent Care Expenses Credit (2025)
+  source_url: https://www.ftb.ca.gov/forms/2025/2025-3506.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/form/ftb/2025/3506
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Franchise Tax Board
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-form-ftb-2025-3803-instructions
+  jurisdiction: us-ca
+  document_class: form
+  title: FTB 3803 instructions (2025)
+  source_url: https://www.ftb.ca.gov/forms/2025/2025-3803-instructions.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/form/ftb/2025/3803-instructions
+  metadata:
+    primary_source: true
+    source_authority: California Franchise Tax Board
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-form-ftb-2025-540-booklet
+  jurisdiction: us-ca
+  document_class: form
+  title: California 540 booklet (2025)
+  source_url: https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/form/ftb/2025/540-booklet
+  metadata:
+    primary_source: true
+    source_authority: California Franchise Tax Board
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-form-ftb-2025-540-ca
+  jurisdiction: us-ca
+  document_class: form
+  title: Schedule CA (540) (2025)
+  source_url: https://www.ftb.ca.gov/forms/2025/2025-540-ca.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/form/ftb/2025/540-ca
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Franchise Tax Board
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-form-ftb-misc-1034
+  jurisdiction: us-ca
+  document_class: form
+  title: FTB 1034
+  source_url: https://www.ftb.ca.gov/forms/misc/1034.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/form/ftb/misc/1034
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: California Franchise Tax Board
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+- source_id: us-ca-form-ftb-guidance-nonrefundable-renters-credit
+  jurisdiction: us-ca
+  document_class: form
+  title: Nonrefundable renter's credit (FTB)
+  source_url: https://www.ftb.ca.gov/file/personal/credits/nonrefundable-renters-credit.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2025-01-01'
+  citation_path: us-ca/form/ftb/guidance/nonrefundable-renters-credit
+  metadata:
+    primary_source: true
+    source_authority: California Franchise Tax Board
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
