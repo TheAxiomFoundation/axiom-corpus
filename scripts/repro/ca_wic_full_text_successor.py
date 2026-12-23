@@ -37,6 +37,20 @@ NEW = f"{OLD}-r2026-12-23-full-text"
 ARCHIVE = "california-leginfo-bulk/pubinfo_2025.zip"
 OLD_SOURCE = f"sources/{SCOPE}/{OLD}/2026-10-06-w6-tanf-ccdf-statutes-ca-us-ca-title-WIC/{ARCHIVE}"
 AS_OF = "2026-10-06"
+# Sections that other scopes of the release hold; the predecessor leaves them out too.
+LEFT_OUT = frozenset(
+    f"us-ca/statute/wic/{section}"
+    for section in (
+        "11450",
+        "11450.12",
+        "11451.5",
+        "11452",
+        "11452.018",
+        "12200",
+        "18901.3",
+        "18901.5",
+    )
+)
 
 
 def section_path(citation_path: str) -> str:
@@ -59,9 +73,6 @@ def build(base: Path = Path("data/corpus")) -> dict[str, int]:
     target = base / "sources" / SCOPE / NEW / ARCHIVE
     if target.exists():
         raise ValueError(f"{target} exists")
-    # A copy of the bytes: the local archive can be a link into the cache.
-    target.parent.mkdir(parents=True)
-    shutil.copyfile(archive, target)
     old_paths = {row.citation_path for row in load_provisions(before["provisions"])}
     store = CorpusArtifactStore(base)
     base.mkdir(parents=True, exist_ok=True)
@@ -81,6 +92,10 @@ def build(base: Path = Path("data/corpus")) -> dict[str, int]:
             for line in report.provisions_path.read_text(encoding="utf-8").splitlines()
         ]
         items = json.loads(report.inventory_path.read_text(encoding="utf-8"))["items"]
+
+    read = {section_path(row["citation_path"]) for row in rows}
+    if read - {section_path(path) for path in old_paths} != LEFT_OUT:
+        raise ValueError("the archive has other new sections than the listed ones")
 
     def kept(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
         return [entry for entry in entries if section_path(entry["citation_path"]) in old_paths]
@@ -112,6 +127,9 @@ def build(base: Path = Path("data/corpus")) -> dict[str, int]:
     if not coverage.complete:
         raise ValueError("the rows do not cover the inventory")
     store.write_json(after["coverage"], coverage.to_mapping())
+    # A copy of the bytes: the local archive can be a link into the cache.
+    target.parent.mkdir(parents=True)
+    shutil.copyfile(archive, target)
     return {"rows": len(rows), "versions": sum("--" in row["citation_path"] for row in rows)}
 
 
