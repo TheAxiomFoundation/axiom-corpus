@@ -179,6 +179,11 @@ in a row would refuse the signed units of each encoded rule that cites it.
 - `none_later` covers what the laws and notes say about the whole amendment. It does not
   cover a day inside the row's own text. For laws from before 2018 it rests on the
   notes that the editors of the Code chose to print.
+- The scan for statements on effect knows a list of phrases. In a section that no credit
+  names, it misses a rule on a whole title in a rare form, such as "After September 30,
+  2027, the amendments made by this title govern", and it misses "shall be delayed for 1
+  year" everywhere. A reviewer searched the nine laws and found no such statement on
+  chapter 51. Read each new law again when an edition adds one.
 - The editions prove single days. A temporary amendment that began and ended between
   two editions would not show, but the credit would list its law.
 - Text older than 2018-01-12 has that date, because no older edition was read.
