@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/statute/2026-10-06-w6-tanf-ccdf-statutes-ca-us-ca-title-wic-r2026-10-07-without-released-sections-consolidated-r2026-12-23-full-text.json",
+      "sha256": "39c0352a17cd066e5a5854512bc0b9406eb78ec6f2d52cf1ceac584170bc1b3a"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/statute/2026-10-06-w6-tanf-ccdf-statutes-ca-us-ca-title-wic-r2026-10-07-without-released-sections-consolidated-r2026-12-23-full-text.json",
+      "sha256": "cac6b7fc41995cc9ad4e7ff5c9e573e32c70f078a73e93fab3e1e8a829d089be"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/statute/2026-10-06-w6-tanf-ccdf-statutes-ca-us-ca-title-wic-r2026-10-07-without-released-sections-consolidated-r2026-12-23-full-text.jsonl",
+      "sha256": "6e789dc141433525e3c5018f988d6daf41e3c48e540dd8e88cb158fb1d5dbb73"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-10-06-w6-tanf-ccdf-statutes-ca-us-ca-title-wic-r2026-10-07-without-released-sections-consolidated-r2026-12-23-full-text/california-leginfo-bulk/pubinfo_2025.zip",
+      "sha256": "2b443092fc6ad7fbee78d694dd885ec9a44337ebc2b9557980c8846d27978f2c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "99ea603a1d98ae731dbb38a877efbd8e1f27efaf",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.ca_wic_full_text_successor"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8074,
+    "missing_count": 0,
+    "provision_count": 8074,
+    "source_count": 8074
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T23:43:02.939066+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "j8rQQwq0GA45PkQijcwLZgJnsEg2A9soU/rhZhdKN0GCjeHArSa556iEre2tLfzcZnUhvhx6meCJbBHrFnmcDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-10-06-w6-tanf-ccdf-statutes-ca-us-ca-title-wic-r2026-10-07-without-released-sections-consolidated-r2026-12-23-full-text"
+}
