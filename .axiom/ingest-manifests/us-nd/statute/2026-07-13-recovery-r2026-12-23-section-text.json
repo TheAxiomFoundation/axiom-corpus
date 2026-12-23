@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nd/statute/2026-07-13-recovery-r2026-12-23-section-text.json",
+      "sha256": "1ce4c6984435d21d7e38da4c39204d1d68609a76a9f0c3839e903245706c3637"
+    },
+    {
+      "path": "data/corpus/inventory/us-nd/statute/2026-07-13-recovery-r2026-12-23-section-text.json",
+      "sha256": "d0ffa21fa1ba9c3ac82af4d8a82af5caf468ba101b7e8a9463730c5e628e5f62"
+    },
+    {
+      "path": "data/corpus/provisions/us-nd/statute/2026-07-13-recovery-r2026-12-23-section-text.jsonl",
+      "sha256": "a22fc3ed23980e9c01ace5f7180baeac8c35f7933f0b991514a27fd0e28b6883"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/statute/2026-07-13-recovery-r2026-12-23-section-text/official-documents/us-nd-code-57",
+      "sha256": "2429bef99ad1fccf9bc14f4e0d4cbb11948c3798fbadc3326677fd34c5e42979"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/statute/2026-07-13-recovery-r2026-12-23-section-text/provenance/us-nd-code-57.json",
+      "sha256": "5a8c494c00b3d34bb93fd873f850fce14901e62e21002b0b1f5a94bbab7fdcf2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "f00f0f461c9876a0d1f439e69279a05395137f6e",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.nd_marriage_credit_section_successor"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 70,
+    "missing_count": 0,
+    "provision_count": 70,
+    "source_count": 70
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T22:56:40.380676+00:00",
+  "jurisdiction": "us-nd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "qRvEdoMnpk2YwpG+aOMHUjjlPgEH3VJVWs/KK2FPqNUzI3NQbL6CrBAULidMxjrU16owXioetyRDUXDysiqoCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-13-recovery-r2026-12-23-section-text"
+}
