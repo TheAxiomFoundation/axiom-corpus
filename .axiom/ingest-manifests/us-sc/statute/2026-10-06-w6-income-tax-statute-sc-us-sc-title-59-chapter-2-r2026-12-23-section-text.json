@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/statute/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2-r2026-12-23-section-text.json",
+      "sha256": "f0cc061cd25a6e503329991d9b3efca2e35965ae6c4330c19376e1141bbaeab5"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/statute/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2-r2026-12-23-section-text.json",
+      "sha256": "2563e639d6203dea2489faaa33eb934e23959ab339fe66f586340a7f80a2a74f"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/statute/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2-r2026-12-23-section-text.jsonl",
+      "sha256": "d2e62ae58609e4cbade34413036f2f39344a338208f692af907322c7e26b11dd"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2-r2026-12-23-section-text/south-carolina-code-html/statmast.html",
+      "sha256": "292a2450e3e3544c7dede23e3eb36fb03083847cc6f94a1081c87a6ccaa064e5"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2-r2026-12-23-section-text/south-carolina-code-html/title-59/chapter-2.html",
+      "sha256": "9d3a14c60600f9fb4aa16ebc20d20faee87fcfd96735bfce04be0a67b0b7d958"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2-r2026-12-23-section-text/south-carolina-code-html/title-59.html",
+      "sha256": "7d7eef009b2b5831be9996b5abbfcba23a59bf13befc6580530fb344190ebab8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "18f88555822ae1120626848fc6613973b87cd2eb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.hi_sc_section_text_successors --scope us-sc/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 19,
+    "missing_count": 0,
+    "provision_count": 19,
+    "source_count": 19
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T05:35:12.948317+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Nx+HzW8DmSTrYuZlg62K7fGNLm+bPSbPbIH5DrwuEmK4gf3tgZMWXr0v9yX3HBn5yLIEGCf+EBHWgT4kxhMfAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2-r2026-12-23-section-text"
+}

@@ -950,7 +950,9 @@ def _read_sc_lines(
 def _is_joint_heading(line: str, *, ended: bool) -> bool:
     """Whether a line is a heading for several sections, such as "SECTIONS 12-6-12 to 12-6-18."
 
-    In mixed case, the same words can be a list in the law of a section that has not ended.
+    With "SECTIONS" in capitals it always is. In any other case the same words can be a line
+    of a section's law, so they are a heading only if ``ended`` says that the line is not
+    inside a section that still has text to come.
     """
     return bool(_SECTIONS_RE.match(line)) and (ended or line.startswith("SECTIONS"))
 

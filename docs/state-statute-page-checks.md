@@ -96,11 +96,19 @@ and so is one with neither a section sign nor a number of the listed chapter
 A heading with nothing but history and notes below it is a notice. Centered
 rows such as part names don't count as law text.
 
-A section's text, history, notes and status are read from its heading to the
-next marked heading, whichever section that one names. The name of a part,
+A section's text, history and notes are read from its heading to the next
+marked heading, whichever section that one names. The name of a part,
 chapter or article just above the next heading, or at the end of the page, is
 left out. A name with text below it stays, because a compact has articles and a
 form has parts. A numbered line of the publisher's notes is not a heading.
+
+A section is repealed or renumbered only if its own heading says so, or if its
+text is nothing but that notice (“REPEALED. L 1998, c 11, §2.”). A mention says
+nothing about the section itself. The note “Chapter 416 referred to in text is
+repealed.” under 235-4 is one. So is “[Section repealed January 1, 2030.” before
+the text of 235-110.91. The 66 saved pages that hold a notice for their own
+section agree with the entries marked “Repealed” in the contents of chapters 235
+and 346.
 
 The page belongs to another section, and is a gap, when that section's heading
 has law text and no heading for the listed section stands above it. A bold line
@@ -127,9 +135,10 @@ section in force, with its own text and without the status “repealed”. The
 notice stays in the source history, because its range covers the section. A
 notice above the heading that leaves the listed section out is not kept there.
 
-The stored text of 346-51 was read from the old notice, so it is wrong today.
-It has the heading “OLD REPEALED”, the status “repealed” and no body. It
-changes when chapter 346 is extracted again, and not before.
+In the scopes stored before 2026-12-23, 346-51 was read from the old notice. It
+has the heading “OLD REPEALED”, the status “repealed” and no body there.
+`docs/ingest-runs/2026-12-23-hi-sc-section-text-successors.md` lists the
+corrected scopes.
 
 **When the page is kept.** A line that starts with the listed number is
 accepted without a mark if no marked heading stands above it and none below it
@@ -321,6 +330,7 @@ including the existing “Zoning and Planning [Repealed]” fixture. All 157
 sections of the saved chapter 6 page end with a history line, and none has an
 article or part caption inside it.
 
-The stored text of 12-6-5600, the last section of that page, is wrong today. It
-ends with the site's footer. It changes when the chapter is extracted again, and
-not before.
+In the scopes stored before 2026-12-23, the text of 12-6-5600, the last section
+of that page, ends with the site's footer. So does 59-2-160.
+`docs/ingest-runs/2026-12-23-hi-sc-section-text-successors.md` lists the
+corrected scopes.
