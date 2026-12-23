@@ -52,7 +52,8 @@ _SECTION_HEADING_RE = re.compile(
 )
 _SECTION_HEADING_PREFIX_RE = re.compile(
     rf"^\s*\u00a7?\s*{_SECTION_RANGE_PATTERN}\]?"
-    r"\s+(?P<heading>.+?\.)(?:\s+(?P<body>.*))?$",
+    # The last period of "U.S." doesn't end a heading.
+    r"\s+(?P<heading>.+?(?<!\.(?-i:[A-Z]))\.)(?:\s+(?P<body>.*))?$",
     re.I | re.S,
 )
 _SECTION_JOINER_PATTERN = r"(?:\s*,\s*|\s+(?:to|through|and|&)\s+)\u00a7?"
@@ -65,6 +66,7 @@ _UNFINISHED_LIST_RE = re.compile(
 )
 # A line such as "\u00a7235-2 applies" goes on as a sentence, "\u00a7235-2 and \u00a7235-3" as a list.
 _SENTENCE_RE = re.compile(r"(?!(?:to|through|and)\s+\u00a7?\d)[a-z]")
+_SUBSECTION_MARK_RE = re.compile(r"\(\w{1,4}\)")
 _CHAPTER_ROW_RE = re.compile(r"CHAPTER\s+\d+[A-Z]?\b", re.I)
 _DIVISION_RE = re.compile(
     r"\[?(?:SUB)?(?:TITLE|CHAPTER|ARTICLE|PART)\s+(?:[IVXLCDM]+|\d+[A-Z]?|[A-Z])\b", re.I
@@ -1275,20 +1277,25 @@ def _join_wrapped_headings(tags: list[Tag]) -> None:
 
 
 def _printed_text(tag: Tag) -> str:
-    """The line as a browser shows it: markup alone doesn't separate two characters."""
+    """The line as a browser shows it: markup alone doesn't separate two characters.
+
+    A raised figure after a figure keeps its blank, so that one and a half isn't "11/2".
+    """
     pieces: list[str] = []
     for node in tag.descendants:
         if type(node) is NavigableString:
             pieces.append(node)
-        elif isinstance(node, Tag) and node.name == "br":
+        elif isinstance(node, Tag) and (
+            node.name == "br" or (node.name == "sup" and pieces and pieces[-1][-1:].isdigit())
+        ):
             pieces.append(" ")
     return _clean_text("".join(pieces))
 
 
 def _part_heading_before(paragraphs: list[tuple[Tag, str]]) -> str | None:
-    for _, text in reversed(paragraphs):
+    for tag, text in reversed(paragraphs):
         if re.match(r"^PART\s+[IVXLCDM0-9A-Z]+\.?\s+", text, re.I):
-            return text
+            return _printed_text(tag)
     return None
 
 
@@ -1333,7 +1340,7 @@ def _find_section_heading(
         in_contents = in_contents or bool(is_marked and _CHAPTER_ROW_RE.match(opening))
         if _is_note(tag):
             continue
-        line = _read_numbered_line(index, tag, text, "".join(bold_runs[:1]), expected)
+        line = _read_numbered_line(index, tag, text, _opening_bold_text(tag), expected)
         if line is None:
             continue
         # Below a bold heading, a line without bold type is text or a note. So is, below any
@@ -1387,10 +1394,10 @@ def _find_section_heading(
     end = next((line.index for line in marked if line.index > found.index), len(paragraphs))
     # A notice that leaves the listed section out belongs to other sections.
     old_notices = [
-        text
+        _printed_text(tag)
         for line, lines in sections
         if line.covers and line.index < found.index
-        for _, text in lines
+        for tag, _ in lines
     ]
     return found, _section_paragraphs(paragraphs, found.index, end), old_notices
 
@@ -1423,21 +1430,38 @@ def _section_paragraphs(
     return paragraphs[start:end]
 
 
+def _opening_bold_text(tag: Tag) -> str:
+    """The bold text that opens a line, also where markup divides it into several runs.
+
+    A bold subsection mark such as "(a)" is law text.
+    """
+    pieces: list[str] = []
+    for node in tag.descendants:
+        if type(node) is not NavigableString or not _clean_text(node):
+            continue
+        is_bold = node.find_parent("b") is not None
+        if pieces and (not is_bold or _SUBSECTION_MARK_RE.match(_clean_text(node))):
+            break
+        if is_bold:
+            pieces.append(node)
+    return _clean_text(" ".join(pieces))
+
+
 def _read_numbered_line(
-    index: int, tag: Tag, text: str, first_bold_run: str, expected: str
+    index: int, tag: Tag, text: str, opening_bold: str, expected: str
 ) -> _NumberedLine | None:
     """Read which sections a line names, and where its heading ends.
 
-    The whole line as printed decides the first, since a bold run can stop inside a number
-    or a list. The first bold run comes first for the second, since a heading can lack its
-    period.
+    The whole line as printed decides the first, since bold type can stop inside a number
+    or a list. The opening bold text comes first for the second, since a heading can lack
+    its period.
     """
     printed = _printed_text(tag)
-    if _UNFINISHED_LIST_RE.fullmatch(_normalize_section_heading_candidate(first_bold_run)):
-        first_bold_run = ""
+    if _UNFINISHED_LIST_RE.fullmatch(_normalize_section_heading_candidate(opening_bold)):
+        opening_bold = ""
     readings = [
         _read_heading(index, line, candidate, expected)
-        for line, candidate in ((printed, printed), (text, first_bold_run), (text, text))
+        for line, candidate in ((printed, printed), (text, opening_bold), (text, text))
     ]
     whole = readings[0] or readings[2] or readings[1]
     if whole is None:
@@ -1613,20 +1637,26 @@ def _split_heading(line: _NumberedLine, printed: str) -> tuple[str, str]:
     match = re.match(
         rf"\u00a7?\s*{re.escape(line.printed_section)}"
         rf"{_SECTION_RANGE_TAIL_PATTERN}"
-        rf"\s+(?P<heading>{re.escape(line.printed_heading)})(?P<period>\.?)",
+        # The period can stand outside the bold type.
+        rf"\s+(?P<heading>{re.escape(line.printed_heading)})(?:\s*\.(?!\d))?",
         comparable,
         re.I | re.S,
     )
     if match is None:
-        return line.heading, printed
+        raise ValueError(f"no heading {line.printed_heading!r} at the start of the printed line")
     # The rest of a split section number can open the matched heading.
     start = match.end("heading") - len(line.heading)
     first, last, end = (
         _same_place(line.text, _printed_end(line.text, part), printed)
         for part in (comparable[:start].rstrip(), comparable[: match.end("heading")], match[0])
     )
-    # A bracket that opens before the heading, as in "[\u00a71-2]", can close after it.
+    # The shortest match stops before a bracket that closes the heading's last words.
+    closing = re.match(r"\s*\]", printed[last:])
+    if closing and printed[first:last].count("[") > printed[first:last].count("]"):
+        last += closing.end()
+        end = max(end, last)
     heading = re.sub(r"^[\]\s]+", "", printed[first:last])
+    # A bracket that opens before the heading, as in "[\u00a71-2]", can close after it.
     rest = printed[end:]
     if printed[:end].count("[") > printed[:end].count("]"):
         rest = re.sub(r"^\s*\]", "", rest)
@@ -1635,10 +1665,14 @@ def _split_heading(line: _NumberedLine, printed: str) -> tuple[str, str]:
 
 def _printed_end(text: str, comparable: str) -> int:
     """Return where the shortest start of ``text`` with this comparable form ends."""
-    # The comparable form is never longer than the text that it comes from.
-    for end in range(len(comparable), len(text) + 1):
-        if _normalize_section_heading_candidate(text[:end]) == comparable:
+    # The comparable form is never longer than the text that it comes from, and one more
+    # character makes it at most one longer, or two where a blank precedes that character.
+    end = len(comparable)
+    while end <= len(text):
+        found = _normalize_section_heading_candidate(text[:end])
+        if found == comparable:
             return end
+        end += max(1, len(comparable) - len(found) - 1)
     raise ValueError(f"the printed line has no part that reads {comparable!r}")
 
 
@@ -1708,6 +1742,8 @@ def _status_from_heading(heading: str) -> str | None:
 
 
 def _extract_references(text: str) -> list[str]:
+    # Some pages print a number with a non-breaking hyphen or in brackets.
+    text = re.sub("[\u2010-\u2014]", "-", re.sub(r"[\[\]]", "", text))
     refs = [
         f"us-hi/statute/{match.group('section').upper()}"
         for match in _SECTION_REFERENCE_RE.finditer(text)

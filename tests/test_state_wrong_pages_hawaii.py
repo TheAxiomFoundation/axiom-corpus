@@ -423,7 +423,7 @@ RESERVED = "<p><b>&sect;235-55.76 Reserved.</b></p>"
         pytest.param(f"<p>235-55.76 Credit. Text.</p>{OTHER}", "Credit", [], id="own, unmarked"),
         pytest.param(
             f"<p><b>&sect;235-1 REPEALED.</b></p>{OLD_RANGE}",
-            "OLD REPEALED",
+            "[OLD] REPEALED",
             ["L 1975, c 145."],
             id="old range",
         ),
@@ -528,11 +528,12 @@ def test_many_headings_are_read_in_linear_time(line):
     [
         "&sect;&sect;" + "235-1, " * 20_000 + "235-55.76 REPEALED.",
         "&sect;&sect;" + "235-1 to " * 20_000 + "235-55.7x REPEALED.",
+        "&sect;&sect;" + "235-1, and " * 20_000 + "235-55.76 REPEALED.",
         "&sect;" + "235-1 " * 20_000,
         "&sect;" + " " * 200_000 + "235-55.76 REPEALED.",
         "</b></p><p><b>".join(["&sect;235-1 and"] * 5_000 + ["235-55.76 REPEALED."]),
     ],
-    ids=["list", "ranges", "numbers", "blanks", "paragraphs"],
+    ids=["list", "ranges", "list with and", "numbers", "blanks", "paragraphs"],
 )
 def test_long_heading_is_read_in_linear_time(heading):
     start = time.process_time()

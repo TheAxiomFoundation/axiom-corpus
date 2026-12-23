@@ -117,7 +117,95 @@ def test_markup_inside_a_line_adds_no_blank() -> None:
     )
 
 
+@pytest.mark.parametrize(
+    ("line", "heading", "body"),
+    [
+        # Two bold runs, as on the pages of 235-105, 346-7.5 and 346-17.4.
+        (
+            "<b>\u00a7235-55.75 Reports</b>\n<b>by responsible persons. </b>The",
+            "Reports by responsible persons",
+            "The",
+        ),
+        (
+            "<b>\u00a7235-55.75 Child abuse special </b><b>fund.</b> (a) A fund",
+            "Child abuse special fund",
+            "(a) A fund",
+        ),
+        (
+            "<b><i>\u00a7235-55.75 Higher education</i></b><i> <b>stipends</b>. (a) A</i>",
+            "Higher education stipends",
+            "(a) A",
+        ),
+        # The period outside the bold type, as on the pages of 383-73 and 346-402.
+        (
+            "<b>\u00a7235-55.75 Penalty; remission</b>. (a) A penalty",
+            "Penalty; remission",
+            "(a) A penalty",
+        ),
+        ("<b>[\u00a7235-55.75] Attorneys</b><b>. </b> The court", "Attorneys", "The court"),
+        (
+            "<b>\u00a7235-55.75 Partnerships, and</b> <b>trusts.</b> (a) A",
+            "Partnerships, and trusts",
+            "(a) A",
+        ),
+        ("<b>\u00a7235-55 .75</b> <b>Tax credit.</b> (a) A", "Tax credit", "(a) A"),
+        (
+            "<b>\u00a7235-55.75 Credit for U.S. citizens.</b> (a) A",
+            "Credit for U.S. citizens",
+            "(a) A",
+        ),
+        # Neither a bold subsection mark nor a bold caption after the heading belongs to it.
+        ("<b>\u00a7235-55.75 Credit</b> <b>(a)</b> A credit", "Credit", "(a) A credit"),
+        ("<b>\u00a7235-55.75 Credit.</b> <b>Rates.</b> The rate", "Credit", "Rates. The rate"),
+        ("<b>\u00a7235-55.75 Credit</b> .5 percent is", "Credit", ".5 percent is"),
+        ("<b>\u00a7235-55.75 Credit [old]</b> (a) A credit", "Credit [old]", "(a) A credit"),
+        ("<b>[\u00a7235-55.75 Credit [old]]</b> (a) A credit", "Credit [old]", "(a) A credit"),
+    ],
+)
+def test_the_heading_ends_where_the_page_ends_it(line: str, heading: str, body: str) -> None:
+    section = _page(line)
+    assert (section.heading, section.body) == (heading, body)
+
+
+def test_a_reference_in_brackets_counts() -> None:
+    # The pages of 346-402 and 383-79 print "section [346-396]" and "section [383-7(a)]".
+    law = "(a) See section [346-396] and section [383-7(a)(4)]."
+    section = _page(f"<b>\u00a7235-55.75 Credit.</b> {law}")
+    assert section.references_to == ("us-hi/statute/346-396", "us-hi/statute/383-7")
+    assert section.body == law
+
+
+def test_a_raised_figure_stays_apart_from_the_figure_before_it() -> None:
+    section = _page("<b>\u00a7235-55.75 Rate.</b> A rate of 1<sup>1</sup>/<sub>2</sub> per cent.")
+    assert section.body == "A rate of 1 1/2 per cent."
+
+
+@pytest.mark.parametrize("dash", ["-", "\u2010", "\u2011", "\u2013"])
+def test_a_section_number_is_a_reference_with_any_dash(dash: str) -> None:
+    # The page of 235-129 prints "section 235-55" with a non-breaking hyphen.
+    law = f"(a) See section 235{dash}55."
+    section = _page(f"<b>\u00a7235-55.75 Credit.</b> {law}", f"(b) See section 236{dash}9.")
+    assert section.references_to == ("us-hi/statute/235-55", "us-hi/statute/236-9")
+    assert section.body == f"{law}\n(b) See section 236{dash}9."
+
+
 def test_a_line_that_cannot_be_cut_stops_the_read() -> None:
     assert hawaii._printed_end("[a, b, and c] d", "a, b, c") == 12
     with pytest.raises(ValueError, match="has no part that reads 'x'"):
         hawaii._printed_end("a, b, and c", "x")
+    with pytest.raises(ValueError, match="no heading 'Tax credit' at the start"):
+        _page("See <b>\u00a7235-55.75 Tax credit.</b> Text.")
+
+
+@pytest.mark.parametrize(
+    "text", ["[a, b, and c] \u2014 d, and [e]. F, and g", "\u00a7 \u00a7 1-2 , and x- 3"]
+)
+def test_the_place_found_is_the_shortest_one(text: str) -> None:
+    for end in range(1, len(text) + 1):
+        comparable = hawaii._normalize_section_heading_candidate(text[:end])
+        shortest = next(
+            size
+            for size in range(len(comparable), end + 1)
+            if hawaii._normalize_section_heading_candidate(text[:size]) == comparable
+        )
+        assert hawaii._printed_end(text, comparable) == shortest
