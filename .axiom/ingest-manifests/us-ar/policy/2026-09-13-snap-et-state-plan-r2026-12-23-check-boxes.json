@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "a4277f85e632001425e626e018073b51d9c4fef651d963dd70bffa815ab8f843"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "b258ec856fe11549f9dad4424d16fdab6416fb3804e5226a61ca07a9c4234206"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "1b7e9a33fba34c5dbdfe167b5a60bd54f2c60b59ada66ccf8949667e1ddfb778"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ar-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "b8a0f0381d1842a43a1543fa55ccc3c0a273d5f12fcb05479f6d888db2ac2f44"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "56526feedc06553954a19e6fc83ae401076eddd1",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-ar"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 113,
+    "missing_count": 0,
+    "provision_count": 113,
+    "source_count": 113
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-23T23:58:18.709076+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "o4dC9xMnERCvoNALAIiCxbKIl7FohtiqZTPkwGd9oAKWx+mYJ4ltnfEERtEN8RXO9jHh1rk5wbRAfvDZqNTlAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
