@@ -2,15 +2,15 @@
   "applied_files": [
     {
       "path": "data/corpus/coverage/us/regulation/2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text-r2026-12-04-ecfr-273-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates.json",
-      "sha256": "0997b5319f963e6b66531addf8ad8d75a763c750982eaae38c13f53accc43da7"
+      "sha256": "eb27ff75175f3ab5b2748824631a6da2d2276d33ca1d76101f52f4e71e3cdd29"
     },
     {
       "path": "data/corpus/inventory/us/regulation/2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text-r2026-12-04-ecfr-273-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates.json",
-      "sha256": "4776c0bf46e56bb000b2487cf2370d9ce910f82d26e472ff9c27772733a0488a"
+      "sha256": "d76dee1ec99155d02fbf7e24e49ecd1a6d64bce0cc725e15d2ee339556738d35"
     },
     {
       "path": "data/corpus/provisions/us/regulation/2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text-r2026-12-04-ecfr-273-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates.jsonl",
-      "sha256": "61edc68bbe5383564774ac8ac210813f944cbb671a039751f80509d9b59d6472"
+      "sha256": "5ae20bfae7cbc6c07288d9188b23ff434c9b59447518fa02dd3acd35a351d177"
     },
     {
       "path": "data/corpus/sources/us/regulation/2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text-r2026-12-04-ecfr-273-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates/ecfr-paragraph-ids/title-7-part-273.json",
@@ -86,13 +86,13 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "640be5b0f28f47a2ae9269256198a246d74a1bce",
+    "commit": "6b45ca083d2436120f042c58ad785caf47f5c3d0",
     "dirty_tracked": false,
     "root": "."
   },
   "axiom_corpus_version": "0.1.0",
   "command": {
-    "text": "uv run --extra dev python -m scripts.repro.ecfr_text_unchanged_since"
+    "text": "python -m scripts.repro.ecfr_text_unchanged_since"
   },
   "coverage": {
     "complete": true,
@@ -103,14 +103,14 @@
     "source_count": 2168
   },
   "document_class": "regulation",
-  "generated_at": "2026-12-22T21:09:58.855093+00:00",
+  "generated_at": "2026-12-23T17:08:05.342570+00:00",
   "jurisdiction": "us",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "RGBBMjGyIXfshwsa+O7XeBibkiQK9VMdLs+waRS3ZvYTmYuXbtMw6WLSxodqkFhJUr6AI96JWLuKggoPtGW2Dg=="
+    "value": "GVO6mlhfS30UIQl/nQHljtb5Y6f49iL43Ut5Hq2W/jKFCA0NQ6AMEanQ2gTEp57J0x99pAHhAqMD3Mc9ZkY1Aw=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text-r2026-12-04-ecfr-273-text-r2026-12-02-ecfr-paragraphs-r2026-12-22-text-dates"

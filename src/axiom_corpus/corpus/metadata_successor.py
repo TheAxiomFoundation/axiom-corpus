@@ -9,8 +9,9 @@ builds it from the locked scope's own files:
   ``validate-release`` finds no ``successor_source_path_moved`` row; the caller
   can add a new source file, never replace one;
 - each inventory item and provision row is the locked one with the metadata that
-  ``revise`` returns, plus ``successor_of_version`` and
-  ``successor_of_source_path``;
+  ``revise`` returns, and nothing else is added: the reviewed units of a pinned
+  release compare row metadata, so a lineage key there would refuse every unit;
+- the coverage report names the predecessor in ``successor_of_version``;
 - every field that names the version is mapped to the new one: ``version``,
   ``source_path``, a version-bearing ``id`` or ``parent_id``, the top-level
   ``version`` of the inventory and the coverage report, and each metadata value
@@ -160,6 +161,7 @@ def write_metadata_successor(
     source_version: str,
     version: str,
     revise: ReviseMetadata,
+    lineage_in_rows: bool = False,
     added_sources: Mapping[str, bytes] | None = None,
 ) -> MetadataSuccessorReport:
     """Write ``version`` under ``base`` from the locked ``source_version``.
@@ -167,6 +169,9 @@ def write_metadata_successor(
     ``repo`` holds the lock files and ``source_base`` the locked scope's bytes.
     Nothing is written unless every check passes. A second run that builds the
     same bytes is allowed; a version that holds or locks anything else is refused.
+
+    ``lineage_in_rows`` is for scopes that were locked with ``successor_of_version``
+    and ``successor_of_source_path`` in each row and not in the coverage report.
 
     ``added_sources`` are new source files by path below the version's source
     directory: the evidence that the new metadata rests on. No row cites them.
@@ -210,12 +215,19 @@ def write_metadata_successor(
             raise MetadataSuccessorError(f"{citation_path}: source_path outside {old_prefix}")
         if source_path not in files:
             raise MetadataSuccessorError(f"{citation_path}: {source_path} is not in the lock")
-        # The predecessor's own lineage is not this row's: drop every key of it.
-        old_metadata = {
-            key: value
-            for key, value in (row.get("metadata") or {}).items()
-            if not key.startswith(_LINEAGE_PREFIX)
-        }
+        old_metadata = dict(row.get("metadata") or {})
+        lineage: Metadata = {}
+        if lineage_in_rows:
+            # The predecessor's own lineage is not this row's: drop every key of it.
+            old_metadata = {
+                key: value
+                for key, value in old_metadata.items()
+                if not key.startswith(_LINEAGE_PREFIX)
+            }
+            lineage = {
+                "successor_of_version": source_version,
+                "successor_of_source_path": source_path,
+            }
         metadata = revise(citation_path, copy.deepcopy(old_metadata))
         changes = {key: metadata.get(key, _ABSENT) for key in _changed_keys(old_metadata, metadata)}
         new = copy.deepcopy(row)
@@ -224,8 +236,7 @@ def write_metadata_successor(
             **_map_own_source_paths(
                 metadata, old_prefix=old_prefix, new_prefix=new_prefix, files=files
             ),
-            "successor_of_version": source_version,
-            "successor_of_source_path": source_path,
+            **lineage,
         }
         if "version" in row:
             if row["version"] != source_version:
@@ -279,8 +290,11 @@ def write_metadata_successor(
     outputs[relative(store.provisions_path(jurisdiction, document_class, version))] = "".join(
         _dump(row) + "\n" for row, _changes in rows
     ).encode()
+    new_coverage = {**coverage, "version": version}
+    if not lineage_in_rows:
+        new_coverage["successor_of_version"] = source_version
     outputs[relative(store.coverage_path(jurisdiction, document_class, version))] = (
-        _dump({**coverage, "version": version}, indent=2) + "\n"
+        _dump(new_coverage, indent=2) + "\n"
     ).encode()
     _refuse_other_content(outputs, base=base, source_dir=new_prefix, lock=target_lock)
     for path, content in outputs.items():
