@@ -17,13 +17,14 @@ came from an older reader. That reader dropped a paragraph or a table row that r
 
 | | predecessor | successor |
 | --- | ---: | ---: |
-| rows | 7,979 | 8,069 |
-| section rows | 7,129 | 7,219 |
+| rows | 7,979 | 8,074 |
+| section rows | 7,129 | 7,224 |
 
 - 112 sections keep their path and get a corrected body. 84 of them get back words, about 9,500 in all; the
   largest is § 14105.98. In 25 only the marks between table cells, spaces or the slash of a fraction change. Sections 607.1,
   5211 and 11461 lose words that the old row held twice.
-- 89 sections with more than one version lose the plain path. Each version has its own path, 179 in all, for example
+- 89 sections have more than one version. Each version has its own path, 179 in all, and 84 of the sections lose the plain
+  path; five keep it (see below). For example
   `…/wic/11004--inoperative-2022-07-01` and `…/wic/11004--operative-2022-07-01`.
 - All other rows keep their text. Their ids change, because the id holds the version.
 - The successor leaves out the same sections as the predecessor, because other scopes of the release hold them: 11450,
@@ -45,9 +46,15 @@ came from an older reader. That reader dropped a paragraph or a table row that r
   5840, 5840.7, 5868, 5878.3, 5890, 5891, 5891.5 and 5893 the version `--operative-2025-01-01` stopped on 2026-07-01, and
   `--operative-2026-07-01` is the later one. The opposite occurs too: 2200 `--repealed-2028-01-01` is still in force.
 - 45 versions are repealed on 2027-01-01. On that day the version of 5887 changes to `--operative-2027-01-01`.
-- **Five plain paths that go away are in `manifests/program-bundles/`:** 15832, 15840 and 15853 (Medicaid and CHIP), 11322.6
-  and 11323.2 (TANF). The change that puts this scope in a release must choose a version for each. All five depend on a
-  condition outside the code.
+- **Five sections of `manifests/program-bundles/` keep a plain path, as a copy of one version.** `metadata.plain_path_version`
+  names the version and `metadata.source_note` gives the reason.
+  - 11323.2 (TANF): the version of July 1, 2026. All County Letter 26-31 of the Department of Social Services (May 1, 2026)
+    says that it is in force from that date.
+  - 11322.6 (TANF): the version of July 1, 2026. All County Letter 26-32 (May 8, 2026) says so for job search, and the
+    Department's table of SB 119 provisions gives the same date for the list of activities. No notice to the Legislature
+    about automation was found, and guidance on the list was still to come.
+  - 15832, 15840 and 15853 (Medicaid and CHIP): the text that the release holds now. The later version waits for a
+    declaration of the Department of Health Care Services, and none was found. It has the status `future_or_conditional`.
 - The released plain row was often not the version in force: in 11495.15 and 5887 it is the later version, and in 27 other
   sections it had ended on a fixed date before 2026-10-06, for example 5890 and 9850.
 - A section with one version keeps its plain path, also when it has ended (for example 4429 and 5895) or has not started

@@ -9,6 +9,10 @@ retained LegInfo file of the predecessor; nothing is downloaded.
 The predecessor leaves out the sections that other released scopes hold. The successor
 leaves out the same ones.
 
+Five sections with two versions are in the program bundles, so they keep a plain path too:
+a copy of the version that is in force, or of the text that the release holds when no
+source proves that the condition for the later version is met.
+
     python -m scripts.repro.ca_wic_full_text_successor
 """
 
@@ -51,6 +55,60 @@ LEFT_OUT = frozenset(
         "18901.5",
     )
 )
+
+# The version that the plain path of a section holds, and why. The later version of a
+# section whose condition no source proves has the status "future_or_conditional".
+_CDSS = "California Department of Social Services"
+_NO_DECLARATION = (
+    "The later version starts on the date that the Department of Health Care Services certifies in "
+    "a declaration (section 15832(b)(2) or 15853(k)(2)). No such declaration was found on "
+    "2026-12-23, so this path keeps the text of the earlier release."
+)
+PLAIN = {
+    "11322.6": (
+        "operative-2026-07-01",
+        f"In force from July 1, 2026: {_CDSS}, All County Letter 26-32 (May 8, 2026), for job "
+        "search. Its table of SB 119 provisions gives the same date for the list of activities. "
+        "No notice to the Legislature about automation was found.",
+    ),
+    "11323.2": (
+        "operative-2026-07-01",
+        f"In force from July 1, 2026: {_CDSS}, All County Letter 26-31 (May 1, 2026).",
+    ),
+    "15832": ("inoperative-2025-01-01", _NO_DECLARATION),
+    "15840": ("inoperative-2025-01-01", _NO_DECLARATION),
+    "15853": ("inoperative-2025-01-01", _NO_DECLARATION),
+}
+UNPROVEN = frozenset(
+    f"us-ca/statute/wic/{section}--operative-2025-01-01" for section in ("15832", "15840", "15853")
+)
+
+
+def with_plain_paths(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Put a plain row before the versions of each section of ``PLAIN``."""
+    by_path = {entry["citation_path"]: entry for entry in entries}
+    result: list[dict[str, Any]] = []
+    done: set[str] = set()
+    for entry in entries:
+        path = entry["citation_path"]
+        plain = section_path(path)
+        section = plain.rsplit("/", 1)[1]
+        if section in PLAIN and plain not in done:
+            done.add(plain)
+            version, reason = PLAIN[section]
+            copied = json.loads(json.dumps(by_path[f"{plain}--{version}"]))
+            copied["citation_path"] = plain
+            copied.get("identifiers", {}).pop("california:variant", None)
+            copied["metadata"].pop("variant", None)
+            copied["metadata"]["plain_path_version"] = version
+            copied["metadata"]["source_note"] = reason
+            result.append(copied)
+        if path in UNPROVEN:
+            entry["metadata"]["status"] = "future_or_conditional"
+        result.append(entry)
+    if len(done) != len(PLAIN):
+        raise ValueError(f"no versions for {sorted(PLAIN.keys() - done)}")
+    return result
 
 
 def section_path(citation_path: str) -> str:
@@ -100,7 +158,7 @@ def build(base: Path = Path("data/corpus")) -> dict[str, int]:
     def kept(entries: list[dict[str, Any]]) -> list[dict[str, Any]]:
         return [entry for entry in entries if section_path(entry["citation_path"]) in old_paths]
 
-    rows, items = kept(rows), kept(items)
+    rows, items = with_plain_paths(kept(rows)), with_plain_paths(kept(items))
     missing = {section_path(path) for path in old_paths} - {
         section_path(row["citation_path"]) for row in rows
     }

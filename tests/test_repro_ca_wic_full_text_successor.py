@@ -29,8 +29,9 @@ def _words(row: dict[str, Any]) -> list[str]:
 
 def test_a_section_keeps_its_path_or_has_one_path_for_each_version() -> None:
     old, new = _rows(successor.OLD), _rows(successor.NEW)
-    split = old.keys() - new.keys()
-    assert (len(old), len(new), len(split)) == (7979, 8069, 89)
+    plain = {f"{WIC}/{section}" for section in successor.PLAIN}
+    split = (old.keys() - new.keys()) | plain
+    assert (len(old), len(new), len(split)) == (7979, 8074, 89)
     versions = [path for path in new if path not in old]
     assert len(versions) == 179
     assert {successor.section_path(path) for path in versions} == split
@@ -41,7 +42,7 @@ def test_a_section_keeps_its_path_or_has_one_path_for_each_version() -> None:
 
 def test_the_other_rows_change_only_where_text_was_lost() -> None:
     old, new = _rows(successor.OLD), _rows(successor.NEW)
-    shared = old.keys() & new.keys()
+    shared = (old.keys() & new.keys()) - {f"{WIC}/{section}" for section in successor.PLAIN}
     for path in shared:
         names = {
             name
@@ -52,6 +53,21 @@ def test_the_other_rows_change_only_where_text_was_lost() -> None:
     changed = [path for path in shared if old[path].get("body") != new[path].get("body")]
     assert len(changed) == 112
     assert sum(len(_words(new[path])) - len(_words(old[path])) for path in changed) == 10194
+
+
+def test_a_plain_path_holds_the_version_in_force_or_the_released_text() -> None:
+    old, new = _rows(successor.OLD), _rows(successor.NEW)
+    for section, (version, reason) in successor.PLAIN.items():
+        plain, held = new[f"{WIC}/{section}"], new[f"{WIC}/{section}--{version}"]
+        assert plain["metadata"]["source_note"] == reason
+        assert plain["metadata"]["plain_path_version"] == version
+        assert plain["id"] != held["id"]
+        same = {"body", "heading", "legal_identifier", "parent_id", "source_url", "expression_date"}
+        assert all(plain[name] == held[name] for name in same)
+        released = _words(old[f"{WIC}/{section}"]) == _words(plain)
+        assert released == version.startswith("inoperative")
+    unproven = {path for path, row in new.items() if row["metadata"].get("status")}
+    assert unproven == successor.UNPROVEN
 
 
 def test_known_faults_are_corrected() -> None:
