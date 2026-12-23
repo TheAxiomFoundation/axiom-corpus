@@ -20,8 +20,9 @@ downloaded. Paths, ids, headings and all fields other than body, version and sou
 - 60 `block` bodies change. 584 paragraphs come back, 38 of them a note or an exception. No stored paragraph is lost or
   moved.
 - The bodies of each page together hold every letter that the page prints outside its headings, in the same order.
-- Examples: a zero benefit when proration leaves less than $10 (902); how long excluded money in a mixed account stays
-  excluded (603); parental control for a person who lives with a spouse (202).
+- Examples: money withheld from later paychecks to repay an advance is excluded income (704); property essential to
+  self-employment stays excluded for one year after farming ends (603); parental control for a person who lives with a
+  spouse (202).
 
 No rule in rulespec-us cites a row of this manual.
 

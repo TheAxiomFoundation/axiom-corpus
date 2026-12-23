@@ -12,8 +12,8 @@ from scripts.repro import nd_snap_bare_text_successor as successor
 BASE = Path("data/corpus")
 CHANGED_BODIES = 60
 RESTORED = {
-    "902-benefit-determination-htm/block-1": "the benefit is less than $10, a zero benefit",
-    "603-countable-and-excluded-resources-htm/block-2": "their exemption for six months from",
+    "704-earned-income-htm/block-2": "withheld from subsequent paychecks to repay",
+    "603-countable-and-excluded-resources-htm/block-2": "Property and equipment essential to self-employment for a household member",
     "303-disqualification-htm/block-2": "Ineligibility Period One Person Household",
 }
 
