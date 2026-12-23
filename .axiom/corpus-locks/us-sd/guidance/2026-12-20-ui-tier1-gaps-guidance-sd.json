@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sd",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-sd",
+  "files": [
+    {"path": "data/corpus/coverage/us-sd/guidance/2026-12-20-ui-tier1-gaps-guidance-sd.json", "sha256": "e6365a98e0211148dbd96eb4562b28ca52926848a3fdcae4a263fabd53ab967d", "size": 339},
+    {"path": "data/corpus/inventory/us-sd/guidance/2026-12-20-ui-tier1-gaps-guidance-sd.json", "sha256": "148c71708ac9ef237bdf373b388052df9a4aafdbd783653fee992134a9ed1f91", "size": 13651},
+    {"path": "data/corpus/provisions/us-sd/guidance/2026-12-20-ui-tier1-gaps-guidance-sd.jsonl", "sha256": "4b2f7414345dbb54b93b4db8d497c34cd2a3f4fd0eabb5b38030107d49ba475c", "size": 24247},
+    {"path": "data/corpus/sources/us-sd/guidance/2026-12-20-ui-tier1-gaps-guidance-sd/official-documents/us-sd-guidance-dlr-wage-requirements.html", "sha256": "262aea033446564cca0e52077fb3615b5ca8bbcfb416c57419dc5267b55dd298", "size": 60977},
+    {"path": "data/corpus/sources/us-sd/guidance/2026-12-20-ui-tier1-gaps-guidance-sd/official-documents/us-sd-guidance-dlr-work-and-earnings.html", "sha256": "48e62363f7101732bcd27bd36666df4905e034330643e7d7a59ab36f413f5a41", "size": 58156}
+  ]
+}

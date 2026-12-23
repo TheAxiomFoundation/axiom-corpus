@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "237b69e142dc0f1b3f56e59dac4eb2cd0898ac9f033260bbdfb10385cfd55b97"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "923f1f3cf2dd04aebf4626a53ac5596db60b4282d41c28712f870500b1d915f2"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/guidance/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "d0b334d3ff51da279dd36bca839960feab89bfcc9795513767ef06edb6a1148f"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-state-docs/official-documents/us-nj-guidance-treasury-njit13.html",
+      "sha256": "4f74ea01cc53cab13e750af4c0792bd9970185dbbc702455d8a417c2ec3d098f"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-state-docs/official-documents/us-nj-guidance-treasury-tb-39r.pdf",
+      "sha256": "436947f51b1a40c89aa16225000e57ddfbf283fb79855d8fb5b2f37fdfcdbb4e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-nj-hhapi-partner-gaps-mfb-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:23:49.367487+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "hZcXPH4uLHdihQ1o/Vi7q4mWM1yiM5c2FyC56pujiMg47tcqqz++At3BHkNZZdBHAVYLbmFRABCKFt+JH5LyCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

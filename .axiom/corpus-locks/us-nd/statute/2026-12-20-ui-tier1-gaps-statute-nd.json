@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nd",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-nd",
+  "files": [
+    {"path": "data/corpus/coverage/us-nd/statute/2026-12-20-ui-tier1-gaps-statute-nd.json", "sha256": "9bec0e17a592d810c0a043746cf63955275a46f67c457feefeb51449cdd9022a", "size": 337},
+    {"path": "data/corpus/inventory/us-nd/statute/2026-12-20-ui-tier1-gaps-statute-nd.json", "sha256": "db63b6357d4bf1a084182dfc99bdc683d3fd20d182cd0f6ecb90743bf1aa21a8", "size": 37024},
+    {"path": "data/corpus/provisions/us-nd/statute/2026-12-20-ui-tier1-gaps-statute-nd.jsonl", "sha256": "f09aabb1919a6d828e8a4948df77960c5d9051628e89316767eac523c0d3ddd8", "size": 182142},
+    {"path": "data/corpus/sources/us-nd/statute/2026-12-20-ui-tier1-gaps-statute-nd/official-documents/us-nd-statute-52-52-01.pdf", "sha256": "8029097084190e2921c62af54f724d8d57468fb9ebff53d2c899468986b3604d", "size": 143017},
+    {"path": "data/corpus/sources/us-nd/statute/2026-12-20-ui-tier1-gaps-statute-nd/official-documents/us-nd-statute-52-52-06.pdf", "sha256": "6979d69c3ac709bafd2577e8a883b70a68c5cc6b422a0fd9d19d66cb63a40c99", "size": 177490}
+  ]
+}

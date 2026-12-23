@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nv/statute/2026-11-24-ui-benefits-statute-us-nv-chapter-612.json",
+      "sha256": "dc978a29a8bfabb2a0b859e15ab71047e15f7260e3d8641b42027557e0938119"
+    },
+    {
+      "path": "data/corpus/inventory/us-nv/statute/2026-11-24-ui-benefits-statute-us-nv-chapter-612.json",
+      "sha256": "d36d0c9d52ff10137088a2d96c6561eeef969baca2f84f06fc9637133050145d"
+    },
+    {
+      "path": "data/corpus/provisions/us-nv/statute/2026-11-24-ui-benefits-statute-us-nv-chapter-612.jsonl",
+      "sha256": "933ef75a8b32a1578a3ad412af78385cbcfb709480c610faac9af3fd3c5b2597"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/statute/2026-11-24-ui-benefits-statute-us-nv-chapter-612/nevada-nrs-html/NRS-612.html",
+      "sha256": "f62e62e796a08e795f7685faf2f0313712061b55fa0b95bf5bf4984ebeb3f5c5"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/statute/2026-11-24-ui-benefits-statute-us-nv-chapter-612/nevada-nrs-html/index.html",
+      "sha256": "fbd72b3fd46ef7ae94d280071c38e717c3f3ed71321f97a6efbefdb1694bd346"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 215,
+    "missing_count": 0,
+    "provision_count": 215,
+    "source_count": 215
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:24:17.588321+00:00",
+  "jurisdiction": "us-nv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "A4sxFcZ+ccmy/fjHQb0pNwxDQptkHMr12zYHgeLOhG44sWmN05gv8skPafsL+oMqL5ib9i+3xQOOuRNOr78oCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-nv-chapter-612"
+}

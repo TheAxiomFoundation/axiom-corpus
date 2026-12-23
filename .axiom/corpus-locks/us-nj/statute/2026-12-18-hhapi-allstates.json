@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/statute/2026-12-18-hhapi-allstates.json", "sha256": "61475820cc2311b6923b0e90a2fe56a190c747c391837e3a92150f4342e549d1", "size": 331},
+    {"path": "data/corpus/inventory/us-nj/statute/2026-12-18-hhapi-allstates.json", "sha256": "111efaf33944b72e6656b692a3a8fc800fcb93b25e0a22741a0bf31fe9377487", "size": 796110},
+    {"path": "data/corpus/provisions/us-nj/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "c4a05ebbdff2a778740e4a4b1f07f1c92ef2727d5cd59a8055f115b6b021d9c7", "size": 3436523},
+    {"path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2018-pl19-445.html", "sha256": "ee9458e6e9c88a515f898a84f99f456f279d63ab0bc3c67c73fa46e22f03a9c4", "size": 12964},
+    {"path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2022-al23-336.html", "sha256": "709a28d885ce4d85694ba675eddaad89b052be86d2ccab46aaddf2366fbd9f82", "size": 119460},
+    {"path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2022-pl22-104.html", "sha256": "13e2319f2d064d70f22f7b7a942228cfdac3de28a681a4cb6e7c6d29c0adf262", "size": 76471},
+    {"path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2024-al25-74.pdf", "sha256": "5f8bb20e65f72bc2d231c0e65f3dea71918806f2359ba5f0978c4570e7251766", "size": 4355862},
+    {"path": "data/corpus/sources/us-nj/statute/2026-12-18-hhapi-allstates/official-documents/us-nj-statute-legislature-2026-al26-27.pdf", "sha256": "a76c70a004724ad713e094dc8e47b8b48fa6d28e46dd71045bf211479adbac5e", "size": 4596425}
+  ]
+}

@@ -1,0 +1,33 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-va
+documents:
+- source_id: us-va-statute-60-2-60-2-226
+  jurisdiction: us-va
+  document_class: statute
+  title: Code of Virginia § 60.2-226, Fund solvency
+  source_url: https://law.lis.virginia.gov/vacode/title60.2/chapter2/section60.2-226/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-va/statute/60.2/60.2-226
+  metadata:
+    primary_source: true
+    source_authority: Virginia Division of Legislative Services
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-va-statute-session-laws-2025-ch-515
+  jurisdiction: us-va
+  document_class: statute
+  title: 2025 Virginia Acts of Assembly, Chapter 515
+  source_url: https://lis.blob.core.windows.net/files/1077386.PDF
+  source_as_of: '2026-12-20'
+  expression_date: '2025-01-01'
+  citation_path: us-va/statute/session-laws/2025/ch-515
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

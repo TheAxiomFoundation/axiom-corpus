@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/statute/2026-12-20-ui-tier1-gaps-statute-ny.json",
+      "sha256": "570fe733b700dc9271dac60c9f2ed26d2a57057da24dfbb5e3a8287cd0da19c4"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/statute/2026-12-20-ui-tier1-gaps-statute-ny.json",
+      "sha256": "6515fc179d2d97f20e900fa68d82448599ffd41b909f6897fc6cce8a3444955d"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/statute/2026-12-20-ui-tier1-gaps-statute-ny.jsonl",
+      "sha256": "24206a2776b2038a3f373c8545627d3c0316c80e9e4d6feb323fcdb355e13ae8"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/statute/2026-12-20-ui-tier1-gaps-statute-ny/official-documents/us-ny-statute-session-laws-2024-ch-56.pdf",
+      "sha256": "354d2f513d20b81777093e071933271de266d7cea551e987c98df34f975d026d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 207,
+    "missing_count": 0,
+    "provision_count": 207,
+    "source_count": 207
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:56:21.641573+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "5I0ykRYk/HyPdEwfG+hHY5hON+6sg8tQC5V4IRKLWR9wzimbOaWissSIyGDD7ncerzF/sYoBQIbpLnk58Zm1Ag=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-ny"
+}

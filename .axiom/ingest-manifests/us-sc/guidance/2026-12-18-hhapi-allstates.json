@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "79fc404658ecdb75e86ceca34f818574b55f475639415e6d3abec005d0e5f9cc"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "03606745bcf9ffa5212f1b5e586944c5300c009032f909f4fdbb45588d63dd87"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "99be5ee3b8fadce3f41a0f850529d6a04627bf200461b9106eec8a9e034cae01"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/guidance/2026-12-18-hhapi-allstates/official-documents/us-sc-guidance-sde-proviso-1103-of-the-fiscal-year-fy-2026-2027-general-appropriations-act-memo.html",
+      "sha256": "73ed785739871ff277b058f1b86db8049e486aac5aeb12ed26f173e97ed5a73f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-sc-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:32:33.159841+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "dbqcLN0rDfI+XwQJFJE9Zstjq9dXJ60NmuTAgX6ijiti8ouKicaKfPCZtvqeROC5B80fo2tlNK7f3+h4ZGbfAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

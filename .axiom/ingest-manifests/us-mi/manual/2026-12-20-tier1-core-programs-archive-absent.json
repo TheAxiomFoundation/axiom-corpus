@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "33fc59d771929127aab816b2c208747e505c91c64454ed1dc2973a249dae2df7"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "fd905bb618ba9d3573a3391d9a355897459a8a152ca05e5f1f460fe6c2d87861"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "eba268e69190f3a48ea16e4acdec36637290162bb83cd9a96bf1d6b55229383c"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-manual-treasury-taxpayer-assistance-manual-2021.pdf",
+      "sha256": "16e614c4b72462275ef136fad3cccce35048965f3855055a0cb191c7c0272979"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/manual/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-manual-treasury-taxpayer-assistance-manual-2023.pdf",
+      "sha256": "e8863b91ba680b8cb655943aacd6a17c1ecc16486dae5f00e0c46cd981c7f23f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-mi-tier1-core-programs-archive-absent-manual-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 218,
+    "missing_count": 0,
+    "provision_count": 218,
+    "source_count": 218
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-21T00:19:06.086918+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "eq8XeV7OaH1jhLA+fwLXJGD78ZWoekW+CtrYeIOBC5nQ7gj4gnXdbfmRQ2e6Raa+uJQiJArDP46abPVSs7sxAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

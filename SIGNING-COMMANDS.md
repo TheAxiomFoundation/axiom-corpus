@@ -142,21 +142,6 @@ UV_CACHE_DIR=/tmp/uv-cache uv run python scripts/publish_corpus.py \
   --output "/tmp/${RELEASE}-dry-run.json"
 ```
 
-At the production boundary, load and validate every credential required by
-`SIGNING-RUNBOOK.md`, then let the controller publish, sign, and verify the
-release (this does not move serving; activation is the separate step in
-`SIGNING-RUNBOOK.md` section 5):
-
-```bash
-: "${AXIOM_CORPUS_RELEASE_PRIVATE_KEY:?missing private release signing key}"
-: "${AXIOM_CORPUS_RELEASE_PUBLIC_KEY:?missing independent public verification key}"
-: "${SUPABASE_ACCESS_TOKEN:?missing Supabase management token}"
-: "${R2_ACCESS_KEY_ID:?missing R2 access key id}"
-: "${R2_SECRET_ACCESS_KEY:?missing R2 secret access key}"
-test -z "$(git status --porcelain)"
-UV_CACHE_DIR=/tmp/uv-cache uv run python scripts/publish_corpus.py \
-  --release "$RELEASE" \
-  --repo-root . \
-  --base data/corpus \
-  --output "/tmp/${RELEASE}-signed-release.json"
-```
+Then publish through the `publish.yml` workflow, as section 3 of
+`SIGNING-RUNBOOK.md` describes. That doesn't move serving; activation is the
+separate step in section 4.

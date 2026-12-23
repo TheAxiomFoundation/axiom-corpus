@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ms",
+  "document_class": "manual",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-ms/manual/2026-12-20-hhapi-final-gaps.json", "sha256": "4b9b5ca03055cf92aa9839f473e83168470b230270af34257a1d1b0320f902c0", "size": 328},
+    {"path": "data/corpus/inventory/us-ms/manual/2026-12-20-hhapi-final-gaps.json", "sha256": "adef6aaa1c477c8700becda9ebe35d137580f66aa18bec6f91b877a65aabd9e1", "size": 58144},
+    {"path": "data/corpus/provisions/us-ms/manual/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "01cceeba28ad0a5defe376fb44e625d5dab5a3225f2ca161a25ea3b04fb49ef8", "size": 109221},
+    {"path": "data/corpus/sources/us-ms/manual/2026-12-20-hhapi-final-gaps/official-documents/us-ms-manual-dom-medicaid-appendix-a-4-2016-12.pdf", "sha256": "612ddd311571808a112a282e28c845ab928c91839e4baa12ff1321ef8aa7a1ba", "size": 32293},
+    {"path": "data/corpus/sources/us-ms/manual/2026-12-20-hhapi-final-gaps/official-documents/us-ms-manual-dom-medicaid-eligibility-manual-1999-volume-3-pages-5400-5401.pdf", "sha256": "1ed0e8986a259e4e7440888f3cde994e4ad55c70706a7d231548662fb3421811", "size": 14445},
+    {"path": "data/corpus/sources/us-ms/manual/2026-12-20-hhapi-final-gaps/official-documents/us-ms-manual-dom-medicaid-eligibility-manual-1999-volume-3-pages-7220-7223.pdf", "sha256": "7773e8b82df5c37c0598f1eb56ed54981bf0adca16ae7171830c70d80b433050", "size": 18344},
+    {"path": "data/corpus/sources/us-ms/manual/2026-12-20-hhapi-final-gaps/official-documents/us-ms-manual-dom-medicaid-section-101-02-2016-12.pdf", "sha256": "3fc84ef088964bdd2a2084b3ac443f1a3031abd2f36be2f961e7a47c603f67ea", "size": 150749}
+  ]
+}

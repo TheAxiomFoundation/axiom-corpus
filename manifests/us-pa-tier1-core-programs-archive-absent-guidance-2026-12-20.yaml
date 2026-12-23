@@ -1,0 +1,35 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-pa-guidance-ocdel-mcca-daily-rates-2025-01-01
+  jurisdiction: us-pa
+  document_class: guidance
+  title: Pennsylvania Maximum Child Care Allowance (MCCA) daily rates, effective 2025-01-01
+  source_url: https://www.pakeys.org/wp-content/uploads/2024/12/2025-1-1_MCCA-Rate-Chart.pdf
+  download_url: https://web.archive.org/web/20250723203453id_/https://www.pakeys.org/wp-content/uploads/2024/12/2025-1-1_MCCA-Rate-Chart.pdf
+  source_format: pdf
+  source_as_of: '2025-07-23'
+  expression_date: '2025-01-01'
+  citation_path: us-pa/guidance/ocdel/mcca-daily-rates-2025-01-01
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Office of Child Development and Early Learning (OCDEL), through PA Keys
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250723203453/https://www.pakeys.org/wp-content/uploads/2024/12/2025-1-1_MCCA-Rate-Chart.pdf
+    archive_timestamp: '20250723203453'
+    archive_payload_sha1_base32: MEW2AMQFUWWKPH2C34Z3WM3PX6ZYYRUY
+    archive_payload_sha256: 4ef2db0470b4259f0197773265df9fb15fc0cd8868bc915ef236a716381470df
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      pakeys.org is the Pennsylvania Key (an OCDEL contractor), not the publisher; the DHS ELRC and child care pages on pa.gov
+      link no 2025-01-01 MCCA chart; the pa.gov MCCA chart the bundle also names (effective 2023-03-01) is taken as us-pa/policy/ccdf/rate-schedules/mcca-rates-by-region-2023-03-01).
+      download_url is the Internet Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s
+      CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.pakeys.org/wp-content/uploads/2024/12/2025-1-1_MCCA-Rate-Chart.pdf

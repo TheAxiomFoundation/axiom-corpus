@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "f714ef7bbd29e961e95e85ba3e0741a1dda353ced7d15c4aadfefdb9a727acb1"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "d9de26312eb5f23a5b7b2afa646719ca38b5820dadd1164e5c1b12ffa61287b9"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "c63c54a817bfb1b35b1c38c538e0052873d74e855612523a5d8e9252f8e9acfe"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-guidance-usda-fns-csfp-program-fact-sheet-2019.pdf",
+      "sha256": "49636dac08a54a6553e1c8f3ee7e291241afd086ab44ec6f4ea1eb471cf81215"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-guidance-usda-fns-csfp-revised-income-guidelines-2024.pdf",
+      "sha256": "f0ea22856a6c39c15c2993d8c1c5cb956f8b27a0441bfceb56c3a5514e639294"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-guidance-usda-fns-snap-covid-19-emergency-allotments-guidance.html",
+      "sha256": "8ae42873900bef41059ff2ad9f507b93853e58dad473c0bb3980ed9e1f2a1efd"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-guidance-usda-fns-snap-covid-emergency-allotments-phase-3-guidance.pdf",
+      "sha256": "b8bd959911bf6e014d66a0a67f6bf63286f99982d30d749eeaa24b40f659e95e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-hhapi-final-gaps-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 16,
+    "missing_count": 0,
+    "provision_count": 16,
+    "source_count": 16
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T04:55:11.120232+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "4IzX4X7qmzW27VGaDO1EApRU5Gnbpfzym7kTzBujVe3et6InZTi1HcJEUzLyIMTd4gMKnGH0fqGFE+aR8hzBCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

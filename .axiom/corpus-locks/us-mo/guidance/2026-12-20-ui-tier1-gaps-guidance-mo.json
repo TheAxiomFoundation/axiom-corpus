@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mo",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-mo",
+  "files": [
+    {"path": "data/corpus/coverage/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo.json", "sha256": "cd01fb651c605c9e8dfd374d1802f0c73efbb4a0dd979d9871fdfdee8b4359c6", "size": 339},
+    {"path": "data/corpus/inventory/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo.json", "sha256": "df9e0c4e64fa51dc649f7ad27658fc048053f610e37a43fb5d3c8694d87373cd", "size": 78291},
+    {"path": "data/corpus/provisions/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo.jsonl", "sha256": "b225c954d3e2a8fcbab8931e2dbaf7cfea2d7dbf5c800c2e451262669b18f312", "size": 272638},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-help-topics.html", "sha256": "86984adf5708a9afa287f25b07db6f9d716deb51d6315db338ee4e09f6d7d780", "size": 56631},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-m-inf-170-11-ai-0.pdf", "sha256": "125fae5c15fd11f1fe22ee5f55c969e9ba9dabc63b801dc4c68e7c782da4a453", "size": 337157},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-media-21246.pdf", "sha256": "956ebc6635cfaed97b533efa07b006233cae14f7866f94343d8734c5fb80cb02", "size": 717335},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-tax-rates.html", "sha256": "48916f01aeaff2522067be9c7b62733d904bcd267aa0e8640b652d32e624d477", "size": 68098},
+    {"path": "data/corpus/sources/us-mo/guidance/2026-12-20-ui-tier1-gaps-guidance-mo/official-documents/us-mo-guidance-des-terminology.html", "sha256": "8288c2025cf77a330f57b71b3968186bf5235d87cd04b0ff23d7d821c0034a2c", "size": 60946}
+  ]
+}

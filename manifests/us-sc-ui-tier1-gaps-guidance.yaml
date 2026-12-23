@@ -1,0 +1,33 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-sc
+documents:
+- source_id: us-sc-guidance-dew-how-unemployment-insurance-works
+  jurisdiction: us-sc
+  document_class: guidance
+  title: South Carolina DEW How Unemployment Insurance Works
+  source_url: https://dew.sc.gov/individuals/how-unemployment-insurance-works
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-sc/guidance/dew/how-unemployment-insurance-works
+  metadata:
+    primary_source: true
+    source_authority: South Carolina Department of Employment and Workforce
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-sc-guidance-dew-employer-changes-faq
+  jurisdiction: us-sc
+  document_class: guidance
+  title: South Carolina DEW Employer Changes FAQ
+  source_url: https://www.dew.sc.gov/sites/dew/files/Documents/Employer%20Changes%20FAQ.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-sc/guidance/dew/employer-changes-faq
+  metadata:
+    primary_source: true
+    source_authority: South Carolina Department of Employment and Workforce
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

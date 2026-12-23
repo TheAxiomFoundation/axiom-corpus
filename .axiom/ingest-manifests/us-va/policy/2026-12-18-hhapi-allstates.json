@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-va/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "7579a7ec236e198ab4502fa8117512b33c8e48c06dfae7cfa8a7f1c596fbdf5e"
+    },
+    {
+      "path": "data/corpus/inventory/us-va/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "9938f6c88af4e7739f3abbf991c024bb080319c2d499d1a317a7d36b4453cc97"
+    },
+    {
+      "path": "data/corpus/provisions/us-va/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "ddb97237a420dce5a3d66a55d7132e132750911c656e780b615f5ceeae162707"
+    },
+    {
+      "path": "data/corpus/sources/us-va/policy/2026-12-18-hhapi-allstates/official-documents/us-va-policy-cms-section-1115-famis-moms-famis-select-semi-annl-rpt-07012023-12312023.pdf",
+      "sha256": "acf5a30f1d191567a74e3c0a63de5f2a122c3e06fcb2d2c96622663c5adcdcad"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-va-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 20,
+    "missing_count": 0,
+    "provision_count": 20,
+    "source_count": 20
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:33:44.790373+00:00",
+  "jurisdiction": "us-va",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xR4Wq1IG2zG26S3Zx3Fuxds0h/wMA9lcXbcrS0PJrp3CsueWzH/jx2n3BynruBmvY/4KiHl72Gu4wehw/jZxCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

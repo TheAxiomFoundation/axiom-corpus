@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-co",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-impersonation",
+  "files": [
+    {"path": "data/corpus/coverage/us-co/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "7c9bcd9522f14eab04e2948fdbac6c6416271050493a639743a8791f0ae9d443", "size": 330},
+    {"path": "data/corpus/inventory/us-co/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "4554bb84e12c34cc1766dd5ed5df8c775da233eb7edfa6c8fb1147bbf4f0a5fe", "size": 3152},
+    {"path": "data/corpus/provisions/us-co/guidance/2026-12-18-hhapi-impersonation.jsonl", "sha256": "c788aa8df17ecf56368d82f734bd09ea59e4e786817a19e8784772800ee1b2e4", "size": 10422},
+    {"path": "data/corpus/sources/us-co/guidance/2026-12-18-hhapi-impersonation/official-documents/us-co-guidance-cdor-ctc-eitc-faqs.html", "sha256": "33345e8534c48fcb185e35899115270e0f3327f7ede6cd23200a5ea6cc0f030d", "size": 79108}
+  ]
+}

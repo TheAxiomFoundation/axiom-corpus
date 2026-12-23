@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc.json",
+      "sha256": "faa6fe72c570ff6a7665523f22e0158e403f95da0fceb8e36b7282227728fc78"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc.json",
+      "sha256": "0c63ca5e6e72a58922ae84fd27f77294fee889991af2446357559fe4edf4fc77"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc.jsonl",
+      "sha256": "a95f92035a3abab8dcdc872438c9fedaa0432a62e89c4b55546d821a4c569d6f"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc/official-documents/us-nc-statute-96-96-9-3.html",
+      "sha256": "541ea117c5b23d01cd5581ea48a276ec7869952d6f8e8c679cea669926cdc82b"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc/official-documents/us-nc-statute-session-laws-2013-sl-2013-2.html",
+      "sha256": "7019b5dc6475f8cc64b222d5063cbd8b59c717c9d2c7d6bb401bc124c0f8f1ff"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc/official-documents/us-nc-statute-session-laws-2015-sl-2015-238.html",
+      "sha256": "6fc09378f5f41f998f397d7751577cd12f689ae4612fed0782246dc236d60481"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc/official-documents/us-nc-statute-session-laws-2017-sl-2017-8.html",
+      "sha256": "af77764fc14c32d3bad820e30b407eab94366639ca6f03d02ca5058ad2a46809"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:55:55.206448+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "8UocIwpom+nC9qla9LdMV5IfJRWB5v9jGngYUCY622CBVeYYopZCOWnQfFzqJ1FgdI2leoHtvRUvGuuxa1OUBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-nc"
+}

@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa.json",
+      "sha256": "22474881f29a87dabca439ffcd2af246e08c8e5c5e4960b3c59308169f205dd7"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa.json",
+      "sha256": "ae4bbe413f33806d0f6b9454ff64e4a5853048ea1a1d606aed281474575a07e6"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa.jsonl",
+      "sha256": "74c0e763cb095b93357e0dac29137c23741d8dd8d67de96615052bd83339f9bf"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-basic-eligibility-requirements.html",
+      "sha256": "1a54ea4bef0f2af0425a032f6537ea7e1814f556b20bfddcae93689ecd68b62d"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-earnings-deduction-chart-ui-752026pdf.pdf",
+      "sha256": "f96f5cd8842b1d9030eea7d1fd364c2edfb13adae595c6b497ed3d6bc29ddf55"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-b.html",
+      "sha256": "932b3feef250a5a5ce399c95d0676cff3284833334e4d4811e600114704dc05c"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-understand-your-claim-benefit-estimate.html",
+      "sha256": "51980f816b71bc5bff435750b1eeea6efae2caa6eca5e3106fd2c6a1356222d1"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-washingtons-average-wage-increased-95160-2024.html",
+      "sha256": "fb246dd986110b90a718d0c17d5a78029bc2cb5c6a34983e5ddb13e29573d2dd"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 46,
+    "missing_count": 0,
+    "provision_count": 46,
+    "source_count": 46
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:57:40.859293+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "BLS/ghSWyJtjBaAs57nl608qDeIVR4WWyB2ktXiZrWlGwLZ1rkc2S2OiojEYXgzhk3gwzh3I0QEKb3ItdY/YCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-wa"
+}

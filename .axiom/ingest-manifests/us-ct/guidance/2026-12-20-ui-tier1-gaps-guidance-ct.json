@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct.json",
+      "sha256": "7b8ac9c2a1a866b834de148566b186a219cb67c5e8f9e0c3a441e929ce62dd9c"
+    },
+    {
+      "path": "data/corpus/inventory/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct.json",
+      "sha256": "c22c5c37354ef752f8ddebd10c5d3c35a7a45212cb9a6e75b2ae964edf301484"
+    },
+    {
+      "path": "data/corpus/provisions/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct.jsonl",
+      "sha256": "f4462eda2c0ee4df0c52a66be0724e7a08a5405bfe1123cb3574528661a24c1d"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-ct-dept-of-labor-provides-updates-on-weekly-benefit-rate-increase-and-resources.html",
+      "sha256": "273b68585b6d493102279d02083fc53f4f54fd0593aeb6234ba837e8c6f58513"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-ct-dept-of-labor-unemployment-benefit-maximum-rate-goes-up.html",
+      "sha256": "fe3c3ea018a53f1a4c3b7212ba088f2abdfded6edf18bb39e46591506a3126b5"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-important-information-regarding-unemployment-insurance-tax-and-benefits-for-2027.html",
+      "sha256": "99d641f88e3ea744717dcf817dba52504830802e2549bafa10f69d4318ae3bb2"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-reemployct-claimantfaqs.html",
+      "sha256": "898dd56eebd8f6c50b46201532d6d503bbdb63e14d4a828dbbed62033122582b"
+    },
+    {
+      "path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-updated-employer-guide-april-23-2026.pdf",
+      "sha256": "70a621089aed0ea031e21f6dc3fca039b1fc5558770d1bc08c3844e94bd36c78"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 53,
+    "missing_count": 0,
+    "provision_count": 53,
+    "source_count": 53
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:53:37.132627+00:00",
+  "jurisdiction": "us-ct",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "h0rjFTWuh+44cZfsZlVjfO9vEjmXD2xHDlEKQGLMdAeKxsX0Wkf6DYjtmPLBw4oRiMMmGCnSBTWY+A4Ji2DHAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ct"
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "cea0a97434122661c776b0bb886827135cc5830eae743dc72d664a5ac687f584"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "2f3e7f5839a8afe824dc39e5aa62471e23ac1ab1746d75952d681edf3897d6c9"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "d057d4ad3784a37e14601149368663ba913113d77aef0f00ba5132ef2a9e3a06"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/statute/2026-12-18-hhapi-allstates/official-documents/us-pa-statute-session-laws-0033.html",
+      "sha256": "605036a780c973abb237f8d54a3e06923cf922db204dcc33be45f763c14475c8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-pa-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:32:08.366476+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "A/TKmf6YA4ObrN/IXwJa7vqqxcp2u9NfVrJgxEOwv58KMGT+1reZdsF4OzywEXy95kAzkXOoFcEJW9CXY8e6BQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

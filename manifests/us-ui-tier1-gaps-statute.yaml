@@ -1,0 +1,52 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-us
+documents:
+- source_id: us-statute-statutes-at-large-57-100
+  jurisdiction: us
+  document_class: statute
+  title: Act of June 4, 1943, ch. 117, 57 Stat. 114 (D.C. Unemployment Compensation Act § 9(e)), effective July
+    1, 1943
+  source_url: https://www.govinfo.gov/content/pkg/STATUTE-57/pdf/STATUTE-57-Pg100.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1943-01-01'
+  citation_path: us/statute/statutes-at-large/57/100
+  metadata:
+    primary_source: true
+    source_authority: U.S. Government Publishing Office
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-statute-statutes-at-large-68-988
+  jurisdiction: us
+  document_class: statute
+  title: Act of August 31, 1954, 68 Stat. 993, ch. 1139, effective January 1, 1955
+  source_url: https://www.govinfo.gov/content/pkg/STATUTE-68/pdf/STATUTE-68-Pg988.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1954-01-01'
+  citation_path: us/statute/statutes-at-large/68/988
+  metadata:
+    primary_source: true
+    source_authority: U.S. Government Publishing Office
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-statute-statutes-at-large-76-46-2
+  jurisdiction: us
+  document_class: statute
+  title: Pub. L. 87-424 § 6, effective April 1, 1962
+  source_url: https://www.govinfo.gov/content/pkg/STATUTE-76/pdf/STATUTE-76-Pg46-2.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '1962-01-01'
+  citation_path: us/statute/statutes-at-large/76/46-2
+  metadata:
+    primary_source: true
+    source_authority: U.S. Government Publishing Office
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

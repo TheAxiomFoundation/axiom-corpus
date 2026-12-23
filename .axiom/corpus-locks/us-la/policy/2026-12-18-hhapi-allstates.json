@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-la",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-la/policy/2026-12-18-hhapi-allstates.json", "sha256": "97469dca2a1666d07a090c51448879b026e0e6d36d35a9a0051876d038006421", "size": 324},
+    {"path": "data/corpus/inventory/us-la/policy/2026-12-18-hhapi-allstates.json", "sha256": "97a34cb9948cd812663f7ae24ab5aecffc212fb14b7e4cc22115cf0cd35fc201", "size": 9538},
+    {"path": "data/corpus/provisions/us-la/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "01f692966df641885baf45f5c4381c56e4553e3231fe77d483f3e4203c261d95", "size": 21905},
+    {"path": "data/corpus/sources/us-la/policy/2026-12-18-hhapi-allstates/official-documents/us-la-policy-cms-medicaid-state-plan-spa-la-22-0009-approval-document.pdf", "sha256": "716d25a5e0692d5223b1379eca7cba98cea4a559e32c5669a31b5df92bcdd6a4", "size": 1004021}
+  ]
+}

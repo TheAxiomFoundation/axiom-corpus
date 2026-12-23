@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-wi",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/guidance/2026-11-24-ui-benefits-guidance-wi.json", "sha256": "92bfc93d629a438a5d67d4dd1e78220fb06c3edaa58fa71d6d520be217fe1032", "size": 334},
+    {"path": "data/corpus/inventory/us-wi/guidance/2026-11-24-ui-benefits-guidance-wi.json", "sha256": "eb70afb75f7182363a415f7481eadcf28e470852a2912bf35e3675a64d899443", "size": 7382},
+    {"path": "data/corpus/provisions/us-wi/guidance/2026-11-24-ui-benefits-guidance-wi.jsonl", "sha256": "89b91e9f9e1b0559e0d053551ef05d4e238936b870357108bcdd67227094bffb", "size": 22332},
+    {"path": "data/corpus/sources/us-wi/guidance/2026-11-24-ui-benefits-guidance-wi/official-documents/us-wi-guidance-dwd-ui-qualifying-wages.html", "sha256": "11e908a962c96cebc273fae81a11b6d6e9fe2832fd343f5d83f02abb50d796c0", "size": 51501},
+    {"path": "data/corpus/sources/us-wi/guidance/2026-11-24-ui-benefits-guidance-wi/official-documents/us-wi-guidance-dwd-ui-ucb-19687-p.pdf", "sha256": "e4cd7ea14c2a36d98da4f823b98c167d5e621341aac9bb72fb7770ed83a13a57", "size": 355114}
+  ]
+}

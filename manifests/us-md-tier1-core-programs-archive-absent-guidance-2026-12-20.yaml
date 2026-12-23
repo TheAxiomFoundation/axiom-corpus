@@ -1,0 +1,65 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-md-guidance-msde-child-care-scholarship-brochure
+  jurisdiction: us-md
+  document_class: guidance
+  title: Maryland Child Care Scholarship Program brochure
+  source_url: https://earlychildhood.marylandpublicschools.org/system/files/filedepot/2/scholarship-brochure-4.pdf
+  download_url: https://web.archive.org/web/20260513161946id_/https://earlychildhood.marylandpublicschools.org/system/files/filedepot/2/scholarship-brochure-4.pdf
+  source_format: pdf
+  source_as_of: '2026-05-13'
+  expression_date: '2026-05-13'
+  citation_path: us-md/guidance/msde/child-care-scholarship-brochure
+  metadata:
+    primary_source: true
+    source_authority: Maryland State Department of Education, Division of Early Childhood
+    program: CCDF
+    document_subtype: brochure
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260513161946/https://earlychildhood.marylandpublicschools.org/system/files/filedepot/2/scholarship-brochure-4.pdf
+    archive_timestamp: '20260513161946'
+    archive_payload_sha1_base32: 6BTNADKROJ3QJB2R6GRQHFRBSLJD7UOJ
+    archive_payload_sha256: 4ae33ad6396d979d1412312036a0c6c85afcd1d4bd06ef74d5bc1a1bc81d0186
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      MSDE filedepot file answers HTTP 404 (2026-10-06); the host''s program pages are behind a Cloudflare challenge (row
+      235), so no successor could be located). download_url is the Internet Archive capture of the official document; the
+      stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://earlychildhood.marylandpublicschools.org/system/files/filedepot/2/scholarship-brochure-4.pdf
+- source_id: us-md-guidance-msde-child-care-information-session-2025-01-23
+  jurisdiction: us-md
+  document_class: guidance
+  title: Division of Early Childhood child care information session (2025-01-23)
+  source_url: https://earlychildhood.marylandpublicschools.org/system/files/filedepot/3/january_2025_occ_info_session.pdf
+  download_url: https://web.archive.org/web/20260513102424id_/https://earlychildhood.marylandpublicschools.org/system/files/filedepot/3/january_2025_occ_info_session.pdf
+  source_format: pdf
+  source_as_of: '2026-05-13'
+  expression_date: '2025-01-23'
+  citation_path: us-md/guidance/msde/child-care-information-session-2025-01-23
+  metadata:
+    primary_source: true
+    source_authority: Maryland State Department of Education, Division of Early Childhood
+    program: CCDF
+    document_subtype: presentation
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260513102424/https://earlychildhood.marylandpublicschools.org/system/files/filedepot/3/january_2025_occ_info_session.pdf
+    archive_timestamp: '20260513102424'
+    archive_payload_sha1_base32: 3E6AODYCSZSQRETWGYYLELECCBGN6NFG
+    archive_payload_sha256: 05155964082a8a54dc1182318c45cd0af7d5c5220f4af9e66686d530421856a8
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      MSDE filedepot file answers HTTP 404 (2026-10-06); no successor could be located (see row 236)). download_url is the
+      Internet Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://earlychildhood.marylandpublicschools.org/system/files/filedepot/3/january_2025_occ_info_session.pdf

@@ -1,0 +1,67 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-mt-form-mtdor-ty2022-form-mptr
+  jurisdiction: us-mt
+  document_class: form
+  title: Montana Property Tax Rebate claim (Form MPTR22), 2022
+  source_url: https://mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form-MPTR22.pdf
+  download_url: https://web.archive.org/web/20250320181642id_/https://mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form-MPTR22.pdf
+  source_format: pdf
+  source_as_of: '2025-03-20'
+  expression_date: '2025-03-20'
+  citation_path: us-mt/form/mtdor/ty2022/form-mptr
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Revenue
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250320181642/https://mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form-MPTR22.pdf
+    archive_timestamp: '20250320181642'
+    archive_payload_sha1_base32: T4MM4Z7M3UBYBH4IIYH4U66WEPEICBLH
+    archive_payload_sha256: 68ddcd025937ae5f64768ee390c75b3be3b26d3f2d4c7194889d07859f9ef86c
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      mtrevenue.gov (retired WordPress host) answers 404; revenue.mt.gov site search for the 2022 property tax rebate form
+      returned no file (2026-10-06); the rebate (HB 222, 2023) claim period has closed. The enacting HB 222 text is taken
+      as us-mt/statute/session-laws/2023/hb222). download_url is the Internet Archive capture of the official document; the
+      stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://mtrevenue.gov/wp-content/uploads/dlm_uploads/2023/08/2022-Montana-Property-Tax-Rebate-Form-MPTR22.pdf
+- source_id: us-mt-form-mtdor-ty2021-form-2441-m
+  jurisdiction: us-mt
+  document_class: form
+  title: Montana Form 2441-M (child and dependent care expense deductions), 2021
+  source_url: https://mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
+  download_url: https://web.archive.org/web/20250314160143id_/https://mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
+  source_format: pdf
+  source_as_of: '2025-03-14'
+  expression_date: '2025-03-14'
+  citation_path: us-mt/form/mtdor/ty2021/form-2441-m
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Revenue
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250314160143/https://mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf
+    archive_timestamp: '20250314160143'
+    archive_payload_sha1_base32: MBHTJWFS3WDBCWKWZDUHGEKETA2LQIMR
+    archive_payload_sha256: af75c546735635e9d6a887ff9de1ca7205384f6a4ff08c28da1464c0955eb79a
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      mtrevenue.gov answers 404; the department''s Form 2441-M publication page (revenue.mt.gov/publications/child-and-dependent-care-expense-deduction-form-2441-m)
+      lists only the 2022 and 2023 files, and the revenue.mt.gov files path for a 2021 file answers 404. The 2021 Form 2 (taken)
+      references 2441-M on Schedule III line 14). download_url is the Internet Archive capture of the official document; the
+      stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://mtrevenue.gov/wp-content/uploads/mdocs/2021%20form%202441-m.pdf

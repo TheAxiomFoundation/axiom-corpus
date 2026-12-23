@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "ae7f57f3a4c3be3a4988b6212a57e1ba4d816f7e19c17ccb42edef226f9ebd91"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "5da3db9712f2c653001ac8c3fa7ef788a5d4053c2376e91555a74a0f0a9d418b"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "ed2b336356adadbdba07efcbb71d14432f6ce47d564a8e4ebaf48726292187ca"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-18-hhapi-allstates/official-documents/us-vt-statute-legislature-2010-act087.pdf",
+      "sha256": "a3975a75457c726b7cda7e96cb195722ce464957bbbbb339e85a1565ef270019"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-18-hhapi-allstates/official-documents/us-vt-statute-legislature-2014-act050.pdf",
+      "sha256": "531ef221b8b3ac10641b832c2040a17bff97a5ba5318f11d3e033f4b65d1061a"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-18-hhapi-allstates/official-documents/us-vt-statute-legislature-2022-act151.pdf",
+      "sha256": "c49d167b4b4de06b8d8bcfdb71472a2bee72a0d1ec4800cdc770f535e096ccd4"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-18-hhapi-allstates/official-documents/us-vt-statute-legislature-2024-act064.pdf",
+      "sha256": "463653b1e747ddd617d847465f142a4e722a7ff07a211b5448ea2028dacecf7e"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-18-hhapi-allstates/official-documents/us-vt-statute-legislature-title-01-chapter-003-section-00212.html",
+      "sha256": "1ae73a4b7f9e6b3abfe5c2fc370a3861e637d33ed9204e7e5a6c151f8e14165f"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-18-hhapi-allstates/official-documents/us-vt-statute-legislature-title-16-chapter-027-section-01264.html",
+      "sha256": "83cfd3b95417be3b93d93715116ff9504c5bc225bb17a8370980d3a884772b56"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-18-hhapi-allstates/official-documents/us-vt-statute-legislature-title-16-chapter-133-section-04017.html",
+      "sha256": "285f132e6158a6b8f7d2b725b0891dddf11b78bb48db4f55c79bdfd6ac3f6bef"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-vt-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 254,
+    "missing_count": 0,
+    "provision_count": 254,
+    "source_count": 254
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:34:13.151109+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ZaEE1TJazVlHhtSIAHAMEeev+qE0KkddUf897D1cCdX6DFjf4IHWsXYfcFSVvVqtZPSNw25v7Uu9SbEkZpbmBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "8e1b9cb6685d2da3e7796bdb1c3365b045bfa08a7cf42d3ffe43ad9c2d6c93d8"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "fad763ea56ded9025655f610971cb23c3f682e7e1cd0001b76700cd28af6bc3a"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/statute/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "86659e73d6929f432a3eb74611b112769f1a49dac41538f185d7dee1bedf8a5e"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-state-docs/official-documents/us-ny-statute-bills-2021-s8009c.pdf",
+      "sha256": "669198a784acdfe6f4af1be0b976d585a78b4da98dea76618b2cb00a5b1a30c8"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/statute/2026-12-18-hhapi-state-docs/official-documents/us-ny-statute-bills-2025-s3009c.pdf",
+      "sha256": "2e4668faea4a41ff021a6ee2707841f2caa98797aa6448d380a352d213cfb040"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-ny-hhapi-partner-gaps-other-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 258,
+    "missing_count": 0,
+    "provision_count": 258,
+    "source_count": 258
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T18:25:03.433211+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "biLjT3OnQr6HhaRHxHwjfQmj/zeQTRPxzoKjzcgXeHcZQArUa9gCFL2jTWkhcMHK6GaL8InlGXQpqPlmZcPABA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

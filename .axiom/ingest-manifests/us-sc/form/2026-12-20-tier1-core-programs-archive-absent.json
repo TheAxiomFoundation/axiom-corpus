@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "5895c5d9378801e985b413947e5bfd26ddc2ade1f8156ad55b716004a472ef59"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "bad552de20fc704992c5b5ed4ecd3d2f4e64cb5aea7b6872621dd8a58e576df9"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/form/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "111d11850663c686c8c96e94d18df937bec23c11d4fad51a6513440e4dd890fe"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-sc-form-dor-ty2023-sc1040es.pdf",
+      "sha256": "7a3b026fa0db5d5b7150bfeff0fdeec87c1f72c546293b675b74f94e123abf99"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-sc-tier1-core-programs-archive-absent-form-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-21T00:19:29.512304+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ej0uB2zqsUl7WbZpIC6FsRgO06IvBzBElUQbartibvZYfQ/60PSqz4gKWBC/O5FprM2b6AlAsoC3YaoBssUsDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

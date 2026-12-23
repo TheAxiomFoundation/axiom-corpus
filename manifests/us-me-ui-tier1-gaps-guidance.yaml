@@ -1,0 +1,17 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-me
+documents:
+- source_id: us-me-guidance-mdol-maine-avg-weekly-wage
+  jurisdiction: us-me
+  document_class: guidance
+  title: Maine Average Weekly Wage, Minimum and Maximum WBA, and Monetary Eligibility Requirements, 1938-2026
+  source_url: https://www.maine.gov/labor/cwri/sites/maine.gov.labor.cwri/files/2024-12/Maine_avg_weekly_wage.xlsx
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-me/guidance/mdol/maine-avg-weekly-wage
+  metadata:
+    primary_source: true
+    source_authority: Maine Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

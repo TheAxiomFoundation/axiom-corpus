@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ak/regulation/2026-12-18-hhapi-official-routes.json",
+      "sha256": "8d125730447a2927ce72bc815ca21cf7b114768d9b95eb620dc16ccb42d63df9"
+    },
+    {
+      "path": "data/corpus/inventory/us-ak/regulation/2026-12-18-hhapi-official-routes.json",
+      "sha256": "5f6a28da2cae4b1b81952a0d97af195848e1642d3f7663f0e3a63ba39828f6ee"
+    },
+    {
+      "path": "data/corpus/provisions/us-ak/regulation/2026-12-18-hhapi-official-routes.jsonl",
+      "sha256": "cc050f9ae752939cb7d54360f32de35370492f08381a01d9d07e9c9470038427"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/regulation/2026-12-18-hhapi-official-routes/official-documents/us-ak-regulation-aac-7-aac-100.400.html",
+      "sha256": "744913c61d941fe50c8695a728fe4cb61981ba74c043cb5e5a12baa1f76463bb"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/regulation/2026-12-18-hhapi-official-routes/official-documents/us-ak-regulation-aac-7-aac-100.410.html",
+      "sha256": "cce3c93443cff26be5274ccb6223f27e2ab8f0fd82773f60e4ba3b45cb209019"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/regulation/2026-12-18-hhapi-official-routes/official-documents/us-ak-regulation-aac-7-aac-40.230.html",
+      "sha256": "f5d9f470a0409968880941b59c5e66f320cce14d6a5e05678b637c6f98d7c838"
+    },
+    {
+      "path": "data/corpus/sources/us-ak/regulation/2026-12-18-hhapi-official-routes/official-documents/us-ak-regulation-aac-7-aac-40.310.html",
+      "sha256": "c15116dfbc0e2a4170ea3cdd92762d784e08bf307219ea00034469abe2d1e14e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "84031de3edf09b7b234015943b87a40168728070",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-official-routes --manifest manifests/us-ak-hhapi-official-routes-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T23:39:45.421753+00:00",
+  "jurisdiction": "us-ak",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "3jAgpKNq/ylFpif1e8cTI+E2IX1JhtDHIREbvb1HbortSmM4dnX9idsOS5NX+cn3R6j6NffK+0WXv55QKamlDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-official-routes"
+}

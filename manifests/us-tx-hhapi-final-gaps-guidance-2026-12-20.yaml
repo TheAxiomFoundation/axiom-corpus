@@ -1,0 +1,578 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-tx-guidance-twc-child-care-maximum-reimbursement-rates-2016
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC child care maximum reimbursement rates by workforce board (2016)
+  source_url: http://twc.texas.gov/files/partners/board-maximum-daily-rates-twc.pdf
+  download_url: https://web.archive.org/web/20161230070058id_/http://twc.texas.gov/files/partners/board-maximum-daily-rates-twc.pdf
+  source_format: pdf
+  source_as_of: '2016-12-30'
+  expression_date: '2016-12-30'
+  citation_path: us-tx/guidance/twc/child-care-maximum-reimbursement-rates-2016
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20161230070058/http://twc.texas.gov/files/partners/board-maximum-daily-rates-twc.pdf
+    archive_timestamp: '20161230070058'
+    archive_payload_sha1_base32: ZX7OWPXGVXBMAG66TUAIALBTEDTB2EKG
+    archive_payload_sha256: 824df70ea3ec69057c193752faf87a0e17ea01d86f5d492e259123568f53292b
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20161230070058/http://twc.texas.gov/files/partners/board-maximum-daily-rates-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-27-16
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC Workforce Development Letter 27-16 (child care)
+  source_url: https://twc.texas.gov/files/partners/27-16-twc.pdf
+  download_url: https://web.archive.org/web/20170109002403id_/http://twc.texas.gov/files/partners/27-16-twc.pdf
+  source_format: pdf
+  source_as_of: '2017-01-09'
+  expression_date: '2016-12-07'
+  citation_path: us-tx/guidance/twc/wd-letter/27-16
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: workforce_development_letter
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20170109002403/http://twc.texas.gov/files/partners/27-16-twc.pdf
+    archive_timestamp: '20170109002403'
+    archive_payload_sha1_base32: LSVSBTWWYAYAZ7WY27ROK4QWP4KNX6G3
+    archive_payload_sha256: b7ae71415f44b7572efcf1e8556700782d3ddd294bf64656c84d0a524d34d26c
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20170109002403/https://twc.texas.gov/files/partners/27-16-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-12-18
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC Workforce Development Letter 12-18 (child care)
+  source_url: https://twc.texas.gov/files/partners/12-18-twc.pdf
+  download_url: https://web.archive.org/web/20180904071520id_/https://twc.texas.gov/files/partners/12-18-twc.pdf
+  source_format: pdf
+  source_as_of: '2018-09-04'
+  expression_date: '2018-07-09'
+  citation_path: us-tx/guidance/twc/wd-letter/12-18
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: workforce_development_letter
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20180904071520/https://twc.texas.gov/files/partners/12-18-twc.pdf
+    archive_timestamp: '20180904071520'
+    archive_payload_sha1_base32: 5I5O4UMYA73FJHE6JVL3OJHDKJWCDDYL
+    archive_payload_sha256: 5e39135416bef9a32da7f97fb0faae95c6081ad034575d719008c9dc57992d6e
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20180904071520/https://twc.texas.gov/files/partners/12-18-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-12-18-attachment-1
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'TWC WD Letter 12-18, Attachment 1: child care provider reimbursement rates effective 2018-08-01'
+  source_url: https://twc.texas.gov/files/partners/12-18att1-twc.pdf
+  download_url: https://web.archive.org/web/20180904071531id_/https://twc.texas.gov/files/partners/12-18att1-twc.pdf
+  source_format: pdf
+  source_as_of: '2018-09-04'
+  expression_date: '2018-08-01'
+  citation_path: us-tx/guidance/twc/wd-letter/12-18/attachment-1
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20180904071531/https://twc.texas.gov/files/partners/12-18att1-twc.pdf
+    archive_timestamp: '20180904071531'
+    archive_payload_sha1_base32: K7HZRZZKA2WZTKXKDIJFKQK6DM6Q33NR
+    archive_payload_sha256: 965e2e9424a92586b8c36586b3655d629e17d717aa34765a0a876a048359d1d4
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20180904071531/https://twc.texas.gov/files/partners/12-18att1-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-23-19-attachment-1
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'TWC WD Letter 23-19, Attachment 1: child care provider reimbursement rates effective 2019-10-01'
+  source_url: https://www.twc.texas.gov/files/policy_letters/attachments/wd-23-19att1-twc.pdf
+  download_url: https://web.archive.org/web/20221013121927id_/https://www.twc.texas.gov/files/policy_letters/attachments/wd-23-19att1-twc.pdf
+  source_format: pdf
+  source_as_of: '2022-10-13'
+  expression_date: '2019-10-01'
+  citation_path: us-tx/guidance/twc/wd-letter/23-19/attachment-1
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20221013121927/https://www.twc.texas.gov/files/policy_letters/attachments/wd-23-19att1-twc.pdf
+    archive_timestamp: '20221013121927'
+    archive_payload_sha1_base32: RHVHPMLJSGTS2QGUB5GWIUMDJLZX42RF
+    archive_payload_sha256: 55d236146430e3fcdb99b55fbc653f6c2d065812a8dc42e93e6f1aa4db504c6b
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20191118112209/https://www.twc.texas.gov/files/policy_letters/attachments/wd-23-19att1-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-25-20-attachment-1
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'TWC WD Letter 25-20, Attachment 1: FY 2021 child care provider reimbursement rates effective 2020-10-01'
+  source_url: https://www.twc.texas.gov/files/policy_letters/attachments/wd-25-20-att.1-wfed.pdf
+  download_url: https://web.archive.org/web/20221026223739id_/https://www.twc.texas.gov/files/policy_letters/attachments/wd-25-20-att.1-wfed.pdf
+  source_format: pdf
+  source_as_of: '2022-10-26'
+  expression_date: '2020-10-01'
+  citation_path: us-tx/guidance/twc/wd-letter/25-20/attachment-1
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20221026223739/https://www.twc.texas.gov/files/policy_letters/attachments/wd-25-20-att.1-wfed.pdf
+    archive_timestamp: '20221026223739'
+    archive_payload_sha1_base32: CTOFIUM5WIIVJXQI7L4XBKAUUZXO72Y3
+    archive_payload_sha256: d5bea26f274ca3c048805878caa4b8d1813f0707c22236121cf16a823b02c704
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20201020200555/https://www.twc.texas.gov/files/policy_letters/attachments/wd-25-20-att.1-wfed.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-child-care-rates-bcy21
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC child care provider reimbursement rates, board contract year 2021 (spreadsheet)
+  source_url: https://www.twc.texas.gov/files/partners/bcy21-child-care-rates-twc.xlsx
+  download_url: https://web.archive.org/web/20210428191842id_/https://www.twc.texas.gov/files/partners/bcy21-child-care-rates-twc.xlsx
+  source_format: xlsx
+  source_as_of: '2021-04-28'
+  expression_date: '2020-10-01'
+  citation_path: us-tx/guidance/twc/child-care-rates-bcy21
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20210428191842/https://www.twc.texas.gov/files/partners/bcy21-child-care-rates-twc.xlsx
+    archive_timestamp: '20210428191842'
+    archive_payload_sha1_base32: 57C6K65IDDJ5XMCJESQHVJOQGAWMMGG7
+    archive_payload_sha256: db0f377acee7acde7ffb55ad29cb09742adec2b0af653374f636dfb99df80278
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20210428191842/https://www.twc.texas.gov/files/partners/bcy21-child-care-rates-twc.xlsx
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-24-21
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC Workforce Development Letter 24-21 (child care; rescinded 2022-10-01, replaced by WD 22-22)
+  source_url: https://www.twc.texas.gov/files/policy_letters/24-21-twc.pdf
+  download_url: https://web.archive.org/web/20230923133204id_/https://www.twc.texas.gov:443/files/policy_letters/24-21-twc.pdf
+  source_format: pdf
+  source_as_of: '2023-09-23'
+  expression_date: '2023-09-23'
+  citation_path: us-tx/guidance/twc/wd-letter/24-21
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: workforce_development_letter
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230923133204/https://www.twc.texas.gov:443/files/policy_letters/24-21-twc.pdf
+    archive_timestamp: '20230923133204'
+    archive_payload_sha1_base32: NHHMJMWXBKB2EMYDSDF74GH2P7S75S3H
+    archive_payload_sha256: 08ef365fddcd15dd7fbf921d0877b0eff970e41cfbd5415d0074f7593dab12c2
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20210930004459/https://www.twc.texas.gov/files/policy_letters/24-21-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-24-21-attachment-1
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'TWC WD Letter 24-21, Attachment 1: FY 2022 child care provider reimbursement rates effective 2021-10-01'
+  source_url: https://www.twc.texas.gov/files/policy_letters/attachments/24-21-att1-twc.pdf
+  download_url: https://web.archive.org/web/20221003184921id_/https://www.twc.texas.gov:443/files/policy_letters/attachments/24-21-att1-twc.pdf
+  source_format: pdf
+  source_as_of: '2022-10-03'
+  expression_date: '2021-10-01'
+  citation_path: us-tx/guidance/twc/wd-letter/24-21/attachment-1
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20221003184921/https://www.twc.texas.gov:443/files/policy_letters/attachments/24-21-att1-twc.pdf
+    archive_timestamp: '20221003184921'
+    archive_payload_sha1_base32: XUVY6ZF42RMEYB6IDJVXGTQW32CHWV5G
+    archive_payload_sha256: 1ea0445ee67f05a090afeac8a1cfaef736552fccb935dfd88d0881008db89cb7
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20210930004510/https://www.twc.texas.gov/files/policy_letters/attachments/24-21-att1-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-wfs-greater-dallas-policy-s0408-change-5
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'Workforce Solutions Greater Dallas policy S0408, change 5: parent co-payment for child care services (effective
+    2016-10-01)'
+  source_url: https://www.wfsdallas.com/resources/docs/policies/scanovacopy17010518040.pdf
+  download_url: https://web.archive.org/web/20231020221404id_/https://www.wfsdallas.com/resources/docs/policies/ScaNovaCopy17010518040.pdf
+  source_format: pdf
+  source_as_of: '2023-10-20'
+  expression_date: '2016-10-01'
+  citation_path: us-tx/guidance/wfs-greater-dallas/policy-s0408-change-5
+  extraction:
+    ocr: true
+    force_ocr: true
+    ocr_dpi: 300
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Greater Dallas
+    program: CCDF
+    document_subtype: board_policy
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20231020221404/https://www.wfsdallas.com/resources/docs/policies/ScaNovaCopy17010518040.pdf
+    archive_timestamp: '20231020221404'
+    archive_payload_sha1_base32: ZCECJ3TBEXQLQW3MY3VG6DXI5O33E45B
+    archive_payload_sha256: bcfcef7f469b690b6d77277be4d60885b4a4e72fdfaecf744af6201f093aa265
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20231020221040/https://www.wfsdallas.com/resources/docs/policies/scanovacopy17010518040.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+    extraction_note: The file is a scanned image with no text layer; the text comes from OCR.
+- source_id: us-tx-guidance-wfs-south-texas-parent-share-of-cost-sliding-fee-scale-2023-10-01
+  jurisdiction: us-tx
+  document_class: guidance
+  title: Workforce Solutions for South Texas SMI monthly income scale and parent share of cost sliding fee scale (effective
+    2023-10-01)
+  source_url: https://southtexasworkforce.org/wp-content/uploads/2023/10/parentshareofcostslidingfeescale-10.01.2023.pdf
+  download_url: https://web.archive.org/web/20240305024759id_/https://southtexasworkforce.org/wp-content/uploads/2023/10/ParentShareofCostSlidingFeeScale-10.01.2023.pdf
+  source_format: pdf
+  source_as_of: '2024-03-05'
+  expression_date: '2023-10-01'
+  citation_path: us-tx/guidance/wfs-south-texas/parent-share-of-cost-sliding-fee-scale-2023-10-01
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions for South Texas
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240305024759/https://southtexasworkforce.org/wp-content/uploads/2023/10/ParentShareofCostSlidingFeeScale-10.01.2023.pdf
+    archive_timestamp: '20240305024759'
+    archive_payload_sha1_base32: X7FEIM5MFULJSXZVY2E5UIUJH2B522LT
+    archive_payload_sha256: 0da91e110ac106f8973bae78e7ebe1c9d5281e6237374087ee1d7dd49425107c
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20240305024635/https://southtexasworkforce.org/wp-content/uploads/2023/10/parentshareofcostslidingfeescale-10.01.2023.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-24-23-attachment-2
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'TWC WD Letter 24-23, Attachment 2: income ranges for parent share of cost assessment, 2023-10-01 to 2024-09-30'
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-att2-twc.pdf
+  download_url: https://web.archive.org/web/20240309105212id_/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-att2-twc.pdf
+  source_format: pdf
+  source_as_of: '2024-03-09'
+  expression_date: '2023-10-01'
+  citation_path: us-tx/guidance/twc/wd-letter/24-23/attachment-2
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: rate_chart
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240309105212/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-att2-twc.pdf
+    archive_timestamp: '20240309105212'
+    archive_payload_sha1_base32: NHWXVXWBI4YWDQ3KOPNU3APK3XRS5L7E
+    archive_payload_sha256: 52a4d1c411bc87e632157367c8644c6acc1d1f738a61e7fde7357106e00e679c
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20240309105212/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-att2-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-24-23
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC Workforce Development Letter 24-23 (child care; TWIST)
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-twc.pdf
+  download_url: https://web.archive.org/web/20240309105142id_/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-twc.pdf
+  source_format: pdf
+  source_as_of: '2024-03-09'
+  expression_date: '2023-09-25'
+  citation_path: us-tx/guidance/twc/wd-letter/24-23
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: workforce_development_letter
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240309105142/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-twc.pdf
+    archive_timestamp: '20240309105142'
+    archive_payload_sha1_base32: 5QV5UYKVJHYOWSOUS7JYJJXVYNAWEAU7
+    archive_payload_sha256: 6a037c9b43f7f4f6442c608395ade6ee82ced8e04692c5ff99a9c471cfb30022
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20240908233001/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-twc-wd-letter-20-24
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC Workforce Development Letter 20-24 (child care; TX3C; TWIST)
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/20-24-twc.pdf
+  download_url: https://web.archive.org/web/20250808125157id_/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/20-24-twc.pdf
+  source_format: pdf
+  source_as_of: '2025-08-08'
+  expression_date: '2024-09-19'
+  citation_path: us-tx/guidance/twc/wd-letter/20-24
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission (TWC)
+    program: CCDF
+    document_subtype: workforce_development_letter
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250808125157/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/20-24-twc.pdf
+    archive_timestamp: '20250808125157'
+    archive_payload_sha1_base32: 53FHZ6AMALWUGSWZBPFAFK77DGKLHBGX
+    archive_payload_sha256: 1cb5d859d0d9cc6cdae25b091a6d8ba813992e6147f8ca08e481ae94d529a4d8
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20250314070109/https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/20-24-twc.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-wfs-borderplex-general-board-meeting-2023-09-21
+  jurisdiction: us-tx
+  document_class: guidance
+  title: Workforce Solutions Borderplex special general board meeting, 2023-09-21 (presentation)
+  source_url: https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/077/original/general_board_meeting_9-21-23.pdf
+  download_url: https://web.archive.org/web/20250727031016id_/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/077/original/General_Board_Meeting_9-21-23.pdf
+  source_format: pdf
+  source_as_of: '2025-07-27'
+  expression_date: '2023-09-21'
+  citation_path: us-tx/guidance/wfs-borderplex/general-board-meeting-2023-09-21
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Borderplex
+    program: CCDF
+    document_subtype: board_meeting_record
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250727031016/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/077/original/General_Board_Meeting_9-21-23.pdf
+    archive_timestamp: '20250727031016'
+    archive_payload_sha1_base32: 5GQRI7LFEVO6WGESRY36YFMP3M4JMNII
+    archive_payload_sha256: 8c74971cac078b3f6eda8242f1d1682fd78fb9ba3039226c70e1e65219f136b5
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20250726191653/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/077/original/general_board_meeting_9-21-23.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-wfs-borderplex-general-board-meeting-2024-11-21
+  jurisdiction: us-tx
+  document_class: guidance
+  title: Workforce Solutions Borderplex general board meeting, 2024-11-21 (presentation)
+  source_url: https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/228/original/gb_ppt_112124.pdf
+  download_url: https://web.archive.org/web/20250726193949id_/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/228/original/GB_PPT_112124.pdf
+  source_format: pdf
+  source_as_of: '2025-07-26'
+  expression_date: '2024-11-21'
+  citation_path: us-tx/guidance/wfs-borderplex/general-board-meeting-2024-11-21
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Borderplex
+    program: CCDF
+    document_subtype: board_meeting_record
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250726193949/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/228/original/GB_PPT_112124.pdf
+    archive_timestamp: '20250726193949'
+    archive_payload_sha1_base32: MDUCUMIRDDRTJ23EUTUDPNDTYQPG4LVY
+    archive_payload_sha256: c755aa1317cbdeaea1d641690bd6a0497a3b0c5d8631ff6e1bbfaa068420198a
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20250726193949/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/228/original/gb_ppt_112124.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-wfs-borderplex-general-board-meeting-2024-09-19-minutes
+  jurisdiction: us-tx
+  document_class: guidance
+  title: Workforce Solutions Borderplex general board meeting minutes, 2024-09-19
+  source_url: https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/244/original/gb_minutes_9-19-2024.pdf
+  download_url: https://web.archive.org/web/20250726194907id_/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/244/original/GB_Minutes_9-19-2024.pdf
+  source_format: pdf
+  source_as_of: '2025-07-26'
+  expression_date: '2024-09-19'
+  citation_path: us-tx/guidance/wfs-borderplex/general-board-meeting-2024-09-19-minutes
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Borderplex
+    program: CCDF
+    document_subtype: board_meeting_record
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250726194907/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/244/original/GB_Minutes_9-19-2024.pdf
+    archive_timestamp: '20250726194907'
+    archive_payload_sha1_base32: YTTIPWG4ZRXMRRIEWMG2A64I7524ADTY
+    archive_payload_sha256: 6e0f205ecb93825d7013a774aaec634624a9bec9d6658a46f0120212bc18a11c
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20250726194907/https://workforce-solutions-production.s3.amazonaws.com/documents/files/000/000/244/original/gb_minutes_9-19-2024.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-dart-fares
+  jurisdiction: us-tx
+  document_class: guidance
+  title: 'DART fares: general fares and overview'
+  source_url: https://www.dart.org/fare/general-fares-and-overview/fares
+  source_format: html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-tx/guidance/dart/fares
+  request:
+    browser_render:
+      settle_ms: 10000
+  extraction:
+    html_content_selector:
+    - div.extended-section
+  metadata:
+    primary_source: true
+    source_authority: Dallas Area Rapid Transit (DART)
+    program: transit fare discounts
+    document_subtype: web_page
+    source_family: hhapi-partner-gaps
+    source_access_note: The page body is rendered by JavaScript; the snapshot is the page rendered in headless Chrome (request.browser_render).
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20)
+    household_api_cited_address: dart.org/fare/general-fares-and-overview/fares
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-dart-reduced-fares
+  jurisdiction: us-tx
+  document_class: guidance
+  title: DART Reduced Fare GoPass Tap Card
+  source_url: https://www.dart.org/fare/general-fares-and-overview/reduced-fares
+  source_format: html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-tx/guidance/dart/reduced-fares
+  request:
+    browser_render:
+      settle_ms: 10000
+  extraction:
+    html_content_selector:
+    - div.extended-section
+  metadata:
+    primary_source: true
+    source_authority: Dallas Area Rapid Transit (DART)
+    program: transit fare discounts
+    document_subtype: web_page
+    source_family: hhapi-partner-gaps
+    source_access_note: The page body is rendered by JavaScript; the snapshot is the page rendered in headless Chrome (request.browser_render).
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20)
+    household_api_cited_address: dart.org/fare/general-fares-and-overview/reduced-fares
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md
+- source_id: us-tx-guidance-dart-discount-gopass-tap-card
+  jurisdiction: us-tx
+  document_class: guidance
+  title: DART Discount GoPass Tap Card
+  source_url: https://www.dart.org/fare/general-fares-and-overview/discount-gopass-tap-card
+  source_format: html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-tx/guidance/dart/discount-gopass-tap-card
+  request:
+    browser_render:
+      settle_ms: 10000
+  extraction:
+    html_content_selector:
+    - div.extended-section
+  metadata:
+    primary_source: true
+    source_authority: Dallas Area Rapid Transit (DART)
+    program: transit fare discounts
+    document_subtype: web_page
+    source_family: hhapi-partner-gaps
+    source_access_note: The page body is rendered by JavaScript; the snapshot is the page rendered in headless Chrome (request.browser_render).
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20)
+    household_api_cited_address: dart.org/fare/general-fares-and-overview/discount-gopass-tap-card
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

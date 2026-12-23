@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "41cb6b6891d0c7b02f14bf835c965127d03de1f5103bc7cfd1dff20a5ee4d608"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "29f8f19776bec71dc33ef1612ea16bd17565dbbaa6722b4676c55d6445073f5b"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "7ca700fb7832a0edbbbe3f403e2680abc27acd224f2d2d9ddc5149871341822d"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-state-docs/official-documents/us-guidance-fcc-news-release-doc-399712a1.pdf",
+      "sha256": "43559959531f2a3c2ca352ea9aa3709b36b4bee2a2c8aa59fa61e9c45077733f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-hhapi-partner-gaps-other-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:24:49.957647+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "iQTgaFT2XcV25Y3Bff3sZTfV5RP4EkW8YNwrV31Y2M/7o9MEFaYexaNy7rWBgL0OMUcMrjW055g0gpuYts5rCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

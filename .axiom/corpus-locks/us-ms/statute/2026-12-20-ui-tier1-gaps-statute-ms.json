@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ms",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-ms",
+  "files": [
+    {"path": "data/corpus/coverage/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms.json", "sha256": "336c6a285c752f236427c7849224b1641971fb21e989da91352d8a0dfeb0e5f6", "size": 334},
+    {"path": "data/corpus/inventory/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms.json", "sha256": "dcd3152d4667abeb17dad4c7ed727b14c752a7cb866c1301721307a2eaaaf77d", "size": 9221},
+    {"path": "data/corpus/provisions/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms.jsonl", "sha256": "c3e8bf69bf7e920915a364a31f85f3ed3f660a293edb93418a0687fa289a32ae", "size": 104507},
+    {"path": "data/corpus/sources/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms/official-documents/us-ms-statute-session-laws-1998-hb-771.html", "sha256": "c270069aad2ac3cbd71527e9e47ac7ac5233e7659620d30b2b2c9bb5c01574e1", "size": 4146},
+    {"path": "data/corpus/sources/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms/official-documents/us-ms-statute-session-laws-2001-hb-700.pdf", "sha256": "fb73ba53328a295fa55a4e2ad2943812de9149b162d869d34223a8f2d12d5579", "size": 5140},
+    {"path": "data/corpus/sources/us-ms/statute/2026-12-20-ui-tier1-gaps-statute-ms/official-documents/us-ms-statute-session-laws-2021-sb-2124.html", "sha256": "0efc0b643ce66a77a0138454ce5f35c4d88d3c74b22eee5b2745f16689a7aba3", "size": 115212}
+  ]
+}

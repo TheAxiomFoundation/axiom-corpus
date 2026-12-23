@@ -1,0 +1,32 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-nj-guidance-dmahs-medically-needy-fact-sheet
+  jurisdiction: us-nj
+  document_class: guidance
+  title: 'New Jersey Care Special Medicaid Programs: Medically Needy fact sheet (DMAHS)'
+  source_url: https://www.nj.gov/humanservices/dmahs/clients/medicaid/medically_needy_fact_sheet.pdf
+  download_url: https://web.archive.org/web/20260514003440id_/https://www.nj.gov/humanservices/dmahs/clients/medicaid/medically_needy_fact_sheet.pdf
+  source_format: pdf
+  source_as_of: '2026-05-14'
+  expression_date: '2026-05-14'
+  citation_path: us-nj/guidance/dmahs/medically-needy-fact-sheet
+  metadata:
+    primary_source: true
+    source_authority: New Jersey Division of Medical Assistance and Health Services
+    program: Medicaid
+    document_subtype: fact_sheet
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260514003440/https://www.nj.gov/humanservices/dmahs/clients/medicaid/medically_needy_fact_sheet.pdf
+    archive_timestamp: '20260514003440'
+    archive_payload_sha1_base32: IWPGO74AWOJZKDAXOWGNNZ4JALXBJA2J
+    archive_payload_sha256: 3effacace9bd2f6aa7db08c55aa027b6dab8c01aa3929625b8fe741d975af784
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://web.archive.org/web/20260514003440id_/https://www.nj.gov/humanservices/dmahs/clients/medicaid/medically_needy_fact_sheet.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

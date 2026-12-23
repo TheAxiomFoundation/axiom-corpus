@@ -1,0 +1,25 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-me-statute-20-a-6602
+  jurisdiction: us-me
+  document_class: statute
+  title: 20-A M.R.S. §6602. School nutrition
+  source_url: https://legislature.maine.gov/statutes/20-A/title20-Asec6602.html
+  source_format: html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-me/statute/20-a/6602
+  extraction:
+    html_content_selector: div.MRSSection
+  metadata:
+    primary_source: true
+    source_authority: Maine Legislature (Office of the Revisor of Statutes)
+    program: school meals
+    document_subtype: statute_section
+    source_family: hhapi-partner-gaps
+    source_access_note: The household-API list holds the address in lower case, which the server answers with a navigation
+      page; the official address uses upper-case 20-A.
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20)
+    household_api_cited_address: https://legislature.maine.gov/statutes/20-a/title20-asec6602.html
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

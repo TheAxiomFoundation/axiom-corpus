@@ -1,0 +1,63 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-mi-manual-treasury-taxpayer-assistance-manual-2021
+  jurisdiction: us-mi
+  document_class: manual
+  title: Michigan Taxpayer Assistance Manual, 2021 edition
+  source_url: https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.pdf
+  download_url: https://web.archive.org/web/20240512165124id_/https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.pdf
+  source_format: pdf
+  source_as_of: '2024-05-12'
+  expression_date: '2024-05-12'
+  citation_path: us-mi/manual/treasury/taxpayer-assistance-manual/2021
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: manual
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240512165124/https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.pdf
+    archive_timestamp: '20240512165124'
+    archive_payload_sha1_base32: BH7PIN3ZECY2OCRJKZGW44J2NWRCYNC3
+    archive_payload_sha256: 16e614c4b72462275ef136fad3cccce35048965f3855055a0cb191c7c0272979
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (chrome120, 2026-10-06); no current address found). download_url is the Internet Archive capture of the official
+      document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/-/media/Project/Websites/taxes/2022RM/UNCAT/2019_Taxpayer_Assistance_Manual.pdf
+- source_id: us-mi-manual-treasury-taxpayer-assistance-manual-2023
+  jurisdiction: us-mi
+  document_class: manual
+  title: Michigan Taxpayer Assistance Manual, 2023 edition
+  source_url: https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistance_Manual.pdf
+  download_url: https://web.archive.org/web/20241204071936id_/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistance_Manual.pdf
+  source_format: pdf
+  source_as_of: '2024-12-04'
+  expression_date: '2024-12-04'
+  citation_path: us-mi/manual/treasury/taxpayer-assistance-manual/2023
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Treasury
+    program: state income tax
+    document_subtype: manual
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20241204071936/https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistance_Manual.pdf
+    archive_timestamp: '20241204071936'
+    archive_payload_sha1_base32: SKAE6CQYSDUGPKLL4BSA5UHDGBBS5BGK
+    archive_payload_sha256: e8863b91ba680b8cb655943aacd6a17c1ecc16486dae5f00e0c46cd981c7f23f
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (chrome120, 2026-10-06); no current address found). download_url is the Internet Archive capture of the official
+      document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/MISC/Tax-Professionals/Taxpayer_Assistance_Manual.pdf

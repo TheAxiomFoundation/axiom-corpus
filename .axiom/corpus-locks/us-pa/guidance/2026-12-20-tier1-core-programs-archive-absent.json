@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "a217b338220f700f6318235c380a31be31465524bca1ea114c88d28dccf2470e", "size": 345},
+    {"path": "data/corpus/inventory/us-pa/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "3c6e8f63e1ec65919982d0462dfda3f0e0e5801fd71d1c9e5d58ea4e328faa51", "size": 7665},
+    {"path": "data/corpus/provisions/us-pa/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "4c583596071b1c46bf12f1a31222cebc5d81754cfe7986cd58d6f0a2670f1ed3", "size": 14899},
+    {"path": "data/corpus/sources/us-pa/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-pa-guidance-ocdel-mcca-daily-rates-2025-01-01.pdf", "sha256": "4ef2db0470b4259f0197773265df9fb15fc0cd8868bc915ef236a716381470df", "size": 180904}
+  ]
+}

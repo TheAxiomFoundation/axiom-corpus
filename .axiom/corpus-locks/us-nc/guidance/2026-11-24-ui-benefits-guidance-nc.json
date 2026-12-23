@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-nc",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc.json", "sha256": "7039ecc6c31838ef06bbe26b8ac0dd6b5fe94393e94c1c444cb81ca0b4d7429f", "size": 337},
+    {"path": "data/corpus/inventory/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc.json", "sha256": "1bede710b755c1e2fdb2b1f2d8596e01631f385a4e40b81dba5588abf5d9d071", "size": 26320},
+    {"path": "data/corpus/provisions/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc.jsonl", "sha256": "bf44f6f1b537969e695c4d01b2577e4a8c53e76aa95442c335f281a13bbc48f0", "size": 69706},
+    {"path": "data/corpus/sources/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc/official-documents/us-nc-guidance-des-am-i-eligible-unemployment.html", "sha256": "b8e0de1c561098f38a24a48a7a83eb6d49b3dc08d6663f772fe2ab727f699485", "size": 60542},
+    {"path": "data/corpus/sources/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc/official-documents/us-nc-guidance-des-benefit-rights-and-responsibilities.pdf", "sha256": "bdfa114754bbbec62bcabb844bcc8809d4ca3816035e780f85fdad272a2c14b1", "size": 188545},
+    {"path": "data/corpus/sources/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc/official-documents/us-nc-guidance-des-faqs-ui.html", "sha256": "2c40d6ea65cc9ff6a62072412b10cc9f4a9d7d3eaf701bf5a88fbeb7754f76ee", "size": 190832}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "28f4762e8408c800d1f86eec08a423b347fe351f260a1566fbf66d4e7a81e2c9"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "818083bed29d015696fa98f12a2254d407a84a645fccdd4991dc62b0ce3e36b2"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "f8f56c6b2432d0afbe10916e3c348fba8b080229f1c20f3ec562d61d93474d41"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-ca-guidance-cde-mb2603.html",
+      "sha256": "435f7347bd99fb944c0e0df7f8fef919237ed3d1b846e6b896c9e94df85d2324"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-ca-hhapi-wayback-current-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:02:18.654472+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "CDEC06q3dlIu1nnrOcRbXKCRnfaEFbwmdKhO8i8RuK4YMjwRwuaZi/5Gm+m/Iv9YbSg4DAck9bXUeDzM8g/fCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

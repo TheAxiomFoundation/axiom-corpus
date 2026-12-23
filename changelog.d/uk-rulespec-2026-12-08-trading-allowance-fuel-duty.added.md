@@ -1,0 +1,1 @@
+Add the `uk-rulespec-2026-12-08-trading-allowance-fuel-duty` release selector: rulespec-uk's corpus pin plus the three scopes that hold the trading allowance and the fuel duty reduction orders (198 scopes, publish-only).

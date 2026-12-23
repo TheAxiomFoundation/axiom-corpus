@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "rulemaking",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/rulemaking/2026-12-18-hhapi-state-docs.json", "sha256": "1b7a1614cc48d21894a00a84802d620a4a1f0f8615ea6490977ed6b5e45aa797", "size": 329},
+    {"path": "data/corpus/inventory/us-wa/rulemaking/2026-12-18-hhapi-state-docs.json", "sha256": "4307dde20d40a2bb7a8aaee0c72c37ebf71e52968935e5bbf2211b37ab198d03", "size": 7418},
+    {"path": "data/corpus/provisions/us-wa/rulemaking/2026-12-18-hhapi-state-docs.jsonl", "sha256": "41f8939b123ff41f4dacc71351ebabc96a54e7d84a6e0da4e9363d1d9bfb39b6", "size": 66664},
+    {"path": "data/corpus/sources/us-wa/rulemaking/2026-12-18-hhapi-state-docs/official-documents/us-wa-rulemaking-wsr-12-20-001.html", "sha256": "d7f6eaa9932c969603d53eb2e9a4c10ec3516fe6a311a57a172b60bc150929da", "size": 73226},
+    {"path": "data/corpus/sources/us-wa/rulemaking/2026-12-18-hhapi-state-docs/official-documents/us-wa-rulemaking-wsr-22-21-043.pdf", "sha256": "a34ff83da339a9320fe523f3dce8c29a377be4ef393189bd952509a954f5e699", "size": 261765}
+  ]
+}

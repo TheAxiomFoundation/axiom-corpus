@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-12-20-tier1-core-programs-ecfr-title-24-part-982",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-982.json", "sha256": "a28d0fb562bff0d4d85c27edfff90ded4377f18a22fe58f5c898374ad544042d", "size": 352},
+    {"path": "data/corpus/inventory/us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-982.json", "sha256": "9c848e59a627b80c932b8f47fa487169488e20075e67941750381b6d87d8a6f7", "size": 2384},
+    {"path": "data/corpus/provisions/us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-982.jsonl", "sha256": "1e378691eb632193696f83279c5c327dc2e8577678759d2f1d373edc7df5f538", "size": 4230},
+    {"path": "data/corpus/sources/us/regulation/2026-12-20-tier1-core-programs-ecfr-title-24-part-982/ecfr/title-24-part-982.xml", "sha256": "d2504676c531e171ce4eeeeb8cf6f39e357c38be25b07b20dae1ca349a4f07ee", "size": 407053}
+  ]
+}

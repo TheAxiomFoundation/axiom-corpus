@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "statute",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "9ed3be9434f7d4d5d64eea321553fb6123a6e9827db13a445fe2fa577dbac479", "size": 346},
+    {"path": "data/corpus/inventory/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "f9931b9389a7df008b5bff22520318dab4c02fd9aa0cf5c32049897db818d6af", "size": 8565},
+    {"path": "data/corpus/provisions/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "e37567748fafa0076af3a30e62092c62cf16608ea634b38b035fee4b7196bb59", "size": 1324892},
+    {"path": "data/corpus/sources/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-il-statute-bills-103-hb-4917.html", "sha256": "3c09c657df5d8c3275189dbdbf1b12eb4fd773f54b942b9d36c3bb37f0542bd8", "size": 17753},
+    {"path": "data/corpus/sources/us-il/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-il-statute-public-act-102-0700.html", "sha256": "306365f0a7a25f2f8921eee2f8873d4c84f4ea466c33f8689eb4be4d6af324f9", "size": 2802686}
+  ]
+}

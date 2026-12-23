@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi.json",
+      "sha256": "8aeea6c516b46b3146efef4f85cc377874d5e3c0d8a89379f92083866556babe"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi.json",
+      "sha256": "b6bf044d446095ac37e64ec0ec300a7a5f36a5fbc4554d26e9e80821c0818444"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi.jsonl",
+      "sha256": "18bb70b4fa6821b2b42d6318c1c26b85a525d295642de4b4e773d9b40f70ee48"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi/official-documents/us-mi-guidance-leo-michigan-minimum-wage-set-to-increase-on-jan-2027.html",
+      "sha256": "8fd56c98a7d633b4d50cbba971c6c83c09cc85dfbafbf18916c76beab27128bc"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi/official-documents/us-mi-guidance-uia-eligibility-requirements.html",
+      "sha256": "ea32f48ccb5ea91b31254c2e09c28776d69542189c85e8bb483a5d62676e9656"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi/official-documents/us-mi-guidance-uia-maximum-weekly-unemployment-benefit-rate-increases-to-614-on-jan-1-2027.html",
+      "sha256": "d2daec9e7d1c7e1263b49cffd1bc1332c5200f9c354983ece07ab8915229e7ad"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi/official-documents/us-mi-guidance-uia-qualification-and-eligibility.html",
+      "sha256": "c3213bf4fd9b191dbe3b464f2fb08bf93c261177c3f0c186d3a60a56103eb0c3"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi/official-documents/us-mi-guidance-uia-unemployment-weekly-benefit-rate-increases-january-1-2026.html",
+      "sha256": "7d25db268854337b62ce614ee5c81fd7ff21b921ac55d7baf9caba6a253bbf9d"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-12-20-ui-tier1-gaps-guidance-mi/official-documents/us-mi-guidance-uia-what-is-a-dependent.html",
+      "sha256": "bb9a7a8c8bd1abe74ab09c8dd2469cf91c5ff10827d2f8aed07283b7029a789c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 38,
+    "missing_count": 0,
+    "provision_count": 38,
+    "source_count": 38
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:55:13.446057+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "0ePPlFy+fKHc6a7PjeO866NXlufQIqlNzZZzTO3aTDVrilFxPVpFXBbIxlc8syjSl7/6k7xj3dSYZvVFk68rAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-mi"
+}

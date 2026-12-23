@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nm/guidance/2026-11-24-ui-benefits-guidance-nm.json",
+      "sha256": "d9abaacebe6f0e469b611ccc4afb783db2b795eb9598fd27e4e61da9ee689e31"
+    },
+    {
+      "path": "data/corpus/inventory/us-nm/guidance/2026-11-24-ui-benefits-guidance-nm.json",
+      "sha256": "e1497a2c8da15c3a10bce25b33301beb454c3f70be29ae02523ab6d0af9d1b8f"
+    },
+    {
+      "path": "data/corpus/provisions/us-nm/guidance/2026-11-24-ui-benefits-guidance-nm.jsonl",
+      "sha256": "038cc7dbd71d521e91107ad5c18b23a7a70d4990ba2706b0acc4bc5f0a930a70"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/guidance/2026-11-24-ui-benefits-guidance-nm/official-documents/us-nm-guidance-dws-ui-benefits-handbook.pdf",
+      "sha256": "cb93b4e8e72d49a0d549528c6d810131b76557175ce88d446fe1b036a9a6a116"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 31,
+    "missing_count": 0,
+    "provision_count": 31,
+    "source_count": 31
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:23:58.186454+00:00",
+  "jurisdiction": "us-nm",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+COHc1F4v7+KWptM71Cw+lvakOTadaOtR2mko36yTuGbji7Xo4tjBVKoigY+NmAP4aH1B319BJvKrX/InmQ8CQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-nm"
+}

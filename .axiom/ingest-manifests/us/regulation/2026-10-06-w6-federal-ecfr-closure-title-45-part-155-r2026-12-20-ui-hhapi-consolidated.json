@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated.json",
+      "sha256": "c17c4ca992237869c33e537b2c3939f4251a124171d893eeb929b09aecc35d1d"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated.json",
+      "sha256": "dd84b9f4ea4d68c02ae170019e91ed4a53fdc3221ef19c559b2c36a8751b0eab"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated.jsonl",
+      "sha256": "1594644d27326cb09cf4c5fe01b557fb3a2c7f41441220aa96d63cd7b24c4267"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated/2026-10-06-w6-federal-ecfr-closure-title-45-part-155/ecfr/title-45-part-155.xml",
+      "sha256": "7bf5b9c3b850577e72004e210e166078b276213eb8312e8526373778204723a8"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated/2026-12-18-hhapi-federal-gaps-title-45-part-155/ecfr/title-45-part-155.xml",
+      "sha256": "7bf5b9c3b850577e72004e210e166078b276213eb8312e8526373778204723a8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7babf8e95e668bd17b140059ce928eb23f57ad42",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-us-rulespec-ui-hhapi.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T23:00:10.757963+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "kyPvKbLChFPonuFk76vf+J8h+I8xjtDg2gmCuPyjm08Y2xax5yEalUaJP+lvoqDnlqlh/tsYGptnILrVU28XCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-10-06-w6-federal-ecfr-closure-title-45-part-155-r2026-12-20-ui-hhapi-consolidated"
+}

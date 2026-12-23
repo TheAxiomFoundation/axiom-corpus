@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-moved",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/guidance/2026-12-18-hhapi-moved.json", "sha256": "941c0e78a8a1978912b03cdea64eaf272e7cdad005bfe39bb94bf231e4644554", "size": 325},
+    {"path": "data/corpus/inventory/us-ma/guidance/2026-12-18-hhapi-moved.json", "sha256": "2940a7cf01edfea655eca0be9348c408a823169a53f0a69c9685a5edfa4fb580", "size": 18263},
+    {"path": "data/corpus/provisions/us-ma/guidance/2026-12-18-hhapi-moved.jsonl", "sha256": "a593d7f5125b49273f00e8066eadca161bcbbb1e02cd400a96645ff493ac620d", "size": 32638},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-moved/official-documents/us-ma-guidance-dor-tir-21-6.html", "sha256": "79d457cdd4b756df83bb4ec1720b2a9bf0d89905f677ed0a4bde5dec6f4c6d09", "size": 209567}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ky/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "95debec0dc6140fd096c509d4667269570b2d038b4b81473eaaab24b0d27b9c1"
+    },
+    {
+      "path": "data/corpus/inventory/us-ky/regulation/2026-12-18-hhapi-allstates.json",
+      "sha256": "1c69ee975c48a324687d2488f61da5504a24a49d2ddb4843a978dc45de086331"
+    },
+    {
+      "path": "data/corpus/provisions/us-ky/regulation/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "9688bb37ae55477bee371ade5d6e961c13aed1f67075c86f5c86089350a907eb"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/regulation/2026-12-18-hhapi-allstates/official-documents/us-ky-regulation-kar-13741-document.engrossed.pdf",
+      "sha256": "71aa33c4f9df77d44905d4e7d5d1d915e08aa92d9d6a6405f687c62d76afb4ee"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ky-hhapi-allstates-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T19:26:26.475959+00:00",
+  "jurisdiction": "us-ky",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "H+bBIH6u+Rx/vV9ZPqbrMQ5QkxLQfms/JHvlDWqWAcPKjczjo0o+rr+LsHFQmtt3g+i3ob8Z+F8gUVNakj/LDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,39 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: us-ca-guidance-marin-county-hhs-general-relief-cash-assistance
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'Marin County HHS: general relief cash assistance'
+  source_url: https://hhs.marincounty.gov/services/get-cash-assistance-myself-general-relief/general-relief-cash-assistance
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/marin-county-hhs/general-relief-cash-assistance
+  metadata:
+    primary_source: true
+    source_authority: Marin County HHS
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ca-guidance-marin-county-county-general-relief-transitions-board-approved-standards-aid-regulations
+  jurisdiction: us-ca
+  document_class: guidance
+  title: 'County of Marin: county general relief transitions board approved standards aid regulations'
+  source_url: https://marincounty.gov/news-releases/county-general-relief-transitions-board-approved-standards-aid-regulations
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/guidance/marin-county/county-general-relief-transitions-board-approved-standards-aid-regulations
+  metadata:
+    primary_source: true
+    source_authority: County of Marin
+    document_subtype: local_or_utility_document
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true

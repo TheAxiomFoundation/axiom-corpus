@@ -1,0 +1,1 @@
+- Add `us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources`, the corrected rulespec-us pin release: the scope set of `us-rulespec-2026-12-22-tier1-hhapi-gaps` with its three consolidated scopes rebuilt so that every replaced row keeps its relative source path. It supersedes the 12-22 cut, which is never activated or pinned.

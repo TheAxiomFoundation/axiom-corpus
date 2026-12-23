@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ks/guidance/2026-12-20-tier1-core-programs-archive-remaining.json",
+      "sha256": "33cb0769859e0337da497c08016f4a1f0c1401558735588ba8ed9403ab37b97a"
+    },
+    {
+      "path": "data/corpus/inventory/us-ks/guidance/2026-12-20-tier1-core-programs-archive-remaining.json",
+      "sha256": "db3f1eb399cbfd8fd390e561645509576a847e5fcbc25e23de8be47d0d3ad855"
+    },
+    {
+      "path": "data/corpus/provisions/us-ks/guidance/2026-12-20-tier1-core-programs-archive-remaining.jsonl",
+      "sha256": "d4b49470b2e53932eb7213f6d9a328f1315b6ed351a3068ddf57d7bf8f1ede39"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/guidance/2026-12-20-tier1-core-programs-archive-remaining/official-documents/us-ks-guidance-tha-all-utility-allowances-2025.pdf",
+      "sha256": "af74441fa8d4efdc775f316563146e2eacc12891728380e8ea5e0eaec9ea893d"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/guidance/2026-12-20-tier1-core-programs-archive-remaining/official-documents/us-ks-guidance-wichita-housing-2025-utility-allowances.pdf",
+      "sha256": "6b88b3613d2a5519d13692f0d4cf41cd98a99d13e205fbba57f7bc6ee73472f7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "9256d011866bcb80f195d73ab0907c77f835c210",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-remaining --manifest manifests/us-ks-tier1-core-programs-archive-remaining-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:38:42.373120+00:00",
+  "jurisdiction": "us-ks",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "4DoSDiDhD5EQEPM50jE0CNFohOyYVRXwHoUif/bG6d2z9KycwVrS8B7nuUr2muP0i8yDF/vRH0dMK1h7A+9DDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-remaining"
+}

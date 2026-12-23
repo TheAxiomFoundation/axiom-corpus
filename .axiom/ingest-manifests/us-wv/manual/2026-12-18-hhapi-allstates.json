@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wv/manual/2026-12-18-hhapi-allstates.json",
+      "sha256": "07cab5cc6b1ecf92f897e97c8d5ac86d77d5a1eea3a8bfcea208b93f759e4338"
+    },
+    {
+      "path": "data/corpus/inventory/us-wv/manual/2026-12-18-hhapi-allstates.json",
+      "sha256": "2c511bc39803ef947264213f8b4a3ffa43a7e3c0d3de86c1ff9378c373ea32e6"
+    },
+    {
+      "path": "data/corpus/provisions/us-wv/manual/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "c8ce4ea9428f6052d97d7c11975245df9cacaaf3f7cc02635c9cd87c9f96b9a6"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-18-hhapi-allstates/official-documents/us-wv-manual-dohs-ch10-23.pdf",
+      "sha256": "dbb0223adfa155c34cb4d150911510cfd7b8faecce9130d57fd90bc515557a56"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/manual/2026-12-18-hhapi-allstates/official-documents/us-wv-manual-dohs-ch16-7.pdf",
+      "sha256": "2312c51ce325f9678332779f90c0d20d8a0dfcde7c54ea5868b65d8ec1d61a56"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-wv-hhapi-allstates-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 25,
+    "missing_count": 0,
+    "provision_count": 25,
+    "source_count": 25
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T19:34:40.668717+00:00",
+  "jurisdiction": "us-wv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "GrfAvrRuE01LJcTqemfmt8R7VvuS3aOZAb1II0FVJXYOWX45o9+61bTOcWvuMGBpmlsrwiipGcG4Rua65Zb7CQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

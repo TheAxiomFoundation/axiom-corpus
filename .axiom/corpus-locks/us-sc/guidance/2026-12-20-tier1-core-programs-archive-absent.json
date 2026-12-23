@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "17ec5b0d01ee6dc9b11e360fd768e4149ca64060013d75d7065ca712c68208b2", "size": 348},
+    {"path": "data/corpus/inventory/us-sc/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "a39b04ae3d415d415d83cbead82ce97a1cd81b50b6e07c9ffb97fbbf5153235e", "size": 28042},
+    {"path": "data/corpus/provisions/us-sc/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "df53f5cd34cd2751e758b50eaa9c931f4104054156ed506e15c887ffb01f2b3b", "size": 41160},
+    {"path": "data/corpus/sources/us-sc/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-sc-guidance-dor-income-tax-rebate-2022.html", "sha256": "d1955e4c17f6cf26028b2bda1357b7d1fabed326940239dd7bcd118d74ab29eb", "size": 146050}
+  ]
+}

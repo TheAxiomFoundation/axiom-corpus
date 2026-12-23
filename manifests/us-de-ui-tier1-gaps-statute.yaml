@@ -1,0 +1,101 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-de
+documents:
+- source_id: us-de-statute-session-laws-volume-82-chapter-80
+  jurisdiction: us-de
+  document_class: statute
+  title: 82 Del. Laws c. 80
+  source_url: https://legis.delaware.gov/SessionLaws/Chapter?id=14942
+  source_as_of: '2026-12-20'
+  expression_date: '2019-01-01'
+  citation_path: us-de/statute/session-laws/volume-82/chapter-80
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-de-statute-session-laws-volume-79-chapter-173
+  jurisdiction: us-de
+  document_class: statute
+  title: 79 Del. Laws c. 173
+  source_url: https://legis.delaware.gov/SessionLaws/Chapter?id=16195
+  source_as_of: '2026-12-20'
+  expression_date: '2013-01-01'
+  citation_path: us-de/statute/session-laws/volume-79/chapter-173
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-de-statute-session-laws-volume-74-chapter-143
+  jurisdiction: us-de
+  document_class: statute
+  title: 74 Del. Laws c. 143
+  source_url: https://legis.delaware.gov/SessionLaws/Chapter?id=18713
+  source_as_of: '2026-12-20'
+  expression_date: '2003-01-01'
+  citation_path: us-de/statute/session-laws/volume-74/chapter-143
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-de-statute-session-laws-volume-71-chapter-147
+  jurisdiction: us-de
+  document_class: statute
+  title: 71 Del. Laws c. 147
+  source_url: https://legis.delaware.gov/SessionLaws/Chapter?id=20000
+  source_as_of: '2026-12-20'
+  expression_date: '1997-01-01'
+  citation_path: us-de/statute/session-laws/volume-71/chapter-147
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-de-statute-session-laws-volume-57-chapter-521
+  jurisdiction: us-de
+  document_class: statute
+  title: 57 Del. Laws c. 521
+  source_url: https://legis.delaware.gov/SessionLaws/Chapter?id=28042
+  source_as_of: '2026-12-20'
+  expression_date: '1970-01-01'
+  citation_path: us-de/statute/session-laws/volume-57/chapter-521
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-de-statute-session-laws-volume-55-chapter-358
+  jurisdiction: us-de
+  document_class: statute
+  title: 55 Del. Laws c. 358
+  source_url: https://legis.delaware.gov/SessionLaws/Chapter?id=29303
+  source_as_of: '2026-12-20'
+  expression_date: '1966-01-01'
+  citation_path: us-de/statute/session-laws/volume-55/chapter-358
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-de-statute-session-laws-volume-84-chapter-2
+  jurisdiction: us-de
+  document_class: statute
+  title: 84 Del. Laws c. 2
+  source_url: https://legis.delaware.gov/SessionLaws/Chapter?id=41604
+  source_as_of: '2026-12-20'
+  expression_date: '2023-01-01'
+  citation_path: us-de/statute/session-laws/volume-84/chapter-2
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

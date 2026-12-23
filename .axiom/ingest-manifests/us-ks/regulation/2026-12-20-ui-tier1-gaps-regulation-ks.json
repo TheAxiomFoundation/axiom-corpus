@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks.json",
+      "sha256": "087701f0010d99f0fcca5c54edb6b5eae72ce86f60f10ef0164bd2d50cbdbfca"
+    },
+    {
+      "path": "data/corpus/inventory/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks.json",
+      "sha256": "b60dbce6e1435f9d745475f3121197ef99d198ec39a5065778e8e3586e9e1610"
+    },
+    {
+      "path": "data/corpus/provisions/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks.jsonl",
+      "sha256": "11051cb97bb77beaccbf7caf933957d7a7e67d07f3def70e00f138e9fae42c27"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-40-doc-049233.html",
+      "sha256": "af22a9b500ddc4723292f53ec5eb70ff27eda222a5e194511d790ab96fbf8a3f"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-41-doc-050229.html",
+      "sha256": "59c5342988aa9a97f5b747cd413d78be29b0aaef98aab9ce459b54c730d55f85"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-42-doc-051154.html",
+      "sha256": "fa7e1fe79d6e825cb92b034bb35691ff0b9901d5dde0ab070d6c4fe68adb42b3"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-43-doc-052162.html",
+      "sha256": "9780ce7e3e90f47e13450cf278959d3defb317525c0d2118f11447490938d5f4"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-44-doc-053200.html",
+      "sha256": "5962b02b5784d9cfb90c787dc00a2f9b5b1226b13a3fb9d2c68b80ef184511df"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/regulation/2026-12-20-ui-tier1-gaps-regulation-ks/official-documents/us-ks-regulation-register-volume-45-doc-054254.html",
+      "sha256": "acea9862d929b2664eb796a78a0aad1087eb9c88803f0a5d8c664bd9806bc2a0"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 17,
+    "missing_count": 0,
+    "provision_count": 17,
+    "source_count": 17
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:54:44.789544+00:00",
+  "jurisdiction": "us-ks",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "kqLHLVjSCiUgkvueZ/gE1dt776xgZsnDDX3jkWaVrtiNAba6I+KTUb+5pjm8Usf50VID1XOPi8O2fJZ0Mv8tDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-ks"
+}

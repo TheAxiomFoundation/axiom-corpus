@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "3c791455cef54304e0f2566c8d203ada31b198315e220edfe99f4305ee69287e"
+    },
+    {
+      "path": "data/corpus/inventory/us/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "204e5896e042bc05128ded742c80366d7a914be76e98a23aa0affe02c8dd5c81"
+    },
+    {
+      "path": "data/corpus/provisions/us/guidance/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "a469ea3b767c1a85335c33a2824729540e05e80814749b613c64e1c0a7e2d383"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-impersonation/official-documents/fcc-affordable-connectivity-program.html",
+      "sha256": "2fae8e8aaa31e29e09f47179ff15255ddc2ab2870368aec2faf08d230d86264e"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-impersonation/official-documents/fcc-lifeline-program.html",
+      "sha256": "6c841986da7b61d5c871c7c6d181d0df9bffbabfc9a78b15cbb2636cbceb2e48"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-impersonation/official-documents/hhs-head-start-how-to-enroll.html",
+      "sha256": "ccf77740587700dc64f99106be300005d42fde44c1a0baf9071775e0d63f350d"
+    },
+    {
+      "path": "data/corpus/sources/us/guidance/2026-12-18-hhapi-impersonation/official-documents/ohs-ersea-snap-public-assistance-faq.html",
+      "sha256": "f7c0e9d84d43c13a2121ef04497c9caebe8f0dbf167fbcac30dd311b9f97efee"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-hhapi-impersonation-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 39,
+    "missing_count": 0,
+    "provision_count": 39,
+    "source_count": 39
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:18:32.944527+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "plK0FlzJe0szRZb0R5tkJvtqbbGss6tyfg9r81RIygsqESumUq4QgjntGGbDgO5d5y0Z8hCXswR8/CTPqX/XBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

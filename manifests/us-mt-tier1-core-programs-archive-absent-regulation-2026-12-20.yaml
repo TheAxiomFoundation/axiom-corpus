@@ -1,0 +1,135 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-2-rule-42-15-215-effective-2010-04-30
+  jurisdiction: us-mt
+  document_class: regulation
+  title: ARM 42.15.215 Senior interest income exclusion (effective 2010-04-30)
+  source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E215
+  download_url: https://web.archive.org/web/20240521050107id_/https://rules.mt.gov/gateway/RuleNo.asp?RN=42.15.215
+  source_format: html
+  source_as_of: '2024-05-21'
+  expression_date: '2010-04-30'
+  citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-215--effective-2010-04-30
+  metadata:
+    primary_source: true
+    source_authority: Montana Secretary of State (Administrative Rules of Montana)
+    program: state income tax
+    document_subtype: rule
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240521050107/https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E215
+    archive_timestamp: '20240521050107'
+    archive_payload_sha1_base32: 7LUDHDHZG5NFR3IRYOZJKJ5UF2IPECBT
+    archive_payload_sha256: ec232ea9ec62d7e3291daba2b1d42face5d5b84c1bde4e5682793cc1b3ca7d90
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      ARM 42.15.215 (Senior interest income exclusion). Rule repealed: the official ARM publisher rules.mt.gov (API /api/policy-library-public,
+      read with extract-montana-admin-rules --include-not-effective on 2026-10-06) serves only a ''(REPEALED)'' stub with
+      the authorizing/implementing statute history; the pre-repeal rule text is no longer published officially (the bundle''s
+      address is the retired gateway, now the app shell)). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E215
+- source_id: us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-2-rule-42-15-217-effective-2010-04-30
+  jurisdiction: us-mt
+  document_class: regulation
+  title: ARM 42.15.217 Disability income exclusion (effective 2010-04-30)
+  source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E217
+  download_url: https://web.archive.org/web/20240615050641id_/https://rules.mt.gov/gateway/ruleno.asp?RN=42.15.217
+  source_format: html
+  source_as_of: '2024-06-15'
+  expression_date: '2010-04-30'
+  citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-2/rule-42-15-217--effective-2010-04-30
+  metadata:
+    primary_source: true
+    source_authority: Montana Secretary of State (Administrative Rules of Montana)
+    program: state income tax
+    document_subtype: rule
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240615050641/https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E217
+    archive_timestamp: '20240615050641'
+    archive_payload_sha1_base32: 5FCQK7MUGOR6L56W7NE33RDGJW2RAQ2I
+    archive_payload_sha256: e00c71a5d6aad25b72566a9a95813757274bf2176f9007a0bb22ed2f5877b21e
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      ARM 42.15.217 (Disability income exclusion). Rule repealed: the official ARM publisher rules.mt.gov (API /api/policy-library-public,
+      read with extract-montana-admin-rules --include-not-effective on 2026-10-06) serves only a ''(REPEALED)'' stub with
+      the authorizing/implementing statute history; the pre-repeal rule text is no longer published officially (the bundle''s
+      address is the retired gateway, now the app shell)). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E217
+- source_id: us-mt-regulation-title-42-chapter-42-15-subchapter-42-15-5-rule-42-15-523-effective-2010-04-30
+  jurisdiction: us-mt
+  document_class: regulation
+  title: ARM 42.15.523 Standard deduction (effective 2010-04-30)
+  source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E523
+  download_url: https://web.archive.org/web/20240615043848id_/https://rules.mt.gov/gateway/ruleno.asp?RN=42.15.523
+  source_format: html
+  source_as_of: '2024-06-15'
+  expression_date: '2010-04-30'
+  citation_path: us-mt/regulation/title-42/chapter-42-15/subchapter-42-15-5/rule-42-15-523--effective-2010-04-30
+  metadata:
+    primary_source: true
+    source_authority: Montana Secretary of State (Administrative Rules of Montana)
+    program: state income tax
+    document_subtype: rule
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240615043848/https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E523
+    archive_timestamp: '20240615043848'
+    archive_payload_sha1_base32: WFWM5ZB2UZLARJL3P6CRKA22M65VQYSN
+    archive_payload_sha256: 0d24cd62a3e127d9637b0421d711985fe07a5cfc3aa426e1c246cef2164579a2
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      ARM 42.15.523 (Standard deduction). Rule repealed: the official ARM publisher rules.mt.gov (API /api/policy-library-public,
+      read with extract-montana-admin-rules --include-not-effective on 2026-10-06) serves only a ''(REPEALED)'' stub with
+      the authorizing/implementing statute history; the pre-repeal rule text is no longer published officially (the bundle''s
+      address is the retired gateway, now the app shell)). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E15%2E523
+- source_id: us-mt-regulation-title-42-chapter-42-4-subchapter-42-4-5-rule-42-4-502-effective-2017-11-10
+  jurisdiction: us-mt
+  document_class: regulation
+  title: ARM 42.4.502 Capital gain credit (effective 2017-11-10)
+  source_url: https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E4%2E502
+  download_url: https://web.archive.org/web/20220930072955id_/https://rules.mt.gov/gateway/ruleno.asp?RN=42.4.502
+  source_format: html
+  source_as_of: '2022-09-30'
+  expression_date: '2017-11-10'
+  citation_path: us-mt/regulation/title-42/chapter-42-4/subchapter-42-4-5/rule-42-4-502--effective-2017-11-10
+  metadata:
+    primary_source: true
+    source_authority: Montana Secretary of State (Administrative Rules of Montana)
+    program: state income tax
+    document_subtype: rule
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20220930072955/https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E4%2E502
+    archive_timestamp: '20220930072955'
+    archive_payload_sha1_base32: RZ2425O3BXCX2WFJSPIBMES45PLUKO2P
+    archive_payload_sha256: a67f359201dbadb2f5c1ca7f0959cf71e41cd5c2d1001a880ad501ea01f9b93c
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      ARM 42.4.502 (Capital gain credit). Rule repealed: the official ARM publisher rules.mt.gov (API /api/policy-library-public,
+      read with extract-montana-admin-rules --include-not-effective on 2026-10-06) serves only a ''(REPEALED)'' stub with
+      the authorizing/implementing statute history; the pre-repeal rule text is no longer published officially (the bundle''s
+      address is the retired gateway, now the app shell)). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://rules.mt.gov/gateway/RuleNo.asp?RN=42%2E4%2E502

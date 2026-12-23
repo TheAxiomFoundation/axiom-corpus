@@ -5,15 +5,18 @@ from __future__ import annotations
 import html as html_module
 import re
 import time
+from collections.abc import Iterable
 from contextlib import suppress
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import date
+from itertools import takewhile
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
+from bs4.element import CData, NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
@@ -42,7 +45,35 @@ _SECTION_RE = re.compile(
     r"^SECTION\s+(?P<section>\d{1,2}-\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?)\.\s*(?P<heading>.*)$",
     re.I,
 )
-_ARTICLE_RE = re.compile(r"^ARTICLE\s+(?P<article>[0-9A-Z]+)$", re.I)
+# A heading for several sections, such as "SECTIONS 12-6-10 to 12-6-90.".
+_SECTION_NUMBER = r"\d{1,2}-\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?"
+_SECTIONS_RE = re.compile(
+    rf"^SECTIONS {_SECTION_NUMBER}"
+    rf"(?:(?:, ?(?:and )?| (?:and|&|to|through|-) |[-\u2013]){_SECTION_NUMBER})* ?\.",
+    re.I,
+)
+# A chapter, article or part number: 6, 2A, XIV, B or ONE.
+_DIVISION_NUMBER = (
+    r"(?:\d{1,4}[A-Z]?|(?=[IVXLC])C{0,3}(?:X[CL]|L?X{0,3})(?:I[XV]|V?I{0,3})|[A-Z]"
+    r"|ONE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN)(?![0-9A-Z])"
+)
+_DIVISION_RE = re.compile(
+    rf"^(?P<kind>(?:SUB)?(?:CHAPTER|ARTICLE|PART))(?: (?P<number>{_DIVISION_NUMBER})"
+    rf"|S (?P<list>{_DIVISION_NUMBER}"
+    rf"(?:(?:, ?(?:and )?| (?:and|&|to|through|-) |[-\u2013]){_DIVISION_NUMBER})+))(?P<rest>.*)$",
+    re.I,
+)
+# "[Repealed]", "(Repealed by 1994 Act No. 355)" or "Reserved for future use", but not
+# a name such as "Reserved Funds".
+_CHAPTER_LABEL_RE = re.compile(
+    r"(?:\[\s*(?P<bracketed>Repealed|Reserved|Transferred|Renumbered)\b(?P<terms>[^\[\]]*)\]"
+    r"|(?:^|\()\s*(?P<plain>Repealed|Reserved|Transferred|Renumbered)"
+    r"(?P<plain_terms>,?\s+(?:by|eff|effective|for future|to|as)\b.*?)?\)?)\.?$",
+    re.I,
+)
+# The heading of a publisher's note, with or without the note.
+_NOTE_RE = re.compile(r"^(?:Editor|Code Commissioner).s Notes?\b[.:]?(?P<note>.*)$", re.I)
+_COPYRIGHT_RE = re.compile(r"\ball rights reserved\b|^(?:©|copyright\b)", re.I)
 _REFERENCE_RE = re.compile(r"\b(?P<section>\d{1,2}-\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?)\b")
 _SESSION_LAW_AMENDMENT_RE = re.compile(
     r"^SECTION\s+(?P<amendment_section>\d+)\.\s+Section\s+"
@@ -181,6 +212,11 @@ class _SouthCarolinaFetcher:
         self._session = requests.Session()
         self._session.headers.update({"User-Agent": SOUTH_CAROLINA_USER_AGENT})
 
+    def discard(self, page: _SouthCarolinaSourcePage) -> None:
+        """Drop a page that became a gap from the download cache, so the next run fetches it again."""
+        if self.source_dir is None and self.download_dir is not None:
+            (self.download_dir / page.relative_path).unlink(missing_ok=True)
+
     def fetch_master(self) -> _SouthCarolinaSourcePage:
         return self.fetch(
             f"{SOUTH_CAROLINA_SOURCE_FORMAT}/statmast.html",
@@ -302,6 +338,8 @@ def extract_south_carolina_code(
     container_count = 0
     section_count = 0
     skipped_source_count = 0
+    rejected_titles: set[int] = set()
+    rejected_chapters: set[tuple[int, str]] = set()
     remaining_sections = limit
 
     session_law_page: _SouthCarolinaSourcePage | None = None
@@ -398,15 +436,27 @@ def extract_south_carolina_code(
         title_sha = store.write_bytes(title_path, title_page.data)
         source_paths.append(title_path)
         title_source_key = _state_source_key(jurisdiction, run_id, title_page.relative_path)
-        chapters = tuple(
-            chapter
-            for chapter in parse_south_carolina_title_html(title_page.data, title=title.number)
-            if chapter_filter is None or chapter.number == chapter_filter
-        )
+        try:
+            listed = parse_south_carolina_title_html(title_page.data, title=title.number)
+        except ValueError as exc:
+            rejected_titles.add(title.number)
+            fetcher.discard(title_page)
+            skipped_source_count += 1
+            errors.append(f"title {title.number}: {exc}")
+            _append_inventory_gap(
+                seen, items, replace(title_gap, source_path=title_source_key, sha256=title_sha)
+            )
+            continue
+        chapters = tuple(c for c in listed if chapter_filter is None or c.number == chapter_filter)
         if not chapters:
             skipped_source_count += 1
             errors.append(f"title {title.number}: no chapters selected")
-            if chapter_filter is None:
+            if listed:
+                continue
+            fetcher.discard(title_page)
+            if title_filter is not None:
+                rejected_titles.add(title.number)
+            if title_filter is not None or chapter_filter is None:
                 _append_inventory_gap(
                     seen, items, replace(title_gap, source_path=title_source_key, sha256=title_sha)
                 )
@@ -445,30 +495,23 @@ def extract_south_carolina_code(
         for chapter in chapters:
             if remaining_sections is not None and remaining_sections <= 0:
                 break
+            chapter_gap = SourceInventoryItem(
+                citation_path=chapter.citation_path,
+                source_url=urljoin(
+                    fetcher.base_url,
+                    f"/code/t{title.number:02d}c{int(chapter.number):03d}.php",
+                ),
+                source_path=title_source_key,
+                source_format=SOUTH_CAROLINA_SOURCE_FORMAT,
+                sha256=title_sha,
+                metadata={"kind": "chapter", "title": str(title.number), "chapter": chapter.number},
+            )
             try:
                 chapter_page = fetcher.fetch_chapter(title.number, chapter.number)
             except (requests.RequestException, ValueError) as exc:
                 skipped_source_count += 1
                 errors.append(f"title {title.number} chapter {chapter.number}: {exc}")
-                _append_inventory_gap(
-                    seen,
-                    items,
-                    SourceInventoryItem(
-                        citation_path=chapter.citation_path,
-                        source_url=urljoin(
-                            fetcher.base_url,
-                            f"/code/t{title.number:02d}c{int(chapter.number):03d}.php",
-                        ),
-                        source_path=title_source_key,
-                        source_format=SOUTH_CAROLINA_SOURCE_FORMAT,
-                        sha256=title_sha,
-                        metadata={
-                            "kind": "chapter",
-                            "title": str(title.number),
-                            "chapter": chapter.number,
-                        },
-                    ),
-                )
+                _append_inventory_gap(seen, items, chapter_gap)
                 continue
 
             chapter_path = store.source_path(
@@ -480,18 +523,29 @@ def extract_south_carolina_code(
             chapter_sha = store.write_bytes(chapter_path, chapter_page.data)
             source_paths.append(chapter_path)
             chapter_source_key = _state_source_key(jurisdiction, run_id, chapter_page.relative_path)
-            sections = tuple(
-                section
-                for section in parse_south_carolina_chapter_html(
+            try:
+                parsed_sections = parse_south_carolina_chapter_html(
                     chapter_page.data,
                     title=title.number,
                     chapter=chapter.number,
                 )
-                if section.section.lower() not in excluded_section_keys
+                chapter_status = _chapter_status(chapter_page.data, chapter, parsed_sections)
+            except ValueError as exc:
+                rejected_chapters.add((title.number, chapter.number))
+                fetcher.discard(chapter_page)
+                skipped_source_count += 1
+                errors.append(f"title {title.number} chapter {chapter.number}: {exc}")
+                _append_inventory_gap(
+                    seen,
+                    items,
+                    replace(chapter_gap, source_path=chapter_source_key, sha256=chapter_sha),
+                )
+                continue
+            sections = tuple(
+                s for s in parsed_sections if s.section.lower() not in excluded_section_keys
             )
             chapter_body_lines = _chapter_note_lines(chapter_page.data) if not sections else []
             chapter_body = "\n".join(chapter_body_lines).strip() or None
-            chapter_status = _status(chapter.heading, chapter_body_lines)
 
             if chapter.citation_path not in seen:
                 seen.add(chapter.citation_path)
@@ -534,6 +588,22 @@ def extract_south_carolina_code(
                 if remaining_sections is not None and remaining_sections <= 0:
                     break
                 if section.citation_path in seen:
+                    continue
+                if not _section_has_text(section):
+                    # The page may have been cut off.
+                    fetcher.discard(chapter_page)
+                    errors.append(f"section {section.section}: heading without text")
+                    _append_inventory_gap(
+                        seen,
+                        items,
+                        replace(
+                            chapter_gap,
+                            citation_path=section.citation_path,
+                            source_path=chapter_source_key,
+                            sha256=chapter_sha,
+                            metadata=_section_metadata(section),
+                        ),
+                    )
                     continue
                 section_source_url = chapter_page.source_url
                 section_source_path = chapter_source_key
@@ -606,16 +676,26 @@ def extract_south_carolina_code(
                 if remaining_sections is not None:
                     remaining_sections -= 1
 
-    unapplied_session_law_sections = {
-        overlay.section for overlay in session_law_overlays
-    } - session_law_applied
+    # A rejected target's title/chapter is already a coverage gap, so name the overlay
+    # there. Continue to fail for overlay targets missing from otherwise usable pages.
+    unapplied_session_law_sections = set()
+    for overlay in session_law_overlays:
+        if overlay.section in session_law_applied:
+            continue
+        number, chapter_id, _ = overlay.section.split("-", 2)
+        if int(number) in rejected_titles or (int(number), chapter_id) in rejected_chapters:
+            errors.append(
+                f"session-law overlay {overlay.section} not applied: its page was rejected"
+            )
+        else:
+            unapplied_session_law_sections.add(overlay.section)
     detail = f": {'; '.join(errors)}" if not records and errors else ""
     if unapplied_session_law_sections:
         raise ValueError(
             "South Carolina session-law overlay targets were not extracted: "
             f"{', '.join(sorted(unapplied_session_law_sections))}{detail}"
         )
-    if not records:
+    if not records and not rejected_titles:
         raise ValueError(f"no South Carolina provisions extracted{detail}")
 
     inventory_path = store.inventory_path(jurisdiction, DocumentClass.STATUTE, run_id)
@@ -667,6 +747,279 @@ def parse_south_carolina_master_index_html(html: str | bytes) -> tuple[SouthCaro
     return tuple(titles)
 
 
+# The wordings of a service notice. They count only where nothing else stands on the page.
+_OUTAGE_RE = re.compile(
+    r"^(?:(?:site|system|website|scheduled|under) )*maintenance(?:[.!]|$)"
+    r"|\b(?:scheduled|under(?:going)?|down for) maintenance\b"
+    r"|\b(?:service|temporarily|currently) (?:unavailable|down|offline|out of service)\b"
+    r"|\b(?:page|server|service|site|system|website) is (?:down|offline|unavailable)\b"
+    r"|\b(?:internal server error|bad gateway|gateway time-?out|error (?:404|50[0-4]))\b"
+    r"|\b(?:error (?:has )?occurred|page (?:was )?not found|technical difficulties)\b"
+    r"|\bunable to (?:service|handle|process|complete) (?:your|this|the) request\b"
+    r"|\bno server is available\b",
+    re.I,
+)
+_NOTICE_REST_RE = re.compile(
+    r"^(?:please )?(?:check|come|try|visit)\b.*\b(?:again|back)\b"
+    r"|^(?:we(?:'| a)re |we )?(?:sorry|apologi[sz]e)\b|^back (?:shortly|soon)\b",
+    re.I,
+)
+
+
+def _service_notice(line: str) -> bool:
+    """Whether every sentence of a line belongs to a service notice."""
+    return len(line) <= 300 and all(
+        _OUTAGE_RE.search(sentence) or _NOTICE_REST_RE.search(sentence)
+        for sentence in re.split(r"(?<=[.!?]) ", line)
+    )
+
+
+def _check_sc_page(soup: BeautifulSoup, title: int) -> None:
+    """Check the publisher's page heading and breadcrumb, not references in the law."""
+    for node in soup.select("title, h1, h2, #contentsection > div:first-of-type"):
+        label = _clean_text(node.get_text(" ", strip=True))
+        match = re.match(
+            r"^(?:(?:South Carolina )?Code of Laws ?-? ?)?Title (\d+)\b", label, re.I
+        )
+        if match and int(match[1]) != title:
+            raise ValueError(f"page heading identifies title {match[1]}")
+    for anchor in soup.select("#breadcrumbs a[href]"):
+        match = re.search(r"/code/title(\d+)\.php$", str(anchor["href"]), re.I)
+        if match and int(match[1]) != title:
+            raise ValueError(f"breadcrumb identifies title {match[1]}")
+
+
+_INLINE_TAGS = frozenset(
+    ["a", "abbr", "b", "big", "cite", "em", "font", "i", "ins", "mark", "s", "small"]
+    + ["span", "strike", "strong", "sub", "sup", "u"]
+)
+
+
+def _sc_lines(node: Tag) -> list[str]:
+    """Read a page's printed lines.
+
+    A line ends where a block or a line break does, not where the type changes. Each row
+    of a table is a line.
+    """
+    parts: list[str] = []
+    todo: list[Any] = [node]
+    while todo:
+        item = todo.pop()
+        if type(item) is str:
+            parts.append(item)
+        elif type(item) in (NavigableString, CData):
+            parts.append(re.sub(r"\s+", " ", item))
+        elif isinstance(item, Tag) and item.name == "table":
+            parts.append("\n" + "\n".join(_table_rows(item)) + "\n")
+        elif isinstance(item, Tag):
+            edge = [] if item.name in _INLINE_TAGS else ["\n"]
+            todo += [*edge, *reversed(item.contents), *edge]
+    lines = (_clean_text(line) for line in "".join(parts).split("\n"))
+    return [line for line in lines if line]
+
+
+@dataclass(eq=False)
+class _SouthCarolinaDivision:
+    """The heading of a chapter, article or part, and what stands below it."""
+
+    kind: str
+    number: str
+    numbers: tuple[str, ...]
+    # The heading stands apart, as "ARTICLE I." or "PART A - General" does.
+    apart: bool
+    # Up to three lines, the name first. A publisher's label can follow it.
+    name: list[str]
+    # Something other than the name, a label and a service notice stands below.
+    has_text: bool = False
+    closed: bool = False
+
+    def read(self, line: str) -> None:
+        if note := _NOTE_RE.match(line):
+            self.closed = True
+            self.has_text |= bool(note["note"].strip())
+        elif _COPYRIGHT_RE.search(line) or (
+            _service_notice(line) and (self.name or line.casefold() != "maintenance")
+        ):
+            return
+        elif self.closed:
+            self.has_text = True
+        else:
+            self.has_text |= bool(self.name) and not _CHAPTER_LABEL_RE.match(line)
+            self.name.append(line)
+            self.closed = len(self.name) == 3
+
+
+@dataclass(eq=False)
+class _SouthCarolinaSectionText:
+    """One section's printed lines, from its heading to the next heading."""
+
+    number: str
+    heading: str
+    article: _SouthCarolinaDivision | None
+    lines: list[str] = field(default_factory=list)
+    ended: bool = False
+
+
+def _sc_division(line: str) -> _SouthCarolinaDivision | None:
+    """Read a line that heads a chapter, article or part.
+
+    "Chapter 8 of this title applies" and "Chapter 8, Title 12, applies." are sentences.
+    A table row lists chapters and heads none.
+    """
+    match = None if " | " in line else _DIVISION_RE.match(line)
+    if match is None:
+        return None
+    rest = match["rest"]
+    if rest.startswith(","):
+        if line.endswith("."):
+            return None
+    elif re.match(r"[^ .:\u2013\u2014-]|.\d| [a-z]", rest):
+        return None
+    name = rest.lstrip(" ,.:\u2013\u2014-")
+    number = (match["number"] or match["list"]).upper()
+    numbers = [
+        part.lstrip("0")
+        for part in re.findall(r"[0-9A-Z]+", number)
+        if part not in {"AND", "TO", "THROUGH"}
+    ]
+    if span := re.fullmatch(r"(\d+)(?: (?:TO|THROUGH|-) |[-\u2013])(\d+)", number):
+        numbers = [str(n) for n in range(int(span[1]), int(span[2]) + 1)]
+    return _SouthCarolinaDivision(
+        kind=match["kind"].upper(),
+        number=number,
+        numbers=tuple(numbers),
+        apart=not name or rest.isupper() or rest.lstrip()[0] in ".:\u2013\u2014-[(",
+        name=[name] if name else [],
+    )
+
+
+def _read_sc_lines(
+    lines: list[str],
+) -> tuple[list[_SouthCarolinaDivision], list[_SouthCarolinaSectionText]]:
+    """Read the headings on a page and the text that belongs to each.
+
+    A section runs to the next heading of a section, chapter, article or part, or to the
+    site's footer. Its history line comes last, so an "ARTICLE I" with that line still to
+    come is inside the section, as in an interstate compact.
+    """
+    history_ahead = [False] * len(lines)
+    ahead = False
+    for index in range(len(lines) - 1, -1, -1):
+        if _SECTION_RE.match(lines[index]) or _is_joint_heading(lines[index], ended=False):
+            ahead = False
+        ahead = ahead or _is_history(lines[index])
+        history_ahead[index] = ahead
+
+    divisions: list[_SouthCarolinaDivision] = []
+    sections: list[_SouthCarolinaSectionText] = []
+    section: _SouthCarolinaSectionText | None = None
+    division: _SouthCarolinaDivision | None = None
+    article: _SouthCarolinaDivision | None = None
+    for index, line in enumerate(lines):
+        if match := _SECTION_RE.match(line):
+            section = _SouthCarolinaSectionText(match["section"], match["heading"], article)
+            sections.append(section)
+            division = article = None
+            continue
+        joint = _is_joint_heading(
+            line, ended=section is None or section.ended or not history_ahead[index]
+        )
+        heading = None if joint else _sc_division(line)
+        footer = _footer_noise(line)
+        if section is not None:
+            after_history = bool(section.lines) and _is_history(section.lines[-1])
+            ends = footer or (heading is not None and (heading.apart or after_history))
+            if not joint and not (ends and (section.ended or not history_ahead[index])):
+                section.lines.append(line)
+                section.ended = section.ended or _is_history(line)
+                continue
+            section = None
+        if heading is not None:
+            divisions.append(heading)
+            division = heading
+            if heading.kind == "ARTICLE":
+                article = heading
+        elif footer:
+            division = None
+        elif division is not None:
+            division.has_text |= joint
+            division.read(line)
+    return divisions, sections
+
+
+def _is_joint_heading(line: str, *, ended: bool) -> bool:
+    """Whether a line is a heading for several sections, such as "SECTIONS 12-6-12 to 12-6-18."
+
+    With "SECTIONS" in capitals it always is. In any other case the same words can be a line
+    of a section's law, so they are a heading only if ``ended`` says that the line is not
+    inside a section that still has text to come.
+    """
+    return bool(_SECTIONS_RE.match(line)) and (ended or line.startswith("SECTIONS"))
+
+
+def _is_history(line: str) -> bool:
+    return line[:8].upper() == "HISTORY:"
+
+
+def _chapter_label(name: list[str]) -> re.Match[str] | None:
+    """Find a label at the end of a chapter's name or on a line of its own."""
+    found = [_CHAPTER_LABEL_RE.search(line) for line in name[:1]]
+    found += [_CHAPTER_LABEL_RE.match(line) for line in name[1:]]
+    return next(filter(None, found), None)
+
+
+def _chapter_status(
+    html: bytes, chapter: SouthCarolinaChapter, sections: tuple[SouthCarolinaSection, ...]
+) -> str | None:
+    """Read the publisher's label from the chapter caption or the title listing.
+
+    A page without sections needs a caption, and then a label, a note, other text or a
+    label on every article. Without them it is a heading alone or no chapter.
+    """
+    soup = BeautifulSoup(html, "lxml")
+    content = soup.select_one("#contentsection") or soup.body or soup
+    divisions, _ = _read_sc_lines(_sc_lines(content))
+    own = [d for d in divisions if d.kind == "CHAPTER" and _may_be_chapter(d.numbers, chapter.number)]
+    # Some titles have articles in place of chapters. Elsewhere an article is one of the
+    # chapter's own, so its label is not the chapter's.
+    if not (sections or own):
+        own = [d for d in divisions if d.kind == "ARTICLE"]
+        if not own:
+            raise ValueError("page has no sections and no chapter caption")
+    label = _chapter_label(own[0].name) if own else None
+    listed = _chapter_label([chapter.heading or ""])
+    # A label under another number, such as 2A, keeps the page but gives no status.
+    for match in (label if own and chapter.number in own[0].numbers else None, listed):
+        if match is None:
+            continue
+        status = (match["bracketed"] or match["plain"]).lower()
+        # A label with a date or an act can still lie ahead of a section in force.
+        dated = (match["terms"] or match["plain_terms"] or "").strip(" .")
+        if not dated or all(section.status == status for section in sections):
+            return status
+    if sections or label:
+        return None
+    # The chapter runs to the next chapter's caption.
+    below = [
+        own[0],
+        *takewhile(
+            lambda d: d.kind != "CHAPTER" or _may_be_chapter(d.numbers, chapter.number),
+            divisions[divisions.index(own[0]) + 1 :],
+        ),
+    ]
+    # The first kind of division is the outer one, so a part's label can't speak for its article.
+    inner = [d for d in below if d.kind != "CHAPTER"]
+    outer = [d for d in inner if d.kind == inner[0].kind]
+    if any(d.has_text for d in below) or (outer and all(_chapter_label(d.name) for d in outer)):
+        return None
+    raise ValueError(f"{own[0].kind} {own[0].number} has no sections, status label or text")
+
+
+def _may_be_chapter(numbers: Iterable[str], chapter: str) -> bool:
+    """A lettered chapter such as 2A can't be compared with the digits in its link."""
+    return any(number == chapter or not number.isdigit() for number in numbers)
+
+
 def parse_south_carolina_title_html(
     html: str | bytes,
     *,
@@ -674,12 +1027,17 @@ def parse_south_carolina_title_html(
 ) -> tuple[SouthCarolinaChapter, ...]:
     """Parse one official title table of contents page."""
     soup = BeautifulSoup(html, "lxml")
+    _check_sc_page(soup, title)
     chapters: list[SouthCarolinaChapter] = []
+    linked_titles: set[int] = set()
     seen: set[str] = set()
     for anchor in soup.find_all("a", href=True):
         href = str(anchor.get("href") or "")
         match = _CHAPTER_HREF_RE.search(href)
-        if not match or int(match.group("title")) != int(title):
+        if not match:
+            continue
+        linked_titles.add(int(match.group("title")))
+        if int(match.group("title")) != int(title):
             continue
         chapter = str(int(match.group("chapter")))
         if chapter in seen:
@@ -697,6 +1055,13 @@ def parse_south_carolina_title_html(
                 ordinal=len(chapters) + 1,
             )
         )
+    if len(linked_titles) == 1 and title not in linked_titles:
+        raise ValueError(f"chapter links identify title {linked_titles.pop()}")
+    if not linked_titles:
+        # The page lists no chapter at all, so an outage notice is about the page.
+        for node in (*soup.select("title, h1, h2"), soup.select_one("main") or soup.body or soup):
+            if notice := _OUTAGE_RE.search(_clean_text(node.get_text(" ", strip=True))):
+                raise ValueError(f"page unavailable: {notice[0]}")
     return tuple(chapters)
 
 
@@ -709,102 +1074,65 @@ def parse_south_carolina_chapter_html(
     """Parse sections from one official chapter page."""
     chapter_number = str(int(str(chapter)))
     soup = BeautifulSoup(html, "lxml")
-    _replace_tables_with_text(soup)
-    lines = [_clean_text(line) for line in soup.get_text("\n", strip=True).splitlines()]
-    lines = [line for line in lines if line]
+    _check_sc_page(soup, title)
+    marked = {
+        tuple(match["section"].upper().split("-")[:2])
+        for node in soup.select("span, p, b, strong")
+        if (match := _SECTION_RE.match(_clean_text(node.get_text(" ", strip=True))))
+    }
+    section_titles = {int(prefix[0]) for prefix in marked}
+    if len(section_titles) == 1 and title not in section_titles:
+        raise ValueError(f"section headings identify title {section_titles.pop()}")
+    divisions, texts = _read_sc_lines(_sc_lines(soup))
+    # The page's own caption names its chapter; its section headings do when it has none.
+    named = {number for d in divisions if d.kind == "CHAPTER" for number in d.numbers}
+    if not named and len(marked) == 1:
+        named = {prefix[1] for prefix in marked}
 
     sections: list[SouthCarolinaSection] = []
-    current_section: str | None = None
-    current_heading: str | None = None
-    current_body: list[str] = []
-    current_article: str | None = None
-    current_article_heading: str | None = None
-    pending_article: str | None = None
-    pending_article_heading: str | None = None
-
-    def finish_current() -> None:
-        nonlocal current_section, current_heading, current_body, current_article, current_article_heading
-        if current_section is None:
-            return
-        body_lines = [line for line in current_body if line]
-        body = "\n".join(body_lines).strip() or None
-        source_history = tuple(
-            dict.fromkeys(line for line in body_lines if line.upper().startswith("HISTORY:"))
-        )
-        notes = tuple(
-            dict.fromkeys(
-                line
-                for line in body_lines
-                if line.upper().startswith(("EDITOR'S NOTE", "CODE COMMISSIONER", "EFFECT OF AMENDMENT"))
-            )
-        )
-        references = _references_to(body_lines, self_section=current_section)
+    for text in texts:
+        heading = _clean_heading(text.heading)
+        lines = text.lines
+        if heading is None and lines and not _is_history(lines[0]):
+            heading, lines = _clean_heading(lines[0]), lines[1:]
+        body_lines = [line for line in lines if not _chapter_noise(line)]
+        article = text.article
         sections.append(
             SouthCarolinaSection(
-                section=current_section,
-                heading=current_heading,
-                body=body,
+                section=text.number,
+                heading=heading,
+                body="\n".join(body_lines).strip() or None,
                 title=int(title),
                 chapter=chapter_number,
                 ordinal=len(sections) + 1,
-                article=current_article,
-                article_heading=current_article_heading,
-                references_to=references,
-                source_history=source_history,
-                notes=notes,
-                status=_status(current_heading, body_lines),
+                article=article.number if article else None,
+                article_heading=_title_case(article.name[0]) if article and article.name else None,
+                references_to=_references_to(body_lines, self_section=text.number),
+                source_history=tuple(dict.fromkeys(filter(_is_history, body_lines))),
+                notes=tuple(
+                    dict.fromkeys(
+                        line
+                        for line in body_lines
+                        if line.upper().startswith(
+                            ("EDITOR'S NOTE", "CODE COMMISSIONER", "EFFECT OF AMENDMENT")
+                        )
+                    )
+                ),
+                status=_status(heading, body_lines),
             )
         )
-        current_section = None
-        current_heading = None
-        current_body = []
-        current_article = None
-        current_article_heading = None
-
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        article_match = _ARTICLE_RE.match(line)
-        if article_match:
-            pending_article = article_match.group("article").upper()
-            pending_article_heading = None
-            if i + 1 < len(lines) and not _SECTION_RE.match(lines[i + 1]):
-                pending_article_heading = _title_case(lines[i + 1])
-                i += 2
-            else:
-                i += 1
-            continue
-
-        section_match = _SECTION_RE.match(line)
-        if section_match:
-            finish_current()
-            current_section = section_match.group("section")
-            inline_heading = _clean_heading(section_match.group("heading"))
-            if inline_heading:
-                current_heading = inline_heading
-                i += 1
-            else:
-                current_heading = None
-                j = i + 1
-                while j < len(lines):
-                    candidate = lines[j]
-                    if candidate and not _SECTION_RE.match(candidate) and not _ARTICLE_RE.match(candidate):
-                        current_heading = _clean_heading(candidate)
-                        break
-                    j += 1
-                i = j + 1
-            current_article = pending_article
-            current_article_heading = pending_article_heading
-            pending_article = None
-            pending_article_heading = None
-            continue
-
-        if current_section is not None and not _chapter_noise(line):
-            current_body.append(line)
-        i += 1
-
-    finish_current()
+    if sections and not any(_section_has_text(section) for section in sections):
+        raise ValueError("no section on the page has text")
+    listed = {section.section.upper().split("-")[1] for section in sections}
+    if named and not _may_be_chapter(named | listed, chapter_number):
+        raise ValueError(f"page identifies chapter {', '.join(sorted(named))}")
     return tuple(sections)
+
+
+def _section_has_text(section: SouthCarolinaSection) -> bool:
+    """A section number is no law by itself or above a service notice."""
+    lines = [section.heading or "", *(section.body or "").split("\n")]
+    return any(line and not _service_notice(line) for line in lines)
 
 
 def _leading_subsection_markers(line: str) -> tuple[str, ...]:
@@ -1298,16 +1626,20 @@ def _references_to(body_lines: list[str], *, self_section: str) -> tuple[str, ..
 
 def _replace_tables_with_text(soup: BeautifulSoup) -> None:
     for table in soup.find_all("table"):
-        rows: list[str] = []
-        for tr in table.find_all("tr"):
-            cells = [
-                _clean_text(cell.get_text(" ", strip=True))
-                for cell in tr.find_all(["th", "td"])
-                if _clean_text(cell.get_text(" ", strip=True))
-            ]
-            if cells:
-                rows.append(" | ".join(cells))
-        table.replace_with("\n" + "\n".join(rows) + "\n")
+        table.replace_with("\n" + "\n".join(_table_rows(table)) + "\n")
+
+
+def _table_rows(table: Tag) -> list[str]:
+    rows: list[str] = []
+    for tr in table.find_all("tr"):
+        cells = [
+            _clean_text(cell.get_text(" ", strip=True))
+            for cell in tr.find_all(["th", "td"])
+            if _clean_text(cell.get_text(" ", strip=True))
+        ]
+        if cells:
+            rows.append(" | ".join(cells))
+    return rows
 
 
 def _chapter_note_lines(html: str | bytes) -> list[str]:

@@ -1,0 +1,1 @@
+Add the household-API federal gap scopes (`2026-12-18-hhapi-federal-docs`): 15 public laws, 3 Federal Register documents, 9 IRS 2025 products, 17 federal agency guidance documents and the TX and SC Medicaid SPAs that the household-API encoding queue cites.

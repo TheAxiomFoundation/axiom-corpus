@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ga",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-ga",
+  "files": [
+    {"path": "data/corpus/coverage/us-ga/statute/2026-12-20-ui-tier1-gaps-statute-ga.json", "sha256": "f6f8b355dfbae027dbb97447179c72b6521c47a3afb2c54e33f32764d609f0c9", "size": 340},
+    {"path": "data/corpus/inventory/us-ga/statute/2026-12-20-ui-tier1-gaps-statute-ga.json", "sha256": "370fa545154529399ed453f044fa88ca9260c01322f6749632e3d58f6ec6f6ab", "size": 248884},
+    {"path": "data/corpus/provisions/us-ga/statute/2026-12-20-ui-tier1-gaps-statute-ga.jsonl", "sha256": "9936efd4e79fbf608ea44738e6ad56e7e279d4c60ebf11d007dc6ac83b714281", "size": 841398},
+    {"path": "data/corpus/sources/us-ga/statute/2026-12-20-ui-tier1-gaps-statute-ga/official-documents/us-ga-statute-title-34-pdf.pdf", "sha256": "fbb5a8d0f75f1ce65d020b875a57c31f1ad66e959e69cb8832aae92e01dffecb", "size": 601203}
+  ]
+}

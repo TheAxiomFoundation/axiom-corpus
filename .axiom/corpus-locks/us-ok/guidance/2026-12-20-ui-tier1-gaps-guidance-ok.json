@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ok",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/guidance/2026-12-20-ui-tier1-gaps-guidance-ok.json", "sha256": "c322435fcf252e3168c31e99d8b8fa72531c3d3415b26230d6fa2b8e9494cd87", "size": 339},
+    {"path": "data/corpus/inventory/us-ok/guidance/2026-12-20-ui-tier1-gaps-guidance-ok.json", "sha256": "5b196cb5e2d5b03ac95f27eeac616beac05c99a6c4205909b3c41bfce1cb5fe6", "size": 18121},
+    {"path": "data/corpus/provisions/us-ok/guidance/2026-12-20-ui-tier1-gaps-guidance-ok.jsonl", "sha256": "a4b0479a6d3b4293c29e4573b1240984319e1038436114a4830b9aef13027651", "size": 44629},
+    {"path": "data/corpus/sources/us-ok/guidance/2026-12-20-ui-tier1-gaps-guidance-ok/official-documents/us-ok-guidance-oesc-employer-improtant-numbers-2027.pdf", "sha256": "c52d1808d6b82f022e7a6b49af0a2700a00916bd1ba59f064275c9a38fd42fe8", "size": 39130},
+    {"path": "data/corpus/sources/us-ok/guidance/2026-12-20-ui-tier1-gaps-guidance-ok/official-documents/us-ok-guidance-oesc-unemployment.html", "sha256": "4538e3b67383f42a598e698027623f34720f6aef42d1a6afb4a190399187d94e", "size": 247488}
+  ]
+}

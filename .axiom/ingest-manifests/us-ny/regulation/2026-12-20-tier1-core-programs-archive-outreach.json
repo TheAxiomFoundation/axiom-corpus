@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "99d53d775467d4796051b21c5ae14c6b367c5a62ee9190d88f78c363e3b295aa"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "cd6cd2559225af0b669615ab854569d0175f44aed29f05e2ae572ce0cf1f7c1e"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "5b759aed0ce6c3385748b8fbb034dc5170c121f810d33079a84ec4c2b0b98ea2"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-regulation-18-nycrr-404.pdf",
+      "sha256": "f3cc17488879521144824f0de28fa441d0ab2def864e5972518174ef631950d5"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-regulation-18-nycrr-415.pdf",
+      "sha256": "4e4211b5c3042e441f7753c89694d08c0899525a4e87a644e09295670b51814c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6f88851c425378164f823e9f468068443297af36",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-ny-tier1-core-programs-archive-outreach-regulation-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 110,
+    "missing_count": 0,
+    "provision_count": 110,
+    "source_count": 110
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T23:25:54.913890+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HvAxyr3UepTmG45HwBgd7HIqiJBU0QxPbCKO5ZqDGd6UXwAk8v6KW1dk0ADhMRG/2F91/4ZnM1rrsFuGSlAoCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

@@ -1184,7 +1184,7 @@ def test_openleg_gap_path(tmp_path, monkeypatch):
         api_key="mock", source_as_of="2026-01-30",
     )
     relative = "new-york-openleg-json/TAX/614-1.json"
-    _assert_main_sections(store, report, "2026-test-us-ny-sections-tax-614-1-tax-614-1", {
+    _assert_main_sections(store, report, "2026-test-us-ny-sections-tax-614-1-tax-_3631342e31", {
         "us-ny/statute/TAX/614-1": ("Tax credit.", relative, valid),
     })
     assert report.coverage.missing_from_provisions == ("us-ny/statute/TAX/614.1",)
@@ -1215,7 +1215,7 @@ def test_openleg_returned_location(tmp_path, monkeypatch):
         api_key="mock", source_as_of="2026-01-30",
     )
     assert calls == list(responses)
-    assert report.coverage.version == "2026-test-us-ny-sections-tax-614-A-tax-614-A-tax-615"
+    assert report.coverage.version == "2026-test-us-ny-sections-tax-614-A-tax-_3631342d61-tax-615"
     assert [(r.citation_path, r.ordinal, r.body) for r in load_provisions(report.provisions_path)] == [
         ("us-ny/statute/TAX/614-a", 1, "First."),
         ("us-ny/statute/TAX/616", 2, "Second."),

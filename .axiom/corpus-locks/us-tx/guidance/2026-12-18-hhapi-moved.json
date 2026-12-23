@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-moved",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-moved.json", "sha256": "a29491f9fe3a862f0dddbf51c306fa47c84021d2fd6f73d20d42407c1a628b6a", "size": 328},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-moved.json", "sha256": "32818d0a429dee5ecfe0f6216d4442f0f617f4b8fa23a0ce536d57270c6e0e60", "size": 213533},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-moved.jsonl", "sha256": "a98997ee440bd08cefcfeaca09d2de9c1eb9dcdd99c77103db34bf563b66b9b0", "size": 442504},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-moved/official-documents/us-tx-guidance-twc-wd-12-26.pdf", "sha256": "18fa8cfd9d48d367c0a1e3994b53d32769b56bdb0f9e2f70ec27d07ddbc47807", "size": 169996},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-moved/official-documents/us-tx-guidance-workforce-solutions-alamo-bcy27-psoc-chart.pdf", "sha256": "3e8adc31c34515dad696da009c7cf36afc2b39de1940d4adee44043422b57e34", "size": 168723},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-moved/official-documents/us-tx-guidance-workforce-solutions-alamo-final-agenda-packet-child-care-committee-01-11-21-v3.pdf", "sha256": "2b3e3e07cb36d9ab1bae73105ac348d43b4600758b4c4bed067c4300d5023e06", "size": 4660155},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-moved/official-documents/us-tx-guidance-workforce-solutions-dallas-finaloctpacket2024.pdf", "sha256": "9ba4037e7aa944228f2dfd9292d000df4e42e5c9e5f4b88b7d417d189db0c935", "size": 9594752}
+  ]
+}

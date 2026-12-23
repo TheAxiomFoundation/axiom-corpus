@@ -1,0 +1,35 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-sc-form-dor-ty2023-sc1040es
+  jurisdiction: us-sc
+  document_class: form
+  title: South Carolina SC1040ES individual declaration of estimated tax, 2023
+  source_url: https://dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
+  download_url: https://web.archive.org/web/20240309102037id_/https://dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
+  source_format: pdf
+  source_as_of: '2024-03-09'
+  expression_date: '2024-03-09'
+  citation_path: us-sc/form/dor/ty2023/sc1040es
+  metadata:
+    primary_source: true
+    source_authority: South Carolina Department of Revenue
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240309102037/https://dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf
+    archive_timestamp: '20240309102037'
+    archive_payload_sha1_base32: C3C6OH5PA5KKE4DHWHZHIRVY457MFTCR
+    archive_payload_sha256: 7a3b026fa0db5d5b7150bfeff0fdeec87c1f72c546293b675b74f94e123abf99
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      404 at the forms-site address and at the sites/dor/files/forms address the publisher now uses for its other forms (2026-10-06);
+      the 2026 SC1040ES is held in us-sc/form/2026-09-14-ty2026-indexed-amounts). download_url is the Internet Archive capture
+      of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture
+      date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://dor.sc.gov/forms-site/Forms/SC1040ES_2023.pdf

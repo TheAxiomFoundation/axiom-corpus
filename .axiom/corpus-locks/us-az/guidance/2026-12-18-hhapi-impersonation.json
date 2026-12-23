@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-impersonation",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "61f2a07f9bcb03e9c4fe754c7f91db1f44c41341a667f742c1638fca62ead87c", "size": 333},
+    {"path": "data/corpus/inventory/us-az/guidance/2026-12-18-hhapi-impersonation.json", "sha256": "cef828cdf076cf8f00c1a8d3d5c76314fad9ab3a454cc23180b23a94a132f92f", "size": 30769},
+    {"path": "data/corpus/provisions/us-az/guidance/2026-12-18-hhapi-impersonation.jsonl", "sha256": "909845f8c7c43ae8acfe4745eccda7d82d50a51615efc13700fd2c495cadba43", "size": 85214},
+    {"path": "data/corpus/sources/us-az/guidance/2026-12-18-hhapi-impersonation/official-documents/us-az-guidance-ade-hns-06-2024-school-year-2024-2025-updates-and-reminders-for-sfas.pdf", "sha256": "1c51c184fe125008c9f67a6c8ccd54ad2b06f6a359479a063a4be24a86bfa4eb", "size": 398552},
+    {"path": "data/corpus/sources/us-az/guidance/2026-12-18-hhapi-impersonation/official-documents/us-az-guidance-ade-hns-07-2025-reduced-price-meals-state-funded-reimbursements-in-sy-2025-2026.pdf", "sha256": "94fc9e3704fe5e0078d1e54da1a29adb260345fe494be17122bc51b77d92bcc7", "size": 289697},
+    {"path": "data/corpus/sources/us-az/guidance/2026-12-18-hhapi-impersonation/official-documents/us-az-guidance-ade-hns-08-2026-reduced-price-meals-state-funded-reimbursements-in-sy-2026-2027.pdf", "sha256": "992f5407e0a20b3d613f37d6260e7a628e634f9787115c19d63b5ea4feaab513", "size": 268742},
+    {"path": "data/corpus/sources/us-az/guidance/2026-12-18-hhapi-impersonation/official-documents/us-az-guidance-ade-hns-10-2022-reduced-price-meal-subsidy.pdf", "sha256": "aca4d6619bf70d51acf78658528d1d702077093133744ffa01ec1ebb8bc3557f", "size": 319566}
+  ]
+}

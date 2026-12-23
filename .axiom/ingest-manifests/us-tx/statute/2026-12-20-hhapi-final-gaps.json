@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/statute/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "3c09571e7770235d57d8560c86c586b1115ded3161d67e569fbf9f4720900b0c"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/statute/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "e34a43bb3dc5b149cc8d415c1d3269166a6c8151d6602de2e7edc8a5b6dc6701"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/statute/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "627290d16f46bc28468d668fe92daf72e53c0b94005e480113a413c97dcff137"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-20-hhapi-final-gaps/official-documents/us-tx-statute-ut-chapter-55.html",
+      "sha256": "5688fd10ebb386aa48f6514aa747e66cc823cac70e9a5990da3a0063d0920ba2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-tx-hhapi-final-gaps-statute-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-21T04:56:12.774734+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "RuMjLjFfsDuF1JXpSU+2f6EgPAXOnPBV5l75dU9johSoemVT2Y97iS56WLntdvfg4lYiEY7SjJCKUihJ6rArAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

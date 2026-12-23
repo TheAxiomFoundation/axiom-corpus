@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-nc",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc.json", "sha256": "faa6fe72c570ff6a7665523f22e0158e403f95da0fceb8e36b7282227728fc78", "size": 334},
+    {"path": "data/corpus/inventory/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc.json", "sha256": "0c63ca5e6e72a58922ae84fd27f77294fee889991af2446357559fe4edf4fc77", "size": 9029},
+    {"path": "data/corpus/provisions/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc.jsonl", "sha256": "a95f92035a3abab8dcdc872438c9fedaa0432a62e89c4b55546d821a4c569d6f", "size": 226490},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc/official-documents/us-nc-statute-96-96-9-3.html", "sha256": "541ea117c5b23d01cd5581ea48a276ec7869952d6f8e8c679cea669926cdc82b", "size": 3062},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc/official-documents/us-nc-statute-session-laws-2013-sl-2013-2.html", "sha256": "7019b5dc6475f8cc64b222d5063cbd8b59c717c9d2c7d6bb401bc124c0f8f1ff", "size": 222671},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc/official-documents/us-nc-statute-session-laws-2015-sl-2015-238.html", "sha256": "6fc09378f5f41f998f397d7751577cd12f689ae4612fed0782246dc236d60481", "size": 70804},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-20-ui-tier1-gaps-statute-nc/official-documents/us-nc-statute-session-laws-2017-sl-2017-8.html", "sha256": "af77764fc14c32d3bad820e30b407eab94366639ca6f03d02ca5058ad2a46809", "size": 49905}
+  ]
+}

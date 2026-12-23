@@ -1,0 +1,20 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-regulation-ut
+documents:
+- source_id: us-ut-regulation-admin-rules-r994-401
+  jurisdiction: us-ut
+  document_class: regulation
+  title: Utah Admin. Code R994-401, Eligibility for Benefits
+  source_url: https://adminrules.utah.gov/Rule/2241/51/4501/undefined
+  source_as_of: '2026-12-20'
+  expression_date: '2022-04-21'
+  citation_path: us-ut/regulation/admin-rules/r994-401
+  metadata:
+    primary_source: true
+    source_authority: Utah Department of Workforce Services
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+    cited_url: https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R994-401-202
+  extraction:
+    html_content_selector: div[class$='_ruleHtml']

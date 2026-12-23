@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-oh",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-oh",
+  "files": [
+    {"path": "data/corpus/coverage/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh.json", "sha256": "278f3b8d91cdd40181c4591b6c42aebfe366b41c19c85e0aa65bd2a0112b2580", "size": 336},
+    {"path": "data/corpus/inventory/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh.json", "sha256": "1c205eae162e26d7e4e4fdf24647d4c89238e692648254cdd1ebecd0e849bbf8", "size": 7048},
+    {"path": "data/corpus/provisions/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh.jsonl", "sha256": "fcaf24652ec8932259a627c97020900520cdff65a86cc262d6f7e3f2107809b3", "size": 16655},
+    {"path": "data/corpus/sources/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh/official-documents/us-oh-guidance-bwc-comprates.pdf", "sha256": "df35683f342017c42cc4589f8d1c72e82f8d5bd0616fe68614f9e9c7d439dd43", "size": 437513},
+    {"path": "data/corpus/sources/us-oh/guidance/2026-12-20-ui-tier1-gaps-guidance-oh/official-documents/us-oh-guidance-odjfs-dependency-status-final.pdf", "sha256": "a0ea6fbebdaaf1f2c6d261aa61855e7c263aaa2d501ea3a7c6b042c56f70ad4e", "size": 318407}
+  ]
+}

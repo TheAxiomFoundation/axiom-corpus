@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/manual/2026-12-20-tier1-core-programs-archive-remaining.json",
+      "sha256": "3cbe25510596bf20e19b3a2df2f610ee8babbff003198f6169488dd24754d19e"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/manual/2026-12-20-tier1-core-programs-archive-remaining.json",
+      "sha256": "5404ce47715d0c2e43834a614ff48739a70ece7543e18cb0b38a42918c0c5b4f"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/manual/2026-12-20-tier1-core-programs-archive-remaining.jsonl",
+      "sha256": "574a0e595f4bb8257831e2f9a93126217479b1cd7235342084e960035b8792db"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-20-tier1-core-programs-archive-remaining/official-documents/us-az-manual-des-archived-policy-2023-11-27-whats-changed.pdf",
+      "sha256": "fce23a25d386f0583ee9a292fdeb1913a83877959c8ccb73c793408f7094374f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "9256d011866bcb80f195d73ab0907c77f835c210",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-remaining --manifest manifests/us-az-tier1-core-programs-archive-remaining-manual-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-21T00:38:37.168537+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "n/99yWkJi+OgVnVTUgEN/F4O6V+b92P7TvCQb1MMLeFajYrQ2VcXWB7W/kY8CAhUbspyHRxtZSN23mH3CUrpAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-remaining"
+}

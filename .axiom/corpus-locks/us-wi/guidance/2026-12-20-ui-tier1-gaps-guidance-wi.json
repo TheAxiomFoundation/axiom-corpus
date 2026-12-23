@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-wi",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi.json", "sha256": "17680217a12530bd6456bf9dd34a2ce416e98e74bb8d05a1562706f13d4886eb", "size": 342},
+    {"path": "data/corpus/inventory/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi.json", "sha256": "35ec799e2329dea17d975bec6092a73c690a19fa1b0eb6bf8c5a65ede16e3fac", "size": 130941},
+    {"path": "data/corpus/provisions/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi.jsonl", "sha256": "ccb4e9d795713ed2418bea1bf239c83b95a895eb8c2e538a317321f547fe65e2", "size": 508412},
+    {"path": "data/corpus/sources/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi/official-documents/us-wi-guidance-dwd-payments.html", "sha256": "b318a4ae5bf97a5c42310b82aefdc61fc7f75d225509f88b614d1088cfb95945", "size": 54109},
+    {"path": "data/corpus/sources/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi/official-documents/us-wi-guidance-dwd-ucb201print.pdf", "sha256": "f0003e6c5636468c8d0689252b640945d3c465af6244005293dcf9b37ac20e23", "size": 1315282},
+    {"path": "data/corpus/sources/us-wi/guidance/2026-12-20-ui-tier1-gaps-guidance-wi/official-documents/us-wi-guidance-dwd-wbrchart.pdf", "sha256": "23225789c2b571dd3a8a3f3d2b4b8d85a69803e4a90d3d3be1743c0a320f61c4", "size": 189229}
+  ]
+}

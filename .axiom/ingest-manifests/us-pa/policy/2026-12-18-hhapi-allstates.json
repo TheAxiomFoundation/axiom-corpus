@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "bc9a6a20141f2828ba902a3d28202a14cb21364973b1da7101ac75150de0a450"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "50415b55c122f10764a865ebc3cc465276564db9b83fbc9110da14c498a446e9"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "29259d245ef1cd6bb84da1fa61173287acb6b61f93bc34c71e5bca4cb6c56a3f"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/policy/2026-12-18-hhapi-allstates/official-documents/us-pa-policy-cms-medicaid-state-plan-spa-pa-22-0016-approval-document.pdf",
+      "sha256": "bcd13dfafdb51eb1fe8e9f53c28db84a495742cf1ec9b04a4521abd901fe1c5d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-pa-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:32:03.062359+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "cPLUOyLhqUSS87aLGxEoWO4NPdsfQJLKwOCRjyjH3KjCdYYnUBNaQLVvYTVQj+ikaf0syxH6KII+edTstL9bAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

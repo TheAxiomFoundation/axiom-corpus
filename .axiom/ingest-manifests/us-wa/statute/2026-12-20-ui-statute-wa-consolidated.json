@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/statute/2026-12-20-ui-statute-wa-consolidated.json",
+      "sha256": "4faeb584131b1427c776dfc208e4c3ae04f9eeae74730082509a9a60e7c0c88b"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/statute/2026-12-20-ui-statute-wa-consolidated.json",
+      "sha256": "d5ae54fd9074271b1535e09aa9eb9e03a59ae7d5d7ff7fc7f15ab70f1a906780"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/statute/2026-12-20-ui-statute-wa-consolidated.jsonl",
+      "sha256": "5ad0ba3ee337707f1f92cc04011585278a4078abf9c3577d132d150b5600b748"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-statute-wa-consolidated/2026-11-24-ui-benefits-statute-us-wa-title-50.04/washington-rcw-html/chapters/chapter-50.04-full.html",
+      "sha256": "7ee2de82bf362472eb39d2fe2a25bc48e89647842d9aeafb028972937c996b15"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-statute-wa-consolidated/2026-11-24-ui-benefits-statute-us-wa-title-50.04/washington-rcw-html/index.html",
+      "sha256": "67612eff28ce6df394d1e935c23953c500d7eb9f78fec559c8829bf80e79edfd"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-statute-wa-consolidated/2026-11-24-ui-benefits-statute-us-wa-title-50.04/washington-rcw-html/titles/title-50.html",
+      "sha256": "ed36f60550744dd15aacf05e7c412f7fc43fe434cc0d013a79afa68d38c5dd2c"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-statute-wa-consolidated/2026-11-24-ui-benefits-statute-us-wa-title-50.20/washington-rcw-html/chapters/chapter-50.20-full.html",
+      "sha256": "d2b4103478d1a2847f39be43ac16d7fe07f4b00c210d520c55f26d108b897820"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-statute-wa-consolidated/2026-11-24-ui-benefits-statute-us-wa-title-50.20/washington-rcw-html/index.html",
+      "sha256": "a22fc80e06bd1b49fe7d0a944ea6cca764b5e5650145fca5d29fbd5d44cc280e"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/statute/2026-12-20-ui-statute-wa-consolidated/2026-11-24-ui-benefits-statute-us-wa-title-50.20/washington-rcw-html/titles/title-50.html",
+      "sha256": "9204dd4fa1797e34098b7d7d5345e7ced366e72e431f2834b71c8b1926c19757"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7babf8e95e668bd17b140059ce928eb23f57ad42",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-us-rulespec-ui-hhapi.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 117,
+    "missing_count": 0,
+    "provision_count": 117,
+    "source_count": 117
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T23:00:48.028792+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "K8c5D+CSyLmjaIpQGkSdxbZWJyfakpiKIwl17Y9p3xkZTK0wdYSSv7/0THZlDhIdnBCXbr5L9JusXA+OwothBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-statute-wa-consolidated"
+}

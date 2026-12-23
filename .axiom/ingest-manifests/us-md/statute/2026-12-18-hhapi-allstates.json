@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "a0ed334465b7bd46e8e0236c09a473aa54763efed3166713e0592a1e045b48e2"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/statute/2026-12-18-hhapi-allstates.json",
+      "sha256": "c64073d808a31ab007ad903a712ac49cc9d9c9792fd928f1c52e7d9586f1d285"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/statute/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "d27ad1121545028e1c920047c6078b3710652c0bce1d7b5bd7a2288fb032abee"
+    },
+    {
+      "path": "data/corpus/sources/us-md/statute/2026-12-18-hhapi-allstates/official-documents/us-md-statute-code-7-602.pdf",
+      "sha256": "61e7779447dbfd066deff45abc358d94ca763cd8af9f732406c0e6015fbbfaf5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-md-hhapi-allstates-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 3,
+    "missing_count": 0,
+    "provision_count": 3,
+    "source_count": 3
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T19:27:12.290702+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "D2122UvVvZo6orNJYALixtHbF57cp5feok4sx0sEtXNomRhiZrNYINgLEiWJJoDldVc8PZONuGwTpjKMFIQCAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

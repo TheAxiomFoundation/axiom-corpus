@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mt/statute/2026-12-20-ui-tier1-gaps-statute-mt.json",
+      "sha256": "0e7971eed48d28fb0b802dcab3ecf1a198d999a5edeb8376d49297c223841f40"
+    },
+    {
+      "path": "data/corpus/inventory/us-mt/statute/2026-12-20-ui-tier1-gaps-statute-mt.json",
+      "sha256": "77e9eaaeb045df77f6a7f618612bd994c150e018896378d5fcea219a44914bf9"
+    },
+    {
+      "path": "data/corpus/provisions/us-mt/statute/2026-12-20-ui-tier1-gaps-statute-mt.jsonl",
+      "sha256": "be62469f4ab63a8f31de06cdb1010635fedd9b30844990de74ba27221e34bb72"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/statute/2026-12-20-ui-tier1-gaps-statute-mt/official-documents/us-mt-statute-session-laws-1991-hb-256.pdf",
+      "sha256": "cbc34c1ed8945d7371c10c9820c27476ab3977ca1eba6582525ab90707178a63"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/statute/2026-12-20-ui-tier1-gaps-statute-mt/official-documents/us-mt-statute-session-laws-2009-volume-1.pdf",
+      "sha256": "9b53961c9aef8868870d4b4190ea6edb8c799cf68c1358705fa8d98d4334d5a1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1369,
+    "missing_count": 0,
+    "provision_count": 1369,
+    "source_count": 1369
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:55:48.638144+00:00",
+  "jurisdiction": "us-mt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "1wSM/6aZo8merNCtQYgas+VbQuNiy+sEWAFpGUnHoqmOTcQytMnftTym6NcIa+YZZcNGN4G62wti3q7tGg8KAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-mt"
+}

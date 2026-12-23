@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "regulation",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "99d53d775467d4796051b21c5ae14c6b367c5a62ee9190d88f78c363e3b295aa", "size": 355},
+    {"path": "data/corpus/inventory/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "cd6cd2559225af0b669615ab854569d0175f44aed29f05e2ae572ce0cf1f7c1e", "size": 242436},
+    {"path": "data/corpus/provisions/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "5b759aed0ce6c3385748b8fbb034dc5170c121f810d33079a84ec4c2b0b98ea2", "size": 556943},
+    {"path": "data/corpus/sources/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-regulation-18-nycrr-404.pdf", "sha256": "f3cc17488879521144824f0de28fa441d0ab2def864e5972518174ef631950d5", "size": 182621},
+    {"path": "data/corpus/sources/us-ny/regulation/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-ny-regulation-18-nycrr-415.pdf", "sha256": "4e4211b5c3042e441f7753c89694d08c0899525a4e87a644e09295670b51814c", "size": 596915}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in.json",
+      "sha256": "de36efb73a99b8d7f534f7e410fd3dde4fb556ace90f43dfbe5633de8992e053"
+    },
+    {
+      "path": "data/corpus/inventory/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in.json",
+      "sha256": "3add7a4ef630d1de84753403430b3915e0914e2ecb5e34cb22025e3331f08e38"
+    },
+    {
+      "path": "data/corpus/provisions/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in.jsonl",
+      "sha256": "bd36c1865b3d4ad40b99a3490fe0ca81910372eaa1d6d6c338276faa335ee743"
+    },
+    {
+      "path": "data/corpus/sources/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in/official-documents/us-in-guidance-dwd-claimant-handbook-early-july-2026.pdf",
+      "sha256": "bb0f50a541f5e3144e04b535e55e2f353eeecf556bbdade3b46102980b7f674a"
+    },
+    {
+      "path": "data/corpus/sources/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in/official-documents/us-in-guidance-dwd-employer-handbook.pdf",
+      "sha256": "f67a997a8ee5edd34be52847e43f21b3e7d31e6b522a62153bd8032497c32fec"
+    },
+    {
+      "path": "data/corpus/sources/us-in/guidance/2026-12-20-ui-tier1-gaps-guidance-in/official-documents/us-in-guidance-dwd-unemployment-insurance-brochure-040926.pdf",
+      "sha256": "90967f4d6a56462ad60f9ea8a884b1dd589db66c5d9c79e0b23f242b2f5d8a0e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 141,
+    "missing_count": 0,
+    "provision_count": 141,
+    "source_count": 141
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:54:35.231781+00:00",
+  "jurisdiction": "us-in",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "QpthsN9X2V5Vuj9xNiZ1Fyx9jg43wkPP9sABMtjzydV7+vYKPRkmBSVuDllshw1PwcYetQA79pu/D2HjdAJZBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-in"
+}

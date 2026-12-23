@@ -1,0 +1,35 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-co
+documents:
+- source_id: us-co-statute-session-laws-2022-sb22-234
+  jurisdiction: us-co
+  document_class: statute
+  title: Colorado Senate Bill 22-234 (signed act)
+  source_url: https://content.leg.colorado.gov/sites/default/files/2022a_234_signed.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2022-01-01'
+  citation_path: us-co/statute/session-laws/2022/sb22-234
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-co-statute-title-8-pdf
+  jurisdiction: us-co
+  document_class: statute
+  title: Colorado Revised Statutes 2026, Title 8 (Labor and Industry)
+  source_url: https://olls.info/crs/crs2026-title-08.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-co/statute/title-8-pdf
+  metadata:
+    primary_source: true
+    source_authority: Colorado Office of Legislative Legal Services
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

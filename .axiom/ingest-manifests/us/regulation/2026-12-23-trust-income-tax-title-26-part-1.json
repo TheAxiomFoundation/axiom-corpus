@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-12-23-trust-income-tax-title-26-part-1.json",
+      "sha256": "701317a9d533283426a60baf91483cc4632e0cf617605b2792f5afe4d1e0a661"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-12-23-trust-income-tax-title-26-part-1.json",
+      "sha256": "9cceed6dbeaca8f141767d3bcb91e4c8db7bc222e24d71de727c040f7f793ee4"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-12-23-trust-income-tax-title-26-part-1.jsonl",
+      "sha256": "f4f8754343eba9d7fbe4526f197b8dbee9cbc833fb5c720bbfc8626ecb29392c"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-23-trust-income-tax-title-26-part-1/ecfr/title-26-part-1.xml",
+      "sha256": "2c8e1a5e7fc7bb7592d41b9dbca2b15ba4ee5624106d57e1fff21a84ab7ef630"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "ba62a84c9e1cde35ebd1698e71411abe08ffeba7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "axiom-corpus-ingest extract-ecfr --base data/corpus --version 2026-12-23-trust-income-tax --as-of 2026-12-17 --expression-date 2026-12-17 --source-xml <title-26-part-1.xml> --only-title 26 --only-part 1 --section '1.641(a)-0' --section '1.641(a)-1' --section '1.641(a)-2' --section '1.641(b)-1' --section '1.641(b)-2' --section '1.641(b)-3' --section '1.641(c)-0' --section '1.641(c)-1' --section '1.642(b)-1' --section '1.642(c)-0' --section '1.642(c)-1' --section '1.642(c)-2' --section '1.642(c)-3' --section '1.642(c)-4' --section '1.642(c)-5' --section '1.642(c)-6' --section '1.642(c)-7' --section '1.642(d)-1' --section '1.642(e)-1' --section '1.642(f)-1' --section '1.642(g)-1' --section '1.642(g)-2' --section '1.642(h)-1' --section '1.642(h)-2' --section '1.642(h)-3' --section '1.642(h)-4' --section '1.642(h)-5' --section '1.642(i)-1' --section '1.642(i)-2' --section '1.643(a)-0' --section '1.643(a)-1' --section '1.643(a)-2' --section '1.643(a)-4' --section '1.643(a)-5' --section '1.643(a)-6' --section '1.643(a)-7' --section '1.643(a)-8' --section '1.643(b)-1' --section '1.643(b)-2' --section '1.643(c)-1' --section '1.643(d)-1' --section '1.643(d)-2' --section '1.643(f)-1' --section '1.643(h)-1' --section '1.651(a)-1' --section '1.651(a)-2' --section '1.651(a)-3' --section '1.651(a)-4' --section '1.651(a)-5' --section '1.651(b)-1' --section '1.652(a)-1' --section '1.652(a)-2' --section '1.652(b)-1' --section '1.652(b)-2' --section '1.652(c)-1' --section '1.652(c)-2' --section '1.652(c)-3' --section '1.661(a)-1' --section '1.661(a)-2' --section '1.662(a)-1' --section '1.662(a)-2' --section '1.662(a)-3' --section '1.662(a)-4' --section '1.662(b)-2' --section '1.662(c)-1' --section '1.662(c)-2' --section '1.662(c)-3' --section '1.662(c)-4' --section '1.663(a)-1' --section '1.663(a)-2' --section '1.663(a)-3' --section '1.663(b)-1' --section '1.663(b)-2' --section '1.663(c)-1' --section '1.663(c)-2' --section '1.663(c)-3' --section '1.663(c)-4' --section '1.663(c)-5' --section '1.663(c)-6' --section '1.67-3' --section '1.67-4'"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 82,
+    "missing_count": 0,
+    "provision_count": 82,
+    "source_count": 82
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-23T02:50:26.002435+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nDU+2EK3slK06oLI4vrx8AZ7WQvV5YFZrRpFuhx3GFQwpA1YDhmfH5Yz6QHhNY43h7G7HtL2K20Wwxv4pCK5AA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-trust-income-tax-title-26-part-1"
+}

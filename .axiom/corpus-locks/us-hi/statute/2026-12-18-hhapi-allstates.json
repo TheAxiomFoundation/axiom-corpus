@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-hi",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-hi/statute/2026-12-18-hhapi-allstates.json", "sha256": "e570a892fe7fe0692f1685a1f5122e7a9c714b46bd498732fd6d352406e86f5c", "size": 325},
+    {"path": "data/corpus/inventory/us-hi/statute/2026-12-18-hhapi-allstates.json", "sha256": "c96daed3d43120df6bd95a48ea85819e95fe3c38ebe7fe44e28cd3c1d0cd1d62", "size": 2211},
+    {"path": "data/corpus/provisions/us-hi/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "e523ecc95cd693c20bcf001fb02f30df6c574088330a67ed0c63b483fff7e753", "size": 8613},
+    {"path": "data/corpus/sources/us-hi/statute/2026-12-18-hhapi-allstates/official-documents/us-hi-statute-bills-sb1300-cd1.html", "sha256": "a8c85164f05b8c1f2636e53dce90432c599190f355575f8eb0b3c8430818bb9d", "size": 69831}
+  ]
+}

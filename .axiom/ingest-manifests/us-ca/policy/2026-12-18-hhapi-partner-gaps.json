@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/policy/2026-12-18-hhapi-partner-gaps.json",
+      "sha256": "d63ec0aa35f7a269084f650b5480902db6861d9151c2d48ccf84310438a0961d"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/policy/2026-12-18-hhapi-partner-gaps.json",
+      "sha256": "339a3e0984d921549a81aadb972cb7c1baea25ea8c99971d38bd16c94d965ad9"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/policy/2026-12-18-hhapi-partner-gaps.jsonl",
+      "sha256": "f452c1be11fd2cf29133e7455e09bb6c8d0f1dddfd62d08a038c69bccaa00dec"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/policy/2026-12-18-hhapi-partner-gaps/official-documents/us-ca-cms-medicaid-state-plan-spa-ca-22-0030-approval-document.pdf",
+      "sha256": "f76df164d726433c76a018a472bb625aae321c47b1881156680551661612d64e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e4898c685c3290577914ebc3e62f02d1ba02ed48",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-partner-gaps --manifest manifests/us-ca-hhapi-partner-gaps-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T17:43:36.184039+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "4amFW9RmVSWiMR1BZeZnSkXF8NFEyVkMtF2MHESzu7B08/fAm+Hnf5FnvT6Olgm6QLqMm8lgsAI7uM4LwRnODg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-partner-gaps"
+}

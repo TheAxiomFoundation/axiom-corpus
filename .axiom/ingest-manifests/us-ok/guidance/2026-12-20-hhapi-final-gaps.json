@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ok/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "2a9804af0302530f8836cc0425e69ddbbc6724160dfe084037c7abeb51d3125e"
+    },
+    {
+      "path": "data/corpus/inventory/us-ok/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "d0334ed668dabbade6007efbf0c6287c9618fd0010a94b333be68e435ac4124a"
+    },
+    {
+      "path": "data/corpus/provisions/us-ok/guidance/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "2bb4e489cb5e9d016b8729155faf4b4929a4bf785b68014d962296e7434554c6"
+    },
+    {
+      "path": "data/corpus/sources/us-ok/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-ok-guidance-okdhs-policy-library-oac-317-35-7-40.html",
+      "sha256": "ca1ff88e2b72b7e4031fb162f80ab7d93fe0b485e95067995d1410f05f68799f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-ok-hhapi-final-gaps-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T04:55:43.155535+00:00",
+  "jurisdiction": "us-ok",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "TBassAaaQobbU0ulBSejJXvE4H8eBWe05jCQbUNZvQe/sroFQHF7E74ignqbztqXI1UNWFhFfrQ6581MkI3EBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

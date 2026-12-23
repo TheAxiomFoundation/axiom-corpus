@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ct",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ct",
+  "files": [
+    {"path": "data/corpus/coverage/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct.json", "sha256": "55a260d1ea267bd304cd0538a7012a6fdf40c2ee387f338b3cb21282efefa732", "size": 337},
+    {"path": "data/corpus/inventory/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct.json", "sha256": "d2995f47a4e402eb3eaf0051792c2c702f0ee2e7518b917da9d5d35e21c6abcf", "size": 38097},
+    {"path": "data/corpus/provisions/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct.jsonl", "sha256": "852ebc9e5304242b83260cb2b07cae6eb1be4370bc86dd744f848baf52f29bec", "size": 91835},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct/official-documents/us-ct-guidance-ctdol-benefits-booklet-2025.html", "sha256": "4e6e305bcc9c88bc7523f062adb20270162c24ccbbc21ecb59c9da7c4269f73f", "size": 103866},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-11-24-ui-benefits-guidance-ct/official-documents/us-ct-guidance-ctdol-unemployment-tax-rate-2026.html", "sha256": "308a881aa38499c8306f3092b70d5db93a650348318a0916699b3c0a57572366", "size": 88177}
+  ]
+}

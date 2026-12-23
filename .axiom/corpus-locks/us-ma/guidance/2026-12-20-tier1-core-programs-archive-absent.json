@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "f979acc5e6785237113a7599f305ff6077d060a8d16403730f4490638e424ceb", "size": 348},
+    {"path": "data/corpus/inventory/us-ma/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "961163f3884ea4d6f9f78029df50f3b3ca97660376b3a9eb729956011a439fb1", "size": 87949},
+    {"path": "data/corpus/provisions/us-ma/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "4a40338647b45f1f071946f6372b079a8b2244095f166579de6f36e8b53d1c8f", "size": 184121},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-ma-guidance-eec-ccfa-interim-income-eligible-policies-2023-10-01.pdf", "sha256": "769021b705f67bdbdde12758ea2485e4f842a4b307d7101826e881561d3557ae", "size": 512109}
+  ]
+}

@@ -1,0 +1,51 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-in
+documents:
+- source_id: us-in-guidance-dwd-claimant-handbook-early-july-2026
+  jurisdiction: us-in
+  document_class: guidance
+  title: Indiana DWD Unemployment Insurance Claimant Handbook
+  source_url: https://www.in.gov/dwd/files/Claimant_Handbook%20early%20July%202026.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-in/guidance/dwd/claimant-handbook-early-july-2026
+  metadata:
+    primary_source: true
+    source_authority: Indiana Department of Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-in-guidance-dwd-employer-handbook
+  jurisdiction: us-in
+  document_class: guidance
+  title: 'Indiana DWD Unemployment Insurance Employer Handbook #page 67-68'
+  source_url: https://www.in.gov/dwd/files/Employer_Handbook.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-in/guidance/dwd/employer-handbook
+  metadata:
+    primary_source: true
+    source_authority: Indiana Department of Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-in-guidance-dwd-unemployment-insurance-brochure-040926
+  jurisdiction: us-in
+  document_class: guidance
+  title: Indiana DWD Unemployment Insurance Brochure
+  source_url: https://www.in.gov/dwd/indiana-unemployment/files/Unemployment-Insurance-Brochure-040926.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-in/guidance/dwd/unemployment-insurance-brochure-040926
+  metadata:
+    primary_source: true
+    source_authority: Indiana Department of Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

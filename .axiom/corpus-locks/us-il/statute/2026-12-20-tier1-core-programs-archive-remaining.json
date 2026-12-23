@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-il",
+  "document_class": "statute",
+  "version": "2026-12-20-tier1-core-programs-archive-remaining",
+  "files": [
+    {"path": "data/corpus/coverage/us-il/statute/2026-12-20-tier1-core-programs-archive-remaining.json", "sha256": "ab3c944cfa735325110a3a264936094f3588c0731c9adf4c81830e13522f97df", "size": 347},
+    {"path": "data/corpus/inventory/us-il/statute/2026-12-20-tier1-core-programs-archive-remaining.json", "sha256": "c8762232b732da452a1df5cb3e8122ed13901307b8d652b1f8fffc56daad445a", "size": 4666},
+    {"path": "data/corpus/provisions/us-il/statute/2026-12-20-tier1-core-programs-archive-remaining.jsonl", "sha256": "0542feccd0adf538e79857ff45fc67b44731589a3af0f050f1839096118b92dc", "size": 20561},
+    {"path": "data/corpus/sources/us-il/statute/2026-12-20-tier1-core-programs-archive-remaining/official-documents/us-il-statute-35-5-502.html", "sha256": "11a1fadb3ded3bd832375034ba298646428a7d4988d31bd0360f27eefb0eac7d", "size": 31667}
+  ]
+}

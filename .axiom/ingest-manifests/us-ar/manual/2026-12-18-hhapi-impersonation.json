@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/manual/2026-12-18-hhapi-impersonation.json",
+      "sha256": "28d2a4c2663aa98c0849e0aba84770ce1385aeb4c17c4ea377dfcba7f5d844b5"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/manual/2026-12-18-hhapi-impersonation.json",
+      "sha256": "d27e833cd79920ff96a73f59aaff93f7c6e116e7cca5d5578aec4bd8dcc88600"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/manual/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "a6d93de1d03e4f86bc9910554b86ba26e46f38996e9d89296138fae3bf173d64"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/manual/2026-12-18-hhapi-impersonation/official-documents/us-ar-manual-dhs-snap-policy-manual.pdf",
+      "sha256": "ae6aa377e720d09426f9ed18441669034e83a3974b7c49ebb06d851acdf6135c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-ar-hhapi-impersonation-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 628,
+    "missing_count": 0,
+    "provision_count": 628,
+    "source_count": 628
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T21:18:05.283929+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "lxBADoIr3czgPewz5Y+qI178DtJYu65PrQ552i5JfbKLJ8a3Fpb2HZQH2wWDLaEbSTvEP3b3mMTK0Qz3hwj0Bg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

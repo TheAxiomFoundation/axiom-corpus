@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ca",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/guidance/2026-11-24-ui-benefits-guidance-ca.json", "sha256": "acba4ff8e875979084be0100ca08c873acfb86a5464dacdfd8e9d9c2d9d567ff", "size": 337},
+    {"path": "data/corpus/inventory/us-ca/guidance/2026-11-24-ui-benefits-guidance-ca.json", "sha256": "12971c2bd98f020b32f666add82fa5b8a5a53289ca131ad6a5dbe95f7e8fcf39", "size": 62137},
+    {"path": "data/corpus/provisions/us-ca/guidance/2026-11-24-ui-benefits-guidance-ca.jsonl", "sha256": "a2d57eed57a5afce3c60a6beb7deb44582a73550049c43f060f6d413c9f4bfdf", "size": 211663},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-11-24-ui-benefits-guidance-ca/official-documents/us-ca-guidance-edd-de-1275a.pdf", "sha256": "c867afca6eda63f651cb79a98ee547f387e77c9aededbad9f5ed0ab5aecd1d5f", "size": 1649486},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-11-24-ui-benefits-guidance-ca/official-documents/us-ca-guidance-edd-de-8714ab.pdf", "sha256": "2b6bd461c34faa977130d41026eb398ed8b0a68aed28209ae521e269a7aba2c9", "size": 192700},
+    {"path": "data/corpus/sources/us-ca/guidance/2026-11-24-ui-benefits-guidance-ca/official-documents/us-ca-guidance-edd-unemployment-eligibility.html", "sha256": "535e367dc29e38197b281a011a8c2e49ad5cd0805559bf3d9259bf6397274222", "size": 201115}
+  ]
+}

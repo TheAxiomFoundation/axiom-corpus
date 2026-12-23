@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "16a2dcfcf033663a2ec4bfac0dfd8962add520a33eadded208b05b8b60c88252"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "d1b5a3fceee082d6bf466425fe9f1ba1fe654babb29d3a96efd1f3f3ac33c3b7"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "ed91448c1631b5e2339715d7a90c6509db4302362b7e53c6b2295f1a48c0993f"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-az-manual-des-cash-assistance-income-eligibility-guidelines.html",
+      "sha256": "7f9f96f06e05c890197ed03090cad1f1171f3d5019da6f6bc116b660e9ec540e"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-az-manual-des-ccap-contracted-provider-resources.html",
+      "sha256": "5da105cfb7bab21ad720df9e1a5aae043ba48958bcf77778ae38b63660cc7bdd"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d5276874187141e0195bb4d8fac40bcf9a259561",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-az-tier1-core-programs-archive-outreach-manual-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-20T23:27:41.382496+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "EnFQ9tL0pjrCz+DIg6kMSkEqq/h4gMYOF7Sb6b5gFjnTsUSq1Jhfypwv8k0Fr7bzWSkt23ZtPJSpgGf4PkDzAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

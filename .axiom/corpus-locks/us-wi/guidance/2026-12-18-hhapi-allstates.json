@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/guidance/2026-12-18-hhapi-allstates.json", "sha256": "65b2011f21fc2bbaaf47c356db84b7049b422834c82c28dd64ff486198424d11", "size": 326},
+    {"path": "data/corpus/inventory/us-wi/guidance/2026-12-18-hhapi-allstates.json", "sha256": "5602330fe355b676255ee79ff4d5f57393b74841690ec3b0dbc6e327435f4051", "size": 8960},
+    {"path": "data/corpus/provisions/us-wi/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "12c0237e572715f7f98a19edaadeed04ecdc2716820d300c013b796f8900310a", "size": 19724},
+    {"path": "data/corpus/sources/us-wi/guidance/2026-12-18-hhapi-allstates/official-documents/us-wi-guidance-dhs-dms-ops-2020-13.pdf", "sha256": "94fbaf7616e43beed3940395288e5afaf4008e26a4a71441c52e396cc35c232f", "size": 159387},
+    {"path": "data/corpus/sources/us-wi/guidance/2026-12-18-hhapi-allstates/official-documents/us-wi-guidance-dhs-dms-ops-2025-13.pdf", "sha256": "eb5b5fabb65769c60bf656cb547acf960e60474f05dfd09e5129b2e13f1d3e6f", "size": 263867}
+  ]
+}

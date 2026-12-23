@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "01a6c96789a635bd4a9e248d674ba95cffc01be867e413b279ccf8f2e21f6a3d"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "030857221de330ef887b8ef0b00313bbc946def4e65e28fcb8f36605b5aeaff7"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/statute/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "33766fd5aaf23a09058919c2a3061b4bc03361b926e2f44f0d704b324579e343"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-state-docs/official-documents/us-ca-statute-ballot-measures-2016-general-text-of-proposed-laws.pdf",
+      "sha256": "15e5f56c1fc15a55b2f2b50f2eec968baf4a682ec8b070b6d06632884cc636fc"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/statute/2026-12-18-hhapi-state-docs/official-documents/us-ca-statute-bills-2015-16-sb-1005.pdf",
+      "sha256": "45eb18573c87a3dff2a5b2a7a53bc935a92c0bf606688a55748c0a2b90a5e30f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-ca-hhapi-partner-gaps-other-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 211,
+    "missing_count": 0,
+    "provision_count": 211,
+    "source_count": 211
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T18:24:43.148290+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HMygJCTD/q4O7ETRrZSBjNC0UWnmMObSlJeDRvqffYIsm0ZfsKt/59+cjBJQxdfHaYzDXAQhGb3vUkUyTK7hAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

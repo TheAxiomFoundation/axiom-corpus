@@ -462,8 +462,8 @@ The command stops when the rows lost a passage of a source. See
 
 The page filters `page_windows`, `start_page`, `end_page`,
 `start_after_pattern`, `drop_lines`, `drop_line_patterns` and
-`page_header_patterns` work only with the `single_block`, `numbered_sections`
-and `labeled_sections` PDF segmentations. The default per-page segmentation
+`page_header_patterns` work only with the `single_block`, `numbered_sections`,
+`labeled_sections` and `dated_sections` PDF segmentations. The default per-page segmentation
 writes a row for every page that has text and reads none of them, so
 extraction stops with an error that names any page filter set without one of
 those segmentations.
@@ -483,6 +483,51 @@ that many pages. Where that matters, drop the page number with
 `page_header_patterns` instead of a bare-number `drop_line_patterns` entry. A
 bare number the page cannot place, OCR text or text that does not run left to
 right, is dropped wherever it sits.
+
+### Dated sections in PDFs (`dated_sections`)
+
+Some agency manuals open every section with a numbered heading and, right
+under it, a revision line, and print the same numbered lines again at the top
+of each page as breadcrumbs. The Arkansas SNAP Certification Manual is one:
+`4860 Accessibility of Vehicles` then `SNAP Manual 07/01/01`. A page cut puts
+several sections in one unit and records none of their numbers;
+`segmentation: dated_sections` writes one unit per numbered section instead,
+with the number as the path segment and `section_label`.
+
+- `section_label_line_pattern` fully matches a heading line and names a
+  `label` group (and may name a `heading` group). End the label with
+  `(?![\d.])`: without it, a cross-reference that continues a sentence at a
+  page top (`4602.`) reads as label `460` with heading `2.` and is dropped as
+  a breadcrumb.
+- `section_date_line_pattern` fully matches the revision line; its optional
+  `heading` group takes the end of a heading printed on that line.
+- A numbered line opens a section only when a revision line follows it within
+  `section_heading_max_lines` lines (default 3, counting the numbered line;
+  the lines between are the rest of a wrapped heading). The revision line
+  stays as the first line of the section text, so the printed date is in the
+  text, and is also recorded as `section_date_line`.
+- A revision line with no numbered line above it is a sub-heading without a
+  number and stays in its section's text.
+- The run of numbered lines at the top of a page (breadcrumbs) and numbered
+  lines right before a section's heading (parent headings) are not text: they
+  are recorded once in the section's `context_headings`. Breadcrumbs name the
+  sections printed on that page, so `context_headings` can also name the
+  section itself or the next one; it is not a parent chain. The run ends at a
+  label it already holds: that line is the section's own heading printed
+  again under the breadcrumbs.
+- The running header must go wherever it sits in the page's text stream. A
+  PDF can emit one breadcrumb before the header, which `page_header_patterns`
+  (first lines only) then misses; add the header to `drop_line_patterns` too.
+- `section_outline_labels: true` also reads the PDF's outline (bookmarks):
+  its labels count as known headings for the page-top rule, and a numbered
+  line the outline lists on that page (or the one before or after) opens a
+  section with no revision line when the next line is text.
+- A label that would open two sections stops the extraction with the pages
+  of both.
+
+The page filters above apply. `scripts/build_ar_snap_page_section_migration.py`
+maps the Arkansas manual's former page paths to the sections that hold each
+page's text (`data/corpus/migrations/us-ar/`).
 
 ### Retained copies (`local_path`)
 

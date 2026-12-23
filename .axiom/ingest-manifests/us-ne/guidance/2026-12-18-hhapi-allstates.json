@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "6f78a55a7491615534075f060e9ac632b874c8cf3b41e2e8d4786c29d0b1fb05"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "2b29ec3814cd84a9aed216008f0a342fb1d975c068fec3f1259d3f171ab49c34"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "0a10b4171156214d336c1e07d3364113e4f3cad14d06abf6962bc4c1ef8185e9"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-18-hhapi-allstates/official-documents/us-ne-guidance-nde-charge-policy.html",
+      "sha256": "443f20c7adaf477728d2a0786c80ea609121a1a0cd97dbeff227336a6a3719fe"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-ne-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 11,
+    "missing_count": 0,
+    "provision_count": 11,
+    "source_count": 11
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:29:21.567255+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "o+3Hw3vmFy/0T7ZA9Vvh26H4cR3LSSavWGMVnUwxLPUVEcsnm7EIgTgV61TBZgEJQfjiVaYW/MwjaPSUet4VDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

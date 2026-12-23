@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-vt",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach",
+  "files": [
+    {"path": "data/corpus/coverage/us-vt/guidance/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "4070b4998797f4ecb16dded0c41baf8056be4b30e20c671e9b28c5ecf6110265", "size": 350},
+    {"path": "data/corpus/inventory/us-vt/guidance/2026-12-20-tier1-core-programs-archive-outreach.json", "sha256": "2e614671d76ff24a58a94a9c3dd2355d3e1a3af6d2f7a8469d11d85538151b26", "size": 31537},
+    {"path": "data/corpus/provisions/us-vt/guidance/2026-12-20-tier1-core-programs-archive-outreach.jsonl", "sha256": "e887e844c7410da28d15d17638af6bd666534dc6ca887695a146a17ce063bd0e", "size": 41663},
+    {"path": "data/corpus/sources/us-vt/guidance/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-vt-guidance-vsac-vt529-benefits.html", "sha256": "9a54674fe9904e1bcc07e9814a267e497555b724d7a79944099c33565a3f7eb2", "size": 54635}
+  ]
+}

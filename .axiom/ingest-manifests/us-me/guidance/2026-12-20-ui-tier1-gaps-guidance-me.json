@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-me/guidance/2026-12-20-ui-tier1-gaps-guidance-me.json",
+      "sha256": "b413a93036cca9f71775e55a2b84b893e86d2f9e238ea5ee9ec2cb8192769dd1"
+    },
+    {
+      "path": "data/corpus/inventory/us-me/guidance/2026-12-20-ui-tier1-gaps-guidance-me.json",
+      "sha256": "8f2de3b95366b92b3256a8ebf1bea97e29e264487890a8375ffb5a015179d05d"
+    },
+    {
+      "path": "data/corpus/provisions/us-me/guidance/2026-12-20-ui-tier1-gaps-guidance-me.jsonl",
+      "sha256": "679fe2faf3e4b5d2dab748bb800f3681e008d9512ccac17865e270a6881c3e62"
+    },
+    {
+      "path": "data/corpus/sources/us-me/guidance/2026-12-20-ui-tier1-gaps-guidance-me/official-documents/us-me-guidance-mdol-maine-avg-weekly-wage.xlsx",
+      "sha256": "0410ba88181ef127df474283685c1eeff31b4fb21e38c211f0e9511cc5b6349c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:55:03.885094+00:00",
+  "jurisdiction": "us-me",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YPAGdFvUmq/vl7ga5EJgT57b2tODVTZ6WqLIJ9w1y+KHgM3a8QlNd/1FNklgtKkStYasH9eqEKtFjwbBku7HBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-me"
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-archive-live",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-archive-live.json", "sha256": "6209e74bcfa6b2a54cfb4c363d2d69b5a33be4b1e327e62a994d12ec776a2552", "size": 335},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-archive-live.json", "sha256": "26c90d234319a3d88a99b90647da7c49788c46ca38a56de93213665dc8d1e088", "size": 146275},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-archive-live.jsonl", "sha256": "ac87f6587a22b06ee7890e942c1e4b0c2e9d74b95e387661b70a948ff5cd3cf6", "size": 455081},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-archive-live/official-documents/us-tx-guidance-twc-fr-809-ch-rev-09-22.pdf", "sha256": "af0f62fb7374b8c29e5ea188c50f374e5da5bf4ec2a35a8e13ace14fc3f457b6", "size": 1297630},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-archive-live/official-documents/us-tx-guidance-twc-wd-06-24-ch2.pdf", "sha256": "a1c2de03a282113843785ca9d99879ac00307748571d05b1df9bef32626c1bfc", "size": 242742}
+  ]
+}

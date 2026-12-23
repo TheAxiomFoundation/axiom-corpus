@@ -1,0 +1,601 @@
+# Texas Administrative Code rules that the household-API encoding queue cites, rendered from the Texas Secretary of State TAC viewer (texas-sos.appianportalsgov.com) with request.browser_render. Run note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md.
+version: 2026-12-18-hhapi-tx-tac
+documents:
+- source_id: us-tx-regulation-tac-1-372-2
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.2. Definitions
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141460
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.2
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.2
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-102
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.102. Caretaker
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141466
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.102
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.102
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-104
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.104. Required TANF Certified Group Members
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141468
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.104
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.104
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-201
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.201. TANF Citizenship Requirements
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141476
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.201
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.201
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-354
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.354. Treatment of Resources in TANF
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=212486
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.354
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.354
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-401
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.401. Overview of Income
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141491
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.401
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.401
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-404
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.404. Countable and Excluded Income in TANF
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=180943
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.404
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.404
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-408
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.408. Determining Income Eligibility
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141498
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.408
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.408
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-409
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.409. Allowable Deductions from Countable Income in TANF
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141499
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.409
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.409
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-601
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.601. SNAP Benefits for Disaster Victims
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141508
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.601
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.601
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-801
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.801. Overview of One-Time TANF
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141519
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.801
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.801
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-802
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.802. One-Time TANF Eligibility Requirements
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=180945
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.802
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.802
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-1503
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.1503. Minimum Benefit Amounts
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141421
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.1503
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.1503
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-372-1505
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §372.1505. Determining Monthly Benefits
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=141423
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/372.1505
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §372.1505
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-1-382-109
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 1 TAC §382.109. Financial Eligibility Requirements
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=218016
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/1/382.109
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 1 TAC §382.109
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-10-6-4
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 10 TAC §6.4. Income Determination
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=223026
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/10/6.4
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: TDHCA
+    tac_citation: 10 TAC §6.4
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-26-746-1601
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 26 TAC §746.1601. How many children may one caregiver supervise?
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=188321
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/26/746.1601
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: HHSC
+    tac_citation: 26 TAC §746.1601
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-40-809-19
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 40 TAC §809.19. Assessing the Parent Share of Cost
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229532
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/40/809.19
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: TWC
+    tac_citation: 40 TAC §809.19
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-40-809-20
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 40 TAC §809.20. Maximum Provider Reimbursement Rates
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=220442
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/40/809.20
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: TWC
+    tac_citation: 40 TAC §809.20
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address regulations.justia.com replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-40-809-41
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 40 TAC §809.41. A Child's General Eligibility for Child Care Services
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229534
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/40/809.41
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: TWC
+    tac_citation: 40 TAC §809.41
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-40-809-44
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 40 TAC §809.44. Calculating Family Income
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=210290
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/40/809.44
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: TWC
+    tac_citation: 40 TAC §809.44
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-40-809-50
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 40 TAC §809.50. At-Risk Child Care
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=210292
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/40/809.50
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: TWC
+    tac_citation: 40 TAC §809.50
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true
+- source_id: us-tx-regulation-tac-40-809-56
+  jurisdiction: us-tx
+  document_class: regulation
+  title: 40 TAC §809.56. Child Care during Initial Job Search
+  source_url: https://texas-sos.appianportalsgov.com/rules-and-meetings?interface=VIEW_TAC_SUMMARY&recordId=229543
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/regulation/tac/40/809.56
+  metadata:
+    primary_source: true
+    source_authority: Texas Secretary of State, Texas Administrative Code
+    issuing_agency: TWC
+    tac_citation: 40 TAC §809.56
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited address law.cornell.edu replaced by the Secretary of State viewer
+    snapshot_note: The viewer is a JavaScript application; the snapshot is the DOM rendered in headless Chrome with the rule-text frames inlined. The recordId names one version of the rule.
+    run_note: docs/ingest-runs/2026-12-18-hhapi-tx-tac.md
+  request:
+    browser_render:
+      wait_for_selector: iframe
+      frame_wait_selector: '#summernote'
+  extraction:
+    html_content_selector:
+    - '[data-axiom-rendered-frame]'
+    html_use_manifest_title: true

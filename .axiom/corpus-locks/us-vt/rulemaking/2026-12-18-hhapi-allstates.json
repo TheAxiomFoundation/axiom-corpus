@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-vt",
+  "document_class": "rulemaking",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-vt/rulemaking/2026-12-18-hhapi-allstates.json", "sha256": "c9131bf80545eb4cf1db52e8d3469072c3737c3335dc5fc606112d81ff4e0613", "size": 331},
+    {"path": "data/corpus/inventory/us-vt/rulemaking/2026-12-18-hhapi-allstates.json", "sha256": "7751e597e13e635595bc103c3767828f70b6345c6737b1cbc05d22e5e94c86e7", "size": 13955},
+    {"path": "data/corpus/provisions/us-vt/rulemaking/2026-12-18-hhapi-allstates.jsonl", "sha256": "771628fd3e7c991cde96f5e2929eb04a14f02ccc2ddec9c996c6f194206dbdde", "size": 31724},
+    {"path": "data/corpus/sources/us-vt/rulemaking/2026-12-18-hhapi-allstates/official-documents/us-vt-rulemaking-dcf-b17-26.pdf", "sha256": "8c7441f270fee523da030dd56316aef60edcf45ef96c1d3253d4628477f3c539", "size": 325666}
+  ]
+}

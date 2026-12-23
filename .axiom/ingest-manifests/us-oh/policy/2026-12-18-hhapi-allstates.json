@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-oh/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "e2f11cc1b304e496a2a49fca6e3f5f5fa53e8cfcfc834701663b57b05c6c0c1c"
+    },
+    {
+      "path": "data/corpus/inventory/us-oh/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "5d4c0d38675e252faaad2378d653d34f45c65fbe3cf08e8a9da49a924e427119"
+    },
+    {
+      "path": "data/corpus/provisions/us-oh/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "ef9f4d4a12af068d686dfe8e89fc73ae10fdcfa63c2b6fd4447502863dad0275"
+    },
+    {
+      "path": "data/corpus/sources/us-oh/policy/2026-12-18-hhapi-allstates/official-documents/us-oh-policy-cms-medicaid-state-plan-spa-oh-22-0018-approval-document.pdf",
+      "sha256": "5eb87766b57964d89645e0f10c7a0fbb5bf32bc5764f7312d8fb990c3680bc89"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-oh-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:31:11.380458+00:00",
+  "jurisdiction": "us-oh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "dThG2a6qiNqshtHdNTSB1jjycKMu9JzqqxolNzUmB59c0ROOwIEQBHYBP4lu4FWDx3mZEhaZjklgUGCv8Gs8BQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ky",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-recovery",
+  "files": [
+    {"path": "data/corpus/coverage/us-ky/regulation/2026-12-18-hhapi-recovery.json", "sha256": "568c48a5ba18e8e471bc48c392ee24e6d4d18d93e12431635f166377b80d40e1", "size": 327},
+    {"path": "data/corpus/inventory/us-ky/regulation/2026-12-18-hhapi-recovery.json", "sha256": "2cc8b3272c231016f0fdc1d19ea3bf0638bc9f5fc009aec6f004720a9a900ffa", "size": 10709},
+    {"path": "data/corpus/provisions/us-ky/regulation/2026-12-18-hhapi-recovery.jsonl", "sha256": "1bd218b7e570e05b0657d24e14f84308d8380a68efe71fd81b9af23d5a2c3364", "size": 38911},
+    {"path": "data/corpus/sources/us-ky/regulation/2026-12-18-hhapi-recovery/official-documents/us-ky-regulation-kar-907-020-005.pdf", "sha256": "b0e0594c7c3fb18882312717d760b49be1d6680f65820c1da061f6d30b4aa371", "size": 112556}
+  ]
+}

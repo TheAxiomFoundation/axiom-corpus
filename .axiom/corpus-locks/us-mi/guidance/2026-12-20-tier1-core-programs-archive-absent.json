@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-absent",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "5a0572c3790597c42cffee208495223037c108b8834a3b47782cb7e75ed98b0b", "size": 345},
+    {"path": "data/corpus/inventory/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent.json", "sha256": "9f3f7e9b433cf58932bf2e142865343a9d586f8e236180e7aa87b66e3b9a71a0", "size": 15390},
+    {"path": "data/corpus/provisions/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl", "sha256": "6d62b3dafef77e6508d41e785a0572505907494b6df0af21b6b5f87f4b117530", "size": 18547},
+    {"path": "data/corpus/sources/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-guidance-treasury-home-heating-credit-table-a-2022.html", "sha256": "8fa1221b29bee290282286f76524b99472e34e2665d79e15f5e761c0a388d543", "size": 227439},
+    {"path": "data/corpus/sources/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-guidance-treasury-michigan-standard-deduction.html", "sha256": "46d4c451e328713117bd7e14ba79a46515b069c85e89c9835311fdee6d5b7eb8", "size": 293716}
+  ]
+}

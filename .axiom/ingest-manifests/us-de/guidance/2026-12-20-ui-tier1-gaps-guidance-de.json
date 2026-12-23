@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de.json",
+      "sha256": "4b74adff8a924bceb3fdede2a2bd018c5a6f349d626205a0c9e2b1fa16a9f93e"
+    },
+    {
+      "path": "data/corpus/inventory/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de.json",
+      "sha256": "92fb12c82a4d8089308abcd296f64127821beab76a93443a942dee27d188cb0a"
+    },
+    {
+      "path": "data/corpus/provisions/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de.jsonl",
+      "sha256": "12bd50c1bf78576c83531f76c91ae507f6a1b96565cd69e3ec63af2a777fe09e"
+    },
+    {
+      "path": "data/corpus/sources/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de/official-documents/us-de-guidance-dol-claimant-faqs.html",
+      "sha256": "42a145690c4bbab339d1e977dbfbf28d59a1a70941a71016f6b00ddedb144a7a"
+    },
+    {
+      "path": "data/corpus/sources/us-de/guidance/2026-12-20-ui-tier1-gaps-guidance-de/official-documents/us-de-guidance-dol-employer-faqs.html",
+      "sha256": "7b7010813ecd549b8b868c99f23e615ed96ca65a59d39bc2767cb891a2148775"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:53:49.982567+00:00",
+  "jurisdiction": "us-de",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "g6EdhsMrnpVuuBpgtOvERiBXq1cidIWplpf1yyklJEPsKMGYnKl2yXmMIEwc2ZYGGvOJ3JguAqnq3Cwi55cPAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-de"
+}

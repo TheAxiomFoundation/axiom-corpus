@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-va/regulation/2026-12-20-ui-tier1-gaps-regulation-va.json",
+      "sha256": "90d36f9eada268f1c631e02e862dd3da8f37c3e31fc61cace5c3af06bc6488fa"
+    },
+    {
+      "path": "data/corpus/inventory/us-va/regulation/2026-12-20-ui-tier1-gaps-regulation-va.json",
+      "sha256": "e5ae729e71e7f3a724739d088d9ed0d4e9996d4d9ec097724b3f92d443eb2caf"
+    },
+    {
+      "path": "data/corpus/provisions/us-va/regulation/2026-12-20-ui-tier1-gaps-regulation-va.jsonl",
+      "sha256": "2efee565b62e4b85aec017b2e44affa2a9d7b934436641ebbf09e4de16c475c6"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-12-20-ui-tier1-gaps-regulation-va/official-documents/us-va-regulation-title-16-agency-5-chapter-10-section-10.html",
+      "sha256": "0f957e5e5a9a83c85a44c0adffc5360e803f888fb8a843216464e0a6e9954a43"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:57:27.801064+00:00",
+  "jurisdiction": "us-va",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HFlIYlAQgFtZlIdM7fBKx6+ABclEeEoBhTpHPdUzz2Y3uiGCS+7d8gnDWRkwj0zEZ+z2q9duZqC8mXijWoZdBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-va"
+}

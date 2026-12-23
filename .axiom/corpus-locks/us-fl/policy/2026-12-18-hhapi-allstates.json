@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/policy/2026-12-18-hhapi-allstates.json", "sha256": "4289090196fdd42481bb0645c7a3d7d9eb73751d95b94cb7b1d5b0a8a1d80d82", "size": 330},
+    {"path": "data/corpus/inventory/us-fl/policy/2026-12-18-hhapi-allstates.json", "sha256": "20cdab0037433005bc9ddd7be8c46718f5b54233d1deac39e7e4f46f07792635", "size": 125658},
+    {"path": "data/corpus/provisions/us-fl/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "7410aa50f8ac9ce35b18e0c464571020b14d3e3a58a5df9e0968b056aece3aab", "size": 444689},
+    {"path": "data/corpus/sources/us-fl/policy/2026-12-18-hhapi-allstates/official-documents/us-fl-policy-cms-section-1115-mma-ca1.pdf", "sha256": "d0b2aa13ffc9afab7198827569e224d73369d11c238e466522f71ac821e6a026", "size": 958714}
+  ]
+}

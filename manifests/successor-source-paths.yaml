@@ -1,0 +1,143 @@
+# Rows a selector moves against its predecessor: same source bytes, new relative
+# source path (axiom_corpus.corpus.source_path_succession). validate-release reports
+# each such row as successor_source_path_moved unless its selector is listed here,
+# pinned to its predecessor, selector digest and exact row count. accepted: history
+# cut before the rule (2026-12-21); no signed attestation cites a moved row's
+# predecessor. known_bad: never activate or pin (scripts/check_release_gate.py refuses
+# to activate it: known_bad_selector). New selectors are not listed: a cut
+# keeps incumbent paths (scripts/consolidate_release_scopes.py --incumbent).
+schema_version: axiom-corpus/successor-source-paths/v1
+selectors:
+- selector: gh-rulespec-2026-07-21
+  predecessor: gh-rulespec-2026-07-12
+  selector_sha256: c64deae7cf1a870d907cbf2c02c04ff9c33e82d3bbc085eb72168cfefd3434b8
+  moved_rows: 24
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-07-19-dedup
+  predecessor: us-rulespec-2026-07-19
+  selector_sha256: 6b18a3e3842b5cfa0736fc0352fada4d07d2417912383e0847b84a1e121552d6
+  moved_rows: 2310
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-07-22-current
+  predecessor: us-rulespec-2026-07-21-az-140es-current
+  selector_sha256: 2edc30670f498a7f56b74024023c032f0e834643d6483bbd48fb11830f946d67
+  moved_rows: 35
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-07-24-snap-cms-pit-union
+  predecessor: us-rulespec-2026-07-24-sc-act110-current
+  selector_sha256: ff442cae483bca2fe0d94ec0724c02b5157fae0cb2339ebf955d4df1fdf4a3d9
+  moved_rows: 274
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-08-03-ecps-pit-tariff-union
+  predecessor: us-rulespec-2026-07-31-idaho-statutes-current
+  selector_sha256: 700f831ff225df410c389e2edb075ff911c7711feccf0410ec32d3bfef45e238
+  moved_rows: 148
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-08-09-cutover-surface-union
+  predecessor: us-rulespec-2026-08-08-obbb-alien-snap
+  selector_sha256: e8a66545095eff763e7e1dab473c9848e62a0407b83421bb0e879009e78a7fd9
+  moved_rows: 133
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-09-11-program-ingestion-union
+  predecessor: us-rulespec-2026-08-23-canada-338-suspension-union
+  selector_sha256: aea3024644ff8c10cd1f7fabf757ece448ad2913d4120ea52c89e9f0ca1432a3
+  moved_rows: 282
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-09-13-federal-and-plans-union
+  predecessor: us-rulespec-2026-09-13-followup-union
+  selector_sha256: eb691d4f9b9d7df880e9664a455afab1f633958ee8a73d38fb8e3d84472a0166
+  moved_rows: 2
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-09-13-followup-union
+  predecessor: us-rulespec-2026-09-11-program-ingestion-union
+  selector_sha256: 086bcb91fcbfac0331f8d40770807de8b0c0e92feed8292be42e0b806b57329d
+  moved_rows: 619
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-09-14-wave4-union
+  predecessor: us-rulespec-2026-09-13-cms-state-plans-union
+  selector_sha256: 94662bac62375fda96c47e64b9ffe8e1782d01bb1630b679690e1be2a931c25b
+  moved_rows: 776
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-09-24-irs-sales-tax-tables-union
+  predecessor: us-rulespec-2026-08-23-canada-338-suspension-union
+  selector_sha256: 24af198531138cf3d8f0828a3fea221b7ed6e3afdc2f57a4b35a7e6ded30d639
+  moved_rows: 189
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-10-07-w6-bundle-gaps-union
+  predecessor: us-rulespec-2026-09-14-wave4-r2-union
+  selector_sha256: 079fea859a426de8a85474a767fb6e7f3058939820d9d2fbf8908bdbad3a5af4
+  moved_rows: 3529
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-10-16-snap-abawd-memo-source-corrected
+  predecessor: us-rulespec-2026-10-09-az-des-ece-dated
+  selector_sha256: 8395fecaf863bc7e839a10808160bc3ac93048193cee55b14d2426446ed81519
+  moved_rows: 190
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-10-20-fs-pilot-reg-e-f
+  predecessor: us-rulespec-2026-10-09-az-des-ece-dated
+  selector_sha256: 002113b75208226f3d57a2e52cdfd0836f5f311f0db3cab3014452a5ea1a3e7a
+  moved_rows: 190
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-11-24-tier1-source-text
+  predecessor: us-rulespec-2026-11-11-cms-w6-federal-guidance
+  selector_sha256: 5911edf2f757cf4776c019cbb1eeb350b9578c094af26158bbbaa4794b482bba
+  moved_rows: 1182
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-12-19-trust-income-tax
+  predecessor: us-rulespec-2026-12-15-ecfr-273-4-stored-text
+  selector_sha256: ee4bbe89fd65355ea5ddd356d28815e5e87c3bcb729cdc51ae21d478c6c9c99c
+  moved_rows: 374
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-12-20-ui-hhapi
+  predecessor: us-rulespec-2026-12-19-trust-income-tax
+  selector_sha256: 4459fad143394cdede1ab96b332dca18d1675378c117a331787341d845809346
+  moved_rows: 2589
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-2026-12-22-tier1-hhapi-gaps
+  predecessor: us-rulespec-2026-12-20-ui-hhapi
+  selector_sha256: 8a0f29ca818f90773640a613d7a6ab1f7da9127ac03697b7d5d06936d7b8042b
+  moved_rows: 825
+  status: known_bad
+  reason: Consolidated scopes nest every source one folder deeper; this refuses the six signed Arkansas SNAP manual attestations on rulespec-us. Superseded by us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md
+- selector: us-rulespec-snap-2026-07-21
+  predecessor: us-rulespec-2026-07-19-dedup
+  selector_sha256: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
+  moved_rows: 15
+  status: accepted
+  reason: Cut before the rule; consolidation nested source trees under the source version.
+  run_note: docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md

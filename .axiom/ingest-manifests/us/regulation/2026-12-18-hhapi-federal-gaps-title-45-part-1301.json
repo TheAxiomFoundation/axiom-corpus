@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-1301.json",
+      "sha256": "fa38332e8c422b541faae80343c3736db3708e4e98a80d706e631bb4790200a7"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-1301.json",
+      "sha256": "fbe6982304fa3c62ecd0a0c00aa95e8aba80bd89fcc9ae974bf96d611db8d933"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-1301.jsonl",
+      "sha256": "d210282b988a0679fec8404058679217fbb2d56251e3c6e7e89b051758cbed0a"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-1301/ecfr/title-45-part-1301.xml",
+      "sha256": "adb0de2bc15fff96fa04a07db9f70a7884aafa8c18e42e5b51255a1c16be72dc"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-12-18-hhapi-federal-gaps-title-45-part-1301/ecfr/title-45.structure.json",
+      "sha256": "5203e2a293674eabbe5ed6ed6258ae00f3074a799204f79136405b4fae9b4e1e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e4898c685c3290577914ebc3e62f02d1ba02ed48",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest inventory-ecfr --base data/corpus --version 2026-12-18-hhapi-federal-gaps --as-of 2026-12-16 --only-title 45 --only-part 1301 && uv run axiom-corpus-ingest extract-ecfr --base data/corpus --version 2026-12-18-hhapi-federal-gaps --as-of 2026-12-16 --expression-date 2026-12-16 --only-title 45 --only-part 1301 --include-appendices --workers 2"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 21,
+    "missing_count": 0,
+    "provision_count": 21,
+    "source_count": 21
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T17:44:05.868293+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "dLdz++LWMgl5IIYxFNBhNLT6BoDBkE6X4fd/hB2UAY7Z5EanUzl4c8VlDK5dKPmYtxXpcQjeb5wzdV9Aix34Bw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-federal-gaps-title-45-part-1301"
+}

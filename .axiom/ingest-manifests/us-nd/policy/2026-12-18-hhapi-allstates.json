@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nd/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "ed514fe502ac85e9d1f48c0371e37371cfa2a1d90283b843869d6bdef6e76cb3"
+    },
+    {
+      "path": "data/corpus/inventory/us-nd/policy/2026-12-18-hhapi-allstates.json",
+      "sha256": "a0e9a243e3d6e11056630a9b915a96b5ab22658fe177b45adc735e589fe8f81c"
+    },
+    {
+      "path": "data/corpus/provisions/us-nd/policy/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "4f83027bbe4731183d5234a1b2e01d2015034599a08831e43e40cd8bc9b31bf4"
+    },
+    {
+      "path": "data/corpus/sources/us-nd/policy/2026-12-18-hhapi-allstates/official-documents/us-nd-policy-cms-medicaid-state-plan-spa-nd-22-0025-approval-document.pdf",
+      "sha256": "1daa4b3ca1863b52b3a53d98550313cbc0086e73fb8b1d8ee40e0fcd12ac9a7e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nd-hhapi-allstates-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T19:29:06.323920+00:00",
+  "jurisdiction": "us-nd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "gDBsFyc9UVXJhdtRIhuOgMz68GmhY4AV/vZe8XuM+htAXwePle3/p7IaPdkex0jVvwE8DfLRAr3QiFS3T88IBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

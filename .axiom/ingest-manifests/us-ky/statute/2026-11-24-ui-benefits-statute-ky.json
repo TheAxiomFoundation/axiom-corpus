@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ky/statute/2026-11-24-ui-benefits-statute-ky.json",
+      "sha256": "c3d30763656d324f5cd35e78980b22c1b21aa59468e92728c15dbef2de72a8e0"
+    },
+    {
+      "path": "data/corpus/inventory/us-ky/statute/2026-11-24-ui-benefits-statute-ky.json",
+      "sha256": "60847487c81d8ce7c803c95144f68596a7d34f9ff93f60ea280cf0115ade448b"
+    },
+    {
+      "path": "data/corpus/provisions/us-ky/statute/2026-11-24-ui-benefits-statute-ky.jsonl",
+      "sha256": "eda32f2d231065af3c731f1497ebf376ee325dcdba200c3b2ccc9c0a650ee552"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/statute/2026-11-24-ui-benefits-statute-ky/official-documents/us-ky-statute-341-080.pdf",
+      "sha256": "b69f14ec50b320161665615030518c523f6e0595621b16b397dcc842c5cfa34c"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/statute/2026-11-24-ui-benefits-statute-ky/official-documents/us-ky-statute-341-090.pdf",
+      "sha256": "372da2eaeb95c29707c99b427edc8dca9b76a2df81eecfdd8319d4d854c4fd24"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/statute/2026-11-24-ui-benefits-statute-ky/official-documents/us-ky-statute-341-350.pdf",
+      "sha256": "741dc61914dcf6d8020e9f8746d43bdb7f15870b770b7870cc18120d1d203299"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/statute/2026-11-24-ui-benefits-statute-ky/official-documents/us-ky-statute-341-380.pdf",
+      "sha256": "4bef2c246b73888fb29bae304c5010f879af20d4b93431c481c61871cfac3f67"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/statute/2026-11-24-ui-benefits-statute-ky/official-documents/us-ky-statute-341-385.pdf",
+      "sha256": "ce3683ba54ddfaf86a07a218dadd38283051d76c4afed37a2d028832a068e1f2"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/statute/2026-11-24-ui-benefits-statute-ky/official-documents/us-ky-statute-341-390.pdf",
+      "sha256": "085c98fcd9596d28c9c377af47bd8224be90bf4355613c7910c6465f8fb8100a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 18,
+    "missing_count": 0,
+    "provision_count": 18,
+    "source_count": 18
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:18:37.715489+00:00",
+  "jurisdiction": "us-ky",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Ep9NMJKt7xeXs5lqzr4VPL0qSDh4J8FRHy9MSBk342+W+NRE59KSJQt40OLCCHTqYioQZ7QsU6OYNumY4iyXCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-ky"
+}

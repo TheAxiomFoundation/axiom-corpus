@@ -1,0 +1,445 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42.json",
+      "sha256": "ce49b584df0a2c3ecd86385057e72fd019088e5d80f44990be47722acf3436a0"
+    },
+    {
+      "path": "data/corpus/inventory/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42.json",
+      "sha256": "8c06abe2fef41df5c3e09ad95aa92d17f1f48660dc878f29b696461ce817b0cc"
+    },
+    {
+      "path": "data/corpus/provisions/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42.jsonl",
+      "sha256": "fbd192432fa03ec1b59172b31bbe9483a4740a53a4a416a8e35394d671294e84"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/Statutes.html",
+      "sha256": "92a92e9a3b22d09e2ce930a3add48893a85ce4ebedb784804208cfe71a23fd20"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-1.htm",
+      "sha256": "327cc2a38b29a1eac871887011cfb1b937286d8639d0d980949f0a2131050c75"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-10.htm",
+      "sha256": "c5afe68542549d29a160f2795ce9b54631fb6740dce8f0ca69802b193ba5402f"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-11.htm",
+      "sha256": "915ca4a42bcbda6d122a70a414475d37a11bb5ae1f9628b8440a660560e04c33"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-12.htm",
+      "sha256": "c5f2633429c3a77b5b3fbf0db64920e36d3f1bc8448abe2e55da130560eae0e8"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-13.1.htm",
+      "sha256": "6d69799e1003d72008a6c6119949deb77295be885bd6f649ea487bb060adec1d"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-13.htm",
+      "sha256": "a0ea460a33efaa34dc0f7886bf5e547024229f324fc2da979683c4a3b412b568"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-14.1.htm",
+      "sha256": "7dae7e6f5bb2e6615b9050c7a6d56ad877bd23035743d27581e3651b6e58685f"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-14.htm",
+      "sha256": "a3e5cd6681d7d6b9af41cd492271dd8cc51e18f49681367b6343972d6c55a22b"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-15.htm",
+      "sha256": "a061f5d67de15dde0df394ff7c357845263f0ad57c67ed15fdbcfd96d42f6941"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-18.htm",
+      "sha256": "d652438d16123006aba91081dd1bc5d7d22c8f6162c5134eb348ef1a186c4bc1"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-19.htm",
+      "sha256": "57548550938db816cfbd9a23ebdcfdca9352972dbc3adf440d909e4e871d445d"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-2.htm",
+      "sha256": "a7e633b11e072561a0b59671c0d6cdb362a595e950938dd0b1d4052be4096a93"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-20.htm",
+      "sha256": "70915fb1330033dfbcd648e03a8863136835ae8541f9aa550882670a068540e0"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-21.htm",
+      "sha256": "dd1c35db5514447209ab363e7a8de2af015464383a338cc005c0c086955dcecb"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-22.htm",
+      "sha256": "1128cf7d2bdff039562243f30471a9954786b54939ada0b656aac3e86c8649cb"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-23.htm",
+      "sha256": "7b110b5a1bf0bcf52f7d434129f25faa186db165cbb84988b8e469e335804385"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-24.htm",
+      "sha256": "02c973b6901a85203c12211fa0ebcf2d87b08c4b30abcd362c70d8540db72b5c"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-25.htm",
+      "sha256": "6d6cf20e9ecb3b20daf3184ae96dfc7f112423adb1a331544e8caf9613e365b9"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-26.htm",
+      "sha256": "12d92eb7024ce13cb0093c77a2c3b6d07100710194a86ca6e246a5f0161ebd55"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-27.htm",
+      "sha256": "da1683c9d8509f853b8df93505006d8d93548949f62b1cb1f533138f240d5568"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-28.htm",
+      "sha256": "05ea9bfd584416b736173a7ab7c65ff0d636c56624af769cb01225ba6f65efad"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-29.htm",
+      "sha256": "6905b1496a73cbc63cf5a318b373c523abdc15e66ca97e1008e13ee43b9c5808"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-3.htm",
+      "sha256": "d81a20ad5e33fc6ff8cd512429c4f869f38ee08fa9f4c986a70c77f64afd9dcd"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-30.htm",
+      "sha256": "5116c201288cf8f938104dc841e2431d75623db1fec8603a9caba270e3792220"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-31.htm",
+      "sha256": "09c7f45a9eb0f93c5b9d8ac7970a9e89064d664a59c2fc5042d88323ebc36014"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-32.htm",
+      "sha256": "c501cfb9cf856d86b3068b3cf5d5aca551dd37c874bf3d1c032d0678a62ab980"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-33.htm",
+      "sha256": "b1e27bd0cba9bb422a2844e91657531b959ce94761f1ad7697a492de70651907"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-34.htm",
+      "sha256": "57b71808a8fcb7acc7b938c9872519fcf05e9fb9dbc1b5ec54c291382da06dfb"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-35.htm",
+      "sha256": "9d4d79ea7347c7bb8600f05b689bde28e71ebf94d7aa58973eb6b5b7b828d07e"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-36.htm",
+      "sha256": "56479ffe6c0c1a2a541a52a5efbb474b9b3750b9afbcc7bd6986247b2b0a44f4"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-37.htm",
+      "sha256": "4d46e8f61e9115fe7e85b454114c0995d4f7f102a88361ae577d142a8c79d845"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-38.1.htm",
+      "sha256": "613fcbf458cdf519e1a359d68870ba0b7492e44d4bd21ca6ff2879cf16165103"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-38.2.htm",
+      "sha256": "d3d7156bd333a195b76e40f341f2f1552f242fa9e2dd6c8844146d9297c8a14a"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-38.3.htm",
+      "sha256": "56445e0b8c320d1718b04288ba238684cd84121889baf73c74dbba8af6fb463f"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-38.htm",
+      "sha256": "d342e269a5c35d4844bde7cfd18e9086e6fd83fb9276d7a25ee7309d1c338d7b"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-39.htm",
+      "sha256": "5069b746c1e4f121c8ae23dc01547a5ade204d7ef3bd56d12db39607f2175e97"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-4.htm",
+      "sha256": "eec8f43f19a71817ad5be613f6336cdc59ac431030a4c0907bc3af9821a92ded"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-40.htm",
+      "sha256": "8f584363626b11325f34ee0dfd120d12253444580001a26bc8e0433470c68da5"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-41.htm",
+      "sha256": "aba5b78a0c53f73bbb51f71c117cd1534a2d62699ce6e497eeede613e1e347cf"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-42.htm",
+      "sha256": "da5124eae14aff73b5da01e6f3b06d594d464309dfd4bb4fe494de74972e3d44"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-43.htm",
+      "sha256": "fa8ff202b70d2be6a22723d11e800ebee48695e059e010442bf897b86ed84034"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-44.htm",
+      "sha256": "12ccf9af8d7cd9f3650efe891ee7286bdf09e700ed39dd487f0c0ab02f6a4812"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-45.htm",
+      "sha256": "881be3e756130c8347134fc453b6ea7cafe427900b9ef2a2530e949d0cbc06e1"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-46.htm",
+      "sha256": "be1515d2d474aa37ebdc9fb19b227cbf4065d22249c58a1488b5a639263b00f8"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-47.htm",
+      "sha256": "898c4510c8d51e22918139ad399b923ef642196c7f5f984efffe4b4afce23466"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-48.htm",
+      "sha256": "516d3a606fefd66c44fd868d6a4cc1079d301492dac7a23f55c87103986ca764"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-49.htm",
+      "sha256": "6fd1c9736fa21841b2ea9f3757d6c7d1db000c0a876807aab6278c5f81b74103"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-5.htm",
+      "sha256": "5975736f969fcb84f1dae249dc6f6fb5c8f1d352bf7adbf3f4db0137bce14739"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-50.htm",
+      "sha256": "6e13abb3087d1ecfc3550007c9c0986c0fe0a88d182fced573594514c7ea5a8c"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-51.htm",
+      "sha256": "bf72cccb6b4f6ee3b6a34d11035f0cb0b8678641ff0e89d6fc952cb638784462"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-52.htm",
+      "sha256": "67f0ec9d61db4469b0fdb07383773f644f021558ca8be9407fbb6147cfdd403f"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-53.htm",
+      "sha256": "3e64f026bf061f1f01394c588af53c8ed5b15a80ed4d6a17be7973b4c4688ddb"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-54.htm",
+      "sha256": "96f7403b9ce992f4ea53ae175cae7ed758558356446978143f791f1ed22b8cae"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-55.htm",
+      "sha256": "89380dd56af79b6baf9f8589e554d21377ffd213534219e7f5cebb94b4e201ac"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-56.htm",
+      "sha256": "0a63d7207c9844da2a7ad3f1324ffa09e93325549da8193483a79c703a67cfb2"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-57.htm",
+      "sha256": "b5e1b7c435976278f055b0b0ddf3ac146c97be2a588575ab6746e575a83acb86"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-58.htm",
+      "sha256": "07c0ce1a2d957efcd97db05fc63122f6e5f622caeb9a9f8973072867df8f1851"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-59.htm",
+      "sha256": "bc8fa382bb8d1384648c8c34ec44cdc7986b44cebc12011641dbdc80be5ef58c"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-6.1.htm",
+      "sha256": "7c98860e145437e9f5f21d67f314d52feddc37828883ba21729d95a26018a699"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-6.htm",
+      "sha256": "050fce9771991499dd96f18cc94e630e3bc4d86d49efb6ddd1eafab7160fc093"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-60.htm",
+      "sha256": "4d6f6df12f62dff3a78500f5a3c4fb6f2005049c6985b53b3878be68b2b27d8a"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-61.htm",
+      "sha256": "e79d9534dd47484d9f5130f517ef7529d155fc99550395454e133fa19f85ff23"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-62.1.htm",
+      "sha256": "ba7b594a838d2ca1b50dd1e6c72ae44064c221b0a2885f8439fed9bbeeced33c"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-62.htm",
+      "sha256": "0c685b08fdb5b7861608a5b126a1b6d65502629a9393a8cd5c8138f6365e4e07"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-63.1.htm",
+      "sha256": "de5b7ce18779ab790de630133c349de5f23b4dc49f0cf4f3bde08cb28bc81cdb"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-63.htm",
+      "sha256": "c96e6d71d710e02d2e0739fa667fe8c11e4d3e9add236e77ee5bc555d2d4ef4e"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-64.1.htm",
+      "sha256": "4d567a31006a5bc02c29faa0835c1542f73ec44f581df8eba936f056b5e8f434"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-64.htm",
+      "sha256": "624bf89d34e53488562f368adde31f36d339635f5f498ef3b15f70574bae9603"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-65.1.htm",
+      "sha256": "1e27e41e3aed09249951be2afd8ce49ffa3baaa963a44d65ec65196cd828bd1d"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-65.htm",
+      "sha256": "5834fde96a49d8498ba6249ae581655128a10306b9a93677b58bd778ac0be782"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-66.htm",
+      "sha256": "ef39588f364306ac4fc25f8829a8218dd82670fbba9e2cd29b4c15f776612b0e"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-67.htm",
+      "sha256": "0b4a9608c6b1ed6b0b51cbf11b3783861808339268f2dc4b74226c54c4a285a4"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-68.htm",
+      "sha256": "08df0c969b84907ff061989985323846fae870c8318f77e58898121e56efe516"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-69.htm",
+      "sha256": "09e3067e93ace39aa7f05aab64b1fc16e398f44043f98bd3a4f4005b722d3ab9"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-7.htm",
+      "sha256": "947809f414c642dc4c910033f80e5d583f7fd37e8da691ff3e22569cfd338115"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-70.htm",
+      "sha256": "f04379ca7483f713e3d860d80ae85d4b767697baf2d438a177249a53bbfbfeac"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-71.htm",
+      "sha256": "1101fc6bc66b465d912d07df8a656722e4662155118d357b8c19bba543c55a94"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-72.htm",
+      "sha256": "083a7fd4bab88c482172a40ba8b2439e19f3d8b189ebd3b8e81c82996a2ddf1b"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-73.htm",
+      "sha256": "d7f3cf2a1636a60b96c62eb4ce9986c6a241af202fbfaadbd40b471a3af628f6"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-74.htm",
+      "sha256": "3db48741ab4150171c3b4a1da54429d88af161ea07f2cdaee20f466163e1c117"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-75.htm",
+      "sha256": "3ad8f1e3985b7692d1049d0ded3a05d35995dda521c445ece9153239b882375f"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-76.htm",
+      "sha256": "81a9f1bbf4bb119cf9852fbd9a322182677e2af3ed05b939d78b8defae68deae"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-77.htm",
+      "sha256": "88badf8255cbb62254fddac388a72007f7208407e6d4854df42ec5751b855a94"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-78.htm",
+      "sha256": "a5b065cc17b37af7438b0523888cf51b9520089007aa2315aad7a0d38efa20fd"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-79.htm",
+      "sha256": "944d37abb72edbe33d509f597658d1fa52623dd004a769599188906e6c28bb5f"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-8.htm",
+      "sha256": "78e94c39ecbf3264de2a12168043bc4515a58e4f53e5606993da6fcc2bc75d8c"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-80.htm",
+      "sha256": "8c8591f394f13ca7ad6e36e89a5a39dbca9083e22a83fc2b42c71ec2afab9c36"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-81.htm",
+      "sha256": "3eca97cd5432365467c702fa776b2457943b7199e5a566126df03fb1dc5400bc"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-82.htm",
+      "sha256": "c6c59efeb28965d6b092caed4223d2213e9cc7dafbbd26e55b077abd9cb2e7ea"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-83.htm",
+      "sha256": "1fba085246a431ea4d631cb0aadda0530fe23b4a6f41b5e2fc00f8bdef04413b"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-84.htm",
+      "sha256": "c6c5067af5d31073405b74795249ea4ecd10cebdc201127adb7d54813143fa4a"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-85.htm",
+      "sha256": "12300b04d4195e1d5a3ddc34c086203bea412e274fb7d036e65991076d27b3d9"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-86.htm",
+      "sha256": "744cc10150469f69cb9e1480e24a26901fa750e60d6a290aee036bb21055d5b2"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-87.htm",
+      "sha256": "5d4772c9767a12dbce5ac9c7e20cd8cdf030366abedbbec3ab4b2f61e8e2701e"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-88.htm",
+      "sha256": "8e622985ff6225e23c70bc61051989dacd0a480ee732394b125cb4698206cab2"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-89.htm",
+      "sha256": "3206548399f9d8cff644d3eaacc9f218ede2ac2dbd881dba57f3eb61ca9f2a06"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/28-42-9.htm",
+      "sha256": "cbd91b9a76ff1f61c12d441826aceb90033ad4963f688a57dab036674ec96b83"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/28-42/INDEX.htm",
+      "sha256": "bb85f482e90600df644e5a14e6ab7091bbbc3a9a3abda076201fb15a15a8a75e"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/statute/2026-11-24-ui-benefits-statute-us-ri-chapter-28-42/rhode-island-general-laws-html/TITLE28/INDEX.HTM",
+      "sha256": "e49c14b62982c014dac4f9eb233854c5e3498bd39e0d5fc7d34895109ac75286"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0870a9100cd3a663f07cad57387635f2ff061d60",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 99,
+    "missing_count": 0,
+    "provision_count": 99,
+    "source_count": 99
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:10:33.804080+00:00",
+  "jurisdiction": "us-ri",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "gzQP6L08IfEr2eLvbTGW8KCOGkR3p9gHal53z+jCWQ+Ai9TFjNpEE4DrJCgxrkVjrpN94lLcjlhuO2k+8uFQAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-ri-chapter-28-42"
+}

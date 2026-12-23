@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ne",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ne",
+  "files": [
+    {"path": "data/corpus/coverage/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne.json", "sha256": "ee39ce9e57b4d9c72eff6af48846b02fbb05fd942a45de6905e7539e73d6c3b3", "size": 334},
+    {"path": "data/corpus/inventory/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne.json", "sha256": "f60b5d2a4802e9aee138c815f4ff133e46f26f1cd1d41a1df66ac7dbd5aee9c9", "size": 4303},
+    {"path": "data/corpus/provisions/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne.jsonl", "sha256": "8ba8df9caa7ce7510a4ba1e6f2e12729d163cde46364570fe5d0c8ce4a6374d8", "size": 7617},
+    {"path": "data/corpus/sources/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne/official-documents/us-ne-guidance-ndol-ui-benefits-benefit-amounts.html", "sha256": "70187fdee422d794c0b790d5387b71a43455a6b5fb34f1be8c8f2f95941ddbbe", "size": 17749},
+    {"path": "data/corpus/sources/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne/official-documents/us-ne-guidance-ndol-ui-benefits-ui-handbook.html", "sha256": "15593092049a45990b568d46d3827f3ca74193a854d08c6d47cada24c8dd2ebe", "size": 22049}
+  ]
+}

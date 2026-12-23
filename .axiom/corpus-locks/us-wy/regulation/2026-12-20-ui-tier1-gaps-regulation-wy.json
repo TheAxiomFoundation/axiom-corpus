@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wy",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-wy",
+  "files": [
+    {"path": "data/corpus/coverage/us-wy/regulation/2026-12-20-ui-tier1-gaps-regulation-wy.json", "sha256": "d8ebe84d48159a5d480582495d72387ab90e02a05cd3154fd14927283349141f", "size": 343},
+    {"path": "data/corpus/inventory/us-wy/regulation/2026-12-20-ui-tier1-gaps-regulation-wy.json", "sha256": "b336e0b8031f4fc638feace68e5ce84fc4f069fc3eabf58dcb5a25098c8e8f4f", "size": 44573},
+    {"path": "data/corpus/provisions/us-wy/regulation/2026-12-20-ui-tier1-gaps-regulation-wy.jsonl", "sha256": "ceb452af0a58446d653ffae835649ac75186e4ebc156804f20487eb1cc261dd4", "size": 148981},
+    {"path": "data/corpus/sources/us-wy/regulation/2026-12-20-ui-tier1-gaps-regulation-wy/official-documents/us-wy-regulation-arr-23-051.pdf", "sha256": "30f59ce8a9250bcab7d94ba32fcbbd17b1b15c965468590fb2f5871af7f57b8b", "size": 2673253}
+  ]
+}

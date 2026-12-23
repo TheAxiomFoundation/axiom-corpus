@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "dbd7c19a5005bcab991df9299818765c6020e533bcd2c2d7222c9033f58f239c"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "942f7bea4125fad25325db556fd8d165ef963ac9b639ee76766c40911678ec23"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "5ccf0d3a0e5c67d5cb39d5afaf2e90aecccfcc536fa29429c3fd0823fe3e3906"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-allstates/official-documents/us-nj-guidance-njda-form-427-federal-and-state-income-eligibility-guidelines-sy-2026-2027.pdf",
+      "sha256": "4f85db27dc3a01641f89ad506682f62f9892b8bf337627aa0ecd2bda7cae7384"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-allstates/official-documents/us-nj-guidance-njda-fy26-public-school-rates.pdf",
+      "sha256": "b8a403a15ca05acc683190f04a7278bff2e77f5a4b770dc7b30760ad538a807b"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-allstates/official-documents/us-nj-guidance-njda-fy27-public-school-rates.pdf",
+      "sha256": "63f7cf340494b6b99aa5e821a12d49ba0d0f36989030df52a6fe3e425548820e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nj-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:29:49.046128+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "0Noj3az4Xs/8fNCLZEfHpSpQEay7KL1qd53R4eVvvplG7CmmAkDKOHFWcWXzbACslfTjfgzPGcohbXpx176FBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

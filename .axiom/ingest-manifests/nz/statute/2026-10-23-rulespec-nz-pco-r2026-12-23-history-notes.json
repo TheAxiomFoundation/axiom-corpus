@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/nz/statute/2026-10-23-rulespec-nz-pco-r2026-12-23-history-notes.json",
+      "sha256": "d43b2c24447ba38f63f7141d8a36b76f5598a1c6d7d0caed95433e2004d31a4e"
+    },
+    {
+      "path": "data/corpus/inventory/nz/statute/2026-10-23-rulespec-nz-pco-r2026-12-23-history-notes.json",
+      "sha256": "37507a6d91c21077ca59acaf32220f8674b62acac04786fabace97839f5f3c52"
+    },
+    {
+      "path": "data/corpus/provisions/nz/statute/2026-10-23-rulespec-nz-pco-r2026-12-23-history-notes.jsonl",
+      "sha256": "c29e18476673d1a9b2851842b1466afdbf4074f40f29e10ca192219982bd8f09"
+    },
+    {
+      "path": "data/corpus/sources/nz/statute/2026-10-23-rulespec-nz-pco-r2026-12-23-history-notes/act/public/2026/54/act_public_2026_54_en_2026-09-03.xml",
+      "sha256": "aa6b16470e1302a80503a5a8fb44ea40159081cd234c731cad672652b5545f52"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2da18ea2fa5ebf009881b208a085790888bf78e5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.nz_history_notes_successors --scope statute/2026-10-23-rulespec-nz-pco"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 26,
+    "missing_count": 0,
+    "provision_count": 26,
+    "source_count": 26
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T05:43:30.705901+00:00",
+  "jurisdiction": "nz",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "TBEPBwFHWd6OTI4pTS7p4glF8F5yRG5qv4MR/6G5XEdauGDsnODJ/8DWw7ShRhM3ABx7Lf6f1EcD9A728m3QCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-10-23-rulespec-nz-pco-r2026-12-23-history-notes"
+}

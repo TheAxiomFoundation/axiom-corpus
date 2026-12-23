@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tn/regulation/2026-12-18-hhapi-impersonation.json",
+      "sha256": "49143f81470e4d2ae51d9185ca0c19102bfca9c4b4c9ea205416ebc0dfb91e0d"
+    },
+    {
+      "path": "data/corpus/inventory/us-tn/regulation/2026-12-18-hhapi-impersonation.json",
+      "sha256": "bee54103afd401c69b73688741b75188fc88ffd1f2e08869a5825c99df99f02d"
+    },
+    {
+      "path": "data/corpus/provisions/us-tn/regulation/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "23b234dadd8fa9d86ff83b968559889e5b2c430ab3022db17ba063cc8a92da14"
+    },
+    {
+      "path": "data/corpus/sources/us-tn/regulation/2026-12-18-hhapi-impersonation/official-documents/us-tn-regulation-rules-1200-13-20.20260423.pdf",
+      "sha256": "c45347e604e1e898ef68d2c54cd887bcad4799a9fd6dba24fa2febc2b8a61197"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-tn-hhapi-impersonation-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 108,
+    "missing_count": 0,
+    "provision_count": 108,
+    "source_count": 108
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T21:19:04.175511+00:00",
+  "jurisdiction": "us-tn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DQPOQKcI8oRHv2x7eUYM6aLfJ2M/lMZBLZmCBEjM46sBF9Z6L7LM/g0pzT/mTMR1Gz3mWv1184yBPe1V0XrsDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

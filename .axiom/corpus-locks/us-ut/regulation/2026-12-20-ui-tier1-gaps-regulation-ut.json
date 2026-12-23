@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ut",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-ut",
+  "files": [
+    {"path": "data/corpus/coverage/us-ut/regulation/2026-12-20-ui-tier1-gaps-regulation-ut.json", "sha256": "f4e7f43b18ee6492e17142f7a012591177bb7b1800e296e3633f2466d23ae564", "size": 340},
+    {"path": "data/corpus/inventory/us-ut/regulation/2026-12-20-ui-tier1-gaps-regulation-ut.json", "sha256": "9c11121b1dbe01798fe7e8529e2a74a36b30058e9681232eff98c3494bb66dbb", "size": 2392},
+    {"path": "data/corpus/provisions/us-ut/regulation/2026-12-20-ui-tier1-gaps-regulation-ut.jsonl", "sha256": "c074523d3325c5427d1777a4dc442857bf43da7d8921ffd3bba121d3cdf02637", "size": 20928},
+    {"path": "data/corpus/sources/us-ut/regulation/2026-12-20-ui-tier1-gaps-regulation-ut/official-documents/us-ut-regulation-admin-rules-r994-401.html", "sha256": "1943f37515a009045626393776912051d3cebb91f6a042753d06f55ff883c339", "size": 386427}
+  ]
+}

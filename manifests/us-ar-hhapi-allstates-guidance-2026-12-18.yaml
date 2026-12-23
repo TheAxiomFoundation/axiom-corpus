@@ -1,0 +1,52 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-ar-guidance-dhs-medical-quick-reference-chart-2026-final-without-bhss
+  jurisdiction: us-ar
+  document_class: guidance
+  title: 'Arkansas Department of Human Services: Medical-Quick-Reference-Chart-2026-Final-without-BHSS.pdf'
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/Medical-Quick-Reference-Chart-2026-Final-without-BHSS.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ar/guidance/dhs/medical-quick-reference-chart-2026-final-without-bhss
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ar-guidance-dhs-quick-reference
+  jurisdiction: us-ar
+  document_class: guidance
+  title: 'Arkansas Department of Human Services: Quick-Reference.pdf'
+  source_url: https://humanservices.arkansas.gov/wp-content/uploads/Quick-Reference.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ar/guidance/dhs/quick-reference
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ar-guidance-ade-viewapprovedmemo-5506
+  jurisdiction: us-ar
+  document_class: guidance
+  title: 'Arkansas Department of Education: ViewApprovedMemo.aspx (Id=5506)'
+  source_url: https://adecm.ade.arkansas.gov/ViewApprovedMemo.aspx?Id=5506
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ar/guidance/ade/viewapprovedmemo-5506
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Department of Education
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

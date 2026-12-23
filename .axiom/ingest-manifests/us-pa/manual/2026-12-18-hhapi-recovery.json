@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/manual/2026-12-18-hhapi-recovery.json",
+      "sha256": "39d2182a089ece0bcc09e259c88939da6b36cef28deceba8e16eba0c13769f5c"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/manual/2026-12-18-hhapi-recovery.json",
+      "sha256": "159c51d0374aa5e7e29d5689791c8dfdf6bf40d91e4fe64565a0bef8c1360eec"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/manual/2026-12-18-hhapi-recovery.jsonl",
+      "sha256": "a54299fad6e3bdfd7538c5de610f5d4f61afce447681ff85bf01c6aafe13811b"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/manual/2026-12-18-hhapi-recovery/official-documents/us-pa-manual-dhs-560-appendix-a.html",
+      "sha256": "2f7f2f9f4765701e42710635096c63d425b6ebe368c0c807be7e0f7a9c2a9890"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6dd952deef4eae42a23328dd48654a6f92878092",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-recovery --manifest manifests/us-pa-hhapi-recovery-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 14,
+    "missing_count": 0,
+    "provision_count": 14,
+    "source_count": 14
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T20:42:26.421517+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "p/HMasmwmTpFDv8uWIZQFUC0EDh+kTzKvv4nWXxIdgVI78LSXm6wzIadtT9Kl5QaKRRlRf9eSxyP6BbMYnXHAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-recovery"
+}

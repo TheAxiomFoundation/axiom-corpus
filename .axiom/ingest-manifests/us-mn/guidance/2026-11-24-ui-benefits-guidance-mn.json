@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mn/guidance/2026-11-24-ui-benefits-guidance-mn.json",
+      "sha256": "0af2b80b890c13abc800355bef61071a3f5ae49a98df6717e36aba36d9444e40"
+    },
+    {
+      "path": "data/corpus/inventory/us-mn/guidance/2026-11-24-ui-benefits-guidance-mn.json",
+      "sha256": "9438f5a638072e179302c6ae31a615fe5371a1045fc072a2e59b06779de27050"
+    },
+    {
+      "path": "data/corpus/provisions/us-mn/guidance/2026-11-24-ui-benefits-guidance-mn.jsonl",
+      "sha256": "dbed44ca2b818ae2d348d695365bf11e1676bb2451a9447b62f844141cc51b06"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/guidance/2026-11-24-ui-benefits-guidance-mn/official-documents/us-mn-guidance-deed-ui-information-handbook-deed-22a.pdf",
+      "sha256": "aa782e135595162d717ebe44181309166b9f86d68962e15b795a450a0ab056f5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 29,
+    "missing_count": 0,
+    "provision_count": 29,
+    "source_count": 29
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:19:01.639762+00:00",
+  "jurisdiction": "us-mn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "dc6ppTxFU4SR6DhhmU1r2UnGThFh03Xsf7RDOjAgPZ7jjFgQG1Qfj/v3UfXLrN4P+ZYtLEGGY2rD7135JpsuBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-mn"
+}

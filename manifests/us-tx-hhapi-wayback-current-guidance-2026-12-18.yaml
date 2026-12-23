@@ -1,0 +1,125 @@
+# Household-API partner demand gaps: current official editions of documents cited through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-wayback-current
+documents:
+- source_id: us-tx-guidance-twc-16-26-att1-twc
+  jurisdiction: us-tx
+  document_class: guidance
+  title: BCY2027 provider payment rates (WD 16-26 Att 1)
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/16-26-att1-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/twc/16-26-att1-twc
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - http://twc.texas.gov/files/partners/board-maximum-daily-rates-twc.pdf
+    - https://twc.texas.gov/files/partners/12-18att1-twc.pdf
+    - https://www.twc.texas.gov/files/policy_letters/attachments/wd-23-19att1-twc.pdf
+    - https://www.twc.texas.gov/files/policy_letters/attachments/wd-25-20-att.1-wfed.pdf
+    - https://www.twc.texas.gov/files/partners/bcy21-child-care-rates-twc.xlsx
+    - https://www.twc.texas.gov/files/policy_letters/attachments/24-21-att1-twc.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tx-guidance-twc-16-26-twc
+  jurisdiction: us-tx
+  document_class: guidance
+  title: WD 16-26 BCY2027 payment rates
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/16-26-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/twc/16-26-twc
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://twc.texas.gov/files/partners/12-18-twc.pdf
+    - https://www.twc.texas.gov/files/policy_letters/24-21-twc.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tx-guidance-twc-15-26-twc
+  jurisdiction: us-tx
+  document_class: guidance
+  title: WD 15-26 BCY2027 income limits
+  source_url: https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/15-26-twc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/twc/15-26-twc
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-twc.pdf
+    - https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/20-24-twc.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tx-guidance-twc-bcy27-income-eligibility-and-maximum-psoc
+  jurisdiction: us-tx
+  document_class: guidance
+  title: BCY2027 income eligibility and maximum PSoC
+  source_url: https://www.twc.texas.gov/sites/default/files/ccel/docs/bcy27-income-eligibility-and-maximum-psoc.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/twc/bcy27-income-eligibility-and-maximum-psoc
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://www.twc.texas.gov/sites/default/files/wf/policy-letter/wd/wd-24-23-att2-twc.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tx-guidance-workforce-solutions-borderplex-parent-share-of-cost-methodology-fy2025
+  jurisdiction: us-tx
+  document_class: guidance
+  title: Workforce Solutions Borderplex PSoC methodology (eff 10/1/2024)
+  source_url: https://workforce-solutions-production.s3.amazonaws.com/static_documents/files/000/000/003/original/Parent_Share_of_Cost_Methodology_FY2025.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/workforce-solutions-borderplex/parent-share-of-cost-methodology-fy2025
+  metadata:
+    primary_source: true
+    source_authority: Workforce Solutions Borderplex
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://workforce-solutions-production.s3.amazonaws.com/static_documents/files/000/000/003/original/parent_share_of_cost_methodology_fy2025.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tx-guidance-twc-bcy27-psoc-chart
+  jurisdiction: us-tx
+  document_class: guidance
+  title: TWC statewide BCY2027 PSoC chart
+  source_url: https://www.twc.texas.gov/sites/default/files/ccel/docs/bcy27-psoc-chart.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-tx/guidance/twc/bcy27-psoc-chart
+  metadata:
+    primary_source: true
+    source_authority: Texas Workforce Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: current official edition of documents that PolicyEngine-US cites through the Wayback Machine
+    cited_archive_originals:
+    - https://southtexasworkforce.org/wp-content/uploads/2023/10/parentshareofcostslidingfeescale-10.01.2023.pdf
+    - https://www.wfsdallas.com/resources/docs/policies/scanovacopy17010518040.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

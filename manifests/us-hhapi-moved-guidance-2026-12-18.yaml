@@ -1,0 +1,24 @@
+# Household-API partner demand gaps: documents whose cited address returned 404, at their current official address (most cited addresses had lost their letter case). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-moved
+documents:
+- source_id: us-guidance-usda-fns-snap-obbb-alien-eligibility-2026-11-19
+  jurisdiction: us
+  document_class: guidance
+  title: SNAP OBBB Alien SNAP Eligibility memo, Revised (Nov 19 2026)
+  source_url: https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2025-07-04'
+  citation_path: us/guidance/usda/fns/snap-obbb-alien-eligibility-2026-11-19
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: USDA Food and Nutrition Service
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_url: https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf
+    address_note: 'found-unverified: Revised memo = current edition; usda.gov 403; agency now FNA (fna.usda.gov)'
+  request:
+    browser_impersonation: true

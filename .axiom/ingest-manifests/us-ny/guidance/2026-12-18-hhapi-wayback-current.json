@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "633ab1f0166f84b815f21413bee7fd6b30862a22958a4a3a615c329ab947affd"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "9430662482ae3c6b6d9462417e07f722a627a908596178529afea5e0084daad1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/guidance/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "d8d742ac2318bba4074c4e3bcefd1794d4503f3f738288f597d15f5a8fafcbf7"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-ny-guidance-governor-governor-hochul-announces-inflation-refund-checks-400-coming-fall-82-million-hou.html",
+      "sha256": "975291167b16aa344d57fea1a8ebe7f478cabaa806fef1e3c4c2cdb8e435af65"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-ny-hhapi-wayback-current-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:02:52.764288+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "XRyDc55YisCJ74AFDv87QpApR+7vpdhcMj0MAA/D33dUpCvCG8wfSPg5KGMdPmp2lXlgHPTl+ghtpF54sfDuAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

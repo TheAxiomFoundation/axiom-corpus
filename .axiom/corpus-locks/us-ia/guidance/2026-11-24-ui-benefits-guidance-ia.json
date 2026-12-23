@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ia",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ia",
+  "files": [
+    {"path": "data/corpus/coverage/us-ia/guidance/2026-11-24-ui-benefits-guidance-ia.json", "sha256": "545803750b2b04a4d7c8cafa87c27cce980a14034077e7361051f0dcd2b3ebcf", "size": 337},
+    {"path": "data/corpus/inventory/us-ia/guidance/2026-11-24-ui-benefits-guidance-ia.json", "sha256": "6ad68fe7807f7bbc6aca6110aeec85ef99203417f700f1922312fc08886e720f", "size": 34217},
+    {"path": "data/corpus/provisions/us-ia/guidance/2026-11-24-ui-benefits-guidance-ia.jsonl", "sha256": "c2794a565fcf08278cd9e459d51d70916ad7c72858557cb89e9cee22efbeff1e", "size": 107746},
+    {"path": "data/corpus/sources/us-ia/guidance/2026-11-24-ui-benefits-guidance-ia/official-documents/us-ia-guidance-iwd-announcement-2026-06-30-unemployment-benefits-increase.html", "sha256": "485b756cceb2b2af2fb29d1a9dc67b741056abf07eeb39426f6c66342f81423b", "size": 380181},
+    {"path": "data/corpus/sources/us-ia/guidance/2026-11-24-ui-benefits-guidance-ia/official-documents/us-ia-guidance-iwd-ui-claimant-handbook-2026-2027.pdf", "sha256": "973a084423157922a439e7e0450c4436495608d21adeabc9732823a0f7c641ad", "size": 1006119}
+  ]
+}

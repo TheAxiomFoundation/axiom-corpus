@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ky",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ky",
+  "files": [
+    {"path": "data/corpus/coverage/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky.json", "sha256": "ee61b4381923cfd85a41b1a9e89bd19f028bb0f27b85aed8b665900020947db9", "size": 337},
+    {"path": "data/corpus/inventory/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky.json", "sha256": "804a77ad632feb9e4546b5e31c0e7ba5b648dd05444c8815ef33e96cd4534e0c", "size": 73894},
+    {"path": "data/corpus/provisions/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky.jsonl", "sha256": "916c598c1f22efa3af751441b914d9b3e9e5d61cf9d3cabb67d7837268a77e16", "size": 209233},
+    {"path": "data/corpus/sources/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky/official-documents/us-ky-guidance-oui-benefits-calculator.html", "sha256": "bc3d872ca6d67ba1893a44a970a96bf345477cc8cf83457a7ce84706669cf38a", "size": 68814},
+    {"path": "data/corpus/sources/us-ky/guidance/2026-11-24-ui-benefits-guidance-ky/official-documents/us-ky-guidance-oui-pam-ui-400-claimant-handbook.pdf", "sha256": "d712ae99a5c6991bd4fc651b4fa7ece22801c7a689b06297b7ffb9b913ef0398", "size": 948673}
+  ]
+}

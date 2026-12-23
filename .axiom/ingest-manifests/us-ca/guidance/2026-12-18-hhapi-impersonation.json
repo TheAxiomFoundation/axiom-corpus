@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "83c69826c6e8db1c9bde7b690966156c50939edc140b219cf8720622bd17f96d"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-18-hhapi-impersonation.json",
+      "sha256": "b670fff1093156999da808d5b56961193d97c380e5536500faff99933ee74843"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-18-hhapi-impersonation.jsonl",
+      "sha256": "9c6a4b4d206059da5aefa7ed77112842ac5559d10f8f2dcd7898ec15b53c99d1"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ca-guidance-marin-county-county-general-relief-transitions-board-approved-standards-aid-regulations.html",
+      "sha256": "25cc1c0fafa646702e37eae3261be09fa17ab09d9ee35a051c6d93b7e77d991b"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-impersonation/official-documents/us-ca-guidance-marin-county-hhs-general-relief-cash-assistance.html",
+      "sha256": "ded662c3d3e624ea0299f0e306fd54fe24c20e806815dbbf281aa8c47af438a5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02997398373f55d7cd7c18b4ab507ce1235feebe",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-impersonation --manifest manifests/us-ca-hhapi-impersonation-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:18:17.531402+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "1hPB3cauVf3bqCldyaWu27mBL16PHYfoTnvh4NszIVGOkqK7rMPruoNURy9vpcW1gnrqHmn+ApXFMUCHqXjXAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-impersonation"
+}

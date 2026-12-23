@@ -1,0 +1,35 @@
+documents:
+  - source_id: nsf-pappg-24-1-chapter-x
+    jurisdiction: us
+    document_class: guidance
+    citation_path: us/guidance/nsf/pappg/24-1/chapter-x
+    title: "PAPPG 24-1 Chapter X: Allowability of Costs"
+    source_url: https://www.nsf.gov/policies/pappg/24-1/ch-10-allowability-of-costs
+    source_format: html
+    source_as_of: "2026-12-19"
+    expression_date: "2024-05-20"
+    extraction:
+      html_content_selector: "main article.node--type-layout-builder-page .layout__region--main"
+      html_drop_selectors:
+        - ".layout__region--main > .block-inline-blockcomponent-accordion"
+        - ".region-sidebar-first"
+        - ".print"
+    metadata:
+      primary_source: true
+      source_authority: U.S. National Science Foundation
+      document_subtype: award_policy
+      document_number: NSF 24-1 Chapter X
+  - source_id: nsf-gc-1-2026-07-31
+    jurisdiction: us
+    document_class: guidance
+    citation_path: us/guidance/nsf/gc-1/2026-07-31
+    title: "NSF Grant General Conditions (GC-1), Effective July 31, 2026"
+    source_url: https://nsf-gov-resources.nsf.gov/files/gc1_7_31_2026.pdf
+    source_format: pdf
+    source_as_of: "2026-12-19"
+    expression_date: "2026-07-31"
+    metadata:
+      primary_source: true
+      source_authority: U.S. National Science Foundation
+      document_subtype: grant_general_conditions
+      document_number: GC-1 (July 31, 2026)

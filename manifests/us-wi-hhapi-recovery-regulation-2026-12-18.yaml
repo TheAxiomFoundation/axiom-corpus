@@ -1,0 +1,21 @@
+# Household-API partner demand gaps, recovery batch (2026-12-18): publishers with an incomplete TLS chain (fetched with a CA bundle that adds the missing intermediate certificate; verification stays on) and official PDF copies of JavaScript-only pages. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-recovery
+documents:
+- source_id: us-wi-regulation-legis-dhs-103
+  jurisdiction: us-wi
+  document_class: regulation
+  title: Wis. Admin. Code DHS 103 (official PDF; cited for DHS 103.04(1)(c))
+  source_url: https://docs.legis.wisconsin.gov/code/admin_code/dhs/101/103.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-wi/regulation/legis/dhs-103
+  metadata:
+    primary_source: true
+    source_authority: Wisconsin Legislative Reference Bureau
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue; official PDF copy of a JavaScript-only page
+    cited_url: https://docs.legis.wisconsin.gov/code/admin_code/dhs/101/103/04/1/c
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

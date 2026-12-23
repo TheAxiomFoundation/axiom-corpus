@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-al",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-al/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "0cdaf03206b27d9d9f42cc7c3ecf5b9422662829b0e36e0bb5e3fcc7b5388142", "size": 332},
+    {"path": "data/corpus/inventory/us-al/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "e170a6bd48d8b988372da49e0b90f7786c972b0ff5456c591de4c3ebaa9a1fe6", "size": 3616},
+    {"path": "data/corpus/provisions/us-al/guidance/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "688b408e87cf4c74f4525228107c8e748eaa7c5a285a04ed070a4bf4923f0bad", "size": 5310},
+    {"path": "data/corpus/sources/us-al/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-al-guidance-adph-income.html", "sha256": "6aa4b083e37d7db225275da070e4060fa4a3c41a2bfc91442c497f69affe1e68", "size": 42318}
+  ]
+}

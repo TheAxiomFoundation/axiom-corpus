@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ny/guidance/2026-12-20-tier1-core-programs-archive.json",
+      "sha256": "5117ea4899e209dd8287fe05b1ede6aa4a57051b44b16239bf19b58fd3db4574"
+    },
+    {
+      "path": "data/corpus/inventory/us-ny/guidance/2026-12-20-tier1-core-programs-archive.json",
+      "sha256": "c5b3f7c348eca93b0efe23eb8960fe5b12cc999df03e0cdf77a1b437ef40fabf"
+    },
+    {
+      "path": "data/corpus/provisions/us-ny/guidance/2026-12-20-tier1-core-programs-archive.jsonl",
+      "sha256": "20b61ad7101cd53704cfae1ff81658ead4a08d65e7ad34cd11d87d2a7c4232fb"
+    },
+    {
+      "path": "data/corpus/sources/us-ny/guidance/2026-12-20-tier1-core-programs-archive/official-documents/us-ny-guidance-otda-adm-16-adm-06.pdf",
+      "sha256": "a203e433a0cbc906ee4e3ca1baa93bbc43f80e9580946b61bfad9cf1ba77283e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "746718544322de660e32d61be62ce24f8304886e",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive --manifest manifests/us-ny-tier1-core-programs-archive-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T22:46:30.590270+00:00",
+  "jurisdiction": "us-ny",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "sH9YbatwCm/hbIN5Jum4VcRrD+j0f28wCoKqO7imx+e0v0nMyC+OORknuLYw807nTxiwBCO8DHhsvr1wCLnTDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive"
+}

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "a326f4d37403d60c236e6e6fa1c40953ef8f3e60a6429de8da1c70541a35b739"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/statute/2026-12-18-hhapi-state-docs.json",
+      "sha256": "dee0a098570b909be8a39e87ab5432eeeed4e096f915b7beea7972e134fb93b1"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/statute/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "2ec734ec8115e106a59912fbc1458feb8af66bf87bd09225ea10f50344d19102"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-12-18-hhapi-state-docs/official-documents/us-ma-statute-62c-6.html",
+      "sha256": "1af3b1de144ee8d09535a4210bfe11d111a7d805e6d451d33019fccad3b6314a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-12-18-hhapi-state-docs/official-documents/us-ma-statute-62f-6.html",
+      "sha256": "74b2da6e55c0dd643f8a3242e7e82bca27e750139a297886512478eedd21e80a"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-12-18-hhapi-state-docs/official-documents/us-ma-statute-session-laws-2021-chapter-24.html",
+      "sha256": "202985379cc66d6c3686f147cca8afe0994f3b06a00a86581df4c6f3175a25e4"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/statute/2026-12-18-hhapi-state-docs/official-documents/us-ma-statute-session-laws-2021-chapter-9.html",
+      "sha256": "e1b66967332293f4ba7288d660295b1a789609cd266c2268aa309dad6947fbfb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-ma-hhapi-partner-gaps-mfb-statute-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-18T18:23:27.169509+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DYLUxxo30fpZOdKKjaW1moVI4p3OoYq2+Pkmx/ExR+0h7jb+th1+Rtr6Mm99uTkRmsQeMRPGw31kbNJSdecICw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

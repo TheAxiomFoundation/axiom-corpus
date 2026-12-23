@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "5a0572c3790597c42cffee208495223037c108b8834a3b47782cb7e75ed98b0b"
+    },
+    {
+      "path": "data/corpus/inventory/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "9f3f7e9b433cf58932bf2e142865343a9d586f8e236180e7aa87b66e3b9a71a0"
+    },
+    {
+      "path": "data/corpus/provisions/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "6d62b3dafef77e6508d41e785a0572505907494b6df0af21b6b5f87f4b117530"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-guidance-treasury-home-heating-credit-table-a-2022.html",
+      "sha256": "8fa1221b29bee290282286f76524b99472e34e2665d79e15f5e761c0a388d543"
+    },
+    {
+      "path": "data/corpus/sources/us-mi/guidance/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-mi-guidance-treasury-michigan-standard-deduction.html",
+      "sha256": "46d4c451e328713117bd7e14ba79a46515b069c85e89c9835311fdee6d5b7eb8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6801b882da1f7bb498d5f8f5ab1deed85206c7c9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-mi-tier1-core-programs-archive-absent-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:21:24.294936+00:00",
+  "jurisdiction": "us-mi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+EbuJPMo166iNNy5tJLT6c/xhdjB+vzH351JMciaLElDmqwLFe0jkZQirQG5jHzAHf1LCCi/XhF5Erc+HjGZBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

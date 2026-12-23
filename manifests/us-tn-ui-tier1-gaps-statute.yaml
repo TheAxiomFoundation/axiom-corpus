@@ -1,0 +1,81 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-tn
+documents:
+- source_id: us-tn-statute-session-laws-2013-senate-amendment-pack-2013-04-16
+  jurisdiction: us-tn
+  document_class: statute
+  title: Tennessee Senate amendment pack, April 16, 2013
+  source_url: https://capitol.tn.gov/Bills/108/AmendmentPacks/2013-4-16_S_regular.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2013-01-01'
+  citation_path: us-tn/statute/session-laws/2013/senate-amendment-pack-2013-04-16
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tn-statute-session-laws-2021-sa-0415
+  jurisdiction: us-tn
+  document_class: statute
+  title: 2021 Senate Amendment SA0415 to HB1039 (Tennessee)
+  source_url: https://capitol.tn.gov/Bills/112/Amend/SA0415.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2021-01-01'
+  citation_path: us-tn/statute/session-laws/2021/sa-0415
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tn-statute-session-laws-2021-hb-1039
+  jurisdiction: us-tn
+  document_class: statute
+  title: Tennessee General Assembly, HB 1039 (2021), Public Chapter 560
+  source_url: https://wapp.capitol.tn.gov/apps/BillInfo/Default?BillNumber=HB1039&ga=112
+  source_as_of: '2026-12-20'
+  expression_date: '2021-01-01'
+  citation_path: us-tn/statute/session-laws/2021/hb-1039
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-tn-statute-session-laws-code-bill-2025-volume-2
+  jurisdiction: us-tn
+  document_class: statute
+  title: Tennessee Code Commission bill 2025, volume 2
+  source_url: https://www.capitol.tn.gov/Archives/Joint/publications/TNCodeBills/2025/TNCodeBill_Volume2_2025.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2025-01-01'
+  citation_path: us-tn/statute/session-laws/code-bill/2025/volume-2
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-tn-statute-session-laws-code-bill-2026-volume-2
+  jurisdiction: us-tn
+  document_class: statute
+  title: Tennessee Code Commission bill 2026, volume 2
+  source_url: https://www.capitol.tn.gov/Archives/Joint/publications/TNCodeBills/2026/TNCodeBill_Volume2_2026.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-01-01'
+  citation_path: us-tn/statute/session-laws/code-bill/2026/volume-2
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

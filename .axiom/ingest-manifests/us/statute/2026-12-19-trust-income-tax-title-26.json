@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-19-trust-income-tax-title-26.json",
+      "sha256": "84cf5e8efa17829ccf016fa5aac5de098b1fd44538d17da9ad507f0dcd085ae2"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-19-trust-income-tax-title-26.json",
+      "sha256": "3f6d9ee80ca4ed430cd52d6e7a32cdb23fede4ba60f055dc1bc6f4b08ea3ff78"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-19-trust-income-tax-title-26.jsonl",
+      "sha256": "f67a33c11e34e6972b498d6fd24ff102b71f5b3ed7d10778d210d0bf24ce391e"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-19-trust-income-tax-title-26/olrc/xml_usc26@119-162not155.zip",
+      "sha256": "5e82ba623490f938d52fd4e189f73c8550e3555e3f8456e6a28c26c829d2a708"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "20bd8b2788e38e1b68a979a99ca30e4848cec0c0",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-usc --base data/corpus --version 2026-12-19-trust-income-tax --source-zip <scratch>/xml_usc26@119-162not155.zip --source-as-of 2026-12-17 --expression-date 2026-12-17 --source-url https://uscode.house.gov/download/releasepoints/us/pl/119/162not155/xml_usc26@119-162not155.zip --section 641 --section 642 --section 643 --section 651 --section 661 --section 662 && uv run python scripts/self_contain_usc_scope.py --base data/corpus --version 2026-12-19-trust-income-tax-title-26"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 155,
+    "missing_count": 0,
+    "provision_count": 155,
+    "source_count": 155
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-19T14:46:27.626913+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "UTFiJpFzzlbyA1J0pq7tQQdxTYySxP8mj7cubcn+7yLiZDMXTKNk5IPBlR+/izjBpQbn6N/IrjwUripObUQsAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-19-trust-income-tax-title-26"
+}

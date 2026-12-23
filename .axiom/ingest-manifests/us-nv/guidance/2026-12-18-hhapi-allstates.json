@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nv/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "5b2a37f77a79efc0c0aa4ac0b657e4a26ac5e46b9d8f8d79f3b7137039ff12a4"
+    },
+    {
+      "path": "data/corpus/inventory/us-nv/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "6c5fafa36fbe83abd23947685298c3452135673eb151f45af07a68c325ef81d4"
+    },
+    {
+      "path": "data/corpus/provisions/us-nv/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "d1b593e0e907ef95caaac16228b22d7d2eca18f82790a85f13ec3e437ffd0de7"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/guidance/2026-12-18-hhapi-allstates/official-documents/us-nv-guidance-nda-food-and-nutrition-board-report-06-04-2024.pdf",
+      "sha256": "c96b4e9d7b6b140914ae0e2b26a8914a9056e091b2e5615bb17d6b98a4974c21"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/guidance/2026-12-18-hhapi-allstates/official-documents/us-nv-guidance-nda-food-and-nutrition-board-report-20230831.pdf",
+      "sha256": "b40c21bc5b2c235a6f28226da21a3524d41ae3141b77d287c66ddec8d4ac2378"
+    },
+    {
+      "path": "data/corpus/sources/us-nv/guidance/2026-12-18-hhapi-allstates/official-documents/us-nv-guidance-nda-students-in-nevada-won-t-worry-about-school-meals-next-year.html",
+      "sha256": "a1ea9c7086b118c9e411815689270168ef2a54342bbdff889e97f7b3ff53b9a2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-nv-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 11,
+    "missing_count": 0,
+    "provision_count": 11,
+    "source_count": 11
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:30:33.640437+00:00",
+  "jurisdiction": "us-nv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "e2KcNsgMem7caOptSMdl9qKedvlc1Uj0sknzZf3uE+3yCndGKovYhs3sITIYQB58rvfB5cWUgWrZEkBXko0lAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

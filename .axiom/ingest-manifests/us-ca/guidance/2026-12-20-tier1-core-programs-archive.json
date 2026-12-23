@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-20-tier1-core-programs-archive.json",
+      "sha256": "90d6a52812f8020866e9855640b4ea9cb6416602e429f76950ad32681ca6c046"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-20-tier1-core-programs-archive.json",
+      "sha256": "fb64d9a4fae6aa0baeaf3966e0bdd72db03df70f5873bcd93bb1003a0f1d8cc8"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-20-tier1-core-programs-archive.jsonl",
+      "sha256": "e06f68e937d146cc436e801f07829102f9e2b74f3cd5dc653a5f5856dedebaac"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-tier1-core-programs-archive/official-documents/us-ca-guidance-dhcs-acwdl-23-03.pdf",
+      "sha256": "0a866efb77f1c42e10633ba58cad6561de9da6609c1cb122a1356fdaeb098df0"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-tier1-core-programs-archive/official-documents/us-ca-guidance-dhcs-acwdl-25-14.pdf",
+      "sha256": "922c907753cb17d619c523a4ae9c8c1905677ff65f674d8ca387f9457b3df2c9"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-tier1-core-programs-archive/official-documents/us-ca-guidance-dhcs-asset-limit-changes-non-magi-medi-cal.html",
+      "sha256": "789791bbe264526b39352f3f502f86814b0f64a6c19ae34aa2587893a3a2ff45"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-tier1-core-programs-archive/official-documents/us-ca-guidance-dhcs-working-disabled-program.html",
+      "sha256": "587008ccb632546fb6df9a7bbe8b7df4e5de642eeba32b5c25e8f1d4350f5e25"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "80e145385448bffdd7bb85b6a39fa723205398ff",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive --manifest manifests/us-ca-tier1-core-programs-archive-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 55,
+    "missing_count": 0,
+    "provision_count": 55,
+    "source_count": 55
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T22:49:13.067887+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DDXm/9YKcM7onXjIJamvYHhWHxgO1N8Qz5SCi4I83lDQNJgo+rQdS+qvHn2UojidXVUh+UKYLz43erQbgBPHDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive"
+}

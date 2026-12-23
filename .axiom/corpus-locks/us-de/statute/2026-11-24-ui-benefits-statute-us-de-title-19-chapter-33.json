@@ -1,0 +1,21 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33.json", "sha256": "8bc9539d2aec59cfa689f238949bdeae3fb296866c5ce3d502bb73c1190cbb16", "size": 358},
+    {"path": "data/corpus/inventory/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33.json", "sha256": "ac937b4f12916526a1348b7bb0015aa256a492ec7a5f3d537c89f22f3d36a553", "size": 132686},
+    {"path": "data/corpus/provisions/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33.jsonl", "sha256": "4087d41a284a9dc34483f1ff61525ba03fab23d19c5c22096113897b162950ee", "size": 477654},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/index.html", "sha256": "4d32b362c404cb48bf7c9e9f980e529cc11325271cef552f8e3e6f8a079663e0", "size": 20858},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/c033/index.html", "sha256": "ea340e8180a0cb053185b013df7447db62dfbb6a91327d801da7bd16ec46cdf6", "size": 8209},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/c033/sc01/index.html", "sha256": "02f4146f597b98c0bbf5f7a90a6c8a9a8e06677167c715a476fcf15c06a45fbc", "size": 84741},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/c033/sc02/index.html", "sha256": "e541fec9a7f59e89efb497549405d120b4587f5e6e4332c54c7437b2a8957d07", "size": 163555},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/c033/sc03/index.html", "sha256": "1836da411da1cf70631fc821f8efe15f61b3ab4efb69e186696f85199e10167a", "size": 1820855},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/c033/sc04/index.html", "sha256": "fb4b2d263d23559b6fa07ccfc02e465ba2387df35c042a94741d27e3a9f4d2b4", "size": 14034},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/c033/sc05/index.html", "sha256": "5f07f400dd4df32fc98538e00baf68637aafe5cc9347e463aeec3c3fe862918e", "size": 14928},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/c033/sc06/index.html", "sha256": "c55c47a22828cff39bedb66660acdf587f10da63f3835c7b038cd30da2c521e7", "size": 9586},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/c033/sc07/index.html", "sha256": "b7c6bb823487dc0632e0fa0e64e1e05bd39ee45408956911f62e35b48880b989", "size": 8321},
+    {"path": "data/corpus/sources/us-de/statute/2026-11-24-ui-benefits-statute-us-de-title-19-chapter-33/delaware-code-html/title19/index.html", "sha256": "1389d3f040b0ac6f0c16dde3665df22d629ec99c7a384d60dd8da0f6b1294fa2", "size": 11434}
+  ]
+}

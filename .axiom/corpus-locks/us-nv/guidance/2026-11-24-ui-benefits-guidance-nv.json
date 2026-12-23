@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nv",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-nv",
+  "files": [
+    {"path": "data/corpus/coverage/us-nv/guidance/2026-11-24-ui-benefits-guidance-nv.json", "sha256": "ea82c829317e4afc07713a73db3ac451a272cc0f870af060f17201a107fe06f0", "size": 334},
+    {"path": "data/corpus/inventory/us-nv/guidance/2026-11-24-ui-benefits-guidance-nv.json", "sha256": "039123651e01488d5d601435a383e6b1287e533ec6a0bd3dc69700fd1979563e", "size": 3402},
+    {"path": "data/corpus/provisions/us-nv/guidance/2026-11-24-ui-benefits-guidance-nv.jsonl", "sha256": "d7186940f4b26cbc2d0853df0c2ef169943d7e8ba4f31d3f2a2174415eecdad7", "size": 6185},
+    {"path": "data/corpus/sources/us-nv/guidance/2026-11-24-ui-benefits-guidance-nv/official-documents/us-nv-guidance-detr-mwba-statewide-2026.pdf", "sha256": "e2af4a3ed081d35d71e210cdf970338f3a146b1d153d302ea2b61a94d129ac5d", "size": 179099}
+  ]
+}

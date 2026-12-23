@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ky",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ky/policy/2026-12-18-hhapi-allstates.json", "sha256": "36972f8ecfc735816852596e8d1d5404ee2e07a329d832b632ed1fe9b4cc35df", "size": 327},
+    {"path": "data/corpus/inventory/us-ky/policy/2026-12-18-hhapi-allstates.json", "sha256": "7dc11c039bb3768865c770b3bff9d9a69c17da327272e664d11adf7626e3bb8c", "size": 16752},
+    {"path": "data/corpus/provisions/us-ky/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "6831a85fcf6443a5e61ee6ee4b7f0df4eb4dd8b008a267bde38996a76fedfddb", "size": 56178},
+    {"path": "data/corpus/sources/us-ky/policy/2026-12-18-hhapi-allstates/official-documents/us-ky-policy-cms-medicaid-state-plan-spa-ky-22-0002-approval-document.pdf", "sha256": "abd83ddaaf571cb5d65c9dcf2938534b1fb8f21326dad4d39bb30433208798d7", "size": 641136}
+  ]
+}
