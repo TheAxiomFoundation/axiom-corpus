@@ -25,6 +25,10 @@ documents:
   source_as_of: '2026-12-18'
   expression_date: '2026-12-18'
   citation_path: us-nh/statute/gc/189-11-a
+  extraction:
+    # The section stands between line breaks, outside every text tag.
+    html_content_selector: body
+    html_bare_text: true
   metadata:
     primary_source: true
     source_authority: New Hampshire General Court
