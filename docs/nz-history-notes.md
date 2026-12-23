@@ -67,7 +67,9 @@ the counts below.
 - **The document row** holds the rest: notes on the cover, the title and the long
   title, and on parts and subparts of the body, which have no rows.
 
-A note never stands on two rows. The document row counts the notes that no row holds:
+A note never stands on two rows, with one exception: a clause that is printed as table
+rows can have a row of its own, which repeats the notes that name it
+(docs/nz-table-clauses.md). The document row counts the notes that no row holds:
 
 | Reason | Meaning |
 | --- | --- |
