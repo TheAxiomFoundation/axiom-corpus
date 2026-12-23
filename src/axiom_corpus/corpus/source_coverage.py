@@ -286,6 +286,55 @@ def missing_run_lengths(
     return [count for _start, _end, count in _missing_runs(matched)]
 
 
+_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+
+
+def numbers(text: str) -> list[str]:
+    """The numbers of ``text`` in order, with the points and commas inside them."""
+    return [match.group() for match in _NUMBER.finditer(normalized(text))]
+
+
+def missing_numbers(
+    region: Iterable[str],
+    extracted: Iterable[str],
+    *,
+    dropped_from_region: Iterable[str] = (),
+    outside_runs_of: int,
+) -> list[str]:
+    """The numbers the region prints and no extracted text holds, once each, in order.
+
+    A number inside a missing run of ``outside_runs_of`` words or more is left out: the
+    run itself tells of it.
+    """
+    texts = [*extracted, *dropped_from_region]
+    held = {number for text in texts for number in numbers(text)}
+    region_text = normalized("\n".join(region))
+    lost = [
+        (match.group(), match.start())
+        for match in _NUMBER.finditer(region_text)
+        if match.group() not in held
+    ]
+    if not lost:
+        return []
+    spans = [
+        (match.group().casefold(), match.start(), match.end())
+        for match in _WORD.finditer(region_text)
+    ]
+    matched = _matched([word for word, _start, _end in spans], [words(text) for text in texts])
+    runs = [
+        (spans[start][1], spans[end - 1][2])
+        for start, end, count in _missing_runs(matched)
+        if count >= outside_runs_of
+    ]
+    return list(
+        dict.fromkeys(
+            number
+            for number, position in lost
+            if not any(start <= position < end for start, end in runs)
+        )
+    )
+
+
 def _counts(sequences: Iterable[Sequence[str]]) -> Counter[str]:
     counts: Counter[str] = Counter()
     for sequence in sequences:
@@ -407,6 +456,19 @@ def _tail(text: str) -> str:
     return cut.split(" ", 1)[1] if " " in cut else cut
 
 
+@dataclass(frozen=True)
+class DroppedLine:
+    """A line that a filter of the manifest dropped, with its place in the source.
+
+    ``height`` is the line's vertical centre on its page in points, when the page gives
+    it. A source without pages numbers the lines in order instead.
+    """
+
+    text: str
+    page: int
+    height: float | None = None
+
+
 class SourceRegion:
     """What one extraction read from its source, told to it as the extractor works.
 
@@ -422,6 +484,9 @@ class SourceRegion:
         self._read: list[str] = []
         self._dropped: list[str] = []
         self._dropped_from_region: list[str] = []
+        self.dropped_lines: list[DroppedLine] = []
+        # Pages of the region, when the source has pages.
+        self.page_count: int | None = None
 
     @property
     def measured(self) -> bool:
@@ -442,6 +507,27 @@ class SourceRegion:
     def drop(self, text: str, *, read: bool = False) -> None:
         if text:
             (self._dropped_from_region if read else self._dropped).append(text)
+
+    def drop_line(self, line: DroppedLine, *, in_header: bool = False) -> None:
+        """Note a line that a filter of the manifest dropped.
+
+        A bare number may be a table cell, so it stays in the region, except in a page
+        header that the reader found by its place: there it is a page number.
+        """
+        if not line.text.strip():
+            return
+        number = line.text.strip().isdigit()
+        if number and not in_header:
+            self.read(line.text)
+        else:
+            self.drop(line.text)
+        if not (number and in_header):
+            self.dropped_lines.append(line)
+
+    @property
+    def set_aside(self) -> tuple[str, ...]:
+        """The texts of the region that the extractor dropped on purpose after reading."""
+        return tuple(self._dropped_from_region)
 
     @property
     def texts(self) -> tuple[str, ...]:

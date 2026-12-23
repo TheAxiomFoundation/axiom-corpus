@@ -46,6 +46,7 @@ from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provis
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.source_coverage import (
     MISSING_RUN_LIMIT,
+    DroppedLine,
     SourceCoverageEntry,
     SourceCoverageReport,
     SourceRegion,
@@ -58,6 +59,7 @@ from axiom_corpus.corpus.text_loss_guard import (
     SourceTextLoss,
     TextLossReport,
     check_text_loss,
+    find_text_losses,
 )
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
@@ -362,9 +364,14 @@ def extract_official_documents(
                 UnmeasuredSource(source_path=source_key, source_format=source_format)
             )
         else:
-            figures = region.measure(row_texts(source_records), run_limit=None)
+            extracted = row_texts(source_records)
+            figures = region.measure(extracted, run_limit=None)
             text_losses.append(
-                check_text_loss(source.source_id, figures, source.accepted_text_loss)
+                check_text_loss(
+                    source.source_id,
+                    find_text_losses(region, figures, extracted),
+                    source.accepted_text_loss,
+                )
             )
             measured_sources.append(
                 SourceCoverageEntry(
@@ -3184,7 +3191,7 @@ def _extract_labeled_docx_section_blocks(
             continue
         if _drop_pdf_line(line, drop_lines, drop_line_patterns):
             if region is not None:
-                region.drop(reader_text)
+                region.drop_line(DroppedLine(reader_text, len(region.dropped_lines)))
             continue
         if stop_re is not None and stop_re.search(line):
             flush()
@@ -3294,7 +3301,7 @@ def _extract_styled_labeled_docx_section_blocks(
         if keep_line(line):
             region.read(reader_text)
         else:
-            region.drop(reader_text)
+            region.drop_line(DroppedLine(reader_text, len(region.dropped_lines)))
 
     for child in body:
         if stopped:
@@ -3576,15 +3583,6 @@ def _filtered_pdf_lines(
     )
 
 
-def _record_filtered_pdf_line(region: SourceRegion, line: str) -> None:
-    # A generic drop rule can remove a table cell. Keep these numbers in the
-    # denominator. Explicit page headers were already excluded by position.
-    if _BARE_NUMBER_LINE.fullmatch(line):
-        region.read(line)
-    else:
-        region.drop(line)
-
-
 def _filtered_pdf_styled_lines(
     content: bytes, *, extraction: dict[str, Any], region: SourceRegion | None = None
 ) -> tuple[tuple[str, int, int], ...]:
@@ -3631,14 +3629,19 @@ def _filtered_pdf_styled_lines(
             if region is not None:
                 headers[page_index] = raw[: len(raw) - len(body)]
             pages.append((page_index, body))
+    bodies = dict(pages)
+    if region is not None:
+        region.page_count = len(pages)
     for page_index, decisions in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
         if region is not None and started:
             for header in headers[page_index]:
-                region.drop(header.text)
-        for line, style, keep in decisions:
+                region.drop_line(
+                    DroppedLine(header.text, page_index, _pdf_line_height(header)), in_header=True
+                )
+        for (line, style, keep), page_line in zip(decisions, bodies[page_index], strict=True):
             if not keep:
                 if region is not None and started:
-                    _record_filtered_pdf_line(region, line)
+                    region.drop_line(DroppedLine(line, page_index, _pdf_line_height(page_line)))
                 continue
             if not started:
                 if start_after_re is not None and start_after_re.search(line):
@@ -3757,17 +3760,22 @@ def _windowed_pdf_styled_lines(
                 if region is not None:
                     headers[page_index] = raw[: len(raw) - len(body)]
                 pages.append((page_index, body))
+    bodies = dict(pages)
+    if region is not None:
+        region.page_count = len(pages)
     for page_index, decisions in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
         page_window = window_by_page[page_index]
         if stopped[id(page_window)]:
             continue
         if region is not None and started[id(page_window)]:
             for header in headers[page_index]:
-                region.drop(header.text)
-        for line, style, keep in decisions:
+                region.drop_line(
+                    DroppedLine(header.text, page_index, _pdf_line_height(header)), in_header=True
+                )
+        for (line, style, keep), page_line in zip(decisions, bodies[page_index], strict=True):
             if not keep:
                 if region is not None and started[id(page_window)]:
-                    _record_filtered_pdf_line(region, line)
+                    region.drop_line(DroppedLine(line, page_index, _pdf_line_height(page_line)))
                 continue
             if not started[id(page_window)]:
                 if page_window.start_at_re is not None and page_window.start_at_re.search(line):
@@ -3799,6 +3807,11 @@ class _PdfLine(NamedTuple):
     # Top and bottom of the line on the page. None when the page's dict output
     # has no left-to-right line with this text: OCR text, or rotated text.
     extent: tuple[float, float] | None
+
+
+def _pdf_line_height(line: _PdfLine) -> float | None:
+    """The vertical centre of a line on its page, when the page gives it."""
+    return None if line.extent is None else (line.extent[0] + line.extent[1]) / 2
 
 
 def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_PdfLine, ...]:

@@ -1158,7 +1158,11 @@ def test_cross_page_numeric_loss(
             extraction["drop_line_patterns"] = [r"^\d{1,3}$"]
         manifest.write_text(yaml.safe_dump({"documents": [doc]}))
         report = documents.extract_official_documents(
-            store, manifest_path=manifest, version="2026-12-18", measure_source=True
+            store,
+            manifest_path=manifest,
+            version="2026-12-18",
+            measure_source=True,
+            refuse_text_loss=False,
         )
         assert report.coverage.complete
         assert report.source_coverage is not None

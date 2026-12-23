@@ -9,11 +9,18 @@ measurements in the [content-check v2 run note](ingest-runs/2026-10-13-content-c
 ## The check on every new ingest
 
 `extract-official-documents` compares each HTML, PDF and DOCX source with the rows made
-from it. When a passage of 8 words or more is missing, the command prints the passage,
-writes no row and returns 2. There are two ways forward:
+from it. The command writes no row and returns 2 when it finds one of these losses:
 
-1. Correct the extraction. If the passage is page furniture, drop it on purpose with a
-   selector or a line pattern, and it no longer counts as missing.
+- a **passage** of 8 words or more that no row of the source holds;
+- a **number** that no row of the source holds, for example one amount;
+- a **dropped line** that is not page furniture. A line pattern of the manifest may drop
+  a line only when that line repeats on 3 pages (2 in a two-page file). Lines that differ
+  only in their digits, such as "Page 3 of 9", count as the same line when they stand at
+  the same height on the page.
+
+The command prints each loss. There are two ways forward:
+
+1. Correct the extraction, for example make a line pattern narrower.
 2. Accept the loss in the manifest, on that document:
 
    ```yaml
@@ -21,29 +28,38 @@ writes no row and returns 2. There are two ways forward:
      - starts_with: Click here to see this page in full context
        words: 10
        reason: Link text of the help viewer, not part of the policy.
+     - starts_with: Page
+       words: 2
+       times: 141
+       reason: Page number of the printed manual; the DOCX file has no pages.
    ```
 
-   `starts_with` is the opening of the passage and `words` its number of missing words,
-   both as the command prints them. An entry that covers no passage is an error, so an
-   acceptance cannot outlive the page or the reader that it was written for.
+   `starts_with` is the opening of the lost text and `words` its number of missing words,
+   both as the command prints them. `times` is the number of losses that the entry covers
+   (1 when absent). An entry that covers another number is an error, so an acceptance
+   cannot outlive the page or the reader that it was written for.
 
-The JSON summary has the result in `text_loss`: every accepted passage with its reason,
-and the sources that were not checked because their format records no region.
+The JSON summary has the result in `text_loss`: every accepted loss with its reason, and
+the sources that were not checked because their format records no region.
 
-`--replay` rebuilds a scope that is already signed. It reports the missing passages and
-does not refuse them. The command accepts it only when the scope has a lock file. A
-script that rebuilds a signed scope passes `refuse_text_loss=False`; a test names the
-scripts that may do so.
+`--replay` rebuilds a scope that is already signed. It reports the losses and does not
+refuse them. The command accepts it only when the scope has a lock file. A script that
+rebuilds a signed scope passes `refuse_text_loss=False`; a test names the scripts that
+may do so.
 
-The limit comes from 1,593 documents of older scopes, read again on 2026-12-23: 7% had a
-missing passage of 8 words or more, 10% one of 5 or more. The shorter ones were mostly
-headings that a page repeats.
+The rules were tried on older scopes, read again on 2026-12-23. In a random sample of
+1,595 documents, 7% have a missing passage of 8 words or more and 2% a missing number.
+Of 203 documents whose manifest drops lines, 78 drop a line that does not repeat: most
+are page headers that change from page to page. The third rule catches all 72 lines that
+a too wide pattern took from the Massachusetts SNAP rules (106 CMR 360 to 367).
 
 What the check does not see:
 
-- a missing passage of fewer than 8 words, such as one amount or one date;
-- text that a selector, an anchor range or a page range leaves out of the region;
-- text that the manifest drops on purpose, also when its pattern is too wide;
+- a missing passage of fewer than 8 words without a number of its own;
+- a missing number that the same source also prints in another place that has a row;
+- a dropped line of the rule that repeats on 3 pages;
+- text that a selector, an anchor range or a page range leaves out of the region, and
+  HTML nodes that `html_drop_selectors` removes;
 - order, table columns and punctuation;
 - CSV, spreadsheet, legacy Word, plain text and JSON sources without an HTML field;
 - the state code adapters, which do not use this reader.

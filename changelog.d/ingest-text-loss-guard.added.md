@@ -1,1 +1,1 @@
-Refuse an official-document ingest whose rows lost a passage of 8 words or more of a source, unless the manifest accepts that passage with a reason.
+Refuse an official-document ingest whose rows lost a passage of 8 words or more or a number of a source, or whose manifest drops a line that does not repeat from page to page, unless the manifest accepts that loss with a reason.
