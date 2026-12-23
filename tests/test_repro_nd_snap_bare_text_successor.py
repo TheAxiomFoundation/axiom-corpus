@@ -17,7 +17,7 @@ RESTORED = {
     "704-earned-income-htm/block-2": "withheld from subsequent paychecks to repay",
     "603-countable-and-excluded-resources-htm/block-2": "Property and equipment essential to self-employment for a household member",
     "303-disqualification-htm/block-2": "Ineligibility Period One Person Household",
-    "acting-on-snap-changes-htm/block-8": "a 10-day notice must be sent to the HH",
+    "acting-on-snap-changes-htm/block-7": "a 10-day notice must be sent to the HH",
     "snap-application-and-review-processing-htm/block-8": "On the Last Calendar Day of the",
 }
 
@@ -26,6 +26,27 @@ def _rows(version: str) -> list[dict[str, Any]]:
     path = successor._paths(BASE, version)["provisions"]
     ensure_corpus_paths([path.absolute()])
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def _assert_the_rows_are_what_the_pages_give(
+    key: str, old: list[dict[str, Any]], new: list[dict[str, Any]]
+) -> None:
+    titles = {row["source_path"]: row["heading"] for row in old if row["kind"] == "document"}
+    for path, title in titles.items():
+        pairs = [
+            (before, after["body"])
+            for before, after in zip(old, new, strict=True)
+            if before["source_path"] == path and before["body"] is not None
+        ]
+        if pairs and pairs[0][0]["source_format"] == "html":
+            ensure_corpus_paths([(BASE / path).absolute()])
+            bodies = successor.page_bodies(
+                (BASE / path).read_bytes(),
+                [before for before, _body in pairs],
+                successor.EXTRACTIONS[key],
+                title,
+            )
+            assert bodies == [body for _before, body in pairs]
 
 
 @pytest.mark.parametrize("key", sorted(successor.OLD_VERSIONS))
@@ -44,6 +65,7 @@ def test_only_bodies_change_and_only_by_added_text(key: str) -> None:
                 assert phrase in after["body"] and phrase not in before["body"]
                 found.add(end)
     assert changed == CHANGED_BODIES[key]
+    _assert_the_rows_are_what_the_pages_give(key, old, new)
     assert len(found) == {"manual": 3, "completion": 2}[key]
 
 

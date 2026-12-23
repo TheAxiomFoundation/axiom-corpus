@@ -10,7 +10,7 @@
     },
     {
       "path": "data/corpus/provisions/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text.jsonl",
-      "sha256": "9283d05d93c5da7c16d65cdf3bfe637f332aa05490dfb9191ccead1e6b3b689a"
+      "sha256": "86782eef7ab970782b6f82e54865523f08bc29f9766a7af0f32eec697eafff28"
     },
     {
       "path": "data/corpus/sources/us-nd/manual/2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text/official-documents/nd-hhs-snap-dhs-policymanuals-snap-content-acting-on-snap-changes-htm.html",
@@ -30,7 +30,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "53a2aa3eaddfe89dc55e4973f97928b93c4afe2d",
+    "commit": "d9a1c171740786cc136767ca07daf750d6822ffd",
     "dirty_tracked": false,
     "root": "."
   },
@@ -47,14 +47,14 @@
     "source_count": 60
   },
   "document_class": "manual",
-  "generated_at": "2026-12-23T21:56:24.486017+00:00",
+  "generated_at": "2026-12-23T22:16:42.836322+00:00",
   "jurisdiction": "us-nd",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "6aygaX+1h4uGVdmhS/h8qoSovpD1nAxsxny+Gmb1hHMJUduIqm93d+qQSav+N3uzYHwVgoWRU2baoApto4ZLDg=="
+    "value": "dYAxhgagR9lG/+hbWgBabnryjPlazAkrdQjNbtCFYuiE2/mk3I4fYVYYSOzD/+ZVCM93u2HTNXeRk7UeIKO5Cg=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-09-10-snap-state-manual-completion-r2026-12-23-bare-text"
