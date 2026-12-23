@@ -1231,6 +1231,91 @@ def test_extract_california_codes_bulk_writes_state_records(tmp_path):
     assert "A credit is allowed" in (records[-1].body or "")
 
 
+def _california_bulk_with_versions(path, *versions):
+    """Replace the section table with several active versions of RTC 17052."""
+    _write_california_bulk_fixture(path)
+    with zipfile.ZipFile(path) as archive:
+        members = {name: archive.read(name) for name in archive.namelist()}
+    members["LAW_SECTION_TBL.dat"] = "".join(
+        "\t".join(
+            [str(index), "RTC", "17052.", "2025", "772", act_section, "2026-01-01", "1001"]
+            + ["2", "10", "10.2", "3", "2", history, f"v{index}.xml", "Y", "", ""]
+        )
+        + "\n"
+        for index, (act_section, history) in enumerate(versions, start=1)
+    ).encode()
+    for index in range(1, len(versions) + 1):
+        members[f"v{index}.xml"] = SAMPLE_CALIFORNIA_SECTION_XML.replace(
+            "A credit is allowed", f"Version {index}. A credit is allowed"
+        ).encode()
+    with zipfile.ZipFile(path, "w") as archive:
+        for name, data in members.items():
+            archive.writestr(name, data)
+
+
+def test_california_bulk_gives_each_concurrent_version_its_own_path(tmp_path):
+    source_zip = tmp_path / "pubinfo_2025.zip"
+    # The later version stands first in the table, as UIC 3303 does.
+    _california_bulk_with_versions(
+        source_zip,
+        ("6", "Added by Stats. 2025, Ch. 772, Sec. 6. Operative July 1, 2028, by its own provisions."),
+        ("5", "Amended by Stats. 2025, Ch. 772, Sec. 5. Repealed as of July 1, 2028, by its own provisions."),
+    )
+
+    report = extract_california_codes_bulk(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_zip=source_zip,
+        only_title="RTC",
+    )
+
+    assert report.coverage.complete
+    assert not report.errors
+    sections = {
+        record.citation_path: record
+        for record in load_provisions(report.provisions_path)
+        if record.kind == "section"
+    }
+    later = "us-ca/statute/rtc/17052--operative-2028-07-01"
+    current = "us-ca/statute/rtc/17052--repealed-2028-07-01"
+    assert set(sections) == {later, current}
+    assert "Version 1." in (sections[later].body or "")
+    assert "Version 2." in (sections[current].body or "")
+    for record in sections.values():
+        assert record.metadata["canonical_citation_path"] == "us-ca/statute/rtc/17052"
+        assert record.metadata["variant_citation_paths"] == [later, current]
+        assert "op_section=" in record.source_url
+
+
+def test_california_bulk_refuses_two_versions_with_one_name(tmp_path):
+    source_zip = tmp_path / "pubinfo_2025.zip"
+    note = "Operative July 1, 2028, by its own provisions."
+    _california_bulk_with_versions(source_zip, ("5", note), ("6", note))
+
+    with pytest.raises(ValueError, match="share a variant slug"):
+        extract_california_codes_bulk(
+            CorpusArtifactStore(tmp_path / "corpus"),
+            version="2026-05-01",
+            source_zip=source_zip,
+            only_title="RTC",
+        )
+
+
+def test_california_bulk_reports_a_version_that_the_table_holds_twice(tmp_path):
+    source_zip = tmp_path / "pubinfo_2025.zip"
+    _california_bulk_with_versions(source_zip, ("5", "Amended."), ("5", "Amended."))
+
+    report = extract_california_codes_bulk(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_zip=source_zip,
+        only_title="RTC",
+    )
+
+    assert report.section_count == 1
+    assert len(report.errors) == 1 and "twice" in report.errors[0]
+
+
 def test_extract_california_code_sections_writes_selected_leginfo_records(tmp_path):
     download_dir = tmp_path / "downloads"
     html_path = download_dir / "california-leginfo-sections" / "WIC-11450.12.html"

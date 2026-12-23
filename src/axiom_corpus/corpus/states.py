@@ -2504,6 +2504,12 @@ def extract_california_codes_bulk(
                 remaining -= 1
 
         if remaining is None or remaining > 0:
+            variants = _california_bulk_variants(
+                archive,
+                sections_member,
+                law_codes=frozenset(code_by_code),
+                include_inactive=include_inactive,
+            )
             for row in _california_table_rows(archive, sections_member, _CALIFORNIA_SECTION_COLUMNS):
                 if remaining is not None and remaining <= 0:
                     break
@@ -2534,9 +2540,17 @@ def extract_california_codes_bulk(
                     source_url_base=source_url or CALIFORNIA_LEGINFO_BULK_URL,
                     target=target,
                 )
+                version_metadata: dict[str, Any] = {}
+                same_number = variants.get(_california_bulk_section_key(row), {})
+                if len(same_number) > 1:
+                    section, version_metadata = _california_bulk_version_section(
+                        section, variants=same_number
+                    )
                 if section.citation_path in seen_citation_paths:
+                    errors.append(f"{law_code} {section.section}: the table holds this version twice")
                     continue
                 seen_citation_paths.add(section.citation_path)
+                metadata = _california_section_metadata(section) | version_metadata
                 items.append(
                     SourceInventoryItem(
                         citation_path=section.citation_path,
@@ -2544,18 +2558,17 @@ def extract_california_codes_bulk(
                         source_path=zip_source_key,
                         source_format=CALIFORNIA_BULK_SOURCE_FORMAT,
                         sha256=zip_sha,
-                        metadata=_california_section_metadata(section),
+                        metadata=metadata,
                     )
                 )
-                records.append(
-                    _california_section_provision(
-                        section,
-                        version=run_id,
-                        source_path=zip_source_key,
-                        source_as_of=source_as_of_text,
-                        expression_date=expression_date_text,
-                    )
+                record = _california_section_provision(
+                    section,
+                    version=run_id,
+                    source_path=zip_source_key,
+                    source_as_of=source_as_of_text,
+                    expression_date=expression_date_text,
                 )
+                records.append(_dataclass_replace(record, metadata=metadata))
                 section_count += 1
                 if remaining is not None:
                     remaining -= 1
@@ -5593,6 +5606,79 @@ def _california_toc_target(
         parent_citation_path=code.citation_path,
         level=1,
     )
+
+
+def _california_bulk_section_key(row: dict[str, str]) -> tuple[str, str]:
+    return (
+        (row.get("LAW_CODE") or "").strip().upper(),
+        _california_section_token(row.get("SECTION_NUM") or ""),
+    )
+
+
+def _california_bulk_variants(
+    archive: zipfile.ZipFile,
+    sections_member: str,
+    *,
+    law_codes: frozenset[str],
+    include_inactive: bool,
+) -> dict[tuple[str, str], dict[tuple[str, str, str], str]]:
+    """Map each section to the variant slug of every version that the table holds.
+
+    A section that has a current version and one that starts later stands in the
+    table twice, both marked active and in no fixed order. Two versions with one
+    slug raise :class:`CaliforniaVersionError`.
+    """
+    variants: dict[tuple[str, str], dict[tuple[str, str, str], str]] = {}
+    histories: dict[tuple[str, str], list[tuple[LegInfoVersion, str | None]]] = {}
+    for row in _california_table_rows(archive, sections_member, _CALIFORNIA_SECTION_COLUMNS):
+        key = _california_bulk_section_key(row)
+        if key[0] not in law_codes or not (
+            include_inactive or _california_active_flag(row.get("ACTIVE_FLG") or None)
+        ):
+            continue
+        version = LegInfoVersion(
+            row.get("OP_STATUES") or "", row.get("OP_CHAPTER") or "", row.get("OP_SECTION") or ""
+        )
+        histories.setdefault(key, []).append((version, row.get("HISTORY") or None))
+    for key, versions in histories.items():
+        if len({version.normalized() for version, _ in versions}) < 2:
+            continue
+        label = f"{key[0]} {key[1]}"
+        try:
+            slugs = {
+                version.normalized(): leginfo_variant_slug(history, version)
+                for version, history in versions
+            }
+        except ValueError as exc:
+            raise CaliforniaVersionError(f"{label}: {exc}") from exc
+        if len(set(slugs.values())) < len(slugs):
+            raise CaliforniaVersionError(f"{label}: two versions share a variant slug: {slugs}")
+        variants[key] = slugs
+    return variants
+
+
+def _california_bulk_version_section(
+    section: _CaliforniaSection, *, variants: dict[tuple[str, str, str], str]
+) -> tuple[_CaliforniaSection, dict[str, Any]]:
+    """Put one of several versions at its own path, as the ``@all`` selector does."""
+    version = LegInfoVersion(
+        section.op_statues or "", section.op_chapter or "", section.op_section or ""
+    )
+    return _dataclass_replace(
+        section,
+        variant=variants[version.normalized()],
+        source_url=_california_print_section_url(
+            section.law_code, f"{section.section.rstrip('.')}.", version
+        ),
+    ), {
+        "leginfo_version_label": version.label,
+        "leginfo_version_count": len(variants),
+        "leginfo_note_clauses": leginfo_note_clauses(section.history),
+        "variant_citation_paths": sorted(
+            _dataclass_replace(section, variant=variant).citation_path
+            for variant in variants.values()
+        ),
+    }
 
 
 def _california_section_from_row(
