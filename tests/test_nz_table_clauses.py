@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Collection
 from pathlib import Path
 
@@ -148,7 +149,10 @@ BENEFIT_TABLES = [
 
 
 @pytest.mark.timeout(600)
-@pytest.mark.skipif(not STORED_ACT.is_file(), reason="this checkout doesn't hold the Act")
+@pytest.mark.skipif(
+    os.environ.get("AXIOM_CORPUS_PARTIAL_TESTS") == "1" and not STORED_ACT.is_file(),
+    reason="this partial checkout doesn't hold the Act",
+)
 def test_the_benefit_rate_tables_of_the_stored_act(tmp_path: Path) -> None:
     (report,) = extract_nz_legislation(
         CorpusArtifactStore(tmp_path / "out"),
