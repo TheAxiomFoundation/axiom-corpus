@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates.json", "sha256": "f9103ca49fc5bca953d4e87eb1694dde850d307ff8afeebd8ff2253b3a936ba4", "size": 435},
+    {"path": "data/corpus/inventory/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates.json", "sha256": "f91be4ad596454e96af96d98eeb2a828cf64c7bf5abdbcd960736dee979e106b", "size": 2262202},
+    {"path": "data/corpus/provisions/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates.jsonl", "sha256": "5c55752097651b6116d7a1ff9e8061fef24878bb2e9a04cf90c52fdf31b39468", "size": 3747576},
+    {"path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/2026-07-17-hr6644-dependency-closure-title-7-title-7/uslm/usc7.xml", "sha256": "03564ccd721daff05f0f285704b542d80fd0d2df8967c6c2b6636fcc287547e9", "size": 52286},
+    {"path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/2026-07-21-snap-chapter-51-title-7-title-7/uslm/usc7.xml", "sha256": "1e85a2d4a9e3068671d2f444ad7faeccc9ed0e5f232ca6f1504dbdfc0a25a3d3", "size": 2419634},
+    {"path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/uscode-text-history/title-7-chapter-51-effective-date-review.json", "sha256": "407515f3fd60c2ebfa205e9497f5008b2df1b180dbea0b741f693c468ea2ecd6", "size": 23960},
+    {"path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/uscode-text-history/title-7-chapter-51-effective-date-second-reading.json", "sha256": "52b21b30be515c6c8c019b33d98e643fe55bb3ce1bd7e47e602718ff0fa5adca", "size": 32894},
+    {"path": "data/corpus/sources/us/statute/2026-07-22-rulespec-title-7-consolidated-r2026-12-22-text-dates/uscode-text-history/title-7-chapter-51.json", "sha256": "fd9e9e7844b676a90f7f3dd11ad809f807b2e1784c0edffa8ec7f8d6785f9a95", "size": 417338}
+  ]
+}

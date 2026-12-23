@@ -586,6 +586,23 @@ an eCFR row's text stood as the row holds it, up to the capture day (`through`).
 `scripts/fetch_ecfr_text_history.py` reads the section on every date of eCFR's
 change list and `scripts/repro/ecfr_text_unchanged_since.py` writes the field.
 
+For US Code rows, `scripts/fetch_uscode_text_history.py` reads the annual editions
+and `scripts/repro/uscode_text_unchanged_since.py` writes the same field. The date is
+the day the oldest edition of the unbroken run is current through. A text that is
+new in the newest edition starts on the enactment day of the only law that its
+source credit gained; `compared` names this weaker basis and `change_list` the law.
+If the amendment notes say that a new law amended a place whose text did not change,
+the period starts again there: the editors had printed words that were not yet law.
+The Code prints an amendment before it applies, so `effective_date_check` says whether
+a law or a note states a later day for the section. A row without that key has no
+settled first day of the rule. Every statement on effect that the fetcher finds needs
+a finding by two readers in `sources/uscode-text-history/`. The row has no key if a
+finding is missing, if the readers put a statement on different sides of the row's
+date, or if the page of a law is cut off.
+
+`none_later` speaks only about the amending law's effective-date provisions, never
+about dates inside the row's own text.
+
 - The comparison covers text and place: a paragraph that moved to another label
   starts again. It covers the paragraph with its subparagraphs, and the text of each
   paragraph above it: a changed lead-in starts the period again.
