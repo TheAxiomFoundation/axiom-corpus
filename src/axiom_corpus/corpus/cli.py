@@ -49,14 +49,22 @@ from axiom_corpus.corpus.california_mpp import (
 from axiom_corpus.corpus.colorado import extract_colorado_ccr
 from axiom_corpus.corpus.content_check_cli import add_content_check_parser
 from axiom_corpus.corpus.content_store import ContentCache, ContentStoreError
-from axiom_corpus.corpus.corpus_locks import LockFormatError, scope_for_path
+from axiom_corpus.corpus.corpus_locks import (
+    LockFormatError,
+    lock_path_for_scope,
+    scope_for_path,
+)
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.district_plan import (
     DistrictPlanExtractReport,
     extract_nz_district_plan,
 )
 from axiom_corpus.corpus.document_sections import split_document_body
-from axiom_corpus.corpus.documents import extract_official_documents
+from axiom_corpus.corpus.documents import (
+    OfficialDocumentManifest,
+    extract_official_documents,
+    official_documents_run_id,
+)
 from axiom_corpus.corpus.ecfr import (
     build_ecfr_inventory,
     ecfr_run_id,
@@ -287,6 +295,7 @@ from axiom_corpus.corpus.supabase import (
     verify_release_coverage,
     write_supabase_rows_jsonl,
 )
+from axiom_corpus.corpus.text_loss_guard import SourceTextLossError
 from axiom_corpus.corpus.uk_legislation import (
     UKLegislationExtractReport,
     extract_uk_legislation_sections,
@@ -4950,17 +4959,31 @@ def _parse_cfr_section_ref(value: str) -> FederalRegisterCfrSectionRef:
 def _cmd_extract_official_documents(args: argparse.Namespace) -> int:
     store = CorpusArtifactStore(args.base)
     expression_date = date.fromisoformat(args.expression_date) if args.expression_date else None
-    report = extract_official_documents(
-        store,
-        manifest_path=args.manifest,
-        version=args.version,
-        source_as_of=args.source_as_of,
-        expression_date=expression_date,
-        only_source_id=args.only_source_id,
-        limit=args.limit,
-        progress_stream=sys.stderr,
-        measure_source=args.source_coverage,
-    )
+    if args.replay:
+        run_id = official_documents_run_id(
+            args.version, only_source_id=args.only_source_id, limit=args.limit
+        )
+        for source in OfficialDocumentManifest.load(args.manifest).documents:
+            lock = lock_path_for_scope((source.jurisdiction, source.document_class, run_id))
+            if not lock.is_file():
+                print(f"--replay is for signed scopes only: no {lock}", file=sys.stderr)
+                return 2
+    try:
+        report = extract_official_documents(
+            store,
+            manifest_path=args.manifest,
+            version=args.version,
+            source_as_of=args.source_as_of,
+            expression_date=expression_date,
+            only_source_id=args.only_source_id,
+            limit=args.limit,
+            progress_stream=sys.stderr,
+            measure_source=args.source_coverage,
+            refuse_text_loss=not args.replay,
+        )
+    except SourceTextLossError as exc:
+        print(exc, file=sys.stderr)
+        return 2
     print(
         json.dumps(
             {
@@ -4979,6 +5002,7 @@ def _cmd_extract_official_documents(args: argparse.Namespace) -> int:
                     if report.source_coverage is not None
                     else {}
                 ),
+                "text_loss": report.text_loss.to_mapping(),
                 "coverage_complete": report.coverage.complete,
                 "source_count": report.coverage.source_count,
                 "provision_count": report.coverage.provision_count,
@@ -7159,6 +7183,11 @@ def build_parser() -> argparse.ArgumentParser:
         "--source-coverage",
         action="store_true",
         help="Report source word retention in the JSON summary without changing artifacts or gates.",
+    )
+    extract_documents_cmd.add_argument(
+        "--replay",
+        action="store_true",
+        help="Rebuild a scope that is already signed: report lost passages, do not refuse them.",
     )
     extract_documents_cmd.set_defaults(func=_cmd_extract_official_documents)
 

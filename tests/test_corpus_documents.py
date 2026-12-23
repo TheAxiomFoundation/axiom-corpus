@@ -3266,6 +3266,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-05-27-nm-snap-regulations",
+        refuse_text_loss=False,
     )
 
     assert report.block_count == 2
@@ -3319,6 +3320,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-07-17-split-labels",
+        refuse_text_loss=False,
     )
 
     records = load_provisions(report.provisions_path)
@@ -3376,6 +3378,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-05-27-nh-he-w-700-snap-rules",
+        refuse_text_loss=False,
     )
 
     records = load_provisions(report.provisions_path)
@@ -3941,6 +3944,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-06-27-ma-tafdc-regulations",
+        refuse_text_loss=False,
     )
 
     assert report.block_count == 2
@@ -4077,6 +4081,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-05-12-idapa-35-01-01",
+        refuse_text_loss=False,
     )
 
     assert report.block_count == 3
@@ -4143,6 +4148,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-07-04-idapa-16-03-05",
+        refuse_text_loss=False,
     )
 
     assert report.block_count == 3
@@ -4220,6 +4226,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-05-12-capi",
+        refuse_text_loss=False,
     )
 
     assert report.block_count == 2
@@ -4820,6 +4827,7 @@ documents:
         store,
         manifest_path=manifest_path,
         version="2026-09-14-slug-test",
+        refuse_text_loss=False,
     )
 
     records = load_provisions(report.provisions_path)

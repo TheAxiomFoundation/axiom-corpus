@@ -6,6 +6,89 @@ found losses that the release content check
 ([release gate policy](release-gate-policy.md#content-check)) cannot see, and the
 measurements in the [content-check v2 run note](ingest-runs/2026-10-13-content-check-v2.md).
 
+## The check on every new ingest
+
+`extract-official-documents` compares each HTML, PDF and DOCX source with the rows made
+from it. The command writes no row and returns 2 when it finds one of these losses:
+
+- a **passage** of 8 words or more that no row of the source holds;
+- a **number** that no row of the source holds, for example one amount;
+- a **dropped line** that is not page furniture. A line pattern of the manifest may drop
+  a line only when that line repeats on 3 pages of the file (2 in a two-page file). The
+  10 pages before and after the extracted ones count too. Lines that differ only in their
+  digits, such as "Page 3 of 9", count as the same line when they stand at the same height
+  on the page. A line without letters can be an amount: it counts only when it is the same
+  text at the same height, or when one of its numbers counts the pages. Bare page numbers
+  can start again in each chapter. A Word file has no pages, so nothing in it is page
+  furniture.
+
+It also refuses a PDF that the manifest declares as `html`, `json` or another format: the
+reader of that format would take the bytes of the file for its text.
+
+The command prints each loss. There are two ways forward:
+
+1. Correct the extraction, for example make a line pattern narrower.
+2. Accept the loss in the manifest, on that document:
+
+   ```yaml
+   accepted_text_loss:
+     - starts_with: Click here to see this page in full context
+       words: 10
+       digest: 5f0c7a1be2d4
+       reason: Link text of the help viewer, not part of the policy.
+     - starts_with: Page
+       words: 2
+       times: 141
+       digest: 90b1d2c43e5f
+       reason: Page number of the printed manual; the DOCX file has no pages.
+   ```
+
+   `starts_with` is the opening of the lost text and `words` its number of missing words.
+   `times` is the number of losses that the entry covers (1 when absent), and `digest`
+   stands for their whole text. The command prints all four. For an entry that covers
+   several different lines, write any digest first: the error gives the right one. An
+   entry that covers other losses is an error, so an acceptance cannot outlive the text or
+   the reader that it was written for. The entry of a lost number does not say where the
+   number stands, so say it in the reason.
+
+The JSON summary has the result in `text_loss`: every accepted loss with its reason, and
+the sources that were not checked because their format records no region.
+
+`--replay` rebuilds a scope that is already signed. It reports the losses and does not
+refuse them. The command accepts it only when the exact scope it writes has a lock file;
+it does not compare the manifest or the sources with that lock. Five scripts that read
+retained files pass `refuse_text_loss=False`, and they do not print the losses. A test
+names them.
+
+A refused run changes nothing on disk, also not the sources of an earlier run. It keeps no
+copy of what it downloaded.
+
+The rules were tried on older scopes, read again on 2026-12-23. In a random sample of
+1,595 documents, 7% have a missing passage of 8 words or more and 2% a missing number.
+Of 30 documents drawn from those 7%, 3 lack text of the rule, 12 a section heading that
+stands directly above another heading, 1 an instruction of a form, and 14 navigation,
+contact details or an application cover form.
+Of 208 documents whose manifest drops lines, 71 drop a line that is not page furniture by
+this rule: all 22 Word files, and 49 PDFs, most of them with page headers that change from
+page to page. The third rule catches all 72 lines that
+a too wide pattern took from the Massachusetts SNAP rules (106 CMR 360 to 367).
+
+What the check does not see:
+
+- a missing passage of fewer than 8 words without a number of its own;
+- a missing number that the same source also prints in another place that has a row, or
+  that stands in the title of the document in the manifest;
+- a dropped line of the rule that repeats on 3 pages;
+- text that a selector, an anchor range, a page range or a start or stop pattern leaves
+  out of the region;
+- HTML nodes that the reader removes: `nav`, `header`, `footer`, `aside`, `button` and
+  similar elements, and those of `html_drop_selectors`;
+- the footnotes of a Word file, and a scanned PDF page that no OCR reads;
+- order, table columns and punctuation;
+- CSV, spreadsheet, legacy Word, plain text and JSON sources, except the HTML field of a
+  JSON source that is read as a page;
+- the state code adapters, which do not use this reader.
+
 ## Run the optional report
 
 Run the usual official document extraction with the additional flag below.
@@ -33,9 +116,9 @@ Word table runs are read together for comparison. A difference in word counts
 can reveal a split amount, but equal counts cannot prove correct order,
 punctuation, table associations or the accuracy of a publisher's own number.
 
-Only the optional diagnostic uses these figures. They do not change the CLI
-exit status, locked artifacts, signing or release gates. The thresholds below
-are proposals. The optional report does not trigger them.
+The optional report does not change the CLI exit status, locked artifacts, signing or
+release gates. The thresholds below are proposals. The check on every new ingest uses
+the same figures with its own limit.
 
 ## The gap
 

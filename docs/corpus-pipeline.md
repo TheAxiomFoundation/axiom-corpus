@@ -455,6 +455,9 @@ axiom-corpus-ingest extract-official-documents \
   --manifest manifests/us-co-snap-primary-policy.yaml
 ```
 
+The command stops when the rows lost a passage of a source. See
+[the check on every new ingest](source-coverage-check.md#the-check-on-every-new-ingest).
+
 ### PDF page filters
 
 The page filters `page_windows`, `start_page`, `end_page`,

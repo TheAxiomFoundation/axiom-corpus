@@ -328,6 +328,7 @@ def test_guidance_scope_replays_from_the_retained_captures(tmp_path):
         CorpusArtifactStore(base),
         manifest_path=replay_manifest,
         version=GUIDANCE_VERSION,
+        refuse_text_loss=False,
     )
     assert report.coverage.complete
 
