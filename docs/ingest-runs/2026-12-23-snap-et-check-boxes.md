@@ -25,7 +25,7 @@ Each new version is the old one followed by `-r2026-12-23-check-boxes`.
 
 - 47 plans are browser prints of the publisher's web form. Each box is one of two images: a
   rounded square, or a rounded square with a dark square in it. The first amendment of the
-  New Mexico plan uses the same two images at the same size.
+  New Mexico plan uses two images of the same shapes.
 - Arkansas and the original New Mexico plan draw an empty box with four lines and a marked box
   as a black square.
 - The "Outcome reporting measures" page of each plan has a table with a box in each of three
