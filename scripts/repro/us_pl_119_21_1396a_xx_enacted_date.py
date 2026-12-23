@@ -55,6 +55,7 @@ def build_scope(*, source_base: Path, base: Path) -> MetadataSuccessorReport:
         source_version=SOURCE_VERSION,
         version=VERSION,
         revise=rename_created_date,
+        lineage_in_rows=True,
     )
 
 

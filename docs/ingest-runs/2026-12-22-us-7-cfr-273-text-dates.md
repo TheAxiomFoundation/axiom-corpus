@@ -66,6 +66,9 @@ Both add `-r2026-12-22-text-dates` to their predecessor. Bodies, headings, citat
 paths, `expression_date` and `source_as_of` do not change. A release takes a
 successor in place of its predecessor, never both.
 
+The lineage is in the coverage report (`successor_of_version`), not in the rows: a new key
+in a row would refuse the signed units of each encoded rule that cites it.
+
 ## Checks
 
 - The dates were compared with eCFR's XML of the part on six days (2017-01-03 to

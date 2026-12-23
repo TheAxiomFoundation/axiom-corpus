@@ -466,6 +466,6 @@ def test_the_locked_successor_is_what_the_script_builds(
             after.expression_date,
         )
         added = (after.metadata or {}).keys() - (before.metadata or {}).keys()
-        assert added <= {FIELD, "successor_of_version", "successor_of_source_path"}
+        assert added <= {FIELD}
         dated += FIELD in added
     assert dated == report["revised_row_count"] > 0
