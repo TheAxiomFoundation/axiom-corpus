@@ -28,6 +28,17 @@ from axiom_corpus.corpus.state_adapters.hawaii import (
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PAGE_RE = re.compile(r"/HRS_(?P<padded>\d+[A-Z]?)-(?P<section>[^/]+)\.htm$")
 DASHES = str.maketrans(dict.fromkeys("\u2010\u2011\u2012\u2013\u2014", "-"))
+NUMBER = r"\d+[A-Z]?-\d+(?:\.\d+)*"
+# The number that a page prints above its heading, without blanks. One page can stand for
+# several repealed sections: "§§235-2, 235-2.1, and 235-2.2" or "§§346-18 to 346-19.5".
+ABOVE_HEADING_RE = re.compile(
+    rf"\[?\u00a7{{1,2}}(?P<first>{NUMBER})(?:(?:,and|,|and|to){NUMBER})*\]?$"
+)
+# The same section again, as it reads from a later date. The reader stores the first one.
+LATER_VERSION_RE = re.compile(
+    rf"\[?\u00a7(?P<number>{NUMBER})[^\[]*"
+    r"\[Sectioneffective[A-Z][a-z]+\d+,\d{4}\.Forsectioneffectiveuntil[A-Z][a-z]+\d+,\d{4},seeabove\.\]"
+)
 
 
 class _Printed(HTMLParser):
@@ -113,10 +124,15 @@ def _faults(section: HawaiiSection, page: _Printed) -> list[str]:
         if not printed:
             continue
         place = page.text.find(printed)
+        if kind == "heading":
+            # A part heading can print the same words: "Day Care Center--Repealed".
+            while place >= 0 and not _is_numbered(section, page, place):
+                place = page.text.find(printed, place + 1)
         while place >= 0 and any(taken[place : place + len(printed)]):
             place = page.text.find(printed, place + 1)
         if place < 0:
-            faults.append(f"{kind} not printed: {text[:120]!r}")
+            under = " under the section's number" if kind == "heading" else ""
+            faults.append(f"{kind} not printed{under}: {text[:120]!r}")
             continue
         taken[place : place + len(printed)] = [True] * len(printed)
         if kind == "heading":
@@ -128,20 +144,19 @@ def _faults(section: HawaiiSection, page: _Printed) -> list[str]:
     if start < 0:
         return faults
 
-    # The section's number stands right above the heading.
-    number = re.search(r"[\[\]\u00a7\d.,A-Z-]*$", page.text[:start].translate(DASHES))
+    number = ABOVE_HEADING_RE.search(page.text[:start].translate(DASHES))
     assert number is not None
-    if section.section not in re.sub(r"[\[\]]", "", number[0]):
-        faults.append(
-            f"another number above the heading: {page.text[max(0, start - 40) : start]!r}"
-        )
-    taken[number.start() : start] = [True] * (start - number.start())
+    # What stands above the number is about the chapter or its part. The reader leaves it out.
+    taken[:start] = [True] * start
 
     # The heading is the bold run that starts it, without its period and a subsection's mark.
     end = start
     while end < len(page.text) and page.bold[end]:
         end += 1
     run = re.sub(r"(?:\([0-9A-Za-z]+\))+$", "", page.text[start:end])
+    if number[0].count("[") > number[0].count("]"):
+        # The brackets hold the number and the heading: "[§383-110 Personnel security.]"
+        run = run.removesuffix("]")
     heading = "".join(section.heading.split())
     if run.rstrip(".") != heading.rstrip("."):
         faults.append(f"heading {heading!r}, in bold {run[:160]!r}")
@@ -153,9 +168,18 @@ def _faults(section: HawaiiSection, page: _Printed) -> list[str]:
     # Nothing else that the page prints is left out.
     for match in re.finditer("0+", "".join("01"[used] for used in taken)):
         left = page.text[match.start() : match.end()]
+        later = LATER_VERSION_RE.match(left.translate(DASHES))
+        if later is not None and later["number"] == section.section:
+            continue
         if re.search(r"\w", left):
             faults.append(f"not stored: {left[:160]!r}")
     return faults
+
+
+def _is_numbered(section: HawaiiSection, page: _Printed, place: int) -> bool:
+    """Whether the section's own number stands right above this place."""
+    number = ABOVE_HEADING_RE.search(page.text[:place].translate(DASHES))
+    return number is not None and number["first"] == section.section
 
 
 @pytest.mark.timeout(600)
