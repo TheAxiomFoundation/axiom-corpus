@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text.json",
+      "sha256": "4553886b2b0c78433b7d2d1b38add18ab649a8cdd9cdeab758bb80ab8d4124a5"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text.json",
+      "sha256": "bdb2c9a80ef9650790d9e3098a611add3bce5677eb121f3b4776d2baedbc8878"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text.jsonl",
+      "sha256": "eab292f8bd2fc61d58dacf829016352acf5d7da9d7b97347a2a38886b51ae476"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text/ecfr/title-42-part-435.xml",
+      "sha256": "177fc70138051526f4f36a58af13d894f3de5b7b2fb4d87839656441d3a31a07"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text/ecfr/title-42.structure.json",
+      "sha256": "5267c1e3dc3c5998bb3161c51ee77d881b757ef1004d5ef52e3aa1f009a582ed"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "aee6415c31293302bc0bc7cccbbef09131e57e34",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.ecfr_273_section_text_successors --key 42-435"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 168,
+    "missing_count": 0,
+    "provision_count": 168,
+    "source_count": 168
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-23T19:51:50.344067+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "PaLFDiGQYrxKukFdCE/enMrvuXaFtpTnANf1BsH2Qe7IZ/1Zi8gLWYtT+JiffdOWvbr98HYU5JbpEe8Ci6q3Dg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text"
+}
