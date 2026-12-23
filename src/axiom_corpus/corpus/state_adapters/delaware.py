@@ -18,6 +18,7 @@ from bs4.element import NavigableString, Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import citation_segment, variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.html_tables import html_table_lines
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -1154,8 +1155,13 @@ def _subchapter_link_from_anchor(
 def _section_body_and_references(section_tag: Tag, *, title: str) -> tuple[list[str], tuple[str, ...]]:
     body_lines: list[str] = []
     references: list[str] = []
-    for paragraph in section_tag.find_all("p", recursive=False):
+    for paragraph in section_tag.find_all(["p", "div"], recursive=False):
         if not isinstance(paragraph, Tag):
+            continue
+        if paragraph.name == "div":
+            if _is_code_table(paragraph):
+                for table in paragraph.find_all("table"):
+                    body_lines.extend(html_table_lines(table))
             continue
         text = _clean_text(paragraph.get_text(" ", strip=True))
         if not text:
@@ -1164,6 +1170,10 @@ def _section_body_and_references(section_tag: Tag, *, title: str) -> tuple[list[
         references.extend(_delaware_references(paragraph, current_title=title))
         references.extend(_delaware_text_references(text, current_title=title))
     return body_lines, tuple(dict.fromkeys(references))
+
+
+def _is_code_table(tag: Tag) -> bool:
+    return tag.name == "div" and "code-table" in (tag.get("class") or [])
 
 
 def _section_history(section_tag: Tag) -> tuple[str, ...]:
@@ -1188,7 +1198,7 @@ def _section_history(section_tag: Tag) -> tuple[str, ...]:
             if _looks_like_source_history(text):
                 history.append(text)
             continue
-        if child.name == "br":
+        if child.name == "br" or _is_code_table(child):
             continue
         text = _clean_text(child.get_text(" ", strip=True))
         if text:

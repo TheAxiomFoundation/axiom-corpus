@@ -23,6 +23,7 @@ from bs4.element import Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.html_tables import html_table_lines
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
@@ -929,13 +930,18 @@ def _parse_section_divs(
             if parsed_heading:
                 heading = parsed_heading
             if section_text:
-                body_parts.append(section_text)
+                body_parts.append(_clean_text(section_text))
             found_section = True
             continue
 
+        if _is_statute_table(div):
+            for table in div.find_all("table", recursive=False):
+                body_parts.extend(html_table_lines(table))
+            continue
         body_parts.append(text)
 
-    body = _join_paragraphs(body_parts)
+    # Each part is clean; joining it again would close up the empty table cells.
+    body = "\n".join(part for part in body_parts if part) or None
     history = tuple(part for part in (_join_paragraphs(history_parts),) if part)
     notes = tuple(part for part in (_join_paragraphs(note_parts),) if part)
     references_to = _extract_section_references(
@@ -1365,9 +1371,17 @@ def _section_content_divs(soup: BeautifulSoup) -> tuple[Tag, ...]:
             divs.append(div)
             continue
         style = str(div.get("style", ""))
-        if "Courier New" in style:
+        if "Courier New" in style or _is_statute_table(div):
             divs.append(div)
     return tuple(divs)
+
+
+def _is_statute_table(div: Tag) -> bool:
+    """A table stands in a div of its own, without the font of the paragraphs."""
+    return (
+        div.find("table", recursive=False) is not None
+        and div.find_parent("div", class_="pgbrk") is not None
+    )
 
 
 def _rendition_starts(divs: tuple[Tag, ...], *, section: str) -> tuple[tuple[int, ...], int]:

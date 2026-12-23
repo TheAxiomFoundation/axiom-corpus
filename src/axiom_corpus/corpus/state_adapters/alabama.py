@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import citation_segment, variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.html_tables import html_table_lines
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -873,14 +874,13 @@ def _content_text(content_html: str | None) -> str | None:
     if not content_html:
         return None
     soup = BeautifulSoup(content_html, "lxml")
-    paragraphs = [
-        _clean_text(paragraph)
-        for paragraph in soup.find_all("p")
-        if _clean_text(paragraph)
-    ]
-    if paragraphs:
-        return "\n".join(paragraphs)
-    text = _clean_text(soup)
+    lines: list[str] = []
+    for block in soup.find_all(["p", "table"]):
+        if block.name == "table":
+            lines.extend(html_table_lines(block, row="row", cells=("entry",)))
+        else:
+            lines.append(_clean_text(block))
+    text = "\n".join(line for line in lines if line) or _clean_text(soup)
     return text or None
 
 
