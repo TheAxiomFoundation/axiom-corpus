@@ -47,7 +47,8 @@ The November rows had these losses too, so a comparison with them could not show
   start of a paragraph has a row, and every section has a text or a status.
 - Texas: against the November rows, only `version` and `source_path` differ (2,132 rows), and the text of 204.042.
 - California: the text of all 1,120 UIC rows equals the text of the source file (spaces and cell marks ignored). The
-  same check passes for all active rows of the Labor, Welfare and Institutions, and Revenue and Taxation Codes.
+  same check passes for all active rows of the Labor, Welfare and Institutions, and Revenue and Taxation Codes. There
+  it also ignores the slash that the adapter puts into a fraction.
 - An independent reviewer compared every section of the four scopes with the sources by separate parsers.
 - The four scopes share no citation path with the 61 statute scopes for us, us-ca, us-sd and us-tx in the releases of
   2026-12-20, 2026-12-23 and 2026-12-24.
