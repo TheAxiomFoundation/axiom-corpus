@@ -635,12 +635,15 @@ def state_run_id(
     only_title: str | None = None,
     limit: int | None = None,
 ) -> str:
-    """Return a scoped state ingest run id."""
+    """Return a scoped state ingest run id.
+
+    A scope name has lower-case letters only, so a code such as "LA" is written "la".
+    """
     parts = [version]
     if jurisdiction:
         parts.append(jurisdiction)
     if only_title is not None:
-        parts.append(f"title-{_clean_title_token(only_title)}")
+        parts.append(f"title-{_clean_title_token(only_title).lower()}")
     if limit is not None:
         parts.append(f"limit-{limit}")
     return "-".join(parts)

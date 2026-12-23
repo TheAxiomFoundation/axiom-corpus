@@ -27,19 +27,19 @@ SOUTH_DAKOTA_STATUTES_BASE_URL = "https://sdlegislature.gov"
 SOUTH_DAKOTA_STATUTES_SOURCE_FORMAT = "south-dakota-statutes-json"
 SOUTH_DAKOTA_USER_AGENT = "axiom-corpus/0.1 (contact@axiom-foundation.org)"
 
-_SECTION_LABEL_RE = re.compile(
-    r"\b(?P<label>\d+[A-Z]?-\d+[A-Z]?-[0-9A-Z]+(?:\.[0-9A-Z]+)*)\b",
-    re.I,
-)
+# Some pages print a space inside a label: "61-5-26 .4".
+_LABEL = r"\d+[A-Z]?-\d+[A-Z]?-[0-9A-Z]+(?:\.[0-9A-Z]+|\s\.\d[0-9A-Z]*)*"
+_SECTION_LABEL_RE = re.compile(rf"\b(?P<label>{_LABEL})\b", re.I)
 _CHAPTER_LABEL_RE = re.compile(r"^(?P<title>\d+[A-Z]?)-(?P<chapter>\d+[A-Z]?)$", re.I)
-_BODY_HEADER_RE = re.compile(
-    r"^(?P<label>\d+[A-Z]?-\d+[A-Z]?-[0-9A-Z]+(?:\.[0-9A-Z]+)*)\s*\.\s*(?P<heading>.*)$",
-    re.I,
+# The period that ends a label is never followed by a digit. Without that rule
+# "61-6-1.2 , 61-6-1.3. Transferred" and "61-6-1.10 Transferred" both read as
+# section 61-6-1, and its text is lost.
+_LABELS = rf"(?P<label>{_LABEL})(?P<more>(?:\s*(?:,\s*and\b|,|and\b|to\b)\s*{_LABEL})*)"
+_BODY_HEADER_RE = re.compile(rf"^{_LABELS}\s*\.(?!\d)\s*(?P<heading>.*)$", re.I)
+_MORE_LABELS_RE = re.compile(
+    rf"(?P<separator>,\s*and\b|,|and\b|to\b)\s*(?P<label>{_LABEL})", re.I
 )
-_REPEATED_LABEL_RE = re.compile(
-    r"^(?P<label>\d+[A-Z]?-\d+[A-Z]?-[0-9A-Z]+(?:\.[0-9A-Z]+)*)\s*\.\s*",
-    re.I,
-)
+_REPEATED_LABEL_RE = re.compile(rf"^{_LABELS}\s*\.(?!\d)\s*", re.I)
 
 
 @dataclass(frozen=True)
@@ -137,6 +137,7 @@ class _SectionDraft:
     source_history: tuple[str, ...] = ()
     references_to: tuple[str, ...] = ()
     status: str | None = None
+    follows_in_group: bool = False
 
 
 @dataclass(frozen=True)
@@ -441,13 +442,17 @@ def extract_south_dakota_codified_laws(
             raw=chapter_payload,
             source=source,
         )
-        sections = parse_south_dakota_chapter_html(
-            _html_field(chapter_payload),
-            chapter_label=chapter_label,
-            source=source,
-            parent_citation_path=chapter.citation_path,
-            limit=limit_remaining,
-        )
+        sections: tuple[SouthDakotaSection, ...] = ()
+        try:
+            sections = parse_south_dakota_chapter_html(
+                _html_field(chapter_payload),
+                chapter_label=chapter_label,
+                source=source,
+                parent_citation_path=chapter.citation_path,
+                limit=limit_remaining,
+            )
+        except ValueError as exc:
+            chapter_error = chapter_error or str(exc)
         if chapter_error is None and not sections and not _empty_by_law(chapter.heading):
             chapter_error = "no sections listed"
         if chapter_error is not None:
@@ -560,8 +565,10 @@ def parse_south_dakota_chapter_html(
         parsed = _parse_toc_entry(text, chapter_label)
         if parsed is None:
             continue
-        label, heading = parsed
-        if label not in drafts:
+        labels, heading = parsed
+        for label in labels:
+            if label in drafts:
+                continue
             order.append(label)
             drafts[label] = _SectionDraft(
                 label=label,
@@ -571,10 +578,16 @@ def parse_south_dakota_chapter_html(
                 references_to=tuple(_extract_references(heading, self_label=label)),
             )
 
+    previous_label: str | None = None
     for parsed in _body_drafts(body_texts, chapter_label):
         existing = drafts.get(parsed.label)
         if existing is None:
-            order.append(parsed.label)
+            # The contents list names only the first section of a printed group,
+            # so the others follow it here.
+            if parsed.follows_in_group and previous_label is not None:
+                order.insert(order.index(previous_label) + 1, parsed.label)
+            else:
+                order.append(parsed.label)
             drafts[parsed.label] = _SectionDraft(
                 label=parsed.label,
                 heading=parsed.heading,
@@ -584,7 +597,7 @@ def parse_south_dakota_chapter_html(
                 references_to=parsed.references_to,
                 status=parsed.status,
             )
-        else:
+        elif existing.body is None or parsed.body is not None:
             drafts[parsed.label] = _SectionDraft(
                 label=parsed.label,
                 heading=parsed.heading or existing.heading,
@@ -592,11 +605,12 @@ def parse_south_dakota_chapter_html(
                 ordinal=existing.ordinal,
                 source_history=parsed.source_history,
                 references_to=parsed.references_to or existing.references_to,
-                status=parsed.status or existing.status,
+                status=parsed.status if parsed.body else parsed.status or existing.status,
             )
+        previous_label = parsed.label
 
     sections: list[SouthDakotaSection] = []
-    for label in order:
+    for ordinal, label in enumerate(order, start=1):
         if limit is not None and len(sections) >= limit:
             break
         draft = drafts[label]
@@ -606,7 +620,7 @@ def parse_south_dakota_chapter_html(
                 heading=draft.heading,
                 body=draft.body,
                 parent_citation_path=parent_citation_path,
-                ordinal=draft.ordinal,
+                ordinal=ordinal,
                 source_history=draft.source_history,
                 references_to=draft.references_to,
                 status=draft.status,
@@ -618,28 +632,28 @@ def parse_south_dakota_chapter_html(
 
 def _body_drafts(texts: list[str], chapter_label: str) -> tuple[_SectionDraft, ...]:
     drafts: list[_SectionDraft] = []
-    current_label: str | None = None
+    current_labels: tuple[str, ...] = ()
     current_heading: str | None = None
     current_lines: list[str] = []
 
     def flush() -> None:
-        nonlocal current_label, current_heading, current_lines
-        if current_label is None:
-            return
+        nonlocal current_labels, current_heading, current_lines
         body, source_history = _split_body_and_source_history(current_lines)
         text_for_refs = "\n".join([current_heading or "", body or ""])
-        drafts.append(
-            _SectionDraft(
-                label=current_label,
-                heading=current_heading,
-                body=body,
-                ordinal=len(drafts) + 1,
-                source_history=source_history,
-                references_to=tuple(_extract_references(text_for_refs, self_label=current_label)),
-                status=_status(current_heading, body),
+        for position, label in enumerate(current_labels):
+            drafts.append(
+                _SectionDraft(
+                    label=label,
+                    heading=current_heading,
+                    body=body,
+                    ordinal=len(drafts) + 1,
+                    source_history=source_history,
+                    references_to=tuple(_extract_references(text_for_refs, self_label=label)),
+                    status=_status(current_heading, body),
+                    follows_in_group=position > 0,
+                )
             )
-        )
-        current_label = None
+        current_labels = ()
         current_heading = None
         current_lines = []
 
@@ -647,9 +661,9 @@ def _body_drafts(texts: list[str], chapter_label: str) -> tuple[_SectionDraft, .
         parsed = _parse_body_header(text, chapter_label)
         if parsed is not None:
             flush()
-            current_label, current_heading = parsed
+            current_labels, current_heading = parsed
             continue
-        if current_label is not None:
+        if current_labels:
             current_lines.append(text)
     flush()
     return tuple(drafts)
@@ -780,15 +794,18 @@ def _body_start_index(texts: list[str], chapter_label: str) -> int | None:
     toc_labels: set[str] = set()
     for index, text in enumerate(texts):
         parsed = _parse_body_header(text, chapter_label)
-        if parsed is not None and parsed[0] in toc_labels:
+        if parsed is not None and parsed[0][0] in toc_labels:
             return index
         toc_entry = _parse_toc_entry(text, chapter_label)
         if toc_entry is not None:
-            toc_labels.add(toc_entry[0])
+            toc_labels.update(toc_entry[0])
     return None
 
 
-def _parse_toc_entry(text: str, chapter_label: str) -> tuple[str, str | None] | None:
+def _parse_toc_entry(
+    text: str, chapter_label: str
+) -> tuple[tuple[str, ...], str | None] | None:
+    """Read the sections that one contents entry names, and their heading."""
     if not text.startswith(chapter_label + "-"):
         return None
     match = _SECTION_LABEL_RE.match(text)
@@ -797,19 +814,42 @@ def _parse_toc_entry(text: str, chapter_label: str) -> tuple[str, str | None] | 
     label = _normalize_label(match.group("label"))
     if not label.startswith(chapter_label + "-"):
         return None
-    heading = _clean_heading(text[match.end() :])
-    return label, heading
+    rest = text[match.end() :]
+    repeated = _parse_body_header(rest.strip(), chapter_label)
+    if repeated is not None and repeated[0][0] == label:
+        return repeated
+    return (label,), _clean_heading(rest)
 
 
-def _parse_body_header(text: str, chapter_label: str) -> tuple[str, str | None] | None:
+def _parse_body_header(
+    text: str, chapter_label: str
+) -> tuple[tuple[str, ...], str | None] | None:
+    """Read the sections that one printed header names, and their heading."""
     match = _BODY_HEADER_RE.match(text)
     if match is None:
         return None
     label = _normalize_label(match.group("label"))
     if not label.startswith(chapter_label + "-"):
         return None
-    heading = _clean_heading(match.group("heading"))
-    return label, heading
+    labels = [label]
+    for more in _MORE_LABELS_RE.finditer(match.group("more")):
+        last = _normalize_label(more.group("label"))
+        between = _labels_between(labels[-1], last) if more.group("separator").lower() == "to" else ()
+        labels.extend(item for item in (*between, last) if item not in labels)
+    return tuple(labels), _clean_heading(match.group("heading"))
+
+
+def _labels_between(first: str, last: str) -> tuple[str, ...]:
+    """List the sections of a printed range that it does not print.
+
+    Only ranges that count up in the last number are read: 61-7-15 to 61-7-20,
+    61-5-20.3 to 61-5-20.7, and 61-5-26 to 61-5-26.4.
+    """
+    prefix, end = re.fullmatch(r"(.*?)(\d*)", last).groups()  # type: ignore[union-attr]
+    start = "0" if prefix == f"{first}." else first.removeprefix(prefix)
+    if not end or not start.isdigit() or int(end) <= int(start):
+        raise ValueError(f"cannot read the section range {first} to {last}")
+    return tuple(f"{prefix}{number}" for number in range(int(start) + 1, int(end)))
 
 
 def _clean_heading(value: str | None) -> str | None:
@@ -1074,7 +1114,13 @@ def _trim_raw(raw: dict[str, Any]) -> dict[str, Any]:
 
 
 def _status(heading: str | None, body: str | None) -> str | None:
-    text = f"{heading or ''}\n{body or ''}".lower()
+    """Name what the heading says of a section without text.
+
+    A section with text is in force, whatever words its text uses.
+    """
+    if body:
+        return None
+    text = (heading or "").lower()
     if "unconstitutional" in text:
         return "unconstitutional"
     if "transferred" in text:
@@ -1083,6 +1129,8 @@ def _status(heading: str | None, body: str | None) -> str | None:
         return "superseded"
     if "repealed" in text:
         return "repealed"
+    if "obsolete" in text:
+        return "obsolete"
     return None
 
 
@@ -1136,7 +1184,7 @@ def _is_chapter_label_for_title(label: str, title_label: str) -> bool:
 
 
 def _normalize_label(value: str) -> str:
-    return value.strip().strip(".").upper()
+    return re.sub(r"\s+", "", value).strip(".").upper()
 
 
 def _clean_whitespace(value: Any) -> str:

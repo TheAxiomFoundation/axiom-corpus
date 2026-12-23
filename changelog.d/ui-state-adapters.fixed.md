@@ -1,0 +1,1 @@
+Read South Dakota section numbers to their end: "61-6-1.10" or "61-6-1.2, 61-6-1.3. Transferred" no longer replaces the text of 61-6-1, and each section of a printed group gets its own row. A run of one state code, such as the Texas Labor Code or the California UIC, now writes a scope name in lower case, so it can be signed.

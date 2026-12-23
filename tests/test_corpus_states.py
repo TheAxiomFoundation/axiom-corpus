@@ -819,6 +819,25 @@ def test_extract_texas_tcas_writes_state_records(tmp_path):
     assert "Code Construction Act" in records[-1].body
 
 
+def test_extract_texas_tcas_names_the_scope_of_one_code_in_lower_case(tmp_path):
+    source_dir = tmp_path / "texas"
+    _write_texas_fixture(source_dir)
+
+    report = extract_texas_tcas(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-05-01",
+        source_dir=source_dir,
+        only_title="TX",
+    )
+
+    assert report.coverage.complete
+    assert report.section_count == 2
+    assert report.provisions_path.stem == "2026-05-01-us-tx-title-tx"
+    assert {record.version for record in load_provisions(report.provisions_path)} == {
+        "2026-05-01-us-tx-title-tx"
+    }
+
+
 def test_extract_ohio_revised_code_writes_state_records(tmp_path):
     source_dir = tmp_path / "ohio"
     _write_ohio_fixture(source_dir)
@@ -1191,6 +1210,8 @@ def test_extract_california_codes_bulk_writes_state_records(tmp_path):
     assert report.section_count == 1
     assert report.skipped_source_count == 1
     inventory = load_source_inventory(report.inventory_path)
+    # A lock refuses a scope name with upper-case letters.
+    assert report.provisions_path.stem == "2026-05-01-us-ca-title-rtc"
     records = load_provisions(report.provisions_path)
     assert [record.citation_path for record in records] == [
         "us-ca/statute/rtc",

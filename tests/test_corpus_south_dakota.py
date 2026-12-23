@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.state_adapters.south_dakota import (
@@ -133,3 +135,93 @@ def test_extract_south_dakota_codified_laws_from_source_dir(tmp_path):
     assert records[0].expression_date == "2026-04-16"
     assert records[3].metadata is not None
     assert records[3].metadata["status"] == "repealed"
+
+
+def _sections(*paragraphs: str, chapter: str = "61-6"):
+    html = "".join(f"<p>{paragraph}</p>" for paragraph in paragraphs)
+    parsed = parse_south_dakota_chapter_html(
+        html,
+        chapter_label=chapter,
+        source=SAMPLE_SOURCE,
+        parent_citation_path=f"us-sd/statute/title-61/chapter-{chapter}",
+    )
+    assert [section.ordinal for section in parsed] == list(range(1, len(parsed) + 1))
+    return {section.label: section for section in parsed}
+
+
+def test_a_decimal_section_does_not_replace_the_section_before_the_period():
+    sections = _sections(
+        "61-6-1 Requirements for benefits.",
+        "61-6-1.2 Transferred to \u00a7\u00a7 61-6-24 , 61-6-25 .",
+        "61-6-1.10 Transferred to \u00a7 61-6-13 .",
+        "61-6-2 Weekly amount.",
+        "61-6-1 . Requirements for benefits.",
+        "A person must register.",
+        "61-6-1.2 , 61-6-1.3. Transferred to \u00a7\u00a7 61-6-24 , 61-6-25 .",
+        "61-6-1.10 . Transferred to \u00a7 61-6-13 .",
+        "61-6-2 . Weekly amount.",
+        "The amount is one-half.",
+    )
+
+    assert list(sections) == ["61-6-1", "61-6-1.2", "61-6-1.3", "61-6-1.10", "61-6-2"]
+    assert sections["61-6-1"].body == "A person must register."
+    assert sections["61-6-1"].heading == "Requirements for benefits"
+    assert sections["61-6-1"].status is None
+    assert sections["61-6-1.3"].heading == sections["61-6-1.2"].heading
+    assert sections["61-6-1.3"].status == "transferred"
+    assert sections["61-6-2"].body == "The amount is one-half."
+
+
+@pytest.mark.parametrize(
+    ("printed", "labels"),
+    [
+        ("61-6-15 to 61-6-18", ["61-6-15", "61-6-16", "61-6-17", "61-6-18"]),
+        ("61-6-9.3 to 61-6-9.5", ["61-6-9.3", "61-6-9.4", "61-6-9.5"]),
+        ("61-6-26 to 61-6-26 .2", ["61-6-26", "61-6-26.1", "61-6-26.2"]),
+        ("61-6-18 , 61-6-18.1", ["61-6-18", "61-6-18.1"]),
+        ("61-6-3, 61-6-4, and 61-6-6", ["61-6-3", "61-6-4", "61-6-6"]),
+    ],
+)
+def test_a_printed_group_gives_one_row_for_each_section(printed, labels):
+    first = labels[0]
+    in_the_text = _sections(f"{first} Repealed.", f"{printed}. Repealed by SL 1979.")
+    only_in_the_contents = _sections(
+        "61-6-1 Benefits.",
+        f"{first} {printed}. Repealed by SL 1979.",
+        "61-6-1 . Benefits.",
+        "Text.",
+    )
+
+    assert list(in_the_text) == labels
+    assert list(only_in_the_contents) == ["61-6-1", *labels]
+    for sections in (in_the_text, only_in_the_contents):
+        assert {sections[label].status for label in labels} == {"repealed"}
+        assert {sections[label].heading for label in labels} == {"Repealed by SL 1979"}
+
+
+@pytest.mark.parametrize("printed", ["61-6-9 to 61-6-7", "61-6-9 to 61-6-9", "61-6-9 to 61-6-12.4"])
+def test_a_range_that_does_not_count_up_is_refused(printed):
+    with pytest.raises(ValueError, match="cannot read the section range"):
+        _sections("61-6-9 Repealed.", f"{printed}. Repealed.")
+
+
+def test_a_header_without_text_does_not_remove_text():
+    sections = _sections(
+        "61-6-1 Benefits.", "61-6-1 . Benefits.", "Text.", "61-6-1 . Repealed.", "61-6-2 . Next."
+    )
+
+    assert sections["61-6-1"].body == "Text."
+    assert sections["61-6-1"].status is None
+
+
+def test_a_section_with_text_has_no_status_from_the_words_in_it():
+    sections = _sections(
+        "61-6-1 Successor.",
+        "61-6-3 Temporary and obsolete.",
+        "61-6-1 . Successor.",
+        "Accounts are transferred. The old rule is repealed.",
+        "61-6-3 . Temporary and obsolete.",
+    )
+
+    assert sections["61-6-1"].status is None
+    assert sections["61-6-3"].status == "obsolete"
