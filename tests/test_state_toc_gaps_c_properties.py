@@ -6,8 +6,9 @@ it could read, logs one error per lost container, and reads complete exactly
 when nothing failed. Every gap points at a file the run wrote, with a matching
 hash: the parent listing when the run could not fetch the page, otherwise the
 page itself. A container empty by law stays complete. Indiana writes the same
-artifacts from a source directory as from the Code ZIP, and Oregon the same
-whether one worker or several discover its chapters. A run that writes no
+artifacts from a source directory as from the Code ZIP, Oregon the same
+whether one worker or several discover its chapters, and West Virginia the
+same whether one worker or several fetch its articles. A run that writes no
 provision at all still raises, as it did before.
 """
 
@@ -33,6 +34,11 @@ from axiom_corpus.corpus.state_adapters.indiana import (
 from axiom_corpus.corpus.state_adapters.oregon import (
     OREGON_ORS_SOURCE_FORMAT,
     extract_oregon_ors,
+)
+from axiom_corpus.corpus.state_adapters.west_virginia import (
+    WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT,
+    WEST_VIRGINIA_INDEX_SOURCE_FORMAT,
+    extract_west_virginia_code,
 )
 from tests.test_corpus_oregon import SAMPLE_OREGON_LANDING as OR_LANDING
 from tests.test_state_extraction_gaps import MAINTENANCE, _write_sources
@@ -460,3 +466,84 @@ def test_wrong_page_never_supplies_records(state, actual):
         store = CorpusArtifactStore(root / "corpus")
         report = extract(store, version=VERSION, source_dir=root / "source")
         _assert_gaps(store, report, expected={good, missing}, failed={missing: evidence})
+
+
+# --- West Virginia ----------------------------------------------------------
+
+# "no-bodies" is article JSON with no section body in it, which is not a
+# failure of the article. Its sections here are repealed, so each takes its
+# text from the code index.
+_WV_OUTCOMES = ["good", "no-bodies", "missing-file", "maintenance", "empty", "wrong-shape"]
+
+
+def _wv_section_heading(article: int, section: int, outcome: str) -> str:
+    text = "Repealed. Acts, 1982 Reg. Sess., Ch. 76." if outcome == "no-bodies" else f"Test section {section}."
+    return f"§2-{article}-{section}. {text}"
+
+
+def _wv_pages(articles: dict[int, tuple[str, int]]) -> dict[str, str]:
+    index = ['<h1><a href="https://code.wvlegislature.gov/2/">CHAPTER 2. TEST CHAPTER.</a></h1>']
+    pages: dict[str, str] = {}
+    for article, (outcome, sections) in articles.items():
+        index.append(
+            f'<h2><a href="https://code.wvlegislature.gov/2-{article}/">'
+            f"CHAPTER 2, ARTICLE {article}. TEST ARTICLE {article}.</a></h2>"
+        )
+        bodies = []
+        for section in range(1, sections + 1):
+            heading = _wv_section_heading(article, section, outcome)
+            index.append(
+                f'<h3><a href="https://code.wvlegislature.gov/2-{article}-{section}/">{heading}</a></h3>'
+            )
+            bodies.append(f"<h4>{heading}</h4><p>Every test applies.</p>")
+        article_page = f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/chapter-2/article-{article}.json"
+        if outcome == "good":
+            pages[article_page] = json.dumps({"html": "".join(bodies)})
+        elif outcome == "no-bodies":
+            pages[article_page] = json.dumps({"html": ""})
+        elif outcome in _UNUSABLE:
+            pages[article_page] = _UNUSABLE[outcome]
+    pages[f"{WEST_VIRGINIA_INDEX_SOURCE_FORMAT}/wvcodeentire.html"] = (
+        '<html><body><div id="wrapper">' + "".join(index) + "</div></body></html>"
+    )
+    return pages
+
+
+@_SETTINGS
+@given(
+    plan=st.lists(
+        st.tuples(st.sampled_from(_WV_OUTCOMES), st.integers(min_value=1, max_value=2)),
+        min_size=1,
+        max_size=4,
+    )
+)
+def test_west_virginia_article_failures_keep_coverage_incomplete(plan):
+    articles = dict(enumerate(plan, start=1))
+    expected = {"us-wv/statute/chapter-2"}
+    failed: dict[str, str] = {}
+    for article, (outcome, sections) in articles.items():
+        article_path = f"us-wv/statute/chapter-2/article-{article}"
+        expected.add(article_path)
+        if outcome in ("good", "no-bodies"):
+            expected |= {
+                f"us-wv/statute/2-{article}-{section}" for section in range(1, sections + 1)
+            }
+        elif outcome == "missing-file":
+            failed[article_path] = f"{WEST_VIRGINIA_INDEX_SOURCE_FORMAT}/wvcodeentire.html"
+        else:
+            failed[article_path] = (
+                f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/chapter-2/article-{article}.json"
+            )
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", _wv_pages(articles))
+        runs = []
+        for workers in (1, 3):
+            store = CorpusArtifactStore(root / f"corpus-{workers}")
+            report = extract_west_virginia_code(
+                store, version=VERSION, source_dir=root / "source", workers=workers
+            )
+            runs.append((store, report))
+        # Differential: parallel article fetching writes the same artifacts.
+        assert _artifacts(runs[0][1]) == _artifacts(runs[1][1])
+        _assert_gaps(*runs[0], expected=expected, failed=failed)
