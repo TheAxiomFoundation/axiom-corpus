@@ -455,6 +455,17 @@ axiom-corpus-ingest extract-official-documents \
   --manifest manifests/us-co-snap-primary-policy.yaml
 ```
 
+### Word formatting runs
+
+For DOCX sources with words or amounts split across formatting runs, set
+`docx_run_join: exact` under the document's `extraction` key. It applies to
+default, labeled and styled labeled sections. In exact mode the two runs
+`$6` and `3,024` yield `$63,024`. Paragraphs, tabs, positional tabs and
+line breaks still separate text. Nonbreaking hyphens are retained. Known
+Symbol and Wingdings codes become text. Unrecognized glyphs emit a warning
+and retain their font and code in a visible marker. The default `spaced`
+preserves existing table spacing and legacy character handling.
+
 ### PDF page filters
 
 The page filters `page_windows`, `start_page`, `end_page`,
