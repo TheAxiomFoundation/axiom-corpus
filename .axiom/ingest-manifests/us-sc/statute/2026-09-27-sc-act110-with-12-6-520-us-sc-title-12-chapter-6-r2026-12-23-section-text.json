@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6-r2026-12-23-section-text.json",
+      "sha256": "2d5303ab874491e60f3f66a6d383e7bb2ea473ed08139f4ea2cae467be0e0a4a"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6-r2026-12-23-section-text.json",
+      "sha256": "fd69c60004ac4ba0801a10d4c03b2d65b79a4d5869586c4374102b57b418d6aa"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6-r2026-12-23-section-text.jsonl",
+      "sha256": "51a51b1d8e0f5068a1c79ff43f38dd8d143dd2298d3f6af9fcb80a358a307c1b"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6-r2026-12-23-section-text/south-carolina-code-html/session-laws/2026-act-110-h4216.html",
+      "sha256": "9e3fbbd48551b138866bd5c54f1faadd6404d624ba350195459c0c65477e7493"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6-r2026-12-23-section-text/south-carolina-code-html/statmast.html",
+      "sha256": "56769cb0e5f8a761e8d86a5cbdb9e510f765efbe6b2bd4751c856016531b8dd2"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6-r2026-12-23-section-text/south-carolina-code-html/title-12/chapter-6.html",
+      "sha256": "ae31dbc10579d61076ca1b6a48a5a240eab85547ad42df8642e99affbf31909d"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6-r2026-12-23-section-text/south-carolina-code-html/title-12.html",
+      "sha256": "49f174cca902073591f2f1e16ed0fbd4336d5228d877fa800980793f5f053946"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "18f88555822ae1120626848fc6613973b87cd2eb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.hi_sc_section_text_successors --scope us-sc/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 159,
+    "missing_count": 0,
+    "provision_count": 159,
+    "source_count": 159
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T05:35:15.962095+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "52h8I67sAJSJnQdXoKA/vwFCoMtTk3utxwXwdbbCC9otT6WpsYbRnljhx5yO4OAvTeG3OGa3csyHncsOetNuAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6-r2026-12-23-section-text"
+}
