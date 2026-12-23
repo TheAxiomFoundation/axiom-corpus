@@ -772,3 +772,38 @@ def test_both_readers_have_one_finding_for_every_statement_of_chapter_51() -> No
     assert set(readings[0]) == set(readings[1]) == stated
     # The run note lists the eight differences.
     assert sum(readings[0][key] != readings[1][key] for key in stated) == 8
+
+
+class NewestText:
+    """The newest edition's own text of a section, by its digests in the history."""
+
+    def __init__(self, section: dict[str, Any]) -> None:
+        self.section = section["section"]
+        self._digests = {unit: spans[-1][1] for unit, spans in section["units"].items()}
+        self._credit = section["editions"][-1]["credit_sha256"]
+
+    def digests(self) -> dict[str, str]:
+        return self._digests
+
+    def credit_sha256(self) -> str:
+        return self._credit
+
+
+@pytest.mark.parametrize(("number", "amended"), [("2024", "e"), ("2035", "b")])
+def test_two_paragraphs_of_chapter_51_were_printed_before_the_law_of_2018(
+    number: str, amended: str
+) -> None:
+    history = json.loads((SOURCES / "title-7-chapter-51.json").read_text())
+    section = next(s for s in history["sections"] if s["section"] == number)
+
+    def date(unit: str) -> str:
+        current: Any = NewestText(section)
+        value = unchanged_since(history, current, unit, as_of="2026-06-26", reviews=review())
+        assert value is not None
+        return str(value["date"])
+
+    assert (date(amended), date(""), date("a")) == ("2019-01-14", "2019-01-14", "2018-01-12")
+    # The wrong day, if the entry on the amendment is not used.
+    for entry in section["editions"]:
+        entry["amended_units"] = []
+    assert (date(amended), date("")) == ("2018-01-12", "2018-01-12")
