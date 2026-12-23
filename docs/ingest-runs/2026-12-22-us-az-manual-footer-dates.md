@@ -8,7 +8,9 @@ Date: 2026-12-22. Branch `claude/az-manual-footer-dates`, cut from
 A page of the Arizona cash and nutrition assistance manual ends with "last revised
 10/27/2025 effective 09/02/2025", or with the revision date alone. Only the last
 block holds that line. A rule encoded from another block of the page did not see
-it and could start only on the capture day.
+it. In the two FAA5 scopes such a rule could start only on the capture day. The
+rows of the screener scope already had the revision date as `expression_date`; there
+the effective date is new as a field.
 
 ## What changes
 
@@ -57,7 +59,17 @@ in place of its predecessor, never both.
 
 ## Limits
 
-- The dates hold for the page. It does not say which blocks a revision changed, so
-  a block can be older than its page's date.
+- The dates hold for the page: they are the start of its latest change. The page does
+  not say which blocks that change touched, so a block can be older than its page's
+  date. In `faa5/na-eligibility-and-benefit-determination` (effective 2026-03-01) the
+  net income test reads the same in the version before March 2026. A rule that
+  starts on the page's date can start too late, not too early. A date that a block
+  prints for itself comes first.
+- Ten of the 19 pages without the line print a revision period at the top, for example
+  "REVISION 51 (01/01/23 – 12/31/23)": nine `faa5/ca-jobs-…` pages and
+  `faa4/na-resources`. A period is not a day, so they get no field.
+- `expression_date` can differ from the new effective date. It does not change here.
+  In the screener scope it is the revision date, so on `faa3/na-qualified-noncitizens`
+  it is earlier (2026-02-17) than the effective date (2026-03-01).
 - The medical expense (2026-04-06) and utility (2026-06-08) pages print no effective
   date. Their rows are not dated for January 2026.

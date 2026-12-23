@@ -67,11 +67,29 @@ def test_a_page_without_a_footer_gets_no_date() -> None:
         ("The form was last revised 04/06/2026",),
         ("The form was last revised in May. Prior Policy last revised 04/06/2026",),
         ("Prior Policy last revised 07/18/2026",),
+        ("The form was Last  Revised in May. Prior Policy last revised 04/06/2026",),
     ],
 )
 def test_any_other_form_or_place_is_refused(bodies: tuple[str, ...]) -> None:
     with pytest.raises(MetadataSuccessorError):
         build.footer_dates(_page(*bodies))
+
+
+def test_a_revision_on_the_capture_day_and_rows_in_any_order_are_read() -> None:
+    page = _page("Rule.", "Prior Policy last revised 07/17/2026")
+    expected = {PAGE: {"manual_revision_date": "2026-07-17"}}
+    assert build.footer_dates(page) == build.footer_dates(page[::-1]) == expected
+
+
+def test_a_row_that_has_a_date_already_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    source = build.SOURCE_VERSIONS[0]
+    rows = load_provisions(CORPUS / f"provisions/us-az/manual/{source}.jsonl")
+    key = next(iter(next(row.metadata for row in rows if row.metadata)))
+    monkeypatch.setattr(build, "REVISION_FIELD", key)
+    with pytest.raises(MetadataSuccessorError, match="is present"):
+        build.build_scope(source, source_base=CORPUS, base=tmp_path)
 
 
 def test_an_impossible_date_is_refused() -> None:

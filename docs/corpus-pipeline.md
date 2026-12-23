@@ -290,7 +290,9 @@ other's key.
 
 `metadata.manual_effective_date` and `metadata.manual_revision_date` are the dates a
 manual page states for itself, for example in its footer. They belong on every row
-of the page, not only on the block that prints them.
+of the page, not only on the block that prints them. They are the start of the page's
+latest change, so a block can be older; a date that a block prints for itself comes
+first.
 
 `--source-zip` takes the publisher's single-member release-point zip
 (`xml_usc42@119-103.zip`) instead of `--source-xml`. The zip is then retained
