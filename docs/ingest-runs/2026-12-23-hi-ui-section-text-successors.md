@@ -1,18 +1,21 @@
-# 2026-12-23: Hawaii chapters 235 and 383, South Carolina chapters 41-27 and 41-35
+# 2026-12-23: Hawaii chapters 235 and 383, South Carolina chapters 12-6, 41-27 and 41-35
 
 [The first note of the day](./2026-12-23-hi-sc-section-text-successors.md) left two scopes open,
 because most of their saved pages had not been fetched. This note covers them. Both are in
-`us-rulespec-2026-12-20-ui-hhapi`, the release that rulespec-us pins.
+`us-rulespec-2026-12-20-ui-hhapi`, the release that rulespec-us pins. A third scope, for S.C. Code
+chapter 12-6, corrects a status that the first note missed.
 
 ## Scopes
 
 | Predecessor | Rows | Changed |
 | --- | ---: | ---: |
 | `us-hi/statute/2026-07-16-pit-east-us-hi-volume-04-chapter-235-r2026-12-20-ui-hhapi-consolidated` | 292 | 138 |
-| `us-sc/statute/2026-12-20-ui-statute-sc-consolidated` | 113 | 2 |
+| `us-sc/statute/2026-12-20-ui-statute-sc-consolidated` | 113 | 3 |
+| `us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6` | 159 | 2 |
 
-Each successor has its predecessor's name with `-r2026-12-23-section-text` at the end. Both were
-built offline from the pages that the predecessors keep.
+The first two successors have their predecessor's name with `-r2026-12-23-section-text` at the end.
+The third ends with `-r2026-12-23-section-status`, because the first note already used the other name.
+All three were built offline from the pages that the predecessors keep.
 
 ## Hawaii: the first paragraph of a section
 
@@ -23,16 +26,24 @@ same paragraph was stored as law. It also put a blank wherever markup divides a 
 
 The successor has the printed text back:
 
-- 93 times ", and " in 65 sections, and in seven headings;
-- the session-law history out of the text of 92 sections and into their source history;
-- brackets in five sections, and dashes, section signs and blanks as the page shows them;
-- the same marks in the source notes of five sections;
+- 95 times ", and " in the text of 66 sections, and once in each of seven headings;
+- the session-law history out of the text of 89 sections and into their source history;
+- brackets in seven sections, such as those around "Section effective until March 31, 2027.";
+- a missing "and" or section sign in the source history of 235-2, 235-56 and 235-110.4;
+- the publisher's spacing in the source notes of 235-2.4, 235-12.5, 235-55.75 and 235-110.9;
 - the end of a heading where the page puts it: 235-105's heading goes on in a second bold run,
   "by responsible persons.", which was stored as law, and 383-73's text opened with the heading's
   period.
 
-A row may only regain what its page prints. The script compares the old and the new row without
-blanks and without those marks, and stops if a word differs.
+These counts include 383-36 and 383-38, measured against the version that stays (see below).
+
+The list of sections that a row refers to is read from its heading, text and notes, so it changes in
+74 rows. 71 of them lose section numbers that were read from the history. 235-20.5, 383-68 and
+383-122 gain one that their text names.
+
+A row may only regain what its page prints. The script compares the old and the new row line by line
+and stops at a loss: every word stays in its field, paragraph and place, and the new row has every
+"and", bracket and section sign that the old one had.
 
 ## Hawaii: rows that change in another way
 
@@ -43,18 +54,43 @@ blanks and without those marks, and stops if a word differs.
 | HRS 383-167 | repealed | in force. The section is about a repeal of federal law |
 | HRS 383-36 and 383-38 | two versions in one text | the version in force until March 31, 2027 |
 
+The script holds a hash of each of these rows, and of 235-105, as they come out. It stops if a page
+gives anything else.
+
 The pages of 383-36 and 383-38 print a second version below the first, for April 1, 2027 onward.
 The reader ends a section at the next section heading, so the later version is on the saved page and
 in no row. It needs a row of its own before April 1, 2027.
 
+383-38's cross reference and case note stand below the later version, so they leave the row with it:
+"Appeals and hearings, see chapter 91." and "Requirement concerning place of filing is jurisdictional.
+67 H. 39, 675 P.2d 777 (1984)." They belong in the later version's row.
+
 Every status now equals the publisher's contents pages for both chapters: 34 repealed sections in
-chapter 235, and three repealed and one renumbered in chapter 383. One section that the contents page
-lists as repealed, 235-57, has no saved page and no row. That was so before.
+chapter 235, and three repealed and one renumbered in chapter 383. Repealed sections that share a
+notice have one row, under the section that their page is filed under. So 235-57, which the contents
+page lists by itself, is covered by the row of 235-56, whose page prints "§§235-56, 235-56.5, and
+235-57 REPEALED." That was so before.
 
 ## South Carolina
 
-S.C. Code 41-27-760 and 41-35-760 are the last sections on their pages. Their stored text went on
-into the site's footer, and now ends with their history line. No other row changes.
+The South Carolina reader took the word "repealed" from the heading or the first three lines of a
+section's text, as the Hawaii reader once did. A status now comes from the heading, or from a text
+that is nothing but the notice. Two sections were stored as repealed, and their pages print law:
+
+| Section | What the page prints |
+| --- | --- |
+| S.C. Code 41-27-640 | The law text. It says what happens if a federal law "is repealed by an act of Congress". |
+| S.C. Code 12-6-515 | "Section repealed upon contingency. See, Editor's Note." and then the law text |
+
+2022 Act No. 228 repeals 12-6-515 from the first tax year in which 12-6-510(B) is "fully phased-in and
+the top marginal rate equals six percent". The row has no status now, because the page still prints the
+section. Whether that condition has been met is a question for whoever encodes it.
+
+S.C. Code 41-27-760, 41-35-760 and 12-6-5600 are the last sections on their pages. Their stored text
+went on into the site's footer, and now ends with their history line. No other row changes.
+
+**Don't select** the first note's successor for chapter 12-6, whose name ends with `-section-text`. It
+has the right text for 12-6-5600 and the wrong status for 12-6-515. No release selects it.
 
 ## The two Hawaii successors of the first note
 
@@ -82,6 +118,7 @@ python -m scripts.repro.hi_sc_section_text_successors --scope us-sc/<predecessor
 
 ## Checks
 
-`tests/test_hi_sc_section_text_successors.py` compares every old and new row. It also finds every
-stored heading, line of text, history line and note on the saved page, in order and character for
-character apart from runs of blanks, with an HTML reader of its own.
+`tests/test_hi_sc_section_text_successors.py` compares every old and new row, field by field, and tries
+the script's comparison on rows that lose or move something. It also finds every stored heading, line
+of text, history line and note on the saved page, in order and character for character apart from runs
+of blanks, with an HTML reader of its own.

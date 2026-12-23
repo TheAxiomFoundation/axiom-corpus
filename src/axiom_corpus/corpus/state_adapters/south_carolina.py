@@ -1682,12 +1682,21 @@ def _footer_noise(line: str) -> bool:
 
 
 def _status(heading: str | None, body_lines: list[str]) -> str | None:
-    joined = " ".join(part for part in [heading or "", *body_lines[:3]] if part).lower()
-    if "repealed" in joined:
-        return "repealed"
-    if "reserved" in joined:
-        return "reserved"
-    return None
+    """Read a section's status from its heading, or from a text that is only a notice.
+
+    The law can mention the repeal of another law, or one of its own that is still to come.
+    """
+    law = list(takewhile(lambda line: not _is_history(line), body_lines))
+    label = _CHAPTER_LABEL_RE.search(heading or "")
+    if label is None and len(law) == 1:
+        label, law = _CHAPTER_LABEL_RE.match(law[0]), []
+    if label is None:
+        return None
+    # A section with a date or an act in its label can be in force until then.
+    if law and (label["terms"] or label["plain_terms"] or "").strip(" ."):
+        return None
+    status = str(label["bracketed"] or label["plain"]).lower()
+    return status if status in ("repealed", "reserved") else None
 
 
 def _clean_heading(value: str | None) -> str | None:

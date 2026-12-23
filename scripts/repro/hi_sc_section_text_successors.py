@@ -7,14 +7,15 @@ Run from the repository root. The script fetches the locked predecessors first:
 
 Without ``--scope`` it builds every scope in ``SCOPES``.
 
-The stored rows were read before three changes to the readers: a Hawaii section takes its
-status from its own heading or notice alone, its heading and first paragraph are the
-printed ones, and a section's text ends where the next heading or the site's footer
-starts. The script reads each predecessor's saved pages again with today's readers. A row
-may differ only in the fields ``SCOPES`` declares for it, and every declared field must
-differ. A Hawaii row may also regain what its page prints: the same words in the same
-order, apart from the marks that the older reader changed or dropped. Anything else stops
-the build.
+The stored rows were read before three changes to the readers: a section takes its status
+from its own heading or notice alone, a Hawaii section's heading and first paragraph are
+the printed ones, and a section's text ends where the next heading or the site's footer
+starts. The script reads each predecessor's saved pages again with today's readers.
+
+``SCOPES`` declares each row that changes, with the fields that differ and a hash of the
+result. Any other Hawaii row may only regain what the older reader dropped or changed:
+every word stays, in its field, paragraph and place. Session-law history alone moves, from
+the end of the first paragraph into the source history. Anything else stops the build.
 
 A successor keeps its predecessor's rows, their order and the path of each source file
 below the scope. Only the scope's version, and the ids made from it, change with it. The
@@ -40,7 +41,7 @@ from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from axiom_corpus.corpus.state_adapters.hawaii import (
-    _normalize_section_heading_candidate,
+    _extract_references,
     extract_hawaii_revised_statutes,
 )
 from axiom_corpus.corpus.state_adapters.south_carolina import extract_south_carolina_code
@@ -105,17 +106,28 @@ READERS: dict[str, tuple[Reader, dict[str, Any]]] = {
 
 
 @dataclass(frozen=True)
+class Change:
+    """How one row changes."""
+
+    # The fields that differ. "metadata.status" is one metadata key.
+    fields: frozenset[str]
+    # The hash of what the page gives today, from ``result_digest``.
+    result: str
+
+
+@dataclass(frozen=True)
 class Scope:
     """What a stored scope was made from, and what may change in it."""
 
     # The scopes whose pages it holds, each in a folder of its own if there are several.
     pages: tuple[str, ...]
-    # The fields that change, by citation path. "metadata.status" is one metadata key.
-    changes: Mapping[str, frozenset[str]]
+    # The rows that change, by citation path.
+    changes: Mapping[str, Change]
     # Sections that the pages give and the scope leaves out.
     left_out: frozenset[str] = field(default_factory=frozenset)
     # Whether other rows may regain the words and marks that their pages print.
     printed: bool = False
+    revision: str = REVISION
 
 
 _STATUS = frozenset({"metadata.status"})
@@ -124,12 +136,19 @@ _BODY = frozenset({"body"})
 _HI_235_CHANGES = {
     # The heading is in two bold runs. The second one, "by responsible persons.", opened the text.
     # The history note closed it, so the list of references had two sections from that note.
-    "us-hi/statute/235-105": frozenset(
-        {"heading", "body", "metadata.references_to", "metadata.source_history"}
+    "us-hi/statute/235-105": Change(
+        frozenset({"heading", "body", "metadata.references_to", "metadata.source_history"}),
+        "2a54de2a3454637e49dee823fef287d79b45395f0f978e70b520eb98c0ab5c02",
     ),
-    "us-hi/statute/235-4": _STATUS,
-    "us-hi/statute/235-110.91": _STATUS,
-    "us-hi/statute/235-110.93": _STATUS,
+    "us-hi/statute/235-4": Change(
+        _STATUS | {"heading"}, "1b7049567ec4715222d23e12351f61852b03589d6c73ac73e781486129bf8fc1"
+    ),
+    "us-hi/statute/235-110.91": Change(
+        _STATUS | _BODY, "cf416336a19ca878c116acf3bca231ab0fe2f378f6cf9638a39769f39c06f7aa"
+    ),
+    "us-hi/statute/235-110.93": Change(
+        _STATUS, "2c9df812e896e0b906db992750fea997ef1dd4391ae75646e423800b7a664108"
+    ),
 }
 # us-hi/statute/2026-07-13-recovery holds these four, and releases select both scopes.
 _HI_235_LEFT_OUT = frozenset(
@@ -139,12 +158,22 @@ _HI_235_LEFT_OUT = frozenset(
 # Stored as one text; the reader now ends a section at the next heading.
 _TWO_VERSIONS = frozenset({"body", "metadata.references_to", "metadata.source_history"})
 _HI_383_CHANGES = {
-    "us-hi/statute/383-36": _TWO_VERSIONS,
-    "us-hi/statute/383-38": _TWO_VERSIONS | {"heading", "metadata.source_notes"},
-    # In force. One page says that the section was renumbered from another, and the other
-    # speaks of a repeal of federal law.
-    "us-hi/statute/383-127": _STATUS,
-    "us-hi/statute/383-167": _STATUS,
+    "us-hi/statute/383-36": Change(
+        _TWO_VERSIONS, "dee9fedf65ecb916a4b8d7aa865a7484653b62234b0cc8a0d867ee616e077139"
+    ),
+    # Its cross reference and case note stand below the later version, so they go with it.
+    "us-hi/statute/383-38": Change(
+        _TWO_VERSIONS | {"heading", "metadata.source_notes"},
+        "846745e8969cc5c56adef1f8459d421bf84ce3043e27d4b4aa8a7bf7431477e0",
+    ),
+    # In force. One page says "Section renumbered by revisor pursuant to §23G-15.", and the
+    # other speaks of a repeal of federal law.
+    "us-hi/statute/383-127": Change(
+        _STATUS | _BODY, "26c6c8f116ad8a2d29dd4049e955ee4fd13c4d02d829a650d4acf13f2bd57777"
+    ),
+    "us-hi/statute/383-167": Change(
+        _STATUS | _BODY, "fc27c90790a675d347d1bf4ac7fbf67e4683e196e7826b0fbb8fbf97c303f805"
+    ),
 }
 # The successors for chapter 235, alone and with chapter 346, were built at 3ef7acae0, before
 # the reader kept the printed text. No release selects those two, and they can't be built here.
@@ -152,18 +181,45 @@ SCOPES: dict[tuple[str, str], Scope] = {
     ("us-hi", f"{HI_235}-r2026-12-20-ui-hhapi-consolidated"): Scope(
         (HI_235, HI_383), {**_HI_235_CHANGES, **_HI_383_CHANGES}, _HI_235_LEFT_OUT, printed=True
     ),
-    # Each is the last section on its page. Its stored text went on into the site's footer.
-    ("us-sc", SC_12_6): Scope((SC_12_6,), {"us-sc/statute/12-6-5600": _BODY}),
-    ("us-sc", SC_59_2): Scope((SC_59_2,), {"us-sc/statute/59-2-160": _BODY}),
+    # A text that changes is the last on its page. It went on into the site's footer.
+    ("us-sc", SC_12_6): Scope(
+        (SC_12_6,),
+        {
+            # The page prints the law, and says that a condition will repeal it.
+            "us-sc/statute/12-6-515": Change(
+                _STATUS, "de1a15bde50c002f65b38eff4c0d80de7278206c86080383934c61cf76bf0167"
+            ),
+            "us-sc/statute/12-6-5600": Change(
+                _BODY, "e648a9276f60f732a8831d6a523555f8b392d75cee2d89d3d47556a95dc92aaf"
+            ),
+        },
+        # The successor with the usual revision has the wrong status. Don't select it.
+        revision="r2026-12-23-section-status",
+    ),
+    ("us-sc", SC_59_2): Scope(
+        (SC_59_2,),
+        {
+            "us-sc/statute/59-2-160": Change(
+                _BODY, "ad0a5232ea4ed4bed65942b2907bf53bd38268e30bae7d37d0afebaf8c9fc239"
+            )
+        },
+    ),
     ("us-sc", "2026-12-20-ui-statute-sc-consolidated"): Scope(
         (SC_41_27, SC_41_35),
-        {"us-sc/statute/41-27-760": _BODY, "us-sc/statute/41-35-760": _BODY},
+        {
+            # In force. It speaks of a repeal of federal law.
+            "us-sc/statute/41-27-640": Change(
+                _STATUS, "9f58c8a8f90d5db59d3f2535fbe21a80cf7b7a86f0c908f798fbfa46060108e2"
+            ),
+            "us-sc/statute/41-27-760": Change(
+                _BODY, "af881a12d8f118cf3852ccd57eaae0d15a95cf7fcb95463c872ef16ddb539709"
+            ),
+            "us-sc/statute/41-35-760": Change(
+                _BODY, "c558e88da5554bda28c51c05ef1ad3fb3f853ecf6a1b651c030a96cee855b1ae"
+            ),
+        },
     ),
 }
-
-
-def successor_version(version: str) -> str:
-    return f"{version}-{REVISION}"
 
 
 def _require(condition: bool, message: str) -> None:
@@ -294,6 +350,7 @@ def _undeclared(
     }
 
 
+# The fields that a Hawaii row takes from its page's text.
 _PRINTED = frozenset(
     {
         "heading",
@@ -305,29 +362,75 @@ _PRINTED = frozenset(
 )
 
 
-def _comparable(row: Mapping[str, Any]) -> str:
-    """A row's words, without the marks that the older reader changed."""
+def result_digest(row: Mapping[str, Any]) -> str:
+    """A hash of a row's heading, text and metadata."""
+    result = [row.get("heading"), row.get("body"), row.get("metadata")]
+    return hashlib.sha256(json.dumps(result, sort_keys=True).encode()).hexdigest()
+
+
+# A line in pieces: each mark that the older reader could change, and everything else.
+_PIECE_RE = re.compile(
+    r"(?P<joint>, and )|(?P<signs>\u00a7\u00a7)|(?P<opened>\[)|(?P<closed>\])"
+    r"|(?P<dash>[\u2010-\u2015\u2212])|(?P<apart>(?<=\d)\s+(?=\d))|(?P<blank>\s+)|\d+|."
+)
+# What it could make of each: no "and" after a comma, no bracket, one section sign, a hyphen
+# for a dash. A blank inside "1 1/2" has to stay.
+_OLDER_FORMS = {
+    "joint": r",\s*(?:and)?",
+    "signs": r"\u00a7\s*\u00a7?",
+    "opened": r"\[?",
+    "closed": r"\]?",
+    "dash": "(?:-|{})",
+    "apart": r"\s",
+    "blank": "",
+}
+
+
+def _can_come_from(stored: str, printed: str) -> bool:
+    """Whether the older reader could make the stored line from the printed one.
+
+    It also put a blank wherever the page's markup divides a line.
+    """
+    pattern = "".join(
+        _OLDER_FORMS.get(piece.lastgroup or "", "{}").format(re.escape(piece[0])) + r"\s*"
+        for piece in _PIECE_RE.finditer(printed)
+    )
+    return stored == printed or re.fullmatch(pattern, stored) is not None
+
+
+def _printed_parts(row: Mapping[str, Any]) -> tuple[str, list[str], list[str], list[str]]:
+    """A row's heading, paragraphs, history and notes."""
     metadata = row.get("metadata") or {}
-    lists = (metadata.get("source_history") or [], metadata.get("source_notes") or [])
-    # A heading's period stood at the start of the text where it is outside the bold type.
-    body = re.sub(r"^\.\s", "", row.get("body") or "")
-    parts = (row.get("heading"), body, *lists[0], *lists[1])
-    # The older reader also put a blank wherever the page's markup divides a line.
-    return re.sub(r"\s", "", _normalize_section_heading_candidate(" ".join(filter(None, parts))))
+    history, notes = (list(metadata.get(f"source_{key}") or []) for key in ("history", "notes"))
+    return row.get("heading") or "", (row.get("body") or "").splitlines(), history, notes
 
 
-def with_printed_text(
-    stored: Mapping[str, Mapping[str, Any]],
-    again: Mapping[str, Mapping[str, Any]],
-    declared: Mapping[str, frozenset[str]],
-) -> dict[str, frozenset[str]]:
-    """The declared changes, and those of rows that only regain what their page prints."""
-    changes = dict(declared)
-    for path, row in stored.items():
-        others = differences(row, again[path]) - declared.get(path, frozenset())
-        if others and others <= _PRINTED and _comparable(row) == _comparable(again[path]):
-            changes[path] = declared.get(path, frozenset()) | others
-    return changes
+def only_regains(stored: Mapping[str, Any], again: Mapping[str, Any]) -> bool:
+    """Whether a Hawaii row only gets back what the older reader took from its page."""
+    heading, body, history, notes = _printed_parts(stored)
+    new_heading, new_body, new_history, new_notes = _printed_parts(again)
+    text = "\n".join([new_heading, again.get("body") or "", *new_notes])
+    if list((again.get("metadata") or {}).get("references_to") or []) != _extract_references(text):
+        return False
+    # History that closed the first paragraph was stored as law.
+    moved = new_history[: max(0, len(new_history) - len(history))]
+    if moved:
+        if not new_body or not all(re.fullmatch(r"\[L [^\[\]]+\]\.?", line) for line in moved):
+            return False
+        new_body = [" ".join([new_body[0], *moved]), *new_body[1:]]
+        new_history = new_history[len(moved) :]
+    if body:
+        # A heading's period opened the text where it stands outside the bold type.
+        body = [re.sub(r"^\.\s", "", body[0]), *body[1:]]
+    return all(
+        len(old) == len(new) and all(_can_come_from(*lines) for lines in zip(old, new, strict=True))
+        for old, new in (
+            ([heading], [new_heading]),
+            (body, new_body),
+            (history, new_history),
+            (notes, new_notes),
+        )
+    )
 
 
 def _moved_id(stored: str, path: str, old: str, new: str) -> str:
@@ -363,7 +466,7 @@ def build(
 ) -> dict[str, Any]:
     """Write one successor scope and return its report."""
     scope = SCOPES[jurisdiction, version]
-    new = successor_version(version)
+    new = f"{version}-{scope.revision}"
     store = CorpusArtifactStore(base)
     provisions = store.provisions_path(jurisdiction, "statute", new)
     inventory = store.inventory_path(jurisdiction, "statute", new)
@@ -391,9 +494,25 @@ def build(
         set(again) - set(by_path) == scope.left_out and set(by_path) <= set(again),
         f"the saved pages give other rows: {sorted(set(again) ^ set(by_path) ^ scope.left_out)}",
     )
-    changes = with_printed_text(by_path, again, scope.changes) if scope.printed else scope.changes
+    _require(set(scope.changes) <= set(by_path), "a declared row isn't in the scope")
+    changes = {path: change.fields for path, change in scope.changes.items()}
+    if scope.printed:
+        changes |= {
+            path: found
+            for path, row in by_path.items()
+            if path not in changes
+            and (found := differences(row, again[path])) <= _PRINTED
+            and found
+            and only_regains(row, again[path])
+        }
     undeclared = _undeclared(by_path, again, changes)
     _require(not undeclared, f"rows differ from what is declared: {undeclared}")
+    others = {
+        path: found
+        for path, change in scope.changes.items()
+        if (found := result_digest(again[path])) != change.result
+    }
+    _require(not others, f"declared rows have another result: {others}")
     undeclared = _undeclared(
         items_by_path,
         items_again,

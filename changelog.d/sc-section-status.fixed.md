@@ -1,0 +1,1 @@
+The South Carolina reader takes a section's status from its heading, or from a text that is nothing but a notice. A section in force that mentions a repeal, such as S.C. Code 41-27-640, is no longer marked repealed.

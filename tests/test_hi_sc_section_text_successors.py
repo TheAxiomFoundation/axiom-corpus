@@ -22,6 +22,7 @@ CORPUS = ROOT / "data/corpus"
 
 # Literal, so a change to the script's constants cannot also change what is checked.
 SUFFIX = "-r2026-12-23-section-text"
+STATUS_SUFFIX = "-r2026-12-23-section-status"
 HI_235_383 = "2026-07-16-pit-east-us-hi-volume-04-chapter-235-r2026-12-20-ui-hhapi-consolidated"
 SC_12_6 = "2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6"
 SC_59_2 = "2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2"
@@ -42,7 +43,18 @@ IN_FORCE = {
     "383-167": "repealed",
 }
 # Stored with the version that starts on April 1, 2027 below the one in force until then.
-TWO_VERSIONS = ("383-36", "383-38")
+# The history of the one in force.
+TWO_VERSIONS = {
+    "383-36": (
+        "[L 1941, c 304, \u00a71, pt of subs 18; RL 1945, \u00a74237; am L 1953, c 22, \u00a71(5); "
+        "RL 1955, \u00a793-35; HRS \u00a7383-36; gen ch 1985]"
+    ),
+    "383-38": (
+        "[L 1941, c 304, \u00a71, pt of subs 18; RL 1945, \u00a74239; RL 1955, \u00a793-37; "
+        "am L 1965, c 96, \u00a769; HRS \u00a7383-38; am L 1971, c 179, \u00a71; am L 1977, c 48, \u00a71; "
+        "gen ch 1985; am L 1997, c 22, \u00a71; am L 2002, c 3, \u00a71; am L 2013, c 15, \u00a71]"
+    ),
+}
 
 
 def _rows(jurisdiction: str, version: str) -> list[dict[str, Any]]:
@@ -57,10 +69,15 @@ def _items(jurisdiction: str, version: str) -> list[dict[str, Any]]:
 
 
 def _in_old_scope(
-    value: dict[str, Any], jurisdiction: str, old: str, *, inventory: bool = False
+    value: dict[str, Any],
+    jurisdiction: str,
+    old: str,
+    *,
+    suffix: str = SUFFIX,
+    inventory: bool = False,
 ) -> dict[str, Any]:
     """The successor's row or inventory item as the old scope would hold it."""
-    new = old + SUFFIX
+    new = old + suffix
     prefixes = [f"sources/{jurisdiction}/statute/{version}/" for version in (new, old)]
     assert value["source_path"].startswith(prefixes[0])
     metadata = {
@@ -79,8 +96,11 @@ def _in_old_scope(
     return {**back, "version": old}
 
 
-def _corrected_south_carolina(row: dict[str, Any]) -> dict[str, Any]:
+def _corrected_south_carolina(row: dict[str, Any], in_force: str | None) -> dict[str, Any]:
     section = row["citation_path"].removeprefix("us-sc/statute/")
+    if section == in_force:
+        assert row["metadata"]["status"] == "repealed"
+        return {**row, "metadata": {k: v for k, v in row["metadata"].items() if k != "status"}}
     if section not in ("12-6-5600", "59-2-160", "41-27-760", "41-35-760"):
         return row
     assert row["body"].count(FOOTER) == 1
@@ -88,21 +108,50 @@ def _corrected_south_carolina(row: dict[str, Any]) -> dict[str, Any]:
 
 
 @pytest.mark.parametrize(
-    ("old", "count", "changed"), [(SC_12_6, 159, 1), (SC_59_2, 19, 1), (SC_41, 113, 2)]
+    ("old", "suffix", "in_force", "count", "changed"),
+    [
+        (SC_12_6, SUFFIX, None, 159, 1),
+        # This page prints the law, and says that a condition will repeal it.
+        (SC_12_6, STATUS_SUFFIX, "12-6-515", 159, 2),
+        (SC_59_2, SUFFIX, None, 19, 1),
+        # This one speaks of a repeal of federal law.
+        (SC_41, SUFFIX, "41-27-640", 113, 3),
+    ],
 )
-def test_only_the_wrong_south_carolina_rows_change(old: str, count: int, changed: int) -> None:
-    jurisdiction, correct = "us-sc", _corrected_south_carolina
+def test_only_the_wrong_south_carolina_rows_change(
+    old: str, suffix: str, in_force: str | None, count: int, changed: int
+) -> None:
+    jurisdiction = "us-sc"
     before = _rows(jurisdiction, old)
-    after = [_in_old_scope(row, jurisdiction, old) for row in _rows(jurisdiction, old + SUFFIX)]
-    assert after == [correct(row) for row in before]
+    after = [
+        _in_old_scope(row, jurisdiction, old, suffix=suffix)
+        for row in _rows(jurisdiction, old + suffix)
+    ]
+    correct = [_corrected_south_carolina(row, in_force) for row in before]
+    assert after == correct
     assert len(after) == count
     assert sum(a != b for a, b in zip(after, before, strict=True)) == changed
 
-    items = _items(jurisdiction, old + SUFFIX)
-    assert [_in_old_scope(item, jurisdiction, old, inventory=True) for item in items] == [
-        {**item, "metadata": correct({**row, **item})["metadata"]}
-        for item, row in zip(_items(jurisdiction, old), before, strict=True)
+    items = _items(jurisdiction, old + suffix)
+    assert [
+        _in_old_scope(item, jurisdiction, old, suffix=suffix, inventory=True) for item in items
+    ] == [
+        {**item, "metadata": row["metadata"]}
+        for item, row in zip(_items(jurisdiction, old), correct, strict=True)
     ]
+
+
+def test_every_repealed_south_carolina_section_says_so_itself() -> None:
+    marked = {
+        row["citation_path"]: row["heading"]
+        for version in (SC_12_6 + STATUS_SUFFIX, SC_59_2 + SUFFIX, SC_41 + SUFFIX)
+        for row in _rows("us-sc", version)
+        if row["metadata"].get("status")
+    }
+    assert marked == dict.fromkeys(
+        (f"us-sc/statute/{section}" for section in ("12-6-3530", "12-6-3770", "12-6-3775")),
+        "Repealed",
+    )
 
 
 def _hawaii() -> list[tuple[str, dict[str, Any], dict[str, Any]]]:
@@ -115,53 +164,62 @@ def _hawaii() -> list[tuple[str, dict[str, Any], dict[str, Any]]]:
     return list(zip(paths, before, after, strict=True))
 
 
-def _parts(row: dict[str, Any]) -> list[list[str]]:
-    """Everything that a row takes from its page: heading and body, history, notes."""
+def _parts(row: dict[str, Any]) -> tuple[str, list[str], list[str], list[str]]:
+    """What a row takes from its page: heading, paragraphs, history and notes."""
     metadata = row["metadata"]
-    body = [row.get("heading") or "", *(row.get("body") or "").splitlines()]
     history, notes = metadata.get("source_history") or [], metadata.get("source_notes") or []
-    return [[line for line in part if line] for part in (body, history, notes)]
+    return row.get("heading") or "", (row.get("body") or "").splitlines(), history, notes
 
 
-def _lines(row: dict[str, Any]) -> list[str]:
-    return [line for part in _parts(row) for line in part]
+def _words(line: str) -> str:
+    """A line without blanks and without each mark that the older reader changed."""
+    line = line.replace(", and ", ", ").replace("\u00a7\u00a7", "\u00a7")
+    return re.sub(r"[\s\[\]]", "", re.sub("[\u2010-\u2015\u2212]", "-", line))
 
 
-def _words(row: dict[str, Any]) -> str:
-    """The row's text without blanks and without each mark that the older reader changed."""
-    # A heading's period opened the text of 383-73, where it stands outside the bold type.
-    body = re.sub(r"^\. ", "", row.get("body") or "")
-    text = (
-        " ".join(_lines({**row, "body": body}))
-        .replace(", and ", ", ")
-        .replace("\u00a7\u00a7", "\u00a7")
-    )
-    text = re.sub("[\u2010-\u2015\u2212]", "-", text)
-    return re.sub(r"[\s\[\]]", "", text)
+def _assert_only_regained(section: str, before: list[str], after: list[str]) -> None:
+    """The same lines with the same words, and no mark that the older row had is gone."""
+    assert [_words(line) for line in after] == [_words(line) for line in before], section
+    for old, new in zip(before, after, strict=True):
+        for mark in (", and ", "[", "]", "\u00a7", "\u2013", "\u2014"):
+            assert new.count(mark) >= old.count(mark), (section, mark, new[:80])
+        apart = r"(?<=\d)\s+(?=\d)"
+        assert len(re.findall(apart, new)) == len(re.findall(apart, old)), (section, new[:80])
 
 
 def test_a_hawaii_row_only_regains_what_the_older_reader_changed() -> None:
-    changed = 0
+    changed = with_history = 0
     for section, before, after in _hawaii():
         changed += before != after
+        heading, body, history, notes = _parts(before)
+        new_heading, new_body, new_history, new_notes = _parts(after)
         if section in TWO_VERSIONS:
-            # The version in force until March 31, 2027 stays. The text of the later one goes.
-            assert _words(before).startswith(_words({**after, "metadata": {}}))
-            assert after["body"].startswith("[Section effective until March 31, 2027.")
-            assert after["body"].count("Section effective") == 1
-            assert before["body"].count("Section effective") == 2
+            # The later version has a heading of its own. Its history and the notes go with it.
+            (later,) = (i for i, line in enumerate(body) if line.startswith(f"\u00a7{section} "))
+            body, history, notes = body[:later], [], []
+            assert new_history == [TWO_VERSIONS[section]]
+            assert new_body[0].startswith("[Section effective until March 31, 2027.")
         elif section == "235-105":
             # The page prints the heading in two bold runs. The second one opened the text.
-            heading = "Failure to keep records, render returns, or make reports"
-            assert before["heading"] == heading
-            assert before["body"].startswith("by responsible persons. The penalties provided")
-            assert after["heading"] == f"{heading} by responsible persons"
-            assert after["body"].startswith(
-                "The penalties provided by sections 231-34, 231-35, and"
-            )
-            assert _words(after).replace(".", "") == _words(before).replace(".", "")
-        else:
-            assert _words(after) == _words(before), section
+            heading += " by responsible persons"
+            assert body[0].startswith("by responsible persons. The penalties")
+            body = [body[0].removeprefix("by responsible persons. ")]
+        elif section == "383-73":
+            # The heading's period stands outside the bold type.
+            body = [body[0].removeprefix(". "), *body[1:]]
+        moved = new_history[: len(new_history) - len(history)]
+        if moved:
+            # History closed the first paragraph and was stored as law.
+            with_history += 1
+            assert len(moved) == 1 and re.fullmatch(r"\[L [^\[\]]+\]", moved[0]), section
+            closed = len(new_body) - 1 if section == "383-38" else 0
+            new_body = [
+                f"{line} {moved[0]}" if index == closed else line
+                for index, line in enumerate(new_body)
+            ]
+        _assert_only_regained(section, [heading, *body], [new_heading, *new_body])
+        _assert_only_regained(section, history, new_history[len(moved) :])
+        _assert_only_regained(section, notes, new_notes)
         own = {"heading", "body", "metadata"}
         assert {k: v for k, v in after.items() if k not in own} == {
             k: v for k, v in before.items() if k not in own
@@ -170,7 +228,44 @@ def test_a_hawaii_row_only_regains_what_the_older_reader_changed() -> None:
         assert {k: v for k, v in after["metadata"].items() if k not in taken} == {
             k: v for k, v in before["metadata"].items() if k not in taken
         }
-    assert changed == 138
+    assert (changed, with_history) == (138, 89)
+
+
+def test_a_hawaii_row_refers_to_the_sections_that_its_text_names() -> None:
+    changed = 0
+    gained = {}
+    for section, before, after in _hawaii():
+        heading, body, _, notes = _parts(after)
+        text = re.sub("[\u2010-\u2015\u2212]", "-", " ".join([heading, *body, *notes]))
+        text = re.sub(r"[\[\]]", " ", text)
+        old, new = (
+            [
+                path.removeprefix("us-hi/statute/")
+                for path in row["metadata"].get("references_to", [])
+            ]
+            for row in (before, after)
+        )
+        named = [
+            number
+            for number in dict.fromkeys(old + new)
+            if re.search(
+                rf"(?:\bsections?\s+|\u00a7\s*){re.escape(number)}(?![\d.]*\d|[A-Z])", text, re.I
+            )
+        ]
+        assert sorted(new) == sorted(named), section
+        changed += old != new
+        if set(new) - set(old):
+            gained[section] = sorted(set(new) - set(old))
+    assert changed == 74
+    assert gained == {"235-20.5": ["235-110.9"], "383-68": ["383-66"], "383-122": ["383-7"]}
+
+
+def test_the_hawaii_inventory_has_the_rows_metadata() -> None:
+    items = _items("us-hi", HI_235_383 + SUFFIX)
+    assert [_in_old_scope(item, "us-hi", HI_235_383, inventory=True) for item in items] == [
+        {**item, "metadata": after["metadata"]}
+        for item, (_, _, after) in zip(_items("us-hi", HI_235_383), _hawaii(), strict=True)
+    ]
 
 
 def test_a_hawaii_status_changes_only_for_the_sections_in_force() -> None:
@@ -236,7 +331,7 @@ def test_the_statuses_are_those_of_the_publishers_contents_pages() -> None:
         named = {f"{chapter}-{n}": word for n in numbers if f"{chapter}-{n}" in sections}
         listed |= named
         without_row += [f"{chapter}-{numbers[0]}"] * (not named)
-    # The capture has no page for this section, so the older scope has no row for it either.
+    # The page of 235-56 gives the notice for this section too. The contents page lists it apart.
     assert without_row == ["235-57"]
     stored = {
         section: after["metadata"]["status"]
@@ -260,9 +355,10 @@ def test_every_stored_line_is_on_its_page_as_printed(jurisdiction: str, old: str
         # South Carolina's body holds the history and the notes as well, so each part is
         # looked for from the heading on.
         start = pages[source].find(row.get("heading") or "")
-        for part in _parts(row):
+        heading, body, history, notes = _parts(row)
+        for part in ([heading, *body], history, notes):
             place = start
-            for line in part:
+            for line in filter(None, part):
                 place = pages[source].find(line, place)
                 assert place >= 0, (row["citation_path"], line[:160])
                 lines += 1
@@ -289,12 +385,6 @@ def _example(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stored: dict[str, 
     monkeypatch.setitem(
         successors.READERS, old, (successors.extract_hawaii_revised_statutes, options)
     )
-    status = frozenset({"metadata.status"})
-    monkeypatch.setitem(
-        successors.SCOPES,
-        ("us-hi", old),
-        successors.Scope((old,), {"us-hi/statute/235-55.75": status}),
-    )
     successors.extract_hawaii_revised_statutes(
         CorpusArtifactStore(base), source_dir=pages, source_as_of="2030-01-01", **options
     )
@@ -303,6 +393,12 @@ def _example(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stored: dict[str, 
     inventory = base / f"inventory/us-hi/statute/{old}.json"
     items = json.loads(inventory.read_text(encoding="utf-8"))
     assert [row["kind"] for row in rows] == ["volume", "chapter", "section"]
+    change = successors.Change(frozenset({"metadata.status"}), successors.result_digest(rows[2]))
+    monkeypatch.setitem(
+        successors.SCOPES,
+        ("us-hi", old),
+        successors.Scope((old,), {"us-hi/statute/235-55.75": change}),
+    )
     rows[2] |= {key: value for key, value in stored.items() if key != "status"}
     if "status" in stored:
         rows[2]["metadata"]["status"] = stored["status"]
@@ -385,20 +481,102 @@ def test_changed_page_and_unlisted_section_stop_the_build(
     )
     with pytest.raises(ValueError, match="give other rows: .*235-54"):
         _build(repo)
+    row = "us-hi/statute/235-55.75"
+    other = successors.Change(scope.changes[row].fields, "another result")
+    for changes, message in (
+        ({row: other}, "declared rows have another result: .*235-55.75"),
+        ({**scope.changes, "us-hi/statute/235-54": other}, "a declared row isn't in the scope"),
+    ):
+        monkeypatch.setitem(successors.SCOPES, key, successors.Scope(scope.pages, changes))
+        with pytest.raises(ValueError, match=message):
+            _build(repo)
     (page,) = (repo / f"data/corpus/sources/us-hi/statute/{key[1]}").rglob("HRS_*.htm")
     page.write_bytes(page.read_bytes() + b" ")
     with pytest.raises(ValueError, match="locked file differs"):
         _build(repo)
 
 
+PRINTED: dict[str, Any] = {
+    "heading": "Wages, tips, and fees",
+    "body": (
+        "[Effective until 2027.] Wages, tips, and fees under \u00a7\u00a7235-1 and 235-2 "
+        "are taxed at 1 1/2 per cent.\nThe second paragraph\u2014the last one."
+    ),
+    "metadata": {
+        "references_to": ["us-hi/statute/235-1", "us-hi/statute/235-3"],
+        "source_history": ["[L 1957, c 1, \u00a71]"],
+        "source_notes": ["Case Notes", "See section 235-3, and chapter 9."],
+    },
+}
+
+
+def _with(row: dict[str, Any], **changes: Any) -> dict[str, Any]:
+    own = {key: value for key, value in changes.items() if key in ("heading", "body")}
+    rest = {key: value for key, value in changes.items() if key not in own}
+    return {**row, **own, "metadata": {**row["metadata"], **rest}}
+
+
+def test_a_row_can_be_what_the_older_reader_made_of_its_page() -> None:
+    older = _with(
+        PRINTED,
+        heading="Wages, tips, fees",
+        body=(
+            "Effective until 2027. Wages, tips, fees under \u00a7235-1 and 235-2 are ta xed at "
+            "1 1/2 per cent. L 1957, c 1, \u00a7 1\nThe second paragraph-the last one."
+        ),
+        source_history=[],
+        source_notes=["Case Notes", "See section 235-3, chapter 9."],
+        references_to=["us-hi/statute/235-1"],
+    )
+    assert successors.only_regains(PRINTED, PRINTED)
+    assert successors.only_regains(older, PRINTED)
+    assert not successors.only_regains(PRINTED, older)
+
+
+FIRST, SECOND = PRINTED["body"].splitlines()
+
+
+@pytest.mark.parametrize(
+    "loss",
+    [
+        {"heading": "Wages, tips, fees"},
+        {"heading": "Wages, tips, and"},
+        {"body": PRINTED["body"].replace("tips, and", "tips,")},
+        {"body": PRINTED["body"].replace("[", "").replace("]", "")},
+        {"body": PRINTED["body"].replace("\u00a7\u00a7", "\u00a7")},
+        {"body": PRINTED["body"].replace("1 1/2", "11/2")},
+        {"body": PRINTED["body"].replace("\u2014", "-")},
+        {"body": PRINTED["body"].replace("taxed", "exempt")},
+        {"body": f"{FIRST} {SECOND}"},
+        {"body": FIRST},
+        {"body": FIRST, "source_history": [SECOND, "[L 1957, c 1, \u00a71]"]},
+        {"body": FIRST, "source_history": ["[L 1957, c 1, \u00a71]", SECOND]},
+        {"body": FIRST, "source_notes": [SECOND, *PRINTED["metadata"]["source_notes"]]},
+        {"body": None, "source_history": [FIRST, SECOND, "[L 1957, c 1, \u00a71]"]},
+        {"body": SECOND, "heading": f"{PRINTED['heading']} {FIRST}"},
+        {"body": f"{PRINTED['body']}\nCase Notes", "source_notes": ["See section 235-3."]},
+        {"source_history": []},
+        {"source_notes": []},
+        {"references_to": ["us-hi/statute/99-99"]},
+        {"references_to": []},
+    ],
+)
+def test_a_row_can_lose_and_move_nothing(loss: dict[str, Any]) -> None:
+    assert not successors.only_regains(PRINTED, _with(PRINTED, **loss))
+
+
 @pytest.mark.parametrize(
     ("body", "builds"),
     [
         ("(a) Each qualifying individual taxpayer may claim a refundable earned income tax ", True),
+        (
+            "(a) Each qualifying  individual taxpayer may claim a refundable earned income tax ",
+            True,
+        ),
         ("(a) Each qualifying individual taxpayer may claim a refundable income tax ", False),
         (
-            "(a) Each qualifying  individual taxpayer [may] claim a refundable earned income tax ",
-            True,
+            "(a) Each qualifying individual taxpayer [may] claim a refundable earned income tax ",
+            False,
         ),
         (
             "(a) Each qualifying individual taxpayer may claim a refundable Earned income tax ",
@@ -410,14 +588,13 @@ def test_a_row_may_regain_marks_and_never_words(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, body: str, builds: bool
 ) -> None:
     rest = "credit under section 235-93.\n(b) The credit shall be claimed against net income tax liability."
-    repo = _example(tmp_path, monkeypatch, {"status": "repealed", "body": body + rest})
+    repo = _example(tmp_path, monkeypatch, {"body": body + rest})
     key = ("us-hi", "v1-us-hi-volume-04-chapter-235")
-    declared = successors.SCOPES[key]
     monkeypatch.setitem(
-        successors.SCOPES, key, successors.Scope(declared.pages, declared.changes, printed=True)
+        successors.SCOPES, key, successors.Scope(successors.SCOPES[key].pages, {}, printed=True)
     )
     if not builds:
-        with pytest.raises(ValueError, match="'body', 'metadata.status'"):
+        with pytest.raises(ValueError, match=r"235-55.75': \['body'\]"):
             _build(repo)
         return
     assert _build(repo)["scope"] == f"us-hi/statute/{key[1]}{SUFFIX}"

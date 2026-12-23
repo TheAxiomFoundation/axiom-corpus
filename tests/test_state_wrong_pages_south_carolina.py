@@ -545,6 +545,45 @@ def test_division_label_is_not_the_chapters(tmp_path, heading):
 
 
 @pytest.mark.parametrize(
+    ("text", "status"),
+    [
+        # The first three print no law. The history or a notice stands alone.
+        ("Repealed.<br />HISTORY: Former Section, titled Old credits.<br />", "repealed"),
+        ("Old credits [Repealed].<br />HISTORY: 1995 Act No. 76.<br />", "repealed"),
+        ("Old credits.<br />Repealed by 2016 Act No. 270, SECTION 7.<br />", "repealed"),
+        ("Repealed by 2016 Act No. 270, SECTION 7, eff June 30, 2023.<br />", "repealed"),
+        ("Reserved.<br />", "reserved"),
+        # 41-27-640, 12-6-515 and forms like them print law that is in force.
+        (
+            "Extension of coverage mandated by P.L. 94-566.<br />Any extension shall be continued "
+            "to the extent any part of P.L. 94-566 is repealed by an act of Congress.<br />",
+            None,
+        ),
+        (
+            "Bracket reduction.<br />Section repealed upon contingency. See, Editor's Note.<br />"
+            "For taxable years beginning after 2006, the rate is reduced to zero percent.<br />",
+            None,
+        ),
+        (
+            "Old credits [Repealed effective January 1, 2030].<br />A credit is allowed.<br />",
+            None,
+        ),
+        ("Laws repealed.<br />The former act is repealed.<br />", None),
+        ("Reserved powers.<br />All other powers are reserved to the State.<br />", None),
+        ("Credits.<br />A credit.<br />HISTORY: Repealed and reenacted by 1995 Act 76.<br />", None),
+    ],
+)
+def test_section_status_is_about_the_section_itself(text, status):
+    page = _page(
+        "<div>CHAPTER 6</div><div>Taxes</div>"
+        f"<span> SECTION 12-6-10.</span> {text}{_section('12-6-20', 'Title.<br />Law.')}"
+    )
+    first, second = parse_south_carolina_chapter_html(page, title=12, chapter=6)
+    assert (first.section, first.status) == ("12-6-10", status)
+    assert (second.section, second.status) == ("12-6-20", None)
+
+
+@pytest.mark.parametrize(
     "heading",
     [
         "ARTICLE 3",
