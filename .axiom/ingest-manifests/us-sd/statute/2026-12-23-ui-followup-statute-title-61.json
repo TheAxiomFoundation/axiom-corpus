@@ -1,0 +1,93 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sd/statute/2026-12-23-ui-followup-statute-title-61.json",
+      "sha256": "c580fde84fdc4dfdd2b85b57757d87cc8c806051e58163ad0f3ff93dcc7d5091"
+    },
+    {
+      "path": "data/corpus/inventory/us-sd/statute/2026-12-23-ui-followup-statute-title-61.json",
+      "sha256": "b76cdbdf2d535b6e7c7fe46a50ba678e4af1eee13fbb433aa644cd2091dfff89"
+    },
+    {
+      "path": "data/corpus/provisions/us-sd/statute/2026-12-23-ui-followup-statute-title-61.jsonl",
+      "sha256": "876c74cc82479dfd48f194f20a9611bf0702d27db60f1ede2a525c04d5a97a50"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/effective-date.json",
+      "sha256": "33c60fd80c30e9cad1760e5046656586e88e29bcff778c054bf9b63a2efd1e7d"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-1.json",
+      "sha256": "60f055e9b95f67e5b806fcee668d69a1778c57c3edda6ca0bff6cc77a70a0e70"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-2.json",
+      "sha256": "48d66ecc541e7ae2345e801d98e565978e3ab1ca4d9290a570a6120983ca014c"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-3.json",
+      "sha256": "5f3a09e1d3dc7f357cb020d76e21292cee3d316d0fa887168d47456d3bed9365"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-4.json",
+      "sha256": "bb609f2845db45d8a458624bb61923aa1efe607e20cd9e2c78cd65f408fca9cb"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-5.json",
+      "sha256": "22c9c9ef9cdfe10ff2c43f5c58418e467ed1336959a375ff303685d98f193e6f"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-5a.json",
+      "sha256": "82f1986ee4cee0b4010eebcaf23c0489dfdde5af6e53afb45ffb8709ccac4d47"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-6.json",
+      "sha256": "4ab3407ebc119bdb1eb821ea56740b3da71cd471ac37fa255d0a44bfa2992ef7"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-6a.json",
+      "sha256": "fd00cdfd1a13419a153db7134d1a0e0d5871588a715133edff8d88b6499c8fdc"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61-7.json",
+      "sha256": "c027ec6ba3eefc8b3546981ba1381cfac84f7247fa7ae0afbdbad8eedfb5cf3e"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/statute-61.json",
+      "sha256": "5542f1991aa01d393630fa94462400b2b0d1f819921b9eafa56937f7f19f54d0"
+    },
+    {
+      "path": "data/corpus/sources/us-sd/statute/2026-12-23-ui-followup-statute-title-61/south-dakota-statutes-json/titles.json",
+      "sha256": "7beae9314a743d37077b8123380d016b11d7c17360cc008ad857602e7a4b79cc"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a2788964b0e27d051fbe5b6a45645b141deb19f5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_ui_followup_statutes"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 453,
+    "missing_count": 0,
+    "provision_count": 453,
+    "source_count": 453
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T19:48:16.349015+00:00",
+  "jurisdiction": "us-sd",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "vqw7x97RQjX98ZAh2aeVu/gPxWlhypfbKBHy7D998sld5ABOmNSZJg4vGqZnDwJ9UoUxbCjDk/LP6VGh7hwdCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-ui-followup-statute-title-61"
+}

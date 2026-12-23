@@ -1,0 +1,385 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la.json",
+      "sha256": "ad6d83a6d158e9bbfb7c484e5821b552a1f816729708b5faf48ace5c9736ef81"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la.json",
+      "sha256": "deefb24f75a0a0b56708331b348f1573280ad7d7a8d54f94934166fecb92aa08"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la.jsonl",
+      "sha256": "94a1445a5cb46534796de9ccc3d5c19b6d21ed30be592981b67bf714062d878c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.1.htm",
+      "sha256": "66d55c57b6e974d147a549ae6468991d203a8ad1c6a9d7cb13c88f3fb0b4214f"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.101.htm",
+      "sha256": "7a3615b56a475f6379a66c956f07c94a3600d156c4357f7e2eb18be70af31966"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.102.htm",
+      "sha256": "45e8ea39d57b9edfa54c4e848e6d5b0cc8b551a4127bdea06558cb49af6a8015"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.103.htm",
+      "sha256": "6c43eafccac3045fbe0271e0f926d6613ccee4d87f343d414602c32819b19835"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.104.htm",
+      "sha256": "fcba9c20e2f2075c505ce90fd2bbfa3b3bf32d795ca22875a15acb9960e8e0c0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.104A.htm",
+      "sha256": "b1bccf50b37f892582b99fadfcfb178b80a05e9c0a2df62b675bf6b394632fd2"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.105.htm",
+      "sha256": "38018328327f2cf26d8e232af343be8a2cb15da775a7c34310a3d50f34e32120"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.201.htm",
+      "sha256": "f8a816c3ca477541417c65b34fd99ad4037ac223e02dc260dfe2b2ec88d96f3b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.202.htm",
+      "sha256": "a4676a799273022ca55882e1604d6c6f5472a6526530a15e995eb19a01121fce"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.203.htm",
+      "sha256": "6b1c298975a3646e1db0d3ef3a8def40f1bcd0067c9848dec977e83497e72b49"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.204.htm",
+      "sha256": "64e290bc1f7d679e60aa21bdc43801d341be9d19bfbb273f64097b415c6b7594"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.205.htm",
+      "sha256": "6c8b135e1c3e116ec35f925d1ab62c7c3356e60ddf34a461959ef0fbfefabe60"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.206.htm",
+      "sha256": "c4359859ba24ab7cf299f188c0f0363398dee434e5da96f574fb34a6fd795709"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.207.htm",
+      "sha256": "211319857b1f5b0a75c90b2c07e86b4632050744d315bb11d03b76aabcd71992"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.208.htm",
+      "sha256": "a8b46be05cc3cd7d4639ebab54c749169a8a484b64e32825c2b7f65ab9fad3e9"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.209.htm",
+      "sha256": "3ac9bf5cdcaa68da0e50176d1e3c87894654da1d41571ba1c6e38522bf81b481"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.21.htm",
+      "sha256": "c92d7ed636c5d88f55f4448134fd04da1f9f969ee20babb38d01c548ea5f15fc"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.210.htm",
+      "sha256": "763e294a4279a5d390380b767ee53710302d14b966a5ca7f7b15b76aa398fe5b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.211.htm",
+      "sha256": "5258e614baeff1f5fa08e727fe350e65e0f5d9ff2a9cd8510eeb63275ae6c1c2"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.212.htm",
+      "sha256": "05feeb344610bd8e89500b53191f5b64cd5ad663078f3fc1c532a1fefff861fd"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.213.htm",
+      "sha256": "dc334ba82a0ddea75c57ec6abc5300fe6f34cdf65a2fd7658ae65e0061421ec4"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.214.htm",
+      "sha256": "8e0b3836f4a53767c5dd8acfcd8ebfa65e32020fe3b6c6fee3722192472106d4"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.215.htm",
+      "sha256": "76a4a604fc79846da434bbb7c22e62134c10c92de70323d10ce485a5dfdb0145"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.22.htm",
+      "sha256": "b270b343e615f388a4757e1229f6156d5fdef23cc9d74f3f97c0632bc61325a2"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.23.htm",
+      "sha256": "8f233f07f93cffb5db6d6a883f529f1720c6256f61e517f15143aadd7181d07c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.301.htm",
+      "sha256": "6c8829ecfd65360499d793689d936f7cf30cc6585fe4f918a7549dfeb38a45c0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.302.htm",
+      "sha256": "2f306b4c5797d512f276f9e5d7cac6697a0679d4623c55198d1104ee8b458d3b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.303.htm",
+      "sha256": "a1d33248708eec0ea63ef83cbc26863b0b8bd8fa7f439e2cc7589f457934f93b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.304.htm",
+      "sha256": "f4cd306cf4522cbc7cb089fadb91eb25e808dcdadff555a2009dda0b416b3dda"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.305.htm",
+      "sha256": "e1fcc84bf646d80256cc6dfda40c448f133a7170da6f0299b7be7440d13cd3f4"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.306.htm",
+      "sha256": "9b1fa68ad00d09e1b4c43f389baa181d711604b10ea62bed45f210e01e2b6409"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.307.htm",
+      "sha256": "fd001a428289c6cd72e5ba741ef20846ef369082bfe71c9f14eb763cf17df601"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.308.htm",
+      "sha256": "76a5d75e5e3ed9080bc5d369597bc120ae14204a509ff65350a2d440a12f3f0e"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.309.htm",
+      "sha256": "7bb4d4bc309f47d67e19df8701fb5b0c565fd24aa7579c818b320512b8d70f7e"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.310.htm",
+      "sha256": "1f1060d1e434cba3ed0f3d6a0b0d3f6677ba93477d7bdc23cf181e74ab252dd1"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.311.htm",
+      "sha256": "be5b1f1119347551e7949747d2e852a0f78e06576778cbbc92fe1159214a120a"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.312.htm",
+      "sha256": "42df61d63859a20eb37e5ee606138f41f3a93b414033d7ba2530beb9a58794c3"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.313.htm",
+      "sha256": "5dbaa35fe091499ba8fa98c3c424128f52f34d803a03e3c7f28e30a338df2c4f"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.314.htm",
+      "sha256": "c7c1c430a040f128832d63f52848e11f9e14dadc77afb3098a13ebe726e0ce8b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.315.htm",
+      "sha256": "dc771122fac4495a00550e756e7acee0150ec928ebe85a607b1b018f631483e0"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.316.htm",
+      "sha256": "7f40f9db1b6e7997a299b8654dd8d17201209cc0bd559a324ee177db856e04be"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.317.htm",
+      "sha256": "c5da16fca6fbf27a11cafa9632d3318aa3490d25c2df0d6caa7b5f91da8988e3"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.351.htm",
+      "sha256": "554ea4c4a775207ec87e24b33aadf53b58177673ce333b93fe377b62f97f1525"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.352.htm",
+      "sha256": "2ffe102ae5015bede15c90d6d4ea0484e0920691c3761ad9da52cb5ef579ca27"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.355.htm",
+      "sha256": "c96ba915a95aaaa9a4b8697e8336cdb3f14fcacb8cbb3b7565eb4fd309240b37"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.401.htm",
+      "sha256": "382ee83cdc6b6a09bde3dd220a03befc0b3e7648456ce5b1d5713d3afb68f037"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.402.htm",
+      "sha256": "f27849f4ec38047c3073c02755d35423db1c90cee826f895f9d509e986e41bbb"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.403.htm",
+      "sha256": "6f0b2cfd3e1ecfd6b79798efe5793db2cb5b91bd2f3255a5005d3a6781e9ef1b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.404.htm",
+      "sha256": "996780beee4b9e50140e439404f337b47768e2d40cf6997f5343d2e3e592dec6"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.405.htm",
+      "sha256": "921543dffcdcc939eecf52b24510dad7f7ca46652ac844005812531284791e2b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.406.htm",
+      "sha256": "cd138a5250898042ecfcefaa100afcc47e363aff16fcc6a26a3d1e0fe1fb6b91"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.407.htm",
+      "sha256": "204552418185555a4f2f5abc4732730db464bf8deaf50ce64abac9dd8f36db8c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.407A.htm",
+      "sha256": "9f634be5a612d996fd402432aa98db3142ffa4e3b8eba46356380afe251b0bd2"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.408.htm",
+      "sha256": "dfcb580c727a194093639a4e98dde67412fd1f5887fd637febb6fdad0867c604"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.409.htm",
+      "sha256": "87995426b0ee4b8c6d0f87e2068d656be8dd50bf192cf3bb2059218d030abb8c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.410.htm",
+      "sha256": "b9657cce84199a5d8e8417209fefe510909e72dd2dcd6c0c3bb313d30f77ab03"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.411.htm",
+      "sha256": "aab89bb8a688fea6b75e8f1d7bad0a3c6ed12ce36f01540e9e5353129eb68912"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.412.htm",
+      "sha256": "da18858ee6099b86439ed4512d35cb9dee7b3af4f7a431896a60db24a4ec67c4"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.413.htm",
+      "sha256": "567fdf500f1f951cbc574eb715fcf7e402603a2db25dea3d2c90941a352c44c8"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.414.htm",
+      "sha256": "5f2ed46a2bf67ea127b7a3e7a391e2f6323ce2bc1ed2a6b384b3581646c0d616"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.415.htm",
+      "sha256": "4ca94d1a601e871f313864f69bdb83c167964b0d6383bd6d1ada98d0ce2385a4"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.416.htm",
+      "sha256": "78bee502bf9488d047a2f3445c1ee00ba2623a064ef412cbd780693ae5ded531"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.417.htm",
+      "sha256": "b33253faa3d38a5348a55660ab3d2e7b6947fdbda671bbf8da3cb4a233e7b68b"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.418.htm",
+      "sha256": "7ae9e0dc799db9ea131dd7c3b05b754b28a83542b9c37cd8f3a857de85b8bac3"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.419.htm",
+      "sha256": "f3b4ebf51dec1340d8309754c9453c1b27f040dfe29b98e773422267237e8584"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.451.htm",
+      "sha256": "375a9589b7d759f9676bc467166d0eda687632eb55204dcd0bce4566199da8ed"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.501.htm",
+      "sha256": "12d968d90412fb4298dd8f88af500caf771e8efde4ebba7bdacbea7db4e3d842"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.502.htm",
+      "sha256": "2a67d7e7e411a4709c5aa1d9d707bb15ab80ed96bf635691f4f527fd66bcd3b5"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.503.htm",
+      "sha256": "66fce067e0244a37d3c22cb48501080d621acf232aa5e40618d06a852034fc35"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.504.htm",
+      "sha256": "38e810f93180b98390d55129129bf6985b40a284874f5cbeb004adf5c0948e1e"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.505.htm",
+      "sha256": "41764156936cf56304372b3819f279f697216b2f6084766d2f2f46eb9682b197"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.506.htm",
+      "sha256": "8ba4bb043a7db4ae01fb4aad3071fc200e07ac07140ab98370b8d937d8610c8c"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.51.htm",
+      "sha256": "7c13f4dfa9d9cc395a8d291a5834ad1e02ff5cb736a93166bb8fd28f6ecf95d7"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.52.htm",
+      "sha256": "071d0b736cade2f5c15e1d0d2d8338e386a1a98fe1abacdb9e6e40953b9c45a8"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.61.htm",
+      "sha256": "c0ff9a21bb18ac0113e15db772e5f0abb6fa3f147c84594e0435e741f66d3ff6"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.62.htm",
+      "sha256": "22d2af1a00c952f74d69a2861e9a2437d14e395e2490bebdb33cbb3522dfb792"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.63.htm",
+      "sha256": "502c59bacef258a4d73c53b5b227dc3978fda5e41ff0f37ac15bbac3cb3d710d"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.64.htm",
+      "sha256": "74a8fe0471c8ce51a4f6107c1c611561c918d05e01a5d2a3cb92e98ef4353753"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.81.htm",
+      "sha256": "502d5cff2021acdf2a27f7ee652086b517de99d62ef2e5adbcd92678455f3c7e"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.82.htm",
+      "sha256": "6417afc1b0537033b41f9debd48b275572cd80528136fcdacceddb3e4ad1efa7"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.91.htm",
+      "sha256": "8ba3c91875d4c2c49141b0a284369ebd9e4a640892bd2641c6d803cee23c8767"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.92.htm",
+      "sha256": "4771dd59d8630b57e1da36b3e9c3e344e7f624f99f74c42943c56b240d800198"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-html/LA/htm/LA.93.htm",
+      "sha256": "8a43f56d471eeea6cf4da39305a7753c814b91c155750ef09556c974988f0bf7"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-json/StatuteCodeTree.json",
+      "sha256": "dd6c57b9e267d30167be75934d7267ece1a098de30feb81efd6b1bfebd1440c1"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/statute/2026-12-23-ui-followup-statute-us-tx-title-la/texas-tcas-json/trees/LA.json",
+      "sha256": "98dc8a1f2fbe32bb1c731e5ca62fee047a5b64f37a0ceceed34f56fa82b51a11"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a2788964b0e27d051fbe5b6a45645b141deb19f5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_ui_followup_statutes"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2132,
+    "missing_count": 0,
+    "provision_count": 2132,
+    "source_count": 2132
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-23T19:48:21.426281+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "lGMCZSmL9JaWyMCyTwOWGVazTAT4AWxNBuZyKSl+KzvisaJHr35EzpLjHxED+rmCELXUXlus8+g4NMbPW1ZCDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-23-ui-followup-statute-us-tx-title-la"
+}

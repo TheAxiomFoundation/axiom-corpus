@@ -67,4 +67,4 @@ The November rows had these losses too, so a comparison with them could not show
   its 7,126 sections differ from the source text, and 89 have one row where the file has two versions. It is not
   changed here.
 - 42 U.S.C. 503 is not in this scope: `2026-11-24-ui-benefits-usc-title-42` has it.
-- Not signed, not in R2, in no release.
+- All four scopes are signed. They are not in R2 and in no release.
