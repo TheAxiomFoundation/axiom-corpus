@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import json
 import re
+import zipfile
 from collections.abc import Iterable, Sequence
+from io import BytesIO
 from pathlib import Path
 from typing import Any
 
@@ -260,6 +262,9 @@ def test_lines_that_differ_by_a_number_repeat_only_at_one_height() -> None:
     [
         (["$1,200", "$1,350", "$1,475", "$1,600"], [500.0] * 4, 4),
         (["$1,200"] * 4, [100.0, 200.0, 300.0, 400.0], 4),
+        # The number before the comma or the point counts no pages.
+        (["$1,215", "$2,390", "$3,475", "$4,610"], [500.0] * 4, 4),
+        (["$12.40", "$13.15", "$14.90", "$15.05"], [500.0] * 4, 4),
         (["- 11 -", "- 12 -", "- 13 -", "- 14 -"], [500.0] * 4, 0),
         (["7/1/2026"] * 4, [500.0] * 4, 0),
     ],
@@ -287,6 +292,38 @@ def test_a_page_number_does_not_stand_for_a_lost_number() -> None:
         extracted = [limit, *kept]
         losses = find_text_losses(region, region.measure(extracted, run_limit=None), extracted)
         assert [loss.text for loss in losses] == lost
+
+
+@pytest.mark.parametrize(
+    ("numbers", "lost"),
+    [
+        ([21, 22, 21, 22, 21, 22], []),
+        ([1, 2, 3, 1, 2, 1], ["1"]),
+        ([300, 450, 600, 750], ["300", "450", "600", "750"]),
+    ],
+)
+def test_page_numbers_can_start_again_in_a_chapter(numbers: list[int], lost: list[str]) -> None:
+    region = SourceRegion()
+    region.start("test")
+    region.page_count = len(numbers)
+    for page, number in enumerate(numbers, 1):
+        region.drop_line(DroppedLine(str(number), page, 700.0), may_be_cell=True)
+    losses = find_text_losses(region, region.measure([], run_limit=None), [])
+    assert [loss.text for loss in losses] == lost
+
+
+def test_a_section_number_can_stand_where_the_page_number_stands() -> None:
+    numbers = ["21", "22", "21", "22", "343.010"]
+    region = SourceRegion()
+    region.start("test")
+    for page, number in enumerate(numbers, 1):
+        region.drop_line(DroppedLine(number, page, 700.0), may_be_cell=True)
+    losses = find_text_losses(region, region.measure([], run_limit=None), [])
+    assert [loss.text for loss in losses] == ["343.010"]
+
+
+def test_a_bare_number_in_a_page_header_is_a_page_number() -> None:
+    assert _dropped(*((str(number), page, None) for page, number in enumerate((1, 2, 1), 1))) == []
 
 
 def test_one_acceptance_covers_a_stated_number_of_lines() -> None:
@@ -367,6 +404,74 @@ def test_a_header_repeats_in_the_file_when_the_extraction_reads_one_page() -> No
     one_page = _pdf([[(40, "STATE OF EXAMPLE"), (100, "343.010: Purpose"), (130, "Text.")]])
     settings |= {"start_page": 1, "end_page": 1}
     assert _pdf_losses(one_page, **settings, drop_line_patterns=rules) == ["STATE OF EXAMPLE"]
+
+
+def test_the_pages_after_a_stop_marker_show_that_a_header_repeats() -> None:
+    texts = ["1.1 Income", "The end.", "Annex.", "Annex."]
+    content = _pdf([[(40, "STATE MANUAL"), (100, text)] for text in texts])
+    window = {"start_page": 1, "end_page": 4, "stop_at_pattern": "^The end"}
+    rules = [r"^STATE MANUAL$"]
+    settings = {"segmentation": "labeled_sections", "section_heading_pattern": SECTION}
+    assert _pdf_losses(content, **settings, page_windows=[window], drop_line_patterns=rules) == []
+
+
+SECTION = r"^(?:.*, )?(?P<label>\d+\.\d+) (?P<heading>.+)$"
+
+
+def test_an_amount_before_a_section_label_is_no_part_of_the_label() -> None:
+    content = _pdf([[(100, "Limit 75 percent, 1.1 Income"), (130, "Text.")]])
+    settings = {"segmentation": "labeled_sections", "section_heading_pattern": SECTION}
+    assert _pdf_losses(content, **settings) == ["75"]
+
+
+def _word_losses(*lines: tuple[str, str]) -> list[str]:
+    paragraphs = "".join(
+        f'<w:p><w:pPr><w:pStyle w:val="{style}"/></w:pPr><w:r><w:t>{text}</w:t></w:r></w:p>'
+        for style, text in lines
+    )
+    word = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+    content = BytesIO()
+    with zipfile.ZipFile(content, "w") as document:
+        document.writestr(
+            "word/document.xml",
+            f'<w:document xmlns:w="{word}"><w:body>{paragraphs}</w:body></w:document>',
+        )
+    region = SourceRegion()
+    blocks = _extract_blocks(
+        content.getvalue(),
+        "docx",
+        source_url="",
+        title="Title",
+        extraction={
+            "segmentation": "styled_labeled_sections",
+            "section_heading_pattern": r"^343\.(?P<section>\d{3}):? (?P<heading>.+)$",
+            "section_label_template": "{section}",
+            "drop_line_patterns": ["^See "],
+        },
+        region=region,
+    )
+    extracted = [text for block in blocks for text in (block.heading, block.body) if text]
+    figures = region.measure(extracted, run_limit=None)
+    return [loss.text for loss in find_text_losses(region, figures, extracted)]
+
+
+def test_a_restated_word_heading_is_no_loss_and_hides_none() -> None:
+    heading = ("Heading1", "343.010: Income Limits For A Household With An Elderly Member")
+    again = ("Heading1", f"{heading[1].upper()} (Continued)")
+    body = ("Normal", "Text.")
+    assert _word_losses(heading, body, again, body) == []
+    see = ("Normal", "Read 343.010 now")
+    assert _word_losses(see, heading, body, again, body) == ["343.010"]
+
+
+@pytest.mark.parametrize("declared", ["html", "json"])
+def test_a_pdf_declared_as_another_format_is_refused(tmp_path: Path, declared: str) -> None:
+    # Ten documents of the live release hold the bytes of a PDF in place of its text.
+    manifest = _manifest(tmp_path, source_format=declared)
+    (tmp_path / "page.html").write_bytes(_pdf([[(100, "Text.")]]))
+    with pytest.raises(ValueError, match="the source is a PDF, but the manifest says"):
+        _extract(tmp_path, manifest)
+    assert _rows(tmp_path) == []
 
 
 # The settings that made 48 rows of 106 CMR 360 to 367 incomplete: the second one takes

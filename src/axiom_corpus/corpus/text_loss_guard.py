@@ -34,6 +34,7 @@ from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from axiom_corpus.corpus.source_coverage import (
+    NUMBER,
     DroppedLine,
     SourceCoverage,
     SourceRegion,
@@ -224,7 +225,22 @@ def _split_dropped_lines(region: SourceRegion) -> tuple[list[str], list[str]]:
         groups += [
             [other for other in same_place if _page_steps(other)[index] == step]
             for index, step in enumerate(steps)
+            if step is not None
         ]
+        if line.text.strip().isdigit():
+            # The page numbers can start again in every chapter.
+            places = {
+                (other.page or 0, int(other.text))
+                for other in same_place
+                if other.text.strip().isdigit()
+            }
+            counts_on = {
+                (page, number)
+                for page, number in places
+                if {(page - 1, number - 1), (page + 1, number + 1)} & places
+            }
+            if (line.page, int(line.text)) in counts_on:
+                groups.append([other for other in same_place if other.page in dict(counts_on)])
         return any(len({other.page for other in group}) >= needed for group in groups)
 
     return (
@@ -242,12 +258,16 @@ def _key(line: DroppedLine) -> str:
 
 
 def _masked(line: DroppedLine) -> str:
-    return re.sub(r"\d+", "#", _key(line))
+    return NUMBER.sub("#", _key(line))
 
 
-def _page_steps(line: DroppedLine) -> list[int]:
-    """How far each number of the line is from its page: the same on every page for a page number."""
-    return [int(number) - (line.page or 0) for number in re.findall(r"\d+", _key(line))]
+def _page_steps(line: DroppedLine) -> list[int | None]:
+    """How far each number of the line is from its page: the same on every page for a page
+    number. ``None`` for a number with a point or a comma, which counts no pages."""
+    return [
+        int(number) - (line.page or 0) if number.isdigit() else None
+        for number in NUMBER.findall(_key(line))
+    ]
 
 
 def _digest(losses: Iterable[TextLoss]) -> str:

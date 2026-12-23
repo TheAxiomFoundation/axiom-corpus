@@ -1,1 +1,1 @@
-Refuse an official-document ingest whose rows lost a passage of 8 words or more or a number of a source, or whose manifest drops a line that is not page furniture, unless the manifest accepts that exact loss with a reason. A refused run changes no file.
+Refuse an official-document ingest whose rows lost a passage of 8 words or more or a number of a source, or whose manifest drops a line that is not page furniture, unless the manifest accepts that exact loss with a reason. It also refuses a PDF that the manifest declares as another format. A refused run changes no file.

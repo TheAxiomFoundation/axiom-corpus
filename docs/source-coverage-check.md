@@ -18,8 +18,12 @@ from it. The command writes no row and returns 2 when it finds one of these loss
   10 pages before and after the extracted ones count too. Lines that differ only in their
   digits, such as "Page 3 of 9", count as the same line when they stand at the same height
   on the page. A line without letters can be an amount: it counts only when it is the same
-  text at the same height, or when one of its numbers counts the pages. A Word file has no
-  pages, so nothing in it is page furniture.
+  text at the same height, or when one of its numbers counts the pages. Bare page numbers
+  can start again in each chapter. A Word file has no pages, so nothing in it is page
+  furniture.
+
+It also refuses a PDF that the manifest declares as `html`, `json` or another format: the
+reader of that format would take the bytes of the file for its text.
 
 The command prints each loss. There are two ways forward:
 
@@ -44,7 +48,8 @@ The command prints each loss. There are two ways forward:
    stands for their whole text. The command prints all four. For an entry that covers
    several different lines, write any digest first: the error gives the right one. An
    entry that covers other losses is an error, so an acceptance cannot outlive the text or
-   the reader that it was written for.
+   the reader that it was written for. The entry of a lost number does not say where the
+   number stands, so say it in the reason.
 
 The JSON summary has the result in `text_loss`: every accepted loss with its reason, and
 the sources that were not checked because their format records no region.
@@ -55,15 +60,16 @@ it does not compare the manifest or the sources with that lock. Five scripts tha
 retained files pass `refuse_text_loss=False`, and they do not print the losses. A test
 names them.
 
-A refused run changes nothing on disk, also not the sources of an earlier run.
+A refused run changes nothing on disk, also not the sources of an earlier run. It keeps no
+copy of what it downloaded.
 
 The rules were tried on older scopes, read again on 2026-12-23. In a random sample of
 1,595 documents, 7% have a missing passage of 8 words or more and 2% a missing number.
 Of 30 documents drawn from those 7%, 3 lack text of the rule, 12 a section heading that
 stands directly above another heading, 1 an instruction of a form, and 14 navigation,
 contact details or an application cover form.
-Of 207 documents whose manifest drops lines, 73 drop a line that is not page furniture by
-this rule: all 22 Word files, and 51 PDFs, most of them with page headers that change from
+Of 208 documents whose manifest drops lines, 71 drop a line that is not page furniture by
+this rule: all 22 Word files, and 49 PDFs, most of them with page headers that change from
 page to page. The third rule catches all 72 lines that
 a too wide pattern took from the Massachusetts SNAP rules (106 CMR 360 to 367).
 

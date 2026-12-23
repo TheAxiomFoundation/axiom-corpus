@@ -47,12 +47,14 @@ from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provis
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.source_coverage import (
     MISSING_RUN_LIMIT,
+    NUMBER,
     DroppedLine,
     SourceCoverageEntry,
     SourceCoverageReport,
     SourceRegion,
     UnmeasuredSource,
     row_texts,
+    words,
 )
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from axiom_corpus.corpus.text_loss_guard import (
@@ -316,6 +318,8 @@ def extract_official_documents(
         _progress(progress_stream, f"extracting {source.source_id}")
         downloaded = _download_document(source, session=session)
         source_format = _infer_source_format(source, downloaded)
+        if refuse_text_loss:
+            _require_no_undeclared_pdf(source, source_format, downloaded.content)
         content = _sanitize_official_document_content(downloaded.content, source_format)
         relative_source = (
             f"official-documents/{safe_segment(source.source_id)}{_extension(source_format)}"
@@ -395,6 +399,8 @@ def extract_official_documents(
         not_checked=tuple(source.source_path for source in unmeasured_sources),
     )
     if refuse_text_loss:
+        if not text_loss.passed:
+            staging.cleanup()
         text_loss.require_passed()
     for index, artifact_path in enumerate(source_paths):
         store.write_bytes(artifact_path, (Path(staging.name) / str(index)).read_bytes())
@@ -1162,6 +1168,20 @@ def _infer_source_format(source: OfficialDocumentSource, downloaded: _Downloaded
     ):
         return "xlsx"
     raise ValueError(f"cannot infer source format for {source.source_id}")
+
+
+def _require_no_undeclared_pdf(
+    source: OfficialDocumentSource, source_format: str, content: bytes
+) -> None:
+    """Refuse a PDF that the manifest declares as another format.
+
+    The reader of that format takes the bytes of the file for its text.
+    """
+    if source_format != "pdf" and content.lstrip().startswith(b"%PDF-"):
+        raise ValueError(
+            f"{source.source_id}: the source is a PDF, but the manifest says "
+            f"source_format: {source_format}"
+        )
 
 
 def _sanitize_official_document_content(content: bytes, source_format: str) -> bytes:
@@ -3791,9 +3811,7 @@ def _extract_styled_labeled_docx_section_blocks(
                     match = None
                 if match is not None:
                     label, heading_text = match
-                    _note_printed_label(
-                        region, text, section_heading_re, None, label_template=label_template
-                    )
+                    restates = False
                     if label in sections:
                         if not merge_repeated:
                             raise ValueError(
@@ -3802,13 +3820,9 @@ def _extract_styled_labeled_docx_section_blocks(
                         sections[label]["occurrences"] += 1
                         # A heading restated after a page break is merged on purpose. One
                         # with other words is not the same heading.
-                        restated = f"{label} {heading_text}".split()
-                        if region is None:
-                            pass
-                        elif restated == str(sections[label]["heading"]).split():
-                            region.drop(text)
-                        else:
-                            region.read(text)
+                        restates = words(f"{label} {heading_text}") == words(
+                            str(sections[label]["heading"])
+                        )
                     else:
                         sections[label] = {
                             "heading": f"{label} {heading_text}".strip(),
@@ -3816,8 +3830,13 @@ def _extract_styled_labeled_docx_section_blocks(
                             "occurrences": 1,
                         }
                         order.append(label)
-                        if region is not None:
-                            region.read(text)
+                    if region is not None and restates:
+                        region.drop(text)
+                    elif region is not None:
+                        region.read(text)
+                        _note_printed_label(
+                            region, text, section_heading_re, None, label_template=label_template
+                        )
                     current_label = label
                     continue
             note(text, text)
@@ -4042,7 +4061,8 @@ def _note_printed_label(
     """Tell the region how the source prints the label of a section.
 
     ``section_label_template`` can leave a part of it out of the row: "343.010" becomes
-    "010" below the row of chapter 343. The heading text after the label is not included.
+    "010" below the row of chapter 343. Only the numbers of the label itself count, not
+    another number on its line.
     """
     if region is None:
         return
@@ -4052,8 +4072,12 @@ def _note_printed_label(
     for pattern in (section_heading_re, section_label_re):
         match = pattern.match(line) if pattern is not None else None
         if match is not None:
-            end = max((match.end(name) for name in names if name in match.groupdict()), default=0)
-            region.printed_labels.append(line[: max(end, 0)])
+            spans = [match.span(name) for name in names if match.groupdict().get(name)]
+            region.printed_labels.extend(
+                number.group()
+                for number in NUMBER.finditer(line)
+                if any(number.start() < end and start < number.end() for start, end in spans)
+            )
             return
 
 
@@ -4250,12 +4274,14 @@ def _windowed_pdf_styled_lines(
                     headers[page_index] = raw[: len(raw) - len(body)]
                 pages.append((page_index, body))
     bodies = dict(pages)
+    read_pages: set[int] = set()
     if region is not None:
         region.page_count = page_count
     for page_index, decisions in _kept_pdf_lines_by_page(pages, drop_lines, drop_line_patterns):
         page_window = window_by_page[page_index]
         if stopped[id(page_window)]:
             continue
+        read_pages.add(page_index)
         if region is not None:
             for header in headers[page_index]:
                 _note_dropped_line(
@@ -4286,7 +4312,7 @@ def _windowed_pdf_styled_lines(
             if region is not None:
                 region.read(line)
     if region is not None:
-        _note_nearby_pages(region, content, set(bodies), filters, extraction=extraction)
+        _note_nearby_pages(region, content, read_pages, filters, extraction=extraction)
     for window in windows:
         if window.start_at_re is not None and not started[id(window)]:
             raise ValueError(

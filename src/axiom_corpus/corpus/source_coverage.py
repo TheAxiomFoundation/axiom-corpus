@@ -289,12 +289,12 @@ def missing_run_lengths(
     return [count for _start, _end, count in _missing_runs(matched)]
 
 
-_NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 
 
 def numbers(text: str) -> list[str]:
     """The numbers of ``text`` in order, with the points and commas inside them."""
-    return [match.group() for match in _NUMBER.finditer(normalized(text))]
+    return [match.group() for match in NUMBER.finditer(normalized(text))]
 
 
 def missing_numbers(
@@ -318,7 +318,7 @@ def missing_numbers(
     region_text = normalized("\n".join(region))
     printed = [
         (match.group(), match.start())
-        for match in _NUMBER.finditer(region_text)
+        for match in NUMBER.finditer(region_text)
         if match.group() not in held
     ]
     total = Counter(number for number, _position in printed)
@@ -535,16 +535,20 @@ class SourceRegion:
     def drop_line(self, line: DroppedLine, *, may_be_cell: bool = False) -> None:
         """Note a line that a filter of the manifest dropped.
 
-        A bare number ``may_be_cell`` of a table, so it stays in the region.
+        A bare number ``may_be_cell`` of a table, so it stays in the region. Any other
+        bare number is one in a page header, which the reader found by its place: a page
+        number.
         """
         if not line.text.strip():
             return
-        if may_be_cell and line.text.strip().isdigit():
+        number = line.text.strip().isdigit()
+        if may_be_cell and number:
             self.read(line.text)
             self.dropped_cells.append(line)
             return
         self.drop(line.text)
-        self.dropped_lines.append(line)
+        if not number:
+            self.dropped_lines.append(line)
 
     @property
     def set_aside(self) -> tuple[str, ...]:
