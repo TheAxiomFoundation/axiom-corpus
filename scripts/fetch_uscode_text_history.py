@@ -43,7 +43,7 @@ USER_AGENT = "axiom-corpus/1.0"
 def fetch_page(url: str, page: Path | None, *, delay: float) -> tuple[bytes, str]:
     """The page and the day it was retrieved, for a cached page the day of its file."""
     if page is not None and page.exists():
-        day = dt.date.fromtimestamp(page.stat().st_mtime)
+        day = dt.datetime.fromtimestamp(page.stat().st_mtime, dt.UTC).date()
         return page.read_bytes(), day.isoformat()
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(request, timeout=120) as response:
@@ -54,7 +54,7 @@ def fetch_page(url: str, page: Path | None, *, delay: float) -> tuple[bytes, str
         page.parent.mkdir(parents=True, exist_ok=True)
         page.write_bytes(content)
     time.sleep(delay)
-    return content, dt.date.today().isoformat()
+    return content, dt.datetime.now(dt.UTC).date().isoformat()
 
 
 def main(argv: list[str] | None = None) -> int:

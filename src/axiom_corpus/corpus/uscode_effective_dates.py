@@ -126,10 +126,13 @@ _DAY = (
     r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
     r" \d{1,2}, \d{4}"
 )
+_FISCAL_YEAR = r"fiscal year \d{4}"
+# "available until" is about money, not about an amendment.
+_FROM = rf"(?<!available )\b(?:on|from|as of|until|beginning(?: on| in| with)?),? (?:{_DAY}|{_FISCAL_YEAR})"
 _WHEN = re.compile(
     r"(?i)\btak(?:e|es|ing) effect|\beffective\b|\bappl(?:y|ies|icable|icability)\b"
-    r"|\bimplemented\b|\bcommenc\w+|\bbegin(?:s|ning)? (?:on|with|after)|\bon (?:or|and) after\b"
-    rf"|\bon {_DAY}|\bnot (?:be \w+ )?(?:earlier|before|sooner|until)\b"
+    r"|\bimplemented\b|\bcommenc\w+|\bbegin(?:s|ning)? (?:on|with|after)|\bin force\b|\bon (?:or|and) after\b"
+    rf"|{_FROM}|\bnot (?:be \w+ )?(?:earlier|before|sooner|until)\b"
     r"|\bsunset|\bceas\w+|\bexpir\w+|\bterminat\w+"
 )
 _ENACTMENT = re.compile(
@@ -137,12 +140,13 @@ _ENACTMENT = re.compile(
 )
 _PART_OF_LAW = r"\b(?:this|such) (?:Act|division|title|subtitle|chapter|subchapter|part)\b"
 _EFFECT = (
-    r"\b(?:takes? effect|taking effect|(?:be|becomes?|is|are) (?:effective|implemented)"
+    r"\b(?:takes? effect|taking effect|(?:be|becomes?|is|are) (?:effective|implemented|in force)"
     r"|shall(?: not| only)? apply\b|appl(?:y|ies) beginning|ceases?\b|expires?\b|terminates?\b)"
 )
 _PART_IN_EFFECT = re.compile(
     rf"(?i){_PART_OF_LAW}[^.;:]{{0,100}}?{_EFFECT}"
-    rf"|\beffective\b[^.;]{{0,160}}?{_PART_OF_LAW}|\bon {_DAY}[^.;]{{0,160}}?{_PART_OF_LAW}"
+    rf"|\beffective\b[^.;]{{0,160}}?{_PART_OF_LAW}|{_FROM}[^.;]{{0,160}}?{_PART_OF_LAW}"
+    rf"|{_PART_OF_LAW}[^.;]{{0,160}}?{_FROM}"
     rf"|\b(?:sections? \d+|Food and Nutrition Act)\b[^.;]{{0,160}}?"
     r"\b(?:takes? effect|taking effect|(?:be|becomes?|is|are) effective)"
 )

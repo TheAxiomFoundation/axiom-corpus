@@ -319,10 +319,30 @@ def test_places_of_an_amendment_note() -> None:
         "This section shall not be implemented before October 1, 2026.",
         "Effective 1 year after the date of enactment, section 16 is amended.",
         "Subsection (a) applies to months that follow the enactment.",
+        "Beginning October 1, 2026, the amendment made by subsection (a) is in force.",
+        "As of October 1, 2027, section 5 is amended.",
+        "The Secretary shall not carry out the amendment until October 1, 2027.",
+        "Beginning in fiscal year 2027, the amendment made by subsection (a) counts.",
     ],
 )
 def test_forms_of_a_statement_on_effect(sentence: str) -> None:
     assert section_statements(sentence) == [sentence]
+
+
+def test_the_last_day_of_an_appropriation_is_no_statement_on_effect() -> None:
+    assert section_statements("The sum shall remain available until September 30, 2021.") == []
+
+
+@pytest.mark.parametrize(
+    "sentence",
+    [
+        "Beginning October 1, 2026, the amendments made by this title are in force.",
+        "The Secretary shall not carry out this title until October 1, 2027.",
+    ],
+)
+def test_a_statement_on_a_whole_part_of_a_law(sentence: str) -> None:
+    law = read_law(law_page("118-5", f"\nSEC. 9. DATES.\n\n    {sentence}\n"), "118-5")
+    assert ("9", sentence) in general_statements(law, set())
 
 
 def test_the_enactment_day_is_used_for_the_newest_edition_only() -> None:

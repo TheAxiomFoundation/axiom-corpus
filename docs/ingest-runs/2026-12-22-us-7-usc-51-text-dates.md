@@ -111,10 +111,11 @@ scan missed. It found none.
 - **Public Law 118-5:** section 311(b) applies the change of 2015(o)(3) to applications
   from 2023-09-01, before the first edition with that text (2024-01-03). It ends on
   2030-10-01. Section 305 delays "this title" to 2024 and 2025; that title is on TANF.
-- **The other seven laws** state no later day for a section of the chapter.
-- **Notes for older laws:** the last day any of them states is 2015-07-01. In 31 notes
-  the day can depend on regulations or on the Secretary. Each has a latest day, the last
-  one 1999-08-05. That day assumes that regulations came out by their deadline.
+- **The other seven laws** state no later day for a section of the chapter. For Public Law
+  117-286 this holds only up to the place in its section 4 where the page is cut off.
+- **Notes for older laws:** the last day any of them states is 2015-07-01. In some
+  notes the day depends on regulations or on the Secretary. The readers gave the latest
+  possible day, which assumes that regulations came out by their deadline.
 
 The readers agree on 73 statements and differ on these 8:
 
@@ -149,6 +150,9 @@ It adds `-r2026-12-22-text-dates` to its predecessor. Bodies, headings, citation
 paths, `expression_date` and `source_as_of` do not change. A release takes the
 successor in place of its predecessor, never both. The 35 rows of sections 1928 and
 1929 are not in chapter 51 and are only copied.
+
+The lineage is in the coverage report (`successor_of_version`), not in the rows: a new key
+in a row would refuse the signed units of each encoded rule that cites it.
 
 ## Checks
 
