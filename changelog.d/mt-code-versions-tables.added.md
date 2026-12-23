@@ -1,0 +1,1 @@
+The `montana-code` reader keeps every printed version of a section, at a variant path, and keeps tables. Montana Code titles 15 and 39 have successor scopes with 18 later versions and 17 completed bodies.

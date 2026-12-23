@@ -6,8 +6,8 @@ import re
 import time
 from collections.abc import Iterable
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from dataclasses import dataclass
-from datetime import date
+from dataclasses import dataclass, replace
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin, urlparse
@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 from bs4.element import Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.citation_segment import citation_segment, variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
@@ -50,10 +51,17 @@ class MontanaCodeProvision:
     source_history: tuple[str, ...] = ()
     status: str | None = None
     source_year: int | None = None
+    variant: str | None = None
+    effective_note: str | None = None
+
+    @property
+    def canonical_citation_path(self) -> str:
+        return f"us-mt/statute/{self.source_id}"
 
     @property
     def citation_path(self) -> str:
-        return f"us-mt/statute/{self.source_id}"
+        """The plain path, or its ``--<variant>`` sibling for a later version."""
+        return variant_segment(self.canonical_citation_path, self.variant)
 
     @property
     def legal_identifier(self) -> str:
@@ -322,7 +330,7 @@ def extract_montana_code(
             errors.append(f"section {link.source_id}: source page fetch failed")
             continue
         try:
-            section = parse_montana_section_html(
+            versions = parse_montana_section_versions_html(
                 selected_section_page.data,
                 fallback_source_id=link.source_id,
                 parent_source_id=_section_parent_source_id(link.source_id),
@@ -333,7 +341,7 @@ def extract_montana_code(
             errors.append(f"section {link.source_id}: {exc}")
             unreadable_section_links.append(link)
             continue
-        provisions.append(section)
+        provisions.extend(versions)
         ordinal += 1
 
     if limit is not None:
@@ -442,17 +450,110 @@ def parse_montana_section_html(
     source_year: int = MONTANA_CODE_DEFAULT_YEAR,
     ordinal: int = 0,
 ) -> MontanaCodeProvision:
-    """Parse one official MCA section HTML page."""
+    """Parse the first printed version of one official MCA section HTML page."""
+    return parse_montana_section_versions_html(
+        html,
+        fallback_source_id=fallback_source_id,
+        parent_source_id=parent_source_id,
+        source_year=source_year,
+        ordinal=ordinal,
+    )[0]
+
+
+def parse_montana_section_versions_html(
+    html: str | bytes,
+    *,
+    fallback_source_id: str,
+    parent_source_id: str | None,
+    source_year: int = MONTANA_CODE_DEFAULT_YEAR,
+    ordinal: int = 0,
+) -> tuple[MontanaCodeProvision, ...]:
+    """Parse every printed version of one official MCA section HTML page.
+
+    A section that an act changes later is printed twice, each version in a
+    ``section-content`` box of its own: "(Temporary)", then "(Effective July 1,
+    2026)". The first keeps the plain path. Each later one gets a variant path
+    that its own effective clause names, and the ordinal of the plain row.
+    """
     soup = BeautifulSoup(html, "lxml")
-    content = soup.find("div", class_="section-content")
-    if not isinstance(content, Tag):
+    contents = soup.find_all("div", class_="section-content")
+    if not contents:
         raise ValueError("section content not found")
+    versions: list[MontanaCodeProvision] = []
+    for content in contents:
+        version = _montana_section_version(
+            soup,
+            content,
+            fallback_source_id=fallback_source_id,
+            parent_source_id=parent_source_id,
+            source_year=source_year,
+            ordinal=ordinal,
+        )
+        if versions:
+            if version.source_id != versions[0].source_id:
+                raise ValueError(f"page holds a second section: {version.source_id}")
+            note = _effective_note(content)
+            version = replace(version, variant=_effective_variant(note), effective_note=note)
+            if version.citation_path in {earlier.citation_path for earlier in versions}:
+                raise ValueError(f"two printed versions share a path: {version.citation_path}")
+        versions.append(version)
+    return tuple(versions)
+
+
+def _effective_note(content: Tag) -> str | None:
+    """The clause in the catchline, such as "(Effective July 1, 2026)", unwrapped."""
+    clause = content.select_one(".catchline .effective-clause")
+    if clause is None:
+        return None
+    return _clean_text(clause.get_text(" ", strip=True)).strip("()") or None
+
+
+def _effective_variant(note: str | None) -> str:
+    match = re.fullmatch(r"Effective (?P<when>.+)", note or "")
+    if match is None:
+        raise ValueError(f"later printed version has no effective clause: {note!r}")
+    try:
+        day = datetime.strptime(match["when"], "%B %d, %Y").date()
+    except ValueError:
+        return citation_segment(f"effective-{match['when'].lower().replace(' ', '-')}")
+    return f"effective-{day.isoformat()}"
+
+
+def _table_lines(table: Tag) -> list[str]:
+    """One line per row. An empty cell stays, so a value keeps its column."""
+    lines: list[str] = []
+    for row in table.find_all("tr"):
+        cells = [
+            _clean_text(cell.get_text(" ", strip=True)) for cell in row.find_all(["td", "th"])
+        ]
+        if any(cells):
+            lines.append(" | ".join(cells).strip())
+    return lines
+
+
+def _section_body_lines(content: Tag) -> list[str]:
+    lines: list[str] = []
+    for element in content.find_all(["p", "table"]):
+        if element.find_parent("table") is not None:
+            continue
+        if element.name == "table":
+            lines.extend(_table_lines(element))
+        elif text := _clean_text(element.get_text(" ", strip=True)):
+            lines.append(text)
+    return lines
+
+
+def _montana_section_version(
+    soup: BeautifulSoup,
+    content: Tag,
+    *,
+    fallback_source_id: str,
+    parent_source_id: str | None,
+    source_year: int,
+    ordinal: int,
+) -> MontanaCodeProvision:
     heading = _span_text(soup, "section-section-title") or _title_text(soup)
-    body_lines = [
-        _clean_text(paragraph.get_text(" ", strip=True))
-        for paragraph in content.find_all("p")
-        if isinstance(paragraph, Tag) and _clean_text(paragraph.get_text(" ", strip=True))
-    ]
+    body_lines = _section_body_lines(content)
     if not body_lines:
         text = _clean_text(content.get_text(" ", strip=True))
         if text:
@@ -719,7 +820,7 @@ def _provision_record(
         version=version,
         source_url=source_url,
         source_path=source_path,
-        source_id=provision.source_id,
+        source_id=variant_segment(provision.source_id, provision.variant),
         source_format=MONTANA_CODE_SOURCE_FORMAT,
         source_as_of=source_as_of,
         expression_date=expression_date,
@@ -757,6 +858,10 @@ def _metadata(provision: MontanaCodeProvision) -> dict[str, Any]:
         metadata["source_history"] = list(provision.source_history)
     if provision.status:
         metadata["status"] = provision.status
+    if provision.variant:
+        metadata["canonical_citation_path"] = provision.canonical_citation_path
+        metadata["variant"] = provision.variant
+        metadata["effective_note"] = provision.effective_note
     return metadata
 
 
