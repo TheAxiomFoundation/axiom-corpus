@@ -6,11 +6,11 @@
     },
     {
       "path": "data/corpus/inventory/us-sc/statute/2026-12-20-ui-statute-sc-consolidated-r2026-12-23-section-text.json",
-      "sha256": "8efe8350c62a760a47c6556cb9db60d26647de99d1977263103fc990f153cdb1"
+      "sha256": "f9184656d95a980f0d5afede631b0e07763d30071cafe70f97d4e2a9f83ea84d"
     },
     {
       "path": "data/corpus/provisions/us-sc/statute/2026-12-20-ui-statute-sc-consolidated-r2026-12-23-section-text.jsonl",
-      "sha256": "aec0ebec525ad69b9d2c13fdffaa1de8e53f1b92ec613a8b3df232a4c8c681bc"
+      "sha256": "e80370e4bb2d132862f9b3adbfa8b70ccc002ea9b41f41bf77b04ffe70a875ea"
     },
     {
       "path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-statute-sc-consolidated-r2026-12-23-section-text/2026-11-24-ui-benefits-statute-us-sc-title-41-chapter-27/south-carolina-code-html/statmast.html",
@@ -38,7 +38,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "8e807adf501697e37309534d88248735a8b0cdd6",
+    "commit": "9db8a96a29da6626a80076b808ad3aa6d7a1fb53",
     "dirty_tracked": false,
     "root": "."
   },
@@ -55,14 +55,14 @@
     "source_count": 113
   },
   "document_class": "statute",
-  "generated_at": "2026-12-23T19:46:52.322854+00:00",
+  "generated_at": "2026-12-23T20:18:15.797896+00:00",
   "jurisdiction": "us-sc",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "j4ZliSDfKq4obNxTRwBuBtlRQ6hVmPWoiOHNRSxHn9KfLs0DO/zHdv9fch6FpmZsDrxGMpJliz794ydMLI8nDw=="
+    "value": "xRfYgx9CBpcKFvdzJPlNRzTLb0OQzoTMeMlXWYiysVxDEHVdxdZA3zCb7HN1Cy8z0DmpGO19QtRfaCjIwkxoCQ=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-12-20-ui-statute-sc-consolidated-r2026-12-23-section-text"
