@@ -1,0 +1,71 @@
+# Household-API partner demand gaps: publishers that refuse the plain fetcher, retried with the repository's browser-impersonation fallback (allowed by the user on 2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-impersonation
+documents:
+- source_id: hhs-head-start-how-to-enroll
+  jurisdiction: us
+  document_class: guidance
+  title: How can I get my child into Head Start? (HHS answers)
+  source_url: https://www.hhs.gov/answers/programs-for-families-and-children/how-can-i-get-my-child-into-head-start/index.html
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/hhs/answers/head-start-enrollment
+  metadata:
+    primary_source: true
+    source_authority: U.S. Department of Health and Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: fcc-lifeline-program
+  jurisdiction: us
+  document_class: guidance
+  title: Lifeline Program for Low-Income Consumers
+  source_url: https://www.fcc.gov/general/lifeline-program-low-income-consumers
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/fcc/lifeline-program
+  metadata:
+    primary_source: true
+    source_authority: Federal Communications Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: fcc-affordable-connectivity-program
+  jurisdiction: us
+  document_class: guidance
+  title: Affordable Connectivity Program
+  source_url: https://www.fcc.gov/acp
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/fcc/affordable-connectivity-program
+  metadata:
+    primary_source: true
+    source_authority: Federal Communications Commission
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: ohs-ersea-snap-public-assistance-faq
+  jurisdiction: us
+  document_class: guidance
+  title: SNAP, public assistance, and Head Start eligibility FAQs
+  source_url: https://headstart.gov/ersea/article/snap-public-assistance-head-start-eligibility-faqs
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us/guidance/acf/ohs/ersea-snap-public-assistance-faq
+  metadata:
+    primary_source: true
+    source_authority: Office of Head Start
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true

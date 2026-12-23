@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-or",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/guidance/2026-12-20-ui-tier1-gaps-guidance-or.json", "sha256": "67f9589827658e38f053018a05a16edd3fcc0e2757cd996b8b36159d9af54b8c", "size": 339},
+    {"path": "data/corpus/inventory/us-or/guidance/2026-12-20-ui-tier1-gaps-guidance-or.json", "sha256": "c17aa8ffa61c4de719fb01d40818952704ce4ddb0bf9eb63b57d3a0a3f85c472", "size": 53605},
+    {"path": "data/corpus/provisions/us-or/guidance/2026-12-20-ui-tier1-gaps-guidance-or.jsonl", "sha256": "6583528807afd72746cf58a074148d11f374d5384c51d341c8a40bceaca1bce2", "size": 137888},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-20-ui-tier1-gaps-guidance-or/official-documents/us-or-guidance-boli-minimum-wage-schedule.html", "sha256": "96f756542db389f49aade8a017489256195ed4ee87498f271a482f39d3f7cb8b", "size": 85454},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-20-ui-tier1-gaps-guidance-or/official-documents/us-or-guidance-oed-2024-06-13-rates-update-press-release.pdf", "sha256": "24f90306038a5898bff12b2f6407202357a67ba330c4e136de626e211ed61121", "size": 142133},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-20-ui-tier1-gaps-guidance-or/official-documents/us-or-guidance-oed-employer-news-06-11-2026.pdf", "sha256": "4c8159b7e06b9fee1c53d32a00b474da71ff03cebcf6e3f74020688fa7ed1f2d", "size": 264706},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-20-ui-tier1-gaps-guidance-or/official-documents/us-or-guidance-oed-questions.html", "sha256": "1ae5756fd72d0746056a3e928f2d1bdc6eccecb2dbb60053f72b43bbe6040041", "size": 86626},
+    {"path": "data/corpus/sources/us-or/guidance/2026-12-20-ui-tier1-gaps-guidance-or/official-documents/us-or-guidance-oed-wba.html", "sha256": "bc8c617ac30aff1ffd66f04b7181a5f566fcd713e55603004871ca2cfa3fc95e", "size": 41550}
+  ]
+}

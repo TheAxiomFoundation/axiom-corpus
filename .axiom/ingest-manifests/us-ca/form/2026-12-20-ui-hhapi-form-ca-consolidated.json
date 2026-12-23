@@ -1,0 +1,77 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated.json",
+      "sha256": "d93cb70bb0042c4673f732a33e4915cf398820f91224589c293a022f7a5ba8bd"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated.json",
+      "sha256": "5bca216d576baefdafacad96e0cf66116c13184cf7b3a30af9cd8887c1903b9b"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated.jsonl",
+      "sha256": "0bc640dd3b4aff78a6365f9885d2ad9e1f3442a0037a36aa37419403b36188c3"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated/2026-12-18-hhapi-archive-live/official-documents/us-ca-form-ftb-misc-1034.pdf",
+      "sha256": "0a9bdce03db4164c230efb4a8208e53337f638abeadc5726d93e4c7937b16d64"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated/2026-12-18-hhapi-state-docs/official-documents/us-ca-form-ftb-2025-1001-publication.pdf",
+      "sha256": "23e9a28bc98f87f5fceab925e85718f8dc0f62e48e08980bc3731650ff3c17b0"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated/2026-12-18-hhapi-state-docs/official-documents/us-ca-form-ftb-2025-3506.pdf",
+      "sha256": "7b1c6f970da6cf8f4204741d695754cce0fb91bbd2b1d72d0d4ee0a12651856c"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated/2026-12-18-hhapi-state-docs/official-documents/us-ca-form-ftb-2025-3803-instructions.html",
+      "sha256": "821129bc74149f2dfa83e15d982de3f96176d2c371aa6af2fac3c4cb22fee025"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated/2026-12-18-hhapi-state-docs/official-documents/us-ca-form-ftb-2025-540-booklet.html",
+      "sha256": "5583652cffbaf57727749ce89d0b7c1cb43afc81bc1270425d9f082e5e787582"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated/2026-12-18-hhapi-state-docs/official-documents/us-ca-form-ftb-2025-540-ca.pdf",
+      "sha256": "0927485bff61e49f21623c2df4f1e92b3b4d20ed52377814684f9bf814980660"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated/2026-12-18-hhapi-state-docs/official-documents/us-ca-form-ftb-guidance-nonrefundable-renters-credit.html",
+      "sha256": "77355a498f1510dde492a9bfe0fada95a244aea5858146eb3a3169c8355717c6"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/form/2026-12-20-ui-hhapi-form-ca-consolidated/2026-12-18-hhapi-state-docs/official-documents/us-ca-form-ftb-misc-1034.pdf",
+      "sha256": "0a9bdce03db4164c230efb4a8208e53337f638abeadc5726d93e4c7937b16d64"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7babf8e95e668bd17b140059ce928eb23f57ad42",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-us-rulespec-ui-hhapi.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 234,
+    "missing_count": 0,
+    "provision_count": 234,
+    "source_count": 234
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-20T23:00:17.656863+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "AZ4o64B/MTwKq1DZeAINeDYFsnMFDFilDZqRLe+Ni7DyRt2l7NucRUAAkfPapI/Y0f1ZT9vz8kmIiMsBoZWXAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-hhapi-form-ca-consolidated"
+}

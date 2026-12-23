@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-192-180",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-180.json", "sha256": "893dab77d6170166b5c49beeb770d2d411c8319a79c8acdd036f38314aeba7e9", "size": 346},
+    {"path": "data/corpus/inventory/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-180.json", "sha256": "9ee8775d942b893bff8ab199cd9e226d8b8c8af813dcec641c2519794a0a8c24", "size": 19911},
+    {"path": "data/corpus/provisions/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-180.jsonl", "sha256": "425ed3920c115eabdf27e50ee5cfda653ecd28801ce316736e253dce96b39184", "size": 41015},
+    {"path": "data/corpus/sources/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-180/washington-wac-html/chapters/chapter-192-180-full.html", "sha256": "88da50f86f5419007e92819d301c1d9903227d142e4699cc3acff1fd091b21a9", "size": 164988},
+    {"path": "data/corpus/sources/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-180/washington-wac-html/index.html", "sha256": "9ce43a4dee14fa0b7b2317db15f6ad02bac12a890cf0dfbe45fe47c928f50508", "size": 143777},
+    {"path": "data/corpus/sources/us-wa/regulation/2026-11-24-ui-benefits-regulation-192-180/washington-wac-html/titles/title-192.html", "sha256": "01c96158dcc87df35149493eb1f24c19e2acbaad1eab3193252376e031daca1b", "size": 122806}
+  ]
+}

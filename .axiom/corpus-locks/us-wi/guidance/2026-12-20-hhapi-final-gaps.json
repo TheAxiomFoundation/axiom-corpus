@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wi",
+  "document_class": "guidance",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-wi/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "341d06309ea3b2cb01417e64843908204def501169b63a9b0c5943476982f15c", "size": 327},
+    {"path": "data/corpus/inventory/us-wi/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "b175cd40ad2666aa207198e69a42de6bc053a2c78d313885e446364b9708c4b6", "size": 20430},
+    {"path": "data/corpus/provisions/us-wi/guidance/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "7931e9b35ba80ab31033cfef9881d28e964868959054bdeceb4ce4e9016564e3", "size": 36917},
+    {"path": "data/corpus/sources/us-wi/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-wi-guidance-dhs-dms-operations-memo-19-26.pdf", "sha256": "a99c6113abc58130d87b669f72755b92bc47f3140641b31c3e0971985463d9df", "size": 252079}
+  ]
+}

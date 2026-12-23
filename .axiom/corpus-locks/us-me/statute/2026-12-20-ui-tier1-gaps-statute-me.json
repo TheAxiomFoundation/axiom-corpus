@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-me",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-me",
+  "files": [
+    {"path": "data/corpus/coverage/us-me/statute/2026-12-20-ui-tier1-gaps-statute-me.json", "sha256": "4b5182c5652414480c3a3787679e46accb58af9ab9a2c89f654eff61e476c8fc", "size": 334},
+    {"path": "data/corpus/inventory/us-me/statute/2026-12-20-ui-tier1-gaps-statute-me.json", "sha256": "ec16ef07ebedf2ec5e7ae3195bcef365e89e234de013ff87b4130776d5b36af3", "size": 2219},
+    {"path": "data/corpus/provisions/us-me/statute/2026-12-20-ui-tier1-gaps-statute-me.jsonl", "sha256": "6dbe62913af6ffa67bdd4257e7c8a523c3e2e112912fb13285b18eb324a2f690", "size": 39087},
+    {"path": "data/corpus/sources/us-me/statute/2026-12-20-ui-tier1-gaps-statute-me/official-documents/us-me-statute-39-a-102.html", "sha256": "8b3be102040e8f6e9fa1814638e972e4f17ccc0c249e82bf47a81dc0604f75e7", "size": 76262}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-va/regulation/2026-12-20-tier1-core-programs.json",
+      "sha256": "9876e26e3929a6d97a2cc03f366c58bb451742aefddac517a84b5050832dba8f"
+    },
+    {
+      "path": "data/corpus/inventory/us-va/regulation/2026-12-20-tier1-core-programs.json",
+      "sha256": "e8d1ce5b885c7f84fe8e94f61c71c16a40e40dc4cb20533d4b6214854806d6ba"
+    },
+    {
+      "path": "data/corpus/provisions/us-va/regulation/2026-12-20-tier1-core-programs.jsonl",
+      "sha256": "b3513a7792657f4e97d8e71a9222f761f01dd70b7f895a9e1f8353e1af8310c9"
+    },
+    {
+      "path": "data/corpus/sources/us-va/regulation/2026-12-20-tier1-core-programs/official-documents/us-va-tier1-title-8-agency-20-chapter-790-section-30.html",
+      "sha256": "81b7c8398cc4b4325876df88f04cee36d6efd61d1f37d04414e60dcf3184966d"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a5c757ace8884957159ddaf8589ceeeffe15a09c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs --manifest manifests/us-va-tier1-core-programs-regulation-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T22:08:29.983911+00:00",
+  "jurisdiction": "us-va",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "UyczJzd7eojtr8b3xldvgc7kwXOlWUEzw0L8bt1gMuo3EB2TceFeralAGCL6n4K8kekhU1SuXLOfpZHaIhIjAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs"
+}

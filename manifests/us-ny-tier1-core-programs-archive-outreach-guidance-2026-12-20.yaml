@@ -1,0 +1,333 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-ny-guidance-ocfs-adm-22-ocfs-adm-18
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OCFS Administrative Directive 22-OCFS-ADM-18
+  source_url: https://ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
+  download_url: https://web.archive.org/web/20240809083829id_/https://ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
+  source_format: pdf
+  source_as_of: '2024-08-09'
+  expression_date: '2022-08-01'
+  citation_path: us-ny/guidance/ocfs/adm/22-ocfs-adm-18
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Children and Family Services (OCFS)
+    program: CCDF
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240809083829/https://ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
+    archive_timestamp: '20240809083829'
+    archive_payload_sha1_base32: IQWF6XUWG7TX3APDQHS2IPIQONYHQWJT
+    archive_payload_sha256: 80c1823419ca50f7f3fee7027f3489dfebd6ce7d72a1503c1acd0daea0e40347
+    archive_payload_content_encoding: none
+    source_access_note: ocfs.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://ocfs.ny.gov/main/policies/external/2022/adm/22-OCFS-ADM-18.pdf
+- source_id: us-ny-guidance-ocfs-adm-23-ocfs-adm-18
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OCFS Administrative Directive 23-OCFS-ADM-18
+  source_url: https://ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
+  download_url: https://web.archive.org/web/20240522174249id_/https://ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
+  source_format: pdf
+  source_as_of: '2024-05-22'
+  expression_date: '2023-10-06'
+  citation_path: us-ny/guidance/ocfs/adm/23-ocfs-adm-18
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Children and Family Services (OCFS)
+    program: CCDF
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240522174249/https://ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
+    archive_timestamp: '20240522174249'
+    archive_payload_sha1_base32: ZNKTN4I5K3DIKDLFQXKOU3UVJPU65R4Z
+    archive_payload_sha256: be38e67e6e7e45909ece2139e638ebb36449f5da898983f86cf7807020814806
+    archive_payload_content_encoding: none
+    source_access_note: ocfs.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://ocfs.ny.gov/main/policies/external/2023/adm/23-OCFS-ADM-18.pdf
+- source_id: us-ny-guidance-ocfs-lcm-24-ocfs-lcm-22
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OCFS Local Commissioners Memorandum 24-OCFS-LCM-22
+  source_url: https://ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
+  download_url: https://web.archive.org/web/20241004214149id_/https://ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
+  source_format: pdf
+  source_as_of: '2024-10-04'
+  expression_date: '2024-08-21'
+  citation_path: us-ny/guidance/ocfs/lcm/24-ocfs-lcm-22
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Children and Family Services (OCFS)
+    program: CCDF
+    document_subtype: local_commissioners_memorandum
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20241004214149/https://ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
+    archive_timestamp: '20241004214149'
+    archive_payload_sha1_base32: JJ327RGLW6G3SNUJI2GKQ6C2VVPJKK43
+    archive_payload_sha256: 367d3897d575d59bf594c9b64555e5a40215a13f200a80390cc87050b396e2b0
+    archive_payload_content_encoding: none
+    source_access_note: ocfs.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://ocfs.ny.gov/main/policies/external/2024/lcm/24-OCFS-LCM-22.pdf
+- source_id: us-ny-guidance-ocfs-lcm-19-ocfs-lcm-23
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OCFS Local Commissioners Memorandum 19-OCFS-LCM-23
+  source_url: https://ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
+  download_url: https://web.archive.org/web/20240625060513id_/https://ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
+  source_format: pdf
+  source_as_of: '2024-06-25'
+  expression_date: '2019-10-08'
+  citation_path: us-ny/guidance/ocfs/lcm/19-ocfs-lcm-23
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Children and Family Services (OCFS)
+    program: CCDF
+    document_subtype: local_commissioners_memorandum
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240625060513/https://ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
+    archive_timestamp: '20240625060513'
+    archive_payload_sha1_base32: PS5PHQ24MBWOHA5DRH7SBDHXKJAYVCZT
+    archive_payload_sha256: 477ad99f1df304aed344d7f88fde2077b3f1d6590f89038e8ee50004bb233e13
+    archive_payload_content_encoding: none
+    source_access_note: ocfs.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; wave 6 OUTREACH,
+      2026-10-06). download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://ocfs.ny.gov/main/policies/external/ocfs_2019/LCM/19-OCFS-LCM-23.pdf
+- source_id: us-ny-guidance-otda-adm-97-adm-17
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OTDA Administrative Directive 97 ADM-17
+  source_url: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
+  download_url: https://web.archive.org/web/20251031082454id_/https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '1997-08-27'
+  citation_path: us-ny/guidance/otda/adm/97-adm-17
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance (OTDA)
+    program: CCDF
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031082454/https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
+    archive_timestamp: '20251031082454'
+    archive_payload_sha1_base32: EJLINLSDQSFPG5UY6OMXW4NVHL5ME67H
+    archive_payload_sha256: 9239b931998111b7ed5332b5d466bce8ce6d0eca8db42e4b1006da1966bad612
+    archive_payload_content_encoding: none
+    source_access_note: otda.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; recorded since
+      2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of the official document; the stored
+      payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-17.pdf
+- source_id: us-ny-guidance-otda-adm-97-adm-23
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OTDA Administrative Directive 97 ADM-23
+  source_url: https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
+  download_url: https://web.archive.org/web/20251128172526id_/https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
+  source_format: pdf
+  source_as_of: '2025-11-28'
+  expression_date: '1997-10-30'
+  citation_path: us-ny/guidance/otda/adm/97-adm-23
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance (OTDA)
+    program: TANF
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251128172526/https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
+    archive_timestamp: '20251128172526'
+    archive_payload_sha1_base32: LPKDPXPSBP5DCXGVO2KICBMFVQQLETYN
+    archive_payload_sha256: 712ff0878d6b4c14801d3a22744eb86799770456ad1962ef43aa539123c8e99b
+    archive_payload_content_encoding: none
+    source_access_note: otda.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; recorded since
+      2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of the official document; the stored
+      payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://otda.ny.gov/policy/directives/1997/ADM/97_ADM-23.pdf
+- source_id: us-ny-guidance-otda-adm-22-adm-11
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OTDA Administrative Directive 22-ADM-11
+  source_url: https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
+  download_url: https://web.archive.org/web/20251031083527id_/https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '2022-10-06'
+  citation_path: us-ny/guidance/otda/adm/22-adm-11
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance (OTDA)
+    program: TANF
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031083527/https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
+    archive_timestamp: '20251031083527'
+    archive_payload_sha1_base32: KSOLZETAVUVY2LKJDU5TLOFWHPJYQAPK
+    archive_payload_sha256: eac2a46e9a9178fc99b912e8d6637138177a6e4f1d58b3fbd03186229acdd053
+    archive_payload_content_encoding: none
+    source_access_note: otda.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; recorded since
+      2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of the official document; the stored
+      payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://otda.ny.gov/policy/directives/2022/ADM/22-ADM-11.pdf
+- source_id: us-ny-guidance-otda-adm-23-adm-04
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OTDA Administrative Directive 23-ADM-04
+  source_url: https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
+  download_url: https://web.archive.org/web/20251031083423id_/https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '2023-06-20'
+  citation_path: us-ny/guidance/otda/adm/23-adm-04
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance (OTDA)
+    program: TANF
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031083423/https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
+    archive_timestamp: '20251031083423'
+    archive_payload_sha1_base32: REJMZ6Z2VIS5LGTJUVWWNLRT2KH7ZVSL
+    archive_payload_sha256: ee39114733d8506182b6c2554117cbcae8c44d58f6e44170aa7343c775618062
+    archive_payload_content_encoding: none
+    source_access_note: otda.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; recorded since
+      2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of the official document; the stored
+      payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://otda.ny.gov/policy/directives/2023/ADM/23-ADM-04.pdf
+- source_id: us-ny-guidance-otda-adm-24-adm-04
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OTDA Administrative Directive 24-ADM-04
+  source_url: https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
+  download_url: https://web.archive.org/web/20251031082415id_/https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '2024-06-13'
+  citation_path: us-ny/guidance/otda/adm/24-adm-04
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance (OTDA)
+    program: TANF
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031082415/https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
+    archive_timestamp: '20251031082415'
+    archive_payload_sha1_base32: SUAWGIHFEZLXL2FNCFEQFZSUJLXJXDWE
+    archive_payload_sha256: a431ca3153f0ecbec0a31a62b4ffc205c4c556d46041053e31ddc1192b05d9df
+    archive_payload_content_encoding: none
+    source_access_note: otda.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; recorded since
+      2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of the official document; the stored
+      payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://otda.ny.gov/policy/directives/2024/ADM/24-ADM-04.pdf
+- source_id: us-ny-guidance-otda-adm-25-adm-04
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OTDA Administrative Directive 25-ADM-04
+  source_url: https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
+  download_url: https://web.archive.org/web/20260117110738id_/https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
+  source_format: pdf
+  source_as_of: '2026-01-17'
+  expression_date: '2025-05-30'
+  citation_path: us-ny/guidance/otda/adm/25-adm-04
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance (OTDA)
+    program: TANF
+    document_subtype: administrative_directive
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260117110738/https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
+    archive_timestamp: '20260117110738'
+    archive_payload_sha1_base32: BYW4DM6U3LWTTY5VONY7LECDNF74AFAB
+    archive_payload_sha256: c366f4dc9e62937b58d42dde0aacb79a475e4b9c4632d31aa28db2787bd2faf1
+    archive_payload_content_encoding: none
+    source_access_note: otda.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; recorded since
+      2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of the official document; the stored
+      payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://otda.ny.gov/policy/directives/2025/ADM/25-ADM-04.pdf
+- source_id: us-ny-guidance-otda-gis-22-dc-052
+  jurisdiction: us-ny
+  document_class: guidance
+  title: OTDA General Information System message 22 DC052
+  source_url: https://otda.ny.gov/policy/gis/2022/22DC052.pdf
+  download_url: https://web.archive.org/web/20251031081527id_/https://otda.ny.gov/policy/gis/2022/22DC052.pdf
+  source_format: pdf
+  source_as_of: '2025-10-31'
+  expression_date: '2022-05-31'
+  citation_path: us-ny/guidance/otda/gis/22-dc-052
+  metadata:
+    primary_source: true
+    source_authority: New York State Office of Temporary and Disability Assistance (OTDA)
+    program: TANF
+    document_subtype: general_information_system_message
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20251031081527/https://otda.ny.gov/policy/gis/2022/22DC052.pdf
+    archive_timestamp: '20251031081527'
+    archive_payload_sha1_base32: O5PXOILGR5VD3S6BWBPLGK5URI4BM3CH
+    archive_payload_sha256: 0846c1a7b7ba12636d2f0b82860147c4f415100381c7f8c0acb33cd89118f0a1
+    archive_payload_content_encoding: none
+    source_access_note: otda.ny.gov refuses unattended HTTP clients (connection reset by an F5/TSPD challenge; recorded since
+      2026-09-10 and again on 2026-12-20). download_url is the Internet Archive capture of the official document; the stored
+      payload's SHA-1 matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://otda.ny.gov/policy/gis/2022/22DC052.pdf

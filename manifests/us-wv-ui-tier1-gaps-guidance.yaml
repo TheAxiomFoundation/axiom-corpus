@@ -1,0 +1,51 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-wv
+documents:
+- source_id: us-wv-guidance-workforce-wfwv-claimant-handbook-08-23-2
+  jurisdiction: us-wv
+  document_class: guidance
+  title: WorkForce West Virginia Claimant Handbook (July 2024)
+  source_url: https://workforcewv.org/wp-content/uploads/2024/05/WFWV-Claimant-Handbook-08.23-2.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/guidance/workforce/wfwv-claimant-handbook-08-23-2
+  metadata:
+    primary_source: true
+    source_authority: WorkForce West Virginia
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wv-guidance-workforce-benefit-rate-table-rev-5-23
+  jurisdiction: us-wv
+  document_class: guidance
+  title: WV Bureau of Employment Programs, Benefit Table (WorkForce West Virginia, Rev. 5.23)
+  source_url: https://workforcewv.org/wp-content/uploads/2024/07/Benefit-Rate-Table-Rev.-5.23.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/guidance/workforce/benefit-rate-table-rev-5-23
+  metadata:
+    primary_source: true
+    source_authority: WorkForce West Virginia
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-wv-guidance-workforce-uc-benefit-rate-poster-for-website-updated-7-25
+  jurisdiction: us-wv
+  document_class: guidance
+  title: WorkForce West Virginia, Notice To Employees, WVUC-B-59 (effective July 1, 2025)
+  source_url: https://workforcewv.org/wp-content/uploads/2025/09/UC-Benefit-Rate-Poster-for-Website-Updated-7.25.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-wv/guidance/workforce/uc-benefit-rate-poster-for-website-updated-7-25
+  metadata:
+    primary_source: true
+    source_authority: WorkForce West Virginia
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

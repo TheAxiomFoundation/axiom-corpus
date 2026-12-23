@@ -1,0 +1,65 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/statute/2026-12-20-ui-tier1-gaps-statute-vt.json",
+      "sha256": "814d37e45d63a177172863947a45c7dc8c1c165a6e3327ecea14c7ecee16d470"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/statute/2026-12-20-ui-tier1-gaps-statute-vt.json",
+      "sha256": "7aaf9b5b921ed46162a88b1016660880608e975d8edf5ece5b81959c6b2cba00"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/statute/2026-12-20-ui-tier1-gaps-statute-vt.jsonl",
+      "sha256": "ca0ed1e5b363e81acd1ec24bf5a63a65785cee31c4c79d36650bcb07e95ab528"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-20-ui-tier1-gaps-statute-vt/official-documents/us-vt-statute-session-laws-2010-act-124.pdf",
+      "sha256": "5d5a6255486183a3404281b3a3ba47de13613cef86559458e6a79d6cb1373e6a"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-20-ui-tier1-gaps-statute-vt/official-documents/us-vt-statute-session-laws-2014-act-173.pdf",
+      "sha256": "a650f2872d3dacd8b9af83def1f6414ef884a31fd98217437f8ead282415a369"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-20-ui-tier1-gaps-statute-vt/official-documents/us-vt-statute-session-laws-2021-act-51.pdf",
+      "sha256": "7fad42baf258eb536d10db73a89a978c05973cddb3c4cd89f44e4466e9a19d67"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-20-ui-tier1-gaps-statute-vt/official-documents/us-vt-statute-session-laws-2022-act-183.pdf",
+      "sha256": "b3631d5e4be8e40b3227575e6d1769cbed061a012abc4f9ae279b366e1318b36"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/statute/2026-12-20-ui-tier1-gaps-statute-vt/official-documents/us-vt-statute-session-laws-2025-act-40.pdf",
+      "sha256": "16cb97d5393aa46678109306d7479504413d330a63d98856b24bf072aede176c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 192,
+    "missing_count": 0,
+    "provision_count": 192,
+    "source_count": 192
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:57:37.603418+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "tMXvyzvcv6CsRLz1ZKJzM+RE96Y2rY/RkvSorR8b15BBFFBArkwZYSCjI2Eg8ik/rwYWcvhYr3FHN3cMhPAXDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-vt"
+}

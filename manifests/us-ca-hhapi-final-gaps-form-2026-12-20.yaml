@@ -1,0 +1,32 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-ca-form-sfhsa-working-families-credit-application-ty2022
+  jurisdiction: us-ca
+  document_class: form
+  title: San Francisco Working Families Credit application, tax year 2022
+  source_url: https://www.sfhsa.org/sites/default/files/media/document/2023-01/form_wfc_ty22_eng_code41.pdf
+  download_url: https://web.archive.org/web/20240630043054id_/https://www.sfhsa.org/sites/default/files/media/document/2023-01/form_wfc_ty22_eng_code41.pdf
+  source_format: pdf
+  source_as_of: '2024-06-30'
+  expression_date: '2024-06-30'
+  citation_path: us-ca/form/sfhsa/working-families-credit-application-ty2022
+  metadata:
+    primary_source: true
+    source_authority: San Francisco Human Services Agency
+    program: state income tax
+    document_subtype: application_form
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240630043054/https://www.sfhsa.org/sites/default/files/media/document/2023-01/form_wfc_ty22_eng_code41.pdf
+    archive_timestamp: '20240630043054'
+    archive_payload_sha1_base32: S55JEB32YEQAQATW4KP4WL77XYAH7RHB
+    archive_payload_sha256: e2c62b244029249fd0f051338301574dd86c63ceb6fff4d7abbc9e8a3915719a
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20240630043054/https://www.sfhsa.org/sites/default/files/media/document/2023-01/form_wfc_ty22_eng_code41.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

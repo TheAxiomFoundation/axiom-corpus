@@ -1,0 +1,32 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-ca-guidance-riverside-dpss-general-assistance
+  jurisdiction: us-ca
+  document_class: guidance
+  title: Riverside County DPSS General Assistance program sheet
+  source_url: http://dpss.co.riverside.ca.us/files/pdf/dpss-general-assistance.pdf
+  download_url: https://web.archive.org/web/20210713051521id_/http://dpss.co.riverside.ca.us/files/pdf/dpss-general-assistance.pdf
+  source_format: pdf
+  source_as_of: '2021-07-13'
+  expression_date: '2021-07-13'
+  citation_path: us-ca/guidance/riverside-dpss/general-assistance
+  metadata:
+    primary_source: true
+    source_authority: Riverside County Department of Public Social Services
+    program: general assistance
+    document_subtype: program_sheet
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20210713051521/http://dpss.co.riverside.ca.us/files/pdf/dpss-general-assistance.pdf
+    archive_timestamp: '20210713051521'
+    archive_payload_sha1_base32: 6ICMEL76QMEP24TO4B3QQRIXT7F6HIGG
+    archive_payload_sha256: 5760c47280bfb42f8f60cd2d1243f4a77a2443edf6a0a28cf8e1b4c9c103f130
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: web.archive.org/web/20210713051521/http://dpss.co.riverside.ca.us/files/pdf/dpss-general-assistance.pdf
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

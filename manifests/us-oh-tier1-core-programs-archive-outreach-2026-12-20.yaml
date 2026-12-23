@@ -1,0 +1,63 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-oh-manual-odjfs-cash-assistance-manual-act
+  jurisdiction: us-oh
+  document_class: manual
+  title: 'Cash Assistance Manual: Action Change Transmittal Letters (index)'
+  source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
+  download_url: https://web.archive.org/web/20240806164713id_/https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
+  source_format: html
+  source_as_of: '2024-08-06'
+  expression_date: '2024-08-06'
+  citation_path: us-oh/manual/odjfs/cash-assistance-manual/act
+  metadata:
+    primary_source: true
+    source_authority: Ohio Department of Job and Family Services (ODJFS)
+    program: TANF
+    document_subtype: manual_index
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240806164713/https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
+    archive_timestamp: '20240806164713'
+    archive_payload_sha1_base32: TZAU327BGEE4EMDEBYMUU5UOHBQUGMH3
+    archive_payload_sha256: 492d4a6885231fc54ee6c5269b27a5fb95bbf14a12a8078aeb7032c41758929f
+    archive_payload_content_encoding: none
+    source_access_note: emanuals.jfs.ohio.gov refuses unattended HTTP clients (wave 6 OUTREACH, 2026-10-06); ODJFS retired
+      the eManuals site. download_url is the Internet Archive capture of the official document; the stored payload's SHA-1
+      matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/
+- source_id: us-oh-manual-odjfs-cash-assistance-manual-act-262
+  jurisdiction: us-oh
+  document_class: manual
+  title: 'Cash Assistance Manual ACT 262 (2017-01-01: Ohio Works First and Refugee Cash Assistance cost-of-living increase)'
+  source_url: https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
+  download_url: https://web.archive.org/web/20230527053921id_/https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
+  source_format: html
+  source_as_of: '2023-05-27'
+  expression_date: '2017-01-01'
+  citation_path: us-oh/manual/odjfs/cash-assistance-manual/act-262
+  metadata:
+    primary_source: true
+    source_authority: Ohio Department of Job and Family Services (ODJFS)
+    program: TANF
+    document_subtype: manual_transmittal
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230527053921/https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm
+    archive_timestamp: '20230527053921'
+    archive_payload_sha1_base32: UOTVPY5GAUABDW4EKCR7M4MDG4TG5UCY
+    archive_payload_sha256: d0a4eb24214ffbe162e7bb1f28699f48c05c17d1c7bcd8d91db17565eefbacc7
+    archive_payload_content_encoding: none
+    source_access_note: emanuals.jfs.ohio.gov refuses unattended HTTP clients (wave 6 OUTREACH, 2026-10-06); ODJFS retired
+      the eManuals site. download_url is the Internet Archive capture of the official document; the stored payload's SHA-1
+      matches the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://emanuals.jfs.ohio.gov/CashFoodAssist/CAM/ACT/ACT-262.stm

@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-local-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/guidance/2026-12-18-hhapi-local-docs.json", "sha256": "3bd818b69692b2c7b2b7d28292c9edf70e6218c7c64625dd8d258dc65b6f6c44", "size": 330},
+    {"path": "data/corpus/inventory/us-ma/guidance/2026-12-18-hhapi-local-docs.json", "sha256": "648c9b83b7eddaa8d985b209a19449c52c54e1f314bf9bd7fe2b9302b6311c19", "size": 36914},
+    {"path": "data/corpus/provisions/us-ma/guidance/2026-12-18-hhapi-local-docs.jsonl", "sha256": "5eeeb7412eba9b77ed04d21c3272c0ccb47ccf46d8b47d9db3fd53afebcb5232", "size": 70190},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-local-docs/official-documents/us-ma-guidance-mbta-income-eligible.html", "sha256": "309cb32dc4d87ca0503e23302631e767ef4fde5cfe614752a81ddaee5d354e03", "size": 118436},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-local-docs/official-documents/us-ma-guidance-mbta-senior-charliecard.html", "sha256": "6f4fa1e0d4973b69a738baf882e4f819da63f421bf01deaed50dbfe80b2c7574", "size": 133709},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-local-docs/official-documents/us-ma-guidance-mbta-transportation-access-pass.html", "sha256": "c3cc65aae4cf09d75950dc907be609042849c68173d5ba83e0a17d4315de6145", "size": 116557}
+  ]
+}

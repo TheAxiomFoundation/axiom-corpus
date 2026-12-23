@@ -1,0 +1,417 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-ma-form-dor-ty2011-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2011
+  source_url: https://www.mass.gov/doc/2011-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250330145430id_/https://www.mass.gov/doc/2011-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-03-30'
+  expression_date: '2025-03-30'
+  citation_path: us-ma/form/dor/ty2011/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250330145430/https://www.mass.gov/doc/2011-form-1-instructions/download
+    archive_timestamp: '20250330145430'
+    archive_payload_sha1_base32: 5ZAIL3HAXP22GUHYDEBQ7HB3HSJXLJ4Y
+    archive_payload_sha256: c7a4aa719372ee384cc38d0a2d90426f90eb7b0122c18cfd451b4d4883694cc8
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2011-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2012-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2012
+  source_url: https://www.mass.gov/doc/2012-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250421031433id_/https://www.mass.gov/doc/2012-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-04-21'
+  expression_date: '2025-04-21'
+  citation_path: us-ma/form/dor/ty2012/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250421031433/https://www.mass.gov/doc/2012-form-1-instructions/download
+    archive_timestamp: '20250421031433'
+    archive_payload_sha1_base32: YK2OTUQBD5JFB4TR3X6Q42DNPR5YLOZL
+    archive_payload_sha256: 4f320a21e58f962adf42ddfa2bfc1c8077ecce5a11a03e19b602ddec450ce496
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2012-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2013-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2013
+  source_url: https://www.mass.gov/doc/2013-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250712232750id_/https://www.mass.gov/doc/2013-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-07-12'
+  expression_date: '2025-07-12'
+  citation_path: us-ma/form/dor/ty2013/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250712232750/https://www.mass.gov/doc/2013-form-1-instructions/download
+    archive_timestamp: '20250712232750'
+    archive_payload_sha1_base32: QASHOXRWHJAYPWDKCZBDVJBPX2RSKT72
+    archive_payload_sha256: a357c3b2afb7477a5356f2a5bb9c1be520607436c5a4490065d28771d18c2330
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2013-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2014-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2014
+  source_url: https://www.mass.gov/doc/2014-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250330190731id_/https://www.mass.gov/doc/2014-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-03-30'
+  expression_date: '2025-03-30'
+  citation_path: us-ma/form/dor/ty2014/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250330190731/https://www.mass.gov/doc/2014-form-1-instructions/download
+    archive_timestamp: '20250330190731'
+    archive_payload_sha1_base32: XA2G7CY3UVJQ3QW2CZJZFHRNYV6FPQ65
+    archive_payload_sha256: 409156f41415864510d4f010bf562a5e0debb9cb8e441843503c06cfb7dd3429
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2014-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2015-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2015
+  source_url: https://www.mass.gov/doc/2015-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250421070754id_/https://www.mass.gov/doc/2015-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-04-21'
+  expression_date: '2025-04-21'
+  citation_path: us-ma/form/dor/ty2015/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250421070754/https://www.mass.gov/doc/2015-form-1-instructions/download
+    archive_timestamp: '20250421070754'
+    archive_payload_sha1_base32: DECG5YWOT5QGRMEXF4ZPIQDMIDVOQCFX
+    archive_payload_sha256: e51e7faeeaa8a731a2a81df444e6500f515bfa7a2c6d12007b190750d2e62259
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2015-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2016-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2016
+  source_url: https://www.mass.gov/doc/2016-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250405233223id_/https://www.mass.gov/doc/2016-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-04-05'
+  expression_date: '2025-04-05'
+  citation_path: us-ma/form/dor/ty2016/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250405233223/https://www.mass.gov/doc/2016-form-1-instructions/download
+    archive_timestamp: '20250405233223'
+    archive_payload_sha1_base32: YLTZO7KUBOWTZ434SIB4OM4O43LADWBB
+    archive_payload_sha256: e40aa895cef7d11e53aad4ae014b6b5fa8a452509ec51900b768d53dd1e58611
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2016-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2017-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2017
+  source_url: https://www.mass.gov/doc/2017-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250419195851id_/https://www.mass.gov/doc/2017-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-04-19'
+  expression_date: '2025-04-19'
+  citation_path: us-ma/form/dor/ty2017/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250419195851/https://www.mass.gov/doc/2017-form-1-instructions/download
+    archive_timestamp: '20250419195851'
+    archive_payload_sha1_base32: ZXABCGFA2B326GYH3BG73TGYGRJQBBYH
+    archive_payload_sha256: 08368039ca29b1ce99e2e41ef83fe33a7ccd1f00be82d0a7e073876e23fa5fce
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2017-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2018-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2018
+  source_url: https://www.mass.gov/doc/2018-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250901024119id_/https://www.mass.gov/doc/2018-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-09-01'
+  expression_date: '2025-09-01'
+  citation_path: us-ma/form/dor/ty2018/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250901024119/https://www.mass.gov/doc/2018-form-1-instructions/download
+    archive_timestamp: '20250901024119'
+    archive_payload_sha1_base32: PPSBYBT6I2POQI74ZFY6MSJAUDIEIN3O
+    archive_payload_sha256: cc56dcc31c6df4601a3495394960e0ca6ba9c77a088db62ed5b0a02aba5362c1
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2018-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2019-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2019
+  source_url: https://www.mass.gov/doc/2019-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250901192209id_/https://www.mass.gov/doc/2019-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-09-01'
+  expression_date: '2025-09-01'
+  citation_path: us-ma/form/dor/ty2019/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250901192209/https://www.mass.gov/doc/2019-form-1-instructions/download
+    archive_timestamp: '20250901192209'
+    archive_payload_sha1_base32: K5TKXMJVQBNN3NGNR6TIJWAMQJW2SIAZ
+    archive_payload_sha256: 864f0a65b135fd6c53234bfac47fbb1712e672163f9de01c71a6c830df44aac4
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2019-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2020-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2020
+  source_url: https://www.mass.gov/doc/2020-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250901231525id_/https://www.mass.gov/doc/2020-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-09-01'
+  expression_date: '2025-09-01'
+  citation_path: us-ma/form/dor/ty2020/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250901231525/https://www.mass.gov/doc/2020-form-1-instructions/download
+    archive_timestamp: '20250901231525'
+    archive_payload_sha1_base32: 7LPHSK737IEP37B66FNXVWLYGCTNTB4B
+    archive_payload_sha256: 8823f13279c6214c27926d868934d59dd6eb87211bf23a3b58fb239f73a9a098
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2020-form-1-instructions/download
+- source_id: us-ma-form-dor-ty2021-schedule-b
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Schedule B (interest, dividends and certain capital gains and losses), 2021
+  source_url: https://www.mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download
+  download_url: https://web.archive.org/web/20260125093352id_/https://www.mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download
+  source_format: pdf
+  source_as_of: '2026-01-25'
+  expression_date: '2026-01-25'
+  citation_path: us-ma/form/dor/ty2021/schedule-b
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260125093352/https://www.mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download
+    archive_timestamp: '20260125093352'
+    archive_payload_sha1_base32: LJO2WHWAK4CKSTIGVEVQZQRQRGZZFR6X
+    archive_payload_sha256: 3fd8d7723b5bbbd55f98aad7514f68aa096ec8af88facdbf22d25ec5aa5bbe03
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s forms page lists 2022-2025 only (the 2021 list redirects to
+      the general forms page)). download_url is the Internet Archive capture of the official document; the stored payload''s
+      SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2021-schedule-b-interest-dividends-and-certain-capital-gains-and-losses/download
+- source_id: us-ma-form-dor-ty2021-schedule-nts-l-nr-py
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Schedule NTS-L-NR/PY (no tax status and limited income credit), 2021
+  source_url: https://www.mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
+  download_url: https://web.archive.org/web/20260214201752id_/https://www.mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
+  source_format: pdf
+  source_as_of: '2026-02-14'
+  expression_date: '2026-02-14'
+  citation_path: us-ma/form/dor/ty2021/schedule-nts-l-nr-py
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260214201752/https://www.mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
+    archive_timestamp: '20260214201752'
+    archive_payload_sha1_base32: Q3GDTPOT2CFBPZ7RMMUXXF67JQVXWLYG
+    archive_payload_sha256: 40558f807c7abb7e25705f9a8a79ff1355ac7ee05d888c5833fd20dcfaed2a88
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s forms page lists 2022-2025 only (the 2021 list redirects to
+      the general forms page)). download_url is the Internet Archive capture of the official document; the stored payload''s
+      SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2021-schedule-nts-l-nrpy-no-tax-status-and-limited-income-credit/download
+- source_id: us-ma-form-dor-ty2022-form-1-instructions
+  jurisdiction: us-ma
+  document_class: form
+  title: Massachusetts Form 1 resident income tax instructions, 2022
+  source_url: https://www.mass.gov/doc/2022-form-1-instructions/download
+  download_url: https://web.archive.org/web/20250901030931id_/https://www.mass.gov/doc/2022-form-1-instructions/download
+  source_format: pdf
+  source_as_of: '2025-09-01'
+  expression_date: '2025-09-01'
+  citation_path: us-ma/form/dor/ty2022/form-1-instructions
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Revenue
+    program: state income tax
+    document_subtype: tax_form_instructions
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250901030931/https://www.mass.gov/doc/2022-form-1-instructions/download
+    archive_timestamp: '20250901030931'
+    archive_payload_sha1_base32: IWB6S4JQRSEFIUPJMGPKRSNQTGMUHNBJ
+    archive_payload_sha256: 6034775c48f521a9698c9b16b28b049f124212302de0f1903659503ce19302ef
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 (plain and chrome120, 2026-10-06); mass.gov''s personal income tax forms page (/info-details/personal-income-tax-forms-and-instructions)
+      lists 2022 (forms only, no Form 1 instructions) and 2023-2025; no earlier year is published). download_url is the Internet
+      Archive capture of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of
+      is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.mass.gov/doc/2022-form-1-instructions/download

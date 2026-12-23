@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "regulation",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/regulation/2026-12-18-hhapi-wayback-current.json", "sha256": "ea1a6cab6372b87063c7c34fd13d534e03f32f96819d6ff3439a272337663951", "size": 334},
+    {"path": "data/corpus/inventory/us-ok/regulation/2026-12-18-hhapi-wayback-current.json", "sha256": "e4600e43337391c3a9b1cf954f204f2aba34c047c1e9cbd41bead190666bb95f", "size": 3471},
+    {"path": "data/corpus/provisions/us-ok/regulation/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "b52a4c6fe56d970d99a472cce58c0f90568957257a72033dc87f8df3bb285fb8", "size": 5998},
+    {"path": "data/corpus/sources/us-ok/regulation/2026-12-18-hhapi-wayback-current/official-documents/us-ok-regulation-ohca-eligibility-as-qualified-medicare-beneficiary-plus.html", "sha256": "28d474036335acc88b86cf4d2625ae13108a52e868531c319a2e14c279ed94af", "size": 145402}
+  ]
+}

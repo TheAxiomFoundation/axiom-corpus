@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nm",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute",
+  "files": [
+    {"path": "data/corpus/coverage/us-nm/statute/2026-11-24-ui-benefits-statute.json", "sha256": "1d3d53e336282e209970b53163c82d51412bbaf783362b02a31547159aae1068", "size": 332},
+    {"path": "data/corpus/inventory/us-nm/statute/2026-11-24-ui-benefits-statute.json", "sha256": "afb0d288505b4eca0d4b50551c7204b401b36514816d5c65447929dc573cbb2e", "size": 58185},
+    {"path": "data/corpus/provisions/us-nm/statute/2026-11-24-ui-benefits-statute.jsonl", "sha256": "7c747016bc58be0ff08a78ad5ce9050a72aeaaf2b1d8ee3e3c03c99194e70079", "size": 323205},
+    {"path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-epub/chapter-51/n-4425-en.epub", "sha256": "f29eebf7d492e4e472882f7d559b4920741f8f8fe07214c74d2a5fd9cd97d7c2", "size": 154498},
+    {"path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-nav-html/nav_date-page-1.html", "sha256": "d86e7359826d52cc4a83f7da8899e620cf56994c227db2d56ad879c6eaec6eb2", "size": 40316},
+    {"path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-nav-html/nav_date-page-2.html", "sha256": "fc0a635803060a75d7458d5bc40013c9a49591df4629c4b5a569798e9cd81ee8", "size": 40518},
+    {"path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-nav-html/nav_date-page-3.html", "sha256": "21298f16f1d071c8cb8bd01f859b74dee0bf8c4b5c666542944fd2dee5fbd66b", "size": 40502},
+    {"path": "data/corpus/sources/us-nm/statute/2026-11-24-ui-benefits-statute/new-mexico-nmonesource-nav-html/nav_date-page-4.html", "sha256": "9c0030e45bfc4cca058db723a3cb16737678bd782a72ec6d439ec16473663b01", "size": 26875}
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-md/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "7e15072727365a3520846a4aefe50cc16c18685b28cb2c7af5ca13ee7577e451"
+    },
+    {
+      "path": "data/corpus/inventory/us-md/form/2026-12-20-tier1-core-programs-archive-absent.json",
+      "sha256": "7837c5b0ab61b98231ebb597155bc8484f83fd2a2b368e0893ea9798c2693b7e"
+    },
+    {
+      "path": "data/corpus/provisions/us-md/form/2026-12-20-tier1-core-programs-archive-absent.jsonl",
+      "sha256": "b3cf526f5b4ef09970cba900b9c7ae2b6f4a8ba2212d86c94184ecbfc6eefeeb"
+    },
+    {
+      "path": "data/corpus/sources/us-md/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-form-comptroller-ty2016-tax-table.pdf",
+      "sha256": "422f96fecb0a891719992a64f92df77ff3f2bbd6a094b62c3068838d31167d8a"
+    },
+    {
+      "path": "data/corpus/sources/us-md/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-form-comptroller-ty2020-502cr.pdf",
+      "sha256": "b85f752e11e26e4b863f5b380f22c9ad71b02a0d45f3c240ac271aeb0f710272"
+    },
+    {
+      "path": "data/corpus/sources/us-md/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-form-comptroller-ty2021-502cr.pdf",
+      "sha256": "353fdbd3cf356ccca1d8890c5c320e64158eab9214bd6c1a3fad25e4a69e9bfd"
+    },
+    {
+      "path": "data/corpus/sources/us-md/form/2026-12-20-tier1-core-programs-archive-absent/official-documents/us-md-form-comptroller-ty2022-502cr.pdf",
+      "sha256": "6af19b4bc890f646ae84f67b287b629a8c8bc0f7fdc50cc189e2dadce0a3d80f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b22d9d17a0662a85b60485251136cc331ffc3c15",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-absent --manifest manifests/us-md-tier1-core-programs-archive-absent-form-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 40,
+    "missing_count": 0,
+    "provision_count": 40,
+    "source_count": 40
+  },
+  "document_class": "form",
+  "generated_at": "2026-12-21T00:18:47.401364+00:00",
+  "jurisdiction": "us-md",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "WoSxsTDyJhU0JyJXN0u9gQO7j7OiDaD4g5zvISS9wOnPCYz6zfXArn9ro28x7gSWZnY1UNpQ39vzhLlLOpaGCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-absent"
+}

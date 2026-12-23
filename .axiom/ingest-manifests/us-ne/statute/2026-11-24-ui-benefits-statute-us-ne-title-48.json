@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48.json",
+      "sha256": "bce1784c3ccc19d601a285fb8639a2c78fc8479fbcdb12f584ccf6430a1a5a6e"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48.json",
+      "sha256": "110ea53d9dc9c61414fb38a622f5bb628fa4dd0ea1e26c1e94fb4302dc7b7de0"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48.jsonl",
+      "sha256": "d2b2940c027139022b0ffd5f00c44c3d44acc1293d424c6202fc3ca1f898a407"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48/nebraska-revised-statutes-html/chapters/chapter-48-full.html",
+      "sha256": "2bcf2f09ff68f040d30958c4dd76b81056f1801415336b8f4ef43b61308cf99d"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/statute/2026-11-24-ui-benefits-statute-us-ne-title-48/nebraska-revised-statutes-html/index.html",
+      "sha256": "10d75cb6d56afaef0008c4a3a801670d462d81c2720dff108dc359eb18b11705"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0870a9100cd3a663f07cad57387635f2ff061d60",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 936,
+    "missing_count": 0,
+    "provision_count": 936,
+    "source_count": 936
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:10:25.979554+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "2PNL/ZWIK99o1uv6dcDxWQA24m/r5uFDbJgCzio14i1pgPw/mcjazZ9IBX4XSC6zaS3UYenaoGlnU3wPe3XLCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-ne-title-48"
+}

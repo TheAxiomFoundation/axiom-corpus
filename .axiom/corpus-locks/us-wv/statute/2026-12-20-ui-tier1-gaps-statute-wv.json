@@ -1,0 +1,29 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wv",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-wv",
+  "files": [
+    {"path": "data/corpus/coverage/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv.json", "sha256": "c894ae74633541d5147385662d210b82d73627506d30758dc11e918b1e238ba2", "size": 340},
+    {"path": "data/corpus/inventory/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv.json", "sha256": "dc4a9f58063ac439a69a61d9d76568a270718a68a1c1213ee2902edbaefa1305", "size": 267108},
+    {"path": "data/corpus/provisions/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv.jsonl", "sha256": "535f270c468d654615f2dc98abef916a2a9e0259c73494bb563a03583c61919c", "size": 786670},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-1A-27.html", "sha256": "b83b4304183394cc74fa8c006815dc51c4e7c327cfc8d0bcd56b80347b3bf0a8", "size": 39247},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-1A-28.html", "sha256": "2857db5e2e16866306cd226a8441bc250b07f71c12573b85a41c123d8250b43f", "size": 48188},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-1A-5.html", "sha256": "3d19b932aa3b0417d7daf683235e67f9b87995417457e368ba4b24683c76c753", "size": 39738},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-1A-7.html", "sha256": "16653103b9478a0fb24a4804c0fb5a160c661bdcf80b23deaed8a64df6a974dd", "size": 39673},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-1A-8.html", "sha256": "b6960d85e5b1d23ea5fab5e00d9caeca1af78773e756446d6903cab101217d9c", "size": 39748},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-6-10.html", "sha256": "9dea2db1008cecc9b5094bb75de2b0bdde2144e751ba3541b9ce2aa84c49b20a", "size": 90102},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-6-11.html", "sha256": "6423009228c232c063eef1561855dd7a7b5287f45512b7224d93ae0d5963891a", "size": 45349},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-6-13.html", "sha256": "47011e7c03038794757e80a25a9f4b9f0835580dd47a645a7ba7a9ef3c2dad70", "size": 40156},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-6-1d.html", "sha256": "b98e8eba711ab4ab572231dfcaf2fb98a07ad7b422b75d98491c950fd78b2ec7", "size": 46342},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-21A-6-2.html", "sha256": "ee0a907b22ad5a08c7570c4893027a24db25c2d199ef9c32b82b4ea1a5cd8333", "size": 40030},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-session-laws-1979-hb-1286.pdf", "sha256": "0a273c5d56113a36ba9c45c0877f4ef04895bcf692a1008e7039837d82bb21a8", "size": 509613},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-session-laws-1981-hb-1255.pdf", "sha256": "eac8c815fcc86d153551f2daec00e4aed2fc84dc820a8a606103c283c6fa866f", "size": 1021390},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-session-laws-1985-hb-1904.pdf", "sha256": "0de17237ea617686441f59a48474ce232c381932c5f26af25271065024119740", "size": 599696},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-session-laws-1985-sb-195.pdf", "sha256": "9abb9f6aab37eb9438375299b9e78b45014b26e347b630b736832c2bf8594e0c", "size": 1239038},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-session-laws-1994-sb-377.html", "sha256": "554bebb7655abc84731fd63b933e2658f6534b2da84494518e3032c5e591fba7", "size": 99296},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-session-laws-1996-hb-4862.pdf", "sha256": "229b39be61a15e92ae41d4a8584cef1acd85b5ea11623addcb746f12a91baa4e", "size": 1108029},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-session-laws-2009-sb-246.html", "sha256": "556b06b24960049c39deaa8426758e766ae46a1042a93952eac273edca0c9b3c", "size": 123850},
+    {"path": "data/corpus/sources/us-wv/statute/2026-12-20-ui-tier1-gaps-statute-wv/official-documents/us-wv-statute-session-laws-2024-sb-841.pdf", "sha256": "08f5298cd1b4756815d51b60d146b5f1883d2417fa660d0e506663fb4a6c4523", "size": 177783}
+  ]
+}

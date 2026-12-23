@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga.json",
+      "sha256": "3b0b516e4c1abf0cbdd590079f8804357913a2050fbba837400bf72aa6d61711"
+    },
+    {
+      "path": "data/corpus/inventory/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga.json",
+      "sha256": "b5bdac1d2a5497695aed02f915ec9fef7522492b6d9c7421dfb38b45b80bfd10"
+    },
+    {
+      "path": "data/corpus/provisions/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga.jsonl",
+      "sha256": "66fe9df0ac952062f8b51afbe8d3e6daf2a2d7bde83c47db6c3ed1a36d31a837"
+    },
+    {
+      "path": "data/corpus/sources/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga/official-documents/us-ga-regulation-300-2-1.html",
+      "sha256": "9cbd980e99c8cdfc0b45707f0a89a0b382dbfd27e2b9a1cff46416f36c680517"
+    },
+    {
+      "path": "data/corpus/sources/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga/official-documents/us-ga-regulation-300-2-4.html",
+      "sha256": "26b09b0b74aff9422e372a4085c6c374c2fed38a450cb308dc1a005d4f8dc7f1"
+    },
+    {
+      "path": "data/corpus/sources/us-ga/regulation/2026-12-20-ui-tier1-gaps-regulation-ga/official-documents/us-ga-regulation-bulletin-2023-06.pdf",
+      "sha256": "75a19a29711bbd913da3345896c11dbcee38034c0f78cc08516670bd48f19343"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 307,
+    "missing_count": 0,
+    "provision_count": 307,
+    "source_count": 307
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:54:09.316721+00:00",
+  "jurisdiction": "us-ga",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nfizoKs+JuL4fs97VkSB/xksCxMGnNUOCBOPrK7KDK6no2xpFxTb259kUNnSnaP/mm/OmQDvJ22KajpcKggDAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-ga"
+}

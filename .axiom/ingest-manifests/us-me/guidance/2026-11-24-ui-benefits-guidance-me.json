@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-me/guidance/2026-11-24-ui-benefits-guidance-me.json",
+      "sha256": "66a9a679e4eb2901ba414d8876251f7adc722a0b9e3429ab5eedc287cc57c3db"
+    },
+    {
+      "path": "data/corpus/inventory/us-me/guidance/2026-11-24-ui-benefits-guidance-me.json",
+      "sha256": "f7452331c65c92cfbaf17bbe77e666f3ac83d84007edcb4f0c24a7a4d51737e8"
+    },
+    {
+      "path": "data/corpus/provisions/us-me/guidance/2026-11-24-ui-benefits-guidance-me.jsonl",
+      "sha256": "2edbd5aac8397a1fe7f2b0ba23777d70f4351b7bc7622dccddba2813851e71a7"
+    },
+    {
+      "path": "data/corpus/sources/us-me/guidance/2026-11-24-ui-benefits-guidance-me/official-documents/us-me-guidance-mdol-unemployment-claims-faq.html",
+      "sha256": "a8d2d176e3e5126559d1e8be885feb852674337835f3654fcb5ce5accecedae0"
+    },
+    {
+      "path": "data/corpus/sources/us-me/guidance/2026-11-24-ui-benefits-guidance-me/official-documents/us-me-guidance-mdol-unemployment-me-i-5-ui-guide-2018.pdf",
+      "sha256": "19316c984b79b415f523285d681dba002f7f3d0cf9fb5e07c0a5f7eb8150e67c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 36,
+    "missing_count": 0,
+    "provision_count": 36,
+    "source_count": 36
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:18:49.523789+00:00",
+  "jurisdiction": "us-me",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "mSV+LpsVhBEwmUm8wsELpVudn5t15MhR8fLvkGJ0G/X095iR3yqQu9G0keUh6Si+0OVkrUV/OauC3MjkxVwwDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-me"
+}

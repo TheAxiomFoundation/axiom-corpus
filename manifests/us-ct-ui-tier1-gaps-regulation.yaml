@@ -1,0 +1,19 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-regulation-ct
+documents:
+- source_id: us-ct-regulation-rcsa-31-222-15
+  jurisdiction: us-ct
+  document_class: regulation
+  title: Regs. Conn. State Agencies § 31-222-15, Non-working spouse as dependent
+  source_url: https://eregulations.ct.gov/eRegsPortal/Browse/getDocument?guid=%7B99EC8E8A-0D2B-4A9D-80F1-D6A758B50077%7D
+  source_as_of: '2026-12-20'
+  expression_date: '1967-10-31'
+  citation_path: us-ct/regulation/rcsa/31-222-15
+  metadata:
+    primary_source: true
+    source_authority: Connecticut Secretary of the State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,20 @@
+# Household-API partner demand gaps, state batch mfb (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-state-docs
+documents:
+- source_id: us-nc-regulation-10a-ncac-71w
+  jurisdiction: us-nc
+  document_class: regulation
+  title: 10A NCAC 71W (Work First) rules
+  source_url: http://reports.oah.state.nc.us/ncac/title%2010a%20-%20health%20and%20human%20services/chapter%2071%20-%20adult%20and%20family%20support/subchapter%20w/subchapter%20w%20rules.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nc/regulation/10a-ncac-71w
+  extraction:
+    page_citation_prefix: page
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Office of Administrative Hearings
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

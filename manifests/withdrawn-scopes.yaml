@@ -72,6 +72,15 @@ selector_digests:
   us-rulespec-2026-11-24-tier1-source-text: 5911edf2f757cf4776c019cbb1eeb350b9578c094af26158bbbaa4794b482bba
   us-rulespec-2026-11-26-medicaid-ce-line-structure: db1d3ebae8b092185b74321318a8f2784a888c1b7d8dd0cf9d6cce7cbfd0859e
   us-rulespec-2026-12-05-ecfr-273-paragraphs: ce7bc6514505d6e53aa3f42359c1d10ad556da9d990dd748d08af7c6f88c0572
+  us-rulespec-2026-12-08-az-des-ece-standards: 30b2f1aeed0393891e1c361582204f6992d817a61b3575f85f4126b7a7b92254
+  us-rulespec-2026-12-09-co-ccap-mn-msa: dc6dc4c4ba89c21c55cbbf0cc8b5366e6bb627ca53df35a51d6d5150f4d19e47
+  us-rulespec-2026-12-15-ecfr-273-4-stored-text: 8acb6c0ba6c3db52a2cb89b47a212c86817607ba2c3e3639bf22e2b79ac042d9
+  us-rulespec-2026-12-19-trust-income-tax: ee4bbe89fd65355ea5ddd356d28815e5e87c3bcb729cdc51ae21d478c6c9c99c
+  us-rulespec-2026-12-20-ui-hhapi: 4459fad143394cdede1ab96b332dca18d1675378c117a331787341d845809346
+  us-rulespec-2026-12-22-tier1-hhapi-gaps: 8a0f29ca818f90773640a613d7a6ab1f7da9127ac03697b7d5d06936d7b8042b
+  us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources: b8293e471e5fb66ca5a8358c1e70c9a593dcbc17b09db894205343a411fe6532
+  us-rulespec-2026-12-23-trust-income-tax-sections: 490a3fcbc5341191e45cd31ac6086891d9357e3ebdcf907ec5fd5b284123d318
+  us-rulespec-2026-12-24-trust-income-tax-sources: ccb387af83192732ae443d3cdf14be0a86e9f4ddf940d6e3d8378d5937335942
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
   us-rulespec-snap-2026-07-21: 1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a
 scopes:
@@ -560,6 +569,80 @@ scopes:
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-05). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-09-co-ccap-mn-msa
+        reason: >-
+          Colorado CCAP and Minnesota MSA pin release decision recorded in
+          docs/ingest-runs/2026-12-09-us-rulespec-co-ccap-mn-msa.md: this successor of
+          us-rulespec-2026-12-08-az-des-ece-standards keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-09). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-15-ecfr-273-4-stored-text
+        reason: >-
+          7 CFR 273.4 stored-text pin release decision recorded in
+          docs/ingest-runs/2026-12-15-us-rulespec-ecfr-273-4-stored-text.md: this successor of
+          us-rulespec-2026-12-09-co-ccap-mn-msa keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-15). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-19-trust-income-tax
+        reason: >-
+          Trust income tax pin release decision recorded in
+          docs/ingest-runs/2026-12-19-trust-income-tax.md: this successor of
+          us-rulespec-2026-12-15-ecfr-273-4-stored-text keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-19). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-20-ui-hhapi
+        reason: >-
+          UI and household-API pin release decision recorded in
+          docs/ingest-runs/2026-12-20-us-rulespec-ui-hhapi.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-20). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-22-tier1-hhapi-gaps
+        reason: >-
+          Tier 1 and household-API gap pin release decision recorded in
+          docs/ingest-runs/2026-12-22-us-rulespec-tier1-hhapi-gaps.md: this successor of
+          us-rulespec-2026-12-20-ui-hhapi keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-21). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+        reason: >-
+          Corrected Tier 1 and household-API gap pin release recorded in
+          docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md: it holds
+          the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
+          keeps the scope for the same reason; rulespec-us#1365 is still closed without a
+          merge (checked 2026-12-21).
+      - selector: us-rulespec-2026-12-23-trust-income-tax-sections
+        reason: >-
+          Trust income tax section release recorded in
+          docs/ingest-runs/2026-12-23-trust-income-tax-sections.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-23).
+      - selector: us-rulespec-2026-12-24-trust-income-tax-sources
+        reason: >-
+          Trust income tax source pin release recorded in
+          docs/ingest-runs/2026-12-22-trust-income-tax-sources.md: this successor of
+          us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources keeps the scope for the
+          same reason; rulespec-us#1365 is still closed without a merge (checked
+          2026-12-22).
   - scope: us-mi/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -706,6 +789,80 @@ scopes:
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-05). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-09-co-ccap-mn-msa
+        reason: >-
+          Colorado CCAP and Minnesota MSA pin release decision recorded in
+          docs/ingest-runs/2026-12-09-us-rulespec-co-ccap-mn-msa.md: this successor of
+          us-rulespec-2026-12-08-az-des-ece-standards keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-09). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-15-ecfr-273-4-stored-text
+        reason: >-
+          7 CFR 273.4 stored-text pin release decision recorded in
+          docs/ingest-runs/2026-12-15-us-rulespec-ecfr-273-4-stored-text.md: this successor of
+          us-rulespec-2026-12-09-co-ccap-mn-msa keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-15). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-19-trust-income-tax
+        reason: >-
+          Trust income tax pin release decision recorded in
+          docs/ingest-runs/2026-12-19-trust-income-tax.md: this successor of
+          us-rulespec-2026-12-15-ecfr-273-4-stored-text keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-19). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-20-ui-hhapi
+        reason: >-
+          UI and household-API pin release decision recorded in
+          docs/ingest-runs/2026-12-20-us-rulespec-ui-hhapi.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-20). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-22-tier1-hhapi-gaps
+        reason: >-
+          Tier 1 and household-API gap pin release decision recorded in
+          docs/ingest-runs/2026-12-22-us-rulespec-tier1-hhapi-gaps.md: this successor of
+          us-rulespec-2026-12-20-ui-hhapi keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-21). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+        reason: >-
+          Corrected Tier 1 and household-API gap pin release recorded in
+          docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md: it holds
+          the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
+          keeps the scope for the same reason; rulespec-us#1365 is still closed without a
+          merge (checked 2026-12-21).
+      - selector: us-rulespec-2026-12-23-trust-income-tax-sections
+        reason: >-
+          Trust income tax section release recorded in
+          docs/ingest-runs/2026-12-23-trust-income-tax-sections.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-23).
+      - selector: us-rulespec-2026-12-24-trust-income-tax-sources
+        reason: >-
+          Trust income tax source pin release recorded in
+          docs/ingest-runs/2026-12-22-trust-income-tax-sources.md: this successor of
+          us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources keeps the scope for the
+          same reason; rulespec-us#1365 is still closed without a merge (checked
+          2026-12-22).
   - scope: us-mn/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -854,6 +1011,80 @@ scopes:
           modules' citations, has not landed; it is closed without a merge (checked
           2026-12-05). The first cut in the line after that re-pointing lands drops the scope
           and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-08-az-des-ece-standards
+        reason: >-
+          Arizona DES SNAP pin release decision recorded in
+          docs/ingest-runs/2026-12-08-us-rulespec-az-des-ece-standards.md: this successor of
+          us-rulespec-2026-12-05-ecfr-273-paragraphs keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-08). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-09-co-ccap-mn-msa
+        reason: >-
+          Colorado CCAP and Minnesota MSA pin release decision recorded in
+          docs/ingest-runs/2026-12-09-us-rulespec-co-ccap-mn-msa.md: this successor of
+          us-rulespec-2026-12-08-az-des-ece-standards keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-09). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-15-ecfr-273-4-stored-text
+        reason: >-
+          7 CFR 273.4 stored-text pin release decision recorded in
+          docs/ingest-runs/2026-12-15-us-rulespec-ecfr-273-4-stored-text.md: this successor of
+          us-rulespec-2026-12-09-co-ccap-mn-msa keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-15). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-19-trust-income-tax
+        reason: >-
+          Trust income tax pin release decision recorded in
+          docs/ingest-runs/2026-12-19-trust-income-tax.md: this successor of
+          us-rulespec-2026-12-15-ecfr-273-4-stored-text keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-19). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-20-ui-hhapi
+        reason: >-
+          UI and household-API pin release decision recorded in
+          docs/ingest-runs/2026-12-20-us-rulespec-ui-hhapi.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-20). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-22-tier1-hhapi-gaps
+        reason: >-
+          Tier 1 and household-API gap pin release decision recorded in
+          docs/ingest-runs/2026-12-22-us-rulespec-tier1-hhapi-gaps.md: this successor of
+          us-rulespec-2026-12-20-ui-hhapi keeps the scope for the same reason
+          as us-rulespec-2026-10-20-fs-pilot-reg-e-f. rulespec-us#1365, which re-points those
+          modules' citations, has not landed; it is closed without a merge (checked
+          2026-12-21). The first cut in the line after that re-pointing lands drops the scope
+          and selects its replacement scopes.
+      - selector: us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+        reason: >-
+          Corrected Tier 1 and household-API gap pin release recorded in
+          docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md: it holds
+          the scope set of us-rulespec-2026-12-22-tier1-hhapi-gaps, which it supersedes, and
+          keeps the scope for the same reason; rulespec-us#1365 is still closed without a
+          merge (checked 2026-12-21).
+      - selector: us-rulespec-2026-12-23-trust-income-tax-sections
+        reason: >-
+          Trust income tax section release recorded in
+          docs/ingest-runs/2026-12-23-trust-income-tax-sections.md: this successor of
+          us-rulespec-2026-12-19-trust-income-tax keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-23).
+      - selector: us-rulespec-2026-12-24-trust-income-tax-sources
+        reason: >-
+          Trust income tax source pin release recorded in
+          docs/ingest-runs/2026-12-22-trust-income-tax-sources.md: this successor of
+          us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources keeps the scope for the
+          same reason; rulespec-us#1365 is still closed without a merge (checked
+          2026-12-22).
   - scope: us-ny/statute/2026-07-06-ny-tax-article22-core-us-ny-sections-tax-601-tax-606-tax-614-tax-615-tax-616
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"

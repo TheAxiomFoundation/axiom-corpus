@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv.json",
+      "sha256": "38750c6c0baaedb94ccd3f2ec1ab6a6156660ae40454b30afcba8414ae0ecdc7"
+    },
+    {
+      "path": "data/corpus/inventory/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv.json",
+      "sha256": "f21dcde1d7f0924b54fd94f330acc43bf0b0e571bb877ef5c633f024d2ef0fe3"
+    },
+    {
+      "path": "data/corpus/provisions/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv.jsonl",
+      "sha256": "92a8edcb9d3f1ea986153f6a5c4de9376294a9641f44c81b86a460ff6cb5246f"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv/official-documents/us-wv-guidance-workforce-benefit-rate-table-rev-5-23.pdf",
+      "sha256": "7c56635976067cabbbb3e8b9be08a3392d7fae889b9612eb78055a93756d763f"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv/official-documents/us-wv-guidance-workforce-uc-benefit-rate-poster-for-website-updated-7-25.pdf",
+      "sha256": "b62cc5d668e3f001acccc6c6879dc96082451f00252af497661a414fc85d3926"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/guidance/2026-12-20-ui-tier1-gaps-guidance-wv/official-documents/us-wv-guidance-workforce-wfwv-claimant-handbook-08-23-2.pdf",
+      "sha256": "9c1c502a1cbcef1c0aaf0f7c18ed4a5c8860ffec265dd6580a42dfd9e7c8a0de"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 38,
+    "missing_count": 0,
+    "provision_count": 38,
+    "source_count": 38
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:58:00.978520+00:00",
+  "jurisdiction": "us-wv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "puDrse4vbMaX9nQ18St3NKk59oUpS1rytTt0EA6vLpN5qbuTLI4UA1V/FYi1P7RM5MPZWLPyt40N6Ql7h3jXAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-wv"
+}

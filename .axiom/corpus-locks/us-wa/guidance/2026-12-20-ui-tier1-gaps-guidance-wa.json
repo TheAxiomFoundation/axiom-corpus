@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-wa",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa.json", "sha256": "22474881f29a87dabca439ffcd2af246e08c8e5c5e4960b3c59308169f205dd7", "size": 339},
+    {"path": "data/corpus/inventory/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa.json", "sha256": "ae4bbe413f33806d0f6b9454ff64e4a5853048ea1a1d606aed281474575a07e6", "size": 59273},
+    {"path": "data/corpus/provisions/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa.jsonl", "sha256": "74c0e763cb095b93357e0dac29137c23741d8dd8d67de96615052bd83339f9bf", "size": 125924},
+    {"path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-basic-eligibility-requirements.html", "sha256": "1a54ea4bef0f2af0425a032f6537ea7e1814f556b20bfddcae93689ecd68b62d", "size": 205657},
+    {"path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-earnings-deduction-chart-ui-752026pdf.pdf", "sha256": "f96f5cd8842b1d9030eea7d1fd364c2edfb13adae595c6b497ed3d6bc29ddf55", "size": 711671},
+    {"path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-new-average-annual-wage-estimates-adjust-unemployment-insurance-and-paid-leave-b.html", "sha256": "932b3feef250a5a5ce399c95d0676cff3284833334e4d4811e600114704dc05c", "size": 184511},
+    {"path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-understand-your-claim-benefit-estimate.html", "sha256": "51980f816b71bc5bff435750b1eeea6efae2caa6eca5e3106fd2c6a1356222d1", "size": 188970},
+    {"path": "data/corpus/sources/us-wa/guidance/2026-12-20-ui-tier1-gaps-guidance-wa/official-documents/us-wa-guidance-esd-washingtons-average-wage-increased-95160-2024.html", "sha256": "fb246dd986110b90a718d0c17d5a78029bc2cb5c6a34983e5ddb13e29573d2dd", "size": 186786}
+  ]
+}

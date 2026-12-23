@@ -1,0 +1,35 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-ia-guidance-idr-2023-changes-individual-income-tax
+  jurisdiction: us-ia
+  document_class: guidance
+  title: 2023 Changes to Iowa Individual Income Tax
+  source_url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-income-tax
+  download_url: https://web.archive.org/web/20241114203316id_/https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-income-tax
+  source_format: html
+  source_as_of: '2024-11-14'
+  expression_date: '2024-11-14'
+  citation_path: us-ia/guidance/idr/2023-changes-individual-income-tax
+  metadata:
+    primary_source: true
+    source_authority: Iowa Department of Revenue
+    program: state income tax
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20241114203316/https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-income-tax
+    archive_timestamp: '20241114203316'
+    archive_payload_sha1_base32: M7EGE3MSTFF62F4ACA3XCEP3XWZA2UGT
+    archive_payload_sha256: 41abcce2d1758c7e14b537540e98db6a64aeadc3b7dddc3df42ee840bf0bd026
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      the page now redirects to the general Tax Guidance index (https://revenue.iowa.gov/taxes/tax-guidance); the 2023 changes
+      page is no longer published (its alias answers ''no longer available'')). download_url is the Internet Archive capture
+      of the official document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture
+      date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax/2023-changes-iowa-individual-income-tax

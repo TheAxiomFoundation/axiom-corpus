@@ -1,0 +1,19 @@
+# Household-API partner demand gaps, recovery batch (2026-12-18): publishers with an incomplete TLS chain (fetched with a CA bundle that adds the missing intermediate certificate; verification stays on) and official PDF copies of JavaScript-only pages. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-recovery
+documents:
+- source_id: us-pa-manual-dhs-560-appendix-a
+  jurisdiction: us-pa
+  document_class: manual
+  title: 'Pennsylvania Department of Human Services: 560_Appendix_A.htm'
+  source_url: http://services.dpw.state.pa.us:80/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-pa/manual/dhs/560-appendix-a
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Department of Human Services
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+    cited_archive_copy: https://web.archive.org/web/20160307073624/http://services.dpw.state.pa.us:80/oimpolicymanuals/snap/560_income_deductions/560_appendix_a.htm

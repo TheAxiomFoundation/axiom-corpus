@@ -7,6 +7,8 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
 from datetime import date
+from functools import partial
+from itertools import pairwise
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -15,11 +17,12 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
-from bs4.element import Tag
+from bs4.element import NavigableString, Tag
 
-from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -39,7 +42,7 @@ _HRS_FILE_RE = re.compile(
 )
 _SECTION_NUMBER_PATTERN = r"\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?"
 _SECTION_RANGE_TAIL_PATTERN = (
-    rf"(?:(?:\s+to\s+|\s*,\s*)(?:{_SECTION_NUMBER_PATTERN}|\d+(?:\.\d+)?))*"
+    rf"(?:(?:\s+to\s+|\s*,\s*)\u00a7?(?:{_SECTION_NUMBER_PATTERN}|\d+(?:\.\d+)?))*"
 )
 _SECTION_RANGE_PATTERN = rf"(?P<section>{_SECTION_NUMBER_PATTERN}){_SECTION_RANGE_TAIL_PATTERN}"
 _SECTION_HEADING_RE = re.compile(
@@ -51,6 +54,20 @@ _SECTION_HEADING_PREFIX_RE = re.compile(
     rf"^\s*\u00a7?\s*{_SECTION_RANGE_PATTERN}\]?"
     r"\s+(?P<heading>.+?\.)(?:\s+(?P<body>.*))?$",
     re.I | re.S,
+)
+_SECTION_JOINER_PATTERN = r"(?:\s*,\s*|\s+(?:to|through|and|&)\s+)\u00a7?"
+_FULL_SECTION_NUMBER_RE = re.compile(rf"\b{_SECTION_NUMBER_PATTERN}(?![\w-]|\.\d)", re.I)
+# A line or bold run that ends inside a joint heading's list, such as "\u00a7\u00a7235-2 and".
+_UNFINISHED_LIST_RE = re.compile(
+    rf"\u00a7?{_SECTION_NUMBER_PATTERN}(?:{_SECTION_JOINER_PATTERN}{_SECTION_NUMBER_PATTERN})*"
+    r"(?:,(?: and)?| (?:to|through|and|&))",
+    re.I,
+)
+# A line such as "\u00a7235-2 applies" goes on as a sentence, "\u00a7235-2 and \u00a7235-3" as a list.
+_SENTENCE_RE = re.compile(r"(?!(?:to|through|and)\s+\u00a7?\d)[a-z]")
+_CHAPTER_ROW_RE = re.compile(r"CHAPTER\s+\d+[A-Z]?\b", re.I)
+_DIVISION_RE = re.compile(
+    r"\[?(?:SUB)?(?:TITLE|CHAPTER|ARTICLE|PART)\s+(?:[IVXLCDM]+|\d+[A-Z]?|[A-Z])\b", re.I
 )
 _SECTION_REFERENCE_RE = re.compile(
     rf"(?:\bsections?\s+|\u00a7+\s*)(?P<section>{_SECTION_NUMBER_PATTERN})",
@@ -67,6 +84,21 @@ _INLINE_HISTORY_RE = re.compile(
 _NOTES_HEADING_RE = re.compile(
     r"^(?:Note|Cross References|Revision Note|Attorney General Opinions|Law Journals and Reviews|"
     r"Case Notes|Rules of Court|Rules|COMMENTARY)\s*$",
+    re.I,
+)
+# A name that ends with the status, as in "Day Care Center--Repealed". Captions are in
+# sentence case, so in "Laws repealed" the word belongs to the caption.
+_STATUS_LABEL_RE = re.compile(r"\W(?:Repealed|REPEALED|Renumbered|RENUMBERED)$")
+# Nothing but a notice: "REPEALED", "and 235-110.45 REPEALED", "Renumbered as \u00a7235-20" or
+# "Section repealed. L 1998, c 11, \u00a72." Beside the status there are only section numbers,
+# session laws, dates and the words that join them.
+_NUMBER_WORD = r"(?=\w*\d)\w+"
+_STATUS_NOTICE_RE = re.compile(
+    rf"(?:\W|\b(?:old|to|through|and|{_NUMBER_WORD})\b)*"
+    r"(?:section\s+)?\b(?:repealed|renumbered)\b"
+    r"(?:\W|\b(?:repealed|renumbered|effective|as|by|to|through|and|on|of|pt|am|sp|[a-z]"
+    r"|(?:sections?|chapter|act|january|february|march|april|may|june|july|august|september"
+    rf"|october|november|december)(?=\W+\d)|{_NUMBER_WORD})\b)*",
     re.I,
 )
 
@@ -254,6 +286,11 @@ class _HawaiiFetcher:
         self._last_request_at = 0.0
         self._request_lock = Lock()
 
+    def discard(self, page: _HawaiiSource) -> None:
+        """Drop a page that became a gap from the download cache, so the next run fetches it again."""
+        if self.source_dir is None and self.download_dir is not None:
+            (self.download_dir / page.relative_path).unlink(missing_ok=True)
+
     def fetch_root_index(self) -> _HawaiiSource:
         relative_path = f"{HAWAII_ROOT_INDEX_SOURCE_FORMAT}/index.html"
         data = self._fetch(relative_path, self.base_url)
@@ -387,6 +424,7 @@ def extract_hawaii_revised_statutes(
     title_count = 0
     container_count = 0
     section_count = 0
+    attempts = SectionAttempts[tuple[HawaiiSectionListing, _HawaiiSource | None, _RecordedSource]](limit)
     remaining_sections = limit
 
     root_source = fetcher.fetch_root_index()
@@ -451,6 +489,7 @@ def extract_hawaii_revised_statutes(
         )
         if not chapter_directories:
             errors.append(f"volume {volume.number}: no chapters listed in volume directory")
+            fetcher.discard(volume_source)
             _append_inventory_gap(
                 seen, items, _resourced(_volume_inventory_item(volume), volume_recorded)
             )
@@ -541,6 +580,9 @@ def extract_hawaii_revised_statutes(
                 errors.append(
                     f"chapter {directory.chapter}: no section files listed in chapter directory"
                 )
+                # Either page can be the wrong one: the index says whether it is repealed.
+                fetcher.discard(chapter_directory_source)
+                fetcher.discard(chapter_index_source)
                 _append_inventory_gap(
                     seen,
                     items,
@@ -562,54 +604,43 @@ def extract_hawaii_revised_statutes(
             ):
                 container_count += 1
 
-            selected_listings: list[HawaiiSectionListing] = []
-            for listing in listings:
-                if (
-                    remaining_sections is not None
-                    and len(selected_listings) >= remaining_sections
-                ):
-                    break
-                selected_listings.append(listing)
-
-            for result in _fetch_hawaii_section_results(
-                fetcher,
-                selected_listings,
-                workers=workers,
+            for result in attempts.fetch_batches(
+                listings, partial(_fetch_hawaii_section_results, fetcher, workers=workers)
             ):
+                listing = result.listing
+                citation = f"us-hi/statute/{listing.fallback_section.upper()}"
                 if result.error is not None:
-                    errors.append(
-                        f"section {result.listing.fallback_section}: {result.error}"
-                    )
+                    errors.append(f"section {listing.fallback_section}: {result.error}")
+                    attempts.defer_gap(citation, (listing, None, chapter_directory_recorded))
                     continue
-                assert result.source is not None
-                section_recorded = _record_source(
-                    store,
-                    jurisdiction=jurisdiction,
-                    run_id=run_id,
-                    source=result.source,
+                source = result.source
+                assert source is not None
+                path = store.source_path(
+                    jurisdiction, DocumentClass.STATUTE, run_id, source.relative_path
                 )
-                source_paths.append(
-                    store.source_path(
-                        jurisdiction,
-                        DocumentClass.STATUTE,
-                        run_id,
-                        result.source.relative_path,
-                    )
-                )
+                # Parse before saving so a rejected duplicate cannot replace
+                # the bytes cited by a provision or by the first failure.
                 try:
                     section = parse_hawaii_section_page(
-                        result.source.data,
-                        listing=result.listing,
-                        source=section_recorded,
+                        source.data,
+                        listing=listing,
+                        source=_RecordedSource(
+                            source_url=source.source_url,
+                            source_path=_store_relative_path(store, path),
+                            source_format=source.source_format,
+                            sha256=sha256_bytes(source.data),
+                        ),
                     )
                 except ValueError as exc:
-                    errors.append(
-                        f"section {result.listing.fallback_section}: {exc}"
-                    )
+                    errors.append(f"section {listing.fallback_section}: {exc}")
+                    fetcher.discard(source)
+                    attempts.defer_gap(citation, (listing, source, chapter_directory_recorded))
                     continue
                 if section.citation_path in seen:
                     errors.append(f"duplicate citation path: {section.citation_path}")
                     continue
+                store.write_bytes(path, source.data)
+                source_paths.append(path)
                 if _append_unique(
                     seen,
                     items,
@@ -622,9 +653,18 @@ def extract_hawaii_revised_statutes(
                         expression_date=expression_date_text,
                     ),
                 ):
+                    attempts.record_success(section.citation_path)
                     section_count += 1
                     if remaining_sections is not None:
                         remaining_sections -= 1
+
+    for listing, unreadable, gap_source in attempts.pending.values():
+        if unreadable is not None:
+            gap_source = _record_source(
+                store, jurisdiction=jurisdiction, run_id=run_id, source=unreadable
+            )
+            source_paths.append(store.root / gap_source.source_path)
+        _append_section_gap(seen, items, listing, gap_source)
 
     if not records:
         raise ValueError("no Hawaii Revised Statutes provisions extracted")
@@ -807,75 +847,13 @@ def parse_hawaii_section_page(
     if not paragraphs:
         raise ValueError("empty section page")
 
-    heading_index = None
-    section = listing.fallback_section
-    prefix_section = section
-    prefix_heading = f"Section {listing.fallback_section}"
-    heading = f"Section {listing.fallback_section}"
-    for index, (tag, text) in enumerate(paragraphs):
-        bold = tag.find("b") if isinstance(tag, Tag) else None
-        candidates = [text]
-        if isinstance(bold, Tag):
-            candidates.insert(0, _clean_text(bold))
-        for candidate in candidates:
-            match = _match_section_heading(candidate)
-            if match is None:
-                continue
-            prefix_section = match.group("section").upper()
-            section = prefix_section
-            prefix_heading = _strip_terminal_period(match.group("heading"))
-            heading = prefix_heading
-            section, heading = _repair_split_section_suffix(
-                section=section,
-                heading=heading,
-                fallback_section=listing.fallback_section,
-            )
-            if (
-                "REPEALED" in heading.upper()
-                and listing.fallback_section.upper() != section
-            ):
-                section = listing.fallback_section.upper()
-            heading_index = index
-            break
-        if heading_index is not None:
-            break
-    if heading_index is None:
-        raise ValueError("missing section heading")
-
-    part_heading = _part_heading_before(paragraphs[:heading_index])
-    body_lines: list[str] = []
-    source_history: list[str] = []
-    source_notes: list[str] = []
-    in_notes = False
-    for index, (tag, text) in enumerate(paragraphs[heading_index:]):
-        if index == 0:
-            text = _remove_heading_prefix(
-                text,
-                section=prefix_section,
-                heading=prefix_heading,
-            )
-        if not text:
-            continue
-        classes = set(tag.get("class", [])) if isinstance(tag, Tag) else set()
-        is_note_class = any(str(class_name).lower().startswith("xnotes") for class_name in classes)
-        if is_note_class or _NOTES_HEADING_RE.match(text):
-            in_notes = True
-            source_notes.append(text)
-            continue
-        if _POSSIBLE_HISTORY_RE.search(text):
-            source_history.append(text)
-            continue
-        if in_notes:
-            source_notes.append(text)
-        else:
-            body_lines.append(text)
-    body = _normalize_body("\n".join(body_lines))
-    body, inline_history = _pop_inline_history(body)
-    source_history.extend(inline_history)
-    if body is not None and re.match(r"^L\s+\d{4}\b", body):
-        source_history.append(body)
-        body = None
-    status = _section_status(heading, body, source_history, source_notes)
+    section = listing.fallback_section.upper()
+    found, own_paragraphs, old_notices = _find_section_heading(paragraphs, expected=section)
+    heading = found.heading
+    part_heading = _part_heading_before(paragraphs[: found.index])
+    body, source_history, source_notes = _read_section_text(own_paragraphs, found)
+    status = _section_status(heading, body)
+    source_history = old_notices + source_history
     references_to = tuple(
         _extract_references("\n".join([heading, body or "", *source_notes]))
     )
@@ -932,7 +910,7 @@ def _fetch_hawaii_section_result(
             listing=listing,
             source=fetcher.fetch_section(listing),
         )
-    except BaseException as exc:  # pragma: no cover
+    except Exception as exc:  # noqa: BLE001
         return _HawaiiSectionFetchResult(listing=listing, error=exc)
 
 
@@ -1166,6 +1144,42 @@ def _section_metadata(section: HawaiiSection) -> dict[str, Any]:
     return metadata
 
 
+def _append_section_gap(
+    seen: set[str],
+    items: list[SourceInventoryItem],
+    listing: HawaiiSectionListing,
+    source: _RecordedSource,
+) -> None:
+    """Record a listed section file whose page yielded no provision.
+
+    The inventory item has no matching provision, so coverage lists it in
+    ``missing_from_provisions``. ``source`` is the page that shows the section
+    is expected: the chapter directory, or the section's own unusable page.
+    The section number is the one its file name gives, as when a page parses.
+    """
+    citation_path = f"us-hi/statute/{listing.fallback_section.upper()}"
+    if citation_path in seen:
+        return
+    seen.add(citation_path)
+    items.append(
+        SourceInventoryItem(
+            citation_path=citation_path,
+            source_url=source.source_url,
+            source_path=source.source_path,
+            source_format=source.source_format,
+            sha256=source.sha256,
+            metadata={
+                "kind": "section",
+                "volume": listing.volume_number,
+                "chapter": listing.chapter,
+                "section": listing.fallback_section.upper(),
+                "source_filename": listing.filename,
+                "target_source_url": listing.source_url,
+            },
+        )
+    )
+
+
 def _append_unique(
     seen: set[str],
     items: list[SourceInventoryItem],
@@ -1232,8 +1246,10 @@ def _download_hawaii_source(
 
 
 def _paragraphs(container: Any) -> list[tuple[Tag, str]]:
+    tags = container.find_all("p") if hasattr(container, "find_all") else []
+    _join_wrapped_headings(tags)
     paragraphs: list[tuple[Tag, str]] = []
-    for tag in container.find_all("p") if hasattr(container, "find_all") else []:
+    for tag in tags:
         if not isinstance(tag, Tag):
             continue
         text = _clean_text(tag)
@@ -1242,11 +1258,250 @@ def _paragraphs(container: Any) -> list[tuple[Tag, str]]:
     return paragraphs
 
 
+def _join_wrapped_headings(tags: list[Tag]) -> None:
+    """Move the rest of a joint heading's list up into the paragraph that starts it."""
+    unfinished: Tag | None = None
+    for tag in tags:
+        printed = _normalize_section_heading_candidate(_printed_text(tag))
+        if not printed:
+            continue
+        heading = tag
+        if unfinished is not None and re.match(r"\u00a7?\d", printed):
+            heading = unfinished
+            heading.append(" ")
+            heading.extend(list(tag.contents))
+        # Only the new line decides, so a list over many lines is read once.
+        unfinished = heading if _UNFINISHED_LIST_RE.fullmatch(printed) else None
+
+
+def _printed_text(tag: Tag) -> str:
+    """The line as a browser shows it: markup alone doesn't separate two characters."""
+    pieces: list[str] = []
+    for node in tag.descendants:
+        if type(node) is NavigableString:
+            pieces.append(node)
+        elif isinstance(node, Tag) and node.name == "br":
+            pieces.append(" ")
+    return _clean_text("".join(pieces))
+
+
 def _part_heading_before(paragraphs: list[tuple[Tag, str]]) -> str | None:
     for _, text in reversed(paragraphs):
         if re.match(r"^PART\s+[IVXLCDM0-9A-Z]+\.?\s+", text, re.I):
             return text
     return None
+
+
+@dataclass(frozen=True)
+class _NumberedLine:
+    """A line that reads as a section heading."""
+
+    index: int
+    text: str
+    printed_section: str
+    printed_heading: str
+    section: str
+    heading: str
+    covers: bool  # Whether its numbers can include the listed section.
+    alone: bool  # Whether it names the listed section and no other.
+    bold: bool = False
+
+
+def _find_section_heading(
+    paragraphs: list[tuple[Tag, str]],
+    *,
+    expected: str,
+) -> tuple[_NumberedLine, list[tuple[Tag, str]], list[str]]:
+    """Find the listed section's heading, its own paragraphs, and the notices above it.
+
+    The publisher opens a section heading with a section sign, bold type or both. The
+    marked heading that names the listed section alone is the section's own, also below
+    a notice for a range of old sections. A numbered line with neither mark may be a
+    cross-reference, and below the chapter row of a contents page it is an entry, so it
+    contradicts nothing.
+    """
+    marked: list[_NumberedLine] = []
+    unmarked: list[_NumberedLine] = []
+    in_contents = bold_above = own_is_bold = False
+    for index, (tag, text) in enumerate(paragraphs):
+        bold_runs = [_clean_text(bold) for bold in tag.find_all("b")]
+        opening = text.lstrip("[ ")
+        # The first bold run can hold no more than a space or a bracket.
+        bold_opening = next(filter(None, (run.lstrip("[ \u00a7") for run in bold_runs)), "")
+        is_bold = bool(bold_opening) and opening.lstrip("\u00a7 ").startswith(bold_opening)
+        is_marked = is_bold or opening.startswith("\u00a7")
+        in_contents = in_contents or bool(is_marked and _CHAPTER_ROW_RE.match(opening))
+        if _is_note(tag):
+            continue
+        line = _read_numbered_line(index, tag, text, "".join(bold_runs[:1]), expected)
+        if line is None:
+            continue
+        # Below a bold heading, a line without bold type is text or a note. So is, below any
+        # heading, a line that goes on in lower case, and one such as "10-20 Years" that has
+        # neither a section sign nor a number of the listed chapter.
+        is_text = (bold_above and not is_bold) or (
+            bool(marked)
+            and (
+                bool(_SENTENCE_RE.match(line.heading))
+                or not opening.startswith(("\u00a7", f"{expected.partition('-')[0]}-"))
+            )
+        )
+        if is_marked and not is_text:
+            marked.append(replace(line, bold=is_bold))
+            bold_above = bold_above or is_bold
+            own_is_bold = own_is_bold or (is_bold and line.alone)
+        elif line.covers and not (marked or in_contents):
+            unmarked.append(line)
+
+    # A section's text ends at the next heading, whichever section that one names.
+    ends = [*(line.index for line in marked), len(paragraphs)][1:]
+    sections = [
+        (line, _section_paragraphs(paragraphs, line.index, end))
+        for line, end in zip(marked, ends, strict=True)
+    ]
+    own = next((line for line in unmarked if line.alone), None)
+    own_is_marked = False
+    joint: _NumberedLine | None = None
+    joint_has_text = False
+    for line, lines in sections:
+        has_text = _has_law_text(lines, line)
+        if line.alone:
+            if has_text or not own_is_marked:
+                own, own_is_marked = line, True
+            if has_text:
+                break
+        elif line.covers:
+            joint = joint or line
+            joint_has_text = joint_has_text or has_text
+        elif has_text and not (own or joint_has_text) and (line.bold or not own_is_bold):
+            # The page is this other section's. Below its text, the listed number is a quote,
+            # unless it is in bold type and the line above it is not.
+            raise ValueError(f"HRS heading identifies {line.section}, expected {expected}")
+    found = own or joint
+    if found is None and marked:
+        raise ValueError(f"HRS heading identifies {marked[0].section}, expected {expected}")
+    if found is None and unmarked:
+        found = unmarked[0]
+    if found is None:
+        raise ValueError("missing section heading")
+    end = next((line.index for line in marked if line.index > found.index), len(paragraphs))
+    # A notice that leaves the listed section out belongs to other sections.
+    old_notices = [
+        text
+        for line, lines in sections
+        if line.covers and line.index < found.index
+        for _, text in lines
+    ]
+    return found, _section_paragraphs(paragraphs, found.index, end), old_notices
+
+
+def _section_paragraphs(
+    paragraphs: list[tuple[Tag, str]], start: int, next_heading: int
+) -> list[tuple[Tag, str]]:
+    """Cut a section's paragraphs out of the page, without the name of the next part.
+
+    A part or chapter can be named above the next heading or at the end of the page. Such
+    a name with text below it belongs to the section: a compact has articles, and a form
+    has parts.
+    """
+    end = next_heading
+    for index in range(end - 1, start, -1):
+        tag, text = paragraphs[index]
+        bold = tag.find("b")
+        is_display_line = tag.get("align") == "center" or (
+            bold is not None and _clean_text(bold) == text
+        )
+        # Without that layout, only a line right above a heading can be a name, and not if
+        # it ends like a sentence.
+        is_name = is_display_line or (
+            index + 1 == next_heading < len(paragraphs) and not text.endswith((".", ",", ";", ":"))
+        )
+        if is_name and _DIVISION_RE.match(text):
+            end = index
+        elif not is_display_line:
+            break
+    return paragraphs[start:end]
+
+
+def _read_numbered_line(
+    index: int, tag: Tag, text: str, first_bold_run: str, expected: str
+) -> _NumberedLine | None:
+    """Read which sections a line names, and where its heading ends.
+
+    The whole line as printed decides the first, since a bold run can stop inside a number
+    or a list. The first bold run comes first for the second, since a heading can lack its
+    period.
+    """
+    printed = _printed_text(tag)
+    if _UNFINISHED_LIST_RE.fullmatch(_normalize_section_heading_candidate(first_bold_run)):
+        first_bold_run = ""
+    readings = [
+        _read_heading(index, line, candidate, expected)
+        for line, candidate in ((printed, printed), (text, first_bold_run), (text, text))
+    ]
+    whole = readings[0] or readings[2] or readings[1]
+    if whole is None:
+        return None
+    for line in readings[1:]:
+        if line and (line.covers, line.alone) == (whole.covers, whole.alone):
+            return replace(line, section=whole.section)
+    return whole
+
+
+def _read_heading(index: int, text: str, candidate: str, expected: str) -> _NumberedLine | None:
+    match = _match_section_heading(candidate)
+    if match is None:
+        return None
+    printed_section = match.group("section").upper()
+    printed_heading = _strip_terminal_period(match.group("heading"))
+    section, heading = _repair_split_section_suffix(
+        section=printed_section,
+        heading=printed_heading,
+        fallback_section=expected,
+    )
+    title = match.string[: match.end("heading")]
+    after_number = title[match.end("section") :] if section == printed_section else f" {heading}"
+    # A second section sign or a list announces more sections than the first one.
+    is_joint = bool(
+        re.match(r"\u00a7\s*\u00a7", candidate.lstrip("[ "))
+        or re.match(rf"{_SECTION_JOINER_PATTERN}\d", after_number, re.I)
+    )
+    is_first = section == expected
+    return _NumberedLine(
+        index,
+        text,
+        printed_section,
+        printed_heading,
+        section,
+        heading,
+        covers=is_first or (is_joint and not _joint_heading_excludes_section(title, expected)),
+        alone=is_first and not is_joint,
+    )
+
+
+def _joint_heading_excludes_section(title: str, expected: str) -> bool:
+    """Tell whether a heading for several sections leaves out ``expected``.
+
+    It decides that only when it spells out every number. Ranges are compared by whole
+    section number, since 55.8 can precede or follow 55.76.
+    """
+    # A heading without a period runs on into its session law.
+    title = re.split(r"\bL\s+(?:Sp\s+)?\d{4}\b", title, maxsplit=1)[0]
+    numbers = list(_FULL_SECTION_NUMBER_RE.finditer(title))
+    if len(numbers) < 2 or re.search(r"\d", _FULL_SECTION_NUMBER_RE.sub("", title)):
+        return False
+    wanted = _whole_section_key(expected)
+    keys = [_whole_section_key(number[0].upper()) for number in numbers]
+    joiners = [title[a.end() : b.start()] for a, b in pairwise(numbers)]
+    return all(number[0].upper() != expected for number in numbers) and not any(
+        re.fullmatch(r"\s+(?:to|through)\s+\u00a7?", joiner, re.I) and first <= wanted <= last
+        for joiner, (first, last) in zip(joiners, pairwise(keys), strict=True)
+    )
+
+
+def _whole_section_key(section: str) -> tuple[int, str, int]:
+    match = re.match(r"(\d+)([A-Z]?)-(\d+)", section)
+    return (int(match[1]), match[2], int(match[3])) if match else (0, "", 0)
 
 
 def _match_section_heading(text: str) -> re.Match[str] | None:
@@ -1282,11 +1537,73 @@ def _repair_split_section_suffix(
         return normalized_section, heading
     suffix = normalized_fallback.removeprefix(normalized_section)
     if not suffix:
+        # A decimal after a blank belongs to the number, so this is another section.
+        longer = re.match(r"\.\s*(\d+)", heading.lstrip())
+        if longer is None:
+            return normalized_section, heading
+        return f"{normalized_section}.{longer[1]}", heading.lstrip()[longer.end() :].strip()
+    # Blanks can stand inside the suffix. More digits mean another section.
+    split = re.match(
+        r"\s*".join(map(re.escape, suffix)) + r"(?!\s*\.?\d)",
+        heading,
+        re.I,
+    )
+    if split is None:
         return normalized_section, heading
-    if not heading.upper().startswith(suffix):
-        return normalized_section, heading
-    repaired_heading = heading[len(suffix) :].strip()
+    repaired_heading = heading[split.end() :].strip()
     return normalized_fallback, repaired_heading or heading
+
+
+def _read_section_text(
+    paragraphs: list[tuple[Tag, str]], line: _NumberedLine
+) -> tuple[str | None, list[str], list[str]]:
+    """Split the paragraphs from a heading on into law text, source history and notes."""
+    body_lines: list[str] = []
+    source_history: list[str] = []
+    source_notes: list[str] = []
+    in_notes = False
+    for index, (tag, text) in enumerate(paragraphs):
+        if index == 0:
+            text = _remove_heading_prefix(
+                line.text,
+                section=line.printed_section,
+                heading=line.printed_heading,
+            )
+        if not text:
+            continue
+        if _is_note(tag) or _NOTES_HEADING_RE.match(text):
+            in_notes = True
+            source_notes.append(text)
+            continue
+        if _POSSIBLE_HISTORY_RE.search(text):
+            source_history.append(text)
+            continue
+        if in_notes:
+            source_notes.append(text)
+        else:
+            body_lines.append(text)
+    body = _normalize_body("\n".join(body_lines))
+    body, inline_history = _pop_inline_history(body)
+    source_history.extend(inline_history)
+    if body is not None and re.match(r"^L\s+(?:Sp\s+)?\d{4}\b", body):
+        source_history.append(body)
+        body = None
+    return body, source_history, source_notes
+
+
+def _is_note(tag: Tag) -> bool:
+    return any(str(name).lower().startswith("xnotes") for name in tag.get("class") or ())
+
+
+def _has_law_text(paragraphs: list[tuple[Tag, str]], line: _NumberedLine) -> bool:
+    """Tell a heading with law text from a notice that gives no more than its history."""
+    # The publisher centers the names of chapters and parts.
+    rows = [
+        (tag, text)
+        for index, (tag, text) in enumerate(paragraphs)
+        if index == 0 or tag.get("align") != "center"
+    ]
+    return _read_section_text(rows, line)[0] is not None
 
 
 def _remove_heading_prefix(text: str, *, section: str, heading: str) -> str:
@@ -1336,18 +1653,20 @@ def _strip_leading_zeroes(value: str) -> str:
     return str(int(value)) if value.isdigit() else value.lstrip("0") or "0"
 
 
-def _section_status(
-    heading: str,
-    body: str | None,
-    history: list[str],
-    notes: list[str],
-) -> str | None:
-    text = "\n".join([heading, body or "", *history, *notes])
-    if re.search(r"\bRepealed\b", text, re.I):
-        return "repealed"
-    if re.search(r"\bRenumbered\b", text, re.I):
-        return "renumbered"
-    return None
+def _section_status(heading: str, body: str | None) -> str | None:
+    """Read a section's status from its heading, or from a body that is only a notice.
+
+    Other law text, the history and the notes can mention a repeal without saying
+    anything about the section itself, and so can a caption such as "Laws repealed".
+    """
+    notice = (
+        _STATUS_LABEL_RE.search(heading)
+        or _STATUS_NOTICE_RE.fullmatch(heading)
+        or _STATUS_NOTICE_RE.fullmatch(body or "")
+    )
+    if notice is None:
+        return None
+    return "repealed" if "repealed" in notice[0].lower() else "renumbered"
 
 
 def _status_from_heading(heading: str) -> str | None:

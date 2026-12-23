@@ -1,0 +1,26 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-sd-regulation-arsd-67-46-01-02
+  jurisdiction: us-sd
+  document_class: regulation
+  title: ARSD 67:46:01:02 Eligibility requirements.
+  source_url: https://sdlegislature.gov/Rules/Administrative/67:46:01:02
+  download_url: https://sdlegislature.gov/api/Rules/67:46:01:02
+  source_format: json
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-sd/regulation/arsd/67/46/01/02
+  extraction:
+    json_html_field: Html
+  metadata:
+    primary_source: true
+    source_authority: South Dakota Legislative Research Council
+    program: Medicaid
+    document_subtype: administrative_rule_section
+    source_family: hhapi-partner-gaps
+    source_access_note: The rule page is a JavaScript application; download_url is the Legislative Research Council rules
+      API that the page reads (JSON field Html holds the rule text).
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20)
+    household_api_cited_address: https://sdlegislature.gov/rules/administrative/67:46:01:02
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

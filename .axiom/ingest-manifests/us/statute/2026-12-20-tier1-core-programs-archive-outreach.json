@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "8369397db40dfbd287f0eef55f3570ec209fa76f8f2ca9c69a27ffe3232b9e83"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-20-tier1-core-programs-archive-outreach.json",
+      "sha256": "d9c955d6403d5dccaa8f5feb9fbc00bd3640aa96ad8953f53d354e642ca94157"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-20-tier1-core-programs-archive-outreach.jsonl",
+      "sha256": "60cdb9901f2c6e0e33e22ca49d1c0a5a4dcb0813604ce009744d50da558bdeba"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-20-tier1-core-programs-archive-outreach/official-documents/us-statute-bills-101-s-3209.html",
+      "sha256": "ac7921acee089547cbe8f99664800486826be19612c7c8e29530838851312392"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "6f88851c425378164f823e9f468068443297af36",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-outreach --manifest manifests/us-tier1-core-programs-archive-outreach-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 6,
+    "missing_count": 0,
+    "provision_count": 6,
+    "source_count": 6
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T23:26:04.779403+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wQe2Af3JP5lJSMYzlEy4SmGu/1bjHUHmGQwIvUTwanQCBBjzqFWUwEH/ersBtsi0Q31PZyR5E24QIACSb8WeBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-outreach"
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/manual/2026-12-18-hhapi-allstates.json",
+      "sha256": "f5942e553a0e398a166d9a3b98bfecfe4c0f19f16287bf7e6bc7ba1ca725036c"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/manual/2026-12-18-hhapi-allstates.json",
+      "sha256": "26a5240fa4b1fddda2ac377a5769100a9ec3078b0a3b1f7754019523df81038e"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/manual/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "4bb61810441f2f6ffc56b105585dcdefd6810eb9ae5011f1e93bea29f391fdd9"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/manual/2026-12-18-hhapi-allstates/official-documents/us-mo-manual-dss-mhabd-appendix-j.pdf",
+      "sha256": "1b7e0aac5a763492d997262f17c7ea5de5a5a36cee888089d763a410be56f7f5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-mo-hhapi-allstates-manual-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 5,
+    "missing_count": 0,
+    "provision_count": 5,
+    "source_count": 5
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-18T19:28:05.938089+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "86fFM8MDKRyFpGrCS/ufIi487M9yi8R9wftQYeMSeHfecJ4QVx5+98Sq3d9hCynE2IDp24pKWzzxX35JiQIZAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

@@ -1,0 +1,59 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-ga
+documents:
+- source_id: us-ga-guidance-gdol-ui-claimant-handbook
+  jurisdiction: us-ga
+  document_class: guidance
+  title: Georgia Department of Labor Unemployment Insurance Claimant Handbook
+  source_url: https://dol.georgia.gov/document/unemployment-benefits/ui-claimant-handbook/download
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ga/guidance/gdol/ui-claimant-handbook
+  metadata:
+    primary_source: true
+    source_authority: Georgia Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ga-guidance-gdol-employer-handbook
+  jurisdiction: us-ga
+  document_class: guidance
+  title: Georgia Department of Labor Employer Handbook
+  source_url: https://dol.georgia.gov/document/unemployment-tax/employer-handbook/download
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ga/guidance/gdol/employer-handbook
+  metadata:
+    primary_source: true
+    source_authority: Georgia Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ga-guidance-gdol-individuals-faqs-unemployment-insurance
+  jurisdiction: us-ga
+  document_class: guidance
+  title: Georgia Department of Labor Individuals FAQs — Unemployment Insurance
+  source_url: https://dol.georgia.gov/faqs-individuals/individuals-faqs-unemployment-insurance
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ga/guidance/gdol/individuals-faqs-unemployment-insurance
+  metadata:
+    primary_source: true
+    source_authority: Georgia Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ga-guidance-gdol-get-unemployment-assistance
+  jurisdiction: us-ga
+  document_class: guidance
+  title: Georgia Department of Labor Get Unemployment Assistance
+  source_url: https://dol.georgia.gov/get-unemployment-assistance
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ga/guidance/gdol/get-unemployment-assistance
+  metadata:
+    primary_source: true
+    source_authority: Georgia Department of Labor
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

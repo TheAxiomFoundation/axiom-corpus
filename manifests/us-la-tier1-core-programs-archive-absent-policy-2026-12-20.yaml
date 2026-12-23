@@ -1,0 +1,34 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-la-policy-dcfs-tanf-state-plan-2014-01-01
+  jurisdiction: us-la
+  document_class: policy
+  title: Louisiana TANF State Plan, effective 2014-01-01
+  source_url: https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
+  download_url: https://web.archive.org/web/20250309011641id_/https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
+  source_format: pdf
+  source_as_of: '2025-03-09'
+  expression_date: '2014-01-01'
+  citation_path: us-la/policy/dcfs/tanf/state-plan-2014-01-01
+  metadata:
+    primary_source: true
+    source_authority: Louisiana Department of Children and Family Services (DCFS)
+    program: TANF
+    document_subtype: state_plan
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250309011641/https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf
+    archive_timestamp: '20250309011641'
+    archive_payload_sha1_base32: 32VXXGPWTX7RSEARSUHLGQRE5FB2GRKJ
+    archive_payload_sha256: 3d1a49350fde83987339250b76a122882bbf05b4114a5f0781709e8aa4122db9
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      the 2014 TANF renewal answers HTTP 404 on dcfs.louisiana.gov and on dcfs.la.gov; the DCFS TANF State Plan page posts
+      no plan (2026-09-13 ACF note)). download_url is the Internet Archive capture of the official document; the stored payload''s
+      SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.dcfs.louisiana.gov/assets/docs/searchable/EconomicStability/TANF/2014TANFRenewal.pdf

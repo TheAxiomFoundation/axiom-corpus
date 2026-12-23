@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc.json",
+      "sha256": "7039ecc6c31838ef06bbe26b8ac0dd6b5fe94393e94c1c444cb81ca0b4d7429f"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc.json",
+      "sha256": "1bede710b755c1e2fdb2b1f2d8596e01631f385a4e40b81dba5588abf5d9d071"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc.jsonl",
+      "sha256": "bf44f6f1b537969e695c4d01b2577e4a8c53e76aa95442c335f281a13bbc48f0"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc/official-documents/us-nc-guidance-des-am-i-eligible-unemployment.html",
+      "sha256": "b8e0de1c561098f38a24a48a7a83eb6d49b3dc08d6663f772fe2ab727f699485"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc/official-documents/us-nc-guidance-des-benefit-rights-and-responsibilities.pdf",
+      "sha256": "bdfa114754bbbec62bcabb844bcc8809d4ca3816035e780f85fdad272a2c14b1"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/guidance/2026-11-24-ui-benefits-guidance-nc/official-documents/us-nc-guidance-des-faqs-ui.html",
+      "sha256": "2c40d6ea65cc9ff6a62072412b10cc9f4a9d7d3eaf701bf5a88fbeb7754f76ee"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 25,
+    "missing_count": 0,
+    "provision_count": 25,
+    "source_count": 25
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:28:18.565912+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "BDVIpQw8Y73I2VIwDxg3HPiTk0scBl/68XDey09nDQvCXh+8ADCsQKTh2djyauqYAxY20O3eD7iW/apI+PWeCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-nc"
+}

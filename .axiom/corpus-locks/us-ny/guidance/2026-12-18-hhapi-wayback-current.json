@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "633ab1f0166f84b815f21413bee7fd6b30862a22958a4a3a615c329ab947affd", "size": 332},
+    {"path": "data/corpus/inventory/us-ny/guidance/2026-12-18-hhapi-wayback-current.json", "sha256": "9430662482ae3c6b6d9462417e07f722a627a908596178529afea5e0084daad1", "size": 3006},
+    {"path": "data/corpus/provisions/us-ny/guidance/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "d8d742ac2318bba4074c4e3bcefd1794d4503f3f738288f597d15f5a8fafcbf7", "size": 10871},
+    {"path": "data/corpus/sources/us-ny/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-ny-guidance-governor-governor-hochul-announces-inflation-refund-checks-400-coming-fall-82-million-hou.html", "sha256": "975291167b16aa344d57fea1a8ebe7f478cabaa806fef1e3c4c2cdb8e435af65", "size": 60660}
+  ]
+}

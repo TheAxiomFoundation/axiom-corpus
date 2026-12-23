@@ -1,0 +1,35 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-in
+documents:
+- source_id: us-in-statute-session-laws-2015-hea-1186
+  jurisdiction: us-in
+  document_class: statute
+  title: Indiana House Enrolled Act 1186 (2015)
+  source_url: https://iga.in.gov/pdf-documents/119/2015/house/bills/HB1186/HB1186.06.ENRH.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2015-01-01'
+  citation_path: us-in/statute/session-laws/2015/hea-1186
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-in-statute-session-laws-2023-hea-1451
+  jurisdiction: us-in
+  document_class: statute
+  title: Indiana House Enrolled Act 1451 (2023)
+  source_url: https://iga.in.gov/pdf-documents/123/2023/house/bills/HB1451/HB1451.04.ENRS.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2023-01-01'
+  citation_path: us-in/statute/session-laws/2023/hea-1451
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,75 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-mi
+documents:
+- source_id: us-mi-statute-mcl-408-934
+  jurisdiction: us-mi
+  document_class: statute
+  title: MCL 408.934, Minimum hourly wage rates
+  source_url: https://legislature.mi.gov/Laws/MCL?m=&objectName=mcl-408-934
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mi/statute/mcl/408.934
+  metadata:
+    primary_source: true
+    source_authority: Michigan Legislature
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-statute-session-laws-2016-pa-522
+  jurisdiction: us-mi
+  document_class: statute
+  title: Michigan Public Act 522 of 2016
+  source_url: https://legislature.mi.gov/documents/2015-2016/publicact/htm/2016-PA-0522.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2016-01-01'
+  citation_path: us-mi/statute/session-laws/2016/pa-522
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-statute-session-laws-2002-pa-192
+  jurisdiction: us-mi
+  document_class: statute
+  title: Michigan Public Act 192 of 2002
+  source_url: https://www.legislature.mi.gov/documents/2001-2002/publicact/htm/2002-PA-0192.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2002-01-01'
+  citation_path: us-mi/statute/session-laws/2002/pa-192
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-statute-session-laws-2011-pa-14
+  jurisdiction: us-mi
+  document_class: statute
+  title: Michigan Public Act 14 of 2011
+  source_url: https://www.legislature.mi.gov/documents/2011-2012/publicact/htm/2011-PA-0014.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2011-01-01'
+  citation_path: us-mi/statute/session-laws/2011/pa-14
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-statute-session-laws-2024-pa-173
+  jurisdiction: us-mi
+  document_class: statute
+  title: Michigan Public Act 173 of 2024
+  source_url: https://www.legislature.mi.gov/documents/2023-2024/publicact/pdf/2024-PA-0173.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2024-01-01'
+  citation_path: us-mi/statute/session-laws/2024/pa-173
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

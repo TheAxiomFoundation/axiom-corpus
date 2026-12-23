@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/guidance/2026-11-24-ui-benefits-guidance-ar.json",
+      "sha256": "3ac80d2fe31e0095ecb6377241827e3bdf2614e516c3e0cf50a8f611f0f3fe67"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/guidance/2026-11-24-ui-benefits-guidance-ar.json",
+      "sha256": "2bd0942805409cf1f70a55908e254e5f07d2e6f9f58676fb470b32db4080cb0f"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/guidance/2026-11-24-ui-benefits-guidance-ar.jsonl",
+      "sha256": "5c3f97dc090cbbcac696ef5b01244481e64f3eddd02eba0153c52097b44a9f45"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/guidance/2026-11-24-ui-benefits-guidance-ar/official-documents/us-ar-guidance-adws-ui-handbook-2026.pdf",
+      "sha256": "f4d3210c8a1a74e2fcd66b36b6c1bc669146f0e2abdaf430f4a9a50946211fb9"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 18,
+    "missing_count": 0,
+    "provision_count": 18,
+    "source_count": 18
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:28:01.594774+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "rHv4AZdxt48QF2PLuBP9clH4zHgo5IsP2jNSLIjYMrNV9yUu6beor7KPaaiQ/IDpHoRE5khrleGckzNxWKLuAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-ar"
+}

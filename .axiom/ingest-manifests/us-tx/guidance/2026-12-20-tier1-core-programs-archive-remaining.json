@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/guidance/2026-12-20-tier1-core-programs-archive-remaining.json",
+      "sha256": "de5ac21936237ca68c466d54902343308bd35767c20e552a76d77376da0cf5ad"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/guidance/2026-12-20-tier1-core-programs-archive-remaining.json",
+      "sha256": "2c5bae03d7273a4881925447ff4e1c7df5bcf9b816ef573681bbed05c3e1becc"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/guidance/2026-12-20-tier1-core-programs-archive-remaining.jsonl",
+      "sha256": "281b06d8bb0f14e1a2e33d1097cd53aba8f06ba12fd9ba9e1f8ded680331bb73"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/guidance/2026-12-20-tier1-core-programs-archive-remaining/official-documents/us-tx-guidance-houston-housing-authority-hcv-payment-standards.html",
+      "sha256": "8f1427394f80b2518b2485a43a0d0a0c72eb6f50d7705a9f026a91ff55fb30e8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "9256d011866bcb80f195d73ab0907c77f835c210",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-tier1-core-programs-archive-remaining --manifest manifests/us-tx-tier1-core-programs-archive-remaining-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T00:38:48.161627+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "YyaD4cQKzBdrNyqZRVaMCn57fAJwITuF6vu5cT54Tc7wudulHuc5wcxFKdwuRReppx+XU2l5Aal5kCYhuc09DQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-tier1-core-programs-archive-remaining"
+}

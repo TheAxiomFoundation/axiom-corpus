@@ -1,0 +1,63 @@
+# Tier 1 documents of the core programs that their publishers refuse or no longer serve (BLOCKED and EXTRACTOR rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-remaining
+documents:
+- source_id: us-ks-guidance-tha-all-utility-allowances-2025
+  jurisdiction: us-ks
+  document_class: guidance
+  title: 'Topeka Housing Authority: allowances for tenant-furnished utilities and other services (2025 schedules)'
+  source_url: https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
+  download_url: https://web.archive.org/web/20260107030838id_/https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
+  source_format: pdf
+  source_as_of: '2026-01-07'
+  expression_date: '2026-01-07'
+  citation_path: us-ks/guidance/tha/all-utility-allowances-2025
+  metadata:
+    primary_source: true
+    source_authority: Topeka Housing Authority
+    program: housing assistance
+    document_subtype: utility_allowance_schedule
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260107030838/https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
+    archive_timestamp: '20260107030838'
+    archive_payload_sha1_base32: OXMLCDO5LKLNKCUCIDY7DQMLQSCZ5HQA
+    archive_payload_sha256: af74441fa8d4efdc775f316563146e2eacc12891728380e8ea5e0eaec9ea893d
+    archive_payload_content_encoding: none
+    source_access_note: www.tha.gov answers HTTP 404 at this address (2026-12-20); the Topeka Housing Authority moved the
+      schedule. download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches
+      the archive's CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (BLOCKED or EXTRACTOR row); newest Internet Archive capture
+      with the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.tha.gov/wp-content/uploads/2025/04/All-Utility-Allowances.pdf
+- source_id: us-ks-guidance-wichita-housing-2025-utility-allowances
+  jurisdiction: us-ks
+  document_class: guidance
+  title: 'City of Wichita Housing Authority: 2025 utility allowance schedules (HUD-52667)'
+  source_url: https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
+  download_url: https://web.archive.org/web/20250902175456id_/https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
+  source_format: pdf
+  source_as_of: '2025-09-02'
+  expression_date: '2025-09-02'
+  citation_path: us-ks/guidance/wichita-housing/2025-utility-allowances
+  metadata:
+    primary_source: true
+    source_authority: City of Wichita Housing and Community Services
+    program: housing assistance
+    document_subtype: utility_allowance_schedule
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250902175456/https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances
+    archive_timestamp: '20250902175456'
+    archive_payload_sha1_base32: 2TYVW7J4FPP7B26R3DI2UERJ52BNRJW7
+    archive_payload_sha256: 6b88b3613d2a5519d13692f0d4cf41cd98a99d13e205fbba57f7bc6ee73472f7
+    archive_payload_content_encoding: none
+    source_access_note: www.wichita.gov refuses unattended HTTP clients (HTTP 403 bot block, 2026-12-20). download_url is
+      the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's CDX digest.
+      source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (BLOCKED or EXTRACTOR row); newest Internet Archive capture
+      with the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.wichita.gov/DocumentCenter/View/31965/2025-Utility-Allowances

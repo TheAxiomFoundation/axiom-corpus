@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-in",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-us-in-title-22",
+  "files": [
+    {"path": "data/corpus/coverage/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22.json", "sha256": "aa033d5bd76db0f0725ff5416643e40990807349e819ed8bd4f68ee0ff9014b7", "size": 353},
+    {"path": "data/corpus/inventory/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22.json", "sha256": "d1be84313976db692750e1cba1459c4ac9cfd2fc893e3ca4215968493a16db2c", "size": 1693725},
+    {"path": "data/corpus/provisions/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22.jsonl", "sha256": "1e193ef0e48514c7d990a27ef7506dbaea36c59664befe634a905839c988ccb5", "size": 4601158},
+    {"path": "data/corpus/sources/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22/indiana-code-html/2026-Indiana-Code-html.zip", "sha256": "bfbc5948f79e3b8c30cb8b49b8f96a5aca2c135682114af9904e92f8f34fb5c3", "size": 43475665},
+    {"path": "data/corpus/sources/us-in/statute/2026-11-24-ui-benefits-statute-us-in-title-22/indiana-code-html/2026_Indiana_Code_HTML/22.html", "sha256": "f19b6b20ef9eb3eeca218b2a1bb2b9765dcaafac42a359d613a06e4d9b1a7aed", "size": 4701545}
+  ]
+}

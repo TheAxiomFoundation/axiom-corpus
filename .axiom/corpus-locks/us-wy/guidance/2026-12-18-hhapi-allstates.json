@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wy",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-wy/guidance/2026-12-18-hhapi-allstates.json", "sha256": "d4b8c6590ec408ccfb2b7a011fe7a4b6fe5adeb134ae5711ac361abf726f400f", "size": 329},
+    {"path": "data/corpus/inventory/us-wy/guidance/2026-12-18-hhapi-allstates.json", "sha256": "a275f7b5a408855813e74b31612a89d6d6a795f8186a91231cdec4b6fe8050a7", "size": 23533},
+    {"path": "data/corpus/provisions/us-wy/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "23004a06ea32a7e2e407d0f5f326a88a56648e8a7208e735fbb630189794eba6", "size": 72208},
+    {"path": "data/corpus/sources/us-wy/guidance/2026-12-18-hhapi-allstates/official-documents/us-wy-guidance-wdh-chapter-18-1.pdf", "sha256": "3ee2a82dd220dda429db92ca8942d48ef8ff5c1e2ca0c93ba5180f7710dd17ee", "size": 139642},
+    {"path": "data/corpus/sources/us-wy/guidance/2026-12-18-hhapi-allstates/official-documents/us-wy-guidance-wdh-healthcare-coverage-options-in-wyoming-2026.pdf", "sha256": "17c6a3aacf5d40c513d84972eacc8620bb9aec7a47af19225ca59a31e225a4e0", "size": 198346}
+  ]
+}

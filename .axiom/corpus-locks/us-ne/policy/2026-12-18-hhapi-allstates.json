@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ne",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-ne/policy/2026-12-18-hhapi-allstates.json", "sha256": "54b96fcfc401dbfd4d5848d3621ad87381bf84d587d28845fed37f3f7340347e", "size": 324},
+    {"path": "data/corpus/inventory/us-ne/policy/2026-12-18-hhapi-allstates.json", "sha256": "9e3a2bfa6b790c8b603e3feedd55e5730e9eba99ad8fcef3b3d9c766944fb4bf", "size": 9618},
+    {"path": "data/corpus/provisions/us-ne/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "0327fe15fb1b7f8e7f608c525dd7c1d67d56dcc21369871fe42e28e162006c24", "size": 23994},
+    {"path": "data/corpus/sources/us-ne/policy/2026-12-18-hhapi-allstates/official-documents/us-ne-policy-cms-medicaid-state-plan-spa-ne-24-0003-approval-document.pdf", "sha256": "471817b1ebc02d7517febf1787245380b7b1cf00541e4f9e2f63631e903b9d0b", "size": 272737}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-sc",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/guidance/2026-11-24-ui-benefits-guidance-sc.json", "sha256": "cf3aa58991ab3b73131ba6e7c0b5f55e589bf757b785d81b13307b9abcc708c4", "size": 337},
+    {"path": "data/corpus/inventory/us-sc/guidance/2026-11-24-ui-benefits-guidance-sc.json", "sha256": "95639df3e667870008c28ae6b141c4ca102c60aa8ec289c37f48beac028ee3e5", "size": 38082},
+    {"path": "data/corpus/provisions/us-sc/guidance/2026-11-24-ui-benefits-guidance-sc.jsonl", "sha256": "c18177b9fa0c8c832ee66c58524190557d3009c4dec878cc90fe4709937d6eae", "size": 129218},
+    {"path": "data/corpus/sources/us-sc/guidance/2026-11-24-ui-benefits-guidance-sc/official-documents/us-sc-guidance-dew-claimant-handbook-2025-09-03.pdf", "sha256": "9ae97d5c8836e59b6abe59223c182aed012ccd15801d6c950f4b8cb2720fd8af", "size": 6322543},
+    {"path": "data/corpus/sources/us-sc/guidance/2026-11-24-ui-benefits-guidance-sc/official-documents/us-sc-guidance-dew-weekly-benefit-amount.html", "sha256": "4693f0153a0bdcec1427325fa140fb2784ed613ac5ce06e2fa4e09641aba3159", "size": 114625}
+  ]
+}

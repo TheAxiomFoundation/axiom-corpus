@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/policy/2026-12-18-hhapi-federal-docs.json",
+      "sha256": "26b15a5077ff6f3bd54a064b19c339739cf82fd7c90355c78b9c352c3c5af546"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/policy/2026-12-18-hhapi-federal-docs.json",
+      "sha256": "6c41224102ae9cf57ea98fd2716d1afcfd2857fe89b2ec94c35ddf935230b9d9"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/policy/2026-12-18-hhapi-federal-docs.jsonl",
+      "sha256": "446ac5ab157445dcd3cde42b35210ccf129e0710f85d4766037f92657f677da4"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/policy/2026-12-18-hhapi-federal-docs/official-documents/us-tx-cms-medicaid-state-plan-spa-tx-23-0028.pdf",
+      "sha256": "3486051d0a6ec6d6c0dfe600fd2fccb8d92dfaba1cbac09af436b0e51930f523"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "046512d06efa6e39bc0e1939ab0e340cedebbf8a",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-federal-docs --manifest manifests/us-tx-hhapi-partner-gaps-federal-policy-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 9,
+    "missing_count": 0,
+    "provision_count": 9,
+    "source_count": 9
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-18T18:16:43.141939+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HKkP4ZSUesBUl5BjVHy4NnI4lu1mb/Hp4bCey6QRH/OLcU6laDz4N92fT0CLZwMvo3s1I7o7vgamsORmCQ0QCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-federal-docs"
+}

@@ -1,0 +1,32 @@
+# Household-API demand gaps after the 2026-12-20 recount: official documents from verified Internet Archive captures, the SD rules API, and JavaScript pages rendered in headless Chrome. Run note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md.
+version: 2026-12-20-hhapi-final-gaps
+documents:
+- source_id: us-pa-guidance-governor-universal-free-breakfast-announcement-2022-09-09
+  jurisdiction: us-pa
+  document_class: guidance
+  title: 'Governor of Pennsylvania press release: universal free breakfast program for Pennsylvania school children (2022-09-09)'
+  source_url: https://www.governor.pa.gov/newsroom/gov-wolf-announces-universal-free-breakfast-program-for-1-7-million-pennsylvania-school-children
+  download_url: https://web.archive.org/web/20230116212744id_/https://www.governor.pa.gov/newsroom/gov-wolf-announces-universal-free-breakfast-program-for-1-7-million-pennsylvania-school-children/
+  source_format: html
+  source_as_of: '2023-01-16'
+  expression_date: '2022-09-09'
+  citation_path: us-pa/guidance/governor/universal-free-breakfast-announcement-2022-09-09
+  metadata:
+    primary_source: true
+    source_authority: Office of the Governor of Pennsylvania
+    program: school meals
+    document_subtype: press_release
+    source_family: hhapi-partner-gaps
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20230116212744/https://www.governor.pa.gov/newsroom/gov-wolf-announces-universal-free-breakfast-program-for-1-7-million-pennsylvania-school-children/
+    archive_timestamp: '20230116212744'
+    archive_payload_sha1_base32: SSDOWKXXKAFJDNX2WSTEXPE2GBCCAPNY
+    archive_payload_sha256: 035d5db3b22c7b884721fbcc096fe5d26487c7ddcea9b6e5f92416693f62026d
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (the household-API list records the live
+      address as gone: 404, 403, a redirect to a home page, or a dead host). download_url is the newest Internet Archive capture
+      with the full document; the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: household-API demand list of 2026-12-18 (recount of 2026-12-20); newest Internet Archive capture with
+      the full document
+    household_api_cited_address: https://web.archive.org/web/20220917043427/https://www.governor.pa.gov/newsroom/gov-wolf-announces-universal-free-breakfast-program-for-1-7-million-pennsylvania-school-children
+    run_note: docs/ingest-runs/2026-12-20-hhapi-final-gaps.md

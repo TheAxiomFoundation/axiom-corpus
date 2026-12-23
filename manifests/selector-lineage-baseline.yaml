@@ -98,6 +98,7 @@ selector_digests:
   us-2026-07-27-usc-amt-ftc-sections: ee3604924ed794b4f21293ec462ef3631e88af0d855ffe628b54ea44efc13113
   us-az-snap-ece-2026-10-23-manual-union: 78433f540ff7b037a449192885a10eff20d4cacdf7c157db4fd96e7cae348cc4
   us-ca-2026-07-28-calfresh-bbce-authority: ce350c84459eb104a4b3f9241da149231eb4fc9d30511bd0dcd831bdba08be63
+  us-grant-compliance-2026-12-21: e8b63a9319cb95700bfc4e2a804c58b90831a6cfe621156bb4c4f76aa0b0fd69
   us-rulespec-2026-07-13: 6c98bfd3939049d1231112f1ea91c0825cd1ef4d43d19bf31eadfce2a049507a
   us-rulespec-2026-07-16: 9c7654f832aa4ee584b3c1f6b1a8a89b87e7a441a2d8ebc3e2d61e4881e12bcf
   us-rulespec-2026-07-17: f0b56dc5945b32c324391f027e5f3a4e42f0a626710536002715277a86c97ed7
@@ -124,6 +125,11 @@ selector_digests:
   us-rulespec-2026-10-22-ca-concurrent-versions: af8622c3960b7d9d693020fe6393cf9de5fa21608f49117d5417c55b8e1b24e7
   us-rulespec-2026-10-23-ks-liheap: 0a7bbd78608da08d9a1b3572719d2190f843bd3780d1b59c29b5989d82740793
   us-rulespec-2026-10-25-ssi-poms-public-laws: 4fce914c090b565ccc5eae0780050a04c299bb9dead043bc0f6edf0550ba9c92
+  us-rulespec-2026-12-19-trust-income-tax: ee4bbe89fd65355ea5ddd356d28815e5e87c3bcb729cdc51ae21d478c6c9c99c
+  us-rulespec-2026-12-20-ui-hhapi: 4459fad143394cdede1ab96b332dca18d1675378c117a331787341d845809346
+  us-rulespec-2026-12-22-tier1-hhapi-gaps: 8a0f29ca818f90773640a613d7a6ab1f7da9127ac03697b7d5d06936d7b8042b
+  us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources: b8293e471e5fb66ca5a8358c1e70c9a593dcbc17b09db894205343a411fe6532
+  us-rulespec-2026-12-23-trust-income-tax-sections: 490a3fcbc5341191e45cd31ac6086891d9357e3ebdcf907ec5fd5b284123d318
   us-rulespec-foundation-2026-07-15: 9b2cf7eacecaab041a55d0dbd31c528ac5ae94c9d6c98136d4073ddd9334f4ad
   us-rulespec-foundation-v2-2026-07-15: ddcc5a1ed01e5272cf61b934a4a3172f28cd6d82ee306e48edb2d7b9e0b36065
   us-rulespec-foundation-v3-2026-07-15: e611ad5be69a3247ea546d1b66f815492f0f83e58f820f1d4af64baf5f716fc7
@@ -251,6 +257,35 @@ forks:
       us-rulespec-2026-10-23-ks-liheap as its predecessor, and its us-ks/policy
       scopes are not in the line's newest cut,
       us-rulespec-2026-10-29-ecfr-section-text (axiom-corpus#935).
+  - predecessor: us-rulespec-2026-12-19-trust-income-tax
+    successors:
+      - us-rulespec-2026-12-20-ui-hhapi
+      - us-rulespec-2026-12-23-trust-income-tax-sections
+    continued_by:
+      - us-rulespec-2026-12-20-ui-hhapi
+    listed_on: 2026-12-22
+    reason: >-
+      us-rulespec-2026-12-23-trust-income-tax-sections is a side branch for encoding the income
+      tax of trusts, whose modules read only the scopes of its base. A cut from the line's newest
+      selector, us-rulespec-2026-12-24-trust-income-tax-sources, would make them load 469 more
+      scopes. The line continues through us-rulespec-2026-12-20-ui-hhapi. The side branch is
+      never activated or pinned by rulespec-us, and the line's next cut takes the 81 new sections
+      from us/regulation/2026-12-23-trust-income-tax-title-26-part-1
+      (docs/ingest-runs/2026-12-23-trust-income-tax-sections.md).
+  - predecessor: us-rulespec-2026-12-20-ui-hhapi
+    successors:
+      - us-rulespec-2026-12-22-tier1-hhapi-gaps
+      - us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+    continued_by:
+      - us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
+    listed_on: 2026-12-21
+    reason: >-
+      us-rulespec-2026-12-22-tier1-hhapi-gaps moved 825 rows' source files one folder
+      deeper with the same bytes, so rulespec-us refuses to carry six signed Arkansas SNAP
+      manual attestations (manifests/successor-source-paths.yaml records it as known_bad).
+      us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources holds the same scope set with the
+      incumbents' source paths kept and continues the line; 12-22 is never activated or pinned
+      (docs/ingest-runs/2026-12-23-us-rulespec-tier1-hhapi-gaps-stable-sources.md).
 # Selectors whose description names no tracked selector, so the check compares
 # nothing with them until a later succession resolves their prose base. A new
 # selector with neither a predecessor nor a first-cut record is a finding.
@@ -368,6 +403,13 @@ first_cuts:
       exists.
     selectors:
       - tw-rulespec-2026-11-25
+  - listed_on: 2026-12-21
+    reason: >-
+      First release of the federal grant rules: the Uniform Guidance (2 CFR part 200)
+      and NSF PAPPG 24-1 chapter X with GC-1 (axiom-corpus#1087). No earlier selector
+      holds either scope.
+    selectors:
+      - us-grant-compliance-2026-12-21
 
 # Unambiguous prose bases, in selector order; both endpoints are pinned above.
 # A later succession supersedes the historical first-cut claim without removing it.

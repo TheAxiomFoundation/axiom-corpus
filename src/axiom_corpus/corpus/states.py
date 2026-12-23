@@ -2601,12 +2601,14 @@ def extract_california_code_sections(
     timeout_seconds: float = 60.0,
     request_attempts: int = 3,
     preserve_tables: bool = False,
+    preserve_empty_cells: bool = False,
 ) -> StateStatuteExtractReport:
     """Snapshot selected official California Legislative Counsel code sections.
 
-    ``preserve_tables`` keeps every table cell and row label (see
-    ``_california_html_section_body``); it defaults to False so rerunning an
-    existing scope reproduces its output under the same version.
+    ``preserve_tables`` keeps table rows and repeated labels. For new scopes,
+    also set ``preserve_empty_cells`` to retain blank column positions in rows
+    with values. Leave both settings as originally used when replaying a scope.
+    Neither setting changes existing output by default.
 
     A section spec may select concurrent LegInfo versions: ``WIC:11450@all``
     captures every version LegInfo's picker offers, and
@@ -2619,6 +2621,8 @@ def extract_california_code_sections(
     raises :class:`CaliforniaVersionError`. Specs without a selector behave
     exactly as before.
     """
+    if preserve_empty_cells and not preserve_tables:
+        raise ValueError("preserve_empty_cells requires preserve_tables")
     jurisdiction = "us-ca"
     selected = tuple(_california_section_request(section) for section in sections)
     if not selected:
@@ -2715,6 +2719,7 @@ def extract_california_code_sections(
                 html_bytes=html_bytes,
                 content_sha256=html_sha,
                 preserve_tables=preserve_tables,
+                preserve_empty_cells=preserve_empty_cells,
             )
             extra_metadata: dict[str, Any] = {}
             if capture is not None and captured is not None:
@@ -5635,10 +5640,15 @@ def _california_section_from_html(
     html_bytes: bytes,
     content_sha256: str,
     preserve_tables: bool = False,
+    preserve_empty_cells: bool = False,
 ) -> _CaliforniaSection:
     soup = BeautifulSoup(html_bytes, "html.parser")
     section_node = soup.find(id="single_law_section")
-    body = _california_html_section_body(section_node or soup, preserve_tables=preserve_tables)
+    body = _california_html_section_body(
+        section_node or soup,
+        preserve_tables=preserve_tables,
+        preserve_empty_cells=preserve_empty_cells,
+    )
     heading = _california_html_section_heading(section_node or soup, section=section)
     source_id = _california_html_source_id(html_bytes)
     html_text = html_bytes.decode("utf-8", errors="replace")
@@ -6142,20 +6152,22 @@ def _resolve_california_multiple_section_html(
 
 
 def _california_html_section_body(
-    root: Tag | BeautifulSoup, *, preserve_tables: bool = False
+    root: Tag | BeautifulSoup, *, preserve_tables: bool = False, preserve_empty_cells: bool = False
 ) -> str | None:
     """Return a LegInfo section's text, one block per line.
 
     By default, paragraph and italic blocks are collected and repeated block text
     is dropped, which is how existing scopes were extracted. With
     ``preserve_tables`` every table row becomes one ``cell | cell`` line in reading
-    order and no block is dropped for repeating earlier text, so tables whose cells
-    or row labels repeat (R&TC 17052(b)) keep every value.
+    order. Empty cells are omitted for compatibility unless ``preserve_empty_cells``
+    is also set. Rows with no values are always omitted.
     """
     section_div = _california_html_current_section_div(root)
     search_root: Tag | BeautifulSoup = section_div or root
     if preserve_tables:
-        return _california_html_section_body_with_tables(search_root)
+        return _california_html_section_body_with_tables(
+            search_root, preserve_empty_cells=preserve_empty_cells
+        )
     blocks: list[str] = []
     for elem in search_root.find_all(["p", "i"]):
         text = _clean_text(elem.get_text(" ", strip=True))
@@ -6167,14 +6179,18 @@ def _california_html_section_body(
     return text or None
 
 
-def _california_html_section_body_with_tables(search_root: Tag | BeautifulSoup) -> str | None:
+def _california_html_section_body_with_tables(
+    search_root: Tag | BeautifulSoup, *, preserve_empty_cells: bool
+) -> str | None:
     blocks: list[str] = []
     emitted_tables: set[int] = set()
     for elem in search_root.find_all(["p", "i", "table"]):
         if elem.name == "table":
             if elem.find_parent("table") is not None or id(elem) in emitted_tables:
                 continue
-            blocks.extend(_california_html_table_rows(elem))
+            blocks.extend(
+                _california_html_table_rows(elem, preserve_empty_cells=preserve_empty_cells)
+            )
             continue
         if elem.find_parent("table") is not None:
             continue
@@ -6185,7 +6201,11 @@ def _california_html_section_body_with_tables(search_root: Tag | BeautifulSoup) 
             # LegInfo wraps some tables in a paragraph (R&TC 17052(m)-(o)). Emit
             # the paragraph's own text around the table rows, in reading order,
             # and the table once.
-            blocks.extend(_california_html_block_with_tables(elem, tables))
+            blocks.extend(
+                _california_html_block_with_tables(
+                    elem, tables, preserve_empty_cells=preserve_empty_cells
+                )
+            )
             emitted_tables.update(id(table) for table in tables)
             continue
         text = _clean_text(elem.get_text(" ", strip=True))
@@ -6194,7 +6214,7 @@ def _california_html_section_body_with_tables(search_root: Tag | BeautifulSoup) 
     return "\n".join(blocks).strip() or None
 
 
-def _california_html_table_rows(table: Tag) -> list[str]:
+def _california_html_table_rows(table: Tag, *, preserve_empty_cells: bool) -> list[str]:
     lines: list[str] = []
     for row in table.find_all("tr"):
         if row.find_parent("table") is not table:
@@ -6204,16 +6224,17 @@ def _california_html_table_rows(table: Tag) -> list[str]:
             for cell in row.find_all(["td", "th"])
             if cell.find_parent("tr") is row
         ]
-        line = " | ".join(cell for cell in cells if cell)
-        if line:
-            lines.append(line)
+        if any(cells):
+            lines.append(" | ".join(cell for cell in cells if preserve_empty_cells or cell))
     return lines
 
 
 _CALIFORNIA_TABLE_MARKER = "\x00axiom-corpus-table\x00"
 
 
-def _california_html_block_with_tables(elem: Tag, tables: list[Tag]) -> list[str]:
+def _california_html_block_with_tables(
+    elem: Tag, tables: list[Tag], *, preserve_empty_cells: bool
+) -> list[str]:
     """Split a block that contains tables into its own text and each table's rows."""
     wrapper = copy.copy(elem)
     copied_tables = [
@@ -6228,7 +6249,11 @@ def _california_html_block_with_tables(elem: Tag, tables: list[Tag]) -> list[str
         if text:
             lines.append(text)
         if index < len(tables):
-            lines.extend(_california_html_table_rows(tables[index]))
+            lines.extend(
+                _california_html_table_rows(
+                    tables[index], preserve_empty_cells=preserve_empty_cells
+                )
+            )
     return lines
 
 

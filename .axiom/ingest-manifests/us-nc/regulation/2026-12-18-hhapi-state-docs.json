@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/regulation/2026-12-18-hhapi-state-docs.json",
+      "sha256": "ac0eb872a38bba5d29231b9b0621bec22b8e52393efc6a27568cfb05f723e77d"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/regulation/2026-12-18-hhapi-state-docs.json",
+      "sha256": "b1dcd4922fb3ac709279cbbdd6a9ff13b212723f1e3cf47c0713b56c77159c43"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/regulation/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "9196e76547c88039b7d005d24430b3f67a84bfcad9a4ff18b882cd8ffada0e75"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/regulation/2026-12-18-hhapi-state-docs/official-documents/us-nc-regulation-10a-ncac-71w.pdf",
+      "sha256": "0bbe56577c126f38b2be307f344be6bec70e5c2691991dc7e74d4c354d8fc013"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-nc-hhapi-partner-gaps-mfb-regulation-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 16,
+    "missing_count": 0,
+    "provision_count": 16,
+    "source_count": 16
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-18T18:23:44.212310+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "tzwFYGWwNS0ibN2bnqWx+Eu1qCGemGs/vf5A1J1vy5ap3UfF1GzikVD/gOIqFnMjoj0+0uNs3pJVsKknoJOODQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

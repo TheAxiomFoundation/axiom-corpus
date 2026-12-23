@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ia",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-ia/manual/2026-12-18-hhapi-wayback-current.json", "sha256": "9fa9f8d63a28ec5eaa0709058b9fe8f09b57d2ef44d987d7b4267735bd0b94e5", "size": 333},
+    {"path": "data/corpus/inventory/us-ia/manual/2026-12-18-hhapi-wayback-current.json", "sha256": "c2753cc88d4a0506483bab82d1c7274de7a9cfe26d1737b7abb152a96231c8bf", "size": 25901},
+    {"path": "data/corpus/provisions/us-ia/manual/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "23e710efe4b55b6ddbb9452f73ce1888ceb6b062dbee6b7b2b50abdfc8f8f5ff", "size": 72940},
+    {"path": "data/corpus/sources/us-ia/manual/2026-12-18-hhapi-wayback-current/official-documents/us-ia-manual-hhs-employees-manual-7-f.pdf", "sha256": "8363be34c1e7d586350c9ea675c451fbae31beb8ddfd8b84bde1a2296d5ed8a7", "size": 264248}
+  ]
+}

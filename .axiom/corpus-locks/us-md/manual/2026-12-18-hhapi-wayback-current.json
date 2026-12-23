@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-md",
+  "document_class": "manual",
+  "version": "2026-12-18-hhapi-wayback-current",
+  "files": [
+    {"path": "data/corpus/coverage/us-md/manual/2026-12-18-hhapi-wayback-current.json", "sha256": "9d7524e5e67083a375ecb0e4bd39edc76199c886933552ba607e1a08733b65bc", "size": 333},
+    {"path": "data/corpus/inventory/us-md/manual/2026-12-18-hhapi-wayback-current.json", "sha256": "2dde12e63666372bb5766a1afa593f401a6d3aa4a19193053e28db9f88e5a914", "size": 14757},
+    {"path": "data/corpus/provisions/us-md/manual/2026-12-18-hhapi-wayback-current.jsonl", "sha256": "03fc0d4e8cec960115c1c5c7210c0ec4f5628ee0a522343686bb18dc27d272d7", "size": 46459},
+    {"path": "data/corpus/sources/us-md/manual/2026-12-18-hhapi-wayback-current/official-documents/us-md-manual-dhs-212-deductions-rev.july.2023.mw.docx", "sha256": "cae874f4a81ca6d8ed4f3c8aa5d6aea90b0c1e93ea8f9cc0874cdece0b2e1a0e", "size": 28677},
+    {"path": "data/corpus/sources/us-md/manual/2026-12-18-hhapi-wayback-current/official-documents/us-md-manual-dhs-409-income-standard-rev-september-2026.pdf", "sha256": "c02bb13d9b374af9cbc9f2c4cebf3ab1086ccb0c08f611f8986cdd2d544c0c91", "size": 141012}
+  ]
+}

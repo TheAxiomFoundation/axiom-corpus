@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ms",
+  "document_class": "guidance",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-ms/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "82bdc131864c729d1bff2ea310aefd69bf9bc3f0752dcce5fab265bfa6bf203d", "size": 330},
+    {"path": "data/corpus/inventory/us-ms/guidance/2026-12-20-hhapi-final-gaps.json", "sha256": "4a07bddf167d9db18a05197d9ed4b2b1fa60b02ed3e4f538fff50216ae8d176a", "size": 74672},
+    {"path": "data/corpus/provisions/us-ms/guidance/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "f1ba89eec1cd47e6ee7ba2e85f99f688642f7d236040c81d75c8e837e7108eb5", "size": 145428},
+    {"path": "data/corpus/sources/us-ms/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-ms-guidance-dom-annual-report-fy1997.pdf", "sha256": "e818a319fd7c2691a7a20973ad018e9813f8c380d0905741ea1f9673b7e37e25", "size": 102788}
+  ]
+}

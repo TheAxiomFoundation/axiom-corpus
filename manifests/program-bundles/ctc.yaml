@@ -40,8 +40,8 @@ tiers:
     fiscal_year: 2027
     outside_the_states: {}
     in_scope_by_layer:
-      federal: 19
-      state: 85
+      federal: 14
+      state: 247
 - id: full
   title: Full document bundle
   definition: 'Every relevant document for the program in the state: every document of Tier 1, the federal law of
@@ -56,81 +56,11 @@ tiers:
     state_manifests: (^|-)ctc(-|$)|child-tax-credit
     known_sources: 0
     in_scope_by_layer:
-      federal: 67
-      state: 85
+      federal: 62
+      state: 248
 layers:
 - jurisdiction: us
   screener:
-  - key: us/form/irs/ty2013/p972
-    name: Publication 972 (2013), Child Tax Credit
-    layer: federal
-    citation_path: us/form/irs/ty2013/p972
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us/form/irs/ty2013/p972
-      references: 1
-      part: Credits
-  - key: us/form/irs/ty2020/p972
-    name: Publication 972 (2020), Child Tax Credit and Credit for Other Dependents
-    layer: federal
-    citation_path: us/form/irs/ty2020/p972
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us/form/irs/ty2020/p972
-      references: 2
-      part: Credits
-  - key: us/form/irs/ty2021/f1040
-    name: Form 1040, U.S. Individual Income Tax Return (2021)
-    layer: federal
-    citation_path: us/form/irs/ty2021/f1040
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us/form/irs/ty2021/f1040
-      references: 1
-      part: Credits
-  - key: us/form/irs/ty2021/f1040s8
-    name: Schedule 8812 (Form 1040), Credits for Qualifying Children and Other Dependents (2021)
-    layer: federal
-    citation_path: us/form/irs/ty2021/f1040s8
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us/form/irs/ty2021/f1040s8
-      references: 1
-      part: Credits
-  - key: us/form/irs/ty2022/i1040s8
-    name: Instructions for Schedule 8812, Credits for Qualifying Children and Other Dependents (2022)
-    layer: federal
-    citation_path: us/form/irs/ty2022/i1040s8
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us/form/irs/ty2022/i1040s8
-      references: 1
-      part: Credits
   - key: us/form/irs/ty2025/i1040s8
     name: Instructions for Schedule 8812 (Form 1040), Credits for Qualifying Children and Other Dependents (2025)
     layer: federal
@@ -156,7 +86,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2018-57
+    - path: us/guidance/irs/rev-proc-2018-57/page-12
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2019-44
@@ -184,7 +114,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2020-45
+    - path: us/guidance/irs/rev-proc-2020-45/page-9
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2021-45
@@ -198,7 +128,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2021-45
+    - path: us/guidance/irs/rev-proc-2021-45/page-9
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2022-38
@@ -212,7 +142,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us/guidance/irs/rev-proc-2022-38
+    - path: us/guidance/irs/rev-proc-2022-38/page-9
       references: 1
       part: Credits
   - key: us/guidance/irs/rev-proc-2023-34
@@ -411,11 +341,66 @@ layers:
     - path: us/statute/26/32/c/2
       references: 1
       part: Credits
-  - key: https://www.govinfo.gov/content/pkg/PLAW-114publ27/pdf/PLAW-114publ27.pdf
-    name: govinfo.gov/content/pkg/PLAW-114publ27/pdf/PLAW-114publ27.pdf
+  - key: us/form/irs/ty2013/p972
+    name: Publication 972 (2013), Child Tax Credit
     layer: federal
-    citation_path: null
-    source_url: https://www.govinfo.gov/content/pkg/PLAW-114publ27/pdf/PLAW-114publ27.pdf
+    citation_path: us/form/irs/ty2013/p972
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us/form/irs/ty2020/p972
+    name: Publication 972 (2020), Child Tax Credit and Credit for Other Dependents
+    layer: federal
+    citation_path: us/form/irs/ty2020/p972
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us/form/irs/ty2021/f1040
+    name: Form 1040, U.S. Individual Income Tax Return (2021)
+    layer: federal
+    citation_path: us/form/irs/ty2021/f1040
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us/form/irs/ty2021/f1040s8
+    name: Schedule 8812 (Form 1040), Credits for Qualifying Children and Other Dependents (2021)
+    layer: federal
+    citation_path: us/form/irs/ty2021/f1040s8
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us/form/irs/ty2022/i1040s8
+    name: Instructions for Schedule 8812, Credits for Qualifying Children and Other Dependents (2022)
+    layer: federal
+    citation_path: us/form/irs/ty2022/i1040s8
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  - key: us/statute/public-law/114-27
+    name: public-law USC 114-27
+    layer: federal
+    citation_path: us/statute/public-law/114-27
+    source_url: null
     sources:
     - policyengine-references
     references: 1
@@ -434,51 +419,6 @@ layers:
     reason: 'Enacting text: the citing file also cites the codified section, which is the document'
     part: Credits
   full:
-  - key: us/form/irs/ty2013/p972
-    name: Publication 972 (2013), Child Tax Credit
-    layer: federal
-    citation_path: us/form/irs/ty2013/p972
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us/form/irs/ty2020/p972
-    name: Publication 972 (2020), Child Tax Credit and Credit for Other Dependents
-    layer: federal
-    citation_path: us/form/irs/ty2020/p972
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us/form/irs/ty2021/f1040
-    name: Form 1040, U.S. Individual Income Tax Return (2021)
-    layer: federal
-    citation_path: us/form/irs/ty2021/f1040
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us/form/irs/ty2021/f1040s8
-    name: Schedule 8812 (Form 1040), Credits for Qualifying Children and Other Dependents (2021)
-    layer: federal
-    citation_path: us/form/irs/ty2021/f1040s8
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us/form/irs/ty2022/i1040s8
-    name: Instructions for Schedule 8812, Credits for Qualifying Children and Other Dependents (2022)
-    layer: federal
-    citation_path: us/form/irs/ty2022/i1040s8
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us/form/irs/ty2025/i1040s8
     name: Instructions for Schedule 8812 (Form 1040), Credits for Qualifying Children and Other Dependents (2025)
     layer: federal
@@ -1105,104 +1045,6 @@ layers:
   full: []
 - jurisdiction: us-ca
   screener:
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514
-    name: 2021 Form FTB 3514, California Earned Income Tax Credit
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
-    name: 2021 Instructions for Form FTB 3514
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514
-    name: 2022 Form FTB 3514, California Earned Income Tax Credit
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
-    name: 2022 Instructions for Form FTB 3514
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514
-    name: 2023 Form FTB 3514, California Earned Income Tax Credit
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
-    name: 2023 California Earned Income Tax Credit Booklet (Instructions for Form FTB 3514)
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
-      references: 1
-      part: Credits
-  - key: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514
-    name: 2024 Form FTB 3514, California Earned Income Tax Credit
-    layer: state
-    citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514
-      references: 1
-      part: Credits
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2025/2025-3514-booklet
     name: 2025 California Earned Income Tax Credit Booklet (HTML)
     layer: state
@@ -1231,70 +1073,84 @@ layers:
     - path: us-ca/statute/rtc/17052.1
       references: 1
       part: Credits
-  full:
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514
     name: 2021 Form FTB 3514, California Earned Income Tax Credit
     layer: state
     citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
     name: 2021 Instructions for Form FTB 3514
     layer: state
     citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2021/2021-3514-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514
     name: 2022 Form FTB 3514, California Earned Income Tax Credit
     layer: state
     citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
     name: 2022 Instructions for Form FTB 3514
     layer: state
     citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2022/2022-3514-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514
     name: 2023 Form FTB 3514, California Earned Income Tax Credit
     layer: state
     citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
     name: 2023 California Earned Income Tax Credit Booklet (Instructions for Form FTB 3514)
     layer: state
     citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2023/2023-3514-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514
     name: 2024 Form FTB 3514, California Earned Income Tax Credit
     layer: state
     citation_path: us-ca/form/official-forms/ftb.ca.gov/forms/2024/2024-3514
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ca/form/official-forms/ftb.ca.gov/forms/2025/2025-3514-booklet
     name: 2025 California Earned Income Tax Credit Booklet (HTML)
     layer: state
@@ -1315,90 +1171,6 @@ layers:
     scope: in
 - jurisdiction: us-co
   screener:
-  - key: us-co/form/cdor/ty2021/dr-0104-book-v3
-    name: 2021 Colorado Individual Income Tax Filing Guide (104 Book), version 3
-    layer: state
-    citation_path: us-co/form/cdor/ty2021/dr-0104-book-v3
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2021/dr-0104-book-v3
-      references: 1
-      part: Credits
-  - key: us-co/form/cdor/ty2022/dr-0104-book
-    name: 2022 Colorado Individual Income Tax Filing Guide (104 Book)
-    layer: state
-    citation_path: us-co/form/cdor/ty2022/dr-0104-book
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2022/dr-0104-book
-      references: 1
-      part: Credits
-  - key: us-co/form/cdor/ty2022/dr-0104cn
-    name: 2022 DR 0104CN Colorado Child Tax Credit
-    layer: state
-    citation_path: us-co/form/cdor/ty2022/dr-0104cn
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2022/dr-0104cn
-      references: 2
-      part: Credits
-  - key: us-co/form/cdor/ty2023/dr-0104-book
-    name: 2023 Colorado Individual Income Tax Filing Guide (104 Book)
-    layer: state
-    citation_path: us-co/form/cdor/ty2023/dr-0104-book
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2023/dr-0104-book
-      references: 1
-      part: Credits
-  - key: us-co/form/cdor/ty2023/dr-0104cn
-    name: 2023 DR 0104CN Colorado Child Tax Credit
-    layer: state
-    citation_path: us-co/form/cdor/ty2023/dr-0104cn
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 3
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2023/dr-0104cn
-      references: 3
-      part: Credits
-  - key: us-co/form/cdor/ty2024/dr-0104cn
-    name: 2024 DR 0104CN Colorado Child Tax Credit Instructions
-    layer: state
-    citation_path: us-co/form/cdor/ty2024/dr-0104cn
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-co/form/cdor/ty2024/dr-0104cn
-      references: 1
-      part: Credits
   - key: us-co/form/cdor/ty2025/dr-0104-book
     name: DR 0104 Book, Colorado Individual Income Tax Filing Guide (2025)
     layer: state
@@ -1441,61 +1213,73 @@ layers:
     - path: us-co/statute/session-laws/2023/hb23-1112
       references: 4
       part: Credits
-  full:
   - key: us-co/form/cdor/ty2021/dr-0104-book-v3
     name: 2021 Colorado Individual Income Tax Filing Guide (104 Book), version 3
     layer: state
     citation_path: us-co/form/cdor/ty2021/dr-0104-book-v3
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-co/form/cdor/ty2022/dr-0104-book
     name: 2022 Colorado Individual Income Tax Filing Guide (104 Book)
     layer: state
     citation_path: us-co/form/cdor/ty2022/dr-0104-book
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-co/form/cdor/ty2022/dr-0104cn
     name: 2022 DR 0104CN Colorado Child Tax Credit
     layer: state
     citation_path: us-co/form/cdor/ty2022/dr-0104cn
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-co/form/cdor/ty2023/dr-0104-book
     name: 2023 Colorado Individual Income Tax Filing Guide (104 Book)
     layer: state
     citation_path: us-co/form/cdor/ty2023/dr-0104-book
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-co/form/cdor/ty2023/dr-0104cn
     name: 2023 DR 0104CN Colorado Child Tax Credit
     layer: state
     citation_path: us-co/form/cdor/ty2023/dr-0104cn
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 3
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-co/form/cdor/ty2024/dr-0104cn
     name: 2024 DR 0104CN Colorado Child Tax Credit Instructions
     layer: state
     citation_path: us-co/form/cdor/ty2024/dr-0104cn
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-co/form/cdor/ty2025/dr-0104-book
     name: DR 0104 Book, Colorado Individual Income Tax Filing Guide (2025)
     layer: state
@@ -1523,6 +1307,16 @@ layers:
     sources:
     - screener
     scope: in
+  - key: us-co/guidance/cdor/ctc-eitc-faqs
+    name: Colorado Child Tax Credit and Earned Income Tax Credit FAQs
+    layer: state
+    citation_path: us-co/guidance/cdor/ctc-eitc-faqs
+    source_url: https://tax.colorado.gov/ctc-eitc-faqs
+    sources:
+    - manifests/us-co-hhapi-impersonation-guidance-2026-12-18.yaml
+    manifest: manifests/us-co-hhapi-impersonation-guidance-2026-12-18.yaml
+    scope: in
+    part: Credits
 - jurisdiction: us-ct
   screener: []
   full: []
@@ -1589,48 +1383,6 @@ layers:
   full: []
 - jurisdiction: us-id
   screener:
-  - key: us-id/form/istc/ty2022/form-40-efo00089-2022-12-30
-    name: EFO00089_12-30-2022
-    layer: state
-    citation_path: us-id/form/istc/ty2022/form-40-efo00089-2022-12-30
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-id/form/istc/ty2022/form-40-efo00089-2022-12-30
-      references: 1
-      part: Credits
-  - key: us-id/form/istc/ty2023/form-40-efo00089-2023-08-23
-    name: EFO00089_08-23-2023
-    layer: state
-    citation_path: us-id/form/istc/ty2023/form-40-efo00089-2023-08-23
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-id/form/istc/ty2023/form-40-efo00089-2023-08-23
-      references: 1
-      part: Credits
-  - key: us-id/form/istc/ty2024/individual-income-tax-instructions-ein00046-2024-10-23
-    name: EIN00046_10-23-2024
-    layer: state
-    citation_path: us-id/form/istc/ty2024/individual-income-tax-instructions-ein00046-2024-10-23
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-id/form/istc/ty2024/individual-income-tax-instructions-ein00046-2024-10-23
-      references: 1
-      part: Credits
   - key: us-id/form/istc/ty2025/individual-income-tax-instructions
     name: Idaho Individual Income Tax Instructions, Forms 40, 43, 39R, 39NR (2025, EIN00046 rev. 2026-03-02)
     layer: state
@@ -1659,34 +1411,40 @@ layers:
     - path: us-id/statute/63-3029L
       references: 1
       part: Credits
-  full:
   - key: us-id/form/istc/ty2022/form-40-efo00089-2022-12-30
     name: EFO00089_12-30-2022
     layer: state
     citation_path: us-id/form/istc/ty2022/form-40-efo00089-2022-12-30
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-id/form/istc/ty2023/form-40-efo00089-2023-08-23
     name: EFO00089_08-23-2023
     layer: state
     citation_path: us-id/form/istc/ty2023/form-40-efo00089-2023-08-23
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-id/form/istc/ty2024/individual-income-tax-instructions-ein00046-2024-10-23
     name: EIN00046_10-23-2024
     layer: state
     citation_path: us-id/form/istc/ty2024/individual-income-tax-instructions-ein00046-2024-10-23
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-id/form/istc/ty2025/individual-income-tax-instructions
     name: Idaho Individual Income Tax Instructions, Forms 40, 43, 39R, 39NR (2025, EIN00046 rev. 2026-03-02)
     layer: state
@@ -1707,20 +1465,6 @@ layers:
     scope: in
 - jurisdiction: us-il
   screener:
-  - key: us-il/form/idor/ty2024/schedule-il-e-eitc
-    name: 2024 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
-    layer: state
-    citation_path: us-il/form/idor/ty2024/schedule-il-e-eitc
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-il/form/idor/ty2024/schedule-il-e-eitc
-      references: 1
-      part: Credits
   - key: us-il/form/idor/ty2025/schedule-il-e-eitc
     name: 2025 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
     layer: state
@@ -1749,16 +1493,18 @@ layers:
     - path: us-il/statute/35/5/244-current
       references: 1
       part: Credits
-  full:
   - key: us-il/form/idor/ty2024/schedule-il-e-eitc
     name: 2024 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
     layer: state
     citation_path: us-il/form/idor/ty2024/schedule-il-e-eitc
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-il/form/idor/ty2025/schedule-il-e-eitc
     name: 2025 Schedule IL-E/EITC Illinois Exemption and Earned Income Tax Credit
     layer: state
@@ -1797,48 +1543,6 @@ layers:
   full: []
 - jurisdiction: us-md
   screener:
-  - key: us-md/form/comptroller/ty2022/resident-booklet
-    name: 2022 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
-    layer: state
-    citation_path: us-md/form/comptroller/ty2022/resident-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-md/form/comptroller/ty2022/resident-booklet
-      references: 1
-      part: Credits
-  - key: us-md/form/comptroller/ty2023/resident-booklet
-    name: Resident-Booklet
-    layer: state
-    citation_path: us-md/form/comptroller/ty2023/resident-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 2
-    scope: in
-    part: Credits
-    cited:
-    - path: us-md/form/comptroller/ty2023/resident-booklet
-      references: 2
-      part: Credits
-  - key: us-md/form/comptroller/ty2024/resident-booklet
-    name: Resident-Booklet
-    layer: state
-    citation_path: us-md/form/comptroller/ty2024/resident-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-md/form/comptroller/ty2024/resident-booklet
-      references: 1
-      part: Credits
   - key: us-md/form/comptroller/ty2025/resident-booklet
     name: 2025 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
     layer: state
@@ -1881,34 +1585,40 @@ layers:
     - path: us-md/statute/session-laws/2025/chapter-604
       references: 2
       part: Credits
-  full:
   - key: us-md/form/comptroller/ty2022/resident-booklet
     name: 2022 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
     layer: state
     citation_path: us-md/form/comptroller/ty2022/resident-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-md/form/comptroller/ty2023/resident-booklet
     name: Resident-Booklet
     layer: state
     citation_path: us-md/form/comptroller/ty2023/resident-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 2
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-md/form/comptroller/ty2024/resident-booklet
     name: Resident-Booklet
     layer: state
     citation_path: us-md/form/comptroller/ty2024/resident-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-md/form/comptroller/ty2025/resident-booklet
     name: 2025 Maryland State and Local Tax Forms and Instructions (Resident Booklet)
     layer: state
@@ -1956,20 +1666,6 @@ layers:
   full: []
 - jurisdiction: us-ne
   screener:
-  - key: us-ne/form/dor/ty2024/individual-income-tax-booklet
-    name: 2024 Nebraska Individual Income Tax Booklet
-    layer: state
-    citation_path: us-ne/form/dor/ty2024/individual-income-tax-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ne/form/dor/ty2024/individual-income-tax-booklet
-      references: 1
-      part: Credits
   - key: us-ne/form/dor/ty2025/individual-income-tax-booklet
     name: 2025 Nebraska Individual Income Tax and Amended Return Booklet
     layer: state
@@ -2026,16 +1722,18 @@ layers:
     - path: us-ne/statute/77/77-7203
       references: 1
       part: Credits
-  full:
   - key: us-ne/form/dor/ty2024/individual-income-tax-booklet
     name: 2024 Nebraska Individual Income Tax Booklet
     layer: state
     citation_path: us-ne/form/dor/ty2024/individual-income-tax-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ne/form/dor/ty2025/individual-income-tax-booklet
     name: 2025 Nebraska Individual Income Tax and Amended Return Booklet
     layer: state
@@ -2080,44 +1778,6 @@ layers:
   full: []
 - jurisdiction: us-nj
   screener:
-  - key: https://law.justia.com/codes/new-jersey/2022/title-54a/section-54a-4-17-1/
-    name: law.justia.com/codes/new-jersey/2022/title-54a/section-54a-4-17-1/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/new-jersey/2022/title-54a/section-54a-4-17-1/
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-  - key: us-nj/form/taxation/ty2021/nj-1040-instructions
-    name: 2021 NJ-1040 Resident Return Instructions booklet
-    layer: state
-    citation_path: us-nj/form/taxation/ty2021/nj-1040-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nj/form/taxation/ty2021/nj-1040-instructions
-      references: 1
-      part: Credits
-  - key: us-nj/form/taxation/ty2022/nj-1040-instructions
-    name: 2022 NJ-1040 Resident Return Instructions booklet
-    layer: state
-    citation_path: us-nj/form/taxation/ty2022/nj-1040-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nj/form/taxation/ty2022/nj-1040-instructions
-      references: 1
-      part: Credits
   - key: us-nj/form/taxation/ty2025/nj-1040-instructions
     name: Form NJ-1040, New Jersey Resident Return Instructions (2025)
     layer: state
@@ -2131,6 +1791,20 @@ layers:
     cited:
     - path: us-nj/form/taxation/ty2025/nj-1040-instructions
       references: 2
+      part: Credits
+  - key: us-nj/statute/54a:4-17.1
+    name: us-nj/statute/54a:4-17.1
+    layer: state
+    citation_path: us-nj/statute/54a:4-17.1
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-nj/statute/54a:4-17.1
+      references: 1
       part: Credits
   - key: us-nj/statute/bills/2026
     name: us-nj/statute/bills/2026
@@ -2146,38 +1820,42 @@ layers:
     - path: us-nj/statute/bills/2026/s4531-introduced
       references: 1
       part: Credits
-  full:
-  - key: https://law.justia.com/codes/new-jersey/2022/title-54a/section-54a-4-17-1/
-    name: law.justia.com/codes/new-jersey/2022/title-54a/section-54a-4-17-1/
-    layer: state
-    citation_path: null
-    source_url: https://law.justia.com/codes/new-jersey/2022/title-54a/section-54a-4-17-1/
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-nj/form/taxation/ty2021/nj-1040-instructions
     name: 2021 NJ-1040 Resident Return Instructions booklet
     layer: state
     citation_path: us-nj/form/taxation/ty2021/nj-1040-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-nj/form/taxation/ty2022/nj-1040-instructions
     name: 2022 NJ-1040 Resident Return Instructions booklet
     layer: state
     citation_path: us-nj/form/taxation/ty2022/nj-1040-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-nj/form/taxation/ty2025/nj-1040-instructions
     name: Form NJ-1040, New Jersey Resident Return Instructions (2025)
     layer: state
     citation_path: us-nj/form/taxation/ty2025/nj-1040-instructions
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-nj/statute/54a:4-17.1
+    name: us-nj/statute/54a:4-17.1
+    layer: state
+    citation_path: us-nj/statute/54a:4-17.1
     source_url: null
     part: Credits
     sources:
@@ -2194,62 +1872,6 @@ layers:
     scope: in
 - jurisdiction: us-nm
   screener:
-  - key: us-nm/form/trd/ty2021/pit-packet
-    name: 2021 Personal Income Tax Form Packet
-    layer: state
-    citation_path: us-nm/form/trd/ty2021/pit-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nm/form/trd/ty2021/pit-packet
-      references: 1
-      part: Credits
-  - key: us-nm/form/trd/ty2022/pit-packet
-    name: 2022 Personal Income Tax Form Packet
-    layer: state
-    citation_path: us-nm/form/trd/ty2022/pit-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nm/form/trd/ty2022/pit-packet
-      references: 1
-      part: Credits
-  - key: us-nm/form/trd/ty2023/pit-packet
-    name: 2023 Personal Income Tax Form Packet
-    layer: state
-    citation_path: us-nm/form/trd/ty2023/pit-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nm/form/trd/ty2023/pit-packet
-      references: 1
-      part: Credits
-  - key: us-nm/form/trd/ty2024/pit-packet
-    name: 2024 Personal Income Tax Form Packet
-    layer: state
-    citation_path: us-nm/form/trd/ty2024/pit-packet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nm/form/trd/ty2024/pit-packet
-      references: 1
-      part: Credits
   - key: us-nm/form/trd/ty2025/pit-packet
     name: 2025 Personal Income Tax Form Packet
     layer: state
@@ -2264,10 +1886,10 @@ layers:
     - path: us-nm/form/trd/ty2025/pit-packet
       references: 1
       part: Credits
-  - key: us-nm/statute/chapter-7
-    name: us-nm/statute/chapter-7
+  - key: us-nm/statute/7-2-18.34
+    name: us-nm/statute/7-2-18.34
     layer: state
-    citation_path: us-nm/statute/chapter-7
+    citation_path: us-nm/statute/7-2-18.34
     source_url: null
     sources:
     - policyengine-references
@@ -2275,7 +1897,7 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us-nm/statute/chapter-7
+    - path: us-nm/statute/7-2-18.34
       references: 1
       part: Credits
   - key: us-nm/statute/session-laws/2023
@@ -2292,43 +1914,51 @@ layers:
     - path: us-nm/statute/session-laws/2023/laws-2023-first-session
       references: 1
       part: Credits
-  full:
   - key: us-nm/form/trd/ty2021/pit-packet
     name: 2021 Personal Income Tax Form Packet
     layer: state
     citation_path: us-nm/form/trd/ty2021/pit-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-nm/form/trd/ty2022/pit-packet
     name: 2022 Personal Income Tax Form Packet
     layer: state
     citation_path: us-nm/form/trd/ty2022/pit-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-nm/form/trd/ty2023/pit-packet
     name: 2023 Personal Income Tax Form Packet
     layer: state
     citation_path: us-nm/form/trd/ty2023/pit-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-nm/form/trd/ty2024/pit-packet
     name: 2024 Personal Income Tax Form Packet
     layer: state
     citation_path: us-nm/form/trd/ty2024/pit-packet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-nm/form/trd/ty2025/pit-packet
     name: 2025 Personal Income Tax Form Packet
     layer: state
@@ -2338,10 +1968,10 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-nm/statute/chapter-7
-    name: us-nm/statute/chapter-7
+  - key: us-nm/statute/7-2-18.34
+    name: us-nm/statute/7-2-18.34
     layer: state
-    citation_path: us-nm/statute/chapter-7
+    citation_path: us-nm/statute/7-2-18.34
     source_url: null
     part: Credits
     sources:
@@ -2358,16 +1988,6 @@ layers:
     scope: in
 - jurisdiction: us-ny
   screener:
-  - key: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    name: tax.ny.gov/pit/child-earned-payments.htm
-    layer: state
-    citation_path: null
-    source_url: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
   - key: us-ny/form/tax/it-201-instructions
     name: New York State IT-201 Instructions
     layer: state
@@ -2380,34 +2000,6 @@ layers:
     part: Credits
     cited:
     - path: us-ny/form/tax/it-201-instructions
-      references: 1
-      part: Credits
-  - key: us-ny/form/tax/ty2023/it-201-i
-    name: 2023 Instructions for Form IT-201, Full-Year Resident Income Tax Return (HTML edition)
-    layer: state
-    citation_path: us-ny/form/tax/ty2023/it-201-i
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ny/form/tax/ty2023/it-201-i
-      references: 1
-      part: Credits
-  - key: us-ny/form/tax/ty2023/it-213-i
-    name: 2023 Instructions for Form IT-213, Claim for Empire State Child Credit (HTML edition)
-    layer: state
-    citation_path: us-ny/form/tax/ty2023/it-213-i
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ny/form/tax/ty2023/it-213-i
       references: 1
       part: Credits
   - key: us-ny/form/tax/ty2025/it-213
@@ -2436,6 +2028,20 @@ layers:
     part: Credits
     cited:
     - path: us-ny/form/tax/ty2025/it-213-i
+      references: 1
+      part: Credits
+  - key: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    name: Additional New York State child and earned income tax payments
+    layer: state
+    citation_path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
       references: 1
       part: Credits
   - key: us-ny/guidance/tax/additional-empire-state-child-credit-payments
@@ -2494,38 +2100,33 @@ layers:
     - path: us-ny/statute/bills/2025/s3009
       references: 1
       part: Credits
-  full:
-  - key: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    name: tax.ny.gov/pit/child-earned-payments.htm
-    layer: state
-    citation_path: null
-    source_url: https://www.tax.ny.gov/pit/child-earned-payments.htm
-    part: Credits
-    sources:
-    - screener
-    scope: in
-  - key: us-ny/form/tax/it-201-instructions
-    name: New York State IT-201 Instructions
-    layer: state
-    citation_path: us-ny/form/tax/it-201-instructions
-    source_url: null
-    part: Credits
-    sources:
-    - screener
-    scope: in
   - key: us-ny/form/tax/ty2023/it-201-i
     name: 2023 Instructions for Form IT-201, Full-Year Resident Income Tax Return (HTML edition)
     layer: state
     citation_path: us-ny/form/tax/ty2023/it-201-i
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-ny/form/tax/ty2023/it-213-i
     name: 2023 Instructions for Form IT-213, Claim for Empire State Child Credit (HTML edition)
     layer: state
     citation_path: us-ny/form/tax/ty2023/it-213-i
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
+  - key: us-ny/form/tax/it-201-instructions
+    name: New York State IT-201 Instructions
+    layer: state
+    citation_path: us-ny/form/tax/it-201-instructions
     source_url: null
     part: Credits
     sources:
@@ -2544,6 +2145,15 @@ layers:
     name: 2025 Instructions for Form IT-213, Claim for Empire State Child Credit
     layer: state
     citation_path: us-ny/form/tax/ty2025/it-213-i
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+    name: Additional New York State child and earned income tax payments
+    layer: state
+    citation_path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
     source_url: null
     part: Credits
     sources:
@@ -2587,20 +2197,6 @@ layers:
     scope: in
 - jurisdiction: us-nc
   screener:
-  - key: us-nc/form/ncdor/ty2017/form-d-401-instructions
-    name: 2017 Form D-401, North Carolina Individual Income Tax Instructions
-    layer: state
-    citation_path: us-nc/form/ncdor/ty2017/form-d-401-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-nc/form/ncdor/ty2017/form-d-401-instructions
-      references: 1
-      part: Credits
   - key: us-nc/guidance/ncdor/north-carolina-child-deduction
     name: North Carolina Child Deduction
     layer: state
@@ -2629,16 +2225,18 @@ layers:
     - path: us-nc/statute/105/105-153.10
       references: 1
       part: Credits
-  full:
   - key: us-nc/form/ncdor/ty2017/form-d-401-instructions
     name: 2017 Form D-401, North Carolina Individual Income Tax Instructions
     layer: state
     citation_path: us-nc/form/ncdor/ty2017/form-d-401-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-nc/guidance/ncdor/north-carolina-child-deduction
     name: North Carolina Child Deduction
     layer: state
@@ -2682,10 +2280,10 @@ layers:
     - path: us-or/form/dor/ty2025/form-or-40-instructions
       references: 1
       part: Credits
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
-    name: 2023 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated March 14, 2024)
+  - key: us-or/statute/315.004
+    name: us-or/statute/315.004
     layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
+    citation_path: us-or/statute/315.004
     source_url: null
     sources:
     - policyengine-references
@@ -2693,13 +2291,13 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
+    - path: us-or/statute/315.004
       references: 1
       part: Credits
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
-    name: 2024 Oregon Income Tax Form OR-40 Instructions (full-year resident)
+  - key: us-or/statute/315.005
+    name: us-or/statute/315.005
     layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
+    citation_path: us-or/statute/315.005
     source_url: null
     sources:
     - policyengine-references
@@ -2707,7 +2305,1393 @@ layers:
     scope: in
     part: Credits
     cited:
-    - path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
+    - path: us-or/statute/315.005
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.010
+    name: us-or/statute/315.010
+    layer: state
+    citation_path: us-or/statute/315.010
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.010
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.015
+    name: us-or/statute/315.015
+    layer: state
+    citation_path: us-or/statute/315.015
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.015
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.020
+    name: us-or/statute/315.020
+    layer: state
+    citation_path: us-or/statute/315.020
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.020
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.025
+    name: us-or/statute/315.025
+    layer: state
+    citation_path: us-or/statute/315.025
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.025
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.030
+    name: us-or/statute/315.030
+    layer: state
+    citation_path: us-or/statute/315.030
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.030
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.035
+    name: us-or/statute/315.035
+    layer: state
+    citation_path: us-or/statute/315.035
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.035
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.037
+    name: us-or/statute/315.037
+    layer: state
+    citation_path: us-or/statute/315.037
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.037
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.040
+    name: us-or/statute/315.040
+    layer: state
+    citation_path: us-or/statute/315.040
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.040
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.044
+    name: us-or/statute/315.044
+    layer: state
+    citation_path: us-or/statute/315.044
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.044
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.045
+    name: us-or/statute/315.045
+    layer: state
+    citation_path: us-or/statute/315.045
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.045
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.047
+    name: us-or/statute/315.047
+    layer: state
+    citation_path: us-or/statute/315.047
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.047
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.050
+    name: us-or/statute/315.050
+    layer: state
+    citation_path: us-or/statute/315.050
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.050
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.051
+    name: us-or/statute/315.051
+    layer: state
+    citation_path: us-or/statute/315.051
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.051
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.052
+    name: us-or/statute/315.052
+    layer: state
+    citation_path: us-or/statute/315.052
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.052
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.053
+    name: us-or/statute/315.053
+    layer: state
+    citation_path: us-or/statute/315.053
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.053
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.054
+    name: us-or/statute/315.054
+    layer: state
+    citation_path: us-or/statute/315.054
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.054
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.055
+    name: us-or/statute/315.055
+    layer: state
+    citation_path: us-or/statute/315.055
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.055
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.056
+    name: us-or/statute/315.056
+    layer: state
+    citation_path: us-or/statute/315.056
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.056
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.058
+    name: us-or/statute/315.058
+    layer: state
+    citation_path: us-or/statute/315.058
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.058
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.060
+    name: us-or/statute/315.060
+    layer: state
+    citation_path: us-or/statute/315.060
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.060
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.061
+    name: us-or/statute/315.061
+    layer: state
+    citation_path: us-or/statute/315.061
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.061
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.063
+    name: us-or/statute/315.063
+    layer: state
+    citation_path: us-or/statute/315.063
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.063
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.065
+    name: us-or/statute/315.065
+    layer: state
+    citation_path: us-or/statute/315.065
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.065
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.068
+    name: us-or/statute/315.068
+    layer: state
+    citation_path: us-or/statute/315.068
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.068
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.070
+    name: us-or/statute/315.070
+    layer: state
+    citation_path: us-or/statute/315.070
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.070
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.075
+    name: us-or/statute/315.075
+    layer: state
+    citation_path: us-or/statute/315.075
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.075
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.080
+    name: us-or/statute/315.080
+    layer: state
+    citation_path: us-or/statute/315.080
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.080
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.085
+    name: us-or/statute/315.085
+    layer: state
+    citation_path: us-or/statute/315.085
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.085
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.090
+    name: us-or/statute/315.090
+    layer: state
+    citation_path: us-or/statute/315.090
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.090
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.095
+    name: us-or/statute/315.095
+    layer: state
+    citation_path: us-or/statute/315.095
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.095
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.104
+    name: us-or/statute/315.104
+    layer: state
+    citation_path: us-or/statute/315.104
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.104
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.105
+    name: us-or/statute/315.105
+    layer: state
+    citation_path: us-or/statute/315.105
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.105
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.106
+    name: us-or/statute/315.106
+    layer: state
+    citation_path: us-or/statute/315.106
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.106
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.108
+    name: us-or/statute/315.108
+    layer: state
+    citation_path: us-or/statute/315.108
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.108
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.110
+    name: us-or/statute/315.110
+    layer: state
+    citation_path: us-or/statute/315.110
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.110
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.111
+    name: us-or/statute/315.111
+    layer: state
+    citation_path: us-or/statute/315.111
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.111
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.113
+    name: us-or/statute/315.113
+    layer: state
+    citation_path: us-or/statute/315.113
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.113
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.115
+    name: us-or/statute/315.115
+    layer: state
+    citation_path: us-or/statute/315.115
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.115
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.117
+    name: us-or/statute/315.117
+    layer: state
+    citation_path: us-or/statute/315.117
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.117
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.119
+    name: us-or/statute/315.119
+    layer: state
+    citation_path: us-or/statute/315.119
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.119
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.120
+    name: us-or/statute/315.120
+    layer: state
+    citation_path: us-or/statute/315.120
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.120
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.123
+    name: us-or/statute/315.123
+    layer: state
+    citation_path: us-or/statute/315.123
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.123
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.124
+    name: us-or/statute/315.124
+    layer: state
+    citation_path: us-or/statute/315.124
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.124
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.125
+    name: us-or/statute/315.125
+    layer: state
+    citation_path: us-or/statute/315.125
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.125
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.126
+    name: us-or/statute/315.126
+    layer: state
+    citation_path: us-or/statute/315.126
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.126
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.128
+    name: us-or/statute/315.128
+    layer: state
+    citation_path: us-or/statute/315.128
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.128
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.130
+    name: us-or/statute/315.130
+    layer: state
+    citation_path: us-or/statute/315.130
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.130
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.132
+    name: us-or/statute/315.132
+    layer: state
+    citation_path: us-or/statute/315.132
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.132
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.133
+    name: us-or/statute/315.133
+    layer: state
+    citation_path: us-or/statute/315.133
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.133
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.134
+    name: us-or/statute/315.134
+    layer: state
+    citation_path: us-or/statute/315.134
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.134
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.135
+    name: us-or/statute/315.135
+    layer: state
+    citation_path: us-or/statute/315.135
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.135
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.136
+    name: us-or/statute/315.136
+    layer: state
+    citation_path: us-or/statute/315.136
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.136
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.137
+    name: us-or/statute/315.137
+    layer: state
+    citation_path: us-or/statute/315.137
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.137
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.138
+    name: us-or/statute/315.138
+    layer: state
+    citation_path: us-or/statute/315.138
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.138
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.141
+    name: us-or/statute/315.141
+    layer: state
+    citation_path: us-or/statute/315.141
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.141
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.144
+    name: us-or/statute/315.144
+    layer: state
+    citation_path: us-or/statute/315.144
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.144
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.148
+    name: us-or/statute/315.148
+    layer: state
+    citation_path: us-or/statute/315.148
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.148
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.154
+    name: us-or/statute/315.154
+    layer: state
+    citation_path: us-or/statute/315.154
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.154
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.155
+    name: us-or/statute/315.155
+    layer: state
+    citation_path: us-or/statute/315.155
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.155
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.156
+    name: us-or/statute/315.156
+    layer: state
+    citation_path: us-or/statute/315.156
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.156
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.160
+    name: us-or/statute/315.160
+    layer: state
+    citation_path: us-or/statute/315.160
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.160
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.163
+    name: us-or/statute/315.163
+    layer: state
+    citation_path: us-or/statute/315.163
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.163
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.164
+    name: us-or/statute/315.164
+    layer: state
+    citation_path: us-or/statute/315.164
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.164
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.165
+    name: us-or/statute/315.165
+    layer: state
+    citation_path: us-or/statute/315.165
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.165
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.167
+    name: us-or/statute/315.167
+    layer: state
+    citation_path: us-or/statute/315.167
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.167
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.169
+    name: us-or/statute/315.169
+    layer: state
+    citation_path: us-or/statute/315.169
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.169
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.170
+    name: us-or/statute/315.170
+    layer: state
+    citation_path: us-or/statute/315.170
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.170
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.171
+    name: us-or/statute/315.171
+    layer: state
+    citation_path: us-or/statute/315.171
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.171
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.172
+    name: us-or/statute/315.172
+    layer: state
+    citation_path: us-or/statute/315.172
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.172
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.174
+    name: us-or/statute/315.174
+    layer: state
+    citation_path: us-or/statute/315.174
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.174
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.175
+    name: us-or/statute/315.175
+    layer: state
+    citation_path: us-or/statute/315.175
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.175
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.176
+    name: us-or/statute/315.176
+    layer: state
+    citation_path: us-or/statute/315.176
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.176
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.179
+    name: us-or/statute/315.179
+    layer: state
+    citation_path: us-or/statute/315.179
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.179
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.180
+    name: us-or/statute/315.180
+    layer: state
+    citation_path: us-or/statute/315.180
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.180
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.181
+    name: us-or/statute/315.181
+    layer: state
+    citation_path: us-or/statute/315.181
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.181
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.184
+    name: us-or/statute/315.184
+    layer: state
+    citation_path: us-or/statute/315.184
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.184
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.185
+    name: us-or/statute/315.185
+    layer: state
+    citation_path: us-or/statute/315.185
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.185
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.190
+    name: us-or/statute/315.190
+    layer: state
+    citation_path: us-or/statute/315.190
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.190
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.195
+    name: us-or/statute/315.195
+    layer: state
+    citation_path: us-or/statute/315.195
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.195
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.200
+    name: us-or/statute/315.200
+    layer: state
+    citation_path: us-or/statute/315.200
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.200
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.204
+    name: us-or/statute/315.204
+    layer: state
+    citation_path: us-or/statute/315.204
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.204
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.205
+    name: us-or/statute/315.205
+    layer: state
+    citation_path: us-or/statute/315.205
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.205
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.208
+    name: us-or/statute/315.208
+    layer: state
+    citation_path: us-or/statute/315.208
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.208
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.210
+    name: us-or/statute/315.210
+    layer: state
+    citation_path: us-or/statute/315.210
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.210
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.213
+    name: us-or/statute/315.213
+    layer: state
+    citation_path: us-or/statute/315.213
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.213
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.215
+    name: us-or/statute/315.215
+    layer: state
+    citation_path: us-or/statute/315.215
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.215
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.234
+    name: us-or/statute/315.234
+    layer: state
+    citation_path: us-or/statute/315.234
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.234
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.237
+    name: us-or/statute/315.237
+    layer: state
+    citation_path: us-or/statute/315.237
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.237
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.254
+    name: us-or/statute/315.254
+    layer: state
+    citation_path: us-or/statute/315.254
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.254
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.255
+    name: us-or/statute/315.255
+    layer: state
+    citation_path: us-or/statute/315.255
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.255
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.259
+    name: us-or/statute/315.259
+    layer: state
+    citation_path: us-or/statute/315.259
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.259
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.260
+    name: us-or/statute/315.260
+    layer: state
+    citation_path: us-or/statute/315.260
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.260
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.262
+    name: us-or/statute/315.262
+    layer: state
+    citation_path: us-or/statute/315.262
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.262
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.264
+    name: us-or/statute/315.264
+    layer: state
+    citation_path: us-or/statute/315.264
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.264
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.265
+    name: us-or/statute/315.265
+    layer: state
+    citation_path: us-or/statute/315.265
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.265
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.266
+    name: us-or/statute/315.266
+    layer: state
+    citation_path: us-or/statute/315.266
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.266
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.270
+    name: us-or/statute/315.270
+    layer: state
+    citation_path: us-or/statute/315.270
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.270
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.271
+    name: us-or/statute/315.271
+    layer: state
+    citation_path: us-or/statute/315.271
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.271
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.272
+    name: us-or/statute/315.272
+    layer: state
+    citation_path: us-or/statute/315.272
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.272
       references: 1
       part: Credits
   - key: us-or/statute/315.273
@@ -2717,11 +3701,1397 @@ layers:
     source_url: null
     sources:
     - policyengine-references
-    references: 1
+    references: 2
     scope: in
     part: Credits
     cited:
     - path: us-or/statute/315.273
+      references: 2
+      part: Credits
+  - key: us-or/statute/315.274
+    name: us-or/statute/315.274
+    layer: state
+    citation_path: us-or/statute/315.274
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.274
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.275
+    name: us-or/statute/315.275
+    layer: state
+    citation_path: us-or/statute/315.275
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.275
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.276
+    name: us-or/statute/315.276
+    layer: state
+    citation_path: us-or/statute/315.276
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.276
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.278
+    name: us-or/statute/315.278
+    layer: state
+    citation_path: us-or/statute/315.278
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.278
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.279
+    name: us-or/statute/315.279
+    layer: state
+    citation_path: us-or/statute/315.279
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.279
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.280
+    name: us-or/statute/315.280
+    layer: state
+    citation_path: us-or/statute/315.280
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.280
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.281
+    name: us-or/statute/315.281
+    layer: state
+    citation_path: us-or/statute/315.281
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.281
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.283
+    name: us-or/statute/315.283
+    layer: state
+    citation_path: us-or/statute/315.283
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.283
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.285
+    name: us-or/statute/315.285
+    layer: state
+    citation_path: us-or/statute/315.285
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.285
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.286
+    name: us-or/statute/315.286
+    layer: state
+    citation_path: us-or/statute/315.286
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.286
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.288
+    name: us-or/statute/315.288
+    layer: state
+    citation_path: us-or/statute/315.288
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.288
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.290
+    name: us-or/statute/315.290
+    layer: state
+    citation_path: us-or/statute/315.290
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.290
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.291
+    name: us-or/statute/315.291
+    layer: state
+    citation_path: us-or/statute/315.291
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.291
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.295
+    name: us-or/statute/315.295
+    layer: state
+    citation_path: us-or/statute/315.295
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.295
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.304
+    name: us-or/statute/315.304
+    layer: state
+    citation_path: us-or/statute/315.304
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.304
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.305
+    name: us-or/statute/315.305
+    layer: state
+    citation_path: us-or/statute/315.305
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.305
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.310
+    name: us-or/statute/315.310
+    layer: state
+    citation_path: us-or/statute/315.310
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.310
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.311
+    name: us-or/statute/315.311
+    layer: state
+    citation_path: us-or/statute/315.311
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.311
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.315
+    name: us-or/statute/315.315
+    layer: state
+    citation_path: us-or/statute/315.315
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.315
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.320
+    name: us-or/statute/315.320
+    layer: state
+    citation_path: us-or/statute/315.320
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.320
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.324
+    name: us-or/statute/315.324
+    layer: state
+    citation_path: us-or/statute/315.324
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.324
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.325
+    name: us-or/statute/315.325
+    layer: state
+    citation_path: us-or/statute/315.325
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.325
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.326
+    name: us-or/statute/315.326
+    layer: state
+    citation_path: us-or/statute/315.326
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.326
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.329
+    name: us-or/statute/315.329
+    layer: state
+    citation_path: us-or/statute/315.329
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.329
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.330
+    name: us-or/statute/315.330
+    layer: state
+    citation_path: us-or/statute/315.330
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.330
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.331
+    name: us-or/statute/315.331
+    layer: state
+    citation_path: us-or/statute/315.331
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.331
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.335
+    name: us-or/statute/315.335
+    layer: state
+    citation_path: us-or/statute/315.335
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.335
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.336
+    name: us-or/statute/315.336
+    layer: state
+    citation_path: us-or/statute/315.336
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.336
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.340
+    name: us-or/statute/315.340
+    layer: state
+    citation_path: us-or/statute/315.340
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.340
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.341
+    name: us-or/statute/315.341
+    layer: state
+    citation_path: us-or/statute/315.341
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.341
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.345
+    name: us-or/statute/315.345
+    layer: state
+    citation_path: us-or/statute/315.345
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.345
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.350
+    name: us-or/statute/315.350
+    layer: state
+    citation_path: us-or/statute/315.350
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.350
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.354
+    name: us-or/statute/315.354
+    layer: state
+    citation_path: us-or/statute/315.354
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.354
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.355
+    name: us-or/statute/315.355
+    layer: state
+    citation_path: us-or/statute/315.355
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.355
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.356
+    name: us-or/statute/315.356
+    layer: state
+    citation_path: us-or/statute/315.356
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.356
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.357
+    name: us-or/statute/315.357
+    layer: state
+    citation_path: us-or/statute/315.357
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.357
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.360
+    name: us-or/statute/315.360
+    layer: state
+    citation_path: us-or/statute/315.360
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.360
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.365
+    name: us-or/statute/315.365
+    layer: state
+    citation_path: us-or/statute/315.365
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.365
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.455
+    name: us-or/statute/315.455
+    layer: state
+    citation_path: us-or/statute/315.455
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.455
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.460
+    name: us-or/statute/315.460
+    layer: state
+    citation_path: us-or/statute/315.460
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.460
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.465
+    name: us-or/statute/315.465
+    layer: state
+    citation_path: us-or/statute/315.465
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.465
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.469
+    name: us-or/statute/315.469
+    layer: state
+    citation_path: us-or/statute/315.469
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.469
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.504
+    name: us-or/statute/315.504
+    layer: state
+    citation_path: us-or/statute/315.504
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.504
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.505
+    name: us-or/statute/315.505
+    layer: state
+    citation_path: us-or/statute/315.505
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.505
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.506
+    name: us-or/statute/315.506
+    layer: state
+    citation_path: us-or/statute/315.506
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.506
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.507
+    name: us-or/statute/315.507
+    layer: state
+    citation_path: us-or/statute/315.507
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.507
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.508
+    name: us-or/statute/315.508
+    layer: state
+    citation_path: us-or/statute/315.508
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.508
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.510
+    name: us-or/statute/315.510
+    layer: state
+    citation_path: us-or/statute/315.510
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.510
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.511
+    name: us-or/statute/315.511
+    layer: state
+    citation_path: us-or/statute/315.511
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.511
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.514
+    name: us-or/statute/315.514
+    layer: state
+    citation_path: us-or/statute/315.514
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.514
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.515
+    name: us-or/statute/315.515
+    layer: state
+    citation_path: us-or/statute/315.515
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.515
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.516
+    name: us-or/statute/315.516
+    layer: state
+    citation_path: us-or/statute/315.516
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.516
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.517
+    name: us-or/statute/315.517
+    layer: state
+    citation_path: us-or/statute/315.517
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.517
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.518
+    name: us-or/statute/315.518
+    layer: state
+    citation_path: us-or/statute/315.518
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.518
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.519
+    name: us-or/statute/315.519
+    layer: state
+    citation_path: us-or/statute/315.519
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.519
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.520
+    name: us-or/statute/315.520
+    layer: state
+    citation_path: us-or/statute/315.520
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.520
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.521
+    name: us-or/statute/315.521
+    layer: state
+    citation_path: us-or/statute/315.521
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.521
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.522
+    name: us-or/statute/315.522
+    layer: state
+    citation_path: us-or/statute/315.522
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.522
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.523
+    name: us-or/statute/315.523
+    layer: state
+    citation_path: us-or/statute/315.523
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.523
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.525
+    name: us-or/statute/315.525
+    layer: state
+    citation_path: us-or/statute/315.525
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.525
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.526
+    name: us-or/statute/315.526
+    layer: state
+    citation_path: us-or/statute/315.526
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.526
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.529
+    name: us-or/statute/315.529
+    layer: state
+    citation_path: us-or/statute/315.529
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.529
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.530
+    name: us-or/statute/315.530
+    layer: state
+    citation_path: us-or/statute/315.530
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.530
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.533
+    name: us-or/statute/315.533
+    layer: state
+    citation_path: us-or/statute/315.533
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.533
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.535
+    name: us-or/statute/315.535
+    layer: state
+    citation_path: us-or/statute/315.535
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.535
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.536
+    name: us-or/statute/315.536
+    layer: state
+    citation_path: us-or/statute/315.536
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.536
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.540
+    name: us-or/statute/315.540
+    layer: state
+    citation_path: us-or/statute/315.540
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.540
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.545
+    name: us-or/statute/315.545
+    layer: state
+    citation_path: us-or/statute/315.545
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.545
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.550
+    name: us-or/statute/315.550
+    layer: state
+    citation_path: us-or/statute/315.550
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.550
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.555
+    name: us-or/statute/315.555
+    layer: state
+    citation_path: us-or/statute/315.555
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.555
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.560
+    name: us-or/statute/315.560
+    layer: state
+    citation_path: us-or/statute/315.560
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.560
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.570
+    name: us-or/statute/315.570
+    layer: state
+    citation_path: us-or/statute/315.570
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.570
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.575
+    name: us-or/statute/315.575
+    layer: state
+    citation_path: us-or/statute/315.575
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.575
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.580
+    name: us-or/statute/315.580
+    layer: state
+    citation_path: us-or/statute/315.580
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.580
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.585
+    name: us-or/statute/315.585
+    layer: state
+    citation_path: us-or/statute/315.585
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.585
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.590
+    name: us-or/statute/315.590
+    layer: state
+    citation_path: us-or/statute/315.590
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.590
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.591
+    name: us-or/statute/315.591
+    layer: state
+    citation_path: us-or/statute/315.591
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.591
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.593
+    name: us-or/statute/315.593
+    layer: state
+    citation_path: us-or/statute/315.593
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.593
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.595
+    name: us-or/statute/315.595
+    layer: state
+    citation_path: us-or/statute/315.595
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.595
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.597
+    name: us-or/statute/315.597
+    layer: state
+    citation_path: us-or/statute/315.597
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.597
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.599
+    name: us-or/statute/315.599
+    layer: state
+    citation_path: us-or/statute/315.599
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.599
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.601
+    name: us-or/statute/315.601
+    layer: state
+    citation_path: us-or/statute/315.601
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.601
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.603
+    name: us-or/statute/315.603
+    layer: state
+    citation_path: us-or/statute/315.603
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.603
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.604
+    name: us-or/statute/315.604
+    layer: state
+    citation_path: us-or/statute/315.604
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.604
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.606
+    name: us-or/statute/315.606
+    layer: state
+    citation_path: us-or/statute/315.606
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.606
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.610
+    name: us-or/statute/315.610
+    layer: state
+    citation_path: us-or/statute/315.610
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.610
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.613
+    name: us-or/statute/315.613
+    layer: state
+    citation_path: us-or/statute/315.613
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.613
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.616
+    name: us-or/statute/315.616
+    layer: state
+    citation_path: us-or/statute/315.616
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.616
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.619
+    name: us-or/statute/315.619
+    layer: state
+    citation_path: us-or/statute/315.619
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.619
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.622
+    name: us-or/statute/315.622
+    layer: state
+    citation_path: us-or/statute/315.622
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.622
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.624
+    name: us-or/statute/315.624
+    layer: state
+    citation_path: us-or/statute/315.624
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.624
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.628
+    name: us-or/statute/315.628
+    layer: state
+    citation_path: us-or/statute/315.628
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.628
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.631
+    name: us-or/statute/315.631
+    layer: state
+    citation_path: us-or/statute/315.631
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.631
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.640
+    name: us-or/statute/315.640
+    layer: state
+    citation_path: us-or/statute/315.640
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.640
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.643
+    name: us-or/statute/315.643
+    layer: state
+    citation_path: us-or/statute/315.643
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.643
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.646
+    name: us-or/statute/315.646
+    layer: state
+    citation_path: us-or/statute/315.646
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.646
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.650
+    name: us-or/statute/315.650
+    layer: state
+    citation_path: us-or/statute/315.650
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.650
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.653
+    name: us-or/statute/315.653
+    layer: state
+    citation_path: us-or/statute/315.653
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.653
+      references: 1
+      part: Credits
+  - key: us-or/statute/315.675
+    name: us-or/statute/315.675
+    layer: state
+    citation_path: us-or/statute/315.675
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: in
+    part: Credits
+    cited:
+    - path: us-or/statute/315.675
       references: 1
       part: Credits
   - key: us-or/statute/bills/2023
@@ -2738,20 +5108,28 @@ layers:
     - path: us-or/statute/bills/2023/hb3235-enrolled
       references: 3
       part: Credits
-  - key: us-or/statute/chapter-315
-    name: us-or/statute/chapter-315
+  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
+    name: 2023 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated March 14, 2024)
     layer: state
-    citation_path: us-or/statute/chapter-315
+    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
     source_url: null
     sources:
     - policyengine-references
     references: 1
-    scope: in
+    scope: excluded
+    reason: 'Back-year table: not current law'
     part: Credits
-    cited:
-    - path: us-or/statute/chapter-315
-      references: 1
-      part: Credits
+  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
+    name: 2024 Oregon Income Tax Form OR-40 Instructions (full-year resident)
+    layer: state
+    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
+    source_url: null
+    sources:
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   full:
   - key: us-or/form/dor/ty2025/form-or-40-instructions
     name: 2025 Form OR-40 Instructions, Oregon Individual Income Tax Full-year Resident (updated January 29, 2026)
@@ -2762,19 +5140,910 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
-    name: 2023 Oregon Income Tax Form OR-40 Instructions (full-year resident; updated March 14, 2024)
+  - key: us-or/statute/315.004
+    name: us-or/statute/315.004
     layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2023
+    citation_path: us-or/statute/315.004
     source_url: null
     part: Credits
     sources:
     - screener
     scope: in
-  - key: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
-    name: 2024 Oregon Income Tax Form OR-40 Instructions (full-year resident)
+  - key: us-or/statute/315.005
+    name: us-or/statute/315.005
     layer: state
-    citation_path: us-or/form/tax-forms/oregon.gov/dor/forms/formspubs/form-or-40-inst-101-040-1-2024
+    citation_path: us-or/statute/315.005
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.010
+    name: us-or/statute/315.010
+    layer: state
+    citation_path: us-or/statute/315.010
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.015
+    name: us-or/statute/315.015
+    layer: state
+    citation_path: us-or/statute/315.015
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.020
+    name: us-or/statute/315.020
+    layer: state
+    citation_path: us-or/statute/315.020
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.025
+    name: us-or/statute/315.025
+    layer: state
+    citation_path: us-or/statute/315.025
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.030
+    name: us-or/statute/315.030
+    layer: state
+    citation_path: us-or/statute/315.030
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.035
+    name: us-or/statute/315.035
+    layer: state
+    citation_path: us-or/statute/315.035
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.037
+    name: us-or/statute/315.037
+    layer: state
+    citation_path: us-or/statute/315.037
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.040
+    name: us-or/statute/315.040
+    layer: state
+    citation_path: us-or/statute/315.040
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.044
+    name: us-or/statute/315.044
+    layer: state
+    citation_path: us-or/statute/315.044
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.045
+    name: us-or/statute/315.045
+    layer: state
+    citation_path: us-or/statute/315.045
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.047
+    name: us-or/statute/315.047
+    layer: state
+    citation_path: us-or/statute/315.047
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.050
+    name: us-or/statute/315.050
+    layer: state
+    citation_path: us-or/statute/315.050
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.051
+    name: us-or/statute/315.051
+    layer: state
+    citation_path: us-or/statute/315.051
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.052
+    name: us-or/statute/315.052
+    layer: state
+    citation_path: us-or/statute/315.052
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.053
+    name: us-or/statute/315.053
+    layer: state
+    citation_path: us-or/statute/315.053
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.054
+    name: us-or/statute/315.054
+    layer: state
+    citation_path: us-or/statute/315.054
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.055
+    name: us-or/statute/315.055
+    layer: state
+    citation_path: us-or/statute/315.055
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.056
+    name: us-or/statute/315.056
+    layer: state
+    citation_path: us-or/statute/315.056
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.058
+    name: us-or/statute/315.058
+    layer: state
+    citation_path: us-or/statute/315.058
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.060
+    name: us-or/statute/315.060
+    layer: state
+    citation_path: us-or/statute/315.060
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.061
+    name: us-or/statute/315.061
+    layer: state
+    citation_path: us-or/statute/315.061
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.063
+    name: us-or/statute/315.063
+    layer: state
+    citation_path: us-or/statute/315.063
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.065
+    name: us-or/statute/315.065
+    layer: state
+    citation_path: us-or/statute/315.065
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.068
+    name: us-or/statute/315.068
+    layer: state
+    citation_path: us-or/statute/315.068
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.070
+    name: us-or/statute/315.070
+    layer: state
+    citation_path: us-or/statute/315.070
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.075
+    name: us-or/statute/315.075
+    layer: state
+    citation_path: us-or/statute/315.075
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.080
+    name: us-or/statute/315.080
+    layer: state
+    citation_path: us-or/statute/315.080
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.085
+    name: us-or/statute/315.085
+    layer: state
+    citation_path: us-or/statute/315.085
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.090
+    name: us-or/statute/315.090
+    layer: state
+    citation_path: us-or/statute/315.090
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.095
+    name: us-or/statute/315.095
+    layer: state
+    citation_path: us-or/statute/315.095
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.104
+    name: us-or/statute/315.104
+    layer: state
+    citation_path: us-or/statute/315.104
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.105
+    name: us-or/statute/315.105
+    layer: state
+    citation_path: us-or/statute/315.105
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.106
+    name: us-or/statute/315.106
+    layer: state
+    citation_path: us-or/statute/315.106
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.108
+    name: us-or/statute/315.108
+    layer: state
+    citation_path: us-or/statute/315.108
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.110
+    name: us-or/statute/315.110
+    layer: state
+    citation_path: us-or/statute/315.110
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.111
+    name: us-or/statute/315.111
+    layer: state
+    citation_path: us-or/statute/315.111
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.113
+    name: us-or/statute/315.113
+    layer: state
+    citation_path: us-or/statute/315.113
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.115
+    name: us-or/statute/315.115
+    layer: state
+    citation_path: us-or/statute/315.115
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.117
+    name: us-or/statute/315.117
+    layer: state
+    citation_path: us-or/statute/315.117
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.119
+    name: us-or/statute/315.119
+    layer: state
+    citation_path: us-or/statute/315.119
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.120
+    name: us-or/statute/315.120
+    layer: state
+    citation_path: us-or/statute/315.120
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.123
+    name: us-or/statute/315.123
+    layer: state
+    citation_path: us-or/statute/315.123
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.124
+    name: us-or/statute/315.124
+    layer: state
+    citation_path: us-or/statute/315.124
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.125
+    name: us-or/statute/315.125
+    layer: state
+    citation_path: us-or/statute/315.125
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.126
+    name: us-or/statute/315.126
+    layer: state
+    citation_path: us-or/statute/315.126
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.128
+    name: us-or/statute/315.128
+    layer: state
+    citation_path: us-or/statute/315.128
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.130
+    name: us-or/statute/315.130
+    layer: state
+    citation_path: us-or/statute/315.130
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.132
+    name: us-or/statute/315.132
+    layer: state
+    citation_path: us-or/statute/315.132
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.133
+    name: us-or/statute/315.133
+    layer: state
+    citation_path: us-or/statute/315.133
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.134
+    name: us-or/statute/315.134
+    layer: state
+    citation_path: us-or/statute/315.134
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.135
+    name: us-or/statute/315.135
+    layer: state
+    citation_path: us-or/statute/315.135
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.136
+    name: us-or/statute/315.136
+    layer: state
+    citation_path: us-or/statute/315.136
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.137
+    name: us-or/statute/315.137
+    layer: state
+    citation_path: us-or/statute/315.137
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.138
+    name: us-or/statute/315.138
+    layer: state
+    citation_path: us-or/statute/315.138
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.141
+    name: us-or/statute/315.141
+    layer: state
+    citation_path: us-or/statute/315.141
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.144
+    name: us-or/statute/315.144
+    layer: state
+    citation_path: us-or/statute/315.144
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.148
+    name: us-or/statute/315.148
+    layer: state
+    citation_path: us-or/statute/315.148
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.154
+    name: us-or/statute/315.154
+    layer: state
+    citation_path: us-or/statute/315.154
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.155
+    name: us-or/statute/315.155
+    layer: state
+    citation_path: us-or/statute/315.155
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.156
+    name: us-or/statute/315.156
+    layer: state
+    citation_path: us-or/statute/315.156
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.160
+    name: us-or/statute/315.160
+    layer: state
+    citation_path: us-or/statute/315.160
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.163
+    name: us-or/statute/315.163
+    layer: state
+    citation_path: us-or/statute/315.163
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.164
+    name: us-or/statute/315.164
+    layer: state
+    citation_path: us-or/statute/315.164
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.165
+    name: us-or/statute/315.165
+    layer: state
+    citation_path: us-or/statute/315.165
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.167
+    name: us-or/statute/315.167
+    layer: state
+    citation_path: us-or/statute/315.167
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.169
+    name: us-or/statute/315.169
+    layer: state
+    citation_path: us-or/statute/315.169
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.170
+    name: us-or/statute/315.170
+    layer: state
+    citation_path: us-or/statute/315.170
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.171
+    name: us-or/statute/315.171
+    layer: state
+    citation_path: us-or/statute/315.171
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.172
+    name: us-or/statute/315.172
+    layer: state
+    citation_path: us-or/statute/315.172
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.174
+    name: us-or/statute/315.174
+    layer: state
+    citation_path: us-or/statute/315.174
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.175
+    name: us-or/statute/315.175
+    layer: state
+    citation_path: us-or/statute/315.175
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.176
+    name: us-or/statute/315.176
+    layer: state
+    citation_path: us-or/statute/315.176
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.179
+    name: us-or/statute/315.179
+    layer: state
+    citation_path: us-or/statute/315.179
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.180
+    name: us-or/statute/315.180
+    layer: state
+    citation_path: us-or/statute/315.180
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.181
+    name: us-or/statute/315.181
+    layer: state
+    citation_path: us-or/statute/315.181
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.184
+    name: us-or/statute/315.184
+    layer: state
+    citation_path: us-or/statute/315.184
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.185
+    name: us-or/statute/315.185
+    layer: state
+    citation_path: us-or/statute/315.185
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.190
+    name: us-or/statute/315.190
+    layer: state
+    citation_path: us-or/statute/315.190
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.195
+    name: us-or/statute/315.195
+    layer: state
+    citation_path: us-or/statute/315.195
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.200
+    name: us-or/statute/315.200
+    layer: state
+    citation_path: us-or/statute/315.200
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.204
+    name: us-or/statute/315.204
+    layer: state
+    citation_path: us-or/statute/315.204
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.205
+    name: us-or/statute/315.205
+    layer: state
+    citation_path: us-or/statute/315.205
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.208
+    name: us-or/statute/315.208
+    layer: state
+    citation_path: us-or/statute/315.208
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.210
+    name: us-or/statute/315.210
+    layer: state
+    citation_path: us-or/statute/315.210
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.213
+    name: us-or/statute/315.213
+    layer: state
+    citation_path: us-or/statute/315.213
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.215
+    name: us-or/statute/315.215
+    layer: state
+    citation_path: us-or/statute/315.215
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.234
+    name: us-or/statute/315.234
+    layer: state
+    citation_path: us-or/statute/315.234
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.237
+    name: us-or/statute/315.237
+    layer: state
+    citation_path: us-or/statute/315.237
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.254
+    name: us-or/statute/315.254
+    layer: state
+    citation_path: us-or/statute/315.254
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.255
+    name: us-or/statute/315.255
+    layer: state
+    citation_path: us-or/statute/315.255
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.259
+    name: us-or/statute/315.259
+    layer: state
+    citation_path: us-or/statute/315.259
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.260
+    name: us-or/statute/315.260
+    layer: state
+    citation_path: us-or/statute/315.260
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.262
+    name: us-or/statute/315.262
+    layer: state
+    citation_path: us-or/statute/315.262
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.264
+    name: us-or/statute/315.264
+    layer: state
+    citation_path: us-or/statute/315.264
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.265
+    name: us-or/statute/315.265
+    layer: state
+    citation_path: us-or/statute/315.265
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.266
+    name: us-or/statute/315.266
+    layer: state
+    citation_path: us-or/statute/315.266
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.270
+    name: us-or/statute/315.270
+    layer: state
+    citation_path: us-or/statute/315.270
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.271
+    name: us-or/statute/315.271
+    layer: state
+    citation_path: us-or/statute/315.271
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.272
+    name: us-or/statute/315.272
+    layer: state
+    citation_path: us-or/statute/315.272
     source_url: null
     part: Credits
     sources:
@@ -2789,19 +6058,901 @@ layers:
     sources:
     - screener
     scope: in
-  - key: us-or/statute/bills/2023
-    name: us-or/statute/bills/2023
+  - key: us-or/statute/315.274
+    name: us-or/statute/315.274
     layer: state
-    citation_path: us-or/statute/bills/2023
+    citation_path: us-or/statute/315.274
     source_url: null
     part: Credits
     sources:
     - screener
     scope: in
-  - key: us-or/statute/chapter-315
-    name: us-or/statute/chapter-315
+  - key: us-or/statute/315.275
+    name: us-or/statute/315.275
     layer: state
-    citation_path: us-or/statute/chapter-315
+    citation_path: us-or/statute/315.275
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.276
+    name: us-or/statute/315.276
+    layer: state
+    citation_path: us-or/statute/315.276
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.278
+    name: us-or/statute/315.278
+    layer: state
+    citation_path: us-or/statute/315.278
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.279
+    name: us-or/statute/315.279
+    layer: state
+    citation_path: us-or/statute/315.279
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.280
+    name: us-or/statute/315.280
+    layer: state
+    citation_path: us-or/statute/315.280
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.281
+    name: us-or/statute/315.281
+    layer: state
+    citation_path: us-or/statute/315.281
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.283
+    name: us-or/statute/315.283
+    layer: state
+    citation_path: us-or/statute/315.283
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.285
+    name: us-or/statute/315.285
+    layer: state
+    citation_path: us-or/statute/315.285
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.286
+    name: us-or/statute/315.286
+    layer: state
+    citation_path: us-or/statute/315.286
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.288
+    name: us-or/statute/315.288
+    layer: state
+    citation_path: us-or/statute/315.288
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.290
+    name: us-or/statute/315.290
+    layer: state
+    citation_path: us-or/statute/315.290
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.291
+    name: us-or/statute/315.291
+    layer: state
+    citation_path: us-or/statute/315.291
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.295
+    name: us-or/statute/315.295
+    layer: state
+    citation_path: us-or/statute/315.295
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.304
+    name: us-or/statute/315.304
+    layer: state
+    citation_path: us-or/statute/315.304
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.305
+    name: us-or/statute/315.305
+    layer: state
+    citation_path: us-or/statute/315.305
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.310
+    name: us-or/statute/315.310
+    layer: state
+    citation_path: us-or/statute/315.310
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.311
+    name: us-or/statute/315.311
+    layer: state
+    citation_path: us-or/statute/315.311
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.315
+    name: us-or/statute/315.315
+    layer: state
+    citation_path: us-or/statute/315.315
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.320
+    name: us-or/statute/315.320
+    layer: state
+    citation_path: us-or/statute/315.320
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.324
+    name: us-or/statute/315.324
+    layer: state
+    citation_path: us-or/statute/315.324
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.325
+    name: us-or/statute/315.325
+    layer: state
+    citation_path: us-or/statute/315.325
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.326
+    name: us-or/statute/315.326
+    layer: state
+    citation_path: us-or/statute/315.326
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.329
+    name: us-or/statute/315.329
+    layer: state
+    citation_path: us-or/statute/315.329
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.330
+    name: us-or/statute/315.330
+    layer: state
+    citation_path: us-or/statute/315.330
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.331
+    name: us-or/statute/315.331
+    layer: state
+    citation_path: us-or/statute/315.331
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.335
+    name: us-or/statute/315.335
+    layer: state
+    citation_path: us-or/statute/315.335
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.336
+    name: us-or/statute/315.336
+    layer: state
+    citation_path: us-or/statute/315.336
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.340
+    name: us-or/statute/315.340
+    layer: state
+    citation_path: us-or/statute/315.340
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.341
+    name: us-or/statute/315.341
+    layer: state
+    citation_path: us-or/statute/315.341
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.345
+    name: us-or/statute/315.345
+    layer: state
+    citation_path: us-or/statute/315.345
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.350
+    name: us-or/statute/315.350
+    layer: state
+    citation_path: us-or/statute/315.350
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.354
+    name: us-or/statute/315.354
+    layer: state
+    citation_path: us-or/statute/315.354
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.355
+    name: us-or/statute/315.355
+    layer: state
+    citation_path: us-or/statute/315.355
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.356
+    name: us-or/statute/315.356
+    layer: state
+    citation_path: us-or/statute/315.356
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.357
+    name: us-or/statute/315.357
+    layer: state
+    citation_path: us-or/statute/315.357
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.360
+    name: us-or/statute/315.360
+    layer: state
+    citation_path: us-or/statute/315.360
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.365
+    name: us-or/statute/315.365
+    layer: state
+    citation_path: us-or/statute/315.365
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.455
+    name: us-or/statute/315.455
+    layer: state
+    citation_path: us-or/statute/315.455
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.460
+    name: us-or/statute/315.460
+    layer: state
+    citation_path: us-or/statute/315.460
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.465
+    name: us-or/statute/315.465
+    layer: state
+    citation_path: us-or/statute/315.465
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.469
+    name: us-or/statute/315.469
+    layer: state
+    citation_path: us-or/statute/315.469
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.504
+    name: us-or/statute/315.504
+    layer: state
+    citation_path: us-or/statute/315.504
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.505
+    name: us-or/statute/315.505
+    layer: state
+    citation_path: us-or/statute/315.505
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.506
+    name: us-or/statute/315.506
+    layer: state
+    citation_path: us-or/statute/315.506
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.507
+    name: us-or/statute/315.507
+    layer: state
+    citation_path: us-or/statute/315.507
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.508
+    name: us-or/statute/315.508
+    layer: state
+    citation_path: us-or/statute/315.508
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.510
+    name: us-or/statute/315.510
+    layer: state
+    citation_path: us-or/statute/315.510
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.511
+    name: us-or/statute/315.511
+    layer: state
+    citation_path: us-or/statute/315.511
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.514
+    name: us-or/statute/315.514
+    layer: state
+    citation_path: us-or/statute/315.514
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.515
+    name: us-or/statute/315.515
+    layer: state
+    citation_path: us-or/statute/315.515
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.516
+    name: us-or/statute/315.516
+    layer: state
+    citation_path: us-or/statute/315.516
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.517
+    name: us-or/statute/315.517
+    layer: state
+    citation_path: us-or/statute/315.517
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.518
+    name: us-or/statute/315.518
+    layer: state
+    citation_path: us-or/statute/315.518
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.519
+    name: us-or/statute/315.519
+    layer: state
+    citation_path: us-or/statute/315.519
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.520
+    name: us-or/statute/315.520
+    layer: state
+    citation_path: us-or/statute/315.520
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.521
+    name: us-or/statute/315.521
+    layer: state
+    citation_path: us-or/statute/315.521
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.522
+    name: us-or/statute/315.522
+    layer: state
+    citation_path: us-or/statute/315.522
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.523
+    name: us-or/statute/315.523
+    layer: state
+    citation_path: us-or/statute/315.523
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.525
+    name: us-or/statute/315.525
+    layer: state
+    citation_path: us-or/statute/315.525
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.526
+    name: us-or/statute/315.526
+    layer: state
+    citation_path: us-or/statute/315.526
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.529
+    name: us-or/statute/315.529
+    layer: state
+    citation_path: us-or/statute/315.529
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.530
+    name: us-or/statute/315.530
+    layer: state
+    citation_path: us-or/statute/315.530
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.533
+    name: us-or/statute/315.533
+    layer: state
+    citation_path: us-or/statute/315.533
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.535
+    name: us-or/statute/315.535
+    layer: state
+    citation_path: us-or/statute/315.535
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.536
+    name: us-or/statute/315.536
+    layer: state
+    citation_path: us-or/statute/315.536
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.540
+    name: us-or/statute/315.540
+    layer: state
+    citation_path: us-or/statute/315.540
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.545
+    name: us-or/statute/315.545
+    layer: state
+    citation_path: us-or/statute/315.545
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.550
+    name: us-or/statute/315.550
+    layer: state
+    citation_path: us-or/statute/315.550
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.555
+    name: us-or/statute/315.555
+    layer: state
+    citation_path: us-or/statute/315.555
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.560
+    name: us-or/statute/315.560
+    layer: state
+    citation_path: us-or/statute/315.560
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.570
+    name: us-or/statute/315.570
+    layer: state
+    citation_path: us-or/statute/315.570
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.575
+    name: us-or/statute/315.575
+    layer: state
+    citation_path: us-or/statute/315.575
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.580
+    name: us-or/statute/315.580
+    layer: state
+    citation_path: us-or/statute/315.580
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.585
+    name: us-or/statute/315.585
+    layer: state
+    citation_path: us-or/statute/315.585
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.590
+    name: us-or/statute/315.590
+    layer: state
+    citation_path: us-or/statute/315.590
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.591
+    name: us-or/statute/315.591
+    layer: state
+    citation_path: us-or/statute/315.591
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.593
+    name: us-or/statute/315.593
+    layer: state
+    citation_path: us-or/statute/315.593
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.595
+    name: us-or/statute/315.595
+    layer: state
+    citation_path: us-or/statute/315.595
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.597
+    name: us-or/statute/315.597
+    layer: state
+    citation_path: us-or/statute/315.597
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.599
+    name: us-or/statute/315.599
+    layer: state
+    citation_path: us-or/statute/315.599
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.601
+    name: us-or/statute/315.601
+    layer: state
+    citation_path: us-or/statute/315.601
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.603
+    name: us-or/statute/315.603
+    layer: state
+    citation_path: us-or/statute/315.603
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.604
+    name: us-or/statute/315.604
+    layer: state
+    citation_path: us-or/statute/315.604
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.606
+    name: us-or/statute/315.606
+    layer: state
+    citation_path: us-or/statute/315.606
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.610
+    name: us-or/statute/315.610
+    layer: state
+    citation_path: us-or/statute/315.610
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.613
+    name: us-or/statute/315.613
+    layer: state
+    citation_path: us-or/statute/315.613
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.616
+    name: us-or/statute/315.616
+    layer: state
+    citation_path: us-or/statute/315.616
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.619
+    name: us-or/statute/315.619
+    layer: state
+    citation_path: us-or/statute/315.619
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.622
+    name: us-or/statute/315.622
+    layer: state
+    citation_path: us-or/statute/315.622
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.624
+    name: us-or/statute/315.624
+    layer: state
+    citation_path: us-or/statute/315.624
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.628
+    name: us-or/statute/315.628
+    layer: state
+    citation_path: us-or/statute/315.628
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.631
+    name: us-or/statute/315.631
+    layer: state
+    citation_path: us-or/statute/315.631
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.640
+    name: us-or/statute/315.640
+    layer: state
+    citation_path: us-or/statute/315.640
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.643
+    name: us-or/statute/315.643
+    layer: state
+    citation_path: us-or/statute/315.643
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.646
+    name: us-or/statute/315.646
+    layer: state
+    citation_path: us-or/statute/315.646
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.650
+    name: us-or/statute/315.650
+    layer: state
+    citation_path: us-or/statute/315.650
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.653
+    name: us-or/statute/315.653
+    layer: state
+    citation_path: us-or/statute/315.653
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/315.675
+    name: us-or/statute/315.675
+    layer: state
+    citation_path: us-or/statute/315.675
+    source_url: null
+    part: Credits
+    sources:
+    - screener
+    scope: in
+  - key: us-or/statute/bills/2023
+    name: us-or/statute/bills/2023
+    layer: state
+    citation_path: us-or/statute/bills/2023
     source_url: null
     part: Credits
     sources:
@@ -2850,20 +7001,6 @@ layers:
   full: []
 - jurisdiction: us-ut
   screener:
-  - key: us-ut/form/ustc/ty2024/tc-40-instructions
-    name: 2024 TC-40 Utah Individual Income Tax Forms and Instructions
-    layer: state
-    citation_path: us-ut/form/ustc/ty2024/tc-40-instructions
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-ut/form/ustc/ty2024/tc-40-instructions
-      references: 1
-      part: Credits
   - key: us-ut/form/ustc/ty2025/tc-40-instructions
     name: TC-40 Forms and Instructions, Utah Individual Income Tax Return Instructions (2025)
     layer: state
@@ -2950,16 +7087,18 @@ layers:
     - path: us-ut/statute/bills/2026/hb0290-enrolled
       references: 2
       part: Credits
-  full:
   - key: us-ut/form/ustc/ty2024/tc-40-instructions
     name: 2024 TC-40 Utah Individual Income Tax Forms and Instructions
     layer: state
     citation_path: us-ut/form/ustc/ty2024/tc-40-instructions
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-ut/form/ustc/ty2025/tc-40-instructions
     name: TC-40 Forms and Instructions, Utah Individual Income Tax Return Instructions (2025)
     layer: state
@@ -3018,62 +7157,6 @@ layers:
     scope: in
 - jurisdiction: us-vt
   screener:
-  - key: us-vt/form/vdt/ty2021/income-tax-return-booklet
-    name: Vermont Income Tax Return Booklet, 2021 Forms and Instructions
-    layer: state
-    citation_path: us-vt/form/vdt/ty2021/income-tax-return-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-vt/form/vdt/ty2021/income-tax-return-booklet
-      references: 1
-      part: Credits
-  - key: us-vt/form/vdt/ty2022/income-tax-return-booklet
-    name: Vermont Income Tax Return Booklet, 2022 Forms and Instructions
-    layer: state
-    citation_path: us-vt/form/vdt/ty2022/income-tax-return-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-vt/form/vdt/ty2022/income-tax-return-booklet
-      references: 1
-      part: Credits
-  - key: us-vt/form/vdt/ty2023/income-tax-return-booklet
-    name: Vermont Income Tax Return Booklet, 2023 Forms and Instructions
-    layer: state
-    citation_path: us-vt/form/vdt/ty2023/income-tax-return-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-vt/form/vdt/ty2023/income-tax-return-booklet
-      references: 1
-      part: Credits
-  - key: us-vt/form/vdt/ty2024/income-tax-return-booklet
-    name: Vermont Income Tax Return Booklet, 2024 Forms and Instructions
-    layer: state
-    citation_path: us-vt/form/vdt/ty2024/income-tax-return-booklet
-    source_url: null
-    sources:
-    - policyengine-references
-    references: 1
-    scope: in
-    part: Credits
-    cited:
-    - path: us-vt/form/vdt/ty2024/income-tax-return-booklet
-      references: 1
-      part: Credits
   - key: us-vt/form/vdt/ty2025/income-tax-return-booklet
     name: Vermont Income Tax Return Booklet, 2025 Forms and Instructions
     layer: state
@@ -3116,43 +7199,51 @@ layers:
     - path: us-vt/statute/bills/2025-2026/s-51-as-passed
       references: 1
       part: Credits
-  full:
   - key: us-vt/form/vdt/ty2021/income-tax-return-booklet
     name: Vermont Income Tax Return Booklet, 2021 Forms and Instructions
     layer: state
     citation_path: us-vt/form/vdt/ty2021/income-tax-return-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-vt/form/vdt/ty2022/income-tax-return-booklet
     name: Vermont Income Tax Return Booklet, 2022 Forms and Instructions
     layer: state
     citation_path: us-vt/form/vdt/ty2022/income-tax-return-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-vt/form/vdt/ty2023/income-tax-return-booklet
     name: Vermont Income Tax Return Booklet, 2023 Forms and Instructions
     layer: state
     citation_path: us-vt/form/vdt/ty2023/income-tax-return-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
   - key: us-vt/form/vdt/ty2024/income-tax-return-booklet
     name: Vermont Income Tax Return Booklet, 2024 Forms and Instructions
     layer: state
     citation_path: us-vt/form/vdt/ty2024/income-tax-return-booklet
     source_url: null
-    part: Credits
     sources:
-    - screener
-    scope: in
+    - policyengine-references
+    references: 1
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Credits
+  full:
   - key: us-vt/form/vdt/ty2025/income-tax-return-booklet
     name: Vermont Income Tax Return Booklet, 2025 Forms and Instructions
     layer: state

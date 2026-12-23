@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-ma",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/guidance/2026-11-24-ui-benefits-guidance-ma.json", "sha256": "c8b4c9b0cb53029c468f57eaf81629376c6b7fcb2550f0b0a3941f75bb1808e1", "size": 337},
+    {"path": "data/corpus/inventory/us-ma/guidance/2026-11-24-ui-benefits-guidance-ma.json", "sha256": "a989a6ed8e61d4056eae7d778d282b212381ef486481a7364518758c30f054fa", "size": 21189},
+    {"path": "data/corpus/provisions/us-ma/guidance/2026-11-24-ui-benefits-guidance-ma.jsonl", "sha256": "62c33ab20a60e7b79473c38676a90de6586596b7cf53108497a6022b9ae27ccb", "size": 33793},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-11-24-ui-benefits-guidance-ma/official-documents/us-ma-guidance-dua-how-unemployment-insurance-benefits-are-determined.html", "sha256": "1288d282c38ddbd920cb1fe6e8a684403a1d25a893f812cf3463f9263be430c2", "size": 212403},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-11-24-ui-benefits-guidance-ma/official-documents/us-ma-guidance-dua-pm-2026-01.html", "sha256": "1b1aee8041378eb24ec051e951c934dfe5cfb4de057f7543099e2c29e026904f", "size": 188499}
+  ]
+}

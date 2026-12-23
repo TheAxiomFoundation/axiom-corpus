@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ct",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ct",
+  "files": [
+    {"path": "data/corpus/coverage/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct.json", "sha256": "7b8ac9c2a1a866b834de148566b186a219cb67c5e8f9e0c3a441e929ce62dd9c", "size": 339},
+    {"path": "data/corpus/inventory/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct.json", "sha256": "c22c5c37354ef752f8ddebd10c5d3c35a7a45212cb9a6e75b2ae964edf301484", "size": 70390},
+    {"path": "data/corpus/provisions/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct.jsonl", "sha256": "f4462eda2c0ee4df0c52a66be0724e7a08a5405bfe1123cb3574528661a24c1d", "size": 215788},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-ct-dept-of-labor-provides-updates-on-weekly-benefit-rate-increase-and-resources.html", "sha256": "273b68585b6d493102279d02083fc53f4f54fd0593aeb6234ba837e8c6f58513", "size": 84653},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-ct-dept-of-labor-unemployment-benefit-maximum-rate-goes-up.html", "sha256": "fe3c3ea018a53f1a4c3b7212ba088f2abdfded6edf18bb39e46591506a3126b5", "size": 80086},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-important-information-regarding-unemployment-insurance-tax-and-benefits-for-2027.html", "sha256": "99d641f88e3ea744717dcf817dba52504830802e2549bafa10f69d4318ae3bb2", "size": 90438},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-reemployct-claimantfaqs.html", "sha256": "898dd56eebd8f6c50b46201532d6d503bbdb63e14d4a828dbbed62033122582b", "size": 47321},
+    {"path": "data/corpus/sources/us-ct/guidance/2026-12-20-ui-tier1-gaps-guidance-ct/official-documents/us-ct-guidance-ctdol-updated-employer-guide-april-23-2026.pdf", "sha256": "70a621089aed0ea031e21f6dc3fca039b1fc5558770d1bc08c3844e94bd36c78", "size": 318400}
+  ]
+}

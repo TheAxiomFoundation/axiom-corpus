@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-nc",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/regulation/2026-11-24-ui-benefits-regulation-nc.json", "sha256": "6129317ae0e020d13327facf6820e98a70ab69b169f7013c7044de944d51a75c", "size": 341},
+    {"path": "data/corpus/inventory/us-nc/regulation/2026-11-24-ui-benefits-regulation-nc.json", "sha256": "3b95b8a030e49b285e8efd8670d1d50cdffed11192113af120efac94a5de37fe", "size": 55709},
+    {"path": "data/corpus/provisions/us-nc/regulation/2026-11-24-ui-benefits-regulation-nc.jsonl", "sha256": "352eab797d19168e8c41039f9e5113a4dd3fb7ea1016b4be8afd6468c58289c6", "size": 120655},
+    {"path": "data/corpus/sources/us-nc/regulation/2026-11-24-ui-benefits-regulation-nc/official-documents/us-nc-regulation-04-ncac-24b.pdf", "sha256": "23b1e696c0649d404a8d19c827927dd9261be23465ee8658c61fed7bd5ef7961", "size": 196605}
+  ]
+}

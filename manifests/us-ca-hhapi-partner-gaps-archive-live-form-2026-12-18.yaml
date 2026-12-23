@@ -1,0 +1,22 @@
+# Household-API partner demand gaps: live official copies of documents the queue cites through the Wayback Machine (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-archive-live
+documents:
+- source_id: us-ca-form-ftb-misc-1034
+  jurisdiction: us-ca
+  document_class: form
+  title: FTB Publication 1034, Disaster Loss - How to Claim a State Tax Deduction (2025)
+  source_url: https://www.ftb.ca.gov/forms/misc/1034.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-01-01'
+  citation_path: us-ca/form/ftb/misc/1034
+  metadata:
+    primary_source: true
+    source_authority: California Franchise Tax Board
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api); cited there as a Wayback Machine copy
+    bundle_addresses:
+    - https://web.archive.org/web/2025/https://www.ftb.ca.gov/forms/misc/1034.pdf
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

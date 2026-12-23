@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/rulemaking/2026-12-18-hhapi-allstates.json",
+      "sha256": "c9131bf80545eb4cf1db52e8d3469072c3737c3335dc5fc606112d81ff4e0613"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/rulemaking/2026-12-18-hhapi-allstates.json",
+      "sha256": "7751e597e13e635595bc103c3767828f70b6345c6737b1cbc05d22e5e94c86e7"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/rulemaking/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "771628fd3e7c991cde96f5e2929eb04a14f02ccc2ddec9c996c6f194206dbdde"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/rulemaking/2026-12-18-hhapi-allstates/official-documents/us-vt-rulemaking-dcf-b17-26.pdf",
+      "sha256": "8c7441f270fee523da030dd56316aef60edcf45ef96c1d3253d4628477f3c539"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-vt-hhapi-allstates-rulemaking-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 12,
+    "missing_count": 0,
+    "provision_count": 12,
+    "source_count": 12
+  },
+  "document_class": "rulemaking",
+  "generated_at": "2026-12-18T19:34:07.842122+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "SC8Fu2KZBJpx30TAD6XUel6s43AaSU+I7KXj1ZjG0ufpFc2Jt4a6CoAMICeRywbVETrntA+w/ZDkifuNZ/roAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

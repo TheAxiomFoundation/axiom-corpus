@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ca",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-ca",
+  "files": [
+    {"path": "data/corpus/coverage/us-ca/statute/2026-12-20-ui-tier1-gaps-statute-ca.json", "sha256": "728b79afa50ffbb75da4eebdf2394a89a3579366e457aab8e796178095847cfe", "size": 343},
+    {"path": "data/corpus/inventory/us-ca/statute/2026-12-20-ui-tier1-gaps-statute-ca.json", "sha256": "7e743c359c39164bfa76f638058ddbaeae5149230073111a195bcb9afc1d7df5", "size": 2169101},
+    {"path": "data/corpus/provisions/us-ca/statute/2026-12-20-ui-tier1-gaps-statute-ca.jsonl", "sha256": "2ccc4048dc05496e86b5ba4e7ee4bcac39f15c40ccaf237a9118e3c4e5b0dfe0", "size": 8002465},
+    {"path": "data/corpus/sources/us-ca/statute/2026-12-20-ui-tier1-gaps-statute-ca/official-documents/us-ca-statute-session-laws-2002-statutes-volume-6.pdf", "sha256": "85091327047e2e775fff20445e3a47620a103f6938e840823bfb71130fb20316", "size": 9223605},
+    {"path": "data/corpus/sources/us-ca/statute/2026-12-20-ui-tier1-gaps-statute-ca/official-documents/us-ca-statute-session-laws-2007-ch-272.html", "sha256": "0c622aa23c3dd0a091737e5b528ab254b7d1327dc84ce1501278f9ca5cb8e661", "size": 55920}
+  ]
+}

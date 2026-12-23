@@ -1,0 +1,20 @@
+# Tier 1 documents of the core programs that the corpus did not hold (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs
+documents:
+- source_id: us-de-guidance-dmma-dhcp
+  jurisdiction: us-de
+  document_class: guidance
+  title: Delaware Healthy Children Program (DHCP), Division of Medicaid and Medical Assistance
+  source_url: https://dhss.delaware.gov/dmma/home/services/dhcp/
+  source_format: html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-de/guidance/dmma/dhcp
+  metadata:
+    primary_source: true
+    source_authority: Delaware Health and Social Services, Division of Medicaid and Medical Assistance
+    source_family: tier1-core-programs
+    discovered_via: CHIP program bundle; current official edition of the DHCP flyer that PolicyEngine-US cites (the flyer address is now an empty attachment page)
+    cited_archive_originals:
+    - https://dhss.delaware.gov/dmma/dhcpflyer/
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md

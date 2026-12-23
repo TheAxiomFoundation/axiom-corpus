@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-tx",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/regulation/2026-11-24-ui-benefits-regulation-tx.json", "sha256": "36bab50c8275688dc79e86b7448ec552083ea9883afbc3d6b3e70ca633f8ff68", "size": 341},
+    {"path": "data/corpus/inventory/us-tx/regulation/2026-11-24-ui-benefits-regulation-tx.json", "sha256": "dd408ab570dbb1a488bf0a2e420825c6250645d706ef63d761efb8265670127d", "size": 106532},
+    {"path": "data/corpus/provisions/us-tx/regulation/2026-11-24-ui-benefits-regulation-tx.jsonl", "sha256": "9d9351d863b7013667ebbf4800144ff30f680e78f96806ab1a2030dfffe7fffc", "size": 342203},
+    {"path": "data/corpus/sources/us-tx/regulation/2026-11-24-ui-benefits-regulation-tx/official-documents/us-tx-regulation-twc-rules-chapter-815.pdf", "sha256": "0b8aace4efc465d1f89a49c466b07211fa0e878e32934e45683fa5bb3b7d3712", "size": 1151530}
+  ]
+}

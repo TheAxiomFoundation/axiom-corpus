@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-la",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-la/guidance/2026-12-18-hhapi-allstates.json", "sha256": "02a45b26e09b7dd44c0322480c7c8cd5d0febc7aae917fce46f5c67e1769e95f", "size": 329},
+    {"path": "data/corpus/inventory/us-la/guidance/2026-12-18-hhapi-allstates.json", "sha256": "857caf2ecb1b14f8069f1234b42097c279ff76f9075a3df0cb339e0956cd853e", "size": 114500},
+    {"path": "data/corpus/provisions/us-la/guidance/2026-12-18-hhapi-allstates.jsonl", "sha256": "cb9c0140061b1b5368a9d6789358e2f9e5d9926a929dda4bdc24023c08b5f40c", "size": 180895},
+    {"path": "data/corpus/sources/us-la/guidance/2026-12-18-hhapi-allstates/official-documents/us-la-guidance-ldoe-7.28.26-sfs-26-27-sy-online-application-training-powerpoint.pdf", "sha256": "e12fa6ae5de60f31c44b9d03ae72e1ffe79515331f5b56043bf127459f4e995d", "size": 13994645}
+  ]
+}

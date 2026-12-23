@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-dc/guidance/2026-12-20-ui-tier1-gaps-guidance-dc.json",
+      "sha256": "10013bd65c3db7ab909ceefa6d8611341aea7ab4ce84db946f47e6cc887ccaa9"
+    },
+    {
+      "path": "data/corpus/inventory/us-dc/guidance/2026-12-20-ui-tier1-gaps-guidance-dc.json",
+      "sha256": "28fdec138575e9a23e276607d9efe4ff56d66ffeff2cbf5d30513768fe9fa0dd"
+    },
+    {
+      "path": "data/corpus/provisions/us-dc/guidance/2026-12-20-ui-tier1-gaps-guidance-dc.jsonl",
+      "sha256": "4264f5302b459a69eee61dd4db8142d8c24073a88adddcd520e98231202ca0ef"
+    },
+    {
+      "path": "data/corpus/sources/us-dc/guidance/2026-12-20-ui-tier1-gaps-guidance-dc/official-documents/us-dc-guidance-does-mwba-faqs-effective-1-7-18-final-v2.pdf",
+      "sha256": "56fcdc9a7dd9af90c62054b47779bdbebd519d06632ccfae001311ee32dca2a3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:53:43.596282+00:00",
+  "jurisdiction": "us-dc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HJW+5B5Jd/mHHGWrWQBOi8G3T8cMbG9W4d+t7smjeAvcZ/e8RS0gB36vUAdemen/AiiNveopr66QRtRaXO2HCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-dc"
+}

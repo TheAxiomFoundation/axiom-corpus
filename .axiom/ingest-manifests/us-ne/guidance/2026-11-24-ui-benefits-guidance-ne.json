@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne.json",
+      "sha256": "ee39ce9e57b4d9c72eff6af48846b02fbb05fd942a45de6905e7539e73d6c3b3"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne.json",
+      "sha256": "f60b5d2a4802e9aee138c815f4ff133e46f26f1cd1d41a1df66ac7dbd5aee9c9"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne.jsonl",
+      "sha256": "8ba8df9caa7ce7510a4ba1e6f2e12729d163cde46364570fe5d0c8ce4a6374d8"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne/official-documents/us-ne-guidance-ndol-ui-benefits-benefit-amounts.html",
+      "sha256": "70187fdee422d794c0b790d5387b71a43455a6b5fb34f1be8c8f2f95941ddbbe"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-11-24-ui-benefits-guidance-ne/official-documents/us-ne-guidance-ndol-ui-benefits-ui-handbook.html",
+      "sha256": "15593092049a45990b568d46d3827f3ca74193a854d08c6d47cada24c8dd2ebe"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 4,
+    "missing_count": 0,
+    "provision_count": 4,
+    "source_count": 4
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:19:05.513749+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "k6hLeGyUI/6J9+hu5aKcs4HcLqc4mrX6FE8UsU7+zHagC+M++MrYJtyEjnSKkEZyUBPJg3pFd6PUSzjuHy4xDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-guidance-ne"
+}

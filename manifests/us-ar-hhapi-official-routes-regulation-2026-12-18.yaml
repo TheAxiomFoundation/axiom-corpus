@@ -1,0 +1,23 @@
+# Household-API partner demand gaps: official free copies that replace secondary or blocked copies on the outreach list. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-official-routes
+documents:
+- source_id: us-ar-regulation-register-016.20.10-001
+  jurisdiction: us-ar
+  document_class: regulation
+  title: 'Arkansas Register: 016.20.10-001 Medicare Savings Programs (DHS Division of Medical Services, February 2010)'
+  source_url: https://www.sos.arkansas.gov/uploads/rulesRegs/Arkansas%20Register/2010/Feb10Reg/016.20.10-001.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ar/regulation/register/016.20.10-001
+  metadata:
+    primary_source: true
+    source_authority: Arkansas Secretary of State
+    source_family: hhapi-partner-gaps
+    discovered_via: official replacement for a secondary or blocked copy on the household-API outreach list
+    cited_url: https://law.cornell.edu/regulations/arkansas/016-20-10-ark-code-r-001
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+  extraction:
+    page_citation_prefix: page

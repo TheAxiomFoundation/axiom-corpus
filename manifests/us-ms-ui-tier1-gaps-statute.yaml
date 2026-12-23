@@ -1,0 +1,47 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-statute-ms
+documents:
+- source_id: us-ms-statute-session-laws-1998-hb-771
+  jurisdiction: us-ms
+  document_class: statute
+  title: 1998 Miss. Laws, House Bill 771 (as sent to Governor)
+  source_url: https://billstatus.lbo.ms.gov/documents/ZG9jdW1lbnRzLzE5OTgvSEIvMDcwMC0wNzk5L0hCMDc3MVNHLmh0bQ
+  source_as_of: '2026-12-20'
+  expression_date: '1998-01-01'
+  citation_path: us-ms/statute/session-laws/1998/hb-771
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ms-statute-session-laws-2001-hb-700
+  jurisdiction: us-ms
+  document_class: statute
+  title: 2001 Miss. Laws, House Bill 700 (as sent to Governor)
+  source_url: https://billstatus.ls.state.ms.us/documents/2001/pdf/HB/0700-0799/HB0700SG.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2001-01-01'
+  citation_path: us-ms/statute/session-laws/2001/hb-700
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ms-statute-session-laws-2021-sb-2124
+  jurisdiction: us-ms
+  document_class: statute
+  title: 2021 Miss. Laws, Senate Bill 2124 (as sent to Governor)
+  source_url: https://billstatus.ls.state.ms.us/documents/2021/html/SB/2100-2199/SB2124SG.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2021-01-01'
+  citation_path: us-ms/statute/session-laws/2021/sb-2124
+  metadata:
+    primary_source: true
+    source_authority: official publisher of the session laws
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

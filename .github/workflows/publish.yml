@@ -102,6 +102,8 @@ jobs:
 
       - name: Validate, sign, and register the named release (activation is separate)
         if: steps.selectors.outputs.publish == 'true'
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: |
           # Publication stages content-addressed R2 artifacts + versioned Supabase
           # rows and signs the release object. It does NOT move serving: activation

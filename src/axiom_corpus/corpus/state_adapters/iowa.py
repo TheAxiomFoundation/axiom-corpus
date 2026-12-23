@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
 from datetime import date
+from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from threading import Lock
@@ -20,6 +21,7 @@ from bs4 import BeautifulSoup
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -52,6 +54,61 @@ _SECTION_WORD_REFERENCE_RE = re.compile(
 _SECTION_SYMBOL_REFERENCE_RE = re.compile(
     rf"\u00a7+\s*(?P<ref>{_SECTION_NUMBER_RE.pattern})",
     re.I,
+)
+
+# Captions of sections that have no text of their own.
+_NO_TEXT_RE = re.compile(r"\b(?:repealed|reserved|transferred|omitted|renumbered|expired)\b", re.I)
+# In a caption the word is a status at the end of a statement, or with an act, a target or a
+# date after it. "Assessment of omitted property." and "Reserved name." are names.
+_NO_TEXT_CAPTION_RE = re.compile(
+    _NO_TEXT_RE.pattern + r"(?=(?:\s+and\s+\w+ed\b)?(?:[\s\])]*(?:$|[.;:(\u2013\u2014])"
+    r"|,?\s+(?:by|to|as|eff|effective|for\s+future)\b"
+    r"|,?\s+(?:(?:on|in)\s+)?(?:\d{4}\b"
+    r"|(?:jan|feb|mar|apr|may|june?|july?|aug|sept?|oct|nov|dec)[a-z]*\.?\s+\d)))",
+    re.I,
+)
+
+# The section numbers a heading opens with, such as "422.1", "422.1 through 422.3" or
+# "§422.1, §422.2, and §422.4". Lines are joined with one blank or line break first.
+_HEADING_NUMBER_PATTERN = r"\d{1,6}[A-Z]{0,2}(?:\.\d{1,6}[A-Z]{0,2})+(?![\w(]|\.\w)"
+_HEADING_NUMBER_RE = re.compile(_HEADING_NUMBER_PATTERN, re.I)
+_HEADING_RANGE_RE = re.compile(r"[-\u2010-\u2015]|\b(?:to|through|thru)\b", re.I)
+_HEADING_LIST_RE = re.compile(
+    rf"(?:\u00a7\s?){{0,2}}{_HEADING_NUMBER_PATTERN}"
+    r"(?:(?:\s?[,;](?:\s?(?:(?:and|or)\b|&))?|\s?[-\u2010-\u2015&]|\s(?:and|or|to|through|thru)\b)"
+    rf"\s?(?:\u00a7\s?){{0,2}}{_HEADING_NUMBER_PATTERN})*",
+    re.I,
+)
+# What follows a list that goes on in a form the pattern above can't read, as in "422.1 and 3".
+_HEADING_LIST_GOES_ON_RE = re.compile(
+    r"\s?(?:(?:[,;]\s?)?(?:and|or|through|thru|et)\b|&"
+    r"|(?:[-\u2010-\u2015,;/]|to\b)\s?(?:\u00a7|\.?\d|(?-i:[A-Z])\b|$))",
+    re.I,
+)
+# Iowa's running heads: "INCOME TAXES, §422.2" and, on left-hand pages, "§422.2, INCOME TAXES".
+_RUNNING_HEAD_RE = re.compile(
+    rf"\u00a7(?P<left>{_HEADING_NUMBER_PATTERN}), (?!(?:and |or |& ?)?\u00a7?\s?\d).+"
+    rf"|(?!\u00a7?\s?{_HEADING_NUMBER_PATTERN}).+,\s*\u00a7(?P<right>{_HEADING_NUMBER_PATTERN})",
+)
+_RUNNING_FOOTER_RE = re.compile(
+    rf"Iowa Code (?P<year>\d{{4}}), Section (?P<section>{_HEADING_NUMBER_PATTERN})"
+    r"(?P<sheet> \(\d+, \d+\))?"
+)
+
+# A page is a notice of the server or the site if it has no words but these and numbers,
+# and at least one word of the first group.
+_NOTICE_KEY_RE = re.compile(
+    r"denied|error|forbidden|found|gateway|maintenance|offline|outage|overloaded|timeout"
+    r"|unavailable"
+)
+_NOTICE_WORD_RE = re.compile(
+    _NOTICE_KEY_RE.pattern + r"|\d+|a|access|again|am|an|and|are|at|back|bad|be|been|but|by|can"
+    r"|cannot|capacity|complete|could|currently|directory|down|downtime|due|during|encountered"
+    r"|file|for|from|has|have|http|inconvenience|internal|is|it|later|may|minutes|moment|not|of"
+    r"|on|or|our|page|performing|please|pm|problems?|request|requested|resource|scheduled"
+    r"|server|service|shortly|site|soon|sorry|system|t|temporar(?:il)?y|the|this|to|too|try"
+    r"|unable|undergoing|under|until|url|was|we|website|web|while|will|with|your?"
+    r"|(?:mon|tues|wednes|thurs|fri|satur|sun)day"
 )
 
 
@@ -186,6 +243,11 @@ class _IowaFetcher:
         self._last_request_at = 0.0
         self._request_lock = Lock()
 
+    def discard(self, page: _IowaSource) -> None:
+        """Drop a page that became a gap from the download cache, so the next run fetches it again."""
+        if self.source_dir is None and self.download_dir is not None:
+            (self.download_dir / page.relative_path).unlink(missing_ok=True)
+
     def fetch_title_index(self) -> _IowaSource:
         relative_path = f"{IOWA_TITLE_INDEX_SOURCE_FORMAT}/{self.source_year}.html"
         source_url = f"{self.base_url}/law/iowaCode?{urlencode({'year': self.source_year})}"
@@ -311,10 +373,12 @@ def extract_iowa_code(
     records: list[ProvisionRecord] = []
     errors: list[str] = []
     seen: set[str] = set()
+    listing_counts: dict[str, int] = {}
     title_count = 0
     container_count = 0
     section_count = 0
     remaining_sections = limit
+    attempts = SectionAttempts[tuple[IowaSectionListing, _IowaSource | None, _RecordedSource]](limit)
 
     title_index = fetcher.fetch_title_index()
     title_index_path, title_index_recorded = _record_source(
@@ -367,11 +431,13 @@ def extract_iowa_code(
             jurisdiction,
             run_id,
             chapter_index,
+            listing_counts=listing_counts,
         )
         source_paths.append(chapter_index_path)
         chapters = parse_iowa_chapter_index(chapter_index.data, title=title, base_url=base_url)
         if not chapters and not _lists_reserved_chapter(chapter_index.data):
             errors.append(f"title {title.roman}: no chapters listed in chapter index")
+            fetcher.discard(chapter_index)
             _append_inventory_gap(
                 items,
                 seen,
@@ -439,6 +505,7 @@ def extract_iowa_code(
                 jurisdiction,
                 run_id,
                 section_index,
+                listing_counts=listing_counts,
             )
             source_paths.append(section_index_path)
             sections = parse_iowa_section_index(
@@ -448,6 +515,7 @@ def extract_iowa_code(
             )
             if not sections:
                 errors.append(f"chapter {chapter.chapter}: no sections listed in section index")
+                fetcher.discard(section_index)
                 _append_inventory_gap(
                     items,
                     seen,
@@ -486,24 +554,25 @@ def extract_iowa_code(
 
             selected_sections: list[IowaSectionListing] = []
             for section in sections:
-                if (
-                    remaining_sections is not None
-                    and len(selected_sections) >= remaining_sections
-                ):
-                    break
                 if section.citation_path in seen:
                     errors.append(f"duplicate citation path: {section.citation_path}")
                     continue
                 selected_sections.append(section)
-            for result in _fetch_iowa_section_pdf_results(
-                fetcher,
+            for result in attempts.fetch_batches(
                 selected_sections,
-                source_year=source_year,
-                workers=workers,
+                partial(_fetch_iowa_section_pdf_results, fetcher, source_year=source_year, workers=workers),
             ):
                 section = result.section
                 if result.error is not None:
                     errors.append(f"section {section.section}: {result.error}")
+                    if result.source is not None:
+                        fetcher.discard(result.source)
+                    attempts.defer_gap(
+                        section.citation_path, (section, result.source, section_index_recorded)
+                    )
+                    continue
+                if section.citation_path in seen:
+                    errors.append(f"duplicate citation path: {section.citation_path}")
                     continue
                 assert result.source is not None
                 assert result.parsed_text is not None
@@ -517,6 +586,7 @@ def extract_iowa_code(
                 parsed_text = result.parsed_text
 
                 seen.add(section.citation_path)
+                attempts.record_success(section.citation_path)
                 section_count += 1
                 metadata: dict[str, Any] = {
                     "kind": "section",
@@ -566,6 +636,12 @@ def extract_iowa_code(
                 )
                 if remaining_sections is not None:
                     remaining_sections -= 1
+
+    for section, unreadable, gap_source in attempts.pending.values():
+        if unreadable is not None:
+            gap_path, gap_source = _record_source(store, jurisdiction, run_id, unreadable)
+            source_paths.append(gap_path)
+        _append_section_gap(items, seen, section, gap_source)
 
     if not records:
         raise ValueError("no Iowa provisions extracted")
@@ -636,15 +712,18 @@ def _fetch_one_iowa_section_pdf(
 ) -> _IowaSectionFetchResult:
     try:
         source = fetcher.fetch_section_pdf(section)
+    except (requests.RequestException, OSError, ValueError) as exc:
+        return _IowaSectionFetchResult(section=section, error=exc)
+    try:
         parsed_text = parse_iowa_section_pdf(
             source.data,
             section=section.section,
             heading=section.heading,
             source_year=source_year,
         )
-        return _IowaSectionFetchResult(section=section, source=source, parsed_text=parsed_text)
-    except (requests.RequestException, OSError, ValueError) as exc:
-        return _IowaSectionFetchResult(section=section, error=exc)
+    except ValueError as exc:
+        return _IowaSectionFetchResult(section=section, source=source, error=exc)
+    return _IowaSectionFetchResult(section=section, source=source, parsed_text=parsed_text)
 
 
 def parse_iowa_title_index(
@@ -793,10 +872,25 @@ def parse_iowa_section_pdf(
     source_year: int = IOWA_CODE_DEFAULT_YEAR,
 ) -> IowaParsedSectionText:
     """Extract section body text and official notes from one Iowa section PDF."""
-    lines = _pdf_text_lines(data, section=section, source_year=source_year)
-    content_lines = _drop_section_heading(lines, section=section)
+    lines = _pdf_text_lines(data, section=section, heading=heading, source_year=source_year)
+    lines = _read_joint_caption_as_own(lines, section=section, heading=heading)
+    caption, content_lines = _drop_section_heading(lines, section=section, heading=heading)
     body_lines, note_lines = _split_body_and_notes(content_lines)
     body = _join_statute_lines(body_lines)
+    printed = " ".join([caption, *body_lines]).strip()
+    words = _words_beyond_caption(printed, heading)
+    is_notice = any(map(_NOTICE_KEY_RE.fullmatch, words)) and all(
+        map(_NOTICE_WORD_RE.fullmatch, words)
+    )
+    if is_notice or not words:
+        # The index caption can't explain a notice that stands in for the section's own page.
+        if (is_notice and not caption) or not _explains_missing_text(heading, note_lines):
+            raise ValueError(f"Iowa PDF has no statute text for section {section}")
+        body = None
+    elif heading and body is None and not _NO_TEXT_CAPTION_RE.search(heading):
+        # The caption line is all the page has, but it is not the index caption,
+        # so it can hold the text itself.
+        body = printed
     notes = _join_note_lines(note_lines)
     source_history, source_notes = _split_history_notes(notes)
     reference_text = "\n".join(line for line in [body, *source_notes] if line)
@@ -811,44 +905,181 @@ def parse_iowa_section_pdf(
     )
 
 
-def _pdf_text_lines(data: bytes, *, section: str, source_year: int) -> list[str]:
+def _words(text: str) -> str:
+    return re.sub(r"\W+", "", text).casefold()
+
+
+def _words_beyond_caption(printed: str, heading: str | None) -> list[str]:
+    """The words a page prints besides section numbers and the index caption."""
+    text = printed.casefold()
+    if numbers := _HEADING_LIST_RE.match(text):
+        text = text[numbers.end() :]
+    # The index and the page can use other dashes and quotation marks.
+    if caption := re.match(r"\W*" + r"\W*".join(_words(heading or "")), text):
+        text = text[caption.end() :]
+    return re.findall(r"\w+", text)
+
+
+def _explains_missing_text(heading: str | None, note_lines: list[str]) -> bool:
+    """Whether the caption or a note accounts for a section without statute text."""
+    if _NO_TEXT_CAPTION_RE.search(heading or ""):
+        return True
+    if any(_NO_TEXT_RE.match(line) for line in note_lines):
+        return True
+    # The note splitter also takes bracketed text that is not a history note.
+    return bool(note_lines and re.match(r"\[(?![A-Z]{0,2}\d)", note_lines[0]))
+
+
+def _heading_list_covers(numbers: str, section: str) -> bool:
+    """Whether a heading's list names a section or has a range that holds it."""
+    wanted = _section_key(section)
+    previous: tuple[tuple[int, int, str], ...] = ()
+    end = 0
+    for match in _HEADING_NUMBER_RE.finditer(numbers):
+        key = _section_key(match[0])
+        if key == wanted:
+            return True
+        in_range = previous and previous < wanted < key
+        if in_range and _HEADING_RANGE_RE.search(numbers, end, match.start()):
+            return True
+        previous, end = key, match.end()
+    return False
+
+
+def _section_key(section: str) -> tuple[tuple[int, int, str], ...]:
+    """Order numbers as the Code does: 422.9, 422.11, 422.11A, 422.12."""
+    parts = re.findall(r"(\d+)([A-Z]*)", section.upper())
+    return tuple((int(digits), len(letters), letters) for digits, letters in parts)
+
+
+def _check_iowa_pdf_heading(page: fitz.Page, *, section: str, heading: str | None) -> set[str]:
+    """Reject the file of other sections. Return the sections its running text names."""
+    rows = []
+    for block in page.get_text("dict", flags=fitz.TEXTFLAGS_TEXT)["blocks"]:
+        for line in block.get("lines", ()):
+            spans = line["spans"]
+            text = _clean_text("".join(span["text"] for span in spans))
+            if text:
+                rows.append((text, spans[0]["origin"][1], spans[0]["flags"] & fitz.TEXT_FONT_BOLD))
+
+    # Iowa prints a page number and a smaller running head above the caption.
+    file_sections: set[str] = set()
+    if rows and (footer := _RUNNING_FOOTER_RE.fullmatch(rows[-1][0])) and footer["sheet"]:
+        file_sections.add(footer["section"])
+    first = None
+    for index, (text, y, _) in enumerate(rows):
+        if y >= page.rect.height / 4:
+            break
+        if running := _RUNNING_HEAD_RE.fullmatch(text):
+            file_sections.add(running["left"] or running["right"])
+        elif not text.isdigit():
+            first = index
+            break
+    # A file whose own running head or footer names the listed section is that
+    # section's file, whatever its first line says.
+    if first is None or section.upper() in file_sections:
+        return file_sections
+
+    # A joint caption can wrap inside its list, so read on over the lines below.
+    printed = " ".join(text for text, _, _ in rows[first:])
+    numbers = _HEADING_LIST_RE.match(printed)
+    if numbers is None or _heading_list_covers(numbers[0], section):
+        return file_sections
+    label = printed[numbers.end() :]
+    if _HEADING_LIST_GOES_ON_RE.match(label):
+        return file_sections
+    # In a uniform-font rendition require corroboration. Never search for
+    # citations in the body or infer a section from a wrapped sentence.
+    if (
+        rows[first][2]
+        or printed.startswith("§")
+        or file_sections.intersection(_HEADING_NUMBER_RE.findall(numbers[0].upper()))
+        or (heading and label.lstrip(" .:-\u2013\u2014").startswith(heading))
+    ):
+        raise ValueError(f"Iowa PDF heading identifies section {numbers[0]}")
+    return file_sections
+
+
+def _pdf_text_lines(
+    data: bytes, *, section: str, heading: str | None, source_year: int
+) -> list[str]:
+    # PyMuPDF reads an HTML page (a maintenance or error page served in place
+    # of the PDF) as text, so require the PDF header the file format puts in
+    # its first 1024 bytes.
+    if b"%PDF-" not in data[:1024]:
+        raise ValueError("invalid Iowa section PDF: no PDF header")
     try:
         document = fitz.open(stream=data, filetype="pdf")
     except Exception as exc:  # pragma: no cover - PyMuPDF exception classes vary.
         raise ValueError(f"invalid Iowa section PDF: {exc}") from exc
     lines: list[str] = []
-    for page in document:
-        for raw_line in page.get_text("text").splitlines():
-            line = _clean_text(raw_line)
-            if not line:
-                continue
-            if _is_iowa_pdf_running_text(line, section=section, source_year=source_year):
-                continue
-            lines.append(line)
+    with document:
+        # A download that stopped early can open as a PDF without pages.
+        if not len(document):
+            raise ValueError("invalid Iowa section PDF: no pages")
+        file_sections = _check_iowa_pdf_heading(document[0], section=section, heading=heading)
+        file_sections |= {section, section.upper()}
+        for page in document:
+            for raw_line in page.get_text("text").splitlines():
+                line = _clean_text(raw_line)
+                if not line:
+                    continue
+                if _is_iowa_pdf_running_text(line, file_sections, source_year=source_year):
+                    continue
+                lines.append(line)
     return lines
 
 
-def _is_iowa_pdf_running_text(line: str, *, section: str, source_year: int) -> bool:
+def _is_iowa_pdf_running_text(line: str, sections: set[str], *, source_year: int) -> bool:
     if line.isdigit():
         return True
     if re.match(r"^[A-Z][a-z]{2}\s+[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}$", line):
         return True
-    if re.fullmatch(rf"Iowa Code {source_year}, Section {re.escape(section)}.*", line):
-        return True
-    if re.fullmatch(rf"\u00a7{re.escape(section)}, .+", line):
-        return True
-    return bool(re.fullmatch(rf".+,\s*\u00a7{re.escape(section)}", line))
+    if footer := _RUNNING_FOOTER_RE.fullmatch(line):
+        is_own_edition = bool(footer["sheet"]) or int(footer["year"]) == source_year
+        return is_own_edition and footer["section"] in sections
+    running = _RUNNING_HEAD_RE.fullmatch(line)
+    return running is not None and (running["left"] or running["right"]) in sections
 
 
-def _drop_section_heading(lines: list[str], *, section: str) -> list[str]:
+def _read_joint_caption_as_own(lines: list[str], *, section: str, heading: str | None) -> list[str]:
+    """Print a joint caption, which can wrap inside its list, as the listed section's own.
+
+    Only the index caption after the list shows that the line is a caption. Without it
+    the line can be statute text that starts with section numbers.
+    """
+    text = "\n".join(lines)
+    numbers = _HEADING_LIST_RE.match(text)
+    if (
+        not heading
+        or numbers is None
+        or len(_HEADING_NUMBER_RE.findall(numbers[0])) < 2
+        or not _heading_list_covers(numbers[0], section)
+    ):
+        return lines
+    caption, *others = text[numbers.end() :].lstrip("\n .:").split("\n")
+    wrapped = bool(_words(caption)) and _words(heading).startswith(_words(caption))
+    if not wrapped and not caption.startswith(f"{heading} "):
+        return lines
+    return [f"{section} {caption}", *others]
+
+
+def _drop_section_heading(
+    lines: list[str], *, section: str, heading: str | None
+) -> tuple[str, list[str]]:
+    """Return the caption printed after the section number, and the other lines."""
+    caption = ""
     remaining: list[str] = []
-    dropped = False
     for line in lines:
-        if not dropped and re.match(rf"^{re.escape(section)}\s+\S+", line):
-            dropped = True
+        if not caption and (match := re.match(rf"^{re.escape(section)}\s+(\S.*)", line)):
+            caption = match[1]
+            # Keep statute text printed on the caption's own line.
+            if heading and caption.startswith(f"{heading} "):
+                remaining.append(caption.removeprefix(f"{heading} "))
+                caption = heading
             continue
         remaining.append(line)
-    return remaining
+    return caption, remaining
 
 
 def _split_body_and_notes(lines: list[str]) -> tuple[list[str], list[str]]:
@@ -965,6 +1196,39 @@ def _section_status(
     return None
 
 
+def _append_section_gap(
+    items: list[SourceInventoryItem],
+    seen: set[str],
+    section: IowaSectionListing,
+    source: _RecordedSource,
+) -> None:
+    """Record a listed section whose PDF yielded no provision.
+
+    The inventory item has no matching provision, so coverage lists it in
+    ``missing_from_provisions``. ``source`` is the page that shows the section
+    is expected: the chapter section index, or the section's own unusable PDF.
+    """
+    if section.citation_path in seen:
+        return
+    seen.add(section.citation_path)
+    items.append(
+        SourceInventoryItem(
+            citation_path=section.citation_path,
+            source_url=source.source_url,
+            source_path=source.source_path,
+            source_format=source.source_format,
+            sha256=source.sha256,
+            metadata={
+                "kind": "section",
+                "title": section.title_roman,
+                "chapter": section.chapter,
+                "section": section.section,
+                "target_source_url": section.pdf_url,
+            },
+        )
+    )
+
+
 def _append_record(
     items: list[SourceInventoryItem],
     records: list[ProvisionRecord],
@@ -1066,12 +1330,22 @@ def _record_source(
     jurisdiction: str,
     run_id: str,
     source: _IowaSource,
+    *,
+    listing_counts: dict[str, int] | None = None,
 ) -> tuple[Path, _RecordedSource]:
+    # Repeated parents can list different children. Keep the exact response
+    # each record or pending gap cites, including when a later fetch succeeds.
+    relative = source.relative_path
+    if listing_counts is not None:
+        count = listing_counts.get(relative, 0) + 1
+        listing_counts[relative] = count
+        if count > 1:
+            relative = f"listing-{count}/{relative}"
     path = store.source_path(
         jurisdiction,
         DocumentClass.STATUTE,
         run_id,
-        source.relative_path,
+        relative,
     )
     sha = store.write_bytes(path, source.data)
     return path, _RecordedSource(

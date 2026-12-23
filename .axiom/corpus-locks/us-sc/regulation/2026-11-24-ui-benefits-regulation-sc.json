@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sc",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-sc",
+  "files": [
+    {"path": "data/corpus/coverage/us-sc/regulation/2026-11-24-ui-benefits-regulation-sc.json", "sha256": "5c00f991cf9688980604788d4cc4edc24533d990e2abc942df45055c6f3fbe2e", "size": 341},
+    {"path": "data/corpus/inventory/us-sc/regulation/2026-11-24-ui-benefits-regulation-sc.json", "sha256": "9fd4f789dfd501e0f78ad21e4a52817c4b4d5e291b0a02440070c941cf8a3409", "size": 34885},
+    {"path": "data/corpus/provisions/us-sc/regulation/2026-11-24-ui-benefits-regulation-sc.jsonl", "sha256": "4007a9f68c4ab5fd80c2cdfa46de2f492edc2da3e2909aa142f6e80e4971afae", "size": 176786},
+    {"path": "data/corpus/sources/us-sc/regulation/2026-11-24-ui-benefits-regulation-sc/official-documents/us-sc-regulation-code-regs-chapter-47.pdf", "sha256": "997a936b1bc40710e0eb60d4822f9892623c2bb22fa6b74eb9316d20d9366e55", "size": 117492}
+  ]
+}

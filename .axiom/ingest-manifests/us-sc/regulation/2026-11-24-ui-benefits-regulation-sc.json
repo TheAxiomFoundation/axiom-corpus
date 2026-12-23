@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/regulation/2026-11-24-ui-benefits-regulation-sc.json",
+      "sha256": "5c00f991cf9688980604788d4cc4edc24533d990e2abc942df45055c6f3fbe2e"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/regulation/2026-11-24-ui-benefits-regulation-sc.json",
+      "sha256": "9fd4f789dfd501e0f78ad21e4a52817c4b4d5e291b0a02440070c941cf8a3409"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/regulation/2026-11-24-ui-benefits-regulation-sc.jsonl",
+      "sha256": "4007a9f68c4ab5fd80c2cdfa46de2f492edc2da3e2909aa142f6e80e4971afae"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/regulation/2026-11-24-ui-benefits-regulation-sc/official-documents/us-sc-regulation-code-regs-chapter-47.pdf",
+      "sha256": "997a936b1bc40710e0eb60d4822f9892623c2bb22fa6b74eb9316d20d9366e55"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 33,
+    "missing_count": 0,
+    "provision_count": 33,
+    "source_count": 33
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:19:28.693461+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "1TS1c8bKaFtjuHoMj1vDecS3XdZraE73xHy/GS/ajCDjzm73xoy1WQ8nmhjb0a/Phoik6HFrLJnfQv9nIH6ICQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-sc"
+}

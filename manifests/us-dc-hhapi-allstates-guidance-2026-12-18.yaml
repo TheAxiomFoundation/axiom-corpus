@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-dc-guidance-dhcf-16-non-magi-spend-down-notice
+  jurisdiction: us-dc
+  document_class: guidance
+  title: 'DC Department of Health Care Finance: #16 Non MAGI Spend Down Notice.pdf'
+  source_url: https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/%2316%20Non%20MAGI%20Spend%20Down%20Notice.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-dc/guidance/dhcf/16-non-magi-spend-down-notice
+  metadata:
+    primary_source: true
+    source_authority: DC Department of Health Care Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-dc-guidance-dhcf-spend-down-fact-sheet
+  jurisdiction: us-dc
+  document_class: guidance
+  title: 'DC Department of Health Care Finance: Spend_Down_Fact_Sheet.pdf'
+  source_url: https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/service_content/attachments/Spend_Down_Fact_Sheet.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-dc/guidance/dhcf/spend-down-fact-sheet
+  metadata:
+    primary_source: true
+    source_authority: DC Department of Health Care Finance
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

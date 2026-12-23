@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-mt",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/guidance/2026-12-20-ui-tier1-gaps-guidance-mt.json", "sha256": "fed58d545617b71b07e8d9a7cb09b180f12edb1e17f58f72e06d6718696cb425", "size": 336},
+    {"path": "data/corpus/inventory/us-mt/guidance/2026-12-20-ui-tier1-gaps-guidance-mt.json", "sha256": "1df564b1b5e2b122ade6e02aa58ecc62c48e1ce68a469b4dc245f64f9c5e86fa", "size": 8813},
+    {"path": "data/corpus/provisions/us-mt/guidance/2026-12-20-ui-tier1-gaps-guidance-mt.jsonl", "sha256": "0816af7be01e9ee4c5309967ce32be9c1b46eaca1a2b8276a7fd5fcfd7c69b45", "size": 29590},
+    {"path": "data/corpus/sources/us-mt/guidance/2026-12-20-ui-tier1-gaps-guidance-mt/official-documents/us-mt-guidance-dli-employers.html", "sha256": "5b97592f579aef478b87abebf972ef84da222f24ce78de6f3fb445863a0a6c49", "size": 91486},
+    {"path": "data/corpus/sources/us-mt/guidance/2026-12-20-ui-tier1-gaps-guidance-mt/official-documents/us-mt-guidance-dli-rate-explanation.pdf", "sha256": "6427bed92fa4621e28de66bfc18c64061bbc5d82ecbedacad895d54398293f66", "size": 202665},
+    {"path": "data/corpus/sources/us-mt/guidance/2026-12-20-ui-tier1-gaps-guidance-mt/official-documents/us-mt-guidance-dli-rate-insert.pdf", "sha256": "da35682033adef2ce3fd92e00abcc35b79566c30dc5457cc8d57bfd72d543167", "size": 191683}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nv",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-nv",
+  "files": [
+    {"path": "data/corpus/coverage/us-nv/regulation/2026-11-24-ui-benefits-regulation-nv.json", "sha256": "9d4efb2fc6cc2bf0ace4e2b4a2388d6de3d2f32438c341030090511ceff80da7", "size": 338},
+    {"path": "data/corpus/inventory/us-nv/regulation/2026-11-24-ui-benefits-regulation-nv.json", "sha256": "8b3f81a7f0fb0c5f6907cb4c1e169bd80bab16e4ed9a3ae1eb947b9971f48f0a", "size": 1999},
+    {"path": "data/corpus/provisions/us-nv/regulation/2026-11-24-ui-benefits-regulation-nv.jsonl", "sha256": "27371cf82d38f7e1ed3452eaf3e7ab63dd9abc67322076202f3ccbe374f4f626", "size": 128559},
+    {"path": "data/corpus/sources/us-nv/regulation/2026-11-24-ui-benefits-regulation-nv/official-documents/us-nv-regulation-nac-612.html", "sha256": "3fa663a31c001aaf7704068851d86c176f9e4369b97bb569e9b44d1919618c7b", "size": 231938}
+  ]
+}

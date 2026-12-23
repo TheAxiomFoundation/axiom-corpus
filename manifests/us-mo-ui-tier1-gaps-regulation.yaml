@@ -1,0 +1,19 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-regulation-mo
+documents:
+- source_id: us-mo-regulation-8-csr-10-3
+  jurisdiction: us-mo
+  document_class: regulation
+  title: 8 CSR 10-3, Unemployment Insurance
+  source_url: https://www.sos.mo.gov/cmsimages/adrules/csr/current/8csr/8c10-3.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mo/regulation/8-csr/10-3
+  metadata:
+    primary_source: true
+    source_authority: Missouri Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page

@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-sc/statute/2026-12-20-ui-tier1-gaps-statute-sc.json",
+      "sha256": "88ffdf13530ddffebf0c6252b0a205adac03e024563190c98976d5910d90adf6"
+    },
+    {
+      "path": "data/corpus/inventory/us-sc/statute/2026-12-20-ui-tier1-gaps-statute-sc.json",
+      "sha256": "24329d86e2394be5e57b7510b20b93bb7a8d3f551400f0c783ab6909ad985dd9"
+    },
+    {
+      "path": "data/corpus/provisions/us-sc/statute/2026-12-20-ui-tier1-gaps-statute-sc.jsonl",
+      "sha256": "c682579a9127a5a0ff0c63439a27e70ead5ba49a11bca517afd5860bba55cd37"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-tier1-gaps-statute-sc/official-documents/us-sc-statute-session-laws-1983-act-62.html",
+      "sha256": "ede807d27c4646d66ea262ca91ce3c11834e4522ae0b09ef0296b5ed14719393"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-tier1-gaps-statute-sc/official-documents/us-sc-statute-session-laws-2010-advance-sheet-3.pdf",
+      "sha256": "486c7b6e6ebb68ab0475fc00a4dd29b2275244365b1b33f69c95e6e43137a5bd"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-tier1-gaps-statute-sc/official-documents/us-sc-statute-session-laws-2011-advance-sheet-1.pdf",
+      "sha256": "3bfdef1e26ca6e86d05aefd220577b5eb787eb47eb1bf11deb3da2a30df9a885"
+    },
+    {
+      "path": "data/corpus/sources/us-sc/statute/2026-12-20-ui-tier1-gaps-statute-sc/official-documents/us-sc-statute-session-laws-2022-act-229.html",
+      "sha256": "01e4f0dca1cd07e465bea1e1c07388d2e08c4f631ab1111bb7e07beb0cdf467f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1313,
+    "missing_count": 0,
+    "provision_count": 1313,
+    "source_count": 1313
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:56:57.546827+00:00",
+  "jurisdiction": "us-sc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "1kCa5OCMX76+MFrVw6UQ2QQzBCxXDp7qXvEU09Jj4yaMDecZdCOPyBrVZP2K3Ax8TW+9UWo0X0An5vso5UpGBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-statute-sc"
+}

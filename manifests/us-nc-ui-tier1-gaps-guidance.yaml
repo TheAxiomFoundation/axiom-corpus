@@ -1,0 +1,39 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-nc
+documents:
+- source_id: us-nc-guidance-des-tax-rate-information
+  jurisdiction: us-nc
+  document_class: guidance
+  title: North Carolina DES Tax Rate Information, taxable wage bases
+  source_url: https://www.des.nc.gov/employers/tax-rate-information
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-nc/guidance/des/tax-rate-information
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Division of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    html_content_selector: '#content'
+    html_keep_default_drop_selectors:
+    - header
+- source_id: us-nc-guidance-des-filing-your-unemployment-application
+  jurisdiction: us-nc
+  document_class: guidance
+  title: North Carolina DES Filing Your Unemployment Application
+  source_url: https://www.des.nc.gov/individuals/apply-unemployment/filing-your-unemployment-application
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-nc/guidance/des/filing-your-unemployment-application
+  metadata:
+    primary_source: true
+    source_authority: North Carolina Division of Employment Security
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    html_content_selector: '#content'
+    html_keep_default_drop_selectors:
+    - header

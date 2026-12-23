@@ -1,0 +1,34 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-ny-guidance-dtf-additional-child-and-earned-income-tax-payments
+  jurisdiction: us-ny
+  document_class: guidance
+  title: Additional New York State child and earned income tax payments
+  source_url: https://www.tax.ny.gov/pit/child-earned-payments.htm
+  download_url: https://web.archive.org/web/20240912133224id_/https://www.tax.ny.gov/pit/child-earned-payments.htm
+  source_format: html
+  source_as_of: '2024-09-12'
+  expression_date: '2024-09-12'
+  citation_path: us-ny/guidance/dtf/additional-child-and-earned-income-tax-payments
+  metadata:
+    primary_source: true
+    source_authority: New York State Department of Taxation and Finance
+    program: state income tax
+    document_subtype: web_page
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20240912133224/https://www.tax.ny.gov/pit/child-earned-payments.htm
+    archive_timestamp: '20240912133224'
+    archive_payload_sha1_base32: YBD7J6XZTMIC22IYRWNPSRV3RZOETQXQ
+    archive_payload_sha256: 46e14dffcd20cb52dddd6a788d685c72a7c2adab74dfad1db8110b8be700e43e
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      404 on 2026-10-06; the department''s site index (tax.ny.gov/help/siteindex.htm) lists no replacement page (one-time
+      2022 child and earned income credit payments)). download_url is the Internet Archive capture of the official document;
+      the stored payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.tax.ny.gov/pit/child-earned-payments.htm

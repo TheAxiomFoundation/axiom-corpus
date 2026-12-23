@@ -1,0 +1,33 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-mn-manual-dhs-combined-manual-cm-001818
+  jurisdiction: us-mn
+  document_class: manual
+  title: Combined Manual 0018.18, Earned income disregards
+  source_url: https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
+  download_url: https://web.archive.org/web/20261025012109id_/https://www.dhs.state.mn.us/main/idcplg?dDocName=cm_001818&IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased
+  source_format: html
+  source_as_of: '2026-10-25'
+  expression_date: '2026-10-25'
+  citation_path: us-mn/manual/dhs/combined-manual/cm-001818
+  metadata:
+    primary_source: true
+    source_authority: Minnesota Department of Human Services (DHS)
+    program: TANF
+    document_subtype: manual_section
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20261025012109/https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818
+    archive_timestamp: '20261025012109'
+    archive_payload_sha1_base32: 5AL5QSI5IDYEC5EBLYSRDF5VPYNB5VVS
+    archive_payload_sha256: 86b1feb387d4bf6ff1d2c4cb5022ed9fb9c4ea507135a06563363ecba8e51b79
+    archive_payload_content_encoding: gzip
+    source_access_note: www.dhs.state.mn.us refuses unattended HTTP clients (Radware bot challenge; wave 6 OUTREACH, 2026-10-06).
+      download_url is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's
+      CDX digest. source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_001818

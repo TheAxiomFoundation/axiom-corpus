@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-me",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-me",
+  "files": [
+    {"path": "data/corpus/coverage/us-me/regulation/2026-12-20-ui-tier1-gaps-regulation-me.json", "sha256": "5224c385728131019987da15b4a28d99dcb545058568698af630a1a68e8642cd", "size": 340},
+    {"path": "data/corpus/inventory/us-me/regulation/2026-12-20-ui-tier1-gaps-regulation-me.json", "sha256": "45812db8c01f7397e3fe58ce18e32fe8173930548a0a3d0346c31ce7bf29fa34", "size": 2187},
+    {"path": "data/corpus/provisions/us-me/regulation/2026-12-20-ui-tier1-gaps-regulation-me.jsonl", "sha256": "21e57be5b7ca10a169478fee58999e86468a812e11f310377e19e3be3a94ba73", "size": 7392},
+    {"path": "data/corpus/sources/us-me/regulation/2026-12-20-ui-tier1-gaps-regulation-me/official-documents/us-me-regulation-12-172-cmr-8.doc", "sha256": "343eb6ea670f49f0f061d244792470d5b1476fa420a476f2805acfae8e3b1f02", "size": 36864}
+  ]
+}

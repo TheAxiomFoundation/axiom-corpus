@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-tx",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-20-ui-tier1-gaps-guidance-tx.json", "sha256": "47ee799d4951a2edaa71c926510cafc56ab044963347e59c6fe1dd2e26c8587c", "size": 339},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-20-ui-tier1-gaps-guidance-tx.json", "sha256": "a6a9777394e78a5f75c4f99c8798b4e878933b337321c7594aed6bae094b9a95", "size": 19406},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-20-ui-tier1-gaps-guidance-tx.jsonl", "sha256": "7c06683c2b282614ffa0bdee37bc8a4adfeb8265aea5314abbcc016d413e0989", "size": 41986},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-20-ui-tier1-gaps-guidance-tx/official-documents/us-tx-guidance-twc-calculate-report-earnings-twc.pdf", "sha256": "ae481f100d2e98ecfe026289918f8522795a99cb4dca351bdb65fc1232fadc47", "size": 1101379}
+  ]
+}

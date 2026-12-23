@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ks",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ks",
+  "files": [
+    {"path": "data/corpus/coverage/us-ks/guidance/2026-12-20-ui-tier1-gaps-guidance-ks.json", "sha256": "1a35896ab479e705cc15c6013e2f3247836963197e567a45690181a0d2b90f9b", "size": 339},
+    {"path": "data/corpus/inventory/us-ks/guidance/2026-12-20-ui-tier1-gaps-guidance-ks.json", "sha256": "55fcc2345aa3f66944a2ff754ba86343a81acc03f426bdc140eb3a25771dee30", "size": 22231},
+    {"path": "data/corpus/provisions/us-ks/guidance/2026-12-20-ui-tier1-gaps-guidance-ks.jsonl", "sha256": "c32b17f68b08402a791f3e33d70f8ee493db2ac014c17be9c5213cbefbc36f8a", "size": 78206},
+    {"path": "data/corpus/sources/us-ks/guidance/2026-12-20-ui-tier1-gaps-guidance-ks/official-documents/us-ks-guidance-kdol-1723-639209267075730000.pdf", "sha256": "da90742f1a69141fb633fd44b52c9298d125e31c4f9da0fee2e27e4b037c5c50", "size": 580517}
+  ]
+}

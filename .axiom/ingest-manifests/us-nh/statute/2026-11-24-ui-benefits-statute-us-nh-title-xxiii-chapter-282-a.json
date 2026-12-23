@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a.json",
+      "sha256": "cca8af1b530658ea37dddbce2293d9720506c14a75a172122c2f7816fe44b2b3"
+    },
+    {
+      "path": "data/corpus/inventory/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a.json",
+      "sha256": "ee26137d07ec53525e2863ac0141bbce99cac8bd600c45b002a7cc2311657a4b"
+    },
+    {
+      "path": "data/corpus/provisions/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a.jsonl",
+      "sha256": "7ffe18effbcb47fca2b370305636a23d98711b55dd41386b72683dfd45d3e9f0"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a/new-hampshire-rsa-chapter-toc-html/NHTOC-XXIII-282-A.htm",
+      "sha256": "b855cadb2ab52af860bdb95c1de3c32ecd777d47843a52a146da62f886815f06"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a/new-hampshire-rsa-merged-chapter-html/XXIII/282-A/282-A-mrg.htm",
+      "sha256": "849a041083244443ff9e933e2f22a482dc5f072833119777accf8e97f8cebcde"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a/new-hampshire-rsa-root-html/nhtoc.htm",
+      "sha256": "983b64cee8f680e6e23cbd54a56f1b1f59dc2ca4125b6b806c06872abcb33737"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/statute/2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a/new-hampshire-rsa-title-toc-html/NHTOC-XXIII.htm",
+      "sha256": "e67c2e56fe9831085fbf2cfa725319162f4df93275b809ee46243d10bbe7c2f5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4f490da4e5fe6002d421f89c0a8e405ae1a1f791",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave3.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 208,
+    "missing_count": 0,
+    "provision_count": 208,
+    "source_count": 208
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:23:54.628163+00:00",
+  "jurisdiction": "us-nh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "a36ragtiaRuM6W7jgAQhAJn+cU+jXCCiwZf5W5b9CKNF9Kj85rIpsbjj4ZQe8cK6r3l//euhv1RUzKk2a283Dw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-us-nh-title-xxiii-chapter-282-a"
+}

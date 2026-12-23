@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-me/regulation/2026-12-20-ui-tier1-gaps-regulation-me.json",
+      "sha256": "5224c385728131019987da15b4a28d99dcb545058568698af630a1a68e8642cd"
+    },
+    {
+      "path": "data/corpus/inventory/us-me/regulation/2026-12-20-ui-tier1-gaps-regulation-me.json",
+      "sha256": "45812db8c01f7397e3fe58ce18e32fe8173930548a0a3d0346c31ce7bf29fa34"
+    },
+    {
+      "path": "data/corpus/provisions/us-me/regulation/2026-12-20-ui-tier1-gaps-regulation-me.jsonl",
+      "sha256": "21e57be5b7ca10a169478fee58999e86468a812e11f310377e19e3be3a94ba73"
+    },
+    {
+      "path": "data/corpus/sources/us-me/regulation/2026-12-20-ui-tier1-gaps-regulation-me/official-documents/us-me-regulation-12-172-cmr-8.doc",
+      "sha256": "343eb6ea670f49f0f061d244792470d5b1476fa420a476f2805acfae8e3b1f02"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:55:07.057390+00:00",
+  "jurisdiction": "us-me",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "/H4AyTiOOy9DVSWS2mKuRO3TQJbs1Z8Y7EFGCzh4wEJgRZIg9QACRuQIiXrpaQSOxO8C8HK0TuaN21XwXtmICg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-me"
+}

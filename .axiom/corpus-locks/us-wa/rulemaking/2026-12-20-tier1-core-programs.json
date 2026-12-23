@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "rulemaking",
+  "version": "2026-12-20-tier1-core-programs",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/rulemaking/2026-12-20-tier1-core-programs.json", "sha256": "5df2e6bb1d7446857ddf990995c6f6393523d2bd345d60364e518c80ce5fa4a5", "size": 332},
+    {"path": "data/corpus/inventory/us-wa/rulemaking/2026-12-20-tier1-core-programs.json", "sha256": "9e63b64fb95f6024f616104e3e7edfc3eb362fc0d4e8eb5bef2529425f1174ba", "size": 2465},
+    {"path": "data/corpus/provisions/us-wa/rulemaking/2026-12-20-tier1-core-programs.jsonl", "sha256": "46d580ceacc9fe4c7088ff53065c5bb1ef85d0eb82eafbb5cb47dfe75774be46", "size": 112234},
+    {"path": "data/corpus/sources/us-wa/rulemaking/2026-12-20-tier1-core-programs/official-documents/us-wa-rulemaking-wsr-26-19-077.html", "sha256": "5fbf75eccfa18609d0793e52945b2f6cc58b67f0d1a8fd891bf9cb3aa0befa5f", "size": 160092}
+  ]
+}

@@ -1,0 +1,87 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-mi
+documents:
+- source_id: us-mi-guidance-uia-eligibility-requirements
+  jurisdiction: us-mi
+  document_class: guidance
+  title: Michigan UIA Eligibility Requirements
+  source_url: https://www.michigan.gov/en/leo/bureaus-agencies/uia/tools/publications/eligibility-requirements
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mi/guidance/uia/eligibility-requirements
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Labor and Economic Opportunity
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-guidance-uia-qualification-and-eligibility
+  jurisdiction: us-mi
+  document_class: guidance
+  title: Michigan UIA Qualification and Eligibility
+  source_url: https://www.michigan.gov/leo/bureaus-agencies/uia/frequently-asked-questions/for-employees/qualification-and-eligibility
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mi/guidance/uia/qualification-and-eligibility
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Labor and Economic Opportunity
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-guidance-uia-what-is-a-dependent
+  jurisdiction: us-mi
+  document_class: guidance
+  title: Michigan UIA Fact Sheet 158 - What is a Dependent?
+  source_url: https://www.michigan.gov/leo/bureaus-agencies/uia/tools/fact-sheets/what-is-a-dependent
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mi/guidance/uia/what-is-a-dependent
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Labor and Economic Opportunity
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-guidance-uia-unemployment-weekly-benefit-rate-increases-january-1-2026
+  jurisdiction: us-mi
+  document_class: guidance
+  title: Michigan UIA Unemployment weekly benefit rate increases Jan. 1, 2026
+  source_url: https://www.michigan.gov/leo/news/2025/12/18/unemployment-weekly-benefit-rate-increases-january-1-2026
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mi/guidance/uia/unemployment-weekly-benefit-rate-increases-january-1-2026
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Labor and Economic Opportunity
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-guidance-leo-michigan-minimum-wage-set-to-increase-on-jan-2027
+  jurisdiction: us-mi
+  document_class: guidance
+  title: Michigan LEO Minimum Wage Set to Increase on Jan. 1, 2027
+  source_url: https://www.michigan.gov/leo/news/2026/12/03/michigan-minimum-wage-set-to-increase-on-jan-2027
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mi/guidance/leo/michigan-minimum-wage-set-to-increase-on-jan-2027
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Labor and Economic Opportunity
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-mi-guidance-uia-maximum-weekly-unemployment-benefit-rate-increases-to-614-on-jan-1-2027
+  jurisdiction: us-mi
+  document_class: guidance
+  title: Michigan UIA Maximum weekly unemployment benefit rate increases to $614 on Jan. 1, 2027
+  source_url: https://www.michigan.gov/leo/news/2026/12/09/maximum-weekly-unemployment-benefit-rate-increases-to-%24614-on-jan-1-2027
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-mi/guidance/uia/maximum-weekly-unemployment-benefit-rate-increases-to-614-on-jan-1-2027
+  metadata:
+    primary_source: true
+    source_authority: Michigan Department of Labor and Economic Opportunity
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

@@ -1,0 +1,35 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-pa-guidance-budget-budget-book-2023-24-web-v.5.04182023
+  jurisdiction: us-pa
+  document_class: guidance
+  title: 'Pennsylvania Office of the Budget: budget book 2023-24 web v.5.04182023.pdf'
+  source_url: https://www.pa.gov/content/dam/copapwp-pagov/en/budget/documents/publications-and-reports/commonwealthbudget/past-budgets-to-2021-22/2023-24-budget-documents/budget%20book%202023-24%20web%20v.5.04182023.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2021-01-01'
+  citation_path: us-pa/guidance/budget/budget-book-2023-24-web-v.5.04182023
+  metadata:
+    primary_source: true
+    source_authority: Pennsylvania Office of the Budget
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-pa-guidance-governor-governor-shapiro-signs-ceremonial-budget-bill-creating-universal
+  jurisdiction: us-pa
+  document_class: guidance
+  title: 'Commonwealth of Pennsylvania: governor-shapiro-signs-ceremonial-budget-bill-creating-universal'
+  source_url: https://www.pa.gov/governor/newsroom/2023-press-releases/governor-shapiro-signs-ceremonial-budget-bill-creating-universal
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2023-01-01'
+  citation_path: us-pa/guidance/governor/governor-shapiro-signs-ceremonial-budget-bill-creating-universal
+  metadata:
+    primary_source: true
+    source_authority: Commonwealth of Pennsylvania
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md

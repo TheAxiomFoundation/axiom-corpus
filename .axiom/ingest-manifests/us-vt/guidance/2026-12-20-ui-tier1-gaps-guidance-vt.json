@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt.json",
+      "sha256": "debfe31f61c8d3a96aefba2531ceaa8cafa2d13f05953f659819edf5b8fab2d5"
+    },
+    {
+      "path": "data/corpus/inventory/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt.json",
+      "sha256": "41ebc744ef58b096e79953848cf8acf81e6af07dd6dd4c8541a2b08018fed33b"
+    },
+    {
+      "path": "data/corpus/provisions/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt.jsonl",
+      "sha256": "e81d9a1845fb305e1c483028448483717f6414792b4ef2703830e80db896e6fa"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt/official-documents/us-vt-guidance-vdol-2022-2023-annual-determinations-full.pdf",
+      "sha256": "fa60c9325c91cf7d519e874981b94875097c3fb815d1ff1834159dfb59b2f8fc"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt/official-documents/us-vt-guidance-vdol-annual-determinations-2023.pdf",
+      "sha256": "af241a1ba2b680b11a7da83699cb611ed8313e1a8a0ebb3dc031db2f107e60b8"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt/official-documents/us-vt-guidance-vdol-annual-determinations-2025.pdf",
+      "sha256": "af78177cd4e84715913fbcc031a0563472c9e52a97a3f4f03db57217783818c1"
+    },
+    {
+      "path": "data/corpus/sources/us-vt/guidance/2026-12-20-ui-tier1-gaps-guidance-vt/official-documents/us-vt-guidance-vdol-annual-determinations-july-1-2024.pdf",
+      "sha256": "1b385b43ba86d962dd20e281a76a9655c1dce5ba512095e6e07db3a6e92ec330"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 37,
+    "missing_count": 0,
+    "provision_count": 37,
+    "source_count": 37
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:57:34.345393+00:00",
+  "jurisdiction": "us-vt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "8tAWQZPJTiNpx+Hz+ctNBan7V15nLtquhZ7LouknX/aAOqOAkBCfEfmqBxRKL1DymjyEEQm0ZvJbobhYkcmiDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-vt"
+}

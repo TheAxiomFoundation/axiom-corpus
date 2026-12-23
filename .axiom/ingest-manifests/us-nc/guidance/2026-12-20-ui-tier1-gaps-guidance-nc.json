@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc.json",
+      "sha256": "2bbd3a367ea9a4dd9d4c5a0335e3339f72c813aa99ffbf5e200b00400bc61bf8"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc.json",
+      "sha256": "55b1b076f1d6bb3126dd839e61c5afc3af0546b90b8e1ef8c7abf1564d9cd044"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc.jsonl",
+      "sha256": "59aa8c92e0a44271d2e241b4328815506a1ed5eff08e49a46bebf09452643aa9"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc/official-documents/us-nc-guidance-des-filing-your-unemployment-application.html",
+      "sha256": "24393114930603efd9077303c68928ec7a17e4661611ff1e0bc352967fbdb825"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc/official-documents/us-nc-guidance-des-tax-rate-information.html",
+      "sha256": "f738079e7c56cce4a9c8ce42531675b89d51eb1dc42695ca2c55e22373c3aea1"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 14,
+    "missing_count": 0,
+    "provision_count": 14,
+    "source_count": 14
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:55:51.934586+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "jOAiAhZpibfHKJng+E5DXqJm4CBKrgCQhIi3Boi+q8vWLnBSVMQGvOV0+QG40gq0OHm+XvaGaazhkgkuxswHAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-nc"
+}

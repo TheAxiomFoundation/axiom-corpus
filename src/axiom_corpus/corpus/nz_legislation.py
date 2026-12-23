@@ -4,19 +4,24 @@ from __future__ import annotations
 
 import re
 from collections import defaultdict
-from collections.abc import Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from collections.abc import Generator, Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import cast
 from xml.etree import ElementTree as ET
 
 from axiom_corpus.converters.nz_pco import (
+    NZHistoryNote,
     NZLegislation,
     NZLegislationSubtype,
     NZPCOConverter,
     NZProvision,
-    render_nz_pco_legal_text,
+    NZRenderedText,
+    NZTextBuilder,
+    read_nz_history_note,
+    render_nz_pco_marked_text,
+    walk_nz_pco_tree,
 )
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import (
@@ -28,9 +33,22 @@ from axiom_corpus.corpus.models import (
     ProvisionRecord,
     SourceInventoryItem,
 )
+from axiom_corpus.corpus.nz_history_notes import (
+    FIRST_VALID_DATE_KEY,
+    history_notes_metadata,
+    left_out_metadata,
+)
+from axiom_corpus.corpus.nz_publisher_spans import publisher_spans_metadata
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 NZ_SOURCE_FORMAT = "legislation.govt.nz-pco-xml"
+
+
+# What a note names when it is about a clause of a schedule part, and not of a
+# subpart or head in that part.
+_PART_CLAUSE = re.compile(
+    r"Schedule (\S+) Part (\S+) clauses? (?!.*\b(?:subpart|head)\b)", re.IGNORECASE
+)
 
 
 @dataclass(frozen=True)
@@ -42,6 +60,8 @@ class _PreparedLegislation:
     current_bytes: bytes
     relative_name: str
     source_name: str
+    # History notes in raw_bytes that current_bytes lacks.
+    inactive_note_count: int
 
 
 @dataclass(frozen=True)
@@ -57,6 +77,10 @@ class _StructuralFragment:
     body: str | None
     level: int
     ordinal: int | None
+    # The rendering ``body`` came from, with its publisher marks.
+    rendered: NZRenderedText
+    # The notes about the node. See ``_notes_outside_provisions``.
+    history_notes: tuple[NZHistoryNote, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -66,6 +90,17 @@ class _ScheduleProvisionPath:
     path_suffix: str
     parent_suffix: str
     level: int
+
+
+@dataclass(frozen=True)
+class _DocumentStructure:
+    """The schedule rows and paths of a document, and its notes outside provisions."""
+
+    fragments: tuple[_StructuralFragment, ...]
+    provision_paths: dict[str, _ScheduleProvisionPath]
+    # The notes that no provision and no fragment holds.
+    history_notes: tuple[NZHistoryNote, ...]
+    provision_note_count: int
 
 
 @dataclass(frozen=True)
@@ -102,12 +137,20 @@ def extract_nz_legislation(
     source_as_of: str | None = None,
     expression_date: date | str | None = None,
     limit: int | None = None,
+    publisher_spans: bool = True,
+    history_notes: bool = True,
 ) -> NZLegislationExtractReport:
     """Extract NZ PCO XML into normalized corpus artifacts.
 
     The live legislation.govt.nz XML endpoint is WAF-prone. This adapter is
     intentionally local-file first so full-country ingestion can run from the
     official data.govt.nz bulk XML release.
+
+    Rows with a body carry the publisher's label and reference positions
+    (docs/nz-publisher-spans.md), and every row carries the publisher's
+    amendment notes (docs/nz-history-notes.md). Pass ``publisher_spans=False``
+    or ``history_notes=False`` only to reproduce the bytes of a scope extracted
+    before rows carried them.
     """
     if not source_xmls and source_dir is None:
         raise ValueError("at least one source XML path or source directory is required")
@@ -137,6 +180,7 @@ def extract_nz_legislation(
         source_key = _source_key(version, document_class, item.relative_name)
         source_sha256 = store.write_bytes(source_artifact_path, item.raw_bytes)
         grouped_sources[document_class][item.relative_name] = source_artifact_path
+        structure = _document_structure(item.current_bytes)
 
         document_record = _document_record(
             legislation,
@@ -145,6 +189,14 @@ def extract_nz_legislation(
             source_path=source_key,
             source_as_of=source_as_of_text,
             expression_date=expression_date_text,
+            history_metadata=(
+                {
+                    **_history_metadata(legislation, structure.history_notes),
+                    **_left_out_history_metadata(item, structure),
+                }
+                if history_notes
+                else {}
+            ),
         )
         grouped_records[document_class].append(document_record)
         grouped_inventory[document_class].append(
@@ -167,7 +219,7 @@ def extract_nz_legislation(
             )
         )
 
-        for fragment in _structural_fragments(item.current_bytes):
+        for fragment in structure.fragments:
             record = _structural_record(
                 legislation,
                 fragment,
@@ -176,6 +228,10 @@ def extract_nz_legislation(
                 source_path=source_key,
                 source_as_of=source_as_of_text,
                 expression_date=expression_date_text,
+                publisher_spans=publisher_spans,
+                history_metadata=(
+                    _history_metadata(legislation, fragment.history_notes) if history_notes else {}
+                ),
             )
             grouped_records[document_class].append(record)
             grouped_inventory[document_class].append(
@@ -211,6 +267,10 @@ def extract_nz_legislation(
                 source_path=source_key,
                 source_as_of=source_as_of_text,
                 expression_date=expression_date_text,
+                publisher_spans=publisher_spans,
+                history_metadata=(
+                    _history_metadata(legislation, provision.history_notes) if history_notes else {}
+                ),
             )
             grouped_records[document_class].append(record)
             grouped_inventory[document_class].append(
@@ -305,6 +365,31 @@ def nz_citation_path(legislation: NZLegislation, provision: NZProvision) -> str:
     )
 
 
+def _history_metadata(
+    legislation: NZLegislation, notes: Iterable[NZHistoryNote]
+) -> dict[str, object]:
+    """Return a row's own history notes and the document's first valid date."""
+    return {
+        FIRST_VALID_DATE_KEY: _date_text(legislation.first_valid_date, ""),
+        **history_notes_metadata(notes),
+    }
+
+
+def _left_out_history_metadata(
+    item: _PreparedLegislation, structure: _DocumentStructure
+) -> dict[str, dict[str, int]]:
+    """Count the notes of the source XML that no row of the document lists."""
+    in_provisions = [
+        note for provision in item.legislation.provisions for note in provision.history_notes
+    ]
+    outside = [note for fragment in structure.fragments for note in fragment.history_notes]
+    return left_out_metadata(
+        not_current_law=item.inactive_note_count,
+        provision_without_row=structure.provision_note_count - len(in_provisions),
+        no_text=sum(not note.text for note in (*in_provisions, *outside, *structure.history_notes)),
+    )
+
+
 def _document_record(
     legislation: NZLegislation,
     *,
@@ -313,6 +398,7 @@ def _document_record(
     source_path: str,
     source_as_of: str,
     expression_date: str,
+    history_metadata: Mapping[str, object],
 ) -> ProvisionRecord:
     citation_path = _parent_citation_path(legislation)
     source_url = legislation.url
@@ -355,6 +441,7 @@ def _document_record(
             "version_date": _date_text(legislation.version_date, ""),
             "administering_ministry": legislation.administering_ministry,
             "document_id": legislation.id,
+            **history_metadata,
         },
     )
 
@@ -368,6 +455,8 @@ def _structural_record(
     source_path: str,
     source_as_of: str,
     expression_date: str,
+    publisher_spans: bool,
+    history_metadata: Mapping[str, object],
 ) -> ProvisionRecord:
     document_path = _parent_citation_path(legislation)
     citation_path = f"{document_path}/{fragment.path_suffix}"
@@ -415,6 +504,12 @@ def _structural_record(
             "administering_ministry": legislation.administering_ministry,
             "source_element_id": fragment.source_element_id,
             "structural_label": fragment.label,
+            **(
+                publisher_spans_metadata(fragment.rendered, fragment.body)
+                if publisher_spans and fragment.body is not None
+                else {}
+            ),
+            **history_metadata,
         },
     )
 
@@ -429,6 +524,8 @@ def _provision_record(
     source_path: str,
     source_as_of: str,
     expression_date: str,
+    publisher_spans: bool,
+    history_metadata: Mapping[str, object],
 ) -> ProvisionRecord:
     document_path = _parent_citation_path(legislation)
     parent_path = (
@@ -437,6 +534,7 @@ def _provision_record(
         else document_path
     )
     legal_identifier = _citation_label(legislation, provision)
+    body = _provision_body(provision)
     identifiers = {
         "legislation.govt.nz:document": _source_document_id(legislation),
         "legislation.govt.nz:provision": provision.id,
@@ -453,7 +551,7 @@ def _provision_record(
         citation_path=citation_path,
         citation_label=legal_identifier,
         heading=provision.heading,
-        body=_provision_body(provision),
+        body=body,
         version=version,
         source_url=_provision_url(legislation, provision),
         source_path=source_path,
@@ -480,15 +578,16 @@ def _provision_record(
             "provision_label": provision.label,
             "provision_path_token": provision.path_token,
             "schedule_path_suffix": provision.citation_path_suffix,
+            **(publisher_spans_metadata(provision.rendered, body) if publisher_spans else {}),
+            **history_metadata,
         },
     )
 
 
-def _schedule_hierarchy(
-    source_bytes: bytes,
-) -> tuple[tuple[_StructuralFragment, ...], dict[str, _ScheduleProvisionPath]]:
+def _document_structure(source_bytes: bytes) -> _DocumentStructure:
     root = ET.fromstring(source_bytes)
     fragments: list[_StructuralFragment] = []
+    fragment_elements: list[ET.Element] = []
     provision_paths: dict[str, _ScheduleProvisionPath] = {}
     seen_paths: set[str] = set()
 
@@ -505,7 +604,8 @@ def _schedule_hierarchy(
         )
         parent_map = {child: parent for parent in schedule.iter() for child in list(parent)}
         hierarchy_tags = {"head1", "head2", "part", "subpart"}
-        schedule_body = _structural_own_body(schedule)
+        schedule_rendered = _render_structural_own_body(schedule)
+        fragment_elements.append(schedule)
         fragments.append(
             _StructuralFragment(
                 path_suffix=schedule_suffix,
@@ -514,9 +614,10 @@ def _schedule_hierarchy(
                 kind="schedule",
                 label=f"Schedule {schedule_label}",
                 heading=_direct_child_text(schedule, "heading") or None,
-                body=schedule_body,
+                body=schedule_rendered.text or None,
                 level=2,
                 ordinal=_provision_ordinal(schedule_label),
+                rendered=schedule_rendered,
             )
         )
         hierarchy_suffixes: dict[ET.Element, str] = {schedule: schedule_suffix}
@@ -549,7 +650,8 @@ def _schedule_hierarchy(
             )
             hierarchy_suffixes[element] = suffix
             hierarchy_levels[element] = parent_level + 1
-            body = _structural_own_body(element)
+            rendered = _render_structural_own_body(element)
+            fragment_elements.append(element)
             fragments.append(
                 _StructuralFragment(
                     path_suffix=suffix,
@@ -558,9 +660,10 @@ def _schedule_hierarchy(
                     kind=kind,
                     label=structural_name,
                     heading=element_heading or None,
-                    body=body,
+                    body=rendered.text or None,
                     level=parent_level + 1,
                     ordinal=(_provision_ordinal(token) if element_label else None),
+                    rendered=rendered,
                 )
             )
 
@@ -573,7 +676,8 @@ def _schedule_hierarchy(
             ):
                 continue
             definition_id = definition.get("id", "").strip()
-            definition_body = _source_element_text(definition)
+            definition_rendered = _render_definition(definition)
+            definition_body = definition_rendered.text
             if not definition_id or not definition_body:
                 continue
             definition_label = _definition_label(definition, definition_body)
@@ -598,6 +702,7 @@ def _schedule_hierarchy(
                 source_element_id=definition_id,
                 seen_paths=seen_paths,
             )
+            fragment_elements.append(definition)
             fragments.append(
                 _StructuralFragment(
                     path_suffix=definition_suffix,
@@ -609,6 +714,7 @@ def _schedule_hierarchy(
                     body=definition_body,
                     level=parent_level + 1,
                     ordinal=None,
+                    rendered=definition_rendered,
                 )
             )
 
@@ -648,11 +754,72 @@ def _schedule_hierarchy(
                 level=parent_level + 1,
             )
 
-    return tuple(fragments), provision_paths
+    notes, provision_note_count = _notes_outside_provisions(
+        root,
+        {
+            element: fragment.path_suffix
+            for element, fragment in zip(fragment_elements, fragments, strict=True)
+        },
+    )
+    return _DocumentStructure(
+        fragments=tuple(
+            replace(fragment, history_notes=tuple(notes[element]))
+            for fragment, element in zip(fragments, fragment_elements, strict=True)
+        ),
+        provision_paths=provision_paths,
+        history_notes=tuple(notes[root]),
+        provision_note_count=provision_note_count,
+    )
 
 
-def _structural_fragments(source_bytes: bytes) -> tuple[_StructuralFragment, ...]:
-    return _schedule_hierarchy(source_bytes)[0]
+def _schedule_hierarchy(
+    source_bytes: bytes,
+) -> tuple[tuple[_StructuralFragment, ...], dict[str, _ScheduleProvisionPath]]:
+    structure = _document_structure(source_bytes)
+    return structure.fragments, structure.provision_paths
+
+
+def _notes_outside_provisions(
+    root: ET.Element, row_paths: Mapping[ET.Element, str]
+) -> tuple[dict[ET.Element, list[NZHistoryNote]], int]:
+    """Return the notes of the root and of each row element, and count the others.
+
+    ``row_paths`` gives the path suffix of each row element. A note goes to the
+    nearest row element around it, or else to the root. The publisher may print
+    the notes of a whole schedule part in its last subpart or head, so a note
+    there that names a clause of the part goes to the part. The count is of the
+    notes in provisions, whose rows hold them, and in the end matter, which
+    prints provisions of other Acts and gives no row.
+    """
+    notes: dict[ET.Element, list[NZHistoryNote]] = {element: [] for element in (root, *row_paths)}
+    rows = {path: element for element, path in row_paths.items()}
+    provision_note_count = 0
+    remaining = [(root, root)]
+    while remaining:
+        element, holder = remaining.pop()
+        if element.tag in {"end", "prov"}:
+            provision_note_count += sum(1 for _ in element.iter("history-note"))
+        elif element.tag == "history-note":
+            note = read_nz_history_note(element)
+            row = holder
+            if holder.tag in {"head1", "head2", "subpart"}:
+                part = _part_of_named_clause(note)
+                if part is not None and row_paths[holder].startswith(f"{part}/"):
+                    row = rows[part]
+            notes[row].append(note)
+        else:
+            holder = element if element in notes else holder
+            remaining.extend((child, holder) for child in reversed(element))
+    return notes, provision_note_count
+
+
+def _part_of_named_clause(note: NZHistoryNote) -> str | None:
+    """Return the path suffix of the schedule part whose clause a note names, if it names one."""
+    found = _PART_CLAUSE.match(note.text.partition(":")[0])
+    if found is None:
+        return None
+    schedule = _structural_token(found[1], prefix="schedule")
+    return f"schedule/{schedule}/part/{_structural_token(found[2], prefix='part')}"
 
 
 def _assign_schedule_provision_paths(
@@ -678,24 +845,33 @@ def _direct_child_text(element: ET.Element, tag: str) -> str:
     return _normalized_element_text(child)
 
 
-def _source_element_text(element: ET.Element) -> str:
-    parts: list[str] = []
+def _render_definition(element: ET.Element) -> NZRenderedText:
+    """Render a definition on one line, dropping only its amendment notes."""
+    text = NZTextBuilder(" ")
 
-    def collect(node: ET.Element) -> None:
+    def append(value: str | None) -> None:
+        text.append(NZRenderedText(" ".join((value or "").split())))
+
+    def collect(node: ET.Element) -> Generator[ET.Element]:
         if node.tag in {"notes", "history", "history-note"}:
             return
-        if node.text and node.text.strip():
-            parts.append(node.text.strip())
+        first = text.piece_count
+        append(node.text)
         for child in node:
-            collect(child)
-            if child.tail and child.tail.strip():
-                parts.append(child.tail.strip())
+            yield child
+            append(child.tail)
+        text.mark_pieces_from(first, node.tag)
 
-    collect(element)
-    return " ".join(" ".join(parts).split())
+    walk_nz_pco_tree(collect, element)
+    return text.build()
 
 
 def _structural_own_body(element: ET.Element) -> str | None:
+    """Return the text asserted directly by a schedule hierarchy node, if any."""
+    return _render_structural_own_body(element).text or None
+
+
+def _render_structural_own_body(element: ET.Element) -> NZRenderedText:
     """Render only text asserted directly by a schedule hierarchy node.
 
     Parts, subparts, and heads are containers. Their body may contain direct
@@ -715,34 +891,31 @@ def _structural_own_body(element: ET.Element) -> str | None:
         "subpart",
     }
 
-    owned_body_nodes: list[ET.Element] = []
+    body = NZTextBuilder("\n")
 
-    def collect(node: ET.Element) -> None:
-        if node.tag in excluded_subtrees:
+    def collect(node: ET.Element) -> Generator[ET.Element]:
+        if node is not element and node.tag in excluded_subtrees:
             return
-        if node.tag in body_tags:
-            owned_body_nodes.append(node)
-            return
-        for child in node:
-            collect(child)
-
-    for child in element:
-        collect(child)
-    body = "\n".join(
-        rendered
-        for node in owned_body_nodes
-        if (
-            rendered := render_nz_pco_legal_text(
-                node,
-                excluded={
-                    descendant
-                    for descendant in node.iter()
-                    if descendant is not node and descendant.tag in excluded_subtrees
-                },
+        if node is not element and node.tag in body_tags:
+            body.append(
+                render_nz_pco_marked_text(
+                    node,
+                    excluded={
+                        descendant
+                        for descendant in node.iter()
+                        if descendant is not node and descendant.tag in excluded_subtrees
+                    },
+                )
             )
-        )
-    )
-    return body or None
+            return
+        first = body.piece_count
+        yield from node
+        if node is not element:
+            # A label or reference around owned paragraphs holds all of their text.
+            body.mark_pieces_from(first, node.tag)
+
+    walk_nz_pco_tree(collect, element)
+    return body.build()
 
 
 def _normalized_element_text(element: ET.Element) -> str:
@@ -837,7 +1010,7 @@ def _prepare_sources(
         limit=limit,
     ):
         normalized = _normalize_source_bytes(source_bytes)
-        current_bytes = _current_law_source_bytes(normalized)
+        current_bytes, inactive_note_count = _current_law_source(normalized)
         legislation = converter.parse_xml(current_bytes.decode("utf-8"))
         _apply_source_name_metadata(legislation, source_name)
         _assign_schedule_provision_paths(legislation, current_bytes)
@@ -849,6 +1022,7 @@ def _prepare_sources(
                 current_bytes=current_bytes,
                 relative_name=relative_name,
                 source_name=relative_name,
+                inactive_note_count=inactive_note_count,
             )
         )
     return prepared
@@ -883,7 +1057,13 @@ def _normalize_source_bytes(source_bytes: bytes) -> bytes:
 
 
 def _current_law_source_bytes(source_bytes: bytes) -> bytes:
+    return _current_law_source(source_bytes)[0]
+
+
+def _current_law_source(source_bytes: bytes) -> tuple[bytes, int]:
     """Return parser input with officially inactive content removed.
+
+    The number is how many history notes that content holds.
 
     The source snapshot remains byte-for-byte official XML. A document is
     eligible only when its PCO ``stage`` is absent or ``in-force`` and its
@@ -897,15 +1077,19 @@ def _current_law_source_bytes(source_bytes: bytes) -> bytes:
         document_id = root.get("id") or "unknown"
         raise ValueError(f"inactive NZ source document is not current law: {document_id}")
 
+    note_count = 0
+
     def remove_inactive(parent: ET.Element) -> None:
+        nonlocal note_count
         for child in list(parent):
             if _is_inactive_element(child):
+                note_count += sum(1 for _ in child.iter("history-note"))
                 parent.remove(child)
                 continue
             remove_inactive(child)
 
     remove_inactive(root)
-    return cast(bytes, ET.tostring(root, encoding="utf-8"))
+    return cast(bytes, ET.tostring(root, encoding="utf-8")), note_count
 
 
 def _is_inactive_element(element: ET.Element) -> bool:

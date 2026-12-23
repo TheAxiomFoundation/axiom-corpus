@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "rulemaking",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/rulemaking/2026-12-20-hhapi-final-gaps.json", "sha256": "ab2280a2dbc8f682a71adbb9fb1f40ac0331f578b6b3ad0d55003f7c34083a25", "size": 329},
+    {"path": "data/corpus/inventory/us-tx/rulemaking/2026-12-20-hhapi-final-gaps.json", "sha256": "deaaf762a4370b562e219018c970c1ada610ff60fe20ae5fcc245204b3c81c5e", "size": 15110},
+    {"path": "data/corpus/provisions/us-tx/rulemaking/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "0a66f19114b1a12eaa6d62520c01a764efeef4e1dd24e553d755e704c0273bc0", "size": 1479240},
+    {"path": "data/corpus/sources/us-tx/rulemaking/2026-12-20-hhapi-final-gaps/official-documents/us-tx-rulemaking-texreg-2016-09-23-title-40-adopted-rules.html", "sha256": "42bf22519f441f40c2551fb97c2733a2772b36d4684d13a036d00f2cf3f75c17", "size": 443275},
+    {"path": "data/corpus/sources/us-tx/rulemaking/2026-12-20-hhapi-final-gaps/official-documents/us-tx-rulemaking-texreg-2022-09-30-title-40-adopted-rules.html", "sha256": "5ef063485b10c314593d77e2bd665a5588a9110448b7927f25cdd61477b26e95", "size": 205450},
+    {"path": "data/corpus/sources/us-tx/rulemaking/2026-12-20-hhapi-final-gaps/official-documents/us-tx-rulemaking-texreg-2024-12-27-title-10-adopted-rules.html", "sha256": "1a15580b5f9d3288259043f1b3375721272b9ddbc6702c7e4459abfcb5097cfe", "size": 862318}
+  ]
+}

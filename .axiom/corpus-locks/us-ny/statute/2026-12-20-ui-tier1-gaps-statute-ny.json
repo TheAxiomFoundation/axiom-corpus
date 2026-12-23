@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "statute",
+  "version": "2026-12-20-ui-tier1-gaps-statute-ny",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/statute/2026-12-20-ui-tier1-gaps-statute-ny.json", "sha256": "570fe733b700dc9271dac60c9f2ed26d2a57057da24dfbb5e3a8287cd0da19c4", "size": 340},
+    {"path": "data/corpus/inventory/us-ny/statute/2026-12-20-ui-tier1-gaps-statute-ny.json", "sha256": "6515fc179d2d97f20e900fa68d82448599ffd41b909f6897fc6cce8a3444955d", "size": 220226},
+    {"path": "data/corpus/provisions/us-ny/statute/2026-12-20-ui-tier1-gaps-statute-ny.jsonl", "sha256": "24206a2776b2038a3f373c8545627d3c0316c80e9e4d6feb323fcdb355e13ae8", "size": 1044494},
+    {"path": "data/corpus/sources/us-ny/statute/2026-12-20-ui-tier1-gaps-statute-ny/official-documents/us-ny-statute-session-laws-2024-ch-56.pdf", "sha256": "354d2f513d20b81777093e071933271de266d7cea551e987c98df34f975d026d", "size": 633839}
+  ]
+}

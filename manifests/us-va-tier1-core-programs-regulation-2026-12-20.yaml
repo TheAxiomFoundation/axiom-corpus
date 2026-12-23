@@ -1,0 +1,25 @@
+# Tier 1 documents of the core programs that the corpus did not hold (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs
+documents:
+- source_id: us-va-tier1-title-8-agency-20-chapter-790-section-30
+  jurisdiction: us-va
+  document_class: regulation
+  title: 8VAC20-790-30. Child care subsidy program categories.
+  source_url: https://law.lis.virginia.gov/admincode/title8/agency20/chapter790/section30/
+  source_format: html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-va/regulation/title-8/agency-20/chapter-790/section-30
+  extraction:
+    html_content_selector: article
+  metadata:
+    primary_source: true
+    source_authority: Virginia General Assembly, Division of Legislative Automated Systems (Virginia Administrative Code)
+    document_subtype: administrative_code_section
+    program: CCDF
+    federal_program: CCDF
+    source_family: tier1-core-programs
+    discovered_via: CCDF program bundle; sections 20 and 40 of the chapter are in us-va/regulation/2026-10-06-w6-tanf-ccdf-regulation-va
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://law.lis.virginia.gov/admincode/title8/agency20/chapter790/section30/

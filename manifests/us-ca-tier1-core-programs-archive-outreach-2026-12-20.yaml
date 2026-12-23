@@ -1,0 +1,102 @@
+# Tier 1 documents of the core programs whose publishers refuse the corpus client (wave 6 OUTREACH rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-outreach
+documents:
+- source_id: us-ca-statute-bills-2017-18-ab-99
+  jurisdiction: us-ca
+  document_class: statute
+  title: 'AB-99 School finance: education omnibus trailer bill (2017), bill text'
+  source_url: https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB99
+  download_url: https://web.archive.org/web/20250306203625id_/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB99
+  source_format: html
+  source_as_of: '2025-03-06'
+  expression_date: '2025-03-06'
+  citation_path: us-ca/statute/bills/2017-18/ab-99
+  extraction:
+    html_content_selector: '#bill'
+    html_text_selector: h1, h2, h3, h4, h5, h6, p, li, table, div:not(:has(div, p, table, li, h1, h2, h3, h4, h5, h6))
+  metadata:
+    primary_source: true
+    source_authority: California Legislature (leginfo.legislature.ca.gov)
+    program: CCDF
+    document_subtype: bill_text
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20250306203625/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB99
+    archive_timestamp: '20250306203625'
+    archive_payload_sha1_base32: M3XN6TLGJMN6QDZNC5IMEESXIUL3BY2W
+    archive_payload_sha256: 91df5514fb29282f74b2c40190b788c70df9e004934bc37761be84a97e846c5d
+    archive_payload_content_encoding: none
+    source_access_note: leginfo.legislature.ca.gov refuses unattended HTTP clients (wave 6 OUTREACH, 2026-10-06). download_url
+      is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's CDX digest.
+      source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=201720180AB99
+- source_id: us-ca-statute-bills-2019-20-sb-80
+  jurisdiction: us-ca
+  document_class: statute
+  title: SB-80 Human services omnibus (2019), bill text
+  source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
+  download_url: https://web.archive.org/web/20241026064451id_/https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
+  source_format: html
+  source_as_of: '2024-10-26'
+  expression_date: '2024-10-26'
+  citation_path: us-ca/statute/bills/2019-20/sb-80
+  extraction:
+    html_content_selector: '#bill'
+    html_text_selector: h1, h2, h3, h4, h5, h6, p, li, table, div:not(:has(div, p, table, li, h1, h2, h3, h4, h5, h6))
+  metadata:
+    primary_source: true
+    source_authority: California Legislature (leginfo.legislature.ca.gov)
+    program: TANF
+    document_subtype: bill_text
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20241026064451/https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
+    archive_timestamp: '20241026064451'
+    archive_payload_sha1_base32: UXLI3X3SOKUENV7UGMCTIVTH5EBUZUS7
+    archive_payload_sha256: 63aa65fa94bf555ed149596f45f67c19df860bd75c478622e1b74a0f1ec77274
+    archive_payload_content_encoding: none
+    source_access_note: leginfo.legislature.ca.gov refuses unattended HTTP clients (wave 6 OUTREACH, 2026-10-06). download_url
+      is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's CDX digest.
+      source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB80
+- source_id: us-ca-statute-bills-2021-22-ab-135
+  jurisdiction: us-ca
+  document_class: statute
+  title: AB-135 Human services omnibus (2021), bill text
+  source_url: https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
+  download_url: https://web.archive.org/web/20260818184358id_/https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
+  source_format: html
+  source_as_of: '2026-08-18'
+  expression_date: '2026-08-18'
+  citation_path: us-ca/statute/bills/2021-22/ab-135
+  extraction:
+    html_content_selector: '#bill'
+    html_text_selector: h1, h2, h3, h4, h5, h6, p, li, table, div:not(:has(div, p, table, li, h1, h2, h3, h4, h5, h6))
+  metadata:
+    primary_source: true
+    source_authority: California Legislature (leginfo.legislature.ca.gov)
+    program: TANF
+    document_subtype: bill_text
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20260818184358/https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135
+    archive_timestamp: '20260818184358'
+    archive_payload_sha1_base32: 75DQ7TMZLTUUOODQQD57IRQWBTERSXPC
+    archive_payload_sha256: 00a2d2d69a9c5fa43241325ed65786f891e5e825cf0bdbce2627c867348fc6ba
+    archive_payload_content_encoding: none
+    source_access_note: leginfo.legislature.ca.gov refuses unattended HTTP clients (wave 6 OUTREACH, 2026-10-06). download_url
+      is the Internet Archive capture of the official document; the stored payload's SHA-1 matches the archive's CDX digest.
+      source_as_of is the capture date.
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 OUTREACH row); newest Internet Archive capture with
+      the full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB135

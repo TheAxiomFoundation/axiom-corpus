@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-hi/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "6aa60973df56a8578c617e7cfeb691e6a077ae7179f79409d7e2e0d2fd8cb3a0"
+    },
+    {
+      "path": "data/corpus/inventory/us-hi/guidance/2026-12-18-hhapi-allstates.json",
+      "sha256": "076afa2fba0458a19577e12c4d859f7d9ba7476c6fea6a008038ba18a015caf0"
+    },
+    {
+      "path": "data/corpus/provisions/us-hi/guidance/2026-12-18-hhapi-allstates.jsonl",
+      "sha256": "e9e91096f93a9413deaab8cae796d332c542b982a244e6a77bbb6d831639f38c"
+    },
+    {
+      "path": "data/corpus/sources/us-hi/guidance/2026-12-18-hhapi-allstates/official-documents/us-hi-guidance-hidoe-2026-expanded-free-school-meals.html",
+      "sha256": "f2be6b3acafc8980ecc77c0cde44327b85f4bd208835bfa60485d091f29968b9"
+    },
+    {
+      "path": "data/corpus/sources/us-hi/guidance/2026-12-18-hhapi-allstates/official-documents/us-hi-guidance-hidoe-free-and-reduced-priced-meals-program.html",
+      "sha256": "344b3286f6b145e791b5e76ab70ffddf997239476499d71d77a978e00f51e8c7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "766089815bbab2b4f43c4e9bc9a538d3af6bf402",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-allstates --manifest manifests/us-hi-hhapi-allstates-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 17,
+    "missing_count": 0,
+    "provision_count": 17,
+    "source_count": 17
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T19:25:17.587670+00:00",
+  "jurisdiction": "us-hi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "DkY4bWt2O24hN1sJnpqd+APSetgL2DannVTgbuFgVeYqKavratPUgpnnsyNr5g04OfdLXUJD/uRR9LCfdJuOBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-allstates"
+}

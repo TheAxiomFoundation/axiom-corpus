@@ -1,0 +1,1 @@
+Added the `dated_sections` PDF segmentation (one unit per numbered section that prints a revision date line under its heading) and re-cut the Arkansas SNAP Certification Manual from 589 page units into 890 section units, with a page-to-section map for the former page paths.

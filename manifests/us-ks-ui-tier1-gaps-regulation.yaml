@@ -1,0 +1,87 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-regulation-ks
+documents:
+- source_id: us-ks-regulation-register-volume-45-doc-054254
+  jurisdiction: us-ks
+  document_class: regulation
+  title: Kansas Register, Vol. 45, Issue 24, Department of Labor Doc. No. 054254
+  source_url: https://rules.ks.gov/api/policy-library-public/collections/29b1a920-facc-44b1-89b2-a5ef675bf1bc/policies/0df07f6b-2266-46bd-8990-972d1140fe24/document/67035ebc-7a09-4b84-8803-3654beabce65
+  source_as_of: '2026-12-20'
+  expression_date: '2026-06-11'
+  citation_path: us-ks/regulation/register/volume-45/doc-054254
+  metadata:
+    primary_source: true
+    source_authority: Kansas Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ks-regulation-register-volume-40-doc-049233
+  jurisdiction: us-ks
+  document_class: regulation
+  title: Kansas Register, Vol. 40, Issue 25, Department of Labor Doc. No. 049233
+  source_url: https://sos.ks.gov/publications/Register/Volume-40/Issues/Issue%2025/06-24-21-49233.html
+  source_as_of: '2026-12-20'
+  expression_date: '2021-06-24'
+  citation_path: us-ks/regulation/register/volume-40/doc-049233
+  metadata:
+    primary_source: true
+    source_authority: Kansas Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ks-regulation-register-volume-41-doc-050229
+  jurisdiction: us-ks
+  document_class: regulation
+  title: Kansas Register, Vol. 41, Issue 24, Department of Labor Doc. No. 050229
+  source_url: https://sos.ks.gov/publications/Register/Volume-41/Issues/Issue-24/06-16-22-50229.html
+  source_as_of: '2026-12-20'
+  expression_date: '2022-06-16'
+  citation_path: us-ks/regulation/register/volume-41/doc-050229
+  metadata:
+    primary_source: true
+    source_authority: Kansas Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ks-regulation-register-volume-42-doc-051154
+  jurisdiction: us-ks
+  document_class: regulation
+  title: Kansas Register, Vol. 42, Issue 21, Department of Labor Doc. No. 051154
+  source_url: https://sos.ks.gov/publications/Register/Volume-42/Issues/Issue-21/05-25-23-51154.html
+  source_as_of: '2026-12-20'
+  expression_date: '2023-05-25'
+  citation_path: us-ks/regulation/register/volume-42/doc-051154
+  metadata:
+    primary_source: true
+    source_authority: Kansas Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ks-regulation-register-volume-43-doc-052162
+  jurisdiction: us-ks
+  document_class: regulation
+  title: Kansas Register, Vol. 43, Issue 22, Department of Labor Doc. No. 052162
+  source_url: https://sos.ks.gov/publications/Register/Volume-43/Issues/Issue-22/05-30-24-52162.html
+  source_as_of: '2026-12-20'
+  expression_date: '2024-05-30'
+  citation_path: us-ks/regulation/register/volume-43/doc-052162
+  metadata:
+    primary_source: true
+    source_authority: Kansas Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ks-regulation-register-volume-44-doc-053200
+  jurisdiction: us-ks
+  document_class: regulation
+  title: Kansas Register, Vol. 44, Issue 22, Department of Labor Doc. No. 053200
+  source_url: https://sos.ks.gov/publications/Register/Volume-44/Issues/Issue-22/05-29-25-53200.html
+  source_as_of: '2026-12-20'
+  expression_date: '2025-05-29'
+  citation_path: us-ks/regulation/register/volume-44/doc-053200
+  metadata:
+    primary_source: true
+    source_authority: Kansas Secretary of State
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mi",
+  "document_class": "policy",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-mi/policy/2026-12-18-hhapi-allstates.json", "sha256": "4acf297309e6626d97a56e501ccf202dba05eb14ea9304ef622cea758c77663c", "size": 324},
+    {"path": "data/corpus/inventory/us-mi/policy/2026-12-18-hhapi-allstates.json", "sha256": "db0e20045822e55e8f24eb3142ff040fa1ece368c53f48810a42ba795f9c047a", "size": 3578},
+    {"path": "data/corpus/provisions/us-mi/policy/2026-12-18-hhapi-allstates.jsonl", "sha256": "cf1979c3e21b755a155c9b3956dd5475d3c4b39dedb2c77844458bdf0c68c26f", "size": 6381},
+    {"path": "data/corpus/sources/us-mi/policy/2026-12-18-hhapi-allstates/official-documents/us-mi-policy-cms-medicaid-state-plan-spa-mi-22-0100-approval-document.pdf", "sha256": "14a5a498e32ab8aa45ba81c1fd6b354748981b78732a7562914560674491f0ad", "size": 798113}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne.json",
+      "sha256": "ca892f3798ff17a7361fd76c0145107c52da00a485efb882261d5a65bcda1ded"
+    },
+    {
+      "path": "data/corpus/inventory/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne.json",
+      "sha256": "bff6d8e4bd6119637493ee4937f6f15e6d73d0839fba31105cc8158976476a64"
+    },
+    {
+      "path": "data/corpus/provisions/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne.jsonl",
+      "sha256": "d8bbad9bd43dc6eab4f432566bc1cf9c1bd537881744093968526b46b82466f8"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne/official-documents/us-ne-guidance-ndol-237d2295-088b-483c-82c5-f22f3a1aae32.pdf",
+      "sha256": "cee5299442988befbcb9c42509a56914ae0de4cf75fc0ce36ac83d70fcfbf873"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne/official-documents/us-ne-guidance-ndol-eligibility.html",
+      "sha256": "1547e16ce7bf48a98fbdb7476c95b4fa4b895fd2a4d208e92721ebd6c2a6e61e"
+    },
+    {
+      "path": "data/corpus/sources/us-ne/guidance/2026-12-20-ui-tier1-gaps-guidance-ne/official-documents/us-ne-guidance-ndol-updated-english-handbook-for-unemployed-workers.pdf",
+      "sha256": "568b40722a15b8b554a09909148c8d816b56a9e81e261fdf41df4bf917c05dc4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 56,
+    "missing_count": 0,
+    "provision_count": 56,
+    "source_count": 56
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:56:05.065796+00:00",
+  "jurisdiction": "us-ne",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "bb2P/iBGJGOoQmiJh2wIgXJ3jQTdCOBHRVI0QquiaBAJ2NrQhK01/+870c7yCyYuQAlVwYUVI3oi0smtd42WCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ne"
+}

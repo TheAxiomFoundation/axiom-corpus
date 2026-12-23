@@ -1,0 +1,61 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-ak
+documents:
+- source_id: us-ak-guidance-dolwd-news08-87
+  jurisdiction: us-ak
+  document_class: guidance
+  title: Alaska DOLWD news release 08-87, Unemployment Maximum Benefit to Increase Jan. 1 (2008)
+  source_url: https://labor.alaska.gov/news/2008/news08-87.pdf
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ak/guidance/dolwd/news08-87
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Labor and Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-ak-guidance-dolwd-misc-110626
+  jurisdiction: us-ak
+  document_class: guidance
+  title: Alaska DOLWD Benefit Policy Manual
+  source_url: https://labor.alaska.gov/unemployment/policy/Misc.html?q=110626
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ak/guidance/dolwd/misc-110626
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Labor and Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ak-guidance-dolwd-ui-defined
+  jurisdiction: us-ak
+  document_class: guidance
+  title: Alaska DOLWD Unemployment Insurance Definitions
+  source_url: https://labor.alaska.gov/unemployment/ui-defined.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ak/guidance/dolwd/ui-defined
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Labor and Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-ak-guidance-dolwd-ui-general-info
+  jurisdiction: us-ak
+  document_class: guidance
+  title: Alaska DOLWD Unemployment Insurance General Information
+  source_url: https://labor.alaska.gov/unemployment/ui-general-info.htm
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-ak/guidance/dolwd/ui-general-info
+  metadata:
+    primary_source: true
+    source_authority: Alaska Department of Labor and Workforce Development
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-20-tier1-core-programs-archive-remaining",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-20-tier1-core-programs-archive-remaining.json", "sha256": "de5ac21936237ca68c466d54902343308bd35767c20e552a76d77376da0cf5ad", "size": 348},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-20-tier1-core-programs-archive-remaining.json", "sha256": "2c5bae03d7273a4881925447ff4e1c7df5bcf9b816ef573681bbed05c3e1becc", "size": 4560},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-20-tier1-core-programs-archive-remaining.jsonl", "sha256": "281b06d8bb0f14e1a2e33d1097cd53aba8f06ba12fd9ba9e1f8ded680331bb73", "size": 6652},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-20-tier1-core-programs-archive-remaining/official-documents/us-tx-guidance-houston-housing-authority-hcv-payment-standards.html", "sha256": "8f1427394f80b2518b2485a43a0d0a0c72eb6f50d7705a9f026a91ff55fb30e8", "size": 241521}
+  ]
+}

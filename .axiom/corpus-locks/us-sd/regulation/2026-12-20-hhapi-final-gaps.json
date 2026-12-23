@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-sd",
+  "document_class": "regulation",
+  "version": "2026-12-20-hhapi-final-gaps",
+  "files": [
+    {"path": "data/corpus/coverage/us-sd/regulation/2026-12-20-hhapi-final-gaps.json", "sha256": "83ea353c4cc064809bc5d08a778a82b3c087c89bc09cc497c020e6ebd0b861cc", "size": 329},
+    {"path": "data/corpus/inventory/us-sd/regulation/2026-12-20-hhapi-final-gaps.json", "sha256": "45260e061b712f32c4a5d95a826c2f0af26a4ff011f5455a6088fe61e5f622e0", "size": 2877},
+    {"path": "data/corpus/provisions/us-sd/regulation/2026-12-20-hhapi-final-gaps.jsonl", "sha256": "d0e40978ff8ae7678ac7f90ab49398f7d6bab47a16838ab3f26b960f6c35ca6d", "size": 12243},
+    {"path": "data/corpus/sources/us-sd/regulation/2026-12-20-hhapi-final-gaps/official-documents/us-sd-regulation-arsd-67-46-01-02.json", "sha256": "14d5b7eeae1c9defa881c8800a1f3a35f7fa0b157d48c7eefca87243b9a73866", "size": 49663}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "a7096724c40a141e049a3bfd1b36683834cac5e37287e8aa33b5829ff2fa251f"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-20-hhapi-final-gaps.json",
+      "sha256": "7aa1c87de6a8b8dbf507fab619988b8c9eedc03e2002173ccfa5ca69e796773a"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-20-hhapi-final-gaps.jsonl",
+      "sha256": "09c605cb3ea6b345dc4e4d89589dff06a6efaa015b069f025a8a06d637c07d38"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-20-hhapi-final-gaps/official-documents/us-ca-guidance-riverside-dpss-general-assistance.pdf",
+      "sha256": "5760c47280bfb42f8f60cd2d1243f4a77a2443edf6a0a28cf8e1b4c9c103f130"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "87495d620e52d2a9f46876d0c6f9885e07e6c63d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-20-hhapi-final-gaps --manifest manifests/us-ca-hhapi-final-gaps-guidance-2026-12-20.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-21T04:55:06.361683+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "bLg93gav83LXy41fTW4AUCgjFAGj0aKb5l3hdEe/XrK7Zyr7jnIqpfFa7qVavUXmeOMEvzzwKph4COd1f6c7Cg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-hhapi-final-gaps"
+}

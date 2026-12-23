@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "uk",
+  "document_class": "regulation",
+  "version": "2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml",
+  "files": [
+    {"path": "data/corpus/coverage/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml.json", "sha256": "865a60f19288666bba6a1d142390c4a00d80f37d059734d46c584f754df8f7c3", "size": 360},
+    {"path": "data/corpus/inventory/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml.json", "sha256": "67b0597c369260068d90e24fcdecb16d99072ba62fb161dd78143ee22b7db1ba", "size": 1856},
+    {"path": "data/corpus/provisions/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml.jsonl", "sha256": "a282f5c747382601b3fa9fdc0cfff47b6f343e45f55c6bf49e99f10af5b4aa24", "size": 5902},
+    {"path": "data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml/uksi/2002/1792/regulation-16.xml", "sha256": "fa0a84efad1bbd805d50fb721dd99de45798914d03c6248e5ed3280490a82d98", "size": 22842},
+    {"path": "data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml/uksi/2013/376/regulation-67.xml", "sha256": "72bcd0b64e6899a1089951d20d752ecf2e8ad78be25b1c1fbe331739416c1d48", "size": 30193},
+    {"path": "data/corpus/sources/uk/regulation/2026-11-02-uk-uc-retirement-pension-income-r2026-12-19-mathml/uksi/2013/376/regulation-73.xml", "sha256": "d8afb040007ed775ae03a9e6664ee57bad1513cbe5685f89988b417251b79f5f", "size": 35096}
+  ]
+}

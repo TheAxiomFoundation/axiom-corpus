@@ -1,0 +1,65 @@
+# Tier 1 documents of the core programs that their publishers no longer serve (wave 6 ABSENT rows): official documents from Internet Archive captures (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs-archive-absent
+documents:
+- source_id: us-ky-form-dor-ty1999-schedule-p
+  jurisdiction: us-ky
+  document_class: form
+  title: Kentucky Schedule P (pension income exclusion), 1999
+  source_url: https://revenue.ky.gov/Forms/1999_42a740p.pdf
+  download_url: https://web.archive.org/web/20161221194043id_/http://revenue.ky.gov/Forms/1999_42a740p.pdf
+  source_format: pdf
+  source_as_of: '2016-12-21'
+  expression_date: '2016-12-21'
+  citation_path: us-ky/form/dor/ty1999/schedule-p
+  metadata:
+    primary_source: true
+    source_authority: Kentucky Department of Revenue
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20161221194043/https://revenue.ky.gov/Forms/1999_42a740p.pdf
+    archive_timestamp: '20161221194043'
+    archive_payload_sha1_base32: WB2EUJT6OMQBQ5KMYEADTU6OAMUTX4QX
+    archive_payload_sha256: 806e71e8c37b56c361d46f6b8fc642b3bc3a2d74c4d1d5f3588c90a47ef65e93
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 ''File Not Found'' (also with the upper-case 42A740P spelling the 2001-2005 files use, 2026-10-06); the Forms
+      library serves Schedule P from 2001). download_url is the Internet Archive capture of the official document; the stored
+      payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://revenue.ky.gov/Forms/1999_42a740p.pdf
+- source_id: us-ky-form-dor-ty2000-schedule-p
+  jurisdiction: us-ky
+  document_class: form
+  title: Kentucky Schedule P (pension income exclusion), 2000
+  source_url: https://revenue.ky.gov/Forms/2000_42a740p.pdf
+  download_url: https://web.archive.org/web/20161221171528id_/http://revenue.ky.gov/Forms/2000_42a740p.pdf
+  source_format: pdf
+  source_as_of: '2016-12-21'
+  expression_date: '2016-12-21'
+  citation_path: us-ky/form/dor/ty2000/schedule-p
+  metadata:
+    primary_source: true
+    source_authority: Kentucky Department of Revenue
+    program: state income tax
+    document_subtype: tax_form
+    source_family: tier1-core-programs
+    archived_official_source: true
+    archive_url: https://web.archive.org/web/20161221171528/https://revenue.ky.gov/Forms/2000_42a740p.pdf
+    archive_timestamp: '20161221171528'
+    archive_payload_sha1_base32: W7VVKWH6BSNPAJOXVXUUETZAJJ22ZC5O
+    archive_payload_sha256: 3270a384e54cc11b542df7c6f42eda4a4a2526d9a1e80af6675dde3e2d5f1ebb
+    archive_payload_content_encoding: none
+    source_access_note: 'The publisher no longer serves this document at its address (wave 6 ABSENT decision, 2026-10-06:
+      HTTP 404 ''File Not Found'' (also with the upper-case 42A740P spelling the 2001-2005 files use, 2026-10-06); the Forms
+      library serves Schedule P from 2001). download_url is the Internet Archive capture of the official document; the stored
+      payload''s SHA-1 matches the archive''s CDX digest. source_as_of is the capture date.'
+    discovered_via: Tier 1 remaining list of the core programs (wave 6 ABSENT row); newest Internet Archive capture with the
+      full document
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md
+    program_bundle_ids:
+    - https://revenue.ky.gov/Forms/2000_42a740p.pdf

@@ -1,0 +1,16 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ia",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ia",
+  "files": [
+    {"path": "data/corpus/coverage/us-ia/guidance/2026-12-20-ui-tier1-gaps-guidance-ia.json", "sha256": "836d085379f5ee1552a8b9fd0ba7597468627c2d35fe81d15247e521cd6dd25f", "size": 339},
+    {"path": "data/corpus/inventory/us-ia/guidance/2026-12-20-ui-tier1-gaps-guidance-ia.json", "sha256": "1a97a6b328b9b9de2ed18cd479798f4673b58ed6885bd55496810420b24bc6f3", "size": 73432},
+    {"path": "data/corpus/provisions/us-ia/guidance/2026-12-20-ui-tier1-gaps-guidance-ia.jsonl", "sha256": "059b77ac22fbd2153ee5264b9ba0c50827cc74dd379f9f64fe8f449d836750b8", "size": 182638},
+    {"path": "data/corpus/sources/us-ia/guidance/2026-12-20-ui-tier1-gaps-guidance-ia/official-documents/us-ia-guidance-iwd-continued-eligibility.html", "sha256": "67fe98d7b9b26f0d616934a78424ca0038bb7d19d4383585a3f00db80760b09c", "size": 197324},
+    {"path": "data/corpus/sources/us-ia/guidance/2026-12-20-ui-tier1-gaps-guidance-ia/official-documents/us-ia-guidance-iwd-iowans-unemployment-benefits-increase-starting-july-6.html", "sha256": "d0f83dedc4a97ffbbb75400a55bec38285e29dbd3f84c580bd6229be690da730", "size": 382832},
+    {"path": "data/corpus/sources/us-ia/guidance/2026-12-20-ui-tier1-gaps-guidance-ia/official-documents/us-ia-guidance-iwd-iowans-unemployment-benefits-increase-starting-july-7.html", "sha256": "12e363659d33daf753174977adac2231c4dad519fffbbb712405832d2ee5ed0f", "size": 381084},
+    {"path": "data/corpus/sources/us-ia/guidance/2026-12-20-ui-tier1-gaps-guidance-ia/official-documents/us-ia-guidance-iwd-media-1908.pdf", "sha256": "fb25c94228db9a4c1b896f2ab78adefdd385103f1c7a70ebc63df9abca455c07", "size": 624346},
+    {"path": "data/corpus/sources/us-ia/guidance/2026-12-20-ui-tier1-gaps-guidance-ia/official-documents/us-ia-guidance-iwd-monetary-eligibility.html", "sha256": "82f36b77f50969942f480f8912d41c8cd8aed8f19fc10dc3bef582c34e8def61", "size": 190908}
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ma/guidance/2026-12-18-hhapi-local-docs.json",
+      "sha256": "3bd818b69692b2c7b2b7d28292c9edf70e6218c7c64625dd8d258dc65b6f6c44"
+    },
+    {
+      "path": "data/corpus/inventory/us-ma/guidance/2026-12-18-hhapi-local-docs.json",
+      "sha256": "648c9b83b7eddaa8d985b209a19449c52c54e1f314bf9bd7fe2b9302b6311c19"
+    },
+    {
+      "path": "data/corpus/provisions/us-ma/guidance/2026-12-18-hhapi-local-docs.jsonl",
+      "sha256": "5eeeb7412eba9b77ed04d21c3272c0ccb47ccf46d8b47d9db3fd53afebcb5232"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-local-docs/official-documents/us-ma-guidance-mbta-income-eligible.html",
+      "sha256": "309cb32dc4d87ca0503e23302631e767ef4fde5cfe614752a81ddaee5d354e03"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-local-docs/official-documents/us-ma-guidance-mbta-senior-charliecard.html",
+      "sha256": "6f4fa1e0d4973b69a738baf882e4f819da63f421bf01deaed50dbfe80b2c7574"
+    },
+    {
+      "path": "data/corpus/sources/us-ma/guidance/2026-12-18-hhapi-local-docs/official-documents/us-ma-guidance-mbta-transportation-access-pass.html",
+      "sha256": "c3cc65aae4cf09d75950dc907be609042849c68173d5ba83e0a17d4315de6145"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "970d300efe4d034dda64cee409b6772524ec6313",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-local-docs --manifest manifests/us-ma-hhapi-partner-gaps-local-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 31,
+    "missing_count": 0,
+    "provision_count": 31,
+    "source_count": 31
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:32:59.080763+00:00",
+  "jurisdiction": "us-ma",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "gLt0XAMEZl9ejwgwxVFgElmqI1kkC2438EY8LHG3GIoFINI2fSlQ9tQHj8PomClwZyVBn8QgZYOhPChd2umVDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-local-docs"
+}

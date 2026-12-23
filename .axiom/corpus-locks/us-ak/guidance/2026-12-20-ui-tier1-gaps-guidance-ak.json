@@ -1,0 +1,15 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ak",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ak",
+  "files": [
+    {"path": "data/corpus/coverage/us-ak/guidance/2026-12-20-ui-tier1-gaps-guidance-ak.json", "sha256": "855bc7410f6a45b0b1cee45e24101561172ca6ab1e71d69fe5325cc254fc613f", "size": 342},
+    {"path": "data/corpus/inventory/us-ak/guidance/2026-12-20-ui-tier1-gaps-guidance-ak.json", "sha256": "9fdb7fd4be6a5fb4d4e9fdb979a328392c47a8025085d278cc90b99c5f195470", "size": 182451},
+    {"path": "data/corpus/provisions/us-ak/guidance/2026-12-20-ui-tier1-gaps-guidance-ak.jsonl", "sha256": "c56ddde26ac0e69367330ce05a1e5c97a53243621c5a658439a6952d05b25deb", "size": 420966},
+    {"path": "data/corpus/sources/us-ak/guidance/2026-12-20-ui-tier1-gaps-guidance-ak/official-documents/us-ak-guidance-dolwd-misc-110626.html", "sha256": "c476f92106ce0b90c599c0141ed1beebd83c3c8239ee959da938345f8436e286", "size": 226534},
+    {"path": "data/corpus/sources/us-ak/guidance/2026-12-20-ui-tier1-gaps-guidance-ak/official-documents/us-ak-guidance-dolwd-news08-87.pdf", "sha256": "0150840489275a776ab1cc60f8ca5636c55c54043048d41f52075a40b62635ef", "size": 151441},
+    {"path": "data/corpus/sources/us-ak/guidance/2026-12-20-ui-tier1-gaps-guidance-ak/official-documents/us-ak-guidance-dolwd-ui-defined.html", "sha256": "9459af9791e88b52ad9c0971a701356b61ed8048f594a69cfd236e78fe50b1a8", "size": 27964},
+    {"path": "data/corpus/sources/us-ak/guidance/2026-12-20-ui-tier1-gaps-guidance-ak/official-documents/us-ak-guidance-dolwd-ui-general-info.html", "sha256": "1d982a314885b72928d460cbab252bc38b96bbb968b4bba80e95d0a69f3194e7", "size": 15526}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-me",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-me",
+  "files": [
+    {"path": "data/corpus/coverage/us-me/regulation/2026-11-24-ui-benefits-regulation-me.json", "sha256": "5d374c1bd3ee7adb61a7be688a885f0758f66bd54cb8e0f9e35ef5764027f3d4", "size": 338},
+    {"path": "data/corpus/inventory/us-me/regulation/2026-11-24-ui-benefits-regulation-me.json", "sha256": "5d30d1af0ed0da520aa148c2551895924b9b897ba9aa6c48bae6315adeaf5ac2", "size": 6495},
+    {"path": "data/corpus/provisions/us-me/regulation/2026-11-24-ui-benefits-regulation-me.jsonl", "sha256": "0020ccb300e80f1c1f09effebe0ecbb6c791dc2923a497c4aa4b680f2167752c", "size": 45984},
+    {"path": "data/corpus/sources/us-me/regulation/2026-11-24-ui-benefits-regulation-me/official-documents/us-me-regulation-12-172-cmr-10.docx", "sha256": "7c6f9d0e24e3b87eff7086b5579cace1f7c50251356c649250675831d9b9684f", "size": 25667},
+    {"path": "data/corpus/sources/us-me/regulation/2026-11-24-ui-benefits-regulation-me/official-documents/us-me-regulation-12-172-cmr-3.doc", "sha256": "d2b128950a443724a8610e8335c539bd703e59a2641c95dc91c9d08e5297df37", "size": 47616},
+    {"path": "data/corpus/sources/us-me/regulation/2026-11-24-ui-benefits-regulation-me/official-documents/us-me-regulation-12-172-cmr-9.doc", "sha256": "e5bbc7339b8171847c4b73f90163b38e1038b00c39593a80808e754a4f5dccb4", "size": 65024}
+  ]
+}

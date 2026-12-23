@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-de/regulation/2026-11-24-ui-benefits-regulation-de.json",
+      "sha256": "11c59495c93fc68e064d4331b913e0ccecd52563a73024463c4f500da3a50621"
+    },
+    {
+      "path": "data/corpus/inventory/us-de/regulation/2026-11-24-ui-benefits-regulation-de.json",
+      "sha256": "ce2758befb5ff6294f94983df9920d7cf9e528ef220d2b1d4d21ba41a6ef45ad"
+    },
+    {
+      "path": "data/corpus/provisions/us-de/regulation/2026-11-24-ui-benefits-regulation-de.jsonl",
+      "sha256": "aac6d05e7d80a173324dc54e81f7ffbe35c689c4797713ed41589a123f19b67c"
+    },
+    {
+      "path": "data/corpus/sources/us-de/regulation/2026-11-24-ui-benefits-regulation-de/official-documents/us-de-regulation-admin-code-title19-1202.pdf",
+      "sha256": "b5011f77c2900d0a1318bef92146531bd612f5ad857de70807652e3c773b60ef"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "770a6014b345bb51f2a653df3dfda71807f095e8",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave1b.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 12,
+    "missing_count": 0,
+    "provision_count": 12,
+    "source_count": 12
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-20T21:17:44.724177+00:00",
+  "jurisdiction": "us-de",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Qx6v0/dSjUzGKCUizOrl2ILdhLunKi5xjAe2G6qR2CIObbZpDMUYMdHePP1RuEGeE7uPoKjpTopDiCtK0FrAAQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-regulation-de"
+}

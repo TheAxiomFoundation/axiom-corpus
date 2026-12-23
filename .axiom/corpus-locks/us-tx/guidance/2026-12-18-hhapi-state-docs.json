@@ -1,0 +1,22 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-tx",
+  "document_class": "guidance",
+  "version": "2026-12-18-hhapi-state-docs",
+  "files": [
+    {"path": "data/corpus/coverage/us-tx/guidance/2026-12-18-hhapi-state-docs.json", "sha256": "2d6effa44fafb2938169bdb311663300bbcc98ec10a180e0806d3afb2a461b06", "size": 333},
+    {"path": "data/corpus/inventory/us-tx/guidance/2026-12-18-hhapi-state-docs.json", "sha256": "6284019509b31dd86176df6d2236fb7f95299c11a11edf49c41aff5185ea4843", "size": 337265},
+    {"path": "data/corpus/provisions/us-tx/guidance/2026-12-18-hhapi-state-docs.jsonl", "sha256": "b4721d16c6e0146f2f74540288a942eb5bbb91f837dd814d5e9c4b9ac0388983", "size": 1015676},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-06-24-ch2-att2.pdf", "sha256": "534538af0724192c1a6ea2b90bb27dec45d82594f559ef65af0fdb42f99e72f3", "size": 120375},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-06-24-ch2-att3.pdf", "sha256": "ba9878696e1b3a31e39a1b29c292932fa0614fd25a4bdd22f8a6d04f8b10d841", "size": 155338},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-06-24-ch2.pdf", "sha256": "a1c2de03a282113843785ca9d99879ac00307748571d05b1df9bef32626c1bfc", "size": 242742},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-20-23-att1.pdf", "sha256": "dcb54a8d3e0778ef13b5507d724b97046c167bb7133eb524c757fb3efd40d234", "size": 829178},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-22-22-att1.pdf", "sha256": "afc5c264e57817a05edbd4f34edc2cafddc0c58b4472a4e53e7d95f9db8329bf", "size": 819080},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-bcy25-board-max-provider-payment-rates-8-age-groups.pdf", "sha256": "a451314070a74871afb4fadb9d3ab28db1d30aa798cfcc0907aa6d1e4b791bfe", "size": 2302258},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-bvy25-income-ranges-for-parent-share-of-cost-assessment.pdf", "sha256": "194dc0149e9e807a024b3e1eb24d657828032141e34413f0466eb228b080f965", "size": 203658},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-commission-meeting-material-121724-item10-dp-ccdf-waiver-request.pdf", "sha256": "8008606e7e49def21a588b79e4c596b304c342286b667200611654243ca92633", "size": 304039},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-commission-meeting-materials-09-13-22-item8-fr-ch809-child-care-services.pdf", "sha256": "9211f8982e1732541fe7287301185e02ad32161eef6a6e0900d52addf3e267bc", "size": 691465},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-fr-809-trs-updates-7-24.pdf", "sha256": "42f5bd106f16d4082ae14cd023b834c09592d4874adde81a8d5158e113a1258f", "size": 277417},
+    {"path": "data/corpus/sources/us-tx/guidance/2026-12-18-hhapi-state-docs/official-documents/us-tx-guidance-twc-govdelivery-bulletin-3cf24fc.html", "sha256": "ee52c544acf80de5db4572f343811b571e6480bd3142c37fffb213b0a839f5db", "size": 14362}
+  ]
+}

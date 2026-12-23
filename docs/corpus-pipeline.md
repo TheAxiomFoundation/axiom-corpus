@@ -459,11 +459,72 @@ axiom-corpus-ingest extract-official-documents \
 
 The page filters `page_windows`, `start_page`, `end_page`,
 `start_after_pattern`, `drop_lines`, `drop_line_patterns` and
-`page_header_patterns` work only with the `single_block`, `numbered_sections`
-and `labeled_sections` PDF segmentations. The default per-page segmentation
+`page_header_patterns` work only with the `single_block`, `numbered_sections`,
+`labeled_sections` and `dated_sections` PDF segmentations. The default per-page segmentation
 writes a row for every page that has text and reads none of them, so
 extraction stops with an error that names any page filter set without one of
 those segmentations.
+
+`drop_lines` and `drop_line_patterns` drop a line they match wherever it sits,
+except a bare number (a line of digits only). A bare number goes only where a
+page number prints: in the page's margin (no line the filters keep shares its
+row, and every kept line on the page lies below it, or every one lies above
+it), or in the place matched bare numbers print page after page (the same
+height, within 3 points, on at least 30% of the pages with text and on two or
+more). So `^\d{1,3}$` removes the page number in the running header or footer,
+even beside header text the filters keep, and keeps a table cell, list number
+or citation title that is the same kind of number. Position decides, not the
+value: a bare number with no kept text beside it and none above (or none
+below) still goes, and so does a cell that sits at a page-number height on
+that many pages. Where that matters, drop the page number with
+`page_header_patterns` instead of a bare-number `drop_line_patterns` entry. A
+bare number the page cannot place, OCR text or text that does not run left to
+right, is dropped wherever it sits.
+
+### Dated sections in PDFs (`dated_sections`)
+
+Some agency manuals open every section with a numbered heading and, right
+under it, a revision line, and print the same numbered lines again at the top
+of each page as breadcrumbs. The Arkansas SNAP Certification Manual is one:
+`4860 Accessibility of Vehicles` then `SNAP Manual 07/01/01`. A page cut puts
+several sections in one unit and records none of their numbers;
+`segmentation: dated_sections` writes one unit per numbered section instead,
+with the number as the path segment and `section_label`.
+
+- `section_label_line_pattern` fully matches a heading line and names a
+  `label` group (and may name a `heading` group). End the label with
+  `(?![\d.])`: without it, a cross-reference that continues a sentence at a
+  page top (`4602.`) reads as label `460` with heading `2.` and is dropped as
+  a breadcrumb.
+- `section_date_line_pattern` fully matches the revision line; its optional
+  `heading` group takes the end of a heading printed on that line.
+- A numbered line opens a section only when a revision line follows it within
+  `section_heading_max_lines` lines (default 3, counting the numbered line;
+  the lines between are the rest of a wrapped heading). The revision line
+  stays as the first line of the section text, so the printed date is in the
+  text, and is also recorded as `section_date_line`.
+- A revision line with no numbered line above it is a sub-heading without a
+  number and stays in its section's text.
+- The run of numbered lines at the top of a page (breadcrumbs) and numbered
+  lines right before a section's heading (parent headings) are not text: they
+  are recorded once in the section's `context_headings`. Breadcrumbs name the
+  sections printed on that page, so `context_headings` can also name the
+  section itself or the next one; it is not a parent chain. The run ends at a
+  label it already holds: that line is the section's own heading printed
+  again under the breadcrumbs.
+- The running header must go wherever it sits in the page's text stream. A
+  PDF can emit one breadcrumb before the header, which `page_header_patterns`
+  (first lines only) then misses; add the header to `drop_line_patterns` too.
+- `section_outline_labels: true` also reads the PDF's outline (bookmarks):
+  its labels count as known headings for the page-top rule, and a numbered
+  line the outline lists on that page (or the one before or after) opens a
+  section with no revision line when the next line is text.
+- A label that would open two sections stops the extraction with the pages
+  of both.
+
+The page filters above apply. `scripts/build_ar_snap_page_section_migration.py`
+maps the Arkansas manual's former page paths to the sections that hold each
+page's text (`data/corpus/migrations/us-ar/`).
 
 ### Retained copies (`local_path`)
 
@@ -503,8 +564,17 @@ such PDFs. Without them extraction is unchanged.
   `typographic_underlines` list. Each marked page row carries
   `metadata.amendment_markup`: the notation and its counts of deleted and
   inserted runs.
-  - Removing the four delimiters gives back exactly the page text extracted
-    without the option. Every marked page is checked against that text.
+  - Removing the delimiters gives back exactly the page text extracted without
+    the option. Every marked page is checked against that text.
+  - Read the delimiters left to right: outside a run only an opener (`[-` or
+    `{+`) is a delimiter, and inside a run only that run's closer (`-]` or
+    `+}`) is, the first one ending the run. Do not remove every occurrence of
+    the four tokens. A struck run that ends in a literal `[` is written
+    `[-[-]`, and an underlined run that ends in `{` is written `{+{+}`.
+    Maryland prints a deletion in brackets and strikes the brackets where an
+    amendment struck it, so 2025 ch. 604 reads
+    `the budget bill [-[-]shall[-] MAY-] specify`: the brackets and "MAY" are
+    struck and "shall" is not.
   - Limit the page range to the amended text, so that ordinary emphasis
     underlines elsewhere are not marked.
   - List in `typographic_underlines` any exact phrase whose underline is
@@ -545,7 +615,10 @@ an error naming the page if the walk and `rawdict` do not line up, or if the
 result still differs from the default text. This needs PyMuPDF 1.26.6 or later.
 `amendment_markup` also fails if a page's own text already contains one of the
 delimiters, if a character is both struck through and underlined, or if
-`start_page` is past the last page.
+`start_page` is past the last page. It fails too if the text spells a delimiter
+once its zero-width characters are dropped (`[`, U+200B, `-`) and both
+characters sit in the same run or the same plain text, so that no written
+delimiter separates them.
 
 The strike and underline classifier is geometric. A visible horizontal rule at
 most 1.5 pt thick (a rectangle's height plus its stroke width when stroked, or a
@@ -563,6 +636,22 @@ normalizes typographic spelling (hyphen, dash and quote variants), and compares
 the labels character by character in both directions, so labels swapped between
 words or inside a word (a struck and an inserted digit) fail, and so does a word
 that moves and changes label.
+
+Before changing the classifier or the reader, measure the change on every
+fetched PDF with `scripts/sweep_pdf_amendment_markup.py`. It reads every page
+twice, with the extractor at a base git ref and with the working tree, both with
+and without `amendment_markup: true` on every page, and sorts each page into one
+outcome: identical, fixed (the base refuses the page and the working tree marks
+it), marks removed, added or changed, other warnings only, refused, or a changed
+default text. It
+exits 0 only when no page changes in a way that `--allow` does not name, and
+lists every page that is not identical in `details.jsonl`:
+
+```bash
+uv run axiom-corpus-ingest corpus fetch --all
+uv run python scripts/sweep_pdf_amendment_markup.py run \
+  --base-ref origin/main --out-dir ~/.axiom/workspace/amendment-markup-sweep --workers 4
+```
 
 See `manifests/us-ca-cdss-acl-06-31.yaml` and
 `manifests/us-de-register-13-de-reg-1550.yaml`.

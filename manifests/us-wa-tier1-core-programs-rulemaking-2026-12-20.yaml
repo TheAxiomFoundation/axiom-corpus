@@ -1,0 +1,18 @@
+# Tier 1 documents of the core programs that the corpus did not hold (2026-12-20). Run note: docs/ingest-runs/2026-12-20-tier1-core-programs.md.
+version: 2026-12-20-tier1-core-programs
+documents:
+- source_id: us-wa-rulemaking-wsr-26-19-077
+  jurisdiction: us-wa
+  document_class: rulemaking
+  title: Washington State Register WSR 26-19-077 (emergency rules, chapters 182-525, 182-525A and 182-525B WAC, Apple Health expansion)
+  source_url: https://lawfilesext.leg.wa.gov/law/wsr/2026/19/26-19-077.htm
+  source_format: html
+  source_as_of: '2026-12-20'
+  expression_date: '2026-09-16'
+  citation_path: us-wa/rulemaking/wsr/26-19-077
+  metadata:
+    primary_source: true
+    source_authority: Washington State Code Reviser
+    source_family: tier1-core-programs
+    discovered_via: Medicaid program bundle, PolicyEngine-US reference to WAC 182-525-0300 (the emergency rule is not in the WAC compilation; the cite redirects to the Title 182 disposition page)
+    run_note: docs/ingest-runs/2026-12-20-tier1-core-programs.md

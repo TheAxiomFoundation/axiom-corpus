@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "manual",
+  "version": "2026-12-20-tier1-core-programs-archive-remaining",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/manual/2026-12-20-tier1-core-programs-archive-remaining.json", "sha256": "3cbe25510596bf20e19b3a2df2f610ee8babbff003198f6169488dd24754d19e", "size": 346},
+    {"path": "data/corpus/inventory/us-az/manual/2026-12-20-tier1-core-programs-archive-remaining.json", "sha256": "5404ce47715d0c2e43834a614ff48739a70ece7543e18cb0b38a42918c0c5b4f", "size": 9207},
+    {"path": "data/corpus/provisions/us-az/manual/2026-12-20-tier1-core-programs-archive-remaining.jsonl", "sha256": "574a0e595f4bb8257831e2f9a93126217479b1cd7235342084e960035b8792db", "size": 14486},
+    {"path": "data/corpus/sources/us-az/manual/2026-12-20-tier1-core-programs-archive-remaining/official-documents/us-az-manual-des-archived-policy-2023-11-27-whats-changed.pdf", "sha256": "fce23a25d386f0583ee9a292fdeb1913a83877959c8ccb73c793408f7094374f", "size": 545345}
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "59dc6ad6a157ec39176fcdf72c2cc39ec1adfdd1330e58cc6aa21521ca8da6d9"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/guidance/2026-12-18-hhapi-state-docs.json",
+      "sha256": "e67b658e04435966c1f4df3dd4e400189d7bc4a2bd3fd962c97189cdb93558cd"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/guidance/2026-12-18-hhapi-state-docs.jsonl",
+      "sha256": "02a0c3f5dd58b7eeff71cf10867fa646fe728ea51a7ea802a96720ef7067283c"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-state-docs/official-documents/us-ca-guidance-cdss-acin-2019-i-23-19.pdf",
+      "sha256": "022e3f140e34ad5fae72d17aca717c3a0632280ec3ffe301b396da9c9504597e"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-state-docs/official-documents/us-ca-guidance-cdss-acin-2022-i-71-22.pdf",
+      "sha256": "7b1a282ea0918400b0fe996d9e3e175ede86b0f7845b7470ad90e53144509f00"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-state-docs/official-documents/us-ca-guidance-cdss-acin-2025-i-59-25.pdf",
+      "sha256": "dcdd0c17ff797249eedee2195f2993cdefb8470cc69f6afe838e4ac6fdc9ffc8"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-state-docs/official-documents/us-ca-guidance-cdss-acl-2021-21-123.pdf",
+      "sha256": "9d9c2238f56b5e3e61577d6a7d8822c7f4e9f9e6649ab9929af6a0efc38c6ec8"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-state-docs/official-documents/us-ca-guidance-cdss-ssp-ssi-ssp-monthly-payment-amounts-2026.pdf",
+      "sha256": "75a9937075ed1891cf6a0dd481bd3f0516b1ad11331041555f1d8c047bb57228"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/guidance/2026-12-18-hhapi-state-docs/official-documents/us-ca-guidance-edd-de-231eb.pdf",
+      "sha256": "dacbda0ff371054871fbb22e687e36e66f49f5b80b44a9e3901c762a90150b7b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "4d6db6f3edc38229f48cb972273a4a5d45496418",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-state-docs --manifest manifests/us-ca-hhapi-partner-gaps-other-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 30,
+    "missing_count": 0,
+    "provision_count": 30,
+    "source_count": 30
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T18:24:36.757723+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "zzdaRfpLCMa/WxK0JsQU3msi+olLJEds+RSX9GuWJTkSEI0B38l6XX4V48UFf7/ajLlN8gJfg1adB6y//hxHCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-state-docs"
+}

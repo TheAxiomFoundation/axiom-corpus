@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ri",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ri",
+  "files": [
+    {"path": "data/corpus/coverage/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri.json", "sha256": "7695bf39980bbeff405d479ed2126cd16ca798a20ea9068df8d97f7b9ed3c433", "size": 336},
+    {"path": "data/corpus/inventory/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri.json", "sha256": "1e54c92276dbedcc90c301ba3051670fe1f18ad4be56b759a11584f912587bae", "size": 10100},
+    {"path": "data/corpus/provisions/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri.jsonl", "sha256": "1a9c5e2fd4e1bc467312376f95f850c9aa5075fa27cc7c080f3888f048abc2cc", "size": 32872},
+    {"path": "data/corpus/sources/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri/official-documents/us-ri-guidance-dlt-eb0625.pdf", "sha256": "851bf13ec25f2481a81871a76b2fd9427cb9c4b962d841b87972a481e71841cd", "size": 174751},
+    {"path": "data/corpus/sources/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri/official-documents/us-ri-guidance-dlt-eb0626.pdf", "sha256": "9a98af5cd024af5c79175d77bdd3311f1dcfeec2e6ab7ba4a1de054c6348c683", "size": 370737},
+    {"path": "data/corpus/sources/us-ri/guidance/2026-12-20-ui-tier1-gaps-guidance-ri/official-documents/us-ri-guidance-dlt-final-ui-benefit-rights-nov-2025.pdf", "sha256": "5cb5c5c9ee1b3202f23d64b7bccb6618ce9bf798a2bfcacc25107ce37a54548c", "size": 213476}
+  ]
+}

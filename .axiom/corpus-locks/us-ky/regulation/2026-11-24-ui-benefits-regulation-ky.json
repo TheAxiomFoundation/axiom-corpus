@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ky",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-ky",
+  "files": [
+    {"path": "data/corpus/coverage/us-ky/regulation/2026-11-24-ui-benefits-regulation-ky.json", "sha256": "bdd54005748f89032690f5c1d32cf3171277334d959a89e54151c197ae1fae1d", "size": 338},
+    {"path": "data/corpus/inventory/us-ky/regulation/2026-11-24-ui-benefits-regulation-ky.json", "sha256": "0fdce53079221ed4652e1cdcae9cf4500c63258e802b832c71e100abdfe6664a", "size": 9485},
+    {"path": "data/corpus/provisions/us-ky/regulation/2026-11-24-ui-benefits-regulation-ky.jsonl", "sha256": "208019dd0816031f640a96aea48b087adaabf8511002d6d4a76d1d22680ef0d6", "size": 28252},
+    {"path": "data/corpus/sources/us-ky/regulation/2026-11-24-ui-benefits-regulation-ky/official-documents/us-ky-regulation-kar-787-1-090.pdf", "sha256": "aec9cbff18a84f45175e501dc87d8b4882a3275ae278819bbf393a09af311092", "size": 91126},
+    {"path": "data/corpus/sources/us-ky/regulation/2026-11-24-ui-benefits-regulation-ky/official-documents/us-ky-regulation-kar-787-1-100.pdf", "sha256": "56e6f7b95f2a5e34c64b874dd2b5e82124e06b449ea02ed22883642bb44f0b4b", "size": 67717},
+    {"path": "data/corpus/sources/us-ky/regulation/2026-11-24-ui-benefits-regulation-ky/official-documents/us-ky-regulation-kar-787-1-320.pdf", "sha256": "ace09438a023a3ce03f02f92608776316f990a7ea0a584b840e12d117b0e38a1", "size": 61784}
+  ]
+}

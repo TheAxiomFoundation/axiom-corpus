@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "guidance",
+  "version": "2026-11-24-ui-benefits-guidance-mt",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/guidance/2026-11-24-ui-benefits-guidance-mt.json", "sha256": "5139748bb63aa4f5eccf9bbc0bb395ad35eac915d66e220f591032f6db015bb5", "size": 337},
+    {"path": "data/corpus/inventory/us-mt/guidance/2026-11-24-ui-benefits-guidance-mt.json", "sha256": "2b7dc59d18eaa79f9f595aac5c0b2269593b0e551927cfcf8fb3bf06e2ad1c8a", "size": 39745},
+    {"path": "data/corpus/provisions/us-mt/guidance/2026-11-24-ui-benefits-guidance-mt.jsonl", "sha256": "f4a8a0466d11773c1274c5885623aea66c2d7b4816ef178e722cb1203ab938bd", "size": 126359},
+    {"path": "data/corpus/sources/us-mt/guidance/2026-11-24-ui-benefits-guidance-mt/official-documents/us-mt-guidance-dli-lmi-state-average-weekly-wage.html", "sha256": "6d65f034b9b420cf092f76d439050a680cabd28c2227b40c471650ec078843f8", "size": 27666},
+    {"path": "data/corpus/sources/us-mt/guidance/2026-11-24-ui-benefits-guidance-mt/official-documents/us-mt-guidance-dli-ui-claimant-handbook.pdf", "sha256": "6b1520c2d36ffe83c83d7a591113360a7505b979af0b5ff8f789fd4b17f5aabd", "size": 23071587}
+  ]
+}

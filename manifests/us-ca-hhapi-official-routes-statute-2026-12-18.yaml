@@ -1,0 +1,39 @@
+# Household-API partner demand gaps: official free copies that replace secondary or blocked copies on the outreach list. Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-official-routes
+documents:
+- source_id: us-ca-statute-fam-6500
+  jurisdiction: us-ca
+  document_class: statute
+  title: California Family Code section 6500
+  source_url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=FAM&sectionNum=6500
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/statute/fam/6500
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: official replacement for a secondary or blocked copy on the household-API outreach list
+    cited_url: california.public.law/codes/ca_fam_code_section_6500
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true
+- source_id: us-ca-statute-rtc-24344
+  jurisdiction: us-ca
+  document_class: statute
+  title: California Revenue and Taxation Code section 24344
+  source_url: https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24344
+  source_format: html
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-ca/statute/rtc/24344
+  metadata:
+    primary_source: true
+    source_authority: California Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: official replacement for a secondary or blocked copy on the household-API outreach list
+    cited_url: law.justia.com/codes/california/2022/code-rtc/division-2/part-11/chapter-7/article-1/section-24344
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  request:
+    browser_impersonation: true

@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nj/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "c41ae0b7064ab74fa1be8bd3e9f1b483f64a973836b30e44b4b36d285e6bd7dc"
+    },
+    {
+      "path": "data/corpus/inventory/us-nj/guidance/2026-12-18-hhapi-wayback-current.json",
+      "sha256": "409a9b08ef3fa3556d976f1b8f187352c5823b13570472fe28f573b6052e754d"
+    },
+    {
+      "path": "data/corpus/provisions/us-nj/guidance/2026-12-18-hhapi-wayback-current.jsonl",
+      "sha256": "1385c70bfdd71fe0d90af3990297f5ba95cd79a812d275671afe0260eb30c662"
+    },
+    {
+      "path": "data/corpus/sources/us-nj/guidance/2026-12-18-hhapi-wayback-current/official-documents/us-nj-guidance-treasury-staynj.html",
+      "sha256": "4e49997419d7c8c06cddcd6cbe7676b4a65e3c0a020bb5e730c365b7754c43f7"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7982493d1fbb1994f684a7516a10cc3ae81200e9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "REQUESTS_CA_BUNDLE=<ca-bundle.pem> uv run axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-18-hhapi-wayback-current --manifest manifests/us-nj-hhapi-wayback-current-guidance-2026-12-18.yaml"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 10,
+    "missing_count": 0,
+    "provision_count": 10,
+    "source_count": 10
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-18T21:02:36.993648+00:00",
+  "jurisdiction": "us-nj",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "UKiHsZUJKJitMP7Y3II7g1VSWP/Xd8WSEH43CmerkYEm8cjF9+cjN/ELunld9C5IG1G04Zbd+wG/XJn84UjVDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-18-hhapi-wayback-current"
+}

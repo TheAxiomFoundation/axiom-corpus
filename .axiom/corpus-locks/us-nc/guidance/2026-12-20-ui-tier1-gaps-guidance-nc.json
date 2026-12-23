@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-nc",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc.json", "sha256": "2bbd3a367ea9a4dd9d4c5a0335e3339f72c813aa99ffbf5e200b00400bc61bf8", "size": 339},
+    {"path": "data/corpus/inventory/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc.json", "sha256": "55b1b076f1d6bb3126dd839e61c5afc3af0546b90b8e1ef8c7abf1564d9cd044", "size": 17054},
+    {"path": "data/corpus/provisions/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc.jsonl", "sha256": "59aa8c92e0a44271d2e241b4328815506a1ed5eff08e49a46bebf09452643aa9", "size": 31572},
+    {"path": "data/corpus/sources/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc/official-documents/us-nc-guidance-des-filing-your-unemployment-application.html", "sha256": "24393114930603efd9077303c68928ec7a17e4661611ff1e0bc352967fbdb825", "size": 66063},
+    {"path": "data/corpus/sources/us-nc/guidance/2026-12-20-ui-tier1-gaps-guidance-nc/official-documents/us-nc-guidance-des-tax-rate-information.html", "sha256": "f738079e7c56cce4a9c8ce42531675b89d51eb1dc42695ca2c55e22373c3aea1", "size": 87174}
+  ]
+}

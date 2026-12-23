@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ar/guidance/2026-12-20-ui-tier1-gaps-guidance-ar.json",
+      "sha256": "b67296930239af13b5c7cc91ec0d1b18aa488f12ba457fc6aeeabacdd94ad29d"
+    },
+    {
+      "path": "data/corpus/inventory/us-ar/guidance/2026-12-20-ui-tier1-gaps-guidance-ar.json",
+      "sha256": "e33fec30f9127909248ff04a1c468faedecb6a718d74483018351e4c417cfb4c"
+    },
+    {
+      "path": "data/corpus/provisions/us-ar/guidance/2026-12-20-ui-tier1-gaps-guidance-ar.jsonl",
+      "sha256": "af7a40da79403cba58b0f22053e7b40a5e1f22d4710bbc9b9428677a9c21cd18"
+    },
+    {
+      "path": "data/corpus/sources/us-ar/guidance/2026-12-20-ui-tier1-gaps-guidance-ar/official-documents/us-ar-guidance-adws-individual-faqs.html",
+      "sha256": "d978dbbac35802d4590aa4ecd546e39178d4f28e54a0c647efd51a2f4db0fcbb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "c10711b241ef2dedcd2f05cdd3cd5d96adf6e3ec",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-12-20-ui-tier1-gaps.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 2,
+    "missing_count": 0,
+    "provision_count": 2,
+    "source_count": 2
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-20T21:53:17.856081+00:00",
+  "jurisdiction": "us-ar",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "pxHbuSqaJ7SJWeaKJo5K08yl74GM1svKW6UA3KQ7gOQSXgRJl1koL5ufm4eQ6pc24Ne+PtaawWE0ftwEyrqhBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ar"
+}

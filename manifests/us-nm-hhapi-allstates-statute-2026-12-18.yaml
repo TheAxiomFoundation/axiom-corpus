@@ -1,0 +1,37 @@
+# Household-API partner demand gaps, all-states scope batch (2026-12-18). Run note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md.
+version: 2026-12-18-hhapi-allstates
+documents:
+- source_id: us-nm-statute-bills-hb0010
+  jurisdiction: us-nm
+  document_class: statute
+  title: 'New Mexico Legislature: HB0010.pdf'
+  source_url: https://www.nmlegis.gov/Sessions/20%20Regular/final/HB0010.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nm/statute/bills/hb0010
+  metadata:
+    primary_source: true
+    source_authority: New Mexico Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page
+- source_id: us-nm-statute-bills-sb0004
+  jurisdiction: us-nm
+  document_class: statute
+  title: 'New Mexico Legislature: SB0004.pdf'
+  source_url: https://www.nmlegis.gov/Sessions/23%20Regular/final/SB0004.pdf
+  source_format: pdf
+  source_as_of: '2026-12-18'
+  expression_date: '2026-12-18'
+  citation_path: us-nm/statute/bills/sb0004
+  metadata:
+    primary_source: true
+    source_authority: New Mexico Legislature
+    source_family: hhapi-partner-gaps
+    discovered_via: household-API encoding queue 2026-11-10 (axiom-api), all-states scope rule, PolicyEngine-US 6eac550480 reference
+    run_note: docs/ingest-runs/2026-12-18-hhapi-partner-gaps.md
+  extraction:
+    page_citation_prefix: page

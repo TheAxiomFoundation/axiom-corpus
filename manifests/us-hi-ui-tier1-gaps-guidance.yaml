@@ -1,0 +1,31 @@
+# Unemployment insurance Tier 1 gaps (PolicyEngine-US 2.239.12). Written by scripts/build_ui_tier1_gap_manifests.py; run note docs/ingest-runs/2026-12-20-ui-tier1-gaps.md.
+version: 2026-12-20-ui-tier1-gaps-guidance-hi
+documents:
+- source_id: us-hi-guidance-dlir-ui-faq
+  jurisdiction: us-hi
+  document_class: guidance
+  title: Hawaii DLIR Unemployment Insurance FAQs
+  source_url: https://labor.hawaii.gov/ui/faq/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-hi/guidance/dlir/ui-faq
+  metadata:
+    primary_source: true
+    source_authority: Hawaii Department of Labor and Industrial Relations
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md
+- source_id: us-hi-guidance-dlir-unemployment-insurance-guide-for-former-military-members-ucx
+  jurisdiction: us-hi
+  document_class: guidance
+  title: Hawaii DLIR, Unemployment Insurance Guide for Former Military Members (UCX)
+  source_url: https://labor.hawaii.gov/ui/unemployment-insurance-guide-for-former-military-members-ucx/
+  source_as_of: '2026-12-20'
+  expression_date: '2026-12-20'
+  citation_path: us-hi/guidance/dlir/unemployment-insurance-guide-for-former-military-members-ucx
+  metadata:
+    primary_source: true
+    source_authority: Hawaii Department of Labor and Industrial Relations
+    program: Unemployment insurance
+    discovered_via: PolicyEngine-US 2.239.12 UI references (manifests/program-bundles/ui.yaml), Tier 1 gap match
+    run_note: docs/ingest-runs/2026-12-20-ui-tier1-gaps.md

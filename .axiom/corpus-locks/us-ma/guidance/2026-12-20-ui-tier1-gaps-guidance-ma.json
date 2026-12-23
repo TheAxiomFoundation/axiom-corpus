@@ -1,0 +1,18 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ma",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-ma",
+  "files": [
+    {"path": "data/corpus/coverage/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma.json", "sha256": "25a7ba806f4bc538c3fce9495af4244dcb56342340611bf9bceb1621782cafb8", "size": 342},
+    {"path": "data/corpus/inventory/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma.json", "sha256": "7dcc68b0cdf211d0e0b45180b594368620a2a30cc296860106043ce7932866fc", "size": 198474},
+    {"path": "data/corpus/provisions/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma.jsonl", "sha256": "8098f1a9eb38dd12ede9ca3ebd8d111fac3944d62baaba9bf99816394935e45e", "size": 442362},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma/official-documents/us-ma-guidance-dua-202306-new-minimum-base-period-wage-requirement.pdf", "sha256": "acbe515796ed07c44af9608d75d9015d3817f805a069163041076cb5614003dd", "size": 106208},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma/official-documents/us-ma-guidance-dua-a-guide-to-benefits-and-employment-services.pdf", "sha256": "f3630288ed11a650d545ca9f686fef427b06fed125cd4cb773004141455476b7", "size": 938656},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma/official-documents/us-ma-guidance-dua-faqs-about-unemployment-insurance-for-workers.html", "sha256": "96753f7225d96eaa10c851d65789dbd2e0fad682145cfa9bebbdf17994fb502f", "size": 236403},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma/official-documents/us-ma-guidance-dua-financing-unemployment-insurance-options-for-non-profit-or-governmental-employer.pdf", "sha256": "2641c428de8d6a75fe7cdbe9bfa3b8973840bd9cb5b6f3bf9ec38325da26b91c", "size": 545272},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma/official-documents/us-ma-guidance-dua-the-employers-guide-to-unemployment-insurance.pdf", "sha256": "35bd9be7eb656c5e9386552fdb01be9e8b33c1faf4924bbffcd689f405771542", "size": 1633026},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma/official-documents/us-ma-guidance-dua-unemployment-insurance-eligibility.html", "sha256": "898759a14daea27846cd1fa56490a6e8011c847e5f7d14a224a9b355b44c283c", "size": 214837},
+    {"path": "data/corpus/sources/us-ma/guidance/2026-12-20-ui-tier1-gaps-guidance-ma/official-documents/us-ma-guidance-dua-working-while-receiving-unemployment-benefits.html", "sha256": "f2664e7efa6cc12781c3d5172741aca81557749a76afa8d3805e017b9817fd70", "size": 203798}
+  ]
+}

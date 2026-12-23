@@ -1,0 +1,18 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "statute",
+  "version": "2026-12-18-hhapi-allstates",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/statute/2026-12-18-hhapi-allstates.json", "sha256": "007976f70765ed6a7f690a0ed7d2cb1e6a92356ef7dceb2691b061d709ec5005", "size": 334},
+    {"path": "data/corpus/inventory/us-nc/statute/2026-12-18-hhapi-allstates.json", "sha256": "ddb9d624a9d51e8aa3cb3d26fff412aed13555d7b33d4508287e0fa6f07afaf9", "size": 1744150},
+    {"path": "data/corpus/provisions/us-nc/statute/2026-12-18-hhapi-allstates.jsonl", "sha256": "0038396952c06fca29070018fcc85259cb2b33e591de225b999ef053de94cd22", "size": 7302336},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-gs-115c-264.html", "sha256": "37afb2893e6471b76d013eeee37881821c838d4eb8168cfef26646ef5cb0ed41", "size": 4924},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2011-342.html", "sha256": "e97fd8d934dbf4a3c87ec18ed2750c2546565f4edcefc1e633972d53027ad1a2", "size": 17384},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2020-80.pdf", "sha256": "f1fcfe63bdacf1bc9314b146c97844c105aaa69fbca5943ed63d8f4c389022f2", "size": 234578},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2021-180.pdf", "sha256": "f07e03752d8afc7019a86f485ee000c0b1103e78e78cbf093c77206c39387051", "size": 4139738},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2022-74.pdf", "sha256": "b010effb87f7fdffdedcefa393bb7f6e21e699cfaef745dce71a73a291d88393", "size": 1431760},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2023-134.pdf", "sha256": "411f3b1dd7027b2a75d14f248e411b2a64740073c380085597f633ed6105b3b3", "size": 4193281},
+    {"path": "data/corpus/sources/us-nc/statute/2026-12-18-hhapi-allstates/official-documents/us-nc-statute-legislature-sl2025-89.pdf", "sha256": "9ebb69fb4c6038dc517687b3a5d61a266bbba5636853e19d584f92c1e8d0dbed", "size": 315216}
+  ]
+}

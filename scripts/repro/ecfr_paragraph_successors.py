@@ -11,15 +11,20 @@ Fetch each predecessor first, record eCFR's paragraph ids for its sections
 
 Every predecessor row is kept: the same citation path, id, body and fields,
 with only the scope version and the scope's source prefix moved, as in
-``scripts/repro/ecfr_section_text_successors.py``. The script fails if any
-predecessor row would change otherwise. After each eCFR section it inserts
+``scripts/repro/ecfr_section_text_successors.py``. A key marked
+``version_ids`` names a scope whose ids are made from the scope version, as
+``scripts/consolidate_release_scopes.py`` writes them: there every id moves
+with the version, and the new rows' ids are made the same way. The script
+fails if any predecessor row would change otherwise. After each eCFR section it inserts
 the section's confirmed paragraph rows (``axiom_corpus.corpus.ecfr_paragraphs``)
 and one inventory item per row. A section whose paragraph rows were made by an
 earlier run must still match its body and the evidence those rows were made
 from; otherwise the script fails (a path-mapping event would be needed, and no
-code here writes one). The evidence file is copied into the successor's
-sources, so the signed scope carries the blocks it was confirmed against. The
-script neither signs nor locks nor uploads its output.
+code here writes one). A key listed in ``_WITHOUT_ROWS`` adds no rows below
+the sections it names; the report lists them in ``sections_without_rows`` and
+marks their outcomes ``rows_suppressed``. The evidence file is copied into
+the successor's sources, so the signed scope carries the blocks it was
+confirmed against. The script neither signs nor locks nor uploads its output.
 """
 
 from __future__ import annotations
@@ -27,12 +32,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 from collections import Counter
 from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
+from axiom_corpus.corpus.corpus_locks import stored_together
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.ecfr_paragraphs import (
     UNIT_RULES_VERSION,
@@ -41,11 +48,13 @@ from axiom_corpus.corpus.ecfr_paragraphs import (
     materialize_paragraph_records,
 )
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.resolver import fetch_locked_file
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from scripts.repro.ecfr_section_text_successors import (
     _locked_files,
     _require,
     digest,
+    ensure_predecessor_scope,
     rewrite,
     rows,
 )
@@ -58,11 +67,30 @@ _RECOVERY = "2026-07-13-recovery-r2026-07-17-dedup-r2026-10-29-ecfr-section-text
 _TEXT_REVISION = "r2026-12-04-ecfr-273-text"
 _SNAP_273_TEXT = f"{_SNAP_273}-{_TEXT_REVISION}"
 _RECOVERY_TEXT = f"{_RECOVERY}-{_TEXT_REVISION}"
-SCOPES = {
+# The snap-273 successor that re-renders 273.2 and 273.8 only and keeps the
+# stored 273.4 body (key snap-273-2-8 of that script).
+_SNAP_273_TEXT_2_8 = f"{_SNAP_273}-r2026-12-14-ecfr-273-2-8-text"
+# The 26 CFR part 1 scope that the rulespec-us pin line selects.
+_TITLE_26_PART_1 = (
+    "2026-07-24-1401-coordination-repair-title-26-part-1"
+    "-r2026-12-19-trust-income-tax-consolidated-r2026-12-20-ui-hhapi-consolidated"
+)
+# Sections a key adds no paragraph rows below. rulespec-us's 273.4 module
+# pins the stored 273.4 body and has no replacement yet; its source
+# attestation carries to a successor file only when no row is added, dropped
+# or changed below the section it cites, so 273.4 gets no rows here.
+_WITHOUT_ROWS = {"snap-273-2-8-text": frozenset({"us/regulation/7/273/4"})}
+SCOPES: dict[str, dict[str, Any]] = {
     "snap-273": {"old": _SNAP_273, "new": f"{_SNAP_273}-{REVISION}"},
     "recovery": {"old": _RECOVERY, "new": f"{_RECOVERY}-{REVISION}"},
     "snap-273-text": {"old": _SNAP_273_TEXT, "new": f"{_SNAP_273_TEXT}-{REVISION}"},
     "recovery-text": {"old": _RECOVERY_TEXT, "new": f"{_RECOVERY_TEXT}-{REVISION}"},
+    "snap-273-2-8-text": {"old": _SNAP_273_TEXT_2_8, "new": f"{_SNAP_273_TEXT_2_8}-{REVISION}"},
+    "title-26-part-1": {
+        "old": _TITLE_26_PART_1,
+        "new": f"{_TITLE_26_PART_1}-r2026-12-22-ecfr-paragraphs",
+        "version_ids": True,
+    },
 }
 # Fields a successor may move on a kept row; every other field must be equal.
 _MOVED_FIELDS = ("version", "source_path")
@@ -95,6 +123,87 @@ def _move_identity(result: dict[str, Any], old: str, new: str) -> bool:
     return moved
 
 
+def successor_targets(base: Path, new: str) -> dict[str, Path]:
+    """The four artifacts of successor ``new``; a build refuses when any exists."""
+    return {
+        "provisions": base / f"provisions/us/regulation/{new}.jsonl",
+        "inventory": base / f"inventory/us/regulation/{new}.json",
+        "coverage": base / f"coverage/us/regulation/{new}.json",
+        "sources": base / f"sources/us/regulation/{new}",
+    }
+
+
+def _existing_part(path: Path) -> tuple[Path, tuple[str, ...]]:
+    """The deepest ancestor of ``path`` (itself included) that exists, and the parts below it."""
+    parts = path.parts
+    for depth in range(len(parts), 0, -1):
+        here = Path(*parts[:depth])
+        if here.exists():
+            return here, parts[depth:]
+    return Path(parts[0]), parts[1:]
+
+
+def _stored_within(path: Path, target: Path) -> bool:
+    """True when the filesystem stores ``path`` at or below ``target``.
+
+    The deepest existing directory on the way to ``target`` is compared by
+    identity (``os.stat``) with each existing ancestor of the value, both as
+    spelled and resolved, so a link, a firmlink (``/System/Volumes/Data/...``)
+    or a bind mount reaches it. Below it nothing exists yet, and there the
+    value must name the target's components in the same place: ``DATA/corpus``
+    is ``data/corpus`` only where the filesystem looks names up
+    case-insensitively (``stored_together``). The question is where the value
+    lies, not which lock names it.
+    """
+    for theirs in (target.absolute(), target.resolve()):
+        anchor, rest = _existing_part(theirs)
+        try:
+            place = os.stat(anchor)
+        except OSError:  # removed since it was found
+            continue
+        for mine in (path.absolute(), path.resolve()):
+            parts = mine.parts
+            for depth in range(len(parts) - len(rest), 0, -1):
+                try:
+                    here = os.stat(Path(*parts[:depth]))
+                except OSError:
+                    continue
+                if os.path.samestat(here, place) and stored_together(
+                    anchor, "/".join(parts[depth : depth + len(rest)]), "/".join(rest)
+                ):
+                    return True
+    return False
+
+
+def check_before_fetch(base: Path, new: str, inputs: dict[str, Path | None]) -> None:
+    """The build's refusals that need no bytes, run before anything is fetched.
+
+    The build refuses an existing successor. An input flag's file can be a
+    locked copy in another successor's sources, but a fetch of any output of
+    the successor this run writes (its provisions, inventory, coverage or a
+    file in its sources) would place that output and make every later build
+    refuse it. So a value the filesystem stores at or below one of those
+    outputs under ``base`` is refused too (``_stored_within``): as ``base``
+    spells it, through a link or another mount of its directory, or in
+    another case where the filesystem stores the two spellings in one place.
+    The same successor's file in another checkout is no output of this run,
+    fetched or not, unless that checkout's corpus is this one's through a
+    link: a fetch places it in that checkout.
+    """
+    targets = successor_targets(base, new)
+    _require(not any(target.exists() for target in targets.values()), "successor output already exists")
+    for flag, path in inputs.items():
+        if path is None:
+            continue
+        inside = any(_stored_within(path, target) for target in targets.values())
+        _require(not inside, f"{flag} names an output of the successor this run writes: {path}")
+
+
+def fetch_input(path: Path) -> None:
+    """Fetch exactly the file ``path`` if a lock names it; a directory fetches nothing."""
+    fetch_locked_file(path.absolute())
+
+
 def build(
     key: str,
     evidence_path: Path,
@@ -108,12 +217,8 @@ def build(
     if key not in SCOPES:
         raise ValueError(f"unknown paragraph successor key: {key}")
     old, new = SCOPES[key]["old"], SCOPES[key]["new"]
-    targets = {
-        "provisions": base / f"provisions/us/regulation/{new}.jsonl",
-        "inventory": base / f"inventory/us/regulation/{new}.json",
-        "coverage": base / f"coverage/us/regulation/{new}.json",
-        "sources": base / f"sources/us/regulation/{new}",
-    }
+    version_ids = bool(SCOPES[key].get("version_ids"))
+    targets = successor_targets(base, new)
     _require(not any(path.exists() for path in targets.values()), "successor output already exists")
     locked_files = _locked_files(base, lock_dir, old)
     original = rows(base / f"provisions/us/regulation/{old}.jsonl")
@@ -125,6 +230,18 @@ def build(
         Counter(item["citation_path"] for item in inventory["items"]) == Counter(by_path.keys()),
         "predecessor inventory differs from its provisions",
     )
+
+    without_rows = _WITHOUT_ROWS.get(key, frozenset())
+    for citation in sorted(without_rows):
+        section = by_path.get(citation)
+        _require(
+            section is not None and section.get("kind") == "section",
+            f"no section to keep without rows: {citation}",
+        )
+        _require(
+            not any(path.startswith(citation + "/") for path in by_path),
+            f"rows below a section kept without rows already exist: {citation}",
+        )
 
     evidence = load_paragraph_id_evidence(evidence_path)
     records = [ProvisionRecord.from_mapping(row) for row in original]
@@ -138,9 +255,14 @@ def build(
         result = rewrite(deepcopy(row), old, new)
         result["version"] = new
         moved = _move_identity(result, old, new)
-        # The promise is that every kept row keeps its id; a version-scoped id
-        # would move, so refuse instead of counting it.
-        _require(not moved, f"kept row has a version-scoped id: {row['citation_path']}")
+        # Every kept row keeps its id, unless the key says that the scope's ids
+        # are made from its version; then every one of them must move.
+        _require(
+            moved or not version_ids, f"kept row has a path-only id: {row['citation_path']}"
+        )
+        _require(
+            version_ids or not moved, f"kept row has a version-scoped id: {row['citation_path']}"
+        )
         moved_ids += int(moved)
         identity = ("id", "parent_id")
         _require(
@@ -154,13 +276,18 @@ def build(
         )
         updated.append(result)
         new_items.append(rewrite(deepcopy(items_by_path[row["citation_path"]]), old, new))
-        paragraph_rows = materialized.by_section.get(row["citation_path"], [])
+        paragraph_rows = (
+            []
+            if row["citation_path"] in without_rows
+            else materialized.by_section.get(row["citation_path"], [])
+        )
         if paragraph_rows:
             added_by_section[row["citation_path"]] = len(paragraph_rows)
         section_item = items_by_path[row["citation_path"]]
         for record in paragraph_rows:
             mapping = rewrite(record.to_mapping(), old, new)
             mapping["version"] = new
+            _move_identity(mapping, old, new)
             updated.append(mapping)
             item = deepcopy(section_item)
             item["citation_path"] = record.citation_path
@@ -255,9 +382,14 @@ def build(
         "successor_rows": len(updated),
         "added_rows": len(updated) - len(original),
         "added_by_section": added_by_section,
+        "sections_without_rows": sorted(without_rows),
         "version_scoped_ids_moved": moved_ids,
         "section_outcomes": [
-            outcome.to_mapping()
+            (
+                {**outcome.to_mapping(), "rows_suppressed": True}
+                if outcome.citation_path in without_rows
+                else outcome.to_mapping()
+            )
             for outcome in materialized.outcomes
             if outcome.citation_path in evidence.sections or outcome.units
         ],
@@ -282,12 +414,19 @@ def main() -> None:
     parser.add_argument("--max-depth", type=int, default=None)
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
+    # Every refusal of the arguments comes before the first fetch.
+    policy = ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth)
+    check_before_fetch(args.base, SCOPES[args.key]["new"], {"--evidence": args.evidence})
+    ensure_predecessor_scope(SCOPES[args.key]["old"], args.base)
+    # The evidence may itself be a locked file (another successor keeps its
+    # copy in its sources).
+    fetch_input(args.evidence)
     report = build(
         args.key,
         args.evidence,
         base=args.base,
         lock_dir=args.lock_dir,
-        policy=ParagraphPolicy(min_section_chars=args.min_section_chars, max_depth=args.max_depth),
+        policy=policy,
         report_path=args.report,
     )
     print(

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "regulation",
+  "version": "2026-12-20-ui-tier1-gaps-regulation-pa",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/regulation/2026-12-20-ui-tier1-gaps-regulation-pa.json", "sha256": "15d24ea15706a98c8724932182e1435ccb360d53f372165f7433828fbdc52b52", "size": 340},
+    {"path": "data/corpus/inventory/us-pa/regulation/2026-12-20-ui-tier1-gaps-regulation-pa.json", "sha256": "d2fa0fc366f503adf12b4c6fecf8c0798877686e51318bfc074dc89541907359", "size": 2595},
+    {"path": "data/corpus/provisions/us-pa/regulation/2026-12-20-ui-tier1-gaps-regulation-pa.jsonl", "sha256": "836ad937549b97a08cde9cfabb95c34f08d3419b23a7eee91eba0113f9922053", "size": 23810},
+    {"path": "data/corpus/sources/us-pa/regulation/2026-12-20-ui-tier1-gaps-regulation-pa/official-documents/us-pa-regulation-bulletin-vol-56-56-3-88.html", "sha256": "4f850c15f45dccbf535d23591af5ea1bf3033d8c2fe3cd3d6660fa4f74319633", "size": 86173}
+  ]
+}

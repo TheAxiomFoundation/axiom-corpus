@@ -4,9 +4,9 @@
 Single source of truth for the three law-derived needs schemas and the
 jurisdiction x element matrices under docs/coverage/needs-closure-2026-09-11/.
 
-Reads corpus artifacts read-only from --base (default: the main checkout's
-data/corpus). Writes <program>-schema.yaml and <program>-matrix.csv next to
-this script and prints the roll-ups used in <program>.md.
+Reads corpus artifacts from --base, which defaults to data/corpus in this checkout.
+Writes <program>-schema.yaml and <program>-matrix.csv next to this script and
+prints the roll-ups used in <program>.md.
 
 Status vocabulary (from the brief): PRESENT (a provision in a selected scope
 carries the element; cite scope version + citation_path, body opened),
@@ -1030,7 +1030,7 @@ def rollup(m: Matrix):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--base", default="/Users/pavelmakarchuk/axiom-corpus/data/corpus")
+    ap.add_argument("--base", default=HERE.parents[2] / "data/corpus")
     a = ap.parse_args()
     base = Path(a.base)
     builds = [

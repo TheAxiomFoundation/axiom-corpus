@@ -1,0 +1,73 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/statute/2026-11-24-ui-benefits-statute-nc.json",
+      "sha256": "4a185abb4b494cc30e241eb4b72c510d4db1cec998836594dfa4d321c46e85e5"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/statute/2026-11-24-ui-benefits-statute-nc.json",
+      "sha256": "7c29c991b728fea5bc4a361820190f6cea6ce5d1e5365c402deb0d82bfff35b2"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/statute/2026-11-24-ui-benefits-statute-nc.jsonl",
+      "sha256": "c702fdd6f68a5f5b9daf6fcddcb855de7c16b1315b2078ac4551d1a76e4398c3"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-1.html",
+      "sha256": "1fd074ef22961117a3319ecffbed0ab842207720af87b7412ea8e7855aa65c29"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-1.html",
+      "sha256": "3f25d68349745db0a075c03d6749ea3ff2b687b96cb8732e121961574455df67"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-13.html",
+      "sha256": "798c10261309686b6a9d6c3bbd26fe1a33cef91349ba23eda7d570b571da1c85"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-2.html",
+      "sha256": "8812323b7b03b5a3158aa1ee488ebf51d16554315a56714f18cfda2860114afa"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-3.html",
+      "sha256": "5ba4b88d89c64055bcebbb771e32ea42c0762666a8e2f6ffe8cbedf7d87fa04a"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-14-9.html",
+      "sha256": "5edb84295b728d42f5fff3cbe02243e911b70eae7d6401c1cd80afa629d27f0b"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/statute/2026-11-24-ui-benefits-statute-nc/official-documents/us-nc-statute-96-96-15-01.html",
+      "sha256": "637560d350ae0de56ab74dcdd802da8cf6129c109b102505dba75f42a27ec9e4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "24fcf7270b8043a1781e0229a534b506b111fcca",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "rebuild: see docs/ingest-runs/2026-11-24-ui-benefits-wave4.md"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 14,
+    "missing_count": 0,
+    "provision_count": 14,
+    "source_count": 14
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-20T21:28:25.066654+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "3Qf0cc+alNLyn+vzZl4Bj/+ar9TbUjfmKpkgBgcuBMIgDE90b37PlWaoB77XsvO5iY1Sr3Vqbi32hbn5UV7gBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-11-24-ui-benefits-statute-nc"
+}

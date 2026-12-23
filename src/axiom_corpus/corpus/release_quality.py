@@ -43,6 +43,12 @@ from axiom_corpus.corpus.releases import (
     ReleaseManifest,
     ReleaseScope,
 )
+from axiom_corpus.corpus.source_path_succession import (
+    SOURCE_PATH_RECORD_PATH,
+    SourcePathRecordError,
+    moved_rows,
+    repository_lineage,
+)
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 from axiom_corpus.corpus.usc import read_uslm_zip
 from axiom_corpus.release.manifest import selector_sha256
@@ -380,6 +386,7 @@ def _release_report(
         )
     artifact_rows = _artifact_rows(artifact_report)
     _validate_withdrawn_scopes(release, policy, collector)
+    _check_successor_source_paths(store, release, policy, collector)
     baseline = policy.content_baseline
     if baseline.entries and baseline.check_version != CONTENT_CHECK_VERSION:
         collector.add(
@@ -439,6 +446,99 @@ def _release_report(
         notices=tuple(collector.notices),
         notice_count=collector.notice_count,
     )
+
+
+def _check_successor_source_paths(
+    store: CorpusArtifactStore,
+    release: ReleaseManifest,
+    policy: ReleaseGatePolicy,
+    collector: _IssueCollector,
+) -> None:
+    """Report rows the selector moves against its predecessor (``source_path_succession``).
+
+    Runs only for a corpus inside an axiom-corpus checkout, whose tracked
+    selectors and lineage baseline name the predecessor. A selector with no
+    predecessor has nothing to compare.
+    """
+    if policy.source is None:
+        return
+    try:
+        predecessor_of, recorded = repository_lineage(policy.source)
+    except (OSError, ValueError, SourcePathRecordError) as exc:
+        collector.add(
+            "error",
+            "successor_source_path_record_invalid",
+            f"cannot read the selector lineage or {SOURCE_PATH_RECORD_PATH}: {exc}",
+            path=SOURCE_PATH_RECORD_PATH,
+        )
+        return
+    predecessor = predecessor_of(release)
+    record = recorded.get(release.name)
+    if predecessor is None:
+        if record is not None:
+            collector.add(
+                "error",
+                "successor_source_path_record_stale",
+                f"{SOURCE_PATH_RECORD_PATH} records moves for {release.name}, "
+                "which has no predecessor",
+                path=SOURCE_PATH_RECORD_PATH,
+            )
+        return
+    moves, missing = moved_rows(store, release, predecessor)
+    for scope in missing:
+        collector.add(
+            "warning",
+            "successor_source_path_unchecked",
+            (
+                f"scope artifacts are not held locally, so rows moved against "
+                f"{predecessor.name} were not checked here"
+            ),
+            scope=scope,
+        )
+    digest = selector_sha256(release)
+    if record is not None and (
+        record.predecessor != predecessor.name
+        or record.selector_sha256 != digest
+        or (not missing and record.moved_rows != len(moves))
+    ):
+        collector.add(
+            "error",
+            "successor_source_path_record_stale",
+            (
+                f"{SOURCE_PATH_RECORD_PATH} records {record.moved_rows} moved rows of "
+                f"{release.name} against {record.predecessor} at selector sha256 "
+                f"{record.selector_sha256}; the selector now has digest {digest}, "
+                f"predecessor {predecessor.name} and {len(moves)} moved rows"
+            ),
+            path=SOURCE_PATH_RECORD_PATH,
+        )
+        record = None
+    if record is not None:
+        if moves:
+            collector.add(
+                "notice",
+                "successor_source_path_moved_recorded",
+                (
+                    f"{len(moves)} rows keep their source bytes but change their relative "
+                    f"source path against {predecessor.name}; recorded as {record.status} "
+                    f"({record.run_note})"
+                    + ("; never pin this selector" if record.status == "known_bad" else "")
+                ),
+            )
+        return
+    for move in moves:
+        collector.add(
+            "error",
+            "successor_source_path_moved",
+            (
+                f"{move.citation_path} moves from {'/'.join(move.from_scope.key)} with the "
+                f"same source bytes, but its relative source path changes from "
+                f"{move.from_rest} to {move.to_rest}; attestations of the row would not "
+                "carry (keep the incumbent's paths: consolidate_release_scopes.py --incumbent)"
+            ),
+            scope=move.to_scope,
+            path=move.citation_path,
+        )
 
 
 def _validate_withdrawn_scopes(

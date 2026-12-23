@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ms",
+  "document_class": "regulation",
+  "version": "2026-11-24-ui-benefits-regulation-ms",
+  "files": [
+    {"path": "data/corpus/coverage/us-ms/regulation/2026-11-24-ui-benefits-regulation-ms.json", "sha256": "a5bc05e597bc8a9581a91213693b91727872a20f37732728528f8e256bcee824", "size": 341},
+    {"path": "data/corpus/inventory/us-ms/regulation/2026-11-24-ui-benefits-regulation-ms.json", "sha256": "14146f72f1182c059268a8d307349db27eb7f00008ecd41e57752116cbf467a6", "size": 72440},
+    {"path": "data/corpus/provisions/us-ms/regulation/2026-11-24-ui-benefits-regulation-ms.jsonl", "sha256": "7851155ecd1d845596437b682c7dfe08702778036347adf7f784f5abc97b8d6c", "size": 257464},
+    {"path": "data/corpus/sources/us-ms/regulation/2026-11-24-ui-benefits-regulation-ms/official-documents/us-ms-regulation-mdes-part-101.pdf", "sha256": "2ac67842affae8e9d8e55f0ab9acd1bb0de9ad2e7ede71ee19162551f7722d36", "size": 1386832}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-fl",
+  "document_class": "guidance",
+  "version": "2026-12-20-ui-tier1-gaps-guidance-fl",
+  "files": [
+    {"path": "data/corpus/coverage/us-fl/guidance/2026-12-20-ui-tier1-gaps-guidance-fl.json", "sha256": "cfa4341a076876fc2b98f107cd31556a06773b9baceba9d8162447678c287268", "size": 339},
+    {"path": "data/corpus/inventory/us-fl/guidance/2026-12-20-ui-tier1-gaps-guidance-fl.json", "sha256": "b533c6c70efcc9a4e252fd24c44d7d366b1704f9f875cd4248302b0bbc7a4acd", "size": 17907},
+    {"path": "data/corpus/provisions/us-fl/guidance/2026-12-20-ui-tier1-gaps-guidance-fl.jsonl", "sha256": "d4a8c2d6fb2fb82bbdd3ccd64358f145e580234c422abe5819141591c25776e6", "size": 71205},
+    {"path": "data/corpus/sources/us-fl/guidance/2026-12-20-ui-tier1-gaps-guidance-fl/official-documents/us-fl-guidance-dor-rt800001.pdf", "sha256": "4afa46cca9474ec8ec759faafcadcd37abecbafd9405100ac4ebc2290bad4713", "size": 484942},
+    {"path": "data/corpus/sources/us-fl/guidance/2026-12-20-ui-tier1-gaps-guidance-fl/official-documents/us-fl-guidance-floridacommerce-20240523-guide-en-reviewmondet.pdf", "sha256": "c41df04b7927b429d4208fa6017633b99e5be08a81e56169879d2528850d10e6", "size": 454678},
+    {"path": "data/corpus/sources/us-fl/guidance/2026-12-20-ui-tier1-gaps-guidance-fl/official-documents/us-fl-guidance-floridacommerce-glossary.html", "sha256": "f2bf81ecb8b5de50926498d4d62d93a9934a1f7243e877cae647a3f80bac0b04", "size": 129682}
+  ]
+}

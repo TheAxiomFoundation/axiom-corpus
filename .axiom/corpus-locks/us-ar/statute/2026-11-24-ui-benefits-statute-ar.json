@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "statute",
+  "version": "2026-11-24-ui-benefits-statute-ar",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/statute/2026-11-24-ui-benefits-statute-ar.json", "sha256": "7a5dd0187ffd0b09869399a401d82532406384eead0c10ecb0e102f8035f5c05", "size": 332},
+    {"path": "data/corpus/inventory/us-ar/statute/2026-11-24-ui-benefits-statute-ar.json", "sha256": "9d755be27409fedf24d127583a617c7dfae189be3fcf446660e1fd55d7d4c41e", "size": 2277},
+    {"path": "data/corpus/provisions/us-ar/statute/2026-11-24-ui-benefits-statute-ar.jsonl", "sha256": "4d71285fe16ef8b9dfc87a802ec7fcae62d877acbd950e5aef2afb1cc144b96f", "size": 31259},
+    {"path": "data/corpus/sources/us-ar/statute/2026-11-24-ui-benefits-statute-ar/official-documents/us-ar-statute-session-laws-2023r-act-196.pdf", "sha256": "7b5660ce1fa613af0a4eaf4914f72ac46a29051ab953960bdebb2140203cbb7b", "size": 310399}
+  ]
+}
