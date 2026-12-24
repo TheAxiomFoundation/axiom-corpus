@@ -1696,13 +1696,16 @@ def _cmd_extract_belgian_eli(args: argparse.Namespace) -> int:
         source_urls.extend(source.source_url for source in manifest.sources if source.source_url)
         # `--language` is about the sources named on the command line, so a manifest
         # source without a language gets None here, not that default.
-        source_languages.update(
-            {
-                row["source_url"]: row.get("language")
-                for row in yaml.safe_load(args.manifest.read_text())["sources"]
-                if row.get("source_url")
-            }
-        )
+        statements = [
+            (row["source_url"], row.get("language"))
+            for row in yaml.safe_load(args.manifest.read_text()).get("sources") or ()
+            if row.get("source_url")
+        ]
+        statements.extend((url, args.language) for url in args.source_url or ())
+        for url, language in statements:
+            if None not in (language, stated := source_languages.get(url)) and language != stated:
+                raise ValueError(f"{url!r} is stated as both {stated!r} and {language!r}")
+            source_languages[url] = language if stated is None else stated
         source_jurisdiction_overrides.update(
             {
                 source.source_url: source.jurisdiction

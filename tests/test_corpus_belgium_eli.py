@@ -493,13 +493,15 @@ _ELI = "https://www.ejustice.just.fgov.be/eli/{}/2026/05/30/2026003986/{}"
         (_ARTICLE + "lg_txt=f&view_numac=", None, "fr"),
         (_ARTICLE + "language=fr", "nl", "nl"),
         ("saved.html", "de", "de"),
+        ("article.pl?language=fr&lg_txt=d.html", None, "de"),
+        ("article.pl?language=fr&lg_txt=d.html", "de", "de"),
         (_ELI.format("reglement", "moniteur"), "nl", "nl"),
         ("eli/wet/2026/05/30/2026003986/justel.html", None, "nl"),
         *[
             (_ELI.format(document_type, "justel"), None, language)
             for language, types in {
                 "fr": "loi decret ordonnance arrete arrêté règlement constitution "
-                "arr%C3%AAt%C3%A9 r%C3%A8glement re\u0300glement LOI",
+                "arr%C3%AAt%C3%A9 r%C3%A8glement arr%EAt%E9 re\u0300glement LOI",
                 "nl": "wet decreet ordonnantie besluit grondwet",
             }.items()
             for document_type in types.split()
@@ -571,13 +573,93 @@ def test_rebuilt_scope_keeps_the_label_of_its_rows(tmp_path):
     before = path.read_text()
     assert '"language": "nl"' in before
 
-    for language in (None, "de"):
+    for language in (None, "nl"):
         extract_belgian_eli(store, version="v1", source_htmls=(page,), language=language)
         assert path.read_text() == before
+    with pytest.raises(ValueError, match="as nl, not de; a corrected label needs a new version"):
+        extract_belgian_eli(store, version="v1", source_htmls=(page,), language="de")
+    assert path.read_text() == before
+
+    # Another text under the same address takes the normal rule, for the whole document.
+    page.write_text(SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML.replace("Euro", "EUR"))
+    with pytest.raises(ValueError, match="no sign of it"):
+        extract_belgian_eli(store, version="v1", source_htmls=(page,))
+    assert path.read_text() == before
+
+
+def _serve(monkeypatch, pages):
+    from axiom_corpus.corpus import belgium_eli
+
+    fetched = []
+
+    class Response:
+        def __init__(self, text):
+            self.content = text.encode()
+
+    def get(session, url, timeout):
+        fetched.append(url)
+        return Response(pages[url])
+
+    monkeypatch.setattr(belgium_eli, "_get_ejustice", get)
+    return fetched
+
+
+def test_a_document_gets_one_label_from_the_text_it_now_has(tmp_path, monkeypatch):
+    french, german = (_ARTICLE + f"numac_search=2018202523&lg_txt={code}" for code in "fd")
+    german_page = SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML
+    french_page = german_page.replace("Euro pro", "euros par")
+    _serve(monkeypatch, {french: french_page, german: german_page})
+    store = CorpusArtifactStore(tmp_path / "corpus")
+
+    def labels(version, *urls):
+        report = extract_belgian_eli(store, version=version, source_urls=urls)
+        return {row["language"] for row in _read_jsonl(report.class_reports[0].provisions_path)}
+
+    assert labels("v1", french) == {"fr"}
+    # Article 1 has the same text in both pages, so it can't become German here.
+    with pytest.raises(ValueError, match="needs a new version"):
+        labels("v1", german)
+    _serve(monkeypatch, {german: german_page.replace("Dieses", "Das vorliegende")})
+    assert labels("v2", german) == {"de"}
+    _serve(monkeypatch, {french: french_page, german: german_page})
+    with pytest.raises(ValueError, match="extract them into separate versions"):
+        labels("v3", french, german)
+
+
+def test_refused_before_the_first_download(tmp_path, monkeypatch):
+    from axiom_corpus.corpus import belgium_eli
+
+    clear, unclear = _ARTICLE + "numac_search=1&lg_txt=d", _ARTICLE + "language=fr&numac=2"
+    fetched = _serve(monkeypatch, {})
+    with pytest.raises(ValueError, match="numac=2"):
+        extract_belgian_eli(
+            CorpusArtifactStore(tmp_path), version="v1", source_urls=(clear, unclear)
+        )
+    assert fetched == []
+    # A locked version keeps its labels, so the page is needed to look them up.
+    locked = tmp_path / "provisions/be-dg/statute/v1.jsonl"
+    monkeypatch.setattr(belgium_eli, "locked_entries_under", lambda paths: [(locked, None)])
+    with pytest.raises(KeyError):
+        extract_belgian_eli(CorpusArtifactStore(tmp_path), version="v1", source_urls=(unclear,))
+    assert fetched == [unclear]
+
+
+def test_stored_rows_are_read_after_a_local_run_replaced_a_locked_file(tmp_path, monkeypatch):
+    from axiom_corpus.corpus import belgium_eli
+
+    def refuse(path):
+        assert not path.exists(), "a present file must not be checked against its lock"
+        return ()
+
+    monkeypatch.setattr(belgium_eli, "load_provisions", refuse)
+    page = tmp_path / "page.html"
+    page.write_text(SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML)
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    for _ in range(2):
+        extract_belgian_eli(store, version="v1", source_htmls=(page,), language="de")
 
 
 def test_command_takes_languages_from_the_manifest_and_the_option(tmp_path, monkeypatch):
-    from axiom_corpus.corpus import belgium_eli
     from axiom_corpus.corpus.cli import main
 
     pages = {
@@ -585,17 +667,11 @@ def test_command_takes_languages_from_the_manifest_and_the_option(tmp_path, monk
         _ARTICLE + "language=fr&numac=2018201006": SAMPLE_MONITEUR_ARTICLE_BODY_HTML,
     }
 
-    class Response:
-        def __init__(self, text):
-            self.content = text.encode()
-
-    monkeypatch.setattr(
-        belgium_eli, "_get_ejustice", lambda session, url, timeout: Response(pages[url])
-    )
+    _serve(monkeypatch, pages)
     manifest = tmp_path / "manifest.yaml"
-    german, french = pages
+    german, _ = pages
 
-    def run(version, *languages):
+    def run(version, *languages, options=()):
         rows = [
             {
                 "source_id": f"source-{index}",
@@ -610,7 +686,10 @@ def test_command_takes_languages_from_the_manifest_and_the_option(tmp_path, monk
         manifest.write_text(yaml.safe_dump({"version": version, "sources": rows}))
         arguments = ["--base", str(tmp_path / "corpus"), "--version", version]
         return main(
-            ["extract-belgian-eli", *arguments, "--manifest", str(manifest), "--language", "fr"]
+            [
+                *("extract-belgian-eli", *arguments, "--manifest", str(manifest)),
+                *(options or ("--language", "fr")),
+            ]
         )
 
     assert run("v1", "de", "fr") == 0
@@ -624,6 +703,16 @@ def test_command_takes_languages_from_the_manifest_and_the_option(tmp_path, monk
     # `--language` is not a default for a manifest source.
     with pytest.raises(ValueError, match="numac=2018202523"):
         run("v2", None, "fr")
+    # It does cover a manifest source that is also named on the command line.
+    assert run("v3", None, "fr", options=("--source-url", german, "--language", "de")) == 0
+    with pytest.raises(ValueError, match="stated as both 'de' and 'fr'"):
+        run("v4", "de", "fr", options=("--source-url", german, "--language", "fr"))
+    manifest.write_text('version: "v5"\n')
+    arguments = ["--base", str(tmp_path / "corpus"), "--version", "v5", "--source-url", german]
+    assert (
+        main(["extract-belgian-eli", *arguments, "--manifest", str(manifest), "--language", "de"])
+        == 0
+    )
 
 
 def test_language_option_labels_a_saved_page(tmp_path):
