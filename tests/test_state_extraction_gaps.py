@@ -18,6 +18,7 @@ from axiom_corpus.corpus.r2 import build_artifact_report
 from axiom_corpus.corpus.release_quality import validate_release
 from axiom_corpus.corpus.releases import ReleaseManifest, ReleaseScope
 from axiom_corpus.corpus.state_adapters.maine import (
+    MAINE_REVISED_STATUTES_BASE_URL,
     MAINE_REVISED_STATUTES_INDEX,
     extract_maine_revised_statutes,
 )
@@ -25,7 +26,11 @@ from axiom_corpus.corpus.state_statute_completion import (
     _best_complete_unpromoted_row,
     _source_first_complete,
 )
-from axiom_corpus.corpus.states import StateStatuteExtractReport, extract_ohio_revised_code
+from axiom_corpus.corpus.states import (
+    OHIO_REVISED_CODE_BASE_URL,
+    StateStatuteExtractReport,
+    extract_ohio_revised_code,
+)
 from tests.test_corpus_maine import (
     SAMPLE_CHAPTER_HTML,
     SAMPLE_SECTION_HTML,
@@ -61,7 +66,14 @@ def _assert_visible_gaps(
     expected: set[str],
     missing: set[str],
     gap_source: str,
+    gap_url: str | None = None,
 ) -> None:
+    """Check that each missing target is a gap that coverage, strict release
+    validation and the completion selector all see.
+
+    ``gap_source`` is the stored page each gap's path must end with, and
+    ``gap_url`` the URL each gap must keep.
+    """
     inventory = load_source_inventory(report.inventory_path)
     provisions = load_provisions(report.provisions_path)
     inventory_paths = {item.citation_path for item in inventory}
@@ -85,6 +97,8 @@ def _assert_visible_gaps(
             source_path = store.root / item.source_path
             assert source_path.is_file()
             assert item.sha256 == hashlib.sha256(source_path.read_bytes()).hexdigest()
+            if gap_url is not None:
+                assert item.source_url == gap_url
 
     release = ReleaseManifest(
         name="test-release",
@@ -360,10 +374,12 @@ def test_maine_failed_chapter_toc_remains_inventory_gap(tmp_path, failure):
         expected=MAINE_CONTAINERS | MAINE_SECTIONS | {chapter},
         missing={chapter},
         # An unreadable page is evidenced by the title page that lists it; a
-        # page that was read but lists nothing is its own evidence.
+        # page that was read but lists nothing is its own evidence. Either way
+        # the gap keeps the chapter's own URL.
         gap_source=(
             "36/title36ch0sec0.html" if failure == "missing-file" else "36/title36ch823sec0.html"
         ),
+        gap_url=f"{MAINE_REVISED_STATUTES_BASE_URL}36/title36ch823sec0.html",
     )
 
 
@@ -388,6 +404,7 @@ def test_maine_failed_title_toc_remains_inventory_gap(tmp_path, failure):
         gap_source=(
             MAINE_REVISED_STATUTES_INDEX if failure == "missing-file" else "1/title1ch0sec0.html"
         ),
+        gap_url=f"{MAINE_REVISED_STATUTES_BASE_URL}1/title1ch0sec0.html",
     )
 
 
@@ -430,30 +447,44 @@ def test_ohio_failed_title_toc_remains_inventory_gap(tmp_path, monkeypatch, fail
             if failure in {"request-error", "missing-file"}
             else failed
         ),
+        gap_url=f"{OHIO_REVISED_CODE_BASE_URL}/ohio-revised-code/general-provisions",
     )
 
 
-@pytest.mark.parametrize("failure", ["maintenance", "empty", "wrong-shape"])
-def test_ohio_empty_chapter_toc_remains_inventory_gap(tmp_path, failure):
-    # Chapters were already covered on main; this pins the empty and
-    # wrong-shape pages beside the maintenance page.
+@pytest.mark.parametrize(
+    "failure", ["request-error", "missing-file", "maintenance", "empty", "wrong-shape"]
+)
+def test_ohio_failed_chapter_toc_remains_inventory_gap(tmp_path, monkeypatch, failure):
+    # A missing --source-dir chapter file once aborted the run while a failed
+    # download was a gap; both are gaps now, as they are for titles.
     source = tmp_path / "source"
     extra_chapter = '<a href="/ohio-revised-code/chapter-5161">Chapter 5161 | Other law</a>'
-    _write_sources(
-        source,
-        {
-            "ohio-revised-code/index.html": SAMPLE_OHIO_INDEX,
-            "ohio-revised-code/titles/title-51.html": SAMPLE_OHIO_TITLE.replace(
-                "</main>", extra_chapter + "</main>"
-            ),
-            "ohio-revised-code/chapters/chapter-5160.html": SAMPLE_OHIO_CHAPTER,
-            "ohio-revised-code/chapters/chapter-5161.html": _FAILED_TOC_BODY[failure],
-        },
-    )
+    pages = {
+        "ohio-revised-code/index.html": SAMPLE_OHIO_INDEX,
+        "ohio-revised-code/titles/title-51.html": SAMPLE_OHIO_TITLE.replace(
+            "</main>", extra_chapter + "</main>"
+        ),
+        "ohio-revised-code/chapters/chapter-5160.html": SAMPLE_OHIO_CHAPTER,
+    }
+    failed = "ohio-revised-code/chapters/chapter-5161.html"
+    if failure == "request-error":
+        load_html = states._load_ohio_html
+
+        def reject_chapter(*args, **kwargs):
+            if kwargs["relative_name"] == failed:
+                raise requests.RequestException("source unavailable")
+            return load_html(*args, **kwargs)
+
+        monkeypatch.setattr(states, "_load_ohio_html", reject_chapter)
+    elif failure != "missing-file":
+        # A missing --source-dir chapter file is left out of the pages entirely.
+        pages[failed] = _FAILED_TOC_BODY[failure]
+    _write_sources(source, pages)
     store = CorpusArtifactStore(tmp_path / "corpus")
     report = extract_ohio_revised_code(
         store, version="2026-05-09", source_dir=source, only_title="51"
     )
+    assert report.section_count == 2
     assert "5161" in report.errors[0]
     _assert_visible_gaps(
         store,
@@ -461,5 +492,10 @@ def test_ohio_empty_chapter_toc_remains_inventory_gap(tmp_path, failure):
         expected=OHIO_CONTAINERS
         | {"us-oh/statute/chapter-5161", "us-oh/statute/5160.01", "us-oh/statute/5160.011"},
         missing={"us-oh/statute/chapter-5161"},
-        gap_source="ohio-revised-code/chapters/chapter-5161.html",
+        gap_source=(
+            "ohio-revised-code/titles/title-51.html"
+            if failure in {"request-error", "missing-file"}
+            else failed
+        ),
+        gap_url=f"{OHIO_REVISED_CODE_BASE_URL}/ohio-revised-code/chapter-5161",
     )
