@@ -1,0 +1,69 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162.json",
+      "sha256": "6f9d9cc8b3f03b1c225b3cb894729b9b3f8e27ff0b0154c4826cb86d6918666e"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162.json",
+      "sha256": "d2dbe8e4802b43f9bbda8ef506bfee1581b78e70a5b76495786a4f0008f7110c"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162.jsonl",
+      "sha256": "7c6ba4fd6ccb7317e51943bde3b54e5db8628a999384530a8e6207df4aeb8022"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162/2026-07-19-rulespec-title-26-consolidated/2026-05-10-tax-sections-r2026-07-15-self-contained-r2026-07-15-self-contained/official-documents/release-scope-us-statute-2026-05-10-tax-sections-r2026-07-15-self-contained-r2026-07-15-self-contained",
+      "sha256": "ce8b0ed86616c74c2b3926b516b5c42a8f7419157e4623ee9d05c392764c546e"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162/2026-07-19-rulespec-title-26-consolidated/2026-05-10-tax-sections-r2026-07-15-self-contained-r2026-07-15-self-contained/provenance/release-scope-us-statute-2026-05-10-tax-sections-r2026-07-15-self-contained-r2026-07-15-self-contained.json",
+      "sha256": "c91540f00b6f2d15e85f96beb05d958ef2f07bb1a470b6e283c35784cc937397"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162/2026-07-19-rulespec-title-26-consolidated/2026-07-16-hr6644-dependencies-current-law-title-26/uslm/usc26.xml",
+      "sha256": "d334ed90f58a35e3c0df48e73e7e6352e36d36412f8b1b486c3d7c04ccc3bdd4"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162/2026-07-27-usc-63-repair-165-title-26/olrc/xml_usc26@119-102not101.zip",
+      "sha256": "d405deff27cc0d05566100b852feff5f5a125fb81c6dd2896092f0262c9dbec0"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162/2026-07-27-usc-amt-ftc-sections-title-26/olrc/xml_usc26@119-102not101.zip",
+      "sha256": "d405deff27cc0d05566100b852feff5f5a125fb81c6dd2896092f0262c9dbec0"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162/2026-07-27-usc-amt-ftc-sections-title-26/uslm/usc26.xml",
+      "sha256": "d2f67de8052e9e2a96e3da34d84cbe2d677bc1b5840e8fa0e79cbfa7e9b28621"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "de0121a806497dbdd2997b5a79f2ba3a1bb1b591",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_statute_scopes_without_119_162 --scope 2026-08-03-rulespec-title-26-current-union"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 642,
+    "missing_count": 0,
+    "provision_count": 642,
+    "source_count": 642
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-24T03:03:01.662579+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "+CTxpwf47v5JyXqGypIht+NJ1yWOwCDI9Jzy+k4HTzpceBxgcEqWfALGgawXIU/nPkNltyPBHXxGQaqAV1OzDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-08-03-rulespec-title-26-current-union-r2026-12-23-without-119-162"
+}
