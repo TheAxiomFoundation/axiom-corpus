@@ -49,6 +49,7 @@ def build(title: str, *, base: Path = Path("data/corpus")) -> None:
         arguments = ["extract-usc", "--base", str(base), "--version", run, "--title", title]
         arguments += ["--source-zip", str(source), "--source-url", URL + name]
         arguments += ["--source-as-of", DOWNLOADED, "--expression-date", LAWS_THROUGH]
+        arguments += ["--law-text-only"]
         for section in sections.split():
             arguments += ["--section", section]
         if corpus_cli(arguments):

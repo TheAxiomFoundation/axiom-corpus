@@ -28,7 +28,7 @@ def _rows(version: str) -> list[dict[str, Any]]:
 
 def _content(row: dict[str, Any]) -> dict[str, Any]:
     """The row without what is made from the scope's version."""
-    made = ("version", "id", "parent_id", "source_path", "metadata")
+    made = ("version", "id", "parent_id", "source_path")
     return {key: value for key, value in row.items() if key not in made}
 
 
@@ -40,7 +40,7 @@ def test_a_successor_loses_the_sections_stored_again_and_nothing_else(version: s
     assert len(new) == KEPT[version]
     assert [_content(row) for row in new] == [_content(row) for row in old]
     ids = {row["citation_path"]: row["id"] for row in new}
-    for before, after in zip(old, new, strict=True):
+    for after in new:
         path = after["citation_path"]
         assert after["version"] == new_version
         assert after["id"] in (
@@ -50,7 +50,6 @@ def test_a_successor_loses_the_sections_stored_again_and_nothing_else(version: s
         parent = after.get("parent_citation_path")
         if after.get("parent_id") is not None and parent in ids:
             assert after["parent_id"] == ids[parent]
-        assert (after.get("metadata") or {}).keys() == (before.get("metadata") or {}).keys()
         assert f"/{version}/" not in json.dumps(after)
 
 

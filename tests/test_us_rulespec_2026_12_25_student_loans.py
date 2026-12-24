@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from hashlib import sha256
 from pathlib import Path
 
@@ -38,9 +39,13 @@ def _keys(release: str) -> list[tuple[str, str, str]]:
     return [(s["jurisdiction"], s["document_class"], s["version"]) for s in payload["scopes"]]
 
 
+def _provisions(key: tuple[str, str, str]) -> str:
+    return f"data/corpus/provisions/{'/'.join(key)}.jsonl"
+
+
 def _paths(key: tuple[str, str, str]) -> list[str]:
     """The scope's citation paths, read from exactly the bytes its lock names."""
-    path = f"data/corpus/provisions/{'/'.join(key)}.jsonl"
+    path = _provisions(key)
     payload = (ROOT / path).read_bytes()
     lock = parse_lock(
         (ROOT / ".axiom/corpus-locks" / key[0] / key[1] / f"{key[2]}.json").read_bytes()
@@ -93,11 +98,12 @@ def test_the_added_scopes_hold_the_student_loan_law_and_nothing_the_base_has() -
     new = [path for paths in added.values() for path in paths]
     assert len(new) == len(set(new))
     assert set(new) >= WANTED
-    neighbours = [
-        key
-        for key in _keys(BASE)
-        if key[0] == "us" and ("title-20" in key[2] or "title-34" in key[2])
-    ]
-    assert neighbours
-    for key in neighbours:
+    # A citation path starts with its class, so only these scopes could repeat one. A partly
+    # fetched checkout lacks some of them; the full test run has them all.
+    could_repeat = [key for key in _keys(BASE) if key[:2] in {added[:2] for added in ADDED}]
+    assert len(could_repeat) == 72
+    present = [key for key in could_repeat if (ROOT / _provisions(key)).is_file()]
+    assert present == could_repeat or os.environ.get("AXIOM_CORPUS_PARTIAL_TESTS") == "1"
+    assert present
+    for key in present:
         assert not set(new) & set(_paths(key)), key
