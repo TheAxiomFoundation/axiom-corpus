@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nh",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-nh/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "c70618d34539f9726556e2c472ed697f3d399933eda1c4c6a9ee084541604e80", "size": 354},
+    {"path": "data/corpus/inventory/us-nh/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "54a381198201147f927d68d82aa0da6eae52cca1956164c849d7c02f111024c2", "size": 107371},
+    {"path": "data/corpus/provisions/us-nh/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "9323c550cd55b354f5826078e40f36a3865b7a9cb73060faca9beea07d0bd969", "size": 214071},
+    {"path": "data/corpus/sources/us-nh/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nh-snap-et-state-plan-ffy2026.pdf", "sha256": "95569e51548f9c833577c5f4536542ba17e27a74cafc9c99d026fb51c2eca37a", "size": 730574}
+  ]
+}

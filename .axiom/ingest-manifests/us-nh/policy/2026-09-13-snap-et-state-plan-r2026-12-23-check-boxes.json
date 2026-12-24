@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nh/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "c70618d34539f9726556e2c472ed697f3d399933eda1c4c6a9ee084541604e80"
+    },
+    {
+      "path": "data/corpus/inventory/us-nh/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "54a381198201147f927d68d82aa0da6eae52cca1956164c849d7c02f111024c2"
+    },
+    {
+      "path": "data/corpus/provisions/us-nh/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "9323c550cd55b354f5826078e40f36a3865b7a9cb73060faca9beea07d0bd969"
+    },
+    {
+      "path": "data/corpus/sources/us-nh/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nh-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "95569e51548f9c833577c5f4536542ba17e27a74cafc9c99d026fb51c2eca37a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "7f75f29a7fa52c41c25bdfc9d73e39c3acbbb33c",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-nh"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 60,
+    "missing_count": 0,
+    "provision_count": 60,
+    "source_count": 60
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:19:24.790777+00:00",
+  "jurisdiction": "us-nh",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ByDCv9rtYrDRqIIzp1VlkDlh0v4l0v9g8kL7GKyoOE4ZET+/KzFS5XgtY4g2m4vr6+75dijvVf0UHquSvW8zDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
