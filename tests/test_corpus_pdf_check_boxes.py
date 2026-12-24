@@ -648,3 +648,55 @@ def test_sign_that_is_drawn_as_a_box_gets_a_mark_and_stays() -> None:
     text = _read(content)
     assert without_marks(text) == plain.body
     assert text == "\uf078[x] Yes \uf06f[ ] No \uf0e0[?] Other"
+
+
+def test_option_does_not_start_in_the_text_that_ends_above_it() -> None:
+    # The option starts with a small letter, and the line above it ends a sentence.
+    def draw(page: Any) -> None:
+        page.insert_text((60, 100), "The state covers these groups:", fontsize=11)
+        _cross(page, fitz.Rect(40, 104, 52, 116))
+        page.insert_text((60, 114), "children of any age", fontsize=11)
+
+    assert _read(_page(draw)) == "The state covers these groups: [x] children of any age"
+
+
+def test_large_square_at_the_line_of_a_table_is_a_cell() -> None:
+    def draw(page: Any) -> None:
+        page.draw_rect(fitz.Rect(40, 100, 66, 126), color=BLACK, width=1)
+        page.insert_text((72, 116), "Premiums", fontsize=11)
+
+    def table(page: Any) -> None:
+        draw(page)
+        page.draw_line((40, 126), (300, 126), color=BLACK, width=1)
+
+    assert _read(_page(draw)) == "[?] Premiums"
+    assert _read(_page(table)) == "Premiums"
+
+
+def test_word_inside_the_line_above_does_not_start_the_option() -> None:
+    # "of" stands over the option, but it is in the middle of its line.
+    def draw(page: Any) -> None:
+        page.insert_text((60, 100), "The number of months", fontsize=11)
+        _cross(page, fitz.Rect(40, 104, 52, 116))
+        left = 60 + fitz.get_text_length("The number ", fontsize=11)
+        page.insert_text((left, 114), "weekly or monthly", fontsize=11)
+
+    assert _read(_page(draw)) == "The number of months [x] weekly or monthly"
+
+
+def test_first_word_of_the_option_can_stand_in_the_box() -> None:
+    def draw(page: Any) -> None:
+        _outline(page, fitz.Rect(40, 100, 52, 112))
+        page.insert_text((49, 110), "I", fontsize=6)
+        page.insert_text((54, 110), "combination of both", fontsize=11)
+
+    assert _read(_page(draw)) == "[ ] I combination of both"
+
+
+def test_boxes_of_two_rows_for_one_option_get_no_state() -> None:
+    def draw(page: Any) -> None:
+        _cross(page, fitz.Rect(40, 100, 52, 112))
+        _outline(page, fitz.Rect(56, 113, 68, 125))
+        page.insert_text((76, 116), "Premiums", fontsize=11)
+
+    assert _read(_page(draw)) == "[?] [?] Premiums"

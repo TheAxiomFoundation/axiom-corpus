@@ -10,8 +10,8 @@ the from-conception-to-end-of-pregnancy scope that had no row, because they have
 layer, get one from OCR. Every other difference stops the script. Nothing is downloaded.
 
 A second look, which shares no code with the reader, searches the picture of each page for
-squares. A square that the reader did not find and that is not on the list of the squares that
-were looked at stops the script.
+squares. The list of the squares that were looked at has a number for each page. A page with more
+squares that the reader did not find than this number stops the script.
 
     python -m scripts.repro.chip_check_box_successors --scope us-ca
 """
@@ -253,7 +253,10 @@ def _missed_on_pages(job: tuple[str, list[int]]) -> dict[int, int]:
 def second_look(
     files: dict[str, Path], pages: dict[str, Iterable[int]], *, workers: int | None = None
 ) -> int:
-    """Refuse a square that the reader did not find and that is not in ``LOOKED_AT``.
+    """Refuse a page with more squares that the reader did not find than ``LOOKED_AT`` has.
+
+    It compares numbers and not places: a new square is not seen when a listed one of the same
+    page goes away.
 
     ``pages`` are the pages of each document that the reader can read.
     """

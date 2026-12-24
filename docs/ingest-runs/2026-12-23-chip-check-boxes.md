@@ -91,6 +91,15 @@ Each class was decided from page images.
   character agrees with its drawing. That is not so everywhere: a Medicaid amendment (Montana
   24-0002) has check marks drawn over typed `☐`.
 
+## Limits of the sources
+
+- A filled sign (`■`, `✔`) with no box around it stays a character and gets no mark: Idaho 21-0006
+  pages 137 and 141, 20-0011 pages 104 and 108, 17-0018 pages 77 and 81, and CHIPSPA-15 page 90.
+- Some options have no box in the PDF, so they have no mark: Idaho 21-0006 pages 154 to 156 and 168, and
+  the last three options on 17-0018 page 73.
+- Some `[?]` stand inside an option and not before it: Idaho 21-0006 page 137, 20-0011 page 104 and
+  17-0018 page 77, and item 4.2.2 of the New York pages above.
+
 ## Pages that are not read
 
 306 pages: 300 with a row and the six above.
@@ -109,10 +118,14 @@ these pages from their images.
 The check that compares marks and boxes uses the same reader, so it can not find a box that the
 reader does not see. `scripts/repro/check_box_second_look.py` shares no code with the reader. It
 searches the picture of a page for squares, also with one line missing. The build runs it on each
-page that is read. A square that is no box of the reader and no typed box must be on a list
-(`scripts/repro/chip_looked_at_squares.json`: 1,520 squares on 331 pages); any other one stops the
-build. Each of these squares was looked at on the page image. They are letters of logos, headlines and small pictures, table lines, buttons, and
-the frames for missing signs.
+page that is read. It counts the squares of the page that are no box of the reader and no typed box.
+A list (`scripts/repro/chip_looked_at_squares.json`: 1,513 squares on 326 pages) has the number of
+these squares for each page, and a page with more of them than its number stops the build. Each of
+these squares was looked at on the page image. They are letters of logos, headlines and small
+pictures, table lines, buttons, and the frames for missing signs.
+
+The list has numbers and no places. A new missed square stays hidden when a listed square of the same
+page goes away.
 
 Limits of the second look: it does not see most round buttons, boxes in light colours and boxes that
 are covered by a text. 113 boxes of the reader are such boxes. A box of this kind that the reader
@@ -127,19 +140,24 @@ does not see either would not be found.
   states that neither of them found: the empty boxes with a line through them, above, were `[x]`.
 - After the corrections, no certain mark differs from the answer of the blind read. That is a sample, not
   a proof that every mark is right.
+- A second independent review looked at all 120 rows that the corrections changed, all 1,513 squares of
+  the second look and the six rows that modules cite, on the page images. Most of the
+  marks that did not change were only sampled.
+- A second blind read, of the 40 new pages, found no wrong state. It saw 11 boxes with no mark, all typed
+  `□` on Missouri 15-0009, and it decided six boxes that are `[?]` in the rows.
 - No certain mark is left whose word is not the start of a line, an item or a table label, and not
   directly to the right of its box.
 - No release selector changes.
 
 ## RuleSpec modules that cite these rows
 
-Eighteen modules of `rulespec-us` cite a CHIP plan row. Six cite a row that has marks now. Each of these
-rows was compared with its page image and is right: Massachusetts CHIPSPA-15 page 10, Maine 23-0006
-page 32, Minnesota CHIPSPA-4 page 26, Missouri 15-0009 page 8, Oklahoma CSPA-05 page 3 and Oregon
-24-0141 page 10. The Oklahoma choice in item 1.1.3 is a typed X with no box; the two boxes above it
-are empty.
+Sixteen modules of `rulespec-us` cite a CHIP plan row (`origin/main` at `f316155f7`). Six cite a
+row that has marks now. Each of these rows was compared with its page image and is right:
+Massachusetts CHIPSPA-15 page 10, Maine 23-0006 page 32, Minnesota CHIPSPA-4 page 26, Missouri
+15-0009 page 8, Oklahoma CSPA-05 page 3 and Oregon 24-0141 page 10. The Oklahoma choice in item
+1.1.3 is a typed X with no box; the two boxes above it are empty.
 
 **Maine needs work before a pin takes this scope.** `us-me/policies/cms/maine-chip-eligibility.yaml`
 quotes items 4.1.3.1-PC to 4.1.6 of page 32, and the marks now stand inside the quoted text. The module
-needs a new excerpt or a new encoding. The excerpts of the other 17 modules are in the new rows word for
+needs a new excerpt or a new encoding. The excerpts of the other 15 modules are in the new rows word for
 word.

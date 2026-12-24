@@ -630,7 +630,7 @@ such PDFs. Without them extraction is unchanged.
   the same reader, so it does not find a box that the reader does not see. Use
   `scripts/repro/check_box_second_look.py` for that: `drawn_squares` finds squares in the picture
   of the page and shares no code with the reader. It also finds letters of logos and headlines, so
-  keep a list of the squares that were looked at, and stop at each other one.
+  keep the number of the squares that were looked at for each page, and stop at a page that has more.
 
 `amendment_markup` and `sort_blocks` work only with the default per-page
 segmentation and reject `ocr`, `force_ocr`, `text_replacements`,
