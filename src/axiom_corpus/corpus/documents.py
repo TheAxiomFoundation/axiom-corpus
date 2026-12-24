@@ -70,9 +70,12 @@ _CHECK_PAGE_TITLES = {
     "attention required! | cloudflare",
     "just a moment...",
     "pardon our interruption",
+    "radware page",
     "request rejected",
 }
-_CHECK_PAGE_MAX_BYTES = 100_000
+# Scripts of a bot check. A page that also has text is the site's own page.
+_CHECK_PAGE_SCRIPTS = (b"_Incapsula_Resource", b"_cf_chl_opt", b"/TSPD/")
+_CHECK_PAGE_MAX_TEXT = 200
 _CHECK_PAGE_TITLE_RE = re.compile(rb"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _REQUEST_RETRY_STATUSES = {429, 500, 502, 503, 504}
 _REQUEST_RETRY_ATTEMPTS = 4
@@ -531,12 +534,9 @@ def _download_document(
         session = fresh_session
     response = _get_with_retries(session, download_url, headers=request_headers, verify=verify)
     content_type = response.headers.get("content-type")
-    if reason := _refusal_reason(response.status_code, response.headers):
+    if reason := _response_refusal(response):
         response.close()
         raise OfficialDocumentRefusedError(download_url, reason)
-    if _is_check_page(response.content, content_type):
-        response.close()
-        raise OfficialDocumentRefusedError(download_url, "a check page")
     response.raise_for_status()
     _require_document(source, response.content, content_type, download_url)
     return _DownloadedDocument(
@@ -782,7 +782,7 @@ def _download_document_by_ranges(
             verify=verify,
             stream=True,
         )
-        if reason := _refusal_reason(response.status_code, response.headers):
+        if reason := _response_refusal(response):
             response.close()
             raise OfficialDocumentRefusedError(download_url, reason)
         response.raise_for_status()
@@ -1025,11 +1025,27 @@ def _is_html(content: bytes, content_type: str | None) -> bool:
 
 
 def _is_check_page(content: bytes, content_type: str | None) -> bool:
-    if len(content) > _CHECK_PAGE_MAX_BYTES or not _is_html(content, content_type):
+    if not _is_html(content, content_type):
         return False
     match = _CHECK_PAGE_TITLE_RE.search(content)
     title = " ".join(match.group(1).decode("utf-8", "replace").split()).lower() if match else ""
-    return title in _CHECK_PAGE_TITLES
+    if title in _CHECK_PAGE_TITLES:
+        return True
+    if not any(script in content for script in _CHECK_PAGE_SCRIPTS):
+        return False
+    soup = BeautifulSoup(content, "html.parser")
+    for element in soup(["script", "style", "noscript"]):
+        element.decompose()
+    return len(" ".join(soup.get_text(" ").split())) <= _CHECK_PAGE_MAX_TEXT
+
+
+def _response_refusal(response: requests.Response) -> str | None:
+    """Why a response is a refusal, if its status, headers or error page say so."""
+    reason = _refusal_reason(response.status_code, response.headers)
+    if reason or response.status_code < 400:
+        return reason
+    is_check = _is_check_page(response.content, response.headers.get("content-type"))
+    return f"HTTP {response.status_code}, a check page" if is_check else None
 
 
 def _require_document(
@@ -1086,8 +1102,7 @@ def _get_with_retries(
                 response = session.get(url, **kwargs)
             if (
                 response.status_code in _REQUEST_RETRY_STATUSES
-                and _refusal_reason(response.status_code, response.headers) is None
-                and (stream or not _is_check_page(response.content, response.headers.get("content-type")))
+                and _response_refusal(response) is None
                 and attempt < _REQUEST_RETRY_ATTEMPTS
             ):
                 response.close()

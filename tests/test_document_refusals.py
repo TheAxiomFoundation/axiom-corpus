@@ -24,6 +24,8 @@ from axiom_corpus.corpus.documents import (
 
 PAGE = b"<html><head><title>Manual</title></head><body><p>Section 1. Just a moment...</p></body></html>"
 CHECK = b"<!DOCTYPE html><html><head><title>Just a  moment...</title></head><body></body></html>"
+INCAPSULA = b"<html><head><script src='/_Incapsula_Resource?x=1'></script></head><body></body></html>"
+RADWARE = b"<html><head><title>Radware Page</title></head><body>" + b"x" * 120_000 + b"</body></html>"
 BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/124.0"
 Reply = tuple[int, dict[str, str], bytes]
 HTML = {"Content-Type": "text/html"}
@@ -101,6 +103,8 @@ REFUSALS: list[tuple[str, Reply, dict[str, object]]] = [
     ("a check page", (503, HTML, CHECK), {}),
     ("a check page", (429, {**HTML, "cf-mitigated": "challenge"}, b"wait"), {}),
     ("a check page", (202, {**HTML, "x-amzn-waf-action": "challenge"}, b""), {}),
+    ("a check page", (200, HTML, INCAPSULA), {}),
+    ("a check page", (200, HTML, RADWARE), {}),
     ("a web page in place of the PDF", (200, HTML, PAGE), {"source_format": "pdf"}),
 ]
 
@@ -118,8 +122,6 @@ def test_a_refusal_ends_the_document_after_one_request(
     fields: dict[str, object],
     request_config: dict[str, object] | None,
 ) -> None:
-    if request_config == {"range_fetch": True} and reply[0] == 503:
-        pytest.skip("a streamed reply is judged by its status and headers")
     site.replies = [reply, (200, HTML, PAGE)]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -190,6 +192,14 @@ def test_a_download_with_nothing_to_ignore_says_nothing(
     with warnings.catch_warnings():
         warnings.simplefilter("error", UserWarning)
         _extract(tmp_path, site, request_config)
+
+
+def test_a_real_page_behind_a_bot_check_is_kept(tmp_path: Path, site: Site) -> None:
+    page = PAGE.replace(
+        b"</body>", b"<script src='/_Incapsula_Resource'></script>" + b"<p>Rule text.</p>" * 30 + b"</body>"
+    )
+    site.replies = [(200, HTML, page)]
+    assert b"Rule text." in _extract(tmp_path, site)
 
 
 def test_a_retained_copy_is_read_without_asking_the_site(tmp_path: Path, site: Site) -> None:
