@@ -881,27 +881,41 @@ A release can pass every check above and still break rulespec-us on the day its 
 module cites a path that the release drops, or quotes a text that the release no longer holds. The
 `Check landed RuleSpec modules` CI job looks for that in every pull request that adds a
 `us-rulespec-*` selector. It compares the new release with the one that rulespec-us's main branch
-pins, for exactly the paths its modules cite:
+pins, for the citations of its modules and of the registers beside them:
 
 ```
 python scripts/check_release_consumers.py --release NAME --consumer-root ../rulespec-us
 ```
 
+axiom-encode says which text a citation names and whether that text prints a quote. The script calls
+its `resolve_local_corpus_source` and its proof-evidence matcher, so it has no rules of its own that
+could differ. The job takes the encoder commit that validates rulespec-us, from
+`.axiom/workflow-toolchain.toml` there. To run the script by hand, put that checkout's `src` and
+axiom-oracles, at the commit its `pyproject.toml` names, on `PYTHONPATH`.
+
 | Finding | Meaning | Fails |
 | --- | --- | --- |
-| `removed_path` | the cited path has no text of its own anymore, even if an ancestor's row still holds the words | yes |
-| `lost_excerpt` | a quoted excerpt stands in the pinned text and not in the new one | yes |
+| `no_longer_resolves` | the citation resolves with the pinned release and not with the new one; the finding gives the encoder's reason | yes |
+| `lost_excerpt` | a quote is printed in the pinned text and not in the new one | yes |
 | `waiver_may_move` | the text changed and the module has a validation waiver, so the waiver's fingerprint can change | no |
-| `text_changed` | the text changed and keeps every excerpt | no |
+| `text_changed` | the text changed and prints every quote that it printed before | no |
 
 A waiver doesn't excuse the first two. A release that stores a newer text of the law has to break the
 modules that quote the old one, so `manifests/release-consumer-changes.yaml` records them: the
-release, the plan that repairs the modules before the pin moves, and the name of every module. The
-job fails for a module that isn't named.
+release, the plan that repairs the modules before the pin moves, and each module with the citations
+that break. The job fails for a citation that isn't recorded.
 
-The check reads stored text. It doesn't run axiom-encode's validation, so a module without a finding
-isn't proved valid, and it can't compute a waiver's fingerprint. A citation without text in the
-pinned release is counted, not judged. Only rulespec-us is checked in CI.
+What the job doesn't do:
+
+- It isn't a required check, so a red run doesn't block a merge. Read it before merging a release.
+- It compares when the pull request runs. A module that lands later isn't compared, so run the script
+  again before the pin moves.
+- A citation that doesn't resolve with the pinned release, and a quote that isn't printed there, is
+  counted and not judged.
+- It isn't axiom-encode's validation. A module without a finding isn't proved valid, a waiver's new
+  fingerprint has to come from a validation run, and the rules for carrying a module's attestation
+  to a new release aren't checked.
+- It covers rulespec-us only.
 
 ## Recovery reconciliation
 
