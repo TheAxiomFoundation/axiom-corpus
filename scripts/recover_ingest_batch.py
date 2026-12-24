@@ -777,6 +777,7 @@ def _generic(
         source_format=source_format,
         source_as_of="2026-07-13",
         expression_date="2026-07-13",
+        language=entry.get("language"),
         metadata={"fetched_at": provenance["fetched_at"], "recovery_parser": parser},
     )
     blocks = _extract_blocks(

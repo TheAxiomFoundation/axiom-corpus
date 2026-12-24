@@ -1361,6 +1361,7 @@ def _cmd_extract_ecfr(args: argparse.Namespace) -> int:
             progress_stream=sys.stderr,
             graphic_transcriptions=graphic_transcriptions,
             include_appendices=args.include_appendices,
+            mark_section_images=args.mark_section_images,
         )
     except ValueError as exc:
         print(str(exc), file=sys.stderr)
@@ -1432,6 +1433,7 @@ def _cmd_extract_usc(args: argparse.Namespace) -> int:
         limit=args.limit,
         allowed_citation_paths=allowed_citation_paths,
         prior_release_point=args.prior_release_point,
+        law_text_only=args.law_text_only,
     )
     print(
         json.dumps(
@@ -6059,6 +6061,14 @@ def build_parser() -> argparse.ArgumentParser:
             "Formula images are archived even when no transcription is supplied."
         ),
     )
+    extract_ecfr_cmd.add_argument(
+        "--mark-section-images",
+        action="store_true",
+        help=(
+            "Leave a marker with the public address where a section prints a picture. "
+            "Without it the section's text says nothing of the picture."
+        ),
+    )
     extract_ecfr_cmd.add_argument("--allow-incomplete", action="store_true")
     extract_ecfr_cmd.set_defaults(func=_cmd_extract_ecfr)
 
@@ -6107,6 +6117,15 @@ def build_parser() -> argparse.ArgumentParser:
             "The source is a historical OLRC release point: set every row's source_url to "
             "--source-url (the release point download) instead of the current prelim "
             "reader page, which displays different text."
+        ),
+    )
+    extract_usc_cmd.add_argument(
+        "--law-text-only",
+        action="store_true",
+        help=(
+            "Keep all of the law's text and nothing else in the rows: the House's footnotes "
+            "go to the metadata, text beside a paragraph block stays, and a second "
+            "provision with the same number has no row of its own (its parent's row says so)."
         ),
     )
     extract_usc_cmd.add_argument("--allow-incomplete", action="store_true")
