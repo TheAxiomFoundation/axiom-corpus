@@ -21,6 +21,7 @@ from bs4.element import Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -602,7 +603,7 @@ def parse_new_mexico_epub(
                     )
                     source_id = _section_source_id(section, variant)
                 used_source_ids.add(source_id)
-                status = _section_status(heading, body, effective_note)
+                status = _section_status(heading, body or "", effective_note)
                 sections.append(
                     NewMexicoSection(
                         section=section,
@@ -1012,7 +1013,7 @@ def _section_status(
     body: str | None,
     effective_note: str | None,
 ) -> str | None:
-    if _is_repealed(heading, body):
+    if section_label(heading, body, "repealed"):
         return "repealed"
     if effective_note is None:
         return None
@@ -1063,11 +1064,6 @@ def _slug(value: str, *, fallback: str) -> str:
     if not slug:
         return fallback
     return slug[:80].rstrip("-")
-
-
-def _is_repealed(heading: str | None, body: str | None) -> bool:
-    text = f"{heading or ''} {body or ''}".lower()
-    return "repealed" in text
 
 
 def _clean_text(tag: Tag) -> str:
