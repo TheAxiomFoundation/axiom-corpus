@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-de/regulation/2026-07-03-de-tanf-rules-r2026-12-24-table-numbers.json",
+      "sha256": "bc016122702067e7c2976de25e9e6b7e6e5e7898df2bec23e02b098c841cbd40"
+    },
+    {
+      "path": "data/corpus/inventory/us-de/regulation/2026-07-03-de-tanf-rules-r2026-12-24-table-numbers.json",
+      "sha256": "cf02cb7fc8fa53d5107d7424434cd7117510da08e9c7a5f19a3e75a6b7d5f323"
+    },
+    {
+      "path": "data/corpus/provisions/us-de/regulation/2026-07-03-de-tanf-rules-r2026-12-24-table-numbers.jsonl",
+      "sha256": "eeb2b34d788e197553a8f19376308d3fa66247985744f5d64eef7a179828ba10"
+    },
+    {
+      "path": "data/corpus/sources/us-de/regulation/2026-07-03-de-tanf-rules-r2026-12-24-table-numbers/official-documents/de-dhss-dss-4000-financial-responsibility.pdf",
+      "sha256": "29d869cb8ff534e7cdf47b79ad38fdb54c17662bb7ebe2ac2a239d703b1ed4be"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0307e6229b595f6b76dfc9fe8f592c0a0bbf8b6e",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.table_number_successors --scope us-de/2026-07-03-de-tanf-rules --output data/corpus"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 41,
+    "missing_count": 0,
+    "provision_count": 41,
+    "source_count": 41
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-24T16:44:09.208524+00:00",
+  "jurisdiction": "us-de",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "AFoWcmKNLnVJPMT2C+r6RJE2GJnNi1wKZn47RWy5yGHmLVFpMi0BQfl2bVm0onIp6dLGGEg9NylxlvjaFg77AQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-03-de-tanf-rules-r2026-12-24-table-numbers"
+}
