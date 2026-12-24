@@ -470,6 +470,38 @@ def test_idaho_raw_marker_warning(section, extra):
     _assert_main_rows(page.encode(), section)
 
 
+@pytest.mark.parametrize(
+    "marker",
+    ["[<b>eff</b>", "<i>[</i>eff", "[e<span>ff</span>", "[ eff", "[&nbsp;eff", "[\n  eff", "&#91;eff"],
+)
+@pytest.mark.parametrize("section", ["63-3002", "63-3022E"])
+def test_idaho_marker_split_by_markup_warns(section, marker):
+    text = f"Heading. Old. {marker}ective January 1, 2027] New."
+    page = _section_page(section, [(text, [])], "")
+    assert "[eff" not in page.lower()
+    kwargs = {
+        "listing": IdahoSectionListing("63", "30", section, "Heading.", "https://x", 1),
+        "source": _RecordedSource("https://x", "x", "html", ""),
+        "expression_date": "2026-09-14",
+    }
+    with pytest.warns(UserWarning, match=rf"{section} contains '\[eff'") as caught:
+        rows = parse_idaho_section_versions(page, **kwargs)
+    assert len(caught) == 1
+    assert rows == (parse_idaho_section_page(page, **kwargs),)
+
+
+def test_idaho_page_without_a_marker_does_not_warn():
+    page = _section_page("63-3002", [("Heading. Rates [see below] take effect.", [])], "")
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        parse_idaho_section_versions(
+            page,
+            listing=IdahoSectionListing("63", "30", "63-3002", "Heading.", "https://x", 1),
+            source=_RecordedSource("https://x", "x", "html", ""),
+            expression_date="2026-09-14",
+        )
+
+
 def test_idaho_warning_does_not_affect_extraction(tmp_path):
     source_dir = _two_chapter_source_dir(tmp_path, SAMPLE_RENDITIONED_SECTION_HTML)
     with pytest.warns(UserWarning, match="63-3022E"):
