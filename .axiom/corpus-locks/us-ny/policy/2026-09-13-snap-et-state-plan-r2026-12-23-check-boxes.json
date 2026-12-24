@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ny",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ny/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "e40678cb20eb15da790b70ed796f073db288dcb3d5aa63d9eb95d1f556ab9181", "size": 357},
+    {"path": "data/corpus/inventory/us-ny/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "b904f4527db740f23dfeefa9aac73a59e3f1b89e376269319d156d3038f15a92", "size": 554094},
+    {"path": "data/corpus/provisions/us-ny/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "51a1a77ca5f6816c67661c0b3db8ce4508e43916d5ea06ca1ee93542147672c9", "size": 1008021},
+    {"path": "data/corpus/sources/us-ny/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ny-snap-et-state-plan-ffy2026.pdf", "sha256": "d27ae4a11a6e63f942416379ba5bcfe0183647711f6c3c5660e9681e084383f9", "size": 4748978}
+  ]
+}
