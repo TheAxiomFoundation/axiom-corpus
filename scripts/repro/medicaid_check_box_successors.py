@@ -9,8 +9,9 @@ before each one. The rows held every option and not the choice. The manifests no
 its text. Every other difference to the predecessor stops the script. Nothing is downloaded.
 
 A second look, which shares no code with the reader, searches the picture of each page for
-squares. Each square that the reader did not find was looked at on the page image, and
-its place is in ``medicaid_looked_at_squares.json``. A square at another place stops the script.
+squares and for rings, the outline of a round button. Each one that the reader did not find was
+looked at on the page image, and its place is in ``medicaid_looked_at_squares.json`` or
+``medicaid_looked_at_rings.json``. A square or a ring at another place stops the script.
 
     python -m scripts.repro.medicaid_check_box_successors --scope us-wi
 """
@@ -37,12 +38,14 @@ from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.pdf_check_boxes import CheckBox, page_check_boxes, unmarked_pages
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from scripts.repro import hollow_root_successors as hollow
+from scripts.repro.check_box_second_look import drawn_rings
 from scripts.repro.chip_check_box_successors import (
     _MARK,
     REVISION,
     _moved,
     compare_rows,
     missed_squares,
+    not_read,
 )
 from scripts.repro.chip_check_box_successors import Scope as ChipScope
 from scripts.repro.snap_et_check_box_successors import _require, paths
@@ -104,22 +107,33 @@ SHORT_ROWS = {
     ),
 }
 _OWN_SIGNS_NOTE = (
-    "The boxes of this page are not read. A sign for a box in the text, such as [x], [ ] or \u25a1, "
-    "comes from OCR or from the text layer of the file. It was not compared with the page and can be "
-    "wrong; see the page image."
+    "The boxes of this page are not read. A sign for a box in the text, such as [x], [X], [] or "
+    "\u25a1, comes from OCR or from the text layer of the file. It was not compared with the page and "
+    "can be wrong; see the page image."
 )
-_OWN_SIGNS = re.compile(r"\[[x ?]\](?= )|[\u25a1\u2610\u2611\u2612]")
+_TYPED_SIGNS_NOTE = (
+    "The text of this page also has signs for boxes, such as \u25a1, \u25a0 or \u2610, that come from "
+    "the text layer of the file. Such a sign was not compared with the page. The choice of an option "
+    "is the mark [x], [ ] or [?] before it, which was read from the drawing; for a sign without a "
+    "mark, see the page image."
+)
+_OWN_SIGNS = re.compile(r"\[ ?[xX|]? ?\]|[\u25a1\u25a0\u2610\u2611\u2612]")
 _NUMBERS = {3: "three", 4: "four"}
-# The middles of the squares of the second look that are no check box, by document and page. Each
-# was looked at on the page image. They are letters, logos, photos, the comment buttons of the
-# web forms and the signs of files.
-LOOKED_AT: dict[str, dict[int, list[list[int]]]] = {
-    source_id: {int(page): places for page, places in pages.items()}
-    for source_id, pages in json.loads(
-        Path(__file__).with_name("medicaid_looked_at_squares.json").read_text(encoding="utf-8")
-    ).items()
-}
-# A square is the one that was looked at when their middles are at most this far apart, in points.
+
+
+def _looked_at(kind: str) -> dict[str, dict[int, list[list[int]]]]:
+    file = Path(__file__).with_name(f"medicaid_looked_at_{kind}.json")
+    return {
+        source_id: {int(page): places for page, places in pages.items()}
+        for source_id, pages in json.loads(file.read_text(encoding="utf-8")).items()
+    }
+
+
+# The middles of the squares and the rings of the second look that are no check box and no round
+# button, by document and page. Each was looked at on the page image. They are letters, logos,
+# photos, the comment buttons of the web forms and the signs of files.
+LOOKED_AT = {kind: _looked_at(kind) for kind in ("squares", "rings")}
+# A shape is the one that was looked at when their middles are at most this far apart, in points.
 _SAME_PLACE = 3
 
 
@@ -184,44 +198,57 @@ def note_tables(rows: list[dict[str, Any]], files: dict[str, Path]) -> int:
     return noted
 
 
-def note_own_signs(rows: list[dict[str, Any]], unread: dict[str, frozenset[int]]) -> int:
-    """Say in the row of a page that is not read that its signs for boxes are not the reader's.
+def note_own_signs(rows: list[dict[str, Any]], unread: dict[str, frozenset[int]]) -> dict[str, int]:
+    """Say in the row of a page that a sign for a box in its text is not from the reader.
 
-    Georgia 24-0002 page 4 has the character of an empty box for two marked boxes.
+    Georgia 24-0002 page 4 is not read, and has the character of an empty box for two marked
+    boxes. Wisconsin 24-0005 page 45 is read, and has such a character beside its marks.
     """
-    noted = 0
+    noted: Counter[str] = Counter()
     for row in rows:
-        listed = row["metadata"].get("page_number") in unread.get(row["source_id"], ())
-        if listed and _OWN_SIGNS.search(row["body"] or ""):
-            _require("source_note" not in row["metadata"], "the row has a source note")
-            row["metadata"]["source_note"] = _OWN_SIGNS_NOTE
-            noted += 1
-    return noted
+        if row["kind"] != "page" or row["source_id"] not in unread:
+            continue
+        listed = row["metadata"]["page_number"] in unread[row["source_id"]]
+        text = row["body"] or ""
+        if not _OWN_SIGNS.search(text if listed else _MARK.sub("", text)):
+            continue
+        note = _OWN_SIGNS_NOTE if listed else _TYPED_SIGNS_NOTE
+        first = row["metadata"].get("source_note")
+        row["metadata"]["source_note"] = f"{first} {note}" if first else note
+        noted["not read" if listed else "read"] += 1
+    return dict(noted)
 
 
-def missed_places(page: Any) -> list[tuple[float, float]]:
-    """The middle of each square in the picture of the page that is no box of the reader."""
+def missed_places(page: Any) -> dict[str, list[tuple[float, float]]]:
+    """The middle of each square and ring in the picture of the page that the reader has not."""
     page.set_rotation(0)
-    return [((x0 + x1) / 2, (y0 + y1) / 2) for x0, y0, x1, y1 in missed_squares(page)]
+    missed = {"squares": missed_squares(page), "rings": not_read(page, drawn_rings(page))}
+    return {
+        kind: [((x0 + x1) / 2, (y0 + y1) / 2) for x0, y0, x1, y1 in shapes]
+        for kind, shapes in missed.items()
+    }
 
 
-def _missed_on_pages(job: tuple[str, list[int]]) -> dict[int, list[tuple[float, float]]]:
+_Found = dict[str, dict[int, dict[str, list[tuple[float, float]]]]]
+
+
+def _missed_on_pages(job: tuple[str, list[int]]) -> dict[int, dict[str, list[tuple[float, float]]]]:
     file, pages = job
     with fitz.open(file, filetype="pdf") as document:
         places = {page: missed_places(document[page - 1]) for page in pages}
-    return {page: found for page, found in places.items() if found}
+    return {page: found for page, found in places.items() if any(found.values())}
 
 
 def missed_in_files(
     files: dict[str, Path], pages: dict[str, Iterable[int]], *, workers: int | None = None
-) -> dict[str, dict[int, list[tuple[float, float]]]]:
+) -> _Found:
     """``missed_places`` of the pages of each document that the reader can read."""
     jobs = [
         (source_id, (str(files[source_id]), numbers[start : start + 40]))
         for source_id, numbers in ((key, sorted(value)) for key, value in pages.items())
         for start in range(0, len(numbers), 40)
     ]
-    found: dict[str, dict[int, list[tuple[float, float]]]] = {}
+    found: _Found = {}
     with ProcessPoolExecutor(workers) as pool:
         for (source_id, _), places in zip(
             jobs, pool.map(_missed_on_pages, [job for _, job in jobs]), strict=True
@@ -230,24 +257,26 @@ def missed_in_files(
     return found
 
 
-def second_look(found: dict[str, dict[int, list[tuple[float, float]]]]) -> int:
-    """Refuse a square that the reader did not find and that has no place in ``LOOKED_AT``."""
+def second_look(found: _Found) -> Counter[str]:
+    """Refuse a shape that the reader did not find and that has no place in ``LOOKED_AT``."""
+    counts: Counter[str] = Counter()
     for source_id, pages in found.items():
-        looked = LOOKED_AT.get(source_id, {})
-        new = {
-            page: [
-                (round(x), round(y))
-                for x, y in places
-                if not any(
-                    max(abs(x - left), abs(y - top)) <= _SAME_PLACE
-                    for left, top in looked.get(page, ())
-                )
-            ]
-            for page, places in pages.items()
-        }
-        new = {page: places for page, places in new.items() if places}
-        _require(not new, f"{source_id}: squares that nobody looked at, by page: {new}")
-    return sum(len(places) for pages in found.values() for places in pages.values())
+        for kind, looked in LOOKED_AT.items():
+            new = {
+                page: [
+                    (round(x), round(y))
+                    for x, y in shapes[kind]
+                    if not any(
+                        max(abs(x - left), abs(y - top)) <= _SAME_PLACE
+                        for left, top in looked.get(source_id, {}).get(page, ())
+                    )
+                ]
+                for page, shapes in pages.items()
+            }
+            new = {page: places for page, places in new.items() if places}
+            _require(not new, f"{source_id}: {kind} that nobody looked at, by page: {new}")
+            counts[kind] += sum(len(shapes[kind]) for shapes in pages.values())
+    return counts
 
 
 def build(scope: Scope, base: Path = Path("data/corpus")) -> dict[str, int]:
@@ -296,9 +325,11 @@ def build(scope: Scope, base: Path = Path("data/corpus")) -> dict[str, int]:
                 faults = unmarked_pages(document, bodies, unread=asked[source_id])
                 readable[source_id] = set(range(1, len(document) + 1)) - asked[source_id]
             _require(not faults, f"{source_id}: {faults}")
-        counts["squares that are no box"] = second_look(missed_in_files(files, readable))
+        for kind, count in second_look(missed_in_files(files, readable)).items():
+            counts[f"{kind} that are no box"] = count
         counts["tables"] = note_tables(rows, files)
-        counts["pages with signs of the text"] = note_own_signs(rows, asked)
+        for kind, count in note_own_signs(rows, asked).items():
+            counts[f"pages {kind} with signs of the text"] = count
         counts["pages not read"] = sum(len(pages) for pages in asked.values())
         inventory = json.loads(made["inventory"].read_text(encoding="utf-8"))
         old_files = hollow._scope_files(before["sources"])
