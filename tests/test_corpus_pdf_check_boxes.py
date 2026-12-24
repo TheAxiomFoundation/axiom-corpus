@@ -782,11 +782,10 @@ def test_white_shape_on_a_box_without_a_ground_can_be_a_mark() -> None:
     assert _read(_pdf((_outline, "Yes"), (hidden, "No"))).endswith("[ ] Yes [?] No")
 
 
-@pytest.mark.parametrize("shift", [-6, 6])
-def test_cross_on_the_side_of_an_empty_box_makes_it_undecided(shift: int) -> None:
+def test_cross_on_the_side_of_an_empty_box_makes_it_undecided() -> None:
     def beside(page: Any, box: fitz.Rect) -> None:
         _outline(page, box)
-        place = box + (shift, 0, shift, 0)
+        place = box + (-6, 0, -6, 0)  # a cross on the other side stands on the option
         page.draw_line(place.tl, place.br, color=BLACK, width=0.2)
         page.draw_line(place.tr, place.bl, color=BLACK, width=0.2)
 

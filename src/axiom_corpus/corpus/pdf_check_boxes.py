@@ -18,6 +18,7 @@ from __future__ import annotations
 import math
 import re
 import unicodedata
+from bisect import bisect_left
 from collections import Counter
 from collections.abc import Callable, Collection, Iterable
 from typing import Any, NamedTuple
@@ -578,21 +579,21 @@ def _from_first_letter(
     A sign without a width, for example the check mark in the box, can stand before the first
     letter. PyMuPDF leaves the sign out of the word and starts the word at the place of the sign.
     """
-    letters = [
-        fitz.Rect(char["bbox"])
+    letters = sorted(
+        ((y0 + y1) / 2, (x0 + x1) / 2, x0)
         for block in page.get_text("rawdict", flags=flags)["blocks"]
         for line in block.get("lines", ())
         for span in line["spans"]
         for char in span["chars"]
         if _is_printed(char["c"])
-    ]
+        for x0, y0, x1, y1 in (char["bbox"],)
+    )
+    heights = [letter[0] for letter in letters]
     result = []
     for word in words:
-        cell = fitz.Rect(word[:4])
-        left = min(
-            (letter.x0 for letter in letters if (letter.tl + letter.br) / 2 in cell),
-            default=word[0],
-        )
+        x0, y0, x1, y1 = word[:4]
+        in_line = letters[bisect_left(heights, y0) : bisect_left(heights, y1)]
+        left = min((start for _, middle, start in in_line if x0 <= middle < x1), default=x0)
         late = _is_printed(str(word[4])[0]) and left > word[0] + _LEVEL_GAP
         result.append((left, *word[1:]) if late else word)
     return result

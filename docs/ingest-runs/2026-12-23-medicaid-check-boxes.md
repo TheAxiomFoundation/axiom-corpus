@@ -70,7 +70,8 @@ The classes of the CHIP run stay. These are new. Each was decided from page imag
 reader were switched off one at a time; a test failed for each. The second review switched off 65, also
 older ones: 23 had no test that failed. Three of these change marks or unread pages here (the limit for a
 ground that fills the box, the number of letters beside shapes, a sign that is printed two times) and have a
-test now. The other 20 change nothing on the 557 pages with marks and have no test of their own.
+test now. The other 20 change nothing on the 557 pages with marks. One of them is gone since, and 19 have no
+test of their own.
 
 - **Round buttons of the online forms** (Wisconsin 23-0005 page 9): a light grey ground with no dot is
   empty; a grey dot, or a ring with a wide line, is marked. Buttons that are small shaded pictures are
@@ -144,9 +145,9 @@ closed ring can still be lost by both.
   changed. Three rows have no marks now (5 `[x]`, 12 `[ ]`), because the text of their options is in wrong
   letters: Georgia 25-0001 page 11, Wisconsin 23-0007 page 3 and 23-0011 page 3.
 - A second blind read (41 new images, 215 options) had the state of the reader for each option. An independent
-  review looked at each `[x]` and `[ ]` and found no wrong state and no missing mark. Both had one fault: 34 marks
-  on 18 rows of Wisconsin 19-0011 stood after the first word of their option ("All [x] Indian Health
-  Programs"). They stand before it now. No state changed.
+  review looked at each `[x]` and `[ ]` and found no wrong state and no missing mark. Both found one fault, and a
+  check of all pages then gave its size: 34 marks on 18 rows of Wisconsin 19-0011 stood after the first word
+  of their option ("All [x] Indian Health Programs"). They stand before it now. No state changed.
 - No release selector changes. No irregular citation path is added, so the ratchet stays.
 - The 96 pages with boxes and no row of the text loss review are all in Vermont, so none is in this run.
 - No module of `rulespec-us` (`origin/main` at `53c59de53`) cites a row of these scopes. The search had the
