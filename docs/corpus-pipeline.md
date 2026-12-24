@@ -539,6 +539,27 @@ The page filters above apply. `scripts/build_ar_snap_page_section_migration.py`
 maps the Arkansas manual's former page paths to the sections that hold each
 page's text (`data/corpus/migrations/us-ar/`).
 
+### Page revision stamps in DOCX (`page_revision_stamp`)
+
+The Massachusetts 106 CMR files open each page with a header such as
+`Rev. 5/2019 | (2 of 4) | Page | 703.110`. The header of a section's first page is
+stored at the end of the section before it, so a stamp found in a body can be the
+date of the next section.
+
+`page_revision_stamp`, in DOCX `labeled_sections` only, gives each section the stamps
+of the pages that hold its text. `page_start_pattern` matches the first line of a page
+header, `stamp_line_pattern` the last one, with the month and year in a `stamp` group.
+
+- `metadata.manual_revision_stamps` lists the stamps as printed, in page order.
+- `metadata.manual_revision_date` is the first day of the month (`3/2018` becomes
+  `2018-03-01`). It is left out when the pages have different months. It is the date
+  of the page, not evidence that a rule began then.
+- A page without a stamp, or a stamp or text outside a page, stops the extraction.
+
+The option changes stored rows, so use it only for a new scope. Leave it out of a
+manifest from which a locked scope is rebuilt;
+`scripts/repro/us_ma_tafdc_page_revision_dates.py` is an example.
+
 ### Retained copies (`local_path`)
 
 A manifest entry with `local_path` reads the document's bytes from that file

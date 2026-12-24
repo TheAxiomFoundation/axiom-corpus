@@ -1176,6 +1176,10 @@ def _extract_blocks(
 ) -> tuple[_DocumentBlock, ...]:
     if source_format not in {"html", "json"}:
         _reject_declared_navigation(extraction or {}, f"reads {source_format}")
+    if (extraction or {}).get("page_revision_stamp") is not None and (
+        source_format != "docx" or (extraction or {}).get("segmentation") != "labeled_sections"
+    ):
+        raise ValueError("page_revision_stamp supports only DOCX labeled_sections")
     if source_format == "pdf":
         return _extract_pdf_blocks(content, extraction=extraction)
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
@@ -3505,6 +3509,80 @@ def _require_start_marker(started: bool, pattern: object, *, context: str) -> No
         raise ValueError(f"{context}: start_after_pattern did not match: {str(pattern)!r}")
 
 
+def _docx_page_revision_stamps(
+    lines: tuple[str, ...], config: object
+) -> tuple[tuple[str, date] | None, ...]:
+    """Give each line the revision stamp of the page whose text it is.
+
+    ``page_start_pattern`` matches the first line of a page header and
+    ``stamp_line_pattern`` its last, with the month and year in a ``stamp`` group.
+    The header stands *above* the text of its page, so the header of a section's
+    first page is in the body of the section before it: a stamp read from a body
+    can be the date of the next section.
+
+    A stamp is (as printed, first day of the month); a header line has none. A page
+    without a stamp, and text or a stamp outside a page, is an error: the text would
+    otherwise take the date of the page before it.
+    """
+    if config is None:
+        return (None,) * len(lines)
+    keys = {"page_start_pattern", "stamp_line_pattern"}
+    if not isinstance(config, dict) or set(config) != keys:
+        raise ValueError(f"page_revision_stamp must be a mapping with the keys {sorted(keys)}")
+    page_start_re = re.compile(str(config["page_start_pattern"]))
+    stamp_line_re = re.compile(str(config["stamp_line_pattern"]))
+    if "stamp" not in stamp_line_re.groupindex:
+        raise ValueError("page_revision_stamp: stamp_line_pattern needs a stamp group")
+
+    stamps: list[tuple[str, date] | None] = []
+    current: tuple[str, date] | None = None
+    page_start: str | None = None  # set from the first line of a header to its stamp
+    for line in lines:
+        if page_start_re.search(line):
+            if page_start is not None:
+                break
+            page_start = line
+            stamps.append(None)
+        elif stamp_line := stamp_line_re.search(line):
+            if page_start is None:
+                raise ValueError(f"page_revision_stamp: stamp outside a page header: {line!r}")
+            current, page_start = _printed_revision_stamp(stamp_line["stamp"] or ""), None
+            stamps.append(None)
+        elif page_start is None and current is None:
+            raise ValueError(f"page_revision_stamp: text before the first page: {line!r}")
+        else:
+            stamps.append(current if page_start is None else None)
+    if page_start is not None:
+        raise ValueError(f"page_revision_stamp: a page has no stamp: {page_start!r}")
+    return tuple(stamps)
+
+
+def _printed_revision_stamp(text: str) -> tuple[str, date]:
+    """Read ``3/2018`` or ``Rev. 5/2019``; the DOCX reader spaces runs: ``Rev . 5 /20 24``."""
+    printed = re.sub(r"\s+(?=[./])|(?<=/)\s+|(?<=\d)\s+(?=\d)", "", text.strip())
+    match = re.fullmatch(r"(?:Rev\.\s*)?([0-9]{1,2})/([0-9]{4})", printed)
+    if match is None:
+        raise ValueError(f"page_revision_stamp: not a month and year: {text!r}")
+    return printed, date(int(match[2]), int(match[1]), 1)
+
+
+def _revision_stamp_metadata(stamps: list[tuple[str, date]]) -> dict[str, Any]:
+    """Metadata of a section whose text stands on pages with these stamps.
+
+    If all pages have one month, it is the section's revision date. If not, no one
+    month dates the whole text, so only the printed stamps are recorded.
+    """
+    if not stamps:
+        return {}
+    metadata: dict[str, Any] = {
+        "manual_revision_stamps": list(dict.fromkeys(printed for printed, _day in stamps))
+    }
+    days = {day for _printed, day in stamps}
+    if len(days) == 1:
+        metadata["manual_revision_date"] = days.pop().isoformat()
+    return metadata
+
+
 def _extract_labeled_docx_section_blocks(
     content: bytes, *, extraction: dict[str, Any]
 ) -> tuple[_DocumentBlock, ...]:
@@ -3535,10 +3613,11 @@ def _extract_labeled_docx_section_blocks(
     current_label: str | None = None
     current_heading: str | None = None
     current_body: list[str] = []
+    current_stamps: list[tuple[str, date]] = []
     started = start_after_re is None
 
     def flush() -> None:
-        nonlocal current_label, current_heading, current_body
+        nonlocal current_label, current_heading, current_body, current_stamps
         if current_label is None:
             return
         sections.append(
@@ -3550,14 +3629,18 @@ def _extract_labeled_docx_section_blocks(
                 metadata={
                     "citation_suffix": current_label,
                     "section_label": current_label,
+                    **_revision_stamp_metadata(current_stamps),
                 },
             )
         )
         current_label = None
         current_heading = None
         current_body = []
+        current_stamps = []
 
-    for line in _docx_lines(content):
+    lines = _docx_lines(content)
+    stamps = _docx_page_revision_stamps(lines, extraction.get("page_revision_stamp"))
+    for line, stamp in zip(lines, stamps, strict=True):
         if not started:
             if start_after_re is not None and start_after_re.search(line):
                 started = True
@@ -3580,9 +3663,12 @@ def _extract_labeled_docx_section_blocks(
             current_label = label
             current_heading = heading or label
             current_body = []
+            current_stamps = [stamp] if stamp is not None else []
             continue
         if current_label is not None:
             current_body.append(line)
+            if stamp is not None:
+                current_stamps.append(stamp)
     _require_start_marker(started, start_after_pattern, context="labeled_sections DOCX")
     flush()
     return tuple(sections)
@@ -7636,6 +7722,11 @@ def _source_metadata(
     block_count: int,
 ) -> dict[str, Any]:
     metadata = dict(source.metadata or {})
+    if (source.extraction or {}).get("page_revision_stamp") is not None and (
+        "manual_revision_date" in metadata
+    ):
+        # A section with several stamps would take the document's date.
+        raise ValueError(f"{source.source_id}: page_revision_stamp and manual_revision_date")
     metadata.update(
         {
             "title": source.title,

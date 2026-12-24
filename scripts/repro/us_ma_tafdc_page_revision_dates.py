@@ -1,0 +1,113 @@
+#!/usr/bin/env python3
+"""Put the revision date of its pages on each section of the 106 CMR 701-707 scope.
+
+Each page of these Massachusetts files opens with a header such as
+``Rev. 5/2019 | (2 of 4) | Page | 703.110``. The successor is read again from the
+retained files of its predecessor, with the option ``page_revision_stamp``. The
+option stands here and not in the shared manifest: the locked predecessor must
+still rebuild from that manifest. Nothing is downloaded, and the build fails if
+anything but the two date fields, the version and the source path changes.
+
+    uv run --extra dev python -m scripts.repro.us_ma_tafdc_page_revision_dates
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import tempfile
+from collections import Counter
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+import yaml
+
+from axiom_corpus.corpus.resolver import ensure_corpus_scopes
+from scripts.repro.hollow_root_successors import (
+    SuccessorSpec,
+    block_network,
+    build_official_documents,
+)
+
+MANIFEST = Path("manifests/us-ma-tafdc-regulations.yaml")
+SCOPE = ("us-ma", "regulation")
+OLD = "2026-06-27-ma-tafdc-regulations-r2026-10-13-hollow-roots"
+NEW = "2026-06-27-ma-tafdc-regulations-r2026-12-24-page-revision-dates"
+DATE_FIELDS = ("manual_revision_date", "manual_revision_stamps")
+PAGE_REVISION_STAMP = {
+    # One header prints "Transitinal", another "Transiti o nal".
+    "page_start_pattern": r"^106 CMR:\s*Department of Trans",
+    "stamp_line_pattern": r"^(?P<stamp>(?:Rev[\s.]+)?[\d\s]+/[\d\s]+?)\s*\|(?:[^|]*\|)?\s*Page\b",
+}
+
+
+class PageRevisionSpec(SuccessorSpec):
+    @property
+    def version(self) -> str:
+        return NEW
+
+
+def with_page_stamps(manifest: dict[str, Any]) -> dict[str, Any]:
+    """The manifest with the option on every DOCX chapter."""
+    documents = [
+        {**d, "extraction": {**d["extraction"], "page_revision_stamp": PAGE_REVISION_STAMP}}
+        if d["source_format"] == "docx"
+        else d
+        for d in manifest["documents"]
+    ]
+    return {**manifest, "documents": documents}
+
+
+def compare(old: Iterable[dict[str, Any]], new: Iterable[dict[str, Any]]) -> dict[str, int]:
+    """Count the dates that ``new`` adds. Any other difference is an error."""
+    counts: Counter[str] = Counter()
+    for before, after in zip(old, new, strict=True):
+        path, metadata = after["citation_path"], dict(after["metadata"])
+        day, stamps = (metadata.pop(key, None) for key in DATE_FIELDS)
+        moved = {"source_path": before["source_path"].replace(f"/{OLD}/", f"/{NEW}/")}
+        if "version" in before:
+            moved["version"] = NEW
+        if {**after, "metadata": metadata} != {**before, **moved}:
+            raise ValueError(f"{path}: more than the revision date changed")
+        if day and day > after.get("source_as_of", "9999"):
+            raise ValueError(f"{path}: revised after its capture")
+        counts["dated" if day else "several months" if stamps else "no stamp"] += 1
+    return dict(counts)
+
+
+def _read(base: Path, version: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    scope = "/".join(SCOPE)
+    rows = (base / f"provisions/{scope}/{version}.jsonl").read_text(encoding="utf-8")
+    inventory = (base / f"inventory/{scope}/{version}.json").read_text(encoding="utf-8")
+    return [json.loads(line) for line in rows.split("\n") if line], json.loads(inventory)["items"]
+
+
+def build(*, base: Path, source_base: Path, manifest: Path = MANIFEST) -> dict[str, int]:
+    with tempfile.TemporaryDirectory() as folder:
+        stamped = Path(folder) / manifest.name
+        content = with_page_stamps(yaml.safe_load(manifest.read_text(encoding="utf-8")))
+        stamped.write_text(yaml.safe_dump(content, sort_keys=False), encoding="utf-8")
+        spec = PageRevisionSpec(*SCOPE, OLD, "official-documents", str(stamped))
+        restore_network = block_network()
+        try:
+            build_official_documents(spec, base=base, source_base=source_base)
+        finally:
+            restore_network()
+    (old_rows, old_items), (rows, items) = _read(source_base, OLD), _read(base, NEW)
+    counts = compare(old_rows, rows)
+    if compare(old_items, items) != counts:
+        raise ValueError("the inventory and the rows have different dates")
+    return counts
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
+    parser.add_argument("--base", type=Path, default=Path("data/corpus"))
+    args = parser.parse_args()
+    ensure_corpus_scopes([(*SCOPE, OLD)])
+    print(build(base=args.base, source_base=Path("data/corpus")))
+
+
+if __name__ == "__main__":
+    main()
