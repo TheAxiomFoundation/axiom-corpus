@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-pa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "98f95b251d96dea11805ebee9f326a6767523ab76ac8779053237b1003d55389"
+    },
+    {
+      "path": "data/corpus/inventory/us-pa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "8dd9d2d1006ee0a605eff8b070a4cd92dcdf5f5781438fce9d2ead9693712bee"
+    },
+    {
+      "path": "data/corpus/provisions/us-pa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "f0be527f92168c733f023d51aef5696b88432556a83c8251735baf876fdc3484"
+    },
+    {
+      "path": "data/corpus/sources/us-pa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/pa-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "2829d8734e4ba8d825f5adb38bed0d073bf176e18edf25b49a6718dbbcff8088"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "02198d0ee0df589b037188dceac038a0b10e7b21",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-pa"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 387,
+    "missing_count": 0,
+    "provision_count": 387,
+    "source_count": 387
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:20:07.488068+00:00",
+  "jurisdiction": "us-pa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "HnCU2oItXeOWWxNbfyyLDKwbdBNcm5qXUg3uSCBnhYMbn/tjuO8HpuD0FxMhlmCu5Iwm7FpoU/KeUkwyc389AA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
