@@ -73,9 +73,14 @@ _PLAIN_STYLE_RE = re.compile(
     r"|(?:margin|padding)(?:-\w+)?)\s*:[^;:/]*|font-size\s*:\s*[1-9]\d*pt\s*)(?:;\s*|$))*",
     re.I,
 )
-# Page parts around the law. Any other text outside its block may be law.
+# Parts of the page beside the law block that hold none of its text.
 _PAGE_FURNITURE = ("head", "header", "nav", "footer")
 _PAGE_FURNITURE_TEXTS = {"How current is this law?"}
+# A label, a "63-3025D." heading or "shall" outside the element that holds the law.
+_LAW_LIKE_RE = re.compile(
+    r"^\((?:\d{1,2}|[a-z]{1,3})\)\s|\b\d{1,2}-\d{3,5}[a-z]{0,2}\s*\.(?:\s|$)|\bshall\b", re.I
+)
+_HIDDEN_STYLE_RE = re.compile(r"line-through|display\s*:\s*none|visibility\s*:\s*hidden", re.I)
 _OPERATIVE_WORD_RE = re.compile(
     r"\b(?:shall|may|must|will|is|are|has|have|does|do|means?|includes?|applies|apply)\b"
 )
@@ -892,16 +897,19 @@ def _check_unreviewed_pair(
     blocks = soup.find_all("div", class_="pgbrk")
     if len(blocks) != 1:
         raise ValueError("does not print one block of law text")
-    stray = _text_outside(soup, blocks[0])
-    if stray:
-        raise ValueError(f"has text outside its block of law text: {stray[:80]!r}")
+    _check_text_outside(soup, blocks[0])
     # The centered names of the title and the chapter are in capitals.
     if any(re.search(r"[a-z\d]", text) for text in header[1::2]):
         raise ValueError("has text in its title or chapter header")
     if markers != 2:
         raise ValueError("does not print exactly two date markers")
     if any(not _is_plain_markup(tag) for div in divs for tag in (div, *div.find_all(True))) or (
-        divs[0].find_parent(lambda tag: tag.name in ("s", "strike", "del") or tag.has_attr("style"))
+        divs[0].find_parent(
+            lambda tag: (
+                tag.name in ("s", "strike", "del")
+                or _HIDDEN_STYLE_RE.search(str(tag.get("style", ""))) is not None
+            )
+        )
     ):
         raise ValueError("has markup that can strike or hide text")
     # A History ends in a citation such as [63-3002, added 1959, ch. 299]; notes do not.
@@ -920,16 +928,28 @@ def _check_unreviewed_pair(
         raise ValueError("has text that may be a note, a date or another section, not its law")
 
 
-def _text_outside(soup: BeautifulSoup, block: Tag) -> str:
-    """The visible text of a page that is neither in ``block`` nor page furniture."""
-    texts = (
+def _check_text_outside(soup: BeautifulSoup, block: Tag) -> None:
+    """Refuse a page whose text outside ``block`` may belong to the law.
+
+    Next to the block, inside the element that holds it, any text may. In the
+    rest of the page, which prints the site's menus, only text like law may.
+    """
+    holder = block.parent
+    stray: list[str] = []
+    for node in soup.find_all(string=True):
         # Empty for a comment, a script or a style.
-        _clean_text(node)
-        for node in soup.find_all(string=True)
-        if block not in node.parents
-        and node.find_parent(_PAGE_FURNITURE) is None
-    )
-    return " ".join(text for text in texts if text and text not in _PAGE_FURNITURE_TEXTS)
+        text = _clean_text(node)
+        if not text or block in node.parents:
+            continue
+        beside = (
+            holder in node.parents
+            and node.find_parent(_PAGE_FURNITURE) is None
+            and text not in _PAGE_FURNITURE_TEXTS
+        )
+        if beside or _LAW_LIKE_RE.search(text):
+            stray.append(text)
+    if stray:
+        raise ValueError(f"has text outside its block of law text: {' | '.join(stray)[:400]!r}")
 
 
 def _is_operative(body: str) -> bool:
@@ -956,7 +976,7 @@ def _is_operative(body: str) -> bool:
 
 
 def _is_plain_markup(tag: Tag) -> bool:
-    allowed = {"href", "style"} if tag.name == "a" else {"style"}
+    allowed = {"href", "name", "style"} if tag.name == "a" else {"style"}
     # "f11s" is the font size class of the official pages.
     return (
         set(tag.attrs) - {"class"} <= allowed

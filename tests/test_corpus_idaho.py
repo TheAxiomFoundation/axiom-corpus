@@ -632,27 +632,66 @@ def test_unreviewed_pair_refuses_versions_without_law(text):
     _assert_main_rows(_pair_page(now=text, later=text), "63-3029L")
 
 
-def test_unreviewed_page_splits_in_the_official_markup():
-    """The markup of a retained official page, with its menu and footer."""
-    page = _pair_page(now_lines=["(2) It is refundable."], later_lines=["(2) It is refundable."])
-    page = (
-        page.replace("<span style", '<span class="f11s" style')
-        .replace("text-align: justify", "text-align: justify; text-indent: 5.9%; padding-top: 12pt")
-        .replace("Child credit.", '<span style="text-transform: uppercase">Child credit. </span>')
-        .replace('class="f11s" style="font-family: Courier New;">History', 'style="font-size: 11pt; '
-                 'font-family: Courier New;">History')
-        .replace("<html><body>", "<html><head><title>Section 63-3029L</title></head><body>"
-                 "<header>Idaho</header><nav>Menu</nav><script>x</script><!-- y -->")
-        .replace("</body>", "<p>How current is this law?</p><footer>Contact</footer></body>")
-    )  # fmt: skip
-    assert "font-size: 11pt" in page
-    versions = parse_idaho_section_versions(
-        page,
-        listing=replace(RENDITIONED_LISTING, section="63-3029L"),
-        source=SAMPLE_RECORDED,
-        expression_date="2026-09-14",
-    )
+_MENU = "".join(
+    f'<li><a href="/x">{text}</a></li>'
+    for text in ("Senate", "Senate Leadership", "Senate Membership", "Senate Reading Calendars")
+)
+
+
+def _site_page(menu_text="Session 2025-2026", beside="") -> str:
+    """The law as an official page styles it, below menus and above a footer.
+
+    The paragraph markup and the menu texts are those of the retained §63-3022E
+    page. The elements that hold the menus are made up.
+    """
+    rest = ["(2) It is refundable."]
+    page = _pair_page(now_lines=rest, later_lines=rest)
+    for old, new in (
+        ("<span style", '<span class="f11s" style'),
+        (">TITLE 63", '><a name="a1">TITLE 63</a>'),
+        ("text-align: justify", "text-align: justify; text-indent: 5.9%; padding-top: 12pt"),
+        ("Child credit.", '<span style="text-transform: uppercase">Child credit. </span>'),
+        ('style="font-family: Courier New;">Hist', 'style="font-size: 11pt; font-family: Courier New;">Hist'),
+        ('class="f11s" style="font-size', 'style="font-size'),
+        ("<html><body>", f"<html><head><title>Section 63-3029L</title></head><body><ul>{_MENU}</ul>"
+         f"<div>{menu_text}</div><div style='margin: 0'><script>x</script><!-- (2) y -->"),
+        ("</body>", f"{beside}<p>How current is this law?</p></div><div>P.O. Box 83720, "
+         "208-334-2475</div><ul><li>Section 63-3022D</li></ul></body>"),
+    ):
+        assert old in page
+        page = page.replace(old, new)
+    return page
+
+
+def test_unreviewed_page_splits_between_site_menus():
+    kwargs = {
+        "listing": replace(RENDITIONED_LISTING, section="63-3029L"),
+        "source": SAMPLE_RECORDED,
+        "expression_date": "2026-09-14",
+    }
+    versions = parse_idaho_section_versions(_site_page(), **kwargs)
     assert [version.variant for version in versions] == [None, "effective-2027-01-01"]
+
+
+@pytest.mark.parametrize(
+    "where",
+    [
+        {"beside": "<p>No credit is allowed to a nonresident.</p>"},
+        {"menu_text": "(2) The credit expires after one year."},
+        {"menu_text": "63-3029L. Child credit. (effective January 1, 2029) (1) None."},
+        {"menu_text": "No credit shall be allowed."},
+    ],
+)
+def test_site_page_refuses_text_that_may_be_law_outside_its_block(where):
+    page = _site_page(**where)
+    _assert_main_rows(page, "63-3029L")
+    with pytest.warns(UserWarning, match="outside its block"):
+        parse_idaho_section_versions(
+            page,
+            listing=replace(RENDITIONED_LISTING, section="63-3029L"),
+            source=SAMPLE_RECORDED,
+            expression_date="2026-09-14",
+        )
 
 
 def _more(old: str, new: str) -> str:
