@@ -58,6 +58,7 @@ from axiom_corpus.corpus.district_plan import (
 from axiom_corpus.corpus.document_sections import split_document_body
 from axiom_corpus.corpus.documents import extract_official_documents
 from axiom_corpus.corpus.ecfr import (
+    EcfrLeftOutAppendix,
     build_ecfr_inventory,
     ecfr_run_id,
     extract_ecfr,
@@ -458,7 +459,39 @@ def _cmd_verify_scope_tracked(args: argparse.Namespace) -> int:
     return 1
 
 
+_ECFR_SECTION_CONFLICT = (
+    "--include-appendices cannot be combined with --section: a run of named "
+    "sections never takes appendices. Leave out one of the two."
+)
+
+
+def _ecfr_appendix_summary(
+    args: argparse.Namespace, entries: tuple[EcfrLeftOutAppendix, ...]
+) -> dict[str, Any]:
+    if entries:
+        if args.section:
+            reason = "--section takes only the named sections"
+        elif not args.include_appendices:
+            reason = "--include-appendices was not given"
+        else:
+            reason = "the inventory does not reach them"
+        sample = ", ".join(" ".join(entry.identifier.splitlines()) for entry in entries[:5])
+        if len(entries) > 5:
+            sample += f" and {len(entries) - 5} more"
+        print(f"Appendices left out ({len(entries)}): {sample} ({reason})", file=sys.stderr)
+    return {
+        "appendices_left_out_count": len(entries),
+        "appendices_left_out": [entry.to_mapping() for entry in entries[:20]],
+    }
+
+
 def _cmd_inventory_ecfr(args: argparse.Namespace) -> int:
+    if args.section and args.include_appendices:
+        print(_ECFR_SECTION_CONFLICT, file=sys.stderr)
+        return 2
+    if args.source_xml is not None:
+        print("--source-xml requires extract-ecfr", file=sys.stderr)
+        return 2
     store = CorpusArtifactStore(args.base)
     run_id = ecfr_run_id(args.version, args.only_title, args.only_part, args.limit)
     try:
@@ -485,6 +518,7 @@ def _cmd_inventory_ecfr(args: argparse.Namespace) -> int:
                 "run_id": run_id,
                 "as_of": args.as_of,
                 "title_count": inventory.title_count,
+                **_ecfr_appendix_summary(args, inventory.appendices_left_out),
                 "part_count": inventory.part_count,
                 "items_written": len(inventory.items),
                 "unique_citation_count": inventory.unique_citation_count,
@@ -1302,6 +1336,9 @@ def _single_provision_scope(records: tuple[ProvisionRecord, ...]) -> tuple[str, 
 
 
 def _cmd_extract_ecfr(args: argparse.Namespace) -> int:
+    if args.section and args.include_appendices:
+        print(_ECFR_SECTION_CONFLICT, file=sys.stderr)
+        return 2
     store = CorpusArtifactStore(args.base)
     try:
         expression_date = date.fromisoformat(args.expression_date or args.as_of)
@@ -1337,6 +1374,7 @@ def _cmd_extract_ecfr(args: argparse.Namespace) -> int:
                 "version": args.version,
                 "as_of": args.as_of,
                 "title_count": report.title_count,
+                **_ecfr_appendix_summary(args, report.appendices_left_out),
                 "part_count": report.part_count,
                 "title_error_count": report.title_error_count,
                 "title_errors": list(report.title_errors[:20]),
@@ -1681,6 +1719,7 @@ def _cmd_extract_belgian_eli(args: argparse.Namespace) -> int:
     expression_date = date.fromisoformat(args.expression_date) if args.expression_date else None
     source_urls = list(args.source_url or ())
     source_jurisdiction_overrides: dict[str, str] = {}
+    source_languages: dict[str, object] = {}
     if args.manifest:
         manifest = CorpusManifest.load(args.manifest)
         manifest.require_unique_sources()
@@ -1693,6 +1732,18 @@ def _cmd_extract_belgian_eli(args: argparse.Namespace) -> int:
                 f"found {', '.join(unsupported)}"
             )
         source_urls.extend(source.source_url for source in manifest.sources if source.source_url)
+        # `--language` is about the sources named on the command line, so a manifest
+        # source without a language gets None here, not that default.
+        statements = [
+            (row["source_url"], row.get("language"))
+            for row in yaml.safe_load(args.manifest.read_text()).get("sources") or ()
+            if row.get("source_url")
+        ]
+        statements.extend((url, args.language) for url in args.source_url or ())
+        for url, language in statements:
+            if None not in (language, stated := source_languages.get(url)) and language != stated:
+                raise ValueError(f"{url!r} is stated as both {stated!r} and {language!r}")
+            source_languages[url] = language if stated is None else stated
         source_jurisdiction_overrides.update(
             {
                 source.source_url: source.jurisdiction
@@ -1712,6 +1763,8 @@ def _cmd_extract_belgian_eli(args: argparse.Namespace) -> int:
         request_timeout=args.request_timeout,
         limit=args.limit,
         source_jurisdiction_overrides=source_jurisdiction_overrides,
+        source_languages=source_languages,
+        language=args.language,
     )
     print(json.dumps(_belgian_eli_report_json(report), indent=2, sort_keys=True))
     return (
@@ -5941,7 +5994,7 @@ def build_parser() -> argparse.ArgumentParser:
     inventory_ecfr.add_argument(
         "--include-appendices",
         action="store_true",
-        help="Include supported part and subpart appendices; reject unsupported selected appendix shapes.",
+        help="Include supported appendices. Reject unsupported shapes. Incompatible with --section.",
     )
     inventory_ecfr.add_argument(
         "--section",
@@ -5949,6 +6002,8 @@ def build_parser() -> argparse.ArgumentParser:
         default=[],
         help="Exact eCFR PART.SECTION identifier to include; repeatable.",
     )
+    # Diagnose the section conflict even for a saved-file invocation.
+    inventory_ecfr.add_argument("--source-xml", help=argparse.SUPPRESS)
     inventory_ecfr.add_argument("--limit", type=int)
     inventory_ecfr.set_defaults(func=_cmd_inventory_ecfr)
 
@@ -5994,7 +6049,8 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         help=(
             "Retained official eCFR part XML to regenerate a section-scoped "
-            "run locally; requires --only-title, --only-part, and --section."
+            "run locally. Requires --only-title, --only-part, and --section. "
+            "Appendices are reported but excluded."
         ),
     )
     extract_ecfr_cmd.add_argument("--only-title", type=int)
@@ -6002,7 +6058,7 @@ def build_parser() -> argparse.ArgumentParser:
     extract_ecfr_cmd.add_argument(
         "--include-appendices",
         action="store_true",
-        help="Include supported part and subpart appendices and their source images; reject unsupported shapes.",
+        help="Include supported appendices and images. Reject unsupported shapes. Incompatible with --section.",
     )
     extract_ecfr_cmd.add_argument(
         "--section",
@@ -6288,6 +6344,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--source-url",
         action="append",
         help="Belgian ELI, Moniteur, or Justel URL to fetch; repeat for multiple URLs.",
+    )
+    extract_be_cmd.add_argument(
+        "--language",
+        choices=("fr", "nl", "de"),
+        help=(
+            "Language of the text of the --source-html, --source-dir and --source-url "
+            "sources. A saved page needs it unless its path is its ELI address; a "
+            "manifest source states its own `language`."
+        ),
     )
     extract_be_cmd.add_argument("--source-as-of", "--as-of", dest="source_as_of")
     extract_be_cmd.add_argument("--expression-date")
@@ -8005,6 +8070,13 @@ def main(argv: list[str] | None = None) -> int:
     # Some subcommands define their own --command flag, which overwrites
     # args.command; the parser marks each subcommand under a private name.
     command = getattr(args, "_cli_command", args.command)
+    # Let the command reject conflicting options before resolving any inputs.
+    if (
+        command in {"inventory-ecfr", "extract-ecfr"}
+        and args.section
+        and args.include_appendices
+    ):
+        return int(args.func(args))
     if command not in _NO_AUTO_FETCH_COMMANDS:
         try:
             materialize_cli_inputs(

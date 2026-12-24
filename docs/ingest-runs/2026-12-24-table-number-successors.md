@@ -73,19 +73,21 @@ two repairs.
 
 ## Release handoff
 
-No stored rows change here. On the signing machine run
-`uv run --extra dev python -m scripts.repro.table_number_successors --output data/corpus`.
-Compare both hashes per set with the table. After review, sign and lock the
-three builds. Then run
-`uv run axiom-corpus-ingest content-check <jurisdiction>/regulation/<successor-version> --update-baseline`
-for each. It reads only locked sets, so it can't run before the lock. Expect no
-findings. Commit the baseline with the locks and signed manifests, and prepare
-one release selector swapping all three sets together.
+The three sets were built on the signing machine on 2026-12-24. Both hashes of each set equal the
+table above. Every word of the 14 changed sections was then found in the PDF's own text, in the same
+order. What the PDF has besides are running heads and page numbers. The Standards of Assistance chart
+of 3.606.1 was also compared with its page by eye. The sets are signed and locked, and the content
+check finds nothing in them.
 
-Before pinning a release, check quotes in these rulespec-us files.
+`us-rulespec-2026-12-25-table-numbers` swaps the three sets into
+`us-rulespec-2026-12-25-student-loans`. `python -m scripts.repro.us_rulespec_2026_12_25_table_numbers`
+prints it. It is a pin release for rulespec-us and isn't activated.
 
-- For 3.606.1 check `us-co/regulations/9-ccr-2503-6/3.606.1/E.yaml` through `K.yaml` and `us-co/policies/cdhs/colorado-works/basic-cash-assistance.yaml`.
-- For 4007.2 check `us-de/regulations/title-16/4000-financial-responsibility/4007-standards-of-need-and-payment-standard.yaml`.
+Nine rule files on rulespec-us main (5463bb3a3) are about the changed sections:
+`us-co/regulations/9-ccr-2503-6/3.606.1/E.yaml` through `K.yaml`,
+`us-co/policies/cdhs/colorado-works/basic-cash-assistance.yaml` and
+`us-de/regulations/title-16/4000-financial-responsibility/4007-standards-of-need-and-payment-standard.yaml`.
+Every quote of theirs that the old rows held is in the new rows too.
 
 Two sets outside the newest selector remain open in #814.
 Colorado `2026-09-14-income-tax-regulations-r2` lost four zeros in one row.
