@@ -1,0 +1,208 @@
+"""Every official-document download names our own client and takes no for an answer."""
+
+from __future__ import annotations
+
+import shutil
+import threading
+import warnings
+from collections.abc import Iterator
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import pytest
+import requests
+import yaml
+
+import axiom_corpus.corpus.documents as documents
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.documents import (
+    OFFICIAL_DOCUMENT_USER_AGENT,
+    OfficialDocumentManifest,
+    OfficialDocumentRefusedError,
+    extract_official_documents,
+)
+
+PAGE = b"<html><head><title>Manual</title></head><body><p>Section 1. Just a moment...</p></body></html>"
+CHECK = b"<!DOCTYPE html><html><head><title>Just a  moment...</title></head><body></body></html>"
+BROWSER = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/124.0"
+Reply = tuple[int, dict[str, str], bytes]
+HTML = {"Content-Type": "text/html"}
+
+
+class Site:
+    """A local site that answers from a list and keeps what it was asked."""
+
+    def __init__(self) -> None:
+        self.replies: list[Reply] = []
+        self.agents: list[str] = []
+        site = self
+
+        class Handler(BaseHTTPRequestHandler):
+            def do_GET(self) -> None:
+                site.agents.append(self.headers["User-Agent"])
+                status, headers, body = site.replies[
+                    min(len(site.agents), len(site.replies)) - 1
+                ]
+                self.send_response(status)
+                for name, value in {**headers, "Content-Length": str(len(body))}.items():
+                    self.send_header(name, value)
+                self.end_headers()
+                self.wfile.write(body)
+
+            def log_message(self, format: str, *args: object) -> None:
+                del format, args
+
+        self.server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        self.url = f"http://127.0.0.1:{self.server.server_port}/manual"
+
+
+@pytest.fixture
+def site(monkeypatch: pytest.MonkeyPatch) -> Iterator[Site]:
+    monkeypatch.setattr(documents.time, "sleep", lambda _: None)
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setenv("no_proxy", "127.0.0.1")
+    served = Site()
+    thread = threading.Thread(target=served.server.serve_forever)
+    thread.start()
+    yield served
+    served.server.shutdown()
+    thread.join()
+    served.server.server_close()
+
+
+def _extract(
+    tmp_path: Path, site: Site, *requests_: dict[str, object] | None, **fields: object
+) -> bytes:
+    manifest = tmp_path / "manifest.yaml"
+    rows = [
+        {
+            "source_id": f"doc-{index}",
+            "jurisdiction": "us-xx",
+            "document_class": "manual",
+            "title": "Manual",
+            "source_url": site.url,
+            "citation_path": f"us-xx/manual/doc-{index}",
+            **({"request": request} if request else {}),
+            **fields,
+        }
+        for index, request in enumerate(requests_ or (None,))
+    ]
+    manifest.write_text(yaml.safe_dump({"documents": rows}))
+    report = extract_official_documents(
+        CorpusArtifactStore(tmp_path / "corpus"), manifest_path=manifest, version="2026-01-01"
+    )
+    return report.source_paths[0].read_bytes()
+
+
+REFUSALS: list[tuple[str, Reply, dict[str, object]]] = [
+    ("HTTP 403", (403, HTML, b"no"), {}),
+    ("HTTP 406", (406, HTML, b"no"), {}),
+    ("a check page", (200, HTML, CHECK), {}),
+    ("a check page", (503, HTML, CHECK), {}),
+    ("a check page", (429, {**HTML, "cf-mitigated": "challenge"}, b"wait"), {}),
+    ("a check page", (202, {**HTML, "x-amzn-waf-action": "challenge"}, b""), {}),
+    ("a web page in place of the PDF", (200, HTML, PAGE), {"source_format": "pdf"}),
+]
+
+
+@pytest.mark.parametrize(("reason", "reply", "fields"), REFUSALS)
+@pytest.mark.parametrize(
+    "request_config",
+    [None, {"browser_impersonation": True}, {"browser_impersonation_direct": True}, {"range_fetch": True}],
+)
+def test_a_refusal_ends_the_document_after_one_request(
+    tmp_path: Path,
+    site: Site,
+    reason: str,
+    reply: Reply,
+    fields: dict[str, object],
+    request_config: dict[str, object] | None,
+) -> None:
+    if request_config == {"range_fetch": True} and reply[0] == 503:
+        pytest.skip("a streamed reply is judged by its status and headers")
+    site.replies = [reply, (200, HTML, PAGE)]
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        with pytest.raises(OfficialDocumentRefusedError) as refused:
+            _extract(tmp_path, site, request_config, **fields)
+    assert site.agents == [OFFICIAL_DOCUMENT_USER_AGENT]
+    message = str(refused.value)
+    assert message.startswith(f"127.0.0.1 refused {site.url} ")
+    assert reason in message
+    assert "official download" in message and "local_path" in message
+    assert not (tmp_path / "corpus").exists()
+
+
+@pytest.mark.skipif(shutil.which("curl") is None, reason="needs curl")
+@pytest.mark.parametrize("reply", [(403, HTML, b"no"), (200, HTML, CHECK)])
+def test_a_refusal_ends_a_curl_range_fetch(tmp_path: Path, site: Site, reply: Reply) -> None:
+    site.replies = [reply]
+    with pytest.raises(OfficialDocumentRefusedError, match="127.0.0.1 refused"):
+        _extract(tmp_path, site, {"range_fetch": True, "range_backend": "curl"})
+    assert site.agents == [OFFICIAL_DOCUMENT_USER_AGENT]
+
+
+def test_a_missing_page_is_not_a_refusal_and_is_asked_once(tmp_path: Path, site: Site) -> None:
+    site.replies = [(404, HTML, b"gone")]
+    with pytest.raises(requests.HTTPError, match="404"):
+        _extract(tmp_path, site)
+    assert len(site.agents) == 1
+
+
+@pytest.mark.parametrize("status", [429, 500, 503])
+def test_a_busy_or_failing_server_keeps_its_retries(
+    tmp_path: Path, site: Site, status: int
+) -> None:
+    site.replies = [(status, HTML, b"busy"), (status, HTML, b"busy"), (200, HTML, PAGE)]
+    assert b"Section 1." in _extract(tmp_path, site)
+    assert site.agents == [OFFICIAL_DOCUMENT_USER_AGENT] * 3
+
+
+def test_a_download_ignores_every_browser_setting_and_says_so_once(
+    tmp_path: Path, site: Site
+) -> None:
+    site.replies = [(200, HTML, PAGE)]
+    with pytest.warns(UserWarning) as caught:
+        _extract(
+            tmp_path,
+            site,
+            {"browser_impersonation": "safari17_0", "browser_impersonation_direct": True},
+            {"browser_user_agent": True},
+            {"headers": {"User-Agent": BROWSER}},
+            {"verify_tls": True},
+        )
+    assert site.agents == [OFFICIAL_DOCUMENT_USER_AGENT] * 4
+    (warning,) = [str(item.message) for item in caught if "ignored in" in str(item.message)]
+    assert warning == (
+        "ignored in 3 of 4 documents: browser_impersonation, browser_impersonation_direct, "
+        "browser_user_agent, headers.User-Agent. Every download names our own client"
+    )
+
+
+@pytest.mark.parametrize(
+    "request_config",
+    [None, {"headers": {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}}, {"browser_impersonation": False}],
+)
+def test_a_download_with_nothing_to_ignore_says_nothing(
+    tmp_path: Path, site: Site, request_config: dict[str, object] | None
+) -> None:
+    site.replies = [(200, HTML, PAGE)]
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        _extract(tmp_path, site, request_config)
+
+
+def test_a_retained_copy_is_read_without_asking_the_site(tmp_path: Path, site: Site) -> None:
+    (tmp_path / "copy.html").write_bytes(PAGE)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", UserWarning)
+        _extract(tmp_path, site, {"browser_impersonation": True}, local_path="copy.html")
+    assert site.agents == []
+
+
+def test_a_signed_manifest_with_the_old_settings_loads_as_before() -> None:
+    path = Path(__file__).parents[1] / "manifests/us-ar-snap-manual.yaml"
+    raw = yaml.safe_load(path.read_text())["documents"]
+    loaded = OfficialDocumentManifest.load(path).documents
+    assert [source.request for source in loaded] == [row.get("request") for row in raw]
+    assert any("browser_impersonation" in (source.request or {}) for source in loaded)
