@@ -20,6 +20,7 @@ from bs4.element import NavigableString, Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -649,9 +650,10 @@ def _looks_like_source_history(text: str) -> bool:
 
 
 def _status(provision: IndianaCodeProvision) -> str | None:
-    heading = (provision.heading or "").lower()
-    body = (provision.body or "").lower()
-    if "repealed" in heading or body.startswith("repealed"):
+    heading = provision.heading or ""
+    if provision.kind == "title":
+        heading = re.sub(r"^TITLE \d+\. ", "", heading, flags=re.I)
+    if heading.lower() == "repealed provision" or section_label(heading, provision.body, "repealed"):
         return "repealed"
     for note in provision.notes:
         normalized = note.lower()

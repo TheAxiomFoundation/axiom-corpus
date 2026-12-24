@@ -20,6 +20,7 @@ from bs4 import BeautifulSoup
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -1074,16 +1075,10 @@ def _trim_raw(raw: dict[str, Any]) -> dict[str, Any]:
 
 
 def _status(heading: str | None, body: str | None) -> str | None:
-    text = f"{heading or ''}\n{body or ''}".lower()
-    if "unconstitutional" in text:
-        return "unconstitutional"
-    if "transferred" in text:
-        return "transferred"
-    if "superseded" in text:
-        return "superseded"
-    if "repealed" in text:
-        return "repealed"
-    return None
+    for text in (heading, body):
+        if re.fullmatch(r"Repealed by SL \d{4}, ch \d+, §\s*\d+\.?", text or "", re.I):
+            return "repealed"
+    return section_label(heading, body, "repealed", "transferred", "superseded", "unconstitutional")
 
 
 def _effective_date_text(data: bytes) -> str | None:

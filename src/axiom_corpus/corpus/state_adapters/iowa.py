@@ -22,6 +22,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.state_adapters import SectionAttempts
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -895,7 +896,7 @@ def parse_iowa_section_pdf(
     source_history, source_notes = _split_history_notes(notes)
     reference_text = "\n".join(line for line in [body, *source_notes] if line)
     references_to = _references_to(reference_text, current_section=section)
-    status = _section_status(section, heading, body, notes)
+    status = _section_status(heading, body, note_lines)
     return IowaParsedSectionText(
         body=body,
         source_history=source_history,
@@ -1180,19 +1181,42 @@ def _append_reference(references: list[str], section: str, *, current_section: s
 
 
 def _section_status(
-    section: str,
-    heading: str | None,
-    body: str | None,
-    source_notes: tuple[str, ...],
+    heading: str | None, body: str | None, note_lines: list[str]
 ) -> str | None:
-    body_signature = re.sub(r"\W+", " ", (body or "")[:80]).strip().casefold()
-    if section == "422.7" and body_signature.startswith("the term net income means"):
-        return None
-    text = " ".join(part for part in [heading, body, *source_notes] if part).lower()
-    if "repealed" in text:
+    status = section_label(
+        heading, body, "repealed", "reserved", "expired", "transferred", "renumbered"
+    )
+    if status:
+        return status
+
+    # Some PDF fonts yield a middle dot for both a dash and a range separator.
+    notice = (
+        r"Repealed(?: and replaced)?(?: by(?: its own terms;)?)?\.? "
+        r"\d{4} Acts, ch \d+(?:, §\s*\d+(?:\s*[,·–-]\s*\d+)*)?\.?"
+    )
+    if re.fullmatch(notice, heading or "", re.I):
         return "repealed"
-    if "reserved" in text:
+    if body:
+        # The last fragment of a wrapped catchline may precede the notice.
+        tail = r"(?:[a-z ·—-]+ (?:credit|fund|coverage)|Tax rate)\. "
+        if re.fullmatch(rf"(?:{tail})?{notice}", body):
+            return "repealed"
+        return None
+
+    # Check the printed line before it is joined to the preceding history.
+    if note_lines and re.fullmatch(notice, note_lines[-1], re.I):
+        return "repealed"
+    caption = (heading or "").rstrip(".")
+    if re.search(r"\. Repealed$", caption, re.I) or re.fullmatch(
+        r"Repealed, effective [A-Za-z]+ \d{1,2}, \d{4}; see §[\d.]+", caption, re.I
+    ):
+        return "repealed"
+    if re.fullmatch(r"Reserved for future use", caption, re.I):
         return "reserved"
+    if re.fullmatch(r"Expired (?:on )?[A-Za-z]+ \d{1,2}, \d{4}", caption, re.I):
+        return "expired"
+    if re.fullmatch(r"(?:Transferred to|Renumbered as) §\d+\.\d+[A-Z]*", caption, re.I):
+        return caption.split()[0].lower()
     return None
 
 

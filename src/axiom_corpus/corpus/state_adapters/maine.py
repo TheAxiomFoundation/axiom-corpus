@@ -25,6 +25,7 @@ from axiom_corpus.corpus.html_text import (
     statute_text_children,
 )
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -757,6 +758,8 @@ def parse_maine_section(
     status_notes: list[str] = []
     if isinstance(section_node, Tag):
         for blip in section_node.select(".headnote_blip"):
+            if blip.find_parent(class_="MRSSubSection") is not None:
+                continue
             text = _clean_text(" ".join(_maine_section_body_lines(blip, include_status=True)))
             if text:
                 status_notes.append(text)
@@ -803,7 +806,8 @@ def parse_maine_section(
         )
     if not body_lines:
         raise ValueError("Maine section page lacks operative text or a status body")
-    status = _section_status(status_notes, target.status if target is not None else None)
+    fallback = target.status if target is not None else None
+    status = _section_status(status_notes, fallback, body_lines)
     references_to = _references_from_links(section_node, target=target) if isinstance(
         section_node,
         Tag,
@@ -1156,22 +1160,25 @@ def _section_range_from_node(node: Tag) -> str | None:
 
 
 def _status_from_text(text: str, node: Tag | None = None) -> str | None:
-    values = [text]
-    if node is not None:
-        values.extend(str(value) for value in node.get("class", []))
-    joined = " ".join(values).lower()
-    if "repealed" in joined:
+    if section_label(text, None, "repealed") or (
+        node is not None and "right_nav_repealed" in node.get("class", [])
+    ):
         return "repealed"
-    if "effective until" in joined:
+    if "effective until" in text.lower():
         return "effective-until"
     return None
 
 
-def _section_status(status_notes: list[str], fallback: str | None) -> str | None:
-    joined = " ".join(status_notes).lower()
-    if "repealed" in joined:
-        return "repealed"
-    if "effective until" in joined:
+def _section_status(
+    status_notes: list[str], fallback: str | None, body_lines: list[str]
+) -> str | None:
+    for note in status_notes:
+        if section_label(None, note, "repealed"):
+            return "repealed"
+        # A dated annotation counts only when it supplied the missing body.
+        if note in body_lines and note.upper().startswith("(WHOLE SECTION TEXT REPEALED "):
+            return "repealed"
+    if "effective until" in " ".join(status_notes).lower():
         return "effective-until"
     return fallback
 

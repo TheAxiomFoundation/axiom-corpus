@@ -22,6 +22,7 @@ from urllib3.exceptions import InsecureRequestWarning
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -571,7 +572,7 @@ def parse_vermont_chapter_index(
                     source_url=urljoin(VERMONT_STATUTES_BASE_URL, href),
                     status=_section_status(
                         section,
-                        display,
+                        heading,
                         duplicate_ordinal=duplicate_counts[section],
                     ),
                 )
@@ -632,7 +633,8 @@ def parse_vermont_full_chapter(
                     ),
                     status=_section_status(
                         section,
-                        display,
+                        heading,
+                        body=body,
                         duplicate_ordinal=duplicate_counts[section],
                     ),
                 )
@@ -886,10 +888,12 @@ def _clean_text(value: str) -> str:
     return re.sub(r"\s+", " ", value.replace("\xa0", " ")).strip()
 
 
-def _section_status(section: str, display: str, *, duplicate_ordinal: int) -> str | None:
+def _section_status(
+    section: str, heading: str, *, body: str | None = None, duplicate_ordinal: int
+) -> str | None:
     if section == "5930ll":
         return "operative" if duplicate_ordinal == 1 else "future_repeal"
-    return "repealed" if "repealed" in display.lower() else None
+    return section_label(heading, body, "repealed")
 
 
 def _clean_act_text(value: str) -> str:

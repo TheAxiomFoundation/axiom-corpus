@@ -19,6 +19,7 @@ from bs4.element import Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -788,14 +789,11 @@ def _section_history(soup: BeautifulSoup) -> tuple[str, ...]:
 
 
 def _status(heading: str | None, body: str | None) -> str | None:
-    text = " ".join(part for part in (heading, body) if part).lower()
-    if "repealed" in text:
-        return "repealed"
-    if "reserved" in text:
-        return "reserved"
-    if "terminated" in text:
+    if re.fullmatch(r"Renumbered \d+-\d+-\d+(?:\.\d+)?\.?", heading or "", re.I):
+        return "renumbered"
+    if re.fullmatch(r"(?:\d+-\d+-\d+\. )?This section terminated\.?", body or "", re.I):
         return "terminated"
-    return None
+    return section_label(heading, body, "repealed", "reserved", "terminated")
 
 
 def _download_montana_page(source_url: str) -> bytes:

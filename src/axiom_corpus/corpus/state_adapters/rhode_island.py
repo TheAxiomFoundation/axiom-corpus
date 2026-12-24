@@ -21,6 +21,7 @@ from bs4.element import Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -860,8 +861,6 @@ def _append_section(
     )
 
 
-# Whole words only, bracketed or not ("[Repealed.]", "Reserved"): ``_status``
-# matches substrings, so "Preserved" would read as reserved there.
 _EMPTY_BY_LAW_RE = re.compile(r"\b(?:reserved|repealed|transferred|superseded)\b", re.I)
 
 
@@ -1360,15 +1359,9 @@ def _status(
     *,
     effective_notes: tuple[str, ...] = (),
 ) -> str | None:
-    status_text = " ".join(part for part in (heading, body, " ".join(history)) if part).lower()
-    if "repealed" in status_text:
-        return "repealed"
-    if "reserved" in status_text:
-        return "reserved"
-    if "obsolete" in status_text:
-        return "obsolete"
-    if "superseded" in status_text:
-        return "superseded"
+    status = section_label(heading, body, "repealed", "reserved", "obsolete", "superseded")
+    if status:
+        return status
     if effective_notes:
         normalized = " ".join(effective_notes).lower()
         if "until" in normalized or "through" in normalized:

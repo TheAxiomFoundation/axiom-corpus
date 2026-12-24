@@ -21,6 +21,7 @@ from bs4.element import NavigableString, Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -938,12 +939,11 @@ def _retarget_section_body(
 
 
 def _status(heading: str | None, body_lines: list[str]) -> str | None:
-    joined = " ".join(part for part in [heading or "", *body_lines[:3]] if part).lower()
-    if "repealed" in joined:
-        return "repealed"
-    if "reserved" in joined:
-        return "reserved"
-    return None
+    body = " ".join(body_lines)
+    for text in (heading, body):
+        if re.fullmatch(r"Repealed\. Acts, \d{4} Reg\. Sess\., Ch\. \d+\.?", text or "", re.I):
+            return "repealed"
+    return section_label(heading, body, "repealed", "reserved")
 
 
 def _section_from_href(href: str) -> str | None:
