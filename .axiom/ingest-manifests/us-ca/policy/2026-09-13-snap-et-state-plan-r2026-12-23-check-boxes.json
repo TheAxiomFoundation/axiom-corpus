@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ca/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "c57d2e07ca0e12b3e01fbd9da0f20602dde9d2181558bc207013d31ca2ce6aaf"
+    },
+    {
+      "path": "data/corpus/inventory/us-ca/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "24e0c1c80b1c6c1f5c4bda30755cad38343c82e8af6414455e6ce64d99abc2ab"
+    },
+    {
+      "path": "data/corpus/provisions/us-ca/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "a7aabc2679f4ba71e33bdb83e2921caa2277dc18439b02c65e7d541a93619c44"
+    },
+    {
+      "path": "data/corpus/sources/us-ca/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ca-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "b737b948de159957a9f71fae267caac0a3e5c2c8ab5d1b84dd54f4a23fa4ffeb"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "065280dd3aee5765180fa0234fee364bb623906f",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-ca"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 287,
+    "missing_count": 0,
+    "provision_count": 287,
+    "source_count": 287
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:17:14.828596+00:00",
+  "jurisdiction": "us-ca",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "3Cyn5Fo5xTxi6BRU5rxk/c0nxRDk3kBdoABrULeV6vchpQ0kuSzXTAcPGGl1yL9kKBWXlb24O8QVOL3qbB3hCA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
