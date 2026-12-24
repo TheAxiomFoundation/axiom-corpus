@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-il/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "ed8aa7ddcd16a9faf152fa6366c7bc1ca0b9db6d60a05a5626c1528b321d5d02"
+    },
+    {
+      "path": "data/corpus/inventory/us-il/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "aa8161db9437dcd3f36f5284bacd821c5becdef6bc84fe4c2dc8e91edd85420c"
+    },
+    {
+      "path": "data/corpus/provisions/us-il/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "1cbb045a38240f8339955e507be1ba6a0a6be1c58b706d7970bf353fc38b60e5"
+    },
+    {
+      "path": "data/corpus/sources/us-il/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/il-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "4238ca1bbd2277f1d43acca9147d23539b37510a60b0db2e48fce4a47f6e4b31"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "438fb8047549f9c9e76ea283a8d0fd02e4ecc5f9",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-il"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 269,
+    "missing_count": 0,
+    "provision_count": 269,
+    "source_count": 269
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:18:00.697847+00:00",
+  "jurisdiction": "us-il",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nCqB8khh05KoalefJmWVLKzfZHjq968n2cW3tnwH6d4XETYIWe3Z3sl8jSSPTfH3kykwGprVFugUj1yjbvwPAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
