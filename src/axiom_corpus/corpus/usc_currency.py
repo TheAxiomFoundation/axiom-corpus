@@ -158,7 +158,7 @@ def parse_table(html: str, congress: int, session: str) -> Table:
         raise ValueError("no classification rows")
     for row in rows:
         # A long description can touch the law: "tr to 42/290ee-10118-84".
-        match = re.match(rf"(\d+[a-z]?) (\S+) (.*?) ?{congress}-(\d+)(?: |$)", row, re.ASCII)
+        match = re.match(rf"(\d+[a-z]?) (\S+) (.*?) ?{congress}-([1-9]\d*)(?: |$)", row, re.ASCII)
         if not match or row[match.end(2) :].count(f"{congress}-") != 1:
             raise ValueError(f"unreadable classification row: {row[:80]}")
         title, section, description, number = match.groups()

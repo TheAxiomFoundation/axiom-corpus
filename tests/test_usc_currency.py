@@ -27,7 +27,7 @@ REAL_COVERS = "Public Law 119-70 and Public Laws 119-74 through 119-164"
 def page(*rows, covers="Public Laws 119-81 through 119-110", session="2nd"):
     """The House's page with these rows of title 42, in its columns, and this coverage."""
     start, end = REAL.index("---------\n") + 10, REAL.index("</pre>")
-    lines = [f"42    {s:<13}{d:<17}{f'119-{law}':<9}2(a)      5\n" for s, d, law in rows]
+    lines = [f"42    {s:<13}{d:<17}{f'119-{law} ':<9}2(a)      5\n" for s, d, law in rows]
     html = REAL[:start] + "".join(lines) + REAL[end:]
     for old, new in (
         (REAL_COVERS, covers),
@@ -317,6 +317,19 @@ def test_a_label_at_and_after_the_end_of_the_tables(run, label, status):
     assert (code, statuses(report)) == (int(status == "unknown"), {"42/1472": status})
 
 
+def test_both_sessions_count(run):
+    covers = "Public Laws 119-1 through 119-80"
+    first = page(("1472", "", 70), ("1", "new @", 71), covers=covers, session="1st")
+    second = page(("1472", "", 104), ("1", "new @", 105))
+    _, report = run(second, ("us/statute/42/1472", "Online@119-60"), first=first)
+    [row] = report["sections"]
+    assert row["laws"] == ["119-70", "119-104"]
+    assert [reason.split(" @ ")[1] for reason in row["reasons"]] == [
+        "119-105 2(a) 5",
+        "119-71 2(a) 5",
+    ]
+
+
 def test_a_reversed_run_is_an_input_error(run):
     covers = "Public Laws 119-110 through 119-81"
     code, message = run(page(("7", "", 90), covers=covers), "us/statute/42/1472")
@@ -342,6 +355,7 @@ def test_a_reversed_run_is_an_input_error(run):
         (page(("1", "", 104)).replace("42    1  ", "      1  "), "unreadable classification row"),
         (page(("1", "", "104, 119-105")), "unreadable classification row"),
         (page(("1", "", "104-105")), "unreadable classification row"),
+        (page(("1", "", 0)), "unreadable classification row"),
         (
             page(("1", "", 104)).replace("Title Section      Description", "Title Section"),
             "heading",
@@ -431,6 +445,7 @@ def test_what_is_not_the_code_is_listed_apart(run):
     }
     code, report = run(page(("7", "", 90)), *other)
     assert (code, report["sections"], report["not_us_code"]) == (0, [], listed)
+    assert report["tables"] == []  # No label to check, so nothing was read.
     code, report = run(page(("7", "", 90)), *other, "us/statute/42/1", "us/statute/5a/1")
     assert (code, statuses(report)) == (0, {"42/1": "current", "5a/1": "current"})
     assert report["not_us_code"] == listed
