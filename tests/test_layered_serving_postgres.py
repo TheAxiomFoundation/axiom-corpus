@@ -69,6 +69,7 @@ from axiom_corpus.release.manifest import (
 from tests.test_atomic_release_postgres import (
     CHUNKED_ACTIVATION_MIGRATION,
     COMPACT_RELEASE_OBJECTS_MIGRATION,
+    EXPECTED_PREDECESSORS_MIGRATION,
     LAYERED_SERVING_MIGRATION,
     MIGRATION,
     PRE_MIGRATION_SCHEMA,
@@ -370,6 +371,7 @@ def _create_database(*, layered: bool) -> Iterator[str]:
                         CHUNKED_ACTIVATION_MIGRATION,
                         STAGED_RELEASE_OBJECT_MIGRATION,
                         STAGED_RELEASE_OBJECT_V4_MIGRATION,
+                        EXPECTED_PREDECESSORS_MIGRATION,
                     ):
                         cursor.execute(migration.read_text(encoding="utf-8"))
                     cursor.execute(_production_serving_sql())
@@ -1088,6 +1090,7 @@ def test_derived_state_and_refresh_functions_are_private(db: Any) -> None:
     for function in (
         "corpus.refresh_layered_serving('fx', 'statute')",
         "corpus.activate_corpus_release('{}'::jsonb)",
+        "corpus.activate_corpus_release('{}'::jsonb, '[]'::jsonb)",
         "corpus.release_layers_pair('fx-rulespec', 'fx', 'statute')",
         "corpus.guard_truncate_reads_committed_state('provisions')",
     ):
@@ -3056,6 +3059,157 @@ def test_layered_serving_still_moves_only_under_read_committed(db: Any, isolatio
         )
     db.commit()
     _assert_serving_is_consistent(db)
+
+
+# Activation bound to the predecessors its caller checked (#1051).
+_ACTIVATE_EXPECTING = "SELECT corpus.activate_corpus_release(%s::jsonb, %s::jsonb)"
+_NEXT_RELEASE = "fx-rulespec-2026-09-05-next"
+
+
+def _predecessors(connection: Any, release_object: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """What the gate records: the preview's current release of every pair."""
+    return [
+        {"jurisdiction": row[0], "document_class": row[1], "release": row[2], "content_sha256": row[3]}
+        for row in _rows(
+            connection,
+            "SELECT jurisdiction, document_class, current_release_name, current_content_sha256 "
+            "FROM corpus.preview_corpus_release_activation(%s::jsonb)",
+            (Json(dict(release_object)),),
+        )
+    ]
+
+
+def _successor(connection: Any) -> dict[str, Any]:
+    """The statute pair is served and the regulation pair is not; the returned,
+    not yet active release carries both."""
+    _publish(connection, _UNLAYERED_RELEASE, PRIMARY_TITLE)
+    _stage(connection, PRIMARY_SECTIONS, OTHER_PAIR)
+    return _release_object(connection, _NEXT_RELEASE, (PRIMARY_SECTIONS, OTHER_PAIR))
+
+
+def _refused(connection: Any, params: Sequence[Any], match: str) -> None:
+    before = _snapshot(connection)
+    error = _attempt(connection, _ACTIVATE_EXPECTING, params)
+    assert isinstance(error, errors.RaiseException), error
+    assert re.search(match, str(error)), error
+    assert _snapshot(connection) == before
+
+
+def test_matching_predecessors_move_exactly_the_pairs_activation_moves(db: Any) -> None:
+    release_object = _successor(db)
+    expected = _predecessors(db, release_object)
+    assert [entry["release"] for entry in expected] == [None, _UNLAYERED_RELEASE]
+    with db.cursor() as cursor:
+        cursor.execute(_ACTIVATE_EXPECTING, (Json(release_object), Json(expected)))
+        checked = cursor.fetchone()[0]
+        db.rollback()
+        cursor.execute("SELECT corpus.activate_corpus_release(%s::jsonb)", (Json(release_object),))
+        assert checked == cursor.fetchone()[0]
+        db.rollback()
+        cursor.execute(_ACTIVATE_EXPECTING, (Json(release_object), Json(expected)))
+    db.commit()
+    assert len(checked["scopes"]["activated"]) == 2
+    served = _snapshot(db)
+    assert {row[2] for row in served["pointers"]} == {_NEXT_RELEASE}
+    # A retry after a lost response: the pairs already serve the release.
+    assert _attempt(db, _ACTIVATE_EXPECTING, (Json(release_object), Json(expected))) is None
+    assert _snapshot(db) == served
+
+
+@pytest.mark.parametrize("moved", [PRIMARY_TITLE, OTHER_PAIR], ids=["served", "unserved"])
+def test_a_pair_moved_after_the_preview_refuses_the_whole_activation(db: Any, moved: Scope) -> None:
+    release_object = _successor(db)
+    expected = _predecessors(db, release_object)
+    _publish(db, "fx-rulespec-2026-09-04-other", moved)
+    _refused(
+        db,
+        (Json(release_object), Json(expected)),
+        f"nothing moved.*{moved.jurisdiction}/{moved.document_class}: expected .*"
+        "serving fx-rulespec-2026-09-04-other@",
+    )
+
+
+def test_a_pair_unserved_after_the_preview_refuses_the_whole_activation(db: Any) -> None:
+    release_object = _successor(db)
+    expected = _predecessors(db, release_object)
+    assert _attempt(db, "DELETE FROM corpus.active_scope_pointer") is None
+    _refused(db, (Json(release_object), Json(expected)), "serving no release")
+
+
+def test_a_predecessor_is_its_name_and_its_digest(db: Any) -> None:
+    release_object = _successor(db)
+    for change in ({"content_sha256": "0" * 64}, {"release": "fx-rulespec-2026-01-01"}):
+        expected = _predecessors(db, release_object)
+        expected[1].update(change)
+        _refused(db, (Json(release_object), Json(expected)), "fx/statute: expected")
+
+
+@pytest.mark.parametrize(
+    ("change", "match"),
+    [
+        (lambda rows: rows[1:], "fx/regulation: no expected predecessor given"),
+        (
+            lambda rows: [*rows, {**rows[0], "document_class": "manual"}],
+            "fx/manual: not a pair of this release",
+        ),
+        (
+            lambda rows: [{k: v for k, v in rows[0].items() if k != "release"}, rows[1]],
+            "lacks its pair or holds half a release identity",
+        ),
+        (
+            lambda rows: [rows[0], {**rows[1], "content_sha256": None}],
+            "lacks its pair or holds half a release identity",
+        ),
+        (
+            lambda rows: [{**rows[0], "content_sha256": "0" * 64}, rows[1]],
+            "lacks its pair or holds half a release identity",
+        ),
+        (lambda rows: [*rows, rows[1]], "name a pair twice"),
+        (lambda rows: [*rows, {**rows[1], "release": "other"}], "name a pair twice"),
+        (lambda rows: {"rows": rows}, "must be an array"),
+        (lambda rows: None, "must be an array"),
+    ],
+    ids=["missing-pair", "extra-pair", "missing-field", "name-only", "digest-only", "duplicate", "conflicting", "not-an-array", "json-null"],
+)
+def test_incomplete_predecessors_refuse_the_activation(
+    db: Any, change: Callable[[Any], Any], match: str
+) -> None:
+    release_object = _successor(db)
+    expected = change(_predecessors(db, release_object))
+    _refused(db, (Json(release_object), Json(expected)), match)
+    if expected is None:
+        _refused(db, (Json(release_object), None), match)
+
+
+def test_an_activation_that_waited_checks_what_the_other_committed(
+    layered_dsn: str, db: Any
+) -> None:
+    release_object = _successor(db)
+    expected = _predecessors(db, release_object)
+    other = _release_object(db, "fx-rulespec-2026-09-04-other", (PRIMARY_TITLE,))
+    with closing(psycopg2.connect(layered_dsn)) as first, _observer(layered_dsn) as observer:
+        with first.cursor() as cursor:
+            cursor.execute("SELECT corpus.activate_corpus_release(%s::jsonb)", (Json(other),))
+        waiting = _Background(
+            layered_dsn, _committing(_ACTIVATE_EXPECTING, (Json(release_object), Json(expected)))
+        )
+        _wait_until_waiting(observer, waiting)
+        first.commit()
+        waiting.join()
+    assert isinstance(waiting.error, errors.RaiseException), waiting.error
+    assert "serving fx-rulespec-2026-09-04-other@" in str(waiting.error)
+    assert [row[2] for row in _snapshot(db)["pointers"]] == ["fx-rulespec-2026-09-04-other"]
+
+
+@pytest.mark.parametrize("isolation", _SNAPSHOT_ISOLATIONS)
+def test_predecessors_are_checked_only_under_read_committed(db: Any, isolation: str) -> None:
+    release_object = _successor(db)
+    expected = _predecessors(db, release_object)
+    with db.cursor() as cursor:
+        cursor.execute(f"SET TRANSACTION ISOLATION LEVEL {isolation}")
+        with pytest.raises(errors.RaiseException, match="only under READ COMMITTED"):
+            cursor.execute(_ACTIVATE_EXPECTING, (Json(release_object), Json(expected)))
+    db.rollback()
 
 
 # What the layered migration takes ACCESS EXCLUSIVE on, in the order every
