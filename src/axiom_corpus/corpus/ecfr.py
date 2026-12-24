@@ -1371,9 +1371,13 @@ def _saved_appendix_nodes(parent: ET.Element) -> Iterator[dict[str, Any]]:
                 "reserved": (
                     head is not None
                     and label.endswith("[Reserved]")
-                    and len(elem) == 1
                     and not (elem.text or "").strip()
-                    and not (head.tail or "").strip()
+                    # A source note (CITA) is not text of the appendix.
+                    and all(
+                        (child is head or child.tag == "CITA")
+                        and not (child.tail or "").strip()
+                        for child in elem
+                    )
                 ),
             }
         yield from _saved_appendix_nodes(elem)

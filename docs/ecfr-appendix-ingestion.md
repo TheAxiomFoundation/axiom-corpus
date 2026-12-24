@@ -41,7 +41,8 @@ section run can leave out much of the part.
 
 - Online runs compare against the structure. An appendix found only in XML
   can still be skipped silently. Saved-file runs read the selected part’s XML.
-- `coverage --write` recomputes coverage and drops both lists.
+- `coverage --write` recomputes coverage and drops both lists. So do scripts that
+  compute coverage for a new scope, such as `scripts/compose_scope_versions.py`.
 - Older scopes lack both keys. Missing keys give no information about omissions.
 
 ## Part appendices

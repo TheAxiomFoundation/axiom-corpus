@@ -150,6 +150,9 @@ def test_included_and_cached(tmp_path, monkeypatch):
         ("[Reserved]", "<GPH/>"),
         ("[Reserved]", "text"),
         ("[Reserved]", "   "),
+        ("[Reserved]", "<CITA>[60 FR 1, Jan. 1, 1995]</CITA>"),
+        ("[Reserved]", "<CITA>[60 FR 1, Jan. 1, 1995]</CITA>text"),
+        ("[Reserved]", "<CITA>[60 FR 1, Jan. 1, 1995]</CITA><P>Content</P>"),
     ],
 )
 def test_xml_reservation(tmp_path, heading, body):
@@ -159,7 +162,38 @@ def test_xml_reservation(tmp_path, heading, body):
     path = tmp_path / "part.xml"
     path.write_text(xml.replace("[Reserved]</HEAD>", f"{heading}</HEAD>{body}"))
     assert _names(_run(tmp_path, source_xml=path, only_sections=("604.1",))) == (
-        [] if heading == "[Reserved]" and not body.strip() else [A]
+        [] if heading == "[Reserved]" and (not body.strip() or body.endswith("</CITA>")) else [A]
+    )
+
+
+def test_xml_reserved_element_text(tmp_path):
+    _, xml = _title([_part_fixture("604", [(A, "part", True)])])
+    path = tmp_path / "part.xml"
+    path.write_text(xml.replace(f"<HEAD>{A} [", f"text<HEAD>{A} ["))
+    assert _names(_run(tmp_path, source_xml=path, only_sections=("604.1",))) == [A]
+
+
+def test_part_nested_in_the_saved_part(tmp_path):
+    _, outer = _part_fixture("604", [(A, "part", False)])
+    _, inner = _part_fixture("12", [("other", "part", False)])
+    path = tmp_path / "part.xml"
+    path.write_text(outer.removesuffix("</DIV5>") + inner + "</DIV5>")
+    assert _names(_run(tmp_path, source_xml=path, only_sections=("604.1",))) == [A]
+
+
+def test_inventory_refuses_source_xml(tmp_path, monkeypatch, capsys):
+    _online(monkeypatch, *_title([_part_fixture("604", [])]))
+    base = tmp_path / "run"
+    assert cli.main([*_args("inventory-ecfr", base), "--source-xml", "part.xml"]) == 2
+    assert capsys.readouterr().err == "--source-xml requires extract-ecfr\n"
+    assert not base.exists()
+
+
+def test_warning_is_one_line(tmp_path, monkeypatch, capsys):
+    _online(monkeypatch, *_title([_part_fixture("604", [("Table 1\nto Part 604", "part", False)])]))
+    assert cli.main(_args("inventory-ecfr", tmp_path)) == 0
+    assert capsys.readouterr().err == (
+        "Appendices left out (1): Table 1 to Part 604 (--include-appendices was not given)\n"
     )
 
 
@@ -230,10 +264,8 @@ def test_cli_summary(tmp_path, monkeypatch, capsys, command, flags, reason):
     assert data["appendices_left_out"] == [
         {"title": 2, "part": "604", "identifier": n} for n in names[:20]
     ]
-    assert any(
-        all(s in line for s in ("22", ", ".join(names[:5]), "and 17 more", reason))
-        for line in err.splitlines()
-    )
+    warning = f"Appendices left out (22): {', '.join(names[:5])} and 17 more ({reason})"
+    assert err.splitlines().count(warning) == 1
 
 
 @pytest.mark.parametrize(
