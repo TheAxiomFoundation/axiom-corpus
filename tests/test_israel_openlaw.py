@@ -2438,6 +2438,52 @@ def test_a_render_of_another_revision_is_refused(tmp_path: Path, html: str, stat
     assert not (tmp_path / "corpus").exists()
 
 
+_CONFIG_42 = 'RLCONF={"wgCurRevisionId":99,"wgRevisionId":42};'
+
+
+@pytest.mark.parametrize(
+    ("script", "body", "states"),
+    [
+        ('RLCONF={"wgRevisionId":42.5};', "", r"render states \['42.5'\]"),
+        ('RLCONF={"wgRevisionId":42e1};', "", r"render states \['42e1'\]"),
+        ('RLCONF={"wgRevisionId":420};', "", r"render states \[420\]"),
+        ('RLCONF={"wgRevisionId":"42"};', "", r"render states \['42'\]"),
+        # The words appear only in the page's text, in a script that is not the
+        # configuration, or inside another setting.
+        ("", _CONFIG_42, "render states none"),
+        ('var other={"wgRevisionId":42};', "", "render states none"),
+        ('RLCONF={"wgOther":{"wgRevisionId":42}};', "", "render states none"),
+        # Two values, in two statements or in one.
+        (f'{_CONFIG_42}mw.config.set({{"wgRevisionId":43}});', "", r"render states \[42, 43\]"),
+        ('RLCONF={"wgRevisionId":43,"wgRevisionId":42};', "", r"render states \[43, 42\]"),
+        ('RLCONF={"wgRevisionId":42', "", "not readable JSON"),
+        ('RLCONF={"wgRevisionId":42abc};', "", "not readable JSON"),
+    ],
+)
+def test_a_revision_id_that_is_not_one_whole_configured_integer_is_refused(
+    tmp_path: Path, script: str, body: str, states: str
+) -> None:
+    html = SAMPLE_REVISION_HTML.replace(_CONFIG_42, script).replace(
+        "  <body>\n", f"  <body>\n    <p>{body}</p>\n"
+    )
+    with pytest.raises(ValueError, match=f"revision mismatch: manifest pins 42.*{states}"):
+        _extract(tmp_path, _sample_mapping(source_revision_id=42), html)
+    assert not (tmp_path / "corpus").exists()
+
+
+@pytest.mark.parametrize(
+    "script",
+    [
+        'RLCONF = { "wgRevisionId" : 42 , "wgCurRevisionId" : 99 };',
+        'mw.config.set({"wgRevisionId":42});',
+        f'{_CONFIG_42}RLSTATE={{}};mw.config.set({{"wgHostname":"a","wgRevisionId":42}});',
+    ],
+)
+def test_a_whole_configured_revision_id_is_accepted(tmp_path: Path, script: str) -> None:
+    html = SAMPLE_REVISION_HTML.replace(_CONFIG_42, script)
+    assert len(_extract(tmp_path, _sample_mapping(source_revision_id=42), html)) == 9
+
+
 def test_only_the_asked_for_sections_and_their_ancestors_are_written(tmp_path: Path) -> None:
     whole = _extract(tmp_path, _sample_mapping())
     part_path = tmp_path / "part"
@@ -2624,7 +2670,16 @@ def test_the_2025_page_excerpt_gives_the_earlier_section_121(tmp_path: Path) -> 
     rows = _extract(tmp_path, _excerpt_mapping(), html)
 
     assert list(rows) == [ITO_2025, f"{ITO_2025}/part-1", f"{ITO_2025}/section-121"]
-    _assert_section_121_as_of_2025(rows[f"{ITO_2025}/section-121"])
+    section = rows[f"{ITO_2025}/section-121"]
+    # The exact body also shows that the notes and the six tables stay out of it.
+    _assert_section_121_as_of_2025(section)
+    assert html.count("<table") == 6
+    assert _metadata(section)["amendment_history"] == "[תיקון: תשע״ז־6]"
+    assert _metadata(section)["editorial_notes"] == [
+        "(הערת עורך לדוגמה)",
+        "הערה לדוגמה עם קישור לדוגמה בתוכה.",
+        "להלן טבלאות לדוגמה:",
+    ]
 
 
 @pytest.mark.parametrize(

@@ -19,7 +19,11 @@
 # and it equals expression_date. Neither is a start date for a rule. The start date is
 # section 121's own effective_date below.
 #
-# Source tier and copyright position: see manifests/il-taxben-pilot-openlaw.yaml.
+# Source tier: see manifests/il-taxben-pilot-openlaw.yaml. The law's text carries no
+# copyright (Copyright Act 2007, section 6). The rest of the page is the work of its
+# Wikisource contributors, under CC BY-SA 4.0, as its footer states
+# (https://creativecommons.org/licenses/by-sa/4.0/). The adapter leaves the editors'
+# notes and tables out of the body; short notes and the amendment list go in metadata.
 # Run note: docs/ingest-runs/2026-12-24-il-ito-section-121-2025.md.
 documents:
   - source_id: income-tax-ordinance-as-of-2025-12-31
@@ -67,10 +71,14 @@ documents:
           the 35% band. The band for 2025 is 269,281 to 560,280. Knesset Finance
           Committee, record 889 of 8 March 2026, states both ends: 301,201 replaces
           269,281, and the ceiling of 560,280 stays as it was. That is an explanation
-          given in committee, not enacted words. The last law before 2026 to print the
-          line is Sefer HaChukim 2592, 29 December 2016, p. 272, section 87(4), with
-          238,801 to 496,920. The limits 238,800 and 496,920, raised by the index and
-          rounded to the nearest 120, give 269,280 and 560,280 (our calculation).
+          given in committee, not enacted words. By the page's amendment list, the last
+          law before 2026 to print the line is Sefer HaChukim 2592, 29 December 2016,
+          p. 272, section 87(4), with 238,801 to 496,920. Our calculation: the general
+          consumer price index was 33,603,084.6456 for November 2016 and 37,887,864.6176
+          for November 2023 (both on September 1951 = 100; Central Bureau of Statistics
+          data, Bank of Israel series CP_1951), a ratio of 1.1275115. The limits 238,800
+          and 496,920, times that ratio and rounded to the nearest 120, give 269,280 and
+          560,280.
     # This revision's full-page render reaches MediaWiki's post-expand include limit
     # (2097152 of 2097152 bytes) inside section 236ג and drops the rest. The adapter
     # cuts the page at the start of that section and reads the rest from the supplement.

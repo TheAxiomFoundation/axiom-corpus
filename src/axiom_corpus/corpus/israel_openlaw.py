@@ -49,6 +49,7 @@ Structure of the source markup (``div#law-content``):
 from __future__ import annotations
 
 import hashlib
+import json
 import re
 import unicodedata
 from collections.abc import Mapping, Sequence
@@ -124,8 +125,9 @@ _HEBREW_ORDINAL_WORDS = {
     "תשיעית": 9,
     "עשירית": 10,
 }
-# MediaWiki writes the id of the rendered revision into every page's JS config.
-_REVISION_ID_RE = re.compile(r'"wgRevisionId"\s*:\s*(\d+)')
+# MediaWiki writes the id of the rendered revision into the page's JS config, a JSON
+# object that a script assigns to RLCONF or passes to mw.config.set.
+_MEDIAWIKI_CONFIG_RE = re.compile(r"\b(?:RLCONF\s*=|mw\.config\.set\()\s*(?=\{)")
 # MediaWiki stops expanding templates once a page exceeds its 2 MiB
 # post-expand include budget, and says so in an HTML comment.  The Ordinance
 # page hits that ceiling exactly, so its full-page render silently loses the
@@ -1083,7 +1085,7 @@ def _parse_fragment(
     parsed: list[IsraelOpenLawProvision] = []
 
     if primary:
-        _require_revision_id(html, source)
+        _require_revision_id(soup, source)
         publication_history = _require_source_identity(root, source)
         parsed.append(
             IsraelOpenLawProvision(
@@ -1600,15 +1602,41 @@ def _strip_hebrew_punctuation(value: str) -> str:
     return normalized.strip()
 
 
-def _require_revision_id(html: str, source: IsraelOpenLawSource) -> None:
+def _configured_revision_ids(soup: BeautifulSoup) -> list[object]:
+    """Every ``wgRevisionId`` the page's MediaWiki configuration sets, as written.
+
+    The configuration is read as JSON, so a value is taken whole: ``42.5`` and
+    ``42e1`` come back as text and are not the integer 42.  The same words in the
+    page's own text are not configuration.
+    """
+    decoder = json.JSONDecoder(object_pairs_hook=tuple, parse_float=str)
+    found: list[object] = []
+    for script in soup.find_all("script"):
+        text = script.get_text()
+        config = _MEDIAWIKI_CONFIG_RE.search(text)
+        while config is not None:
+            entries, end = decoder.raw_decode(text, config.end())
+            found.extend(value for name, value in entries if name == "wgRevisionId")
+            config = _MEDIAWIKI_CONFIG_RE.search(text, end)
+    return found
+
+
+def _require_revision_id(soup: BeautifulSoup, source: IsraelOpenLawSource) -> None:
     """Refuse a render that is not the page revision the manifest pins."""
-    if source.source_revision_id is None:
+    pinned = source.source_revision_id
+    if pinned is None:
         return
-    rendered = {int(value) for value in _REVISION_ID_RE.findall(html)}
-    if rendered != {source.source_revision_id}:
+    try:
+        rendered = _configured_revision_ids(soup)
+    except ValueError as exc:
         raise ValueError(
             f"Israel source {source.source_id} revision mismatch: manifest pins "
-            f"{source.source_revision_id}, render states {sorted(rendered) or 'none'}"
+            f"{pinned}, and the render's MediaWiki configuration is not readable JSON"
+        ) from exc
+    if not rendered or any(type(value) is not int or value != pinned for value in rendered):
+        raise ValueError(
+            f"Israel source {source.source_id} revision mismatch: manifest pins "
+            f"{pinned}, render states {rendered or 'none'}"
         )
 
 
