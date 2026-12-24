@@ -1,9 +1,10 @@
 # 2026-12-23: Hawaii chapters 235 and 383, South Carolina chapters 12-6, 41-27 and 41-35
 
 [The first note of the day](./2026-12-23-hi-sc-section-text-successors.md) left two scopes open,
-because most of their saved pages had not been fetched. This note covers them. Both are in
-`us-rulespec-2026-12-20-ui-hhapi`, the release that rulespec-us pins. A third scope, for S.C. Code
-chapter 12-6, corrects a status that the first note missed.
+because not all of their files had been fetched: 131 of 304 were missing for Hawaii, and all for South
+Carolina. This note covers them. Both are in `us-rulespec-2026-12-20-ui-hhapi`, the release that
+rulespec-us pins. A third scope, for S.C. Code chapter 12-6, corrects a status that the first note
+missed.
 
 ## Scopes
 

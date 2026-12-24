@@ -587,6 +587,23 @@ def test_division_label_is_not_the_chapters(tmp_path, heading):
         ("Credits.<br />Reserved powers.<br />", None),
         ("Credits.<br />Repealed by 2016 Act No. 270, section headings.<br />", None),
         ("Repealed by 1988 Act No. 658, Part II, SECTION 8A.<br />", "repealed"),
+        ("Repealed by 2016 Act No.<br />270, SECTION 7.<br />", "repealed"),
+        ("Repealed by 2016 Act No. 270 (R110, H.4216), SECTION 7.<br />", "repealed"),
+        ("Old credits [Repealed effective July 1, 2016].<br />", "repealed"),
+        # The same law without a heading, so its first line stands where a heading would.
+        ("Reserved for future use are funds collected under this section.<br />", None),
+        ("Repealed by the federal act, the former tax shall be refunded.<br />", None),
+        ("Repealed effective upon the repeal of the federal tax.<br />", None),
+        ("Repealed to the extent of any conflict.<br />", None),
+        ("Repealed.<br />A credit is allowed.<br />", None),
+        # Law in the brackets behind an act's number, or in a heading's.
+        (
+            "Credits.<br />Repealed by 2016 Act No. 270 (the former tax shall be refunded).<br />",
+            None,
+        ),
+        ("Repealed by 2016 Act No. 270 (S.667 shall be refunded).<br />", None),
+        ("Old credits [Repealed as to later years only].<br />", None),
+        ("Old credits [Repealed].<br />A credit is allowed.<br />", None),
         # 41-27-640, 12-6-515 and forms like them print law that is in force.
         (
             "Extension of coverage mandated by P.L. 94-566.<br />Any extension shall be continued "

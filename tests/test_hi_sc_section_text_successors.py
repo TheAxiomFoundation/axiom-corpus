@@ -59,8 +59,13 @@ TWO_VERSIONS = {
 }
 
 
-# What stands in brackets below a Hawaii section: "[L 1957, c 1, \u00a71; am L Sp 1959, c 2, pt of \u00a73]".
-SESSION_LAWS = re.compile(r"\[L (?:Sp )?\d{4}, c \d+,? (?:\u00a7|pt )[^\[\]]+\]")
+# The words of a history below a Hawaii section, as in "[L 1957, c 1, \u00a71; am L Sp 1959, c 2,
+# pt of \u00a73]". Everything else in one is a number, a section with its subsections, or a mark.
+# "Sp 1959 2d" is the second special session of 1959.
+HISTORY_PART = re.compile(
+    r"L|Sp|2d|c|am|pt|of|subs|and|RL|HRS|Supp|gen|ch|\u00a7"
+    r"|\u00a7{0,2}\d[\dA-Z.-]*(?:\([a-z0-9]+\))*|(?:\([a-z0-9]+\))+"
+)
 # How many blanks beside a mark each section loses.
 BLANKS_GONE = Counter(
     {
@@ -211,24 +216,38 @@ def _marks_out(line: str) -> str:
     return re.sub(r"[\[\]]", "", re.sub("[\u2010-\u2015\u2212]", "-", line))
 
 
-def _words(line: str) -> str:
-    """The same line with each blank between two letters or digits, and without the others."""
-    return re.sub(r"(?<!\w)\s+|\s+(?!\w)", "", " ".join(_marks_out(line).split()))
+def _is_history(text: str) -> bool:
+    """Whether a text is a citation of session laws and holds no other word."""
+    parts = re.split(r"[\s,;]+", text[1:-1])
+    return bool(re.match(r"\[L (?:Sp )?\d{4}, c \d+", text)) and all(
+        HISTORY_PART.fullmatch(part) for part in parts
+    )
 
 
-def _assert_only_regained(section: str, before: list[str], after: list[str]) -> int:
-    """The same lines with the same words, and no mark that the older row had is gone.
+def _blanks_gone(old: str, new: str) -> int:
+    """Walk both lines from left to right, and stop at a difference that the reader didn't make.
 
-    Returns how many blanks beside a mark are gone.
+    The new line can have an "and" after a comma, a bracket or a section sign more than the old
+    one, and a dash where that had a hyphen. A blank beside a mark can be gone.
+    Returns how many blanks are gone.
     """
-    assert [_words(line) for line in after] == [_words(line) for line in before], section
-    gone = 0
-    for old, new in zip(before, after, strict=True):
-        for mark in (", and ", "[", "]", "\u00a7", "\u2013", "\u2014"):
-            assert new.count(mark) >= old.count(mark), (section, mark, new[:80])
-        blanks = [len(re.findall(r"\s+", _marks_out(line).strip())) for line in (old, new)]
-        assert blanks[0] >= blanks[1], (section, new[:80])
-        gone += blanks[0] - blanks[1]
+    at = gone = place = 0
+    while at < len(old) or place < len(new):
+        was, now = old[at : at + 1], new[place : place + 1]
+        if (
+            new.startswith("and ", place)
+            and new.endswith(", ", 0, place)
+            and not old.startswith("and ", at)
+        ):
+            place += 4
+        elif was == now or (was == "-" and re.fullmatch("[\u2010-\u2015\u2212]", now)):
+            at, place = at + 1, place + 1
+        elif now and now in "[]\u00a7":
+            place += 1
+        elif was.isspace() and not re.fullmatch(r"\w\s\w", old[max(at - 1, 0) : at + 2]):
+            at, gone = at + 1, gone + 1
+        else:
+            raise AssertionError((old[max(at - 30, 0) : at + 30], new[max(place - 30, 0) :][:60]))
     return gone
 
 
@@ -262,7 +281,7 @@ def _side_by_side(
     moved = new_history[: len(new_history) - len(history)]
     if moved:
         # History closed the first paragraph, or 383-38's last one, and was stored as law.
-        assert len(moved) == 1 and SESSION_LAWS.fullmatch(moved[0]), section
+        assert len(moved) == 1 and _is_history(moved[0]), section
         closed = len(new_body) - 1 if section == "383-38" else 0
         new_body = [
             f"{line} {moved[0]}" if index == closed else line for index, line in enumerate(new_body)
@@ -284,7 +303,7 @@ def test_a_hawaii_row_only_regains_what_the_older_reader_changed() -> None:
         fields, moved = _side_by_side(section, before, after)
         with_history += moved is not None
         for old, new in fields.values():
-            blanks_gone[section] += _assert_only_regained(section, old, new)
+            blanks_gone[section] += sum(map(_blanks_gone, old, new, strict=True))
         own = {"heading", "body", "metadata"}
         assert {k: v for k, v in after.items() if k not in own} == {
             k: v for k, v in before.items() if k not in own
@@ -335,7 +354,7 @@ def test_the_run_note_counts_what_came_back() -> None:
 
 
 def test_a_hawaii_row_refers_to_the_sections_that_its_text_names() -> None:
-    changed = 0
+    changed = with_fewer = 0
     gained = {}
     for section, before, after in _hawaii():
         heading, body, _, notes = _parts(after)
@@ -357,9 +376,14 @@ def test_a_hawaii_row_refers_to_the_sections_that_its_text_names() -> None:
         ]
         assert sorted(new) == sorted(named), section
         changed += old != new
+        # What is gone was read from a history, the ones that were stored as law included.
+        gone = set(old) - set(new)
+        with_fewer += bool(gone)
+        histories = " ".join(_parts(before)[2] + _parts(after)[2])
+        assert gone <= set(re.findall(r"\d+[A-Z]?-\d+(?:\.\d+)?[A-Z]?", histories)), section
         if set(new) - set(old):
             gained[section] = sorted(set(new) - set(old))
-    assert changed == 74
+    assert (changed, with_fewer) == (74, 71)
     assert gained == {"235-20.5": ["235-110.9"], "383-68": ["383-66"], "383-122": ["383-7"]}
 
 
@@ -462,6 +486,28 @@ def _own_text(page: str, jurisdiction: str, section: str) -> str:
     return page[heading.start() : following.start() if following else len(page)]
 
 
+def _below(lines: list[str], body: list[str]) -> list[str]:
+    """The lines that the body doesn't hold below the one before them."""
+    missing, place = [], 0
+    for line in lines:
+        if line in body[place:]:
+            place = body.index(line, place) + 1
+        else:
+            missing.append(line)
+    return missing
+
+
+def _printed_at(text: str, shown: str, place: int) -> int:
+    """Where the text prints these words, and not as a part of longer ones."""
+    found = text.find(shown, place)
+    while found >= 0 and (
+        re.fullmatch(r"\w\w", text[max(found - 1, 0) : found + 1])
+        or re.fullmatch(r"\w\w", text[found + len(shown) - 1 :][:2])
+    ):
+        found = text.find(shown, found + 1)
+    return found
+
+
 def _lines_missing(row: dict[str, Any], text: str) -> list[str]:
     """The row's lines that the text doesn't print below the line before them.
 
@@ -470,12 +516,12 @@ def _lines_missing(row: dict[str, Any], text: str) -> list[str]:
     """
     heading, body, history, notes = _parts(row)
     own_history = row["citation_path"].startswith("us-hi/")
-    missing = [] if own_history else [line for line in [*history, *notes] if line not in body]
+    missing = [] if own_history else [*_below(history, body), *_below(notes, body)]
     place = 0
     for line in filter(None, [heading, *body, *(history + notes if own_history else [])]):
         # The cells of a table's row are stored with a bar between them.
         shown = line.replace(" | ", " ")
-        found = text.find(shown, place)
+        found = _printed_at(text, shown, place)
         if found < 0:
             missing.append(line)
         else:
@@ -531,6 +577,51 @@ def test_the_page_check_wants_each_line_once_and_in_order() -> None:
     ):
         other = {**row, "body": body, "metadata": {**row["metadata"], **metadata}}
         assert _lines_missing(other, page) == lines
+    assert _lines_missing({**row, "body": "aw."}, page) == ["aw."]
+    # A South Carolina body holds the history and the notes too.
+    page = "SECTION 1-1-1. Heading. Law. HISTORY: A HISTORY: B Note. Other note."
+    body = ["Law.", "HISTORY: A", "HISTORY: B", "Note.", "Other note."]
+    row = {"citation_path": "us-sc/statute/1-1-1", "heading": "Heading", "body": "\n".join(body)}
+    for history, notes, lines in (
+        (body[1:3], body[3:], []),
+        ([body[2], body[1]], body[3:], [body[1]]),
+        ([body[1], body[1]], body[3:], [body[1]]),
+        (body[1:3], [body[4], body[3]], [body[3]]),
+    ):
+        metadata = {"source_history": history, "source_notes": notes}
+        assert _lines_missing({**row, "metadata": metadata}, page) == lines
+
+
+def test_the_comparison_takes_no_other_change_for_a_regained_mark() -> None:
+    old = "See section 1 -2, 3, or 4 , and any person' s share."
+    new = "[See] \u00a7section 1 \u20132, and 3, or 4, and any person's share."
+    assert _blanks_gone(old, old) == 0
+    assert _blanks_gone(old, new) == 2
+    for before, after in (
+        ("A, and B, C", "A, B, and C"),
+        ("A\u2212B", "A-B"),
+        ("A [B] C", "A B [C]"),
+        ("A\u00a7 5", "A 5"),
+        ("a tax credit", "a taxcredit"),
+        ("a taxcredit", "a tax credit"),
+        ("may claim", "shall claim"),
+        ("A, B", "A and B"),
+        ("Law.", "Law. More."),
+        ("Law. More.", "Law."),
+    ):
+        with pytest.raises(AssertionError):
+            _blanks_gone(before, after)
+
+
+def test_a_history_holds_no_law() -> None:
+    history = "[L Sp 1957, c 1, pt of \u00a72; am L 1976, c 156, \u00a77 and c 203, \u00a74(b); gen ch 1985]"
+    assert _is_history(history)
+    for text in (
+        "[L 1957, c 1, \u00a71. The taxpayer shall file annually.]",
+        history.replace("gen ch 1985", "gen ch 1985; file annually"),
+        "[Effective until 2027.]",
+    ):
+        assert not _is_history(text)
 
 
 def _example(
@@ -636,6 +727,40 @@ def test_any_other_difference_stops_the_build(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, stored: dict[str, Any], message: str
 ) -> None:
     repo = _example(tmp_path, monkeypatch, stored)
+    with pytest.raises(ValueError, match=message):
+        _build(repo)
+    assert not list((repo / "data/corpus").glob(f"*/us-hi/statute/*{SUFFIX}*"))
+
+
+@pytest.mark.parametrize(
+    ("part", "change", "message"),
+    [
+        # The hash covers the row alone. Its inventory item has to say the same.
+        (1, {"metadata.status": "reserved"}, "differ from their rows: .*235-55.75.*status"),
+        # Equal for Python, and another text in the file.
+        (0, {"ordinal": float}, "rows differ from what is declared: .*'ordinal'"),
+    ],
+)
+def test_what_the_reader_gives_beside_the_hash_stops_the_build(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    part: int,
+    change: dict[str, Any],
+    message: str,
+) -> None:
+    repo = _example(tmp_path, monkeypatch, {"status": "repealed"})
+    read = successors.read_pages_again
+
+    def other(*args: Any) -> Any:
+        found = read(*args)
+        value = found[part][ROW]
+        for name, new in change.items():
+            holder = value["metadata"] if name.startswith("metadata.") else value
+            key = name.removeprefix("metadata.")
+            holder[key] = new(holder[key]) if callable(new) else new
+        return found
+
+    monkeypatch.setattr(successors, "read_pages_again", other)
     with pytest.raises(ValueError, match=message):
         _build(repo)
     assert not list((repo / "data/corpus").glob(f"*/us-hi/statute/*{SUFFIX}*"))

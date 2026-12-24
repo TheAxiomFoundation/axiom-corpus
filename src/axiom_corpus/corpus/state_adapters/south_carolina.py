@@ -71,14 +71,15 @@ _CHAPTER_LABEL_RE = re.compile(
     r"(?P<plain_terms>,?\s+(?:by|eff|effective|for future|to|as)\b.*?)?\)?)\.?$",
     re.I,
 )
-# A section's whole text that only says what became of it: "Reserved.", "Repealed, June 30,
-# 2023." or "Repealed by 2016 Act No. 270, SECTION 7." Law can open with the same words.
+# A notice that says what became of a section and nothing else: "Reserved.", "Repealed,
+# June 30, 2023." or "Repealed by 2016 Act No. 270 (S.667), SECTION 7." No part of it takes
+# free text, because law can open with the same words.
 _SECTION_NOTICE_RE = re.compile(
     r"\[? ?(?P<status>Repealed|Reserved)(?:\s+for\s+future\s+use)?"
     r"(?:[,;]?\s+(?:"
     r"(?:eff(?:ective|\.)?\s+)?(?:January|February|March|April|May|June|July|August|September"
     r"|October|November|December)\s+\d{1,2},\s+\d{4}"
-    r"|by\s+\d{4}\s+Act\s+No\.\s*\d+(?:\s*\([^()]*\))?"
+    r"|by\s+\d{4}\s+Act\s+No\.?\s*\d+(?:\s*\([HRS]\.?\s?\d+(?:,\s*[HRS]\.?\s?\d+)*\))?"
     r"(?:,\s+(?:Part|Pt\.?|Sections?|§§?)\s*(?:\d[0-9A-Z.()-]*|[IVXLC]+\b|[A-Z]\b)"
     r"(?:(?:,|,?\s+and)\s+\d[0-9A-Z.()-]*)*)*))*"
     r" ?\]?\.? ?\]?",
@@ -1695,26 +1696,23 @@ def _footer_noise(line: str) -> bool:
 
 
 def _status(heading: str | None, body_lines: list[str]) -> str | None:
-    """Read a section's status from its heading, or from a text that is only a notice.
+    """Read a section's status from a notice that stands where its law would.
 
     The law can mention the repeal of another law, or one of its own that is still to come.
-    History and notes stand below the law, so neither is law.
+    So a section that prints any law has no status, and neither has one whose notice has a
+    form that isn't known here. History and notes stand below the law, so neither is law.
     """
     law = list(
         takewhile(lambda line: not _is_history(line) and not _NOTE_RE.match(line), body_lines)
     )
     # A section without a heading of its own has the notice, or its first line, in that place.
-    for text in (" ".join(law), " ".join([heading or "", *law]).strip()):
+    places = [" ".join(law), " ".join([heading or "", *law]).strip()]
+    if not law and (bracket := re.search(r"\[[^\[\]]*\]$", heading or "")):
+        places.append(bracket[0])
+    for text in places:
         if notice := _SECTION_NOTICE_RE.fullmatch(text):
             return notice["status"].lower()
-    label = _CHAPTER_LABEL_RE.search(heading or "")
-    if label is None:
-        return None
-    # A section with a date or an act in its label can be in force until then.
-    if law and (label["terms"] or label["plain_terms"] or "").strip(" ."):
-        return None
-    status = str(label["bracketed"] or label["plain"]).lower()
-    return status if status in ("repealed", "reserved") else None
+    return None
 
 
 def _clean_heading(value: str | None) -> str | None:

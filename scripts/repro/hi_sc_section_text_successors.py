@@ -335,8 +335,20 @@ def differences(stored: Mapping[str, Any], again: Mapping[str, Any]) -> frozense
     return frozenset(
         key
         for key in {*old, *new} - {"metadata"}
-        if (key in old, old.get(key)) != (key in new, new.get(key))
+        if (key in old, _written(old.get(key))) != (key in new, _written(new.get(key)))
     )
+
+
+def _written(value: Any) -> str:
+    """A value as its file holds it. In Python 1, 1.0 and True are equal."""
+    return json.dumps(value, sort_keys=True)
+
+
+def _of(value: Mapping[str, Any], name: str) -> list[Any]:
+    """The value of "metadata.<key>" in a row or an item, or nothing where it has none."""
+    metadata = value.get("metadata") or {}
+    key = name.removeprefix("metadata.")
+    return [metadata[key]] if key in metadata else []
 
 
 def _undeclared(
@@ -472,6 +484,20 @@ def build(
         },
     )
     _require(not undeclared, f"inventory items differ from what is declared: {undeclared}")
+    # The hashes cover the rows. A changed item says the same as its row.
+    conflicts = {
+        path: keys
+        for path, fields in changes.items()
+        if (
+            keys := sorted(
+                name
+                for name in fields
+                if name.startswith("metadata.")
+                and _written(_of(items_again[path], name)) != _written(_of(again[path], name))
+            )
+        )
+    }
+    _require(not conflicts, f"inventory items differ from their rows: {conflicts}")
 
     rows = []
     for row in stored:
