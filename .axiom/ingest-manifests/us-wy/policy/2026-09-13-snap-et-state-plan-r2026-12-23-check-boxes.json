@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wy/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "17bc5575602077463548667f4219731f49044391e198266263ccc3b2dd3b139c"
+    },
+    {
+      "path": "data/corpus/inventory/us-wy/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "bd7409c354dcc7f000a3ee8d994c8140f9ee3ff5a60d45dfb5eb3083f1646fdc"
+    },
+    {
+      "path": "data/corpus/provisions/us-wy/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "c4e6a745bd46b2800e949176500f54f507a144479d58aabca45e252e235b93c8"
+    },
+    {
+      "path": "data/corpus/sources/us-wy/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/wy-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "e761e8decf97c7f960af553426cf352b23d08673399f418c70e4f5692171d8ea"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "ea633a01931e33d4f464eabec2f8f7e07da224f1",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-wy"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 111,
+    "missing_count": 0,
+    "provision_count": 111,
+    "source_count": 111
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:02:02.840807+00:00",
+  "jurisdiction": "us-wy",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "pybCqCkgG6WY34PySPd/GtR2ev3dhkipJEXun3k36KGVBRfzAElmqZH0OVQRDMuGbhTqIfzwt5p3wXWLvRDYAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
