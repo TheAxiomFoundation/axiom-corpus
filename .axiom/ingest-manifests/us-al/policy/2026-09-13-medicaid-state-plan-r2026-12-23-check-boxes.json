@@ -10,7 +10,7 @@
     },
     {
       "path": "data/corpus/provisions/us-al/policy/2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes.jsonl",
-      "sha256": "e655a5939e587fe6c40a262b420c44c3ae8e242ea3d61d18ae35ea61a596afec"
+      "sha256": "cd1e9b735e5c51504f0f09b4e8b3f0fbc7fe58852d0eebf3654705ae040e5f0c"
     },
     {
       "path": "data/corpus/sources/us-al/policy/2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes/official-documents/us-al-cms-medicaid-state-plan-spa-al-09-004-approval-document.pdf",
@@ -154,7 +154,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "2c70fa8222a0d72fc1886250e9eeb500b6461606",
+    "commit": "ce48af8d1a1dfaad1da0f5c39c5f80f9e8e374fb",
     "dirty_tracked": false,
     "root": "."
   },
@@ -171,14 +171,14 @@
     "source_count": 461
   },
   "document_class": "policy",
-  "generated_at": "2026-12-24T05:51:15.176064+00:00",
+  "generated_at": "2026-12-24T07:48:34.319740+00:00",
   "jurisdiction": "us-al",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "2Xhm3MtTDc43vzgbpQCX9xYUw6nYzUaZkkNtXt9aLiA/cxDH420aMi4qGHemoDITAib9da04vyxzHzwjgMOQDA=="
+    "value": "qNaIUdQ3R3wwhA6Re37e10bACFEe/VQO6f7Lgs9naQO1BoBUBcAh48Nr4xJKmNTrXGmyb9AKOF4LEs7Bb1CeAA=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes"
