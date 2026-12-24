@@ -715,7 +715,9 @@ def parse_rhode_island_section_html(
                 references_to=references_to,
                 source_history=history,
                 effective_notes=effective_notes,
-                status=_status(caption.heading, body, history, effective_notes=effective_notes),
+                status=_status(
+                    caption.heading, body or "", history, effective_notes=effective_notes
+                ),
                 title=_title_from_section(section_number),
                 chapter=chapter,
                 range_end=caption.range_end,

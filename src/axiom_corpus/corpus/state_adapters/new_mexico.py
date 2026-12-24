@@ -603,7 +603,7 @@ def parse_new_mexico_epub(
                     )
                     source_id = _section_source_id(section, variant)
                 used_source_ids.add(source_id)
-                status = _section_status(heading, body, effective_note)
+                status = _section_status(heading, body or "", effective_note)
                 sections.append(
                     NewMexicoSection(
                         section=section,

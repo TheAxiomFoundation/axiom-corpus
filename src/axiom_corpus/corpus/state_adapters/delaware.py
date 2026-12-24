@@ -764,7 +764,7 @@ def _section_from_tag(
     body = "\n".join(body_lines).strip() or None
     history = _section_history(section_tag)
     notes = _heading_notes(heading)
-    status = _status(heading, body, history)
+    status = _status(heading, body or "", history)
     occurrence_key = (title, section_id)
     occurrence_by_section[occurrence_key] = occurrence_by_section.get(occurrence_key, 0) + 1
     occurrence = occurrence_by_section[occurrence_key]

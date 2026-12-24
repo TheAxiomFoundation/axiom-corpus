@@ -489,7 +489,7 @@ def parse_montana_section_html(
         ordinal=ordinal,
         references_to=tuple(dict.fromkeys(references)),
         source_history=history,
-        status=_status(heading, body),
+        status=_status(heading, body or ""),
         source_year=source_year,
     )
 

@@ -877,7 +877,8 @@ def parse_iowa_section_pdf(
     lines = _read_joint_caption_as_own(lines, section=section, heading=heading)
     caption, content_lines = _drop_section_heading(lines, section=section, heading=heading)
     body_lines, note_lines = _split_body_and_notes(content_lines)
-    body = status_text = _join_statute_lines(body_lines)
+    body = _join_statute_lines(body_lines)
+    label, text = heading, body
     printed = " ".join([caption, *body_lines]).strip()
     words = _words_beyond_caption(printed, heading)
     is_notice = any(map(_NOTICE_KEY_RE.fullmatch, words)) and all(
@@ -887,19 +888,21 @@ def parse_iowa_section_pdf(
         # The index caption can't explain a notice that stands in for the section's own page.
         if (is_notice and not caption) or not _explains_missing_text(heading, note_lines):
             raise ValueError(f"Iowa PDF has no statute text for section {section}")
-        body = None
-        status_text = None
+        body = text = None
     elif heading and body is None and not _NO_TEXT_CAPTION_RE.search(heading):
         # The caption line is all the page has, but it is not the index caption,
         # so it can hold the text itself.
-        body = printed
-        # A reworded caption is no part of a notice printed after it.
-        status_text = re.sub(r"^[^.]*\. (?=Repealed)", "", printed)
+        body = text = printed
+        # Unless it reads like a sentence, it is a reworded caption: "Rates. Repealed by ...".
+        if not re.search(
+            r"\b(?:is|are|was|were|be|shall|may|must|has|have|means|appl(?:y|ies))\b", printed
+        ):
+            label, text = printed, None
     notes = _join_note_lines(note_lines)
     source_history, source_notes = _split_history_notes(notes)
     reference_text = "\n".join(line for line in [body, *source_notes] if line)
     references_to = _references_to(reference_text, current_section=section)
-    status = _section_status(heading, status_text, note_lines)
+    status = _section_status(label, text, note_lines)
     return IowaParsedSectionText(
         body=body,
         source_history=source_history,
@@ -1186,22 +1189,18 @@ def _append_reference(references: list[str], section: str, *, current_section: s
 def _section_status(
     heading: str | None, body: str | None, note_lines: list[str]
 ) -> str | None:
-    status = section_label(
+    if body is None:
+        # A section can print its notice below the history.
+        starts = (i for i, line in enumerate(note_lines) if line.startswith("Repealed"))
+        body = "\n".join(note_lines[next(starts, len(note_lines)) :])
+    elif wrapped := re.match(r"([^.]+)\. (?=Repealed)", body):
+        # The last words of a wrapped caption can stand before the notice.
+        words = re.findall(r"\w+", wrapped[1].casefold())
+        if re.findall(r"\w+", (heading or "").casefold())[-len(words) :] == words:
+            body = body[wrapped.end() :]
+    return section_label(
         heading, body, "repealed", "reserved", "expired", "transferred", "renumbered"
     )
-    if status:
-        return status
-
-    if body:
-        # The last fragment of a wrapped catchline may precede the notice.
-        tail = re.match(r"[a-z][^.]*\. (?=Repealed)", body)
-        return section_label(None, body[tail.end() :], "repealed") if tail else None
-
-    # Check the printed notice before it is joined to the preceding history.
-    for index, line in enumerate(note_lines):
-        if line.startswith("Repealed"):
-            return section_label(None, " ".join(note_lines[index:]), "repealed")
-    return None
 
 
 def _append_section_gap(

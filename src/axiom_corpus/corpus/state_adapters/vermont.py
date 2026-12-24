@@ -634,7 +634,7 @@ def parse_vermont_full_chapter(
                     status=_section_status(
                         section,
                         heading,
-                        body=body,
+                        body=body or "",
                         duplicate_ordinal=duplicate_counts[section],
                     ),
                 )

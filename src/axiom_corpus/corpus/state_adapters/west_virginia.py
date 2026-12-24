@@ -8,7 +8,7 @@ import re
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -453,6 +453,10 @@ def extract_west_virginia_code(
             parsed = parsed_sections.get(section.section)
             if parsed is None and section.heading:
                 parsed = parsed_by_heading.get(_heading_key(section.heading))
+                if parsed is not None:
+                    lines = (parsed.body or "").splitlines()
+                    status = _status(parsed.heading, lines, section=section.section)
+                    parsed = replace(parsed, status=status)
             if parsed is None:
                 # The master lists this section even if we cannot save its own page.
                 section_source = master_page
@@ -462,7 +466,7 @@ def extract_west_virginia_code(
                 section_source = article_page
                 section_source_path = article_source_key
                 section_sha = article_sha
-            if parsed is None and _status(section.heading, [section.heading or ""]) == "repealed":
+            if parsed is None and _status(section.heading, None) == "repealed":
                 parsed = WestVirginiaSectionBody(
                     section=section.section,
                     heading=section.heading,
@@ -658,7 +662,7 @@ def parse_west_virginia_article_sections_json(data: str | bytes) -> tuple[WestVi
                         [current_heading or "", *(current_lines or [])],
                         self_section=current_section,
                     ),
-                    status=_status(current_heading, current_lines),
+                    status=_status(current_heading, current_lines, section=current_section),
                 )
             )
         current_sections = ()
@@ -934,17 +938,21 @@ def _retarget_section_body(
         heading=section.heading,
         body=section.body,
         references_to=_references_to([section.heading or "", *body_lines], self_section=fallback_section),
-        status=section.status,
+        status=_status(section.heading, body_lines, section=fallback_section),
     )
 
 
-def _status(heading: str | None, body_lines: list[str]) -> str | None:
-    body = " ".join(body_lines)
-    # The act itself can stand in for the section: "That §11-21-12h ... is repealed."
-    if re.fullmatch(
-        r"That §\s*[\w-]+ of the Code of West Virginia, 1931, as amended, (?:is|be) repealed\.?",
-        body,
-    ):
+def _status(
+    heading: str | None, body_lines: list[str] | None, *, section: str | None = None
+) -> str | None:
+    # The act itself can stand in for the section that it repeals: "That §11-21-12h ... is
+    # repealed." An act that names another section says nothing about this one.
+    body = None if body_lines is None else "\n".join(body_lines)
+    act = re.fullmatch(
+        r"That §\s*([\w-]+) of the Code of West Virginia, 1931, as amended, (?:is|be) repealed\.?",
+        body or "",
+    )
+    if act and section and _normalize_section(act[1]) == section:
         return "repealed"
     return section_label(heading, body, "repealed", "reserved")
 

@@ -649,8 +649,19 @@ def _looks_like_source_history(text: str) -> bool:
     )
 
 
+# Lines of the publisher, which are no law: "Note: This repeal of section effective 1-1-2026." and
+# "[Pre-1975 Property Tax Recodification Citation: 6-1-20-8 part.]".
+_EDITOR_LINE_RE = re.compile(
+    r"^(?:(?:Revisor's )?Note:.*|\[[^\[\]\n]* Recodification Citations?:[^\[\]\n]*\])$", re.M
+)
+
+
 def _status(provision: IndianaCodeProvision) -> str | None:
-    if section_label(provision.heading, provision.body, "repealed"):
+    heading = re.sub(r"^(Repealed) provision\.?$", r"\1", provision.heading or "", flags=re.I)
+    body = provision.body or ("" if provision.kind == "section" else None)
+    if body:
+        body = _EDITOR_LINE_RE.sub("", body)
+    if section_label(heading, body, "repealed"):
         return "repealed"
     for note in provision.notes:
         normalized = note.lower()

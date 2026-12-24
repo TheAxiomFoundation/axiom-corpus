@@ -583,7 +583,6 @@ def parse_south_dakota_chapter_html(
                 ordinal=len(order),
                 source_history=parsed.source_history,
                 references_to=parsed.references_to,
-                status=parsed.status,
             )
         else:
             drafts[parsed.label] = _SectionDraft(
@@ -593,7 +592,7 @@ def parse_south_dakota_chapter_html(
                 ordinal=existing.ordinal,
                 source_history=parsed.source_history,
                 references_to=parsed.references_to or existing.references_to,
-                status=parsed.status or existing.status,
+                status=existing.status,
             )
 
     sections: list[SouthDakotaSection] = []
@@ -601,6 +600,10 @@ def parse_south_dakota_chapter_html(
         if limit is not None and len(sections) >= limit:
             break
         draft = drafts[label]
+        # A chapter prints its repealed sections in the contents list alone.
+        status = _status(draft.heading, draft.body or ("" if body_texts else None))
+        if status is None and draft.body is None:
+            status = draft.status
         sections.append(
             SouthDakotaSection(
                 label=draft.label,
@@ -610,7 +613,7 @@ def parse_south_dakota_chapter_html(
                 ordinal=draft.ordinal,
                 source_history=draft.source_history,
                 references_to=draft.references_to,
-                status=draft.status,
+                status=status,
                 source=source,
             )
         )
@@ -637,7 +640,6 @@ def _body_drafts(texts: list[str], chapter_label: str) -> tuple[_SectionDraft, .
                 ordinal=len(drafts) + 1,
                 source_history=source_history,
                 references_to=tuple(_extract_references(text_for_refs, self_label=current_label)),
-                status=_status(current_heading, body),
             )
         )
         current_label = None
