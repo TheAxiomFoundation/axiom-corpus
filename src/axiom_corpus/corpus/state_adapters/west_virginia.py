@@ -200,7 +200,9 @@ class _WestVirginiaFetcher:
         if self.source_dir is not None:
             source_path = _source_dir_file(self.source_dir, normalized)
             if source_path is None:
-                raise ValueError(f"West Virginia source file does not exist: {self.source_dir / normalized}")
+                raise ValueError(
+                    f"West Virginia source file does not exist: {self.source_dir / normalized}"
+                )
             return _WestVirginiaSourcePage(
                 relative_path=normalized,
                 source_url=source_url,
@@ -338,7 +340,9 @@ def extract_west_virginia_code(
     remaining_sections = limit
 
     master_page = fetcher.fetch_master()
-    master_path = store.source_path(jurisdiction, DocumentClass.STATUTE, run_id, master_page.relative_path)
+    master_path = store.source_path(
+        jurisdiction, DocumentClass.STATUTE, run_id, master_page.relative_path
+    )
     master_sha = store.write_bytes(master_path, master_page.data)
     source_paths.append(master_path)
     master_source_key = _state_source_key(jurisdiction, run_id, master_page.relative_path)
@@ -365,7 +369,9 @@ def extract_west_virginia_code(
             sections_by_article.setdefault(key, []).append(section)
 
     if not articles:
-        raise ValueError(f"no West Virginia articles selected for filters: {only_chapter!r}, {only_article!r}")
+        raise ValueError(
+            f"no West Virginia articles selected for filters: {only_chapter!r}, {only_article!r}"
+        )
 
     for chapter in chapters:
         if chapter.citation_path in seen:
@@ -396,19 +402,37 @@ def extract_west_virginia_code(
             metadata={"kind": "chapter", "chapter": chapter.chapter},
         )
 
-    # An article is written as a provision only once its page can be read. An
-    # article page that cannot be fetched stays an inventory gap sourced from
-    # the code index that names it; a page that was fetched but is not article
-    # JSON stays a gap sourced from that page. Either way coverage reads
-    # incomplete instead of silently losing every section under the article.
-    # Article JSON that holds no section body still falls back to each listed
-    # section's own page, as before.
-    for article, article_result in article_page_results(articles):
+    # Resolve repeated listings before writing a shared path. Keep the first
+    # readable response, or the first saved failure if none can be read.
+    responses: dict[str, list[_WestVirginiaSourcePage | Exception]] = {}
+    for article, result in article_page_results(articles):
+        responses.setdefault(article.citation_path, []).append(result)
+
+    for article in articles:
         if remaining_sections is not None and remaining_sections <= 0:
             break
-        if isinstance(article_result, Exception):
+        if article.citation_path in seen:
+            continue
+        attempts = responses[article.citation_path]
+        article_page = None
+        parsed_article_sections = None
+        parse_error = ""
+        for attempt in attempts:
+            if isinstance(attempt, Exception):
+                continue
+            try:
+                parsed_article_sections = parse_west_virginia_article_sections_json(attempt.data)
+            except ValueError as exc:
+                if article_page is None:
+                    article_page = attempt
+                    parse_error = str(exc)
+                continue
+            article_page = attempt
+            break
+
+        if article_page is None:
             skipped_source_count += 1
-            errors.append(f"chapter {article.chapter} article {article.article}: {article_result}")
+            errors.append(f"chapter {article.chapter} article {article.article}: {attempts[0]}")
             _append_article_gap(
                 seen,
                 items,
@@ -419,16 +443,15 @@ def extract_west_virginia_code(
                 sha256=master_sha,
             )
             continue
-        article_page = article_result
-        article_path = store.source_path(jurisdiction, DocumentClass.STATUTE, run_id, article_page.relative_path)
+        article_path = store.source_path(
+            jurisdiction, DocumentClass.STATUTE, run_id, article_page.relative_path
+        )
         article_sha = store.write_bytes(article_path, article_page.data)
         source_paths.append(article_path)
         article_source_key = _state_source_key(jurisdiction, run_id, article_page.relative_path)
-        try:
-            parsed_article_sections = parse_west_virginia_article_sections_json(article_page.data)
-        except ValueError as exc:
+        if parsed_article_sections is None:
             errors.append(
-                f"chapter {article.chapter} article {article.article}: article page is not article JSON: {exc}"
+                f"chapter {article.chapter} article {article.article}: article page is not article JSON: {parse_error}"
             )
             _append_article_gap(
                 seen,
@@ -444,35 +467,34 @@ def extract_west_virginia_code(
         parsed_by_heading = _sections_by_heading(parsed_article_sections)
         article_sections = sections_by_article.get((article.chapter, article.article), [])
 
-        if article.citation_path not in seen:
-            seen.add(article.citation_path)
-            container_count += 1
-            _append_record(
-                items,
-                records,
-                jurisdiction=jurisdiction,
-                citation_path=article.citation_path,
-                version=run_id,
-                source_url=article_page.source_url,
-                source_path=article_source_key,
-                source_format=article_page.source_format,
-                source_id=f"chapter-{article.chapter}-article-{article.article}",
-                sha256=article_sha,
-                source_as_of=source_as_of_text,
-                expression_date=expression_date_text,
-                kind="article",
-                body=None,
-                heading=article.heading,
-                legal_identifier=article.legal_identifier,
-                parent_citation_path=article.parent_citation_path,
-                level=1,
-                ordinal=article.ordinal,
-                identifiers={
-                    "west_virginia:chapter": article.chapter,
-                    "west_virginia:article": article.article,
-                },
-                metadata={"kind": "article", "chapter": article.chapter, "article": article.article},
-            )
+        seen.add(article.citation_path)
+        container_count += 1
+        _append_record(
+            items,
+            records,
+            jurisdiction=jurisdiction,
+            citation_path=article.citation_path,
+            version=run_id,
+            source_url=article_page.source_url,
+            source_path=article_source_key,
+            source_format=article_page.source_format,
+            source_id=f"chapter-{article.chapter}-article-{article.article}",
+            sha256=article_sha,
+            source_as_of=source_as_of_text,
+            expression_date=expression_date_text,
+            kind="article",
+            body=None,
+            heading=article.heading,
+            legal_identifier=article.legal_identifier,
+            parent_citation_path=article.parent_citation_path,
+            level=1,
+            ordinal=article.ordinal,
+            identifiers={
+                "west_virginia:chapter": article.chapter,
+                "west_virginia:article": article.article,
+            },
+            metadata={"kind": "article", "chapter": article.chapter, "article": article.article},
+        )
 
         for section in article_sections:
             if remaining_sections is not None and remaining_sections <= 0:

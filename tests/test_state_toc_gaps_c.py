@@ -8,13 +8,15 @@ children and still count as complete.
 
 import hashlib
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
+import requests
 
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.models import SourceInventoryItem
-from axiom_corpus.corpus.state_adapters import indiana, oregon
+from axiom_corpus.corpus.state_adapters import indiana, oregon, west_virginia
 from axiom_corpus.corpus.state_adapters.indiana import (
     INDIANA_CODE_SOURCE_FORMAT,
     extract_indiana_code,
@@ -367,8 +369,7 @@ WV_GOOD = {
     "us-wv/statute/2-2-1A",
     "us-wv/statute/2-2-1B",
 }
-# Article JSON with no section body in it; the run then reads each listed
-# section's own page.
+# No matching section entry, so the non-repealed section needs its own page.
 WV_ARTICLE_WITHOUT_BODIES = json.dumps({"html": ""})
 # The sample article ends with a heading-only 2-2-1B, itself a section gap;
 # without it the run takes that section's repeal note from the code index.
@@ -394,6 +395,10 @@ def _extract_west_virginia(tmp_path: Path, pages: dict[str, str]):
     report = extract_west_virginia_code(
         store, version=VERSION, source_dir=tmp_path / "source", only_chapter=2
     )
+    for item in load_source_inventory(report.inventory_path):
+        assert (
+            item.sha256 == hashlib.sha256((store.root / item.source_path).read_bytes()).hexdigest()
+        )
     return store, report
 
 
@@ -412,8 +417,7 @@ def test_west_virginia_article_json_without_bodies_is_not_an_article_gap(tmp_pat
     assert source_path.endswith(WV_SECTION_3_1_PAGE)
 
 
-# Article JSON that lists no section body is not a failure: the run reads the
-# sections the code index lists from their own pages (above), and a section
+# A readable article with no section entries still counts. A requested section
 # page that fails is a section gap (axiom-corpus#953). So West Virginia has no
 # "no-children" case at the article level.
 @pytest.mark.parametrize("failure", [failure for failure in FAILURES if failure != "no-children"])
@@ -436,3 +440,39 @@ def test_west_virginia_failed_article_page_remains_inventory_gap(tmp_path, failu
         if item.citation_path == WV_ARTICLE_3
     )
     assert gap.source_url.endswith("admin-ajax.php?action=get_all_sections&chp=2&art=3")
+
+
+@pytest.mark.parametrize("other", ["timeout", "maintenance", "different"])
+@pytest.mark.parametrize("good_first", [False, True])
+def test_west_virginia_repeated_article(tmp_path, monkeypatch, other, good_first):
+    pages = _west_virginia_pages()
+    line = next(line for line in pages[WV_INDEX_PAGE].splitlines() if "ARTICLE 3." in line)
+    pages[WV_INDEX_PAGE] = pages[WV_INDEX_PAGE].replace(line, line * 2)
+    pages[WV_ARTICLE_3_PAGE] = json.dumps({"html": "<h4>§2-3-1. Seal.</h4><p>First.</p>"})
+    outcomes = iter(["good", other] if good_first else [other, "good"])
+    fetch = west_virginia._WestVirginiaFetcher.fetch_article
+
+    def respond(self, chapter, article):
+        page = fetch(self, chapter, article)
+        if article != "3":
+            return page
+        outcome = next(outcomes)
+        if outcome == "timeout":
+            raise requests.Timeout("timeout")
+        if outcome == "maintenance":
+            return replace(page, data=b"<html>maintenance</html>")
+        if outcome == "different":
+            return replace(page, data=page.data.replace(b"First.", b"Second."))
+        return page
+
+    monkeypatch.setattr(west_virginia._WestVirginiaFetcher, "fetch_article", respond)
+    _, report = _extract_west_virginia(tmp_path, pages)
+    assert list(outcomes) == []
+    assert report.coverage.complete
+    assert report.errors == ()
+    assert len(report.source_paths) == len(set(report.source_paths))
+    rows = {row.citation_path: row for row in load_provisions(report.provisions_path)}
+    assert rows[WV_ARTICLE_3].parent_citation_path == "us-wv/statute/chapter-2"
+    section = rows["us-wv/statute/2-3-1"]
+    assert section.parent_citation_path == WV_ARTICLE_3
+    assert section.body == ("Second." if other == "different" and not good_first else "First.")

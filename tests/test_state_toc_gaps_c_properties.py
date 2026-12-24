@@ -15,9 +15,10 @@ provision at all still raises, as it did before.
 import hashlib
 import json
 import zipfile
+from dataclasses import replace
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pytest
 import requests
@@ -26,7 +27,7 @@ from hypothesis import strategies as st
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
-from axiom_corpus.corpus.state_adapters import oregon
+from axiom_corpus.corpus.state_adapters import oregon, west_virginia
 from axiom_corpus.corpus.state_adapters.indiana import (
     INDIANA_CODE_SOURCE_FORMAT,
     extract_indiana_code,
@@ -134,7 +135,9 @@ def test_indiana_title_file_number(number, padding, suffix):
                 store, version=VERSION, source_dir=root / "source", only_title=number
             )
             assert report.coverage.complete
-            assert load_provisions(report.provisions_path)[0].citation_path == f"us-in/statute/{title}"
+            assert (
+                load_provisions(report.provisions_path)[0].citation_path == f"us-in/statute/{title}"
+            )
         else:
             with pytest.raises(ValueError, match="no Indiana Code provisions"):
                 extract_indiana_code(store, version=VERSION, source_dir=root / "source")
@@ -476,15 +479,29 @@ def test_wrong_page_never_supplies_records(state, actual):
 _WV_OUTCOMES = ["good", "no-bodies", "missing-file", "maintenance", "empty", "wrong-shape"]
 
 
+def _assert_wv_hashes(store, report):
+    for item in load_source_inventory(report.inventory_path):
+        assert (
+            item.sha256 == hashlib.sha256((store.root / item.source_path).read_bytes()).hexdigest()
+        )
+
+
 def _wv_section_heading(article: int, section: int, outcome: str) -> str:
-    text = "Repealed. Acts, 1982 Reg. Sess., Ch. 76." if outcome == "no-bodies" else f"Test section {section}."
+    text = (
+        "Repealed. Acts, 1982 Reg. Sess., Ch. 76."
+        if outcome == "no-bodies"
+        else f"Test section {section}."
+    )
     return f"§2-{article}-{section}. {text}"
 
 
-def _wv_pages(articles: dict[int, tuple[str, int]]) -> dict[str, str]:
+def _wv_pages(
+    articles: dict[int, tuple[str, int]], *, copies: dict[int, int] | None = None
+) -> dict[str, str]:
     index = ['<h1><a href="https://code.wvlegislature.gov/2/">CHAPTER 2. TEST CHAPTER.</a></h1>']
     pages: dict[str, str] = {}
     for article, (outcome, sections) in articles.items():
+        start = len(index)
         index.append(
             f'<h2><a href="https://code.wvlegislature.gov/2-{article}/">'
             f"CHAPTER 2, ARTICLE {article}. TEST ARTICLE {article}.</a></h2>"
@@ -496,6 +513,8 @@ def _wv_pages(articles: dict[int, tuple[str, int]]) -> dict[str, str]:
                 f'<h3><a href="https://code.wvlegislature.gov/2-{article}-{section}/">{heading}</a></h3>'
             )
             bodies.append(f"<h4>{heading}</h4><p>Every test applies.</p>")
+        if copies:
+            index.extend(index[start:] * (copies[article] - 1))
         article_page = f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/chapter-2/article-{article}.json"
         if outcome == "good":
             pages[article_page] = json.dumps({"html": "".join(bodies)})
@@ -544,6 +563,71 @@ def test_west_virginia_article_failures_keep_coverage_incomplete(plan):
                 store, version=VERSION, source_dir=root / "source", workers=workers
             )
             runs.append((store, report))
+            _assert_wv_hashes(store, report)
         # Differential: parallel article fetching writes the same artifacts.
         assert _artifacts(runs[0][1]) == _artifacts(runs[1][1])
         _assert_gaps(*runs[0], expected=expected, failed=failed)
+
+
+@_SETTINGS
+@example(plan=[["missing-file", "good"], ["good", "maintenance"], ["empty", "missing-file"]])
+@given(
+    plan=st.lists(
+        st.lists(st.sampled_from(["good", "missing-file", *_UNUSABLE]), min_size=1, max_size=4),
+        min_size=1,
+        max_size=4,
+    )
+)
+def test_west_virginia_repeated_article_sequences(plan):
+    articles = dict(enumerate(plan, start=1))
+    pages = _wv_pages(
+        dict.fromkeys(articles, ("good", 1)), copies={n: len(seq) for n, seq in articles.items()}
+    )
+    index = f"{WEST_VIRGINIA_INDEX_SOURCE_FORMAT}/wvcodeentire.html"
+    chapter = "us-wv/statute/chapter-2"
+    expected = {chapter}
+    failed = {}
+    parents = {}
+    for number, outcomes in articles.items():
+        article = f"{chapter}/article-{number}"
+        expected.add(article)
+        if "good" in outcomes:
+            section = f"us-wv/statute/2-{number}-1"
+            expected.add(section)
+            parents[section] = article
+            parents[article] = chapter
+        else:
+            failed[article] = (
+                index if set(outcomes) == {"missing-file"} else f"article-{number}.json"
+            )
+
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _write_sources(root / "source", pages)
+        fetch = west_virginia._WestVirginiaFetcher.fetch_article
+        sequences = {str(number): iter(outcomes) for number, outcomes in articles.items()}
+
+        def respond(self, chapter, article):
+            outcome = next(sequences[article])
+            if outcome == "missing-file":
+                raise requests.Timeout("timeout")
+            page = fetch(self, chapter, article)
+            return page if outcome == "good" else replace(page, data=_UNUSABLE[outcome].encode())
+
+        store = CorpusArtifactStore(root / "corpus")
+        with patch.object(west_virginia._WestVirginiaFetcher, "fetch_article", respond):
+            report = extract_west_virginia_code(store, version=VERSION, source_dir=root / "source")
+        assert all(not list(seq) for seq in sequences.values())
+        _assert_gaps(store, report, expected=expected, failed=failed)
+        assert [error.split(":")[0] for error in report.errors] == [
+            f"chapter 2 article {number}"
+            for number, outcomes in articles.items()
+            if "good" not in outcomes
+        ]
+        rows = load_provisions(report.provisions_path)
+        assert {
+            row.citation_path: row.parent_citation_path
+            for row in rows
+            if row.citation_path != chapter
+        } == parents
+        _assert_wv_hashes(store, report)

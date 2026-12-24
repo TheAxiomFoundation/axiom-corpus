@@ -1,1 +1,1 @@
-Keep a West Virginia Code article whose page cannot be fetched or read as a coverage gap, so a run that loses an article no longer reads as complete.
+Keep the first readable response for each West Virginia Code article and report a gap only if all attempts fail.
