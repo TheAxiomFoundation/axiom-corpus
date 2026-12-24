@@ -2829,7 +2829,9 @@ def _extract_numbered_pdf_section_blocks(
 
 
 _SECTION_SUBDIVISIONS_SCOPE = "section_subdivisions supports only PDF labeled_sections"
-_DOTTED_LABEL_RE = re.compile(r"^\.(?P<number>[1-9]+)(?:\s+(?P<text>.*))?$")
+# Lowercase words or a second number after the number make it no subdivision's own.
+_DOTTED_LABEL_RE = re.compile(r"^\.(?P<number>[1-9]+)(?:\s+(?P<text>(?![a-z]|\.\d).*))?$")
+_REFERENCE_END_RE = re.compile(r"(?:\bSections?|\d-\d+)$", re.I)
 
 
 def _dotted_subdivisions(
@@ -2838,17 +2840,19 @@ def _dotted_subdivisions(
     """Yield the subdivisions ``.1``, ``.11``, ``.111`` of a section with their own lines.
 
     Each digit is a level, as in the California MPP. A subdivision holds what is printed
-    from its number to the next one, and none of its children. A line that starts with a
-    number that can't come next is an error: it is a reference wrapped onto a line of its
-    own, or a number is missing, and no reading of it would be safe.
+    from its number to the next one, and none of its children. "HANDBOOK BEGINS HERE" above
+    a number goes with that number. A line that starts with a number that can't come next, or
+    that continues a sentence, is an error: it is a reference wrapped onto a line of its own,
+    or a number is missing, and no reading of it would be safe.
     """
-    last = ""
+    last = before = ""
     own: tuple[str, list[str], list[int]] | None = None
     for line, page in zip(lines, pages, strict=True):
         match = _DOTTED_LABEL_RE.match(line)
+        above, before = before, line
         if match is None:
             if re.match(r"^\.\d", line):
-                raise ValueError(f"section {section} has an unreadable subdivision number: {line!r}")
+                raise ValueError(f"section {section} has an unclear subdivision number: {line!r}")
             if own is not None:
                 own[1].append(line)
                 own[2].append(page)
@@ -2859,10 +2863,16 @@ def _dotted_subdivisions(
         }
         if number not in following:
             raise ValueError(f"section {section} prints .{number} after .{last or '(nothing)'}")
+        if _REFERENCE_END_RE.search(above):
+            raise ValueError(f"section {section} prints .{number} after a reference: {above!r}")
+        opened = [above] if above == "HANDBOOK BEGINS HERE" else []
         if own is not None:
+            if opened:
+                own[1].pop()
+                own[2].pop()
             yield own
         last = number
-        own = (number, [match["text"]] if match["text"] else [], [page])
+        own = (number, [*opened, *([match["text"]] if match["text"] else [])], [page])
     if own is not None:
         yield own
 
@@ -3013,6 +3023,8 @@ def _extract_labeled_pdf_section_blocks(
             )
         )
         if subdivisions is not None:
+            if re.search(r"\s\.\d", current_heading):
+                raise ValueError(f"section heading holds a subdivision: {current_heading!r}")
             for number, own_lines, own_pages in _dotted_subdivisions(
                 current_label, current_body, current_body_pages
             ):

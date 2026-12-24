@@ -78,11 +78,15 @@ def test_each_subdivision_gets_a_row_below_its_parent() -> None:
 @pytest.mark.parametrize(
     ("line", "message"),
     [
-        (".3 of this section applies.", r"prints \.3 after \.1"),
-        (".111 applies.", r"prints \.111 after \.1"),
-        (".1 through .4 apply.", r"prints \.1 after \.1"),
-        (".10 applies.", "unreadable subdivision number"),
-        (".2(a) applies.", "unreadable subdivision number"),
+        (".3 Applies.", r"prints \.3 after \.1"),
+        (".111 Applies.", r"prints \.111 after \.1"),
+        (".1 Through .4.", r"prints \.1 after \.1"),
+        (".10 Applies.", "unclear subdivision number"),
+        (".2(a) Applies.", "unclear subdivision number"),
+        # These could come next, but continue a sentence or a reference.
+        (".2 applies to the sponsor also.", "unclear subdivision number"),
+        (".2", "after a reference: 'As specified in Section 49-020'"),
+        (".2 .21 Must apply.", "unclear subdivision number"),
     ],
 )
 def test_a_number_that_cannot_come_next_stops_the_run(line: str, message: str) -> None:
@@ -90,6 +94,20 @@ def test_a_number_that_cannot_come_next_stops_the_run(line: str, message: str) -
     with pytest.raises(ValueError, match=message):
         _blocks(pages, DOTTED)
     assert len(_blocks(pages, EXTRACTION)) == 1
+
+
+def test_a_handbook_marker_goes_with_the_text_it_opens() -> None:
+    # MPP 49-010.14 and .141.
+    pages = [["49-010", "ELIGIBILITY", ".1", "HANDBOOK BEGINS HERE", ".11 Example.", "HANDBOOK ENDS HERE"]]
+    bodies = [block.body for block in _blocks(pages, DOTTED)[1:]]
+    assert bodies == ["", "HANDBOOK BEGINS HERE Example. HANDBOOK ENDS HERE"]
+
+
+def test_a_number_that_the_heading_took_stops_the_run() -> None:
+    pages = [["49-025 AGE", ".1 GENERAL", "A person must be 65."]]
+    pattern = {"section_label_pattern": "^(?P<label>49-[0-9]{3}) (?P<heading>.*)$"}
+    with pytest.raises(ValueError, match="heading holds a subdivision"):
+        _blocks(pages, {**DOTTED, **pattern})
 
 
 def test_the_option_is_refused_where_it_would_do_nothing() -> None:
