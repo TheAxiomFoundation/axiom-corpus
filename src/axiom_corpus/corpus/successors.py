@@ -1069,6 +1069,7 @@ def refuse_base_writes(
     named = tuple(checkouts)
     paths: list[Path] = []
     rewritten: list[Path] = []
+    source_roots: list[Path] = []
     for jurisdiction, document_class, version in keys:
         parent = Path(jurisdiction) / document_class
         files = [
@@ -1078,7 +1079,11 @@ def refuse_base_writes(
             files.append(ingest_manifests / parent / f"{version}.json")
         sources = corpus / "sources" / parent / version
         paths += [*files, sources]
-        rewritten += [*files, *(path for path in sorted(sources.rglob("*")) if path.is_file())]
+        source_roots.append(sources)
+        held = sorted(sources.rglob("*"))
+        if link := next((path for path in held if path.is_symlink()), None):
+            raise ValueError(f"scope sources hold a link: {link}; corpus files are never links")
+        rewritten += [*files, *(path for path in held if path.is_file())]
 
     holders: set[Path] = set()
     memo: dict[Path, Path | None] = {}
@@ -1099,8 +1104,13 @@ def refuse_base_writes(
             "base scopes are carried unchanged and cannot be rewritten in place: "
             + ", ".join(map(_label, refused))
         )
+    # Any file can be written below a scope's sources, so a base may reach none of it.
     refuse_links_into_bases(
-        corpus=corpus, bases=bases, rewritten=rewritten, ingest_manifests=ingest_manifests
+        corpus=corpus,
+        bases=bases,
+        rewritten=rewritten,
+        moved=source_roots,
+        ingest_manifests=ingest_manifests,
     )
 
 

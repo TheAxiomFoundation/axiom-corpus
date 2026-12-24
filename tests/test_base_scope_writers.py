@@ -199,6 +199,31 @@ def test_a_base_can_be_built_again_outside_every_checkout(tmp_path) -> None:
         refuse_base_writes(repo / "data/corpus", [("us", "statute", "2026-04-29 ")])
 
 
+@pytest.mark.parametrize("linked", ["scope", "base", "base-file"])
+def test_a_link_between_the_sources_of_a_scope_and_a_base_is_refused(tmp_path, linked) -> None:
+    repo = _checkout(tmp_path, layer="base")
+    sources = repo / "data/corpus/sources/us/statute"
+    own, base = sources / "new-title-26/uslm", sources / SCOPE[2] / "uslm"
+    own.parent.mkdir()
+    if linked == "scope":
+        own.symlink_to(base)
+    elif linked == "base":
+        base.rename(own)
+        base.symlink_to(own)
+    else:
+        own.mkdir()
+        (base / "old.xml").rename(own / "usc26.xml")
+        (base / "old.xml").symlink_to(own / "usc26.xml")
+    before = _tree(repo)
+    source = tmp_path / "usc26.xml"
+    source.write_text(SAMPLE_USLM)
+    with pytest.raises(ValueError, match="scope sources hold a link|base"):
+        extract_usc(
+            CorpusArtifactStore(repo / "data/corpus"), version="new", source_xml=source, title=26
+        )
+    assert _tree(repo) == before
+
+
 def test_a_link_to_a_base_is_refused(tmp_path) -> None:
     repo = _checkout(tmp_path, layer="base")
     provisions = repo / "data/corpus/provisions/us/statute"
