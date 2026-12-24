@@ -1,0 +1,1 @@
+Check a new `us-rulespec-*` release against the modules that landed in rulespec-us: a pull request that drops a cited path or a quoted text fails unless `manifests/release-consumer-changes.yaml` names the module.

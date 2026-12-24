@@ -431,6 +431,59 @@ jobs:
         run: |
           echo "Skipping release coverage: NEXT_PUBLIC_SUPABASE_ANON_KEY is not available in this GitHub Actions context."
 
+  release-consumers:
+    name: Check landed RuleSpec modules
+    # A new release may not break a landed rulespec-us module unless
+    # manifests/release-consumer-changes.yaml names it (docs/release-gate-policy.md).
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6.0.2
+        with:
+          # The merge commit and its first parent, the base branch.
+          fetch-depth: 2
+      - name: Find the new rulespec-us releases
+        id: selectors
+        run: |
+          names="$(git diff --no-renames --diff-filter=A --name-only HEAD^1 HEAD -- \
+            'manifests/releases/us-rulespec-*.json' \
+            | sed -e 's#^manifests/releases/##' -e 's#\.json$##' | tr '\n' ' ')"
+          echo "New releases: ${names:-none}"
+          echo "names=$names" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6.0.2
+        if: steps.selectors.outputs.names != ''
+        with:
+          repository: TheAxiomFoundation/rulespec-us
+          ref: main
+          path: _consumer/rulespec-us
+          persist-credentials: false
+      - uses: actions/setup-python@v6.2.0
+        if: steps.selectors.outputs.names != ''
+        with:
+          python-version: "3.14"
+      - name: Install package
+        if: steps.selectors.outputs.names != ''
+        run: bash .github/scripts/install-locked.sh --editable
+      - name: Compare each new release with the pinned one
+        if: steps.selectors.outputs.names != ''
+        env:
+          NAMES: ${{ steps.selectors.outputs.names }}
+          # Read-only R2 token: the check fetches the rows of the scopes it compares.
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_CORPUS_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_CORPUS_READ_SECRET_ACCESS_KEY }}
+        run: |
+          status=0
+          for name in $NAMES; do
+            python scripts/check_release_consumers.py \
+              --release "$name" --consumer-root _consumer/rulespec-us > report.md || status=1
+            cat report.md
+            cat report.md >> "$GITHUB_STEP_SUMMARY"
+          done
+          exit "$status"
+
   validate-release:
     name: Validate named release selectors
     # Local deep validation is mandatory for every tracked immutable selector.

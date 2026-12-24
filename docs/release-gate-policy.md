@@ -875,6 +875,34 @@ sequentially within the runner's four cores. Raising `CONTENT_CHECK_VERSION`
 requires rebuilding the baseline in the same change: validation ignores a baseline made by other
 rules, and CI's check fails on it.
 
+## Landed modules
+
+A release can pass every check above and still break rulespec-us on the day its pin moves: a landed
+module cites a path that the release drops, or quotes a text that the release no longer holds. The
+`Check landed RuleSpec modules` CI job looks for that in every pull request that adds a
+`us-rulespec-*` selector. It compares the new release with the one that rulespec-us's main branch
+pins, for exactly the paths its modules cite:
+
+```
+python scripts/check_release_consumers.py --release NAME --consumer-root ../rulespec-us
+```
+
+| Finding | Meaning | Fails |
+| --- | --- | --- |
+| `removed_path` | the cited path has no text of its own anymore, even if an ancestor's row still holds the words | yes |
+| `lost_excerpt` | a quoted excerpt stands in the pinned text and not in the new one | yes |
+| `waiver_may_move` | the text changed and the module has a validation waiver, so the waiver's fingerprint can change | no |
+| `text_changed` | the text changed and keeps every excerpt | no |
+
+A waiver doesn't excuse the first two. A release that stores a newer text of the law has to break the
+modules that quote the old one, so `manifests/release-consumer-changes.yaml` records them: the
+release, the plan that repairs the modules before the pin moves, and the name of every module. The
+job fails for a module that isn't named.
+
+The check reads stored text. It doesn't run axiom-encode's validation, so a module without a finding
+isn't proved valid, and it can't compute a waiver's fingerprint. A citation without text in the
+pinned release is counted, not judged. Only rulespec-us is checked in CI.
+
 ## Recovery reconciliation
 
 `scripts/recover_ingest_batch.py` decides which planned citations a batch
