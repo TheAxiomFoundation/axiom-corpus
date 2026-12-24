@@ -9,6 +9,7 @@ import warnings
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, replace
 from datetime import date, datetime
+from difflib import SequenceMatcher
 from functools import partial
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -58,6 +59,29 @@ _REVIEWED_RENDITIONS = {
     "63-3022E": "ea1d8fd55e10426e1368ca5f71b92fd97c90bfe2fa4f0abc2086c8d47a421209",
     "63-3025D": "f42b2cf8a335f06f2d80c5aa61c94f45c93becdf3144bbe5f41a24be8e837f50",
 }
+# An unreviewed pair splits only if both texts are laws of this many words or
+# more, and this share of their words stands in shared runs.
+_MIN_VERSION_WORDS = 10
+_MIN_SHARED_WORDS = 0.6
+_SHARED_RUN_WORDS = 3
+# Text after a date that is a note, a history line or a further date, not law.
+_VERSION_COMMENTARY_RE = re.compile(
+    r"\bcompiler|\bI\.\s?C\.,|\bch\.\s*\d|\bas added by\b|\bam\.\s*(?:and\b|\d)"
+    r"|(?:^|[.;:]\s+)(?:\(\w+\)\s*)*(?:history|cross[\s-]+references?|effective\s+date"
+    r"|notes?|editor\S*\s+notes?|annotations?|amended|added)\b",
+    re.I | re.M,
+)
+_VERSION_DATE_RE = re.compile(
+    r"\beff(?:ective|\.)?\s+(?:\w+\s+){0,8}?"
+    r"(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d|\d+[-/]\d)",
+    re.I,
+)
+# A paragraph that opens with a section number, or a "63-3025D." heading.
+_OTHER_SECTION_RE = re.compile(
+    r"^\W*\d{1,2}-\d{2,5}"
+    r"|(?:^|[.;:]\s+)\W*(?:sec(?:tion|\.)\s*)?\d{1,2}-\d{2,5}[A-Z]{0,2}\s*\.(?:\s|$)",
+    re.I | re.M,
+)
 
 
 @dataclass(frozen=True)
@@ -147,9 +171,8 @@ class IdahoSectionListing:
 class IdahoSection:
     """One Idaho Code section parsed from official section HTML.
 
-    The rendition in force keeps the plain citation path. Only the two
-    reviewed section texts in ``_REVIEWED_RENDITIONS`` can also have a
-    same-number variant at ``<section>--<variant>``.
+    The rendition in force keeps the plain citation path. The other half of a
+    dated pair is a same-number variant at ``<section>--<variant>``.
     """
 
     listing: IdahoSectionListing
@@ -755,11 +778,13 @@ def parse_idaho_section_versions(
     source: _RecordedSource,
     expression_date: date | str | None = None,
 ) -> tuple[IdahoSection, ...]:
-    """Split only the reviewed texts of §§63-3022E and 63-3025D.
+    """Split a page that prints two dated versions of its section.
 
-    Other pages retain the plain parser's result. A literal "[eff" anywhere
-    in their HTML warns the operator even if the marker is outside the text.
-    The following shape checks apply only after the section and digest match.
+    The plain parser's row always comes first and never changes. The reviewed
+    texts of §§63-3022E and 63-3025D split on the shape checks below. Any
+    other page must also pass :func:`_check_unreviewed_pair`. If it doesn't,
+    it keeps the plain row alone, and a "[eff" in its HTML or its text warns
+    the operator, even if the marker is outside the law's paragraphs.
 
     One div.pgbrk contains sibling Courier divs, separated only by whitespace
     or empty p elements. The centered TITLE line may be followed by the title
@@ -776,42 +801,121 @@ def parse_idaho_section_versions(
     No q or blockquote is allowed anywhere in the section. Even quoted
     bracketed prose such as "[effective date]" after a marker is refused
     because it cannot safely be distinguished from another date. On an
-    unrecognized split, IdahoRenditionError carries the original plain row.
+    unrecognized split of a reviewed text, IdahoRenditionError carries the
+    original plain row.
     """
     raw = _decode(html)
-    divs = _section_content_divs(BeautifulSoup(raw, "lxml"))
+    soup = BeautifulSoup(raw, "lxml")
+    divs = _section_content_divs(soup)
+    texts = tuple(_rendition_text(div) for div in divs)
     expected = _REVIEWED_RENDITIONS.get(listing.section)
-    texts = tuple(_rendition_text(div) for div in divs) if expected else ()
     reviewed = expected is not None and _rendition_digest(texts) == expected
-    if not reviewed and "[eff" in raw.lower():
-        warnings.warn(
-            f"Idaho section {listing.section} contains '[eff' outside the reviewed texts. "
-            "No dated variant will be added.",
-            stacklevel=2,
-        )
-    plain, renditions, primary = _page_renditions(
-        divs, listing=listing, source=source, expression_date=expression_date
-    )
-    if not reviewed:
-        return (plain,)
+    markers = max(_marker_count(raw), _marker_count(soup.get_text()))
 
-    def refuse(problem: str) -> IdahoRenditionError:
-        return IdahoRenditionError(
-            f"Idaho section {listing.section} {problem}; only the rendition in force is kept",
-            primary=plain,
+    def warn(problem: str) -> None:
+        if markers:
+            warnings.warn(
+                f"Idaho section {listing.section} contains '[eff' but {problem}. "
+                "No dated variant will be added.",
+                stacklevel=3,
+            )
+
+    try:
+        plain, renditions, primary = _page_renditions(
+            divs, listing=listing, source=source, expression_date=expression_date
         )
+    except ValueError:
+        if not reviewed:
+            warn("has no rendition that can be read as in force")
+        raise
+    if not reviewed and primary is None:
+        warn("prints one section heading")
+        return (plain,)
 
     try:
         apparatus_start = _validated_renditions(divs, texts, renditions, listing)
+        if primary is None:
+            return (plain,)
+        assert expression_date is not None
+        dated = _dated_pair(
+            divs,
+            texts,
+            renditions,
+            primary,
+            apparatus_start=apparatus_start,
+            listing=listing,
+            source=source,
+            as_of=_coerce_expression_date(expression_date),
+        )
+        if not reviewed:
+            _check_unreviewed_pair(soup, divs, markers, [parsed.body or "" for _, parsed in dated])
     except ValueError as exc:
-        raise refuse(str(exc)) from exc
-    if primary is None:
-        return (plain,)
+        if not reviewed:
+            warn(str(exc))
+            return (plain,)
+        raise IdahoRenditionError(
+            f"Idaho section {listing.section} {exc}; only the rendition in force is kept",
+            primary=plain,
+        ) from exc
+    other, parsed = dated[1] if primary is renditions[0] else dated[0]
+    # The words "repealed" or "reserved" in the law itself are not its status.
+    status = parsed.status if reviewed else None
+    return plain, replace(
+        parsed,
+        variant=_rendition_variant(other),
+        effective_note=other.note,
+        status=status or _rendition_status(other),
+    )
 
+
+def _marker_count(text: str) -> int:
+    return re.sub(r"\s+", "", text).lower().count("[eff")
+
+
+def _check_unreviewed_pair(
+    soup: BeautifulSoup, divs: tuple[Tag, ...], markers: int, bodies: list[str]
+) -> None:
+    """Refuse a well-shaped pair unless both texts are plainly this section's law."""
+    if len(soup.find_all("div", class_="pgbrk")) != 1:
+        raise ValueError("does not print one block of law text")
+    if markers != 2:
+        raise ValueError("does not print exactly two date markers")
+    if any("/*" in str(tag.get("style", "")) for div in divs for tag in (div, *div.find_all(True))):
+        raise ValueError("has a comment in a paragraph's style")
+    words: list[list[str]] = []
+    for position, body in enumerate(bodies, 1):
+        law = _RENDITION_EFFECTIVE_RE.sub("", body, count=1).strip()
+        words.append(re.findall(r"[^\W_]+", law.lower()))
+        if len(words[-1]) < _MIN_VERSION_WORDS:
+            raise ValueError(f"rendition {position} has too little text to be a law")
+        if not law.endswith("."):
+            raise ValueError(f"rendition {position} does not end with a full stop")
+        if _VERSION_COMMENTARY_RE.search(law):
+            raise ValueError(f"rendition {position} has a note or a history line in its text")
+        if _VERSION_DATE_RE.search(law):
+            raise ValueError(f"rendition {position} has a further effective date")
+        if _OTHER_SECTION_RE.search(law):
+            raise ValueError(f"rendition {position} has the heading of another section")
+    blocks = SequenceMatcher(None, *words, autojunk=False).get_matching_blocks()
+    shared = sum(block.size for block in blocks if block.size >= _SHARED_RUN_WORDS)
+    if 2 * shared < _MIN_SHARED_WORDS * sum(map(len, words)):
+        raise ValueError("prints two texts that differ too much to be versions of one section")
+
+
+def _dated_pair(
+    divs: tuple[Tag, ...],
+    texts: tuple[str, ...],
+    renditions: tuple[_IdahoRendition, ...],
+    primary: _IdahoRendition,
+    *,
+    apparatus_start: int,
+    listing: IdahoSectionListing,
+    source: _RecordedSource,
+    as_of: date,
+) -> list[tuple[_IdahoRendition, IdahoSection]]:
+    """Parse both renditions, or refuse a page without one complementary pair."""
     dated: list[tuple[_IdahoRendition, IdahoSection]] = []
     names: set[str] = set()
-    assert expression_date is not None
-    as_of = _coerce_expression_date(expression_date)
     for original in renditions:
         own = slice(original.start, min(original.end, apparatus_start))
         parsed = _parse_section_divs(
@@ -823,27 +927,21 @@ def parse_idaho_section_versions(
         try:
             rendition = _rendition_with_body_marker(original, parsed.body or "")
         except ValueError as exc:
-            raise refuse(f"rendition {original.position} {exc}") from exc
+            raise ValueError(f"rendition {original.position} {exc}") from exc
         if _rendition_in_force(rendition, as_of) != (original is primary):
-            raise refuse(f"rendition {original.position} conflicts with the rendition in force")
+            raise ValueError(f"rendition {original.position} conflicts with the rendition in force")
         name = _rendition_variant(rendition)
         if name in names:
-            raise refuse(f"prints two renditions named {name!r}")
+            raise ValueError(f"prints two renditions named {name!r}")
         names.add(name)
         dated.append((rendition, parsed))
 
     if len(dated) != 2:
-        raise refuse("does not print exactly two renditions")
+        raise ValueError("does not print exactly two renditions")
     (first, _), (second, _) = dated
     if first.effective_date != second.effective_date or first.until == second.until:
-        raise refuse("does not print complementary dates")
-    other, parsed = dated[1] if primary is renditions[0] else dated[0]
-    return plain, replace(
-        parsed,
-        variant=_rendition_variant(other),
-        effective_note=other.note,
-        status=parsed.status or _rendition_status(other),
-    )
+        raise ValueError("does not print complementary dates")
+    return dated
 
 
 def _page_renditions(

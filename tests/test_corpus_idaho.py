@@ -529,6 +529,137 @@ def test_idaho_digest_binds_section_and_text(monkeypatch):
     _assert_main_rows(page.replace(section, "63-3002"), "63-3002")
 
 
+_LAW = "(1) A resident shall be allowed a credit of $100 for each child who is under the age of six."
+_LATER_LAW = _LAW.replace("$100", "$250")
+_UNTIL, _FROM = "[effective until January 1, 2027]", "[effective January 1, 2027]"
+
+
+def _pair_page(now=_LAW, later=_LATER_LAW, now_lines=(), later_lines=()) -> str:
+    """A page of §63-3029L, which was never reviewed, with two dated versions."""
+    return _section_page(
+        "63-3029L",
+        [
+            (f"Child credit. {_UNTIL} {now}", list(now_lines)),
+            (f"Child credit. {_FROM} {later}", list(later_lines)),
+        ],
+        "[63-3029L, added 2026, ch. 1, sec. 1, p. 1.]",
+    )
+
+
+@pytest.mark.parametrize(
+    ("as_of", "variant", "status", "text"),
+    [
+        ("2026-09-14", "effective-2027-01-01", "future_or_conditional", f"{_FROM} {_LATER_LAW}"),
+        ("2027-01-01", "effective-until-2027-01-01", "effective_until", f"{_UNTIL} {_LAW}"),
+    ],
+)
+def test_unreviewed_page_keeps_both_dated_versions(as_of, variant, status, text):
+    # "reserved" in the law is not the status of the section.
+    rest = "(2) All rights of the state are reserved."
+    page = _pair_page(now_lines=[rest], later_lines=[rest])
+    kwargs = {
+        "listing": replace(RENDITIONED_LISTING, section="63-3029L"),
+        "source": SAMPLE_RECORDED,
+        "expression_date": as_of,
+    }
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        plain, other = parse_idaho_section_versions(page, **kwargs)
+    assert plain == _reference_parse_idaho_section_page(page, **kwargs)
+    assert other.citation_path == f"us-id/statute/63-3029L--{variant}"
+    assert (other.variant, other.status) == (variant, status)
+    assert (other.heading, other.body) == ("Child credit", f"{text}\n{rest}")
+    assert other.source_history == plain.source_history != ()
+
+
+_COMMENTED = _rendition_div("(2) The credit [effective January 1, 2025] is refundable.").replace(
+    "justify", "justify; /* text-align: center */"
+)
+_REST = [f"({n}) The state tax commission shall adopt rule number {n} for it." for n in (2, 3, 4)]
+
+
+@pytest.mark.parametrize(
+    ("problem", "page"),
+    [
+        # The later date is followed by no law text.
+        ("no substantive text", _pair_page(later="(1)")),
+        ("too little text", _pair_page(later="See section 63-3022D, Idaho Code.")),
+        ("too little text", _pair_page(now="(1) See section 5.", later="(1) See section 5.")),
+        ("unrecognized notes", _pair_page(later="", later_lines=["Cross references. 63-3022D."])),
+        *(
+            ("history line", _pair_page(later=f"{_LATER_LAW} {line}"))
+            for line in (
+                "I.C., sec. 63-3029L.",
+                "Sec. 63-3029L, as added by the 2026 act.",
+                "Sec. 63-3029L, am. 2026.",
+                "2026, ch. 1, p. 1.",
+                "The compiler moved a comma.",
+            )
+        ),
+        ("history line", _pair_page(later=f"{_LATER_LAW} History 2026, page 4.")),
+        ("has a note", _pair_page(later=f"{_LATER_LAW} Compilers notes. The act changed (1).")),
+        ("has a note", _pair_page(later=f"{_LATER_LAW} Cross references. Child support.")),
+        ("differ too much", _pair_page(later="The 2026 act raised the credit and made it payable.")),
+        # Only pairs of words in common, never a phrase.
+        ("differ too much", _pair_page(later=re.sub(r"(\S+ \S+) ", r"\1 other ", _LATER_LAW))),
+        ("full stop", _pair_page(later_lines=["(2)"])),
+        ("full stop", _pair_page(now_lines=["(2)"])),
+        # A third date in either version.
+        ("comment in a paragraph's style", _pair_page().replace("justify", "justify; /* x */", 1)),
+        ("bracketed text", _pair_page().replace(
+            _rendition_div(f"63-3029L. Child credit. {_UNTIL} {_LAW}"),
+            _rendition_div(f"63-3029L. Child credit. {_UNTIL} {_LAW}") + _COMMENTED,
+        )),
+        ("bracketed text", _pair_page().replace(
+            _rendition_div("History:"), _COMMENTED + _rendition_div("History:")
+        )),
+        ("further effective date", _pair_page(later_lines=["(2) Effective July 1, 2028, void."])),
+        ("further effective date", _pair_page(now_lines=["(2) (effective until 7/1/2026) Void."])),
+        # The text after the later date is another section's.
+        ("another section", _pair_page(later=f"63-3029M. Child credit. {_LATER_LAW}")),
+        ("another section", _pair_page(later_lines=["63-3029M Other credit. None."])),
+        ("another section", _pair_page(now_lines=["Section 63-3029M. Other credit. None."])),
+        ("differ too much", _pair_page(later="Each employer shall file a return for every quarter of the year.")),
+        ("differ too much", _pair_page(later_lines=_REST)),
+        # Two markers of the pair and one more outside the law's paragraphs.
+        ("exactly two date markers", _pair_page().replace("<body>", "<body><p>[effective</p>")),
+        ("exactly two date markers", _pair_page().replace("<body>", "<body><!-- [eff -->")),
+        ("one block", _pair_page().replace("</body>", '<div class="pgbrk">(9) More.</div></body>')),
+    ],
+    ids=lambda value: value if len(value) < 40 else "page",
+)
+def test_unreviewed_pair_keeps_main_rows_when_in_doubt(problem, page):
+    _assert_main_rows(page, "63-3029L")
+    with pytest.warns(UserWarning, match=problem):
+        parse_idaho_section_versions(
+            page,
+            listing=replace(RENDITIONED_LISTING, section="63-3029L"),
+            source=SAMPLE_RECORDED,
+            expression_date="2026-09-14",
+        )
+
+
+@pytest.mark.parametrize(
+    "marker",
+    [
+        "<b>[</b>effective January 1, 2027]",
+        "<b>[e</b>ffective January 1, 2027]",
+        "&#91;effective January 1, 2027]",
+    ],
+)
+@pytest.mark.parametrize("outside", [False, True])
+def test_one_heading_with_a_split_marker_warns_and_keeps_main_rows(marker, outside):
+    """The later text of a page with one heading is never split off, and never lost silently."""
+    text = f"{marker} {_LATER_LAW}"
+    page = _section_page("63-3029L", [(f"Child credit. {_LAW}", [] if outside else [text])], "")
+    if outside:
+        page = page.replace("</body>", f"<p>{text}</p></body>")
+    kwargs = {"listing": replace(RENDITIONED_LISTING, section="63-3029L"), "source": SAMPLE_RECORDED}
+    with pytest.warns(UserWarning, match="63-3029L contains .* one section heading"):
+        versions = parse_idaho_section_versions(page, **kwargs)
+    assert versions == (_reference_parse_idaho_section_page(page, expression_date=None, **kwargs),)
+
+
 @pytest.mark.usefixtures("reviewed_renditions")
 def test_parse_idaho_section_versions_refuses_an_unmarked_rendition():
     html = _section_page(
@@ -1569,13 +1700,26 @@ _GRID_MARKERS = (
     expression_date=_EXPRESSION_DATES,
 )
 def test_unlisted_pages_match_main(number, markers, lines, history, expression_date):
-    """Even a complementary pair must give exactly main's rows on an unlisted page."""
+    """An unlisted page keeps main's rows; only a complementary pair can add its other half."""
     section = f"63-{number}"
     printed = [
         (f"Heading {i}. {marker}{lines[i]}", ["See section 66-402."])
         for i, marker in enumerate(markers)
     ]
-    _assert_main_rows(_section_page(section, printed, history), section, expression_date)
+    page = _section_page(section, printed, history)
+    kwargs = {
+        "listing": replace(RENDITIONED_LISTING, section=section),
+        "source": SAMPLE_RECORDED,
+        "expression_date": expression_date,
+    }
+    versions = _outcome(parse_idaho_section_versions, page, **kwargs)
+    if isinstance(versions, tuple) and len(versions) == 2:
+        assert tuple(markers) in (_GRID_MARKERS[1:3], _GRID_MARKERS[2:0:-1])
+        assert versions[0] == _reference_parse_idaho_section_page(page, **kwargs)
+        bodies = {f"{marker}{lines[i]}\nSee section 66-402." for i, marker in enumerate(markers)}
+        assert {version.body for version in versions} == bodies
+        return
+    _assert_main_rows(page, section, expression_date)
 
 
 @pytest.mark.parametrize("expression_date", ["2026-09-14", "2027-01-01", None, "invalid"])

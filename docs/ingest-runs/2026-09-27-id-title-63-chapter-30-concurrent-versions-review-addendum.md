@@ -25,3 +25,7 @@ tracks splitting other pages. Cover these cases from review first.
 - A third date in either rendition hidden by alignment text in a CSS comment.
 - Another section's heading and text supplying the entire dated body.
 - A split marker or a marker outside the statute paragraphs on a single-heading page.
+
+**Update, December 2026.** The adapter now also splits pages other than the two
+reviewed ones, when both dated texts pass the checks in `_check_unreviewed_pair`.
+A page in one of the cases above keeps its rows and warns.
