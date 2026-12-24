@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import shutil
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -119,9 +120,16 @@ def build(
     *,
     base: Path = Path("data/corpus"),
     lock_dir: Path = Path(".axiom/corpus-locks"),
+    revision: str = REVISION,
+    goes: Callable[[str], bool] = lambda path: section_of(path) is not None,
+    left_out: int | None = None,
 ) -> dict[str, Any]:
-    """Write one successor scope and return its report."""
-    new = f"{version}-{REVISION}"
+    """Write one successor scope and return its report.
+
+    Another cut than this script's names its own ``revision``, says with ``goes`` which paths the
+    successor loses, and declares with ``left_out`` how many rows that is.
+    """
+    new = f"{version}-{revision}"
     store = CorpusArtifactStore(base)
     path = lock_dir / "us/statute" / f"{version}.json"
     lock = parse_lock(path.read_bytes(), source=str(path))
@@ -147,17 +155,20 @@ def build(
     stored = [json.loads(line) for line in text.splitlines()]
     inventory = json.loads(store.inventory_path("us", "statute", version).read_text("utf-8"))
 
-    kept = [row for row in stored if section_of(row["citation_path"]) is None]
-    items = [item for item in inventory["items"] if section_of(item["citation_path"]) is None]
+    kept = [row for row in stored if not goes(row["citation_path"])]
+    items = [item for item in inventory["items"] if not goes(item["citation_path"])]
     lost: dict[str, int] = {}
     for row in stored:
-        section = section_of(row["citation_path"])
-        if section is not None:
+        if goes(row["citation_path"]):
+            section = "/".join(row["citation_path"].split("/")[:4])
             lost[section] = lost.get(section, 0) + 1
-    _require(lost == SCOPES[version], f"other rows are left out than declared: {lost}")
+    _require(
+        lost == SCOPES[version] if left_out is None else sum(lost.values()) == left_out,
+        f"other rows are left out than declared: {lost}",
+    )
     parents = {row.get("parent_citation_path") for row in kept} - {None}
     _require(
-        not any(section_of(parent) for parent in parents if parent is not None),
+        not any(goes(parent) for parent in parents if parent is not None),
         "a row that stays has a parent that goes",
     )
 
