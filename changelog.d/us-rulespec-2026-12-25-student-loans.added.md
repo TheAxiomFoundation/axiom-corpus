@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-25-student-loans`: the student loan sections of title 20 of the U.S. Code with the law through Public Law 119-162, and 34 CFR part 685. It keeps every scope of `us-rulespec-2026-12-24-trust-income-tax-sources`, is a pin release for rulespec-us and isn't activated.
