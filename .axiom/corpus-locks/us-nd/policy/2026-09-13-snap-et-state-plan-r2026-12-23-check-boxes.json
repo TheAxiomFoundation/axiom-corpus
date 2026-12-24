@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nd",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-nd/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "5a6fb5553f755796def00e5bc120167c55cf0604a8c5e52162d8f12155d1d5d6", "size": 354},
+    {"path": "data/corpus/inventory/us-nd/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "82f72d4adf73e981d63d0a97662ab855b44955c71a1f7abdc73cef36cc2ea28c", "size": 128563},
+    {"path": "data/corpus/provisions/us-nd/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "27e9748301a330f968e18e9b53d303a095e79e94e25f63d10cdaf8b67b4d70cf", "size": 245625},
+    {"path": "data/corpus/sources/us-nd/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nd-snap-et-state-plan-ffy2026.pdf", "sha256": "62ac611445d8f0b092e77ae26c61a80f1af60a3f3921b660d0d09989b33b416d", "size": 844167}
+  ]
+}
