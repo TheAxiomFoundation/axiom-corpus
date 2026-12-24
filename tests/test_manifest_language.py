@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import re
+import sys
 from pathlib import Path
+from types import ModuleType, SimpleNamespace
+from urllib.parse import parse_qsl, urlparse
 
 import pytest
 import yaml
@@ -30,6 +34,7 @@ LANGUAGE_NOT_SETTLED = {
     "be-bru-registration-code-article-131bis-current",
     "be-bru-succession-code-article-48-current",
     "be-statbel-consumer-price-index-health-index",
+    "be-vat-royal-decree-20-moniteur-original-pdf",
     "be-wal-registration-code-article-131-current",
     "be-wal-registration-code-article-131bis-current",
     "be-wal-succession-code-article-48-current",
@@ -195,3 +200,160 @@ def test_committed_manifests_state_the_language_of_foreign_documents() -> None:
                 missing.add(row["source_id"])
     assert checked > 500
     assert missing == LANGUAGE_NOT_SETTLED
+
+
+# How official sites write a language in an address: `language=de`, `lg_txt=d`,
+# `/fr/`, and the last letters of a Moniteur `view_numac`.
+_LANGUAGE_MARKS = {
+    **{code: code for code in ("ar", "da", "de", "en", "es", "fr", "he", "hy", "nl", "no", "pt")},
+    **{"d": "de", "f": "fr", "n": "nl", "eng": "en", "vi": "vi", "zh": "zh"},
+}
+_LANGUAGE_PARAMETERS = {"language", "lang", "lg", "lg_txt", "langue", "taal", "locale"}
+_PATH_LANGUAGES = {"ar", "da", "de", "en", "es", "fr", "nl", "pt", "vi"}
+
+
+def _url_languages(url: str, *, read_path: bool = True) -> set[str]:
+    """Return every language that an address names."""
+    parsed = urlparse(url)
+    parts = parsed.path.lower().split("/") if read_path else []
+    found = {part for part in parts if part in _PATH_LANGUAGES}
+    for name, value in parse_qsl(parsed.query):
+        value = value.lower()
+        if name.lower() in _LANGUAGE_PARAMETERS:
+            code = re.split(r"[-_]", value)[0]
+            found.add(_LANGUAGE_MARKS.get(code, code))
+        elif name == "view_numac" and (suffix := re.search(r"\d(de|fr|nl)$", value)):
+            found.add(suffix[1])
+    return found
+
+
+def _named_languages(row: dict[str, object]) -> set[str]:
+    # The page that is fetched counts; the landing page only when that names none.
+    # In a U.S. address `/ar/`, `/da/` or `/de/` is a state or an agency.
+    read_path = not str(row["jurisdiction"]).startswith("us")
+    for key in ("download_url", "source_url"):
+        if named := _url_languages(str(row.get(key) or ""), read_path=read_path):
+            return named
+    return set()
+
+
+@pytest.mark.parametrize(
+    ("url", "expected"),
+    [
+        ("https://e.be/cgi/article.pl?language=de&lg_txt=d&view_numac=2018202523de", {"de"}),
+        ("https://e.be/cgi/article.pl?language=fr&lg_txt=n", {"fr", "nl"}),
+        ("https://e.be/cgi/article.pl?view_numac=2018202523nl", {"nl"}),
+        ("https://e.gov/page?lang=en-US", {"en"}),
+        ("https://e.be/fr/montants", {"fr"}),
+        ("https://e.gov/laws?hl=property", set()),
+        ("https://e.gov/de-minimis/law.pdf", set()),
+    ],
+)
+def test_languages_named_in_an_address(url: str, expected: set[str]) -> None:
+    assert _url_languages(url) == expected
+
+
+def test_stated_languages_agree_with_the_address() -> None:
+    marker = re.compile(
+        r"[?&](?:language|lang|lg|lg_txt|langue|taal|locale|view_numac)="
+        rf"|/(?:{'|'.join(sorted(_PATH_LANGUAGES))})/",
+        re.IGNORECASE,
+    )
+    compared = 0
+    wrong = {}
+    for path in sorted((ROOT / "manifests").rglob("*.y*ml")):
+        text = path.read_text(encoding="utf-8")
+        if not marker.search(text):
+            continue
+        data = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        if not isinstance(data, dict):
+            continue
+        for row in [*(data.get("documents") or []), *(data.get("sources") or [])]:
+            if not isinstance(row, dict) or "jurisdiction" not in row:
+                continue
+            named = _named_languages(row)
+            defaults = {"title": "", "source_url": ""}
+            try:
+                stated = _record_language(OfficialDocumentSource.from_mapping(defaults | row))
+            except ValueError:
+                continue  # states none; the test above decides whether it may
+            if named:
+                compared += 1
+                if named != {stated}:
+                    wrong[row["source_id"]] = (stated, sorted(named))
+    assert wrong == {}
+    assert compared > 20
+
+
+def _script(name: str) -> ModuleType:
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _committed_languages(stem: str) -> dict[str, str]:
+    data = yaml.safe_load((ROOT / "manifests" / f"{stem}.yaml").read_text(encoding="utf-8"))
+    return {row["source_id"]: row["language"] for row in data["documents"]}
+
+
+def test_puerto_rico_generators_write_the_committed_languages(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    index = "".join(
+        f'<a href="/documents/{n}.Reglamento{name}.pdf">{name}</a>'
+        for n, name in enumerate(("PAN", "TANF"), 1)
+    )
+    snap = _script("build_snap_state_manual_completion_manifests")
+    monkeypatch.setattr(snap, "fetch_territory_index", lambda *args, **kwargs: index)
+    documents, _ = snap.build_pr_nap()
+    assert {row["source_id"]: row["language"] for row in documents} == _committed_languages(
+        "us-pr-nap-eligibility-regulation"
+    )
+
+    tanf = _script("build_tanf_state_policy_manual_manifests")
+    monkeypatch.setattr(
+        tanf, "fetch", lambda *args, **kwargs: SimpleNamespace(text=index, headers={})
+    )
+    documents = tanf.build_pr()["docs"]
+    assert {row["source_id"]: row["language"] for row in documents} == _committed_languages(
+        "us-pr-tanf-state-policy-manual"
+    )
+
+    tax = _script("build_tax_forms_manifests")
+    state = tax.STATES["us-pr"]
+    documents = [tax._state_document("us-pr", state, row) for row in state["documents"]]
+    assert {row["source_id"]: row["language"] for row in documents} == _committed_languages(
+        "us-pr-individual-income-tax-forms-ty2025"
+    )
+    guam = tax.STATES["us-gu"]
+    assert "language" not in tax._state_document("us-gu", guam, guam["documents"][0])
+
+
+def test_liheap_generator_writes_a_language_for_puerto_rico_only(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    liheap = _script("build_liheap_state_plan_manifests")
+    codes = ["PR", *(f"{a}{b}" for a in "XYZ" for b in "ABCDEFGHIJKLMNOPQRS")]
+    page = "".join(
+        f'<a href="/docs/{liheap.FY}/state-plans/{code}_Plan_{liheap.FY}.pdf">{code}</a>'
+        for code in codes
+    )
+    (tmp_path / "manifests").mkdir()
+    (tmp_path / "manifests" / "liheap-agent-queue.yaml").write_text("states: []\n")
+    monkeypatch.setattr(liheap, "ROOT", tmp_path)
+    monkeypatch.setattr(liheap, "ca_bundle", lambda: tmp_path / "bundle.pem")
+    monkeypatch.setattr(
+        liheap.requests,
+        "get",
+        lambda *args, **kwargs: SimpleNamespace(text=page, raise_for_status=lambda: None),
+    )
+    monkeypatch.setattr(sys, "argv", ["build"])
+    assert liheap.main() == 0
+    languages = {}
+    for path in (tmp_path / "manifests").glob("us-*.yaml"):
+        for row in yaml.safe_load(path.read_text())["documents"]:
+            languages[row["jurisdiction"]] = row.get("language")
+    assert languages.pop("us-pr") == "en"
+    assert set(languages.values()) == {None}

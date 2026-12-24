@@ -4,6 +4,10 @@ import pytest
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.belgium_eli import (
+    BelgianELIDocument,
+    BelgianELIProvision,
+    _language_for_provision,
+    _provision_record,
     discover_belgian_moniteur_sources,
     extract_belgian_eli,
     parse_belgian_eli_source,
@@ -471,3 +475,74 @@ def test_parse_belgian_eli_moniteur_article_body_url_writes_article_records():
         "https://www.ejustice.just.fgov.be/eli/decret/2018/02/08/2018201006/justel"
     )
     assert records[0].source_authority == "official_original_publication"
+
+
+def _provision_of(document_type: str, source_url: str) -> BelgianELIProvision:
+    document = BelgianELIDocument(
+        document_type=document_type, year="2018", month="04", day="23", numac="1", title="T"
+    )
+    return BelgianELIProvision(
+        document=document,
+        kind="article",
+        label="1",
+        body="...",
+        heading=None,
+        source_url=source_url,
+        source_authority="official_original_publication",
+    )
+
+
+_ARTICLE_PAGE = "https://www.ejustice.just.fgov.be/cgi/article.pl?numac_search=1&"
+_JUSTEL = "https://www.ejustice.just.fgov.be/eli/{}/2018/04/23/1/justel"
+
+
+@pytest.mark.parametrize(
+    ("document_type", "source_url", "expected"),
+    [
+        # A German text links to an ELI address of type `decret`.
+        ("decret", _ARTICLE_PAGE + "language=de&lg_txt=d", "de"),
+        ("decret", _ARTICLE_PAGE + "language=de", "de"),
+        ("decret", _ARTICLE_PAGE + "language=fr&lg_txt=n", "nl"),
+        ("reglement", _ARTICLE_PAGE + "language=fr&lg_txt=f", "fr"),
+        ("arrete", _ARTICLE_PAGE + "language=fr&lg_txt=fr", "fr"),
+        ("decreet", _ARTICLE_PAGE + "language=nl", "nl"),
+        *[(name, _JUSTEL.format(name), "fr") for name in ("loi", "decret", "ordonnance", "arrete")],
+        *[(name, _JUSTEL.format(name), "nl") for name in ("wet", "decreet", "besluit")],
+    ],
+)
+def test_belgian_language_comes_from_the_address(
+    document_type: str, source_url: str, expected: str
+) -> None:
+    assert _language_for_provision(_provision_of(document_type, source_url)) == expected
+
+
+@pytest.mark.parametrize(
+    ("document_type", "source_url"),
+    [
+        ("decret", _ARTICLE_PAGE + "language=xx"),
+        ("reglement", _JUSTEL.format("reglement")),  # French and Dutch
+        ("erlass", _JUSTEL.format("erlass")),
+    ],
+)
+def test_unknown_belgian_language_is_refused(document_type: str, source_url: str) -> None:
+    with pytest.raises(ValueError, match="cannot tell the language"):
+        _language_for_provision(_provision_of(document_type, source_url))
+
+
+def test_german_moniteur_rows_are_labelled_german():
+    records = parse_belgian_eli_source(
+        SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML, source_name=_ARTICLE_PAGE + "language=de&lg_txt=d"
+    )
+    assert records
+    rows = [
+        _provision_record(
+            record,
+            citation_path="be-dg/statute/x",
+            version="v",
+            source_path="sources/x.html",
+            source_as_of="2026-12-24",
+            expression_date="2026-12-24",
+        )
+        for record in records
+    ]
+    assert {row.language for row in rows} == {"de"}
