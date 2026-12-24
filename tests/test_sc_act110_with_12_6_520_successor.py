@@ -51,9 +51,11 @@ OVERLAID = ("12-6-510", "12-6-50", "12-6-1140", "12-6-4910", "12-6-1720", "12-6-
 HEADING = "Annual adjustments to individual state income tax brackets; inflation adjustments"
 BODY_SHA256 = "74a4b7ac7883d9b0972cfa27dad8918271efe30c7b9ce61c235fe9133381328c"
 CHAPTER_HTML_SHA256 = "ae31dbc10579d61076ca1b6a48a5a240eab85547ad42df8642e99affbf31909d"
-# Both committed scopes were read before the reader stopped at the site's footer, so
-# the text of 12-6-5600, the page's last section, ends with it. A rebuild differs
-# from them in this and nothing else.
+# Both committed scopes were read before two changes to the reader, and a rebuild
+# differs from them in these and nothing else. The reader now stops at the site's
+# footer, which ends the stored text of 12-6-5600, the page's last section. And it no
+# longer calls 12-6-515 repealed: the page prints "Section repealed upon contingency."
+# above law in force (#1162).
 FOOTER = (
     "\nSouth Carolina Legislative Services Agency * 223 Blatt Building * "
     "1105 Pendleton Street * Columbia, SC 29201\nDisclaimer\n*\nPolicies\n*\nPhoto Credits"
@@ -74,18 +76,47 @@ def _artifacts(base: Path, version: str) -> dict[str, bytes]:
     return {str(path.relative_to(base)): path.read_bytes() for path in paths}
 
 
-def _provisions_without_footer(version: str) -> bytes:
+MISREAD_AS_REPEALED = "us-sc/statute/12-6-515"
+
+
+def _provisions_as_read_now(version: str) -> bytes:
     """The committed provisions as the reader gives them now."""
     committed = (CORPUS / f"provisions/us-sc/statute/{version}.jsonl").read_bytes()
     after = '", "citation_label": "S.C. Code Section 12-6-5600"'
     stored = (json.dumps(FOOTER)[1:-1] + after).encode()
     assert committed.count(stored) == 1
-    return committed.replace(stored, after.encode())
+    lines = committed.replace(stored, after.encode()).splitlines(keepends=True)
+    (at,) = [
+        i
+        for i, line in enumerate(lines)
+        if json.loads(line)["citation_path"] == MISREAD_AS_REPEALED
+    ]
+    status = b'"status": "repealed", '
+    assert lines[at].count(status) == 1
+    lines[at] = lines[at].replace(status, b"")
+    return b"".join(lines)
+
+
+def _inventory_as_read_now(version: str) -> bytes:
+    """The committed inventory as the reader gives it now."""
+    committed = (CORPUS / f"inventory/us-sc/statute/{version}.json").read_text(encoding="utf-8")
+    inventory = json.loads(committed)
+    (item,) = [i for i in inventory["items"] if i["citation_path"] == MISREAD_AS_REPEALED]
+    assert item["metadata"].pop("status") == "repealed"
+    # One line goes and every other byte stays.
+    start = committed.index(f'"citation_path": "{MISREAD_AS_REPEALED}"')
+    line = '        "status": "repealed",\n'
+    at = committed.index(line, start)
+    rest = committed[:at] + committed[at + len(line) :]
+    assert json.loads(rest) == inventory
+    return rest.encode()
 
 
 def _committed(version: str) -> dict[str, bytes]:
-    provisions = {f"provisions/us-sc/statute/{version}.jsonl": _provisions_without_footer(version)}
-    return _artifacts(CORPUS, version) | provisions
+    return _artifacts(CORPUS, version) | {
+        f"provisions/us-sc/statute/{version}.jsonl": _provisions_as_read_now(version),
+        f"inventory/us-sc/statute/{version}.json": _inventory_as_read_now(version),
+    }
 
 
 def _rows(version: str) -> list[dict[str, Any]]:
@@ -219,11 +250,11 @@ def test_excluding_sections_drops_exactly_their_rows(excluded: set[str]) -> None
         provisions = (out / f"provisions/us-sc/statute/{NEW}.jsonl").read_text(encoding="utf-8")
         inventory = json.loads((out / f"inventory/us-sc/statute/{NEW}.json").read_text())
         coverage = json.loads((out / f"coverage/us-sc/statute/{NEW}.json").read_text())
-    committed = _provisions_without_footer(NEW).decode("utf-8")
+    committed = _provisions_as_read_now(NEW).decode("utf-8")
     assert provisions.splitlines() == [
         line for line in committed.splitlines() if _section_key(json.loads(line)) not in excluded
     ]
-    committed_items = json.loads((CORPUS / f"inventory/us-sc/statute/{NEW}.json").read_text())
+    committed_items = json.loads(_inventory_as_read_now(NEW))
     assert inventory["items"] == [
         item
         for item in committed_items["items"]
