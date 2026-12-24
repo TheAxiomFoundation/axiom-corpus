@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162.json", "sha256": "d38fe6dd0de6a3056e948cae1b309a3dfddbbd4dfa0f4fc884e1d6f4c06bb7e9", "size": 371},
+    {"path": "data/corpus/inventory/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162.json", "sha256": "a43b29a8a1669da42d8c605acc8bd269154db966bc5d386a3fdb2803af994e49", "size": 1010253},
+    {"path": "data/corpus/provisions/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162.jsonl", "sha256": "2c75512419fb2195990a22e5b2ad715fce4520f7e5be1aa97a0e78ef6f01180e", "size": 2706071},
+    {"path": "data/corpus/sources/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162/2026-06-26-chip-title-xxi-title-42/uslm/usc42.xml", "sha256": "6a1f3fe06255c21558d752a78e6d52fc99367e075e4964d99a4c44c9e303dca5", "size": 872835},
+    {"path": "data/corpus/sources/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162/2026-07-16-hr6644-dependencies-current-law-title-42-1437c-1-title-42/uslm/usc42.xml", "sha256": "4b9a00e12f18bc4b32c44a3e1cd5c0493da8cf0db0a0662a69fa91f5307a05af", "size": 82024},
+    {"path": "data/corpus/sources/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162/2026-07-16-hr6644-dependencies-current-law-title-42/uslm/usc42.xml", "sha256": "3441769bf661bf83381686cf7bc89fb17eb3138c34ae964816759a554ca88a36", "size": 2290259}
+  ]
+}

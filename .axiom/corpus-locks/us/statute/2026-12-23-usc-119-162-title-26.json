@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "statute",
+  "version": "2026-12-23-usc-119-162-title-26",
+  "files": [
+    {"path": "data/corpus/coverage/us/statute/2026-12-23-usc-119-162-title-26.json", "sha256": "cc89e98ce79766e3c87f02d4637563ff5b5d29f10853aaaebf7e08eb3317441b", "size": 333},
+    {"path": "data/corpus/inventory/us/statute/2026-12-23-usc-119-162-title-26.json", "sha256": "e2f8ce845aeee6031d914767d464968ee0da7d2f775b43252095559e603510bf", "size": 314180},
+    {"path": "data/corpus/provisions/us/statute/2026-12-23-usc-119-162-title-26.jsonl", "sha256": "b64dab35003cab6929d2cb3192501df4ee26a5e2d2f043d8de4ebc16a2b8fc4c", "size": 586046},
+    {"path": "data/corpus/sources/us/statute/2026-12-23-usc-119-162-title-26/olrc/xml_usc26@119-162not155.zip", "sha256": "5e82ba623490f938d52fd4e189f73c8550e3555e3f8456e6a28c26c829d2a708", "size": 8302604}
+  ]
+}
