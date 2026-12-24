@@ -1,0 +1,207 @@
+"""The writers of #1002 leave a scope alone that a committed selector marks as a base."""
+
+import json
+import subprocess
+from collections.abc import Callable
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.successors import refuse_base_writes
+from axiom_corpus.corpus.usc import extract_usc, extract_usc_directory
+from scripts import (
+    recover_ingest,
+    recover_ingest_batch,
+    repair_us_release_source_references,
+    slim_us_recovery_statutes,
+)
+from scripts.self_contain_usc_scope import self_contain_scope
+from tests.test_corpus_usc import SAMPLE_USLM
+
+SCOPE = ("us", "statute", "2026-04-29")
+REFUSAL = "base scopes are carried unchanged and cannot be rewritten in place: us/statute/2026-04-29"
+
+
+class ReachedError(Exception):
+    """The writer went past its guard."""
+
+
+def _checkout(tmp_path: Path, *, layer: str) -> Path:
+    """A checkout that holds the scope and commits a selector for it."""
+    repo = tmp_path / "repo"
+    selectors = repo / "manifests/releases"
+    selectors.mkdir(parents=True)
+    scope = dict(zip(("jurisdiction", "document_class", "version"), SCOPE, strict=True))
+    if layer == "base":
+        scope["layer"] = "base"
+    (selectors / "r1.json").write_text(json.dumps({"name": "r1", "scopes": [scope]}))
+    store = CorpusArtifactStore(repo / "data/corpus")
+    row = "us/statute/26/32"
+    key = f"sources/us/statute/{SCOPE[2]}/uslm/old.xml"
+    sha = store.write_text(store.root / key, "<uscDoc />")
+    store.write_inventory(
+        store.inventory_path(*SCOPE),
+        [SourceInventoryItem(citation_path=row, source_path=key, sha256=sha)],
+    )
+    record = ProvisionRecord(
+        jurisdiction="us", document_class="statute", version=SCOPE[2], citation_path=row,
+        body="Law.", parent_citation_path="us/statute/26", source_path=key,
+    )  # fmt: skip
+    store.write_provisions(store.provisions_path(*SCOPE), [record])
+    for command in (
+        ["init", "-q"],
+        ["add", "-A"],
+        ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"],
+    ):
+        subprocess.run(["git", "-C", str(repo), *command], check=True)
+    return repo
+
+
+def _tree(root: Path) -> dict[Path, bytes]:
+    return {p: p.read_bytes() for p in root.rglob("*") if p.is_file() and ".git" not in p.parts}
+
+
+def _stop(*_: object, **__: object) -> None:
+    raise ReachedError
+
+
+def _usc(repo: Path, _: pytest.MonkeyPatch) -> None:
+    source = repo.parent / "usc26.xml"
+    source.write_text(SAMPLE_USLM)
+    # A title filter adds the title to the version; this scope is the whole title's run.
+    extract_usc(
+        CorpusArtifactStore(repo / "data/corpus"), version=SCOPE[2], source_xml=source, title=26
+    )
+
+
+def _usc_directory(repo: Path, _: pytest.MonkeyPatch) -> None:
+    source = repo.parent / "xml"
+    source.mkdir()
+    (source / "usc26.xml").write_text(SAMPLE_USLM)
+    extract_usc_directory(
+        CorpusArtifactStore(repo / "data/corpus"), version=SCOPE[2], source_dir=source
+    )
+
+
+def _self_contain(repo: Path, _: pytest.MonkeyPatch) -> None:
+    self_contain_scope(
+        repo / "data/corpus", jurisdiction="us", document_class="statute", version=SCOPE[2]
+    )
+
+
+def _recover(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(recover_ingest, "_select_files", _stop)
+    monkeypatch.setattr(recover_ingest, "load_fetched_files", lambda _: [])
+    entry = dict(zip(("jurisdiction", "document_class", "version"), SCOPE, strict=True))
+    recover_ingest.recover(
+        {**entry, "parser": "uscode-olrc-xml"},
+        repo,
+        base=repo / "data/corpus",
+        repo=repo,
+        dry_run=False,
+    )
+
+
+def _batch(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    module = recover_ingest_batch
+    fetched = repo.parent / "fetched"
+    fetched.mkdir()
+    (fetched / "doc-a.xml").write_text("<law/>")
+    entry = dict(zip(("jurisdiction", "document_class", "proposed_version"), SCOPE, strict=True))
+    entry |= {"document_id": "doc-a", "parser": "generic", "official_url": "https://example.gov"}
+    (repo.parent / "plan.json").write_text(json.dumps({"documents": [entry]}))
+    monkeypatch.setattr(module, "PLAN", repo.parent / "plan.json")
+    monkeypatch.setattr(module, "REPORT", repo.parent / "report.json")
+    monkeypatch.setattr(module, "FETCHED", fetched)
+    monkeypatch.setattr(module, "REPO", repo)
+    monkeypatch.setattr(module, "BASE", repo / "data/corpus")
+    monkeypatch.setattr(module, "ensure_corpus_paths", _stop)
+    module.main()
+
+
+def _slim(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    module = slim_us_recovery_statutes
+    monkeypatch.setattr(module, "REPO", repo)
+    monkeypatch.setattr(module, "BASE", repo / "data/corpus")
+    monkeypatch.setattr(module, "SCOPE", SCOPE)
+    monkeypatch.setattr(module, "ensure_corpus_scopes", _stop)
+    module.main()
+
+
+def _repair(repo: Path, monkeypatch: pytest.MonkeyPatch, code: str) -> None:
+    module = repair_us_release_source_references
+    issue = SimpleNamespace(
+        jurisdiction=SCOPE[0], document_class=SCOPE[1], version=SCOPE[2], code=code,
+        message="us/statute/26/32 parent not found: us/statute/26",
+    )  # fmt: skip
+    monkeypatch.setattr(module, "REPO", repo)
+    monkeypatch.setattr(module, "BASE", repo / "data/corpus")
+    monkeypatch.setattr(module, "MANIFESTS", repo / ".axiom/ingest-manifests")
+    monkeypatch.setattr(module, "SELECTOR", repo / "manifests/releases/r1.json")
+    monkeypatch.setattr(module, "ensure_corpus_scopes", lambda *_, **__: None)
+    monkeypatch.setattr(module, "validate_release", lambda *_, **__: SimpleNamespace(issues=[issue]))
+    module.main()
+
+
+WRITERS: dict[str, Callable[[Path, pytest.MonkeyPatch], None]] = {
+    "extract-usc-dir": _usc_directory,
+    "self-contain": _self_contain,
+    "recover": _recover,
+    "recover-batch": _batch,
+    "slim": _slim,
+    "repair-sources": lambda r, m: _repair(r, m, "missing_inventory_source_sha256"),
+    "repair-parents": lambda r, m: _repair(r, m, "missing_parent_citation"),
+}
+
+
+@pytest.mark.parametrize("name", WRITERS)
+def test_a_writer_refuses_a_base_and_leaves_its_bytes(tmp_path, monkeypatch, name) -> None:
+    repo = _checkout(tmp_path, layer="base")
+    before = _tree(repo)
+    with pytest.raises(ValueError, match=REFUSAL):
+        WRITERS[name](repo, monkeypatch)
+    assert _tree(repo) == before
+
+
+@pytest.mark.parametrize("name", WRITERS)
+def test_a_writer_still_writes_a_primary_scope(tmp_path, monkeypatch, name) -> None:
+    repo = _checkout(tmp_path, layer="primary")
+    before = _tree(repo)
+    try:
+        WRITERS[name](repo, monkeypatch)
+    except ReachedError:
+        return
+    except ValueError as error:  # The scope has no provenance to repair its sources from.
+        assert name == "repair-sources" and "no sidecar" in str(error)
+        return
+    assert _tree(repo) != before
+
+
+def test_one_title_is_refused_under_its_own_version(tmp_path, monkeypatch) -> None:
+    repo = _checkout(tmp_path, layer="base")
+    _usc(repo, monkeypatch)  # Writes us/statute/2026-04-29-title-26, which is no base.
+    monkeypatch.setattr("axiom_corpus.corpus.usc.usc_run_id", lambda *_: SCOPE[2])
+    before = _tree(repo)
+    with pytest.raises(ValueError, match=REFUSAL):
+        _usc(repo, monkeypatch)
+    assert _tree(repo) == before
+
+
+def test_a_base_can_be_built_again_outside_every_checkout(tmp_path) -> None:
+    refuse_base_writes(tmp_path / "scratch", [SCOPE])
+    repo = _checkout(tmp_path, layer="base")
+    with pytest.raises(ValueError, match=REFUSAL):
+        refuse_base_writes(tmp_path / "scratch", [SCOPE], checkouts=[repo])
+    with pytest.raises(ValueError, match="not a canonical scope"):
+        refuse_base_writes(repo / "data/corpus", [("us", "statute", "2026-04-29 ")])
+
+
+def test_a_link_to_a_base_is_refused(tmp_path) -> None:
+    repo = _checkout(tmp_path, layer="base")
+    provisions = repo / "data/corpus/provisions/us/statute"
+    (provisions / "copy.jsonl").hardlink_to(provisions / f"{SCOPE[2]}.jsonl")
+    with pytest.raises(ValueError, match="shares its file with another path"):
+        refuse_base_writes(repo / "data/corpus", [("us", "statute", "copy")])

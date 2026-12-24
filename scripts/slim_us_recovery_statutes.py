@@ -13,6 +13,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.resolver import ensure_corpus_scopes
+from axiom_corpus.corpus.successors import refuse_base_writes
 from axiom_corpus.corpus.usc import (
     _build_usc_inventory,
     _iter_usc_provisions,
@@ -42,6 +43,9 @@ def _load_rows(path: Path) -> list[ProvisionRecord]:
 
 
 def main() -> int:
+    refuse_base_writes(
+        BASE, [SCOPE], checkouts=[REPO], ingest_manifests=REPO / ".axiom/ingest-manifests"
+    )
     # Corpus bytes may live outside git: fetch the scope before rewriting it,
     # never after (a later fetch would restore files this run removes).
     ensure_corpus_scopes([SCOPE], repo=REPO)

@@ -1045,6 +1045,65 @@ def refuse_links_into_bases(
                         )
 
 
+def refuse_base_writes(
+    corpus: Path,
+    scopes: Iterable[ScopeKey],
+    *,
+    checkouts: Iterable[Path] = (),
+    ingest_manifests: Path | None = None,
+) -> None:
+    """Refuse an in-place write to a scope that a tracked selector marks as a base.
+
+    A tool that writes a scope's artifacts under ``corpus`` calls this before its
+    first read or write. The selectors read are those committed at HEAD of the
+    checkouts that hold the scope's paths (``checkouts_holding``) or a path in
+    ``checkouts``. A corpus that no checkout holds, such as a scratch directory in
+    which a base is built again to compare its bytes, has no base in it.
+
+    It also refuses a scope spelled in a way no selector can hold, a path that
+    leads to another scope's artifact, and a file to be rewritten that a base
+    reaches through a link (``guard_scope_artifacts``, ``refuse_links_into_bases``).
+    With ``ingest_manifests`` the scope's ingest manifest there is rewritten too.
+    """
+    keys = sorted({canonical_scope_key(*scope) for scope in scopes})
+    named = tuple(checkouts)
+    paths: list[Path] = []
+    rewritten: list[Path] = []
+    for jurisdiction, document_class, version in keys:
+        parent = Path(jurisdiction) / document_class
+        files = [
+            corpus / artifact / parent / f"{version}{suffix}" for artifact, suffix in _BASE_FILES
+        ]
+        if ingest_manifests is not None:
+            files.append(ingest_manifests / parent / f"{version}.json")
+        sources = corpus / "sources" / parent / version
+        paths += [*files, sources]
+        rewritten += [*files, *(path for path in sorted(sources.rglob("*")) if path.is_file())]
+
+    holders: set[Path] = set()
+    memo: dict[Path, Path | None] = {}
+    for path in (*paths, *named):
+        links, physical_holder = checkouts_holding(path, memo=memo)
+        holders.update(links)
+        if physical_holder is not None:
+            holders.add(physical_holder)
+    if not holders:
+        return
+    releases_dir = min(holders, key=str) / "manifests" / "releases"
+    others = guard_scope_artifacts(
+        paths, releases_dir=releases_dir, rewritten=rewritten, holders_of=named
+    )
+    bases = frozenset().union(*map(tracked_base_scopes, (releases_dir, *others)))
+    if refused := sorted(bases.intersection(keys)):
+        raise ValueError(
+            "base scopes are carried unchanged and cannot be rewritten in place: "
+            + ", ".join(map(_label, refused))
+        )
+    refuse_links_into_bases(
+        corpus=corpus, bases=bases, rewritten=rewritten, ingest_manifests=ingest_manifests
+    )
+
+
 def refuse_tracked_bases_as_primary(
     scopes: Iterable[ReleaseScope],
     tracked_bases: Collection[ScopeKey],
