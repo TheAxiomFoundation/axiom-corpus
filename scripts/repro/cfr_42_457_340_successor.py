@@ -7,7 +7,9 @@ holds the amendments of an interim final rule (91 FR 33348, in force on July 31,
 part 457 as of July 1, 2026, which another scope holds. That file has the text from before the rule.
 
 This script takes the section from the eCFR file and carries out instruction 18 of the rule: it puts
-the heading of paragraph (d) and paragraph (d)(1) of the rule in the place of the old ones. The row of
+the heading of paragraph (d) and paragraph (d)(1) of the rule in the place of the old ones. The rule stays
+the source of the row, because the eCFR file alone prints text that is no longer in force. The eCFR file is
+named in ``identifiers``, which is a public column, and both files in the metadata. The row of
 457.344 keeps its words, "Section 457.344 is removed.", and says so in its metadata. Every other row
 stays the same. Nothing is downloaded.
 
@@ -42,6 +44,7 @@ ECFR_SCOPE = (
 ECFR_FILE = f"sources/{SCOPE}/{ECFR_SCOPE}/official-documents/ecfrtitle-42-part-457.xml"
 ECFR_SHA256 = "f5e24a8e77a38b83e76fad7b94e9e4a0943a030d1ee08e90e376b86eb54a977e"
 ECFR_URL = "https://www.ecfr.gov/api/versioner/v1/full/2026-07-01/title-42.xml?part=457"
+ALSO_FROM = "corpus:text_also_from"
 ECFR_NAME = "ecfr-2026-07-01-title-42-part-457.xml"
 
 IN_FORCE = "2026-07-31"
@@ -123,13 +126,7 @@ def build(base: Path = Path("data/corpus")) -> int:
          "source_path": item["source_path"], "source_url": item["source_url"], **RULE},
     ]  # fmt: skip
     row["body"] = section_after(section_before(ecfr.read_bytes()), amended_paragraph(row["body"]))
-    row |= {"source_format": "ecfr-xml", "source_path": held, "source_url": ECFR_URL}
-    item |= {
-        "sha256": ECFR_SHA256,
-        "source_format": "ecfr-xml",
-        "source_path": held,
-        "source_url": ECFR_URL,
-    }
+    row["identifiers"] = {**row["identifiers"], ALSO_FROM: ECFR_URL}
     for entry in (row, item):
         entry["metadata"] = {**entry["metadata"], "text_sources": text_sources}
     for entry in (rows[REMOVED], items[REMOVED]):
