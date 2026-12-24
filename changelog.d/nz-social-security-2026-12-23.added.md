@@ -1,0 +1,1 @@
+Store New Zealand's Social Security Act 2018 as at November 30, 2026 and the Social Security Regulations 2018 as at December 7, 2026, with a row for each numbered clause that Schedule 4 prints in a table, and add the release selector `nz-rulespec-2026-12-23-social-security`. It is a pin release for rulespec-nz and isn't activated.
