@@ -44,6 +44,7 @@ from axiom_corpus.corpus.content_quality import (
 )
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.mpp_subdivisions import split_mpp_subdivisions
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
@@ -1180,6 +1181,7 @@ def _extract_blocks(
         return _extract_pdf_blocks(content, extraction=extraction)
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    _section_subdivisions(extraction or {}, supported=False)
     if source_format == "html":
         return _extract_html_blocks(
             content, source_url=source_url, fallback_title=title, extraction=extraction
@@ -1384,6 +1386,7 @@ def _extract_pdf_blocks(
         and extraction_config.get("section_citation_suffix_replacements") is not None
     ):
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    _section_subdivisions(extraction_config, supported=segmentation == "labeled_sections")
     if segmentation == "numbered_sections":
         return _extract_numbered_pdf_section_blocks(content, extraction=extraction_config)
     if segmentation == "labeled_sections":
@@ -2878,6 +2881,7 @@ def _extract_labeled_pdf_section_blocks(
     join_hyphens = extraction.get("join_line_end_hyphens", False)
     if not isinstance(join_hyphens, bool):
         raise ValueError("join_line_end_hyphens must be true or false")
+    subdivisions = _section_subdivisions(extraction, supported=True)
     if heading_requires_bold:
         styled_lines = _filtered_pdf_styled_lines(content, extraction=extraction)
         lines = tuple((line, page) for line, page, _style in styled_lines)
@@ -2923,6 +2927,11 @@ def _extract_labeled_pdf_section_blocks(
             label_replacements=label_replacements,
         )
 
+    def section_text(body_lines: list[str]) -> str:
+        return _normalize_text(
+            _join_line_end_hyphens(body_lines) if join_hyphens else "\n".join(body_lines)
+        )
+
     def flush() -> None:
         nonlocal current_label, current_citation_label, current_heading
         nonlocal current_body, current_body_pages
@@ -2935,9 +2944,7 @@ def _extract_labeled_pdf_section_blocks(
         ):
             return
         pages = current_body_pages or [current_start_page]
-        body = _normalize_text(
-            _join_line_end_hyphens(current_body) if join_hyphens else "\n".join(current_body)
-        )
+        body = section_text(current_body)
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -2965,6 +2972,28 @@ def _extract_labeled_pdf_section_blocks(
                 metadata=metadata,
             )
         )
+        if subdivisions:
+            for part in split_mpp_subdivisions(current_body, section=current_label):
+                part_pages = current_body_pages[part.start : part.end]
+                parent = f".{part.parent_number}" if part.parent_number else ""
+                part_metadata: dict[str, Any] = {
+                    "citation_suffix": f"{current_citation_label}.{part.number}",
+                    "parent_citation_suffix": f"{current_citation_label}{parent}",
+                    "section_label": f"{current_label}.{part.number}",
+                    "page_start": min(part_pages),
+                    "page_end": max(part_pages),
+                }
+                if part.starts_in_handbook:
+                    part_metadata["starts_in_handbook"] = True
+                sections.append(
+                    _DocumentBlock(
+                        kind="subsection",
+                        ordinal=len(sections) + 1,
+                        heading=f"{current_label}.{part.number}",
+                        body=section_text(current_body[part.start : part.end]),
+                        metadata=part_metadata,
+                    )
+                )
         current_label = None
         current_citation_label = None
         current_heading = None
@@ -7108,6 +7137,24 @@ def _section_citation_suffix_replacements(extraction: dict[str, Any]) -> dict[st
     return replacements
 
 
+def _section_subdivisions(extraction: dict[str, Any], *, supported: bool) -> bool:
+    """Whether the manifest asks for a row for each numbered part of a section.
+
+    ``section_subdivisions: cdss-mpp`` (PDF ``labeled_sections`` only) reads the numbers
+    that California's Manual of Policies and Procedures prints (``mpp_subdivisions``). The
+    section's own row is the same with and without it. Each part's row holds the part as
+    printed, with the parts below it, and is a child of the part or section that holds it.
+    """
+    value = extraction.get("section_subdivisions")
+    if value is None:
+        return False
+    if not supported:
+        raise ValueError("section_subdivisions supports only PDF labeled_sections")
+    if value != "cdss-mpp":
+        raise ValueError(f"section_subdivisions must be 'cdss-mpp', not {value!r}")
+    return True
+
+
 def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
     raw = extraction.get("text_replacements")
     if raw is None:
@@ -7586,10 +7633,17 @@ def _provision_records(
     ]
     block_paths = tuple(_block_citation_path(source, block) for block in blocks)
     available_parent_paths = {root_path, *block_paths}
+    levels: dict[str, int] = {}
     for block, citation_path in zip(blocks, block_paths, strict=True):
         relative_path = citation_path.removeprefix(f"{root_path}/")
         level = len(relative_path.split("/")) + 1
         parent_citation_path = citation_path.rsplit("/", 1)[0]
+        parent_suffix = block.metadata.get("parent_citation_suffix")
+        if parent_suffix is not None:
+            # A numbered part (49-025.11) stands beside its section in the path.
+            parent_citation_path = f"{root_path}/{_block_citation_suffix(source, parent_suffix)}"
+            level = levels.get(parent_citation_path, 0) + 1
+        levels[citation_path] = level
         if parent_citation_path not in available_parent_paths:
             raise ValueError(
                 f"document block citation path {citation_path!r} has missing parent "
