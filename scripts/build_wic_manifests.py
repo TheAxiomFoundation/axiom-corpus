@@ -115,8 +115,9 @@ def get(url: str, *, verify: str | bool = True) -> bytes:
             resp = requests.get(url, headers=headers, timeout=90, verify=verify)
             resp.raise_for_status()
             return resp.content
-        except requests.RequestException:
-            if attempt == 3:
+        except requests.RequestException as exc:
+            refused = exc.response is not None and exc.response.status_code in (403, 406)
+            if refused or attempt == 3:
                 raise
             time.sleep(2 * attempt)
     raise RuntimeError(url)

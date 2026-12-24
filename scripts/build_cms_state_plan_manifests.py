@@ -131,6 +131,8 @@ def fetch(url: str) -> tuple[str, float]:
         except Exception as exc:  # noqa: BLE001 - transient network errors are retried, then reported
             last = (None, 0, repr(exc)[:200])
         else:
+            if "charset" not in (resp.headers.get("content-type") or "").lower():
+                resp.encoding = "utf-8"  # not the Latin-1 that requests assumes
             if resp.status_code == 200:
                 return resp.text, time.time() - start
             last = (resp.status_code, len(resp.content), (resp.text or "")[:120].replace("\n", " "))

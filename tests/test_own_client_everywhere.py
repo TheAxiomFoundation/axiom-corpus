@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import ast
+import importlib.util
 from collections.abc import Callable
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 import requests
@@ -17,6 +19,15 @@ ROOT = Path(__file__).parents[1]
 CODE = sorted([*(ROOT / "src").rglob("*.py"), *(ROOT / "scripts").rglob("*.py")])
 SETTINGS = {"browser_impersonation", "browser_impersonation_direct", "browser_user_agent"}
 URL = "https://example.test/law"
+
+
+def _builder(name: str) -> ModuleType:
+    path = ROOT / "scripts" / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def test_no_code_sends_or_writes_a_browsers_name() -> None:
@@ -109,3 +120,30 @@ def test_a_pennsylvania_block_page_is_not_asked_for_again(
     with pytest.raises(ValueError, match="was blocked"):
         READERS["pennsylvania"]()
     assert len(agents) == 1
+
+
+@pytest.mark.parametrize(
+    ("name", "fetch"), [("build_tanf_state_policy_manual_manifests", "fetch"), ("build_wic_manifests", "get")]
+)
+def test_a_refused_builder_stops_after_one_request(
+    name: str, fetch: str, answer: Callable[..., list[str]]
+) -> None:
+    agents = answer(403)
+    with pytest.raises((SystemExit, requests.HTTPError), match="403"):
+        getattr(_builder(name), fetch)(URL)
+    assert agents == [OFFICIAL_DOCUMENT_USER_AGENT]
+
+
+def test_the_new_hampshire_tanf_builder_never_reads_a_refusal_as_an_empty_manual(
+    answer: Callable[..., list[str]],
+) -> None:
+    builder = _builder("build_tanf_state_policy_manual_manifests")
+    answer(403)
+    with pytest.raises(SystemExit, match="refused with HTTP 403"):
+        builder.build_nh()
+
+
+def test_a_page_without_a_charset_is_read_as_utf_8(answer: Callable[..., list[str]]) -> None:
+    answer(200, "Policy – TANF".encode())
+    builder = _builder("build_tanf_state_policy_manual_manifests")
+    assert builder.fetch(URL).text == "Policy – TANF"

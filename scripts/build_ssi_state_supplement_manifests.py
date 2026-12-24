@@ -697,6 +697,8 @@ def fetch_cached(url: str, cache: Path | None, *, pause: float = 0.5) -> str:
     resp = requests.get(url, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=20)
     if resp.status_code != 200:
         raise SystemExit(f"{url}: HTTP {resp.status_code}")
+    if "charset" not in (resp.headers.get("content-type") or "").lower():
+        resp.encoding = "utf-8"  # not the Latin-1 that requests assumes
     text = resp.text
     if cache is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)

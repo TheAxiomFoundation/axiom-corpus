@@ -80,12 +80,14 @@ TX_RELATED_POLICY_HEADING = (
 _LINK_RE = re.compile(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
 
 
-def fetch(url: str) -> str:
+def fetch(url: str, *, default_encoding: str | None = None) -> str:
     """GET with TLS verification on; retry only transient connection errors (e.g. a resolver blip)."""
     for attempt in range(4):
         try:
             resp = requests.get(url, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=90)
             resp.raise_for_status()
+            if default_encoding and "charset" not in (resp.headers.get("content-type") or "").lower():
+                resp.encoding = default_encoding
             return resp.text
         except requests.ConnectionError:
             if attempt == 3:
@@ -2072,8 +2074,10 @@ def build_hi() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     def reachable(url: str) -> bool:
         try:
             return fetch(url)[:5].lstrip().startswith("%PDF") or url.lower().endswith(".pdf")
-        except Exception:
-            return False
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 404:
+                return False
+            raise  # a refusal is not a dead link
     seen: set[str] = set()
     for row in re.findall(r"(?s)<tr[^>]*>(.*?)</tr>", page):
         cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(c))).strip()
@@ -2173,7 +2177,7 @@ def _nh_mam_leaves() -> list[dict[str, str]]:
         if nid in visited:
             continue
         visited.add(nid)
-        text = fetch(base + node_to_page.get(nid, f"whlstt{nid}.htm"))
+        text = fetch(base + node_to_page.get(nid, f"whlstt{nid}.htm"), default_encoding="utf-8")
         entries = parse_lines(text)
         base_level = prefix_level(text, nid)
         if base_level is None:

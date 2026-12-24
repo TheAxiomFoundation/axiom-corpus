@@ -415,13 +415,15 @@ def fetch(url: str, *, attempts: int = 3, head: bool = False) -> Any:
     last: Exception | None = None
     for attempt in range(attempts):
         try:
-            if head:
-                return requests.head(
-                    url, headers=HEADERS, timeout=120, allow_redirects=True
-                )
-            return requests.get(
+            response = (requests.head if head else requests.get)(
                 url, headers=HEADERS, timeout=120, allow_redirects=True
             )
+            if response.status_code in (403, 406):
+                # Never read as an absent page: the run stops before it writes a manifest.
+                raise SystemExit(f"{url}: refused with HTTP {response.status_code}")
+            if "charset" not in (response.headers.get("content-type") or "").lower():
+                response.encoding = "utf-8"  # not the Latin-1 that requests assumes
+            return response
         except Exception as exc:  # noqa: BLE001 - retry any transport failure
             last = exc
             time.sleep(2 * (attempt + 1))

@@ -257,6 +257,8 @@ def _fetch(url: str) -> str:
         verify=True,
         headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT},
     )
+    if "charset" not in (response.headers.get("content-type") or "").lower():
+        response.encoding = "utf-8"  # not the Latin-1 that requests assumes
     body = str(response.text)
     if response.status_code != 200:
         raise RuntimeError(f"official CCR page answered HTTP {response.status_code}: {url}")
