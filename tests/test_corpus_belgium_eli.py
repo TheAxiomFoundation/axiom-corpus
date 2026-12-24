@@ -616,14 +616,54 @@ def test_a_document_gets_one_label_from_the_text_it_now_has(tmp_path, monkeypatc
         return {row["language"] for row in _read_jsonl(report.class_reports[0].provisions_path)}
 
     assert labels("v1", french) == {"fr"}
-    # Article 1 has the same text in both pages, so it can't become German here.
-    with pytest.raises(ValueError, match="needs a new version"):
+    with pytest.raises(ValueError, match="as fr, not de; a corrected label needs a new version"):
         labels("v1", german)
-    _serve(monkeypatch, {german: german_page.replace("Dieses", "Das vorliegende")})
     assert labels("v2", german) == {"de"}
-    _serve(monkeypatch, {french: french_page, german: german_page})
     with pytest.raises(ValueError, match="extract them into separate versions"):
         labels("v3", french, german)
+
+
+def test_unchanged_rows_keep_their_label_and_a_disagreeing_address_warns(tmp_path, monkeypatch):
+    # Like the locked German decree: its address says German, its rows say Dutch.
+    german = _ARTICLE + "numac_search=2018202523&lg_txt=d"
+    page = SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML
+    pages = {german: page}
+    _serve(monkeypatch, pages)
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    report = extract_belgian_eli(store, version="v1", source_urls=(german,))
+    path = report.class_reports[0].provisions_path
+    path.write_text(path.read_text().replace('"language": "de"', '"language": "nl"'))
+    before = path.read_text()
+
+    with pytest.warns(UserWarning, match="/2018202523 keeps its stored language nl, .* says de"):
+        extract_belgian_eli(store, version="v1", source_urls=(german,))
+    assert path.read_text() == before
+
+    refused = pytest.raises(ValueError, match="as nl, not de; a corrected label needs")
+    with refused:
+        extract_belgian_eli(store, version="v1", source_urls=(german,), language="de")
+    # One changed row, and one new row, are enough for the normal rule.
+    for changed in (page.replace("157 Euro", "158 Euro"), page.replace("Art. 8 -", "Art. 9 -")):
+        pages[german] = changed
+        with refused:
+            extract_belgian_eli(store, version="v1", source_urls=(german,))
+    assert path.read_text() == before
+
+
+def test_page_with_a_repeated_article_label_is_rebuilt(tmp_path):
+    page = tmp_path / "page.html"
+    page.write_text(
+        SAMPLE_MONITEUR_ARTICLE_HTML.replace(
+            "      </p>\n    </main>", "        Art. 2. Texte repris.<BR>\n      </p>\n    </main>"
+        )
+    )
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    report = extract_belgian_eli(store, version="v1", source_htmls=(page,), language="fr")
+    path = report.class_reports[0].provisions_path
+    before = path.read_text()
+    assert "Texte repris" in before and "Dans l'article 162" not in before
+    extract_belgian_eli(store, version="v1", source_htmls=(page,))
+    assert path.read_text() == before
 
 
 def test_refused_before_the_first_download(tmp_path, monkeypatch):
@@ -641,6 +681,10 @@ def test_refused_before_the_first_download(tmp_path, monkeypatch):
     monkeypatch.setattr(belgium_eli, "locked_entries_under", lambda paths: [(locked, None)])
     with pytest.raises(KeyError):
         extract_belgian_eli(CorpusArtifactStore(tmp_path), version="v1", source_urls=(unclear,))
+    with pytest.raises(ValueError, match="stated 'fr', lg_txt=d"):
+        extract_belgian_eli(
+            CorpusArtifactStore(tmp_path), version="v1", source_urls=(clear,), language="fr"
+        )
     assert fetched == [unclear]
 
 

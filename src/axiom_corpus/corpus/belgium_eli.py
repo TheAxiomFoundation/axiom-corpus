@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import time
+import warnings
 from collections import defaultdict
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -401,13 +402,13 @@ def extract_belgian_eli(
     )
 
     # Settled before anything is written, so a refused source leaves no files.
-    languages = _source_languages(store, version, prepared, statements)
+    languages = _document_languages(store, version, prepared, statements)
 
     grouped_records: dict[tuple[str, str], list[ProvisionRecord]] = defaultdict(list)
     grouped_inventory: dict[tuple[str, str], list[SourceInventoryItem]] = defaultdict(list)
     grouped_sources: dict[tuple[str, str], dict[str, Path]] = defaultdict(dict)
 
-    for item, language in zip(prepared, languages, strict=True):
+    for item in prepared:
         source_sha_by_scope: dict[tuple[str, str], str] = {}
         for provision in item.provisions:
             document = provision.document
@@ -438,7 +439,7 @@ def extract_belgian_eli(
                 ),
                 source_as_of=source_as_of_text,
                 expression_date=expression_date_text,
-                language=language,
+                language=languages[_document_parent_citation_path(document)],
             )
             grouped_records[scope].append(record)
             grouped_inventory[scope].append(
@@ -1503,48 +1504,52 @@ def _check_languages_before_fetching(
 ) -> None:
     """Refuse what the statement and the address already settle.
 
-    A source without any sign can still keep the label of its stored rows, so it is
-    refused here only when nothing of this version is stored.
+    Without a statement, a document can still keep the label of its stored rows, so an
+    unclear address is refused here only when nothing of this version is stored.
     """
     file_name = store.provisions_path("be", "statute", version).name
     provisions = store.root / "provisions"
-    signless = [name for name, stated in statements.items() if not _language_signs(name, stated)]
-    stored = signless and (
-        any(provisions.glob(f"be*/*/{file_name}"))
-        or any(path.match(f"be*/*/{file_name}") for path, _ in locked_entries_under([provisions]))
-    )
     for source_name, stated in statements.items():
-        if not (stored and source_name in signless):
+        try:
             _text_language(source_name, stated)
+        except ValueError:
+            if stated is not None or not (
+                any(provisions.glob(f"be*/*/{file_name}"))
+                or any(
+                    path.match(f"be*/*/{file_name}")
+                    for path, _ in locked_entries_under([provisions])
+                )
+            ):
+                raise
 
 
-def _source_languages(
+def _document_languages(
     store: CorpusArtifactStore,
     version: str,
     prepared: Sequence[_PreparedBelgianELISource],
     statements: Mapping[str, object],
-) -> list[str]:
-    """Return the one language of each source's rows; no document gets two."""
-    stored: dict[str, ProvisionRecord] = {}
+) -> dict[str, str]:
+    """Return the one language of each document by its citation path."""
+    # The rows as they are written: of two with one citation path, the last.
+    written: dict[str, dict[str, str]] = defaultdict(dict)
+    sources: dict[str, dict[str, object]] = defaultdict(dict)
+    stored: dict[str, dict[str, ProvisionRecord]] = defaultdict(dict)
     read: set[Path] = set()
-    languages: list[str] = []
-    documents: dict[str, str] = {}
     for item in prepared:
-        for document in {provision.document for provision in item.provisions}:
+        for provision in item.provisions:
+            document = provision.document
+            parent = _document_parent_citation_path(document)
+            written[parent][belgian_eli_citation_path(provision)] = provision.body
+            sources[parent][item.source_name] = statements.get(item.source_name)
             path = store.provisions_path(document.jurisdiction, document.document_class, version)
             if path not in read:
-                stored.update(_stored_rows(path))
                 read.add(path)
-        language = _source_language(item, statements.get(item.source_name), stored)
-        languages.append(language)
-        for provision in item.provisions:
-            parent = _document_parent_citation_path(provision.document)
-            if documents.setdefault(parent, language) != language:
-                raise ValueError(
-                    f"the sources give {parent} in {documents[parent]} and, in "
-                    f"{item.source_name!r}, in {language}; extract them into separate versions"
-                )
-    return languages
+                for citation_path, row in _stored_rows(path).items():
+                    stored[str(row.parent_citation_path)][citation_path] = row
+    return {
+        parent: _document_language(parent, sources[parent], written[parent], stored[parent])
+        for parent in written
+    }
 
 
 def _stored_rows(path: Path) -> dict[str, ProvisionRecord]:
@@ -1557,29 +1562,48 @@ def _stored_rows(path: Path) -> dict[str, ProvisionRecord]:
     return {row.citation_path: row for row in rows}
 
 
-def _source_language(
-    item: _PreparedBelgianELISource, stated: object, stored: Mapping[str, ProvisionRecord]
+def _document_language(
+    document: str,
+    sources: Mapping[str, object],
+    written: Mapping[str, str],
+    stored: Mapping[str, ProvisionRecord],
 ) -> str:
-    """Return a source's language, given the rows that this version already stores.
+    """Return a document's language, given the rows that this version already stores.
 
-    A rebuilt version has to come out the same, so a source without a sign keeps the
-    label of its rows when every text is unchanged. Under an unchanged text a label
-    never changes: that needs a new version.
+    A rebuilt version has to come out the same. When every row is unchanged, the stored
+    label stays, with a warning when only an address disagrees. A disagreeing statement,
+    and any other label for a document with a changed or new row, need a new version.
     """
-    labels = []
-    for provision in item.provisions:
-        row = stored.get(belgian_eli_citation_path(provision))
-        labels.append(row.language if row is not None and row.body == provision.body else None)
-    kept = {label for label in labels if label is not None}
-    if None not in labels and len(kept) == 1 and not _language_signs(item.source_name, stated):
-        return kept.pop()
-    language = _text_language(item.source_name, stated)
-    if kept - {language}:
+    kept = {str(row.language) for row in stored.values()}
+    label = ", ".join(sorted(kept))
+    if len(kept) == 1 and written == {path: row.body for path, row in stored.items()}:
+        for source_name, stated in sources.items():
+            if stated is not None and stated != label:
+                raise ValueError(_new_version_needed(document, label, stated))
+            named = {language or "unclear" for _, language in _language_signs(source_name)}
+            if named - kept:
+                warnings.warn(
+                    f"{document} keeps its stored language {label}, though the address "
+                    f"{source_name!r} says {', '.join(sorted(named))}",
+                    stacklevel=2,
+                )
+        return label
+    languages = {_text_language(name, stated) for name, stated in sources.items()}
+    if len(languages) > 1:
         raise ValueError(
-            f"this version stores text of {item.source_name!r} as {', '.join(sorted(kept))}, "
-            f"not {language}; a corrected label needs a new version"
+            f"the sources {', '.join(map(repr, sources))} give {document} in "
+            f"{' and '.join(sorted(languages))}; extract them into separate versions"
         )
-    return language
+    if kept - languages:
+        raise ValueError(_new_version_needed(document, label, *languages))
+    return languages.pop()
+
+
+def _new_version_needed(document: str, label: str, language: object) -> str:
+    return (
+        f"this version stores {document} as {label}, not {language}; "
+        "a corrected label needs a new version"
+    )
 
 
 def _text_language(source_name: str, stated: object = None) -> str:
