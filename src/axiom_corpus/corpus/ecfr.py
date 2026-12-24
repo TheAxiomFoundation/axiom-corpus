@@ -56,10 +56,21 @@ class EcfrPartTarget:
 
 
 @dataclass(frozen=True)
+class EcfrLeftOutAppendix:
+    title: int
+    part: str | None
+    identifier: str
+
+    def to_mapping(self) -> dict[str, Any]:
+        return {"title": self.title, "part": self.part, "identifier": self.identifier}
+
+
+@dataclass(frozen=True)
 class EcfrInventory:
     items: tuple[SourceInventoryItem, ...]
     title_count: int
     part_count: int
+    appendices_left_out: tuple[EcfrLeftOutAppendix, ...] = ()
 
     @property
     def unique_citation_count(self) -> int:
@@ -78,6 +89,7 @@ class EcfrExtractReport:
     source_paths: tuple[Path, ...]
     title_error_count: int = 0
     title_errors: tuple[str, ...] = ()
+    appendices_left_out: tuple[EcfrLeftOutAppendix, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -1345,6 +1357,28 @@ def part_targets_from_structure(structure: dict[str, Any]) -> tuple[EcfrPartTarg
     return tuple(_walk_part_targets(structure, title))
 
 
+def _saved_appendix_nodes(parent: ET.Element) -> Iterator[dict[str, Any]]:
+    for elem in parent:
+        if elem.tag == "DIV5" and elem.get("TYPE") == "PART":
+            continue
+        if elem.tag == "DIV9":
+            head = elem.find("HEAD")
+            label = _element_text(head) if head is not None else ""
+            yield {
+                "type": "appendix",
+                "identifier": elem.get("N", ""),
+                "label": label,
+                "reserved": (
+                    head is not None
+                    and label.endswith("[Reserved]")
+                    and len(elem) == 1
+                    and not (elem.text or "").strip()
+                    and not (head.tail or "").strip()
+                ),
+            }
+        yield from _saved_appendix_nodes(elem)
+
+
 def _scoped_structure_from_part_xml(
     xml_content: str,
     *,
@@ -1440,6 +1474,7 @@ def _scoped_structure_from_part_xml(
             subpart_nodes[formal_subpart_elem] = subpart_node
             part_node["children"].append(subpart_node)
         subpart_node["children"].append(section_node)
+    part_node["children"].extend(_saved_appendix_nodes(part_elem))
     return {
         "identifier": str(title),
         "label": f"Title {title}",
@@ -1829,6 +1864,46 @@ def _subchapter_appendix_inventory_item(
     )
 
 
+def _appendices_left_out(
+    structures: tuple[dict[str, Any], ...],
+    items: list[SourceInventoryItem],
+    *,
+    include_unparented: bool,
+) -> tuple[EcfrLeftOutAppendix, ...]:
+    """Compare published nodes with actual rows, even under skipped containers."""
+    parts: set[tuple[int, str]] = set()
+    held: set[EcfrLeftOutAppendix] = set()
+    for item in items:
+        metadata = item.metadata or {}
+        if metadata.get("kind") == "part":
+            parts.add((metadata["title"], metadata["part"]))
+        elif metadata.get("appendix_identifier"):
+            held.add(
+                EcfrLeftOutAppendix(
+                    metadata["title"], metadata["part"], metadata["appendix_identifier"]
+                )
+            )
+
+    missing: dict[EcfrLeftOutAppendix, None] = {}
+
+    def visit(node: dict[str, Any], title: int, part: str | None) -> None:
+        if node.get("type") == "part":
+            part = str(node.get("identifier") or "")
+        elif node.get("type") == "appendix" and not node.get("reserved"):
+            in_scope = include_unparented if part is None else (title, part) in parts
+            if in_scope:
+                identifier = str(node.get("identifier") or node.get("label") or "")
+                entry = EcfrLeftOutAppendix(title, part, identifier)
+                if entry not in held:
+                    missing[entry] = None
+        for child in node.get("children") or ():
+            visit(child, title, part)
+
+    for structure in structures:
+        visit(structure, int(structure["identifier"]), None)
+    return tuple(missing)
+
+
 def build_ecfr_inventory_from_structures(
     structures: tuple[dict[str, Any], ...],
     only_part: str | None = None,
@@ -1844,6 +1919,18 @@ def build_ecfr_inventory_from_structures(
     items: list[SourceInventoryItem] = []
     source_url_by_path: dict[str, str | None] = {}
     part_count = 0
+
+    def inventory() -> EcfrInventory:
+        return EcfrInventory(
+            items=tuple(items),
+            title_count=len(structures),
+            part_count=part_count,
+            appendices_left_out=_appendices_left_out(
+                structures, items,
+                include_unparented=only_part is None and not only_sections and limit is None,
+            ),
+        )
+
     for structure in structures:
         part_targets = tuple(
             target
@@ -1877,17 +1964,13 @@ def build_ecfr_inventory_from_structures(
             source_url_by_path[item.citation_path] = item.source_url
             items.append(item)
             if limit is not None and len(items) >= limit:
-                return EcfrInventory(
-                    items=tuple(items),
-                    title_count=len(structures),
-                    part_count=part_count,
-                )
+                return inventory()
     if only_sections:
         items = _filter_ecfr_inventory_sections(items, only_sections)
         part_count = sum(
             1 for item in items if (item.metadata or {}).get("kind") == "part"
         )
-    return EcfrInventory(items=tuple(items), title_count=len(structures), part_count=part_count)
+    return inventory()
 
 
 def _filter_ecfr_inventory_sections(
@@ -3624,7 +3707,14 @@ def extract_ecfr(
         version=run_id,
     )
     coverage_path = store.coverage_path("us", DocumentClass.REGULATION, run_id)
-    store.write_json(coverage_path, coverage.to_mapping())
+    store.write_json(
+        coverage_path,
+        {
+            **coverage.to_mapping(),
+            "appendices_left_out": [entry.to_mapping() for entry in inventory.appendices_left_out],
+            "section_selectors": list(dict.fromkeys(only_sections)),
+        },
+    )
     return EcfrExtractReport(
         title_count=len(structures),
         part_count=inventory.part_count,
@@ -3636,6 +3726,7 @@ def extract_ecfr(
         source_paths=tuple(source_paths),
         title_error_count=len(title_errors),
         title_errors=tuple(title_errors),
+        appendices_left_out=inventory.appendices_left_out,
     )
 
 
