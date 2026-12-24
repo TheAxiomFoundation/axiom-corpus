@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162.json",
+      "sha256": "d38fe6dd0de6a3056e948cae1b309a3dfddbbd4dfa0f4fc884e1d6f4c06bb7e9"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162.json",
+      "sha256": "a43b29a8a1669da42d8c605acc8bd269154db966bc5d386a3fdb2803af994e49"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162.jsonl",
+      "sha256": "2c75512419fb2195990a22e5b2ad715fce4520f7e5be1aa97a0e78ef6f01180e"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162/2026-06-26-chip-title-xxi-title-42/uslm/usc42.xml",
+      "sha256": "6a1f3fe06255c21558d752a78e6d52fc99367e075e4964d99a4c44c9e303dca5"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162/2026-07-16-hr6644-dependencies-current-law-title-42/uslm/usc42.xml",
+      "sha256": "3441769bf661bf83381686cf7bc89fb17eb3138c34ae964816759a554ca88a36"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162/2026-07-16-hr6644-dependencies-current-law-title-42-1437c-1-title-42/uslm/usc42.xml",
+      "sha256": "4b9a00e12f18bc4b32c44a3e1cd5c0493da8cf0db0a0662a69fa91f5307a05af"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "de0121a806497dbdd2997b5a79f2ba3a1bb1b591",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_statute_scopes_without_119_162 --scope 2026-07-19-rulespec-title-42-consolidated"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 803,
+    "missing_count": 0,
+    "provision_count": 803,
+    "source_count": 803
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-24T03:02:57.423072+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Ze0IUWCTbSiUcPc3bq4b2ZL0G3MQRzc2vEaoEsKl/HoLf0WfM1Jr95rF/nDDanegyOJPjNyXOiVk5bswgwO2DA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-19-rulespec-title-42-consolidated-r2026-12-23-without-119-162"
+}
