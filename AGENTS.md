@@ -111,6 +111,9 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
     `env`, and a path written directly after a directory-prefixed
     placeholder. The check treats `<scratch>/...` as a placeholder directory
     and leaves web queries inside their arguments.
+  - It also refuses `/Users/<name>`, `/home/<name>` and `<drive>:\Users\<name>`
+    in any text outside a web address, but other machine paths, such as
+    `/tmp/out`, can still pass in the shapes listed above.
 - An ingest you were asked to do includes `corpus push` of its own new objects
   (Max, 2026-09-30). They are content-addressed and write-once under R2
   `objects/sha256/`: an upload never overwrites an object and publishes

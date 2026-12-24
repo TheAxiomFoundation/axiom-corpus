@@ -53,7 +53,7 @@ import re
 import subprocess
 from collections import Counter, defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -150,7 +150,8 @@ def _records(
 ) -> list[dict[str, Any]]:
     metadata = root.get("metadata") or {}
     records = documents._provision_records(
-        candidate.source,
+        # The locked rows keep the label they were stored with.
+        replace(candidate.source, language=root.get("language")),
         blocks=blocks,
         version=version,
         source_key=root["source_path"],
@@ -202,6 +203,7 @@ def measure_scope(
     replaced: dict[str, list[dict[str, Any]]] = {}
     manifests: Counter[str] = Counter()
     drift: list[str] = []
+    skipped: list[str] = []
     for source_path, rows in by_source.items():
         match = _OFFICIAL.match(source_path)
         roots = [
@@ -227,30 +229,38 @@ def measure_scope(
         content = (CORPUS / source_path).read_bytes()
         expected = _canonical(rows)
         reproduced: Candidate | None = None
+        after_rows: list[dict[str, Any]] = []
+        filter_ordinals: set[int] = set()
         for candidate in candidates:
+            # Every pass runs here, so a candidate that fails in any of them is skipped.
             try:
                 before = _extract(candidate, content, keep=True, declared=False)
-            except Exception:  # noqa: BLE001 - a manifest entry that no longer parses
+                if _canonical(_records(candidate, before, root, version=version)) != expected:
+                    continue
+                after = _extract(candidate, content, keep=False)
+                after_rows = _records(candidate, after, root, version=version)
+                filter_ordinals = {
+                    block.ordinal
+                    for block in _extract(candidate, content, keep=False, declared=False)
+                }
+            except Exception as error:  # noqa: BLE001 - a manifest entry that no longer parses
+                skipped.append(
+                    f"{candidate.manifest}: {candidate.source.source_id}: "
+                    f"{type(error).__name__}: {error}"
+                )
                 continue
-            if _canonical(_records(candidate, before, root, version=version)) == expected:
-                reproduced = candidate
-                break
+            reproduced = candidate
+            break
         if reproduced is None:
             status["drift"] += 1
             drift.append(source_path)
             continue
         status["reproduced"] += 1
         manifests[reproduced.manifest] += 1
-        after = _extract(reproduced, content, keep=False)
-        after_rows = _records(reproduced, after, root, version=version)
         replaced[source_path] = after_rows
         kept_paths = {row["citation_path"] for row in after_rows}
         filter_paths = kept_paths
         if any((reproduced.source.extraction or {}).get(key) for key in DECLARED):
-            filter_ordinals = {
-                block.ordinal
-                for block in _extract(reproduced, content, keep=False, declared=False)
-            }
             filter_paths = {
                 row["citation_path"]
                 for row in rows
@@ -315,6 +325,7 @@ def measure_scope(
         "sources": dict(status),
         "manifests": dict(manifests),
         "drift_sources": drift,
+        "skipped_candidates": skipped,
         "rows_before": len(locked),
         "rows_after": len(successor),
         "findings_before": dict(Counter(code for code, _ in before_findings)),

@@ -1,6 +1,7 @@
 documents:
   - source_id: be-spf-finances-cadastral-income-indexation-2026
     jurisdiction: be
+    language: fr
     document_class: guidance
     title: SPF Finances immovable income declaration, cadastral-income indexation coefficients
     source_url: https://fin.belgium.be/fr/particuliers/habitation/revenus-immobiliers/declarer/pas-occuper-louer
@@ -17,6 +18,7 @@ documents:
 
   - source_id: be-spf-finances-cadastral-income-indexation-previous-years
     jurisdiction: be
+    language: fr
     document_class: guidance
     title: SPF Finances previous-year tax amounts, cadastral-income coefficients
     source_url: https://fin.belgium.be/fr/montants-annees-precedentes

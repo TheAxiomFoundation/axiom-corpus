@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-de/regulation/2026-07-17-de-snap-rules-r2026-12-24-table-numbers.json",
+      "sha256": "524d8be728fa336ff12775e283afff437a2a2fec96b2b158534bdfe71f5d3c8c"
+    },
+    {
+      "path": "data/corpus/inventory/us-de/regulation/2026-07-17-de-snap-rules-r2026-12-24-table-numbers.json",
+      "sha256": "455cca7b63632f5939feed70c045577d794f2904c523e4a2d24f22dcd0425744"
+    },
+    {
+      "path": "data/corpus/provisions/us-de/regulation/2026-07-17-de-snap-rules-r2026-12-24-table-numbers.jsonl",
+      "sha256": "bfa73cd386eb849e8aef89d0b7986d0971bd9d0120b3c7777182c33d74baa47c"
+    },
+    {
+      "path": "data/corpus/sources/us-de/regulation/2026-07-17-de-snap-rules-r2026-12-24-table-numbers/official-documents/de-dhss-dss-9000-food-stamp-program.pdf",
+      "sha256": "0e45cd0cbf010ba459e061b5887c4411e12983153fb08f927d70fb430dede943"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0307e6229b595f6b76dfc9fe8f592c0a0bbf8b6e",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.table_number_successors --scope us-de/2026-07-17-de-snap-rules --output data/corpus"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 265,
+    "missing_count": 0,
+    "provision_count": 265,
+    "source_count": 265
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-24T16:44:03.583087+00:00",
+  "jurisdiction": "us-de",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "leYm/Dql7E5/Pe0QyV00yOOaAL4wJFst331tn8A0oCri1z0UFn0y/7ylGHU1vDzgPLZpbGjsVce8qKVzLRDLBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-07-17-de-snap-rules-r2026-12-24-table-numbers"
+}
