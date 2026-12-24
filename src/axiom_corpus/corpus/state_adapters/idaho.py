@@ -75,7 +75,14 @@ _PLAIN_STYLE_RE = re.compile(
 )
 # Parts of the page beside the law block that hold none of its text.
 _PAGE_FURNITURE = ("head", "header", "nav", "footer")
-_PAGE_FURNITURE_TEXTS = {"How current is this law?"}
+# Whole pieces of text that the official pages print beside the block.
+_PAGE_FURNITURE_TEXTS = {
+    "Search Idaho Statutes",
+    "Search Statutes",
+    "Search Constitution",
+    "pecnv.out",
+    "How current is this law?",
+}
 # A label, a "63-3025D." heading or "shall" outside the element that holds the law.
 _LAW_LIKE_RE = re.compile(
     r"^\((?:\d{1,2}|[a-z]{1,3})\)\s|\b\d{1,2}-\d{3,5}[a-z]{0,2}\s*\.(?:\s|$)|\bshall\b", re.I

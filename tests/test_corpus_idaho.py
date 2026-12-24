@@ -641,7 +641,7 @@ _MENU = "".join(
 def _site_page(menu_text="Session 2025-2026", beside="") -> str:
     """The law as an official page styles it, below menus and above a footer.
 
-    The paragraph markup and the menu texts are those of the retained §63-3022E
+    The paragraph markup and the menu and search texts are those of the retained §63-3022E
     page. The elements that hold the menus are made up.
     """
     rest = ["(2) It is refundable."]
@@ -654,13 +654,31 @@ def _site_page(menu_text="Session 2025-2026", beside="") -> str:
         ('style="font-family: Courier New;">Hist', 'style="font-size: 11pt; font-family: Courier New;">Hist'),
         ('class="f11s" style="font-size', 'style="font-size'),
         ("<html><body>", f"<html><head><title>Section 63-3029L</title></head><body><ul>{_MENU}</ul>"
-         f"<div>{menu_text}</div><div style='margin: 0'><script>x</script><!-- (2) y -->"),
+         f"<div>{menu_text}</div><div style='margin: 0'><script>x</script><!-- (2) y -->"
+         "<p>Search Idaho Statutes</p><a href='/s'>Search Statutes</a> <a href='/c'>"
+         "Search Constitution</a><p>pecnv.out</p>"),
         ("</body>", f"{beside}<p>How current is this law?</p></div><div>P.O. Box 83720, "
          "208-334-2475</div><ul><li>Section 63-3022D</li></ul></body>"),
     ):
         assert old in page
         page = page.replace(old, new)
     return page
+
+
+def test_unreviewed_pair_accepts_the_change_that_the_official_pages_print():
+    """The one change of the retained §§63-3022E and 63-3025D pages."""
+    law = "(4) A person has a developmental disability as defined in {}, Idaho Code."
+    page = _pair_page(
+        now_lines=[law.format('subsection (5) of section <a href="/x">66-402</a> ')],
+        later_lines=[law.format('section <a href="/x">66-402</a> (4)')],
+    )
+    versions = parse_idaho_section_versions(
+        page,
+        listing=replace(RENDITIONED_LISTING, section="63-3029L"),
+        source=SAMPLE_RECORDED,
+        expression_date="2026-09-14",
+    )
+    assert len(versions) == 2
 
 
 def test_unreviewed_page_splits_between_site_menus():
@@ -677,6 +695,7 @@ def test_unreviewed_page_splits_between_site_menus():
     "where",
     [
         {"beside": "<p>No credit is allowed to a nonresident.</p>"},
+        {"beside": "<p>Search Statutes is no credit.</p>"},
         {"menu_text": "(2) The credit expires after one year."},
         {"menu_text": "63-3029L. Child credit. (effective January 1, 2029) (1) None."},
         {"menu_text": "No credit shall be allowed."},
