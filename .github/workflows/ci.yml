@@ -451,6 +451,7 @@ jobs:
           names="$(sed -e 's#^manifests/releases/##' -e 's#\.json$##' <<<"$added" | xargs)"
           own="$(git diff --name-only HEAD^1 HEAD -- \
             .github/workflows/ci.yml '*release_consumer*.py')"
+          names="us-rulespec-2026-12-25-student-loans"  # TEMPORARY: proves the fetch, removed next
           echo "New releases: ${names:-none}"
           echo "names=$names" >> "$GITHUB_OUTPUT"
           # A change of the check itself runs its tests against the real encoder.
