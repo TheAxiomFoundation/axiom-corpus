@@ -1,6 +1,7 @@
 documents:
   - source_id: be-lgaf-1939-12-19-moniteur-fr
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Loi generale relative aux allocations familiales (LGAF) original publication
     source_url: https://www.ejustice.just.fgov.be/mopdf/1939/12/22_1.pdf
@@ -22,6 +23,7 @@ documents:
       source_note: French-language primary publication image identified through ELI NUMAC 1939121901; published in the Moniteur belge / Belgisch Staatsblad on 22 December 1939 at page 8702. The scanned PDF has no extractable OCR text in this corpus run, so the Justel record is retained as the machine-readable consolidated locator.
   - source_id: be-lgaf-1939-12-19-justel-current-amount-articles
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Loi generale relative aux allocations familiales (LGAF) current consolidated amount articles
     source_url: https://www.ejustice.just.fgov.be/eli/loi/1939/12/19/1939121901/justel

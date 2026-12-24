@@ -640,6 +640,12 @@ STATES: dict[str, dict[str, Any]] = {
         "version": TERRITORY_FORMS_VERSION,
         "source_as_of": TERRITORY_SOURCE_AS_OF,
         "source_family": "territory-resident-individual-income-tax-forms-ty2025",
+        "languages": {
+            "formulario-482": "es",
+            "formulario-482-instrucciones": "es",
+            "form-482-0": "en",
+            "form-482-0-instructions": "en",
+        },
         "index_url": "https://hacienda.pr.gov/documentos/2025-planilla-de-contribucion-sobre-ingresos-de-individuos-para-propositos-informativos-no-utilice-para-rendir-individual-income-tax-return-information-purposes",
         "index_document_count": 6,
         "index_families": [
@@ -886,6 +892,7 @@ def _state_document(
     doc = {
         "source_id": f"{jurisdiction}-{state['agency']}-{spec['id']}-ty{TAX_YEAR}",
         "jurisdiction": jurisdiction,
+        **({"language": state["languages"][spec["id"]]} if "languages" in state else {}),
         "document_class": document_class,
         "title": spec["title"],
         "source_url": landing or spec["url"],

@@ -19,7 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections.abc import Iterable, Iterator, Mapping, Sequence
-from contextlib import closing, suppress
+from contextlib import closing, contextmanager, suppress
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -1192,8 +1192,24 @@ ACTIVATE_RELEASE_QUERY = (
     "SELECT corpus.activate_corpus_release("
     "corpus.load_release_activation_upload("
     "{upload_id}, {release}, {content_sha256}, {object_sha256}"
-    ")) AS result"
+    "), {expected_predecessors}) AS result"
 )
+_MISSING_ACTIVATION_FUNCTION = "activate_corpus_release(jsonb, jsonb) does not exist"
+
+
+@contextmanager
+def _explain_missing_activation_function() -> Iterator[None]:
+    """Say what to do when the database lacks the function that checks predecessors."""
+    try:
+        yield
+    except Exception as exc:
+        if _MISSING_ACTIVATION_FUNCTION not in str(exc):
+            raise
+        raise RuntimeError(
+            "nothing was activated: this database cannot check expected predecessors yet; "
+            "run scripts/apply_release_activation_upload_migration.py, or apply "
+            "supabase/migrations/20261224010000_activation_expected_predecessors.sql"
+        ) from exc
 
 
 def sql_text_literal(value: object) -> str:
@@ -1430,6 +1446,7 @@ def activate_corpus_release_direct(
     database_url: str,
     public_key: str,
     expected_project_ref: str,
+    expected_predecessors: Sequence[Mapping[str, object]],
 ) -> dict[str, object]:
     """``activate_corpus_release`` over a direct database connection.
 
@@ -1448,16 +1465,21 @@ def activate_corpus_release_direct(
             connection, release_object
         )
         try:
-            with connection.cursor() as cursor:
+            with _explain_missing_activation_function(), connection.cursor() as cursor:
                 cursor.execute(
                     ACTIVATE_RELEASE_QUERY.format(
-                        upload_id="%s", release="%s", content_sha256="%s", object_sha256="%s"
+                        upload_id="%s",
+                        release="%s",
+                        content_sha256="%s",
+                        object_sha256="%s",
+                        expected_predecessors="%s::jsonb",
                     ),
                     (
                         upload_id,
                         str(release_object["release"]),
                         str(release_object["content_sha256"]),
                         object_sha256,
+                        json.dumps(expected_predecessors),
                     ),
                 )
                 row = cursor.fetchone()
@@ -1486,6 +1508,7 @@ def activate_corpus_release(
     *,
     access_token: str,
     public_key: str,
+    expected_predecessors: Sequence[Mapping[str, object]],
     supabase_url: str = DEFAULT_AXIOM_SUPABASE_URL,
     expected_project_ref: str | None = None,
 ) -> dict[str, object]:
@@ -1501,6 +1524,10 @@ def activate_corpus_release(
     jurisdiction the release does not carry. The returned mapping's ``scopes``
     field lists which pairs were ``activated`` (with the release each displaced)
     versus ``reaffirmed`` (already serving this exact release).
+
+    ``expected_predecessors`` names, for every pair of the release, the release
+    the gate's preview read there (null when none). The database compares them
+    under its activation lock and moves nothing if a pair to be moved differs.
 
     ``expected_project_ref`` guards against activating in the wrong Supabase
     project: when set, the ref derived from ``supabase_url`` must match it.
@@ -1519,21 +1546,21 @@ def activate_corpus_release(
         access_token=access_token,
     )
     try:
-        rows = _management_api_post_json_with_curl(
-            endpoint,
-            payload={
-                "query": unbounded_statement(
-                    ACTIVATE_RELEASE_QUERY,
-                    upload_id=sql_text_literal(upload_id),
-                    release=sql_text_literal(str(release_object["release"])),
-                    content_sha256=sql_text_literal(str(release_object["content_sha256"])),
-                    object_sha256=sql_text_literal(object_sha256),
-                ),
-                "read_only": False,
-            },
-            access_token=access_token,
-            timeout=1800,
+        query = unbounded_statement(
+            ACTIVATE_RELEASE_QUERY,
+            upload_id=sql_text_literal(upload_id),
+            release=sql_text_literal(str(release_object["release"])),
+            content_sha256=sql_text_literal(str(release_object["content_sha256"])),
+            object_sha256=sql_text_literal(object_sha256),
+            expected_predecessors=sql_jsonb_literal(json.dumps(expected_predecessors)),
         )
+        with _explain_missing_activation_function():
+            rows = _management_api_post_json_with_curl(
+                endpoint,
+                payload={"query": query, "read_only": False},
+                access_token=access_token,
+                timeout=1800,
+            )
         if (
             not isinstance(rows, list)
             or len(rows) != 1
