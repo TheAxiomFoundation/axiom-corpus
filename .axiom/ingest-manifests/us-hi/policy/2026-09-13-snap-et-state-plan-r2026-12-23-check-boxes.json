@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-hi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "e5ebf1f1fb3c8fbc1646b70de42525b7c7c39d51c84b61dc2419f01023cce277"
+    },
+    {
+      "path": "data/corpus/inventory/us-hi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "a37a88f395df1c368a098e40487e94efd5e917d182d0483003df556dab4b02f0"
+    },
+    {
+      "path": "data/corpus/provisions/us-hi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "9cfaf7d92d0a4bfe9bd095b4fe5b5232aafa8a713c871d1aac319c25c768dce9"
+    },
+    {
+      "path": "data/corpus/sources/us-hi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/hi-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "555ca09f5571554783617e13daa9332e31287cb62dbec40234d0d7a8140fad42"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "1ac4eabbd298947449c21a5118cb10e96429d4db",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-hi"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 87,
+    "missing_count": 0,
+    "provision_count": 87,
+    "source_count": 87
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:17:45.395963+00:00",
+  "jurisdiction": "us-hi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "7cdIsgcHX4ub9G4EEXqDUDdpbx+lZw5HrDFiKV16Vw/R0GKcrqOIg1WqE8WSKwcmJdWHgj6dHzhumpGL4geOCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
