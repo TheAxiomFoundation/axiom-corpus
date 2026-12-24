@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters.south_carolina import _service_notice
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -43,6 +44,10 @@ _DOC_TOKEN_RE = re.compile(r"\b\d{9}[AFHK][A-Za-z0-9.\-]*\b(?!\.\s)")
 _HREF_RE = re.compile(r"""href\s*=\s*["'](?P<href>[^"']+)["']""", re.IGNORECASE)
 _ILCS_CITATION_RE = re.compile(
     r"\((?P<chapter>\d+)\s+ILCS\s+(?P<act>\d+)\s*/\s*(?P<section>[^)]+)\)"
+)
+_PAGE_CITATION_RE = re.compile(r"^" + _ILCS_CITATION_RE.pattern, re.M)
+_PAGE_SECTION_RE = re.compile(
+    r"^(?:Sec\.|Section)\s+(\d[\w-]*(?:\.[\w-]+)*)\.?(?=\s|$)", re.I | re.M
 )
 _SECTION_HEADING_RE = re.compile(r"^(?:Sec\.|Section)\s+", re.IGNORECASE)
 
@@ -188,18 +193,42 @@ def parse_illinois_ilcs_section(
     document: IllinoisIlcsDocumentName,
 ) -> IllinoisIlcsSection:
     """Extract the canonical citation, heading, body, and references from an ILCS section page."""
-    text = _html_text(html)
-    citation_match = _ILCS_CITATION_RE.search(text)
-    if citation_match:
-        chapter = citation_match.group("chapter")
-        act = citation_match.group("act")
-        section = citation_match.group("section").strip()
-        citation = f"{chapter} ILCS {act}/{section}"
-    elif document.citation:
-        section = document.section or ""
-        citation = document.citation
-    else:
+    soup = BeautifulSoup(html, "html.parser")
+    text = _html_text(soup)
+    section = document.section
+    citation = document.citation
+    if not section or not citation:
         raise ValueError(f"ILCS section page has no citation: {document.stem}")
+
+    if soup.title:
+        title = " ".join(soup.title.get_text().split())
+        if re.fullmatch(r"\d+ ILCS \d+/\S+", title) and title.casefold() != citation.casefold():
+            raise ValueError(f"ILCS title names {title}, expected {citation}")
+
+    # Only a printed heading can stand in for the citation. A reference in
+    # the law below that heading can name a different section.
+    printed = _PAGE_CITATION_RE.search(text)
+    label = _PAGE_SECTION_RE.search(text)
+    if printed and (not label or printed.start() < label.start()):
+        actual = f"{printed['chapter']} ILCS {printed['act']}/{printed['section'].strip()}"
+        if actual.casefold() != citation.casefold():
+            raise ValueError(f"ILCS page names {actual}, expected {citation}")
+        section = printed["section"].strip()
+        citation = actual
+        content = text[printed.end():].strip()
+        content = re.sub(r"^\(from\s+[^)]*\)\s*", "", content, flags=re.I)
+        label = _PAGE_SECTION_RE.match(content)
+    elif label:
+        content = text
+    else:
+        raise ValueError(f"ILCS page names no section: {document.stem}")
+    if label:
+        if label[1].casefold() != section.casefold():
+            raise ValueError(f"ILCS page names section {label[1]}, expected {section}")
+        content = content[label.end():].strip()
+    content = re.split(r"\(Source:", content, maxsplit=1, flags=re.I)[0].strip()
+    if not content or _service_notice(" ".join(content.split())):
+        raise ValueError(f"ILCS section {citation} has no law text")
 
     heading = _section_heading(text, section)
     references = tuple(
@@ -272,6 +301,7 @@ def extract_illinois_ilcs(
         )
 
     items: list[SourceInventoryItem] = []
+    rejected: dict[str, SourceInventoryItem] = {}
     records: list[ProvisionRecord] = []
     source_paths: list[Path] = []
     seen: set[str] = set()
@@ -382,6 +412,21 @@ def extract_illinois_ilcs(
         except ValueError as exc:
             skipped_source_count += 1
             errors.append(f"{relative_name}: {exc}")
+            if document.section:
+                rejected[document.citation_path] = _inventory_item(
+                    citation_path=document.citation_path,
+                    source_url=source_url,
+                    source_path=source_key,
+                    sha256=sha256,
+                    metadata={
+                        "kind": "section",
+                        "chapter": str(document.chapter_int),
+                        "act": str(document.act_int),
+                        "section": document.section,
+                        "parent_citation_path": act_path,
+                        "source_id": document.stem,
+                    },
+                )
             continue
         if section.citation_path in seen:
             continue
@@ -433,6 +478,12 @@ def extract_illinois_ilcs(
         )
         if remaining is not None:
             remaining -= 1
+
+    # A usable copy takes precedence, then a saved page, then a listing.
+    for path, item in rejected.items():
+        if path not in seen:
+            items.append(item)
+            seen.add(path)
 
     # A section document the remote run could not fetch stays in the
     # inventory, sourced from the listing that named it, so coverage reports
@@ -905,8 +956,7 @@ def _fetch_remote_section_sequence(
     )
 
 
-def _html_text(html: str | bytes) -> str:
-    soup = BeautifulSoup(html, "html.parser")
+def _html_text(soup: BeautifulSoup) -> str:
     for tag in soup(["script", "style"]):
         tag.decompose()
     lines = [
@@ -931,7 +981,7 @@ def _section_heading(text: str, section: str) -> str | None:
 
 
 def _act_title(data: bytes) -> str | None:
-    text = _html_text(data)
+    text = _html_text(BeautifulSoup(data, "html.parser"))
     for line in text.splitlines():
         if line.endswith("Act.") or line.endswith("Act"):
             return line

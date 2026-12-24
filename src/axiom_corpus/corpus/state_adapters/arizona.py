@@ -22,6 +22,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.state_adapters import SectionAttempts
+from axiom_corpus.corpus.state_adapters.south_carolina import _service_notice
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -154,6 +155,7 @@ class ArizonaParsedSection:
     heading: str
     body: str | None
     references_to: tuple[str, ...]
+    section: str
     status: str | None = None
 
 
@@ -757,27 +759,37 @@ def parse_arizona_section(html: str | bytes, *, fallback_heading: str | None = N
     """Parse one official printable Arizona section HTML document."""
     soup = BeautifulSoup(_decode(html), "lxml")
     title_text = _clean_text(soup.find("title") or "")
-    title_heading = ""
-    if " - " in title_text:
-        title_heading = title_text.split(" - ", 1)[1]
+    title_number, _, title_heading = title_text.partition(" - ")
+    number = title_number if _PAGE_NUMBER_RE.fullmatch(title_number) else ""
     body = soup.find("body")
     paragraphs = body.find_all("p", recursive=False) if isinstance(body, Tag) else soup.find_all("p")
-    heading = fallback_heading or title_heading
+    heading = title_heading
     body_parts: list[str] = []
     for index, paragraph in enumerate(paragraphs):
         text = _clean_text(paragraph)
         if not text:
             continue
-        if index == 0 and _SECTION_RE.match(text.split(".", 1)[0].strip()):
+        marker = _PAGE_NUMBER_RE.match(text)
+        if index == 0 and marker:
+            if number and number.casefold() != marker[0].casefold():
+                raise ValueError(f"Arizona title names {number}, heading names {marker[0]}")
+            number = marker[0]
             heading_node = paragraph.find("u")
             if isinstance(heading_node, Tag):
                 heading = _clean_text(heading_node)
+            else:
+                heading = text[marker.end():].lstrip(". ") or heading
             continue
         body_parts.append(text)
     body_text = _normalize_body("\n\n".join(body_parts))
-    status = "repealed" if _is_repealed(heading, body_text) else None
+    if not number:
+        raise ValueError("Arizona page has no section number")
+    status = _section_status(heading, body_text)
+    if not status and (not body_text or _service_notice(" ".join(body_parts))):
+        raise ValueError(f"Arizona section {number} has no law text")
     return ArizonaParsedSection(
-        heading=_strip_terminal_period(heading),
+        section=number,
+        heading=_strip_terminal_period(heading or fallback_heading or ""),
         body=body_text,
         references_to=tuple(_extract_references(_decode(html))),
         status=status,
@@ -822,7 +834,11 @@ def _fetch_arizona_section_result(
         return _ArizonaSectionFetchResult(target=section, error=exc)
     try:
         parsed = parse_arizona_section(source.data, fallback_heading=section.heading)
+        if parsed.section.casefold() != section.section.casefold():
+            raise ValueError(f"Arizona page names {parsed.section}, expected {section.section}")
     except Exception as exc:  # noqa: BLE001
+        if fetcher.source_dir is None and fetcher.download_dir is not None:
+            (fetcher.download_dir / source.relative_path).unlink(missing_ok=True)
         return _ArizonaSectionFetchResult(target=section, source=source, error=exc)
     return _ArizonaSectionFetchResult(target=section, source=source, parsed=parsed)
 
@@ -1084,9 +1100,24 @@ def _date_text(value: date | str | None, fallback: str) -> str:
     return str(value)
 
 
-def _is_repealed(heading: str, body: str | None) -> bool:
-    text = f"{heading}\n{body or ''}"
-    return bool(re.search(r"\b(repealed|renumbered)\b", text, re.I))
+# The printable heading may have a space between the colored number and its period.
+_PAGE_NUMBER_RE = re.compile(r"\d+-\d[A-Z0-9]*(?:\.\d[A-Z0-9]*)*(?=\s*\.(?!\w)|$)", re.I)
+_STATUS_LABEL_RE = re.compile(r"(?:^|[;(\[])\s*(repealed|renumbered)\s*[\]).]*$", re.I)
+_STATUS_NOTICE_RE = re.compile(
+    r"\W*(?:section\s+)?(repealed|renumbered)\b"
+    r"(?:\W|\b(?:as|by|to|effective|laws|ch|chapter|section|sec|[0-9]\w*)\b)*",
+    re.I,
+)
+
+
+def _section_status(heading: str, body: str | None) -> str | None:
+    """A reference to a former section in the law is not a status label."""
+    notice = (
+        _STATUS_LABEL_RE.search(heading)
+        or _STATUS_NOTICE_RE.fullmatch(heading)
+        or _STATUS_NOTICE_RE.fullmatch(body or "")
+    )
+    return notice[1].lower() if notice else None
 
 
 def _extract_references(html: str) -> list[str]:
