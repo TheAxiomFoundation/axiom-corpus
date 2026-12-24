@@ -42,14 +42,14 @@ the text of the 273.4 row and nothing else (a test checks that).
 
 So `us/regulations/7-cfr/273/4.yaml`, whose attestation is for the older text, can't be carried over
 the change and needs a replacement. Five more files import that module and depend on the names it
-exports, `us/policies/usda/snap/state-plan-composition.yaml` among them.
+exports, `us/policies/usda/snap/state-plan-composition.yaml` among them, and ten files named
+`programs/us-*/snap/fy-2026.yaml` list it.
 
-A pin has two conditions:
+rulespec-us can pin a release with this scope when both are true:
 
-1. axiom-encode accepts the field for this section. A row with the field no longer has a start on its
-   capture day, whether or not the field is accepted, so a pin before that leaves every row of 273.4
-   without the start it has now. TheAxiomFoundation/axiom-encode#2966 at 2413f8f1 accepts none of the
-   73 rows (see the limits).
+1. Its axiom-encode has TheAxiomFoundation/axiom-encode#2966 at ae29b311f or later. Before that head
+   the footnotes of 273.4 keep every row from its proved date, and a row with the field has no start
+   on its capture day either. In the scope without the field, 52 of the 73 rows have that start.
 2. The replacement of the module is ready, in the order that axiom-encode's re-pin allowance asks
    for: the allowance, the pin, then the replacement.
 
@@ -58,7 +58,6 @@ A pin has two conditions:
 - The field proves that the text stood. It is not an effective date and not proof that the rule was
   the law. Section 10108 of Public Law 119-21 changed who is eligible on 2025-07-04, and eCFR shows no
   change to 273.4 since. For months from July 2025, 7 U.S.C. 2015(f) can override this text.
-- axiom-encode#2966 ignores the field of a paragraph that prints a date, or that stands under text
-  that prints one. At 2413f8f1 it counts the section's three footnotes as such text, and each names a
-  guidance of November 17, 1997. Eleven of the 57 paragraphs without a paragraph below them print a
-  date themselves.
+- Of the 57 paragraphs without a paragraph below them, axiom-encode#2966 at ae29b311f gives 41 their
+  proved date and 7 the capture day. Nine have no start, with or without the field. The field proves
+  nothing for a paragraph that prints a date, or for one that stands under text that prints one.
