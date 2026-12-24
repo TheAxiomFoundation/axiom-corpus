@@ -161,7 +161,7 @@ def test_arizona_discards_bad_download_only(tmp_path, supplied):
         ("Credits", "This section was repealed by L90, Ch. 5, § 2.", "repealed"),
         ("Repealed by Laws 1990, ch. 5", "", "repealed"),
         ("Credits", "This section is repealed from and after June 30, 2030.", None),
-        ("Credits", "This section is repealed effective January 1, 2030.", None),
+        ("Credits", "This section is repealed effective January 1, 2030.", "repealed"),
         ("Repealed effective 1/1/2030", "A credit is allowed.", None),
         ("Credits (Repealed effective January 1, 2030)", "A credit is allowed.", None),
         ("Repealed on July 1, 2030", "A credit applies.", None),
@@ -175,6 +175,8 @@ def test_arizona_discards_bad_download_only(tmp_path, supplied):
         ("Credits", "Repealed by its own terms.", "repealed"),
         ("Credits", "Reserved for future use.", "reserved"),
         ("Reserved", "", "reserved"),
+        ("Credits", "Repealed by L21, Ch. 411, sec. 4(b).", "repealed"),
+        ("Credits", "Repealed by Laws 2021, 1st S.S., ch. 4, sec. 2.", "repealed"),
     ],
 )
 def test_arizona_own_status(heading, body, status):
@@ -182,6 +184,15 @@ def test_arizona_own_status(heading, body, status):
     parsed = arizona.parse_arizona_section(html)
     assert parsed.status == status
     assert parsed.section == "43-204"
+
+
+@pytest.mark.parametrize(
+    "heading",
+    ("Repealed July 1, 2099", "Repealed effective July 1, 2099", "Credits (b) (repealed)"),
+)
+def test_arizona_label_that_does_not_prove_a_repeal(heading):
+    with pytest.raises(ValueError, match="no law text"):
+        arizona.parse_arizona_section(f"<p>43-204. <u>{heading}</u></p>")
 
 
 SCHEDULED = "<p>(Section scheduled to be repealed on January 1, 2030)</p>"

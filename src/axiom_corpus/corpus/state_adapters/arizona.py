@@ -23,6 +23,7 @@ from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.state_adapters import SectionAttempts
 from axiom_corpus.corpus.state_adapters._printed_page import PLAIN, is_service_notice
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -790,7 +791,7 @@ def parse_arizona_section(html: str | bytes, *, fallback_heading: str | None = N
         raise ValueError("Arizona page has no section number")
     body_text = _normalize_body("\n\n".join(body_parts))
     law = "\n\n".join(law_parts)
-    status = _section_status(heading, law)
+    status = section_label(heading, law, "repealed", "renumbered", "reserved")
     if not status and (not law or is_service_notice(law)):
         raise ValueError(f"Arizona section {number} has no law text")
     return ArizonaParsedSection(
@@ -1124,22 +1125,6 @@ _CITATION = (
 )
 # "(Rpld. 1/1/44)" and "(Caution: 1998 Prop. 105 applies)" stand above law in force.
 _NOTE_RE = re.compile(rf"{_CITATION}|\((?:rpld|caution|eff|cond\w*)\b[^()]*\)", re.I)
-_STATUS = r"(repealed|renumbered|reserved)"
-_STATUS_LABEL_RE = re.compile(rf"(?:^|[;(\[])\s*{_STATUS}\s*[\]).]*$", re.I)
-_STATUS_NOTICE_RE = re.compile(
-    r"\W*(?:(?:this\s+)?section\s+)?(?:(?:was|has\s+been)\s+)?(?:transferred\s+and\s+)?"
-    rf"{_STATUS}\b(?:\s+for\s+future\s+use\b)?{_CITATION}",
-    re.I,
-)
-
-
-def _section_status(heading: str, law: str) -> str | None:
-    """A notice counts when it is all the page prints. Above law, a label can be a later repeal."""
-    if law:
-        notice = _STATUS_NOTICE_RE.fullmatch(law)
-    else:
-        notice = _STATUS_LABEL_RE.search(heading) or _STATUS_NOTICE_RE.fullmatch(heading)
-    return notice[1].lower() if notice else None
 
 
 def _extract_references(html: str) -> list[str]:
