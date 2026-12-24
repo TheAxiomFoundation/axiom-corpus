@@ -54,12 +54,7 @@ def test_a_label_in_parentheses_stays_with_its_text(own_lines: bool) -> None:
         "<label-para><label>(i)</label><para><text>it is late.</text></para></label-para>"
         "</para></label-para></para>"
     )
-    lines = _lines(xml, own_lines=own_lines)
-    assert lines == (
-        ["if—", "(a) it is due; and", "(i) it is late."]
-        if own_lines
-        else ["if—", "(a) it is due; and (i) it is late."]
-    )
+    assert _lines(xml, own_lines=own_lines) == ["if—", "(a) it is due; and", "(i) it is late."]
 
 
 def test_only_blanks_differ_and_a_row_of_a_table_ends_its_line() -> None:
