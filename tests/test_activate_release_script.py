@@ -209,11 +209,13 @@ def test_activation_refuses_a_linked_record(activation, tmp_path, link):
     assert activation.calls == []
 
 
-@pytest.mark.parametrize("text", ["{", "[]"])
-def test_an_unreadable_record_is_refused(activation, tmp_path, text):
+@pytest.mark.parametrize(
+    ("text", "reason"), [("{", "cannot read"), ("[]", "for another activation")]
+)
+def test_an_unreadable_record_is_refused(activation, tmp_path, text, reason):
     record = tmp_path / "record.json"
     record.write_text(text)
-    with pytest.raises(SystemExit, match="refusing to activate"):
+    with pytest.raises(SystemExit, match=f"refusing to activate: .*{reason}"):
         activation("--expected-predecessors", str(record))
     assert activation.calls == []
 
