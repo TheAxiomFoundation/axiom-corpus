@@ -127,6 +127,28 @@ def _write(repo: Path, base: Path, **overrides: Any) -> Any:
     return write_metadata_successor(**{**arguments, **overrides})
 
 
+@pytest.mark.parametrize("in_rows", [False, True])
+def test_the_lineage_is_in_the_coverage_report_or_in_the_rows(
+    tmp_path: Path, in_rows: bool
+) -> None:
+    rows = _rows()
+    base = _write_locked_scope(tmp_path, rows)
+    _write(tmp_path, base, lineage_in_rows=in_rows)
+    row = {"successor_of_version": OLD, "successor_of_source_path": rows[0]["source_path"]}
+    for load in (_load_rows, _load_items):
+        old, new = load(base, SCOPE, OLD), load(base, SCOPE, NEW)
+        assert any(_lineage(before) for before in old)
+        for before, after in zip(old, new, strict=True):
+            assert _lineage(after) == (row if in_rows else _lineage(before))
+    coverage = json.loads((base / f"coverage/{SCOPE}/{NEW}.json").read_text())
+    assert coverage.get("successor_of_version") == (None if in_rows else OLD)
+
+
+def _lineage(row: dict[str, Any]) -> dict[str, Any]:
+    metadata = row.get("metadata") or {}
+    return {key: value for key, value in metadata.items() if key.startswith("successor_of_")}
+
+
 def _load_rows(base: Path, scope: str, version: str) -> list[dict[str, Any]]:
     text = (base / f"provisions/{scope}/{version}.jsonl").read_text(encoding="utf-8")
     return [json.loads(line) for line in text.splitlines()]
@@ -142,35 +164,32 @@ def test_only_metadata_version_and_version_bearing_fields_change(tmp_path: Path)
     report = _write(tmp_path, base)
 
     new_source = f"sources/{SCOPE}/{NEW}/official/letter.pdf"
-    lineage = {
-        "fact": True,
-        "successor_of_version": OLD,
-        "successor_of_source_path": rows[0]["source_path"],
-    }
     root_metadata = {
         "title": "Letter",
         "metadata_source_path": new_source,
         "components": [{"source_path": new_source}],
         "elsewhere_source_path": f"sources/{SCOPE}/{OLD}-other/letter.pdf",
         "migration_provenance": {"from": rows[0]["source_path"]},
-        **lineage,
+        "successor_of_version": "2025-01-01-older",
+        "successor_of_citation_path": "us/policy/agency",
+        "fact": True,
     }
     new_root_id = deterministic_provision_id(DOCUMENT, NEW)
     mapped = {"source_path": new_source, "version": NEW}
     assert _load_rows(base, SCOPE, NEW) == [
         {**rows[0], **mapped, "id": new_root_id, "metadata": root_metadata},
-        {**rows[1], **mapped, "parent_id": new_root_id, "metadata": lineage},
+        {**rows[1], **mapped, "parent_id": new_root_id, "metadata": {"fact": True}},
     ]
     assert [item["metadata"] for item in _load_items(base, SCOPE, NEW)] == [
         root_metadata,
-        lineage,
+        {"fact": True},
     ]
     inventory = json.loads((base / f"inventory/{SCOPE}/{NEW}.json").read_text())
     assert inventory["version"] == NEW
     assert {item["source_path"] for item in _load_items(base, SCOPE, NEW)} == {new_source}
     assert (base / new_source).read_bytes() == b"%PDF source bytes"
     coverage = json.loads((base / f"coverage/{SCOPE}/{NEW}.json").read_text())
-    assert coverage == {"complete": True, "version": NEW}
+    assert coverage == {"complete": True, "version": NEW, "successor_of_version": OLD}
     assert (report.row_count, report.revised_row_count, report.source_file_count) == (2, 2, 1)
 
     def selector(version: str) -> ReleaseManifest:

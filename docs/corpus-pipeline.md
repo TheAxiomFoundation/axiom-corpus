@@ -288,6 +288,12 @@ file's own creation date (`dcterms:created`). `metadata.enacted_date` is the day
 a public law was enacted, for rows read from the law itself. Never put one in the
 other's key.
 
+`metadata.manual_effective_date` and `metadata.manual_revision_date` are the dates a
+manual page states for itself, for example in its footer. They belong on every row
+of the page, not only on the block that prints them. They are the start of the page's
+latest change, so a block can be older; a date that a block prints for itself comes
+first.
+
 `--source-zip` takes the publisher's single-member release-point zip
 (`xml_usc42@119-103.zip`) instead of `--source-xml`. The zip is then retained
 byte-for-byte as the inventoried source under `sources/us/statute/{run_id}/olrc/`
@@ -568,8 +574,10 @@ new metadata. `scripts/repro/us_pl_119_21_1396a_xx_enacted_date.py` is an exampl
 - Fields that name the version are mapped: `version`, `source_path`, ids that
   hold the version, the inventory's own `version`, and metadata values that are
   paths of the scope's own source files. `migration_provenance` keeps its paths.
-- Each row gets `successor_of_version` and `successor_of_source_path`. The
-  predecessor's own `successor_of_*` keys are dropped.
+- The coverage report names the predecessor in `successor_of_version`. Rows get no
+  lineage key: the signed units of an encoded rule compare row metadata, so a new key
+  would refuse each of them. A key that the predecessor's row has stays as it is.
+  `lineage_in_rows=True` rebuilds scopes that were locked with the keys in each row.
 - The function runs for the provision row and for the inventory item. The build
   fails if a key it changes ends with different values in the two. The report
   counts items and rows that have no partner to compare with.
