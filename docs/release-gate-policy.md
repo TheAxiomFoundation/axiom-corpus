@@ -912,9 +912,10 @@ What the job doesn't do:
   again before the pin moves.
 - A citation that doesn't resolve with the pinned release, and a quote that isn't printed there, is
   counted and not judged.
-- It isn't axiom-encode's validation. A module without a finding isn't proved valid, a waiver's new
-  fingerprint has to come from a validation run, and the rules for carrying a module's attestation
-  to a new release aren't checked.
+- It isn't axiom-encode's validation. A module without a finding isn't proved valid: a quote that
+  moves from (a) to (b) of the cited section is only `text_changed`, and axiom-encode also checks
+  the subsection. A waiver's new fingerprint has to come from a validation run, and the rules for
+  carrying a module's attestation to a new release aren't checked.
 - It covers rulespec-us only.
 
 ## Recovery reconciliation
