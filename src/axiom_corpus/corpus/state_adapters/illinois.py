@@ -83,13 +83,13 @@ _FEDERAL_RE = re.compile(r"\b(?:U\. ?S\. ?C|C\. ?F\. ?R)\b")
 _SENTENCE = """
 abolishes accrue accrues adopts affects agree agrees all allows amends any applies apply are
 authorize authorizes be become becomes been begins belong belongs blank can commit commits consent
-consents constitute constitutes continue continues controls create creates declares do does each
-entitles establishes every exceeds excludes exist exists expired expires extends finds follow
-follows govern governs grants had has have if ilcs impairs includes is it limits made makes may
-means modifies must no nothing omitted pays permits pertains prevails prohibit prohibits provide
-provides reduces relates remain remains renumbered repealed repeals require requires reserved shall
-such supersede supersedes supplements survive survives take takes terminates that these this vest
-vests violates waive waives was were when which who will
+consents constitute constitutes continue continues create creates declares do does each entitles
+establishes every exceeds excludes exist exists expired expires extends finds follow follows govern
+governs had has have if ilcs impairs includes is it made makes may means modifies must no nothing
+omitted pays pertains prevails prohibit prohibits provide provides reduces relates remain remains
+renumbered repealed repeals require requires reserved shall such supersede supersedes supplements
+survive survives take takes terminates that these this vest vests violates waive waives was were
+when which who will
 """
 _SENTENCE_WORDS = frozenset(_SENTENCE.split())
 _SECTION_HEADING_RE = re.compile(r"^(?:Sec\.|Section)\s+", re.IGNORECASE)
@@ -356,20 +356,15 @@ def _notes_end(plain: str, start: int) -> int:
 
 def _has_no_law(law: str) -> bool:
     """Whether a caption, an outage notice or both are all that stands below the number."""
-    if _is_caption(law) or is_service_notice(law):
+    words = re.findall(r"\w+", law.casefold())
+    if is_service_notice(law) or (len(words) <= 12 and _SENTENCE_WORDS.isdisjoint(words)):
         return True
     for end in re.finditer(r"\.\s|\n", law):
-        if not _is_caption(law[: end.end()]):
+        if not _SENTENCE_WORDS.isdisjoint(re.findall(r"\w+", law[: end.end()].casefold())):
             break
         if is_service_notice(law[end.end() :]):
             return True
     return False
-
-
-def _is_caption(law: str) -> bool:
-    """Whether the text is empty or no more than a caption such as "Definitions."."""
-    words = re.findall(r"\w+", law.casefold())
-    return len(words) <= 8 and _SENTENCE_WORDS.isdisjoint(words)
 
 
 def extract_illinois_ilcs(

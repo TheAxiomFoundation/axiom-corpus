@@ -55,7 +55,12 @@ def test_notice_is_no_law(text):
     for heading in ("Credits", "Repealed", "Renumbered"):
         with pytest.raises(ValueError, match="no law text"):
             _arizona(f"<p>{text}</p>", heading)
-    for caption in ("", "Definitions.", "Short title; citation</p><p>"):
+    for caption in (
+        "",
+        "Definitions.",
+        "Short title; citation</p><p>",
+        "Tax credits; " * 9 + "forms.",
+    ):
         with pytest.raises(ValueError, match="no law text"):
             _illinois(f"<p>(5 ILCS 70/2)</p><p>Sec. 2. {caption} {text}</p>")
 
@@ -219,6 +224,7 @@ TWO_LAWS = (
             )
         ),
         "<p>(5 ILCS 70/2)</p><p>Sec. 2. Definitions.</p><p>(Source: P.A. 99-1.)</p>",
+        "<p>(5 ILCS 70/2)</p><p>Sec. 2. Presumption for unlicensed distributors, remote retail sellers, or persons.</p>",
         "<p>(5 ILCS 70/2)</p><p>This Act applies.</p><p>Sec. 2.</p>",
         "<p>(5 ILCS 70/2)</p><p>Other Act</p><p>Sec. 20. Other law applies.</p>",
         "<p>(5 ILCS 70/2)</p><p>Sec. 20: Other law applies.</p>",
@@ -390,7 +396,7 @@ def test_illinois_saved_page_and_failed_copy_are_one_gap(tmp_path, monkeypatch):
         "Article I.<br>Section 1. The states agree.",
         "The Act (5 ILCS 70/3) Section 3 applies.",
         "The rule that governs<br>Sec. 3 applies.",
-        "Wages paid for domestic service in a private home during the year.",
+        "Wages paid for domestic service in a private home of the taxpayer during the year.",
         "(Repealed).",
         "Blank.",
         "(Amendatory provisions; text omitted).",
