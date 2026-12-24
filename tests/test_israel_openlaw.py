@@ -2631,6 +2631,9 @@ def _assert_section_121_as_of_2025(row: ProvisionRecord) -> None:
     assert (row.expression_date, row.source_as_of) == ("2025-12-31", "2025-12-31")
     basis = str(metadata["effective_basis"])
     assert "120ב(ה)(1)" in basis and "Sefer HaChukim 3342" in basis
+    # The freeze fixes the amounts. The 2016 law enacted the wording.
+    assert "Sefer HaChukim 2592" in basis and "1 January 2017" in basis
+    assert "Inferred from these" in basis
     (defect,) = metadata["source_defects"]  # type: ignore[misc]
     assert defect["printed"] == SECTION_121_2025_BODY.splitlines()[2]
     assert "269,281 to 560,280" in defect["note"]

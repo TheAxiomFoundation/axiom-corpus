@@ -17,7 +17,7 @@
 #
 # source_as_of is the date of the revision, not of the capture (2026-09-06T11:48Z),
 # and it equals expression_date. Neither is a start date for a rule. The start date is
-# section 121's own effective_date below.
+# section 121's own effective_date below. It is inferred, and basis gives the evidence.
 #
 # Source tier: see manifests/il-taxben-pilot-openlaw.yaml. The law's text carries no
 # copyright (Copyright Act 2007, section 6). The rest of the page is the work of its
@@ -53,14 +53,15 @@ documents:
       - section: "121"
         effective_date: "2025-01-01"
         basis: >-
-          Section 120ב(ה)(1) of the Ordinance sets the amounts of tax years 2025 to 2027
-          as they stood on 1 January 2024, after rounding. The Economic Efficiency Law
-          for 2025 (tax update freeze and surtax), Sefer HaChukim 3342, 26 December 2024,
-          pp. 150-152, adds that rule in section 1(1) and starts on 1 January 2025 under
-          section 3(א). The last amendment the page lists for section 121 is תשע״ז־6,
-          Sefer HaChukim 2592, 29 December 2016, p. 272. Inferred from these: the wording
-          applies from the first day of tax year 2025. The same amounts already applied
-          in 2024. This row does not claim that year.
+          Sefer HaChukim 2592, 29 December 2016, sections 87(4), 89 and 164 (pp. 272-273
+          and 318), enacted this wording for income from 1 January 2017. It is the last
+          amendment the page lists for section 121 (תשע״ז־6). Section 120ב(ה)(1) of the
+          Ordinance sets the amounts of tax years 2025 to 2027 as they stood on 1 January
+          2024, after rounding. The Economic Efficiency Law for 2025 (tax update freeze and
+          surtax), Sefer HaChukim 3342, 26 December 2024, pp. 150-152, adds that rule in
+          section 1(1) and starts on 1 January 2025 under section 3(א). Inferred from these:
+          the wording applies from the first day of tax year 2025. The same amounts already
+          applied in 2024. This row does not claim that year.
     source_defects:
       - section: "121"
         printed: "(2) על כל שקל חדש מ־560,280 שקלים חדשים עד 542,160 שקלים חדשים – 35%;"
