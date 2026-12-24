@@ -1,0 +1,1 @@
+The `pdf_check_boxes` extraction key reads the forms of the CHIP state plans: round buttons, item numbers left of a box, boxes in a line of text, `sort_text` and `ocr`. The new key `pdf_check_boxes_unread_pages` names the pages whose boxes can not be read; extraction stops at one that is not named. Six CHIP scopes get successors with the marked choices.
