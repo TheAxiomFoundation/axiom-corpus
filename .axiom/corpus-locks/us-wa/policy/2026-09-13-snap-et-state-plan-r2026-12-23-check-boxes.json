@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wa",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-wa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "389b2cf07599cf665341932e07cbf7b839087a0e151dc19313239e201f308869", "size": 357},
+    {"path": "data/corpus/inventory/us-wa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "0360d3ecfedbe302a70d73889d94e09f8bf98b4d23ebed0d6edc564d3dad0798", "size": 551881},
+    {"path": "data/corpus/provisions/us-wa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "31dad5438d8e048d558c7822588811279482bcdc2e9781a154e646ce580e6322", "size": 949342},
+    {"path": "data/corpus/sources/us-wa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/wa-snap-et-state-plan-ffy2026.pdf", "sha256": "7cee94120d01ea02499ec2f46feb230c31359cd31dc5067e09544765b93929a2", "size": 4959278}
+  ]
+}

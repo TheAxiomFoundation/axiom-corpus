@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "389b2cf07599cf665341932e07cbf7b839087a0e151dc19313239e201f308869"
+    },
+    {
+      "path": "data/corpus/inventory/us-wa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "0360d3ecfedbe302a70d73889d94e09f8bf98b4d23ebed0d6edc564d3dad0798"
+    },
+    {
+      "path": "data/corpus/provisions/us-wa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "31dad5438d8e048d558c7822588811279482bcdc2e9781a154e646ce580e6322"
+    },
+    {
+      "path": "data/corpus/sources/us-wa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/wa-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "7cee94120d01ea02499ec2f46feb230c31359cd31dc5067e09544765b93929a2"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "a380410d2f71bee7b7da6bc76a3d59e297dd2ae3",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-wa"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 310,
+    "missing_count": 0,
+    "provision_count": 310,
+    "source_count": 310
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:20:51.739312+00:00",
+  "jurisdiction": "us-wa",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "FbAEB+//YvpMtaZR8I2hb+dpjtFyK3xJdZwc5ioP/TTjiV5s6yDHNELsI9fwgVTLAmmHs5/olIj2mBb0IB4JAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
