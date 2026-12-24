@@ -95,7 +95,8 @@ _ENGLISH_DEFAULT_COUNTRIES = frozenset({"gh", "ng", "nz", "ug", "uk", "us", "zm"
 # Parts of those countries that publish their law in another language too.
 _LANGUAGE_REQUIRED_REGIONS = frozenset({("us", "pr")})
 _JURISDICTION_RE = re.compile(r"[a-z]{2}(?:-[a-z0-9]+)*")
-_LANGUAGE_RE = re.compile(r"[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,3}")
+# A language with at most one further part, for a script (`hant`) or region (`br`, `419`).
+_LANGUAGE_RE = re.compile(r"[a-z]{2,3}(?:-(?:[a-z]{4}|[a-z]{2}|[0-9]{3}))?")
 
 
 @dataclass(frozen=True)
@@ -120,16 +121,27 @@ class OfficialDocumentSource:
 
     def __post_init__(self) -> None:
         """Refuse a jurisdiction or language that is not a plain lower-case code."""
-        for name, value, pattern in (
-            ("jurisdiction", self.jurisdiction, _JURISDICTION_RE),
-            ("language", self.language, _LANGUAGE_RE),
+        for name, value, pattern, form in (
+            (
+                "jurisdiction",
+                self.jurisdiction,
+                _JURISDICTION_RE,
+                "a lower-case code without spaces, as text",
+            ),
+            (
+                "language",
+                self.language,
+                _LANGUAGE_RE,
+                "two or three small letters, with at most one further part for script or "
+                "region, such as `es`, `zh-hant` or `pt-br`; private codes are not supported",
+            ),
         ):
             if name == "language" and value is None:
                 continue
             if not isinstance(value, str) or not pattern.fullmatch(value):
                 raise ValueError(
                     f"official document {self.source_id!r} has an unusable {name} {value!r}; "
-                    "write a lower-case code without spaces, as text"
+                    f"write {form}"
                 )
 
     @classmethod
@@ -182,6 +194,23 @@ def _record_language(source: OfficialDocumentSource) -> str:
     )
 
 
+class _ManifestLoader(yaml.SafeLoader):
+    """Read YAML, but refuse a mapping that states one key twice."""
+
+    def compose_mapping_node(self, anchor: Any) -> yaml.MappingNode:
+        node = super().compose_mapping_node(anchor)
+        seen: set[tuple[str, str]] = set()
+        for key_node, _ in node.value:
+            key = (key_node.tag, str(key_node.value))
+            if key in seen:
+                raise ValueError(
+                    f"two values for {key_node.value!r} in one mapping, the second on line "
+                    f"{key_node.start_mark.line + 1}"
+                )
+            seen.add(key)
+        return node
+
+
 @dataclass(frozen=True)
 class OfficialDocumentManifest:
     """Manifest of primary official documents for one corpus scope."""
@@ -192,7 +221,11 @@ class OfficialDocumentManifest:
     def load(cls, path: str | Path) -> Self:
         """Load a manifest; a relative ``local_path`` is relative to the manifest file."""
         manifest_path = Path(path)
-        data = yaml.safe_load(manifest_path.read_text())
+        text = manifest_path.read_text()
+        try:
+            data = yaml.load(text, Loader=_ManifestLoader)
+        except ValueError as error:
+            raise ValueError(f"manifest {manifest_path}: {error}") from error
         if not isinstance(data, dict):
             raise ValueError("official document manifest must be a YAML mapping")
         documents = data.get("documents")

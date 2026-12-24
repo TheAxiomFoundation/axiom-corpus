@@ -146,15 +146,28 @@ def test_rows_built_outside_a_manifest_are_refused_too() -> None:
         )
 
 
-@pytest.mark.parametrize("language", ["", " ", "es ", "ES", "es,fr", "x" * 10_000, [], {}, 123])
+@pytest.mark.parametrize(
+    "language",
+    ["", " ", "es ", "ES", "es,fr", "es-ES", "e", "spanish", "es_mx", "x" * 10_000, [], {}, 123]
+    # Malformed tags, more than one further part, and private codes.
+    + ["es-12", "es-es-es", "es-x-local", "x-local", "zh-hant-tw", "es-local", "es-"],
+)
 def test_manifest_refuses_a_language_that_is_not_a_code(tmp_path: Path, language: object) -> None:
     path = _write_manifest(tmp_path, "bo", language)  # type: ignore[arg-type]
-    with pytest.raises(ValueError, match="'law-1' has an unusable language"):
+    with pytest.raises(ValueError, match="'law-1' has an unusable language") as error:
         OfficialDocumentManifest.load(path)
+    for part in ("two or three small letters", "`zh-hant`", "private codes are not supported"):
+        assert part in str(error.value)
+
+
+@pytest.mark.parametrize("language", ["es", "fil", "zh-hant", "pt-br", "es-419"])
+def test_manifest_takes_a_language_with_one_further_part(tmp_path: Path, language: str) -> None:
+    path = _write_manifest(tmp_path, "bo", language)
+    assert OfficialDocumentManifest.load(path).documents[0].language == language
 
 
 @pytest.mark.parametrize(
-    "jurisdiction", ["us-pr ", " us-pr", "us-PR", "US", "usa", "us_pr", "", False, 1]
+    "jurisdiction", ["us-pr ", " us-pr", "us-PR", "US", "usa", "us_pr", "", False, 1, None]
 )
 def test_manifest_refuses_a_jurisdiction_that_is_not_a_code(
     tmp_path: Path, jurisdiction: str
@@ -185,6 +198,37 @@ def _read(row: dict[str, Any]) -> tuple[OfficialDocumentSource, str | None]:
         return source, _record_language(source)
     except ValueError:
         return source, None
+
+
+def test_manifest_refuses_two_values_for_one_key(tmp_path: Path) -> None:
+    path = _write_manifest(tmp_path, "bo", "es")
+    text = path.read_text()
+    for first, second in (("es", "en"), ("en", "es"), ("es", "es")):
+        path.write_text(
+            text.replace('"language": "es"', f'"language": "{first}", "language": "{second}"')
+        )
+        with pytest.raises(ValueError, match=r"manifest.yaml.* two values for 'language'.* line 1"):
+            OfficialDocumentManifest.load(path)
+    # A key that overrides a merged one is stated once.
+    path.write_text(
+        "base: &base {jurisdiction: bo, language: es, title: Ley, source_url: https://e.gov}\n"
+        "quechua: &quechua {<<: *base, language: qu}\n"
+        "documents:\n- {<<: *quechua, source_id: ley}\n"
+    )
+    assert OfficialDocumentManifest.load(path).documents[0].language == "qu"
+
+
+def test_spanish_documents_of_english_states_are_labelled(
+    manifest_rows: list[dict[str, Any]],
+) -> None:
+    languages = {row["source_id"]: row.get("language") for row in manifest_rows}
+    for source_id in (
+        "us-ca-wic-manual-980-1060-es",
+        "us-ca-wic-manual-980-1065-es",
+        "mt-wic-state-plan-2026-attachments-wicaffidavitspanish-pdf",
+        "us-ny-guidance-dol-p832s-how-your-weekly-ui-benefits-are-calculated-1-25-es",
+    ):
+        assert languages[source_id] == "es"
 
 
 def test_only_the_listed_entries_have_no_language(manifest_rows: list[dict[str, Any]]) -> None:
@@ -387,3 +431,78 @@ def test_measuring_a_stored_scope_keeps_its_label(
     assert result["manifests"] == {"today": 1}
     rebuilt = tmp_path / "out" / "provisions" / "bo" / "statute" / "v1.jsonl"
     assert rebuilt.read_text() == report.provisions_path.read_text()
+
+
+def test_audit_skips_and_names_a_candidate_that_fails_in_a_later_pass(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from scripts import measure_html_navigation_blocks as measure
+
+    store = CorpusArtifactStore(tmp_path)
+    manifest = _write_manifest(tmp_path, "bo", "es")
+    extract_official_documents(store, manifest_path=manifest, version="v1")
+    (source,) = OfficialDocumentManifest.load(manifest).documents
+    monkeypatch.setattr(measure, "CORPUS", tmp_path)
+
+    def run(*candidates: Any) -> dict[str, Any]:
+        with (tmp_path / "dropped.jsonl").open("w") as dropped:
+            return measure.measure_scope(
+                "bo/statute/v1", {("bo", "statute", "law-1"): list(candidates)}, tmp_path, dropped
+            )
+
+    good = measure.Candidate("good.yaml", source)
+    for key in ("html_navigation_selectors", "html_navigation_heading_selectors"):
+        # The first pass takes this selector out, so only a later one fails on it.
+        bad = measure.Candidate("bad.yaml", replace(source, extraction={key: ["["]}))
+        result = run(bad, good)
+        assert result["sources"] == {"reproduced": 1}
+        assert result["manifests"] == {"good.yaml": 1}
+        assert [name.split(": ")[:2] for name in result["skipped_candidates"]] == [
+            ["bad.yaml", "law-1"]
+        ]
+        assert run(bad)["sources"] == {"drift": 1}
+    assert run(good)["skipped_candidates"] == []
+
+
+def test_generators_label_the_spanish_documents(monkeypatch: pytest.MonkeyPatch) -> None:
+    wic = _script("build_wic_manifests")
+    links = [f"{100 + n}-10 Policy {n}" for n in range(100)]
+    links += ["980-1060 WIC Income Guidelines", "980-1060 WIC Income Guidelines - Spanish"]
+    page = "".join(f'<a href="/WPPM/{n}.pdf">{text}</a>' for n, text in enumerate(links))
+    written: list[dict[str, Any]] = []
+    monkeypatch.setattr(wic, "get", lambda *args, **kwargs: page.encode())
+    monkeypatch.setattr(
+        wic, "write_manifest", lambda stem, documents, version: written.extend(documents)
+    )
+    wic.build_ca(Path("bundle.pem"))
+    assert {row["source_id"]: row["language"] for row in written if "language" in row} == {
+        "us-ca-wic-manual-980-1060-es": "es"
+    }
+
+    w6 = _script("build_w6_benefits_manifests")
+    entries = [w6.manifest_entry(document) for document in w6.DOCS]
+    assert {row["source_id"]: row["language"] for row in entries if "language" in row} == {
+        "us-ny-guidance-dol-p832s-how-your-weekly-ui-benefits-are-calculated-1-25-es": "es"
+    }
+
+    plans = _script("build_fns_state_plan_manifests")
+    href = "https://dphhs.mt.gov/assets/ecfsd/WIC/StatePlan/Attachments/{}.pdf"
+    index = SimpleNamespace(text="", record=dict)
+    monkeypatch.setattr(plans, "fetch", lambda *args, **kwargs: index)
+    monkeypatch.setattr(
+        plans,
+        "links",
+        lambda *args: [
+            (href.format("WICAffidavit"), "WIC Affidavit"),
+            (href.format("WICAffidavitSpanish"), "WIC Affidavit Spanish"),
+        ],
+    )
+    dumped: list[dict[str, Any]] = []
+    monkeypatch.setattr(
+        plans, "dump_manifest", lambda path, version, documents: dumped.extend(documents)
+    )
+    plans.build_wic("us-mt")
+    assert [(row["source_id"], row.get("language")) for row in dumped] == [
+        ("mt-wic-state-plan-2026-attachments-wicaffidavit-pdf", None),
+        ("mt-wic-state-plan-2026-attachments-wicaffidavitspanish-pdf", "es"),
+    ]

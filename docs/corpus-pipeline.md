@@ -461,8 +461,12 @@ Each entry of a jurisdiction outside `gh`, `ng`, `nz`, `ug`, `uk`, `us` and
 State a language only when the source names the language of the text or someone
 has read the text; the country, the OCR setting or a title does not settle it.
 Entries that wait for a reader are listed in
-`tests/fixtures/manifest_language_unsettled.txt`. `jurisdiction` and `language`
-are lower-case codes without spaces.
+`tests/fixtures/manifest_language_unsettled.txt`. An English default does not fit
+every document of those countries: a Spanish form of a state needs `language: es`.
+
+A `language` is two or three small letters with at most one further part for
+script or region, such as `zh-hant` or `pt-br`. Private codes are not supported.
+A manifest that gives one key two values is refused.
 
 ### PDF page filters
 
