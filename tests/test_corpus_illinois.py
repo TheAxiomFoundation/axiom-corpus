@@ -140,13 +140,13 @@ def test_parse_illinois_ilcs_section_uses_document_citation_fallback():
     document = parse_illinois_ilcs_doc_name("000500700K3.html")
 
     section = parse_illinois_ilcs_section(
-        "<html><body><script>hidden()</script><p>Sec. 3.</p><p>Fallback body.</p></body></html>",
+        "<html><body><script>hidden()</script><p>Sec. 3.</p><p>Fallback body applies.</p></body></html>",
         document=document,
     )
 
     assert section.citation == "5 ILCS 70/3"
     assert section.heading is None
-    assert section.body == "Sec. 3.\nFallback body."
+    assert section.body == "Sec. 3.\nFallback body applies."
 
 
 def test_parse_illinois_ilcs_section_rejects_uncited_container_document():
