@@ -1,0 +1,120 @@
+"""Opt-in line breaks for nested USLM levels."""
+
+import json
+import re
+from pathlib import Path
+
+from click.testing import CliRunner
+from hypothesis import given
+from hypothesis import strategies as st
+
+from axiom_corpus.cli import main
+from axiom_corpus.corpus import usc
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+
+PAGE = Path(__file__).parent / "fixtures/usc/1087e-q.xml"
+LEVELS = ["subsection", "paragraph", "subparagraph", "clause", "subclause", "item", "subitem"]
+
+
+def _xml(text):
+    return f'<title identifier="/us/usc/t20"><section identifier="/us/usc/t20/s1">{text}</section></title>'
+
+
+def _bodies(xml, **options):
+    return {
+        row.citation_path: row.body or ""
+        for row in usc.iter_usc_title_provisions(
+            xml, version="v", source_path="test.xml", **options
+        )
+    }
+
+
+def _compare(xml):
+    old = _bodies(xml)
+    new = _bodies(xml, numbered_lines=True)
+    assert old.keys() == new.keys()
+    for path, body in new.items():
+        assert " ".join(body.split()) == " ".join(old[path].split()), path
+    return new
+
+
+def test_repayment_assistance_plan():
+    rows = _compare(PAGE.read_text())
+    q = "us/statute/20/1087e/q"
+    for path, count in [(q, 52), (q + "/4/B/iv", 11)]:
+        lines = [line for line in rows[path].splitlines() if line.startswith("(")]
+        assert len(lines) == count
+        assert all(re.match(r"^\([A-Za-z0-9]+\) ", line) for line in lines)
+    assert rows[q + "/4/B/iv"].startswith("The amount of the applicable base payment")
+    assert len([line for line in rows[q].splitlines() if line]) == 52
+    assert rows[q].count("\n\n") == 3
+    assert "(4) Definitions In this subsection:\n(A)" in rows[q]
+    assert "(ii) Minimum amount In the case of a borrower" in rows[q]
+    assert "(vi) Special rule In the case of a borrower" in rows[q]
+    assert "payment under section 1098e of this title of not less" in rows[q]
+    assert "made before July 1, 2028 , under" in rows[q]
+    children = [path for path in rows if path.startswith(q + "/")]
+    assert len(children) == 52
+    for path in [q, *children]:
+        parent = rows[path.rsplit("/", 1)[0]]
+        # Direct children have a blank line between them only in their own row.
+        assert rows[path].replace("\n\n", "\n") in parent, path
+
+
+@given(st.lists(st.booleans(), min_size=7, max_size=7), st.sampled_from([" ", "\n", "\t", " "]))
+def test_all_levels_preserve_mixed_text(branches, space):
+    text = ""
+    for i, tag in reversed(list(enumerate(LEVELS))):
+        sibling = f"<{tag}><num>(s{i})</num>second</{tag}>" if branches[i] else ""
+        text = (
+            f"<{tag}><num>({i})</num><heading>Heading</heading>"
+            f"<chapeau>before{space}<ref>here</ref> and <i>there</i></chapeau>"
+            f"{text}between{space}<date>today</date> after</{tag}>{sibling}"
+        )
+    rows = _compare(_xml(text))
+    for i in range(7):
+        assert f"({i}) Heading before here and there" in rows["us/statute/20/1"].split("\n")[i]
+    for path, body in rows.items():
+        if path == "us/statute/20":
+            continue
+        for label in re.findall(r"\(s?\d\)", body):
+            assert re.search(rf"^{re.escape(label)} ", body, re.M)
+
+
+def test_content_continuations_quotes_and_tables():
+    xml = _xml(
+        "<content><p>before<subsection><num>(a)</num>say "
+        "<quotedContent><paragraph>(1) quoted</paragraph><paragraph>(2) law</paragraph>"
+        "</quotedContent><paragraph><num>(1)</num>first</paragraph>"
+        "<continuation>after <i>both</i></continuation></subsection></p>"
+        "<table><tr><td>one</td></tr><tr><td>two</td></tr></table></content>"
+    )
+    assert usc.parse_uslm_title(xml, numbered_lines=True).sections[0].body == (
+        "before\n(a) say (1) quoted (2) law\n(1) first\nafter both\n\n| one |\n| --- |\n| two |"
+    )
+
+
+def test_layout_record_and_command(tmp_path):
+    source = tmp_path / "usc20.xml"
+    xml = _xml("<subsection><num>(a)</num><paragraph><num>(1)</num>word</paragraph></subsection>")
+    source.write_text(xml)
+    inventory = usc.build_usc_inventory_from_xml(xml, numbered_lines=True)
+    assert all(item.metadata["numbered_lines"] is True for item in inventory.items)
+    for enabled in (False, True):
+        base = tmp_path / str(enabled)
+        args = ["extract-usc", "--source-xml", str(source), "--version", "v", "--base", str(base)]
+        result = CliRunner().invoke(main, args + (["--numbered-lines"] if enabled else []))
+        assert result.exit_code == 0, result.output
+        report = usc.extract_usc_directory(
+            CorpusArtifactStore(tmp_path / f"dir-{enabled}"),
+            source_dir=tmp_path,
+            version="v",
+            numbered_lines=enabled,
+        )
+        data = (base / "provisions/us/statute/v-title-20.jsonl").read_text()
+        row = json.loads(data.splitlines()[1])
+        assert ("numbered_lines" in row["metadata"]) == enabled
+        layout = row["metadata"].get("numbered_lines", False)
+        assert row["body"] == ("(a)\n(1) word" if enabled else "(a) (1) word")
+        assert row["body"] == _bodies(xml, numbered_lines=layout)[row["citation_path"]]
+        assert json.loads(report.provisions_path.read_text().splitlines()[1])["body"] == row["body"]
