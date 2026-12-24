@@ -499,7 +499,7 @@ _ELI = "https://www.ejustice.just.fgov.be/eli/{}/2026/05/30/2026003986/{}"
             (_ELI.format(document_type, "justel"), None, language)
             for language, types in {
                 "fr": "loi decret ordonnance arrete arrêté règlement constitution "
-                "arr%C3%AAt%C3%A9 r%C3%A8glement LOI",
+                "arr%C3%AAt%C3%A9 r%C3%A8glement re\u0300glement LOI",
                 "nl": "wet decreet ordonnantie besluit grondwet",
             }.items()
             for document_type in types.split()
@@ -624,6 +624,19 @@ def test_command_takes_languages_from_the_manifest_and_the_option(tmp_path, monk
     # `--language` is not a default for a manifest source.
     with pytest.raises(ValueError, match="numac=2018202523"):
         run("v2", None, "fr")
+
+
+def test_language_option_labels_a_saved_page(tmp_path):
+    from axiom_corpus.corpus.cli import main
+
+    page = tmp_path / "2018202523.html"
+    page.write_text(SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML)
+    arguments = ["--base", str(tmp_path / "corpus"), "--version", "v1", "--source-html", str(page)]
+    with pytest.raises(ValueError, match="2018202523.html"):
+        main(["extract-belgian-eli", *arguments])
+    assert main(["extract-belgian-eli", *arguments, "--language", "de"]) == 0
+    (path,) = (tmp_path / "corpus/provisions").rglob("v1.jsonl")
+    assert {row["language"] for row in _read_jsonl(path)} == {"de"}
 
 
 def test_languages_of_the_committed_addresses():

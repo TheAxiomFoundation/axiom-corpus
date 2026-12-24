@@ -1538,7 +1538,7 @@ def _text_language(source_name: str, stated: object = None) -> str:
     query = parse_qs(urlparse(source_name).query)
     signs: list[tuple[str, str | None]] = []
     if stated is not None:
-        usable = isinstance(stated, str) and stated in _LANGUAGE_CODES.values()
+        usable = stated in _LANGUAGE_CODES.values()
         signs.append((f"stated {stated!r}", str(stated) if usable else None))
     for value in query.get("lg_txt", ()):
         signs.append((f"lg_txt={value}", _LANGUAGE_CODES.get(value.lower())))
