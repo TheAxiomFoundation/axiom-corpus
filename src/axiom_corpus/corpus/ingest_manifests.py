@@ -165,13 +165,27 @@ _LOCAL_PATH = re.compile(
     r"|[a-zA-Z]:[\\/]|\\\\[^\\/\s'\"]+[\\/])[^\s'\"|;&:=,]*"
 )
 _MACHINE_ROOT = re.compile(
-    r"/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media|System/Volumes/Data)(?:/|$)", re.I
+    r"/+(?i:Users|home|root|private|tmp|var|Volumes|mnt|media|System/Volumes/Data)(?:/|$)"
 )
 # A file placeholder must fill its argument or attached value. Keep the
-# directory forms <scratch>/... and /tmp/<run>/... intact for diagnostics.
+# directory form <scratch>/... intact, and /tmp/<run>/... for diagnostics: its
+# directory is refused already. After any other directory, as in
+# /opt/share/<input>/tmp/out, the closing bracket is a redirect.
 _PLACEHOLDER = re.compile(
     r"(?<!\S)(?:(?:[\w.-]+=|-[46fsSL]*o|-xf|@)?"
-    r"(?:<[\w.-]+>(?!\S)|<scratch>(?=/))|/[\w./-]+/<[\w-]+>(?=/))"
+    r"(?:<[\w.-]+>(?!\S)|<scratch>(?=/))"
+    rf"|(?={_MACHINE_ROOT.pattern})/[\w./-]+/<[\w-]+>(?=/))"
+)
+# One PYTHONPATH entry. The colon of a drive, a file URL or a web URL belongs to
+# its entry; every other colon or semicolon starts the next one.
+_PYTHONPATH_ENTRY = re.compile(
+    r"@?(?:[a-z]:(?=[\\/])|(?:git\+)?file:(?=/)|https?:(?=//[^/]))?[^:;]+", re.I
+)
+# Programs that run the program named in their arguments. Their own options vary,
+# so any later argument may name it.
+_PROGRAM_PREFIXES = frozenset(
+    ["command", "doas", "env", "exec", "nice", "nohup"]
+    + ["stdbuf", "sudo", "time", "timeout", "xargs"]
 )
 
 
@@ -201,26 +215,33 @@ def _command_paths(value: str) -> Iterator[str]:
             tokens = value.split()  # Keep explicit assignments after a broken quote.
 
     program = ""
+    programs: set[str] = set()
     for token in tokens:
         if token in ("|", "||", ";", "&", "&&"):
             program = ""
             continue
+        name = re.split(r"[\\/]", token)[-1] or token
+        candidates = [token]
         if re.match(r"(?:--[\w.-]+|[a-zA-Z_]\w*)=", token):
             name, _, token = token.partition("=")
-            if name == "PYTHONPATH" and "://" not in token:
-                yield from token.split(":")
-                continue
+            candidates = _PYTHONPATH_ENTRY.findall(token) if name == "PYTHONPATH" else [token]
         elif not program:
-            program = token
-        elif program == "curl":
-            token = re.sub(r"^-[46fsSL]*o", "", token)
-        elif program == "tar" and token.startswith("-xf"):
-            token = token[3:]
+            program = name
+            programs = {name}
+        elif (
+            program in _PROGRAM_PREFIXES and name in ("curl", "tar") and not token.startswith("-")
+        ):
+            programs.add(name)
+        elif "curl" in programs and (attached := re.match(r"-[46fsSL]*o", token)):
+            candidates = [token[attached.end() :]]
+        elif "tar" in programs and token.startswith("-xf"):
+            candidates = [token[3:]]
         else:
-            token = token.removeprefix("-o")
-        if token.lower().startswith("git+file:"):
-            token = token[4:]
-        yield token.removeprefix("@")
+            candidates = [token.removeprefix("-o")]
+        for candidate in candidates:
+            if candidate.lower().startswith("git+file:"):
+                candidate = candidate[4:]
+            yield candidate.removeprefix("@")
 
 
 def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:

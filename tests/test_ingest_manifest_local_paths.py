@@ -398,6 +398,87 @@ def test_windows_paths(drive: str, sep: str, root: str, prefix: str) -> None:
     assert manifest_local_paths(clean) == []
 
 
+@pytest.mark.parametrize(
+    ("value", "paths"),
+    [
+        # A `://` hides no other entry (#1066).
+        ("src:/home/jane/lib://opt/v", ["/home/jane/lib"]),
+        ("lib://opt/v:/home/jane/lib", ["/home/jane/lib"]),
+        ("https://x.gov/doc:/home/jane/lib", ["/home/jane/lib"]),
+        ("https:///home/jane/lib", ["///home/jane/lib"]),
+        # A drive keeps its colon and hides no other entry.
+        ("C:\\Users\\jane\\lib", ["C:\\Users\\jane\\lib"]),
+        ("src:D:/work/lib", ["D:/work/lib"]),
+        ("C:\\work:/tmp/lib", ["C:\\work", "/tmp/lib"]),
+        ("'src;C:\\work;d:/lib'", ["C:\\work", "d:/lib"]),
+        # File URLs keep their scheme.
+        ("file:///srv/lib", ["file:///srv/lib"]),
+        ("src:git+file:///srv/lib", ["file:///srv/lib"]),
+        ("@file:///srv/lib:@C:/work", ["file:///srv/lib", "C:/work"]),
+        # Entries that name no machine path.
+        ("src:lib://opt/v", []),
+        ("https://media/x:src", []),
+        ("src:.:/opt/lib", []),
+        ("<scratch>/tmp/lib:src", []),
+    ],
+)
+def test_python_path_entries(value: str, paths: list[str]) -> None:
+    expected = [("", path) for path in paths]
+    assert manifest_local_paths(f"PYTHONPATH={value}") == expected
+    assert manifest_local_paths(f"env PYTHONPATH={value} extract --base data") == expected
+
+
+@pytest.mark.parametrize(
+    "prefix",
+    [
+        "/usr/bin/",
+        "<scratch>/bin/",
+        "env ",
+        "/usr/bin/env -i LANG=C /usr/bin/",
+        "env -u LANG ",
+        "sudo -u jane env ",
+        "timeout 30 ",
+        "cd data && command ",
+    ],
+)
+def test_curl_and_tar_behind_a_path_or_prefix(prefix: str) -> None:
+    url = "https://agency.gov/doc"
+    assert manifest_local_paths(f"{prefix}curl -fsSLo/tmp/out {url}") == [("", "/tmp/out")]
+    assert manifest_local_paths(f"{prefix}tar -xf/tmp/a.tar") == [("", "/tmp/a.tar")]
+    assert manifest_local_paths(f"{prefix}curl -fsSLodata/tmp/out {url}") == []
+    assert manifest_local_paths(f"{prefix}tar -xfdata/tmp/a.tar") == []
+    # Another program's bundle has no known value boundary.
+    assert manifest_local_paths(f"{prefix}extract -xf/tmp/a -fso/tmp/b") == []
+
+
+def test_curl_and_tar_are_known_only_where_a_program_runs() -> None:
+    assert manifest_local_paths("extract curl -fso/tmp/x tar -xf/tmp/y") == []
+    assert manifest_local_paths("env curl data; extract -fso/tmp/x") == []
+    assert manifest_local_paths("env tar -o/tmp/x") == [("", "/tmp/x")]
+    # An option whose value ends in curl or tar names no program.
+    assert manifest_local_paths("env tool -o/tmp/curl") == [("", "/tmp/curl")]
+    assert manifest_local_paths("/opt/s:// -o/tmp/x") == [("", "/tmp/x")]
+    # After a prefix, an option's value named curl or tar hides nothing.
+    assert manifest_local_paths("env -u tar -u curl curl -fso/tmp/x") == [("", "/tmp/x")]
+    assert manifest_local_paths("env curl -o tar -fso/tmp/x") == [("", "/tmp/x")]
+
+
+@pytest.mark.parametrize("directory", ["/opt/share/", "/opt/a.b/c-d/", "data/", "/opt/../srv/"])
+def test_redirect_after_a_directory_and_placeholder(directory: str) -> None:
+    assert manifest_local_paths(f"cat {directory}<input>/tmp/out") == [("", "/tmp/out")]
+    assert manifest_local_paths(f"cat {directory}<input>/Users/jane/out") == [
+        ("", "/Users/jane/out")
+    ]
+    assert manifest_local_paths(f"cat {directory}<input>/doc.xml") == []
+    assert manifest_local_paths(f"cat '{directory}<input>/tmp/out'") == []
+
+
+def test_a_machine_directory_with_a_placeholder_is_reported_whole() -> None:
+    for path in ("/tmp/<run>/a.pdf", "/Users/jane/<run>/a.pdf", "/TMP/<run>/a.pdf"):
+        assert manifest_local_paths(f"cat {path}") == [("", path)]
+    assert manifest_local_paths("cat /opt/../tmp/<run>/a.pdf") == [("", "/opt/../tmp/")]
+
+
 _LOCAL_ARGUMENTS = [
     ("--key-id", "/Users/jane/signing.key", "signature.key_id"),
     ("--command", "curl https://agency.gov/doc>/tmp/out.xml", "command.text"),
@@ -413,6 +494,11 @@ _LOCAL_ARGUMENTS = [
     ),
     ("--command", "curl -4fsSLo/Users/jane/source.pdf https://agency.gov/doc", "command.text"),
     ("--command", "curl -sS4o/tmp/x https://agency.gov/doc", "command.text"),
+    ("--command", "PYTHONPATH=src:/home/jane/lib://opt/v extract", "command.text"),
+    ("--command", "PYTHONPATH=C:\\Users\\jane\\lib extract", "command.text"),
+    ("--command", "/usr/bin/curl -fsSLo/tmp/out https://agency.gov/doc", "command.text"),
+    ("--command", "env /usr/bin/tar -xf/tmp/archive.tar", "command.text"),
+    ("--command", "cat /opt/share/<input>/tmp/out", "command.text"),
     ("--command", "extract --dir /./Users/jane/cache", "command.text"),
     ("--command", "extract --dir /users/jane/cache", "command.text"),
     ("--command", "cd ~jane && extract", "command.text"),

@@ -97,20 +97,21 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
   The signer makes a best-effort check of recorded commands and other manifest
   keys and values before signing.
   - It checks argument starts (including targets of `<`, `>`, `>>` and `2>`),
-    values after `NAME=` or `--option=`, colon-separated `PYTHONPATH` entries,
-    and paths attached to `@`, `-o`, curl `-o` after flags from `46fsSL`, or
-    tar `-xf`. In `<input.xml>/tmp/out`, the closing `>` redirects output.
+    values after `NAME=` or `--option=`, `PYTHONPATH` entries split at colons
+    and semicolons (a drive or URL keeps its colon), and paths attached to `@`,
+    `-o`, curl `-o` after flags from `46fsSL`, or tar `-xf`. It knows curl and
+    tar by name, by path, and after `command`, `doas`, `env`, `exec`, `nice`,
+    `nohup`, `stdbuf`, `sudo`, `time`, `timeout` or `xargs`. In
+    `<input.xml>/tmp/out` and `/opt/share/<input>/tmp/out`, the closing `>`
+    redirects output.
   - It checks `/Users`, `/home`, `/root`, `/private`, `/tmp`, `/var`, `/Volumes`,
     `/mnt`, `/media` and `/System/Volumes/Data` ignoring case and checking both
     the written path and the path after resolving dot segments. It also checks
     `~/`, `~name` with or without a suffix, `$HOME` and `$TMPDIR` (including
     braced forms), `file:/`, `git+file:/`, Windows drive paths and UNC shares.
   - Shell escapes, percent encoding, ambiguous option bundles, quoted prose
-    and other roots can hide paths. So can a `PYTHONPATH` value containing
-    `://` or a Windows drive, `curl` or `tar` run by full path or through
-    `env`, and a path written directly after a directory-prefixed
-    placeholder. The check treats `<scratch>/...` as a placeholder directory
-    and leaves web queries inside their arguments.
+    and other roots can hide paths. The check treats `<scratch>/...` as a
+    placeholder directory and leaves web queries inside their arguments.
 - An ingest you were asked to do includes `corpus push` of its own new objects
   (Max, 2026-09-30). They are content-addressed and write-once under R2
   `objects/sha256/`: an upload never overwrites an object and publishes
