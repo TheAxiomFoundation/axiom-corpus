@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-pa",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-pa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "98f95b251d96dea11805ebee9f326a6767523ab76ac8779053237b1003d55389", "size": 357},
+    {"path": "data/corpus/inventory/us-pa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "8dd9d2d1006ee0a605eff8b070a4cd92dcdf5f5781438fce9d2ead9693712bee", "size": 692114},
+    {"path": "data/corpus/provisions/us-pa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "02e9400236524b3579ee32db54b49cb5b15da98c72b21001ae066123b9cc86aa", "size": 1211840},
+    {"path": "data/corpus/sources/us-pa/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/pa-snap-et-state-plan-ffy2026.pdf", "sha256": "2829d8734e4ba8d825f5adb38bed0d073bf176e18edf25b49a6718dbbcff8088", "size": 7013686}
+  ]
+}
