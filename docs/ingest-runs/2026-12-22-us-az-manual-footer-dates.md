@@ -1,6 +1,6 @@
-# Footer dates of the Arizona DES manual pages on every row
+# Effective dates of the Arizona DES manual pages on every row
 
-Date: 2026-12-22. Branch `claude/az-manual-footer-dates`, cut from
+Date: 2026-12-22, changed 2026-12-24. Branch `claude/az-manual-footer-dates`, cut from
 `claude/pl-119-21-enacted-date` (PR #1108), whose metadata successor writer it uses.
 
 ## Why
@@ -14,33 +14,28 @@ the effective date is new as a field.
 
 ## What changes
 
-The page row and all its blocks get `metadata.manual_revision_date` and, where the
-page prints one, `metadata.manual_effective_date`. The keys are the ones that other
-state manuals already use. Bodies, headings, citation paths, `expression_date` and
-`source_as_of` do not change.
+The page row and all its blocks get `metadata.manual_effective_date` where the page
+prints one, the key that other state manuals already use. Bodies, headings, citation
+paths, `expression_date`, `source_as_of` and all other metadata do not change.
 
-| Page | Revised | Effective |
-| --- | --- | --- |
-| faa5/ca-payment-standard-a1-2fa2 | 2025-10-27 | 2025-09-02 |
-| faa5/na-transitional-benefit-assistance-tba | 2022-12-27 |  |
-| faa5/supplemental-payments-and-restored-benefits | 2024-01-29 |  |
-| faa5/transitional-child-care-tcc | 2025-10-27 | 2025-09-02 |
-| faa5/ca-benefit-determination | 2025-06-09 |  |
-| faa5/dependent-care-expense | 2025-10-27 | 2025-09-02 |
-| faa5/disqualified-na-participant-s-effect-on-the-na | 2026-02-17 | 2026-03-01 |
-| faa5/na-categorical-eligibility | 2026-03-23 | 2026-03-01 |
-| faa5/na-child-support-expense | 2024-10-21 |  |
-| faa5/na-eligibility-and-benefit-determination | 2026-04-13 | 2026-03-01 |
-| faa5/na-medical-expenses-and-deduction | 2026-04-06 |  |
-| faa5/na-utility-expenses-and-allowances | 2026-06-08 |  |
-| faa5/shelter-expenses-and-deduction | 2025-10-27 | 2025-09-02 |
-| faa3/arizona-residency | 2026-11-09 |  |
-| faa3/na-qualified-noncitizens | 2026-02-17 | 2026-03-01 |
-| faa3/residents-of-institutions-for-na | 2025-10-27 | 2025-09-02 |
-| faa4/income-eligibility-requirements | 2026-09-28 |  |
+| Page | Effective |
+| --- | --- |
+| faa5/ca-payment-standard-a1-2fa2 | 2025-09-02 |
+| faa5/transitional-child-care-tcc | 2025-09-02 |
+| faa5/dependent-care-expense | 2025-09-02 |
+| faa5/disqualified-na-participant-s-effect-on-the-na | 2026-03-01 |
+| faa5/na-categorical-eligibility | 2026-03-01 |
+| faa5/na-eligibility-and-benefit-determination | 2026-03-01 |
+| faa5/shelter-expenses-and-deduction | 2025-09-02 |
+| faa3/na-qualified-noncitizens | 2026-03-01 |
+| faa3/residents-of-institutions-for-na | 2025-09-02 |
 
-17 pages have the line: 98 rows get both dates and 105 rows get only the revision
-date. 35 rows of 19 pages without the line get nothing.
+9 pages print the date: 98 rows get it. 8 more pages (105 rows) print the revision date
+alone, and 19 pages (35 rows) have no such line. They get nothing.
+
+The first build (never uploaded or released) also wrote `manual_revision_date`. It is
+left out: a revision date does not say from when the text applies, and each new key
+refuses the signature of the rules that cite the row.
 
 | Successor | Rows | Dated |
 | --- | ---: | ---: |

@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Put the footer dates of each Arizona DES manual page on every row of the page.
+"""Put the effective date of each Arizona DES manual page on every row of the page.
 
 A page of the Arizona cash and nutrition assistance manual ends with "last
 revised 10/27/2025 effective 09/02/2025", or with the revision date alone. Only
 the last block of the page holds that line, so a rule encoded from another block
-did not see the page's date. Each successor adds, to the page row and all its
-blocks,
+did not see the page's date. Each successor adds ``manual_effective_date``, the
+date after "effective", to the page row and all its blocks.
 
-- ``manual_revision_date``: the date after "last revised"; and
-- ``manual_effective_date``: the date after "effective", where the page prints one.
-
-Nothing else changes. A page without the line gets no field. The dates hold for
-the page as a whole; the page does not say which of its blocks a revision changed.
+Nothing else changes. A page without the line, or with the revision date alone,
+gets no field: a revision date does not say from when the text applies. The date
+holds for the page as a whole; the page does not say which of its blocks a
+revision changed.
 
     uv run --extra dev python -m scripts.repro.us_az_manual_footer_dates
 """
@@ -44,7 +43,6 @@ SOURCE_VERSIONS = (
     "2026-07-17-faa5-recovery",
     "2026-11-24-az-des-snap-screener-pages",
 )
-REVISION_FIELD = "manual_revision_date"
 EFFECTIVE_FIELD = "manual_effective_date"
 
 _DATE = r"(\d{2}/\d{2}/\d{4})"
@@ -64,12 +62,12 @@ def page_path(citation_path: str) -> str:
     return re.sub(r"/block-\d+\Z", "", citation_path)
 
 
-def footer_dates(rows: Iterable[ProvisionRecord]) -> dict[str, dict[str, str]]:
-    """The date fields per page. A line in any other form or place is refused."""
+def effective_dates(rows: Iterable[ProvisionRecord]) -> dict[str, str]:
+    """The effective date per page. A line in any other form or place is refused."""
     pages: dict[str, list[ProvisionRecord]] = {}
     for row in rows:
         pages.setdefault(page_path(row.citation_path), []).append(row)
-    out: dict[str, dict[str, str]] = {}
+    out: dict[str, str] = {}
     for page, members in pages.items():
         marked = [row for row in members if _MARKER.search(row.body or "")]
         if not marked:
@@ -79,24 +77,22 @@ def footer_dates(rows: Iterable[ProvisionRecord]) -> dict[str, dict[str, str]]:
         footer = _FOOTER.search(body)
         if marked != [last] or len(_MARKER.findall(body)) != 1 or footer is None:
             raise MetadataSuccessorError(f"{page}: the last block does not end with one footer")
-        fields = {REVISION_FIELD: _iso(footer[1])}
-        if footer[2]:
-            fields[EFFECTIVE_FIELD] = _iso(footer[2])
-        if fields[REVISION_FIELD] > str(last.source_as_of):
+        if _iso(footer[1]) > str(last.source_as_of):
             raise MetadataSuccessorError(f"{page}: revised after its capture")
-        out[page] = fields
+        if footer[2]:
+            out[page] = _iso(footer[2])
     return out
 
 
 def build_scope(source_version: str, *, source_base: Path, base: Path) -> dict[str, Any]:
     provisions = source_base / "provisions" / JURISDICTION / DOCUMENT_CLASS
-    dates = footer_dates(load_provisions(provisions / f"{source_version}.jsonl"))
+    dates = effective_dates(load_provisions(provisions / f"{source_version}.jsonl"))
 
-    def add_dates(citation_path: str, metadata: dict[str, Any]) -> dict[str, Any]:
-        present = {REVISION_FIELD, EFFECTIVE_FIELD} & metadata.keys()
-        if present:
-            raise MetadataSuccessorError(f"{citation_path}: {sorted(present)} is present")
-        return {**metadata, **dates.get(page_path(citation_path), {})}
+    def add_date(citation_path: str, metadata: dict[str, Any]) -> dict[str, Any]:
+        if EFFECTIVE_FIELD in metadata:
+            raise MetadataSuccessorError(f"{citation_path}: {EFFECTIVE_FIELD} is present")
+        date = dates.get(page_path(citation_path))
+        return {**metadata, EFFECTIVE_FIELD: date} if date else metadata
 
     report = write_metadata_successor(
         repo=REPO_ROOT,
@@ -106,7 +102,7 @@ def build_scope(source_version: str, *, source_base: Path, base: Path) -> dict[s
         document_class=DOCUMENT_CLASS,
         source_version=source_version,
         version=f"{source_version}-{REVISION}",
-        revise=add_dates,
+        revise=add_date,
     )
     return {**asdict(report), "pages": dates}
 
