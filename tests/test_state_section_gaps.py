@@ -317,9 +317,8 @@ def test_arizona_fixture_lists_both_sections(tmp_path):
     _assert_complete(report, expected=AZ_EXTRACTED)
 
 
-# Arizona's section parser reads any page, so a maintenance, empty or
-# wrong-shape page is written as a section with no text rather than an error;
-# only a page that cannot be fetched or that raises while parsing reaches here.
+# test_state_wrong_pages_arizona_illinois covers a page that holds no law or
+# another section; this covers one that cannot be fetched or parsed at all.
 @pytest.mark.parametrize("failure", ["missing-file", "parse-error"])
 def test_arizona_failed_section_page_remains_inventory_gap(tmp_path, monkeypatch, failure):
     # On main a section page that could not be fetched was logged as an error

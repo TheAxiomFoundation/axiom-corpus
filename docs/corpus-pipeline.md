@@ -468,6 +468,29 @@ A `language` is two or three small letters with at most one further part for
 script or region, such as `zh-hant` or `pt-br`. Private codes are not supported.
 A manifest that gives one key two values is refused.
 
+### Documents without text
+
+Coverage compares citation paths, not text, so it cannot see that a document gave
+none. The run therefore stops, before it writes any row, when no block of a document
+holds a letter or digit in its body: a content selector or section pattern that matches
+nothing, a scan without OCR, an empty page. It reads every document first and names all
+that gave no text.
+
+A document that has no text to keep, such as an index of links or a scan retained only
+as a source, says so in its manifest entry:
+
+```yaml
+extraction:
+  no_text_reason: Index page; it holds only links to separate manual topics.
+```
+
+The document then gets its root row alone and is listed under `documents_without_text`
+in the command's output. The rows do not record the reason, so adding one to the entry
+of a stored capture leaves its rebuilt rows as they were. A reason on a document that
+does give text is refused; remove it. JSON read with `segmentation: source_only` needs
+no reason. The release content check still asks for a review of each such row
+(`manifests/reviewed-empty-nodes.yaml`).
+
 ### PDF page filters
 
 The page filters `page_windows`, `start_page`, `end_page`,
@@ -477,6 +500,11 @@ The page filters `page_windows`, `start_page`, `end_page`,
 writes a row for every page that has text and reads none of them, so
 extraction stops with an error that names any page filter set without one of
 those segmentations.
+
+Extraction also stops when the `start_at_pattern` of a page window matches no line, and
+shows the lines nearest to it, or when a window keeps no text. OCR often misreads signs:
+it can print `§` as `8` or `$`, so anchor an OCR window with `^[§$8]\s*20\b` rather than
+`^§\s*20\b`.
 
 `drop_lines` and `drop_line_patterns` drop a line they match wherever it sits,
 except a bare number (a line of digits only). A bare number goes only where a
@@ -538,6 +566,31 @@ with the number as the path segment and `section_label`.
 The page filters above apply. `scripts/build_ar_snap_page_section_migration.py`
 maps the Arkansas manual's former page paths to the sections that hold each
 page's text (`data/corpus/migrations/us-ar/`).
+
+### Page revision stamps in DOCX (`page_revision_stamp`)
+
+The Massachusetts 106 CMR files open each page with a header such as
+`Rev. 5/2019 | (2 of 4) | Page | 703.110`. The header of a section's first page is
+stored at the end of the section before it, so a stamp found in a body can be the
+date of the next section.
+
+`page_revision_stamp`, in DOCX `labeled_sections` only, gives each section the stamps
+of the pages that hold its text. `page_start_pattern` matches the first line of a page
+header, `stamp_line_pattern` the last one, with the month and year in a `stamp` group.
+
+- `metadata.manual_revision_stamps` lists the stamps as printed, in page order.
+- `metadata.manual_revision_date` is the first day of the month (`3/2018` becomes
+  `2018-03-01`). It is left out when the pages have different months. It is the date
+  of the page, not evidence that a rule began then.
+- A page header without a stamp, a year outside 1900 to 2099, or a stamp or text
+  outside a page stops the extraction.
+- A page whose header neither pattern matches is not seen: its text takes the stamp of
+  the page before it, without an error. So count the pages of a new file and compare
+  the number, as the script below does (`PAGES`).
+
+The option changes stored rows, so use it only for a new scope. Leave it out of a
+manifest from which a locked scope is rebuilt;
+`scripts/repro/us_ma_tafdc_page_revision_dates.py` is an example.
 
 ### Retained copies (`local_path`)
 
