@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates.json",
+      "sha256": "aa636b396671b6f09ba9af18f55440d2c78c6112306b119dd30657695c8af7a3"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates.json",
+      "sha256": "b3388e6115bd25f3731ba069f52f3d453e528b22dab0957cf88052ba0004675c"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates.jsonl",
+      "sha256": "ea9045058a2a686f9ab121a7d6cc95e09da7548862a675156f2b2d79ca958095"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates/official-documents/release-scope-us-az-manual-2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained",
+      "sha256": "1c9206a4fc109bcb5f747f55a72e1837a51548acd44c61f7f634a9d290152194"
+    },
+    {
+      "path": "data/corpus/sources/us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates/provenance/release-scope-us-az-manual-2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained.json",
+      "sha256": "1ba80e1ed1139340207a2f4f5ac42311b8675b7033be796dbdcc36080eabf1f8"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "aaf104949794ceea933850be05a6b2100d91c65b",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_az_manual_footer_dates"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 7,
+    "missing_count": 0,
+    "provision_count": 7,
+    "source_count": 7
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-24T12:51:01.751216+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "Ns3tFvJfK3Pf8MZg3n42spIEP+MNZWlSC6uX3ZZIM6525WBRCf4nLfh7k/JsQ3Im4Q9Po5baUryPsOVbAtxKCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates"
+}
