@@ -1,6 +1,7 @@
 documents:
   - source_id: be-onss-dmfa-social-security-contributions-2025-q1
     jurisdiction: be
+    language: fr
     document_class: guidance
     title: Instructions administratives ONSS 2025/1, cotisations de securite sociale
     source_url: https://www.socialsecurity.be/employer/instructions/dmfa/fr/2025-1/instructions/socialsecuritycontributions/contributions.html
@@ -52,6 +53,7 @@ documents:
       source_note: Official ONSS 2025 Q1 DmfA administrative instructions explain the global employer social-security contribution percentage, tax-shift basic-rate reduction, wage-moderation contribution, and 1.60 percent employer contribution after the Article 38 legal base.
   - source_id: be-onss-dmfa-ffe-rates-2025
     jurisdiction: be
+    language: fr
     document_class: guidance
     title: Instructions administratives ONSS 2025, taux FFE
     source_url: https://www.socialsecurity.be/site_fr/Infos/instructs/documents/xls/FFE_2025.xls

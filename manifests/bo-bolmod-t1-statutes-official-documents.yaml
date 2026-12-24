@@ -46,6 +46,7 @@
 documents:
   - source_id: bo-ley-843-texto-ordenado-ds-27947
     jurisdiction: bo
+    language: es
     document_class: statute
     citation_path: bo/statute/ley-1986-843/texto-ordenado-ds-27947
     title: Ley 843 (Reforma Tributaria) - Texto Ordenado, Anexo 3 al Decreto Supremo 27947 de 20 de Diciembre de 2004 (Gaceta Oficial del Estado Plurinacional de Bolivia, vista de norma) - IVA Art. 15 (13 por ciento), RC-IVA Art. 30 (13 por ciento), IT, ICE
@@ -65,6 +66,7 @@ documents:
       language: es
   - source_id: bo-ley-065-2010-pensiones
     jurisdiction: bo
+    language: es
     document_class: statute
     citation_path: bo/statute/ley-2010-065/pensiones
     title: Ley 065 de 10 de Diciembre de 2010, Ley de Pensiones (Banco Central de Bolivia official print) - Sistema Integral de Pensiones
@@ -84,6 +86,7 @@ documents:
       language: es
   - source_id: bo-ley-3791-2007-renta-dignidad
     jurisdiction: bo
+    language: es
     document_class: statute
     citation_path: bo/statute/ley-2007-3791/renta-dignidad
     title: Ley 3791 de 28 de Noviembre de 2007, Ley de la Renta Universal de Vejez (Renta Dignidad) (APS official normativa file)

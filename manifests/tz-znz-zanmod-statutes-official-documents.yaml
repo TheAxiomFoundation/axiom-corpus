@@ -58,6 +58,7 @@
 documents:
   - source_id: tz-znz-act-1998-4-value-added-tax-re2025
     jurisdiction: tz-znz
+    language: en
     document_class: statute
     citation_path: tz-znz/statute/act-1998-4/value-added-tax-1998
     title: Value Added Tax Act, No. 4 of 1998 (Revised Edition 2025) - section 8 rate of tax; First Schedule zero-rated supplies; Second Schedule exempt supplies
@@ -76,6 +77,7 @@ documents:
       source_family: vat/rates-and-schedules
   - source_id: tz-znz-act-2017-8-excise-duty-re2025
     jurisdiction: tz-znz
+    language: en
     document_class: statute
     citation_path: tz-znz/statute/act-2017-8/excise-duty-2017
     title: Excise Duty Act, No. 8 of 2017 (Revised Edition 2025) - Schedule 1 excise tariff (ZANMOD models the tobacco and kerosene rows)
@@ -94,6 +96,7 @@ documents:
       source_family: excise/tariff-schedule
   - source_id: tz-znz-act-2005-2-zanzibar-social-security-fund
     jurisdiction: tz-znz
+    language: en
     document_class: statute
     citation_path: tz-znz/statute/act-2005-2/zanzibar-social-security-fund-2005
     title: Zanzibar Social Security Fund Act, No. 2 of 2005 - Part IV contributions; First Schedule contribution rates as enacted (image scan, OCR capture; assent day illegible, expression_date year-floor convention)
@@ -114,6 +117,7 @@ documents:
       source_family: social-security/contributions
   - source_id: tz-znz-act-2022-10-written-laws-miscellaneous-amendment
     jurisdiction: tz-znz
+    language: en
     document_class: statute
     citation_path: tz-znz/statute/act-2022-10/written-laws-miscellaneous-amendment-2022
     title: Written Laws (Miscellaneous Amendment) Act, No. 10 of 2022 - Part Four amends ZSSF Act 2005 First Schedule (employer contribution thirteen to fourteen percent; unemployment benefit one percent) (image scan, OCR capture)

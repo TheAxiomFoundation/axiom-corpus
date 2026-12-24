@@ -455,6 +455,11 @@ axiom-corpus-ingest extract-official-documents \
   --manifest manifests/us-co-snap-primary-policy.yaml
 ```
 
+Each entry of a jurisdiction outside `gh`, `ng`, `nz`, `ug`, `uk`, `us` and
+`zm`, and each `us-pr` entry, must state the `language` of the captured text
+(`language: es`). Without it the build stops before it downloads anything. Read
+the source to find the language; the country alone does not settle it.
+
 ### PDF page filters
 
 The page filters `page_windows`, `start_page`, `end_page`,

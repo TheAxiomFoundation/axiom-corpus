@@ -1,6 +1,7 @@
 documents:
   - source_id: be-vat-royal-decree-20-moniteur-original-pdf
     jurisdiction: be
+    language: fr
     document_class: regulation
     title: Arrete royal no. 20 du 20 juillet 1970 fixant les taux de la taxe sur la valeur ajoutee
     source_url: https://www.ejustice.just.fgov.be/eli/arrete/1970/07/20/1970072012/moniteur
@@ -23,6 +24,7 @@ documents:
       source_note: eJustice exposes pre-June-1997 Moniteur text only as publication-image PDF; plain text extraction is expected to be sparse until OCR is added.
   - source_id: be-vat-royal-decree-20-fisconetplus-current
     jurisdiction: be
+    language: fr
     document_class: regulation
     title: Arrete royal no. 20 VAT rates, current FisconetPlus consolidation
     source_url: https://www.ccnamur.be/Files/ar.pdf

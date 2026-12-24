@@ -88,6 +88,12 @@ _NON_HEADING_UPPERCASE_LINES = {
     "HANDBOOK ENDS HERE",
 }
 _WORD_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+# Countries whose official documents are in English, so a manifest may leave the
+# language out. Every other jurisdiction must state it: a bilingual one (Canada,
+# Rwanda), one that also publishes translations, and one that is new here.
+_ENGLISH_DEFAULT_COUNTRIES = frozenset({"gh", "ng", "nz", "ug", "uk", "us", "zm"})
+# Parts of those countries that publish their law in another language too.
+_LANGUAGE_REQUIRED_REGIONS = frozenset({("us", "pr")})
 
 
 @dataclass(frozen=True)
@@ -141,6 +147,24 @@ class OfficialDocumentSource:
             extraction=extraction,
             metadata=data.get("metadata"),
         )
+
+
+def _record_language(source: OfficialDocumentSource) -> str:
+    """Return the language to write on a source's rows, or refuse to guess it."""
+    language = (source.language or "").strip()
+    if language:
+        return language
+    segments = source.jurisdiction.split("-")
+    if (
+        segments[0] in _ENGLISH_DEFAULT_COUNTRIES
+        and tuple(segments[:2]) not in _LANGUAGE_REQUIRED_REGIONS
+    ):
+        return "en"
+    raise ValueError(
+        f"official document {source.source_id!r} of jurisdiction {source.jurisdiction!r} "
+        "states no language; add the language the captured text is written in, such as "
+        "`language: es`"
+    )
 
 
 @dataclass(frozen=True)
@@ -243,6 +267,8 @@ def extract_official_documents(
     if not documents:
         raise ValueError("no official documents selected")
     jurisdiction, document_class = _single_scope(documents)
+    for source in documents:
+        _record_language(source)  # refuse before downloading or writing anything
     run_id = official_documents_run_id(version, only_source_id=only_source_id, limit=limit)
     default_source_as_of = source_as_of or version
     default_expression_date = _date_text(expression_date, default_source_as_of)
@@ -7487,6 +7513,7 @@ def _provision_records(
         final_url=final_url,
         block_count=len(blocks),
     )
+    language = _record_language(source)
     records = [
         ProvisionRecord(
             id=root_id,
@@ -7502,7 +7529,7 @@ def _provision_records(
             source_format=source_format,
             source_as_of=source_as_of,
             expression_date=expression_date,
-            language=source.language or "en",
+            language=language,
             level=1,
             ordinal=1,
             kind="document",
@@ -7536,7 +7563,7 @@ def _provision_records(
                 source_format=source_format,
                 source_as_of=source_as_of,
                 expression_date=expression_date,
-                language=source.language or "en",
+                language=language,
                 parent_citation_path=parent_citation_path,
                 parent_id=deterministic_provision_id(parent_citation_path),
                 level=level,
