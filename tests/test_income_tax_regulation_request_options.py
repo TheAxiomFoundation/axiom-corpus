@@ -8,13 +8,11 @@ from axiom_corpus.corpus.documents import _request_headers_from_config
 from axiom_corpus.corpus.nycrr import _part_child_citation_path
 
 
-def test_request_headers_include_declared_cookies() -> None:
+def test_request_headers_include_declared_cookies_and_no_browser_name() -> None:
     headers = _request_headers_from_config(
         {"cookies": {"bhCookieSess": "1", "bhCookiePerm": "1"}, "browser_user_agent": True}
     )
-    assert headers is not None
-    assert headers["Cookie"] == "bhCookieSess=1; bhCookiePerm=1"
-    assert headers["User-Agent"].startswith("Mozilla/5.0")
+    assert headers == {"Cookie": "bhCookieSess=1; bhCookiePerm=1"}
 
 
 def test_request_headers_stay_none_without_options() -> None:
