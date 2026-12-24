@@ -789,11 +789,7 @@ def _section_history(soup: BeautifulSoup) -> tuple[str, ...]:
 
 
 def _status(heading: str | None, body: str | None) -> str | None:
-    if re.fullmatch(r"Renumbered \d+-\d+-\d+(?:\.\d+)?\.?", heading or "", re.I):
-        return "renumbered"
-    if re.fullmatch(r"(?:\d+-\d+-\d+\. )?This section terminated\.?", body or "", re.I):
-        return "terminated"
-    return section_label(heading, body, "repealed", "reserved", "terminated")
+    return section_label(heading, body, "repealed", "reserved", "terminated", "renumbered")
 
 
 def _download_montana_page(source_url: str) -> bytes:

@@ -650,10 +650,7 @@ def _looks_like_source_history(text: str) -> bool:
 
 
 def _status(provision: IndianaCodeProvision) -> str | None:
-    heading = provision.heading or ""
-    if provision.kind == "title":
-        heading = re.sub(r"^TITLE \d+\. ", "", heading, flags=re.I)
-    if heading.lower() == "repealed provision" or section_label(heading, provision.body, "repealed"):
+    if section_label(provision.heading, provision.body, "repealed"):
         return "repealed"
     for note in provision.notes:
         normalized = note.lower()

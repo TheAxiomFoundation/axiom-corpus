@@ -980,8 +980,7 @@ def _inventory_item(
     )
 
 
-# Whole words only, bracketed or not: ``_status`` matches substrings, so a
-# word that merely contains one of these would read as a status there.
+# Whole words only, bracketed or not.
 _EMPTY_BY_LAW_RE = re.compile(r"\b(?:reserved|repealed|transferred|superseded)\b", re.I)
 
 
@@ -1075,10 +1074,7 @@ def _trim_raw(raw: dict[str, Any]) -> dict[str, Any]:
 
 
 def _status(heading: str | None, body: str | None) -> str | None:
-    for text in (heading, body):
-        if re.fullmatch(r"Repealed by SL \d{4}, ch \d+, §\s*\d+\.?", text or "", re.I):
-            return "repealed"
-    return section_label(heading, body, "repealed", "transferred", "superseded", "unconstitutional")
+    return section_label(heading, body, "unconstitutional", "transferred", "superseded", "repealed")
 
 
 def _effective_date_text(data: bytes) -> str | None:

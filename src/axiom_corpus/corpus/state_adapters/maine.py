@@ -25,7 +25,6 @@ from axiom_corpus.corpus.html_text import (
     statute_text_children,
 )
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
-from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -756,13 +755,15 @@ def parse_maine_section(
     notes: list[str] = []
     history: list[str] = []
     status_notes: list[str] = []
+    # A subsection's annotation says nothing about the whole section.
+    section_notes: list[str] = []
     if isinstance(section_node, Tag):
         for blip in section_node.select(".headnote_blip"):
-            if blip.find_parent(class_="MRSSubSection") is not None:
-                continue
             text = _clean_text(" ".join(_maine_section_body_lines(blip, include_status=True)))
             if text:
                 status_notes.append(text)
+                if blip.find_parent(class_="MRSSubSection") is None:
+                    section_notes.append(text)
         # Keep the existing amendment-history selection and ordering independent
         # of the opening paragraphs and additional operative text now retained.
         has_subsection_text = False
@@ -807,7 +808,9 @@ def parse_maine_section(
     if not body_lines:
         raise ValueError("Maine section page lacks operative text or a status body")
     fallback = target.status if target is not None else None
-    status = _section_status(status_notes, fallback, body_lines)
+    # An annotation that supplies the missing body speaks for the whole section.
+    standing_in = [text for text in status_notes if text in body_lines]
+    status = _section_status(section_notes, fallback, standing_in)
     references_to = _references_from_links(section_node, target=target) if isinstance(
         section_node,
         Tag,
@@ -1160,7 +1163,7 @@ def _section_range_from_node(node: Tag) -> str | None:
 
 
 def _status_from_text(text: str, node: Tag | None = None) -> str | None:
-    if section_label(text, None, "repealed") or (
+    if "(REPEALED)" in text or (
         node is not None and "right_nav_repealed" in node.get("class", [])
     ):
         return "repealed"
@@ -1170,14 +1173,13 @@ def _status_from_text(text: str, node: Tag | None = None) -> str | None:
 
 
 def _section_status(
-    status_notes: list[str], fallback: str | None, body_lines: list[str]
+    status_notes: list[str], fallback: str | None, standing_in: list[str]
 ) -> str | None:
-    for note in status_notes:
-        if section_label(None, note, "repealed"):
-            return "repealed"
-        # A dated annotation counts only when it supplied the missing body.
-        if note in body_lines and note.upper().startswith("(WHOLE SECTION TEXT REPEALED "):
-            return "repealed"
+    # A dated annotation counts only when it stands in for the text.
+    if any("(REPEALED)" in note.upper() for note in status_notes) or any(
+        "REPEALED" in note.upper() for note in standing_in
+    ):
+        return "repealed"
     if "effective until" in " ".join(status_notes).lower():
         return "effective-until"
     return fallback

@@ -877,7 +877,7 @@ def parse_iowa_section_pdf(
     lines = _read_joint_caption_as_own(lines, section=section, heading=heading)
     caption, content_lines = _drop_section_heading(lines, section=section, heading=heading)
     body_lines, note_lines = _split_body_and_notes(content_lines)
-    body = _join_statute_lines(body_lines)
+    body = status_text = _join_statute_lines(body_lines)
     printed = " ".join([caption, *body_lines]).strip()
     words = _words_beyond_caption(printed, heading)
     is_notice = any(map(_NOTICE_KEY_RE.fullmatch, words)) and all(
@@ -888,15 +888,18 @@ def parse_iowa_section_pdf(
         if (is_notice and not caption) or not _explains_missing_text(heading, note_lines):
             raise ValueError(f"Iowa PDF has no statute text for section {section}")
         body = None
+        status_text = None
     elif heading and body is None and not _NO_TEXT_CAPTION_RE.search(heading):
         # The caption line is all the page has, but it is not the index caption,
         # so it can hold the text itself.
         body = printed
+        # A reworded caption is no part of a notice printed after it.
+        status_text = re.sub(r"^[^.]*\. (?=Repealed)", "", printed)
     notes = _join_note_lines(note_lines)
     source_history, source_notes = _split_history_notes(notes)
     reference_text = "\n".join(line for line in [body, *source_notes] if line)
     references_to = _references_to(reference_text, current_section=section)
-    status = _section_status(heading, body, note_lines)
+    status = _section_status(heading, status_text, note_lines)
     return IowaParsedSectionText(
         body=body,
         source_history=source_history,
@@ -1189,34 +1192,15 @@ def _section_status(
     if status:
         return status
 
-    # Some PDF fonts yield a middle dot for both a dash and a range separator.
-    notice = (
-        r"Repealed(?: and replaced)?(?: by(?: its own terms;)?)?\.? "
-        r"\d{4} Acts, ch \d+(?:, §\s*\d+(?:\s*[,·–-]\s*\d+)*)?\.?"
-    )
-    if re.fullmatch(notice, heading or "", re.I):
-        return "repealed"
     if body:
         # The last fragment of a wrapped catchline may precede the notice.
-        tail = r"(?:[a-z ·—-]+ (?:credit|fund|coverage)|Tax rate)\. "
-        if re.fullmatch(rf"(?:{tail})?{notice}", body):
-            return "repealed"
-        return None
+        tail = re.match(r"[a-z][^.]*\. (?=Repealed)", body)
+        return section_label(None, body[tail.end() :], "repealed") if tail else None
 
-    # Check the printed line before it is joined to the preceding history.
-    if note_lines and re.fullmatch(notice, note_lines[-1], re.I):
-        return "repealed"
-    caption = (heading or "").rstrip(".")
-    if re.search(r"\. Repealed$", caption, re.I) or re.fullmatch(
-        r"Repealed, effective [A-Za-z]+ \d{1,2}, \d{4}; see §[\d.]+", caption, re.I
-    ):
-        return "repealed"
-    if re.fullmatch(r"Reserved for future use", caption, re.I):
-        return "reserved"
-    if re.fullmatch(r"Expired (?:on )?[A-Za-z]+ \d{1,2}, \d{4}", caption, re.I):
-        return "expired"
-    if re.fullmatch(r"(?:Transferred to|Renumbered as) §\d+\.\d+[A-Z]*", caption, re.I):
-        return caption.split()[0].lower()
+    # Check the printed notice before it is joined to the preceding history.
+    for index, line in enumerate(note_lines):
+        if line.startswith("Repealed"):
+            return section_label(None, " ".join(note_lines[index:]), "repealed")
     return None
 
 

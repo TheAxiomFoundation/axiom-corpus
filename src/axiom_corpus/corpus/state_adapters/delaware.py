@@ -1301,8 +1301,6 @@ def _status(
     )
     if status:
         return status
-    if re.fullmatch(r"Repealed by \d+ Del\. Laws, c\. \d+, §\s*\d+\.?", body or "", re.I):
-        return "repealed"
     text = " ".join([heading or "", *history]).lower()
     if "effective until" in text or "effective through" in text:
         return "effective_until"

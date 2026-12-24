@@ -940,9 +940,12 @@ def _retarget_section_body(
 
 def _status(heading: str | None, body_lines: list[str]) -> str | None:
     body = " ".join(body_lines)
-    for text in (heading, body):
-        if re.fullmatch(r"Repealed\. Acts, \d{4} Reg\. Sess\., Ch\. \d+\.?", text or "", re.I):
-            return "repealed"
+    # The act itself can stand in for the section: "That §11-21-12h ... is repealed."
+    if re.fullmatch(
+        r"That §\s*[\w-]+ of the Code of West Virginia, 1931, as amended, (?:is|be) repealed\.?",
+        body,
+    ):
+        return "repealed"
     return section_label(heading, body, "repealed", "reserved")
 
 
