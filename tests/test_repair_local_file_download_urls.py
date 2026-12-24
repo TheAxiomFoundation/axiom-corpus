@@ -74,6 +74,7 @@ def legacy_scope(tmp_path: Path) -> tuple[Scope, Path]:
 documents:
   - source_id: fetched
     jurisdiction: de
+    language: de
     document_class: guidance
     title: Fetched over the network
     source_url: https://www.example.de/fetched
@@ -81,6 +82,7 @@ documents:
     local_path: {json.dumps(str(_pdf(retained / "fetched.pdf", "Network text")))}
   - source_id: retained
     jurisdiction: de
+    language: de
     document_class: guidance
     title: Retained copy
     source_url: https://www.example.de/retained
