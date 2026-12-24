@@ -140,13 +140,13 @@ def test_parse_illinois_ilcs_section_uses_document_citation_fallback():
     document = parse_illinois_ilcs_doc_name("000500700K3.html")
 
     section = parse_illinois_ilcs_section(
-        "<html><body><script>hidden()</script><p>Sec. 3.</p><p>Fallback body.</p></body></html>",
+        "<html><body><script>hidden()</script><p>Sec. 3.</p><p>Fallback body applies.</p></body></html>",
         document=document,
     )
 
     assert section.citation == "5 ILCS 70/3"
     assert section.heading is None
-    assert section.body == "Sec. 3.\nFallback body."
+    assert section.body == "Sec. 3.\nFallback body applies."
 
 
 def test_parse_illinois_ilcs_section_rejects_uncited_container_document():
@@ -432,9 +432,11 @@ def test_extract_illinois_ilcs_local_counts_skips_errors_and_duplicates(tmp_path
 
     assert report.section_count == 1
     assert report.provisions_written == 3
-    assert report.skipped_source_count == 2
-    assert len(report.errors) == 1
+    assert report.skipped_source_count == 3
+    assert len(report.errors) == 2
     assert "000500700K.html" in report.errors[0]
+    assert "000500700K1A.html" in report.errors[1]
+    assert report.coverage.missing_from_provisions == ("us-il/statute/5/70/1A",)
     records = load_provisions(report.provisions_path)
     assert records[1].heading == "General Provisions Act."
 
