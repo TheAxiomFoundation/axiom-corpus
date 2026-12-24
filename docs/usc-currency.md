@@ -40,7 +40,11 @@ under their original names, such as `tbl119cd_1st.html` and
 and exception evaluation date. Supply matching historical snapshots because
 this option does not remove later laws from a file. The parser was tested
 on synthetic lines. Verify the live header, columns and description codes
-against the House legend on the first run.
+against the House legend on the first run. A row that names a range of
+sections stops the reading of its table, so its other sections are never
+reported as current. Early in a session the House may not have posted its
+table yet, which is a table error. Until it does, pass the last day of the
+previous session as `--as-of`.
 
 To accept a finding temporarily, pass `--accept exceptions.json` with a
 nonempty reason and an inclusive end date per section, for example
@@ -60,4 +64,6 @@ Resolve table errors before relying on the report. An exception never
 waives release validation. New selectors cannot select statute rows
 sourced from `axiom-bills-diff-current-text`. The gate preserves the
 selection digests of historical selectors and requires local provisions
-for new federal statute scopes.
+for new federal statute scopes. A US selector cut after this gate must
+therefore replace `2026-07-15-hr6644-current-law-r2026-07-19-expression-date`
+with scopes that hold the official text.

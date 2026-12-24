@@ -594,8 +594,9 @@ def _citation_uniqueness_grandfathered(release: ReleaseManifest) -> bool:
     return expected is not None and selector_sha256(release) == expected
 
 
-# Frozen at 9f42147. A selector entering git after this gate ships must
-# still pass it in CI. Pin the selection, including layers and profile.
+# Frozen at 9f42147, plus the US selector that reached main before this gate.
+# A selector entering git after this gate ships must still pass it in CI.
+# Pin the selection, including layers and profile.
 _HISTORICAL_STATUTE_SELECTORS = {
     "69cf5d0eb4c8755d9f883fc40f541fb8c1dc3bc37f15ea5b18af8c855b3bf6fd",  # am-rulespec-2026-08-30
     "723ab15d6396ec3a1f20bd96a945e9e6d919584e793cc6a9e5f7c104e65915f1",  # be-rulespec-2026-07-10
@@ -760,6 +761,7 @@ _HISTORICAL_STATUTE_SELECTORS = {
     "b8293e471e5fb66ca5a8358c1e70c9a593dcbc17b09db894205343a411fe6532",  # us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources
     "490a3fcbc5341191e45cd31ac6086891d9357e3ebdcf907ec5fd5b284123d318",  # us-rulespec-2026-12-23-trust-income-tax-sections
     "ccb387af83192732ae443d3cdf14be0a86e9f4ddf940d6e3d8378d5937335942",  # us-rulespec-2026-12-24-trust-income-tax-sources
+    "a6cf4246cd1e68353edaa8e72bcbf077f38e891f3f49fb0681ffdac46483a168",  # us-rulespec-2026-12-25-student-loans
     "9b2cf7eacecaab041a55d0dbd31c528ac5ae94c9d6c98136d4073ddd9334f4ad",  # us-rulespec-foundation-2026-07-15
     "ddcc5a1ed01e5272cf61b934a4a3172f28cd6d82ee306e48edb2d7b9e0b36065",  # us-rulespec-foundation-v2-2026-07-15
     "e611ad5be69a3247ea546d1b66f815492f0f83e58f820f1d4af64baf5f716fc7",  # us-rulespec-foundation-v3-2026-07-15

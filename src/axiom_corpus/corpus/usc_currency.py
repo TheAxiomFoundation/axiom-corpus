@@ -87,7 +87,9 @@ def parse_table(html: str, congress: int) -> Table:
     header = " ".join(
         (" ".join(heading) + " " + soup.get_text(" ", strip=True)).translate(_DASHES).split()
     )
-    coverage = re.search(
+    # A session can cover several runs of laws, such as "119-1 through 119-69
+    # and 119-71 through 119-73". The last law is the highest end of a run.
+    coverage = re.findall(
         rf"(?:through|thru)\s+(?:and including\s+)?(?:public laws?|p\.?\s*l\.?)?"
         rf"\s*(?:no\.?)?\s*{congress}-(\d+)",
         header,
@@ -95,7 +97,7 @@ def parse_table(html: str, congress: int) -> Table:
     )
     if not coverage:
         raise ValueError("missing coverage declaration")
-    table = Table(_date(header), (congress, int(coverage[1])))
+    table = Table(_date(header), (congress, max(map(int, coverage))))
     # The description column can be entirely blank. Anchor on the law
     # column, leaving the law section and page to its right.
     pattern = re.compile(rf"^\s*(\d+[a-z]?)\s+(\S+)\s+(.*?)\b{congress}-(\d+)\b", re.I)
@@ -110,6 +112,9 @@ def parse_table(html: str, congress: int) -> Table:
         title, section, description, number = match.groups()
         if not re.fullmatch(r"[\w-]+(?:\([^)]*\))*", section):
             raise ValueError(f"unsupported section {section}")
+        if re.match(r"(?:to|through|thru|and|et seq)\b|[,&-]", description, re.I):
+            # The row names more sections than the first one.
+            raise ValueError(f"unsupported section range {section} {description.strip()}")
         key = f"us/statute/{title}/{section.split('(')[0]}".lower()
         desc = " ".join(description.lower().split())
         law = (congress, int(number))
