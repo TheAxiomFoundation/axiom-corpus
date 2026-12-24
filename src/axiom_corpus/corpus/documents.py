@@ -88,6 +88,15 @@ _NON_HEADING_UPPERCASE_LINES = {
     "HANDBOOK ENDS HERE",
 }
 _WORD_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+# Countries whose official documents are in English, so a manifest may leave the
+# language out. Every other jurisdiction must state it: a bilingual one (Canada,
+# Rwanda), one that also publishes translations, and one that is new here.
+_ENGLISH_DEFAULT_COUNTRIES = frozenset({"gh", "ng", "nz", "ug", "uk", "us", "zm"})
+# Parts of those countries that publish their law in another language too.
+_LANGUAGE_REQUIRED_REGIONS = frozenset({("us", "pr")})
+_JURISDICTION_RE = re.compile(r"[a-z]{2}(?:-[a-z0-9]+)*")
+# A language with at most one further part, for a script (`hant`) or region (`br`, `419`).
+_LANGUAGE_RE = re.compile(r"[a-z]{2,3}(?:-(?:[a-z]{4}|[a-z]{2}|[0-9]{3}))?")
 
 
 @dataclass(frozen=True)
@@ -110,6 +119,31 @@ class OfficialDocumentSource:
     extraction: dict[str, Any] | None = None
     metadata: dict[str, Any] | None = None
 
+    def __post_init__(self) -> None:
+        """Refuse a jurisdiction or language that is not a plain lower-case code."""
+        for name, value, pattern, form in (
+            (
+                "jurisdiction",
+                self.jurisdiction,
+                _JURISDICTION_RE,
+                "a lower-case code without spaces, as text",
+            ),
+            (
+                "language",
+                self.language,
+                _LANGUAGE_RE,
+                "two or three small letters, with at most one further part for script or "
+                "region, such as `es`, `zh-hant` or `pt-br`; private codes are not supported",
+            ),
+        ):
+            if name == "language" and value is None:
+                continue
+            if not isinstance(value, str) or not pattern.fullmatch(value):
+                raise ValueError(
+                    f"official document {self.source_id!r} has an unusable {name} {value!r}; "
+                    f"write {form}"
+                )
+
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> Self:
         request = data.get("request")
@@ -126,7 +160,7 @@ class OfficialDocumentSource:
             )
         return cls(
             source_id=str(data["source_id"]),
-            jurisdiction=str(data["jurisdiction"]),
+            jurisdiction=data["jurisdiction"],
             document_class=str(data.get("document_class", DocumentClass.POLICY.value)),
             title=str(data["title"]),
             source_url=str(data["source_url"]),
@@ -135,12 +169,46 @@ class OfficialDocumentSource:
             source_format=data.get("source_format"),
             source_as_of=data.get("source_as_of"),
             expression_date=data.get("expression_date"),
-            language=str(language) if language is not None else None,
+            language=language,
             local_path=data.get("local_path"),
             request=request,
             extraction=extraction,
             metadata=data.get("metadata"),
         )
+
+
+def _record_language(source: OfficialDocumentSource) -> str:
+    """Return the language to write on a source's rows, or refuse to guess it."""
+    if source.language is not None:
+        return source.language
+    segments = source.jurisdiction.split("-")
+    if (
+        segments[0] in _ENGLISH_DEFAULT_COUNTRIES
+        and tuple(segments[:2]) not in _LANGUAGE_REQUIRED_REGIONS
+    ):
+        return "en"
+    raise ValueError(
+        f"official document {source.source_id!r} of jurisdiction {source.jurisdiction!r} "
+        "states no language; add the language the captured text is written in, such as "
+        "`language: es`"
+    )
+
+
+class _ManifestLoader(yaml.SafeLoader):
+    """Read YAML, but refuse a mapping that states one key twice."""
+
+    def compose_mapping_node(self, anchor: Any) -> yaml.MappingNode:
+        node = super().compose_mapping_node(anchor)
+        seen: set[tuple[str, str]] = set()
+        for key_node, _ in node.value:
+            key = (key_node.tag, str(key_node.value))
+            if key in seen:
+                raise ValueError(
+                    f"two values for {key_node.value!r} in one mapping, the second on line "
+                    f"{key_node.start_mark.line + 1}"
+                )
+            seen.add(key)
+        return node
 
 
 @dataclass(frozen=True)
@@ -153,7 +221,11 @@ class OfficialDocumentManifest:
     def load(cls, path: str | Path) -> Self:
         """Load a manifest; a relative ``local_path`` is relative to the manifest file."""
         manifest_path = Path(path)
-        data = yaml.safe_load(manifest_path.read_text())
+        text = manifest_path.read_text()
+        try:
+            data = yaml.load(text, Loader=_ManifestLoader)
+        except ValueError as error:
+            raise ValueError(f"manifest {manifest_path}: {error}") from error
         if not isinstance(data, dict):
             raise ValueError("official document manifest must be a YAML mapping")
         documents = data.get("documents")
@@ -243,6 +315,8 @@ def extract_official_documents(
     if not documents:
         raise ValueError("no official documents selected")
     jurisdiction, document_class = _single_scope(documents)
+    for source in documents:
+        _record_language(source)  # refuse before downloading or writing anything
     run_id = official_documents_run_id(version, only_source_id=only_source_id, limit=limit)
     default_source_as_of = source_as_of or version
     default_expression_date = _date_text(expression_date, default_source_as_of)
@@ -7487,6 +7561,7 @@ def _provision_records(
         final_url=final_url,
         block_count=len(blocks),
     )
+    language = _record_language(source)
     records = [
         ProvisionRecord(
             id=root_id,
@@ -7502,7 +7577,7 @@ def _provision_records(
             source_format=source_format,
             source_as_of=source_as_of,
             expression_date=expression_date,
-            language=source.language or "en",
+            language=language,
             level=1,
             ordinal=1,
             kind="document",
@@ -7536,7 +7611,7 @@ def _provision_records(
                 source_format=source_format,
                 source_as_of=source_as_of,
                 expression_date=expression_date,
-                language=source.language or "en",
+                language=language,
                 parent_citation_path=parent_citation_path,
                 parent_id=deterministic_provision_id(parent_citation_path),
                 level=level,

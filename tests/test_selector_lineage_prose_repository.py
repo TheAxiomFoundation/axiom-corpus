@@ -569,12 +569,12 @@ def baseline() -> LineageBaseline:
         (
             "uk-rulespec-2026-08-07",
             ("uk-rulespec-2026-08-08",),
-            "uk-rulespec-2026-12-08-trading-allowance-fuel-duty",
+            "uk-rulespec-2026-12-23-fuel-duty-continuation-order",
         ),
         (
             "uk-rulespec-2026-09-05",
             ("uk-rulespec-2026-09-06",),
-            "uk-rulespec-2026-12-08-trading-allowance-fuel-duty",
+            "uk-rulespec-2026-12-23-fuel-duty-continuation-order",
         ),
         (
             "de-rulespec-2026-09-08-kindergeld-civil",
