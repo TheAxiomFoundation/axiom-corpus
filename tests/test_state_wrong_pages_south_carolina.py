@@ -601,6 +601,7 @@ def test_a_section_that_is_only_a_notice_has_its_status(notice, below):
         "Credits.<br />Repealed.<br />The taxpayer shall file annually.",
         "Repealed.<br />Editor's notes are admissible in court.",
         "Repealed.<br />A credit is allowed.",
+        "Repealed.<br />Title 12 taxes remain due.",
         "Repealed.<br />HISTORY: 1995 Act No. 76.<br />A credit is allowed.",
         # An old title could be a line of law, so a notice with one is left alone.
         "Old credits [Repealed].",

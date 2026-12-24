@@ -229,6 +229,36 @@ def test_the_reader_gives_a_status_to_no_section_in_force() -> None:
             } == {key: status for key, status in sections.items() if key[0] == version and status}
 
 
+def test_a_declared_status_reaches_the_row_and_its_item(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Without stored files: the reader gives both the same metadata object."""
+    from tests import test_corpus_south_carolina as sc
+
+    reader, _ = successors.READERS[SC_12_6]
+    version, path = "v1-us-sc-title-12-chapter-6", "us-sc/statute/12-6-510"
+    folder = tmp_path / f"sources/us-sc/statute/{version}"
+    pages = {
+        "statmast.html": sc.SAMPLE_MASTER_HTML,
+        "title-12.html": sc.SAMPLE_TITLE_HTML,
+        "title-12/chapter-6.html": sc.SAMPLE_CHAPTER_HTML,
+    }
+    _write_pages(folder / "south-carolina-code-html", pages)
+    options = {"version": "v1", "only_title": "12", "only_chapter": "6"}
+    monkeypatch.setitem(successors.READERS, version, (reader, options))
+    scope = successors.Scope((version,), {}, stored_status={path: "repealed"})
+    monkeypatch.setitem(successors.SCOPES, ("us-sc", version), scope)
+    stored = [
+        {
+            "source_path": f"sources/us-sc/statute/{version}/page",
+            "source_as_of": "2030-01-01",
+            "expression_date": "2030-01-01",
+        }
+    ]
+    for kept in successors.read_pages_again(tmp_path, "us-sc", version, stored):
+        assert [key for key, row in kept.items() if "status" in row["metadata"]] == [path]
+
+
 def test_a_declared_status_that_the_reader_gives_is_refused(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

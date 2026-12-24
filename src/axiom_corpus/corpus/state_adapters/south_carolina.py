@@ -80,7 +80,7 @@ _NOTICE_DATE = (
 )
 _NOTICE_ACT = (
     r"by \d{4} Act No\.? ?\d+(?: \([HRS]\.? ?\d+(?:, [HRS]\.? ?\d+)*\))?"
-    r"(?:, (?:Part|Pt\.) (?:[IVXLC]+|\d+[A-Z]?))?"
+    r"(?:, (?:Part|Pt\.?) (?:[IVXLC]+|\d+[A-Z]?))?"
     r"(?:, (?:Sections?|§§?) ?\d[A-Z0-9]*(?:[.-][A-Z0-9]+)*(?:\([A-Z0-9]+\))*"
     r"(?:(?:, and |, | and )\d[A-Z0-9]*(?:[.-][A-Z0-9]+)*(?:\([A-Z0-9]+\))*)*)?"
 )
@@ -1141,7 +1141,7 @@ def parse_south_carolina_chapter_html(
                         )
                     )
                 ),
-                status=_status(heading, body_lines),
+                status=_status(heading, lines),
             )
         )
     if sections and not any(_section_has_text(section) for section in sections):
@@ -1704,14 +1704,14 @@ def _footer_noise(line: str) -> bool:
     )
 
 
-def _status(heading: str | None, body_lines: list[str]) -> str | None:
+def _status(heading: str | None, lines: list[str]) -> str | None:
     """Read a status from a section that prints a notice and nothing else.
 
     Law can mention the repeal of another law, or its own repeal still to come, so any other
     words give no status. An old title above a notice gives none either: it can't be told
     from a first line of law. Only the history and the publisher's notes are left out.
     """
-    lines = [heading or "", *body_lines]
+    lines = [heading or "", *lines]
     end = next(
         (i for i, line in enumerate(lines) if _is_history(line) or _SECTION_NOTE_RE.match(line)),
         len(lines),

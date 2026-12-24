@@ -329,7 +329,8 @@ def read_pages_again(
         for kept in (rows, items):
             metadata = kept[path]["metadata"]
             _require("status" not in metadata, f"the reader gives a status itself: {path}")
-            metadata["status"] = status
+            # The reader can give a row and its item the same metadata object.
+            kept[path]["metadata"] = {**metadata, "status": status}
     return rows, items
 
 
