@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ks/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "c6cff026060d7a7f7c7b7c88e97a5f32829b355c9cad835022bfd9ec62de183e"
+    },
+    {
+      "path": "data/corpus/inventory/us-ks/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "8e1fb4e5d2453c8508773b7e21849aedb59ae5db0bde4b66775d985d482670a5"
+    },
+    {
+      "path": "data/corpus/provisions/us-ks/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "eb0583a8d3e163d31596a88758abf2940c52b2f88b59c1ac392b1bc763f096ee"
+    },
+    {
+      "path": "data/corpus/sources/us-ks/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ks-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "825a71ccf1393b966604a13b85803d476aa5f6b7762afdd1a0ae723f0bda0f5b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "ba21784a2305ee52b8a19ad3771d174296b884a6",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-ks"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 72,
+    "missing_count": 0,
+    "provision_count": 72,
+    "source_count": 72
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:18:10.937884+00:00",
+  "jurisdiction": "us-ks",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "UqWVR5POQwWKLNvuMYUSL2NF+JqfxvpNAMtoHJpAev0Sq8E55yBEH6xOsbiwq/u3hy5CtHqXBsxIu0UUS7GJDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
