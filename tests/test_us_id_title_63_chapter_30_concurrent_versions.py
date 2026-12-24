@@ -10,6 +10,7 @@ docs/ingest-runs/2026-09-27-id-title-63-chapter-30-concurrent-versions.md.
 from __future__ import annotations
 
 import json
+import warnings
 from pathlib import Path
 
 import pytest
@@ -18,10 +19,14 @@ from bs4 import BeautifulSoup
 from axiom_corpus.corpus.cli import main
 from axiom_corpus.corpus.release_quality import validate_release
 from axiom_corpus.corpus.releases import ReleaseManifest, ReleaseScope
+from axiom_corpus.corpus.state_adapters import idaho
 from axiom_corpus.corpus.state_adapters.idaho import (
+    IdahoSectionListing,
     _clean_text,
+    _RecordedSource,
     _rendition_starts,
     _section_content_divs,
+    parse_idaho_section_versions,
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -193,6 +198,33 @@ def test_the_two_versions_differ_only_in_the_marker_and_the_66_402_reference() -
         ) == after.replace("[effective January 1, 2027]", "[marker]").replace(
             new_reference, "<66-402 definition>"
         )
+
+
+@pytest.mark.parametrize("section", ["63-3022E", "63-3025D"])
+def test_the_general_rule_splits_the_retained_pages_as_the_reviewed_texts(section, monkeypatch):
+    """An official page passes the checks for pages that nobody has reviewed."""
+    row = _rows()[f"us-id/statute/{section}"]
+    listing = IdahoSectionListing(
+        title_number="63",
+        chapter="30",
+        section=section,
+        heading=row["heading"],
+        source_url=row["source_url"],
+        ordinal=row["ordinal"],
+    )
+    source = _RecordedSource(row["source_url"], row["source_path"], row["source_format"], "")
+    page = (SOURCES / SECTION_PAGES / f"{section}.html").read_bytes()
+    reviewed = parse_idaho_section_versions(
+        page, listing=listing, source=source, expression_date="2026-09-14"
+    )
+    monkeypatch.setattr(idaho, "_REVIEWED_RENDITIONS", {})
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        general = parse_idaho_section_versions(
+            page, listing=listing, source=source, expression_date="2026-09-14"
+        )
+    assert len(general) == 2
+    assert general == reviewed
 
 
 def test_only_these_two_retained_chapter_30_pages_print_more_than_one_rendition() -> None:

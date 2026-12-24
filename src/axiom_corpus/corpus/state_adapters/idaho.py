@@ -19,7 +19,7 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
-from bs4.element import Tag
+from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import variant_segment
@@ -69,9 +69,15 @@ _FIXED_REFERENCE_RE = re.compile(
     r"|\b(?:march|may)\s+\d"
 )
 _PLAIN_STYLE_RE = re.compile(
-    r"\s*(?:(?:font-family|line-height|text-align|text-indent|margin(?:-\w+)?)"
-    r"\s*:[^;:/]*(?:;\s*|$))*",
+    r"\s*(?:(?:(?:font-family|line-height|text-align|text-indent|text-transform"
+    r"|(?:margin|padding)(?:-\w+)?)\s*:[^;:/]*|font-size\s*:\s*[1-9]\d*pt\s*)(?:;\s*|$))*",
     re.I,
+)
+# Page parts around the law. Any other text outside its block may be law.
+_PAGE_FURNITURE = ("head", "header", "nav", "footer")
+_PAGE_FURNITURE_TEXTS = {"How current is this law?"}
+_OPERATIVE_WORD_RE = re.compile(
+    r"\b(?:shall|may|must|will|is|are|has|have|does|do|means?|includes?|applies|apply)\b"
 )
 
 
@@ -840,7 +846,12 @@ def parse_idaho_section_versions(
         )
         if not reviewed:
             _check_unreviewed_pair(
-                soup, divs, texts[apparatus_start:], markers, [parsed for _, parsed in dated]
+                soup,
+                divs,
+                texts[: renditions[0].start],
+                texts[apparatus_start:],
+                markers,
+                [parsed for _, parsed in dated],
             )
     except ValueError as exc:
         if not reviewed:
@@ -868,6 +879,7 @@ def _marker_count(text: str) -> int:
 def _check_unreviewed_pair(
     soup: BeautifulSoup,
     divs: tuple[Tag, ...],
+    header: tuple[str, ...],
     suffix: tuple[str, ...],
     markers: int,
     pair: list[IdahoSection],
@@ -877,16 +889,25 @@ def _check_unreviewed_pair(
     Nothing may be left over on either side, so an amendment that adds or drops
     a paragraph or a sentence is refused, just as a stray note is.
     """
-    if len(soup.find_all("div", class_="pgbrk")) != 1:
+    blocks = soup.find_all("div", class_="pgbrk")
+    if len(blocks) != 1:
         raise ValueError("does not print one block of law text")
+    stray = _text_outside(soup, blocks[0])
+    if stray:
+        raise ValueError(f"has text outside its block of law text: {stray[:80]!r}")
+    # The centered names of the title and the chapter are in capitals.
+    if any(re.search(r"[a-z\d]", text) for text in header[1::2]):
+        raise ValueError("has text in its title or chapter header")
     if markers != 2:
         raise ValueError("does not print exactly two date markers")
     if any(not _is_plain_markup(tag) for div in divs for tag in (div, *div.find_all(True))) or (
-        divs[0].find_parent(["s", "strike", "del"])
+        divs[0].find_parent(lambda tag: tag.name in ("s", "strike", "del") or tag.has_attr("style"))
     ):
         raise ValueError("has markup that can strike or hide text")
     # _validated_renditions allows only a one-paragraph History, then notes.
-    if any(map(_is_note_marker, suffix)):
+    if any(map(_is_note_marker, suffix)) or (
+        suffix and not re.match(r"\[\(?\d+-\d+", suffix[-1])
+    ):
         raise ValueError("has text after its law other than a History")
     first, second = pair
     if first.heading != second.heading:
@@ -897,12 +918,53 @@ def _check_unreviewed_pair(
         for a, b in zip(left, right, strict=False)
     ):
         raise ValueError("prints two texts that do not match sentence by sentence")
+    if not all(_is_operative(section.body or "") for section in pair):
+        raise ValueError("has text that may be a note, a date or another section, not its law")
+
+
+def _text_outside(soup: BeautifulSoup, block: Tag) -> str:
+    """The visible text of a page that is neither in ``block`` nor page furniture."""
+    texts = (
+        _clean_text(node)
+        for node in soup.find_all(string=True)
+        # Comments, scripts and styles are subclasses.
+        if type(node) is NavigableString
+        and block not in node.parents
+        and node.find_parent(_PAGE_FURNITURE) is None
+    )
+    return " ".join(text for text in texts if text and text not in _PAGE_FURNITURE_TEXTS)
+
+
+def _is_operative(body: str) -> bool:
+    """Whether every paragraph and full sentence reads as law of this section.
+
+    Later paragraphs open with a label, each sentence has an operative word and
+    does not open with a section number, and the only date is the marker's.
+    """
+    marker = _RENDITION_EFFECTIVE_RE.match(body)
+    assert marker is not None
+    law = " ".join(" ".join(part) for part in _version_sentences(body))
+    law = law.replace(marker["date"].lower(), "")
+    paragraphs = body[marker.end() :].strip().split("\n")
+    dated = any("-" not in item for item in _FIXED_REFERENCE_RE.findall(law))
+    return (
+        not dated
+        and all(re.match(r"\(\w{1,5}\)", text) for text in paragraphs[1:])
+        and all(
+            _OPERATIVE_WORD_RE.search(text)
+            and not re.match(r"(?:\(\w+\)\s*)*\W*(?:sec(?:tion|\.)\s*)?\d+-\d+", text)
+            for text in re.split(r"(?<=[.?!])\s+", law.strip())
+        )
+    )
 
 
 def _is_plain_markup(tag: Tag) -> bool:
     allowed = {"href", "style"} if tag.name == "a" else {"style"}
-    return set(tag.attrs) <= allowed and bool(
-        _PLAIN_STYLE_RE.fullmatch(str(tag.get("style", "")))
+    # "f11s" is the font size class of the official pages.
+    return (
+        set(tag.attrs) - {"class"} <= allowed
+        and tag.get("class", ["f11s"]) == ["f11s"]
+        and _PLAIN_STYLE_RE.fullmatch(str(tag.get("style", ""))) is not None
     )
 
 
@@ -922,7 +984,7 @@ def _same_sentence(first: str, second: str) -> bool:
         numbers = [re.sub(r"\s", "", item) for item in _FIXED_REFERENCE_RE.findall(text)]
         return re.sub(r"\s", "", label[0]), numbers
 
-    if fixed(first) != fixed(second):
+    if fixed(first) != fixed(second) or first.count("(") != second.count("("):
         return False
     # Every figure counts as the same word, so an amount may change.
     a, b = (

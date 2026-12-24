@@ -577,7 +577,7 @@ def test_unreviewed_page_keeps_both_dated_versions(as_of, variant, status, text)
 _COMMENTED = _rendition_div("(2) The credit [effective January 1, 2025] is refundable.").replace(
     "justify", "justify; /* text-align: center */"
 )
-_MORE = "(2) The credit under section 63-3022D is due on July 1, 2027, as the tax commission says."
+_MORE = "(2) The credit under section 63-3022D is due on January 1, 2027, as the tax commission says."
 _SENTENCES = "do not match sentence by sentence"
 _HISTORY_DIV = _rendition_div("History:")
 # Reviews of #1064 found each of these printed after the later version's own text.
@@ -605,6 +605,56 @@ def test_unreviewed_pair_refuses_text_without_a_counterpart(text, own_paragraph,
     _assert_main_rows(page, "63-3029L")
 
 
+_FOREIGN = "Each landlord shall file a return."
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        *("Case notes. The court upheld (1).", f"63-3029M. Rental credit. {_FOREIGN}"),
+        *("Am. 2026, ch. 10, sec. 5.", "S.L. 2026, chapter 79, section 29."),
+        *("Effective July 1, 2028, this section is void.", "It is void on May 1.", "It is so. Note."),
+        *(f"Section 63-3029M {_FOREIGN}", f"(b) 63-3029M {_FOREIGN}", "It is void in 2028."),
+    ],
+)
+@pytest.mark.parametrize("own_paragraph", [False, True])
+def test_unreviewed_pair_refuses_text_that_is_not_its_law_in_both_versions(text, own_paragraph):
+    page = (
+        _pair_page(now_lines=[f"(2) {text}"], later_lines=[f"(2) {text}"])
+        if own_paragraph
+        else _pair_page(now=f"{_LAW} {text}", later=f"{_LATER_LAW} {text}")
+    )
+    _assert_main_rows(page, "63-3029L")
+
+
+@pytest.mark.parametrize("text", ["Am. 2026, ch. 10.", "See section 63-3022D.", "(1)", "Repealed."])
+def test_unreviewed_pair_refuses_versions_without_law(text):
+    _assert_main_rows(_pair_page(now=text, later=text), "63-3029L")
+
+
+def test_unreviewed_page_splits_in_the_official_markup():
+    """The markup of a retained official page, with its menu and footer."""
+    page = _pair_page(now_lines=["(2) It is refundable."], later_lines=["(2) It is refundable."])
+    page = (
+        page.replace("<span style", '<span class="f11s" style')
+        .replace("text-align: justify", "text-align: justify; text-indent: 5.9%; padding-top: 12pt")
+        .replace("Child credit.", '<span style="text-transform: uppercase">Child credit. </span>')
+        .replace('class="f11s" style="font-family: Courier New;">History', 'style="font-size: 11pt; '
+                 'font-family: Courier New;">History')
+        .replace("<html><body>", "<html><head><title>Section 63-3029L</title></head><body>"
+                 "<header>Idaho</header><nav>Menu</nav><script>x</script><!-- y -->")
+        .replace("</body>", "<p>How current is this law?</p><footer>Contact</footer></body>")
+    )  # fmt: skip
+    assert "font-size: 11pt" in page
+    versions = parse_idaho_section_versions(
+        page,
+        listing=replace(RENDITIONED_LISTING, section="63-3029L"),
+        source=SAMPLE_RECORDED,
+        expression_date="2026-09-14",
+    )
+    assert [version.variant for version in versions] == [None, "effective-2027-01-01"]
+
+
 def _more(old: str, new: str) -> str:
     assert old in _MORE
     return _pair_page(now_lines=[_MORE], later_lines=[_MORE.replace(old, new)])
@@ -624,9 +674,9 @@ def _more(old: str, new: str) -> str:
         (_SENTENCES, _more("(2)", "(3)")),
         (_SENTENCES, _more("63-3022D", "63-3022E")),
         (_SENTENCES, _more("63-3022D", "63-3022 E")),
-        (_SENTENCES, _more("July", "August")),
+        (_SENTENCES, _more("January", "August")),
         (_SENTENCES, _more("2027", "2028")),
-        (_SENTENCES, _more("July 1, 2027", "7/1/2027")),
+        (_SENTENCES, _more("January 1, 2027", "1/1/2027")),
         (_SENTENCES, _pair_page(
             now_lines=[_MORE.replace("-", "–")],
             later_lines=[_MORE.replace("-", "–").replace("3022D", "3022E")],
@@ -635,10 +685,27 @@ def _more(old: str, new: str) -> str:
             now_lines=["(2) It ends on 7/1/28 for a resident."],
             later_lines=["(2) It ends on 8/1/28 for a resident."],
         )),
-        (_SENTENCES, _more("on July 1, 2027,", "on May 1, July 1, 2027,")),
+        (_SENTENCES, _more("on January", "on May 1, January")),
         (_SENTENCES, _more("(2) The", "(2) This")),
         (_SENTENCES, _more("says.", "says six.")),
         (_SENTENCES, _pair_page(later=f"(expires July 1, 2028) {_LATER_LAW}")),
+        (_SENTENCES, _more("credit under", "credit (until May first) under")),
+        # Text that neither version, their heading nor the page furniture holds.
+        *(
+            ("outside its block", _pair_page().replace(old, new))
+            for old, new in (
+                ("</body>", "<p>(2) The credit expires after one year.</p></body>"),
+                ("</body>", "<div>(2) No credit is allowed to a nonresident.</div></body>"),
+                ("<body>", "<body><div>(2) No credit is allowed to a nonresident.</div>"),
+                ("<body>", "<body>(2) No credit is allowed."),
+            )
+        ),
+        ("chapter header", _pair_page().replace("REVENUE AND TAXATION", "(2) No credit.")),
+        ("chapter header", _pair_page().replace("INCOME TAX", "Income tax, 2028.")),
+        ("other than a History", _pair_page().replace("[63-3029L, added 2026", "[(2) No credit")),
+        ("strike", _pair_page().replace("<body>", '<body style="text-decoration: line-through">')),
+        # Later paragraphs without a label of their own.
+        ("may be a note", _pair_page(now_lines=[_FOREIGN], later_lines=[_FOREIGN])),
         # The parser would take a paragraph of the law for a note.
         ("other than a History", _pair_page(later_lines=[
             "Effective date of an election under this section is the date it is filed.",
@@ -655,7 +722,7 @@ def _more(old: str, new: str) -> str:
         ("strike", _pair_page(now=_LAW.replace("(1)", '<b class="removed">(1)</b>'))),
         ("strike", _pair_page().replace("<body>", "<body><del>").replace("</body>", "</del></body>")),
         # One more marker or block of law outside the law's paragraphs.
-        ("exactly two date markers", _pair_page().replace("<body>", "<body><p>[effective</p>")),
+        ("exactly two date markers", _pair_page().replace("<body>", "<body><nav>[eff</nav>")),
         ("exactly two date markers", _pair_page().replace("<body>", "<body><!-- [eff -->")),
         ("one block", _pair_page().replace("</body>", '<div class="pgbrk">(9) More.</div></body>')),
     ],
