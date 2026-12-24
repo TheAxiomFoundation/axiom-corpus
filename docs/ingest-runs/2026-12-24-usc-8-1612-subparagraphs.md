@@ -35,7 +35,8 @@ Read on 2026-12-24 at uscode.house.gov, in the browser, without a download:
 - The House's classification tables of the 119th Congress, both sessions, list no change of a section of
   title 8 from 1500 to 1699. They cover the laws through Public Law 119-164, 119-155 included.
 - The tables don't cover the Farm, Food, and National Security Act of 2026 (H.R. 11270), signed on December
-  23, 2026. Its enrolled text at govinfo.gov cites no section of title 8.
+  23, 2026. Its enrolled text at govinfo.gov cites no section of title 8, and doesn't name the Personal
+  Responsibility and Work Opportunity Reconciliation Act of 1996 or the Immigration and Nationality Act.
 
 ## Dates
 
@@ -65,7 +66,9 @@ hand. It fixes the text of these notes by digest, so a file with other notes sto
 
 - **(A), (F), (G), (J) and (a)(3)(B)**: the day covers a part of the rule, and the rule is older. The note
   says so first. In (F) and (a)(3)(B) only a cross-reference to the Food Stamp Act changed, in (F) in clause
-  (ii). In (A) and (G) the 1998 law extended or joined texts for the two programs. In (J) it is the day on
+  (ii). In (A) the 1998 law struck the food stamp program's own clause and put both programs
+  under one text; the notes don't print the period of the old clause. In (G) it extended the exception to
+  both programs. In (J) it is the day on
   which a condition of residence went.
 - **(C), (D), (E), (H)**: the notes say that the amendments of 1997 are effective as if included in the act
   of August 22, 1996. They print no calendar day for the text.
