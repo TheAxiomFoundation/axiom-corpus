@@ -10,7 +10,7 @@
     },
     {
       "path": "data/corpus/provisions/us-ga/policy/2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes.jsonl",
-      "sha256": "b6d43270820feb8f365396e22f6e5d8e91a4abc754bf080bf20e09a751f54c36"
+      "sha256": "4ebf80cdee10c9374bc8ad933e92f9290e7c3eb75dab8f7fd3923cfcf80d0fce"
     },
     {
       "path": "data/corpus/sources/us-ga/policy/2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes/official-documents/us-ga-cms-medicaid-state-plan-spa-ga-13-0020-mm1-approval-document.pdf",
@@ -138,7 +138,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "704aee1e9c63312db2708b46620dcc09ae9c0ea2",
+    "commit": "a3f0181c92d04ec9e227f1c3b893a89c4ebfe57b",
     "dirty_tracked": false,
     "root": "."
   },
@@ -155,14 +155,14 @@
     "source_count": 538
   },
   "document_class": "policy",
-  "generated_at": "2026-12-24T05:51:25.011061+00:00",
+  "generated_at": "2026-12-24T07:48:48.984414+00:00",
   "jurisdiction": "us-ga",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "A9rLawchA1LkyGKA9j6D0lIVRd6r1MpdOWFleLrmpetRPc+YHkTBFS55IBtAQGBHhRVCORpStnMc1mB8gF4YAQ=="
+    "value": "UKna8i+HPE/vb7PRolj3P6DBNnNU6q17OuOtyGMtAwE3TLnDyVYEke0yix4trG7if/azmiPFUO6ZIzUTj9gtDw=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes"
