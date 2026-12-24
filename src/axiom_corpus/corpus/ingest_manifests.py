@@ -176,10 +176,14 @@ _PLACEHOLDER = re.compile(
     r"(?:<[\w.-]+>(?!\S)|<scratch>(?=/))"
     rf"|(?={_MACHINE_ROOT.pattern})/[\w./-]+/<[\w-]+>(?=/))"
 )
-# One PYTHONPATH entry. The colon of a drive, a file URL or a web URL belongs to
-# its entry; every other colon or semicolon starts the next one.
+# The same shape inside a quoted command, such as bash -c 'cat /opt/<input>/tmp/out'.
+_QUOTED_REDIRECT = re.compile(r"(?<=\s)/[\w./-]+/<[\w-]+>(?=/)")
+# One PYTHONPATH entry. The colon of a drive or of a URL with a scheme listed here
+# belongs to its entry; every other colon or semicolon starts the next one.
 _PYTHONPATH_ENTRY = re.compile(
-    r"@?(?:[a-z]:(?=[\\/])|(?:git\+)?file:(?=/)|https?:(?=//[^/]))?[^:;]+", re.I
+    r"@?(?:[a-z]:(?=[\\/])|(?:git\+)?file:(?=/)"
+    r"|(?:git\+)?(?:https?|ssh|ftp|s3|gs):(?=//[^/]))?[^:;]+",
+    re.I,
 )
 # Programs that run the program named in their arguments. Their own options vary,
 # so any later argument may name it.
@@ -197,10 +201,12 @@ def _command_paths(value: str) -> Iterator[str]:
         # Leave adjacent redirections like <input.xml>/tmp/out to the lexer.
         command = _PLACEHOLDER.sub(r"'\g<0>'", value)
         # An adjacent &name=value may continue a URL query. Keep it together
-        # without swallowing a following redirect or a separate argument.
+        # without swallowing a following redirect or a separate argument. Leave a
+        # quoted PYTHONPATH as it is: the URL may be followed by other entries.
         command = re.sub(
-            r"""https?://[^\s'"<>|;&]+(?:&[\w.-]+=[^\s'"<>|;&]*)+""",
-            "url",
+            r"""(PYTHONPATH='[^']*'|PYTHONPATH="[^"]*"|'PYTHONPATH=[^']*'|"PYTHONPATH=[^"]*")"""
+            r"""|https?://[^\s'"<>|;&]+(?:&[\w.-]+=[^\s'"<>|;&]*)+""",
+            lambda match: match[1] or "url",
             command,
             flags=re.I,
         )
@@ -220,6 +226,8 @@ def _command_paths(value: str) -> Iterator[str]:
         if token in ("|", "||", ";", "&", "&&"):
             program = ""
             continue
+        for match in _QUOTED_REDIRECT.finditer(token):
+            yield token[match.end() :]
         name = re.split(r"[\\/]", token)[-1] or token
         candidates = [token]
         if re.match(r"(?:--[\w.-]+|[a-zA-Z_]\w*)=", token):

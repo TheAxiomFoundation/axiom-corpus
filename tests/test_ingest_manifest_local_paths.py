@@ -415,7 +415,12 @@ def test_windows_paths(drive: str, sep: str, root: str, prefix: str) -> None:
         ("file:///srv/lib", ["file:///srv/lib"]),
         ("src:git+file:///srv/lib", ["file:///srv/lib"]),
         ("@file:///srv/lib:@C:/work", ["file:///srv/lib", "C:/work"]),
+        ("'https://x.gov/d?a=1&b=2:/home/jane/lib'", ["/home/jane/lib"]),
+        ('"src:https://x.gov/d?a=1&b=/tmp/x:/home/jane/lib"', ["/home/jane/lib"]),
         # Entries that name no machine path.
+        ("s3://media/lib:gs://tmp/lib", []),
+        ("git+https://media/lib:git+ssh://home/lib", []),
+        ("https://x.gov/d?a=1&path=/tmp/x", []),
         ("src:lib://opt/v", []),
         ("https://media/x:src", []),
         ("src:.:/opt/lib", []),
@@ -471,6 +476,24 @@ def test_redirect_after_a_directory_and_placeholder(directory: str) -> None:
     ]
     assert manifest_local_paths(f"cat {directory}<input>/doc.xml") == []
     assert manifest_local_paths(f"cat '{directory}<input>/tmp/out'") == []
+
+
+@pytest.mark.parametrize("quote", ["'", '"'])
+@pytest.mark.parametrize("prefix", ["bash -c ", "sh -ec ", "extract --note="])
+def test_redirect_inside_a_quoted_command(prefix: str, quote: str) -> None:
+    for command, paths in {
+        "cat /opt/share/<input>/tmp/out": ["/tmp/out"],
+        "cat /opt/<a>/doc /opt/<b>/tmp/x && cat /opt/<c>/home/y": ["/tmp/x", "/home/y"],
+        "cat /opt/share/<input>/doc.xml": [],
+    }.items():
+        found = manifest_local_paths(f"{prefix}{quote}{command}{quote}")
+        assert found == [("", path) for path in paths]
+
+
+def test_a_quoted_python_path_assignment_hides_no_entry() -> None:
+    for quote in ("'", '"'):
+        value = f"{quote}PYTHONPATH=https://x.gov/d?a=1&b=2:/home/jane/lib{quote}"
+        assert manifest_local_paths(f"env {value} extract") == [("", "/home/jane/lib")]
 
 
 def test_a_machine_directory_with_a_placeholder_is_reported_whole() -> None:

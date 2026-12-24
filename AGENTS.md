@@ -98,10 +98,11 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
   keys and values before signing.
   - It checks argument starts (including targets of `<`, `>`, `>>` and `2>`),
     values after `NAME=` or `--option=`, `PYTHONPATH` entries split at colons
-    and semicolons (a drive or URL keeps its colon), and paths attached to `@`,
-    `-o`, curl `-o` after flags from `46fsSL`, or tar `-xf`. It knows curl and
-    tar by name, by path, and after `command`, `doas`, `env`, `exec`, `nice`,
-    `nohup`, `stdbuf`, `sudo`, `time`, `timeout` or `xargs`. In
+    and semicolons (a drive keeps its colon, as does an `http`, `https`, `ssh`,
+    `ftp`, `s3`, `gs` or `file` URL, with or without `git+`), and paths
+    attached to `@`, `-o`, curl `-o` after flags from `46fsSL`, or tar `-xf`.
+    It knows curl and tar by name, by path, and after `command`, `doas`, `env`,
+    `exec`, `nice`, `nohup`, `stdbuf`, `sudo`, `time`, `timeout` or `xargs`. In
     `<input.xml>/tmp/out` and `/opt/share/<input>/tmp/out`, the closing `>`
     redirects output.
   - It checks `/Users`, `/home`, `/root`, `/private`, `/tmp`, `/var`, `/Volumes`,
