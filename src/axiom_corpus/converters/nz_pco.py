@@ -315,7 +315,7 @@ def render_nz_pco_marked_text(
     Offsets are carried through every join, never found by searching the text:
     a label ``1`` can occur many times in one body.
 
-    With ``own_lines`` a block starts a line of its own, except the block right after
+    With ``own_lines`` a block, or a section quoted in an amendment, starts a line of its own, except the block right after
     a label printed in parentheses, "(a)". Without it, a block also runs into any line
     above it that starts with "(", such as a formula, and takes the next label along.
     The scopes locked until 2026-12-24 are read that way.
@@ -356,6 +356,8 @@ def render_nz_pco_marked_text(
         "thead",
         "variable-def",
     }
+    if own_lines:
+        block_tags.add("prov")
 
     positions_hold = True
 

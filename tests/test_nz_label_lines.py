@@ -39,6 +39,16 @@ def test_a_subsection_below_a_formula_has_its_own_lines() -> None:
     assert _lines(CD_44) == [*first, f"{FORMULA} Definition of items in formula 2", *below]
 
 
+def test_a_second_quoted_section_starts_a_line() -> None:
+    sections = "".join(
+        f"<prov><label>{n}</label><prov.body><para><text>Text {n}.</text></para></prov.body></prov>"
+        for n in "56"
+    )
+    xml = f"<para><text>Insert:</text><amend>{sections}</amend></para>"
+    assert _lines(xml, own_lines=True) == ["Insert:", "5 Text 5.", "6 Text 6."]
+    assert _lines(xml) == ["Insert:", "5 Text 5. 6 Text 6."]
+
+
 def test_every_mark_stays_on_its_text() -> None:
     rendered = render_nz_pco_marked_text(ET.fromstring(CD_44), own_lines=True)
     assert rendered.positions_hold
