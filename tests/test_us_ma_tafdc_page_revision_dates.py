@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import socket
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -19,6 +20,7 @@ from axiom_corpus.corpus.documents import (
     extract_official_documents,
 )
 from scripts.repro import us_ma_tafdc_page_revision_dates as builder
+from scripts.repro.hollow_root_successors import NetworkBlockedError
 
 EXTRACTION: dict[str, Any] = {
     "segmentation": "labeled_sections",
@@ -120,6 +122,8 @@ def test_the_option_changes_no_text_and_nothing_without_it() -> None:
         (LINES + _page("13/2018 | Page | 703.050"), "month must be in 1..12"),
         (LINES + _page("3/201 | Page | 703.050"), "not a month and year"),
         (LINES + _page("٣/2018 | Page | 703.050"), "not a month and year"),
+        (LINES + _page("5/0219 | Page | 703.050"), "not a month and year"),
+        (LINES + _page("5/2100 | Page | 703.050"), "not a month and year"),
     ],
 )
 def test_a_page_that_cannot_be_dated_is_refused(lines: list[str], message: str) -> None:
@@ -135,12 +139,16 @@ def test_the_option_is_refused_where_it_is_not_read() -> None:
     ):
         with pytest.raises(ValueError, match="supports only DOCX labeled_sections"):
             _blocks(LINES, extraction, source_format)
-    for config in ({}, {"page_start_pattern": "a", "stamp_line_pattern": "b"}, "^106"):
-        with pytest.raises(ValueError, match="page_revision_stamp"):
+    for config, message in (
+        ({}, "must be a mapping with the keys"),
+        ("^106", "must be a mapping with the keys"),
+        ({"page_start_pattern": "a", "stamp_line_pattern": "b"}, "needs a stamp group"),
+    ):
+        with pytest.raises(ValueError, match=message):
             _blocks(LINES, {**EXTRACTION, "page_revision_stamp": config})
 
 
-def _manifest(folder: Path) -> Path:
+def _manifest(folder: Path, lines: list[str]) -> Path:
     common = {
         "jurisdiction": "us-ma",
         "document_class": "regulation",
@@ -149,7 +157,7 @@ def _manifest(folder: Path) -> Path:
     }
     documents = []
     for name, source_format, content, extraction in (
-        ("703", "docx", _docx(LINES), EXTRACTION),
+        ("703", "docx", _docx(lines), EXTRACTION),
         ("table", "html", b"<main><h1>Table</h1><p>Rev. 3/2018 text.</p></main>", {}),
     ):
         (folder / name).write_bytes(content)
@@ -170,27 +178,91 @@ def _manifest(folder: Path) -> Path:
     return path
 
 
-def test_the_successor_adds_only_the_dates(tmp_path: Path) -> None:
-    manifest = _manifest(tmp_path)
-    old, new = tmp_path / "old", tmp_path / "new"
+def _predecessor(folder: Path, lines: list[str] = LINES) -> dict[str, Any]:
+    """Store the made-up predecessor and return the arguments of its successor build."""
+    manifest = _manifest(folder, lines)
     extract_official_documents(
-        CorpusArtifactStore(old), manifest_path=manifest, version=builder.OLD
+        CorpusArtifactStore(folder / "old"), manifest_path=manifest, version=builder.OLD
     )
-    (tmp_path / "703").unlink()  # the build reads the retained files only
-
-    assert builder.build(base=new, source_base=old, manifest=manifest) == {
-        "dated": 4,
-        "several months": 1,
-        "no stamp": 3,
+    (folder / "703").unlink()  # the build reads the retained files only
+    return {
+        "base": folder / "new",
+        "source_base": folder / "old",
+        "manifest": manifest,
+        "pages": {"703": 7},
     }
-    rows, _items = builder._read(old, builder.OLD)
-    changed, _items = builder._read(new, builder.NEW)
+
+
+def test_the_successor_adds_only_the_dates(tmp_path: Path) -> None:
+    arguments = _predecessor(tmp_path)
+
+    assert builder.build(**arguments) == {"dated": 4, "several months": 1, "no stamp": 3}
+    rows, _items = builder._read(tmp_path / "old", builder.OLD)
+    changed, _items = builder._read(tmp_path / "new", builder.NEW)
+    several = next(row for row in changed if row["citation_path"].endswith("/703.010"))
+    assert "manual_revision_date" not in several["metadata"]
+    several["metadata"]["manual_revision_stamps"] = ["3/2018", "5/2081"]
+    with pytest.raises(ValueError, match="703.010: revised after its capture"):
+        builder.compare(rows, changed)
+    several["metadata"]["manual_revision_stamps"] = ["3/2018", "11/2018"]
     changed[1]["metadata"]["manual_revision_date"] = "2081-03-01"
     with pytest.raises(ValueError, match="revised after its capture"):
         builder.compare(rows, changed)
     changed[1]["body"] += " "
     with pytest.raises(ValueError, match="more than the revision date changed"):
         builder.compare(rows, changed)
+
+
+def test_a_page_that_neither_pattern_matches_fails_the_page_count(tmp_path: Path) -> None:
+    unseen = [
+        "106 CMR Department of Transitional Assistance",  # no colon
+        "Revised 5/2024 | Page | 703.050",
+        "703.050 Unseen",
+    ]
+    # The reader gives the section the month of the page before it, without an error.
+    last = _blocks([*LINES, *unseen])[-1].metadata
+    assert (last["section_label"], last["manual_revision_date"]) == ("703.050", "2022-01-01")
+
+    arguments = {**_predecessor(tmp_path, [*LINES, *unseen]), "pages": {"703": 8}}
+    with pytest.raises(ValueError, match=r"sees pages \{'703': 7\}, the files have \{'703': 8\}"):
+        builder.build(**arguments)
+
+
+def test_the_builder_knows_the_pages_of_every_docx_chapter() -> None:
+    manifest = yaml.safe_load(builder.MANIFEST.read_text(encoding="utf-8"))
+    chapters = {d["source_id"] for d in manifest["documents"] if d["source_format"] == "docx"}
+    assert set(builder.PAGES) == chapters
+    assert sum(builder.PAGES.values()) == 326
+
+
+def test_inventory_and_rows_with_different_dates_are_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    read = builder._read
+
+    def read_without_a_date(base: Path, version: str) -> Any:
+        rows, items = read(base, version)
+        if version == builder.NEW:
+            for key in builder.DATE_FIELDS:
+                del items[1]["metadata"][key]
+        return rows, items
+
+    monkeypatch.setattr(builder, "_read", read_without_a_date)
+    with pytest.raises(ValueError, match="the inventory and the rows have different dates"):
+        builder.build(**_predecessor(tmp_path))
+
+
+def test_the_build_has_no_network(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    connect = socket.socket.connect
+
+    def fetch(*_args: Any, **_kwargs: Any) -> None:
+        with socket.socket() as connection:
+            connection.connect(("127.0.0.1", 9))
+
+    monkeypatch.setattr(builder, "build_official_documents", fetch)
+    with pytest.raises(NetworkBlockedError):
+        builder.build(base=tmp_path, source_base=tmp_path, manifest=_manifest(tmp_path, LINES))
+    assert socket.socket.connect is connect
 
 
 def test_a_document_date_cannot_stand_beside_page_stamps() -> None:

@@ -3522,7 +3522,8 @@ def _docx_page_revision_stamps(
 
     A stamp is (as printed, first day of the month); a header line has none. A page
     without a stamp, and text or a stamp outside a page, is an error: the text would
-    otherwise take the date of the page before it.
+    otherwise take the date of the page before it. That still happens on a page whose
+    header neither pattern matches: this reader cannot see it, so count the pages.
     """
     if config is None:
         return (None,) * len(lines)
@@ -3558,9 +3559,12 @@ def _docx_page_revision_stamps(
 
 
 def _printed_revision_stamp(text: str) -> tuple[str, date]:
-    """Read ``3/2018`` or ``Rev. 5/2019``; the DOCX reader spaces runs: ``Rev . 5 /20 24``."""
+    """Read ``3/2018`` or ``Rev. 5/2019``; the DOCX reader spaces runs: ``Rev . 5 /20 24``.
+
+    A year outside 1900 to 2099 is a misprint or not a year.
+    """
     printed = re.sub(r"\s+(?=[./])|(?<=/)\s+|(?<=\d)\s+(?=\d)", "", text.strip())
-    match = re.fullmatch(r"(?:Rev\.\s*)?([0-9]{1,2})/([0-9]{4})", printed)
+    match = re.fullmatch(r"(?:Rev\.\s*)?([0-9]{1,2})/((?:19|20)[0-9]{2})", printed)
     if match is None:
         raise ValueError(f"page_revision_stamp: not a month and year: {text!r}")
     return printed, date(int(match[2]), int(match[1]), 1)

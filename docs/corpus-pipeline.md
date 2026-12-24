@@ -554,7 +554,11 @@ header, `stamp_line_pattern` the last one, with the month and year in a `stamp` 
 - `metadata.manual_revision_date` is the first day of the month (`3/2018` becomes
   `2018-03-01`). It is left out when the pages have different months. It is the date
   of the page, not evidence that a rule began then.
-- A page without a stamp, or a stamp or text outside a page, stops the extraction.
+- A page header without a stamp, a year outside 1900 to 2099, or a stamp or text
+  outside a page stops the extraction.
+- A page whose header neither pattern matches is not seen: its text takes the stamp of
+  the page before it, without an error. So count the pages of a new file and compare
+  the number, as the script below does (`PAGES`).
 
 The option changes stored rows, so use it only for a new scope. Leave it out of a
 manifest from which a locked scope is rebuilt;

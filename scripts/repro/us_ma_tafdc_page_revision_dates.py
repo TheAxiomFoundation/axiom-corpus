@@ -5,8 +5,13 @@ Each page of these Massachusetts files opens with a header such as
 ``Rev. 5/2019 | (2 of 4) | Page | 703.110``. The successor is read again from the
 retained files of its predecessor, with the option ``page_revision_stamp``. The
 option stands here and not in the shared manifest: the locked predecessor must
-still rebuild from that manifest. Nothing is downloaded, and the build fails if
-anything but the two date fields, the version and the source path changes.
+still rebuild from that manifest. The build fails if a file does not have its number
+of pages (``PAGES``), or if anything but the two date fields, the version and the
+source path changes.
+
+Nothing comes from the publisher, and the build itself has no network. Before it, the
+script fetches the locked predecessor from the corpus store if it is not on this
+computer.
 
     uv run --extra dev python -m scripts.repro.us_ma_tafdc_page_revision_dates
 """
@@ -15,14 +20,16 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import tempfile
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 from typing import Any
 
 import yaml
 
+from axiom_corpus.corpus.documents import _docx_lines, _printed_revision_stamp
 from axiom_corpus.corpus.resolver import ensure_corpus_scopes
 from scripts.repro.hollow_root_successors import (
     SuccessorSpec,
@@ -39,6 +46,17 @@ PAGE_REVISION_STAMP = {
     # One header prints "Transitinal", another "Transiti o nal".
     "page_start_pattern": r"^106 CMR:\s*Department of Trans",
     "stamp_line_pattern": r"^(?P<stamp>(?:Rev[\s.]+)?[\d\s]+/[\d\s]+?)\s*\|(?:[^|]*\|)?\s*Page\b",
+}
+# Pages of each retained file. The reader does not see a page whose header the patterns
+# do not match, and its text would take the month of the page before it.
+PAGES = {
+    "ma-dta-106-cmr-701": 32,
+    "ma-dta-106-cmr-702": 32,
+    "ma-dta-106-cmr-703": 123,
+    "ma-dta-106-cmr-704": 61,
+    "ma-dta-106-cmr-705": 11,
+    "ma-dta-106-cmr-706": 33,
+    "ma-dta-106-cmr-707": 34,
 }
 
 
@@ -70,10 +88,22 @@ def compare(old: Iterable[dict[str, Any]], new: Iterable[dict[str, Any]]) -> dic
             moved["version"] = NEW
         if {**after, "metadata": metadata} != {**before, **moved}:
             raise ValueError(f"{path}: more than the revision date changed")
-        if day and day > after.get("source_as_of", "9999"):
+        days = [_printed_revision_stamp(stamp)[1].isoformat() for stamp in stamps or ()]
+        if max([day or "", *days]) > after.get("source_as_of", "9999"):
             raise ValueError(f"{path}: revised after its capture")
         counts["dated" if day else "several months" if stamps else "no stamp"] += 1
     return dict(counts)
+
+
+def count_pages(base: Path, rows: Iterable[dict[str, Any]]) -> dict[str, int]:
+    """The number of page headers that the reader sees in each DOCX file of ``rows``."""
+    page_start = re.compile(PAGE_REVISION_STAMP["page_start_pattern"])
+    files = {row["source_id"]: row["source_path"] for row in rows if row["source_format"] == "docx"}
+    counts = {}
+    for source_id, path in files.items():
+        lines = _docx_lines((base / path).read_bytes())
+        counts[source_id] = sum(bool(page_start.search(line)) for line in lines)
+    return counts
 
 
 def _read(base: Path, version: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
@@ -83,7 +113,9 @@ def _read(base: Path, version: str) -> tuple[list[dict[str, Any]], list[dict[str
     return [json.loads(line) for line in rows.split("\n") if line], json.loads(inventory)["items"]
 
 
-def build(*, base: Path, source_base: Path, manifest: Path = MANIFEST) -> dict[str, int]:
+def build(
+    *, base: Path, source_base: Path, manifest: Path = MANIFEST, pages: Mapping[str, int] = PAGES
+) -> dict[str, int]:
     with tempfile.TemporaryDirectory() as folder:
         stamped = Path(folder) / manifest.name
         content = with_page_stamps(yaml.safe_load(manifest.read_text(encoding="utf-8")))
@@ -95,6 +127,8 @@ def build(*, base: Path, source_base: Path, manifest: Path = MANIFEST) -> dict[s
         finally:
             restore_network()
     (old_rows, old_items), (rows, items) = _read(source_base, OLD), _read(base, NEW)
+    if (seen := count_pages(base, rows)) != pages:
+        raise ValueError(f"the reader sees pages {seen}, the files have {dict(pages)}")
     counts = compare(old_rows, rows)
     if compare(old_items, items) != counts:
         raise ValueError("the inventory and the rows have different dates")
