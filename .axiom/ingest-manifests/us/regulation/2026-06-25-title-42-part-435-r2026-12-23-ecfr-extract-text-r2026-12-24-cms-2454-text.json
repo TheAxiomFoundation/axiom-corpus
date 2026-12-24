@@ -1,0 +1,57 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text.json",
+      "sha256": "6cc2f4dae1521ee08202345923eff7ef6242ce2376f878ec6dac89cfd0673c05"
+    },
+    {
+      "path": "data/corpus/inventory/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text.json",
+      "sha256": "a270796797869ca751560b71a486ae350260355ff359263f4de8bf16111e2142"
+    },
+    {
+      "path": "data/corpus/provisions/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text.jsonl",
+      "sha256": "2871d723c8635c3b9e407572d773d7a83e9207cb00ee0e7d8bc4bba7bb42a20c"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text/ecfr/title-42-part-435.xml",
+      "sha256": "177fc70138051526f4f36a58af13d894f3de5b7b2fb4d87839656441d3a31a07"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text/ecfr/title-42.structure.json",
+      "sha256": "5267c1e3dc3c5998bb3161c51ee77d881b757ef1004d5ef52e3aa1f009a582ed"
+    },
+    {
+      "path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text/official-documents/federal-register-2026-11094.html",
+      "sha256": "eeb1393b1017b7092da6bb9d714d12bd6bad8a0b1b89f55e3ae5070fdb619af5"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "419c7c685ad52962e8c2b40cd1d2f6fb650acea0",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.cfr_42_part_435_successor"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 168,
+    "missing_count": 0,
+    "provision_count": 168,
+    "source_count": 168
+  },
+  "document_class": "regulation",
+  "generated_at": "2026-12-24T13:14:49.540390+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "VsWdARNAFhGxizrWBVlLjYyFxDCOzZQDazcZqjICAvi9TfpjQIUJoddqrhSxvoZYnHMAI07CYh+KJLv/NRfNCw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text"
+}
