@@ -5022,6 +5022,7 @@ def _cmd_extract_official_documents(args: argparse.Namespace) -> int:
                 "document_class": report.document_class,
                 "version": args.version,
                 "document_count": report.document_count,
+                "documents_without_text": list(report.documents_without_text),
                 "block_count": report.block_count,
                 "source_file_count": len(report.source_paths),
                 "provisions_written": report.provisions_written,

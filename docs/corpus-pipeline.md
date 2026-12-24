@@ -468,6 +468,29 @@ A `language` is two or three small letters with at most one further part for
 script or region, such as `zh-hant` or `pt-br`. Private codes are not supported.
 A manifest that gives one key two values is refused.
 
+### Documents without text
+
+Coverage compares citation paths, not text, so it cannot see that a document gave
+none. The run therefore stops, before it writes any row, when no block of a document
+holds a letter or digit in its body: a content selector or section pattern that matches
+nothing, a scan without OCR, an empty page. It reads every document first and names all
+that gave no text.
+
+A document that has no text to keep, such as an index of links or a scan retained only
+as a source, says so in its manifest entry:
+
+```yaml
+extraction:
+  no_text_reason: Index page; it holds only links to separate manual topics.
+```
+
+The document then gets its root row alone and is listed under `documents_without_text`
+in the command's output. The rows do not record the reason, so adding one to the entry
+of a stored capture leaves its rebuilt rows as they were. A reason on a document that
+does give text is refused; remove it. JSON read with `segmentation: source_only` needs
+no reason. The release content check still asks for a review of each such row
+(`manifests/reviewed-empty-nodes.yaml`).
+
 ### PDF page filters
 
 The page filters `page_windows`, `start_page`, `end_page`,
@@ -477,6 +500,11 @@ The page filters `page_windows`, `start_page`, `end_page`,
 writes a row for every page that has text and reads none of them, so
 extraction stops with an error that names any page filter set without one of
 those segmentations.
+
+Extraction also stops when the `start_at_pattern` of a page window matches no line, and
+shows the lines nearest to it, or when a window keeps no text. OCR often misreads signs:
+it can print `§` as `8` or `$`, so anchor an OCR window with `^[§$8]\s*20\b` rather than
+`^§\s*20\b`.
 
 `drop_lines` and `drop_line_patterns` drop a line they match wherever it sits,
 except a bare number (a line of digits only). A bare number goes only where a
