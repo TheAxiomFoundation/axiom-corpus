@@ -456,10 +456,12 @@ def base_doc(
     extra: dict[str, Any] | None = None,
     request: dict[str, Any] | None = None,
     extraction: dict[str, Any] | None = None,
+    language: str | None = None,
 ) -> dict[str, Any]:
     doc: dict[str, Any] = {
         "source_id": source_id,
         "jurisdiction": jurisdiction,
+        **({"language": language} if language else {}),
         "document_class": document_class,
         "title": title,
         "source_url": source_url,
@@ -2301,6 +2303,7 @@ def build_pr() -> dict[str, Any]:
     doc = base_doc(
         source_id="us-pr-adsef-reglamento-7653-tanf",
         jurisdiction="us-pr",
+        language="es",
         document_class="regulation",
         title=(
             "Reglamento Num. 7653: Normas de Certificacion para la Determinacion de Elegibilidad a Solicitantes y "

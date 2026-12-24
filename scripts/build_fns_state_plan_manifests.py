@@ -588,10 +588,12 @@ def wic_document(
     extra: dict[str, Any] | None = None,
     request: dict[str, Any] | None = None,
     ocr: bool = False,
+    language: str | None = None,
 ) -> dict[str, Any]:
     doc: dict[str, Any] = {
         "source_id": source_id,
         "jurisdiction": jurisdiction,
+        **({"language": language} if language else {}),
         "document_class": "policy",
         "title": title,
         "source_url": url,
@@ -672,6 +674,7 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
                     plan_period="2025-10-01 to 2026-09-30",
                     plan_status="current (published as the state's program policies)",
                     extra={"plan_component": rel},
+                    language="es" if stem == "WICAffidavitSpanish" else None,
                 )
             )
         row.update(

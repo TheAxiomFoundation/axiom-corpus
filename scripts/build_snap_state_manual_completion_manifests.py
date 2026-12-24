@@ -748,6 +748,7 @@ def build_pr_nap() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     doc = {
         "source_id": "us-pr-adsef-reglamento-8684-pan",
         "jurisdiction": "us-pr",
+        "language": "es",
         "document_class": "regulation",
         "citation_path": "us-pr/regulation/adsef/reglamento-8684",
         "title": "Reglamento Num. 8684: Reglamento para establecer las normas de elegibilidad del Programa de Asistencia Nutricional (PAN)",
