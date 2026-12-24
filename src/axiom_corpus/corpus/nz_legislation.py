@@ -836,9 +836,13 @@ def _table_clauses(
     provision_id = (provision.get("id") or "").strip()
     if _direct_child_text(provision, "label"):
         raise ValueError(f"NZ provision {provision_id} is a numbered clause itself")
-    if not re.fullmatch(r"schedule/[^/]+/part/[^/]+", path.parent_suffix):
-        # The publisher's notes name a clause by its schedule part.
-        raise ValueError(f"NZ provision {provision_id} isn't directly in a schedule part")
+    if _direct_child_text(provision, "heading"):
+        raise ValueError(f"NZ provision {provision_id} has a heading, which no clause would hold")
+    if not re.fullmatch(r"schedule/[^/]+/part/\d+[a-z]*", path.parent_suffix):
+        # The publisher's notes name a clause by the number of its schedule part.
+        raise ValueError(
+            f"NZ provision {provision_id} isn't directly in a numbered part of a schedule"
+        )
     named = [(note, _named_clause(note)) for note in notes]
     names = [_structural_name(part) for part in re.findall(r"[^/]+/[^/]+", path.parent_suffix)]
     fragments = []
