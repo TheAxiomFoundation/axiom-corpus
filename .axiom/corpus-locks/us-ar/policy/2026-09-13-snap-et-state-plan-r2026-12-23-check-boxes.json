@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ar",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ar/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "a4277f85e632001425e626e018073b51d9c4fef651d963dd70bffa815ab8f843", "size": 357},
+    {"path": "data/corpus/inventory/us-ar/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "b258ec856fe11549f9dad4424d16fdab6416fb3804e5226a61ca07a9c4234206", "size": 252891},
+    {"path": "data/corpus/provisions/us-ar/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "f91ac3415daf40d5a9b8da8ea4c294a0049d2c6793510b15c91524d0960daa4f", "size": 466230},
+    {"path": "data/corpus/sources/us-ar/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ar-snap-et-state-plan-ffy2026.pdf", "sha256": "b8a0f0381d1842a43a1543fa55ccc3c0a273d5f12fcb05479f6d888db2ac2f44", "size": 249923}
+  ]
+}
