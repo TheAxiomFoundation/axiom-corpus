@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nj",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-nj/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "e9f7fcd25573b5318c85167441443828134f3cd2cecba59d4cf6bdaf2e15d5cc", "size": 357},
+    {"path": "data/corpus/inventory/us-nj/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "34cbc4bdfbdfdd59847a3300f1580e8c0c5785c620e67596dd0af1cefba9fce4", "size": 207563},
+    {"path": "data/corpus/provisions/us-nj/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "7eeb0e37934844b13687be8e75de058c3eab6d0c08b7dfd4815c049ee9f466c0", "size": 418839},
+    {"path": "data/corpus/sources/us-nj/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nj-snap-et-state-plan-ffy2026.pdf", "sha256": "56bf9886c617098fe5b96e8030deda4f2b0bb8f2a9d5759d3da4a9c372d78ad9", "size": 1433546}
+  ]
+}

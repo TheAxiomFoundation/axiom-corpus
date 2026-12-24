@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-va/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "01235dd74e78cc33d325ffab054092a3dffef84794c2094a7e198fee1f97abef"
+    },
+    {
+      "path": "data/corpus/inventory/us-va/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "67aa893adef06e28393fcbe09de47f38ba476298514dd92f26b6c407affa400c"
+    },
+    {
+      "path": "data/corpus/provisions/us-va/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "6ec317a408c4d49a4dda4581156c06cbcb55e05d44c5a35d2b10beead6ec02e4"
+    },
+    {
+      "path": "data/corpus/sources/us-va/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/va-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "9b2fc847e8b3e073b3d4e89e314d28f063b6400062118195fdc601d05c5e5cc0"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "ddbec332e79c79e134d0fcbc6a2c68c7c73c7075",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-va"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 87,
+    "missing_count": 0,
+    "provision_count": 87,
+    "source_count": 87
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:20:40.344005+00:00",
+  "jurisdiction": "us-va",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "nxmqjKh8VxtfwoWd9IYDlJjR3Ic09JJBn9DCiGLGPWK+VZHUPz/Aju1iHe75Be1yon1I/xEMqC42IKw751ivAA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}

@@ -44,6 +44,7 @@ from axiom_corpus.corpus.content_quality import (
 )
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.pdf_check_boxes import marked_page_text
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
@@ -1354,7 +1355,7 @@ def _extract_pdf_blocks(
 ) -> tuple[_DocumentBlock, ...]:
     extraction_config = extraction or {}
     segmentation = extraction_config.get("segmentation")
-    for key in ("sort_blocks", "ignore_actual_text"):
+    for key in ("sort_blocks", "ignore_actual_text", "pdf_check_boxes"):
         value = extraction_config.get(key)
         if value is not None and not isinstance(value, bool):
             raise ValueError(f"{key} must be true or false, not {value!r}")
@@ -1514,7 +1515,13 @@ _PDF_UNDERLINE_OFFSET_RANGE = (0.05, 0.22)
 # would flip it between marked and unmarked.
 _PDF_RULE_NEAR_THRESHOLD_MARGIN = 0.03
 _PDF_RULE_HORIZONTAL_TOLERANCE = 0.5
-_PDF_LAYERED_TEXT_UNSUPPORTED_KEYS = ("ocr", "force_ocr", "text_replacements", "sort_text")
+_PDF_LAYERED_TEXT_UNSUPPORTED_KEYS = (
+    "ocr",
+    "force_ocr",
+    "text_replacements",
+    "sort_text",
+    "pdf_check_boxes",
+)
 _PDF_WARNING_EXAMPLES = 8
 
 
@@ -4051,6 +4058,8 @@ def _pdf_page_styled_lines(page: Any, *, extraction: dict[str, Any]) -> tuple[_P
     number of times: their lines are split differently there, so the k-th
     occurrences need not be the same line.
     """
+    if extraction.get("pdf_check_boxes"):
+        raise ValueError("pdf_check_boxes supports one block per page only")
     text_replacements = _text_replacements(extraction)
     placements: dict[str, list[tuple[int, tuple[float, float] | None]]] = {}
     if not extraction.get("force_ocr"):
@@ -4113,6 +4122,13 @@ def _pdf_line_extent(line: dict[str, Any]) -> tuple[float, float] | None:
 
 def _pdf_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
     text_replacements = _text_replacements(extraction)
+    if extraction.get("pdf_check_boxes"):
+        unsupported = [key for key in ("ocr", "force_ocr", "sort_text") if extraction.get(key)]
+        if unsupported:
+            raise ValueError(f"pdf_check_boxes cannot be combined with {', '.join(unsupported)}")
+        flags = _pdf_text_flags(extraction, default=fitz.TEXTFLAGS_TEXT)
+        text = str(page.get_text("text", flags=flags))
+        return _replace_text(marked_page_text(page, text, flags=flags), text_replacements)
     if extraction.get("force_ocr"):
         text = _ocr_pdf_page_text(page, extraction=extraction)
         return _replace_text(text, text_replacements)

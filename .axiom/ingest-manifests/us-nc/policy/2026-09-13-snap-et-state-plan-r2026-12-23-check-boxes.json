@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "2638c909a29923366f6097d49edd14e8142396d6b35f555c01d41519cfba6a48"
+    },
+    {
+      "path": "data/corpus/inventory/us-nc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "f0a0aaa739a4900c59234f2f44c3787ca01fc3b26140b04b54884ca6ad168cfa"
+    },
+    {
+      "path": "data/corpus/provisions/us-nc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "cbc70b559c9fc0bc65ca36f220b814c2ea35203e4413cf7c3b55af62ab512dfe"
+    },
+    {
+      "path": "data/corpus/sources/us-nc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nc-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "30ecd3fd22c3263f9802b7404623b13c896c30be6c3d7baab18c9b4e156f69c4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "9338d2b67dbe803af15c64b4988eb4068d093009",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-nc"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 219,
+    "missing_count": 0,
+    "provision_count": 219,
+    "source_count": 219
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:19:08.441991+00:00",
+  "jurisdiction": "us-nc",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "duTTa8LbiIX2Q0wHaoi7l5sDW5RKYXxcOtvqb0pi2Z8nYmyE84C7Rr71V5J2OVdBZijw3jWYo8OsIdDEqj/wBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}

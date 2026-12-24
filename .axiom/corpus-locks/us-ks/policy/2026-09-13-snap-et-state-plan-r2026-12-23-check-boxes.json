@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ks",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ks/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "c6cff026060d7a7f7c7b7c88e97a5f32829b355c9cad835022bfd9ec62de183e", "size": 354},
+    {"path": "data/corpus/inventory/us-ks/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "8e1fb4e5d2453c8508773b7e21849aedb59ae5db0bde4b66775d985d482670a5", "size": 126835},
+    {"path": "data/corpus/provisions/us-ks/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "eb0583a8d3e163d31596a88758abf2940c52b2f88b59c1ac392b1bc763f096ee", "size": 255606},
+    {"path": "data/corpus/sources/us-ks/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ks-snap-et-state-plan-ffy2026.pdf", "sha256": "825a71ccf1393b966604a13b85803d476aa5f6b7762afdd1a0ae723f0bda0f5b", "size": 1049301}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ok",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ok/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "4bd2bb21cb8da1e1cddcaca03694dfbd0a9a23bc9ef0f67023f98ee0245f52bc", "size": 357},
+    {"path": "data/corpus/inventory/us-ok/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "10fc5494722645313fa94945b67d744d0a82186c4f8c3cd19524cefb6c01b4fb", "size": 278132},
+    {"path": "data/corpus/provisions/us-ok/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "995a4f6eb418413b2a0ea0d14f1320947bb08154a1ac7c742e73d4b8fe7caed4", "size": 552118},
+    {"path": "data/corpus/sources/us-ok/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ok-snap-et-state-plan-ffy2026.pdf", "sha256": "36dd9b3ff5d1cb15b30d0eb470e715faf845e65a0df64e9b42588ace474d23ba", "size": 2166623}
+  ]
+}

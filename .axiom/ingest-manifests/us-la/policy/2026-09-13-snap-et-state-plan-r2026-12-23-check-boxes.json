@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-la/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "400a6d3b9368317602e0e9ac3e0e56e630a902c3615d65f41f1afa84e82777df"
+    },
+    {
+      "path": "data/corpus/inventory/us-la/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "58e29bd4c44438f2bd8d6f401583195f36651f32caf6e19a163f4da77fcb51ef"
+    },
+    {
+      "path": "data/corpus/provisions/us-la/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "1e195a03a069c9780604aacfb6083cbadf809cb6736141dff5a92b211c65285a"
+    },
+    {
+      "path": "data/corpus/sources/us-la/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/la-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "bdcde998348b6688743cf5366cf07bc7d6b2f33bc31510436a97edcf2add561c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "0e0a52322686931e6d416c48d402bdedcba065af",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-la"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 116,
+    "missing_count": 0,
+    "provision_count": 116,
+    "source_count": 116
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:18:21.027506+00:00",
+  "jurisdiction": "us-la",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "SwSAWRfze0ZOeqecPj5e2jFo1+4F1EppZs5ZVyJOJSmc7+ii+ewbnVoIED/nvCXKCfNy4ZRzuY0qDmOEmdLOCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}

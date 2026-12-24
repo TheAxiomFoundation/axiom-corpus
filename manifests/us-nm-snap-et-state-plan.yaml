@@ -9,6 +9,8 @@ documents:
   source_as_of: '2026-09-13'
   expression_date: '2025-10-01'
   citation_path: us-nm/policy/snap-et-state-plan/ffy2026
+  extraction:
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: New Mexico Health Care Authority, Income Support Division
@@ -37,6 +39,8 @@ documents:
   source_as_of: '2026-09-13'
   expression_date: '2025-10-01'
   citation_path: us-nm/policy/snap-et-state-plan/ffy2026/amendment-1
+  extraction:
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: New Mexico Health Care Authority, Income Support Division

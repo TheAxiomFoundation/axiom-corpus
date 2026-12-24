@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "9d275144390f2e4c1a0b50cf77c182ba64e617a31f82d7b6a9c8e285dcee370b"
+    },
+    {
+      "path": "data/corpus/inventory/us-wv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "fd838164eb4ba95d554a9f5ff4d1ab17288039b8dfbeb7184f2012ed839ca708"
+    },
+    {
+      "path": "data/corpus/provisions/us-wv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "1c879a54b9710d2301ce9e7c1abf2157c57145b08727b44854a465b1199c1d54"
+    },
+    {
+      "path": "data/corpus/sources/us-wv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/wv-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "929d4e5f91ca481c6fd905c280d0a5c01e67fdda755dab83af8fb8fd35fb1811"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "e6fc63d5a22debacb31ff69f344eac37cc3b1e29",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-wv"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 120,
+    "missing_count": 0,
+    "provision_count": 120,
+    "source_count": 120
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:21:03.507137+00:00",
+  "jurisdiction": "us-wv",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "ZsHMlU8iHxcRbkhDaOzrk/e+sOWS1U5B/mrWXCNJI9CTwWMPIN9qh8OZrTQ6kOLjLEMW1lVisbDbGlf0eB0oDw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nc",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-nc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "2638c909a29923366f6097d49edd14e8142396d6b35f555c01d41519cfba6a48", "size": 357},
+    {"path": "data/corpus/inventory/us-nc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "f0a0aaa739a4900c59234f2f44c3787ca01fc3b26140b04b54884ca6ad168cfa", "size": 392876},
+    {"path": "data/corpus/provisions/us-nc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "cbc70b559c9fc0bc65ca36f220b814c2ea35203e4413cf7c3b55af62ab512dfe", "size": 677179},
+    {"path": "data/corpus/sources/us-nc/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nc-snap-et-state-plan-ffy2026.pdf", "sha256": "30ecd3fd22c3263f9802b7404623b13c896c30be6c3d7baab18c9b4e156f69c4", "size": 3626380}
+  ]
+}

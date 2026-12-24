@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ne",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ne/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "66e53b6d7dc84ba34b2a2fdedadacd545bc63a5491330efcb2bcaf6cf1c3944e", "size": 357},
+    {"path": "data/corpus/inventory/us-ne/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "18fe9749f8f2bea0c40eaec9ed678f0505bf7e9e9d9915d4d30e5df62d03eeb0", "size": 283451},
+    {"path": "data/corpus/provisions/us-ne/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "0cd143447f2ca562d700ad543a8e6d88758a017663ca1376561baf00d60be818", "size": 538365},
+    {"path": "data/corpus/sources/us-ne/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ne-snap-et-state-plan-ffy2026.pdf", "sha256": "60569779c90787973509cfb8f05a347dd0b9f5e4ec8ab197f4bac6ae47a6eeca", "size": 2533514}
+  ]
+}

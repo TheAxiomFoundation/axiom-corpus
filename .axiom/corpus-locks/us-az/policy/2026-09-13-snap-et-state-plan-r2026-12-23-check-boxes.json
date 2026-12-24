@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-az",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-az/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "6c2403a83c65a0a2e9662cc344fd7639f29915f374a168b915fb6c105cc6e67a", "size": 357},
+    {"path": "data/corpus/inventory/us-az/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "099f0c48ea6f467fa6959eaa2abd930f6f9b24aac878314afffef99c21115779", "size": 231641},
+    {"path": "data/corpus/provisions/us-az/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "3ba254261bc89ef03d0ab0334fe28249bcb415cdd42f43e848f5f2524b0b47bf", "size": 438959},
+    {"path": "data/corpus/sources/us-az/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/az-snap-et-state-plan-ffy2026.pdf", "sha256": "fd7afc08c084f9baaf64e92f5203b9086970c7f72637306f79051d0b564e3c5e", "size": 1439067}
+  ]
+}

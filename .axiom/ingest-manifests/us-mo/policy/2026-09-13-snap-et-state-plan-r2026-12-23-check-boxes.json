@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mo/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "443c189ed67d4b9f2a8504a3b88f30ff8e5aa6c7a081eb2f39112fa17eec3dd5"
+    },
+    {
+      "path": "data/corpus/inventory/us-mo/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "3848d0ebb480ad57a67fb513b65564e8c9aa2153cb74c0cb973294a7a86750fe"
+    },
+    {
+      "path": "data/corpus/provisions/us-mo/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "8418ec1e9b21eac0f4445ee222bfb509bac160b8c9e189257d2c5f39a8e2505c"
+    },
+    {
+      "path": "data/corpus/sources/us-mo/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/mo-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "18015a8ff528f8a087804fb5de525407402c1cafa48838559f6a3b424420655f"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "2b84767c505c364eecfc7bd0c30292730128e3a6",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-mo"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 227,
+    "missing_count": 0,
+    "provision_count": 227,
+    "source_count": 227
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:18:51.476509+00:00",
+  "jurisdiction": "us-mo",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "iSh9KziCJCWPWRE4GTII9rKay7+4klP2ptgA0EEkglvim3LQsvaHtgTwNx3jkhZZZ72pRCEGBhR1RHFdBGkmCg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}

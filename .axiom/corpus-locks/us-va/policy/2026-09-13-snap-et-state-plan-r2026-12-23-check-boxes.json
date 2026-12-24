@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-va",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-va/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "01235dd74e78cc33d325ffab054092a3dffef84794c2094a7e198fee1f97abef", "size": 354},
+    {"path": "data/corpus/inventory/us-va/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "67aa893adef06e28393fcbe09de47f38ba476298514dd92f26b6c407affa400c", "size": 153961},
+    {"path": "data/corpus/provisions/us-va/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "6ec317a408c4d49a4dda4581156c06cbcb55e05d44c5a35d2b10beead6ec02e4", "size": 310725},
+    {"path": "data/corpus/sources/us-va/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/va-snap-et-state-plan-ffy2026.pdf", "sha256": "9b2fc847e8b3e073b3d4e89e314d28f063b6400062118195fdc601d05c5e5cc0", "size": 1725175}
+  ]
+}
