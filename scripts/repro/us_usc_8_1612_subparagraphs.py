@@ -79,9 +79,9 @@ NEWEST: dict[str, Change | None] = {
         "Pub. L. 105–185, § 503,",
         NOVEMBER_1998,
         covers=(
-            "No effective_date: the printed day belongs to the change that put both programs under one text. Before it, the "
-            "food stamp program had a clause of its own, which this change struck. The notes don't "
-            "print the period of that clause."
+            "No effective_date: the printed day belongs to the change that put both programs "
+            "under one text. Before it, the food stamp program had a clause of its own, which "
+            "this change struck. The notes don't print the period of that clause."
         ),
     ),
     "a/2/B": None,
@@ -93,8 +93,8 @@ NEWEST: dict[str, Change | None] = {
         "Pub. L. 110–246, § 4115(c)(2)(D)(i),",
         OCTOBER_2008,
         covers=(
-            "No effective_date: the printed day belongs to the changed cross-reference in clause (ii) only. It is not the day "
-            "of the whole subparagraph; the other text is older."
+            "No effective_date: the printed day belongs to the changed cross-reference in clause "
+            "(ii) only. It is not the day of the whole subparagraph; the other text is older."
         ),
     ),
     "a/2/G": Change(
@@ -102,8 +102,9 @@ NEWEST: dict[str, Change | None] = {
         "Pub. L. 105–185, § 505,",
         NOVEMBER_1998,
         covers=(
-            "No effective_date: the printed day belongs to the change that extended the exception from the program in "
-            "paragraph (3)(A) to both programs. For that program the exception is older."
+            "No effective_date: the printed day belongs to the change that extended the exception"
+            " from the program in paragraph (3)(A) to both programs. For that program the "
+            "exception is older."
         ),
     ),
     "a/2/H": Change(1997, "Pub. L. 105–33, § 5304,"),
@@ -115,8 +116,8 @@ NEWEST: dict[str, Change | None] = {
         "4401(b)(3) of Pub. L. 107–171, set out as a note under section 2014 of Title 7, "
         "Agriculture.",
         covers=(
-            "No effective_date: the printed day belongs to the change that dropped the condition of residence on August 22, "
-            "1996. The exception with that condition is older."
+            "No effective_date: the printed day belongs to the change that dropped the condition "
+            "of residence on August 22, 1996. The exception with that condition is older."
         ),
     ),
     "a/2/K": Change(1998, "Pub. L. 105–185, § 508,", NOVEMBER_1998),
@@ -134,8 +135,8 @@ NEWEST: dict[str, Change | None] = {
         "Pub. L. 110–246, § 4115(c)(2)(D)(ii),",
         OCTOBER_2008,
         covers=(
-            "No effective_date: the printed day belongs to the changed cross-reference to the Food Stamp Act only. The "
-            "program that the text names is older."
+            "No effective_date: the printed day belongs to the changed cross-reference to the "
+            "Food Stamp Act only. The program that the text names is older."
         ),
     ),
 }

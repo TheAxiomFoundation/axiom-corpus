@@ -76,6 +76,9 @@ was read by hand. It fixes the text of these notes by digest, so a file with oth
 - **(C), (D), (E), (H)**: the notes say that the amendments of 1997 are effective as if included in the act
   of August 22, 1996. They print no calendar day for the text.
 - **(M) and (N)**: the notes name the laws, of September 30, 2008 and March 9, 2024, and print no effective
-  day. The day of enactment isn't in a date field. A rule on (N) needs a reviewed record of its start.
+  day. The day of enactment isn't in a date field. An earlier
+  start than the capture day needs a reviewed record.
+- **(C), (N) and (a)(3)(A)** show no date in text or metadata, so the encoder can start a rule on them at the
+  day on which the file was captured, July 13, 2026. The other undated rows show a date and get no start.
 - The notes list the changes that laws made. The days here say nothing about edits that the House's editors
   make without a law, such as the numbers of reclassified sections.
