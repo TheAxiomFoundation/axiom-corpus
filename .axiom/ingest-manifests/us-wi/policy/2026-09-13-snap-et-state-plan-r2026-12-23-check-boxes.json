@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-wi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "9f751eeab2d31db66e776e7556fea3609392bcee78905b2074ed17c869aa199a"
+    },
+    {
+      "path": "data/corpus/inventory/us-wi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "72f7026151eb66851941b6d9d24428ea92998c664923eb839419c2527a920cea"
+    },
+    {
+      "path": "data/corpus/provisions/us-wi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "0cd019532f8e05fbe130c17299634b50570bece14f17437f8d6b426ec273e377"
+    },
+    {
+      "path": "data/corpus/sources/us-wi/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/wi-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "73b3b93be17e21dc8eab02b5ca01af0e4e88473eddf576e03a3bbb3a0fe467b3"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "215e21a706e772a47d097f79e6f9981744b81ee5",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-wi"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 231,
+    "missing_count": 0,
+    "provision_count": 231,
+    "source_count": 231
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:20:57.848130+00:00",
+  "jurisdiction": "us-wi",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "r+QVKjq4s1KW3d9GNJS6i3X83WRNCuTmg1bH0qyZTEXpRzki7zHiUX7VyRAlrrjXyzoHh1ArD6c25O0/NnbMAg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
