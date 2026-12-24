@@ -5753,6 +5753,7 @@ _COMMAND_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
             "verify-release-coverage",
             "validate-release",
             "content-check",
+            "usc-currency",
             "snapshot-provision-counts",
             "analytics",
             "artifact-report",
@@ -7686,6 +7687,20 @@ def build_parser() -> argparse.ArgumentParser:
 
     add_content_check_parser(sub)
 
+    from datetime import date
+
+    from axiom_corpus.corpus.usc_currency import check
+
+    currency = sub.add_parser(
+        "usc-currency", help="Check stored U.S. Code sections against House classification tables."
+    )
+    currency.add_argument("--release", required=True)
+    currency.add_argument("--base", type=Path, default=Path("data/corpus"))
+    currency.add_argument("--tables", type=Path, help="Directory of saved House HTML tables")
+    currency.add_argument("--accept", type=Path, help="JSON file of temporary exceptions")
+    currency.add_argument("--as-of", type=date.fromisoformat, default=date.today())
+    currency.set_defaults(func=check)
+
     state_statute_completion = sub.add_parser(
         "state-statute-completion",
         help="Classify 50-state plus DC statute ingestion against a named release.",
@@ -7903,6 +7918,7 @@ _NO_AUTO_FETCH_COMMANDS = frozenset(
     {
         "corpus",
         "guard-ingested",
+        "usc-currency",
         "sign-ingest-manifest",
         "sync-r2",
         "validate-manifest",
