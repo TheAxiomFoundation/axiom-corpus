@@ -472,7 +472,8 @@ def test_idaho_raw_marker_warning(section, extra):
 
 @pytest.mark.parametrize(
     "marker",
-    ["[<b>eff</b>", "<i>[</i>eff", "[e<span>ff</span>", "[ eff", "[&nbsp;eff", "[\n  eff", "&#91;eff"],
+    ["[<b>eff</b>", "<i>[</i>eff", "[e<span>ff</span>", "[ eff", "[&nbsp;eff", "[\n  eff", "&#91;eff"]
+    + ["[&shy;eff", "[e&#8203;ff", "[&zwnj;eff", "[&zwj;eff", "[&#8288;eff", "[&#65279;eff"],
 )
 @pytest.mark.parametrize("section", ["63-3002", "63-3022E"])
 def test_idaho_marker_split_by_markup_warns(section, marker):

@@ -749,7 +749,8 @@ def _rendition_digest(texts: tuple[str, ...]) -> str:
 
 
 def _has_marker(text: str) -> bool:
-    return "[eff" in re.sub(r"\s+", "", text).lower()
+    # Besides spaces, drop the soft hyphen and the characters of no width.
+    return "[eff" in re.sub(r"[\s\u00ad\u200b-\u200d\u2060\ufeff]+", "", text).lower()
 
 
 def parse_idaho_section_versions(
