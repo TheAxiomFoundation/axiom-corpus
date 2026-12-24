@@ -3450,11 +3450,14 @@ _FIELDS_MISSING = {
 
 
 @pytest.mark.parametrize("variant", list(_FIELDS_MISSING))
-def test_the_gate_leaves_a_file_with_only_part_of_a_record(tmp_path, variant: str) -> None:
+def test_the_gate_leaves_a_file_with_only_part_of_a_record(
+    tmp_path, monkeypatch, variant: str
+) -> None:
     path = _earlier_record(tmp_path / "record.json")
     changed = {**json.loads(path.read_text()), **_FIELDS_MISSING[variant]}
     path.write_text(json.dumps({key: value for key, value in changed.items() if value is not None}))
     before = path.read_text()
+    monkeypatch.setattr(os, "rename", lambda *_a: pytest.fail("not even for a moment"))
     with pytest.raises(SystemExit, match="refusing to replace .* not a release gate record"):
         gate.main(["--mode", "activate", "--predecessors-output", str(path)])
     assert path.read_text() == before
@@ -3516,11 +3519,15 @@ def test_an_ambiguous_output_option_is_an_error_after_every_record_is_removed(
     assert default.exists() is (option == "--predecessors-output")
 
 
-def test_an_output_option_without_a_value_still_clears_the_default(tmp_path, monkeypatch) -> None:
+@pytest.mark.parametrize("option", ["--predecessors-output", "--predecessors-output="])
+def test_an_output_option_without_a_value_still_clears_the_default(
+    tmp_path, monkeypatch, option: str
+) -> None:
     default = _earlier_record(tmp_path / "activation-predecessors.json")
     monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
-    with pytest.raises(SystemExit):
-        gate.main([*_ACTIVATE, "--predecessors-output"])
+    with pytest.raises(SystemExit) as error:
+        gate.main([*_ACTIVATE, option])
+    assert error.value.code == 2
     assert not default.exists()
 
 
