@@ -774,6 +774,47 @@ def test_white_shape_on_a_box_can_be_a_mark() -> None:
     assert _read(_pdf((_white_ground, "Yes"), (hidden, "No"))).endswith("[ ] Yes [?] No")
 
 
+def test_white_shape_on_a_box_without_a_ground_can_be_a_mark() -> None:
+    def hidden(page: Any, box: fitz.Rect) -> None:
+        _filled(page, box)
+        page.draw_rect(box + (2, 2, -2, -2), color=None, fill=WHITE)
+
+    assert _read(_pdf((_outline, "Yes"), (hidden, "No"))).endswith("[ ] Yes [?] No")
+
+
+@pytest.mark.parametrize("shift", [-6, 6])
+def test_cross_on_the_side_of_an_empty_box_makes_it_undecided(shift: int) -> None:
+    def beside(page: Any, box: fitz.Rect) -> None:
+        _outline(page, box)
+        place = box + (shift, 0, shift, 0)
+        page.draw_line(place.tl, place.br, color=BLACK, width=0.2)
+        page.draw_line(place.tr, place.bl, color=BLACK, width=0.2)
+
+    assert "[ ] No" not in _read(_pdf((_outline, "Yes"), (beside, "No")))
+
+
+def test_bevelled_sides_of_a_box_are_no_cross() -> None:
+    def bevelled(page: Any, box: fitz.Rect) -> None:
+        for shift, tone in ((0, 0.5), (2.2, 0.8)):  # the shadow has two thirds in the box
+            place = box + (shift, shift, shift, shift)
+            page.draw_polyline(
+                [place.bl, place.tl, place.tr, place.tr + (-1.2, 1.2), place.tl + (1.2, 1.2), place.bl],
+                color=(tone,) * 3,
+                width=0.5,
+            )
+        _outline(page, box)
+
+    def thick(page: Any, box: fitz.Rect) -> None:
+        for top in (box.y0, box.y1 - 1.2):
+            points = [(box.x0, top), (box.x1, top), (box.x1 - 1.2, top + 1.2), (box.x0, top + 1.2)]
+            page.draw_polyline([*points, points[0]], color=None, fill=BLACK)
+        for left in (box.x0, box.x1 - 1.2):
+            points = [(left, box.y0), (left + 1.2, box.y0 + 1.2), (left + 1.2, box.y1)]
+            page.draw_polyline([*points, (left, box.y1), points[0]], color=None, fill=BLACK)
+
+    assert _read(_pdf((bevelled, "Yes"), (thick, "No"))).endswith("[ ] Yes [ ] No")
+
+
 def _cells(page: Any, columns: tuple[int, ...], rows: tuple[int, ...]) -> None:
     for x in columns:
         page.draw_line((x, rows[0]), (x, rows[-1]), color=BLACK, width=0.5)
@@ -1270,3 +1311,53 @@ def test_text_in_the_cell_of_a_box_is_its_option() -> None:
             page.insert_text((left + 20, 109), option, fontsize=11)
 
     assert _read(_page(draw)) == "Parents [x] Yes [ ] No"
+
+
+def test_check_mark_without_a_width_does_not_start_the_option() -> None:
+    def draw(page: Any) -> None:
+        _outline(page, fitz.Rect(40, 98, 52, 110))
+        number = page.insert_font(
+            fontname="S1", fontbuffer=zlib.decompress(base64.b64decode(FORM_SIGNS))
+        )
+        document = page.parent
+        child = int(document.xref_get_key(number, "DescendantFonts")[1].strip("[] ").split()[0])
+        document.xref_set_key(child, "W", "null")
+        document.xref_set_key(child, "DW", "0")
+        page.insert_text((41, 108), "\uf0fc", fontsize=11, fontname="S1")
+        page.insert_text((54, 108), "All Indian programs", fontsize=11)
+
+    content = _page(draw)
+    with fitz.open(stream=content, filetype="pdf") as document:
+        first = next(word for word in document[0].get_text("words") if word[4] == "All")
+        assert first[0] < 46  # the word starts at the sign, which is not in its text
+    assert "[x] All Indian programs" in _read(content)
+
+
+def test_ground_that_fills_the_box_is_no_mark() -> None:
+    def ground(page: Any, box: fitz.Rect) -> None:
+        place = box + (0.3, 0.3, -0.3, -0.3)
+        points = [place.tl, place.tr, place.br, place.bl, place.tl]
+        page.draw_polyline(points, color=None, fill=(0.87,) * 3)
+        _outline(page, box)
+
+    assert _read(_pdf((ground, "Yes"))).endswith("? [ ] Yes")
+
+
+def test_page_with_more_letters_than_shapes_is_read() -> None:
+    def drawing(page: Any, box: fitz.Rect) -> None:
+        for number in range(30):
+            left = 40 + number * 8
+            points = ((0, 9), (0, 0), (5, 0), (5, 3), (2, 3), (2, 9), (0, 9))
+            page.draw_polyline([(left + x, 300 + y) for x, y in points], color=None, fill=BLACK)
+        page.insert_text((40, 400), "The state plan covers these groups. " * 2, fontsize=11)
+
+    assert "[ ] Yes" in _read(_pdf((_outline, "Yes"), extra=drawing))
+
+
+def test_sign_that_is_printed_two_times_is_one_box() -> None:
+    def again(page: Any) -> None:
+        page.insert_font(fontname="S1", fontbuffer=zlib.decompress(base64.b64decode(FORM_SIGNS)))
+        page.insert_text((40.2, 110), "\uf0fe", fontsize=11, fontname="S1")
+
+    text = _read(_with(_form_page(("\uf0fe", "Yes"), named=False), again))
+    assert "[x] Yes" in text and "[?]" not in text

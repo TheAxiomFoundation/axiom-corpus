@@ -602,7 +602,7 @@ such PDFs. Without them extraction is unchanged.
   box in each column, the marks of a row stand before the row's label, in column
   order; say in the row's metadata which columns these are. A box is `[?]` when
   - a text, a tint or a watermark is in it, or its darkness is between empty and marked;
-  - a cross, a check mark or a filled sign stands beside it and not in it;
+  - a cross, a check mark or a filled sign stands beside it, or on its side with less than 60 % in it;
   - a "Yes" and the "No" after it are both marked;
   - two boxes have the same option;
   - the text to its left is nearer than the text to its right, or it has no text to its

@@ -96,6 +96,8 @@ _SIDE_INK = 0.4
 _LIGHT_ENDS = 2
 # A mark that stands outside every box, this near to one, makes the state of that box uncertain.
 _STRAY_GAP = 15.0
+# A mark with a smaller part of its area in an empty box can be the mark of that box.
+_MOST_IN_BOX = 0.6
 # "3.7.5", "6.2.10.", "[4.1.10", "7.1.2 (a)", "(iii)", "a.": the number of an item. It can have a
 # code of capital letters after it ("4.1- LR", "8.4.2- MHPAEA") and a bullet before it. It stands
 # left of a box and is no option.
@@ -411,6 +413,7 @@ def page_check_boxes(page: Any, *, flags: int) -> list[CheckBox]:
         return []
     picture = page.get_pixmap(matrix=fitz.Matrix(_SCALE, _SCALE), colorspace=fitz.csGRAY)
     glyphs = _glyph_boxes(picture, signs)
+    words = _from_first_letter(page, words, flags=flags)
     words = [_from_box(word, [rect for rect, _ in glyphs]) for word in words]
     letters = [
         letter
@@ -565,6 +568,34 @@ def _choice_mark(page: Any, sign: fitz.Rect, character: str, font: str) -> str |
     ):
         return None
     return MARKED if in_field or character == _CHECK else UNDECIDED
+
+
+def _from_first_letter(
+    page: Any, words: list[tuple[Any, ...]], *, flags: int
+) -> list[tuple[Any, ...]]:
+    """The words, each from its first printed letter on.
+
+    A sign without a width, for example the check mark in the box, can stand before the first
+    letter. PyMuPDF leaves the sign out of the word and starts the word at the place of the sign.
+    """
+    letters = [
+        fitz.Rect(char["bbox"])
+        for block in page.get_text("rawdict", flags=flags)["blocks"]
+        for line in block.get("lines", ())
+        for span in line["spans"]
+        for char in span["chars"]
+        if _is_printed(char["c"])
+    ]
+    result = []
+    for word in words:
+        cell = fitz.Rect(word[:4])
+        left = min(
+            (letter.x0 for letter in letters if (letter.tl + letter.br) / 2 in cell),
+            default=word[0],
+        )
+        late = _is_printed(str(word[4])[0]) and left > word[0] + _LEVEL_GAP
+        result.append((left, *word[1:]) if late else word)
+    return result
 
 
 def _from_box(word: tuple[Any, ...], glyphs: list[fitz.Rect]) -> tuple[Any, ...]:
@@ -877,7 +908,13 @@ def _without_stray_marks(
     result = list(boxes)
     for mark in marks:
         middle = (mark.tl + mark.br) / 2
-        if not boxes or any(middle in fitz.Rect(box.rect) for box in boxes):
+        inside = [index for index, box in enumerate(boxes) if middle in fitz.Rect(box.rect)]
+        for index in inside:
+            # A cross on the side of the box. The line of a bevelled side is no cross.
+            part = abs(mark & fitz.Rect(boxes[index].rect)) / (abs(mark) or 1)
+            if boxes[index].mark == EMPTY and part < _MOST_IN_BOX:
+                result[index] = result[index]._replace(mark=UNDECIDED)
+        if not boxes or inside:
             continue
         gaps = [_gap(middle, box.rect) for box in boxes]
         nearest = gaps.index(min(gaps))
@@ -1272,7 +1309,7 @@ def _box_rects(page: Any, typed: list[fitz.Point]) -> _Shapes:
     rings: list[fitz.Rect] = []
     hollow: list[fitz.Rect] = []
     inner: list[fitz.Rect] = []
-    # The squares with a white ground of their own, and those with one more white shape on top.
+    # The squares with an outline, and those with a white shape on top of the outline.
     outlined: list[fitz.Rect] = []
     covered: list[fitz.Rect] = []
     drawings = page.get_drawings()
@@ -1312,8 +1349,7 @@ def _box_rects(page: Any, typed: list[fitz.Point]) -> _Shapes:
             colour = drawing.get("color")
             if colour is not None and min(colour) <= _WHITE:
                 found.append(rect)
-                if any(rect in other for other in white):
-                    outlined.append(rect)
+                outlined.append(rect)
             elif colour is None:
                 filled.append(rect)
                 if fill and min(fill) > _WHITE:

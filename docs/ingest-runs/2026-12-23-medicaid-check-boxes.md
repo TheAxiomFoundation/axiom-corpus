@@ -67,7 +67,10 @@ these differences. All come from the versions that they are built on; none comes
 ## How each new class of box is decided
 
 The classes of the CHIP run stay. These are new. Each was decided from page images. 53 rules and limits of the
-reader were switched off one at a time; a test failed for each.
+reader were switched off one at a time; a test failed for each. The second review switched off 65, also
+older ones: 23 had no test that failed. Three of these change marks or unread pages here (the limit for a
+ground that fills the box, the number of letters beside shapes, a sign that is printed two times) and have a
+test now. The other 20 change nothing on the 557 pages with marks and have no test of their own.
 
 - **Round buttons of the online forms** (Wisconsin 23-0005 page 9): a light grey ground with no dot is
   empty; a grey dot, or a ring with a wide line, is marked. Buttons that are small shaded pictures are
@@ -79,7 +82,11 @@ reader were switched off one at a time; a test failed for each.
 - **Boxes alone in table cells**: each mark goes to the label of its line, from left to right.
 - **A white shape over a box**: `[?]`. The page shows an empty box, but a mark can be under the shape.
   This is most of the `[?]` (79 of 85 rows): forms that were printed from the online system.
-- **A mark beside its box** (Florida 19-0006 page 3): `[?]`.
+- **A mark beside its box** (Florida 19-0006 page 3): `[?]`. A cross on the side of an empty box, with less
+  than 60 % of its area in the box, is `[?]` too; no page here has one.
+- **A check mark without a width** (Wisconsin 19-0011, both documents): the text layer has the sign U+E008 in
+  the box, and PyMuPDF starts the first word of the option at the place of the sign. The reader takes the place
+  of the first printed letter, so the mark stands before the whole option.
 - **Signs of a font**: the meaning of a character depends on its font. In Wingdings U+F078, U+F0FE and
   U+F0A4 are marked, and U+F06F, U+F0A8 and U+F0A1 are empty; in Wingdings 2 U+F053 is marked and U+F0A3
   is empty. In another font, for example Symbol, they are letters. Each was proved from page images.
@@ -136,6 +143,10 @@ closed ring can still be lost by both.
   86 `[ ]`), and each new mark was looked at on the page image. No mark of a page that is read
   changed. Three rows have no marks now (5 `[x]`, 12 `[ ]`), because the text of their options is in wrong
   letters: Georgia 25-0001 page 11, Wisconsin 23-0007 page 3 and 23-0011 page 3.
+- A second blind read (41 new images, 215 options) had the state of the reader for each option. An independent
+  review looked at each `[x]` and `[ ]` and found no wrong state and no missing mark. Both had one fault: 34 marks
+  on 18 rows of Wisconsin 19-0011 stood after the first word of their option ("All [x] Indian Health
+  Programs"). They stand before it now. No state changed.
 - No release selector changes. No irregular citation path is added, so the ratchet stays.
 - The 96 pages with boxes and no row of the text loss review are all in Vermont, so none is in this run.
 - No module of `rulespec-us` (`origin/main` at `53c59de53`) cites a row of these scopes. The search had the
