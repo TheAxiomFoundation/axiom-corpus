@@ -62,7 +62,7 @@ DOCUMENTS = {
         sha256="42fc209a29603db95c69af35cf4f3385924da3ac207be19ce473e724a5c23b1d",
         root="nz/statute/act/public/2018/0032",
         successor=f"{JUNE}-r2026-12-23-without-2018-0032",
-        # Schedule 4 Parts 1 to 5 and 7 to 12. Part 6 prints its clauses as paragraphs.
+        # Schedule 4 Parts 1 to 5 and 7 to 12. Part 6 has a table in each subpart; it isn't split.
         table_clauses=(
             "LMS118447",
             "LMS118467",

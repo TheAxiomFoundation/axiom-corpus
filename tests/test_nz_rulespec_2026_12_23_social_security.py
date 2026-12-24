@@ -92,5 +92,18 @@ def test_the_june_rows_stay_and_the_document_moves(document_class: str) -> None:
     for path, row in kept.items():
         assert row["source_path"].startswith(f"sources/nz/{document_class}/{successor}/")
         back = {**row, "version": JUNE, "source_path": row["source_path"].replace(successor, JUNE)}
-        ids = {key: june[path][key] for key in ("id", "parent_id") if key in june[path]}
-        assert {**back, **ids} == june[path], path
+        assert back == june[path], path
+
+
+def test_each_clause_of_the_split_tables_has_a_row() -> None:
+    schedule = "nz/statute/act/public/2018/0032/schedule/4/part"
+    rows = _rows("statute", CURRENT)
+    clauses: dict[str, int] = {}
+    for path, row in rows.items():
+        if table := row.get("identifiers", {}).get("corpus:table_row"):
+            assert row["body"], path
+            assert rows[table]["body"], table
+            part = path.removeprefix(f"{schedule}/").split("/clause/")[0]
+            clauses[part] = clauses.get(part, 0) + 1
+    assert set(clauses) == {str(n) for n in range(1, 13) if n != 6}
+    assert sum(clauses.values()) == 72

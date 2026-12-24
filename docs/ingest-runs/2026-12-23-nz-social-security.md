@@ -1,8 +1,9 @@
 # 2026-12-23: New Zealand's current Social Security Act and Regulations
 
 rulespec-nz encodes benefit rules from text stored in June 2026: the Act as at April 1, 2026 and the
-Regulations as at April 5. Both have been amended since. This run stores both as they stand now, and gives each numbered clause that Schedule 4
-of the Act prints as rows of a table a row of its own (axiom-corpus issue 1121).
+Regulations as at April 5. Both have been amended since. This run stores both as they stand now. In
+Parts 1 to 5 and 7 to 12 of Schedule 4 of the Act, which print their numbered clauses as rows of a
+table, each clause also gets a row of its own (axiom-corpus issue 1121).
 
 ## Source
 
@@ -31,8 +32,12 @@ other row is the June row, with only its version and source path changed.
 
 Parts 1 to 5 and 7 to 12 of Schedule 4 print their numbered clauses as rows of one table. The
 publisher gives such a clause no element of its own. `docs/nz-table-clauses.md` says how its row is
-made. The table's row stays, with the same text as before. The script compares the joined clauses with
-the table and stops at any difference. Part 6 prints its clauses as paragraphs, which have rows already.
+made. The table's row stays, and the split doesn't change it. The script compares the joined clauses
+with the table and stops at any difference.
+
+**Part 6 isn't split.** It holds the youth payment and the young parent payment, and prints 17 numbered
+clauses in four tables, one for each subpart. Their text is in the rows `schedule/4/part/6/subpart/1`
+to `/4`, and they have no rows of their own yet.
 
 A clause row repeats text that its table's row holds. `axiom sb --deep` and `SupabaseQuery` leave the
 clause rows out unless a caller asks for them.
@@ -52,4 +57,5 @@ python -m scripts.repro.nz_social_security_2026_12_23 --xml-dir <folder with the
 python -m scripts.repro.nz_rulespec_2026_12_23_social_security
 ```
 
-The first command needs the files at the paths that the script names, and refuses any other file.
+The first command needs the files at the paths that the script names, refuses any other file, and stops
+if a scope is already there. The second prints the selector.

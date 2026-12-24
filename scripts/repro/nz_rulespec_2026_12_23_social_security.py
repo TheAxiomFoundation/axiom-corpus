@@ -24,8 +24,8 @@ DESCRIPTION = (
     "and the Social Security Regulations 2018 as at 7 December 2026, each in a scope of its own, "
     "in place of the text stored in June 2026. The two June scopes are replaced by successors without "
     "those two documents and with every other row unchanged. In the Act, each numbered clause "
-    "that Schedule 4 prints as rows of a table also has a row of its own "
-    "(docs/nz-table-clauses.md). All other scopes are unchanged. It is a publish-only pin "
+    "that Parts 1 to 5 and 7 to 12 of Schedule 4 print in a table also has a row of its own "
+    "(docs/nz-table-clauses.md); the 17 clauses of Part 6 don't. All other scopes are unchanged. It is a publish-only pin "
     "release for rulespec-nz; do not activate it."
 )
 
