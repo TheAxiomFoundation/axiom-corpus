@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-mt",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-mt/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "6a1cf9c6be5a4ae9e714562154f5f59de9ae56e2a0b308760d05d5a136cb1143", "size": 357},
+    {"path": "data/corpus/inventory/us-mt/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "771b762ab9d4742ef05b3e71e208bd48cb27d45683d8873050acb0a54fd1f229", "size": 183747},
+    {"path": "data/corpus/provisions/us-mt/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "72489447575142ec4eeba7900a5488e3eea657f562c97817502cd7b7389481b2", "size": 355347},
+    {"path": "data/corpus/sources/us-mt/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/mt-snap-et-state-plan-ffy2026.pdf", "sha256": "bbe25ebcd7d7b73629abb5d1174d8e5fe70760ac5e1e3259be242a7484a4e73d", "size": 1321986}
+  ]
+}
