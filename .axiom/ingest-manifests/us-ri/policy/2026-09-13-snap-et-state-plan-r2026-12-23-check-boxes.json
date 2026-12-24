@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ri/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "f09dd37ec984d00eff2ba81bc7fd21b9eee8c1cace7972749ba608fd746d9c75"
+    },
+    {
+      "path": "data/corpus/inventory/us-ri/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "d18095ee7b8fbae3ec666531032a2e9e6c1f1c733a40e8f45ffe82966941bbc3"
+    },
+    {
+      "path": "data/corpus/provisions/us-ri/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "bef8f9a6d66b1003a26c0e5c92865f5475db5017e732255c62d50b0edf0ea45b"
+    },
+    {
+      "path": "data/corpus/sources/us-ri/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ri-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "efe9cf4a9b16d151e1d063ef40f0449415a7406d948349dc6e71eb2ec88ad106"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "b78042583c90da486511739c0c3d5ea0a34e5cfc",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-ri"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 90,
+    "missing_count": 0,
+    "provision_count": 90,
+    "source_count": 90
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:20:12.936811+00:00",
+  "jurisdiction": "us-ri",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "IDEMP06cxbkRBn8HiNWKVDd6Fr27AhCCP7McRijQISKO0lITpXdUcQvc8fBPWH0dtnSCKYspSEmakWP4jfPKBA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
