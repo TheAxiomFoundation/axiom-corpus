@@ -246,7 +246,7 @@ def _fetch_bytes_with_retries(
 def load_ecfr_graphic_transcriptions(
     path: Path,
 ) -> dict[str, EcfrGraphicTranscription]:
-    payload = json.loads(path.read_text())
+    payload = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(payload, dict) or set(payload) != {"graphics"}:
         raise ValueError("eCFR graphic transcription manifest must contain only 'graphics'")
     graphics = payload["graphics"]
@@ -2163,19 +2163,21 @@ def _image_address(image: ET.Element) -> str:
     return _graphic_url(identifier) if identifier else src or "no address in the source"
 
 
-def _non_math_images(root: ET.Element) -> tuple[ET.Element, ...]:
-    """The pictures in ``root`` outside MATH, in order, each address once."""
+def _non_math_image_addresses(root: ET.Element) -> tuple[str, ...]:
+    """The addresses of the pictures in ``root`` outside MATH, each once, in order."""
     in_math = {
         image
         for math in root.iter()
         if _local_name(math.tag) == "MATH"
         for image in math.iter()
     }
-    images: dict[str, ET.Element] = {}
-    for image in root.iter():
-        if _local_name(image.tag) == "IMG" and image not in in_math:
-            images.setdefault(_image_address(image), image)
-    return tuple(images.values())
+    return tuple(
+        dict.fromkeys(
+            _image_address(image)
+            for image in root.iter()
+            if _local_name(image.tag) == "IMG" and image not in in_math
+        )
+    )
 
 
 def _element_citation_path(
@@ -2320,6 +2322,10 @@ def _section_body(
     """
     blocks: list[tuple[str, str]] = []
     transcriptions = graphic_transcriptions or {}
+    verified = {
+        _graphic_url(identifier): f"Picture ({identifier}, verified official image): {text}"
+        for identifier, text in transcriptions.items()
+    }
     references = _footnote_reference_numbers(elem)
 
     def formula_text(identifier: str) -> str:
@@ -2328,11 +2334,8 @@ def _section_body(
             return f"Formula ({identifier}, verified official image): {transcription}"
         return f"[Official formula image: ecfr/graphics/{identifier}.png]"
 
-    def picture_text(image: ET.Element) -> str:
-        identifier = _graphic_identifier(image.get("src")) or ""
-        if transcription := transcriptions.get(identifier):
-            return f"Picture ({identifier}, verified official image): {transcription}"
-        return f"[Official source image: {_image_address(image)}]"
+    def picture_text(address: str) -> str:
+        return verified.get(address, f"[Official source image: {address}]")
 
     def visit(
         node: ET.Element,
@@ -2357,8 +2360,8 @@ def _section_body(
                 for identifier in _non_math_graphic_identifiers(child):
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
             elif mark_section_images:
-                for image in _non_math_images(child):
-                    add(picture_text(image))
+                for address in _non_math_image_addresses(child):
+                    add(picture_text(address))
 
         def render(child: ET.Element, tag: str) -> None:
             if tag in _SECTION_SKIPPED_TAGS:
@@ -2387,7 +2390,7 @@ def _section_body(
                     blocks[start:] = [(formula_text(key), kind) for key in identifiers]
             elif tag == "IMG":
                 if mark_section_images and formulas is None and not appendix:
-                    add(picture_text(child))
+                    add(picture_text(_image_address(child)))
                     return
                 identifier = _graphic_identifier(child.get("src"))
                 if not identifier:

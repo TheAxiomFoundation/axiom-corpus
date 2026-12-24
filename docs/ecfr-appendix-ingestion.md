@@ -303,6 +303,14 @@ keep their transcription or marker even when a paragraph or cell inside
 `MATH` holds the image. A formula inside a flattened paragraph,
 heading or table cell still has no marker.
 
+Two options change this for a new scope. Both are off by default, so that stored scopes
+rebuild to the same bytes. With `--mark-section-images`, a section's other pictures leave
+a marker with their public address. If `--graphic-transcriptions` names such a picture,
+the run saves it, checks its SHA-256 and prints
+`Picture (<ID>, verified official image): <text>` instead. With `--keep-empty-cells`, an
+empty table cell keeps its place between the `|` separators, in sections and appendices.
+Without it the cells after it move to the left.
+
 The retained 20 CFR 416 source remains a 622-entry inventory by default, and its
 approved 14-record deeming slice reproduces the prior producer's bytes. The
 [baseline manifest and replay instructions](validation/us-cfr-416-deeming-baseline.md)
