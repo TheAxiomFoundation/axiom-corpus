@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-nm/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "f4556f36afbb9d47e03831cfc7ae7ce7284cde235796b1d09d4b5227ea96227a"
+    },
+    {
+      "path": "data/corpus/inventory/us-nm/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "afab9913b7fa56fbe291e5b6a11430d1d0f5b1fc293515750ac9e170675b405a"
+    },
+    {
+      "path": "data/corpus/provisions/us-nm/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "394b754b50bb7c059349ef764a5b1234b86b8ba22c417cc205b5eea4b3f4bdbd"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nm-snap-et-state-plan-ffy2026-amendment-1.pdf",
+      "sha256": "d6c8591dd83f9cf7e47304e18cb02b298c7e88f70b78c2cee3bd0f1c95c8f946"
+    },
+    {
+      "path": "data/corpus/sources/us-nm/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nm-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "c5b8bc2967190b522479ac332ea75b2566237eadeb8bdbd324fd0112ebe5f02a"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "1c45e6897878f056765b366b31c843f8e1a0433f",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-nm"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 178,
+    "missing_count": 0,
+    "provision_count": 178,
+    "source_count": 178
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:00:42.316977+00:00",
+  "jurisdiction": "us-nm",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "QOMFAoKllRc8+ribLztmv8j5ubjBsYQWBf2rl5tkzU7Kchm31jQCDf9Y7hBD1Yvjwa+pFXdNyPDVJInecFBLDQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
