@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import zlib
 from collections.abc import Callable
 from typing import Any
 
@@ -532,3 +534,117 @@ def test_row_of_an_unread_page_must_have_no_marks() -> None:
     with fitz.open(stream=UNREAD["a picture of a page"], filetype="pdf") as document:
         assert unmarked_pages(document, {1: "Yes"}, unread=[1]) == []
         assert unmarked_pages(document, {1: "[x] Yes"}, unread=[1]) == ["page 1: not read, 1 marks"]
+
+
+# Faults of an earlier version: a wrong place, and boxes that nothing reported.
+
+
+def _page(draw_all: Callable[[Any], None]) -> bytes:
+    with fitz.open() as document:
+        draw_all(document.new_page())
+        return bytes(document.tobytes())
+
+
+def test_option_starts_at_the_line_of_its_item_number() -> None:
+    def draw(page: Any) -> None:
+        page.insert_text((100, 100), "Guidance: the states below", fontsize=11)
+        page.insert_text((40, 114), "1.1.3.", fontsize=11)
+        _cross(page, fitz.Rect(75, 101, 87, 113))
+        page.insert_text((100, 114), "A combination of both", fontsize=11)
+
+    assert "Guidance: the states below 1.1.3. [x] A combination of both" in _read(_page(draw))
+
+
+@pytest.mark.parametrize("shift", [-4, -2, 2, 4])
+def test_lines_of_one_option_can_start_some_points_apart(shift: int) -> None:
+    def draw(page: Any) -> None:
+        _cross(page, fitz.Rect(40, 106, 52, 118))
+        page.insert_text((60, 110), "Mother eligible on the date of the", fontsize=11)
+        page.insert_text((60 + shift, 123), "child's birth", fontsize=11)
+
+    assert _read(_page(draw)) == "[x] Mother eligible on the date of the child's birth"
+
+
+@pytest.mark.parametrize(("top", "mark"), [(98, "[x]"), (101, "[?]"), (128, "[?]"), (138, "[x]")])
+def test_box_that_left_its_option_is_undecided(top: int, mark: str) -> None:
+    def draw(page: Any) -> None:
+        page.insert_text((60, 100), "4.2.1. Presumptive eligibility", fontsize=11)
+        _cross(page, fitz.Rect(40, top, 52, top + 12))
+        page.insert_text((60, 150), "4.2.2. Continuous eligibility", fontsize=11)
+
+    assert _read(_page(draw)).count(mark) == 1
+
+
+def test_line_through_an_empty_box_is_no_mark() -> None:
+    def rule(page: Any, box: fitz.Rect) -> None:
+        page.draw_line((20, box.y0 + 6), (300, box.y0 + 6), color=BLACK, width=1)
+
+    assert _read(_pdf((_outline, "Weekly"), (_outline, "Yearly"), extra=rule)).endswith(
+        "[?] Weekly [ ] Yearly"
+    )
+
+
+def test_squares_of_one_path_are_each_a_box() -> None:
+    def draw(page: Any) -> None:
+        shape = page.new_shape()
+        for index in range(3):
+            shape.draw_rect(fitz.Rect(40, 100 + 30 * index, 52, 112 + 30 * index))
+            page.insert_text((60, 110 + 30 * index), f"Option {index}", fontsize=11)
+        shape.finish(color=BLACK, width=1)
+        shape.commit()
+
+    assert _read(_page(draw)) == "[ ] Option 0 [ ] Option 1 [ ] Option 2"
+
+
+def test_box_that_the_edge_of_the_page_cuts_is_not_dropped() -> None:
+    def draw(page: Any) -> None:
+        _cross(page, fitz.Rect(200, -4, 212, 8))
+        page.insert_text((40, 100), "The text of the page", fontsize=11)
+
+    with pytest.raises(UnreadableBoxesError, match="without a text beside it"):
+        _read(_page(draw))
+
+
+def _without_a_line(page: Any, box: fitz.Rect) -> None:
+    page.draw_line(box.tl, box.bl, color=BLACK, width=1)
+    page.draw_line(box.bl, box.br, color=BLACK, width=1)
+    page.draw_line(box.br, box.tr, color=BLACK, width=1)
+
+
+def test_box_without_one_line_is_a_box_beside_whole_ones() -> None:
+    assert _read(_pdf((_outline, "Yes"), (_without_a_line, "No"))).endswith("[ ] Yes [ ] No")
+    assert _read(_pdf((_without_a_line, "No"))).endswith("[?] No")
+
+
+# A font that was made for this test (zlib, base64). It draws U+F06F as an empty box, and U+F078
+# and U+F0E0 as a box with a cross.
+SIGNS = (
+    "eNqtUj1LA0EQfbt7IUYll0iw0SLBCOk0EawEC4OdGAw2Nnomlw+4fJBEjGBhkUIEQTRV/oCNtWBvYWFjJ1YRUohV"
+    "QOwMOntsiPG7cI65ee/N7Nzs7oEBGMQeBPzL8alIOLVwB7AQqRuJnFFsH95fEK8Tj6atndTqpfuEeIt4K2Mayc1G"
+    "NEn4jHw2Q4LTJR5ljjyYyVWq4pwQ2L78ilVIGGjAIH4rec6oFuHCCPEB4v68kTPDY4s3AL8ivlYslCs0F5kIyjzk"
+    "rOTbTyOn6/rcM4R4wBcmaqImA7gSmNTsjJwmQph9WMJsRYOHXBr/3FScsyM4VP4X87zD82RAu9BuflvuV5P1jNvz"
+    "Az56MztqmKY4QA+3u1XbzdfXHtKP9QN9om9fPoSwhFJ3N/apCDiBsDfgnQx4A6L2cs1bnXGKuzHe+nud1lc3BL1X"
+    "62UzLEDeXcPrsY7Fox0rxutqPYnK/7OT7DWr9s/onqAwp74OeYqai5RBDCvM4cZoPJvOl1fM9JZllBBHFmnkUcYK"
+    "TEJbsOhfLamb+MHeAP1CiVs="
+)
+
+
+def _sign_page(*signs: tuple[str, str]) -> bytes:
+    font = zlib.decompress(base64.b64decode(SIGNS))
+
+    def draw(page: Any) -> None:
+        page.insert_font(fontname="S0", fontbuffer=font)
+        for index, (sign, option) in enumerate(signs):
+            base = 110 + 30 * index
+            page.insert_text((40, base), sign, fontsize=12, fontname="S0")
+            page.insert_text((60, base), option, fontsize=11)
+
+    return _page(draw)
+
+
+def test_sign_that_is_drawn_as_a_box_gets_a_mark_and_stays() -> None:
+    content = _sign_page(("\uf078", "Yes"), ("\uf06f", "No"), ("\uf0e0", "Other"))
+    (plain,) = _extract_pdf_blocks(content, extraction={})
+    text = _read(content)
+    assert without_marks(text) == plain.body
+    assert text == "\uf078[x] Yes \uf06f[ ] No \uf0e0[?] Other"

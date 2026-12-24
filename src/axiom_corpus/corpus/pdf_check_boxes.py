@@ -25,6 +25,10 @@ _MARK_RE = re.compile(r"\[[x ?]\] ")
 # Sizes in points. A form box is a small square; an image can have a margin around it.
 _MIN_SIDE, _MAX_SIDE, _MAX_IMAGE_SIDE = 5.0, 20.0, 24.0
 _SQUARE_TOLERANCE = 3.5
+# The same for a box that is a letter of a page picture.
+_LETTER_TOLERANCE = 1.5
+# The smallest side of a box that is a letter of a page picture.
+_MIN_LETTER_SIDE = 11.0
 # The frame around an empty space in a line of text can be wider. Its state is not read.
 _FRAME_TOLERANCE = 5.0
 # Four lines are one frame when each corner is at most this large.
@@ -32,10 +36,16 @@ _CORNER = 1.5
 _LINE_WIDTH = 2.5
 # The option starts at most this far to the right of its box.
 _MAX_GAP = 90.0
+# The lines of one option can start this far apart. A space between two words is not wider.
+_INDENT = 5.0
 # Two lines of one option stand closer than this.
 _LINE_GAP = 3.0
 # The middle of an option of two or more lines is at most this far from the middle of its box.
 _CENTRE_GAP = 4.5
+# The next line of a text is at most this part of its height below the line before it.
+_NEXT_LINE = 0.6
+# The middle of a line beside a box is at most this part of the box from the middle of the box.
+_BESIDE = 0.8
 _SCALE = 3
 # The part of a box that is read: its middle, without the outline.
 _INSET = 0.3
@@ -62,6 +72,8 @@ _OUTLINE_INK = 0.15
 _MAX_DOUBTFUL_SIDE = 30.0
 # The line along each side of a box that is drawn as a filled shape is at least this dark.
 _SIDE_INK = 0.4
+# A side can be lighter in the picture at its two ends, one dot each.
+_LIGHT_ENDS = 2
 # A mark that stands outside every box, this near to one, makes the state of that box uncertain.
 _STRAY_GAP = 15.0
 # "3.7.5", "6.2.10.", "[4.1.10", "7.1.2 (a)", "(iii)", "a.": the number of an item. It can have a
@@ -72,6 +84,13 @@ _ITEM_NUMBER_RE = re.compile(
     r"(?:(?:\d+(?:[.\-]\w{1,4})*|\((?:\w|[ivx]+)\)|(?:[A-Za-z]|[ivxIVX]+)(?=[.)]))[.):\-]*\s*)*"
     r"(?:(?<=[\d.\- ])(?!YES\b|NO\b)[A-Z]{1,6}\.?)?"
 )
+# The boxes of the sign fonts of these plans, each one compared with the page: a box with a
+# cross, and three empty ones.
+_BOX_SIGNS = {"\uf078": MARKED, "\uf06f": EMPTY, "\uf07e": EMPTY, "\uf0a8": EMPTY}
+# The character of a shape that the font could not name.
+_NO_CHARACTER = "\ufffd"
+# A font that was made from the shapes of a page picture has a name such as "*Times-5176".
+_PICTURE_FONT = "*"
 _TYPED_MARKS = frozenset("Xx\u2713\u2714\u2717\u2718")
 # The filled signs of a form. A form that was drawn again can show them beside their box.
 _SIGNS = frozenset("\u25a0\u25cf\u2713\u2714")
@@ -91,6 +110,17 @@ class CheckBox(NamedTuple):
     mark: str
     word: int | None
     in_table: bool = False
+
+
+class _Shapes(NamedTuple):
+    """The squares with an outline, the filled shapes in a square, other possible boxes, squares
+    with a line along three sides, and the lines, which can go through a box."""
+
+    drawn: list[fitz.Rect]
+    filled: list[fitz.Rect]
+    doubtful: list[fitz.Rect]
+    open: list[fitz.Rect]
+    lines: list[fitz.Rect]
 
 
 class UnreadableBoxesError(ValueError):
@@ -216,42 +246,184 @@ def page_check_boxes(page: Any, *, flags: int) -> list[CheckBox]:
     """
     words = page.get_text("words", flags=flags)
     typed = [_middle(word) for word in words if word[4] in _TYPED_MARKS]
-    drawn, filled, doubtful = _box_rects(page, typed)
-    if not drawn and not filled and not doubtful:
+    shapes = _box_rects(page, typed)
+    drawn, filled = shapes.drawn, shapes.filled
+    # A box that lost one line is a box when the page has a whole one of the same size.
+    partial = [rect for rect in shapes.open if any(_same_size(rect, other) for other in drawn)]
+    doubtful = shapes.doubtful + [rect for rect in shapes.open if rect not in partial]
+    signs = _box_signs(page)
+    if not drawn and not filled and not doubtful and not signs:
         return []
     picture = page.get_pixmap(matrix=fitz.Matrix(_SCALE, _SCALE), colorspace=fitz.csGRAY)
-    letters = _printed(page, lambda sign: sign.isalnum() and sign not in _TYPED_MARKS)
+    glyphs = _glyph_boxes(picture, signs)
+    words = [_from_box(word, [rect for rect, _ in glyphs]) for word in words]
+    letters = [
+        letter
+        for letter in _printed(page, lambda sign: sign.isalnum() and sign not in _TYPED_MARKS)
+        if not any(letter in rect for rect, _ in glyphs)
+    ]
     clear, unclear = [], []
-    for place in _places(page, drawn + filled):
+    for place in _places(page, drawn + filled + partial):
         seen = [
             rect
             for rect in place
-            if _outline_ink(picture, rect) >= _OUTLINE_INK
-            and (rect in drawn or _has_four_sides(picture, rect))
+            if _outline_ink(picture, rect, either_part=rect in partial) >= _OUTLINE_INK
+            and (rect in drawn or rect in partial or _has_four_sides(picture, rect))
         ]
         if seen:
             clear.append(seen[0])
         elif any(rect in drawn or rect in doubtful for rect in place):
             unclear.append(place[0])
+    clear = [rect for rect in clear if not any(rect.intersects(sign) for sign, _ in glyphs)]
+    clear += [rect for rect, _ in glyphs]
     clear.sort(key=lambda rect: (round(rect.y0), rect.x0))
     unclear += [place[0] for place in _places(page, doubtful)]
     boxes: list[CheckBox] = []
     for row in _rows(clear):
         states = [_state(picture, rect) for rect in row]
+        for number, rect in enumerate(row):
+            meaning = next((mark for sign, mark in glyphs if sign == rect), None)
+            if (meaning or states[number]) != states[number] or any(
+                _is_crossed(rect, line) for line in shapes.lines
+            ):
+                states[number] = UNDECIDED
         boxes += _row_boxes(row, states, words, clear, letters)
     boxes = _without_contradictions(_without_stray_marks(page, boxes, words), words)
     boxes = _without_shared_options(boxes)
     for rect in unclear:
         middle = (rect.tl + rect.br) / 2
         if (
-            _outline_ink(picture, rect) > _VISIBLE_INK
+            _outline_ink(picture, rect, either_part=True) > _VISIBLE_INK
             and not any(rect.intersects(box) for box in clear)
             and not any(rect.intersects(box.rect) for box in boxes)
             and not any(middle in fitz.Rect(word[:4]) for word in words)
-            and (word := _option_word(rect, words, clear)) is not None
+            and (option := _option_word(rect, words, clear)) is not None
         ):
-            boxes.append(CheckBox(tuple(rect), UNDECIDED, word))
+            boxes.append(CheckBox(tuple(rect), UNDECIDED, option[0]))
     return sorted(boxes, key=lambda box: (round(box.rect[1]), box.rect[0]))
+
+
+def _box_signs(page: Any) -> list[tuple[fitz.Rect, str]]:
+    """The cells of the letters that can be drawn as a box, each with its character.
+
+    A sign font has a box as a private character. A page picture that was made into fonts has a
+    font for its own shapes, and the character of a shape can be any. A small image of such a
+    page is one more shape: it can show a page number.
+    """
+    signs = [
+        (fitz.Rect(image["bbox"]), _NO_CHARACTER)
+        for image in (page.get_image_info() if _has_picture_font(page) else ())
+        if _is_square(fitz.Rect(image["bbox"]), _MAX_IMAGE_SIDE)
+    ]
+    for span in page.get_texttrace():
+        if span["type"] == _HIDDEN_TEXT:
+            continue
+        shape = span["font"].startswith(_PICTURE_FONT)
+        for code, glyph, _, place in span["chars"]:
+            sign, cell = chr(code), fitz.Rect(place)
+            # Number 0 is the frame that a font draws for a character that it does not have.
+            private = unicodedata.category(sign) == "Co" and glyph
+            if (sign in _BOX_SIGNS or shape or private) and cell.intersects(page.rect):
+                signs.append((cell & page.rect, sign))
+    return signs
+
+
+def _from_box(word: tuple[Any, ...], glyphs: list[fitz.Rect]) -> tuple[Any, ...]:
+    """The word, or its part after the box when the text layer joins item number, box and option."""
+    for rect in glyphs:
+        middle = (rect.y0 + rect.y1) / 2
+        rest = word[2] - rect.x1  # a star of a note after the box is no option
+        if word[0] < rect.x0 and rest > 0.8 * rect.width and word[1] < middle < word[3]:
+            return (rect.x1, *word[1:])
+    return word
+
+
+def _has_picture_font(page: Any) -> bool:
+    return any(span["font"].startswith(_PICTURE_FONT) for span in page.get_texttrace())
+
+
+def _glyph_boxes(
+    picture: Any, signs: list[tuple[fitz.Rect, str]]
+) -> list[tuple[fitz.Rect, str | None]]:
+    """The letters that are drawn as a box, with the state that the letter stands for.
+
+    The state is ``None`` for a shape of a page picture: its character says nothing. A private
+    character that is drawn as a box and is not in ``_BOX_SIGNS`` has no certain state.
+    """
+    boxes: list[tuple[fitz.Rect, str | None]] = []
+    for cell, sign in signs:
+        rect = _ink_rect(picture, cell)
+        if rect is None or not _is_square(rect, _MAX_SIDE):
+            continue
+        if any(_same_place(rect, other) for other, _ in boxes):
+            continue  # a sign that is printed two times
+        private = unicodedata.category(sign) == "Co"
+        if not private and (
+            abs(rect.width - rect.height) > _LETTER_TOLERANCE
+            or min(rect.width, rect.height) < _MIN_LETTER_SIDE
+        ):
+            continue  # a bold "m" or "n" has a line along each side too
+        if sign in _BOX_SIGNS:
+            boxes.append((rect, _BOX_SIGNS[sign]))
+        elif _has_four_sides(picture, rect):
+            boxes.append((rect, UNDECIDED if private else None))
+        elif sign == _NO_CHARACTER and _full_sides(picture, rect) == 3:
+            boxes.append((rect, UNDECIDED))
+    return boxes
+
+
+def _ink_rect(picture: Any, cell: fitz.Rect) -> fitz.Rect | None:
+    """The part of the page that is printed in the cell, with all that is joined to it.
+
+    The cell of a letter comes from its font, and the drawing can be higher than the cell.
+    """
+
+    def is_inked(place: tuple[int, int]) -> bool:
+        tone = picture.samples_mv[place[1] * picture.stride + place[0]]
+        return bool(255 - tone >= 255 * _OUTLINE_INK)
+
+    left, top, right, bottom = _pixels(picture, cell)
+    new = [
+        place
+        for row in range(top, bottom)
+        for column in range(left, right)
+        if is_inked(place := (column, row))
+    ]
+    if not new:
+        return None
+    high = (bottom - top) // 2
+    seen = set(new)
+    while new:
+        column, row = new.pop()
+        for place in ((column, row - 1), (column, row + 1)):
+            if (
+                place not in seen
+                and max(0, top - high) <= place[1] < min(picture.height, bottom + high)
+                and is_inked(place)
+            ):
+                seen.add(place)
+                new.append(place)
+    columns, rows = zip(*seen, strict=True)
+    return fitz.Rect(
+        (min(columns) + picture.x) / _SCALE,
+        (min(rows) + picture.y) / _SCALE,
+        (max(columns) + 1 + picture.x) / _SCALE,
+        (max(rows) + 1 + picture.y) / _SCALE,
+    )
+
+
+def _is_crossed(rect: fitz.Rect, line: fitz.Rect) -> bool:
+    """Whether a longer line goes through the middle of the box: a rule or a struck text."""
+    x, y = (line.x0 + line.x1) / 2, (line.y0 + line.y1) / 2
+    inset = rect.width * _INSET
+    return bool(
+        (line.x0 < rect.x0 - 1 and line.x1 > rect.x1 + 1 and rect.y0 + inset < y < rect.y1 - inset)
+        or (
+            line.y0 < rect.y0 - 1
+            and line.y1 > rect.y1 + 1
+            and rect.x0 + inset < x < rect.x1 - inset
+        )
+    )
 
 
 def _rows(rects: list[fitz.Rect]) -> list[list[fitz.Rect]]:
@@ -302,10 +474,14 @@ def _row_boxes(
         if over:
             found.append(CheckBox(tuple(rect), UNDECIDED, min(over)))
             continue
-        word = _option_word(rect, words, boxes)
-        if word is not None and not found:
+        option = _option_word(rect, words, boxes)
+        if option is None:
+            found.append(CheckBox(tuple(rect), state, None))
+            continue
+        word, certain = option
+        if not found:
             left_option = _option_is_left(rect, words, word)
-        found.append(CheckBox(tuple(rect), state, word))
+        found.append(CheckBox(tuple(rect), state if certain else UNDECIDED, word))
     loose = [box for box in found if box.word is None]
     if not loose and not left_option:
         return found
@@ -344,8 +520,9 @@ def _is_inside(word: tuple[Any, ...], rect: fitz.Rect) -> bool:
 
 def _starts_with_sign(word: tuple[Any, ...], rect: fitz.Rect) -> bool:
     """Whether the text layer joins the sign in the box and the first word of the option."""
-    sign = not str(word[4])[0].isalnum()
-    return bool(sign and rect.x0 - 2 <= word[0] < rect.x1 < word[2])
+    text = str(word[4])
+    joined = not text[0].isalnum() and any(sign.isalnum() for sign in text)
+    return bool(joined and rect.x0 - 2 <= word[0] < rect.x1 < word[2])
 
 
 def _option_is_left(rect: fitz.Rect, words: list[tuple[Any, ...]], word: int) -> bool:
@@ -452,11 +629,12 @@ def _without_contradictions(boxes: list[CheckBox], words: list[tuple[Any, ...]])
 
 def _option_word(
     rect: fitz.Rect, words: list[tuple[Any, ...]], others: list[fitz.Rect]
-) -> int | None:
-    """The word to the right of the box that starts its option.
+) -> tuple[int, bool] | None:
+    """The word to the right of the box that starts its option, and whether that is certain.
 
-    An option of one line, or of lines that start beside the box, starts on the line of
-    the box. An option whose lines are centred on the box starts on its first line. A line
+    An option starts on the line of the item number to the left of its box. Without a number,
+    an option of one line, or of lines that start beside the box, starts on the line of the
+    box, and an option whose lines are centred on the box starts on its first line. A line
     beside another box belongs to the option of that box.
     """
     others = [other for other in others if other != rect]
@@ -467,8 +645,8 @@ def _option_word(
         default=rect.x1 + _MAX_GAP,
     )
     beside = [
-        (word[0], index)
-        for index, word in enumerate(words)
+        rect.x1 if _starts_with_sign(word, rect) else word[0]
+        for word in words
         if (_starts_with_sign(word, rect) or (rect.x0 + rect.x1) / 2 <= word[0])
         and word[0] <= min(end, rect.x1 + _MAX_GAP)
         and not _is_inside(word, rect)
@@ -476,9 +654,18 @@ def _option_word(
     ]
     if not beside:
         return None
-    left = min(beside)[0]
+    left = min(beside)
     column = sorted(
-        (word[1], word[3], index) for index, word in enumerate(words) if abs(word[0] - left) <= 2
+        (word[1], word[3], index)
+        for index, word in enumerate(words)
+        if _starts_with_sign(word, rect)
+        or (
+            abs(word[0] - left) <= _INDENT
+            and (rect.x0 + rect.x1) / 2 <= word[0]
+            and not _is_inside(word, rect)
+            and not any(_is_over(word, other) for other in others)
+            and not _follows_word(word, words, rect)
+        )
     )
     theirs = {
         index
@@ -497,6 +684,15 @@ def _option_word(
     ]
     if not near:
         return None
+    number = _item_number(rect, words)
+    if number is not None:
+        at_number = [
+            (abs(column[place][0] + column[place][1] - number[0] - number[1]), place)
+            for place in near
+            if column[place][0] < (number[0] + number[1]) / 2 < column[place][1]
+        ]
+        if at_number:
+            return _with_word_in_box(rect, words, column[min(at_number)[1]][2]), True
     first, last = near[0], near[-1]
     while first and column[first][0] - column[first - 1][1] <= _LINE_GAP:
         first -= 1
@@ -519,11 +715,73 @@ def _option_word(
             for place in at_middle
             if place > first
             and abs((column[place][0] + column[place][1]) / 2 - middle) <= _LINE_GAP
+            and not str(words[column[place][2]][4])[0].islower()
             and (words[column[place][2]][4] == "Check" or _ends_text(words, column[place - 1][2]))
         ]
         # The line above the box ends another text, for example a heading of the same width.
-        return int(column[beside_box[0] if beside_box else first][2])
-    return int(column[(at_middle or near)[0]][2])
+        place, is_beside = beside_box[0] if beside_box else first, True
+    else:
+        place = (at_middle or near)[0]
+        top, bottom, _ = column[place]
+        is_beside = abs((top + bottom) / 2 - middle) <= _BESIDE * rect.height
+    start = place
+    if not str(words[column[place][2]][4])[0].islower():
+        return int(column[place][2]), is_beside
+    # A line that starts with a small letter goes on with the text of the line above it.
+    while start and column[start][0] - column[start - 1][1] <= _NEXT_LINE * (
+        column[start][1] - column[start][0]
+    ):
+        if _ends_text(words, column[start - 1][2]):
+            break
+        start -= 1
+        if column[start][2] in theirs:
+            return int(column[place][2]), False
+    return _with_word_in_box(rect, words, column[start][2]), is_beside
+
+
+def _with_word_in_box(rect: fitz.Rect, words: list[tuple[Any, ...]], start: int) -> int:
+    """The word in the box when the text of the option starts there: "A" before "combination"."""
+    for index, word in enumerate(words):
+        if (
+            str(words[start][4])[0].islower()
+            and str(word[4]).isalpha()
+            and word[4] not in _TYPED_MARKS
+            and _is_inside(word, rect)
+            and _overlaps(rect, words[start])
+            and 0 <= words[start][0] - word[2] <= _INDENT
+        ):
+            return index
+    return start
+
+
+def _is_over(word: tuple[Any, ...], rect: fitz.Rect) -> bool:
+    """Whether the word is the sign in a box. Its font can be much higher than the box."""
+    return bool(rect.x0 < (word[0] + word[2]) / 2 < rect.x1 and _overlaps(rect, word))
+
+
+def _follows_word(word: tuple[Any, ...], words: list[tuple[Any, ...]], rect: fitz.Rect) -> bool:
+    """Whether another word stands directly before the word: it does not start a line."""
+    return any(
+        -1 <= word[0] - other[2] <= _INDENT
+        and other[0] < word[0]
+        and other[1] < (word[1] + word[3]) / 2 < other[3]
+        and not (other[0] < rect.x1 and _overlaps(rect, other))
+        for other in words
+    )
+
+
+def _item_number(rect: fitz.Rect, words: list[tuple[Any, ...]]) -> tuple[float, float] | None:
+    """The top and the bottom of the item number to the left of the box."""
+    before = sorted(
+        (word[0], word[1], word[3], str(word[4]))
+        for word in words
+        if word[2] <= rect.x0 + 2 and _overlaps(rect, word)
+    )
+    if not any(sign.isalnum() for *_, text in before for sign in text):
+        return None
+    if not _ITEM_NUMBER_RE.fullmatch(" ".join(text for *_, text in before)):
+        return None
+    return before[-1][1], before[-1][2]
 
 
 def _ends_text(words: list[tuple[Any, ...]], start: int) -> bool:
@@ -563,10 +821,8 @@ def _middle(word: tuple[Any, ...]) -> fitz.Point:
     return fitz.Point((word[0] + word[2]) / 2, (word[1] + word[3]) / 2)
 
 
-def _box_rects(
-    page: Any, typed: list[fitz.Point]
-) -> tuple[list[fitz.Rect], list[fitz.Rect], list[fitz.Rect]]:
-    """The squares with an outline, the filled shapes in a square, and other possible boxes.
+def _box_rects(page: Any, typed: list[fitz.Point]) -> _Shapes:
+    """The shapes of the page that can be boxes, and its lines.
 
     An outline can be a filled shape too, and so can a letter. What is seen on the page decides.
     A frame around one of the ``typed`` marks is a box too when it is higher than wide.
@@ -579,7 +835,11 @@ def _box_rects(
         )
 
     images = [(fitz.Rect(image["bbox"]), image) for image in page.get_image_info()]
-    found = [rect for rect, _ in images if _is_square(rect, _MAX_IMAGE_SIDE)]
+    found = [
+        rect
+        for rect, _ in images
+        if _is_square(rect, _MAX_IMAGE_SIDE) and not _has_picture_font(page)
+    ]
     found += [
         widget.rect
         for widget in page.widgets() or ()
@@ -591,7 +851,13 @@ def _box_rects(
     tops: list[fitz.Rect] = []
     sides: list[fitz.Rect] = []
     drawings = page.get_drawings()
-    for drawing in drawings:
+    crossing = [
+        drawing["rect"]
+        for drawing in drawings
+        if min(drawing["rect"].width, drawing["rect"].height) <= _LINE_WIDTH
+        and max(drawing["rect"].width, drawing["rect"].height) > _MIN_SIDE
+    ]
+    for drawing in (piece for whole in drawings for piece in _pieces(whole, is_box)):
         rect = drawing["rect"]
         kinds = [item[0] for item in drawing["items"]]
         # One stroke, or the two strokes of a cross, is not an outline.
@@ -636,7 +902,35 @@ def _box_rects(
         and not _is_square(rect, _MAX_IMAGE_SIDE)
         and not _is_coloured(page, rect)
     ]
-    return found, filled, doubtful
+    return _Shapes(found, filled, doubtful, _three_sided(tops, sides), crossing)
+
+
+def _pieces(drawing: dict[str, Any], is_box: Callable[[fitz.Rect], bool]) -> list[dict[str, Any]]:
+    """The drawing, or its closed shapes when it holds several: one path can draw several boxes."""
+    if len(drawing["items"]) == 1 or is_box(drawing["rect"]):
+        return [drawing]
+    pieces = [drawing]
+    shape: list[Any] = []
+    for item in drawing["items"]:
+        if item[0] in ("re", "qu"):
+            shape, rect = [], item[1] if item[0] == "re" else item[1].rect
+            if is_box(rect):
+                pieces.append({**drawing, "rect": rect, "items": [item]})
+            continue
+        # A line or a curve goes on from the end of the one before it, or starts a new shape.
+        shape = [*shape, item] if shape and abs(shape[-1][-1] - item[1]) < 0.1 else [item]
+        if len(shape) > 2 and abs(shape[0][1] - item[-1]) < 0.1:
+            points = [point for part in shape for point in part[1:]]
+            rect = fitz.Rect(
+                min(point.x for point in points),
+                min(point.y for point in points),
+                max(point.x for point in points),
+                max(point.y for point in points),
+            )
+            if is_box(rect):
+                pieces.append({**drawing, "rect": rect, "items": shape})
+            shape = []
+    return pieces
 
 
 def _is_longer_line(line: fitz.Rect, square: fitz.Rect) -> bool:
@@ -661,8 +955,8 @@ def _places(page: Any, found: list[fitz.Rect]) -> list[list[fitz.Rect]]:
     """The squares that stand at one place of the page, the largest first."""
     places: list[list[fitz.Rect]] = []
     for rect in sorted(found, key=lambda rect: -rect.width):
-        if rect not in page.rect:
-            continue
+        if not rect.intersects(page.rect):
+            continue  # not on the page
         for place in places:
             if _same_place(rect, place[0]):
                 place.append(rect)
@@ -684,7 +978,7 @@ def _outlined(tops: Iterable[fitz.Rect], sides: Iterable[fitz.Rect]) -> list[fit
         for left in sides:
             if not (close(top.x0, left.x0) and close(top.y0, left.y0)):
                 continue
-            box = fitz.Rect(top.x0, top.y0, top.x1, left.y1)
+            box = _around(top, left)
             right = any(
                 close(side.x1, box.x1) and close(side.y0, box.y0) and close(side.y1, box.y1)
                 for side in sides
@@ -698,6 +992,45 @@ def _outlined(tops: Iterable[fitz.Rect], sides: Iterable[fitz.Rect]) -> list[fit
     return boxes
 
 
+def _around(one: fitz.Rect, two: fitz.Rect) -> fitz.Rect:
+    """The rectangle around two lines. The union of PyMuPDF leaves a line of no width out."""
+    return fitz.Rect(
+        min(one.x0, two.x0), min(one.y0, two.y0), max(one.x1, two.x1), max(one.y1, two.y1)
+    )
+
+
+def _three_sided(tops: list[fitz.Rect], sides: list[fitz.Rect]) -> list[fitz.Rect]:
+    """Squares with a line along three sides. The fourth line was lost or is under another."""
+
+    def meets(line: fitz.Rect, box: fitz.Rect, edge: str) -> bool:
+        """Whether the line runs along that edge of the box."""
+        whole = {
+            "top": (box.x0, box.y0, box.x1, box.y0),
+            "bottom": (box.x0, box.y1, box.x1, box.y1),
+            "left": (box.x0, box.y0, box.x0, box.y1),
+            "right": (box.x1, box.y0, box.x1, box.y1),
+        }[edge]
+        return all(abs(a - b) <= _CORNER for a, b in zip(line, whole, strict=True))
+
+    boxes = []
+    for lines, others, edges in (
+        (tops, sides, ("left", "right")),
+        (sides, tops, ("top", "bottom")),
+    ):
+        for one in lines:
+            for two in lines:
+                box = _around(one, two)
+                if one is two or not _is_square(box, _MAX_SIDE):
+                    continue
+                pair = ("top", "bottom") if lines is tops else ("left", "right")
+                if not (meets(one, box, pair[0]) and meets(two, box, pair[1])):
+                    continue
+                found = [any(meets(line, box, edge) for line in others) for edge in edges]
+                if sum(found) == 1:
+                    boxes.append(box)
+    return boxes
+
+
 def _is_square(rect: fitz.Rect, longest: float) -> bool:
     return bool(
         _MIN_SIDE <= rect.width <= longest
@@ -706,15 +1039,23 @@ def _is_square(rect: fitz.Rect, longest: float) -> bool:
     )
 
 
+def _same_size(one: fitz.Rect, two: fitz.Rect) -> bool:
+    return bool(abs(one.width - two.width) <= 1 and abs(one.height - two.height) <= 1)
+
+
 def _same_place(one: fitz.Rect, two: fitz.Rect) -> bool:
     return bool(abs(one.x0 - two.x0) < _MIN_SIDE and abs(one.y0 - two.y0) < _MIN_SIDE)
 
 
-def _outline_ink(picture: Any, rect: fitz.Rect) -> float:
-    """Darkness of the darkest line of pixels in the left part of the box: its outline."""
+def _outline_ink(picture: Any, rect: fitz.Rect, *, either_part: bool = False) -> float:
+    """Darkness of the darkest line of pixels in the left part of the box: its outline.
+
+    ``either_part`` looks in the right part too, for a box without a line on the left.
+    """
     left, top, right, bottom = _pixels(picture, rect)
     inset = (bottom - top) // 3
-    columns = range(left, max(left + 1, left + (right - left) // 3))
+    part = max(1, (right - left) // 3)
+    columns = [*range(left, left + part), *(range(right - part, right) if either_part else ())]
     return max(
         (
             sum(255 - picture.samples_mv[row * picture.stride + column] for row in rows)
@@ -728,6 +1069,11 @@ def _outline_ink(picture: Any, rect: fitz.Rect) -> float:
 
 def _has_four_sides(picture: Any, rect: fitz.Rect) -> bool:
     """Whether a dark line without a gap runs along each side, and the shape is not all dark."""
+    return _full_sides(picture, rect) == 4
+
+
+def _full_sides(picture: Any, rect: fitz.Rect) -> int:
+    """The number of sides with a dark line without a gap; none for a shape that is all dark."""
     left, top, right, bottom = _pixels(picture, rect)
     near = max(2, (right - left) // 5)
 
@@ -736,7 +1082,7 @@ def _has_four_sides(picture: Any, rect: fitz.Rect) -> bool:
 
     across, down = range(left, right), range(top, bottom)
     if len(across) <= 2 * near or len(down) <= 2 * near:
-        return False
+        return 0
     sides = (
         [max(ink(column, row) for column in across[:near]) for row in down],
         [max(ink(column, row) for column in across[-near:]) for row in down],
@@ -747,9 +1093,9 @@ def _has_four_sides(picture: Any, rect: fitz.Rect) -> bool:
         sum(ink(column, row) for row in down[near:-near]) / len(down[near:-near])
         for column in across
     )
-    return lightest < 0.5 and all(
-        sum(tone >= _SIDE_INK for tone in side) >= 0.95 * len(side) for side in sides
-    )
+    if lightest >= 0.5:
+        return 0
+    return sum(sum(tone < _SIDE_INK for tone in side) <= _LIGHT_ENDS for side in sides)
 
 
 def _pixels(picture: Any, rect: fitz.Rect) -> tuple[int, int, int, int]:

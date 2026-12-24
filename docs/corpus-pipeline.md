@@ -607,7 +607,13 @@ such PDFs. Without them extraction is unchanged.
   - two boxes have the same option;
   - the text to its left is nearer than the text to its right, or it has no text to its
     right. The number of an item (`6.2.10.`, `4.1- LR`, `(iii)`) does not count as a text;
+  - it stands beside the middle of its option, or beside a line of another option;
+  - a line of the page goes through it;
   - it has no outline, a very light one, or a side of 20 to 30 points.
+  A character of a sign font that is drawn as a box is a box too. The mark stands before the
+  option, and the character stays in the text. A character with a meaning that is not known
+  gets `[?]`. Where an option starts with the number of an item, the mark stands before the
+  number.
   Keep the row of a page with `[?]` on a hold list. The key reads every small outlined
   square or circle as a box, so use it for forms only and compare a sample with
   the page images. It works with the default per-page segmentation, `sort_text` and `ocr`,
@@ -615,13 +621,16 @@ such PDFs. Without them extraction is unchanged.
   in the text as it is.
 - `pdf_check_boxes_unread_pages: [2, 3]` names the pages, from 1, whose boxes the key can not
   read: a page picture, also one with a text layer over it, a page that `ocr` reads, a page whose
-  text is drawn as shapes, and a page with a box that has no text beside it. Extraction stops at
+  text is drawn as shapes, and a page with a box that has no text beside it, for example at the page edge. Extraction stops at
   such a page when it is not in the list, and at a page in the list that can be read. A listed
   page keeps the text that it has without `pdf_check_boxes`, so the text does not say that it
   has boxes: keep its row on a hold list too.
   `axiom_corpus.corpus.pdf_check_boxes.unmarked_pages` compares the marks of the
   rows with the boxes of the PDF, and names each page where the numbers differ. It uses
-  the same reader, so it does not find a box that the reader does not see.
+  the same reader, so it does not find a box that the reader does not see. Use
+  `scripts/repro/check_box_second_look.py` for that: `drawn_squares` finds squares in the picture
+  of the page and shares no code with the reader. It also finds letters of logos and headlines, so
+  keep a list of the squares that were looked at, and stop at each other one.
 
 `amendment_markup` and `sort_blocks` work only with the default per-page
 segmentation and reject `ocr`, `force_ocr`, `text_replacements`,

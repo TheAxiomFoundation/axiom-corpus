@@ -81,7 +81,7 @@ documents:
   extraction:
     ocr: true
     pdf_check_boxes: true
-    pdf_check_boxes_unread_pages: [30, 31]
+    pdf_check_boxes_unread_pages: [21, 30, 31]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

@@ -505,9 +505,7 @@ def _download_document_by_browser_impersonation(
     try:
         from curl_cffi import requests as curl_requests
     except ImportError as exc:  # pragma: no cover - exercised only in incomplete installs
-        raise RuntimeError(
-            "browser_impersonation official-document fetches require curl-cffi"
-        ) from exc
+        raise RuntimeError("browser_impersonation official-document fetches require curl-cffi") from exc
 
     request_headers = _browser_impersonation_headers(headers, impersonate=impersonate)
     for attempt in range(1, _REQUEST_RETRY_ATTEMPTS + 1):
@@ -547,9 +545,7 @@ def _download_document_by_browser_impersonation(
             if attempt >= _REQUEST_RETRY_ATTEMPTS:
                 raise
             _sleep_before_retry(attempt)
-    raise RuntimeError(
-        f"failed to fetch official document with browser impersonation: {download_url}"
-    )
+    raise RuntimeError(f"failed to fetch official document with browser impersonation: {download_url}")
 
 
 _BROWSER_RENDER_FRAME_ATTRIBUTE = "data-axiom-frame-index"
@@ -992,7 +988,9 @@ def _pdf_is_access_denial(content: bytes) -> bool:
         with fitz.open(stream=content, filetype="pdf") as document:
             if document.page_count > 2:
                 return False
-            text = " ".join(" ".join(page.get_text().split()) for page in document).strip().lower()
+            text = " ".join(
+                " ".join(page.get_text().split()) for page in document
+            ).strip().lower()
     except (RuntimeError, ValueError):
         return False
     return len(text) <= 500 and text.startswith("the request is blocked.")
@@ -1184,11 +1182,16 @@ def _extract_csv_blocks(
             delimiter = ","
 
     try:
-        rows = [tuple(row) for row in csv.reader(StringIO(text), delimiter=delimiter, strict=True)]
+        rows = [
+            tuple(row)
+            for row in csv.reader(StringIO(text), delimiter=delimiter, strict=True)
+        ]
     except csv.Error as exc:
         raise ValueError(f"invalid csv source: {exc}") from exc
     header_row_number = int(
-        config["csv_header_row"] if "csv_header_row" in config else config.get("header_row", 1)
+        config["csv_header_row"]
+        if "csv_header_row" in config
+        else config.get("header_row", 1)
     )
     start_row_configured = "csv_start_row" in config or "start_row" in config
     start_row_number = int(
@@ -1208,7 +1211,9 @@ def _extract_csv_blocks(
         raise ValueError("csv header cells must be non-empty")
     headers = _xlsx_headers(header_row)
     index = _xlsx_header_index(headers)
-    output_columns = _xlsx_configured_strings(config.get("csv_columns") or config.get("columns"))
+    output_columns = _xlsx_configured_strings(
+        config.get("csv_columns") or config.get("columns")
+    )
     filters = _xlsx_filters(config.get("csv_filters") or config.get("filters"))
     missing_columns = [column for column in output_columns if column not in index]
     if missing_columns:
@@ -1217,7 +1222,9 @@ def _extract_csv_blocks(
     if missing_filter_columns:
         raise ValueError(f"csv filter column not found: {', '.join(missing_filter_columns)}")
     row_columns = output_columns or headers
-    max_rows = config["csv_max_rows"] if "csv_max_rows" in config else config.get("max_rows")
+    max_rows = (
+        config["csv_max_rows"] if "csv_max_rows" in config else config.get("max_rows")
+    )
     row_limit = int(max_rows) if max_rows is not None else None
     if row_limit is not None and row_limit < 1:
         raise ValueError("csv max rows must be positive")
@@ -1234,7 +1241,9 @@ def _extract_csv_blocks(
             (
                 row_number,
                 tuple(
-                    _xlsx_cell_text(row[index[column]]) if index[column] < len(row) else ""
+                    _xlsx_cell_text(row[index[column]])
+                    if index[column] < len(row)
+                    else ""
                     for column in row_columns
                 ),
             )
@@ -2514,9 +2523,7 @@ def _extract_dated_pdf_section_blocks(
             continue
         candidates = []
         for candidate in range(date_index - 1, max(-1, date_index - 1 - max_lines), -1):
-            if starts and candidate <= (
-                starts[-1][1] if starts[-1][1] is not None else starts[-1][0]
-            ):
+            if starts and candidate <= (starts[-1][1] if starts[-1][1] is not None else starts[-1][0]):
                 break
             if label_of(candidate) is not None:
                 candidates.append(candidate)
@@ -2553,9 +2560,7 @@ def _extract_dated_pdf_section_blocks(
             previous_page = page
 
     if outline:
-        heading_lines = {
-            index for start in starts for index in range(start[0], (start[1] or start[0]) + 1)
-        }
+        heading_lines = {index for start in starts for index in range(start[0], (start[1] or start[0]) + 1)}
         anchored: set[str] = set()
         for index, (_line, page) in enumerate(lines):
             match = label_of(index)
@@ -2566,11 +2571,7 @@ def _extract_dated_pdf_section_blocks(
                 continue
             if not any(abs(page - listed) <= 1 for listed in outline[label]):
                 continue
-            if (
-                index + 1 >= len(lines)
-                or date_re.fullmatch(texts[index + 1])
-                or label_of(index + 1)
-            ):
+            if index + 1 >= len(lines) or date_re.fullmatch(texts[index + 1]) or label_of(index + 1):
                 continue
             anchored.add(label)
             starts.append((index, None))
@@ -2679,7 +2680,9 @@ def _extract_single_block_pdf(
     root provision.
     """
     page_texts: list[str] = []
-    if any(extraction.get(key) is not None for key in _SINGLE_BLOCK_PDF_FILTER_KEYS):
+    if any(
+        extraction.get(key) is not None for key in _SINGLE_BLOCK_PDF_FILTER_KEYS
+    ):
         current_page: int | None = None
         for line, page_index in _filtered_pdf_lines(content, extraction=extraction):
             if page_index != current_page:
@@ -2790,14 +2793,21 @@ def _extract_labeled_pdf_section_blocks(
     reserved_section_labels = extraction.get("reserved_section_labels", [])
     if (
         not isinstance(reserved_section_labels, list)
-        or any(not isinstance(label, str) or not label for label in reserved_section_labels)
+        or any(
+            not isinstance(label, str) or not label
+            for label in reserved_section_labels
+        )
         or len(set(reserved_section_labels)) != len(reserved_section_labels)
     ):
-        raise ValueError("reserved_section_labels must be a list of unique nonempty labels")
+        raise ValueError(
+            "reserved_section_labels must be a list of unique nonempty labels"
+        )
     reserved_labels = set(reserved_section_labels)
     matched_reserved_labels: set[str] = set()
     label_requires_heading = bool(extraction.get("label_only_requires_heading", False))
-    label_heading_continuation = bool(extraction.get("label_only_heading_continuation", True))
+    label_heading_continuation = bool(
+        extraction.get("label_only_heading_continuation", True)
+    )
     drop_repeated = bool(extraction.get("drop_repeated_section_headings", True))
     heading_requires_bold = bool(extraction.get("section_heading_requires_bold", False))
     allow_unstyled_repeated = bool(
@@ -2827,7 +2837,9 @@ def _extract_labeled_pdf_section_blocks(
     current_start_page: int | None = None
     index = 0
 
-    def is_heading_continuation(candidate_index: int, *, heading_style: int) -> bool:
+    def is_heading_continuation(
+        candidate_index: int, *, heading_style: int
+    ) -> bool:
         candidate = lines[candidate_index][0]
         is_distinct_section = _match_labeled_pdf_section(
             candidate,
@@ -2973,7 +2985,9 @@ def _extract_labeled_pdf_section_blocks(
                     continuation_line = lines[index][0]
                     if not remaining_heading.startswith(continuation_line):
                         break
-                    remaining_heading = remaining_heading.removeprefix(continuation_line).strip()
+                    remaining_heading = remaining_heading.removeprefix(
+                        continuation_line
+                    ).strip()
                     index += 1
                 continue
             if not heading_text and label_heading_re is not None:
@@ -3008,7 +3022,9 @@ def _extract_labeled_pdf_section_blocks(
                     if not continuation_heading:
                         break
                     heading_lines.append(continuation_heading)
-                    continuation_body = (continuation_match.groupdict().get("body") or "").strip()
+                    continuation_body = (
+                        continuation_match.groupdict().get("body") or ""
+                    ).strip()
                     index += 1
                     if continuation_body:
                         continuation_bodies.append((continuation_body, continuation_page))
@@ -3539,7 +3555,9 @@ def _extract_styled_labeled_docx_section_blocks(
     """
     heading_pattern = extraction.get("section_heading_pattern")
     if heading_pattern is None:
-        raise ValueError("styled_labeled_sections DOCX extraction requires section_heading_pattern")
+        raise ValueError(
+            "styled_labeled_sections DOCX extraction requires section_heading_pattern"
+        )
     section_heading_re = re.compile(str(heading_pattern))
     label_template = extraction.get("section_label_template")
     label_replacements = _section_label_replacements(extraction)
@@ -3769,7 +3787,9 @@ def _filtered_pdf_lines(
 ) -> tuple[tuple[str, int], ...]:
     return tuple(
         (line, page)
-        for line, page, _style in _filtered_pdf_styled_lines(content, extraction=extraction)
+        for line, page, _style in _filtered_pdf_styled_lines(
+            content, extraction=extraction
+        )
     )
 
 
@@ -3880,7 +3900,9 @@ def _windowed_pdf_lines(
 ) -> tuple[tuple[str, int], ...]:
     return tuple(
         (line, page)
-        for line, page, _style in _windowed_pdf_styled_lines(content, extraction=extraction)
+        for line, page, _style in _windowed_pdf_styled_lines(
+            content, extraction=extraction
+        )
     )
 
 
@@ -5532,7 +5554,8 @@ def _pdf_font_code_shifts(lines: list[_LayerChars], ocr_text: str) -> dict[str, 
                 glyphs.setdefault((font, shift), set()).update(
                     decoded_char
                     for char, char_font in chars
-                    if char_font is not None and (decoded_char := chr(ord(char) + shift)).isalnum()
+                    if char_font is not None
+                    and (decoded_char := chr(ord(char) + shift)).isalnum()
                 )
     shifts: dict[str, int] = {}
     for font, by_shift in evidence.items():
@@ -5617,7 +5640,9 @@ def _recognition_layer_failed(invisible_lines: list[str], ocr_text: str) -> bool
     return found * 3 < len(words)
 
 
-def _without_failed_recognition_lines(lines: list[tuple[str, bool]], ocr_text: str) -> list[str]:
+def _without_failed_recognition_lines(
+    lines: list[tuple[str, bool]], ocr_text: str
+) -> list[str]:
     """The text-layer lines worth merging into ``ocr_text``, from (text, painted) pairs.
 
     A line holding a control character (``_has_control_character``) is a garbled font's
@@ -5743,7 +5768,9 @@ class _TesseractRead:
     words: tuple[_TesseractWord, ...]
 
 
-def _tesseract_read(image_path: Path, language: str, page_segmentation_mode: Any) -> _TesseractRead:
+def _tesseract_read(
+    image_path: Path, language: str, page_segmentation_mode: Any
+) -> _TesseractRead:
     """The page's text, as ``_tesseract_text`` reads it, with word locations and confidence.
 
     One Tesseract run writes the ``txt`` and ``tsv`` outputs of a single recognition; the
@@ -5767,9 +5794,7 @@ def _tsv_words(tsv: str) -> tuple[_TesseractWord, ...]:
             x, y, width, height = map(int, cells[6:10])
             words.append(
                 _TesseractWord(
-                    cells[11],
-                    float(cells[10]),
-                    (page, block, paragraph, line),
+                    cells[11], float(cells[10]), (page, block, paragraph, line),
                     (x, y, x + width, y + height),
                 )
             )
@@ -5819,11 +5844,7 @@ def _tesseract_osd_turn(image_path: Path, *, min_characters: int | None) -> int 
         if turn not in (0, 90, 180, 270):
             raise RuntimeError(f"PDF OCR orientation detection gave Rotate: {turn}")
         return turn
-    if (
-        result.returncode == 1
-        and not result.stdout
-        and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS
-    ):
+    if result.returncode == 1 and not result.stdout and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS:
         return None
     message = result.stderr.strip() or result.stdout.strip()
     raise RuntimeError(f"PDF OCR orientation detection failed: {message}")
@@ -5958,7 +5979,9 @@ def _turned_read_is_better(
     ):
         return False
 
-    mapped = [w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident]
+    mapped = [
+        w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident
+    ]
     lines: dict[tuple[int, int, int, int], list[_TesseractWord]] = {}
     for word in rendered.words:
         lines.setdefault(word.line, []).append(word)
@@ -6408,7 +6431,9 @@ class _DeclaredNavigation:
     def _holds(self, node: Tag) -> bool:
         if _within(node, self._elements):
             return True
-        return all(_within(string, self._elements) for string in node.strings if string.strip())
+        return all(
+            _within(string, self._elements) for string in node.strings if string.strip()
+        )
 
 
 def _html_selectors(extraction: dict[str, Any] | None, key: str) -> tuple[str, ...]:
@@ -6589,7 +6614,9 @@ def _extract_json_record_blocks(
     if label_field is not None and not isinstance(label_field, str):
         raise ValueError("json_record_label_field must be a string when configured")
     if (include_labels or include_label_prefixes) and not label_field:
-        raise ValueError("JSON record label filters require json_record_label_field")
+        raise ValueError(
+            "JSON record label filters require json_record_label_field"
+        )
     if citation_suffix_field is not None and not isinstance(citation_suffix_field, str):
         raise ValueError("json_record_citation_suffix_field must be a string when configured")
     if heading_field is not None and not isinstance(heading_field, str):
@@ -6647,14 +6674,18 @@ def _extract_json_record_blocks(
         prefix_matches = tuple(
             prefix for prefix in include_label_prefixes if label.startswith(prefix)
         )
-        if (include_label_set or include_label_prefixes) and not (exact_match or prefix_matches):
+        if (include_label_set or include_label_prefixes) and not (
+            exact_match or prefix_matches
+        ):
             continue
 
         citation_suffix_value = _json_record_value(row, citation_suffix_field)
         heading_value = _json_record_value(row, heading_field)
         kind_value = _json_record_value(row, kind_field)
         citation_suffix = (
-            str(citation_suffix_value).strip() if citation_suffix_value not in {None, ""} else label
+            str(citation_suffix_value).strip()
+            if citation_suffix_value not in {None, ""}
+            else label
         )
         if citation_suffix_slugify:
             citation_suffix = _json_record_citation_suffix_slug(citation_suffix)
@@ -6693,7 +6724,9 @@ def _extract_json_record_blocks(
 
     unmatched_labels = [label for label in include_labels if label not in matched_labels]
     unmatched_prefixes = [
-        prefix for prefix in include_label_prefixes if prefix not in matched_label_prefixes
+        prefix
+        for prefix in include_label_prefixes
+        if prefix not in matched_label_prefixes
     ]
     if unmatched_labels or unmatched_prefixes:
         missing = [
@@ -6701,7 +6734,8 @@ def _extract_json_record_blocks(
             *(f"prefix {prefix!r}" for prefix in unmatched_prefixes),
         ]
         raise ValueError(
-            "JSON record label filters did not match text-bearing records: " + ", ".join(missing)
+            "JSON record label filters did not match text-bearing records: "
+            + ", ".join(missing)
         )
     return tuple(blocks)
 
@@ -7087,7 +7121,12 @@ def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
         if not search:
             raise ValueError("text_replacements search strings must not be empty")
         replacement = str(value)
-        if "\n" in search or "\r" in search or "\n" in replacement or "\r" in replacement:
+        if (
+            "\n" in search
+            or "\r" in search
+            or "\n" in replacement
+            or "\r" in replacement
+        ):
             raise ValueError("text_replacements must contain single-line strings")
         replacements[search] = replacement
     return replacements
@@ -7321,7 +7360,9 @@ def _html_text_nodes(root: Tag, *, extraction: dict[str, Any] | None) -> tuple[T
     selected = [node for node in root.select(str(selector)) if isinstance(node, Tag)]
     selected_ids = {id(node) for node in selected}
     return tuple(
-        node for node in selected if not any(id(parent) in selected_ids for parent in node.parents)
+        node
+        for node in selected
+        if not any(id(parent) in selected_ids for parent in node.parents)
     )
 
 
@@ -7377,7 +7418,10 @@ def _html_root_text(root: Tag) -> str:
     preformatted = [
         node
         for node in root.find_all(_PREFORMATTED_TAGS)
-        if not any(parent.name in _PREFORMATTED_TAGS for parent in _parents_within(node, root))
+        if not any(
+            parent.name in _PREFORMATTED_TAGS
+            for parent in _parents_within(node, root)
+        )
     ]
     if not preformatted:
         return _normalize_text(root.get_text(" ", strip=True))
@@ -7642,9 +7686,7 @@ def _block_citation_suffix(source: OfficialDocumentSource, citation_suffix: str)
     )
 
 
-def _block_segment_metadata(
-    source: OfficialDocumentSource, block: _DocumentBlock
-) -> dict[str, str]:
+def _block_segment_metadata(source: OfficialDocumentSource, block: _DocumentBlock) -> dict[str, str]:
     """Record the publisher identifier when the path segment had to be slugified."""
     citation_suffix = block.metadata.get("citation_suffix")
     if not isinstance(citation_suffix, str) or not citation_suffix:

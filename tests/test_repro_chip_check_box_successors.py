@@ -11,6 +11,7 @@ import pytest
 
 from axiom_corpus.corpus.documents import OfficialDocumentManifest
 from scripts.repro import chip_check_box_successors as repro
+from scripts.repro.check_box_second_look import drawn_squares
 
 UNREAD = {"plan": frozenset({2})}
 
@@ -132,3 +133,68 @@ def test_every_chip_pdf_asks_for_the_boxes_and_no_medicaid_pdf_does(name: str) -
         asks = bool((source.extraction or {}).get("pdf_check_boxes"))
         chip = "chip" in source.source_id
         assert asks == (chip and source.source_format == "pdf"), source.source_id
+
+
+def _page_with_square(file: Path, *, left_side: bool = True) -> Path:
+    """A page with a square of four lines that are one after the other in other drawings."""
+    with fitz.open() as document:
+        page = document.new_page()
+        page.insert_text((100, 110), "Yes, the State covers this group: H M E n m")
+        page.draw_line((80, 100), (92, 100))
+        page.draw_line((80, 112), (92, 112))
+        page.draw_line((92, 100), (92, 112))
+        if left_side:
+            page.draw_line((80, 100), (80, 112))
+        page.draw_line((60, 300), (500, 300))
+        page.draw_line((60, 330), (500, 330))
+        document.save(file)
+    return file
+
+
+@pytest.mark.parametrize("left_side", [True, False])
+def test_second_look_finds_a_square_in_the_picture_and_no_letter(
+    tmp_path: Path, left_side: bool
+) -> None:
+    file = _page_with_square(tmp_path / "plan.pdf", left_side=left_side)
+    with fitz.open(file) as document:
+        (square,) = drawn_squares(document[0])
+    assert all(abs(a - b) < 1.5 for a, b in zip(square, (80, 100, 92, 112), strict=True))
+
+
+def test_square_that_the_reader_missed_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {"plan": _page_with_square(tmp_path / "plan.pdf")}
+    with fitz.open(files["plan"]) as document:
+        assert not repro.missed_squares(document[0])
+        monkeypatch.setattr(repro, "page_check_boxes", lambda page, flags: [])
+        assert len(repro.missed_squares(document[0])) == 1
+    monkeypatch.setattr(repro, "ProcessPoolExecutor", _OneProcess)
+    with pytest.raises(ValueError, match="squares that nobody looked at"):
+        repro.second_look(files, {"plan": [1]})
+    monkeypatch.setattr(repro, "LOOKED_AT", {"plan": {1: 1}})
+    assert repro.second_look(files, {"plan": [1]}) == 1
+    assert repro.second_look(files, {"plan": []}) == 0
+
+
+class _OneProcess:
+    """The executor without a new process, which would not see the changed reader."""
+
+    def __init__(self, workers: int | None) -> None: ...
+
+    def __enter__(self) -> _OneProcess:
+        return self
+
+    def __exit__(self, *error: object) -> None: ...
+
+    def map(self, function: Any, jobs: list[Any]) -> list[Any]:
+        return [function(job) for job in jobs]
+
+
+def test_lost_cells_of_an_ocr_table_get_a_note() -> None:
+    rows = [
+        {"citation_path": path, "metadata": {}} for path in ("a/page-1", *repro.LOST_CELL_NOTES)
+    ]
+    assert repro.note_lost_cells(rows) == 2
+    assert [bool(row["metadata"]) for row in rows] == [False, True, True]
+    assert "From Age" in rows[1]["metadata"]["source_note"]

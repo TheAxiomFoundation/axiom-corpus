@@ -9,6 +9,10 @@ is drawn as shapes) is listed in the manifest and keeps its text. Pages of eight
 the from-conception-to-end-of-pregnancy scope that had no row, because they have no text
 layer, get one from OCR. Every other difference stops the script. Nothing is downloaded.
 
+A second look, which shares no code with the reader, searches the picture of each page for
+squares. A square that the reader did not find and that is not on the list of the squares that
+were looked at stops the script.
+
     python -m scripts.repro.chip_check_box_successors --scope us-ca
 """
 
@@ -19,6 +23,8 @@ import json
 import re
 import tempfile
 from collections import Counter
+from collections.abc import Iterable
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -32,6 +38,7 @@ from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.pdf_check_boxes import page_check_boxes, unmarked_pages, without_marks
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from scripts.repro import hollow_root_successors as hollow
+from scripts.repro.check_box_second_look import drawn_squares
 from scripts.repro.snap_et_check_box_successors import _require, paths
 
 REVISION = "r2026-12-23-check-boxes"
@@ -90,6 +97,33 @@ _TABLE_NOTE = (
     "row are, in this order: Eligibility Groups covered by the state plan; Conception to birth. "
     "Where the second box has the note *L/MN beside it, both marks are [?]; see the page image."
 )
+# The tables of these pages come from OCR, which lost both cells of a column. The note says
+# what the page picture shows.
+_LOST_CELLS = (
+    "The text of this page comes from OCR. The two cells of the column From Age are missing in "
+    "the table. The page shows: {}. See the page image."
+)
+LOST_CELL_NOTES = {
+    "us/policy/cms/chip-spa/mi/mi-13-0001-mc1/pdf/page-5": _LOST_CELLS.format(
+        "from age 0 to age 1, above 195 up to and including 212 % FPL; "
+        "from age 1 to age 19, above 160 up to and including 212 % FPL"
+    ),
+    "us/policy/cms/chip-spa/wi/wi-13-0028-mc1/pdf/page-5": _LOST_CELLS.format(
+        "from age 1 to age 6, above 186 up to and including 301 % FPL; "
+        "from age 6 to age 19, above 151 up to and including 301 % FPL"
+    ),
+}
+# The squares of the second look that are no check box: document, page, number. Each was
+# looked at on the page image. They are letters of a logo, a headline or a small picture; lines and heads of
+# tables; the buttons of a form; and the frame that a font draws for a sign that it does not
+# have, for example the section sign before "457.420".
+LOOKED_AT: dict[str, dict[int, int]] = {
+    source_id: {int(page): count for page, count in pages.items()}
+    for source_id, pages in json.loads(
+        Path(__file__).with_name("chip_looked_at_squares.json").read_text(encoding="utf-8")
+    ).items()
+}
+_TYPED_BOXES = "\u25a1\u2610\u2611\u2612"
 _MARK = re.compile(r"\[[x ?]\](?= )")
 
 
@@ -177,6 +211,70 @@ def note_tables(rows: list[dict[str, Any]], files: dict[str, Path]) -> int:
     return len(tables)
 
 
+def note_lost_cells(rows: list[dict[str, Any]]) -> int:
+    """Say in the row of an OCR page which cells of its table are missing."""
+    noted = [row for row in rows if row["citation_path"] in LOST_CELL_NOTES]
+    for row in noted:
+        _require("source_note" not in row["metadata"], "the row has a source note")
+        row["metadata"]["source_note"] = LOST_CELL_NOTES[row["citation_path"]]
+    return len(noted)
+
+
+def missed_squares(page: Any) -> list[tuple[float, float, float, float]]:
+    """The squares in the picture of the page that are no box of the reader and no typed box."""
+    squares = drawn_squares(page)
+    if not squares:
+        return []
+    known = [fitz.Rect(box.rect) for box in page_check_boxes(page, flags=fitz.TEXTFLAGS_TEXT)]
+    typed = [
+        fitz.Rect(cell)
+        for span in page.get_texttrace()
+        for code, _, _, cell in span["chars"]
+        if chr(code) in _TYPED_BOXES
+    ]
+    missed = []
+    for square in squares:
+        rect = fitz.Rect(square)
+        middle = (rect.tl + rect.br) / 2
+        if not any(rect.intersects(box) for box in known) and not any(
+            middle in cell for cell in typed
+        ):
+            missed.append(square)
+    return missed
+
+
+def _missed_on_pages(job: tuple[str, list[int]]) -> dict[int, int]:
+    file, pages = job
+    with fitz.open(file, filetype="pdf") as document:
+        counts = {page: len(missed_squares(document[page - 1])) for page in pages}
+    return {page: count for page, count in counts.items() if count}
+
+
+def second_look(
+    files: dict[str, Path], pages: dict[str, Iterable[int]], *, workers: int | None = None
+) -> int:
+    """Refuse a square that the reader did not find and that is not in ``LOOKED_AT``.
+
+    ``pages`` are the pages of each document that the reader can read.
+    """
+    jobs = [
+        (source_id, (str(files[source_id]), numbers[start : start + 40]))
+        for source_id, numbers in ((key, sorted(value)) for key, value in pages.items())
+        for start in range(0, len(numbers), 40)
+    ]
+    found: dict[str, dict[int, int]] = {}
+    with ProcessPoolExecutor(workers) as pool:
+        for (source_id, _), counts in zip(
+            jobs, pool.map(_missed_on_pages, [job for _, job in jobs]), strict=True
+        ):
+            found.setdefault(source_id, {}).update(counts)
+    for source_id, counts in found.items():
+        looked = LOOKED_AT.get(source_id, {})
+        new = {page: count for page, count in counts.items() if count > looked.get(page, 0)}
+        _require(not new, f"{source_id}: squares that nobody looked at, by page: {new}")
+    return sum(sum(counts.values()) for counts in found.values())
+
+
 def build(scope: Scope, base: Path = Path("data/corpus")) -> dict[str, int]:
     before = paths(base, scope.jurisdiction, scope.original_version)
     after = paths(base, scope.jurisdiction, scope.version)
@@ -206,6 +304,7 @@ def build(scope: Scope, base: Path = Path("data/corpus")) -> dict[str, int]:
             for row in rows
             if row["source_id"] in asked
         }
+        readable: dict[str, Iterable[int]] = {}
         for source_id, file in files.items():
             bodies = {
                 row["metadata"]["page_number"]: row["body"]
@@ -214,8 +313,11 @@ def build(scope: Scope, base: Path = Path("data/corpus")) -> dict[str, int]:
             }
             with fitz.open(file, filetype="pdf") as document:
                 faults = unmarked_pages(document, bodies, unread=asked[source_id])
+                readable[source_id] = set(range(1, len(document) + 1)) - asked[source_id]
             _require(not faults, f"{source_id}: {faults}")
+        counts["squares that are no box"] = second_look(files, readable)
         counts["tables"] = note_tables(rows, files)
+        counts["tables with lost cells"] = note_lost_cells(rows)
         counts["pages not read"] = sum(len(pages) for pages in asked.values())
         inventory = json.loads(made["inventory"].read_text(encoding="utf-8"))
         old_files = hollow._scope_files(before["sources"])
