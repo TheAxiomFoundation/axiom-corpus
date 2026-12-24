@@ -125,6 +125,7 @@ def test_the_pages_with_an_effective_date() -> None:
         found = build.effective_dates(rows)
         dates.update(found)
         dated_rows += sum(build.page_path(row.citation_path) in found for row in rows)
+    assert build.EFFECTIVE_FIELD == "manual_effective_date"
     assert dated_rows == 98
     assert dates == {
         f"{MANUAL}/faa3/na-qualified-noncitizens": "2026-03-01",

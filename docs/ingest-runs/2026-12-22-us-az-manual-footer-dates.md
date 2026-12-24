@@ -39,9 +39,9 @@ refuses the signature of the rules that cite the row.
 
 | Successor | Rows | Dated |
 | --- | ---: | ---: |
-| `us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates` | 7 | 4 |
-| `us-az/manual/2026-07-17-faa5-recovery-r2026-12-22-footer-dates` | 143 | 125 |
-| `us-az/manual/2026-11-24-az-des-snap-screener-pages-r2026-12-22-footer-dates` | 88 | 74 |
+| `us-az/manual/2025-10-30-az-des-faa5-manual-r2026-07-15-self-contained-r2026-12-22-footer-dates` | 7 | 2 |
+| `us-az/manual/2026-07-17-faa5-recovery-r2026-12-22-footer-dates` | 143 | 60 |
+| `us-az/manual/2026-11-24-az-des-snap-screener-pages-r2026-12-22-footer-dates` | 88 | 36 |
 
 Each adds `-r2026-12-22-footer-dates` to its predecessor. A release takes a successor
 in place of its predecessor, never both.
