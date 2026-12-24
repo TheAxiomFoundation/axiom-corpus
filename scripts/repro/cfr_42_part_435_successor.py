@@ -7,7 +7,7 @@ changed nine of its sections. This script carries out instructions 5, 6 and 8 to
 held rows. The rule page is held by the scope of the conforming amendments. Nothing is downloaded.
 
 The sections 435.550 to 435.563 (instruction 7) are in a scope of their own and are not touched.
-Every row that the rule does not change stays the same.
+The empty eCFR row that announced them is marked as removed. Every other row stays the same.
 
     python -m scripts.repro.cfr_42_part_435_successor
 """
@@ -215,6 +215,8 @@ INSTRUCTED: dict[str, Callable[[Paragraphs, str], Paragraphs]] = {
 }
 REMOVED = "919"
 REMOVED_TEXT = "Section 435.919 is removed."
+# An empty row of the eCFR that only announced instruction 7. The eCFR removed it on July 31, 2026.
+PLACEHOLDER = "550-435.563"
 
 
 def amended(before: dict[str, str], rule: BeautifulSoup) -> dict[str, dict[str, Any]]:
@@ -237,20 +239,24 @@ def amended(before: dict[str, str], rule: BeautifulSoup) -> dict[str, dict[str, 
     return out
 
 
+def _rule_reference(page: str) -> dict[str, str]:
+    return {
+        "federal_register_citation": f"91 FR {page}",
+        "federal_register_document": DOCUMENT,
+        "in_force": IN_FORCE,
+    }
+
+
 def _amend(row: dict[str, Any], item: dict[str, Any], new: dict[str, Any]) -> None:
     """Write the new text, and make the rule the main source of the row."""
     number = row["metadata"]["section"]
     keeps_held_text = number in INSTRUCTED or (number in PRINTED and PRINTED[number][1])
     held_path = row["source_path"]
     source_path = f"sources/{SCOPE}/{NEW}/official-documents/{RULE_NAME}"
-    rule = {
-        "federal_register_citation": f"91 FR {new['page']}",
-        "federal_register_document": DOCUMENT,
-        "in_force": IN_FORCE,
-    }
+    rule = _rule_reference(new["page"])
     sources = [
         {
-            "holds": "the words that the rule adds" if keeps_held_text else "the whole text",
+            "holds": "the changes that the rule makes" if keeps_held_text else "the whole text",
             "sha256": RULE_SHA256,
             "source_path": source_path,
             "source_url": RULE_URL,
@@ -312,6 +318,10 @@ def build(base: Path = Path("data/corpus")) -> int:
     held = {number: rows[f"{PART}/{number}"]["body"] for number in (*PRINTED, *INSTRUCTED)}
     for number, new in amended(held, read_rule(page.read_bytes())).items():
         _amend(rows[f"{PART}/{number}"], items[f"{PART}/{number}"], new)
+
+    for entry in (rows[f"{PART}/{PLACEHOLDER}"], items[f"{PART}/{PLACEHOLDER}"]):
+        removed_by = _rule_reference("33469")
+        entry["metadata"] = {**entry["metadata"], "status": "removed", "removed_by": removed_by}
 
     store = CorpusArtifactStore(base)
     shutil.copytree(before["sources"], after["sources"])

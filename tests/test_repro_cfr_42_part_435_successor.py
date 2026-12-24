@@ -1,4 +1,4 @@
-"""Nine sections of 42 CFR part 435 have the text in force, and no other row changes."""
+"""Nine sections of 42 CFR part 435 have the text in force, and no other text changes."""
 
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def test_only_the_nine_sections_change() -> None:
     ):
         assert list(old) == list(new)
         changed = {path for path, row in old.items() if new[path] != _moved(row)}
-        assert changed == {_path(number) for number in HEADINGS}
+        assert changed == {_path(number) for number in (*HEADINGS, successor.PLACEHOLDER)}
     old, new = _rows(successor.OLD), _rows(successor.NEW)
     for number in HEADINGS:
         before, after = _moved(old[_path(number)]), new[_path(number)]
@@ -103,6 +103,10 @@ def test_only_the_nine_sections_change() -> None:
         assert before["metadata"].items() <= after["metadata"].items()
         assert before["identifiers"].items() <= after["identifiers"].items()
         assert after["heading"] == HEADINGS[number]
+        assert "  " not in after["body"]
+        item = _items(successor.NEW)[_path(number)]["metadata"]
+        assert item["label"] == f"§ 435.{number} {item['label_description']}"
+        assert item["label_description"].rstrip(".") == HEADINGS[number]
 
 
 def test_the_script_writes_the_committed_files(
@@ -145,9 +149,13 @@ def test_a_row_names_every_source_of_its_text(number: str) -> None:
     assert row["expression_date"] == "2026-07-31"
     assert row["source_as_of"] == "2026-06-03"
     assert row["identifiers"]["federal-register:citation"] == page
+    assert row["identifiers"]["federal-register:document-number"] == "2026-11094"
+    assert row["source_document_id"] == "2026-11094"
+    assert row["source_id"] == "federal-register"
     *held, rule = row["metadata"]["text_sources"]
     assert item["metadata"]["text_sources"] == row["metadata"]["text_sources"]
     assert rule["federal_register_citation"] == page
+    assert rule["federal_register_document"] == "2026-11094"
     assert rule["in_force"] == "2026-07-31"
     assert rule["source_path"] == row["source_path"] == item["source_path"]
     assert rule["sha256"] == item["sha256"] == successor.RULE_SHA256
@@ -158,6 +166,7 @@ def test_a_row_names_every_source_of_its_text(number: str) -> None:
         assert successor.ALSO_FROM not in row["identifiers"]
     else:
         (ecfr,) = held
+        assert rule["holds"] == "the changes that the rule makes"
         assert ecfr["holds"] == "the section before the rule"
         assert ecfr["as_of"] == "2026-06-25"
         assert ecfr["source_path"].endswith("/ecfr/title-42-part-435.xml")
@@ -170,18 +179,36 @@ def test_a_row_names_every_source_of_its_text(number: str) -> None:
         assert hashlib.sha256(path.read_bytes()).hexdigest() == source["sha256"]
 
 
-def test_the_removed_section_says_so() -> None:
-    row = _rows(successor.NEW)[_path("919")]
-    assert row["body"] == "Section 435.919 is removed."
-    for entry in (row, _items(successor.NEW)[_path("919")]):
-        assert entry["metadata"]["status"] == "removed"
-        assert entry["metadata"]["removed_by"] == {
-            "federal_register_citation": "91 FR 33481",
-            "federal_register_document": "2026-11094",
-            "in_force": "2026-07-31",
-        }
-    others = [row for path, row in _rows(successor.NEW).items() if path != _path("919")]
-    assert not [row for row in others if "status" in row["metadata"]]
+def test_the_removed_rows_say_so() -> None:
+    old, new, items = _rows(successor.OLD), _rows(successor.NEW), _items(successor.NEW)
+    assert new[_path("919")]["body"] == "Section 435.919 is removed."
+    pages = {"919": "91 FR 33481", successor.PLACEHOLDER: "91 FR 33469"}
+    for number, page in pages.items():
+        for entry in (new[_path(number)], items[_path(number)]):
+            assert entry["metadata"]["status"] == "removed"
+            assert entry["metadata"]["removed_by"] == {
+                "federal_register_citation": page,
+                "federal_register_document": "2026-11094",
+                "in_force": "2026-07-31",
+            }
+    marked = {path for path, row in new.items() if "status" in row["metadata"]}
+    assert marked == {_path(number) for number in pages}
+    before, after = _moved(old[_path(successor.PLACEHOLDER)]), new[_path(successor.PLACEHOLDER)]
+    assert after["body"] == ""
+    assert {k: v for k, v in after.items() if k != "metadata"} == {
+        k: v for k, v in before.items() if k != "metadata"
+    }
+
+
+def test_the_coverage_and_the_sources_are_complete() -> None:
+    old, new = _files(BASE, successor.OLD), _files(BASE, successor.NEW)
+    added = f"sources/official-documents/{successor.RULE_NAME}"
+    sources = {name: data for name, data in new.items() if name.startswith("sources/")}
+    assert sources.pop(added) == _rule()
+    assert sources == {name: data for name, data in old.items() if name.startswith("sources/")}
+    coverage = json.loads(new["coverage/."])
+    assert coverage == _moved(json.loads(old["coverage/."]))
+    assert coverage["version"] == successor.NEW
 
 
 def test_the_rule_changes_no_other_section_of_the_part() -> None:
