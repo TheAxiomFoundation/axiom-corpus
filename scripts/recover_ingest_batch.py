@@ -678,7 +678,8 @@ def _california_mpp(
         records.append(
             _section_provision(
                 section,
-                parent_citation_path="us-ca/regulation/mpp/63",
+                # The scope has no row for the division, so a section is a root here.
+                parent_citation_path=None,
                 run_id=version,
                 source_as_of="2026-07-13",
                 expression_date="2026-07-13",

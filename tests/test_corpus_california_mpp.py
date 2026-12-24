@@ -16,6 +16,7 @@ from axiom_corpus.corpus.california_mpp import (
     _subsection_provision,
     extract_california_mpp_calfresh,
 )
+from axiom_corpus.corpus.supabase import deterministic_provision_id
 from axiom_corpus.parsers.us_ca.regulations import (
     MppParagraph,
     MppSection,
@@ -23,6 +24,7 @@ from axiom_corpus.parsers.us_ca.regulations import (
     extract_paragraphs,
     parse_mpp_sections,
 )
+from scripts.recover_ingest_batch import _california_mpp
 
 
 def _docx_bytes(document_xml: str) -> bytes:
@@ -305,8 +307,42 @@ def test_extract_california_mpp_calfresh_writes_artifacts(monkeypatch, tmp_path)
         "us-ca/regulation/mpp/63-503.131",
     ]
 
-    provision_lines = report.provisions_path.read_text().splitlines()
-    assert len(provision_lines) == 4
-    subsection = json.loads(provision_lines[-1])
+    rows = [json.loads(line) for line in report.provisions_path.read_text().splitlines()]
+    paths = [item["citation_path"] for item in inventory["items"]]
+    # axiom-encode refuses to read a row without an id.
+    ids = [deterministic_provision_id(path) for path in paths]
+    assert [row["id"] for row in rows] == ids
+    assert [row.get("parent_id") for row in rows] == [None, *ids[:-1]]
+    subsection = rows[-1]
     assert subsection["body"] == "Follow the reciprocal table."
     assert subsection["legal_identifier"] == "CA MPP §63-503.131"
+
+
+WORD = "http://schemas.openxmlformats.org/wordprocessingml/2006/main"
+
+
+def test_a_recovered_section_is_a_root_with_an_id():
+    paragraphs = "".join(
+        f"<w:p><w:r><w:t>{text}</w:t></w:r></w:p>"
+        for text in (
+            "63-503 ALLOTMENT COMPUTATION",
+            ".1 The CWD shall prorate the household allotment.",
+        )
+    )
+    items, records = _california_mpp(
+        {"document_id": "us-ca-mpp-63-503", "proposed_version": "2026-07-13-recovery"},
+        _docx_bytes(f'<w:document xmlns:w="{WORD}"><w:body>{paragraphs}</w:body></w:document>'),
+        {"url": "https://example/fsman06.docx", "sha256": "0" * 64},
+        "sources/us-ca-mpp-63-503",
+    )
+
+    section, subsection = records
+    assert [item.citation_path for item in items] == [
+        "us-ca/regulation/mpp/63-503",
+        "us-ca/regulation/mpp/63-503.1",
+    ]
+    assert section.id == deterministic_provision_id("us-ca/regulation/mpp/63-503")
+    # The scope holds no row for the division.
+    assert (section.parent_citation_path, section.parent_id) == (None, None)
+    assert subsection.id == deterministic_provision_id("us-ca/regulation/mpp/63-503.1")
+    assert subsection.parent_id == section.id
