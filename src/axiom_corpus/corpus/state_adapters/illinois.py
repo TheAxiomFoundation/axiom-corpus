@@ -47,8 +47,10 @@ _ILCS_CITATION_RE = re.compile(
 )
 _PAGE_CITATION_RE = re.compile(r"^" + _ILCS_CITATION_RE.pattern, re.M)
 _PAGE_SECTION_RE = re.compile(
-    r"^(?:Sec\.|Section)\s+(\d[\w-]*(?:\.[\w-]+)*)\.?(?=\s|$)", re.I | re.M
+    r"^(?:Sec\.|Section)\s+(\d[\w-]*(?:\.\d[\w-]*)*)(?:\.(?!\d)|(?=\s|$))", re.I | re.M
 )
+# Document names use "-" where a page can print another hyphen or dash.
+_DASHES = str.maketrans(dict.fromkeys("\u2010\u2011\u2012\u2013\u2014", "-"))
 _SECTION_HEADING_RE = re.compile(r"^(?:Sec\.|Section)\s+", re.IGNORECASE)
 
 
@@ -195,31 +197,33 @@ def parse_illinois_ilcs_section(
     """Extract the canonical citation, heading, body, and references from an ILCS section page."""
     soup = BeautifulSoup(html, "html.parser")
     text = _html_text(soup)
-    section = document.section
+    section = heading_number = document.section
     citation = document.citation
     if not section or not citation:
         raise ValueError(f"ILCS section page has no citation: {document.stem}")
 
     if soup.title:
-        title = " ".join(soup.title.get_text().split())
+        title = " ".join(soup.title.get_text().split()).translate(_DASHES).rstrip(".")
         if re.fullmatch(r"\d+ ILCS \d+/\S+", title) and title.casefold() != citation.casefold():
             raise ValueError(f"ILCS title names {title}, expected {citation}")
 
     # Only a printed heading can stand in for the citation. A reference in
     # the law below that heading can name a different section.
-    printed = _PAGE_CITATION_RE.search(text)
-    label = _PAGE_SECTION_RE.search(text)
+    plain = text.translate(_DASHES)
+    printed = _PAGE_CITATION_RE.search(plain)
+    label = _PAGE_SECTION_RE.search(plain)
     if printed and (not label or printed.start() < label.start()):
         actual = f"{printed['chapter']} ILCS {printed['act']}/{printed['section'].strip()}"
         if actual.casefold() != citation.casefold():
             raise ValueError(f"ILCS page names {actual}, expected {citation}")
         section = printed["section"].strip()
+        heading_number = text[printed.start("section") : printed.end("section")].strip()
         citation = actual
-        content = text[printed.end():].strip()
+        content = plain[printed.end():].strip()
         content = re.sub(r"^\(from\s+[^)]*\)\s*", "", content, flags=re.I)
         label = _PAGE_SECTION_RE.match(content)
     elif label:
-        content = text
+        content = plain
     else:
         raise ValueError(f"ILCS page names no section: {document.stem}")
     if label:
@@ -230,10 +234,10 @@ def parse_illinois_ilcs_section(
     if not content or _service_notice(" ".join(content.split())):
         raise ValueError(f"ILCS section {citation} has no law text")
 
-    heading = _section_heading(text, section)
+    heading = _section_heading(text, heading_number)
     references = tuple(
         f"{match.group('chapter')} ILCS {match.group('act')}/{match.group('section').strip()}"
-        for match in _ILCS_CITATION_RE.finditer(text)
+        for match in _ILCS_CITATION_RE.finditer(plain)
     )
     return IllinoisIlcsSection(
         document=document,

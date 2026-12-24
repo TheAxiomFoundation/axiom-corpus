@@ -1101,21 +1101,26 @@ def _date_text(value: date | str | None, fallback: str) -> str:
 
 
 # The printable heading may have a space between the colored number and its period.
-_PAGE_NUMBER_RE = re.compile(r"\d+-\d[A-Z0-9]*(?:\.\d[A-Z0-9]*)*(?=\s*\.(?!\w)|$)", re.I)
+_PAGE_NUMBER_RE = re.compile(r"\d+-\d[A-Z0-9]*(?:\.\d[A-Z0-9]*)*(?=\s*\.(?!\d)|$)", re.I)
 _STATUS_LABEL_RE = re.compile(r"(?:^|[;(\[])\s*(repealed|renumbered)\s*[\]).]*$", re.I)
 _STATUS_NOTICE_RE = re.compile(
-    r"\W*(?:section\s+)?(repealed|renumbered)\b"
-    r"(?:\W|\b(?:as|by|to|effective|laws|ch|chapter|section|sec|[0-9]\w*)\b)*",
+    r"\W*(?:(?:this\s+)?section\s+)?(?:(?:was|has\s+been)\s+)?(?:transferred\s+and\s+)?"
+    r"(repealed|renumbered)\b"
+    r"(?:\W|\b(?:as|by|to|on|effective|eff|laws|l[0-9]*|ch|chapter|section|sec|[0-9]\w*"
+    r"|jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?"
+    r"|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b)*",
     re.I,
 )
 
 
 def _section_status(heading: str, body: str | None) -> str | None:
     """A reference to a former section in the law is not a status label."""
+    dated = _STATUS_NOTICE_RE.fullmatch(heading)
+    if dated and body and re.search(r"\beff", heading, re.I):
+        # The law is still printed under the date its repeal takes effect.
+        dated = None
     notice = (
-        _STATUS_LABEL_RE.search(heading)
-        or _STATUS_NOTICE_RE.fullmatch(heading)
-        or _STATUS_NOTICE_RE.fullmatch(body or "")
+        _STATUS_LABEL_RE.search(heading) or dated or _STATUS_NOTICE_RE.fullmatch(body or "")
     )
     return notice[1].lower() if notice else None
 
