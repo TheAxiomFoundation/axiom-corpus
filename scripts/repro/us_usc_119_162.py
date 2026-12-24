@@ -37,24 +37,35 @@ SCOPES = {
 
 
 def build(title: str, *, base: Path = Path("data/corpus")) -> None:
-    """Read one title's sections from its saved file and write the scope again."""
+    """Read one title's sections from its saved file and write the scope again.
+
+    The reader's rows first name the title above them, which the scope doesn't hold. A lock
+    refuses such a file. So the scope is made in a folder of its own, and only the finished
+    files go into ``base``.
+    """
     run, sections = SCOPES[title]
     version = f"{run}-title-{title}"
     name = f"xml_usc{title}@{POINT}.zip"
     saved = base / f"sources/us/statute/{version}/olrc/{name}"
     ensure_corpus_paths([saved.absolute()])
     with TemporaryDirectory() as folder:
-        # The reader writes its source into the scope, so it reads a copy.
-        source = Path(shutil.copy2(saved, folder))
-        arguments = ["extract-usc", "--base", str(base), "--version", run, "--title", title]
-        arguments += ["--source-zip", str(source), "--source-url", URL + name]
+        own = Path(folder)
+        arguments = ["extract-usc", "--base", str(own), "--version", run, "--title", title]
+        arguments += ["--source-zip", str(saved), "--source-url", URL + name]
         arguments += ["--source-as-of", DOWNLOADED, "--expression-date", LAWS_THROUGH]
         arguments += ["--law-text-only"]
         for section in sections.split():
             arguments += ["--section", section]
         if corpus_cli(arguments):
             raise SystemExit(f"title {title} could not be read")
-    self_contain_scope(base, jurisdiction="us", document_class="statute", version=version)
+        self_contain_scope(own, jurisdiction="us", document_class="statute", version=version)
+        for made in (
+            f"inventory/us/statute/{version}.json",
+            f"provisions/us/statute/{version}.jsonl",
+            f"coverage/us/statute/{version}.json",
+        ):
+            (base / made).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(own / made, base / made)
 
 
 def main() -> None:

@@ -3,8 +3,11 @@
 The comparison with the House's files reads them with a few lines of its own, not with the reader.
 """
 
+import hashlib
 import json
 import re
+import shutil
+import subprocess
 import zipfile
 from collections import Counter
 from functools import cache
@@ -15,7 +18,7 @@ from xml.etree import ElementTree as ET
 import pytest
 
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
-from scripts.repro.us_usc_119_162 import LAWS_THROUGH, POINT, SCOPES
+from scripts.repro.us_usc_119_162 import LAWS_THROUGH, POINT, SCOPES, build
 
 BASE = Path(__file__).resolve().parents[1] / "data/corpus"
 LAWS_OF_2026 = {"119–70", "119–75", "119–101", "119–108", "119–111"}
@@ -268,3 +271,22 @@ def test_the_student_loan_regulations_say_where_their_pictures_are() -> None:
         assert re.search(rf"{re.escape(amount)} as the( lesser of the)?—$", before)
     assert [before[:12] for before, _ in found[10:]] == ["Equation 11 ", "Equation 12 "]
     assert sum(body.count("[Official source image") for body in bodies.values()) == 12
+
+
+def test_the_rebuild_command_works_beside_the_lock(tmp_path: Path) -> None:
+    """A lock refuses a file that differs from it, so no unfinished one may stand in its place."""
+    root = BASE.parents[1]
+    lock = f".axiom/corpus-locks/us/statute/{SCOPES['20'][0]}-title-20.json"
+    files = json.loads((root / lock).read_text(encoding="utf-8"))["files"]
+    ensure_corpus_paths([root / file["path"] for file in files])
+    for name in (lock, *(file["path"] for file in files)):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(root / name, tmp_path / name)
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    subprocess.run(["git", "-C", str(tmp_path), "add", "--", lock], check=True)
+
+    build("20", base=tmp_path / "data/corpus")
+
+    for file in files:
+        made = (tmp_path / file["path"]).read_bytes()
+        assert hashlib.sha256(made).hexdigest() == file["sha256"], file["path"]

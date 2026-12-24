@@ -408,7 +408,8 @@ def _lift_footnotes(section_elem: ET.Element) -> dict[ET.Element, list[dict[str,
     in a bare ``<sup>`` right behind a narrow space, a comma or a full stop. Any other
     superscript (a square metre, a fraction) is text. A few sections use a number twice; a
     bare mark then means the last note before it. The House's file can hold a mark whose
-    note it lacks: its ``text`` is ``None``.
+    note it lacks: its ``text`` is ``None``. A number in a link is the mark of a list note
+    that the law prints itself (42 U.S.C. 7412(b)(1)), so it stays.
     """
     marks: list[tuple[ET.Element, str, str | None]] = []
     text_by_id: dict[str, str] = {}
@@ -432,6 +433,7 @@ def _lift_footnotes(section_elem: ET.Element) -> dict[ET.Element, list[dict[str,
                 _cut_out(parent, child)
             elif (
                 tag == "sup"
+                and _local_name(parent.tag) != "a"
                 and not len(child)
                 and (child.text or "").strip().isdigit()
                 and before in {_NARROW_SPACE, ",", "."}

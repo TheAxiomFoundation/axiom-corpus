@@ -150,6 +150,16 @@ def test_other_superscripts_are_text() -> None:
     assert _rows(xml, law_text_only=True) == _rows(xml)
 
 
+def test_the_mark_of_a_list_note_that_the_law_prints_is_text() -> None:
+    """42 U.S.C. 7412(b)(1) prints such marks as links to the notes under its list."""
+    entry = f'Glycol ethers{NARROW}<a href="#TAB_50_2"><sup>2</sup></a>'
+    footnote = f"effects{NARROW}{_footnote(2)}"
+    xml = _title(_level("subsection", "a", f"<content>{entry} {footnote}</content>"))
+    row = _rows(xml, law_text_only=True)["1/a"]
+    assert (row.body or "").split() == ["Glycol", "ethers", "2", "effects"]
+    assert _footnotes(row) == [{"mark": "2", "text": MISPRINT}]
+
+
 def test_a_footnote_in_a_heading_or_number_goes_to_that_row() -> None:
     paragraph = _level(
         "paragraph", "a/1", f"<heading>{NARROW}{_footnote(1)} Pay</heading><content>text</content>"
