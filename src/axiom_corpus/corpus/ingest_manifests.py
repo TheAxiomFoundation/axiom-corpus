@@ -165,91 +165,77 @@ _LOCAL_PATH = re.compile(
     r"|[a-zA-Z]:[\\/]|\\\\[^\\/\s'\"]+[\\/])[^\s'\"|;&:=,]*"
 )
 _MACHINE_ROOT = re.compile(
-    r"/+(?i:Users|home|root|private|tmp|var|Volumes|mnt|media|System/Volumes/Data)(?:/|$)"
+    r"/+(?:Users|home|root|private|tmp|var|Volumes|mnt|media|System/Volumes/Data)(?:/|$)", re.I
 )
 # A file placeholder must fill its argument or attached value. Keep the
-# directory form <scratch>/... intact, and /tmp/<run>/... for diagnostics.
+# directory forms <scratch>/... and /tmp/<run>/... intact for diagnostics.
 _PLACEHOLDER = re.compile(
     r"(?<!\S)(?:(?:[\w.-]+=|-[46fsSL]*o|-xf|@)?"
-    r"(?:<[\w.-]+>(?!\S)|<scratch>(?=/))"
-    rf"|(?={_MACHINE_ROOT.pattern})/[\w./-]+/<[\w-]+>(?=/))"
+    r"(?:<[\w.-]+>(?!\S)|<scratch>(?=/))|/[\w./-]+/<[\w-]+>(?=/))"
 )
-# An adjacent &name=value may continue a web URL's query.
-_WEB_QUERY = re.compile(r"""https?://[^\s'"<>|;&]+(?:&[\w.-]+=[^\s'"<>|;&]*)+""", re.I)
-# Shell operators in the two forms above, and stand-ins that split as letters.
-_PROTECT = str.maketrans("<>&", "\ue000\ue001\ue002")
-_RESTORE = str.maketrans("\ue000\ue001\ue002", "<>&")
-_ASSIGNMENT = re.compile(r"(--[\w.-]+|[a-zA-Z_]\w*)=")
-# A drive and a URL with one of these schemes keep their colon.
-_PYTHONPATH_ENTRY = re.compile(
-    r"(?i)@?(?:[a-z]:(?=[\\/])|(?:git\+)?file:(?=/)"
-    r"|(?:git\+)?(?:https?|ssh|ftp|s3|gs):(?=//[^/]))?[^:;]+"
+
+
+# A web address, up to a character that ends it or may start something new, such
+# as the colon in https://x.gov/doc:/home/jane. If unsure, end it: refusing is safer.
+_WEB_ADDRESS = re.compile(
+    r"""https?://(?=[^/])(?:\\?&(?=[\w.-]+=)|:(?![\\/]|[a-z]:[\\/])|[^\s'"`<>|;,\\:&])+""", re.I
 )
-# Programs that run another one, with the options whose value is the next word.
-_PREFIXES = {
-    **{"command": "", "doas": "uC", "env": "uCa", "exec": "a", "nice": "", "nohup": ""},
-    **{"stdbuf": "ioe", "sudo": "ughpCDRrtTU", "time": "fo", "timeout": "sk", "xargs": "adEI"},
-    **{"bash": "oO", "sh": "o"},
-}
+# A home folder that names someone, in any case, with a drive or without. Letters
+# after one dash are options, as in -xzf/home/jane, unless one comes back, as
+# in -odata/home/jane. That path is relative, and so is data/home/jane.
+_HOME_FOLDER = re.compile(
+    r"""(?:(?<![\w.+)}*/-])(?<!<scratch>)|(?<![\w.+-])-(?!\w*(\w)\w+(?-i:\1))\w+(?=/)|(?=[a-z]:\\))"""
+    r"""(?P<path>(?:/[./]*|[a-z]:\\[\\/]*)(?:Users|home)[\\/]+\w[^\s'"`|;&:=,/\\<>)]*)""",
+    re.I,
+)
 
 
-def _split(text: str) -> list[str]:
-    """Split a command as a shell does; raise ValueError if that is impossible."""
-    for pattern in (_PLACEHOLDER, _WEB_QUERY):
-        text = pattern.sub(lambda match: match[0].translate(_PROTECT), text)
-    lexer = shlex.shlex(text, posix=True, punctuation_chars="<>|;&")
-    lexer.whitespace_split = True
-    lexer.commenters = ""  # URL fragments are not shell comments.
-    if re.search(r"[a-zA-Z]:\\|\\\\", text):
-        lexer.escape = ""  # Preserve Windows drive and UNC separators.
-    return [word.translate(_RESTORE) for word in lexer]
+def _command_paths(value: str) -> Iterator[str]:
+    """Yield candidate values without guessing where an arbitrary option ends."""
+    if not re.search(r"""[\s'"<>|;&]""", value):
+        tokens = [value]
+    else:
+        # Leave adjacent redirections like <input.xml>/tmp/out to the lexer.
+        command = _PLACEHOLDER.sub(r"'\g<0>'", value)
+        # An adjacent &name=value may continue a URL query. Keep it together
+        # without swallowing a following redirect or a separate argument.
+        command = re.sub(
+            r"""https?://[^\s'"<>|;&]+(?:&[\w.-]+=[^\s'"<>|;&]*)+""",
+            "url",
+            command,
+            flags=re.I,
+        )
+        lexer = shlex.shlex(command, posix=True, punctuation_chars="<>|;&")
+        lexer.whitespace_split = True
+        lexer.commenters = ""  # URL fragments are not shell comments.
+        if re.search(r"[a-zA-Z]:\\|\\\\", value):
+            lexer.escape = ""  # Preserve Windows drive and UNC separators.
+        try:
+            tokens = list(lexer)
+        except ValueError:
+            tokens = value.split()  # Keep explicit assignments after a broken quote.
 
-
-def _command_paths(text: str, *, strict: bool = False) -> Iterator[str]:
-    """Yield each word, assignment value and redirect target of a command."""
-    try:
-        words = _split(text)
-    except ValueError:
-        if strict:
-            raise
-        words = text.split()  # Text other than a command may hold an apostrophe.
-
-    program, searching, skip, script, target = "", True, False, False, False
-    for word in words:
-        if word and not word.strip("<>|;&"):
-            target = "<" in word or ">" in word
-            if not target:
-                program, searching, skip, script = "", True, False, False
-            continue  # A redirect takes the next word; anything else ends the command.
-        assignment = _ASSIGNMENT.match(word)
-        if searching and not target:
-            if skip:
-                skip = False
-            elif program and word.startswith("-"):
-                if not word.startswith("--"):
-                    script = script or (program in ("bash", "sh") and "c" in word)
-                    # -uNAME holds its value; after -u it is the next word.
-                    option = re.search(f"[{_PREFIXES[program]}-](.*)", word[1:])
-                    skip = option is not None and not option[1]
-            elif script:
-                yield from _command_paths(word, strict=strict)
-                searching = False
+    program = ""
+    for token in tokens:
+        if token in ("|", "||", ";", "&", "&&"):
+            program = ""
+            continue
+        if re.match(r"(?:--[\w.-]+|[a-zA-Z_]\w*)=", token):
+            name, _, token = token.partition("=")
+            if name == "PYTHONPATH" and "://" not in token:
+                yield from token.split(":")
                 continue
-            elif not assignment and not re.fullmatch(r"\d[\d.]*[smhd]?", word):
-                program = re.split(r"[\\/]", word)[-1]
-                searching = program in _PREFIXES
-        target = False
-        values = [word.removeprefix("-o")]
-        if assignment:
-            values = [word[assignment.end() :]]
-            if assignment[1] == "PYTHONPATH":
-                values = _PYTHONPATH_ENTRY.findall(values[0])
+        elif not program:
+            program = token
         elif program == "curl":
-            values = [re.sub(r"^-[46fsSL]*o", "", word)]
-        elif program == "tar" and word.startswith("-xf"):
-            values = [word[3:]]
-        for value in values:
-            yield re.sub(r"^@?(?:git\+(?=file:))?", "", value, flags=re.I)
+            token = re.sub(r"^-[46fsSL]*o", "", token)
+        elif program == "tar" and token.startswith("-xf"):
+            token = token[3:]
+        else:
+            token = token.removeprefix("-o")
+        if token.lower().startswith("git+file:"):
+            token = token[4:]
+        yield token.removeprefix("@")
 
 
 def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
@@ -277,6 +263,9 @@ def manifest_local_paths(value: Any, field: str = "") -> list[tuple[str, str]]:
             ):
                 continue
             found.append((field, match.group()))
+        for match in _HOME_FOLDER.finditer(_WEB_ADDRESS.sub("url", value)):
+            if not any(match["path"] in path for _, path in found):
+                found.append((field, match["path"]))
         return found
     return []
 
@@ -308,11 +297,6 @@ def sign_ingest_manifest(
             + ". Write a repository file by its path in the repository, and anything"
             " else as a placeholder such as `<scratch>`."
         )
-    command = signed.get("command")
-    try:
-        list(_command_paths(command.get("text", "") if isinstance(command, dict) else "", strict=True))
-    except ValueError as exc:
-        raise ValueError(f"`command.text` can't be split as a shell would: {exc}.") from exc
     signed["signature"]["value"] = _manifest_ed25519_signature(signed, private_key)
     return signed
 

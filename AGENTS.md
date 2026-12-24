@@ -94,19 +94,26 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
 - Signed `--command` text is public. Use repository-relative paths or whole
   placeholders such as `<input.xml>` and `--plan=<plan>`. Write `<scratch>` for
   a scratch directory. Review the text yourself before signing.
-  Before signing, a best-effort check looks for honest slips, not hidden paths.
-  - It splits the command as a shell does, and again after `bash -c` or `sh -c`,
-    and refuses a command it can't split, such as one with a lone apostrophe.
-  - It checks each word, each value after `NAME=`, `--option=`, `@` or `-o`, each
-    redirect target and each `PYTHONPATH` entry. For curl and tar, also by path or
-    after a prefix such as `env`, it checks bundles like `-fsSLo` and `-xf`.
-  - It refuses `/Users`, `/home`, `/root`, `/private`, `/tmp`, `/var`, `/Volumes`,
-    `/mnt`, `/media` and `/System/Volumes/Data` in any case, `~/`, `~name`,
-    `$HOME`, `$TMPDIR`, `file:/`, Windows drives and UNC shares.
-  - A `>` after a placeholder redirects, as in `<input.xml>/tmp/out`. Only
-    `<scratch>/...` stands for a directory.
-  - It leaves out web queries, percent encoding, quoted prose, other roots,
-    `$(...)`, `eval`, `env -S`, rarer prefix options, and programs on later lines.
+  The signer makes a best-effort check of recorded commands and other manifest
+  keys and values before signing.
+  - It checks argument starts (including targets of `<`, `>`, `>>` and `2>`),
+    values after `NAME=` or `--option=`, colon-separated `PYTHONPATH` entries,
+    and paths attached to `@`, `-o`, curl `-o` after flags from `46fsSL`, or
+    tar `-xf`. In `<input.xml>/tmp/out`, the closing `>` redirects output.
+  - It checks `/Users`, `/home`, `/root`, `/private`, `/tmp`, `/var`, `/Volumes`,
+    `/mnt`, `/media` and `/System/Volumes/Data` ignoring case and checking both
+    the written path and the path after resolving dot segments. It also checks
+    `~/`, `~name` with or without a suffix, `$HOME` and `$TMPDIR` (including
+    braced forms), `file:/`, `git+file:/`, Windows drive paths and UNC shares.
+  - Shell escapes, percent encoding, ambiguous option bundles, quoted prose
+    and other roots can hide paths. So can a `PYTHONPATH` value containing
+    `://` or a Windows drive, `curl` or `tar` run by full path or through
+    `env`, and a path written directly after a directory-prefixed
+    placeholder. The check treats `<scratch>/...` as a placeholder directory
+    and leaves web queries inside their arguments.
+  - It also refuses `/Users/<name>`, `/home/<name>` and `<drive>:\Users\<name>`
+    in any text outside a web address, but other machine paths, such as
+    `/tmp/out`, can still pass in the shapes listed above.
 - An ingest you were asked to do includes `corpus push` of its own new objects
   (Max, 2026-09-30). They are content-addressed and write-once under R2
   `objects/sha256/`: an upload never overwrites an object and publishes
