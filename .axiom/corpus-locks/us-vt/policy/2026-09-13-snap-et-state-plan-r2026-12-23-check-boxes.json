@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-vt",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-vt/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "c04cd671dd921c85c7823412052611c5759e6361acf78ac9caabb14da6823b5d", "size": 357},
+    {"path": "data/corpus/inventory/us-vt/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "99d9125ac036f38549e0b9dbb13bc0e624798513a27db25047791e3128efa94b", "size": 282811},
+    {"path": "data/corpus/provisions/us-vt/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "4f1fedd787c90c1d13735f5cb5f2e6720774f82ef9aac66402ca0e9cd2ef5f15", "size": 550612},
+    {"path": "data/corpus/sources/us-vt/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/vt-snap-et-state-plan-ffy2026.pdf", "sha256": "61db6ccf11e1a9ec958ce4a835a7e6c5881670d2d807a4512203ccc30baf7e29", "size": 1814000}
+  ]
+}
