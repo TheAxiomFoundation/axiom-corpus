@@ -560,6 +560,7 @@ def test_saved_german_page_is_not_labelled_from_its_links(tmp_path):
     assert {row["language"] for row in rows} == {"de"}
 
 
+@pytest.mark.filterwarnings("error::UserWarning")  # nothing disagrees here
 def test_rebuilt_scope_keeps_the_label_of_its_rows(tmp_path):
     page = tmp_path / "page.html"
     page.write_text(SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML)
