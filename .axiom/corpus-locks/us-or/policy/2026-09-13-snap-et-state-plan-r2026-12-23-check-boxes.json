@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-or",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-or/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "86d7f9042b54525f167a23c13ec7e0cf95e60130430236e30bea5f1e0e01c149", "size": 357},
+    {"path": "data/corpus/inventory/us-or/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "23ccb24b02256519b29236ae9d9b88b12f0fda6fa7c9a73715229ea0ec525821", "size": 668706},
+    {"path": "data/corpus/provisions/us-or/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "c0a738c7e4d7f3cb75e63e949f99c94c36e4af25be20b0b6aeb57e3d8dc26d77", "size": 1198756},
+    {"path": "data/corpus/sources/us-or/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/or-snap-et-state-plan-ffy2026.pdf", "sha256": "64cead7405543c2e93d8e7c67439324962b74d752e77f598f1c7679b1e85ef75", "size": 4543385}
+  ]
+}
