@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-az/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "6c2403a83c65a0a2e9662cc344fd7639f29915f374a168b915fb6c105cc6e67a"
+    },
+    {
+      "path": "data/corpus/inventory/us-az/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "099f0c48ea6f467fa6959eaa2abd930f6f9b24aac878314afffef99c21115779"
+    },
+    {
+      "path": "data/corpus/provisions/us-az/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "3ba254261bc89ef03d0ab0334fe28249bcb415cdd42f43e848f5f2524b0b47bf"
+    },
+    {
+      "path": "data/corpus/sources/us-az/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/az-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "fd7afc08c084f9baaf64e92f5203b9086970c7f72637306f79051d0b564e3c5e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "98ab4cd25cb5547597c0b5c7298018a4dff7d92d",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-az"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 131,
+    "missing_count": 0,
+    "provision_count": 131,
+    "source_count": 131
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:17:09.620204+00:00",
+  "jurisdiction": "us-az",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "tWHcxbjcQojnu0ltz6mIvQEmypP7+0FxGjPywEDsDItAV+3yCBst46e8Buvs4ejRQA3bv/Z5YOIIDWzGAU6QBw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
