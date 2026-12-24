@@ -11,7 +11,13 @@ from typing import Any
 
 import pytest
 
-from axiom_corpus.corpus.release_consumers import LOST_EXCERPT, UNRESOLVED, ReleaseConsumerError
+from axiom_corpus.corpus.release_consumers import (
+    LOST_EXCERPT,
+    TEXT_CHANGED,
+    UNCOVERED,
+    UNRESOLVED,
+    ReleaseConsumerError,
+)
 from axiom_corpus.corpus.releases import ReleaseManifest
 from scripts.check_release_consumers import AxiomEncode, axiom_encode, main
 from tests.release_consumer_case import MODULE, OLD, Case
@@ -191,6 +197,50 @@ def test_a_quote_inside_a_longer_amount_or_word_is_lost(
     case.release("us-new", ("new", {SECTION: new}))
     case.module(SECTION, quote, key=key)
     assert breaks(case, encoder) == [(SECTION, LOST_EXCERPT, "")]
+
+
+COVERED = "(a) A person is eligible for $100.\n\n(b) A child is not eligible."
+LONGER = f"{COVERED}\n\n(c) Nobody is eligible after 2028."
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "kinds"),
+    [
+        (COVERED, LONGER, [(UNCOVERED, "1 USC 1(c)")]),
+        (COVERED, f"{COVERED}\n\n(c) Short title.", [(TEXT_CHANGED, "")]),
+        (LONGER, LONGER.replace("2028", "2030"), [(TEXT_CHANGED, "")]),
+    ],
+    ids=["a new rule", "a new paragraph without a rule in it", "missed with the pin already"],
+)
+def test_a_module_covers_the_new_paragraphs(
+    case: Case, encoder: AxiomEncode, old: str, new: str, kinds: list[tuple[str, str]]
+) -> None:
+    """The class of 12 USC 1701x and 3342 and 42 USC 1437u and 5403 in #1179."""
+    case.release("us-old", ("old", {SECTION: old}))
+    case.release("us-new", ("new", {SECTION: new}))
+    case.covering(SECTION, "1 USC 1(a)", "1 USC 1(b)")
+    assert [(f.kind, f.problem) for f in case.compare(encoder).findings] == kinds
+
+
+def test_a_deferred_paragraph_is_covered(case: Case, encoder: AxiomEncode) -> None:
+    case.release("us-old", ("old", {SECTION: COVERED}))
+    case.release("us-new", ("new", {SECTION: LONGER}))
+    case.covering(SECTION, "1 USC 1(a)", "1 USC 1(b)", deferred="us:statutes/1/1/c#later")
+    assert case.compare(encoder).breaking == ()
+
+
+def test_a_module_for_one_paragraph_covers_that_paragraph(case: Case, encoder: AxiomEncode) -> None:
+    case.release("us-old", ("old", {SECTION: COVERED}))
+    case.release("us-new", ("new", {SECTION: LONGER}))
+    case.covering(SECTION, "1 USC 1(a)", name="us/statutes/1/1/a.yaml")
+    assert case.compare(encoder).breaking == ()
+
+
+def test_a_module_covers_only_the_text_it_is_made_from(case: Case, encoder: AxiomEncode) -> None:
+    case.release("us-old", ("old", {SECTION: COVERED}))
+    case.release("us-new", ("new", {SECTION: LONGER}))
+    case.covering("us/statute/1/2", "1 USC 2(a)", quoted=SECTION)
+    assert [finding.kind for finding in case.compare(encoder).findings] == [TEXT_CHANGED]
 
 
 def test_new_line_breaks_keep_a_quote(case: Case, encoder: AxiomEncode) -> None:

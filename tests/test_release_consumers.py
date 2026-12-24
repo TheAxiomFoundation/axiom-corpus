@@ -17,6 +17,7 @@ from axiom_corpus.corpus.release_consumers import (
     LOST_EXCERPT,
     RECORDS_PATH,
     TEXT_CHANGED,
+    UNCOVERED,
     UNRESOLVED,
     WAIVER_MAY_MOVE,
     Reader,
@@ -47,6 +48,12 @@ class WholeRows:
     def prints(self, text: str, excerpt: str) -> bool:
         return excerpt in text
 
+    def uncovered(self, module: Path, citation: str, body: str) -> Iterable[str]:
+        """A module covers what it quotes, sentence by sentence."""
+        content = module.read_text(encoding="utf-8")
+        parts = body.rstrip(".").split(". ")
+        return [part for part in parts if part.startswith("(") and part not in content]
+
     def reader(self, name: str, scopes: tuple[ReleaseScope, ...]) -> Reader:
         rows: dict[str, str] = {}
         for scope in scopes:
@@ -56,7 +63,8 @@ class WholeRows:
 
         def read(citation: str) -> Reading:
             self.asked.append(citation)
-            return Reading(rows.get(citation), "" if citation in rows else "no | row")
+            text = rows.get(citation)
+            return Reading(text, "" if citation in rows else "no | row", body=text or "")
 
         return read
 
@@ -113,6 +121,26 @@ def test_a_changed_text_that_keeps_the_quote_is_reported(case: Case, encoder: Wh
     report = case.compare(encoder)
     assert [finding.kind for finding in report.findings] == [WAIVER_MAY_MOVE]
     assert report.breaking == ()
+
+
+def test_a_new_paragraph_without_a_rule_breaks(case: Case, encoder: WholeRows) -> None:
+    """The quote is still printed. 4 of the 13 modules of #1179 broke like this."""
+    old = "(a) The limit is $100. (b) Not covered before either."
+    case.release("us-old", ("old", {"us/statute/1/1": old}))
+    case.release("us-new", ("new", {"us/statute/1/1": f"{old} (c) New. (d) New too"}))
+    case.module("us/statute/1/1", "(a) The limit is $100")
+    report = case.compare(encoder)
+    assert [(finding.kind, finding.problem) for finding in report.findings] == [
+        (UNCOVERED, "(c) New, (d) New too")
+    ]
+    assert report.breaking == report.unrecorded == report.findings
+    assert "uncovered_text: (c) New, (d) New too" in render_report(report)
+
+
+def test_a_module_can_lose_a_quote_and_miss_a_paragraph(case: Case, encoder: WholeRows) -> None:
+    case.release("us-new", ("new", {"us/statute/1/1": "(a) The limit is $200."}))
+    case.module("us/statute/1/1", "limit is $100")
+    assert [kind for _, kind in kinds(case, encoder)] == [LOST_EXCERPT, UNCOVERED]
 
 
 def test_the_same_text_in_another_scope_is_no_finding(case: Case, encoder: WholeRows) -> None:

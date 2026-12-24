@@ -2,14 +2,14 @@
 
 A RuleSpec module cites corpus paths and quotes their text. The repository pins one release, and
 its main branch validates every module against that pin. A release that drops a cited path, or
-changes a text that a module quotes, breaks the module on the day the pin moves, although every
-check of the release itself passes. This module compares the pinned release with a new one for
+changes a text that a module quotes or covers, breaks the module on the day the pin moves, although
+every check of the release itself passes. This module compares the pinned release with a new one for
 exactly the citations of the modules.
 
 Which text a citation names, and whether that text prints a quote, are axiom-encode's rules, and
 long ones: a paragraph without a row is cut out of its section, a section without a text is put
-together from its paragraphs, and a quoted amount must not be part of a longer one. They aren't
-repeated here. The caller hands in an ``Encoder``, and ``scripts/check_release_consumers.py`` hands
+together from its paragraphs, and a quoted amount must not be part of a longer one. So is the rule
+that a module covers each paragraph of its source. They aren't repeated here. The caller hands in an ``Encoder``, and ``scripts/check_release_consumers.py`` hands
 in the real one.
 """
 
@@ -37,10 +37,11 @@ NOT_CONSUMERS = frozenset({"tests", "tools"})
 
 UNRESOLVED = "no_longer_resolves"
 LOST_EXCERPT = "lost_excerpt"
+UNCOVERED = "uncovered_text"
 WAIVER_MAY_MOVE = "waiver_may_move"
 TEXT_CHANGED = "text_changed"
-# These two break a module. The others are for the reader.
-BREAKING = frozenset({UNRESOLVED, LOST_EXCERPT})
+# These break a module. The others are for the reader.
+BREAKING = frozenset({UNRESOLVED, LOST_EXCERPT, UNCOVERED})
 
 
 class ReleaseConsumerError(ValueError):
@@ -49,10 +50,14 @@ class ReleaseConsumerError(ValueError):
 
 @dataclass(frozen=True)
 class Reading:
-    """The text that a release holds at a citation, or why it holds none."""
+    """The text that a release holds at a citation, or why it holds none.
+
+    ``text`` is what a quote may come from. ``body`` is the text that a module has to cover.
+    """
 
     text: str | None
     problem: str = ""
+    body: str = ""
 
 
 Reader = Callable[[str], Reading]
@@ -67,6 +72,10 @@ class Encoder(Protocol):
 
     def prints(self, text: str, excerpt: str) -> bool:
         """Whether the text prints the quote."""
+        ...
+
+    def uncovered(self, module: Path, citation: str, body: str) -> Iterable[str]:
+        """The paragraphs of this text that the module has to cover and doesn't, by citation."""
         ...
 
     def reader(self, name: str, scopes: tuple[ReleaseScope, ...]) -> Reader:
@@ -270,9 +279,16 @@ def compare_for_consumer(
             if before.text == after.text:
                 continue
             lost = tuple(e for e in printed if not encoder.prints(after.text, e))
+            file = consumer_root / module
+            uncovered = set(encoder.uncovered(file, path, after.body)) - set(
+                encoder.uncovered(file, path, before.body)
+            )
             if lost:
                 findings.append(Finding(module, path, LOST_EXCERPT, is_waived, lost))
-            else:
+            if uncovered:
+                problem = ", ".join(sorted(uncovered))
+                findings.append(Finding(module, path, UNCOVERED, is_waived, problem=problem))
+            if not lost and not uncovered:
                 kind = WAIVER_MAY_MOVE if is_waived else TEXT_CHANGED
                 findings.append(Finding(module, path, kind, is_waived))
     return ConsumerReport(

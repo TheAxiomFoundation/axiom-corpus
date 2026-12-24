@@ -1,7 +1,7 @@
 # Landed RuleSpec modules that a new release breaks on purpose (docs/release-gate-policy.md,
 # "Landed modules"). A release that stores a newer text of the law breaks the modules that cite a
-# dropped path or quote the old text. Name each of them here with the citations that break, and
-# with the plan that repairs them before the pin moves:
+# dropped path, quote the old text or have no rule for a new paragraph. Name each of them here with
+# the citations that break, and with the plan that repairs them before the pin moves:
 #
 #   releases:
 #     us-rulespec-2027-01-01-example:

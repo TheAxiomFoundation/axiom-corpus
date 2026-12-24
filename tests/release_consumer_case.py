@@ -94,6 +94,26 @@ class Case:
             encoding="utf-8",
         )
 
+    def covering(
+        self, cited: str, *sources: str, deferred: str = "", quoted: str = "", name: str = MODULE
+    ) -> None:
+        """A module made from the text at a citation, with a rule for each of its sources."""
+        module: dict[str, Any] = {"source_verification": {"corpus_citation_path": cited}}
+        if deferred:
+            module["deferred_outputs"] = [{"output": deferred, "reason": "Later."}]
+        rules: list[dict[str, Any]] = [
+            {"name": f"rule_{number}", "kind": "derived", "source": source}
+            for number, source in enumerate(sources)
+        ]
+        if quoted:
+            rules[0]["proof"] = {"corpus_citation_path": quoted}
+        path = self.consumer / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps({"format": "rulespec/v1", "module": module, "rules": rules}),
+            encoding="utf-8",
+        )
+
     def waive(self, *modules: str) -> None:
         payload = {"validate_failures": {module: {} for module in modules}}
         (self.consumer / "known-validation-gaps.yaml").write_text(

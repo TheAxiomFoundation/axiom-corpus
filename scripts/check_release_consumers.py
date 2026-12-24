@@ -7,8 +7,9 @@ The release is compared with the one that the checkout pins. axiom-encode must b
 commit that the checkout's ``.axiom/workflow-toolchain.toml`` names: its functions say which text a
 citation names and whether that text prints a quote.
 
-Exit status 1: a citation doesn't resolve with the new release, or a quote isn't printed there
-anymore, and ``manifests/release-consumer-changes.yaml`` doesn't record it for this release.
+Exit status 1: a citation doesn't resolve with the new release, a quote isn't printed there
+anymore, or the new text has a paragraph that the module doesn't cover, and
+``manifests/release-consumer-changes.yaml`` doesn't record it for this release.
 Exit status 2: the comparison couldn't be made.
 """
 
@@ -66,11 +67,13 @@ class AxiomEncode:
             from axiom_encode import corpus_resolver  # type: ignore[import-not-found]
             from axiom_encode.harness import (  # type: ignore[import-not-found]
                 proof_validator,
+                validator_pipeline,
             )
         except ImportError as error:
             raise ReleaseConsumerError(f"axiom-encode can't be used here: {error}") from error
         self._resolver = corpus_resolver
         self._validator = proof_validator
+        self._pipeline = validator_pipeline
         self._root = repo_root
         self._written: list[Path] = []
 
@@ -81,6 +84,20 @@ class AxiomEncode:
         return bool(
             self._validator.source_contains_proof_evidence(source_text=text, evidence_text=excerpt)
         )
+
+    def uncovered(self, module: Path, citation: str, body: str) -> Iterable[str]:
+        content = module.read_text(encoding="utf-8")
+        node = yaml.load(content, yaml.CSafeLoader)
+        for key in ("module", "source_verification", "corpus_citation_path"):
+            node = node.get(key) if isinstance(node, Mapping) else None
+        # A module covers the text that it is made from, not every text that it quotes.
+        if not isinstance(node, str) or node.strip() != citation:
+            return []
+        issues = self._pipeline.find_source_subparagraph_coverage_issues(
+            content, rules_file=module, source_texts={citation: body}
+        )
+        # "Source sub-paragraph coverage missing: 12 USC 1701x(e) ('Certification ..."
+        return [issue.partition(": ")[2].partition(" ('")[0] for issue in issues]
 
     def reader(self, name: str, scopes: tuple[ReleaseScope, ...]) -> Reader:
         if not scopes:
@@ -116,7 +133,7 @@ class AxiomEncode:
         ) as error:
             # Every other error is about the files, not about the citation, and stops the check.
             return Reading(None, f"{type(error).__name__}: {error}")
-        return Reading(source.proof_evidence_text)
+        return Reading(source.proof_evidence_text, body=source.body)
 
     def close(self) -> None:
         for path in self._written:
