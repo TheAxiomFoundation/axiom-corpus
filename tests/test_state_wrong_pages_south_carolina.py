@@ -544,6 +544,93 @@ def test_division_label_is_not_the_chapters(tmp_path, heading):
         assert _chapter(report).metadata.get("status") is None
 
 
+def _status_of(text):
+    page = _page(
+        "<div>CHAPTER 6</div><div>Taxes</div>"
+        f"<span> SECTION 12-6-10.</span> {text}{_section('12-6-20', 'Title.<br />Law.')}"
+    )
+    first, second = parse_south_carolina_chapter_html(page, title=12, chapter=6)
+    assert (first.section, second.section, second.status) == ("12-6-10", "12-6-20", None)
+    return first.status
+
+
+# What stands below a section's own text and is no part of it.
+BELOW = {
+    "alone": "",
+    "history": "HISTORY: 1995 Act No. 76, SECTION 1.<br />",
+    "note": "Editor's Note<br />The former section was titled Old credits.<br />",
+    "both": (
+        "HISTORY: Former Section, titled Old credits.<br />Code Commissioner's Note<br />"
+        "At the direction of the Code Commissioner, the number was changed.<br />"
+        "Effect of Amendment<br />2016 Act No. 270 rewrote the section.<br />"
+    ),
+}
+
+
+@pytest.mark.parametrize("below", BELOW.values(), ids=BELOW)
+@pytest.mark.parametrize(
+    "notice",
+    [
+        "Repealed.",
+        "[Repealed].",
+        "REPEALED January 1, 2020.",
+        "Repealed, June 30, 2023.",
+        "[Repealed effective July 1, 2016.]",
+        "Repealed by 2016 Act No. 270, SECTION 7.",
+        "Repealed by 2016 Act No. 270 (R110, H.4216), SECTIONS 7 and 8.",
+        "Repealed by 2016 Act No. 270, SECTION 7, eff June 30, 2023.",
+        "Repealed by 1988 Act No. 658, Part II, SECTION 8A.",
+        "Repealed by 2016 Act No.<br />270, SECTION 7.",
+        "Reserved.",
+        "Reserved for future use.",
+    ],
+)
+def test_a_section_that_is_only_a_notice_has_its_status(notice, below):
+    status = "reserved" if "Reserved" in notice else "repealed"
+    assert _status_of(f"{notice}<br />{below}") == status
+
+
+@pytest.mark.parametrize("below", BELOW.values(), ids=BELOW)
+@pytest.mark.parametrize(
+    "text",
+    [
+        # The four examples of #1162. The first two print a line of law and no heading.
+        "The taxpayer shall file annually. [Repealed]",
+        "The taxpayer shall file annually.<br />Reserved.",
+        "Credits.<br />Repealed.<br />Editor's notes are admissible in court.",
+        "Credits.<br />Repealed.<br />The taxpayer shall file annually.",
+        "Repealed.<br />Editor's notes are admissible in court.",
+        "Repealed.<br />A credit is allowed.",
+        "Repealed.<br />HISTORY: 1995 Act No. 76.<br />A credit is allowed.",
+        # An old title could be a line of law, so a notice with one is left alone.
+        "Old credits [Repealed].",
+        "Old credits.<br />Repealed by 2016 Act No. 270, SECTION 7.",
+        # Law that opens as a notice does, with a heading and without.
+        "Reserved for future use are funds collected under this section.",
+        "Reserved powers.<br />All other powers are reserved to the State.",
+        "Repealed by the federal act, the former tax shall be refunded.",
+        "Repealed, June 30, 2023, the former tax shall be refunded.",
+        "Repealed by 2016 Act No. 270 (the former tax shall be refunded).",
+        "Repealed by 2016 Act No. 270, section headings.",
+        "Repealed effective upon the repeal of the federal tax.",
+        # 41-27-640 and 12-6-515 print law that is in force.
+        "Extension of coverage mandated by P.L. 94-566.<br />Any extension shall be continued to "
+        "the extent any part of P.L. 94-566 is repealed by an act of Congress.",
+        "Bracket reduction.<br />Section repealed upon contingency. See, Editor's Note.<br />For "
+        "taxable years beginning after 2006, the rate is reduced to zero percent.",
+    ],
+)
+def test_a_section_that_prints_law_has_no_status(text, below):
+    assert _status_of(f"{text}<br />{below}") is None
+
+
+def test_a_status_is_decided_quickly():
+    start = time.monotonic()
+    assert _status_of(f"Repealed by 2016 Act No. 270, SECTION {'7-1A.' * 20_000} and x<br />") is None
+    assert _status_of(f"Repealed by 2016 Act No. 270, SECTIONS {'7, ' * 20_000} x<br />") is None
+    assert time.monotonic() - start < 5
+
+
 @pytest.mark.parametrize(
     "heading",
     [

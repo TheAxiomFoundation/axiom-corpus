@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -207,24 +208,35 @@ def test_the_hawaii_inventory_has_the_rows_metadata() -> None:
     ]
 
 
-def test_a_section_declared_in_force_must_have_its_law_on_the_page(tmp_path: Path) -> None:
-    """The reader calls 41-27-640 repealed. The script takes that away while the law stands there."""
-    row = "us-sc/statute/41-27-640"
-    folder = f"sources/us-sc/statute/{SC_41}"
-    shutil.copytree(CORPUS / folder, tmp_path / folder)
-    stored = _rows("us-sc", SC_41)
-    rows, items = successors.read_pages_again(tmp_path, "us-sc", SC_41, stored)
-    assert rows[row]["body"].startswith("Notwithstanding the provisions of this act, any extension")
-    assert "status" not in rows[row]["metadata"] and "status" not in items[row]["metadata"]
+def test_the_reader_gives_a_status_to_no_section_in_force() -> None:
+    """12-6-515 has its old status only because its locked successor holds it."""
+    sections = {
+        (SC_12_6, "12-6-515"): "repealed",
+        (SC_12_6, "12-6-3530"): "repealed",
+        (SC_12_6, "12-6-3770"): "repealed",
+        (SC_12_6, "12-6-3775"): "repealed",
+        (SC_41, "41-27-640"): None,
+    }
+    for version in (SC_12_6, SC_41):
+        rows, items = successors.read_pages_again(
+            CORPUS, "us-sc", version, _rows("us-sc", version)
+        )
+        for kept in (rows, items):
+            assert {
+                (version, path.removeprefix("us-sc/statute/")): row["metadata"]["status"]
+                for path, row in kept.items()
+                if "status" in row["metadata"]
+            } == {key: status for key, status in sections.items() if key[0] == version and status}
 
-    (page,) = (tmp_path / folder).rglob("chapter-27.html")
-    text = page.read_text(encoding="utf-8")
-    start = text.index("Notwithstanding", text.index("SECTION 41-27-640."))
-    for now in ("Repealed.", "Repealed. ", "Any extension is repealed. "):
-        end = text.index("<br />", start) if now == "Repealed." else start
-        page.write_text(text[:start] + now + text[end:], encoding="utf-8")
-        with pytest.raises(ValueError, match="doesn't print the law of a section: .*41-27-640"):
-            successors.read_pages_again(tmp_path, "us-sc", SC_41, stored)
+
+def test_a_declared_status_that_the_reader_gives_is_refused(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    scope = successors.SCOPES["us-sc", SC_12_6]
+    again = replace(scope, stored_status={"us-sc/statute/12-6-3530": "repealed"})
+    monkeypatch.setitem(successors.SCOPES, ("us-sc", SC_12_6), again)
+    with pytest.raises(ValueError, match="gives a status itself: us-sc/statute/12-6-3530"):
+        successors.read_pages_again(CORPUS, "us-sc", SC_12_6, _rows("us-sc", SC_12_6))
 
 
 ROW = "us-hi/statute/235-55.75"
