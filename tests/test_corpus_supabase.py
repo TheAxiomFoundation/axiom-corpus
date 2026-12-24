@@ -1689,6 +1689,43 @@ def test_database_url_names_project(url, expected):
     assert supabase.database_url_names_project(url, "abcdefghijklmnop") is expected
 
 
+PREDECESSORS = [
+    {
+        "jurisdiction": "nz",
+        "document_class": "statute",
+        "release": "nz-rulespec-v0",
+        "content_sha256": "0" * 64,
+    }
+]
+
+
+@pytest.mark.parametrize("missing", [True, False])
+def test_a_database_without_the_predecessor_check_is_explained(monkeypatch, missing):
+    import axiom_corpus.corpus.supabase as supabase
+
+    release_object, public_key = _signed_release_object()
+    reason = "function corpus.activate_corpus_release(jsonb, jsonb) does not exist"
+    if not missing:
+        reason = "corpus activation refused, nothing moved"
+
+    def fake_post(_url, *, payload, **_kwargs):
+        if payload["query"] == supabase.STAGE_RELEASE_ACTIVATION_CHUNK_QUERY:
+            return [{"chunk_index": payload["parameters"][3]}]
+        if "corpus.activate_corpus_release(" in payload["query"]:
+            raise RuntimeError(reason)
+        return []
+
+    monkeypatch.setattr(supabase, "_management_api_post_json_with_curl", fake_post)
+    expected = "cannot check expected predecessors yet" if missing else reason
+    with pytest.raises(RuntimeError, match=expected):
+        activate_corpus_release(
+            release_object,
+            access_token="management",
+            public_key=public_key,
+            expected_predecessors=[],
+        )
+
+
 def test_activate_corpus_release_direct_runs_the_same_transaction_over_psycopg2(monkeypatch):
     import axiom_corpus.corpus.supabase as supabase
 
@@ -1711,6 +1748,7 @@ def test_activate_corpus_release_direct_runs_the_same_transaction_over_psycopg2(
         database_url="postgresql://postgres.abcdefghijklmnop:pw@pooler.supabase.com:5432/postgres",
         public_key=public_key,
         expected_project_ref="abcdefghijklmnop",
+        expected_predecessors=PREDECESSORS,
     )
 
     assert returned == result
@@ -1732,7 +1770,9 @@ def test_activate_corpus_release_direct_runs_the_same_transaction_over_psycopg2(
         release_object["release"],
         release_object["content_sha256"],
         hashlib.sha256(canonical_json_bytes(release_object)).hexdigest(),
+        json.dumps(PREDECESSORS),
     )
+    assert "), %s::jsonb)" in activation[0]
     assert statements[-1].startswith("DELETE FROM corpus.release_activation_upload_chunks WHERE")
 
 
@@ -1749,6 +1789,7 @@ def test_activate_corpus_release_direct_refuses_a_foreign_project_url(monkeypatc
             database_url="postgresql://postgres.zzzzzzzzzzzzzzzz:pw@pooler.supabase.com:5432/postgres",
             public_key=public_key,
             expected_project_ref="abcdefghijklmnop",
+            expected_predecessors=[],
         )
     assert calls == []
 
@@ -1831,6 +1872,7 @@ def test_activate_corpus_release_uses_verified_management_query(monkeypatch):
         access_token="management",
         public_key=public_key,
         supabase_url="https://example.supabase.co",
+        expected_predecessors=PREDECESSORS,
     )
 
     assert result["active"] is True
@@ -1866,6 +1908,7 @@ def test_activate_corpus_release_uses_verified_management_query(monkeypatch):
     assert activation["query"].startswith(supabase.UNBOUNDED_STATEMENT_PREFIX)
     assert "'nz-rulespec-v1'" in activation["query"]
     assert f"'{release_object['content_sha256']}'" in activation["query"]
+    assert f"), {supabase.sql_jsonb_literal(json.dumps(PREDECESSORS))})" in activation["query"]
     assert "parameters" not in activation
     assert activation["read_only"] is False
 
@@ -2143,6 +2186,7 @@ def test_activate_corpus_release_reports_curl_http_body(monkeypatch):
             release_object,
             access_token="management",
             public_key=public_key,
+            expected_predecessors=[],
             supabase_url="https://example.supabase.co",
         )
 
@@ -2622,6 +2666,7 @@ def test_activate_rejects_invalid_signature_before_network(monkeypatch):
             release_object,
             access_token="management",
             public_key=public_key,
+            expected_predecessors=[],
             supabase_url="https://example.supabase.co",
         )
 
@@ -2903,6 +2948,7 @@ def test_activate_corpus_release_rejects_malformed_rpc_response(
             release_object,
             access_token="management",
             public_key=public_key,
+            expected_predecessors=[],
             supabase_url="https://example.supabase.co",
         )
     assert supabase.DELETE_RELEASE_ACTIVATION_UPLOAD_QUERY in queries

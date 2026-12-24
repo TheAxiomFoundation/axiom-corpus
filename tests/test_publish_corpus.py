@@ -344,16 +344,6 @@ def test_publication_orders_all_validation_before_activation(tmp_path: Path, mon
         return f"releases/{release_object['release']}/{release_object['content_sha256']}.json"
 
     monkeypatch.setattr(publish, "stage_signed_release_object", stage_object)
-    monkeypatch.setattr(
-        publish,
-        "activate_corpus_release",
-        lambda release_object, **kwargs: calls.append("atomic-activate")
-        or {
-            "active": True,
-            "release": release_object["release"],
-            "content_sha256": release_object["content_sha256"],
-        },
-    )
 
     report = publish.publish_named_release(
         repo_root=root,
@@ -365,7 +355,6 @@ def test_publication_orders_all_validation_before_activation(tmp_path: Path, mon
         r2_config=_config(),
         private_key=private,
         public_key=public,
-        activate=True,
     )
 
     assert calls == [
@@ -376,16 +365,14 @@ def test_publication_orders_all_validation_before_activation(tmp_path: Path, mon
         "exact-evidence",
         "deep-validate",
         "signed-object-readback",
-        "atomic-activate",
     ]
-    assert report.activation["active"] is True
     assert report.release_object["content"]["validation"]["passed"] is True
 
 
-def test_publish_does_not_activate_by_default(tmp_path: Path, monkeypatch) -> None:
-    # A routine publish must not move serving: activation repoints the per-scope
-    # serving map and can displace another jurisdiction (axiom-corpus#408). It is
-    # opt-in via activate=True / the --activate flag.
+def test_publish_reports_no_activation(tmp_path: Path, monkeypatch) -> None:
+    # A publish must not move serving: activation repoints the per-scope serving
+    # map and can displace another jurisdiction (axiom-corpus#408).
+    assert not hasattr(publish, "activate_corpus_release")
     root, base, selector, scope = _tree(tmp_path)
     _fixed_git(monkeypatch)
     private, public = _keys()
@@ -416,11 +403,6 @@ def test_publish_does_not_activate_by_default(tmp_path: Path, monkeypatch) -> No
             f"releases/{release_object['release']}/{release_object['content_sha256']}.json"
         ),
     )
-    monkeypatch.setattr(
-        publish,
-        "activate_corpus_release",
-        lambda *args, **kwargs: pytest.fail("publish must not activate without activate=True"),
-    )
 
     report = publish.publish_named_release(
         repo_root=root,
@@ -434,16 +416,22 @@ def test_publish_does_not_activate_by_default(tmp_path: Path, monkeypatch) -> No
         public_key=public,
     )
 
-    assert report.activation is None
     assert report.to_mapping()["activation"] is None
     assert report.release_object["content"]["validation"]["passed"] is True
 
 
-def test_count_mismatch_never_signs_or_activates(tmp_path: Path, monkeypatch) -> None:
+def test_activate_flag_is_refused_before_anything_is_published(monkeypatch, capsys) -> None:
+    for name in ("load_r2_config", "resolve_service_key", "publish_named_release"):
+        monkeypatch.setattr(publish, name, lambda *a, **k: pytest.fail("must not publish"))
+    with pytest.raises(SystemExit):
+        publish.main(["--release", "nz-rulespec-2026-07-10", "--activate"])
+    assert "check_release_gate.py" in capsys.readouterr().err
+
+
+def test_count_mismatch_never_uploads_the_signed_object(tmp_path: Path, monkeypatch) -> None:
     root, base, selector, scope = _tree(tmp_path)
     _fixed_git(monkeypatch)
     private, public = _keys()
-    activated = False
     monkeypatch.setattr(
         publish,
         "stage_release_artifacts",
@@ -472,12 +460,11 @@ def test_count_mismatch_never_signs_or_activates(tmp_path: Path, monkeypatch) ->
         },
     )
 
-    def activate(*args, **kwargs):
-        nonlocal activated
-        activated = True
-        return {}
-
-    monkeypatch.setattr(publish, "activate_corpus_release", activate)
+    monkeypatch.setattr(
+        publish,
+        "stage_signed_release_object",
+        lambda *args, **kwargs: pytest.fail("the signed object must not be uploaded"),
+    )
     with pytest.raises(ReleaseManifestError, match="exact staged provision/navigation projection"):
         publish.publish_named_release(
             repo_root=root,
@@ -489,12 +476,10 @@ def test_count_mismatch_never_signs_or_activates(tmp_path: Path, monkeypatch) ->
             r2_config=_config(),
             private_key=private,
             public_key=public,
-            activate=True,
         )
-    assert activated is False
 
 
-def test_private_public_key_mismatch_never_activates(tmp_path: Path, monkeypatch) -> None:
+def test_private_public_key_mismatch_never_uploads_the_signed_object(tmp_path: Path, monkeypatch) -> None:
     root, base, selector, scope = _tree(tmp_path)
     _fixed_git(monkeypatch)
     private, matching_public = _keys()
@@ -521,8 +506,8 @@ def test_private_public_key_mismatch_never_activates(tmp_path: Path, monkeypatch
     )
     monkeypatch.setattr(
         publish,
-        "activate_corpus_release",
-        lambda *args, **kwargs: pytest.fail("activation must not run"),
+        "stage_signed_release_object",
+        lambda *args, **kwargs: pytest.fail("the signed object must not be uploaded"),
     )
 
     with pytest.raises(ReleaseManifestError, match="signature is invalid"):
@@ -537,7 +522,6 @@ def test_private_public_key_mismatch_never_activates(tmp_path: Path, monkeypatch
             private_key=private,
             public_key=wrong_public,
             legacy_public_keys=(matching_public,),
-            activate=True,
         )
 
 
@@ -613,15 +597,6 @@ def test_released_scope_retry_or_successor_reuses_exact_immutable_rows(
             f"releases/{release_object['release']}/{release_object['content_sha256']}.json"
         ),
     )
-    monkeypatch.setattr(
-        publish,
-        "activate_corpus_release",
-        lambda release_object, **kwargs: {
-            "active": True,
-            "release": release_object["release"],
-            "content_sha256": release_object["content_sha256"],
-        },
-    )
 
     report = publish.publish_named_release(
         repo_root=root,
@@ -634,11 +609,9 @@ def test_released_scope_retry_or_successor_reuses_exact_immutable_rows(
         private_key=private,
         public_key=public,
         legacy_public_keys=(prior_public,) if rotated_key else (),
-        activate=True,
     )
 
     assert report.provision_rows == 1
-    assert report.activation["active"] is True
 
 
 def test_released_scope_signed_by_untrusted_legacy_key_is_rejected(

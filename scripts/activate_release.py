@@ -17,9 +17,14 @@ publish run) or fetched from the canonical R2 bucket by name + content sha.
       --credentials-file ~/.config/axiom-foundation/r2-credentials.json \
       --dry-run
 
-    # Activate:
+    # Activate what the release gate checked. The gate writes the record only
+    # when every check passes; the database refuses the activation if any pair
+    # has moved since.
+    uv run --extra dev python scripts/check_release_gate.py --mode activate ... \
+      --predecessors-output out/predecessors.json
     uv run --extra dev python scripts/activate_release.py \
-      --release-object out/nz-release-object.json
+      --release-object out/nz-release-object.json \
+      --expected-predecessors out/predecessors.json
 
 Environment: ``AXIOM_CORPUS_RELEASE_PUBLIC_KEY`` (Ed25519 verify key) and either
 ``SUPABASE_DB_URL`` (direct database connection string; preferred, because the
@@ -37,6 +42,7 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
+from axiom_corpus.corpus.activation_predecessors import default_record_path, read_predecessors
 from axiom_corpus.corpus.r2 import load_r2_config, make_r2_client
 from axiom_corpus.corpus.supabase import (
     DEFAULT_ACCESS_TOKEN_ENV,
@@ -150,8 +156,34 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Show the per-scope takeover without moving serving.",
     )
+    parser.add_argument(
+        "--expected-predecessors",
+        type=Path,
+        default=default_record_path(),
+        help=(
+            "Record of the release each pair served when the release gate passed "
+            "(check_release_gate.py --predecessors-output). Required to activate; "
+            "in a GitHub Actions job it defaults to the gate step's record."
+        ),
+    )
     parser.add_argument("--output", type=Path)
     return parser
+
+
+def _load_expected_predecessors(
+    args: argparse.Namespace, release_object: dict[str, Any], project_ref: str
+) -> list[dict[str, object]]:
+    path = args.expected_predecessors
+    if path is None or not path.is_file():
+        raise SystemExit(
+            "refusing to activate without the release gate's record of the releases to "
+            "displace: run scripts/check_release_gate.py --mode activate "
+            "--predecessors-output PATH, then pass --expected-predecessors PATH"
+        )
+    try:
+        return read_predecessors(path, release_object=release_object, project_ref=project_ref)
+    except ValueError as exc:
+        raise SystemExit(f"refusing to activate: {exc}") from exc
 
 
 def _resolve_project_ref(args: argparse.Namespace) -> str:
@@ -181,6 +213,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     expected_ref = _resolve_project_ref(args)
     release_object = _load_release_object(args)
+    predecessors = (
+        [] if args.dry_run else _load_expected_predecessors(args, release_object, expected_ref)
+    )
     public_key = _required_env(RELEASE_OBJECT_PUBLIC_KEY_ENV)
     database_url = os.environ.get(args.database_url_env) or None
     access_token = None if database_url else _required_env(args.access_token_env)
@@ -218,6 +253,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             database_url=database_url,
             public_key=public_key,
             expected_project_ref=expected_ref,
+            expected_predecessors=predecessors,
         )
         payload = dict(result)
     else:
@@ -227,6 +263,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             public_key=public_key,
             supabase_url=args.supabase_url,
             expected_project_ref=expected_ref,
+            expected_predecessors=predecessors,
         )
         payload = dict(result)
 

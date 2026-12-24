@@ -3236,6 +3236,7 @@ def test_the_gate_reads_retired_keys_as_the_publisher_does(
         return lambda _release_object: rows
 
     monkeypatch.setattr(gate, "_supabase_active_state_provider", recorder)
+    monkeypatch.delenv("RUNNER_TEMP", raising=False)
     current = {
         "current_pem_listed_raw": _public_pem(public),
         "malformed_current": "not-a-key",
@@ -3288,6 +3289,64 @@ def test_the_gate_reads_retired_keys_as_the_publisher_does(
         with pytest.raises(SystemExit, match=_REFUSED_KEYS[value]):
             gate.main(argv)
         assert recorded == []
+
+
+@pytest.mark.parametrize("target", ["option", "runner_temp"])
+def test_a_passing_live_gate_records_the_predecessors_it_read(
+    release_repo, tmp_path, monkeypatch, target: str
+) -> None:
+    root, public, make = release_repo
+    _install_active_manifest(root, "us-active", B, P1)
+    obj, path = make("us-next", [B, P1, P2])
+    row = _layered_row(_STATUTE, [B.version, P1.version], B.version)
+    row["current_content_sha256"] = "0" * 64
+    rows = [row]
+    monkeypatch.setattr(
+        gate, "_supabase_active_state_provider", lambda *_a, **_k: lambda _object: rows
+    )
+    monkeypatch.setenv("AXIOM_CORPUS_RELEASE_PUBLIC_KEY", public)
+    monkeypatch.delenv("RUNNER_TEMP", raising=False)
+    argv = ["--release-object", str(path), "--release", "us-next", "--repo-root", str(root)]
+    argv += ["--content-sha", obj["content_sha256"], "--mode", "activate"]
+    if target == "option":
+        record = tmp_path / "out" / "record.json"
+        argv += ["--predecessors-output", str(record)]
+    else:
+        monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+        record = tmp_path / "activation-predecessors.json"
+
+    assert gate.main(argv) == 0
+    assert json.loads(record.read_text()) == {
+        "schema": "axiom-corpus/activation-predecessors/v1",
+        "release": "us-next",
+        "content_sha256": obj["content_sha256"],
+        "project_ref": "swocpijqqahhuwtuahwc",
+        "predecessors": [
+            {
+                "jurisdiction": "us",
+                "document_class": "statute",
+                "release": row["current_release_name"],
+                "content_sha256": "0" * 64,
+            }
+        ],
+    }
+
+    # A later run that fails leaves no record to activate from.
+    rows[:] = [{**row, "current_versions": []}]
+    assert gate.main(argv) == 1
+    assert not record.exists()
+
+    # A state file is not the live database.
+    rows[:] = [row]
+    state = tmp_path / "state.json"
+    state.write_text(json.dumps(rows))
+    argv += ["--active-state-file", str(state)]
+    if target == "option":
+        with pytest.raises(SystemExit, match="not a state file"):
+            gate.main(argv)
+    else:
+        assert gate.main(argv) == 0
+    assert not record.exists()
 
 
 # A null current_release_name means no active pointer serves the pair, so the row

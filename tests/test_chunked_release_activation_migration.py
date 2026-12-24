@@ -37,6 +37,22 @@ def test_protected_activation_installs_transport_after_preview() -> None:
     assert workflow.count("SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}") == 4
 
 
+def test_the_step_before_activation_installs_the_predecessor_check(monkeypatch) -> None:
+    import scripts.apply_release_activation_upload_migration as script
+
+    sent: list[str] = []
+    monkeypatch.setenv(script.DEFAULT_ACCESS_TOKEN_ENV, "token")
+    monkeypatch.setattr(
+        script, "apply_release_activation_upload_migration", lambda text, **_: sent.append(text)
+    )
+    assert script.main() == 0
+    assert "FUNCTION corpus.load_release_activation_upload" in sent[0]
+    assert (
+        "FUNCTION corpus.activate_corpus_release(\n"
+        "  p_release_object jsonb,\n  p_expected_predecessors jsonb\n)" in sent[0]
+    )
+
+
 def test_publication_registers_signed_object_before_retaining_activation_artifact() -> None:
     workflow = Path(".github/workflows/publish.yml").read_text(encoding="utf-8")
 

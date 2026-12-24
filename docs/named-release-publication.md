@@ -150,8 +150,8 @@ through that workflow, therefore fail from the moment the variable lists the
 retiring key until you rotate the pair, so rotate the pair right after
 setting the variable.
 
-9. Activation is a separate, deliberate step (`scripts/activate_release.py`, or
-   `publish_corpus.py --activate`), because it moves serving and can displace
+9. Activation is a separate, deliberate step (`scripts/activate_release.py`),
+   because it moves serving and can displace
    another jurisdiction's release (axiom-corpus#408). After another local
    signature verification it sends compact signed scope evidence for preview.
    After protected approval, the canonical release object is uploaded through a
@@ -165,10 +165,14 @@ setting the variable.
    for only the pairs this release carries — recording each takeover in
    `corpus.scope_activation_history` — and refreshes `current_provision_counts`.
    Any error rolls the transaction back. Preview the takeover first with
-   `activate_release.py --dry-run`. Neither `activate_release.py` nor
-   `publish_corpus.py --activate` runs the activation gate
-   (`scripts/check_release_gate.py`), and `--dry-run` prints the preview
-   without the gate's checks. Of the workflows, only the activation workflow
+   `activate_release.py --dry-run`, which prints the preview without the
+   gate's checks. `activate_release.py` does not run the activation gate
+   (`scripts/check_release_gate.py`); it requires the gate's record of the
+   release each pair served (`--expected-predecessors`, written by
+   `check_release_gate.py --mode activate --predecessors-output` only when
+   every check passes), and the database refuses the whole activation if a
+   pair to be moved serves anything else. `publish_corpus.py --activate` is
+   refused before it publishes. Of the workflows, only the activation workflow
    below runs the gate in activate mode; see the gate's known limits under
    "Successor cuts".
 
@@ -864,22 +868,27 @@ Known limits of the activation gate:
   `scripts/check_release_gate.py --mode activate` reports the same checks and
   activates nothing. `.github/workflows/mirror-release.yml` runs only its
   mirror-mode checks (`--mode mirror`), which read no active state.
-  `scripts/activate_release.py` and `publish_corpus.py --activate` call the
-  activation RPC without it. Either can stop serving a base, serve a pair
-  from its base alone or move a primary scope back, and nothing refuses it.
-  Activate production releases through the workflow.
-- The gate judges serving as its preview read it. The workflow's activate
-  job reruns the gate in its "Revalidate takeover preview with deterministic
-  gate" step, installs the upload schema in the next step and activates in
-  the step after that. The activation RPC repoints each pair the release
-  carries without comparing against the release it displaces. The
-  workflow's concurrency group holds back only other runs of the same
-  workflow. An activation that lands between the rerun and the workflow's
-  own activation, such as a standalone `activate_release.py` run, is
-  therefore never checked. If it installs a cut that serves a base for a
-  pair, and the workflow's cut selects no base there, the workflow's
-  activation stops serving that base although both gate runs passed. Start
-  no other activation while an activation workflow run is open.
+  `scripts/activate_release.py` refuses to activate without the record a
+  passing gate run writes for the same release, digest and project. The record
+  is a plain file, not a signature: it guards against a mistake, not against
+  someone who writes one by hand. Activate production releases through the
+  workflow.
+- The gate judges serving as its preview read it. In the workflow's activate
+  job, the "Revalidate takeover preview with deterministic gate" step leaves
+  that reading in the job's `RUNNER_TEMP`, and the activation step passes it to
+  `corpus.activate_corpus_release(jsonb, jsonb)`. Under the lock that
+  serializes activations, the function compares it with what each pair serves
+  now. If another activation has moved a pair since, it refuses and moves
+  nothing; run the workflow again. A pair that already serves the incoming
+  release is not moved and not compared, so a retry after a lost response
+  still succeeds.
+- The step between them, `apply_release_activation_upload_migration.py`,
+  installs that function. Against a database without it, `activate_release.py`
+  stops before it moves anything and names the migration to apply.
+- The one-argument `corpus.activate_corpus_release(jsonb)` still exists, and
+  the new function calls it. No script calls it directly, but a checkout from
+  before the new function, or SQL run by the database owner, still activates
+  through it unchecked. Start no other activation from such a checkout.
 
 **Dedup.** `scripts/deduplicate_release_selector.py` leaves alone every base
 scope the target declares or a tracked selector it reads marks. It never opens

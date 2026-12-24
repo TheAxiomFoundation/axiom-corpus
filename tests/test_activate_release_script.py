@@ -7,6 +7,7 @@ from types import SimpleNamespace
 import pytest
 
 import scripts.activate_release as activate_release
+from axiom_corpus.corpus.activation_predecessors import default_record_path, write_predecessors
 from scripts.activate_release import _load_release_object
 
 
@@ -73,3 +74,93 @@ def test_fetched_release_object_rejects_requested_key_identity_mismatch(monkeypa
 
     with pytest.raises(SystemExit, match="expected release 'release-one'"):
         _load_release_object(args)
+
+
+_PROJECT = "swocpijqqahhuwtuahwc"
+_OBJECT = {"release": "release-one", "content_sha256": "a" * 64}
+_ROW = {
+    "jurisdiction": "nz",
+    "document_class": "statute",
+    "current_release_name": "release-zero",
+    "current_content_sha256": "0" * 64,
+    "changes": True,
+}
+_PREDECESSOR = {
+    "jurisdiction": "nz",
+    "document_class": "statute",
+    "release": "release-zero",
+    "content_sha256": "0" * 64,
+}
+
+
+@pytest.fixture
+def activation(tmp_path, monkeypatch):
+    """Run the script on a local object; return what the activation call received."""
+    calls = []
+    path = tmp_path / "release-object.json"
+    path.write_text(json.dumps(_OBJECT))
+    monkeypatch.setenv("AXIOM_CORPUS_RELEASE_PUBLIC_KEY", "key")
+    monkeypatch.setenv("SUPABASE_ACCESS_TOKEN", "token")
+    monkeypatch.delenv("SUPABASE_DB_URL", raising=False)
+    monkeypatch.delenv("RUNNER_TEMP", raising=False)
+    for name in ("activate_corpus_release", "activate_corpus_release_direct"):
+        monkeypatch.setattr(
+            activate_release, name, lambda _object, **kwargs: calls.append(kwargs) or {}
+        )
+
+    def run(*extra):
+        activate_release.main(["--release-object", str(path), *extra])
+        return calls
+
+    run.calls = calls
+    return run
+
+
+def _record(path, **changes):
+    write_predecessors(
+        path, release_object=_OBJECT, project_ref=_PROJECT, preview_rows=[_ROW]
+    )
+    path.write_text(json.dumps({**json.loads(path.read_text()), **changes}))
+    return path
+
+
+@pytest.mark.parametrize("direct", [False, True])
+def test_activation_hands_the_gate_record_to_the_database(
+    activation, tmp_path, monkeypatch, direct
+):
+    if direct:
+        monkeypatch.setenv("SUPABASE_DB_URL", "postgresql://unused")
+    calls = activation("--expected-predecessors", str(_record(tmp_path / "record.json")))
+    assert [call["expected_predecessors"] for call in calls] == [[_PREDECESSOR]]
+
+
+def test_activation_finds_the_record_of_an_earlier_step_of_its_job(
+    activation, tmp_path, monkeypatch
+):
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    _record(default_record_path())
+    assert activation()[0]["expected_predecessors"] == [_PREDECESSOR]
+
+
+@pytest.mark.parametrize("extra", [(), ("--expected-predecessors", "absent.json")])
+def test_activation_without_a_gate_record_is_refused(activation, extra):
+    with pytest.raises(SystemExit, match="without the release gate's record"):
+        activation(*extra)
+    assert activation.calls == []
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"schema": "other"},
+        {"release": "release-two"},
+        {"content_sha256": "b" * 64},
+        {"project_ref": "otherprojectref00"},
+        {"predecessors": None},
+    ],
+)
+def test_a_record_of_another_activation_is_refused(activation, tmp_path, changes):
+    record = _record(tmp_path / "record.json", **changes)
+    with pytest.raises(SystemExit, match="refusing to activate"):
+        activation("--expected-predecessors", str(record))
+    assert activation.calls == []
