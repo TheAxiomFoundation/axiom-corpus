@@ -4961,6 +4961,7 @@ def _cmd_extract_official_documents(args: argparse.Namespace) -> int:
         only_source_id=args.only_source_id,
         limit=args.limit,
         progress_stream=sys.stderr,
+        measure_source=args.source_coverage,
     )
     print(
         json.dumps(
@@ -4975,6 +4976,11 @@ def _cmd_extract_official_documents(args: argparse.Namespace) -> int:
                 "inventory_path": str(report.inventory_path),
                 "provisions_path": str(report.provisions_path),
                 "coverage_path": str(report.coverage_path),
+                **(
+                    {"source_coverage": report.source_coverage.to_mapping()}
+                    if report.source_coverage is not None
+                    else {}
+                ),
                 "coverage_complete": report.coverage.complete,
                 "source_count": report.coverage.source_count,
                 "provision_count": report.coverage.provision_count,
@@ -7168,6 +7174,11 @@ def build_parser() -> argparse.ArgumentParser:
     extract_documents_cmd.add_argument("--expression-date")
     extract_documents_cmd.add_argument("--limit", type=int)
     extract_documents_cmd.add_argument("--allow-incomplete", action="store_true")
+    extract_documents_cmd.add_argument(
+        "--source-coverage",
+        action="store_true",
+        help="Report source word retention in the JSON summary without changing artifacts or gates.",
+    )
     extract_documents_cmd.set_defaults(func=_cmd_extract_official_documents)
 
     extract_eli_cmd = sub.add_parser(
