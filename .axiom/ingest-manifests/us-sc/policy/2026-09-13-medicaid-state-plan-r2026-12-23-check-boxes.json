@@ -10,7 +10,7 @@
     },
     {
       "path": "data/corpus/provisions/us-sc/policy/2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes.jsonl",
-      "sha256": "1c55b070aac1e5bb3eb0e4a3f0d98dd30cc9e7d802a8b7e7bb92dbdbd8d4da00"
+      "sha256": "3a5a0eb9696d1aef9aab821aab499aff8628128fa8335969748feb6cfd6d62b5"
     },
     {
       "path": "data/corpus/sources/us-sc/policy/2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes/official-documents/us-sc-cms-medicaid-state-plan-spa-index-p01.html",
@@ -146,7 +146,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "716a06f21931de6431c6717073669397ffc09e12",
+    "commit": "242c3d0e7901cf3ceed36ac77afd05675e73106a",
     "dirty_tracked": false,
     "root": "."
   },
@@ -163,14 +163,14 @@
     "source_count": 575
   },
   "document_class": "policy",
-  "generated_at": "2026-12-24T05:51:46.879972+00:00",
+  "generated_at": "2026-12-24T07:49:20.989321+00:00",
   "jurisdiction": "us-sc",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "5N5GquqWO3InLvEZ2lE2aSsOuiNxlphDR8FyXnNEij6gXXU9IbfKQKO3OhB4CAKGOT9XNpYjPcnBeczu0552AA=="
+    "value": "CPDGtLo3GXgU/ZhSogBWRtwhu35L8f4kaXu4/q2rt/RsINcjS81DCMeAm5oZBG8RujIvaAlYw7IhRzY6M58KAg=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes"
