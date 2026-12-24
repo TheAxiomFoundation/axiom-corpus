@@ -476,3 +476,36 @@ def test_west_virginia_repeated_article(tmp_path, monkeypatch, other, good_first
     section = rows["us-wv/statute/2-3-1"]
     assert section.parent_citation_path == WV_ARTICLE_3
     assert section.body == ("Second." if other == "different" and not good_first else "First.")
+
+
+@pytest.mark.parametrize("number", ["9-7-1", "2-7-1", "9-3-1", "2-3-1", None])
+@pytest.mark.parametrize("own_page", ["valid", "missing", "foreign"])
+def test_west_virginia_section_page_fallback(tmp_path, monkeypatch, number, own_page):
+    pages = _west_virginia_pages()
+    heading = f"<h4>§{number}. Test section 1.</h4>" if number else ""
+    pages[WV_INDEX_PAGE] = pages[WV_INDEX_PAGE].replace("Seal of the State.", "Test section 1.")
+    pages[WV_ARTICLE_3_PAGE] = json.dumps(
+        {"html": heading if number == "2-3-1" else heading + "<p>Foreign.</p>"}
+    )
+    if own_page == "missing":
+        del pages[WV_SECTION_3_1_PAGE]
+    elif own_page == "foreign":
+        pages[WV_SECTION_3_1_PAGE] = pages[WV_SECTION_3_1_PAGE].replace("2-3-1", "9-7-1")
+    fetched = []
+    fetch = west_virginia._WestVirginiaFetcher.fetch_section
+
+    def track(self, section):
+        fetched.append(section)
+        return fetch(self, section)
+
+    monkeypatch.setattr(west_virginia._WestVirginiaFetcher, "fetch_section", track)
+    _, report = _extract_west_virginia(tmp_path, pages)
+    assert fetched == ([] if number == "2-3-1" else ["2-3-1"])
+    rows = {row.citation_path: row for row in load_provisions(report.provisions_path)}
+    key = "us-wv/statute/2-3-1"
+    if number == "2-3-1" or own_page != "valid":
+        assert key not in rows
+        assert report.coverage.missing_from_provisions == (key,)
+    else:
+        assert rows[key].body == "The great seal is the seal of the State."
+        assert rows[key].source_path.endswith(WV_SECTION_3_1_PAGE)

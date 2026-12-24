@@ -1,1 +1,1 @@
-Keep the first readable response for each West Virginia Code article and report a gap only if all attempts fail.
+Keep the first readable response for each West Virginia Code article and report a gap only if all attempts fail. Reject matching headings from other chapters or articles and preserve the body from a matching section page.

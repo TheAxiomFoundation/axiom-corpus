@@ -503,7 +503,11 @@ def extract_west_virginia_code(
                 continue
             parsed = parsed_sections.get(section.section)
             if parsed is None and section.heading:
-                parsed = parsed_by_heading.get(_heading_key(section.heading))
+                candidate = parsed_by_heading.get(_heading_key(section.heading))
+                if candidate and candidate.section.startswith(
+                    f"{article.chapter}-{article.article}-"
+                ):
+                    parsed = candidate
             if parsed is None:
                 # The master lists this section even if we cannot save its own page.
                 section_source = master_page
@@ -520,6 +524,8 @@ def extract_west_virginia_code(
                     body=section.heading,
                     status="repealed",
                 )
+            # Only an unmatched, non-repealed section needs its own page.
+            # A matching heading without text stays a gap on the article source.
             if parsed is None:
                 try:
                     section_page = fetcher.fetch_section(section.section)
@@ -547,7 +553,9 @@ def extract_west_virginia_code(
                         f"{section.section}: {exc}"
                     )
             if parsed is None:
-                errors.append(f"chapter {article.chapter} article {article.article}: missing body for {section.section}")
+                errors.append(
+                    f"chapter {article.chapter} article {article.article}: missing body for {section.section}"
+                )
             seen.add(section.citation_path)
             if parsed is None or parsed.body is None:
                 _append_section_gap(
@@ -682,7 +690,9 @@ def parse_west_virginia_code_index(html: str | bytes) -> WestVirginiaCodeIndex:
     )
 
 
-def parse_west_virginia_article_sections_json(data: str | bytes) -> tuple[WestVirginiaSectionBody, ...]:
+def parse_west_virginia_article_sections_json(
+    data: str | bytes,
+) -> tuple[WestVirginiaSectionBody, ...]:
     """Parse the official `get_all_sections` article JSON payload."""
     payload = json.loads(_decode(data))
     fragment = payload.get("html") if isinstance(payload, dict) else None
@@ -753,7 +763,7 @@ def parse_west_virginia_section_html(
     section_text = soup.select_one(".sectiontext")
     if section_text is None:
         return None
-    payload = json.dumps({"html": str(section_text)})
+    payload = json.dumps({"html": section_text.decode_contents()})
     sections = parse_west_virginia_article_sections_json(payload)
     if not sections:
         return None
@@ -762,7 +772,7 @@ def parse_west_virginia_section_html(
     for section in sections:
         if section.section == fallback_section:
             return section
-    return _retarget_section_body(sections[0], fallback_section)
+    return None
 
 
 def _append_article_gap(
@@ -934,7 +944,9 @@ def _append_record(
             source_as_of=source_as_of,
             expression_date=expression_date,
             parent_citation_path=parent_citation_path,
-            parent_id=deterministic_provision_id(parent_citation_path) if parent_citation_path else None,
+            parent_id=deterministic_provision_id(parent_citation_path)
+            if parent_citation_path
+            else None,
             level=level,
             ordinal=ordinal,
             kind=kind,
@@ -1005,20 +1017,6 @@ def _sections_by_heading(
 
 def _heading_key(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", _clean_text(value).lower()).strip()
-
-
-def _retarget_section_body(
-    section: WestVirginiaSectionBody,
-    fallback_section: str,
-) -> WestVirginiaSectionBody:
-    body_lines = section.body.splitlines() if section.body else []
-    return WestVirginiaSectionBody(
-        section=fallback_section,
-        heading=section.heading,
-        body=section.body,
-        references_to=_references_to([section.heading or "", *body_lines], self_section=fallback_section),
-        status=section.status,
-    )
 
 
 def _status(heading: str | None, body_lines: list[str]) -> str | None:
@@ -1129,9 +1127,27 @@ def _title_case(value: str | None) -> str:
         return ""
     if any(char.islower() for char in text):
         return text
-    small = {"A", "An", "And", "As", "At", "But", "By", "For", "In", "Nor", "Of", "On", "Or", "The", "To"}
+    small = {
+        "A",
+        "An",
+        "And",
+        "As",
+        "At",
+        "But",
+        "By",
+        "For",
+        "In",
+        "Nor",
+        "Of",
+        "On",
+        "Or",
+        "The",
+        "To",
+    }
     words = text.title().split()
-    return " ".join(word.lower() if index and word in small else word for index, word in enumerate(words))
+    return " ".join(
+        word.lower() if index and word in small else word for index, word in enumerate(words)
+    )
 
 
 def _decode(data: str | bytes) -> str:
@@ -1187,11 +1203,17 @@ def _normalize_relative_path(value: str) -> str:
 def _source_dir_file(source_dir: Path, relative_path: str) -> Path | None:
     candidates = [source_dir / relative_path]
     if relative_path.startswith(f"{WEST_VIRGINIA_INDEX_SOURCE_FORMAT}/"):
-        candidates.append(source_dir / relative_path.removeprefix(f"{WEST_VIRGINIA_INDEX_SOURCE_FORMAT}/"))
+        candidates.append(
+            source_dir / relative_path.removeprefix(f"{WEST_VIRGINIA_INDEX_SOURCE_FORMAT}/")
+        )
     if relative_path.startswith(f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/"):
-        candidates.append(source_dir / relative_path.removeprefix(f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/"))
+        candidates.append(
+            source_dir / relative_path.removeprefix(f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/")
+        )
     if relative_path.startswith(f"{WEST_VIRGINIA_SECTION_SOURCE_FORMAT}/"):
-        candidates.append(source_dir / relative_path.removeprefix(f"{WEST_VIRGINIA_SECTION_SOURCE_FORMAT}/"))
+        candidates.append(
+            source_dir / relative_path.removeprefix(f"{WEST_VIRGINIA_SECTION_SOURCE_FORMAT}/")
+        )
     for candidate in candidates:
         if candidate.exists():
             return candidate
