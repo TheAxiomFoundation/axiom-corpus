@@ -36,7 +36,7 @@ def _content(row: dict[str, Any]) -> dict[str, Any]:
 
 def test_the_scope_holds_the_two_sections_unchanged_and_nothing_else() -> None:
     title, new = _rows(PREDECESSOR), _rows(VERSION)
-    old = [row for row in title if row["citation_path"].startswith(SECTIONS)]
+    old = [row for row in title if "/".join(row["citation_path"].split("/")[:4]) in SECTIONS]
     assert [_content(row) for row in new] == [_content(row) for row in old]
     assert len(title) - len(new) == LEFT_OUT
     assert Counter("/".join(row["citation_path"].split("/")[:4]) for row in new) == {
@@ -59,6 +59,7 @@ def test_the_working_disabled_group_has_no_upper_age_since_february_2026() -> No
     assert "at least 16" in group
     assert "65" not in group
     assert "at least 16" in bodies["us/statute/42/1396d/a/xviii"]
+    assert bodies["us/statute/42/1396d/v/1/A"] == "is at least 16 years of age;"
 
 
 def test_another_section_of_the_title_goes() -> None:
