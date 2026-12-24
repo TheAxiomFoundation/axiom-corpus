@@ -317,7 +317,9 @@ def test_recovery_scripts_pass_on_the_language(tmp_path: Path, where: str) -> No
     from scripts.recover_ingest_batch import _generic
 
     page = tmp_path / "guide.html"
-    page.write_text(f"<main><h1>Guide</h1><p>{'The rate is ten per cent. ' * 20}</p></main>")
+    page.write_text(
+        f"<html><main><h1>Guide</h1><p>{'The rate is ten per cent. ' * 20}</p></main></html>"
+    )
     language = {"language": "en"}
     entry = {
         "jurisdiction": "ca",
