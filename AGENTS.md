@@ -212,7 +212,7 @@ Ed25519-signed release object. Publication does NOT move serving.
 
 Activation is a separate, deliberate step (`scripts/activate_release.py`, with
 the record a passing release gate wrote): `corpus.activate_corpus_release`
-rechecks counts, refuses if a pair no longer serves what the gate read, and
+rechecks counts, refuses if a pair to be moved no longer serves what the gate read, and
 repoints serving. Serving follows a per-`(jurisdiction, document_class)`
 active map (`corpus.active_scope_pointer`), so activating a release repoints only
 the pairs it carries and never un-serves another jurisdiction; overlaps resolve

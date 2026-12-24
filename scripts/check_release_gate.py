@@ -1377,29 +1377,49 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
-def _clear_earlier_record(argv: Sequence[str] | None) -> Path | None:
-    """Clear an earlier run's record; return where this run's record belongs.
+def _prepare_outputs(argv: Sequence[str] | None, parser: argparse.ArgumentParser) -> Path | None:
+    """Clear earlier runs' records; return where this run's record belongs.
 
-    Reads only the two options it needs, so it runs before the full parser or
+    Reads only the options it needs, so it runs before the full parser or
     anything else can exit: a gate run that fails must leave no record behind.
     """
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--mode", nargs="?")
-    parser.add_argument("--predecessors-output", type=Path, nargs="?")
-    args, _ = parser.parse_known_args(argv)
-    path = args.predecessors_output or default_record_path()
-    if args.mode == "mirror" or path is None:
+    early = argparse.ArgumentParser(add_help=False)
+    early.add_argument("--mode", nargs="?")
+    early.add_argument("--predecessors-output", nargs="?", action="append", default=[])
+    early.add_argument("--active-state-output", nargs="?", action="append", default=[])
+    args, _ = early.parse_known_args(argv)
+    if args.mode == "mirror":
         return None
-    try:
-        clear_record(path)
-    except ValueError as exc:
-        raise SystemExit(str(exc)) from exc
-    return path
+    records = [Path(value) for value in args.predecessors_output if value]
+    if not records and (default := default_record_path()) is not None:
+        records = [default]
+    states = [Path(value) for value in args.active_state_output if value]
+    refusals = []
+    for path in records + states:
+        try:
+            clear_record(path)
+        except ValueError as exc:
+            # A state file of an earlier run is no record, and is written over.
+            if path in records:
+                refusals.append(str(exc))
+    if refusals:
+        raise SystemExit("; ".join(refusals))
+    for option, values in (
+        ("--predecessors-output", args.predecessors_output),
+        ("--active-state-output", args.active_state_output),
+    ):
+        if len(values) > 1 or not all(values):
+            parser.error(f"{option} needs one value, once")
+    record_path = records[0] if records else None
+    if record_path and states and os.path.realpath(record_path) == os.path.realpath(states[0]):
+        parser.error("--active-state-output and the predecessor record name the same file")
+    return record_path
 
 
 def main(argv: Sequence[str] | None = None) -> int:
-    record_path = _clear_earlier_record(argv)
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    record_path = _prepare_outputs(argv, parser)
+    args = parser.parse_args(argv)
     public_key = os.environ.get(RELEASE_OBJECT_PUBLIC_KEY_ENV) or os.environ.get(
         "RELEASE_TRUST_ROOT"
     )
@@ -1465,12 +1485,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     if record_path is not None and args.active_state_file is None:
         project = _PROJECT_URL_RE.fullmatch(args.supabase_url)
         assert project is not None  # the live provider refused any other URL
-        write_predecessors(
-            record_path,
-            release_object={"release": args.release, "content_sha256": args.content_sha},
-            project_ref=project.group("ref"),
-            preview_rows=judged_rows,
-        )
+        try:
+            write_predecessors(
+                record_path,
+                release_object={"release": args.release, "content_sha256": args.content_sha},
+                project_ref=project.group("ref"),
+                preview_rows=judged_rows,
+            )
+        except OSError as exc:
+            raise SystemExit(
+                f"every check passed, but the record could not be written: {exc}"
+            ) from exc
     return 0
 
 

@@ -18,8 +18,9 @@ publish run) or fetched from the canonical R2 bucket by name + content sha.
       --dry-run
 
     # Activate what the release gate checked. The gate writes the record only
-    # when every check passes; the database refuses the activation if any pair
-    # has moved since.
+    # when every check passes on the live database; the database refuses the
+    # activation if a pair it would move serves another release by then. One
+    # record allows one activation.
     uv run --extra dev python scripts/check_release_gate.py --mode activate ... \
       --predecessors-output out/predecessors.json
     uv run --extra dev python scripts/activate_release.py \
@@ -30,6 +31,9 @@ Environment: ``AXIOM_CORPUS_RELEASE_PUBLIC_KEY`` (Ed25519 verify key) and either
 ``SUPABASE_DB_URL`` (direct database connection string; preferred, because the
 Management API sits behind a 120 s HTTP proxy that cannot carry a large
 activation) or ``SUPABASE_ACCESS_TOKEN`` (Management API credential).
+
+Exit code 3 means that the release is activated but its spent record could not
+be deleted; the message names the file to delete.
 """
 
 from __future__ import annotations
@@ -38,11 +42,17 @@ import argparse
 import json
 import os
 import re
+import sys
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-from axiom_corpus.corpus.activation_predecessors import default_record_path, read_predecessors
+from axiom_corpus.corpus.activation_predecessors import (
+    claim_record,
+    default_record_path,
+    read_predecessors,
+    return_record,
+)
 from axiom_corpus.corpus.r2 import load_r2_config, make_r2_client
 from axiom_corpus.corpus.supabase import (
     DEFAULT_ACCESS_TOKEN_ENV,
@@ -62,6 +72,10 @@ from axiom_corpus.release.manifest import (
 # stricter shape than the shared _project_ref_from_url helper keeps a mistyped
 # or credential-bearing --supabase-url from silently activating elsewhere.
 _SUPABASE_PROJECT_URL = re.compile(r"^https://(?P<ref>[a-z0-9]{16,40})\.supabase\.co/?$")
+
+
+# Not the code of a failed activation (1) or of a wrong command line (2).
+EXIT_ACTIVATED_RECORD_LEFT = 3
 
 
 def _required_env(name: str) -> str:
@@ -163,17 +177,24 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "Record of the release each pair served when the release gate passed "
             "(check_release_gate.py --predecessors-output). Required to activate; "
-            "in a GitHub Actions job it defaults to the gate step's record. Deleted "
-            "once the activation succeeds, so each activation needs its own gate run."
+            "in a GitHub Actions job it defaults to the gate step's record. One "
+            "record allows one activation: it is claimed first and deleted after a success."
         ),
     )
     parser.add_argument("--output", type=Path)
     return parser
 
 
-def _load_expected_predecessors(
-    args: argparse.Namespace, release_object: dict[str, Any], project_ref: str
-) -> list[dict[str, object]]:
+def _activate(
+    args: argparse.Namespace,
+    release_object: dict[str, Any],
+    *,
+    project_ref: str,
+    public_key: str,
+    database_url: str | None,
+    access_token: str | None,
+) -> tuple[dict[str, Any], int]:
+    """Spend the gate's record on one activation; return its result and exit code."""
     path = args.expected_predecessors
     if path is None or not path.is_file():
         raise SystemExit(
@@ -181,10 +202,54 @@ def _load_expected_predecessors(
             "displace: run scripts/check_release_gate.py --mode activate "
             "--predecessors-output PATH, then pass --expected-predecessors PATH"
         )
+    # Claimed before anything is sent, so no other activation can use it, and
+    # nothing that appears at the old name later is read or deleted.
     try:
-        return read_predecessors(path, release_object=release_object, project_ref=project_ref)
-    except ValueError as exc:
-        raise SystemExit(f"refusing to activate: {exc}") from exc
+        claimed = claim_record(path)
+    except OSError as exc:
+        raise SystemExit(f"refusing to activate: cannot claim the record: {exc}") from exc
+    try:
+        try:
+            predecessors = read_predecessors(
+                claimed, release_object=release_object, project_ref=project_ref
+            )
+        except ValueError as exc:
+            raise SystemExit(f"refusing to activate: {exc}") from exc
+        if database_url:
+            result = activate_corpus_release_direct(
+                release_object,
+                database_url=database_url,
+                public_key=public_key,
+                expected_project_ref=project_ref,
+                expected_predecessors=predecessors,
+            )
+        else:
+            result = activate_corpus_release(
+                release_object,
+                access_token=access_token,
+                public_key=public_key,
+                supabase_url=args.supabase_url,
+                expected_project_ref=project_ref,
+                expected_predecessors=predecessors,
+            )
+    except BaseException:
+        where = (
+            f"is back at {path}"
+            if return_record(claimed, path)
+            else f"stays at {claimed}: it could not be moved back to {path}"
+        )
+        print(f"the release gate's record {where}", file=sys.stderr)
+        raise
+    try:
+        os.unlink(claimed)
+    except OSError as exc:
+        print(
+            f"the release is activated, but its spent record is still there: delete {claimed} "
+            f"({exc})",
+            file=sys.stderr,
+        )
+        return dict(result), EXIT_ACTIVATED_RECORD_LEFT
+    return dict(result), 0
 
 
 def _resolve_project_ref(args: argparse.Namespace) -> str:
@@ -214,9 +279,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     expected_ref = _resolve_project_ref(args)
     release_object = _load_release_object(args)
-    predecessors = (
-        [] if args.dry_run else _load_expected_predecessors(args, release_object, expected_ref)
-    )
+    exit_code = 0
     public_key = _required_env(RELEASE_OBJECT_PUBLIC_KEY_ENV)
     database_url = os.environ.get(args.database_url_env) or None
     access_token = None if database_url else _required_env(args.access_token_env)
@@ -248,31 +311,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             "content_sha256": release_object.get("content_sha256"),
             "scopes": rows,
         }
-    elif database_url:
-        result = activate_corpus_release_direct(
-            release_object,
-            database_url=database_url,
-            public_key=public_key,
-            expected_project_ref=expected_ref,
-            expected_predecessors=predecessors,
-        )
-        payload = dict(result)
     else:
-        result = activate_corpus_release(
+        payload, exit_code = _activate(
+            args,
             release_object,
-            access_token=access_token,
+            project_ref=expected_ref,
             public_key=public_key,
-            supabase_url=args.supabase_url,
-            expected_project_ref=expected_ref,
-            expected_predecessors=predecessors,
+            database_url=database_url,
+            access_token=access_token,
         )
-        payload = dict(result)
-
-    if not args.dry_run:
-        # The record is spent. Kept, it would match again after a rollback and
-        # activate this release with no gate run on it. After a failure or a lost
-        # response it stays, so the same command can be retried.
-        args.expected_predecessors.unlink()
 
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -281,7 +328,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         payload["written_to"] = str(args.output)
     print(json.dumps(payload, indent=2, sort_keys=True))
-    return 0
+    return exit_code
 
 
 if __name__ == "__main__":

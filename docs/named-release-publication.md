@@ -868,14 +868,29 @@ Known limits of the activation gate:
   `scripts/check_release_gate.py --mode activate` reports the same checks and
   activates nothing. `.github/workflows/mirror-release.yml` runs only its
   mirror-mode checks (`--mode mirror`), which read no active state.
-  `scripts/activate_release.py` refuses to activate without the record a
-  passing gate run writes for the same release, digest and project, and deletes
-  that record once the activation succeeds, so a rollback cannot make it valid
-  again. After a failure the record stays, so the command can be retried. A
-  link to a record is refused, but a copy is not detected: the record is a
-  plain file, not a signature. So it guards against a mistake, not against
-  someone who writes one by hand. Activate production releases through the
-  workflow.
+  `scripts/activate_release.py` refuses to activate without the record that a
+  passing gate run on the live database writes for the same release, digest and
+  project. Run by hand, the gate writes it only where `--predecessors-output`
+  says. Activate production releases through the workflow.
+- One record allows one activation. Before it sends anything, the activation
+  renames the record to a fresh name in the same folder
+  (`<name>.claimed-<random>`); if that fails, it activates nothing.
+  - After a success it deletes that file. If it can't, it says that the release
+    is activated and which file to delete, and exits with code 3. A failed
+    activation exits with code 1. In the activation workflow, code 3 fails the
+    "Activate signed release" step, but the job summary says "activated".
+  - After a failure or an unknown outcome it moves the file back, unless a newer
+    file has the old name. Then the file stays, and the message says where. If
+    the process is killed, the file stays under the claimed name: run the gate
+    again.
+  - A copy of a record is not detected. The record is a plain file, not a
+    signature: it guards against a mistake, not against someone who writes one.
+- In activate mode the gate first deletes the earlier records that its output
+  options name, or the default one if `--predecessors-output` names none. It
+  deletes only a whole record, and never writes over a file or through a link.
+  An output option given twice or without a value, or both outputs at one
+  place, is an error. In mirror mode `--p` no longer stands for
+  `--published-artifact`: write the option out.
 - The gate judges serving as its preview read it. In the workflow's activate
   job, the "Revalidate takeover preview with deterministic gate" step leaves
   that reading in the job's `RUNNER_TEMP`, and the activation step passes it to

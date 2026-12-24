@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from types import SimpleNamespace
 
 import pytest
@@ -154,16 +155,22 @@ def test_activation_without_a_gate_record_is_refused(activation, extra):
     [
         {"schema": "other"},
         {"release": "release-two"},
+        {"release": "release-one "},
         {"content_sha256": "b" * 64},
         {"project_ref": "otherprojectref00"},
         {"predecessors": None},
+        {"predecessors": {"0": _PREDECESSOR}},
+        {"predecessors": [{**_PREDECESSOR, "content_sha256": None}]},
     ],
 )
 def test_a_record_of_another_activation_is_refused(activation, tmp_path, changes):
-    record = _record(tmp_path / "record.json", **changes)
+    (tmp_path / "records").mkdir()
+    record = _record(tmp_path / "records" / "record.json", **changes)
     with pytest.raises(SystemExit, match="refusing to activate"):
         activation("--expected-predecessors", str(record))
     assert activation.calls == []
+    # A refused record goes back where it was.
+    assert os.listdir(tmp_path / "records") == ["record.json"]
 
 
 @pytest.mark.parametrize("outcome", ["activated", "failed", "dry_run"])
@@ -186,6 +193,7 @@ def test_a_record_is_spent_only_by_a_successful_activation(
         monkeypatch.setattr(
             activate_release, "preview_corpus_release_activation", lambda *_a, **_k: []
         )
+        monkeypatch.setattr(os, "rename", lambda *_a: pytest.fail("a dry run claims nothing"))
         activation(*argv, "--dry-run")
     else:
         activation(*argv)
@@ -210,7 +218,7 @@ def test_activation_refuses_a_linked_record(activation, tmp_path, link):
 
 
 @pytest.mark.parametrize(
-    ("text", "reason"), [("{", "cannot read"), ("[]", "for another activation")]
+    ("text", "reason"), [("{", "cannot read"), ("[]", "not a release gate record")]
 )
 def test_an_unreadable_record_is_refused(activation, tmp_path, text, reason):
     record = tmp_path / "record.json"
@@ -225,3 +233,142 @@ def test_a_dry_run_needs_no_record(activation, monkeypatch):
         activate_release, "preview_corpus_release_activation", lambda *_a, **_k: []
     )
     assert activation("--dry-run") == []
+
+
+def _transport(monkeypatch, during):
+    """Run ``during`` while the activation call is under way."""
+    calls = []
+
+    def call(_object, **_kwargs):
+        calls.append(sorted(os.listdir()))
+        return during() or {}
+
+    monkeypatch.setattr(activate_release, "activate_corpus_release", call)
+    return calls
+
+
+@pytest.fixture
+def records(tmp_path, monkeypatch):
+    folder = tmp_path / "records"
+    folder.mkdir()
+    monkeypatch.chdir(folder)
+    _record(folder / "record.json")
+    return folder
+
+
+_RECORD_ARGV = ("--expected-predecessors", "record.json")
+
+
+def test_two_interleaved_activations_share_no_record(activation, records, monkeypatch):
+    def second():
+        with pytest.raises(SystemExit, match="without the release gate's record"):
+            activation(*_RECORD_ARGV)
+
+    calls = _transport(monkeypatch, second)
+    activation(*_RECORD_ARGV)
+    assert len(calls) == 1
+    assert "record.json" not in calls[0]
+    assert os.listdir() == []
+
+
+def test_a_record_lost_to_another_activation_is_refused(activation, records, monkeypatch):
+    # The other activation claims the record between this one's look and claim.
+    rename = os.rename
+
+    def late(source, target):
+        rename(source, "taken")
+        rename(source, target)
+
+    monkeypatch.setattr(os, "rename", late)
+    with pytest.raises(SystemExit, match="refusing to activate: cannot claim"):
+        activation(*_RECORD_ARGV)
+    assert activation.calls == []
+
+
+def test_a_folder_that_allows_no_claim_refuses_the_activation(activation, records, monkeypatch):
+    def denied(*_args):
+        raise PermissionError("read-only folder")
+
+    monkeypatch.setattr(os, "rename", denied)
+    with pytest.raises(SystemExit, match="refusing to activate: cannot claim"):
+        activation(*_RECORD_ARGV)
+    assert activation.calls == []
+    assert os.listdir() == ["record.json"]
+
+
+def test_the_claimed_file_is_the_one_read(activation, records, monkeypatch):
+    rename = os.rename
+
+    def swapped(source, target):
+        (records / "record.json").unlink()
+        _record(records / "record.json", release="release-two")
+        rename(source, target)
+
+    monkeypatch.setattr(os, "rename", swapped)
+    with pytest.raises(SystemExit, match="for another activation: release"):
+        activation(*_RECORD_ARGV)
+    assert activation.calls == []
+
+
+def test_a_file_put_at_the_old_name_survives_a_success(activation, records, monkeypatch):
+    _transport(monkeypatch, lambda: (records / "record.json").write_text("unrelated") and None)
+    activation(*_RECORD_ARGV)
+    assert os.listdir() == ["record.json"]
+    assert (records / "record.json").read_text() == "unrelated"
+
+
+@pytest.mark.parametrize("error", [RuntimeError, KeyboardInterrupt])
+def test_a_failed_activation_gives_the_record_back(
+    activation, records, monkeypatch, capsys, error
+):
+    before = (records / "record.json").read_text()
+
+    def fail():
+        raise error("connection lost")
+
+    _transport(monkeypatch, fail)
+    with pytest.raises(error, match="connection lost"):
+        activation(*_RECORD_ARGV)
+    assert os.listdir() == ["record.json"]
+    assert (records / "record.json").read_text() == before
+    assert "is back at record.json" in capsys.readouterr().err
+    calls = _transport(monkeypatch, lambda: None)
+    activation(*_RECORD_ARGV)
+    assert len(calls) == 1
+
+
+def test_a_failed_activation_keeps_a_newer_record(activation, records, monkeypatch, capsys):
+    before = (records / "record.json").read_text()
+
+    def fail():
+        (records / "record.json").write_text("newer")
+        raise RuntimeError("connection lost")
+
+    _transport(monkeypatch, fail)
+    with pytest.raises(RuntimeError, match="connection lost"):
+        activation(*_RECORD_ARGV)
+    assert (records / "record.json").read_text() == "newer"
+    (claimed,) = set(os.listdir()) - {"record.json"}
+    assert (records / claimed).read_text() == before
+    assert f"stays at {claimed}" in capsys.readouterr().err
+
+
+def test_a_spent_record_that_cannot_be_deleted_is_not_a_failed_activation(
+    activation, records, tmp_path, monkeypatch, capsys
+):
+    def denied(*_args, **_kwargs):
+        raise PermissionError("read-only folder")
+
+    monkeypatch.setattr(os, "unlink", denied)
+    output = tmp_path / "result.json"
+    code = activate_release.main(
+        ["--release-object", str(tmp_path / "release-object.json"), *_RECORD_ARGV]
+        + ["--output", str(output)]
+    )
+    assert code == activate_release.EXIT_ACTIVATED_RECORD_LEFT == 3
+    # The workflow's summary reads "activated" from this file.
+    assert output.exists()
+    (claimed,) = os.listdir()
+    assert claimed != "record.json"
+    message = capsys.readouterr().err
+    assert "the release is activated" in message and f"delete {claimed}" in message
