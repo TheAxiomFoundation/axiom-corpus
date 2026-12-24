@@ -166,12 +166,13 @@ def fetch_ecfr_part_xml(title: int, part: str, as_of: str) -> str:
     return _fetch_ecfr_api_bytes(url, timeout=180).decode("utf-8")
 
 
+def _graphic_url(identifier: str) -> str:
+    """The Federal Register's public address of a picture that the eCFR prints."""
+    return f"https://img.federalregister.gov/{identifier}/{identifier}_original_size.png"
+
+
 def fetch_ecfr_graphic(identifier: str) -> bytes:
-    url = (
-        f"https://img.federalregister.gov/{identifier}/"
-        f"{identifier}_original_size.png"
-    )
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    req = urllib.request.Request(_graphic_url(identifier), headers={"User-Agent": USER_AGENT})
     with urllib.request.urlopen(req, timeout=60) as resp:
         return bytes(resp.read())
 
@@ -2067,6 +2068,30 @@ def _non_math_graphic_identifiers(root: ET.Element) -> tuple[str, ...]:
     return tuple(identifiers)
 
 
+def _image_address(image: ET.Element) -> str:
+    """Where a picture can be seen: its public address, or else what the source says."""
+    src = image.get("src") or ""
+    identifier = _graphic_identifier(src)
+    return _graphic_url(identifier) if identifier else src or "no address in the source"
+
+
+def _non_math_image_addresses(root: ET.Element) -> tuple[str, ...]:
+    """The addresses of the pictures in ``root`` outside MATH, each once, in order."""
+    in_math = {
+        image
+        for math in root.iter()
+        if _local_name(math.tag) == "MATH"
+        for image in math.iter()
+    }
+    return tuple(
+        dict.fromkeys(
+            _image_address(image)
+            for image in root.iter()
+            if _local_name(image.tag) == "IMG" and image not in in_math
+        )
+    )
+
+
 def _element_citation_path(
     title: int,
     elem: ET.Element,
@@ -2193,13 +2218,17 @@ def _section_body(
     graphic_transcriptions: Mapping[str, str] | None = None,
     *,
     appendix: bool = False,
+    mark_section_images: bool = False,
 ) -> str:
     """Render section and appendix blocks, keeping footnotes outside the body.
 
     Text directly in a container forms a run with its inline children. Other
     children end the run and render in place. In particular, a new block type
-    containing existing blocks must not swallow them. Only appendices mark
-    non-formula images.
+    containing existing blocks must not swallow them. An appendix marks its
+    non-formula images, which the run saves. A section drops them without a word,
+    unless ``mark_section_images`` is set: its marker then gives the picture's public
+    address, because the run doesn't save it. A picture inside a paragraph or table is
+    marked right after that block, as in an appendix.
     """
     blocks: list[tuple[str, str]] = []
     transcriptions = graphic_transcriptions or {}
@@ -2233,6 +2262,9 @@ def _section_body(
             elif appendix:
                 for identifier in _non_math_graphic_identifiers(child):
                     add(f"[Official source image: ecfr/graphics/{identifier}.png]")
+            elif mark_section_images:
+                for address in _non_math_image_addresses(child):
+                    add(f"[Official source image: {address}]")
 
         def render(child: ET.Element, tag: str) -> None:
             if tag in _SECTION_SKIPPED_TAGS:
@@ -2260,6 +2292,9 @@ def _section_body(
                 ):
                     blocks[start:] = [(formula_text(key), kind) for key in identifiers]
             elif tag == "IMG":
+                if mark_section_images and formulas is None and not appendix:
+                    add(f"[Official source image: {_image_address(child)}]")
+                    return
                 identifier = _graphic_identifier(child.get("src"))
                 if not identifier:
                     return
@@ -2733,6 +2768,7 @@ def _section_provision(
     subpart: str | None = None,
     graphic_transcriptions: Mapping[str, str] | None = None,
     evidence: _SectionEvidence | None = None,
+    mark_section_images: bool = False,
 ) -> ProvisionRecord | None:
     reading = _element_section_reading(elem, target.part, evidence)
     if reading is None:
@@ -2757,7 +2793,9 @@ def _section_provision(
         citation_path=citation_path,
         citation_label=f"{title} CFR {part}.{section}",
         heading=heading,
-        body=_section_body(elem, graphic_transcriptions),
+        body=_section_body(
+            elem, graphic_transcriptions, mark_section_images=mark_section_images
+        ),
         version=version,
         source_url=_ecfr_section_url(
             title,
@@ -2992,6 +3030,7 @@ def iter_ecfr_title_provisions(
     include_appendices: bool = False,
     appendix_numbering: _AppendixNumbering | None = None,
     section_evidence: Mapping[str, _SectionEvidence] | None = None,
+    mark_section_images: bool = False,
 ) -> Iterator[ProvisionRecord]:
     """Convert one title's eCFR XML into provision records in source order.
 
@@ -3005,6 +3044,9 @@ def iter_ecfr_title_provisions(
     numbering (_SectionEvidence). extract_ecfr passes the evidence the inventory read
     from the structure, so the XML pass confirms the same sections; without it each
     part element supplies its own.
+
+    ``mark_section_images`` leaves a marker with the public address where a section
+    prints a picture (see ``_section_body``). Without it the picture is gone.
     """
     root = ET.fromstring(xml_content)
     target_by_part = {target.part: target for target in targets}
@@ -3196,6 +3238,7 @@ def iter_ecfr_title_provisions(
                     level=1,
                     graphic_transcriptions=graphic_transcriptions,
                     evidence=evidence,
+                    mark_section_images=mark_section_images,
                 )
                 if record is None:
                     continue
@@ -3256,6 +3299,7 @@ def iter_ecfr_title_provisions(
                     subpart=child.get("N"),
                     graphic_transcriptions=graphic_transcriptions,
                     evidence=evidence,
+                    mark_section_images=mark_section_images,
                 )
                 if record is None:
                     continue
@@ -3286,6 +3330,7 @@ def extract_ecfr(
     graphic_transcriptions: Mapping[str, EcfrGraphicTranscription] | None = None,
     *,
     include_appendices: bool = False,
+    mark_section_images: bool = False,
 ) -> EcfrExtractReport:
     if only_sections and only_title is None:
         raise ValueError("eCFR section filtering requires only_title")
@@ -3416,6 +3461,8 @@ def extract_ecfr(
                     paths <= set(existing_records)
                     and not graphic_transcriptions
                     and not only_sections
+                    # The cached rows can come from a run without the markers.
+                    and not mark_section_images
                 ):
                     source_sha256_by_title[title] = source_sha256
                     continue
@@ -3496,6 +3543,7 @@ def extract_ecfr(
                     if source_xml is None
                     else None
                 ),
+                mark_section_images=mark_section_images,
             )
         ) + tuple(
             _EcfrTitleResult(title=title, error=error)
@@ -4036,10 +4084,7 @@ def _capture_ecfr_math_graphics(
         used_transcriptions[identifier] = transcription.text
         transcription_evidence[identifier] = {
             "sha256": digest,
-            "source_url": (
-                f"https://img.federalregister.gov/{identifier}/"
-                f"{identifier}_original_size.png"
-            ),
+            "source_url": _graphic_url(identifier),
             "text": transcription.text,
         }
 
@@ -4063,6 +4108,7 @@ def _extract_title_results(
     staged_xml_by_title: Mapping[int, Path] | None = None,
     replacement_xml_by_title: Mapping[int, bytes] | None = None,
     section_evidence_by_title: Mapping[int, Mapping[str, _SectionEvidence]] | None = None,
+    mark_section_images: bool = False,
 ) -> Iterator[_EcfrTitleResult]:
     max_workers = max(1, workers)
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -4084,6 +4130,7 @@ def _extract_title_results(
                 (staged_xml_by_title or {}).get(title),
                 (replacement_xml_by_title or {}).get(title),
                 (section_evidence_by_title or {}).get(title),
+                mark_section_images=mark_section_images,
             ): title
             for title, targets, _paths in pending_titles
         }
@@ -4229,6 +4276,8 @@ def _extract_one_title(
     staged_xml: Path | None = None,
     replacement_xml: bytes | None = None,
     section_evidence: Mapping[str, _SectionEvidence] | None = None,
+    *,
+    mark_section_images: bool = False,
 ) -> _EcfrTitleResult:
     source_relative_name = _ecfr_source_relative_name(title, only_part)
     source_path = store.source_path(
@@ -4277,6 +4326,7 @@ def _extract_one_title(
         include_appendices=include_appendices,
         appendix_numbering=appendix_numbering,
         section_evidence=section_evidence,
+        mark_section_images=mark_section_images,
     )
     replacement_bytes = (
         replacement_xml if replacement_xml is not None else xml_content.encode("utf-8")
