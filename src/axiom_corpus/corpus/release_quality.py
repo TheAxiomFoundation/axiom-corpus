@@ -594,129 +594,28 @@ def _citation_uniqueness_grandfathered(release: ReleaseManifest) -> bool:
     return expected is not None and selector_sha256(release) == expected
 
 
-# Frozen at 9f42147, plus the US selector that reached main before this gate.
-# A selector entering git after this gate ships must still pass it in CI.
-# Pin the selection, including layers and profile.
+_BILL_TEXT_FORMAT = "axiom-bills-diff-current-text"
+# The selectors of 2026-12-24 that select a bill comparison. Two scopes hold such
+# rows, found by searching the provisions of every federal statute scope that a
+# tracked selector selects: 2026-07-15-hr6644-current-law-r2026-07-18-dedup and
+# 2026-07-15-hr6644-current-law-r2026-07-19-expression-date. These are the
+# digests of every tracked selector with one of them. Later selectors get no pin.
 _HISTORICAL_STATUTE_SELECTORS = {
-    "69cf5d0eb4c8755d9f883fc40f541fb8c1dc3bc37f15ea5b18af8c855b3bf6fd",  # am-rulespec-2026-08-30
-    "723ab15d6396ec3a1f20bd96a945e9e6d919584e793cc6a9e5f7c104e65915f1",  # be-rulespec-2026-07-10
-    "b21ec3a8e70120541a80b9384e0d1e996eebcb4b1ff5f95cca56c9b6b24ce72c",  # be-rulespec-2026-08-23
-    "a4e40d4aa39fb2491e1920db1d88a8b8ec816d90c33a1361f803892bf16ad54b",  # be-rulespec-2026-08-29
-    "a01564c58dc87aae087a59fafaba787d1b45a29441a22af7364c4aad5d4abf48",  # be-rulespec-2026-11-03
-    "9e16dcfdf3ca5acb3235d419392cebabdc6da0edd100e75b7f5051747dc479fd",  # bo-rulespec-2026-07-23
-    "0aabe666da3351b8325629313a122909d8191001fd222dd6a203e2a3ee494541",  # bo-rulespec-2026-07-24-r2
-    "faa41653f6447b12776e021193152bae19b2d659b0452b09d8428341410d3a44",  # bo-rulespec-2026-07-24
-    "530a3c64a3c7b35703979d037e6128f6a616eb02a595d888fff8ca90f216c120",  # co-rulespec-2026-07-23
-    "30243f217800b967bdf964cbc89d3267d7e5777daabd9ff69ddb000c62a5a645",  # co-rulespec-2026-07-24
-    "95ab4f21767cfd7435a423e885ad87cc4ca4c39b2a08f981c01a210ca9c00f3b",  # de-rulespec-2026-07-16
-    "106612aa6075a23fae4aae7fc80c39920cb6e0ff95e38694baa6191f8f3905f5",  # de-rulespec-2026-07-21
-    "379332d080b513de848338be2495f29370d6280e487791228d12a4efc15687e0",  # de-rulespec-2026-09-08-kindergeld-2025-history
-    "76600c66ac8b9b6c5740ca8fb300a975b717879f6751a4f6d2e061ce84258940",  # de-rulespec-2026-09-08-kindergeld-civil
-    "3f3392ce27bf299c991ef6305017a0491f550552bbd3e5e9fdd859519dca6b68",  # de-rulespec-2026-09-08-kindergeld-context
-    "9d5fd12e8110bfa1cad19cf46645989941da3457e1c998c8db7e251440939404",  # de-rulespec-2026-09-08-kindergeld-frontier
-    "9aae8581d66731d1a72ae70784a59bd8b9503c3f4be901b1949321f35a3de95f",  # de-rulespec-2026-09-08-kindergeld-parentage
-    "a1555ce6f92447ad03509c75b789a4ecfd0ea96c4c0a8e79c5f77e5b3f97fb7a",  # de-rulespec-2026-09-09-kindergeld-adult-services
-    "064b0c353046849d896c4d36c56c63620ca54921ad5f6c00bcfc4aee7889ce78",  # de-rulespec-2026-09-09-kindergeld-allowance-context
-    "587957360fd67dc5177f60f423b3ac28a556a47680de69e052d416bbc1860bc0",  # de-rulespec-2026-09-09-kindergeld-bfh-decisions
-    "5d6b446eca6d292b3c24ba36d280e58ed1d4ec631a6f7094e70145ef213b3647",  # de-rulespec-2026-09-09-kindergeld-bgb-amendment
-    "f45b1dc24d2187706b6e0680819deabbe76182580dbcd4785f53dc6707f8b95f",  # de-rulespec-2026-09-09-kindergeld-bmf-context
-    "c09e67bd0c245bc5ab121f192cea129246c2cb129ec12ea945a6cc269482e62a",  # de-rulespec-2026-09-09-kindergeld-dakg
-    "713a7514188325379fd58218c828912402e60b26271f5a29702089684ad89aa7",  # de-rulespec-2026-09-09-kindergeld-estg32-paragraphs
-    "827056319929968ac40a34d43f24b18652e5d991c35226a1b6b42d97d2386409",  # de-rulespec-2026-09-09-kindergeld-eu-articles
-    "27a7a2058e3f56c57fa9c7e1a92bc08dc29d2b2c0a8e9e1cbba75f0549771074",  # de-rulespec-2026-09-09-kindergeld-marginal-employment
-    "fff38c38e07dce53e492e754a8812069641643b0e4ff3e47f03d5a54a0203721",  # de-rulespec-2026-09-09-kindergeld-swiss-coordination
-    "751e5c7e7aa9cb97dbe1f38b4dca183f3482fd6f24cdf3fcf97587aa6c341212",  # de-rulespec-2026-09-09-kindergeld-threshold
-    "57f442572d728f35d821b9f8e4a994a0410040baeeb43e29287cd9190a3e0996",  # de-rulespec-2026-09-09-kindergeld-treaty-texts
-    "ab820cd80aad283252b606ac7dc10e075bb286d69163666d2a63635077494732",  # de-rulespec-2026-09-10-kindergeld-eu-service-earlier
-    "2bba8f8afc9b6a179bac132a9721268515b696bba7a093befde58ad030142689",  # de-rulespec-2026-09-10-kindergeld-eu-service-predecessors
-    "5d048faacf21ec2df0934a56b9af629787810fd44cda37044258fb37d9d84f71",  # de-rulespec-2026-09-10-kindergeld-generations-service
-    "46b58c751d3defeffdaef986ddb39443e5de45d292881e76ad4c7b38c89ab0c2",  # de-rulespec-2026-09-10-kindergeld-maternity
-    "334b1e1edb7826341da11a4069f801e4dedab795734aae1607aa38e338dbbe9b",  # de-rulespec-2026-09-10-kindergeld-recipient-priority
-    "6f52b6c60dc8898e1c36de6e6dc3c2fa1cd4c012a87fe4fb4a9994e8b314c3ac",  # de-rulespec-2026-09-11-kindergeld-bgh-counterpart
-    "440bc1611dd3d2cde8e82fd3cee430180d216d7947d5d80c67bdedca6cf34c5b",  # de-rulespec-2026-09-11-kindergeld-bgh-form-predecessor
-    "dd95c1280fa612344b731ef72493b25c53b08c506d3d3499e697a6dfa7b89729",  # de-rulespec-2026-09-11-kindergeld-disability-definition
-    "a8f4521f60195362fa2aec2034a44aa4777775572a4a13bc906332090d4ba945",  # de-rulespec-2026-09-11-kindergeld-illness-precedents
-    "f8df4bb02786b5123b06adcbd7ab5b6e62299216f67493394a557fcd60301c74",  # de-rulespec-2026-09-14-kindergeld-dakg2025-evidence
-    "3b4f1f9fc163a1ab6e80d9e46f4a286ca406660c34e05339f4557d42454e0f05",  # de-rulespec-2026-09-14-kindergeld-dakg2025-sections
-    "309eb77793c927637b5f482036d47fb5267e3f47013b3f3fd371bd48a254adc8",  # de-rulespec-2026-09-14-kindergeld-eu-territory
-    "f06d72f9b19d4a76f8d7cfe7a8492272262d5eab3cd70ec97f0967588cd4408d",  # de-rulespec-2026-09-15-kindergeld-cross-border-priority
-    "dce4dbdd45da7d287888e7a438d417e9873187320f659dc8f58ea806c143c732",  # de-rulespec-2026-09-15-kindergeld-dakg2025-preface
-    "5a77c1280d36dad176a1d1be2c58995407e3106a51b1f9e829aac9425a1b5e73",  # de-rulespec-2026-09-15-kindergeld-eu-priority-references
-    "baf9752c319b3ee08becd2bd3e2f2156902b444007b578ba9d840903db85e34f",  # de-rulespec-2026-09-15-kindergeld-priority-followup
-    "2c343f69a4e7273d3170b16dfa32e5fda9deeade4a7342038fa8e561f099f0ce",  # dk-rulespec-2026-07-12
-    "0d9e3e02d05e0d36b45a16545ebe80b2f26f990ec1064a2d17a75831d4b6bb3d",  # dk-rulespec-2026-08-07
-    "ff4b159d7570d17bc714db49181678074156fec211aa4bb2180b97d8ca7f5ebb",  # dk-rulespec-2026-08-22
-    "bf00211838d253e081ba1c14361d6655fa930bc60c83153b93404a7d32ce28e5",  # ec-rulespec-2026-07-22
-    "aebf79c37248f0f9930bfe9500a19642abea35f43412b04b39b0b766a169d170",  # ec-rulespec-2026-07-24
-    "fdec86f5d0308e94f8f6de3575dd13bbff7262512b719b36aa8c7bf05ea47472",  # eg-rulespec-2026-07-24
-    "62bd0a668ef27276fc5af749c77e44b90bd1a9d7bd4eba4ff09280fde1155fc0",  # et-rulespec-2026-07-10
-    "8fc9705f65a158df1cd32a0b3c0b344e027a54430d82fd6fd842f15b2e575306",  # et-rulespec-2026-07-12
-    "4faee39976d0410fc981365b49fa5f062220cf8aaa5d293ed5eb2aaa45faec12",  # gh-rulespec-2026-07-10
-    "3c4e882818f338cc7a5c7e8fabf7f9eed468ff58f877425a5e3dd263fdbe9b3d",  # gh-rulespec-2026-07-12
-    "c64deae7cf1a870d907cbf2c02c04ff9c33e82d3bbc085eb72168cfefd3434b8",  # gh-rulespec-2026-07-21
-    "062e482445a64369c8199c59ff25bc86fce6ec18c6606d740ab0bbd2afe795e2",  # il-rulespec-2026-09-06
-    "ae0cac591f6be5d5e7f09b6b025d369e4d89b74ed2ca8ba46967ab11a60a4d55",  # il-rulespec-2026-09-29
-    "b67e1bf3d5acbde34e451e36c5f3e4717e2286a051547462ff42e4190ff8def4",  # mz-rulespec-2026-07-23
-    "f5d3c6704ca26ef63a39bd9415b99cdb81a3e0c80bee21e92999899f0ee88386",  # ng-rulespec-2026-07-10
-    "8e34235cc53971b0f4f1cb520d25433386e32e4e6fd40cdb2f5e791bfc8cef75",  # ng-rulespec-2026-07-22
-    "7e2a7a92e038bb0b1e5cef8d8e5e7830d8bfaceda71cc74ac561b4cab122eff2",  # nz-rulespec-2026-07-10
-    "12c5f596b0203d6c4b7350aad46ba63e89151cc89f9b3c69db1e366b47163e93",  # nz-rulespec-2026-07-18
-    "dee7557919863fc95fcbd93792fd1f246b9e7bd68cddb35681a71b603820699b",  # nz-rulespec-2026-07-19
-    "03558a39482d62c876c2189656f69346f2c5bb28b0d99298084f6c03b1783ce7",  # nz-rulespec-2026-07-20
-    "642ce790c1b38cf9224df8450e45340a02e7d5e00c28fcb12dc947f2afa08b43",  # nz-rulespec-2026-07-25
-    "e5a98adf1764b090422e43b569624b3a8ee406a124793641de1bd745306c10e8",  # nz-rulespec-2026-10-20
-    "314abe777b37aadbe0e8848c7ae059d357a1d00aeb9aed340f61fb6e2c166051",  # nz-rulespec-2026-10-23-amendment-markers
-    "603ef99be11c9f6670d0b357677269149df53cf8717c5ce04579b7664060e7be",  # nz-rulespec-2026-12-22-publisher-spans
-    "f8619c38de106c6d026fe1a5b805ea6c6d17c1909011fdb8f414771cab0766e7",  # nz-rulespec-2026-12-23-history-notes
-    "93b00b211a313a3e199aa018406c651c0795593526e0094aa5a8e464a288d105",  # pe-rulespec-2026-07-22
-    "2e26ec6702ab8dd63c7ab07399335582444f616886d2bdb4533815c1d734a462",  # pe-rulespec-2026-07-24
-    "1ea93595a8573a85fd459803e13dcc2e2b189f1db4a6951dcb614ee8d8219397",  # rw-rulespec-2026-07-16
-    "35dace0a224859f1a1829121f458f51a5738cfe24b6f56e2898264c9423c3cd3",  # tw-rulespec-2026-11-25
-    "90db91bbb3ef9c4b8b007914cb0a3a2699abcca039cc20647fca2dd6a8f48365",  # tz-rulespec-2026-07-16
-    "e5717d61219bcb0d14597a668eb2d5c869d09dae0bb0425d834e5664528572ba",  # tz-rulespec-2026-07-21
-    "ee0dea64bc886e88e8c267cd0c4fbd9d21489c6df811e8dfda587f9d0ac7429f",  # tz-znz-rulespec-2026-07-21
-    "8c06b83cbe077171b8c8568006c6f8352e41718c684054bd46ce5c8f35e2a1b1",  # ug-rulespec-2026-07-10
-    "51d38b3103b3479fb88f04de366049ed25d07b95db6c7a5ebdb7ca9b8127a04e",  # ug-rulespec-2026-07-12
-    "0c8b4bce9e8e85e4295580633c0c1e0e7456098abf30e6e744844c2ec2ea3687",  # ug-rulespec-2026-09-25
-    "87fa76ea66f5b0a808153b068a22a61f48d36649bf6225fb65dd8cd1acf315eb",  # uk-legislation-pilot
-    "cd1e1969a4072ef59db627f9925a67dcc98f3ef86c35865ceb0b860ac0b99d77",  # uk-rulespec-2026-07-12
-    "cfd3c6bf227dc70965b5cdf673dcbcafc48067f2be2bff988c194e5f95844ced",  # uk-rulespec-2026-07-14
-    "2dbe5137fb606c80f4cdf467d11dd71dd5447af8c883519d02fa75cba7a4c0b6",  # uk-rulespec-2026-07-22
-    "a2dea478dc922373e4f61ddb7db87fd7c507e7f4ead5c67f82484b3ae1ef1a7d",  # uk-rulespec-2026-07-24
-    "3bc41f2c1c215f851de0a70fb97c8b0d47126cf0c62ae00baa7c782dd6be4e9f",  # uk-rulespec-2026-07-26
-    "85d0f967654d0b0f80c1e11a2eebd23fafd4a184b8af57b10fecfc37f7f2c3e3",  # uk-rulespec-2026-08-02
-    "fd1d62b165b0d424ed8331756851f162dc2e6be61f3c8faee27c0821802eb983",  # uk-rulespec-2026-08-04
-    "2a9fe63b01bac2179a78088e40dca5c05ba676de714262fae0f2f44c6902ed43",  # uk-rulespec-2026-08-07
-    "3c859df5a746290b7d945e79b41cf7e2a1db1893d1d1b3d5dbfa8f84ce57cf5e",  # uk-rulespec-2026-08-08
-    "2f33cfee351b9e165b30e65e08dd77151ad7d1507ca606fa25a3b634c44f1ec9",  # uk-rulespec-2026-08-10
-    "827ed5d5a005734d5145583ffaa8fef5fbdd1fb85d874d2a274e4382f99c066d",  # uk-rulespec-2026-09-05
-    "1f1ded6be3d2d5243f0633bb3f211a35cf70c6e73f961891492aa70cf4f4f6bd",  # uk-rulespec-2026-09-06
-    "3b25db3ea0fe1ee6c2576f7776b86aeb2da45b473c950c0639288a70ae92c71f",  # uk-rulespec-2026-09-07
-    "e039bd5ea85bd45092cc3697ea2bf538dba150445535347196e3cd30b89511d7",  # uk-rulespec-2026-10-25-pe-child-definitions
-    "f4b4e4dd5ba944d6dfa573227ec695c663dcb02f7a207255aca40c9314a31272",  # uk-rulespec-2026-11-02-uc-retirement-pension-income
-    "07a9db1e82a07a24e26bc27829309b6cfc9fb91b1892744f96831e528a719525",  # uk-rulespec-2026-12-08-trading-allowance-fuel-duty
-    "8b9b42df1601112a5a7bbf30811133d0eb62032470bd973d18048c1c8e0f0b44",  # us-2026-07-24-1401-coordination-repair
-    "4df520d864c8c380264a352b6b3b810d8d940155b1eeed6cb202528b4ebdd191",  # us-2026-07-27-usc-63-repair-165
-    "ee3604924ed794b4f21293ec462ef3631e88af0d855ffe628b54ea44efc13113",  # us-2026-07-27-usc-amt-ftc-sections
-    "ce350c84459eb104a4b3f9241da149231eb4fc9d30511bd0dcd831bdba08be63",  # us-ca-2026-07-28-calfresh-bbce-authority
-    "6c98bfd3939049d1231112f1ea91c0825cd1ef4d43d19bf31eadfce2a049507a",  # us-rulespec-2026-07-13
-    "9c7654f832aa4ee584b3c1f6b1a8a89b87e7a441a2d8ebc3e2d61e4881e12bcf",  # us-rulespec-2026-07-16
     "a4fe7b185967413eb5fd947638aee40a1bd87a4baa91e2fdd298129c2eddddb8",  # us-rulespec-2026-07-17-pit-recovery
-    "f0b56dc5945b32c324391f027e5f3a4e42f0a626710536002715277a86c97ed7",  # us-rulespec-2026-07-17
     "8e3919eacc86fe4c092f6a1a5d1c5d35cacd3bac461337590a63372c2e789311",  # us-rulespec-2026-07-18
-    "6b18a3e3842b5cfa0736fc0352fada4d07d2417912383e0847b84a1e121552d6",  # us-rulespec-2026-07-19-dedup
     "79c091b4501eecb2996936ba51c87955f89460d9e3690b0fde88c30742547e9d",  # us-rulespec-2026-07-19
+    "6b18a3e3842b5cfa0736fc0352fada4d07d2417912383e0847b84a1e121552d6",  # us-rulespec-2026-07-19-dedup
     "b8f41849f54c056c7072f2ac929b76e41b93889a7efda1e45d542d8e2322fb0c",  # us-rulespec-2026-07-21-az-140es-current
     "8c169ebfa546c6aa83e49a1f4ce1146f4983a5f28dd2e9e4c48f185ebe7c6ba7",  # us-rulespec-2026-07-21-ga-pit-current
     "f30c103c78522345e16c5c187d28eac77f68e74582b5ed56ec4acf158927a898",  # us-rulespec-2026-07-21-ks-k40es-current
     "2c029e37a1057128d23ea79d96c8598c21a4693fc2817b5ffa0941628a2653d1",  # us-rulespec-2026-07-21-mi-pit-current
     "ada56e6bc50d5c96714a80b7f4bdab0bc68c5cfda2505709490f8a1271c195c5",  # us-rulespec-2026-07-21-oh-hb96-current
     "c164a21c26efbe833502df407794775bdfee357a1b621617801490aeea57efa0",  # us-rulespec-2026-07-21-pa-pit-current
-    "18211b6f6b23fb698994abfa2726d7e483ba97c9315814bb87788996b891441e",  # us-rulespec-2026-07-22-current-la-status-fix
     "2edc30670f498a7f56b74024023c032f0e834643d6483bbd48fb11830f946d67",  # us-rulespec-2026-07-22-current
+    "18211b6f6b23fb698994abfa2726d7e483ba97c9315814bb87788996b891441e",  # us-rulespec-2026-07-22-current-la-status-fix
     "0f7cf5d64b70e31717b4314fc2eaf337f8a75191a32e7e1df90206f3f722b57e",  # us-rulespec-2026-07-22-hi-capital-gain-current
-    "9a2ee8b142c4ab19b66386536971425ac72e59f4a46d168914dafb5918246d25",  # us-rulespec-2026-07-24-cms-435-correction-immutable-scopes
     "4303778fbe9434951e5943336728eba5dd5aa09250a76ebdea4f54963eab6e05",  # us-rulespec-2026-07-24-cms-435-correction
+    "9a2ee8b142c4ab19b66386536971425ac72e59f4a46d168914dafb5918246d25",  # us-rulespec-2026-07-24-cms-435-correction-immutable-scopes
     "0faa8c72b41c3824a5b6ff89247f1dcb4a8e3bf6bd7366d1f3274c6fa17286cf",  # us-rulespec-2026-07-24-sc-act110-current
     "ff442cae483bca2fe0d94ec0724c02b5157fae0cb2339ebf955d4df1fdf4a3d9",  # us-rulespec-2026-07-24-snap-cms-pit-union
     "7ea1b61e956bb2e4ee8ac286fe7f534786f8b524dab3f5888a6c5180205853b2",  # us-rulespec-2026-07-31-idaho-statutes-current
@@ -762,17 +661,8 @@ _HISTORICAL_STATUTE_SELECTORS = {
     "490a3fcbc5341191e45cd31ac6086891d9357e3ebdcf907ec5fd5b284123d318",  # us-rulespec-2026-12-23-trust-income-tax-sections
     "ccb387af83192732ae443d3cdf14be0a86e9f4ddf940d6e3d8378d5937335942",  # us-rulespec-2026-12-24-trust-income-tax-sources
     "a6cf4246cd1e68353edaa8e72bcbf077f38e891f3f49fb0681ffdac46483a168",  # us-rulespec-2026-12-25-student-loans
-    "9b2cf7eacecaab041a55d0dbd31c528ac5ae94c9d6c98136d4073ddd9334f4ad",  # us-rulespec-foundation-2026-07-15
-    "ddcc5a1ed01e5272cf61b934a4a3172f28cd6d82ee306e48edb2d7b9e0b36065",  # us-rulespec-foundation-v2-2026-07-15
-    "e611ad5be69a3247ea546d1b66f815492f0f83e58f820f1d4af64baf5f716fc7",  # us-rulespec-foundation-v3-2026-07-15
-    "a2ad8ffb1bee801aa8c157fbff64de3f068cad459f65bef8d0edee7983394bc5",  # us-rulespec-foundation-v4-2026-07-15
-    "7d1f76b08431bad493822d6264480755f0768a3de67570a716df914595cf7317",  # us-rulespec-foundation-v5-2026-07-15
-    "7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c",  # us-rulespec-ny-snap-2026-07-17
+    "767351deccf2503ca72bf74ff43677dad4e6e7b5519182120f0070e0fd5ac749",  # us-rulespec-2026-12-25-table-numbers
     "1d2cae04d8b83694e13756fe3302cda386272013b72818342dc0ccfb826a744a",  # us-rulespec-snap-2026-07-21
-    "98981e1542c7b8c069dc98858a818c6c26f86ea29a2177ee0ef9d9a73799bbd1",  # vn-rulespec-2026-07-24-r2
-    "8f0184addf2f4a7c7b2139a89f94a6de6aebaf9d055661b21f7fea08a5ae1d28",  # vn-rulespec-2026-07-24
-    "f41975050e618d08248c0faa149fa2549d3a8496db23e5c4e40de67b67cee4fb",  # zm-rulespec-2026-07-10
-    "d7acbb7ae0df24635beaaa239a611e4cc9e960a252cf053f3ef52feb8f60096e",  # zm-rulespec-2026-07-12
 }
 
 
@@ -803,11 +693,46 @@ def _scope_citations(
             paths.append(record.citation_path)
             if keep_parents:
                 entries.append((record.citation_path, record.parent_citation_path))
-            if record.source_format == "axiom-bills-diff-current-text":
+            if record.source_format == _BILL_TEXT_FORMAT:
                 bill_text = True
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError):
         return None
     return _ScopeCitations(paths, scope_parent_paths(entries) if keep_parents else None, bill_text)
+
+
+def _report_bill_text(scope: ReleaseScope, path: Path, collector: _IssueCollector) -> None:
+    collector.add(
+        "error",
+        "bill_comparison_text",
+        f"Replace {_BILL_TEXT_FORMAT} with official statute text",
+        scope=scope,
+        path=path,
+    )
+
+
+def _check_remote_statute_source(
+    store: CorpusArtifactStore, scope: ReleaseScope, collector: _IssueCollector
+) -> None:
+    """Search a statute scope that R2 holds whole for bill comparison text.
+
+    Such a scope skips the deep checks when any of its three local files is
+    absent. Its provisions are read here if they are present. If they are
+    absent, only a federal scope is refused.
+    """
+    path = store.provisions_path(*scope.key)
+    if not path.is_file() and scope.jurisdiction != "us":
+        return
+    found = _scope_citations(store, scope, keep_parents=False) if path.is_file() else None
+    if found is None or not found.paths:
+        collector.add(
+            "error",
+            "statute_source_unverified",
+            "Readable local provisions are required to exclude bill comparison text",
+            scope=scope,
+            path=path,
+        )
+    elif found.bill_text:
+        _report_bill_text(scope, path, collector)
 
 
 def _check_release_citation_uniqueness(
@@ -843,13 +768,8 @@ def _check_release_citation_uniqueness(
     historical = _bill_text_grandfathered(release)
     for scope in release.scopes:
         if _scope_has_remote_artifacts(scope, artifact_rows):
-            if scope.pair == ("us", "statute") and not historical:
-                collector.add(
-                    "error",
-                    "statute_source_unverified",
-                    "Local provisions are required to exclude bill comparison text",
-                    scope=scope,
-                )
+            if scope.document_class == "statute" and not historical:
+                _check_remote_statute_source(store, scope, collector)
             if require_unique:
                 collector.add(
                     "error",
@@ -871,13 +791,7 @@ def _check_release_citation_uniqueness(
         if scope_citations is None:
             continue
         if scope.document_class == "statute" and scope_citations.bill_text and not historical:
-            collector.add(
-                "error",
-                "bill_comparison_text",
-                "Replace axiom-bills-diff-current-text with official statute text",
-                scope=scope,
-                path=path,
-            )
+            _report_bill_text(scope, path, collector)
         if layered_parents is not None and keep_parents:
             assert scope_citations.parents is not None
             layered_parents.record(scope, scope_citations.parents)
