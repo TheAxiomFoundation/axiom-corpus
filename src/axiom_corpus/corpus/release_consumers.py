@@ -241,6 +241,12 @@ def compare_for_consumer(
     touched = set[str]().union(*(_documents(scope, corpus_root) for scope in changed))
     old, new = (encoder.reader(side, scopes) for side, scopes in sides.items())
 
+    # axiom-encode also has rules for a whole kind of document, such as its size. One citation of
+    # each kind is enough to meet them, even if no citation is in a changed document.
+    for example in {_pair(path): path for quotes in cited.values() for path in quotes}.values():
+        if tuple(_pair(example).split("/")) in {scope.pair for scope in sides["new"]}:
+            new(example)
+
     waived = waived_modules(consumer_root)
     findings: list[Finding] = []
     compared = 0

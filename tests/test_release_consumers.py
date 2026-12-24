@@ -127,7 +127,7 @@ def test_only_citations_in_changed_documents_are_read(case: Case, encoder: Whole
     case.release("us-new", ("new", OLD), ("kept", {"us/statute/7/1": "Kept."}))
     case.module(["us/statute/1/1", "us/statute/7/1", "us/regulation/7/1"])
     assert case.compare(encoder).compared == 1
-    assert set(encoder.asked) == {"us/statute/1/1"}
+    assert "us/regulation/7/1" not in encoder.asked
 
 
 def test_what_the_pin_fails_already_is_counted_not_judged(case: Case, encoder: WholeRows) -> None:
@@ -224,11 +224,13 @@ def test_the_pin_is_read_from_the_checkout(case: Case) -> None:
         pinned_release(case.consumer)
 
 
+@pytest.mark.parametrize("broken", ["manifests/releases/us-new.json", str(RECORDS_PATH)])
 def test_the_script_says_when_it_cannot_compare(
-    case: Case, capsys: pytest.CaptureFixture[str]
+    case: Case, capsys: pytest.CaptureFixture[str], broken: str
 ) -> None:
     arguments = ["--release", "us-new", "--consumer-root", str(case.consumer)]
-    (case.repo / "manifests/releases/us-new.json").write_text("{", encoding="utf-8")
+    case.release("us-new", ("new", OLD))
+    (case.repo / broken).write_text("{", encoding="utf-8")
     assert main([*arguments, "--repo-root", str(case.repo)]) == 2
     assert "error:" in capsys.readouterr().err
 

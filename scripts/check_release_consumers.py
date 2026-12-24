@@ -22,6 +22,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
+import yaml
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 
@@ -78,7 +79,7 @@ class AxiomEncode:
 
     def prints(self, text: str, excerpt: str) -> bool:
         return bool(
-            self._validator._source_contains_proof_evidence(source_text=text, evidence_text=excerpt)
+            self._validator.source_contains_proof_evidence(source_text=text, evidence_text=excerpt)
         )
 
     def reader(self, name: str, scopes: tuple[ReleaseScope, ...]) -> Reader:
@@ -256,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
                 encoder,
                 records=recorded_changes(root / RECORDS_PATH, args.release),
             )
-    except (ValueError, OSError) as error:
+    except (ValueError, OSError, yaml.YAMLError) as error:
         print(f"error: {type(error).__name__}: {error}", file=sys.stderr)
         return 2
     print(render_report(report))

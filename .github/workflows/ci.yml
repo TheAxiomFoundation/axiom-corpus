@@ -437,11 +437,14 @@ jobs:
     # manifests/release-consumer-changes.yaml names it (docs/release-gate-policy.md).
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v6.0.2
         with:
           # The merge commit and its first parent, the base branch.
           fetch-depth: 2
+          persist-credentials: false
       - name: Find the new rulespec-us releases
         id: find
         run: |
@@ -524,6 +527,7 @@ jobs:
           python -c 'import axiom_encode.harness.proof_validator'
           pytest -v tests/test_release_consumers_encoder.py
         env:
+          AXIOM_CORPUS_PARTIAL_TESTS: "1"
           PYTHONPATH: ${{ github.workspace }}/_consumer/axiom-encode/src:${{ github.workspace }}/_consumer/axiom-oracles
       - name: Compare each new release with the pinned one
         if: steps.find.outputs.names != ''

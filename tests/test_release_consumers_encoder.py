@@ -92,6 +92,57 @@ def test_a_state_section_without_text_is_read_from_its_paragraphs(
     assert breaks(case, encoder) == [(cited, LOST_EXCERPT, "")]
 
 
+@pytest.mark.parametrize(
+    ("added", "problem"),
+    [
+        ({SECTION: "Other."}, "AmbiguousCorpusSourceError"),
+        ({f"{SECTION}/a": "(a) Other."}, ""),
+    ],
+    ids=["the same path again", "a row for the paragraph"],
+)
+def test_a_scope_that_is_only_added_can_break(
+    case: Case, encoder: AxiomEncode, added: dict[str, str], problem: str
+) -> None:
+    kept = ("old", {SECTION: "(a) The limit is $100.\n\n(b) It ends in 2028."})
+    case.release("us-old", kept)
+    case.release("us-new", kept, ("added", added))
+    cited = SECTION if problem else f"{SECTION}/a"
+    case.module(cited, "limit is $100")
+    kind = UNRESOLVED if problem else LOST_EXCERPT
+    assert breaks(case, encoder) == [(cited, kind, problem)]
+
+
+def test_a_quote_from_the_source_history_counts(case: Case, encoder: AxiomEncode) -> None:
+    history = {"source_history": ["Pub. L. 1-1 ends it in 2028."]}
+    row = {"body": OLD[SECTION], "metadata": history}
+    case.release("us-old", ("old", {SECTION: row}))
+    case.release("us-new", ("new", {SECTION: OLD[SECTION]}))
+    case.module(SECTION, "ends it in 2028")
+    assert breaks(case, encoder) == [(SECTION, LOST_EXCERPT, "")]
+
+
+def test_a_malformed_citation_and_row_are_counted(case: Case, encoder: AxiomEncode) -> None:
+    rows = {SECTION: OLD[SECTION], "us/statute/1/2": {"body": "Other.", "source_path": None}}
+    case.release("us-old", ("old", rows))
+    case.release("us-new", ("new", OLD))
+    case.module([f"{SECTION}/../2", "us/statute/1/2"])
+    report = case.compare(encoder)
+    assert (report.breaking, report.unresolved_before) == ((), {"us/statute": 2})
+
+
+def test_a_kind_that_the_encoder_cannot_read_stops_the_comparison(
+    case: Case, encoder: AxiomEncode, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The new scope is too large for the encoder, and no module cites a document in it."""
+    import axiom_encode.corpus_resolver as resolver  # type: ignore[import-not-found]
+
+    case.release("us-new", ("old", OLD), ("large", {"us/statute/99/1": "x" * 5000}))
+    case.module(SECTION)
+    monkeypatch.setattr(resolver, "MAX_CORPUS_PROVISION_BYTES", 4000)
+    with pytest.raises(ValueError, match="safety limit"):
+        case.compare(encoder)
+
+
 def test_a_paragraph_without_a_row_is_cut_out_of_its_section(
     case: Case, encoder: AxiomEncode
 ) -> None:
