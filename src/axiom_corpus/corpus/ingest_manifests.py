@@ -175,10 +175,13 @@ _PLACEHOLDER = re.compile(
 )
 
 
-# A web address, up to a character that ends it or may start something new, such
-# as the colon in https://x.gov/doc:/home/jane. If unsure, end it: refusing is safer.
+# A web address, up to a character that ends it or starts a new entry, such as the
+# last colon in https://x.gov/doc:/home/jane. In https://x.gov/C:/Users/jane, a
+# slash stands before the drive, so it still belongs to the address.
 _WEB_ADDRESS = re.compile(
-    r"""https?://(?=[^/])(?:\\?&(?=[\w.-]+=)|:(?![\\/]|[a-z]:[\\/])|[^\s'"`<>|;,\\:&])+""", re.I
+    r"""https?://(?=[^/])(?:\\?&(?=[\w.-]+=)|(?<=/)[a-z]:(?=/Users/)"""
+    r"""|:(?![\\/]|[a-z]:[\\/])|[^\s'"`<>|;,\\:&])+""",
+    re.I,
 )
 # A home folder that names someone, in any case, with a drive or without. Letters
 # after one dash are options, as in -xzf/home/jane, unless one comes back, as

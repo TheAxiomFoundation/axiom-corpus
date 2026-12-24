@@ -394,7 +394,7 @@ def test_windows_paths(drive: str, sep: str, root: str, prefix: str) -> None:
     profile = sep.join([drive, root, "jane", "cache"])
     for path in (profile, r"\\host\share\folder"):
         assert manifest_local_paths(prefix + path) == [("", path)]
-    clean = "extract data/Users/jane/cache https://agency.gov/C:/tmp/jane"
+    clean = "extract data/Users/jane/cache https://agency.gov/C:/Users/jane"
     assert manifest_local_paths(clean) == []
 
 
@@ -418,14 +418,17 @@ def test_windows_paths(drive: str, sep: str, root: str, prefix: str) -> None:
         # Drives: either case, doubled backslashes, forward slashes.
         ("see 'the c:\\\\Users\\\\jane\\\\a.pdf'", "c:\\\\Users\\\\jane"),
         ("tool '-id:/users/jane/a' or", "/users/jane"),
-        # A web address ends here, or may.
+        # A new entry after a web address.
         ("PYTHONPATH=https://x.gov/d?a=1:/home/jane/lib", "/home/jane"),
         ("PYTHONPATH=https://x.gov/d:C:\\Users\\jane", "C:\\Users\\jane"),
         ("see 'https://x.gov/d /home/jane/a'", "/home/jane"),
         ("see 'https://x.gov/d,/home/jane/a'", "/home/jane"),
         ("see 'https://x.gov/d&/home/jane/a'", "/home/jane"),
         ("see 'http:///home/jane/a'", "///home/jane"),
-        ("see https://agency.gov/C:/Users/jane", "/Users/jane"),
+        ("PYTHONPATH='https://x.gov/d;C:\\Users\\jane'", "C:\\Users\\jane"),
+        ("PYTHONPATH=https://x.gov/d:C:/Users/jane", "/Users/jane"),
+        ("PYTHONPATH=https://x.gov/a:/home/jane", "/home/jane"),
+        ("PYTHONPATH=https://x.gov/lib:/Users/jane", "/Users/jane"),
     ],
 )
 def test_a_home_folder_is_found_anywhere(text: str, home: str) -> None:
@@ -445,6 +448,7 @@ def test_a_web_address_ends_before_a_new_home_folder(end: str) -> None:
     [
         "curl 'HTTPS://x.gov:443/home/jane/a?b=/home/jane&c=/Users/jane#/home/jane'",
         r"curl https://x.gov/d?a=b\&path=/home/jane",
+        "see 'https://x.gov/C:/Users/jane or https://x.gov/a/c:/users/jane/a'",
         "PYTHONPATH='src:https://home/jane/lib:s3://bucket/home/jane' extract",
         "see '-- /home/<user>/a' '-- C:\\Users\\<name>\\a' /opt/home/jane data/home/jane",
         "extract <scratch>/home/jane -odata/home/jane ${BASE}/home/jane a-b/home/jane c-/home/jane d//home/jane",
