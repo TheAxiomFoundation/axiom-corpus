@@ -12,8 +12,9 @@ takes both.
 A row gets ``effective_date`` only when the section's own notes print the day on which the newest
 listed amendment of its text took effect. ``effective_date_note`` quotes both notes, and says first
 what the day covers when the rule itself is older. A row without a printed day gets no date field.
-The table below was read by hand from the notes of one file. ``NOTES_SHA256`` fixes the
-text of the amendments note and the effective date notes: a file with others stops the build. The script neither signs nor locks nor uploads its output.
+The table below was read by hand from the notes of one file. ``NOTES_SHA256`` fixes the text of the
+amendments note and the effective date notes: a file with others stops the build. The script neither
+signs nor locks nor uploads its output.
 """
 
 from __future__ import annotations

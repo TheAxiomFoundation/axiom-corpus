@@ -66,10 +66,9 @@ hand. It fixes the text of these notes by digest, so a file with other notes sto
 
 - **(A), (F), (G), (J) and (a)(3)(B)**: the day covers a part of the rule, and the rule is older. The note
   says so first. In (F) and (a)(3)(B) only a cross-reference to the Food Stamp Act changed, in (F) in clause
-  (ii). In (A) the 1998 law struck the food stamp program's own clause and put both programs
-  under one text; the notes don't print the period of the old clause. In (G) it extended the exception to
-  both programs. In (J) it is the day on
-  which a condition of residence went.
+  (ii). In (A) the 1998 law struck the food stamp program's own clause and put both programs under one
+  text; the notes don't print the period of the old clause. In (G) it extended the exception to both
+  programs. In (J) it is the day on which a condition of residence went.
 - **(C), (D), (E), (H)**: the notes say that the amendments of 1997 are effective as if included in the act
   of August 22, 1996. They print no calendar day for the text.
 - **(M) and (N)**: the notes name the laws, of September 30, 2008 and March 9, 2024, and print no effective
