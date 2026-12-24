@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-nv",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-nv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "e831b199c7452484227db3a5795d1c814df4a13c5421a2ed6af323b8b48d4f32", "size": 354},
+    {"path": "data/corpus/inventory/us-nv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "83fcac30f585900e139ae1075268d984d692aec1115d13172daf1f4c22697805", "size": 137407},
+    {"path": "data/corpus/provisions/us-nv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "5e95692deebacd2c2098fad2fd18c1e64c32315e288123f5da65c565b289138b", "size": 295009},
+    {"path": "data/corpus/sources/us-nv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/nv-snap-et-state-plan-ffy2026.pdf", "sha256": "6135cf70ef307a4dd2829aff6e6957d40a10605a4c0fb224316670d9dae96ed4", "size": 1052299}
+  ]
+}
