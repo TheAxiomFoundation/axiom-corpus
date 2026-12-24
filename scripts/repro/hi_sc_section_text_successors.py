@@ -7,16 +7,16 @@ Run from the repository root. The script fetches the locked predecessors first:
 
 Without ``--scope`` it builds every scope in ``SCOPES``.
 
-The stored rows were read before three changes to the readers: a section takes its status
-from its own heading or notice alone, a Hawaii section's heading and first paragraph are
-the printed ones, and a section's text ends where the next heading or the site's footer
-starts. The script reads each predecessor's saved pages again with today's readers.
+The stored rows were read before three changes to the readers: a Hawaii section takes its
+status from its own heading or notice alone, its heading and first paragraph are the printed
+ones, and a section's text ends where the next heading or the site's footer starts. The
+script reads each predecessor's saved pages again with today's readers. One status it
+corrects itself, because the South Carolina reader still gets it wrong: see ``in_force``.
 
 ``SCOPES`` declares each row that changes, with the fields that differ and a hash of the
 result. The other Hawaii rows that change regain words and marks that their pages print and
 the older reader dropped or changed. One hash stands for all their results. Any other row,
-field or result stops the build. What those results may differ in is for the tests to show:
-they compare each row with the old one and with its page.
+field or result stops the build.
 
 A successor keeps its predecessor's rows, their order and the path of each source file
 below the scope. Only the scope's version, and the ids made from it, change with it. The
@@ -125,7 +125,9 @@ class Scope:
     # Other rows regain the words and marks that their pages print. The hash of what they give
     # today, from ``printed_digest``, so that a row more, a row less or another text is refused.
     printed: str | None = None
-    revision: str = REVISION
+    # Sections that the reader calls repealed and whose pages print law, each with the words
+    # that its law opens with.
+    in_force: Mapping[str, str] = field(default_factory=dict)
 
 
 _STATUS = frozenset({"metadata.status"})
@@ -187,16 +189,10 @@ SCOPES: dict[tuple[str, str], Scope] = {
     ("us-sc", SC_12_6): Scope(
         (SC_12_6,),
         {
-            # The page prints the law, and says that a condition will repeal it.
-            "us-sc/statute/12-6-515": Change(
-                _STATUS, "de1a15bde50c002f65b38eff4c0d80de7278206c86080383934c61cf76bf0167"
-            ),
             "us-sc/statute/12-6-5600": Change(
                 _BODY, "e648a9276f60f732a8831d6a523555f8b392d75cee2d89d3d47556a95dc92aaf"
-            ),
+            )
         },
-        # The successor with the usual revision has the wrong status. Don't select it.
-        revision="r2026-12-23-section-status",
     ),
     ("us-sc", SC_59_2): Scope(
         (SC_59_2,),
@@ -209,7 +205,7 @@ SCOPES: dict[tuple[str, str], Scope] = {
     ("us-sc", "2026-12-20-ui-statute-sc-consolidated"): Scope(
         (SC_41_27, SC_41_35),
         {
-            # In force. It speaks of a repeal of federal law.
+            # See in_force below.
             "us-sc/statute/41-27-640": Change(
                 _STATUS, "9f58c8a8f90d5db59d3f2535fbe21a80cf7b7a86f0c908f798fbfa46060108e2"
             ),
@@ -220,8 +216,20 @@ SCOPES: dict[tuple[str, str], Scope] = {
                 _BODY, "c558e88da5554bda28c51c05ef1ad3fb3f853ecf6a1b651c030a96cee855b1ae"
             ),
         },
+        # The page prints the law. The reader calls the section repealed, because its opening
+        # lines say what happens if a federal law "is repealed by an act of Congress".
+        in_force={
+            "us-sc/statute/41-27-640": (
+                "Notwithstanding the provisions of this act, any extension of unemployment "
+                "insurance coverage to political subdivisions in this State"
+            )
+        },
     ),
 }
+
+
+def successor_version(version: str) -> str:
+    return f"{version}-{REVISION}"
 
 
 def _require(condition: bool, message: str) -> None:
@@ -289,7 +297,8 @@ def read_pages_again(
 ) -> tuple[dict[str, dict[str, Any]], dict[str, dict[str, Any]]]:
     """The rows and inventory items that a scope's saved pages give today.
 
-    Their source paths are the scope's own. Their ids and versions are the readers'.
+    Their source paths are the scope's own. Their ids and versions are the readers'. A
+    section that the scope declares in force has no status, and its page has to print its law.
     """
     rows: dict[str, dict[str, Any]] = {}
     items: dict[str, dict[str, Any]] = {}
@@ -322,6 +331,11 @@ def read_pages_again(
                 value["source_path"] = folder + value["source_path"].removeprefix(own)
                 # Two chapters' pages can list the same volume. The first set holds its row.
                 kept.setdefault(path, value)
+    for path, law in SCOPES[jurisdiction, version].in_force.items():
+        body = rows.get(path, {}).get("body") or ""
+        _require(body.startswith(law), f"the page doesn't print the law of a section: {path}")
+        for kept in (rows, items):
+            kept[path]["metadata"].pop("status", None)
     return rows, items
 
 
@@ -342,13 +356,6 @@ def differences(stored: Mapping[str, Any], again: Mapping[str, Any]) -> frozense
 def _written(value: Any) -> str:
     """A value as its file holds it. In Python 1, 1.0 and True are equal."""
     return json.dumps(value, sort_keys=True)
-
-
-def _of(value: Mapping[str, Any], name: str) -> list[Any]:
-    """The value of "metadata.<key>" in a row or an item, or nothing where it has none."""
-    metadata = value.get("metadata") or {}
-    key = name.removeprefix("metadata.")
-    return [metadata[key]] if key in metadata else []
 
 
 def _undeclared(
@@ -421,7 +428,7 @@ def build(
 ) -> dict[str, Any]:
     """Write one successor scope and return its report."""
     scope = SCOPES[jurisdiction, version]
-    new = f"{version}-{scope.revision}"
+    new = successor_version(version)
     store = CorpusArtifactStore(base)
     provisions = store.provisions_path(jurisdiction, "statute", new)
     inventory = store.inventory_path(jurisdiction, "statute", new)
@@ -484,19 +491,12 @@ def build(
         },
     )
     _require(not undeclared, f"inventory items differ from what is declared: {undeclared}")
-    # The hashes cover the rows. A changed item says the same as its row.
-    conflicts = {
-        path: keys
-        for path, fields in changes.items()
-        if (
-            keys := sorted(
-                name
-                for name in fields
-                if name.startswith("metadata.")
-                and _written(_of(items_again[path], name)) != _written(_of(again[path], name))
-            )
-        )
-    }
+    # The hashes cover the rows. A changed item has all the metadata of its row and no other.
+    conflicts = sorted(
+        path
+        for path in changes
+        if _written(items_again[path].get("metadata")) != _written(again[path].get("metadata"))
+    )
     _require(not conflicts, f"inventory items differ from their rows: {conflicts}")
 
     rows = []

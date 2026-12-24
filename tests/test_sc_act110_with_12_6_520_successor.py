@@ -53,16 +53,13 @@ BODY_SHA256 = "74a4b7ac7883d9b0972cfa27dad8918271efe30c7b9ce61c235fe9133381328c"
 CHAPTER_HTML_SHA256 = "ae31dbc10579d61076ca1b6a48a5a240eab85547ad42df8642e99affbf31909d"
 # Both committed scopes were read before the reader stopped at the site's footer, so
 # the text of 12-6-5600, the page's last section, ends with it. A rebuild differs
-# from them in this, in the status below and in nothing else.
+# from them in this and nothing else.
 FOOTER = (
     "\nSouth Carolina Legislative Services Agency * 223 Blatt Building * "
     "1105 Pendleton Street * Columbia, SC 29201\nDisclaimer\n*\nPolicies\n*\nPhoto Credits"
     "\n*\nContact Us\nLegislative Services Agency"
     "\nh t t p : / / w w w . s c s t a t e h o u s e . g o v"
 )
-# The reader called a section repealed when its text only mentioned a repeal. 12-6-515 is
-# in force, and the reader gives it no status now. This line stands before the status.
-HISTORY_515 = "HISTORY: 2007 Act No. 115, SECTION 5, eff June 29, 2007."
 # Fields that name the scope's version and nothing else.
 VERSION_FIELDS = ("id", "parent_id", "version", "source_path")
 
@@ -77,33 +74,18 @@ def _artifacts(base: Path, version: str) -> dict[str, bytes]:
     return {str(path.relative_to(base)): path.read_bytes() for path in paths}
 
 
-def _without(committed: bytes, before: str, text: str, after: str = "") -> bytes:
-    """The committed bytes without a text that stands in them once."""
-    stored = (before + text + after).encode()
-    assert committed.count(stored) == 1
-    return committed.replace(stored, (before + after).encode())
-
-
-def _provisions_as_read_now(version: str) -> bytes:
+def _provisions_without_footer(version: str) -> bytes:
     """The committed provisions as the reader gives them now."""
     committed = (CORPUS / f"provisions/us-sc/statute/{version}.jsonl").read_bytes()
     after = '", "citation_label": "S.C. Code Section 12-6-5600"'
-    committed = _without(committed, "", json.dumps(FOOTER)[1:-1], after)
-    return _without(committed, f'{HISTORY_515}"], ', '"status": "repealed", ')
-
-
-def _inventory_as_read_now(version: str) -> bytes:
-    """The committed inventory as the reader gives it now."""
-    committed = (CORPUS / f"inventory/us-sc/statute/{version}.json").read_bytes()
-    indent = " " * 8
-    return _without(committed, f'{HISTORY_515}"\n{indent}],\n', f'{indent}"status": "repealed",\n')
+    stored = (json.dumps(FOOTER)[1:-1] + after).encode()
+    assert committed.count(stored) == 1
+    return committed.replace(stored, after.encode())
 
 
 def _committed(version: str) -> dict[str, bytes]:
-    return _artifacts(CORPUS, version) | {
-        f"provisions/us-sc/statute/{version}.jsonl": _provisions_as_read_now(version),
-        f"inventory/us-sc/statute/{version}.json": _inventory_as_read_now(version),
-    }
+    provisions = {f"provisions/us-sc/statute/{version}.jsonl": _provisions_without_footer(version)}
+    return _artifacts(CORPUS, version) | provisions
 
 
 def _rows(version: str) -> list[dict[str, Any]]:
@@ -237,11 +219,11 @@ def test_excluding_sections_drops_exactly_their_rows(excluded: set[str]) -> None
         provisions = (out / f"provisions/us-sc/statute/{NEW}.jsonl").read_text(encoding="utf-8")
         inventory = json.loads((out / f"inventory/us-sc/statute/{NEW}.json").read_text())
         coverage = json.loads((out / f"coverage/us-sc/statute/{NEW}.json").read_text())
-    committed = _provisions_as_read_now(NEW).decode("utf-8")
+    committed = _provisions_without_footer(NEW).decode("utf-8")
     assert provisions.splitlines() == [
         line for line in committed.splitlines() if _section_key(json.loads(line)) not in excluded
     ]
-    committed_items = json.loads(_inventory_as_read_now(NEW))
+    committed_items = json.loads((CORPUS / f"inventory/us-sc/statute/{NEW}.json").read_text())
     assert inventory["items"] == [
         item
         for item in committed_items["items"]

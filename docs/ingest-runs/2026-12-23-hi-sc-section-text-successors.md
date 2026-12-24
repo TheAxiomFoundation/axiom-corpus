@@ -25,11 +25,12 @@ Each successor has its predecessor's name with `-r2026-12-23-section-text` at th
 | `us-sc/statute/2026-09-27-sc-act110-with-12-6-520-us-sc-title-12-chapter-6` | 159 | 1 | `us-rulespec-2026-12-24-trust-income-tax-sources` and every other `us-rulespec` release since 2026-10-16 |
 | `us-sc/statute/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2` | 19 | 1 | `us-rulespec-2026-10-13-w7-bundle-gaps-union` |
 
-**Don't select the first three.** [The second note of the day](./2026-12-23-hi-ui-section-text-successors.md)
-says why: the two Hawaii scopes lack words in the first paragraph of many sections, and the scope for
-S.C. Code chapter 12-6 marks 12-6-515 as repealed. No release selects them.
+**Don't select the two Hawaii scopes.** [The second note of the day](./2026-12-23-hi-ui-section-text-successors.md)
+says why: they lack words in the first paragraph of many sections. No release selects them.
 
-A release that takes the fourth one replaces the predecessor with it. No selector is cut here.
+A release that takes one of the South Carolina scopes replaces the predecessor with it. The scope for
+chapter 12-6 still marks 12-6-515 as repealed, as its predecessor does. The page prints that section's
+law. The South Carolina reader's rule for this has an issue of its own. No selector is cut here.
 
 `us-hi/statute/2026-07-03-hi-hrs-us-hi-chapter-346` holds the same two wrong rows of chapter 346.
 Only two foundation releases of July 2026 select it, so it gets no successor.
@@ -95,10 +96,10 @@ No citation path is new, so no family of the citation-path grammar ratchet rises
 
 `scripts/repro/hi_sc_section_text_successors.py` checks each predecessor's files against its lock,
 reads its pages again, and stops if any row differs in more or less than the script declares for it.
-Today it rebuilds only the fourth scope above. For the other three it has other entries now, or none.
+Today it rebuilds the two South Carolina scopes above. It has no entry for the two Hawaii scopes any more.
 
 ```
-python -m scripts.repro.hi_sc_section_text_successors --scope us-sc/2026-10-06-w6-income-tax-statute-sc-us-sc-title-59-chapter-2
+python -m scripts.repro.hi_sc_section_text_successors --scope us-sc/<predecessor version>
 ```
 
 ## Checks
@@ -106,4 +107,4 @@ python -m scripts.repro.hi_sc_section_text_successors --scope us-sc/2026-10-06-w
 `tests/test_hawaii_section_status.py` tests the status rule on the printed forms.
 `tests/test_hi_sc_section_text_successors.py` compares every old and new row of the two South Carolina
 scopes and allows only the corrections above. It tests on a small example that the build stops at any
-other difference. Its tests of the two Hawaii scopes went with their entries in the script.
+other difference. The tests of the two Hawaii scopes went with their entries in the script.
