@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ia/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "24ada1405bc4d8664ada2acee473cfd30f2a0c5ddc1c00333270174191fc21b7"
+    },
+    {
+      "path": "data/corpus/inventory/us-ia/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "40170ef61cc6868915597206e07393e2d9b9935b129e5898e0c1f0232279cfe6"
+    },
+    {
+      "path": "data/corpus/provisions/us-ia/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "839caf117eebd31a22f468e6c54966fbf4a749a5a5cf878d0d305c849c2a0eaf"
+    },
+    {
+      "path": "data/corpus/sources/us-ia/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ia-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "a99544ec472f4d174cc5574e87af3b2432dfb67334807c09c583f7cb8882e59c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "ea3cc67a34375891144c69405df994c2e4219e38",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-ia"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 106,
+    "missing_count": 0,
+    "provision_count": 106,
+    "source_count": 106
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:17:50.492902+00:00",
+  "jurisdiction": "us-ia",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "AbPC4rBbE0txSOvJMa/gPRqRidA1JUV2jKxU4G24DYboASsSZ53I1sBpkr1EQkWEAzhy0RGxtnPk6gnq9b3jDg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
