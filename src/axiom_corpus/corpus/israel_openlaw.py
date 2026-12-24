@@ -14,6 +14,11 @@ every input to its official URL, an immutable SHA-256, an expression date with a
 declared basis, and the expected structural counts, and every source is fully
 parsed before the first artifact is written.
 
+An earlier text of the same page is a separate instrument with its own slug, such
+as ``income-tax-ordinance-as-of-2025-12-31``.  Its manifest pins the page revision
+(``source_revision_id``) and can write only the sections that differ
+(``emit_sections``), with the day each applies from (``section_start_dates``).
+
 Structure of the source markup (``div#law-content``):
 
 * ``div.law-number.tc_.selflink`` with ``id="סעיף_<ident>"`` opens a section;
@@ -47,7 +52,7 @@ import hashlib
 import re
 import unicodedata
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
 from typing import Any, Self, cast
@@ -119,6 +124,8 @@ _HEBREW_ORDINAL_WORDS = {
     "תשיעית": 9,
     "עשירית": 10,
 }
+# MediaWiki writes the id of the rendered revision into every page's JS config.
+_REVISION_ID_RE = re.compile(r'"wgRevisionId"\s*:\s*(\d+)')
 # MediaWiki stops expanding templates once a page exceeds its 2 MiB
 # post-expand include budget, and says so in an HTML comment.  The Ordinance
 # page hits that ceiling exactly, so its full-page render silently loses the
@@ -303,6 +310,44 @@ class IsraelOpenLawSupplement:
 
 
 @dataclass(frozen=True)
+class IsraelOpenLawSectionStart:
+    """The day from which one section's captured wording applies, and why.
+
+    ``expression_date`` dates the consolidation, not the section.  The basis is
+    written to the row as ``effective_basis``, beside ``effective_date``.
+    """
+
+    section: str
+    effective_date: str
+    basis: str
+
+    @classmethod
+    def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        return cls(
+            section=_required_text(data, "section"),
+            effective_date=_required_iso_date(data, "effective_date"),
+            basis=_required_text(data, "basis"),
+        )
+
+
+@dataclass(frozen=True)
+class IsraelOpenLawSourceDefect:
+    """A line the page prints wrongly, kept as printed and flagged on its row."""
+
+    section: str
+    printed: str
+    note: str
+
+    @classmethod
+    def from_mapping(cls, data: Mapping[str, Any]) -> Self:
+        return cls(
+            section=_required_text(data, "section"),
+            printed=_required_text(data, "printed"),
+            note=_required_text(data, "note"),
+        )
+
+
+@dataclass(frozen=True)
 class IsraelOpenLawSource:
     """One hash-pinned Israeli consolidated statute snapshot."""
 
@@ -329,6 +374,13 @@ class IsraelOpenLawSource:
     supplement_files: tuple[IsraelOpenLawSupplement, ...] = ()
     render_truncated_after_section: str | None = None
     excluded_headings: tuple[str, ...] = (_TABLE_OF_CONTENTS_HEADING,)
+    # The page revision the snapshot must be a render of.  Rows then link to it.
+    source_revision_id: int | None = None
+    # The only sections to write, with their ancestors; empty writes every row.
+    # The page is still parsed whole and its counts still checked.
+    emit_sections: tuple[str, ...] = ()
+    section_start_dates: tuple[IsraelOpenLawSectionStart, ...] = ()
+    source_defects: tuple[IsraelOpenLawSourceDefect, ...] = ()
 
     @classmethod
     def from_mapping(cls, data: Mapping[str, Any]) -> Self:
@@ -461,6 +513,35 @@ class IsraelOpenLawSource:
                 f"Israel source {source_id} excluded_headings must be a list of strings"
             )
 
+        revision_id = data.get("source_revision_id")
+        if revision_id is not None and (
+            isinstance(revision_id, bool) or not isinstance(revision_id, int) or revision_id <= 0
+        ):
+            raise ValueError(
+                f"Israel source {source_id} source_revision_id must be a positive integer"
+            )
+
+        emit_sections = data.get("emit_sections", [])
+        if (
+            not isinstance(emit_sections, list)
+            or not all(isinstance(item, str) and item.strip() for item in emit_sections)
+            or ("emit_sections" in data and not emit_sections)
+        ):
+            raise ValueError(
+                f"Israel source {source_id} emit_sections must be a non-empty list of strings"
+            )
+        starts = tuple(
+            IsraelOpenLawSectionStart.from_mapping(row)
+            for row in _mapping_rows(data, "section_start_dates", source_id)
+        )
+        start_sections = [item.section for item in starts]
+        if len(set(start_sections)) != len(start_sections):
+            raise ValueError(f"Israel source {source_id} section_start_dates names a section twice")
+        defects = tuple(
+            IsraelOpenLawSourceDefect.from_mapping(row)
+            for row in _mapping_rows(data, "source_defects", source_id)
+        )
+
         return cls(
             source_id=source_id,
             instrument_slug=instrument_slug,
@@ -493,6 +574,12 @@ class IsraelOpenLawSource:
             excluded_headings=tuple(
                 unicodedata.normalize("NFC", item.strip()) for item in excluded
             ),
+            source_revision_id=revision_id,
+            emit_sections=tuple(
+                unicodedata.normalize("NFC", item.strip()) for item in emit_sections
+            ),
+            section_start_dates=starts,
+            source_defects=defects,
         )
 
     @property
@@ -505,6 +592,17 @@ class IsraelOpenLawSource:
     def page_title(self) -> str:
         """The decoded he.wikisource page title from ``source_url``."""
         return unquote(urlparse(self.source_url).path[len("/wiki/") :])
+
+    @property
+    def row_source_url(self) -> str:
+        """The address every row carries: the pinned revision, else the page.
+
+        ``source_url`` always shows the page's current text, so a row read from
+        an earlier revision would link to words it does not hold.
+        """
+        if self.source_revision_id is None:
+            return self.source_url
+        return f"https://{ISRAEL_OPENLAW_HOST}/w/index.php?oldid={self.source_revision_id}"
 
 
 @dataclass(frozen=True)
@@ -557,7 +655,11 @@ class IsraelOpenLawProvision:
 
 @dataclass(frozen=True)
 class IsraelOpenLawDocumentExtractReport:
-    """Extraction result for one Israeli statute."""
+    """Extraction result for one Israeli statute.
+
+    The section, schedule-item and navigation counts are what the page holds.
+    ``provisions_written`` is smaller when the manifest lists ``emit_sections``.
+    """
 
     source_id: str
     instrument_slug: str
@@ -657,6 +759,7 @@ def extract_israel_openlaw(
         )
         counts = _kind_counts(provisions)
         _require_expected_counts(source, counts)
+        provisions = _emitted_provisions(source, _with_section_facts(source, provisions))
         prepared.append(
             _PreparedSource(
                 source=source,
@@ -725,7 +828,7 @@ def extract_israel_openlaw(
             inventory.append(
                 SourceInventoryItem(
                     citation_path=provision.citation_path,
-                    source_url=source.source_url,
+                    source_url=source.row_source_url,
                     source_path=source_key,
                     source_format=ISRAEL_OPENLAW_SOURCE_FORMAT,
                     sha256=sha_by_file[provision.source_file],
@@ -743,7 +846,7 @@ def extract_israel_openlaw(
                     heading=provision.heading,
                     citation_label=citation_label,
                     version=version,
-                    source_url=source.source_url,
+                    source_url=source.row_source_url,
                     source_path=source_key,
                     source_id=f"he.wikisource.org:openlaw:{source.instrument_slug}",
                     source_format=ISRAEL_OPENLAW_SOURCE_FORMAT,
@@ -980,6 +1083,7 @@ def _parse_fragment(
     parsed: list[IsraelOpenLawProvision] = []
 
     if primary:
+        _require_revision_id(html, source)
         publication_history = _require_source_identity(root, source)
         parsed.append(
             IsraelOpenLawProvision(
@@ -1463,6 +1567,15 @@ def _required_iso_date(data: Mapping[str, Any], field_name: str) -> str:
     return date.fromisoformat(value.strip()).isoformat()
 
 
+def _mapping_rows(
+    data: Mapping[str, Any], field_name: str, source_id: str
+) -> list[Mapping[str, Any]]:
+    rows = data.get(field_name, [])
+    if not isinstance(rows, list) or not all(isinstance(row, dict) for row in rows):
+        raise ValueError(f"Israel source {source_id} {field_name} must be a list of mappings")
+    return cast(list[Mapping[str, Any]], rows)
+
+
 def _required_count(data: Mapping[str, Any], field_name: str) -> int:
     value = data.get(field_name)
     if isinstance(value, bool) or not isinstance(value, int) or value < 0:
@@ -1485,6 +1598,18 @@ def _strip_hebrew_punctuation(value: str) -> str:
     for char in _HEBREW_PUNCTUATION:
         normalized = normalized.replace(char, "")
     return normalized.strip()
+
+
+def _require_revision_id(html: str, source: IsraelOpenLawSource) -> None:
+    """Refuse a render that is not the page revision the manifest pins."""
+    if source.source_revision_id is None:
+        return
+    rendered = {int(value) for value in _REVISION_ID_RE.findall(html)}
+    if rendered != {source.source_revision_id}:
+        raise ValueError(
+            f"Israel source {source.source_id} revision mismatch: manifest pins "
+            f"{source.source_revision_id}, render states {sorted(rendered) or 'none'}"
+        )
 
 
 def _require_source_identity(root: Tag, source: IsraelOpenLawSource) -> str | None:
@@ -2120,6 +2245,101 @@ def _require_expected_counts(source: IsraelOpenLawSource, counts: Mapping[str, i
             )
 
 
+def _sections_named(
+    source: IsraelOpenLawSource,
+    provisions: Sequence[IsraelOpenLawProvision],
+    ident: str,
+    field_name: str,
+) -> list[int]:
+    """Positions of the sections printed as ``ident``; an unknown one is refused."""
+    found = [
+        index
+        for index, provision in enumerate(provisions)
+        if provision.kind == "section" and provision.label == ident
+    ]
+    if not found:
+        raise ValueError(
+            f"Israel source {source.source_id} {field_name} names section {ident!r}, "
+            "which the page does not hold"
+        )
+    return found
+
+
+def _with_section_facts(
+    source: IsraelOpenLawSource,
+    provisions: Sequence[IsraelOpenLawProvision],
+) -> tuple[IsraelOpenLawProvision, ...]:
+    """Put the manifest's start dates and printed defects on their sections.
+
+    A section printed in two versions is refused: the manifest names it by its
+    number, which does not say which version is meant.
+    """
+    noted = list(provisions)
+
+    def add(ident: str, field_name: str, metadata: Mapping[str, Any]) -> str:
+        """Put ``metadata`` on the one section ``ident``, and return its body."""
+        found = _sections_named(source, noted, ident, field_name)
+        if len(found) > 1:
+            raise ValueError(
+                f"Israel source {source.source_id} {field_name} names section {ident!r}, "
+                "which the page prints in more than one version"
+            )
+        provision = noted[found[0]]
+        noted[found[0]] = replace(provision, metadata={**provision.metadata, **metadata})
+        return provision.body or ""
+
+    for start in source.section_start_dates:
+        add(
+            start.section,
+            "section_start_dates",
+            {"effective_date": start.effective_date, "effective_basis": start.basis},
+        )
+    for ident in dict.fromkeys(defect.section for defect in source.source_defects):
+        defects = [defect for defect in source.source_defects if defect.section == ident]
+        body = add(
+            ident,
+            "source_defects",
+            {"source_defects": [{"printed": d.printed, "note": d.note} for d in defects]},
+        )
+        for defect in defects:
+            if body.count(defect.printed) != 1:
+                raise ValueError(
+                    f"Israel source {source.source_id} section {ident!r} does not print "
+                    f"the declared defect exactly once: {defect.printed!r}"
+                )
+    return tuple(noted)
+
+
+def _emitted_provisions(
+    source: IsraelOpenLawSource,
+    provisions: Sequence[IsraelOpenLawProvision],
+) -> tuple[IsraelOpenLawProvision, ...]:
+    """Keep the sections the manifest asks for, and their ancestors, in page order."""
+    if not source.emit_sections:
+        return tuple(provisions)
+    parents = {item.citation_path: item.parent_citation_path for item in provisions}
+    kept: set[str] = set()
+    for ident in source.emit_sections:
+        for index in _sections_named(source, provisions, ident, "emit_sections"):
+            path: str | None = provisions[index].citation_path
+            while path is not None:
+                kept.add(path)
+                path = parents[path]
+    dropped = sorted(
+        {
+            *(start.section for start in source.section_start_dates),
+            *(defect.section for defect in source.source_defects),
+        }
+        - set(source.emit_sections)
+    )
+    if dropped:
+        raise ValueError(
+            f"Israel source {source.source_id} describes sections it does not emit: "
+            f"{', '.join(dropped)}"
+        )
+    return tuple(item for item in provisions if item.citation_path in kept)
+
+
 def _mark_alternate_bases(
     provisions: Sequence[IsraelOpenLawProvision],
 ) -> list[IsraelOpenLawProvision]:
@@ -2197,6 +2417,12 @@ def _source_metadata(source: IsraelOpenLawSource) -> dict[str, Any]:
         "expected_section_count": source.expected_section_count,
         "verified_source_sha256": source.sha256,
         "editorial_apparatus_removed": True,
+        **(
+            {"source_revision_id": source.source_revision_id}
+            if source.source_revision_id is not None
+            else {}
+        ),
+        **({"emitted_sections": list(source.emit_sections)} if source.emit_sections else {}),
     }
 
 

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 
 import pytest
+import yaml
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
@@ -2361,3 +2362,311 @@ def test_plain_items_of_a_schedule_with_no_heading_follow_a_parted_schedule() ->
     }
     item = provisions[f"{HEALTH_LAW}/schedule-3/item-1"]
     assert item.parent_citation_path == f"{HEALTH_LAW}/schedule-3"
+
+
+# --- an earlier text of a page, pinned to its revision ----------------------
+
+SAMPLE_REVISION_HTML = SAMPLE_HTML.replace(
+    "  <body>\n",
+    '  <head><script>RLCONF={"wgCurRevisionId":99,"wgRevisionId":42};</script></head>\n  <body>\n',
+)
+
+
+def _extract(
+    tmp_path: Path, mapping: dict[str, object], html: str = SAMPLE_REVISION_HTML
+) -> dict[str, ProvisionRecord]:
+    """Extract one page and return its rows by citation path."""
+    source_dir = tmp_path / "source"
+    source_dir.mkdir()
+    payload = html.encode("utf-8")
+    (source_dir / str(mapping["source_file"])).write_bytes(payload)
+    manifest_path = tmp_path / "manifest.json"
+    _write_manifest(manifest_path, {**mapping, "sha256": hashlib.sha256(payload).hexdigest()})
+    report = extract_israel_openlaw(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version="2026-12-24-sample",
+        manifest_path=manifest_path,
+        source_dir=source_dir,
+    )
+    assert report.coverage.complete
+    inventory = {item.citation_path: item for item in load_source_inventory(report.inventory_path)}
+    rows = {row.citation_path: row for row in load_provisions(report.provisions_path)}
+    assert {path: item.source_url for path, item in inventory.items()} == {
+        path: row.source_url for path, row in rows.items()
+    }
+    return rows
+
+
+def _metadata(row: ProvisionRecord) -> dict[str, object]:
+    assert row.metadata is not None
+    return dict(row.metadata)
+
+
+def test_rows_of_a_pinned_revision_link_to_that_revision(tmp_path: Path) -> None:
+    rows = _extract(tmp_path, _sample_mapping(source_revision_id=42))
+
+    assert len(rows) == 9
+    assert {row.source_url for row in rows.values()} == {
+        "https://he.wikisource.org/w/index.php?oldid=42"
+    }
+    assert {_metadata(row)["source_revision_id"] for row in rows.values()} == {42}
+
+
+def test_a_manifest_without_the_dated_text_fields_writes_no_trace_of_them(tmp_path: Path) -> None:
+    rows = _extract(tmp_path, _sample_mapping())
+
+    assert len(rows) == 9
+    assert {row.source_url for row in rows.values()} == {SAMPLE_URL}
+    added = {
+        "source_revision_id",
+        "emitted_sections",
+        "effective_date",
+        "effective_basis",
+        "source_defects",
+    }
+    assert not any(added & set(_metadata(row)) for row in rows.values())
+
+
+@pytest.mark.parametrize(
+    ("html", "states"),
+    [(SAMPLE_REVISION_HTML, r"\[42\]"), (SAMPLE_HTML, "none")],
+)
+def test_a_render_of_another_revision_is_refused(tmp_path: Path, html: str, states: str) -> None:
+    # 99 is the page's current revision, which the render also names.
+    with pytest.raises(ValueError, match=f"manifest pins 99, render states {states}"):
+        _extract(tmp_path, _sample_mapping(source_revision_id=99), html)
+    assert not (tmp_path / "corpus").exists()
+
+
+def test_only_the_asked_for_sections_and_their_ancestors_are_written(tmp_path: Path) -> None:
+    whole = _extract(tmp_path, _sample_mapping())
+    part_path = tmp_path / "part"
+    part_path.mkdir()
+    rows = _extract(part_path, _sample_mapping(emit_sections=["103כ"]))
+
+    document = "il/statute/sample-ordinance"
+    chapter = f"{document}/part-1/chapter-1"
+    assert list(rows) == [
+        document,
+        f"{document}/part-1",
+        chapter,
+        f"{chapter}/sign-1",
+        f"{document}/section-103t",
+    ]
+    for path, row in rows.items():
+        assert _metadata(row).pop("emitted_sections") == ["103כ"]
+        assert (row.body, row.ordinal, row.parent_citation_path) == (
+            whole[path].body,
+            whole[path].ordinal,
+            whole[path].parent_citation_path,
+        )
+
+
+def test_a_partial_scope_still_checks_the_whole_pages_counts(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="expected_section_count mismatch.*expected 1, got 3"):
+        _extract(tmp_path, _sample_mapping(emit_sections=["2"], expected_section_count=1))
+    assert not (tmp_path / "corpus").exists()
+
+
+def test_a_start_date_and_a_defect_reach_only_their_section(tmp_path: Path) -> None:
+    rows = _extract(
+        tmp_path,
+        _sample_mapping(
+            section_start_dates=[
+                {"section": "2", "effective_date": "2025-01-01", "basis": "Section 1 says so."}
+            ],
+            source_defects=[
+                {"section": "2", "printed": "לפי סעיף 121ב", "note": "Should read 121."}
+            ],
+        ),
+    )
+
+    section = rows.pop("il/statute/sample-ordinance/section-2")
+    assert _metadata(section)["effective_date"] == "2025-01-01"
+    assert _metadata(section)["effective_basis"] == "Section 1 says so."
+    assert _metadata(section)["source_defects"] == [
+        {"printed": "לפי סעיף 121ב", "note": "Should read 121."}
+    ]
+    assert section.body is not None and "לפי סעיף 121ב לפקודה" in section.body
+    for row in rows.values():
+        assert not {"effective_date", "source_defects"} & set(_metadata(row))
+
+
+_START = {"section": "2", "effective_date": "2025-01-01", "basis": "Section 1."}
+_DEFECT = {"section": "2", "printed": "לפי סעיף 121ב", "note": "Should read 121."}
+
+
+@pytest.mark.parametrize(
+    ("overrides", "error"),
+    [
+        ({"source_revision_id": "42"}, "positive integer"),
+        ({"source_revision_id": True}, "positive integer"),
+        ({"source_revision_id": 0}, "positive integer"),
+        # The revision goes in its own field, where the render is checked against it.
+        ({"source_url": f"{SAMPLE_URL}?oldid=42"}, "/wiki/ page"),
+        ({"emit_sections": []}, "emit_sections"),
+        ({"emit_sections": "2"}, "emit_sections"),
+        ({"emit_sections": ["3"]}, "emit_sections names section '3'"),
+        ({"section_start_dates": _START}, "list of mappings"),
+        ({"section_start_dates": [_START, _START]}, "names a section twice"),
+        ({"section_start_dates": [{**_START, "effective_date": "2025"}]}, "isoformat"),
+        ({"section_start_dates": [{**_START, "basis": " "}]}, "non-empty basis"),
+        ({"section_start_dates": [{**_START, "section": "3"}]}, "names section '3'"),
+        ({"section_start_dates": [_START], "emit_sections": ["103כ"]}, "does not emit: 2"),
+        ({"source_defects": [_DEFECT], "emit_sections": ["103כ"]}, "does not emit: 2"),
+        # A corrected page, or a mistyped quotation, is not the recorded defect.
+        ({"source_defects": [{**_DEFECT, "printed": "סעיף 121ג"}]}, "exactly once"),
+        # One letter that the section prints many times.
+        ({"source_defects": [{**_DEFECT, "printed": "ס"}]}, "exactly once"),
+    ],
+)
+def test_a_wrong_dated_text_field_is_refused(
+    tmp_path: Path, overrides: dict[str, object], error: str
+) -> None:
+    with pytest.raises(ValueError, match=error):
+        _extract(tmp_path, _sample_mapping(**overrides))
+    assert not (tmp_path / "corpus").exists()
+
+
+def test_a_start_date_for_a_section_printed_twice_is_refused(tmp_path: Path) -> None:
+    anchor = '<div class="law-number tc_ selflink" id="סעיף_103כ">'
+    html = SAMPLE_HTML.replace(anchor, anchor.replace("103כ", "2"))
+    with pytest.raises(ValueError, match="more than one version"):
+        _extract(
+            tmp_path,
+            _sample_mapping(alternate_version_sections=["2"], section_start_dates=[_START]),
+            html,
+        )
+
+
+# --- section 121 of the Ordinance on 31 December 2025 -----------------------
+
+IL_121_2025_VERSION = "2026-12-24-il-ito-section-121-2025"
+IL_121_2025_MANIFEST = REPO_ROOT / "manifests" / "il-ito-section-121-2025-openlaw.yaml"
+IL_121_2025_EXCERPT = (
+    REPO_ROOT / "tests" / "fixtures" / "il_openlaw" / "ito-rev2971879-section-121.html"
+)
+ITO_2025 = "il/statute/income-tax-ordinance-as-of-2025-12-31"
+SECTION_121_2025_BODY = """\
+(א) המס על הכנסתו החייבת של יחיד בשנת המס יהיה כלהלן:
+(1) על כל שקל חדש מ־269,280 השקלים החדשים הראשונים – 31%;
+(2) על כל שקל חדש מ־560,280 שקלים חדשים עד 542,160 שקלים חדשים – 35%;
+(3) על כל שקל חדש נוסף – 47%.
+(ב) (1) על אף האמור בסעיף קטן (א)(1) ובכפוף לאמור בפסקה (2), לגבי הכנסה חייבת בשנת המס מיגיעה אישית ולגבי הכנסה חייבת בשנת המס של יחיד שמלאו לו 60 שנים, יחולו שיעורים אלה:
+(א) על כל שקל חדש מ־84,120 השקלים החדשים הראשונים – 10%;
+(ב) על כל שקל חדש מ־84,121 שקלים חדשים עד 120,720 שקלים חדשים – 14%;
+(ג) על כל שקל חדש מ־120,721 שקלים חדשים עד 193,800 שקלים חדשים – 20%;
+(ד) על כל שקל חדש מ־193,801 שקלים חדשים עד 269,280 שקלים חדשים – 31%.
+(2) השיעורים המופחתים הקבועים בפסקה (1) לא יחולו על הכנסה שחייבים לגביה בניהול פנקסי חשבונות ולא נוהלו לגביה פנקסים קבילים."""
+
+
+def _excerpt_mapping(**overrides: object) -> dict[str, object]:
+    """The checked-in manifest row, with the counts of the checked-in excerpt."""
+    row = yaml.safe_load(IL_121_2025_MANIFEST.read_text(encoding="utf-8"))["documents"][0]
+    for name in ("render_truncated_after_section", "supplement_files"):
+        del row[name]
+    row.update(
+        {name: 0 for name in row if name.startswith("expected_")},
+        expected_part_count=1,
+        expected_section_count=1,
+    )
+    row.update(overrides)
+    return row
+
+
+def _assert_section_121_as_of_2025(row: ProvisionRecord) -> None:
+    metadata = _metadata(row)
+    assert row.body == SECTION_121_2025_BODY
+    assert row.heading == "שיעור המס ליחיד"
+    assert row.source_url == "https://he.wikisource.org/w/index.php?oldid=2971879"
+    # The start date is section 121's own. The other two date the page revision, and
+    # they agree, so the encoder takes neither for the start of a rule.
+    assert metadata["effective_date"] == "2025-01-01"
+    assert (row.expression_date, row.source_as_of) == ("2025-12-31", "2025-12-31")
+    basis = str(metadata["effective_basis"])
+    assert "120ב(ה)(1)" in basis and "Sefer HaChukim 3342" in basis
+    (defect,) = metadata["source_defects"]  # type: ignore[misc]
+    assert defect["printed"] == SECTION_121_2025_BODY.splitlines()[2]
+    assert "269,281 to 560,280" in defect["note"]
+
+
+def test_the_2025_manifest_pins_the_revision_the_counts_and_the_start_date() -> None:
+    (source,) = IsraelOpenLawManifest.load(IL_121_2025_MANIFEST).documents
+    current = next(
+        item
+        for item in IsraelOpenLawManifest.load(IL_PILOT_MANIFEST).documents
+        if item.instrument_slug == "income-tax-ordinance"
+    )
+
+    assert source.source_revision_id == 2971879
+    assert source.sha256 == "33e8ef54f1f72af98991cd1b540466007a4dc81c42d79c09cb742c03468592f3"
+    assert source.document_citation_path == ITO_2025
+    assert source.emit_sections == ("121",)
+    assert [(item.section, item.effective_date) for item in source.section_start_dates] == [
+        ("121", "2025-01-01")
+    ]
+    counts = (577, 16, 4, 16, 41, 31)
+    # The two consolidations have the same structure; the pilot tests check the
+    # current one against its own captured page.
+    for item in (source, current):
+        assert (
+            item.expected_section_count,
+            item.expected_schedule_item_count,
+            item.expected_schedule_count,
+            item.expected_part_count,
+            item.expected_chapter_count,
+            item.expected_sign_count,
+        ) == counts
+
+
+def test_the_2025_page_excerpt_gives_the_earlier_section_121(tmp_path: Path) -> None:
+    html = IL_121_2025_EXCERPT.read_text(encoding="utf-8")
+    rows = _extract(tmp_path, _excerpt_mapping(), html)
+
+    assert list(rows) == [ITO_2025, f"{ITO_2025}/part-1", f"{ITO_2025}/section-121"]
+    _assert_section_121_as_of_2025(rows[f"{ITO_2025}/section-121"])
+
+
+@pytest.mark.parametrize(
+    ("overrides", "error"),
+    [
+        # 3079834 is the current revision, which this render names too.
+        ({"source_revision_id": 3079834}, "revision mismatch"),
+        ({"expected_section_count": 2}, "expected_section_count mismatch"),
+    ],
+)
+def test_the_2025_page_excerpt_refuses_a_wrong_revision_or_count(
+    tmp_path: Path, overrides: dict[str, object], error: str
+) -> None:
+    html = IL_121_2025_EXCERPT.read_text(encoding="utf-8")
+    with pytest.raises(ValueError, match=error):
+        _extract(tmp_path, _excerpt_mapping(**overrides), html)
+
+
+def test_the_whole_2025_page_gives_three_rows(tmp_path: Path) -> None:
+    """Runs once the scope's sources are placed, and must run once it is locked."""
+    lock = REPO_ROOT / ".axiom" / "corpus-locks" / "il" / "statute" / f"{IL_121_2025_VERSION}.json"
+    corpus = REPO_ROOT / "data" / "corpus"
+    source_dir = corpus / "sources" / "il" / "statute" / IL_121_2025_VERSION / "openlaw"
+    if not lock.exists() and not source_dir.exists():
+        pytest.skip(f"{IL_121_2025_VERSION} is not ingested yet")
+
+    report = extract_israel_openlaw(
+        CorpusArtifactStore(tmp_path / "corpus"),
+        version=IL_121_2025_VERSION,
+        manifest_path=IL_121_2025_MANIFEST,
+        source_dir=source_dir,
+    )
+    assert (report.section_count, report.schedule_item_count) == (577, 16)
+    assert report.navigation_count == 92
+    assert report.coverage.complete
+    provisions = load_provisions(report.provisions_path)
+    assert [row.citation_path for row in provisions] == [
+        ITO_2025,
+        f"{ITO_2025}/part-11",
+        f"{ITO_2025}/section-121",
+    ]
+    _assert_section_121_as_of_2025(provisions[-1])
+    if lock.exists():
+        committed = corpus / "provisions" / "il" / "statute" / f"{IL_121_2025_VERSION}.jsonl"
+        assert load_provisions(committed) == provisions
