@@ -9,8 +9,8 @@ exactly the citations of the modules.
 Which text a citation names, and whether that text prints a quote, are axiom-encode's rules, and
 long ones: a paragraph without a row is cut out of its section, a section without a text is put
 together from its paragraphs, and a quoted amount must not be part of a longer one. So is the rule
-that a module covers each paragraph of its source. They aren't repeated here. The caller hands in an ``Encoder``, and ``scripts/check_release_consumers.py`` hands
-in the real one.
+that a module covers each paragraph of its source. They aren't repeated here. The caller hands in an
+``Encoder``, and ``scripts/check_release_consumers.py`` hands in the real one.
 """
 
 from __future__ import annotations

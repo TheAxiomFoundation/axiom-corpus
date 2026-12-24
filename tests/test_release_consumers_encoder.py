@@ -236,6 +236,14 @@ def test_a_module_for_one_paragraph_covers_that_paragraph(case: Case, encoder: A
     assert case.compare(encoder).breaking == ()
 
 
+def test_the_source_history_holds_no_paragraph_to_cover(case: Case, encoder: AxiomEncode) -> None:
+    history = {"source_history": [LONGER.removeprefix(COVERED).strip()]}
+    case.release("us-old", ("old", {SECTION: COVERED}))
+    case.release("us-new", ("new", {SECTION: {"body": COVERED, "metadata": history}}))
+    case.covering(SECTION, "1 USC 1(a)", "1 USC 1(b)")
+    assert case.compare(encoder).breaking == ()
+
+
 def test_a_module_covers_only_the_text_it_is_made_from(case: Case, encoder: AxiomEncode) -> None:
     case.release("us-old", ("old", {SECTION: COVERED}))
     case.release("us-new", ("new", {SECTION: LONGER}))

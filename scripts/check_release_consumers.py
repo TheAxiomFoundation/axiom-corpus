@@ -5,7 +5,7 @@
 
 The release is compared with the one that the checkout pins. axiom-encode must be installed, at the
 commit that the checkout's ``.axiom/workflow-toolchain.toml`` names: its functions say which text a
-citation names and whether that text prints a quote.
+citation names, whether that text prints a quote, and which paragraphs a module has to cover.
 
 Exit status 1: a citation doesn't resolve with the new release, a quote isn't printed there
 anymore, or the new text has a paragraph that the module doesn't cover, and
