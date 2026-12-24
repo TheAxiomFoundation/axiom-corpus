@@ -132,7 +132,6 @@ class Scope:
 
 _STATUS = frozenset({"metadata.status"})
 _BODY = frozenset({"body"})
-# In force. Each page only mentions a repeal: of another law, or of the section in 2030.
 _HI_235_CHANGES = {
     # The heading is in two bold runs. The second one, "by responsible persons.", opened the text.
     # The history note closed it, so the list of references had two sections from that note.
@@ -140,6 +139,7 @@ _HI_235_CHANGES = {
         frozenset({"heading", "body", "metadata.references_to", "metadata.source_history"}),
         "2a54de2a3454637e49dee823fef287d79b45395f0f978e70b520eb98c0ab5c02",
     ),
+    # In force. Each page only mentions a repeal: of another law, or of the section in 2030.
     "us-hi/statute/235-4": Change(
         _STATUS | {"heading"}, "1b7049567ec4715222d23e12351f61852b03589d6c73ac73e781486129bf8fc1"
     ),

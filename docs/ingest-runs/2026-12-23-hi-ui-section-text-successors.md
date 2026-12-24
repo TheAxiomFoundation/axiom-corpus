@@ -2,8 +2,9 @@
 
 [The first note of the day](./2026-12-23-hi-sc-section-text-successors.md) left two scopes open,
 because not all of their files had been fetched: 131 of 304 were missing for Hawaii, and all for South
-Carolina. This note covers them. Both are in `us-rulespec-2026-12-20-ui-hhapi`, the release that
-rulespec-us pins.
+Carolina. This note covers them. Both are in `us-rulespec-2026-12-20-ui-hhapi` and in
+`us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources`, the release that rulespec-us pins since the
+evening of 23 December 2026 (UTC).
 
 ## Scopes
 
@@ -66,8 +67,9 @@ repository, because the scopes don't change.
 | Hawaii | 138 | 138 | 311,023 |
 | South Carolina | 3 | 3 | 5,345 |
 
-The rows don't hold everything that these pages print. Left out are the section numbers, six part
-headings above Hawaii sections, and the later versions of 383-36 and 383-38.
+The rows' headings and texts don't hold everything that these pages print. Left out are the section
+numbers, six part headings above Hawaii sections (five of them are in the rows' metadata), and the
+later versions of 383-36 and 383-38.
 
 The Hawaii statuses were also compared once with the publisher's contents pages for both chapters. They
 agree: 34 repealed sections in chapter 235, and three repealed and one renumbered in chapter 383. The
