@@ -1375,6 +1375,13 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    record_path: Path | None = None
+    if args.mode == "activate":
+        record_path = args.predecessors_output or default_record_path()
+        if record_path is not None:
+            # First, before anything below can exit: a gate run that fails must
+            # leave no earlier run's record behind.
+            record_path.unlink(missing_ok=True)
     public_key = os.environ.get(RELEASE_OBJECT_PUBLIC_KEY_ENV) or os.environ.get(
         "RELEASE_TRUST_ROOT"
     )
@@ -1382,14 +1389,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise SystemExit(f"{RELEASE_OBJECT_PUBLIC_KEY_ENV} (or RELEASE_TRUST_ROOT) is required")
     provider: ActiveStateProvider | None = None
     judged_rows: list[dict[str, Any]] = []
-    record_path: Path | None = None
     if args.mode == "activate":
         if args.predecessors_output is not None and args.active_state_file is not None:
             raise SystemExit("--predecessors-output records the live database, not a state file")
-        record_path = args.predecessors_output or default_record_path()
-        if record_path is not None:
-            # A gate run that fails must leave no earlier run's record behind.
-            record_path.unlink(missing_ok=True)
         try:
             legacy_public_keys = _legacy_public_keys_from_env(public_key)
         except ValueError as exc:

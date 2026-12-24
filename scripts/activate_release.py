@@ -163,7 +163,8 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "Record of the release each pair served when the release gate passed "
             "(check_release_gate.py --predecessors-output). Required to activate; "
-            "in a GitHub Actions job it defaults to the gate step's record."
+            "in a GitHub Actions job it defaults to the gate step's record. Deleted "
+            "once the activation succeeds, so each activation needs its own gate run."
         ),
     )
     parser.add_argument("--output", type=Path)
@@ -266,6 +267,12 @@ def main(argv: Sequence[str] | None = None) -> int:
             expected_predecessors=predecessors,
         )
         payload = dict(result)
+
+    if not args.dry_run:
+        # The record is spent. Kept, it would match again after a rollback and
+        # activate this release with no gate run on it. After a failure or a lost
+        # response it stays, so the same command can be retried.
+        args.expected_predecessors.unlink()
 
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

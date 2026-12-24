@@ -3349,6 +3349,26 @@ def test_a_passing_live_gate_records_the_predecessors_it_read(
     assert not record.exists()
 
 
+@pytest.mark.parametrize("failure", ["no_public_key", "bad_retired_keys", "state_file"])
+def test_a_gate_that_exits_early_leaves_no_earlier_record(
+    tmp_path, monkeypatch, failure: str
+) -> None:
+    record = tmp_path / "record.json"
+    record.write_text("{}")
+    monkeypatch.delenv("RELEASE_TRUST_ROOT", raising=False)
+    monkeypatch.delenv("AXIOM_CORPUS_RELEASE_PUBLIC_KEY", raising=False)
+    argv = ["--release-object", "o.json", "--release", "r", "--content-sha", "a" * 64]
+    argv += ["--repo-root", str(tmp_path), "--predecessors-output", str(record)]
+    if failure == "bad_retired_keys":
+        monkeypatch.setenv("AXIOM_CORPUS_RELEASE_PUBLIC_KEY", _new_key_pair()[1])
+        monkeypatch.setenv("AXIOM_CORPUS_RELEASE_LEGACY_PUBLIC_KEYS", "not json")
+    if failure == "state_file":
+        argv += ["--active-state-file", str(tmp_path / "state.json")]
+    with pytest.raises(SystemExit):
+        gate.main([*argv, "--mode", "activate"])
+    assert not record.exists()
+
+
 # A null current_release_name means no active pointer serves the pair, so the row
 # carries no evidence of an active release; a row that does contradicts itself.
 _NULL_POINTER = {

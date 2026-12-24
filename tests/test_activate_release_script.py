@@ -164,3 +164,32 @@ def test_a_record_of_another_activation_is_refused(activation, tmp_path, changes
     with pytest.raises(SystemExit, match="refusing to activate"):
         activation("--expected-predecessors", str(record))
     assert activation.calls == []
+
+
+@pytest.mark.parametrize("outcome", ["activated", "failed", "dry_run"])
+def test_a_record_is_spent_only_by_a_successful_activation(
+    activation, tmp_path, monkeypatch, outcome
+):
+    # After a rollback, a spent record would match serving again and activate
+    # a release no gate has judged since.
+    record = _record(tmp_path / "record.json")
+    argv = ["--expected-predecessors", str(record)]
+    if outcome == "failed":
+
+        def lost(*_args, **_kwargs):
+            raise RuntimeError("connection lost")
+
+        monkeypatch.setattr(activate_release, "activate_corpus_release", lost)
+        with pytest.raises(RuntimeError, match="connection lost"):
+            activation(*argv)
+    elif outcome == "dry_run":
+        monkeypatch.setattr(
+            activate_release, "preview_corpus_release_activation", lambda *_a, **_k: []
+        )
+        activation(*argv, "--dry-run")
+    else:
+        activation(*argv)
+        with pytest.raises(SystemExit, match="without the release gate's record"):
+            activation(*argv)
+        assert len(activation.calls) == 1
+    assert record.exists() is (outcome != "activated")

@@ -131,7 +131,7 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
   The permission covers two dispatches only: `publish.yml`, including the
   Supabase staging and release registration it runs, then, only after that run
   succeeds, `mirror-release.yml`. Activation (`activate-release.yml`,
-  `scripts/activate_release.py`, `publish_corpus.py --activate`) still needs
+  `scripts/activate_release.py`) still needs
   the user's explicit ask and the `release-activation` reviewer.
 - A branch opened before the switch (#774) that tracks corpus files: merge
   `main`, run `axiom-corpus-ingest corpus migrate`, commit, then
