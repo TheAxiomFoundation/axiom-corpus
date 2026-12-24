@@ -10,7 +10,7 @@
     },
     {
       "path": "data/corpus/provisions/us-fl/policy/2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes.jsonl",
-      "sha256": "eb6590b15afa523c50a90e01a50c01eb2e145d797394e8d1e0f644aa95b1fbda"
+      "sha256": "3b02d5ed662ddc9accfbc081f056ebc2ec96056d100b952f8a986ed96fe1c04d"
     },
     {
       "path": "data/corpus/sources/us-fl/policy/2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes/official-documents/us-fl-cms-medicaid-state-plan-spa-fl-09-023-approval-document.pdf",
@@ -126,7 +126,7 @@
     }
   ],
   "axiom_corpus_git": {
-    "commit": "975ae753bb01c9388367dc8c1db31d86f9b440c0",
+    "commit": "c670491b5b17166d2271e806b243025c079377cf",
     "dirty_tracked": false,
     "root": "."
   },
@@ -143,14 +143,14 @@
     "source_count": 557
   },
   "document_class": "policy",
-  "generated_at": "2026-12-24T05:51:19.948645+00:00",
+  "generated_at": "2026-12-24T07:48:41.541524+00:00",
   "jurisdiction": "us-fl",
   "reasoning_logs": [],
   "schema_version": "axiom-corpus/ingest-manifest/v1",
   "signature": {
     "algorithm": "ed25519",
     "key_id": "axiom-corpus-ingest-v1",
-    "value": "DbJM00aV82Yn4oJB1X3v5uPLjIbVrIPgTpPP4v73A3yQM0+zBphn+UcFJIi4jQJdxacPjcTlOV3mYCxgXxSsCQ=="
+    "value": "OhRXCRlyk82HoOs7w/MhmWz7eWJiTXmZPOwe+K8XPD86xDb7pi2M+gbystMfMtuzYwulv/zBNcULl8MplMBgBw=="
   },
   "tool": "axiom-corpus-ingest signed ingest manifest",
   "version": "2026-09-13-medicaid-state-plan-r2026-12-23-check-boxes"
