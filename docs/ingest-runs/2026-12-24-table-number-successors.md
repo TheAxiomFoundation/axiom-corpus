@@ -75,10 +75,12 @@ two repairs.
 
 No stored rows change here. On the signing machine run
 `uv run --extra dev python -m scripts.repro.table_number_successors --output data/corpus`.
-Compare both hashes per set with the table. Run
-`uv run axiom-corpus-ingest content-check <jurisdiction>/regulation/<successor-version>`
-for each. After review, sign and lock the three builds and prepare one
-release selector swapping all three sets together.
+Compare both hashes per set with the table. After review, sign and lock the
+three builds. Then run
+`uv run axiom-corpus-ingest content-check <jurisdiction>/regulation/<successor-version> --update-baseline`
+for each. It reads only locked sets, so it can't run before the lock. Expect no
+findings. Commit the baseline with the locks and signed manifests, and prepare
+one release selector swapping all three sets together.
 
 Before pinning a release, check quotes in these rulespec-us files.
 

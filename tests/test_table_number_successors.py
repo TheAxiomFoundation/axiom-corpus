@@ -339,6 +339,18 @@ def _tiny_set(root, case, version="2026-07-13"):
         rows.append(rows[1])
     elif case == "inventory field":
         items[1]["metadata"]["unexpected"] = True
+    elif case == "row version":
+        # A row of another document is never read again, so only its version check sees it.
+        path = "us-co/regulation/other"
+        rows.append(rows[2] | {"citation_path": path, "version": "other"})
+        items.append(items[2] | {"citation_path": path})
+        scope = replace(scope, rows=4, other=1)
+    elif case == "row count":
+        scope = replace(scope, rows=4)
+    elif case == "other rows":
+        scope = replace(scope, other=1)
+    elif case == "other PDF":
+        scope = replace(scope, pdf="official-documents/other.pdf")
     elif case == "outside":
         rows[1]["source_path"] = "../outside"
     elif case in ("two documents", "wrong document"):
@@ -367,6 +379,11 @@ def _tiny_set(root, case, version="2026-07-13"):
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     if case != "absent":
         lock_path.write_bytes(serialize_lock(lock))
+    if case == "unlocked source":
+        (pdf.parent / "extra.pdf").write_bytes(b"extra")
+    if case == "linked source":
+        # rglob does not enter a linked directory, so its files would go unseen.
+        (pdf.parent / "extra").symlink_to(locks, target_is_directory=True)
     if case == "longer":
         old.coverage.write_bytes(b"{} ")
     if case == "different":
@@ -393,6 +410,12 @@ def _tiny_set(root, case, version="2026-07-13"):
         ("inventory field", "3.606.1.*inventory.*metadata.unexpected"),
         ("id", "3.607.*unknown id"),
         ("parent_id", "3.607.*unknown parent_id"),
+        ("row version", "regulation/other: version differs"),
+        ("row count", "row count differs"),
+        ("other rows", "row count differs"),
+        ("other PDF", "missing locked PDF"),
+        ("unlocked source", "lock paths differ.*extra.pdf"),
+        ("linked source", "unexpected source link"),
         ("outside", "3.606.1.*source_path"),
         ("longer", "locked file differs"),
         ("different", "locked file differs"),
@@ -470,3 +493,50 @@ def test_batch_checks_before_writing_and_rolls_back_both_sets(tmp_path, monkeypa
             sut.build([first, second], output, base, locks)
         assert written == [first.version + SUFFIX, second.version + SUFFIX]
     assert not output.exists()
+
+
+def test_dangling_link_at_a_target_stops_the_run(tmp_path):
+    scope, base, locks = _tiny_set(tmp_path, "valid")
+    output = tmp_path / "output"
+    target = sut.places(output, scope, scope.successor).coverage
+    target.parent.mkdir(parents=True)
+    target.symlink_to(tmp_path / "nowhere")
+    with pytest.raises(FileExistsError, match="output exists"):
+        sut.build([scope], output, base, locks)
+    assert target.is_symlink() and not target.exists()
+    assert [p for p in output.rglob("*") if not p.is_dir()] == [target]
+
+
+def test_file_made_after_the_check_is_kept(tmp_path, monkeypatch):
+    scope, base, locks = _tiny_set(tmp_path, "valid")
+    output = tmp_path / "output"
+    target = sut.places(output, scope, scope.successor).coverage
+    save = sut.OutputStore.save
+
+    def race(store, plan):
+        target.parent.mkdir(parents=True)
+        target.write_bytes(b"theirs")
+        return save(store, plan)
+
+    monkeypatch.setattr(sut.OutputStore, "save", race)
+    with pytest.raises(FileExistsError):
+        sut.build([scope], output, base, locks)
+    assert _snapshot(output) == {target.relative_to(output): b"theirs"}
+
+
+def test_pdf_changed_between_check_and_reading_stops_the_run(tmp_path, monkeypatch):
+    scope, base, locks = _tiny_set(tmp_path, "valid")
+    pdf = sut.places(base, scope, scope.version).sources / scope.pdf
+    reread = sut.reread
+
+    def swap(*args):
+        with fitz.open(stream=pdf.read_bytes(), filetype="pdf") as document:
+            document.set_metadata({"title": "same text, other bytes"})
+            content = document.tobytes()
+        pdf.write_bytes(content)
+        return reread(*args)
+
+    monkeypatch.setattr(sut, "reread", swap)
+    with pytest.raises(ValueError, match="inventory fields.*sha256"):
+        sut.build([scope], tmp_path / "output", base, locks)
+    assert not (tmp_path / "output").exists()
