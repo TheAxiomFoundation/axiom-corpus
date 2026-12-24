@@ -1375,7 +1375,6 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
     import axiom_corpus.corpus.cli as cli
 
     own_lines: list[bool] = []
-
     base = tmp_path / "corpus"
     source_xml = tmp_path / "nz.xml"
     source_xml.write_text("<act />")
@@ -1422,24 +1421,27 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
 
     monkeypatch.setattr(cli, "extract_nz_legislation", fake_extract)
 
-    arguments = [
-        "extract-nz-legislation",
-        "--base",
-        str(base),
-        "--version",
-        "2026-06-16-nz",
-        "--source-xml",
-        str(source_xml),
-        "--source-dir",
-        str(source_dir),
-        "--as-of",
-        "2026-06-16",
-        "--expression-date",
-        "2026-04-01",
-        "--limit",
-        "10",
-    ]
-    exit_code = main([*arguments, "--label-lines", "own"])
+    exit_code = main(
+        arguments := [
+            "extract-nz-legislation",
+            "--base",
+            str(base),
+            "--version",
+            "2026-06-16-nz",
+            "--source-xml",
+            str(source_xml),
+            "--source-dir",
+            str(source_dir),
+            "--as-of",
+            "2026-06-16",
+            "--expression-date",
+            "2026-04-01",
+            "--limit",
+            "10",
+            "--label-lines",
+            "own",
+        ]
+    )
     output = capsys.readouterr().out
 
     assert exit_code == 0
@@ -1447,10 +1449,10 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
     assert '"document_class": "statute"' in output
 
     # The choice changes the stored text, so a run has to state it.
-    main([*arguments, "--label-lines", "joined"])
+    main([*arguments[:-1], "joined"])
     assert own_lines == [True, False]
     with pytest.raises(SystemExit):
-        main(arguments)
+        main(arguments[:-2])
     assert "--label-lines" in capsys.readouterr().err
 
 

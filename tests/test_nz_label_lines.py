@@ -9,15 +9,15 @@ from axiom_corpus.converters.nz_pco import render_nz_pco_legal_text, render_nz_p
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.nz_legislation import extract_nz_legislation
 
-# The text of section CD 44 of the Income Tax Act 2007 as the stored row has it, in elements
-# that give that row. The publisher's own XML was out of reach.
+# Section CD 44 of the Income Tax Act 2007, cut from the publisher's XML.
 FORMULA = (
     "(receipt − asc per share) × ( net capital amount + (capital property distributed − cost) ) "
     "÷ (total receipts − total asc)."
 )
-CD_44 = f"""<prov.body>
+CD_44 = """<prov.body>
 <subprov><label denominator="yes">1</label><para><text>The amount is calculated using the
-formula—</text><eqn><eqn-line>{FORMULA}</eqn-line></eqn></para></subprov>
+formula—</text><eqn><eqn-line>(receipt − asc per share) × (<insertwords>net capital amount</insertwords> +<brk />(capital
+property distributed − cost)<struckoutwords />) <brk />÷ (total receipts − total asc).</eqn-line></eqn></para></subprov>
 <subprov.crosshead>Definition of items in formula</subprov.crosshead>
 <subprov><label denominator="yes">2</label>
 <para><text>In the formula,—</text><label-para><label denominator="yes">a</label><para><text>
@@ -65,6 +65,17 @@ def test_a_label_in_parentheses_stays_with_its_text(own_lines: bool) -> None:
         "</para></label-para></para>"
     )
     assert _lines(xml, own_lines=own_lines) == ["if—", "(a) it is due; and", "(i) it is late."]
+
+
+def test_a_variable_in_parentheses_stays_with_its_definition() -> None:
+    # Goods and Services Tax Act 1985, s 10.
+    xml = (
+        "<eqn><eqn-line>amounts received − prizes</eqn-line><variable-def><variable>(b)</variable>"
+        "<para><text><def-term>prizes</def-term> is the total amount</text></para></variable-def>"
+        "</eqn>"
+    )
+    expected = ["amounts received − prizes", "(b) prizes is the total amount"]
+    assert _lines(xml, own_lines=True) == _lines(xml) == expected
 
 
 def test_only_blanks_differ_and_a_row_of_a_table_ends_its_line() -> None:

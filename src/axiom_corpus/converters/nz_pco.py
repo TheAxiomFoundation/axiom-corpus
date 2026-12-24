@@ -316,7 +316,7 @@ def render_nz_pco_marked_text(
     a label ``1`` can occur many times in one body.
 
     With ``own_lines`` a block, or a section quoted in an amendment, starts a line of its own, except the block right after
-    a label printed in parentheses, "(a)". Without it, a block also runs into any line
+    a label or variable printed in parentheses, "(a)". Without it, a block also runs into any line
     above it that starts with "(", such as a formula, and takes the next label along.
     The scopes locked until 2026-12-24 are read that way.
     """
@@ -395,7 +395,7 @@ def render_nz_pco_marked_text(
                 marks.append(_MovedMarks(len(output), value_marks))
             output += value
             prior_block = is_block
-            after_open_label = tag == "label" and value.startswith("(")
+            after_open_label = tag in {"label", "variable"} and value.startswith("(")
         text = "\n".join(
             line for line in (" ".join(line.split()) for line in output.splitlines()) if line
         )

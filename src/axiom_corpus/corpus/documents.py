@@ -1180,6 +1180,8 @@ def _extract_blocks(
         return _extract_pdf_blocks(content, extraction=extraction)
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    if "section_subdivisions" in (extraction or {}):
+        raise ValueError(_SECTION_SUBDIVISIONS_SCOPE)
     if source_format == "html":
         return _extract_html_blocks(
             content, source_url=source_url, fallback_title=title, extraction=extraction
@@ -1384,6 +1386,8 @@ def _extract_pdf_blocks(
         and extraction_config.get("section_citation_suffix_replacements") is not None
     ):
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    if segmentation != "labeled_sections" and "section_subdivisions" in extraction_config:
+        raise ValueError(_SECTION_SUBDIVISIONS_SCOPE)
     if segmentation == "numbered_sections":
         return _extract_numbered_pdf_section_blocks(content, extraction=extraction_config)
     if segmentation == "labeled_sections":
@@ -2824,6 +2828,45 @@ def _extract_numbered_pdf_section_blocks(
     return tuple(sections)
 
 
+_SECTION_SUBDIVISIONS_SCOPE = "section_subdivisions supports only PDF labeled_sections"
+_DOTTED_LABEL_RE = re.compile(r"^\.(?P<number>[1-9]+)(?:\s+(?P<text>.*))?$")
+
+
+def _dotted_subdivisions(
+    section: str, lines: list[str], pages: list[int]
+) -> Iterator[tuple[str, list[str], list[int]]]:
+    """Yield the subdivisions ``.1``, ``.11``, ``.111`` of a section with their own lines.
+
+    Each digit is a level, as in the California MPP. A subdivision holds what is printed
+    from its number to the next one, and none of its children. A line that starts with a
+    number that can't come next is an error: it is a reference wrapped onto a line of its
+    own, or a number is missing, and no reading of it would be safe.
+    """
+    last = ""
+    own: tuple[str, list[str], list[int]] | None = None
+    for line, page in zip(lines, pages, strict=True):
+        match = _DOTTED_LABEL_RE.match(line)
+        if match is None:
+            if re.match(r"^\.\d", line):
+                raise ValueError(f"section {section} has an unreadable subdivision number: {line!r}")
+            if own is not None:
+                own[1].append(line)
+                own[2].append(page)
+            continue
+        number = match["number"]
+        following = {f"{last}1"} | {
+            f"{last[:level]}{int(last[level]) + 1}" for level in range(len(last))
+        }
+        if number not in following:
+            raise ValueError(f"section {section} prints .{number} after .{last or '(nothing)'}")
+        if own is not None:
+            yield own
+        last = number
+        own = (number, [match["text"]] if match["text"] else [], [page])
+    if own is not None:
+        yield own
+
+
 def _extract_labeled_pdf_section_blocks(
     content: bytes, *, extraction: dict[str, Any]
 ) -> tuple[_DocumentBlock, ...]:
@@ -2887,6 +2930,10 @@ def _extract_labeled_pdf_section_blocks(
         line_styles = ()
 
     sections: list[_DocumentBlock] = []
+    subdivisions = extraction.get("section_subdivisions")
+    if "section_subdivisions" in extraction and subdivisions != "dotted":
+        raise ValueError("section_subdivisions must be 'dotted'")
+    children: list[_DocumentBlock] = []
     matched_suffix_keys: set[str] = set()
     current_label: str | None = None
     current_citation_label: str | None = None
@@ -2965,6 +3012,29 @@ def _extract_labeled_pdf_section_blocks(
                 metadata=metadata,
             )
         )
+        if subdivisions is not None:
+            for number, own_lines, own_pages in _dotted_subdivisions(
+                current_label, current_body, current_body_pages
+            ):
+                levels = [number[: level + 1] for level in range(len(number))]
+                children.append(
+                    _DocumentBlock(
+                        kind="subsection",
+                        ordinal=len(children) + 1,
+                        heading=f"{current_label}.{number}",
+                        body=_normalize_text(
+                            _join_line_end_hyphens(own_lines)
+                            if join_hyphens
+                            else "\n".join(own_lines)
+                        ),
+                        metadata={
+                            "citation_suffix": "/".join([current_citation_label, *levels]),
+                            "section_label": f"{current_label}.{number}",
+                            "page_start": min(own_pages),
+                            "page_end": max(own_pages),
+                        },
+                    )
+                )
         current_label = None
         current_citation_label = None
         current_heading = None
@@ -3126,7 +3196,11 @@ def _extract_labeled_pdf_section_blocks(
             "reserved_section_labels matched no section label: "
             + ", ".join(repr(label) for label in unmatched_reserved)
         )
-    return tuple(sections)
+    # A row's label holds its ordinal, so the sections keep theirs and the subdivisions follow.
+    return (
+        *sections,
+        *(replace(child, ordinal=len(sections) + child.ordinal) for child in children),
+    )
 
 
 def _extract_docx_blocks(
