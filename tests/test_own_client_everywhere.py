@@ -1,0 +1,111 @@
+"""The readers and builders name our own client, and a refusal ends their request."""
+
+from __future__ import annotations
+
+import ast
+from collections.abc import Callable
+from pathlib import Path
+
+import pytest
+import requests
+
+from axiom_corpus.corpus import belgium_eli, germany_gii, nycrr
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
+from axiom_corpus.corpus.state_adapters import pennsylvania, pennsylvania_unconsolidated
+
+ROOT = Path(__file__).parents[1]
+CODE = sorted([*(ROOT / "src").rglob("*.py"), *(ROOT / "scripts").rglob("*.py")])
+SETTINGS = {"browser_impersonation", "browser_impersonation_direct", "browser_user_agent"}
+URL = "https://example.test/law"
+
+
+def test_no_code_sends_or_writes_a_browsers_name() -> None:
+    found: list[str] = []
+    for path in CODE:
+        source = path.read_text()
+        if not any(word in source for word in ("Mozilla/", "curl_cffi", "browser_")):
+            continue
+        for node in ast.walk(ast.parse(source)):
+            names: list[str] = []
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                names = [node.value] if node.value.startswith("Mozilla/") else []
+            elif isinstance(node, ast.Import):
+                names = [alias.name for alias in node.names if alias.name.startswith("curl_cffi")]
+            elif isinstance(node, ast.ImportFrom) and (node.module or "").startswith("curl_cffi"):
+                names = ["curl_cffi"]
+            elif isinstance(node, ast.Dict):
+                names = [
+                    key.value
+                    for key in node.keys
+                    if isinstance(key, ast.Constant) and key.value in SETTINGS
+                ]
+            found += [f"{path.relative_to(ROOT)}: {name}" for name in names]
+    assert len(CODE) > 100
+    assert found == []
+
+
+READERS: dict[str, Callable[[], object]] = {
+    "belgium": lambda: belgium_eli._get_ejustice(requests.Session(), URL, timeout=1),
+    "germany": lambda: germany_gii._fetch_zip(URL, timeout=1),
+    "nycrr": lambda: nycrr._get_with_retries(
+        nycrr._nycrr_session(), URL, delay_seconds=0, retry_attempts=3
+    ),
+    "pennsylvania": lambda: pennsylvania._download_title(
+        URL, request_attempts=3, timeout_seconds=1
+    ),
+    "pennsylvania-unconsolidated": lambda: pennsylvania_unconsolidated._download_article(
+        URL, request_attempts=3, timeout_seconds=1
+    ),
+}
+
+
+@pytest.fixture
+def answer(monkeypatch: pytest.MonkeyPatch) -> Callable[[int, bytes], list[str]]:
+    """Answer every request alike; returns the client names they carried."""
+
+    def install(status: int, body: bytes = b"") -> list[str]:
+        agents: list[str] = []
+
+        def send(self: object, request: requests.PreparedRequest, **_: object) -> requests.Response:
+            agents.append(str(request.headers["User-Agent"]))
+            response = requests.Response()
+            response.status_code, response._content, response.url = status, body, URL
+            response.request = request
+            return response
+
+        monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", send)
+        monkeypatch.setattr("time.sleep", lambda _: None)
+        return agents
+
+    return install
+
+
+@pytest.mark.parametrize("reader", READERS.values(), ids=READERS)
+@pytest.mark.parametrize("status", [403, 406])
+def test_a_refused_reader_asks_once_under_our_name(
+    reader: Callable[[], object], status: int, answer: Callable[..., list[str]]
+) -> None:
+    agents = answer(status)
+    with pytest.raises((requests.RequestException, ValueError, RuntimeError)):
+        reader()
+    assert agents == [OFFICIAL_DOCUMENT_USER_AGENT]
+
+
+@pytest.mark.parametrize("reader", READERS.values(), ids=READERS)
+def test_a_reader_keeps_its_retries_for_a_server_error(
+    reader: Callable[[], object], answer: Callable[..., list[str]]
+) -> None:
+    agents = answer(503)
+    with pytest.raises((requests.RequestException, ValueError, RuntimeError)):
+        reader()
+    assert len(agents) >= 3
+    assert set(agents) == {OFFICIAL_DOCUMENT_USER_AGENT}
+
+
+def test_a_pennsylvania_block_page_is_not_asked_for_again(
+    answer: Callable[..., list[str]],
+) -> None:
+    agents = answer(200, b"<html>Request blocked</html>")
+    with pytest.raises(ValueError, match="was blocked"):
+        READERS["pennsylvania"]()
+    assert len(agents) == 1

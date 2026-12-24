@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -24,13 +25,8 @@ from axiom_corpus.corpus.supabase import deterministic_provision_id
 ILLINOIS_ILCS_BASE_URL = "https://www.ilga.gov/ftp/ILCS/"
 ILLINOIS_ILCS_FULLTEXT_URL = "https://www.ilga.gov/legislation/ilcs/fulltext.asp"
 ILLINOIS_ILCS_SOURCE_FORMAT = "illinois-ilcs-html"
-ILLINOIS_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) "
-    "Chrome/126.0 Safari/537.36"
-)
 ILLINOIS_REQUEST_HEADERS = {
-    "User-Agent": ILLINOIS_USER_AGENT,
+    "User-Agent": OFFICIAL_DOCUMENT_USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",
 }

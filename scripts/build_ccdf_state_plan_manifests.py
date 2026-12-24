@@ -67,6 +67,8 @@ import certifi
 import requests
 import yaml
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
+
 ROOT = Path(__file__).resolve().parents[1]
 INDEX = "https://acf.gov/occ/data/approved-ccdf-plans-fy-2025-2027"
 INDEX_LEAD = "https://acf.hhs.gov/occ/data/approved-ccdf-plans-fy-2025-2027"
@@ -81,11 +83,6 @@ SOURCE_AS_OF = dt.date.today().isoformat()
 VERSION = f"{SOURCE_AS_OF}-ccdf-plan-fy2025-2027"
 EXPRESSION_DATE = "2024-10-01"          # FFY 2025-2027 plans cover 10/01/2024 - 09/30/2027
 FY = "2025-2027"
-# acf.gov answers a non-browser User-Agent with HTTP 202 and an empty body.
-BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/128.0 Safari/537.36"
-)
 
 CODES = {
     "Alabama": "al", "Alaska": "ak", "American Samoa": "as", "Arizona": "az", "Arkansas": "ar",
@@ -409,7 +406,7 @@ def ca_bundle() -> Path:
 
 
 def fetch_index() -> list[dict]:
-    resp = requests.get(INDEX, headers={"User-Agent": BROWSER_UA}, timeout=60)
+    resp = requests.get(INDEX, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=60)
     resp.raise_for_status()
     page = resp.text
     table = page[page.find("<table") : page.find("</table>") + 8]
@@ -482,8 +479,14 @@ def ready_row_fields(code: str, name: str, res: dict, appendix_url: str | None, 
         "expression_date": EXPRESSION_DATE,
         "citation_path": f"{jur}/policy/acf/ccdf-plan/fy{FY}",
     }
-    if res.get("impersonation"):
-        doc["request"] = {"browser_impersonation": True}
+    # A committed manifest records how its scope was captured, and its bytes are signed: a rebuild of the
+    # same version keeps its request settings. A new version gets none.
+    committed_path = ROOT / "manifests" / f"{stem}.yaml"
+    if committed_path.is_file():
+        committed = yaml.safe_load(committed_path.read_text()) or {}
+        kept = ((committed.get("documents") or [{}])[0]).get("request")
+        if kept and committed.get("version") == version:
+            doc["request"] = kept
     doc["extraction"] = res.get("extraction", CARS_EXTRACTION)
     doc["metadata"] = {
         "primary_source": True,
@@ -750,8 +753,6 @@ def build_appendices(queue: dict, appendix_urls: dict[str, str]) -> int:
             "source_as_of": FOLLOWUP_AS_OF,
             "expression_date": EXPRESSION_DATE,
             "citation_path": f"{jur}/policy/acf/ccdf-plan/fy{FY}-appendix-1",
-            # acf.gov answers non-browser User-Agents with HTTP 202 and an empty body.
-            "request": {"browser_user_agent": True},
             "extraction": APPENDIX_EXTRACTION,
             "metadata": _followup_metadata(jur, subtype="state_plan_appendix_pdf", index=INDEX,
                                            discovered=f"manual-review:ccdf-agent-queue additional_families; index {INDEX}"),
@@ -794,8 +795,6 @@ def build_amendments(queue: dict) -> int:
                 "expression_date": approved or EXPRESSION_DATE,
                 "citation_path": f"{jur}/policy/acf/ccdf-plan/fy{FY}-{label}",
             }
-            if spec.get("impersonation"):
-                doc["request"] = {"browser_impersonation": True}
             doc["extraction"] = {"segmentation": "single_block"} if letter else extra.get("extraction", CARS_EXTRACTION)
             doc["metadata"] = _followup_metadata(jur, subtype="amendment_approval_letter_pdf" if letter else "state_plan_amendment_pdf",
                                                  index=spec["index"], discovered=f"manual-review:ccdf-agent-queue additional_families; index {spec['index']}")

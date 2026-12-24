@@ -183,19 +183,10 @@ def block_network() -> Callable[[], None]:
             return real_connect_ex(self, address)
         raise NetworkBlockedError(f"network blocked during successor build: {address!r}")
 
-    def refuse(*args: Any, **kwargs: Any) -> Any:
-        raise NetworkBlockedError("curl_cffi request blocked during successor build")
-
     patched: list[tuple[Any, str, Any]] = [
         (socket.socket, "connect", connect),
         (socket.socket, "connect_ex", connect_ex),
     ]
-    try:
-        from curl_cffi import requests as curl_requests
-    except ImportError:  # pragma: no cover
-        pass
-    else:
-        patched += [(curl_requests, "get", refuse), (curl_requests, "request", refuse)]
     originals = [(owner, name, getattr(owner, name)) for owner, name, _ in patched]
     for owner, name, replacement in patched:
         setattr(owner, name, replacement)

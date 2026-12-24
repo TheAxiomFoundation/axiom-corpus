@@ -42,7 +42,6 @@ AUTHORITY = {
     "us-me": "Maine Revenue Services",
     "us-mi": "Michigan Department of Treasury",
 }
-MICHIGAN_REQUEST = {"browser_user_agent": True, "browser_impersonation": "chrome120"}
 MICHIGAN_NOTE = (
     "michigan.gov answers HTTP 403 to the corpus client and serves the chrome120 fingerprint "
     "(browser fallback documented for this host in the 2026-09-10 WIC, 2026-09-14 LIHEAP and "
@@ -577,7 +576,7 @@ for ty, name, slug, title, sub in [
 ]:
     old = f"{MI_OLD}/ty{ty}/{name.rsplit('.', 1)[0].lower()}"
     doc("us-mi", "form", f"{MI}/TY{ty}/{name}", f"us-mi/form/treasury/ty{ty}/{slug}", title, ty, sub,
-        request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE, ids=[old])
+        note=MICHIGAN_NOTE, ids=[old])
 for ty, name, slug, title, sub in [
     (2021, "Book-1040-Instructions-Only.pdf", "mi-1040-instructions", "2021 Michigan MI-1040 Individual Income Tax Instructions (instructions only)", "instructions"),
     (2022, "4884.pdf", "form-4884", "2022 Form 4884 Michigan Pension Schedule", "schedule"),
@@ -586,14 +585,14 @@ for ty, name, slug, title, sub in [
     (2024, "4884-Instructions.pdf", "form-4884-instructions", "2024 Form 4884 Pension Schedule Instructions", "instructions"),
 ]:
     doc("us-mi", "form", f"{MI}/TY{ty}/{name}", f"us-mi/form/treasury/ty{ty}/{slug}", title, ty, sub,
-        request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE)
+        note=MICHIGAN_NOTE)
 doc("us-mi", "form", "https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/SUW/TY2025/446_Withholding-Guide_2025.pdf",
     "us-mi/form/treasury/ty2025/446-withholding-guide", "2025 Michigan Income Tax Withholding Guide (Form 446, Rev. 01-25)", 2025,
-    "withholding_guide", request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE)
+    "withholding_guide", note=MICHIGAN_NOTE)
 doc("us-mi", "form", "https://www.michigan.gov/-/media/Project/Websites/ors/ORS-Forms/R0012X_Income_Tax_Withholding_Authorization.pdf",
     "us-mi/form/ors/r0012x-income-tax-withholding-authorization",
     "R0012X Income Tax Withholding Authorization (Office of Retirement Services)", None, "withholding_form",
-    request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE)
+    note=MICHIGAN_NOTE)
 MIG = "https://www.michigan.gov"
 for url, path, title, sub in [
     (f"{MIG}/taxes/iit/tax-guidance/tax-situations/retirement-and-pension-benefits",
@@ -614,13 +613,13 @@ for url, path, title, sub in [
     extra = {}
     if path.endswith("retirement-and-pension-benefits"):
         extra["ids"] = [f"{MIG}/taxes/iit/retirement-and-pension-benefits"]
-    doc("us-mi", "guidance", url, path, title, None, sub, sel="section#pagebody", request=MICHIGAN_REQUEST,
+    doc("us-mi", "guidance", url, path, title, None, sub, sel="section#pagebody",
         note=MICHIGAN_NOTE, **extra)
 doc("us-mi", "guidance",
     f"{MIG}/treasury/-/media/Project/Websites/treasury/Uncategorized/2023/Economic-Reports-and-Notices-2023/Home-Heating-Expenses-Reported-by-Home-Heating-Credit-Filers/rpt-text_2021data.pdf",
     "us-mi/guidance/treasury/reports/home-heating-expenses-2021-data",
     "2021 Home Heating Expenses Reported by Home Heating Credit Filers (Office of Revenue and Tax Analysis)", None, "report",
-    request=MICHIGAN_REQUEST, note=MICHIGAN_NOTE)
+    note=MICHIGAN_NOTE)
 doc("us-mi", "guidance", "https://www.legislature.mi.gov/Publications/TaxpayerGuide.pdf",
     "us-mi/guidance/legislature/taxpayers-guide-2025", "Michigan Taxpayer's Guide for the 2025 tax year (Michigan Legislature)",
     None, "publication")

@@ -20,16 +20,13 @@ from bs4 import BeautifulSoup
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 NYCRR_BASE_URL = "https://govt.westlaw.com"
 NYCRR_ROOT_URL = f"{NYCRR_BASE_URL}/nycrr/Browse/Index"
 NYCRR_SOURCE_FORMAT = "nycrr-westlaw-html"
-NYCRR_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-)
 _NYCRR_BROWSE_PATH = "/nycrr/Browse/Home/NewYork/UnofficialNewYorkCodesRulesandRegulations"
 _BH_PARAMS = {
     "bhcp": "1",
@@ -943,7 +940,7 @@ def _nycrr_session(session: _Session | None = None) -> _Session:
     if session is not None:
         return session
     real_session = requests.Session()
-    real_session.headers.update({"User-Agent": NYCRR_USER_AGENT})
+    real_session.headers.update({"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT})
     real_session.cookies.set("bhCookieSess", "1", domain=".govt.westlaw.com", path="/")
     real_session.cookies.set("bhCookiePerm", "1", domain=".govt.westlaw.com", path="/")
     return real_session
@@ -991,8 +988,9 @@ def _get_with_retries(
             response = session.get(url, timeout=30)
             response.raise_for_status()
             return response
-        except requests.RequestException:
-            if attempt + 1 >= attempts:
+        except requests.RequestException as exc:
+            refused = exc.response is not None and exc.response.status_code in (403, 406)
+            if refused or attempt + 1 >= attempts:
                 raise
     raise RuntimeError("unreachable NYCRR retry loop")
 

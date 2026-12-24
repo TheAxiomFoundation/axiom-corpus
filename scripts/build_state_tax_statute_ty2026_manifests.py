@@ -50,13 +50,6 @@ USER_AGENT = (
     "https://github.com/TheAxiomFoundation/axiom-corpus"
 )
 SINGLE_BLOCK = {"segmentation": "single_block"}
-# nysenate.gov answers HTTP 403 to the plain corpus client and serves the page to a
-# Chrome TLS fingerprint (probed 2026-09-13); the extractor's curl_cffi path honours this.
-NY_REQUEST = {
-    "browser_user_agent": True,
-    "browser_impersonation": "chrome120",
-    "browser_impersonation_direct": True,
-}
 
 KY_CHAPTER_INDEX = "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=37674"
 KY_STATUTE_URL = "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id={id}"
@@ -82,15 +75,6 @@ def _session() -> requests.Session:
 def _get(session: requests.Session, url: str, *, timeout: int = 90) -> str:
     response = session.get(url, timeout=timeout)
     response.raise_for_status()
-    return response.text
-
-
-def _impersonated_get(url: str) -> str:
-    from curl_cffi import requests as curl_requests
-
-    response = curl_requests.get(url, impersonate="chrome120", timeout=90)
-    if response.status_code != 200:
-        raise RuntimeError(f"{url}: HTTP {response.status_code}")
     return response.text
 
 
@@ -240,7 +224,7 @@ def build_new_york() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     rows: list[tuple[int, str, str, str]] = []
     part_titles: dict[int, str] = {}
     for part in range(1, 7):
-        html = _impersonated_get(NY_PART_URL.format(part=part))
+        html = _get(_session(), NY_PART_URL.format(part=part))
         title = re.search(r'nys-openleg-result-title-short">([^<]+)<', html)
         part_titles[part] = title.group(1).strip() if title else ""
         for match in re.finditer(
@@ -276,7 +260,6 @@ def build_new_york() -> tuple[list[dict[str, Any]], dict[str, Any]]:
                 "section": section,
                 "part_index_url": NY_PART_URL.format(part=part),
             },
-            request=NY_REQUEST,
         )
         for part, section, heading, part_title in rows
     ]

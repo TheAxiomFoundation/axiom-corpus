@@ -19,6 +19,7 @@ from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -26,10 +27,6 @@ from axiom_corpus.corpus.supabase import deterministic_provision_id
 INDIANA_CODE_BASE_URL = "https://iga.in.gov/ic/"
 INDIANA_CODE_SOURCE_FORMAT = "indiana-code-html"
 INDIANA_CODE_DEFAULT_YEAR = 2025
-INDIANA_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 Chrome/120 Safari/537.36"
-)
 
 _HEADING_KINDS = ("title", "article", "chapter", "section")
 _IC_TEXT_RE = re.compile(r"\bIC\s+(?P<cite>\d+(?:[-.]\d+[A-Za-z]?)+(?:-[A-Za-z])?)\b")
@@ -409,7 +406,7 @@ def _indiana_source_zip_bytes(
 
     response = requests.get(
         source_url,
-        headers={"User-Agent": INDIANA_USER_AGENT},
+        headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT},
         timeout=120,
     )
     response.raise_for_status()

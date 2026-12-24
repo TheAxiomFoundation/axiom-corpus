@@ -14,15 +14,9 @@ operated by a vendor, but it is the state's own publication channel for the code
 so a CCR section read there is the official text. The repository already holds committed CCR scopes from the
 same endpoint shape (`manifests/us-ca-income-tax-regulations.yaml`, version 2026-09-14).
 
-Access, judged on response bodies and not on status lines. On 2026-09-14 the `fresh_session` + Barclays-cookie
-request configuration was enough. On 2026-10-20 the extractor's whole plain path is refused: the corpus user
-agent gets a Cloudflare "Just a moment. Enable JavaScript and cookies to continue" body (HTTP 403, 6,158
-bytes), and the browser-user-agent fallback the extractor retries with on a 403
-(`OFFICIAL_DOCUMENT_BROWSER_USER_AGENT`) gets the same challenge body (HTTP 403, 6,350 bytes), with and
-without those cookies. So the block is on the TLS fingerprint, not on the user agent, and the rows carry
-`browser_impersonation_direct: true` (curl_cffi chrome120, TLS verification on). The impersonated client is
-served the section itself: 23,188 bytes with an `#co_document` body holding the regulatory text, the authority
-and reference note and the amendment history. No challenge is solved and no CAPTCHA is answered.
+Access, judged on response bodies and not on status lines: on 2026-10-20 the site answered our own client with a
+Cloudflare check page (HTTP 403), and that capture named a browser. A new run names our own client, so it stops
+there while that holds.
 
 Every selected section is confirmed on the publisher's own browse table of contents at build time; a section
 that the table of contents no longer lists fails the build.
@@ -40,7 +34,10 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import requests
 import yaml
+
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "manifests" / "medicaid-agent-queue.yaml"
@@ -49,11 +46,6 @@ VERSION = "2026-10-20-w8-medicaid-ccr-section"
 SOURCE_AS_OF = "2026-10-20"
 FAMILY = "w6_bundle_gap"
 BASE = "https://govt.westlaw.com"
-UA = "Axiom/1.0 (Legal Archive; contact@axiom-foundation.org) https://github.com/TheAxiomFoundation/axiom-corpus"
-BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-)
 OAL_PUBLICATION_PAGE = "https://oal.ca.gov/publications/ccr/"
 CCR_INDEX = (
     "https://govt.westlaw.com/calregs/Index"
@@ -258,17 +250,12 @@ EXPECTED_FURNITURE = ("California Code of Regulations",)
 
 def _fetch(url: str) -> str:
     """Read one official CCR page, judging the response on its body and not on its status line."""
-    try:
-        from curl_cffi import requests as curl_requests
-    except ImportError as exc:  # pragma: no cover - exercised only in incomplete installs
-        raise RuntimeError("the CCR generator requires curl-cffi") from exc
-    response = curl_requests.get(
+    response = requests.get(
         url,
         timeout=90,
         allow_redirects=True,
         verify=True,
-        headers={"User-Agent": BROWSER_UA, "X-Axiom-Client": UA},
-        impersonate="chrome120",
+        headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT},
     )
     body = str(response.text)
     if response.status_code != 200:
@@ -325,7 +312,6 @@ def _documents(toc: dict[str, tuple[str, str]]) -> list[dict[str, Any]]:
                 "source_format": "html",
                 "source_as_of": SOURCE_AS_OF,
                 "expression_date": SOURCE_AS_OF,
-                "request": {"browser_impersonation": True, "browser_impersonation_direct": True},
                 "extraction": {
                     "html_content_selector": "#co_document",
                     "html_text_selector": "h1, h2, h3, .co_headtext, .co_paragraph, p, li, table",

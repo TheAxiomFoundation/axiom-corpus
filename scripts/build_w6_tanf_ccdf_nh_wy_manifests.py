@@ -47,7 +47,6 @@ DISCOVERED_VIA = (
     "wave6 program-bundle gaps 2026-10-06 (docs/coverage/program-bundle-gaps-2026-10-06, "
     "group tanf-ccdf-nh-wy); publisher page read 2026-10-06"
 )
-CHROME = {"browser_impersonation": "chrome120"}
 
 AUTHORITY = {
     "us-nh": "New Hampshire Department of Health and Human Services",
@@ -175,12 +174,12 @@ DOCS: list[dict[str, Any]] = [
       "BCDHSC Form 2533 (August 2024, SR 24-23): Child Care Scholarship Program - Employment Related "
       "Maximum Weekly Rates",
       "https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/documents2/bcdhsc-form-2533.pdf", P,
-      "2024-08-01", "CCDF", "rate_or_copay_schedule", request=CHROME),
+      "2024-08-01", "CCDF", "rate_or_copay_schedule"),
     d(["https://www.dhhs.nh.gov/sr_htm/html/sr_24-08_dated_01_24.htm"],
       "us-nh", "guidance", "us-nh/guidance/dhhs/sr/sr-24-08",
       "NH DHHS Bureau of Family Assistance Supervisory Release SR 24-08 (dated 01/24)",
       "https://www.dhhs.nh.gov/sr_htm/html/sr_24-08_dated_01_24.htm", H, "2024-01-01", "TANF",
-      "supervisory_release", request=CHROME),
+      "supervisory_release"),
     # ---------------------------------------------------------------- New Jersey
     # N.J.A.C. 10:90 (the EXTRACT-MANIFEST row, manifests/us-nj-wfnj-rules.yaml) is not taken: the same
     # WFNJ_Manual_12.17.24.pdf bytes (sha256 match) are held by the locked us-nj/regulation/2026-07-13-recovery
@@ -343,13 +342,13 @@ DOCS: list[dict[str, Any]] = [
       "us-ny", "statute", "us-ny/statute/SOS/410-U",
       "N.Y. Social Services Law § 410-u Establishment of block grant for child care",
       "https://www.nysenate.gov/legislation/laws/SOS/410-U", H, SOURCE_AS_OF, "CCDF", "statute_section",
-      extraction={"html_content_selector": "div.nys-openleg-result-text"}, request=CHROME,
+      extraction={"html_content_selector": "div.nys-openleg-result-text"},
       authority="New York State Senate (Open Legislation)"),
     d(["https://www.nysenate.gov/legislation/laws/SOS/410-W"],
       "us-ny", "statute", "us-ny/statute/SOS/410-W",
       "N.Y. Social Services Law § 410-w Eligibility",
       "https://www.nysenate.gov/legislation/laws/SOS/410-W", H, SOURCE_AS_OF, "CCDF", "statute_section",
-      extraction={"html_content_selector": "div.nys-openleg-result-text"}, request=CHROME,
+      extraction={"html_content_selector": "div.nys-openleg-result-text"},
       authority="New York State Senate (Open Legislation)"),
     # ---------------------------------------------------------------- Ohio
     *[d([u], "us-oh", "regulation", f"us-oh/regulation/agency-5180-2/chapter-5180-2-16/{slug}", t, u, P, e,

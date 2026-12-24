@@ -67,7 +67,6 @@ def doc(
     return d
 
 
-IMPERSONATE = {"browser_impersonation": True}
 PAGES = {"page_citation_prefix": "page"}
 
 # --- confirmed jurisdictions -----------------------------------------------------------
@@ -100,7 +99,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-al/manual/adph/chip/income-guidelines", "html", "2026-02-01",
                 subtype="agency_eligibility_policy_page",
                 authority="Alabama Department of Public Health, ALL Kids",
-                request=IMPERSONATE,
                 extraction={"html_content_selector": "div.col-sidebar-content"},
                 metadata={"state_program": "ALL Kids"},
             ),
@@ -111,7 +109,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-al/manual/adph/chip/premiums-and-copays", "html", "2026-01-01",
                 subtype="agency_eligibility_policy_page",
                 authority="Alabama Department of Public Health, ALL Kids",
-                request=IMPERSONATE,
                 extraction={"html_content_selector": "div.col-sidebar-content"},
                 metadata={"state_program": "ALL Kids"},
             ),
@@ -144,7 +141,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-ct/manual/dss/chip/husky-b", "html", "2025-06-13",
                 subtype="agency_eligibility_policy_page",
                 authority="Connecticut Department of Social Services",
-                request=IMPERSONATE,
                 extraction={"html_content_selector": "div.article-body"},
                 metadata={"state_program": "HUSKY B"},
             ),
@@ -155,7 +151,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-ct/manual/dss/chip/husky-monthly-income-chart-2026", "pdf", "2026-03-01",
                 subtype="agency_income_standards_chart_pdf",
                 authority="Connecticut Department of Social Services",
-                request=IMPERSONATE,
                 extraction=PAGES,
                 metadata={"state_program": "HUSKY B",
                           "chart_article": "https://portal.ct.gov/dss/knowledge-base/articles/fact-sheets-and-brochures-articles/income-tables-articles/husky-income-charts"},
@@ -214,7 +209,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-ga/manual/dfcs/chip/2194", "html", "2026-05-01",
                 subtype="policy_manual_section",
                 authority="Georgia Department of Human Services, Division of Family and Children Services",
-                request=IMPERSONATE,
                 extraction={"html_content_selector": "article.doc"},
                 metadata={"state_program": "PeachCare for Kids", "manual_transmittal": "MT 79",
                           "manual_landing_page": "https://pamms.dhs.ga.gov/dfcs/medicaid/"},
@@ -378,7 +372,6 @@ CONFIRMED: dict[str, dict] = {
                 document_class="regulation",
                 subtype="administrative_regulation",
                 authority="Massachusetts Executive Office of Health and Human Services, MassHealth",
-                request=IMPERSONATE,
                 extraction={
                     "segmentation": "labeled_sections",
                     "start_page": 2,
@@ -403,7 +396,6 @@ CONFIRMED: dict[str, dict] = {
                 document_class="regulation",
                 subtype="administrative_regulation",
                 authority="Massachusetts Executive Office of Health and Human Services, MassHealth",
-                request=IMPERSONATE,
                 extraction={
                     "segmentation": "labeled_sections",
                     "start_page": 2,
@@ -447,7 +439,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-mo/manual/dss/chip/magi-appendix-a", "pdf", "2026-07-01",
                 subtype="policy_manual_appendix_pdf",
                 authority="Missouri Department of Social Services, Family Support Division",
-                request=IMPERSONATE,
                 extraction=PAGES,
                 metadata={"state_program": "MO HealthNet for Kids (CHIP)"},
             ),
@@ -458,7 +449,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-mo/manual/dss/chip/magi-appendix-e", "pdf", "2026-07-01",
                 subtype="policy_manual_appendix_pdf",
                 authority="Missouri Department of Social Services, Family Support Division",
-                request=IMPERSONATE,
                 extraction=PAGES,
                 metadata={"state_program": "MO HealthNet for Kids (CHIP)"},
             ),
@@ -487,7 +477,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-ny/manual/doh/chip/child-health-plus-eligibility-and-cost", "html", "2026-02-17",
                 subtype="agency_eligibility_policy_page",
                 authority="New York State Department of Health",
-                request=IMPERSONATE,
                 extraction={"html_content_selector": "#content"},
                 metadata={"state_program": "Child Health Plus"},
             ),
@@ -521,7 +510,6 @@ CONFIRMED: dict[str, dict] = {
                 "us-tx/manual/hhs/chip/texas-works-handbook-part-d", "html", SOURCE_AS_OF,
                 subtype="policy_handbook_part",
                 authority="Texas Health and Human Services Commission",
-                request=IMPERSONATE,
                 extraction={
                     "html_content_selector": "body",
                     "segmentation": "labeled_sections",
@@ -826,7 +814,6 @@ CONFIRMED_BATCH2: dict[str, dict] = {
                 document_class="regulation",
                 subtype="administrative_rules_chapter",
                 authority="Tennessee Department of Finance and Administration, Division of TennCare",
-                request=IMPERSONATE,
                 extraction={
                     "segmentation": "labeled_sections",
                     "section_heading_pattern": r"^1200-13-21-\.(?P<num>\d{2})\s+(?P<heading>[A-Z][A-Z0-9 ,'&/()-]*?)\.(?:\s+(?P<body>\S.*))?\s*$",
@@ -1274,7 +1261,6 @@ CONFIRMED_BATCH3: dict[str, dict] = {
                 document_class="regulation",
                 subtype="administrative_code_subchapter",
                 authority="Oklahoma Health Care Authority (OAC Title 317), published by the Oklahoma Secretary of State Office of Administrative Rules",
-                request=IMPERSONATE,
                 extraction={
                     "segmentation": "records",
                     "json_record_text_field": "text",

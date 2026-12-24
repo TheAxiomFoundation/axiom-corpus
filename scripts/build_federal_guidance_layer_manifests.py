@@ -63,7 +63,6 @@ FNA = "https://www.fna.usda.gov"
 PORTAL = "https://www.usda.gov/sites/default/files/guidance-documents/"
 FNA_AUTHORITY = "USDA Food and Nutrition Service (Food and Nutrition Administration since 2026-06-01)"
 GOVINFO_SUFFIX = " via U.S. Government Publishing Office"
-IMPERSONATE = {"browser_impersonation": True, "browser_impersonation_direct": True}
 PORTAL_NOTE = (
     "The FNA page carries only an embedded PDF from the USDA guidance portal "
     "(www.usda.gov/sites/default/files/guidance-documents/), which answers HTTP 403 to plain clients and "
@@ -214,7 +213,7 @@ def build_snap() -> list[dict[str, Any]]:
     for sid, page, fn, date, title, subtype, elements, meta in SNAP_PORTAL_MEMOS:
         docs.append(doc(
             sid, title, FNA + page, f"{SNAP_GROUP}/{sid}", date, source_format="pdf",
-            download_url=PORTAL + fn, request=IMPERSONATE,
+            download_url=PORTAL + fn,
             metadata={**SNAP_META, "document_subtype": subtype, "memo_date": date, "closure_elements": elements,
                       "index_url": SNAP_INDEX, "access_note": PORTAL_NOTE, **meta},
         ))
@@ -223,7 +222,6 @@ def build_snap() -> list[dict[str, Any]]:
             sid, title, FNA + page, f"{SNAP_GROUP}/{sid}", date, source_format=fmt, download_url=FNA + path,
             # www.fna.usda.gov served the files to a plain client on 2026-09-13; the option only
             # enables the extractor's browser fallback if the Akamai front door starts rejecting it.
-            request={"browser_impersonation": True},
             metadata={**SNAP_META, "document_subtype": subtype, "closure_elements": elements, "index_url": FNA + page, **meta},
         ))
     return docs
@@ -276,7 +274,7 @@ def build_wic() -> list[dict[str, Any]]:
                                 "'GCl \\4 1918'); every page is re-read with OCR")
         docs.append(doc(
             f"us-fns-wic-guidance-{slug}", title, FNA + page, f"{WIC_GROUP}/guidance/{slug}", date,
-            source_format="pdf", download_url=PORTAL + fn, request=IMPERSONATE, extraction=extraction, metadata=meta,
+            source_format="pdf", download_url=PORTAL + fn, extraction=extraction, metadata=meta,
         ))
     return docs
 
@@ -494,7 +492,7 @@ def build_liheap_model_plan() -> list[dict[str, Any]]:
         }
         docs.append(doc(
             f"us-acf-ocs-liheap-at-{at['at']}", f"LIHEAP-AT-{at['at']}: {at['page_title']} (page)",
-            at["page"], group, at["date"], request=IMPERSONATE, source_as_of=WAVE5_AS_OF,
+            at["page"], group, at["date"], source_as_of=WAVE5_AS_OF,
             metadata={**common, "document_subtype": "action_transmittal_page"},
         ))
         file_name, pages = at["transmittal"]
@@ -503,7 +501,7 @@ def build_liheap_model_plan() -> list[dict[str, Any]]:
             f"LIHEAP-AT-{at['at']}: Model Plan Application for LIHEAP Funding for Federal Fiscal Year {at['fiscal_year']} (transmittal)",
             at["page"], f"{group}/transmittal", at["date"], source_format="pdf",
             download_url=f"https://acf.gov/sites/default/files/documents/ocs/{file_name}",
-            request=IMPERSONATE, source_as_of=WAVE5_AS_OF,
+            source_as_of=WAVE5_AS_OF,
             metadata={**common, "document_subtype": "action_transmittal", "pdf_page_count": pages,
                       "expression_date_note": f"the transmittal's printed DATE line, {at['date']}"},
         ))
@@ -518,7 +516,7 @@ def build_liheap_model_plan() -> list[dict[str, Any]]:
                 f"us-acf-ocs-liheap-at-{at['at']}-{slug}", f"LIHEAP-AT-{at['at']} {title}",
                 at["page"], f"{group}/{slug}", at["date"], source_format=fmt,
                 download_url=f"https://acf.gov/sites/default/files/documents/ocs/{file_name}",
-                request=IMPERSONATE, source_as_of=WAVE5_AS_OF, metadata=meta,
+                source_as_of=WAVE5_AS_OF, metadata=meta,
             ))
     return docs
 

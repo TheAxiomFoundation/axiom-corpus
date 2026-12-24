@@ -234,6 +234,19 @@ def test_rebuild_does_not_restamp_the_manifests_it_did_not_re_read(
     assert changed == [], "a rebuild of the committed resolutions must reproduce the committed manifests"
 
 
+def test_a_new_version_records_no_browser_setting(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    queue_root(tmp_path, monkeypatch, plans=True)
+    path = tmp_path / "manifests" / "us-fl-ccdf-state-plan-fy2025-2027.yaml"
+    committed = yaml.safe_load(path.read_text())
+    assert committed["documents"][0]["request"] == {"browser_impersonation": True}
+    resolution = {k: v for k, v in ccdf.RESOLUTIONS["fl"].items() if k != "scope_version"}
+    for version, request in ((committed["version"], {"browser_impersonation": True}), ("2099-01-01-new", None)):
+        ccdf.ready_row_fields("fl", "Florida", resolution, None, version=version)
+        assert yaml.safe_load(path.read_text())["documents"][0].get("request") == request
+
+
 def test_rebuild_is_idempotent(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     queue_path = queue_root(tmp_path, monkeypatch, plans=True)
     stub_index(monkeypatch)

@@ -43,14 +43,16 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
 
+import requests
 import yaml
-from curl_cffi import requests as curl_requests
+
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE_PATH = ROOT / "manifests" / "tanf-agent-queue.yaml"
 VERSION = "2026-09-10-tanf-state-policy-manual"
 SOURCE_AS_OF = dt.date.today().isoformat()
-IMPERSONATE = "chrome"
+HEADERS = {"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}
 DISCOVERED_VIA = "manual-review:tanf-agent-queue; index {index}"
 
 BATCH_1 = ("us-ca", "us-co", "us-dc", "us-mo", "us-ms", "us-mt", "us-nd", "us-ny", "us-ok", "us-or")
@@ -414,11 +416,11 @@ def fetch(url: str, *, attempts: int = 3, head: bool = False) -> Any:
     for attempt in range(attempts):
         try:
             if head:
-                return curl_requests.head(
-                    url, impersonate=IMPERSONATE, timeout=120, allow_redirects=True
+                return requests.head(
+                    url, headers=HEADERS, timeout=120, allow_redirects=True
                 )
-            return curl_requests.get(
-                url, impersonate=IMPERSONATE, timeout=120, allow_redirects=True
+            return requests.get(
+                url, headers=HEADERS, timeout=120, allow_redirects=True
             )
         except Exception as exc:  # noqa: BLE001 - retry any transport failure
             last = exc
@@ -528,7 +530,6 @@ def build_ca() -> dict[str, Any]:
                     "source_last_modified": expression,
                     "extraction_note": "styled_labeled_sections merges page-break heading restatements; running heads dropped",
                 },
-                request={"browser_impersonation": True},
                 extraction=EAS_EXTRACTION,
             )
         )
@@ -782,7 +783,6 @@ def build_ms() -> dict[str, Any]:
             "extraction_granularity": "pdf_page",
             "extraction_note": "page-level; the manual is paginated by chapter (1000-, 2000- ...) without machine-stable section labels",
         },
-        request={"browser_impersonation": True},
     )
     return {
         "docs": [doc],
@@ -847,7 +847,6 @@ def build_mt() -> dict[str, Any]:
                     "official_effective_date": date_text,
                     "extraction_granularity": "pdf_page",
                 },
-                request={"browser_impersonation": True},
             )
         )
     return {
@@ -1009,7 +1008,6 @@ def build_ok() -> dict[str, Any]:
             "segment_counts": counts,
             "access_note": "rules.ok.gov and the tecuity rules API answer plain clients with Cloudflare 403; fetched with browser impersonation (same API as us-ok-snap-rules)",
         },
-        request={"browser_impersonation": True, "browser_impersonation_direct": True},
         extraction=OK_EXTRACTION,
     )
     doc["download_url"] = api
@@ -1135,7 +1133,6 @@ def build_va() -> dict[str, Any]:
                     "extraction_granularity": "pdf_page",
                     "extraction_note": "page-level; each page carries a transmittal date (e.g. 10/23) in its running head",
                 },
-                request={"browser_impersonation": True},
             )
         )
     return {
@@ -1200,7 +1197,6 @@ def build_sd() -> dict[str, Any]:
                     "chapter": ":".join(parts[:3]),
                     "extraction_note": "JSON 'Html' field rendered as the rule text; the source note at the end of each rule carries its history",
                 },
-                request={"browser_impersonation": True},
                 extraction={"json_html_field": "Html"},
             )
         )
@@ -1268,7 +1264,6 @@ def build_nh() -> dict[str, Any]:
                     "manual_scope": "combined Family Assistance Manual: FANF cash assistance, medical assistance categories, NH child care scholarship",
                 },
                 # dhhs.nh.gov answers plain clients with an Akamai "Access Denied" 403
-                request={"browser_impersonation": True},
                 extraction={"html_drop_selectors": ["#header", ".no-print", ".navBtnCusStyle"]},
             )
         )
@@ -1432,7 +1427,6 @@ def build_la() -> dict[str, Any]:
                     "extraction_granularity": "pdf_page",
                     "extraction_note": "the effective date is printed in each document's header block; PowerDMS sends no Last-Modified",
                 },
-                request={"browser_impersonation": True},
             )
         )
     return {

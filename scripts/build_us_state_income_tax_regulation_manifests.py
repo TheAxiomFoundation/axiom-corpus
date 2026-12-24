@@ -43,7 +43,7 @@ _session = requests.Session()
 _session.headers.update({"User-Agent": USER_AGENT, "Accept": "*/*"})
 
 
-def fetch(url: str, *, impersonate: bool = False, delay: float = 0.0) -> bytes:
+def fetch(url: str, *, delay: float = 0.0) -> bytes:
     """Fetch ``url`` once (cached under --cache-dir) from the official publisher."""
 
     key = hashlib.sha1(url.encode()).hexdigest()
@@ -53,20 +53,11 @@ def fetch(url: str, *, impersonate: bool = False, delay: float = 0.0) -> bytes:
             return cached.read_bytes()
     if delay:
         time.sleep(delay)
-    if impersonate:
-        from curl_cffi import requests as curl_requests
-
-        response = curl_requests.get(url, impersonate="chrome120", timeout=120)
-        content = response.content
-        status = response.status_code
-    else:
-        # A fresh request without cookies: govt.westlaw.com serves an interstitial once
-        # a cookie jar exists.
-        response = requests.get(
-            url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}, timeout=120
-        )
-        content = response.content
-        status = response.status_code
+    # A fresh request without cookies: govt.westlaw.com serves an interstitial once
+    # a cookie jar exists.
+    response = requests.get(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"}, timeout=120)
+    content = response.content
+    status = response.status_code
     if status != 200:
         raise RuntimeError(f"{url}: HTTP {status}")
     if _cache_dir is not None:
@@ -182,7 +173,6 @@ def build_az(b: Builder) -> None:
             publisher="Arizona Secretary of State, Administrative Rules Division",
             subtype="administrative_code_chapter",
             index_url=index,
-            request={"browser_impersonation": True},
             extraction={
                 "segmentation": "labeled_sections",
                 "section_label_pattern": r"^\s*(?P<label>R15-2[A-Z]?-\d+)\.\s*$",
@@ -937,7 +927,6 @@ def build_al(b: Builder) -> None:
                     publisher="Alabama Legislative Services Agency, Administrative Code",
                     subtype="administrative_code_rule",
                     index_url=index,
-                    request={"browser_user_agent": True},
                     extraction={"page_citation_prefix": "page"},
                     extra_metadata={"chapter": f"810-3-{number}"},
                 )
@@ -1213,7 +1202,6 @@ def build_ma(b: Builder) -> None:
                 publisher="Massachusetts Department of Revenue (mass.gov regulations)",
                 subtype="administrative_regulation",
                 index_url=index,
-                request={"browser_impersonation": True},
                 extraction=(
                     {"html_content_selector": "main"}
                     if reg in MA_UNNUMBERED_REGULATIONS
@@ -1479,7 +1467,6 @@ def build_in(b: Builder) -> None:
             publisher="Indiana General Assembly, Indiana Administrative Rules and Policies (iar.iga.in.gov)",
             subtype="administrative_code_article",
             index_url=index,
-            request={"browser_impersonation": True, "browser_impersonation_direct": True},
             extraction={
                 "json_html_field": "iar_iac_article_doc.doc_html",
                 "html_drop_selectors": ["ol.toc"],

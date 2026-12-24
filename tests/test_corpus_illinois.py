@@ -293,7 +293,7 @@ def test_discover_remote_sources_fetches_filtered_document_bytes(monkeypatch):
     assert entries[1][3] == SAMPLE_SECTION_1.encode()
     assert entries[1][2] == f"{ILLINOIS_ILCS_FULLTEXT_URL}?DocName=000500700K1"
     assert session.headers == ILLINOIS_REQUEST_HEADERS
-    assert session.headers["User-Agent"].startswith("Mozilla/5.0")
+    assert session.headers["User-Agent"].startswith("Axiom/1.0")
 
 
 def test_discover_remote_sources_records_fetch_errors(monkeypatch):

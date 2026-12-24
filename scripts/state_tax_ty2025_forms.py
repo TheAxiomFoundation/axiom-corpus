@@ -35,7 +35,6 @@ SINGLE_BLOCK = {"segmentation": "single_block"}
 # (documented in docs/ingest-runs/2026-09-10-wic-fns-guidance-and-state-manuals.md and
 # docs/ingest-runs/2026-09-14-liheap-matrix-ssi-standards.md). The extractor tries the corpus
 # client first and falls back to curl_cffi with the named fingerprint, TLS verified.
-BROWSER_FALLBACK = {"browser_user_agent": True, "browser_impersonation": "chrome120"}
 
 
 def _doc(
@@ -293,13 +292,13 @@ STATES: dict[str, dict[str, Any]] = {
                  url="https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040.pdf?rev=c1d9fa606c614f799b4aa38843fa87f4&hash=CFBA1487FAEED3EF2D548B7E52D889BA",
                  subtype="return_form", authority="Michigan Department of Treasury",
                  index_url="https://www.michigan.gov/taxes/iit-forms/2025-individual-income-tax-forms",
-                 pages=3, first_line="2025 MICHIGAN Individual Income Tax Return MI-1040", request=BROWSER_FALLBACK,
+                 pages=3, first_line="2025 MICHIGAN Individual Income Tax Return MI-1040",
                  note="michigan.gov answers HTTP 403 to the corpus client on every page and PDF path and serves the chrome120 fingerprint (browser fallback documented for this host in the 2026-09-10 WIC and 2026-09-14 LIHEAP run notes)."),
             _doc("us-mi", "treasury", "mi-1040-book", title="2025 Michigan Individual Income Tax Forms and Instructions (MI-1040 Book)",
                  url="https://www.michigan.gov/taxes/-/media/Project/Websites/taxes/Forms/IIT/TY2025/MI-1040-Book.pdf?rev=5c0c79baa2d54570bd4a1f82749c0ecd&hash=FB9893FCE181585B595C00563B0FE271",
                  subtype="instructions", authority="Michigan Department of Treasury",
                  index_url="https://www.michigan.gov/taxes/iit-forms/2025-individual-income-tax-forms",
-                 pages=40, first_line="Individual Income Tax FORMS AND INSTRUCTIONS MICHIGAN 2025", request=BROWSER_FALLBACK,
+                 pages=40, first_line="Individual Income Tax FORMS AND INSTRUCTIONS MICHIGAN 2025",
                  note="Michigan has a flat 4.25% rate and publishes no tax table; the exemption amounts are printed in the book."),
         ],
         "notes": "michigan.gov needs the documented chrome120 fallback (corpus client 403 site-wide).",
@@ -429,7 +428,7 @@ STATES: dict[str, dict[str, Any]] = {
             _doc("us-oh", "odt", "form-it-1040", title="2025 Ohio IT 1040 Individual Income Tax Return (original, fillable bundle with schedules)",
                  url="https://tax.ohio.gov/static/forms/ohio_individual/individual/2025/1040-bundle-original-fi.pdf", subtype="return_form",
                  authority="Ohio Department of Taxation", index_url="https://tax.ohio.gov/individual/get-a-form",
-                 pages=13, first_line="2025 Ohio IT 1040 Individual Income Tax Return", request=BROWSER_FALLBACK,
+                 pages=13, first_line="2025 Ohio IT 1040 Individual Income Tax Return",
                  note="tax.ohio.gov answers the corpus client with a 404 whose body is a 403 error page and serves a Chrome user agent (browser fallback documented for this host in the 2026-09-14 run note)."),
             _doc("us-oh", "odt", "it-1040-sd-100-instructions", title="Tax Year 2025 Instructions for Filing Original and Amended Individual Income Tax (IT 1040) and School District Income Tax (SD 100)",
                  url="https://dam.assets.ohio.gov/image/upload/v1767095693/tax.ohio.gov/forms/ohio_individual/individual/2025/it1040-booklet.pdf", subtype="instructions",

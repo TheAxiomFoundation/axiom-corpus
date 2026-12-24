@@ -58,16 +58,13 @@ from urllib.parse import urljoin
 import requests
 import yaml
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
+
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "manifests" / "medicaid-agent-queue.yaml"
 VERSION = "2026-09-10-medicaid-state-eligibility-manual"
 SOURCE_AS_OF = "2026-09-10"  # pinned to the scope version date so the manifest, provisions and version agree
 EXPRESSION_DATE = SOURCE_AS_OF  # current-effective manual trees; see run note
-UA = "Axiom/1.0 (Legal Archive; contact@axiom-foundation.org) https://github.com/TheAxiomFoundation/axiom-corpus"
-BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
-    "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"
-)
 DISCOVERED_VIA = "manual-review:medicaid-agent-queue batch 1; publisher index {index}"
 # Texas HHS handbook pages close a section with a "Related Policy" heading over a list of
 # cross-references (section titles and codes, some linked). The extractor drops the block that
@@ -83,11 +80,11 @@ TX_RELATED_POLICY_HEADING = (
 _LINK_RE = re.compile(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', re.S | re.I)
 
 
-def fetch(url: str, *, browser: bool = False) -> str:
+def fetch(url: str) -> str:
     """GET with TLS verification on; retry only transient connection errors (e.g. a resolver blip)."""
     for attempt in range(4):
         try:
-            resp = requests.get(url, headers={"User-Agent": BROWSER_UA if browser else UA}, timeout=90)
+            resp = requests.get(url, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=90)
             resp.raise_for_status()
             return resp.text
         except requests.ConnectionError:
@@ -219,7 +216,7 @@ def build_ny() -> tuple[list[dict[str, Any]], dict[str, Any]]:
             docs.append(document("us-ny", label=label, title=f"New York Medicaid Reference Guide: {heading}", url=href, fmt="pdf",
                                  authority="New York State Department of Health", manual="New York Medicaid Reference Guide (MRG)",
                                  index_url=index, subtype="eligibility_manual_chapter_pdf",
-                                 request={"browser_impersonation": True}, extraction={"ocr": True},
+                                 extraction={"ocr": True},
                                  extra={"agency": "doh", "extraction_granularity": "pdf_page",
                                         "request_note": "health.ny.gov returns 403 to the Axiom user agent; browser_impersonation is the existing manifest option for that"}))
         elif name == "mrg.pdf":
@@ -575,7 +572,7 @@ def build_wa() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         if text in {"Introduction overview", "Program standards for income and resources"}:
             families["additional_tool_manual_page_html"]["found"] += 1
             # /node/N redirects to the canonical alias; resolve it so source_url is the published path
-            resp = requests.get(url, headers={"User-Agent": UA}, timeout=90, allow_redirects=True)
+            resp = requests.get(url, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=90, allow_redirects=True)
             resp.raise_for_status()
             if add(resp.url, text, "general"):
                 families["additional_tool_manual_page_html"]["taken"] += 1
@@ -588,22 +585,16 @@ def build_ma() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """MassHealth member eligibility regulations 130 CMR 501-522 from the mass.gov law library.
 
     The regulation page carries only the downloads; the text is the official PDF, so the page is
-    ``source_url`` and the PDF is ``download_url``. mass.gov rate-limits: pace requests, retry 403.
+    ``source_url`` and the PDF is ``download_url``. mass.gov rate-limits: pace requests.
     """
     from bs4 import BeautifulSoup
 
     index = "https://www.mass.gov/law-library/130-cmr"
 
     def slow_fetch(url: str) -> str:
-        for attempt in range(4):
-            resp = requests.get(url, headers={"User-Agent": UA}, timeout=90)
-            if resp.status_code == 403 and attempt < 3:
-                time.sleep(20 * (attempt + 1))
-                continue
-            resp.raise_for_status()
-            time.sleep(3)
-            return resp.text
-        raise AssertionError("unreachable")
+        page = fetch(url)
+        time.sleep(3)
+        return page
 
     page = slow_fetch(index)
     families = {"member_eligibility_regulation_pdf": {"found": 0, "taken": 0}, "other_130_cmr_regulation": {"found": 0, "taken": 0}}
@@ -1265,25 +1256,6 @@ def document4(jur: str, **kwargs: Any) -> dict[str, Any]:
     return doc
 
 
-def fetch_impersonated(url: str) -> str:
-    """GET through curl-cffi chrome120 impersonation (TLS verification on) for publishers that answer HTTP 403
-    to every plain client; used only where the plain request was tried first and failed. Transient connection
-    errors (a dropped connection during a long TOC walk) are retried."""
-    from curl_cffi import requests as curl_requests
-    from curl_cffi.requests.exceptions import ConnectionError as CurlConnectionError
-
-    for attempt in range(4):
-        try:
-            resp = curl_requests.get(url, impersonate="chrome120", timeout=90)
-            resp.raise_for_status()
-            return resp.text
-        except CurlConnectionError:
-            if attempt == 3:
-                raise
-            time.sleep(3 * (attempt + 1))
-    raise AssertionError("unreachable")
-
-
 def _robohelp_topics(base: str) -> list[tuple[str, str]]:
     """Walk an Adobe RoboHelp 2019+/2022 responsive output's whxdata/toc.new.js tree (the MN/PA pattern)."""
 
@@ -1387,18 +1359,13 @@ def build_tn() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
 def build_la() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Louisiana: LDH Medicaid Eligibility Manual page, one PDF per section (A-Z plus the preface). ldh.la.gov answers
-    HTTP 403 (cloudflare) to plain clients and HTTP 200 to browser impersonation, so the manifest requests the
-    extractor's existing browser_impersonation option. The LaCHIP sections (H-3030/3040/3050, Z-2500) are taken here;
+    HTTP 403 (cloudflare) to our client, so a new run needs retained copies. The LaCHIP sections (H-3030/3040/3050, Z-2500) are taken here;
     today's CHIP queue row for LA points at this scope instead of holding its own copy (run note)."""
     index = "https://ldh.la.gov/page/medicaid-eligibility-manual"
-    try:
-        page = fetch(index)
-    except requests.HTTPError:
-        page = fetch_impersonated(index)
+    page = fetch(index)
     families: dict[str, dict[str, int]] = {"manual_section_pdf": {"found": 0, "taken": 0}}
     docs = []
     manual = "Louisiana Medicaid Eligibility Manual (LDH)"
-    request = {"browser_user_agent": True, "browser_impersonation": True, "browser_impersonation_direct": True}
     seen: set[str] = set()
     for href, text in links(page, index):
         if "/MedicaidEligibilityPolicy/" not in href or href in seen:
@@ -1409,7 +1376,7 @@ def build_la() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         families["manual_section_pdf"]["found"] += 1
         families["manual_section_pdf"]["taken"] += 1
         docs.append(document4("us-la", label=label, title=f"{manual}: {text}", url=href, fmt="pdf", authority="Louisiana Department of Health",
-                              manual=manual, index_url=index, subtype="manual_section_pdf", extraction={"ocr": True}, request=request,
+                              manual=manual, index_url=index, subtype="manual_section_pdf", extraction={"ocr": True},
                               extra={"agency": "ldh", "extraction_granularity": "pdf_page", "section": f"{m.group(1)}-{m.group(2)}" if m else text}))
     return docs, {"index_url": index, "families": families}
 
@@ -1513,7 +1480,7 @@ def build_nm() -> tuple[list[dict[str, Any]], dict[str, Any]]:
             continue
         families["nmac_eligibility_part_8_2xx"]["found"] += 1
         url = f"https://www.srca.nm.gov/parts/title08/08.{m.group(1)}.{int(m.group(2)):04d}.html"
-        if requests.head(url, headers={"User-Agent": UA}, timeout=60).status_code != 200:
+        if requests.head(url, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=60).status_code != 200:
             print(f"us-nm: {text} has no srca.nm.gov part page; skipped", file=sys.stderr)
             continue
         families["nmac_eligibility_part_8_2xx"]["taken"] += 1
@@ -1833,7 +1800,7 @@ def build_de() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     docs = []
     for ch in _DE_DSSM_ELIGIBILITY + _DE_DSSM_OTHER:
         resp = requests.post(api, json={"RegulationUrl": f"/AdminCode/title16/{ch}"},
-                             headers={"User-Agent": UA}, timeout=90)
+                             headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=90)
         resp.raise_for_status()
         data = resp.json()
         if ch in _DE_DSSM_OTHER:
@@ -2029,7 +1996,7 @@ def _wy_probe(url: str) -> tuple[int, bool, int]:
     """Fetch one EOM page: (text length of the div.UtePc content column, whether it embeds an image, HTTP status)."""
     from bs4 import BeautifulSoup
 
-    resp = requests.get(url, headers={"User-Agent": UA}, timeout=90)
+    resp = requests.get(url, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=90)
     if resp.status_code != 200:
         return 0, False, resp.status_code
     soup = BeautifulSoup(resp.text, "html.parser")
@@ -2104,7 +2071,7 @@ def build_hi() -> tuple[list[dict[str, Any]], dict[str, Any]]:
 
     def reachable(url: str) -> bool:
         try:
-            return fetch_impersonated(url)[:5].lstrip().startswith("%PDF") or url.lower().endswith(".pdf")
+            return fetch(url)[:5].lstrip().startswith("%PDF") or url.lower().endswith(".pdf")
         except Exception:
             return False
     seen: set[str] = set()
@@ -2128,19 +2095,18 @@ def build_hi() -> tuple[list[dict[str, Any]], dict[str, Any]]:
         if label in seen:
             continue
         seen.add(label)
-        # files.hawaii.gov serves an access-denial page to the plain client and answers a browser TLS fingerprint, but a
-        # few index links there are dead (HTTP 404, the chapter PDF is not published); verify and drop the dead ones.
+        # A few files.hawaii.gov links on the index are dead (HTTP 404, the chapter PDF is not published); verify and
+        # drop the dead ones.
         on_files_host = "files.hawaii.gov" in hrefs[0]
         if on_files_host and not reachable(hrefs[0]):
             families["dead_index_link"]["found"] += 1
             continue
         families["medquest_chapter_pdf"]["found"] += 1
         families["medquest_chapter_pdf"]["taken"] += 1
-        request = {"browser_impersonation": True} if on_files_host else None
         docs.append(mkdoc("us-hi", document_class="regulation", citation_path=f"us-hi/regulation/har/17/{label}",
                           source_id=f"hi-dhs-har-17-{label}", title=f"HAR Title 17 Chapter {chapter} {title}".strip(),
                           url=hrefs[0], fmt="pdf", authority="Hawaii Department of Human Services, Med-QUEST Division",
-                          manual=manual, index_url=index, subtype="medquest_chapter_pdf", request=request,
+                          manual=manual, index_url=index, subtype="medquest_chapter_pdf",
                           extraction={"page_citation_prefix": "page", "ocr": True}))
     return docs, {"index_url": index, "families": families}
 
@@ -2207,7 +2173,7 @@ def _nh_mam_leaves() -> list[dict[str, str]]:
         if nid in visited:
             continue
         visited.add(nid)
-        text = fetch_impersonated(base + node_to_page.get(nid, f"whlstt{nid}.htm"))
+        text = fetch(base + node_to_page.get(nid, f"whlstt{nid}.htm"))
         entries = parse_lines(text)
         base_level = prefix_level(text, nid)
         if base_level is None:
@@ -2260,8 +2226,6 @@ def build_nh() -> tuple[list[dict[str, Any]], dict[str, Any]]:
                           source_id=f"nh-dhhs-mam-{label}", title=f"{manual}: {leaf['title']}", url=leaf["url"],
                           fmt="html", authority="New Hampshire Department of Health and Human Services",
                           manual=manual, index_url=index, subtype="manual_section_html",
-                          request={"browser_user_agent": True, "browser_impersonation": True,
-                                   "browser_impersonation_direct": True},
                           extraction={"html_content_selector": "body",
                                       "html_drop_selectors": ["#header", "footer", "script", "style", ".no-print"]}))
     return docs, {"index_url": index, "families": families}

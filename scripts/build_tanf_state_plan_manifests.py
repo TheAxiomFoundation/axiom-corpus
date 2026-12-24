@@ -269,8 +269,6 @@ def build_manifest(code: str, spec: dict) -> dict:
         }
         if extra.get("download_url"):
             doc["download_url"] = extra["download_url"]
-        if spec.get("impersonation"):
-            doc["request"] = {"browser_impersonation": True}
         if extra.get("extraction"):
             doc["extraction"] = extra["extraction"]
         doc["metadata"] = {

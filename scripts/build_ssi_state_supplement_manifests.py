@@ -50,6 +50,8 @@ from urllib.parse import quote
 import requests
 import yaml
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
+
 ROOT = Path(__file__).resolve().parents[1]
 QUEUE = ROOT / "manifests" / "ssi-agent-queue.yaml"
 VERSION = "2026-09-10-ssi-state-supplement"
@@ -686,18 +688,15 @@ def builder2(code: str):
     return register
 
 
-def fetch_impersonated(url: str, cache: Path | None, *, pause: float = 0.5) -> str:
-    """Fetch through curl-cffi (chrome120 TLS fingerprint) for publishers whose WAF answers
-    403 to a plain client but 200 to a browser fingerprint. Verification is never disabled."""
+def fetch_cached(url: str, cache: Path | None, *, pause: float = 0.5) -> str:
+    """Fetch once under our own client's name. Verification is never disabled."""
     if cache is not None and cache.exists():
         return cache.read_text(encoding="utf-8")
-    from curl_cffi import requests as curl_requests
-
     if pause:
         time.sleep(pause)
-    resp = curl_requests.get(url, impersonate="chrome120", timeout=20)
+    resp = requests.get(url, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=20)
     if resp.status_code != 200:
-        raise SystemExit(f"{url}: HTTP {resp.status_code} with browser impersonation")
+        raise SystemExit(f"{url}: HTTP {resp.status_code}")
     text = resp.text
     if cache is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -797,7 +796,7 @@ def build_la(session: requests.Session, cache_dir: Path) -> tuple[list[dict], di
     Financing). ldh.la.gov answers HTTP 403 to a plain client and HTTP 200 to a browser TLS
     fingerprint; the extractor's browser_impersonation request option is used (as today's POMS SI
     manifest does). PDF page granularity."""
-    page = fetch_impersonated(LA_INDEX_URL, cache_dir / "la" / "medicaid-eligibility-manual.html")
+    page = fetch_cached(LA_INDEX_URL, cache_dir / "la" / "medicaid-eligibility-manual.html")
     links: list[tuple[str, str]] = []
     for url, label in re.findall(r'<a[^>]*href="(/assets/medicaid/MedicaidEligibilityPolicy/[^"]+)"[^>]*>(.*?)</a>', page, re.S):
         label = strip_tags(label)
@@ -818,7 +817,6 @@ def build_la(session: requests.Session, cache_dir: Path) -> tuple[list[dict], di
         "source_as_of": SOURCE_AS_OF,
         "expression_date": LA_J0000_REISSUED,
         "citation_path": "us-la/manual/ldh/medicaid-eligibility/j-0000",
-        "request": {"browser_impersonation": True},
         "extraction": {"ocr": True},
         "metadata": {
             "primary_source": True,
@@ -1050,7 +1048,7 @@ def build_nh(session: requests.Session, cache_dir: Path) -> tuple[list[dict], di
         if name in seen_toc:
             continue
         seen_toc.append(name)
-        text = fetch_impersonated(NH_TOC_BASE + name, cache_dir / "nh" / "whgdata" / name, pause=0.3)
+        text = fetch_cached(NH_TOC_BASE + name, cache_dir / "nh" / "whgdata" / name, pause=0.3)
         for match in re.finditer(r'href="(whlstt\d+\.htm)#?\d*"', text):
             if match.group(1) not in seen_toc:
                 queue.append(match.group(1))
@@ -1074,7 +1072,6 @@ def build_nh(session: requests.Session, cache_dir: Path) -> tuple[list[dict], di
                 "source_as_of": SOURCE_AS_OF,
                 "expression_date": SOURCE_AS_OF,
                 "citation_path": f"us-nh/manual/dhhs/aam/{slug}",
-                "request": {"browser_impersonation": True},
                 "metadata": {
                     "primary_source": True,
                     "source_authority": "New Hampshire Department of Health and Human Services, Bureau of Family Assistance",

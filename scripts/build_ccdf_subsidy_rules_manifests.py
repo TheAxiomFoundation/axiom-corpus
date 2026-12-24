@@ -305,7 +305,6 @@ def build_ok() -> dict[str, Any]:
             "segment_counts": counts,
             "access_note": "rules.ok.gov and the tecuity rules API answer plain clients with Cloudflare 403; fetched with browser impersonation (same API as us-ok-snap-rules and the OAC 340:10 TANF scope)",
         },
-        request={"browser_impersonation": True, "browser_impersonation_direct": True},
         extraction=OK_EXTRACTION,
     )
     doc["download_url"] = api
@@ -363,7 +362,6 @@ def build_sd() -> dict[str, Any]:
                 "chapter": ":".join(parts[:3]),
                 "extraction_note": "JSON 'Html' field rendered as the rule text; the source note at the end of each rule carries its history",
             },
-            request={"browser_impersonation": True},
             extraction={"json_html_field": "Html"},
         )
         doc["download_url"] = api + number
