@@ -401,29 +401,14 @@ def test_windows_paths(drive: str, sep: str, root: str, prefix: str) -> None:
 @pytest.mark.parametrize(
     ("value", "paths"),
     [
-        # A `://` hides no other entry (#1066).
         ("src:/home/jane/lib://opt/v", ["/home/jane/lib"]),
-        ("lib://opt/v:/home/jane/lib", ["/home/jane/lib"]),
-        ("https://x.gov/doc:/home/jane/lib", ["/home/jane/lib"]),
         ("https:///home/jane/lib", ["///home/jane/lib"]),
-        # A drive keeps its colon and hides no other entry.
         ("C:\\Users\\jane\\lib", ["C:\\Users\\jane\\lib"]),
-        ("src:D:/work/lib", ["D:/work/lib"]),
-        ("C:\\work:/tmp/lib", ["C:\\work", "/tmp/lib"]),
-        ("'src;C:\\work;d:/lib'", ["C:\\work", "d:/lib"]),
-        # File URLs keep their scheme.
-        ("file:///srv/lib", ["file:///srv/lib"]),
-        ("src:git+file:///srv/lib", ["file:///srv/lib"]),
-        ("@file:///srv/lib:@C:/work", ["file:///srv/lib", "C:/work"]),
-        ("'https://x.gov/d?a=1&b=2:/home/jane/lib'", ["/home/jane/lib"]),
-        ('"src:https://x.gov/d?a=1&b=/tmp/x:/home/jane/lib"', ["/home/jane/lib"]),
-        # Entries that name no machine path.
-        ("s3://media/lib:gs://tmp/lib", []),
-        ("git+https://media/lib:git+ssh://home/lib", []),
-        ("https://x.gov/d?a=1&path=/tmp/x", []),
-        ("src:lib://opt/v", []),
-        ("https://media/x:src", []),
-        ("src:.:/opt/lib", []),
+        ("'src;C:\\work;d:/lib:/tmp/lib'", ["C:\\work", "d:/lib", "/tmp/lib"]),
+        ("file:///srv/lib:@git+file:///srv/b", ["file:///srv/lib", "file:///srv/b"]),
+        ("src:'https://x.gov/d?a=1&b=2:/home/jane/lib'", ["/home/jane/lib"]),
+        ('"https://x.gov/d?a=1&path=/tmp/x:/home/jane/lib"', ["/home/jane/lib"]),
+        ("src:lib://opt/v:.:/opt/lib", []),
         ("<scratch>/tmp/lib:src", []),
     ],
 )
@@ -433,73 +418,53 @@ def test_python_path_entries(value: str, paths: list[str]) -> None:
     assert manifest_local_paths(f"env PYTHONPATH={value} extract --base data") == expected
 
 
+@pytest.mark.parametrize("scheme", ["http", "https", "ssh", "ftp", "s3", "gs"])
+def test_a_url_in_a_python_path_keeps_its_colon(scheme: str) -> None:
+    for url in (f"{scheme}://home/lib", f"git+{scheme}://media/lib"):
+        assert manifest_local_paths(f"PYTHONPATH={url}:src") == []
+        assert manifest_local_paths(f"PYTHONPATH={url}:/tmp/lib") == [("", "/tmp/lib")]
+
+
 @pytest.mark.parametrize(
     "prefix",
-    [
-        "/usr/bin/",
-        "<scratch>/bin/",
-        "env ",
-        "/usr/bin/env -i LANG=C /usr/bin/",
-        "env -u LANG ",
-        "sudo -u jane env ",
-        "timeout 30 ",
-        "cd data && command ",
-    ],
+    ["/usr/bin/", "<scratch>/bin/", "A=b ", "2>log ", "cd data && command -p ", "doas -u jane "]
+    + ["env ", "/usr/bin/env -i -u tar --unset=curl A=b /usr/bin/", "exec -a tool ", "nice -n 5 "]
+    + ["nohup -- ", "stdbuf -oL -e L ", "sudo -uroot -g curl env ", "time -f %e ", "time -p "]
+    + ["timeout -s KILL 30s ", "xargs -0 -I X "],
 )
-def test_curl_and_tar_behind_a_path_or_prefix(prefix: str) -> None:
-    url = "https://agency.gov/doc"
-    assert manifest_local_paths(f"{prefix}curl -fsSLo/tmp/out {url}") == [("", "/tmp/out")]
+def test_the_program_behind_a_path_or_prefix(prefix: str) -> None:
+    assert manifest_local_paths(f"{prefix}curl -fsSLo/tmp/out -T x") == [("", "/tmp/out")]
     assert manifest_local_paths(f"{prefix}tar -xf/tmp/a.tar") == [("", "/tmp/a.tar")]
-    assert manifest_local_paths(f"{prefix}curl -fsSLodata/tmp/out {url}") == []
     assert manifest_local_paths(f"{prefix}tar -xfdata/tmp/a.tar") == []
-    # Another program's bundle has no known value boundary.
-    assert manifest_local_paths(f"{prefix}extract -xf/tmp/a -fso/tmp/b") == []
+    # Another program's bundle has no known value boundary, whatever its arguments name.
+    assert manifest_local_paths(f"{prefix}echo https://x.gov/tar curl -xf/tmp/a -fso/tmp/b") == []
 
 
-def test_curl_and_tar_are_known_only_where_a_program_runs() -> None:
-    assert manifest_local_paths("extract curl -fso/tmp/x tar -xf/tmp/y") == []
-    assert manifest_local_paths("env curl data; extract -fso/tmp/x") == []
-    assert manifest_local_paths("env tar -o/tmp/x") == [("", "/tmp/x")]
-    # An option whose value ends in curl or tar names no program.
-    assert manifest_local_paths("env tool -o/tmp/curl") == [("", "/tmp/curl")]
-    assert manifest_local_paths("/opt/s:// -o/tmp/x") == [("", "/tmp/x")]
-    # After a prefix, an option's value named curl or tar hides nothing.
-    assert manifest_local_paths("env -u tar -u curl curl -fso/tmp/x") == [("", "/tmp/x")]
-    assert manifest_local_paths("env curl -o tar -fso/tmp/x") == [("", "/tmp/x")]
-
-
-@pytest.mark.parametrize("directory", ["/opt/share/", "/opt/a.b/c-d/", "data/", "/opt/../srv/"])
-def test_redirect_after_a_directory_and_placeholder(directory: str) -> None:
-    assert manifest_local_paths(f"cat {directory}<input>/tmp/out") == [("", "/tmp/out")]
-    assert manifest_local_paths(f"cat {directory}<input>/Users/jane/out") == [
-        ("", "/Users/jane/out")
-    ]
-    assert manifest_local_paths(f"cat {directory}<input>/doc.xml") == []
-    assert manifest_local_paths(f"cat '{directory}<input>/tmp/out'") == []
-
-
-@pytest.mark.parametrize("quote", ["'", '"'])
-@pytest.mark.parametrize("prefix", ["bash -c ", "sh -ec ", "extract --note="])
-def test_redirect_inside_a_quoted_command(prefix: str, quote: str) -> None:
-    for command, paths in {
-        "cat /opt/share/<input>/tmp/out": ["/tmp/out"],
-        "cat /opt/<a>/doc /opt/<b>/tmp/x && cat /opt/<c>/home/y": ["/tmp/x", "/home/y"],
-        "cat /opt/share/<input>/doc.xml": [],
+@pytest.mark.parametrize("directory", ["", "/opt/share/", "data/"])
+@pytest.mark.parametrize("name", ["<input>", "<input.xml>"])
+@pytest.mark.parametrize("shell", ["{}", "bash -O x -c '{}'", 'env /bin/sh -euo y -c "{}" "a >/tmp/b"'])
+def test_redirect_after_a_placeholder(directory: str, name: str, shell: str) -> None:
+    for tail, paths in {
+        "/tmp/out": ["/tmp/out"],
+        "/tmp && echo ok": ["/tmp"],
+        "/doc.xml": [],
     }.items():
-        found = manifest_local_paths(f"{prefix}{quote}{command}{quote}")
-        assert found == [("", path) for path in paths]
+        command = shell.format(f"cat {directory}{name}{tail}")
+        assert manifest_local_paths(command) == [("", path) for path in paths]
+    # No shell reads this quoted word again, so it holds no redirect.
+    assert manifest_local_paths(f"extract --note='see {directory}{name}/tmp/out'") == []
 
 
-def test_a_quoted_python_path_assignment_hides_no_entry() -> None:
-    for quote in ("'", '"'):
-        value = f"{quote}PYTHONPATH=https://x.gov/d?a=1&b=2:/home/jane/lib{quote}"
-        assert manifest_local_paths(f"env {value} extract") == [("", "/home/jane/lib")]
-
-
-def test_a_machine_directory_with_a_placeholder_is_reported_whole() -> None:
-    for path in ("/tmp/<run>/a.pdf", "/Users/jane/<run>/a.pdf", "/TMP/<run>/a.pdf"):
-        assert manifest_local_paths(f"cat {path}") == [("", path)]
-    assert manifest_local_paths("cat /opt/../tmp/<run>/a.pdf") == [("", "/opt/../tmp/")]
+@pytest.mark.parametrize("command", ["extract <the scope's cache>", "bash -c \"echo 'a\""])
+def test_signer_refuses_a_command_it_cannot_split(command: str) -> None:
+    payload = {"axiom_corpus_git": {"root": ".", "dirty_tracked": False, "commit": "a" * 40}}
+    for text, reason in ((command, "can't be split"), (f"{command} /tmp/x", "`/tmp/x`")):
+        with pytest.raises(ValueError, match=reason):
+            ingest_manifests.sign_ingest_manifest(
+                {**payload, "command": {"text": text}}, private_key=_keys()[1]
+            )
+    # Other text is not a command, so an apostrophe is fine there.
+    ingest_manifests.sign_ingest_manifest({**payload, "note": command}, private_key=_keys()[1])
 
 
 _LOCAL_ARGUMENTS = [
@@ -518,10 +483,8 @@ _LOCAL_ARGUMENTS = [
     ("--command", "curl -4fsSLo/Users/jane/source.pdf https://agency.gov/doc", "command.text"),
     ("--command", "curl -sS4o/tmp/x https://agency.gov/doc", "command.text"),
     ("--command", "PYTHONPATH=src:/home/jane/lib://opt/v extract", "command.text"),
-    ("--command", "PYTHONPATH=C:\\Users\\jane\\lib extract", "command.text"),
-    ("--command", "/usr/bin/curl -fsSLo/tmp/out https://agency.gov/doc", "command.text"),
-    ("--command", "env /usr/bin/tar -xf/tmp/archive.tar", "command.text"),
-    ("--command", "cat /opt/share/<input>/tmp/out", "command.text"),
+    ("--command", "PYTHONPATH=src:'https://x.gov/?a=1&b=2:/tmp/lib' extract", "command.text"),
+    ("--command", "bash -c 'cat data/<input>/tmp && echo ok'", "command.text"),
     ("--command", "extract --dir /./Users/jane/cache", "command.text"),
     ("--command", "extract --dir /users/jane/cache", "command.text"),
     ("--command", "cd ~jane && extract", "command.text"),
