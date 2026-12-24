@@ -391,6 +391,41 @@ def test_a_row_that_is_not_its_evidence_stops_the_build(
         build.text_dates(edited, evidence, history)
 
 
+def test_a_section_with_other_text_than_its_evidence_gets_no_date(
+    part_273: tuple[list[Any], ParagraphIdEvidence, TextHistory],
+) -> None:
+    rows, evidence, history = part_273
+    section = "us/regulation/7/273/4"
+    edited = [
+        dataclasses.replace(row, body=f"{row.body} More.") if row.citation_path == section else row
+        for row in rows
+        if not row.citation_path.startswith(f"{section}/")
+    ]
+    dates = build.text_dates(edited, evidence, history)
+    assert [path for path, value in dates.items() if value is None] == [section]
+
+
+def test_only_the_named_sections_get_a_date() -> None:
+    value = {"date": "2017-01-01"}
+    part = "us/regulation/7/273"
+    proved: dict[str, dict[str, Any] | None] = {
+        f"{part}/{unit}": value for unit in ("4", "4/a", "4/a/1", "40", "40/a", "5")
+    }
+    assert [*build.dates_of((f"{part}/4",), proved)] == [
+        f"{part}/{u}" for u in ("4", "4/a", "4/a/1")
+    ]
+    with pytest.raises(TextHistoryError, match="no section row"):
+        build.dates_of((f"{part}/4", f"{part}/41"), proved)
+
+
+def test_a_row_that_has_the_field_is_refused() -> None:
+    value = {"date": "2017-01-01"}
+    assert build.with_date("x", {"title": 7}, value) == {"title": 7, build.FIELD: value}
+    assert build.with_date("x", {"title": 7}, None) == {"title": 7}
+    with pytest.raises(TextHistoryError, match="is present"):
+        build.with_date("x", {build.FIELD: value}, None)
+
+
 def test_a_dated_scope_can_be_an_input_and_a_section_date_does_not_leak(
     part_273: tuple[list[Any], ParagraphIdEvidence, TextHistory],
 ) -> None:

@@ -95,6 +95,27 @@ def text_dates(
     return out
 
 
+def dates_of(
+    sections: tuple[str, ...], proved: dict[str, dict[str, Any] | None]
+) -> dict[str, dict[str, Any] | None]:
+    """The dates of the sections and the paragraphs below them."""
+    missing = [section for section in sections if section not in proved]
+    if missing:
+        raise TextHistoryError(f"no section row with text: {missing}")
+    below = tuple(f"{section}/" for section in sections)
+    return {
+        path: value for path, value in proved.items() if path in sections or path.startswith(below)
+    }
+
+
+def with_date(
+    citation_path: str, metadata: dict[str, Any], value: dict[str, Any] | None
+) -> dict[str, Any]:
+    if FIELD in metadata:
+        raise TextHistoryError(f"{citation_path}: {FIELD} is present")
+    return {**metadata, FIELD: value} if value else metadata
+
+
 def build_scope(source_version: str, *, source_base: Path, base: Path) -> dict[str, Any]:
     scope = f"{JURISDICTION}/{DOCUMENT_CLASS}"
     history_bytes = (REPO_ROOT / "sources" / HISTORY).read_bytes()
@@ -104,18 +125,7 @@ def build_scope(source_version: str, *, source_base: Path, base: Path) -> dict[s
         load_paragraph_id_evidence(source_base / f"sources/{scope}/{source_version}/{EVIDENCE}"),
         TextHistory(json.loads(history_bytes)),
     )
-    dates = {
-        path: value
-        for path, value in proved.items()
-        if path in sections or path.startswith(tuple(f"{section}/" for section in sections))
-    }
-
-    def add_date(citation_path: str, metadata: dict[str, Any]) -> dict[str, Any]:
-        if FIELD in metadata:
-            raise TextHistoryError(f"{citation_path}: {FIELD} is present")
-        value = dates.get(citation_path)
-        return {**metadata, FIELD: value} if value else metadata
-
+    dates = dates_of(sections, proved)
     report = write_metadata_successor(
         repo=REPO_ROOT,
         source_base=source_base,
@@ -124,7 +134,7 @@ def build_scope(source_version: str, *, source_base: Path, base: Path) -> dict[s
         document_class=DOCUMENT_CLASS,
         source_version=source_version,
         version=f"{source_version}-{REVISION}",
-        revise=add_date,
+        revise=lambda path, metadata: with_date(path, metadata, dates.get(path)),
         added_sources={HISTORY: history_bytes},
     )
     written = [value["date"] for value in dates.values() if value]

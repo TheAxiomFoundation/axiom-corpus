@@ -40,16 +40,25 @@ rendering of 273.4 on purpose, with the footnotes inside the paragraphs and no p
 that the landed module could be carried. Against it, this scope adds the 72 paragraph rows, changes
 the text of the 273.4 row and nothing else (a test checks that).
 
-So two landed files can't be carried over the change: `us/regulations/7-cfr/273/4.yaml` and
-`us/policies/usda/snap/state-plan-composition.yaml`. The pin moves together with their replacements,
-and not before axiom-encode reads the field (TheAxiomFoundation/axiom-encode#2966).
+So `us/regulations/7-cfr/273/4.yaml`, whose attestation is for the older text, can't be carried over
+the change and needs a replacement. Five more files import that module and depend on the names it
+exports, `us/policies/usda/snap/state-plan-composition.yaml` among them.
+
+A pin has two conditions:
+
+1. axiom-encode accepts the field for this section. A row with the field no longer has a start on its
+   capture day, whether or not the field is accepted, so a pin before that leaves every row of 273.4
+   without the start it has now. TheAxiomFoundation/axiom-encode#2966 at 2413f8f1 accepts none of the
+   73 rows (see the limits).
+2. The replacement of the module is ready, in the order that axiom-encode's re-pin allowance asks
+   for: the allowance, the pin, then the replacement.
 
 ## Limits
 
 - The field proves that the text stood. It is not an effective date and not proof that the rule was
   the law. Section 10108 of Public Law 119-21 changed who is eligible on 2025-07-04, and eCFR shows no
   change to 273.4 since. For months from July 2025, 7 U.S.C. 2015(f) can override this text.
-- axiom-encode#2966 (at 2413f8f1) doesn't use the field yet for any row of 273.4. It ignores the field
-  of a paragraph that prints a date, or that stands under text that prints one, and it counts the
-  section's three footnotes as such text. Each names a guidance of November 17, 1997. Eleven of the
-  57 paragraphs without a paragraph below them print a date themselves.
+- axiom-encode#2966 ignores the field of a paragraph that prints a date, or that stands under text
+  that prints one. At 2413f8f1 it counts the section's three footnotes as such text, and each names a
+  guidance of November 17, 1997. Eleven of the 57 paragraphs without a paragraph below them print a
+  date themselves.
