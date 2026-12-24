@@ -30,17 +30,17 @@ from axiom_corpus.corpus.mpp_subdivisions import split_mpp_subdivisions
 MANIFESTS = Path(__file__).resolve().parents[1] / "manifests"
 NEW = "us-ca-capi-regulations-subdivisions.yaml"
 LOCKED = "us-ca-capi-regulations.yaml"
-CHAPTER = "us-ca/regulation/cdss/eas/49"
+SECTION = "us-ca/regulation/cdss/eas/49/49-025"
 
 Line = tuple[str, float, float]
 
 
-def _page(section: str, title: str, letter: str, effective: str, *lines: Line) -> list[Line]:
+def _page(letter: str, effective: str, *lines: Line) -> list[Line]:
     return [
         ("ELIGIBILITY AND ASSISTANCE STANDARDS", 177.0, 47.3),
         ("CASH ASSISTANCE PROGRAM FOR IMMIGRANTS (CAPI)", 140.9, 61.1),
-        (section, 72.0, 88.7),
-        (title, 144.0, 88.7),
+        ("49-025", 72.0, 88.7),
+        ("AGE AND DISABILITY", 144.0, 88.7),
         *lines,
         ("CALIFORNIA-DSS-MANUAL-EAS", 212.3, 725.5),
         (f"MANUAL LETTER NO. {letter}", 144.6, 739.3),
@@ -49,111 +49,74 @@ def _page(section: str, title: str, letter: str, effective: str, *lines: Line) -
     ]
 
 
-PAGE_1 = _page("", "TABLE OF CONTENTS", "EAS-03-09", "10/16/03")
-PAGE_15 = _page(
-    "49-015",
-    "APPLICATION PROCESS",
-    "EAS-03-09",
-    "10/16/03",
-    (".1", 72.0, 116.3),
-    ("In order to be allowed, an application may be filed early.", 108.0, 116.3),
-    (".11", 108.0, 157.7),
-    ("The effective date of benefit payments is the first of the month.", 144.0, 157.7),
-    ("HANDBOOK BEGINS HERE", 227.7, 212.9),
-    (".12", 108.0, 240.5),
-    ("Example: Mr. Jones will attain age 65 on March 29, 1999.  He can file an", 144.0, 240.5),
-    ("application as early as February 1, 1999.", 144.0, 254.3),
-    ("HANDBOOK ENDS HERE", 233.9, 295.7),
-    ("NOTE:  Authority cited:  Sections 10553, 10554, and 18943, Welfare", 72.0, 323.3),
-    ("and Institutions Code.  Reference: 20 CFR 416.200.", 72.0, 337.1),
-)
-PAGE_19 = _page(
-    "49-025",
-    "AGE AND DISABILITY",
-    "EAS- 08-02",
-    "7/1/08",
-    (".1", 72.0, 490.9),
-    ("To be eligible for CAPI as an aged individual, a person must be 65.", 108.0, 490.9),
-    (".11", 108.0, 532.3),
-    ("An applicant must submit evidence of his or her date of birth in", 144.0, 532.3),
-    ("accordance with federal regulations.", 144.0, 546.1),
-    (".111  An applicant whose age is a condition of eligibility must submit a", 144.0, 573.7),
-    ("public record of birth, or a religious record of birth or baptism.", 180.0, 587.5),
-    (".2", 72.0, 684.1),
-    ("To be eligible for CAPI as a blind individual, a person must meet the", 108.0, 684.1),
-)
-PAGE_20 = _page(
-    "49-025",
-    "AGE AND DISABILITY",
-    "EAS-03-09",
-    "10/16/03",
-    ("requirements specified in 20 CFR 416.981 et seq.", 108.0, 102.5),
-    ("HANDBOOK BEGINS HERE", 227.7, 116.3),
-    (".21", 108.0, 143.9),
-    ("A person who is determined to be statutorily blind is considered blind.", 144.0, 143.9),
-    (".22", 108.0, 185.3),
-    ("20 CFR 416.906 defines disability for children.", 144.0, 185.3),
-    ("HANDBOOK ENDS HERE", 233.9, 268.1),
-    (".23", 108.0, 295.7),
-    ("Counties make the determination.", 144.0, 295.7),
-    ("NOTE:  Authority cited:  Sections 10553 and 10554.", 72.0, 337.1),
-)
-EXPECTED = {
-    "49-015.1": (
-        "49-015",
-        ".1 In order to be allowed, an application may be filed early. .11 The effective date of "
-        "benefit payments is the first of the month. HANDBOOK BEGINS HERE .12 Example: Mr. Jones "
-        "will attain age 65 on March 29, 1999. He can file an application as early as February "
-        "1, 1999. HANDBOOK ENDS HERE",
+# Section 49-025 on pages 19 to 21. The manifest starts at the second page.
+PAGES = [
+    _page("EAS-03-09", "10/16/03"),
+    _page(
+        "EAS- 08-02",
+        "7/1/08",
+        (".1", 72.0, 490.9),
+        ("To be eligible for CAPI as an aged individual, a person must be 65.", 108.0, 490.9),
+        (".11", 108.0, 532.3),
+        ("An applicant must submit evidence of his or her date of birth.", 144.0, 532.3),
+        (".111  An applicant whose age is a condition of eligibility must submit a", 144.0, 573.7),
+        ("public record of birth, or a religious record of birth or baptism.", 180.0, 587.5),
+        (".2", 72.0, 684.1),
+        ("To be eligible for CAPI as a blind individual, a person must meet the", 108.0, 684.1),
     ),
-    "49-015.11": (
-        "49-015.1",
-        ".11 The effective date of benefit payments is the first of the month.",
+    _page(
+        "EAS-03-09",
+        "10/16/03",
+        ("requirements specified in 20 CFR 416.981 et seq.", 108.0, 102.5),
+        ("HANDBOOK BEGINS HERE", 227.7, 116.3),
+        (".21", 108.0, 143.9),
+        ("A person who is determined to be statutorily blind is considered blind.", 144.0, 143.9),
+        ("HANDBOOK ENDS HERE", 233.9, 268.1),
+        (".22", 108.0, 295.7),
+        ("The Division is responsible for all determinations.", 144.0, 295.7),
+        (".221 A current determination can be used to establish blindness.", 144.0, 337.1),
+        ("HANDBOOK BEGINS HERE", 227.7, 406.1),
+        (".222 Medical History and related forms must be completed.", 144.0, 433.7),
+        ("HANDBOOK ENDS HERE", 233.9, 516.5),
     ),
-    "49-015.12": (
-        "49-015.1",
-        "HANDBOOK BEGINS HERE .12 Example: Mr. Jones will attain age 65 on March 29, 1999. He can "
-        "file an application as early as February 1, 1999. HANDBOOK ENDS HERE",
+    _page(
+        "EAS-03-09",
+        "10/16/03",
+        (".3", 72.0, 102.5),
+        ("To be eligible for CAPI as a disabled individual:", 108.0, 102.5),
+        ("HANDBOOK BEGINS HERE", 227.7, 112.8),
+        (".31", 108.0, 136.9),
+        ("20 CFR 416.905(a) defines disability for adults.", 144.0, 136.9),
+        (".32", 108.0, 309.5),
+        ("20 CFR 416.906 defines disability for children under age 18.", 144.0, 309.5),
+        ("HANDBOOK ENDS HERE", 233.9, 413.0),
+        (".33", 108.0, 440.6),
+        ("Any child or adult who is engaging in work is not disabled.", 144.0, 440.6),
+        ("NOTE:  Authority cited:  Sections 10553 and 10554.", 72.0, 516.5),
     ),
-    "49-025.1": (
-        "49-025",
-        ".1 To be eligible for CAPI as an aged individual, a person must be 65. .11 An applicant "
-        "must submit evidence of his or her date of birth in accordance with federal regulations. "
-        ".111 An applicant whose age is a condition of eligibility must submit a public record of "
-        "birth, or a religious record of birth or baptism.",
-    ),
-    "49-025.11": (
-        "49-025.1",
-        ".11 An applicant must submit evidence of his or her date of birth in accordance with "
-        "federal regulations. .111 An applicant whose age is a condition of eligibility must "
-        "submit a public record of birth, or a religious record of birth or baptism.",
-    ),
-    "49-025.111": (
-        "49-025.11",
-        ".111 An applicant whose age is a condition of eligibility must submit a public record of "
-        "birth, or a religious record of birth or baptism.",
-    ),
-    "49-025.2": (
-        "49-025",
-        ".2 To be eligible for CAPI as a blind individual, a person must meet the requirements "
-        "specified in 20 CFR 416.981 et seq. HANDBOOK BEGINS HERE .21 A person who is determined "
-        "to be statutorily blind is considered blind. .22 20 CFR 416.906 defines disability for "
-        "children. HANDBOOK ENDS HERE .23 Counties make the determination.",
-    ),
-    "49-025.21": (
-        "49-025.2",
-        "HANDBOOK BEGINS HERE .21 A person who is determined to be statutorily blind is "
-        "considered blind.",
-    ),
-    "49-025.22": (
-        "49-025.2",
-        ".22 20 CFR 416.906 defines disability for children. HANDBOOK ENDS HERE",
-    ),
-    "49-025.23": ("49-025.2", ".23 Counties make the determination."),
+]
+# Each part's own words. A row holds them and then the words of the parts below it.
+WORDS = {
+    "1": ".1 To be eligible for CAPI as an aged individual, a person must be 65.",
+    "11": ".11 An applicant must submit evidence of his or her date of birth.",
+    "111": ".111 An applicant whose age is a condition of eligibility must submit a public record "
+    "of birth, or a religious record of birth or baptism.",
+    "2": ".2 To be eligible for CAPI as a blind individual, a person must meet the requirements "
+    "specified in 20 CFR 416.981 et seq.",
+    "21": "HANDBOOK BEGINS HERE .21 A person who is determined to be statutorily blind is "
+    "considered blind. HANDBOOK ENDS HERE",
+    "22": ".22 The Division is responsible for all determinations.",
+    "221": ".221 A current determination can be used to establish blindness.",
+    "222": "HANDBOOK BEGINS HERE .222 Medical History and related forms must be completed. "
+    "HANDBOOK ENDS HERE",
+    "3": ".3 To be eligible for CAPI as a disabled individual:",
+    "31": "HANDBOOK BEGINS HERE .31 20 CFR 416.905(a) defines disability for adults.",
+    "32": ".32 20 CFR 416.906 defines disability for children under age 18. HANDBOOK ENDS HERE",
+    "33": ".33 Any child or adult who is engaging in work is not disabled.",
 }
 
 
-def _pdf(*pages: list[Line]) -> bytes:
+def _pdf(pages: list[list[Line]]) -> bytes:
     with fitz.open() as document:
         for lines in pages:
             page = document.new_page(width=612, height=792)
@@ -163,7 +126,7 @@ def _pdf(*pages: list[Line]) -> bytes:
     return content
 
 
-CHAPTER_PDF = _pdf(PAGE_1, PAGE_15, PAGE_19, PAGE_20)
+CHAPTER_PDF = _pdf(PAGES)
 
 
 def _document(manifest: str) -> dict[str, Any]:
@@ -171,9 +134,10 @@ def _document(manifest: str) -> dict[str, Any]:
     return dict(document)
 
 
-def _sections(manifest: str) -> list[_DocumentBlock]:
+def _section(manifest: str) -> _DocumentBlock:
     blocks = _extract_pdf_blocks(CHAPTER_PDF, extraction=_document(manifest)["extraction"])
-    return [block for block in blocks if block.kind == "section"]
+    [section] = [block for block in blocks if block.kind == "section"]
+    return section
 
 
 def test_each_numbered_part_becomes_a_child_row(tmp_path: Path) -> None:
@@ -185,35 +149,30 @@ def test_each_numbered_part_becomes_a_child_row(tmp_path: Path) -> None:
         CorpusArtifactStore(tmp_path / "corpus"), manifest_path=manifest, version="2026-12-24"
     )
     assert report.coverage.complete
-    rows = {row.citation_path: row for row in load_provisions(report.provisions_path)}
-    parts = {
-        path.removeprefix(f"{CHAPTER}/"): row
-        for path, row in rows.items()
-        if row.kind == "subsection"
-    }
-    assert {
-        number: ((row.parent_citation_path or "").removeprefix(f"{CHAPTER}/"), row.body)
-        for number, row in parts.items()
-    } == EXPECTED
-    for number, row in parts.items():
-        parent = rows[row.parent_citation_path or ""]
-        assert row.parent_id == parent.id
-        assert row.level == (parent.level or 0) + 1
-        assert (row.ordinal or 0) > (parent.ordinal or 0)
-        assert row.heading == number
-        assert (row.body or "") in (parent.body or "")
-    handbook = {n for n, row in parts.items() if (row.metadata or {}).get("starts_in_handbook")}
-    assert handbook == {"49-015.12", "49-025.21", "49-025.22"}
+    [root, section, *parts] = load_provisions(report.provisions_path)
+    assert (
+        section.body
+        == f"{' '.join(WORDS.values())} NOTE: Authority cited: Sections 10553 and 10554."
+    )
+    assert [part.heading for part in parts] == [f"49-025.{number}" for number in WORDS]
+    rows = {row.citation_path: row for row in (root, section, *parts)}
+    for number, part in zip(WORDS, parts, strict=True):
+        assert part.citation_path == f"{SECTION}.{number}"
+        assert part.body == " ".join(WORDS[below] for below in WORDS if below.startswith(number))
+        above = f".{number[:-1]}" if number[:-1] else ""
+        assert part.parent_citation_path == f"{SECTION}{above}"
+        assert part.parent_id == rows[part.parent_citation_path].id
+        assert (part.kind, part.level) == ("subsection", 2 + len(number))
+        in_handbook = (part.metadata or {}).get("starts_in_handbook", False)
+        assert in_handbook is (number in {"21", "222", "31", "32"})
 
 
-def test_the_section_rows_stay_and_the_locked_manifest_gives_what_it_gave() -> None:
-    new, locked = _sections(NEW), _sections(LOCKED)
-    assert [(b.heading, b.metadata) for b in new] == [(b.heading, b.metadata) for b in locked]
-    footer = re.compile(r" ?Effective \d+/\d+/\d+")
-    assert [b.body for b in new] == [footer.sub("", b.body) for b in locked]
-    assert new[0].body.endswith("Welfare and Institutions Code. Reference: 20 CFR 416.200.")
+def test_the_section_row_stays_and_the_locked_manifest_gives_what_it_gave() -> None:
+    new, locked = _section(NEW), _section(LOCKED)
+    assert (new.heading, new.metadata) == (locked.heading, locked.metadata)
+    assert new.body == re.sub(r" ?Effective \d+/\d+/\d+", "", locked.body) != locked.body
     extraction = _document(LOCKED)["extraction"]
-    assert len(_extract_pdf_blocks(CHAPTER_PDF, extraction=extraction)) == len(locked) == 2
+    assert _extract_pdf_blocks(CHAPTER_PDF, extraction=extraction) == (locked,)
 
 
 @pytest.mark.parametrize(
