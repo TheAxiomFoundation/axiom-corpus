@@ -1,4 +1,4 @@
-"""Indiana and Oregon keep unreadable titles and chapters visible as coverage gaps.
+"""Unreadable Indiana titles, Oregon chapters and West Virginia articles stay coverage gaps.
 
 A failed page leaves an inventory entry backed by the saved page or the listing
 that names it. Coverage and release validation flag the missing provision.
@@ -7,6 +7,7 @@ children and still count as complete.
 """
 
 import hashlib
+import json
 from pathlib import Path
 
 import pytest
@@ -22,12 +23,20 @@ from axiom_corpus.corpus.state_adapters.oregon import (
     OREGON_ORS_SOURCE_FORMAT,
     extract_oregon_ors,
 )
+from axiom_corpus.corpus.state_adapters.west_virginia import (
+    WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT,
+    WEST_VIRGINIA_INDEX_SOURCE_FORMAT,
+    WEST_VIRGINIA_SECTION_SOURCE_FORMAT,
+    extract_west_virginia_code,
+)
 from tests.test_corpus_indiana import SAMPLE_INDIANA_TITLE_HTML as IN_TITLE_6
 from tests.test_corpus_oregon import SAMPLE_OREGON_CHAPTER_90 as OR_CHAPTER_90
 from tests.test_corpus_oregon import SAMPLE_OREGON_LANDING as OR_LANDING
 from tests.test_corpus_oregon import (
     SAMPLE_OREGON_NO_SECTION_CHAPTER as OR_FORMER_CHAPTER_27,
 )
+from tests.test_corpus_west_virginia import SAMPLE_ARTICLE_JSON as WV_ARTICLE_2_JSON
+from tests.test_corpus_west_virginia import SAMPLE_INDEX_HTML as WV_INDEX_HTML
 from tests.test_state_extraction_gaps import MAINTENANCE, _assert_visible_gaps, _write_sources
 from tests.test_state_toc_gaps_a import FAILURES, VERSION, _fail_page, _store
 
@@ -335,3 +344,95 @@ def test_oregon_former_provisions_chapter_listing_no_sections_stays_complete(tmp
     assert report.coverage.complete is True
     paths = {record.citation_path for record in load_provisions(report.provisions_path)}
     assert paths == OR_GOOD | {"us-or/statute/chapter-027"}
+
+
+# --- West Virginia ----------------------------------------------------------
+
+WV_INDEX_PAGE = f"{WEST_VIRGINIA_INDEX_SOURCE_FORMAT}/wvcodeentire.html"
+WV_ARTICLE_2_PAGE = f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/chapter-2/article-2.json"
+WV_ARTICLE_3_PAGE = f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/chapter-2/article-3.json"
+WV_SECTION_3_1_PAGE = f"{WEST_VIRGINIA_SECTION_SOURCE_FORMAT}/2-3-1.html"
+WV_ARTICLE_3 = "us-wv/statute/chapter-2/article-3"
+WV_INDEX_WITH_ARTICLE_3 = WV_INDEX_HTML.replace(
+    "</div></body>",
+    '  <h2><a href="https://code.wvlegislature.gov/2-3/">CHAPTER 2, ARTICLE 3. '
+    "SECRETARY OF STATE.</a></h2>\n"
+    '  <h3><a href="https://code.wvlegislature.gov/2-3-1/">§2-3-1. Seal of the State.</a></h3>\n'
+    "</div></body>",
+)
+WV_GOOD = {
+    "us-wv/statute/chapter-2",
+    "us-wv/statute/chapter-2/article-2",
+    "us-wv/statute/2-2-1",
+    "us-wv/statute/2-2-1A",
+    "us-wv/statute/2-2-1B",
+}
+# Article JSON with no section body in it; the run then reads each listed
+# section's own page.
+WV_ARTICLE_WITHOUT_BODIES = json.dumps({"html": ""})
+# The sample article ends with a heading-only 2-2-1B, itself a section gap;
+# without it the run takes that section's repeal note from the code index.
+WV_ARTICLE_2_HTML = WV_ARTICLE_2_JSON["html"].rsplit("<h4>", 1)[0]
+
+
+def _west_virginia_pages() -> dict[str, str]:
+    return {
+        WV_INDEX_PAGE: WV_INDEX_WITH_ARTICLE_3,
+        WV_ARTICLE_2_PAGE: json.dumps({"html": WV_ARTICLE_2_HTML}),
+        WV_ARTICLE_3_PAGE: WV_ARTICLE_WITHOUT_BODIES,
+        WV_SECTION_3_1_PAGE: (
+            '<html><body><div class="sectiontext">'
+            "<h4>§2-3-1. Seal of the State.</h4><p>The great seal is the seal of the State.</p>"
+            "</div></body></html>"
+        ),
+    }
+
+
+def _extract_west_virginia(tmp_path: Path, pages: dict[str, str]):
+    _write_sources(tmp_path / "source", pages)
+    store = _store(tmp_path)
+    report = extract_west_virginia_code(
+        store, version=VERSION, source_dir=tmp_path / "source", only_chapter=2
+    )
+    return store, report
+
+
+def test_west_virginia_article_json_without_bodies_is_not_an_article_gap(tmp_path):
+    _store_, report = _extract_west_virginia(tmp_path, _west_virginia_pages())
+    assert report.errors == ()
+    records = {record.citation_path for record in load_provisions(report.provisions_path)}
+    assert records >= WV_GOOD | {WV_ARTICLE_3}
+    assert WV_ARTICLE_3 not in report.coverage.missing_from_provisions
+    sources = {
+        item.citation_path: item.source_path
+        for item in load_source_inventory(report.inventory_path)
+    }
+    source_path = sources["us-wv/statute/2-3-1"]
+    assert source_path is not None
+    assert source_path.endswith(WV_SECTION_3_1_PAGE)
+
+
+# Article JSON that lists no section body is not a failure: the run reads the
+# sections the code index lists from their own pages (above), and a section
+# page that fails is a section gap (axiom-corpus#953). So West Virginia has no
+# "no-children" case at the article level.
+@pytest.mark.parametrize("failure", [failure for failure in FAILURES if failure != "no-children"])
+def test_west_virginia_failed_article_page_remains_inventory_gap(tmp_path, failure):
+    pages = _west_virginia_pages()
+    _fail_page(pages, WV_ARTICLE_3_PAGE, failure, WV_ARTICLE_WITHOUT_BODIES)
+    store, report = _extract_west_virginia(tmp_path, pages)
+    assert report.section_count == 3
+    assert report.errors[0].startswith("chapter 2 article 3: ")
+    _assert_visible_gaps(
+        store,
+        report,
+        expected=WV_GOOD | {WV_ARTICLE_3},
+        missing={WV_ARTICLE_3},
+        gap_source=WV_INDEX_PAGE if failure == "missing-file" else WV_ARTICLE_3_PAGE,
+    )
+    gap = next(
+        item
+        for item in load_source_inventory(report.inventory_path)
+        if item.citation_path == WV_ARTICLE_3
+    )
+    assert gap.source_url.endswith("admin-ajax.php?action=get_all_sections&chp=2&art=3")

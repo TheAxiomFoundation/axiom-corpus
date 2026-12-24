@@ -167,10 +167,9 @@ class _WestVirginiaFetcher:
         )
 
     def fetch_article(self, chapter: str, article: str) -> _WestVirginiaSourcePage:
-        query = urlencode({"action": "get_all_sections", "chp": chapter, "art": article})
         return self.fetch(
             f"{WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT}/chapter-{chapter}/article-{article}.json",
-            urljoin(self.base_url, f"/wp-admin/admin-ajax.php?{query}"),
+            _article_url(self.base_url, chapter, article),
             source_format=WEST_VIRGINIA_ARTICLE_SOURCE_FORMAT,
             method="POST",
             data={"action": "get_all_sections", "chp": chapter, "art": article},
@@ -397,19 +396,50 @@ def extract_west_virginia_code(
             metadata={"kind": "chapter", "chapter": chapter.chapter},
         )
 
+    # An article is written as a provision only once its page can be read. An
+    # article page that cannot be fetched stays an inventory gap sourced from
+    # the code index that names it; a page that was fetched but is not article
+    # JSON stays a gap sourced from that page. Either way coverage reads
+    # incomplete instead of silently losing every section under the article.
+    # Article JSON that holds no section body still falls back to each listed
+    # section's own page, as before.
     for article, article_result in article_page_results(articles):
         if remaining_sections is not None and remaining_sections <= 0:
             break
         if isinstance(article_result, Exception):
             skipped_source_count += 1
             errors.append(f"chapter {article.chapter} article {article.article}: {article_result}")
+            _append_article_gap(
+                seen,
+                items,
+                article,
+                source_url=_article_url(fetcher.base_url, article.chapter, article.article),
+                source_path=master_source_key,
+                source_format=master_page.source_format,
+                sha256=master_sha,
+            )
             continue
         article_page = article_result
         article_path = store.source_path(jurisdiction, DocumentClass.STATUTE, run_id, article_page.relative_path)
         article_sha = store.write_bytes(article_path, article_page.data)
         source_paths.append(article_path)
         article_source_key = _state_source_key(jurisdiction, run_id, article_page.relative_path)
-        parsed_article_sections = parse_west_virginia_article_sections_json(article_page.data)
+        try:
+            parsed_article_sections = parse_west_virginia_article_sections_json(article_page.data)
+        except ValueError as exc:
+            errors.append(
+                f"chapter {article.chapter} article {article.article}: article page is not article JSON: {exc}"
+            )
+            _append_article_gap(
+                seen,
+                items,
+                article,
+                source_url=article_page.source_url,
+                source_path=article_source_key,
+                source_format=article_page.source_format,
+                sha256=article_sha,
+            )
+            continue
         parsed_sections = {section.section: section for section in parsed_article_sections}
         parsed_by_heading = _sections_by_heading(parsed_article_sections)
         article_sections = sections_by_article.get((article.chapter, article.article), [])
@@ -711,6 +741,38 @@ def parse_west_virginia_section_html(
         if section.section == fallback_section:
             return section
     return _retarget_section_body(sections[0], fallback_section)
+
+
+def _append_article_gap(
+    seen: set[str],
+    items: list[SourceInventoryItem],
+    article: WestVirginiaArticle,
+    *,
+    source_url: str,
+    source_path: str,
+    source_format: str,
+    sha256: str,
+) -> None:
+    """Keep an article whose page could not be read in the inventory, without a provision."""
+    if article.citation_path in seen:
+        return
+    seen.add(article.citation_path)
+    items.append(
+        SourceInventoryItem(
+            citation_path=article.citation_path,
+            source_url=source_url,
+            source_path=source_path,
+            source_format=source_format,
+            sha256=sha256,
+            metadata={
+                "kind": "article",
+                "chapter": article.chapter,
+                "article": article.article,
+                "heading": article.heading,
+                "parent_citation_path": article.parent_citation_path,
+            },
+        )
+    )
 
 
 def _append_section_gap(
@@ -1085,6 +1147,11 @@ def _date_text(value: date | str | None, fallback: str) -> str:
 
 def _state_source_key(jurisdiction: str, run_id: str, relative_name: str) -> str:
     return f"sources/{jurisdiction}/{DocumentClass.STATUTE.value}/{run_id}/{relative_name}"
+
+
+def _article_url(base_url: str, chapter: str, article: str) -> str:
+    query = urlencode({"action": "get_all_sections", "chp": chapter, "art": article})
+    return urljoin(base_url, f"/wp-admin/admin-ajax.php?{query}")
 
 
 def _base_url(value: str) -> str:
