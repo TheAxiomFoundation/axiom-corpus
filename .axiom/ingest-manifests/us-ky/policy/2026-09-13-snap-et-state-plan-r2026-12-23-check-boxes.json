@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-ky/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "eb0c19e87acf556255fb36f05cded236acce5073d1c59147013c507b3d383c55"
+    },
+    {
+      "path": "data/corpus/inventory/us-ky/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "57e55d24596a69cf64221b5e6883d9910ef65853c5557b338c64f47c10bcf857"
+    },
+    {
+      "path": "data/corpus/provisions/us-ky/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "cd2b9f28ed8ce189f9a359bc6d6aa308e44e98947173154496ef400763be9d6f"
+    },
+    {
+      "path": "data/corpus/sources/us-ky/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ky-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "6b704dbf4d7d1ca0fc01d6ca104cb8911ee763c2a3df86a6edfa970967962d4e"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "d9dfacd0f93fa6e5f3a6b7b5b4db2dc844b01e34",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-ky"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 143,
+    "missing_count": 0,
+    "provision_count": 143,
+    "source_count": 143
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:18:16.010281+00:00",
+  "jurisdiction": "us-ky",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "vPt/f2oZHtzUFxWB3gCYtfpyPUhMo/ei9ASYDxbUSLfL6mM6/uCcVQrFcZVlODGgcFcWr0q4wroNXOmKE/oPCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}

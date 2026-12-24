@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-ky",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-ky/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "eb0c19e87acf556255fb36f05cded236acce5073d1c59147013c507b3d383c55", "size": 357},
+    {"path": "data/corpus/inventory/us-ky/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "57e55d24596a69cf64221b5e6883d9910ef65853c5557b338c64f47c10bcf857", "size": 253310},
+    {"path": "data/corpus/provisions/us-ky/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "cd2b9f28ed8ce189f9a359bc6d6aa308e44e98947173154496ef400763be9d6f", "size": 480308},
+    {"path": "data/corpus/sources/us-ky/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/ky-snap-et-state-plan-ffy2026.pdf", "sha256": "6b704dbf4d7d1ca0fc01d6ca104cb8911ee763c2a3df86a6edfa970967962d4e", "size": 2601573}
+  ]
+}
