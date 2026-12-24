@@ -1,0 +1,1 @@
+Added a scope with the subparagraphs of 8 U.S.C. 1612(a)(2) and (a)(3) as rows of their own. Eight of the sixteen rows have the effective day that the section's notes print, with the notes quoted beside it; the others have no date field. It repeats no row of the scope that holds the two paragraphs.

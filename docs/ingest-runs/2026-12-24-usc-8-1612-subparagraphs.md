@@ -1,0 +1,72 @@
+# 8 U.S.C. 1612(a)(2) and (a)(3): the subparagraphs as rows
+
+Scope: `us/statute/2026-12-24-usc-8-1612-a-subparagraphs`, 16 rows: `us/statute/8/1612/a/2/A` to `/N`,
+`us/statute/8/1612/a/3/A` and `/B`.
+
+Script: `python -m scripts.repro.us_usc_8_1612_subparagraphs`
+
+## Why
+
+The recovery scope of 2026-07-13 stores (a)(2) as one row of 15,607 characters and (a)(3) as one row. A
+rule on SNAP for one group of noncitizens needs one exception, not all fourteen. The two paragraph rows
+also state no day on which the text took effect, and the subparagraphs have different days.
+
+## Source
+
+The scope copies the file that the recovery scope already stores for this section: the House's title 8 at
+release point 119-100, cut to the section. Nothing was downloaded. The reader's text of (a)(2) and (a)(3)
+equals the released rows of the two paragraphs.
+
+The rows hold the law's text only, as in the scopes of 2026-12-23. The footnotes of the House's editors
+are in `metadata.footnotes`: one in (a)(2)(D), two in (a)(2)(F), one in (a)(3)(B). The released paragraph
+rows still have them in the text.
+
+Each row is a root of its scope. `metadata.detached_parent_citation_path` names its paragraph, which the
+other scope holds. The scope repeats no citation, so a release takes both.
+
+## Later law
+
+Read on 2026-12-24 at uscode.house.gov, in the browser, without a download:
+
+- The section's page says: laws in effect through Public Law 119-162, except Public Law 119-155.
+- The letters and digits of each of the sixteen texts there are the same as in the stored file, the
+  footnote numbers included.
+- The page's source credit also ends with Public Law 118-42.
+- The House's classification tables of the 119th Congress, both sessions, list no change of a section of
+  title 8 from 1500 to 1699. They cover the laws through Public Law 119-164, 119-155 included.
+
+## Dates
+
+`effective_date` is the day on which the newest amendment that the section's notes list for the text took
+effect, and only where the notes print that day. `effective_date_note` quotes the entry of the amendments
+note and the effective date note. The build takes the entry from the file. It stops when the newest entry
+is another one than the script names, when an entry changes a wider text, or when an entry can't be read.
+
+| Row | `effective_date` | Newest listed amendment |
+| --- | --- | --- |
+| (a)(2)(A) | 1998-11-01 | Pub. L. 105-185, § 503 |
+| (a)(2)(B) | none | none listed |
+| (a)(2)(C) | none | Pub. L. 105-33, § 5563 |
+| (a)(2)(D) | none | Pub. L. 105-33, § 5301(c) |
+| (a)(2)(E) | none | Pub. L. 105-33, § 5301(a) |
+| (a)(2)(F) | 2008-10-01 | Pub. L. 110-246, § 4115(c)(2)(D)(i) |
+| (a)(2)(G) | 1998-11-01 | Pub. L. 105-185, § 505 |
+| (a)(2)(H) | none | Pub. L. 105-33, § 5304 |
+| (a)(2)(I) | 1998-11-01 | Pub. L. 105-185, § 506 |
+| (a)(2)(J) | 2003-10-01 | Pub. L. 107-171, § 4401(b)(1) |
+| (a)(2)(K) | 1998-11-01 | Pub. L. 105-185, § 508 |
+| (a)(2)(L) | 2003-04-01 | Pub. L. 107-171, § 4401(c)(1) |
+| (a)(2)(M) | none | Pub. L. 110-328 |
+| (a)(2)(N) | none | Pub. L. 118-42, § 209(f)(1)(A) |
+| (a)(3)(A) | none | none listed |
+| (a)(3)(B) | 2008-10-01 | Pub. L. 110-246, § 4115(c)(2)(D)(ii) |
+
+- **(F) and (a)(3)(B)**: the day is the day of a changed cross-reference to the Food Stamp Act, in (F) in
+  clause (ii) only. It isn't the day of the whole rule. The note says so first. The amendment before it in
+  (F) took effect on October 1, 2002.
+- **(C), (D), (E), (H)**: the notes say that the amendments of 1997 are effective as if included in the act
+  of August 22, 1996. They print no calendar day for the text.
+- **(M) and (N)**: the notes name the laws, of September 30, 2008 and March 9, 2024, and print no effective
+  day. The day of enactment isn't in a date field. A rule on (N) needs a reviewed record of its start.
+- The notes list the changes that laws made. The House's editors also change cross-references without a law,
+  such as the section of title 25 that (G) names. The days here aren't the days of such edits.
