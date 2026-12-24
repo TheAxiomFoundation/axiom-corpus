@@ -19,6 +19,7 @@ from collections.abc import Iterator, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
+from difflib import get_close_matches
 from io import BytesIO, StringIO
 from json import dumps as json_dumps
 from json import loads as json_loads
@@ -144,6 +145,14 @@ class OfficialDocumentSource:
                     f"official document {self.source_id!r} has an unusable {name} {value!r}; "
                     f"write {form}"
                 )
+        extraction = self.extraction or {}
+        if "no_text_reason" in extraction:
+            reason = extraction["no_text_reason"]
+            if not isinstance(reason, str) or not _has_text(reason):
+                raise ValueError(
+                    f"official document {self.source_id!r} has an unusable no_text_reason "
+                    f"{reason!r}; write why the document has no text to keep"
+                )
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> Self:
@@ -264,6 +273,8 @@ class OfficialDocumentExtractReport:
     coverage_path: Path
     coverage: ProvisionCoverageReport
     source_paths: tuple[Path, ...]
+    # Source ids that gave no text, as their manifest entries say.
+    documents_without_text: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -309,7 +320,12 @@ def extract_official_documents(
     limit: int | None = None,
     progress_stream: TextIO | None = None,
 ) -> OfficialDocumentExtractReport:
-    """Snapshot official HTML/PDF documents and extract normalized records."""
+    """Snapshot official HTML/PDF documents and extract normalized records.
+
+    Coverage compares citation paths, not text, so a document that gave no text would
+    count as covered by its bare root row. The run stops instead, before it writes any
+    row, unless the manifest says the document has none (``_text_refusal``).
+    """
     manifest = OfficialDocumentManifest.load(manifest_path)
     manifest.require_unique_sources()
     documents = _select_documents(manifest.documents, only_source_id=only_source_id, limit=limit)
@@ -335,6 +351,8 @@ def extract_official_documents(
     inventory: list[SourceInventoryItem] = []
     records: list[ProvisionRecord] = []
     block_count = 0
+    documents_without_text: list[str] = []
+    refused: list[str] = []
 
     for source in documents:
         _progress(progress_stream, f"extracting {source.source_id}")
@@ -361,6 +379,11 @@ def extract_official_documents(
             )
         )
         block_count += len(blocks)
+        if not any(_has_text(block.body) for block in blocks):
+            documents_without_text.append(source.source_id)
+        refusal = _text_refusal(source, source_format, blocks)
+        if refusal is not None:
+            refused.append(refusal)  # read the rest, so that one run names them all
         inventory.extend(
             _inventory_items(
                 source,
@@ -384,6 +407,14 @@ def extract_official_documents(
                 content_type=downloaded.content_type,
                 final_url=downloaded.final_url,
             )
+        )
+
+    if refused:
+        raise ValueError(
+            f"{len(refused)} of {len(documents)} official documents refused, no rows written. "
+            "A document that gave no text needs other extraction settings (content selector, "
+            "section pattern, page filter, OCR) or, if it has no text to keep, an "
+            "extraction.no_text_reason that says why:\n" + "\n".join(refused)
         )
 
     inventory_path = store.inventory_path(jurisdiction, document_class, run_id)
@@ -411,6 +442,38 @@ def extract_official_documents(
         coverage_path=coverage_path,
         coverage=coverage,
         source_paths=tuple(source_paths),
+        documents_without_text=tuple(documents_without_text),
+    )
+
+
+def _has_text(text: str) -> bool:
+    """Whether a text holds a letter or digit of any script."""
+    return any(character.isalnum() for character in text)
+
+
+def _text_refusal(
+    source: OfficialDocumentSource, source_format: str, blocks: tuple[_DocumentBlock, ...]
+) -> str | None:
+    """Return why a document's text, or its lack of any, stops the run; None if it does not.
+
+    A manifest entry says that a document has no text to keep with
+    ``extraction.no_text_reason`` or, for JSON, with ``segmentation: source_only``. A
+    reason on a document that did give text is refused too: left in place, it would hide
+    the next loss.
+    """
+    extraction = source.extraction or {}
+    reason = extraction.get("no_text_reason")
+    if any(_has_text(block.body) for block in blocks):
+        if reason is None:
+            return None
+        return f"- {source.source_id}: gave text; remove its no_text_reason {reason!r}"
+    if reason is not None or (
+        source_format == "json" and extraction.get("segmentation") == "source_only"
+    ):
+        return None
+    return (
+        f"- {source.source_id}: {len(blocks)} blocks read from its {source_format} source, "
+        "none with text"
     )
 
 
@@ -4007,6 +4070,9 @@ def _windowed_pdf_styled_lines(
     manifest entry capture discontiguous sections of a large statute PDF —
     one source snapshot instead of one per slice — while keeping stray
     neighbour-section fragments out of the extracted bodies.
+
+    A window whose ``start_at_pattern`` never matches is an error, and so is a window
+    that keeps no text: the rest of the document would hide the loss.
     """
     windows = _parse_pdf_page_windows(extraction)
     drop_lines = {str(line).strip() for line in extraction.get("drop_lines", ())}
@@ -4053,10 +4119,24 @@ def _windowed_pdf_styled_lines(
                 break
             lines.append((line, page_index, style))
     for window in windows:
+        window_pages = range(window.start_page, window.end_page + 1)
+        read = [
+            line.text[:120] for page, on_page in pages if page in window_pages for line in on_page
+        ]
+        context = f"PDF page window {window.start_page}-{window.end_page} of {page_count} pages"
         if window.start_at_re is not None and not started[id(window)]:
+            pattern = window.start_at_re.pattern
+            # OCR misreads signs ("§" as "8" or "$"), so show the lines nearest the pattern.
+            closest = get_close_matches(pattern, read, n=3, cutoff=0.0)
             raise ValueError(
-                f"PDF page window {window.start_page}-{window.end_page} of {page_count} "
-                f"pages: start_at_pattern did not match: {window.start_at_re.pattern!r}"
+                f"{context}: start_at_pattern did not match: {pattern!r}; "
+                f"closest of the {len(read)} lines read: {closest!r}"
+            )
+        if extraction.get("no_text_reason") is None and not any(
+            page in window_pages and _has_text(line) for line, page, _style in lines
+        ):
+            raise ValueError(
+                f"{context}: no text kept; {len(read)} lines read, the first {read[:3]!r}"
             )
     return tuple(lines)
 
