@@ -3,6 +3,7 @@
 import json
 import re
 import xml.etree.ElementTree as ET
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -23,14 +24,13 @@ from scripts.repro.us_usc_8_1612_subparagraphs import (
 )
 
 BASE = Path(__file__).resolve().parents[1] / "data/corpus"
-DAYS = {
+DAYS = {"a/2/I": "1998-11-01", "a/2/K": "1998-11-01", "a/2/L": "2003-04-01"}
+# The printed day belongs to a part of these rows: a note, and no date field.
+PARTS = {
     "a/2/A": "1998-11-01",
     "a/2/F": "2008-10-01",
     "a/2/G": "1998-11-01",
-    "a/2/I": "1998-11-01",
     "a/2/J": "2003-10-01",
-    "a/2/K": "1998-11-01",
-    "a/2/L": "2003-04-01",
     "a/3/B": "2008-10-01",
 }
 BEFORE_THE_PROGRAMS = "ForpurposesofthischapterthetermspecifiedFederalprogrammeansanyofthefollowing"
@@ -98,7 +98,7 @@ def test_a_footnote_of_a_deeper_place_stays_with_the_row() -> None:
     assert marks == {"a/2/D": ["1"], "a/2/F": ["1", "2"], "a/3/B": ["1"]}
 
 
-def test_only_a_day_that_a_note_prints_is_a_date_field() -> None:
+def test_only_a_printed_day_of_the_whole_row_is_a_date_field() -> None:
     rows = _rows(VERSION)
     held = {
         path.removeprefix(f"{SECTION}/"): row["metadata"]["effective_date"]
@@ -109,33 +109,45 @@ def test_only_a_day_that_a_note_prints_is_a_date_field() -> None:
     source = " ".join("".join(ET.fromstring(_source()).itertext()).split())
     for path, row in rows.items():
         note = row["metadata"].get("effective_date_note")
-        assert (note is None) == (path.removeprefix(f"{SECTION}/") not in DAYS)
-        if note is None:
+        day = {**DAYS, **PARTS}.get(path.removeprefix(f"{SECTION}/"))
+        assert (note is None) == (day is None)
+        if note is None or day is None:
             continue
         entry, printed = re.fullmatch(
-            r"(?:The day belongs .+\. )?Amendments note, \d{4}: “(.+)” "
+            r"(?:No effective_date: the printed day belongs .+\. )?Amendments note, \d{4}: “(.+)” "
             r"Effective date note: “(.+)”",
             note,
         ).groups()
         assert entry in source
         assert printed in source
-        year, month, day = row["metadata"]["effective_date"].split("-")
-        assert any(f"{name} {int(day)}, {year}" in printed for name in MONTHS[month])
+        year, month, number = day.split("-")
+        assert any(f"{name} {int(number)}, {year}" in printed for name in MONTHS[month])
 
 
-def test_a_day_that_covers_only_a_part_says_so_first() -> None:
-    """The other dated rows, (I), (K) and (L), were added whole on their day."""
+def test_a_day_that_covers_only_a_part_is_in_the_note_and_in_no_date_field() -> None:
     rows = _rows(VERSION)
-    said = {
-        path.removeprefix(f"{SECTION}/")
-        for path, row in rows.items()
-        if row["metadata"].get("effective_date_note", "").startswith("The day belongs to")
-    }
-    assert said == {"a/2/A", "a/2/F", "a/2/G", "a/2/J", "a/3/B"}
-    assert "clause (ii) only" in rows[f"{SECTION}/a/2/F"]["metadata"]["effective_date_note"]
-    for path in set(DAYS) - said:
+    for path in PARTS:
+        metadata = rows[f"{SECTION}/{path}"]["metadata"]
+        assert metadata["effective_date_note"].startswith("No effective_date: the printed day")
+        # The day on which the House made the file is no day of the law.
+        assert {key for key in metadata if key.endswith("_date")} == {"created_date"}
+    # The other dated rows were added whole on their day, and no later amendment is listed.
+    for path in DAYS:
         note = rows[f"{SECTION}/{path}"]["metadata"]["effective_date_note"]
+        assert note.startswith("Amendments note")
         assert f"added subpar. ({path[-1]})" in note
+
+
+def test_a_change_of_a_part_cannot_become_the_day_of_the_row(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    changes, days = read_notes(ET.fromstring(_source()))
+    for path in PARTS:
+        change = repro.NEWEST[path]
+        assert change is not None
+        monkeypatch.setitem(repro.NEWEST, path, replace(change, covers=None))
+        with pytest.raises(ValueError, match="didn't add the whole"):
+            date_fields(f"{SECTION}/{path}", changes, days)
 
 
 @pytest.mark.parametrize(

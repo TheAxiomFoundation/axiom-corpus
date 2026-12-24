@@ -40,35 +40,39 @@ Read on 2026-12-24 at uscode.house.gov, in the browser, without a download:
 
 ## Dates
 
-`effective_date` is the day on which the newest amendment that the section's notes list for the text took
-effect, and only where the notes print that day. `effective_date_note` quotes the entry of the amendments
-note and the effective date note. The script names the newest entry for each row; the table was read by
-hand. It fixes the text of these notes by digest, so a file with other notes stops the build.
+`effective_date` is the day on which the whole row took effect, and only where the section's notes print that
+day. `effective_date_note` quotes the entry of the amendments note and the effective date note. The encoder
+takes `effective_date` for the start of the whole row and doesn't read a note for one. So a row whose printed
+day belongs to a part of its text has the note only. The script names the newest entry for each row; the table
+was read by hand. It fixes the text of these notes by digest, so a file with other notes stops the build.
 
-| Row | `effective_date` | Newest listed amendment |
-| --- | --- | --- |
-| (a)(2)(A) | 1998-11-01 | Pub. L. 105-185, § 503 |
-| (a)(2)(B) | none | none listed |
-| (a)(2)(C) | none | Pub. L. 105-33, § 5563 |
-| (a)(2)(D) | none | Pub. L. 105-33, § 5301(c) |
-| (a)(2)(E) | none | Pub. L. 105-33, § 5301(a) |
-| (a)(2)(F) | 2008-10-01 | Pub. L. 110-246, § 4115(c)(2)(D)(i) |
-| (a)(2)(G) | 1998-11-01 | Pub. L. 105-185, § 505 |
-| (a)(2)(H) | none | Pub. L. 105-33, § 5304 |
-| (a)(2)(I) | 1998-11-01 | Pub. L. 105-185, § 506 |
-| (a)(2)(J) | 2003-10-01 | Pub. L. 107-171, § 4401(b)(1) |
-| (a)(2)(K) | 1998-11-01 | Pub. L. 105-185, § 508 |
-| (a)(2)(L) | 2003-04-01 | Pub. L. 107-171, § 4401(c)(1) |
-| (a)(2)(M) | none | Pub. L. 110-328 |
-| (a)(2)(N) | none | Pub. L. 118-42, § 209(f)(1)(A) |
-| (a)(3)(A) | none | none listed |
-| (a)(3)(B) | 2008-10-01 | Pub. L. 110-246, § 4115(c)(2)(D)(ii) |
+| Row | `effective_date` | Day in the note only | Newest listed amendment |
+| --- | --- | --- | --- |
+| (a)(2)(A) | none | 1998-11-01 | Pub. L. 105-185, § 503 |
+| (a)(2)(B) | none |  | none listed |
+| (a)(2)(C) | none |  | Pub. L. 105-33, § 5563 |
+| (a)(2)(D) | none |  | Pub. L. 105-33, § 5301(c) |
+| (a)(2)(E) | none |  | Pub. L. 105-33, § 5301(a) |
+| (a)(2)(F) | none | 2008-10-01 | Pub. L. 110-246, § 4115(c)(2)(D)(i) |
+| (a)(2)(G) | none | 1998-11-01 | Pub. L. 105-185, § 505 |
+| (a)(2)(H) | none |  | Pub. L. 105-33, § 5304 |
+| (a)(2)(I) | 1998-11-01 |  | Pub. L. 105-185, § 506 |
+| (a)(2)(J) | none | 2003-10-01 | Pub. L. 107-171, § 4401(b)(1) |
+| (a)(2)(K) | 1998-11-01 |  | Pub. L. 105-185, § 508 |
+| (a)(2)(L) | 2003-04-01 |  | Pub. L. 107-171, § 4401(c)(1) |
+| (a)(2)(M) | none |  | Pub. L. 110-328 |
+| (a)(2)(N) | none |  | Pub. L. 118-42, § 209(f)(1)(A) |
+| (a)(3)(A) | none |  | none listed |
+| (a)(3)(B) | none | 2008-10-01 | Pub. L. 110-246, § 4115(c)(2)(D)(ii) |
 
-- **(A), (F), (G), (J) and (a)(3)(B)**: the day covers a part of the rule, and the rule is older. The note
-  says so first. In (F) and (a)(3)(B) only a cross-reference to the Food Stamp Act changed, in (F) in clause
-  (ii). In (A) the 1998 law struck the food stamp program's own clause and put both programs under one
-  text; the notes don't print the period of the old clause. In (G) it extended the exception to both
-  programs. In (J) it is the day on which a condition of residence went.
+- **(A), (F), (G), (J) and (a)(3)(B)**: the printed day belongs to a part of the row, and the rule is older.
+  The note says so first. A rule on one of them needs a reviewed record of its start. In (F) and (a)(3)(B)
+  only a cross-reference to the Food Stamp Act changed, in (F) in clause (ii). In (A) the 1998 law struck
+  the food stamp program's own clause and put both programs under one text; the notes don't print the period
+  of the old clause. In (G) it extended the exception to both programs. In (J) it is the day on which a
+  condition of residence went.
+- **(I), (K), (L)**: the newest listed amendment added the whole subparagraph, and the note prints its day. The
+  notes list no later amendment of the text.
 - **(C), (D), (E), (H)**: the notes say that the amendments of 1997 are effective as if included in the act
   of August 22, 1996. They print no calendar day for the text.
 - **(M) and (N)**: the notes name the laws, of September 30, 2008 and March 9, 2024, and print no effective

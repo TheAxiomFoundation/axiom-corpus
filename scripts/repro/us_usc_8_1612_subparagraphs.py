@@ -9,9 +9,11 @@ The recovery scope of 2026-07-13 stores (a)(2) and (a)(3) as one row each. This 
 saved file and holds the sixteen rows one level below. It repeats no row of that scope, so a release
 takes both.
 
-A row gets ``effective_date`` only when the section's own notes print the day on which the newest
-listed amendment of its text took effect. ``effective_date_note`` quotes both notes, and says first
-what the day covers when the rule itself is older. A row without a printed day gets no date field.
+A row gets ``effective_date`` only when the section's own notes print the day on which the whole row
+took effect. ``effective_date_note`` quotes the amendments note and the effective date note. When the
+printed day belongs to a part of the row only, the row has the note, which says so first, and no
+``effective_date``: a reader takes that field for the start of the whole row. A row without a printed
+day gets neither field.
 The table below was read by hand from the notes of one file. ``NOTES_SHA256`` fixes the text of the
 amendments note and the effective date notes: a file with others stops the build. The script neither
 signs nor locks nor uploads its output.
@@ -59,7 +61,10 @@ OCTOBER_2008 = (
 
 @dataclass(frozen=True)
 class Change:
-    """The newest listed amendment of a row's text, and the note that prints its effective day."""
+    """The newest listed amendment of a row's text, and the note that prints its effective day.
+
+    ``covers`` says what the printed day belongs to when it isn't the day of the whole row.
+    """
 
     year: int
     law: str
@@ -74,7 +79,7 @@ NEWEST: dict[str, Change | None] = {
         "Pub. L. 105–185, § 503,",
         NOVEMBER_1998,
         covers=(
-            "The day belongs to the change that put both programs under one text. Before it, the "
+            "No effective_date: the printed day belongs to the change that put both programs under one text. Before it, the "
             "food stamp program had a clause of its own, which this change struck. The notes don't "
             "print the period of that clause."
         ),
@@ -88,7 +93,7 @@ NEWEST: dict[str, Change | None] = {
         "Pub. L. 110–246, § 4115(c)(2)(D)(i),",
         OCTOBER_2008,
         covers=(
-            "The day belongs to the changed cross-reference in clause (ii) only. It is not the day "
+            "No effective_date: the printed day belongs to the changed cross-reference in clause (ii) only. It is not the day "
             "of the whole subparagraph; the other text is older."
         ),
     ),
@@ -97,7 +102,7 @@ NEWEST: dict[str, Change | None] = {
         "Pub. L. 105–185, § 505,",
         NOVEMBER_1998,
         covers=(
-            "The day belongs to the change that extended the exception from the program in "
+            "No effective_date: the printed day belongs to the change that extended the exception from the program in "
             "paragraph (3)(A) to both programs. For that program the exception is older."
         ),
     ),
@@ -110,7 +115,7 @@ NEWEST: dict[str, Change | None] = {
         "4401(b)(3) of Pub. L. 107–171, set out as a note under section 2014 of Title 7, "
         "Agriculture.",
         covers=(
-            "The day belongs to the change that dropped the condition of residence on August 22, "
+            "No effective_date: the printed day belongs to the change that dropped the condition of residence on August 22, "
             "1996. The exception with that condition is older."
         ),
     ),
@@ -129,7 +134,7 @@ NEWEST: dict[str, Change | None] = {
         "Pub. L. 110–246, § 4115(c)(2)(D)(ii),",
         OCTOBER_2008,
         covers=(
-            "The day belongs to the changed cross-reference to the Food Stamp Act only. The "
+            "No effective_date: the printed day belongs to the changed cross-reference to the Food Stamp Act only. The "
             "program that the text names is older."
         ),
     ),
@@ -199,7 +204,7 @@ def printed_day(note: str) -> str:
 
 
 def date_fields(path: str, changes: str, days: list[str]) -> dict[str, str]:
-    """The row's effective day and the notes that print it, or nothing."""
+    """The day of the whole row and the notes that print it, the notes alone, or nothing."""
     found = newest_change(path, amendments(changes))
     named = NEWEST[path.removeprefix(f"{SECTION}/")]
     if named is None or found is None:
@@ -216,10 +221,11 @@ def date_fields(path: str, changes: str, days: list[str]) -> dict[str, str]:
         f"the notes don't print the effective day of {path}",
     )
     quotes = f"Amendments note, {year}: “{text}” Effective date note: “{named.printed}”"
-    return {
-        "effective_date": printed_day(named.printed),
-        "effective_date_note": f"{named.covers} {quotes}" if named.covers else quotes,
-    }
+    day = printed_day(named.printed)
+    if named.covers:
+        return {"effective_date_note": f"{named.covers} {quotes}"}
+    _require("added subpar. " in text, f"the newest amendment didn't add the whole of {path}")
+    return {"effective_date": day, "effective_date_note": quotes}
 
 
 def footnotes(path: str, document: usc.UscTitleDocument) -> dict[str, Any]:
