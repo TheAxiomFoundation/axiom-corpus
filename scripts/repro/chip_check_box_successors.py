@@ -9,7 +9,7 @@ is drawn as shapes) is listed in the manifest and keeps its text. Pages of eight
 the from-conception-to-end-of-pregnancy scope that had no row, because they have no text
 layer, get one from OCR. Every other difference stops the script. Nothing is downloaded.
 
-    python -m scripts.repro.chip_check_box_successors --scope us-ca --ocr-cache ~/.axiom/ocr-cache
+    python -m scripts.repro.chip_check_box_successors --scope us-ca
 """
 
 from __future__ import annotations
