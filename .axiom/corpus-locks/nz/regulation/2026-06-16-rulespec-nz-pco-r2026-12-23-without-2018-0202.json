@@ -1,0 +1,19 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "nz",
+  "document_class": "regulation",
+  "version": "2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202",
+  "files": [
+    {"path": "data/corpus/coverage/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202.json", "sha256": "cd6c84916128ec7eaf656163505dc43db7146e7c6b7b7dccd1cb1814a4ae41aa", "size": 361},
+    {"path": "data/corpus/inventory/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202.json", "sha256": "46579927f9bdfc55cde949d0077bed2f9e6e03d35645855b5305a7b135218eaa", "size": 147906},
+    {"path": "data/corpus/provisions/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202.jsonl", "sha256": "1f294d37ae781580ddda6f76feaaf4c9124078ccfd383b616a751361a3084ce8", "size": 692812},
+    {"path": "data/corpus/sources/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202/regulation/public/1993/0169/wholeof.xml", "sha256": "f604a1209a6e7b550238e9d6cccbdcb81bc5b2145298c8343c62421a6217850a", "size": 190374},
+    {"path": "data/corpus/sources/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202/regulation/public/1998/0277/wholeof.xml", "sha256": "275674997ab2c9d7009af05f90b6398ab2184719d94a5fbf913f5a6035690152", "size": 369292},
+    {"path": "data/corpus/sources/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202/regulation/public/2023/0295/wholeof.xml", "sha256": "6fd726c910232a221d3c5e4b2135ae01af167bef20e29b820f9ff3fc74b3daad", "size": 4563},
+    {"path": "data/corpus/sources/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202/regulation/public/2024/0043/wholeof.xml", "sha256": "52f11de637ecc7206a02ed1bb67403f834f6d6618bb15234b77f6a7702054823", "size": 8559},
+    {"path": "data/corpus/sources/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202/regulation/public/2025/0018/wholeof.xml", "sha256": "f675c8ac89dab2ed08c6e228b93c90c65f0d9aa29425a783790f08599ef0f574", "size": 26228},
+    {"path": "data/corpus/sources/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202/regulation/public/2025/0063/wholeof.xml", "sha256": "73858889c92031c2afea6ed6f73c88378f017050ff515ab3487f4b9548670d92", "size": 5631},
+    {"path": "data/corpus/sources/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202/regulation/public/2026/0036/wholeof.xml", "sha256": "84534e9785e7345c1a29e7cf4a0f517422e725db5997a0aec275371fcff23cec", "size": 35775},
+    {"path": "data/corpus/sources/nz/regulation/2026-06-16-rulespec-nz-pco-r2026-12-23-without-2018-0202/regulation/public/2026/0084/wholeof.xml", "sha256": "aeef17429e0072d40f7d7be2a5665920799c23c87d9f252b4bb10eec63b181a8", "size": 6156}
+  ]
+}
