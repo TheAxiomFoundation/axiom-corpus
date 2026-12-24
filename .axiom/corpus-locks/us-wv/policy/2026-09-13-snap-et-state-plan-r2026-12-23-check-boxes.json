@@ -1,0 +1,12 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-wv",
+  "document_class": "policy",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes",
+  "files": [
+    {"path": "data/corpus/coverage/us-wv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "9d275144390f2e4c1a0b50cf77c182ba64e617a31f82d7b6a9c8e285dcee370b", "size": 357},
+    {"path": "data/corpus/inventory/us-wv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json", "sha256": "fd838164eb4ba95d554a9f5ff4d1ab17288039b8dfbeb7184f2012ed839ca708", "size": 214691},
+    {"path": "data/corpus/provisions/us-wv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl", "sha256": "3c01d22c3f778a614e36e18e7a05c748b71d13e15cd4d2f5d186425535aa6ce3", "size": 408556},
+    {"path": "data/corpus/sources/us-wv/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/wv-snap-et-state-plan-ffy2026.pdf", "sha256": "929d4e5f91ca481c6fd905c280d0a5c01e67fdda755dab83af8fb8fd35fb1811", "size": 1770908}
+  ]
+}
