@@ -217,7 +217,7 @@ def test_a_link_between_the_sources_of_a_scope_and_a_base_is_refused(tmp_path, l
     before = _tree(repo)
     source = tmp_path / "usc26.xml"
     source.write_text(SAMPLE_USLM)
-    with pytest.raises(ValueError, match="scope sources hold a link|base"):
+    with pytest.raises(ValueError, match="scope sources hold a link|sources through a link"):
         extract_usc(
             CorpusArtifactStore(repo / "data/corpus"), version="new", source_xml=source, title=26
         )
