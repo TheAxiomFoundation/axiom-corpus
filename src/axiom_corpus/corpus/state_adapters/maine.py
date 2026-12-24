@@ -25,6 +25,7 @@ from axiom_corpus.corpus.html_text import (
     statute_text_children,
 )
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -820,7 +821,9 @@ def parse_maine_section(
         )
     if not body_lines:
         raise ValueError("Maine section page lacks operative text or a status body")
-    status = _section_status(status_notes, target.status if target is not None else None)
+    status = _section_status(
+        "\n".join(body_lines), status_notes, target.status if target is not None else None
+    )
     references_to = _references_from_links(section_node, target=target) if isinstance(
         section_node,
         Tag,
@@ -1064,7 +1067,7 @@ def _section_provision(target: MaineSectionTarget, parsed: MaineParsedSection) -
         references_to=parsed.references_to,
         source_history=parsed.source_history,
         notes=parsed.notes,
-        status=parsed.status or target.status,
+        status=parsed.status,
     )
 
 
@@ -1176,24 +1179,26 @@ def _section_range_from_node(node: Tag) -> str | None:
 
 
 def _status_from_text(text: str, node: Tag | None = None) -> str | None:
-    values = [text]
-    if node is not None:
-        values.extend(str(value) for value in node.get("class", []))
-    joined = " ".join(values).lower()
-    if "repealed" in joined:
+    if "(REPEALED)" in text or (
+        node is not None and "right_nav_repealed" in node.get("class", [])
+    ):
         return "repealed"
-    if "effective until" in joined:
+    if "effective until" in text.lower():
         return "effective-until"
     return None
 
 
-def _section_status(status_notes: list[str], fallback: str | None) -> str | None:
-    joined = " ".join(status_notes).lower()
-    if "repealed" in joined:
+def _section_status(body: str, status_notes: list[str], listed: str | None) -> str | None:
+    # Maine prints a notice in place of the text, as an annotation or as the text itself.
+    notice = re.sub(
+        r"\(REALLOCATED (?:FROM|TO) TITLE [\w-]+, SECTION [\w-]+\)", "", body, flags=re.I
+    )
+    if section_label(None, re.sub("WHOLE SECTION TEXT (?=REPEALED)", "", notice), "repealed"):
         return "repealed"
-    if "effective until" in joined:
+    if "effective until" in " ".join(status_notes).lower():
         return "effective-until"
-    return fallback
+    # The chapter's list can't repeal a section whose page prints law.
+    return None if listed == "repealed" and re.search(r"\w", notice) else listed
 
 
 def _metadata(provision: MaineProvision) -> dict[str, Any]:
