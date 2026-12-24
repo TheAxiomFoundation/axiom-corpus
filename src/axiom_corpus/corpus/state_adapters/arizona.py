@@ -309,7 +309,9 @@ def extract_arizona_revised_statutes(
     title_count = 0
     container_count = 0
     section_count = 0
-    attempts = SectionAttempts[tuple[ArizonaSectionTarget, _ArizonaSource | None, _RecordedSource]](limit)
+    attempts = SectionAttempts[tuple[ArizonaSectionTarget, _ArizonaSource | None, _RecordedSource]](
+        limit
+    )
 
     title_index_source = fetcher.fetch_title_index()
     title_index_path, title_index_recorded = _record_source(
@@ -357,9 +359,7 @@ def extract_arizona_revised_statutes(
                 store, jurisdiction, run_id, title_source, listing_counts=listing_counts
             )
             source_paths.append(title_path)
-            document = parse_arizona_title_detail(
-                title_source.data, title=title, base_url=base_url
-            )
+            document = parse_arizona_title_detail(title_source.data, title=title, base_url=base_url)
             if not document.chapters:
                 errors.append(f"title {title.number}: no chapters listed in title detail page")
                 _append_inventory_gap(
@@ -578,11 +578,7 @@ def extract_arizona_revised_statutes(
                     "title": title.number,
                     "chapter": target.chapter,
                     "section": target.section,
-                    **(
-                        {"article": target.article.article}
-                        if target.article is not None
-                        else {}
-                    ),
+                    **({"article": target.article.article} if target.article is not None else {}),
                     **({"status": result.parsed.status} if result.parsed.status else {}),
                     "references_to": list(result.parsed.references_to),
                 },
@@ -679,7 +675,9 @@ def parse_arizona_title_detail(
         if not isinstance(h5, Tag):
             continue
         chapter_link = h5.find("a")
-        chapter_match = re.search(r"Chapter\s+(?P<chapter>[0-9A-Z]+)", _clean_text(chapter_link or ""))
+        chapter_match = re.search(
+            r"Chapter\s+(?P<chapter>[0-9A-Z]+)", _clean_text(chapter_link or "")
+        )
         if chapter_match is None:
             continue
         chapter = chapter_match.group("chapter")
@@ -756,13 +754,17 @@ def parse_arizona_title_detail(
     )
 
 
-def parse_arizona_section(html: str | bytes, *, fallback_heading: str | None = None) -> ArizonaParsedSection:
+def parse_arizona_section(
+    html: str | bytes, *, fallback_heading: str | None = None
+) -> ArizonaParsedSection:
     """Parse one official printable Arizona section HTML document."""
     soup = BeautifulSoup(_decode(html), "lxml")
     title_text = _clean_text(soup.find("title") or "")
     title_number = _PAGE_NUMBER_RE.match(title_text.translate(PLAIN))
     body = soup.find("body")
-    paragraphs = body.find_all("p", recursive=False) if isinstance(body, Tag) else soup.find_all("p")
+    paragraphs = (
+        body.find_all("p", recursive=False) if isinstance(body, Tag) else soup.find_all("p")
+    )
     heading = title_text.partition(" - ")[2]
     number = ""
     body_parts: list[str] = []
@@ -824,9 +826,7 @@ def _fetch_arizona_section_results(
             try:
                 results.append(future.result())
             except BaseException as exc:  # pragma: no cover
-                results.append(
-                    _ArizonaSectionFetchResult(target=future_map[future], error=exc)
-                )
+                results.append(_ArizonaSectionFetchResult(target=future_map[future], error=exc))
     order = {section.citation_path: index for index, section in enumerate(sections)}
     return sorted(results, key=lambda result: order[result.target.citation_path])
 
@@ -940,9 +940,7 @@ def _append_record(
             expression_date=expression_date,
             parent_citation_path=parent_citation_path,
             parent_id=(
-                deterministic_provision_id(parent_citation_path)
-                if parent_citation_path
-                else None
+                deterministic_provision_id(parent_citation_path) if parent_citation_path else None
             ),
             level=level,
             ordinal=ordinal,
