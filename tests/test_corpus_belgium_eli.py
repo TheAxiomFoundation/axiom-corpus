@@ -1,9 +1,12 @@
 import json
+from pathlib import Path
 
 import pytest
+import yaml
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.belgium_eli import (
+    _text_language,
     discover_belgian_moniteur_sources,
     extract_belgian_eli,
     parse_belgian_eli_source,
@@ -198,6 +201,7 @@ def test_extract_belgian_eli_listing_writes_brussels_document_artifact(tmp_path)
         CorpusArtifactStore(base),
         version="2026-06-30-be",
         source_htmls=(source_html,),
+        language="fr",
         source_as_of="2026-06-30",
         expression_date="2026-01-01",
     )
@@ -313,6 +317,7 @@ def test_extract_belgian_eli_groups_federal_statute_and_regulation(tmp_path):
         CorpusArtifactStore(base),
         version="2026-06-30-be",
         source_htmls=(source_html,),
+        language="fr",
     )
 
     assert {(r.jurisdiction, r.document_class) for r in report.class_reports} == {
@@ -386,6 +391,7 @@ def test_extract_belgian_eli_moniteur_article_page_writes_article_records(tmp_pa
         CorpusArtifactStore(base),
         version="2026-06-30-be",
         source_htmls=(source_html,),
+        language="fr",
     )
 
     assert report.source_count == 2
@@ -471,3 +477,177 @@ def test_parse_belgian_eli_moniteur_article_body_url_writes_article_records():
         "https://www.ejustice.just.fgov.be/eli/decret/2018/02/08/2018201006/justel"
     )
     assert records[0].source_authority == "official_original_publication"
+
+
+_ARTICLE = "https://www.ejustice.just.fgov.be/cgi/article.pl?"
+_ELI = "https://www.ejustice.just.fgov.be/eli/{}/2026/05/30/2026003986/{}"
+
+
+@pytest.mark.parametrize(
+    ("source_name", "stated", "expected"),
+    [
+        (_ARTICLE + "language=de&lg_txt=d&view_numac=2018202523de", None, "de"),
+        (_ARTICLE + "language=fr&lg_txt=N", None, "nl"),
+        (_ARTICLE + "numac_search=2018202523&view_numac=2018202523de", None, "de"),
+        (_ARTICLE + "view_numac=1967072702frx1967072701frx", None, "fr"),
+        (_ARTICLE + "lg_txt=f&view_numac=", None, "fr"),
+        (_ARTICLE + "language=fr", "nl", "nl"),
+        ("saved.html", "de", "de"),
+        (_ELI.format("reglement", "moniteur"), "nl", "nl"),
+        ("eli/wet/2026/05/30/2026003986/justel.html", None, "nl"),
+        *[
+            (_ELI.format(document_type, "justel"), None, language)
+            for language, types in {
+                "fr": "loi decret ordonnance arrete arrêté règlement constitution "
+                "arr%C3%AAt%C3%A9 r%C3%A8glement LOI",
+                "nl": "wet decreet ordonnantie besluit grondwet",
+            }.items()
+            for document_type in types.split()
+        ],
+    ],
+)
+def test_text_language_comes_from_the_statement_or_the_own_address(
+    source_name: str, stated: str | None, expected: str
+) -> None:
+    assert _text_language(source_name, stated) == expected
+
+
+@pytest.mark.parametrize(
+    ("source_name", "stated"),
+    [
+        ("2018202523.html", None),  # a saved page
+        ("moniteur/2018-06-12/edition-1/2018202523.html", None),
+        (_ARTICLE + "language=fr&numac=2018201006", None),  # names the page only
+        (_ELI.format("reglement", "moniteur"), None),  # French and Dutch
+        (_ELI.format("erlass", "moniteur"), None),
+        (_ARTICLE + "lg_txt=f&lg_txt=d", None),
+        (_ARTICLE + "lg_txt=f&lg_txt=f", None),
+        (_ARTICLE + "lg_txt=f&view_numac=2018202523de", None),
+        (_ARTICLE + "view_numac=1967072702frx1967072701nlx", None),
+        (_ARTICLE + "lg_txt=x", None),
+        (_ARTICLE + "view_numac=2018202523en", None),
+        (_ELI.format("loi", "justel") + "?lg_txt=n", None),
+        (_ARTICLE + "lg_txt=d", "fr"),
+        (_ELI.format("wet", "justel"), "fr"),
+        ("saved.html", "en"),
+        ("saved.html", ["fr"]),
+    ],
+)
+def test_unclear_text_language_is_refused(source_name: str, stated: object) -> None:
+    with pytest.raises(ValueError, match="cannot tell the language of the text") as error:
+        _text_language(source_name, stated)
+    assert repr(source_name) in str(error.value)
+
+
+def test_saved_german_page_is_not_labelled_from_its_links(tmp_path):
+    # The German page of 2018202523 links to a Dutch or French address.
+    page = tmp_path / "2018202523.html"
+    page.write_text(SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML.replace("/decret/", "/decreet/"))
+    base = tmp_path / "corpus"
+
+    def extract(**kwargs):
+        return extract_belgian_eli(
+            CorpusArtifactStore(base), version="v1", source_htmls=(page,), **kwargs
+        )
+
+    with pytest.raises(ValueError, match="2018202523.html"):
+        extract()
+    assert not base.exists()  # refused before anything is written
+
+    rows = _read_jsonl(extract(language="de").class_reports[0].provisions_path)
+    assert {row["language"] for row in rows} == {"de"}
+
+
+def test_rebuilt_scope_keeps_the_label_of_its_rows(tmp_path):
+    page = tmp_path / "page.html"
+    page.write_text(SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML)
+    store = CorpusArtifactStore(tmp_path / "corpus")
+    path = (
+        extract_belgian_eli(store, version="v1", source_htmls=(page,), language="de")
+        .class_reports[0]
+        .provisions_path
+    )
+    path.write_text(path.read_text().replace('"language": "de"', '"language": "nl"'))
+    before = path.read_text()
+    assert '"language": "nl"' in before
+
+    for language in (None, "de"):
+        extract_belgian_eli(store, version="v1", source_htmls=(page,), language=language)
+        assert path.read_text() == before
+
+
+def test_command_takes_languages_from_the_manifest_and_the_option(tmp_path, monkeypatch):
+    from axiom_corpus.corpus import belgium_eli
+    from axiom_corpus.corpus.cli import main
+
+    pages = {
+        _ARTICLE + "language=de&numac=2018202523": SAMPLE_MONITEUR_ARTICLE_GERMAN_HTML,
+        _ARTICLE + "language=fr&numac=2018201006": SAMPLE_MONITEUR_ARTICLE_BODY_HTML,
+    }
+
+    class Response:
+        def __init__(self, text):
+            self.content = text.encode()
+
+    monkeypatch.setattr(
+        belgium_eli, "_get_ejustice", lambda session, url, timeout: Response(pages[url])
+    )
+    manifest = tmp_path / "manifest.yaml"
+    german, french = pages
+
+    def run(version, *languages):
+        rows = [
+            {
+                "source_id": f"source-{index}",
+                "jurisdiction": "be",
+                "document_class": "statute",
+                "adapter": "belgian-eli",
+                "source_url": url,
+                **({"language": language} if language else {}),
+            }
+            for index, (url, language) in enumerate(zip(pages, languages, strict=True))
+        ]
+        manifest.write_text(yaml.safe_dump({"version": version, "sources": rows}))
+        arguments = ["--base", str(tmp_path / "corpus"), "--version", version]
+        return main(
+            ["extract-belgian-eli", *arguments, "--manifest", str(manifest), "--language", "fr"]
+        )
+
+    assert run("v1", "de", "fr") == 0
+    rows = _read_jsonl(tmp_path / "corpus/provisions/be/statute/v1.jsonl")
+    assert {
+        (row["identifiers"]["ejustice.just.fgov.be:numac"], row["language"]) for row in rows
+    } == {
+        ("2018202523", "de"),
+        ("2018201006", "fr"),
+    }
+    # `--language` is not a default for a manifest source.
+    with pytest.raises(ValueError, match="numac=2018202523"):
+        run("v2", None, "fr")
+
+
+def test_languages_of_the_committed_addresses():
+    refused, german, others = set(), set(), 0
+    manifests = Path(__file__).resolve().parents[1] / "manifests"
+    for path in sorted(manifests.glob("be-*.yaml")):
+        for row in yaml.safe_load(path.read_text()).get("sources") or []:
+            if row["adapter"] != "belgian-eli":
+                continue
+            try:
+                language = _text_language(row["source_url"], row.get("language"))
+            except ValueError:
+                refused.add(row["source_id"])
+                continue
+            if language == "de":
+                german.add(row["source_id"])
+                continue
+            others += 1
+            assert language == ("nl" if "/eli/decreet/" in row["source_url"] else "fr")
+    assert german == {"be-dg-family-benefits-decree-2018-04-23-moniteur-de-articles"}
+    # Their address names only the language of the page around the text.
+    assert refused == {
+        "be-vlg-family-benefits-decree-2018",
+        "be-wal-family-benefits-decree-2018",
+        "be-wal-study-allowance-amounts-order-2016",
+    }
+    assert others > 40

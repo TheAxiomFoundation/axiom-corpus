@@ -9,7 +9,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+from unicodedata import normalize
+from urllib.parse import parse_qs, unquote, urlencode, urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -19,6 +20,7 @@ from axiom_corpus.corpus.coverage import (
     ProvisionCoverageReport,
     compare_provision_coverage,
 )
+from axiom_corpus.corpus.io import load_provisions
 from axiom_corpus.corpus.models import (
     DocumentClass,
     ProvisionRecord,
@@ -87,6 +89,18 @@ _STATUTE_DOCUMENT_TYPES = {
     "decreet",
 }
 _REGULATION_DOCUMENT_TYPES = {"arrete", "arrêté", "besluit", "reglement", "règlement"}
+# Document types whose name belongs to one language. `reglement` without accents is
+# French and Dutch, so it is left out.
+_DOCUMENT_TYPE_LANGUAGES = {
+    **dict.fromkeys(
+        ("loi", "decret", "ordonnance", "arrete", "arrêté", "règlement", "constitution"), "fr"
+    ),
+    **dict.fromkeys(("wet", "decreet", "ordonnantie", "besluit", "grondwet"), "nl"),
+}
+_LANGUAGE_CODES = {"f": "fr", "n": "nl", "d": "de", "fr": "fr", "nl": "nl", "de": "de"}
+# One or more numacs, each with the language of its text: `2018202523de`,
+# `1967072702frx1967072701frx`.
+_VIEW_NUMAC_LANGUAGE_RE = re.compile(r"(?:^|x)[0-9a-z]{10}([a-z]{1,2})(?=x|$)", re.IGNORECASE)
 _BRUSSELS_DOCUMENT_TYPES = {"ordonnance", "ordonnantie"}
 _OFFICIAL_VERSIONS = {"moniteur", "staatsblad"}
 _FRENCH_MONTHS = {
@@ -350,6 +364,8 @@ def extract_belgian_eli(
     request_timeout: float = 30.0,
     limit: int | None = None,
     source_jurisdiction_overrides: Mapping[str, str] | None = None,
+    source_languages: Mapping[str, object] | None = None,
+    language: str | None = None,
 ) -> BelgianELIExtractReport:
     """Extract Belgian ELI HTML into normalized corpus artifacts.
 
@@ -357,6 +373,10 @@ def extract_belgian_eli(
     HTML and emits durable corpus records before RuleSpec encodes anything from
     the source. Justel article records are marked as non-authentic consolidated
     locators; Moniteur/Belgisch Staatsblad remains the preferred legal source.
+
+    ``source_languages`` states the language of a source by its URL or file name,
+    ``language`` that of every other source. Without either, the source's own
+    address must name the language of the text.
     """
     if not source_htmls and source_dir is None and not source_urls:
         raise ValueError("at least one source HTML path, source directory, or URL is required")
@@ -372,6 +392,9 @@ def extract_belgian_eli(
         limit=limit,
         source_jurisdiction_overrides=source_jurisdiction_overrides or {},
     )
+
+    # Settled before anything is written, so a refused source leaves no files.
+    languages = _row_languages(store, version, prepared, source_languages or {}, language)
 
     grouped_records: dict[tuple[str, str], list[ProvisionRecord]] = defaultdict(list)
     grouped_inventory: dict[tuple[str, str], list[SourceInventoryItem]] = defaultdict(list)
@@ -408,6 +431,7 @@ def extract_belgian_eli(
                 ),
                 source_as_of=source_as_of_text,
                 expression_date=expression_date_text,
+                language=languages[item.source_name, citation_path],
             )
             grouped_records[scope].append(record)
             grouped_inventory[scope].append(
@@ -1292,6 +1316,7 @@ def _provision_record(
     source_path: str,
     source_as_of: str,
     expression_date: str,
+    language: str,
 ) -> ProvisionRecord:
     document = provision.document
     parent_path = _document_parent_citation_path(document)
@@ -1324,7 +1349,7 @@ def _provision_record(
         level=1 if provision.kind == "document" else 2,
         ordinal=_provision_ordinal(provision.label),
         kind=provision.kind,
-        language=_language_for_document(document),
+        language=language,
         legal_identifier=_citation_label(provision),
         identifiers=identifiers,
         metadata={
@@ -1475,10 +1500,65 @@ def _fallback_title(match: re.Match[str]) -> str:
     return f"{document_type} {day}-{month}-{year} {numac}"
 
 
-def _language_for_document(document: BelgianELIDocument) -> str:
-    if document.document_type in {"wet", "ordonnantie", "decreet", "besluit", "grondwet"}:
-        return "nl"
-    return "fr"
+def _row_languages(
+    store: CorpusArtifactStore,
+    version: str,
+    prepared: Sequence[_PreparedBelgianELISource],
+    source_languages: Mapping[str, object],
+    default: str | None,
+) -> dict[tuple[str, str], str]:
+    """Return each row's language by source name and citation path.
+
+    A row that this version already stores keeps its label: a rebuilt scope has to
+    come out the same.
+    """
+    stored: dict[tuple[str, str], dict[str, str | None]] = {}
+    languages: dict[tuple[str, str], str] = {}
+    for item in prepared:
+        for provision in item.provisions:
+            scope = (provision.document.jurisdiction, provision.document.document_class)
+            if scope not in stored:
+                rows = load_provisions(store.provisions_path(*scope, version))
+                stored[scope] = {row.citation_path: row.language for row in rows}
+            citation_path = belgian_eli_citation_path(provision)
+            languages[item.source_name, citation_path] = stored[scope].get(
+                citation_path
+            ) or _text_language(item.source_name, source_languages.get(item.source_name, default))
+    return languages
+
+
+def _text_language(source_name: str, stated: object = None) -> str:
+    """Return the language of a source's text, or refuse to guess it.
+
+    The signs are the stated language and, in the source's own address, `lg_txt`,
+    the end of `view_numac` and the document type. They must agree. `language=`
+    names the page around the text, and a link in the page names another page, so
+    neither counts.
+    """
+    query = parse_qs(urlparse(source_name).query)
+    signs: list[tuple[str, str | None]] = []
+    if stated is not None:
+        usable = isinstance(stated, str) and stated in _LANGUAGE_CODES.values()
+        signs.append((f"stated {stated!r}", str(stated) if usable else None))
+    for value in query.get("lg_txt", ()):
+        signs.append((f"lg_txt={value}", _LANGUAGE_CODES.get(value.lower())))
+    for value in query.get("view_numac", ()):
+        for code in dict.fromkeys(_VIEW_NUMAC_LANGUAGE_RE.findall(value)):
+            signs.append((f"view_numac={value}", _LANGUAGE_CODES.get(code.lower())))
+    repeated = any(len(query.get(name, ())) > 1 for name in ("lg_txt", "view_numac"))
+    address = _ELI_PATH_RE.search(source_name)
+    if address is not None:
+        document_type = normalize("NFC", unquote(address.group("document_type"))).lower()
+        if document_type in _DOCUMENT_TYPE_LANGUAGES:
+            signs.append((document_type, _DOCUMENT_TYPE_LANGUAGES[document_type]))
+    languages = {language for _, language in signs}
+    if repeated or len(languages) != 1 or None in languages:
+        found = ", ".join(name for name, _ in signs) or "no sign of it"
+        raise ValueError(
+            f"cannot tell the language of the text of {source_name!r} ({found}); "
+            "state `language: fr`, `nl` or `de` for it, and check that its address agrees"
+        )
+    return str(languages.pop())
 
 
 def _provision_ordinal(label: str) -> int | None:
