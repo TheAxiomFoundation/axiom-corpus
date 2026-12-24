@@ -879,8 +879,8 @@ rules, and CI's check fails on it.
 
 A release can pass every check above and still break rulespec-us on the day its pin moves: a landed
 module cites a path that the release drops, quotes a text that the release no longer holds, or has
-no rule for a paragraph that is new, or newly labelled. The `Check landed RuleSpec modules` CI job
-looks for that in every pull request that adds a `us-rulespec-*` selector. It compares the new release with
+no rule for a paragraph that now needs one. The `Check landed RuleSpec modules` CI job looks for
+that in every pull request that adds a `us-rulespec-*` selector. It compares the new release with
 the one that rulespec-us's main branch pins, for the citations of its modules and of the registers
 beside them:
 
@@ -891,8 +891,7 @@ python scripts/check_release_consumers.py --release NAME --consumer-root ../rule
 axiom-encode says which text a citation names, whether that text prints a quote, and which
 paragraphs a module has to cover. The script calls its `resolve_local_corpus_source`, its
 proof-evidence matcher and its `find_source_subparagraph_coverage_issues`, and repeats none of their
-rules. It doesn't hand in the coverage exemptions of a RuleSpec admission registry: rulespec-us has
-none, and a paragraph exempted there would count as missing already. The job takes the encoder commit that validates rulespec-us, from
+rules. The job takes the encoder commit that validates rulespec-us, from
 `.axiom/workflow-toolchain.toml` there. To run the script by hand, put that checkout's `src` and
 axiom-oracles, at the commit its `pyproject.toml` names, on `PYTHONPATH`.
 
@@ -900,9 +899,16 @@ axiom-oracles, at the commit its `pyproject.toml` names, on `PYTHONPATH`.
 | --- | --- | --- |
 | `no_longer_resolves` | the citation resolves with the pinned release and not with the new one; the finding gives the encoder's reason | yes |
 | `lost_excerpt` | a quote is printed in the pinned text and not in the new one | yes |
-| `uncovered_text` | the new text has a paragraph that the module neither cites in a rule nor defers, and that wasn't missing already with the pinned text; asked only for the module's own `source_verification.corpus_citation_path`, and by axiom-encode's rule only of a paragraph that starts a line with a label from (a) to (h) or (j) to (r) and defines something or says who is eligible, so a new (i), (s) or (1) is `text_changed` | yes |
+| `uncovered_text` | the new text has a paragraph that the module neither cites in a rule nor defers, and that wasn't missing already with the pinned text | yes |
 | `waiver_may_move` | the text changed and the module has a validation waiver, so the waiver's fingerprint can change | no |
 | `text_changed` | the text changed and prints every quote that it printed before | no |
+
+`uncovered_text` is asked only for the module's own `source_verification.corpus_citation_path`. By
+axiom-encode's rule a paragraph counts when it defines something or says who is eligible, and when
+it starts a line with a label from (a) to (h) or (j) to (r). A new (i), (s) or (1) is read as part
+of the labelled paragraph before it. The script doesn't hand in the coverage exemptions of a
+RuleSpec admission registry. rulespec-us has none; with one, a break from an exemption that no
+longer matches the text wouldn't be reported.
 
 A waiver doesn't excuse the first three. A release that stores a newer text of the law has to break
 the modules made from the old one, so `manifests/release-consumer-changes.yaml` records them: the
