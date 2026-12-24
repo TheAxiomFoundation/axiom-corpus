@@ -59,28 +59,19 @@ _REVIEWED_RENDITIONS = {
     "63-3022E": "ea1d8fd55e10426e1368ca5f71b92fd97c90bfe2fa4f0abc2086c8d47a421209",
     "63-3025D": "f42b2cf8a335f06f2d80c5aa61c94f45c93becdf3144bbe5f41a24be8e837f50",
 }
-# An unreviewed pair splits only if both texts are laws of this many words or
-# more, and this share of their words stands in shared runs.
-_MIN_VERSION_WORDS = 10
-_MIN_SHARED_WORDS = 0.6
-_SHARED_RUN_WORDS = 3
-# Text after a date that is a note, a history line or a further date, not law.
-_VERSION_COMMENTARY_RE = re.compile(
-    r"\bcompiler|\bI\.\s?C\.,|\bch\.\s*\d|\bas added by\b|\bam\.\s*(?:and\b|\d)"
-    r"|(?:^|[.;:]\s+)(?:\(\w+\)\s*)*(?:history|cross[\s-]+references?|effective\s+date"
-    r"|notes?|editor\S*\s+notes?|annotations?|amended|added)\b",
-    re.I | re.M,
+# Two versions of one sentence keep at least this share of their words.
+_MIN_SENTENCE_RATIO = 0.8
+_LEADING_LABELS_RE = re.compile(r"(?:\(\w{1,5}\)\s*)*")
+# Section numbers, and the words and figures that dates are made of.
+_FIXED_REFERENCE_RE = re.compile(
+    r"\b\d+(?:\s*-\s*\d+)+(?:[a-z]{1,2}\b|\s[a-z]\b)?|(?<![$,.\d])(?:19|20)\d\d\b|\b\d+/\d+/\d+\b"
+    r"|\b(?:january|february|april|june|july|august|september|october|november|december)\b"
+    r"|\b(?:march|may)\s+\d"
 )
-_VERSION_DATE_RE = re.compile(
-    r"\beff(?:ective|\.)?\s+(?:\w+\s+){0,8}?"
-    r"(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d|\d+[-/]\d)",
+_PLAIN_STYLE_RE = re.compile(
+    r"\s*(?:(?:font-family|line-height|text-align|text-indent|margin(?:-\w+)?)"
+    r"\s*:[^;:/]*(?:;\s*|$))*",
     re.I,
-)
-# A paragraph that opens with a section number, or a "63-3025D." heading.
-_OTHER_SECTION_RE = re.compile(
-    r"^\W*\d{1,2}-\d{2,5}"
-    r"|(?:^|[.;:]\s+)\W*(?:sec(?:tion|\.)\s*)?\d{1,2}-\d{2,5}[A-Z]{0,2}\s*\.(?:\s|$)",
-    re.I | re.M,
 )
 
 
@@ -848,7 +839,9 @@ def parse_idaho_section_versions(
             as_of=_coerce_expression_date(expression_date),
         )
         if not reviewed:
-            _check_unreviewed_pair(soup, divs, markers, [parsed.body or "" for _, parsed in dated])
+            _check_unreviewed_pair(
+                soup, divs, texts[apparatus_start:], markers, [parsed for _, parsed in dated]
+            )
     except ValueError as exc:
         if not reviewed:
             warn(str(exc))
@@ -873,33 +866,72 @@ def _marker_count(text: str) -> int:
 
 
 def _check_unreviewed_pair(
-    soup: BeautifulSoup, divs: tuple[Tag, ...], markers: int, bodies: list[str]
+    soup: BeautifulSoup,
+    divs: tuple[Tag, ...],
+    suffix: tuple[str, ...],
+    markers: int,
+    pair: list[IdahoSection],
 ) -> None:
-    """Refuse a well-shaped pair unless both texts are plainly this section's law."""
+    """Accept a well-shaped pair only if its texts match sentence by sentence.
+
+    Nothing may be left over on either side, so an amendment that adds or drops
+    a paragraph or a sentence is refused, just as a stray note is.
+    """
     if len(soup.find_all("div", class_="pgbrk")) != 1:
         raise ValueError("does not print one block of law text")
     if markers != 2:
         raise ValueError("does not print exactly two date markers")
-    if any("/*" in str(tag.get("style", "")) for div in divs for tag in (div, *div.find_all(True))):
-        raise ValueError("has a comment in a paragraph's style")
-    words: list[list[str]] = []
-    for position, body in enumerate(bodies, 1):
-        law = _RENDITION_EFFECTIVE_RE.sub("", body, count=1).strip()
-        words.append(re.findall(r"[^\W_]+", law.lower()))
-        if len(words[-1]) < _MIN_VERSION_WORDS:
-            raise ValueError(f"rendition {position} has too little text to be a law")
-        if not law.endswith("."):
-            raise ValueError(f"rendition {position} does not end with a full stop")
-        if _VERSION_COMMENTARY_RE.search(law):
-            raise ValueError(f"rendition {position} has a note or a history line in its text")
-        if _VERSION_DATE_RE.search(law):
-            raise ValueError(f"rendition {position} has a further effective date")
-        if _OTHER_SECTION_RE.search(law):
-            raise ValueError(f"rendition {position} has the heading of another section")
-    blocks = SequenceMatcher(None, *words, autojunk=False).get_matching_blocks()
-    shared = sum(block.size for block in blocks if block.size >= _SHARED_RUN_WORDS)
-    if 2 * shared < _MIN_SHARED_WORDS * sum(map(len, words)):
-        raise ValueError("prints two texts that differ too much to be versions of one section")
+    if any(not _is_plain_markup(tag) for div in divs for tag in (div, *div.find_all(True))) or (
+        divs[0].find_parent(["s", "strike", "del"])
+    ):
+        raise ValueError("has markup that can strike or hide text")
+    # _validated_renditions allows only a one-paragraph History, then notes.
+    if any(map(_is_note_marker, suffix)):
+        raise ValueError("has text after its law other than a History")
+    first, second = pair
+    if first.heading != second.heading:
+        raise ValueError("prints two versions with different headings")
+    left, right = (_version_sentences(section.body or "") for section in pair)
+    if len(left) != len(right) or any(
+        len(a) != len(b) or not all(map(_same_sentence, a, b))
+        for a, b in zip(left, right, strict=False)
+    ):
+        raise ValueError("prints two texts that do not match sentence by sentence")
+
+
+def _is_plain_markup(tag: Tag) -> bool:
+    allowed = {"href", "style"} if tag.name == "a" else {"style"}
+    return set(tag.attrs) <= allowed and bool(
+        _PLAIN_STYLE_RE.fullmatch(str(tag.get("style", "")))
+    )
+
+
+def _version_sentences(body: str) -> list[list[str]]:
+    """The sentences and clauses of each paragraph after the date marker."""
+    law = _RENDITION_EFFECTIVE_RE.sub("", body, count=1)
+    law = re.sub(r"[\u00ad\u2010-\u2015\u2212\ufe58\ufe63\uff0d]", "-", law).lower()
+    return [re.split(r"(?<=[.;:?!])\s+", line.strip()) for line in law.split("\n") if line.strip()]
+
+
+def _same_sentence(first: str, second: str) -> bool:
+    """Same label, section numbers, dates and end words, and closely similar text."""
+
+    def fixed(text: str) -> tuple[str, list[str]]:
+        label = _LEADING_LABELS_RE.match(text)
+        assert label is not None
+        numbers = [re.sub(r"\s", "", item) for item in _FIXED_REFERENCE_RE.findall(text)]
+        return re.sub(r"\s", "", label[0]), numbers
+
+    if fixed(first) != fixed(second):
+        return False
+    # Every figure counts as the same word, so an amount may change.
+    a, b = (
+        ["#" if word[-1].isdigit() else word for word in re.findall(r"\d[\d,.]*\d|\w+", text)]
+        for text in (_LEADING_LABELS_RE.sub("", item, count=1) for item in (first, second))
+    )
+    return a[:1] == b[:1] and a[-1:] == b[-1:] and (
+        SequenceMatcher(None, a, b, autojunk=False).ratio() >= _MIN_SENTENCE_RATIO
+    )
 
 
 def _dated_pair(
