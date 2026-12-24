@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-06-26-medicaid-title-42-r2026-07-15-self-contained-r2026-07-15-self-contained-r2026-07-17-dedup-r2026-12-23-without-119-162.json",
+      "sha256": "0c16dcfa97de03673877a26ecf9f37e4ec6bf4bd45ee5ad2405aeb354ffad507"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-06-26-medicaid-title-42-r2026-07-15-self-contained-r2026-07-15-self-contained-r2026-07-17-dedup-r2026-12-23-without-119-162.json",
+      "sha256": "45a14af7dba7a447d698bdf2e40d9f98d2161ee9911ce32dc7ef03ccfc72d625"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-06-26-medicaid-title-42-r2026-07-15-self-contained-r2026-07-15-self-contained-r2026-07-17-dedup-r2026-12-23-without-119-162.jsonl",
+      "sha256": "efc554ca97480f02e7141999061f0e700fdbdc46c69021b6d19d82222ae4cf39"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-06-26-medicaid-title-42-r2026-07-15-self-contained-r2026-07-15-self-contained-r2026-07-17-dedup-r2026-12-23-without-119-162/uslm/usc42.xml",
+      "sha256": "78cfc6d8672097e5887d07352936af01653024154c712b497eebeedc75b2e1f4"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "de0121a806497dbdd2997b5a79f2ba3a1bb1b591",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.us_statute_scopes_without_119_162 --scope 2026-06-26-medicaid-title-42-r2026-07-15-self-contained-r2026-07-15-self-contained-r2026-07-17-dedup"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 37,
+    "missing_count": 0,
+    "provision_count": 37,
+    "source_count": 37
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-24T03:02:34.669111+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "GT4uHOBgwNk4IzvtDfAO4JPROe47K4GZOnJF0YyByCYUxqoTiDxFUPmSHu7D6tuVOrAh1VN0NoERwY6wjW+RAw=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-06-26-medicaid-title-42-r2026-07-15-self-contained-r2026-07-15-self-contained-r2026-07-17-dedup-r2026-12-23-without-119-162"
+}

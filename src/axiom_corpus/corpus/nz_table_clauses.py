@@ -78,7 +78,7 @@ def numbered_table_clauses(provision: ET.Element) -> tuple[NZTableClause, ...]:
     clauses = tuple(
         NZTableClause(
             number=number,
-            heading=_text(headings[number]) if number in headings else None,
+            heading=_printed(headings[number]) if number in headings else None,
             rendered=_lines(own, without=printed),
         )
         for number, printed, own in groups
@@ -129,7 +129,10 @@ def _rows(table: ET.Element, name: str) -> Iterator[tuple[ET.Element, ET.Element
             end = cell.get("nameend")
             last = place(end) if end is not None else column
             if last < column or last >= len(columns) or taken.intersection(range(column, last + 1)):
-                raise ValueError(f"NZ provision {name} has a cell outside its columns")
+                raise ValueError(
+                    f"NZ provision {name} has a cell outside its columns or on top of another"
+                )
+            taken.update(range(column, last + 1))
             if column == 0 and _text(cell):
                 first = cell
             if rows_below := int(cell.get("morerows") or 0):
@@ -168,11 +171,23 @@ def _parts(number: str) -> tuple[int, str]:
 def _is_heading(row: ET.Element) -> bool:
     """Whether the row's only text is one cell in italics."""
     cells = [cell for cell in row if _text(cell)]
-    if len(cells) != 1:
+    return len(cells) == 1 and not _has_upright_text(cells[0])
+
+
+def _has_upright_text(element: ET.Element) -> bool:
+    """Whether an element holds text that isn't in italics.
+
+    The publisher sometimes nests one italic mark in another.
+    """
+    if element.tag == "emphasis" and element.get("style") == "italic":
         return False
-    italics = cells[0].iter("emphasis")
-    italic = "".join(_text(part) for part in italics if part.get("style") == "italic")
-    return "".join(italic.split()) == "".join(_text(cells[0]).split())
+    own = (element.text, *(child.tail for child in element))
+    return any(text and text.strip() for text in own) or any(map(_has_upright_text, element))
+
+
+def _printed(row: ET.Element) -> str | None:
+    """Return a row's text on one line as the renderer prints it, without struck-out words."""
+    return " ".join(render_nz_pco_legal_text(row).split()) or None
 
 
 def _text(element: ET.Element) -> str:

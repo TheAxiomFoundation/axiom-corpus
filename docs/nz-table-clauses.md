@@ -29,21 +29,28 @@ table that no one names stays one row, and other New Zealand scopes don't change
   `metadata.source_element_id` are those of the table's provision.
 
 The row of the whole table stays as it was. **A clause row is a second view of the same
-law, so don't count or search both.** Readers of the corpus database get both today; the
-identifier above tells them apart. Definitions and conditions in other clauses of the
-part apply to a clause as they do in the printed Act.
+law, so don't count or search both.** `axiom sb … --deep` and `SupabaseQuery` leave the
+clause rows out, as they leave out paragraph rows of the Code of Federal Regulations. A
+caller gets them with `include_spans=True`, or one of them by its own path. Any other
+reader of the corpus database gets both, and the identifier above tells them apart.
+Definitions and conditions in other clauses of the part apply to a clause as they do in the
+printed Act.
 
 ## Which tables qualify
 
 The extraction stops, and names the provision, unless all of this holds:
 
 1. The provision stands directly in a numbered part of a schedule, because the publisher's
-   notes name a clause by its part. It has no number of its own.
+   notes name a clause by the number of its part. It has no number and no heading of its
+   own. A part that has only a heading doesn't count.
 2. It holds one table with one set of columns, and prints no text outside the rows of that
    table. The publisher's hidden description of a table's size isn't printed text.
-3. The first column holds clause numbers only. A cell belongs to the column that it names
-   or to the next free one, and a cell that runs over several rows fills its column in the
-   rows below. So "(b)" at the start of a continued row isn't read as a clause number.
+3. Each cell of the first column that has text starts with a clause number: the cell holds
+   the number alone, or the number is the label at the start of the cell's text. (In Part 2
+   of Schedule 4 one cell holds the whole clause, with such a label.) A cell belongs to the
+   column that it names or to the next free one, two cells never share a column, and a cell
+   that runs over several rows fills its column in the rows below. So "(b)" at the start of
+   a continued row isn't read as a clause number.
 4. The numbers start at 1 and go up by one. The clauses inserted after 6 are 6A, 6B and so
    on. Every clause prints some text.
 5. Every other row belongs to the clause above it. The one exception is a row directly

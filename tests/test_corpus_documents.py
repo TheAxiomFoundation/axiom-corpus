@@ -2034,10 +2034,11 @@ documents:
     source_format: pdf
     language: da
     local_path: {json.dumps(str(pdf_path))}
-  - source_id: default-language-act
+  - source_id: english-language-act
     jurisdiction: dk
+    language: en
     document_class: statute
-    title: Default Language Act
+    title: English Language Act
     source_url: https://example.dk/act.pdf
     source_format: pdf
     local_path: {json.dumps(str(english_pdf_path))}
@@ -2061,10 +2062,10 @@ documents:
     danish_page = next(record for record in danish_records if record.kind == "page")
     assert danish_page.body is not None
     assert "børne- og ungeydelse" in danish_page.body
-    default_records = [
-        record for record in records if record.source_id == "default-language-act"
+    english_records = [
+        record for record in records if record.source_id == "english-language-act"
     ]
-    assert default_records and all(record.language == "en" for record in default_records)
+    assert english_records and all(record.language == "en" for record in english_records)
 
 
 def test_official_document_language_rejects_unquoted_yaml_boolean() -> None:
@@ -2102,6 +2103,7 @@ def test_extract_official_documents_from_filtered_xlsx_rows(tmp_path: Path) -> N
 documents:
   - source_id: statbel-health-index
     jurisdiction: be
+    language: fr
     document_class: guidance
     title: Statbel health index workbook
     source_url: https://statbel.fgov.be/en/open-data/consumer-price-index-and-health-index
@@ -2203,6 +2205,7 @@ def test_extract_official_documents_from_legacy_xls_rows(tmp_path: Path) -> None
 documents:
   - source_id: be-onss-ffe-rates
     jurisdiction: be
+    language: fr
     document_class: guidance
     title: ONSS FFE rates
     source_url: https://www.socialsecurity.be/site_fr/Infos/instructs/documents/xls/FFE_2025.xls
@@ -3117,6 +3120,7 @@ def test_extract_official_documents_segments_html_anchor_range(tmp_path: Path) -
 documents:
   - source_id: be-program-law-article-419
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Belgian Program Law Article 419
     source_url: https://www.ejustice.just.fgov.be/eli/loi/2004/12/27/2004021170/justel
@@ -3182,6 +3186,7 @@ def test_extract_official_documents_segments_multiple_html_anchor_ranges(
 documents:
   - source_id: be-alcohol-law
     jurisdiction: be
+    language: fr
     document_class: statute
     title: Belgian Alcohol Excise Law
     source_url: https://www.ejustice.just.fgov.be/eli/loi/1998/01/07/1998003047/justel
@@ -3551,6 +3556,7 @@ def test_extract_official_documents_from_json_html_field_as_single_block(
 documents:
   - source_id: flanders-article
     jurisdiction: be-vlg
+    language: nl
     document_class: statute
     title: "Flanders article"
     source_url: https://example.test/flanders-article
@@ -3595,6 +3601,7 @@ def test_extract_official_documents_from_json_base64_html_field(
 documents:
   - source_id: fisconet-article-48
     jurisdiction: be-bru
+    language: fr
     document_class: statute
     title: "FisconetPlus article 48"
     source_url: https://example.test/fisconet-article-48

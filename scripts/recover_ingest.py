@@ -352,6 +352,7 @@ def _document_records(
             source_format=expected,
             source_as_of=entry.get("source_as_of"),
             expression_date=entry.get("expression_date"),
+            language=config.get("language", entry.get("language")),
             extraction=config.get("extraction"),
             metadata={"fetched_at": row.fetched_at},
         )

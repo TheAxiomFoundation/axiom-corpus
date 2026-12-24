@@ -59,6 +59,7 @@ NAMED = [
 def _act(
     rows: str = ROWS,
     *,
+    part: str = "<label>1</label>",
     label: str = "",
     before: str = "",
     other: str = "",
@@ -69,7 +70,7 @@ def _act(
     notes = "".join(map(_note, NAMED))
     return f"""<act id="DLM1" year="2030" act.no="7" act.type="public"><schedule.group>
       <schedule id="C4"><label>4</label><heading>Rates</heading><schedule.provisions>
-        <part id="P1"><label>1</label><heading>Grant</heading>
+        <part id="P1">{part}<heading>Grant</heading>
           <prov id="T1">{label}<prov.body><para>{before}<legtable>
             <summary>The following table is small in size and has 4 columns.</summary>
             <table><tgroup>{specs}<tbody>{rows}</tbody></tgroup>{more}</table></legtable>
@@ -138,6 +139,38 @@ def test_each_clause_of_the_table_gets_a_row(tmp_path: Path) -> None:
     assert row["citation_path"] in {item["citation_path"] for item in items}
 
 
+@pytest.mark.parametrize(
+    "printed",
+    [
+        # The publisher doubles the mark elsewhere in the same Act.
+        '<emphasis style="italic"><emphasis style="italic">Extra amounts</emphasis></emphasis>',
+        '<emphasis style="italic">Extra</emphasis> <emphasis style="italic">amounts</emphasis>',
+        '<para><text><emphasis style="italic">Extra amounts</emphasis></text></para>',
+        '<emphasis style="italic">Extra amounts<struckoutwords> now</struckoutwords></emphasis>',
+    ],
+)
+def test_a_line_in_italics_is_the_heading_of_the_clause_below(tmp_path: Path, printed: str) -> None:
+    line = '<emphasis style="italic">Extra\n    amounts</emphasis>'
+    assert ROWS.count(line) == 1
+    usual, _ = _extract(tmp_path / "usual", _act(), "T1")
+    rows, _ = _extract(tmp_path / "other", _act(ROWS.replace(line, printed)), "T1")
+    for number in ("1", "2"):
+        row = rows[f"{PART}/clause/{number}"]
+        assert (row.get("heading"), row["body"]) == (
+            usual[f"{PART}/clause/{number}"].get("heading"),
+            usual[f"{PART}/clause/{number}"]["body"],
+        )
+    assert rows[f"{PART}/clause/2"]["heading"] == "Extra amounts"
+
+
+def test_a_line_with_upright_words_stays_in_the_clause_above(tmp_path: Path) -> None:
+    line = '<emphasis style="italic">Extra\n    amounts</emphasis>'
+    mixed = '<emphasis style="italic"><emphasis style="italic">Extra</emphasis></emphasis> amounts'
+    rows, _ = _extract(tmp_path, _act(ROWS.replace(line, mixed)), "T1")
+    assert rows[f"{PART}/clause/1"]["body"].splitlines()[-1].split() == ["Extra", "amounts"]
+    assert rows[f"{PART}/clause/2"].get("heading") is None
+
+
 # Social Security Act 2018, Schedule 4: the eleven parts that print their clauses as a table.
 STORED_ACT = (
     Path(__file__).resolve().parents[1]
@@ -147,6 +180,17 @@ STORED_ACT = (
 BENEFIT_TABLES = [
     f"LMS{number}" for number in (118447, 118449, 118450, *range(118453, 118459), 118466, 118467)
 ]
+# Only these two print headings. The publisher's amendment notes name the same eight.
+BENEFIT_HEADINGS = {
+    (table, number): heading
+    for table in ("lms118449", "lms118450")
+    for number, heading in {
+        "3": "Allowances",
+        "6": "When caregiver is entitled to and paid holiday allowance",
+        "9": "When caregiver is entitled to and paid birthday allowance",
+        "14": "Effect of section 329",
+    }.items()
+}
 
 
 @pytest.mark.timeout(600)
@@ -164,14 +208,18 @@ def test_the_benefit_rate_tables_of_the_stored_act(tmp_path: Path) -> None:
     rows = [json.loads(line) for line in report.provisions_path.read_text("utf-8").splitlines()]
     whole = {row["citation_path"]: row for row in rows}
     printed: dict[str, list[tuple[str, str]]] = {}
+    headings: dict[tuple[str, str], str] = {}
     for row in rows:
         if table := row["identifiers"].get(NZ_TABLE_ROW):
             number = row["citation_label"].rsplit(" ", 1)[-1]
             text = (row.get("heading") or "") + number + row["body"]
             printed.setdefault(table, []).append((number, text))
+            if row.get("heading"):
+                headings[table.rsplit("/", 1)[-1], number] = row["heading"]
             notes = {note["text"] for note in row["metadata"][NOTES]}
             assert notes <= {note["text"] for note in whole[table]["metadata"][NOTES]}
     assert {path.rsplit("/", 1)[-1].upper() for path in printed} == set(BENEFIT_TABLES)
+    assert headings == BENEFIT_HEADINGS
     for table, clauses in printed.items():
         # The file sorts rows by path, so clause 10 stands before clause 2.
         clauses.sort(key=_as_counted)
@@ -213,6 +261,58 @@ def test_nothing_else_changes(tmp_path: Path) -> None:
     assert sorted(set(rows) - set(plain)) == sorted(added)
     assert {path: rows[path] for path in plain} == plain
     assert [item for item in items if item in plain_items] == plain_items
+
+
+def test_a_database_reader_shows_the_law_once(tmp_path: Path) -> None:
+    from tests.test_ecfr_paragraphs import _searcher, _served
+
+    records = [
+        [
+            ProvisionRecord.from_mapping(row)
+            for row in _extract(tmp_path / name, _act(), *named)[0].values()
+        ]
+        for name, named in (("plain", ()), ("clauses", ("T1", "T2")))
+    ]
+    before, after = map(_served, records)
+    part = f"{DOCUMENT}/{PART}"
+    for deep in (False, True):
+        assert after.get_section_with_children(part, deep=deep) == before.get_section_with_children(
+            part, deep=deep
+        )
+    text = before.get_section_deep(part)
+    assert text is not None and "$30 a week" in text
+    assert after.get_section_deep(part) == text
+
+    # A caller can ask for the clauses. The text still shows the law once.
+    every = after.get_section_with_children(part, deep=True, include_spans=True)
+    assert every is not None
+    clauses = [row.citation_path for row in every.children if row.table_row]
+    assert clauses == [f"{part}/clause/{number}" for number in ("1", "2", "2a", "3")]
+    assert after.get_section_deep(part, include_spans=True) == text
+    clause = after.get_section(f"{part}/clause/2a")
+    assert clause is not None and clause.body == "For a child, $2."
+
+    (old, _), (new, _) = map(_searcher, records)
+    assert [row.citation_path for row in old.search("ordinary")] == [f"{part}/clause/t1"]
+    assert new.search("ordinary") == old.search("ordinary")
+    assert [row.citation_path for row in new.search("ordinary", include_spans=True)] == [
+        f"{part}/clause/{name}" for name in ("3", "t1")
+    ]
+
+
+def test_a_clause_is_shown_where_its_table_is_not(tmp_path: Path) -> None:
+    from axiom_corpus.query.supabase import Section
+    from tests.test_ecfr_paragraphs import _served
+
+    rows, _ = _extract(tmp_path, _act(), "T1")
+    query = _served([ProvisionRecord.from_mapping(row) for row in rows.values()])
+    table, first, second = (
+        query.get_section(f"{DOCUMENT}/{PART}/clause/{name}") for name in ("t1", "2a", "3")
+    )
+    assert table is not None and first is not None and second is not None
+    alone = Section(rule=first, children=[second]).full_text
+    assert first.body and second.body and first.body in alone and second.body in alone
+    assert Section(rule=table, children=[first, second]).full_text.count(first.body) == 1
 
 
 def test_a_clause_carries_the_notes_that_name_it(tmp_path: Path) -> None:
@@ -262,6 +362,14 @@ ONE = '<row><entry colname="n">1</entry><entry>A</entry></row>'
         (ONE.replace("<entry>A</entry>", "<entry>A</entry>" * 4), "outside its columns"),
         (ONE.replace("<entry>A", '<entry colname="x">A'), "in an unknown column 'x'"),
         (ONE.replace("<entry>A", '<entry spanname="x">A'), "a cell with a named span"),
+        (
+            ONE.replace("<entry>A<", '<entry colname="a">A</entry><entry colname="a">B<'),
+            "on top of another",
+        ),
+        (
+            ONE.replace("<entry>A<", '<entry colname="a">A</entry><entry colname="n">2<'),
+            "on top of another",
+        ),
     ],
 )
 def test_a_table_that_prints_no_run_of_clauses_stops_the_extraction(
@@ -275,11 +383,13 @@ def test_a_table_that_prints_no_run_of_clauses_stops_the_extraction(
     ("changes", "clauses", "message"),
     [
         ({"label": "<label>1</label>"}, ["T1"], "is a numbered clause itself"),
+        ({"label": "<heading>Rates</heading>"}, ["T1"], "has a heading, which no clause"),
+        ({"part": ""}, ["T1"], "T1 isn't directly in a numbered part of a schedule"),
         ({"before": "<text>Before.</text>"}, ["T1"], "has text outside the rows of its table"),
         ({"before": "<table/>"}, ["T1"], "has 2 tables, not one"),
         ({"more": "<tgroup/>"}, ["T1"], "has a table with 2 sets of columns, not one"),
         ({"other": '<prov id="K9"><label>9</label></prov>'}, ["K9"], "is a numbered clause"),
-        ({}, ["T1", "T3"], "T3 isn't directly in a schedule part"),
+        ({}, ["T1", "T3"], "T3 isn't directly in a numbered part of a schedule"),
         (
             {"other": '<prov id="K2"><label>2</label><prov.body/></prov>'},
             ["T1"],

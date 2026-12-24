@@ -281,10 +281,11 @@ def build_federal() -> tuple[str, int, dict]:
 # --------------------------------------------------------------------------- states
 
 def state_doc(jur: str, agency: str, label: str, title: str, url: str, *, authority: str, index_url: str,
-              manual: str, request: dict | None = None, extra: dict | None = None) -> dict:
+              manual: str, request: dict | None = None, extra: dict | None = None, language: str | None = None) -> dict:
     doc = {
         "source_id": f"{jur}-wic-manual-{label.lower()}",
         "jurisdiction": jur,
+        **({"language": language} if language else {}),
         "document_class": "manual",
         "title": title,
         "source_url": url,
@@ -323,7 +324,8 @@ def build_ca(bundle: Path) -> tuple[str, int, dict]:
             continue
         families["wppm_policy_pdf"] += 1
         label, title = m.group(1), m.group(2)
-        if title.lower().endswith("- spanish"):
+        language = "es" if title.lower().endswith("- spanish") else None
+        if language:
             label = f"{label}-es"
         if label in seen:  # the index links two files under one policy number
             seen[label] += 1
@@ -333,7 +335,7 @@ def build_ca(bundle: Path) -> tuple[str, int, dict]:
         docs.append(state_doc(
             "us-ca", "cdph", label, f"California WIC Policy and Procedures Manual WPPM #{m.group(1)}: {title}",
             urljoin(index, a["href"]), authority="California Department of Public Health, WIC Division",
-            index_url=index, manual="WIC Policy and Procedures Manual (WPPM)",
+            index_url=index, manual="WIC Policy and Procedures Manual (WPPM)", language=language,
             extra={"tls_note": "extraction uses REQUESTS_CA_BUNDLE = certifi + data/certs/sectigo-public-server-authentication-ca-ov-r36.pem"},
         ))
     if len(docs) < 100:

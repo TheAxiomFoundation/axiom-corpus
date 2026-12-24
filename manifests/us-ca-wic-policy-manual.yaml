@@ -2567,6 +2567,7 @@ documents:
     tls_note: extraction uses REQUESTS_CA_BUNDLE = certifi + data/certs/sectigo-public-server-authentication-ca-ov-r36.pem
 - source_id: us-ca-wic-manual-980-1060-es
   jurisdiction: us-ca
+  language: es
   document_class: manual
   title: 'California WIC Policy and Procedures Manual WPPM #980-1060: WIC Income Guidelines - Spanish'
   source_url: https://www.cdph.ca.gov/Programs/CFH/DWICSN/CDPH%20Document%20Library/LocalAgencies/WPPM/980-1060WICIncomeGuidelineTable-Spanish.pdf
@@ -2609,6 +2610,7 @@ documents:
     tls_note: extraction uses REQUESTS_CA_BUNDLE = certifi + data/certs/sectigo-public-server-authentication-ca-ov-r36.pem
 - source_id: us-ca-wic-manual-980-1065-es
   jurisdiction: us-ca
+  language: es
   document_class: manual
   title: 'California WIC Policy and Procedures Manual WPPM #980-1065: Medi-Cal Income Guidelines - Spanish'
   source_url: https://www.cdph.ca.gov/Programs/CFH/DWICSN/CDPH%20Document%20Library/LocalAgencies/WPPM/980-1065Medi-CalIncomeGuidelinesTable-Spanish.pdf
