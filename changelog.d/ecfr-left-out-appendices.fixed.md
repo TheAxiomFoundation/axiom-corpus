@@ -1,0 +1,1 @@
+Report omitted eCFR appendices in inventory and extraction output, record omissions and section selections in extraction coverage, and reject combining `--section` with `--include-appendices` on the command line.
