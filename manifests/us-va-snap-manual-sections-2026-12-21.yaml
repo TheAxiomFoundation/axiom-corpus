@@ -1,0 +1,44 @@
+documents:
+- source_id: va-dss-snap-full-manual-2025-10-01
+  jurisdiction: us-va
+  document_class: manual
+  citation_path: us-va/manual/dss/snap/full-manual
+  title: Virginia SNAP Full Manual
+  source_url: https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/snap-manual/Entire-Manual-eff-10012025.pdf
+  local_path: ../data/corpus/sources/us-va/manual/2026-07-21-va-snap-manual/official-documents/va-dss-snap-full-manual-2025-10-01.pdf
+  source_format: pdf
+  source_as_of: '2026-07-21'
+  expression_date: '2025-10-01'
+  metadata:
+    primary_source: true
+    source_authority: Virginia Department of Social Services
+    document_subtype: policy_manual
+    program: SNAP
+    source_document_date: '2025-09-18'
+    source_document_effective_date: '2025-10-01'
+    source_document_effective_date_note: Transmittal 36 identifies specified Public Law 119-21 provisions as effective November 1, 2025.
+    manual_landing_page: https://www.dss.virginia.gov/relief/food-assistance/snap/snap-policy--procedures/snap-manual/
+    extraction_granularity: volume_part_section
+    source_discovery_group: us-va/manual/snap
+    discovered_via: manual-review:state-snap-manual-agent-queue
+  extraction:
+    segmentation: volume_part_sections
+    part_header_pattern: (?i:VIRGINIA\s+DEPARTMENT\W*\s+(?P<title>.*?)\s*(?P<date>\d{1,2}/\d{2})\s+VOLUME\s+V,\s*(?:PART\s+(?P<part>[IVXL]+)\s*(?:,\s*APPENDIX\s+(?P<appendix>[IVXL]+)\s*)?,?\s*)?PAGE\s+(?P<page>[0-9]+[a-z]?|[ivxl]+))
+    part_header_title_strip_pattern: (?i:\bOF\s+SOCIAL\s+SERVICES\b)
+    drop_line_patterns:
+    - ^TRANSMITTAL\s*#\s*\d+$
+    section_levels:
+    - label_pattern: (?P<label>[A-Z])\.
+      title_upper: true
+    - label_pattern: (?P<label>\d{1,2})\.
+      title_max_chars: 70
+      label_max_left: 115
+      long_title_pattern: (?!.*\.\s).{0,100}\b7 CFR\b.*\)
+    appendix_start_pattern: (?i:(?:part\s+[ivxl]+\s+)?appendix\s+(?P<appendix>[ivxl]+)\b.*)
+    table_page_parts:
+      XXIII: B
+    form_parts:
+    - XXIV
+    form_number_pattern: (?P<number>032-\d\d-[0-9A-Z]{3,5}-\d\d)-eng
+    ocr: true
+    ocr_dpi: 300

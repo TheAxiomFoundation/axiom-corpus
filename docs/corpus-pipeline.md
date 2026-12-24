@@ -460,7 +460,8 @@ axiom-corpus-ingest extract-official-documents \
 The page filters `page_windows`, `start_page`, `end_page`,
 `start_after_pattern`, `drop_lines`, `drop_line_patterns` and
 `page_header_patterns` work only with the `single_block`, `numbered_sections`,
-`labeled_sections` and `dated_sections` PDF segmentations. The default per-page segmentation
+`labeled_sections` and `dated_sections` PDF segmentations
+(`volume_part_sections` reads `drop_line_patterns` only). The default per-page segmentation
 writes a row for every page that has text and reads none of them, so
 extraction stops with an error that names any page filter set without one of
 those segmentations.
@@ -525,6 +526,66 @@ with the number as the path segment and `section_label`.
 The page filters above apply. `scripts/build_ar_snap_page_section_migration.py`
 maps the Arkansas manual's former page paths to the sections that hold each
 page's text (`data/corpus/migrations/us-ar/`).
+
+### Volume, Part and section cuts in PDFs (`volume_part_sections`)
+
+Some agency manuals print a running header that names the Part and the page,
+and inside a Part open a lettered section (`A.`) and a numbered subsection
+(`3.`) with the label at the left margin and the title indented beside it.
+The Virginia SNAP Full Manual is one: `10/24 VOLUME V, PART VII, PAGE 3`.
+`segmentation: volume_part_sections` writes one unit per Part, section and
+subsection (`part-vii`, `part-vii/f`, `part-vii/f/3`), one per Part appendix
+(`part-vii/appendix-ii`), and one per header title for the pages that print
+no Part (`table-of-contents`, `definitions`). `metadata.unit_kind` records what the unit is: `contents` (a
+Part row: the Part's printed contents pages), `section`, `container` (a
+section with no text of its own before its first subsection), `appendix`,
+`table`, `form` or `front_matter`. `section_label`, `page_start`,
+`page_end` and `printed_dates` (the header dates of the unit's pages) are
+also recorded. A section's text stops at its first subsection.
+
+- `part_header_pattern` matches the running header (searched in the first
+  `part_header_max_lines` lines from each line of the page, default 6) and
+  names a `page` group; it may name `part`, `appendix`, `date` and `title`.
+  A page whose `page` is roman is a Part contents page. The header lines are
+  not text. `part_header_title_strip_pattern` removes words from the header
+  title. `drop_line_patterns` drops other lines (a footer); no other page
+  filter is read, and one that is set stops the extraction. A block that the
+  text stream gives after the last dropped line (a table drawn last) goes
+  before the first earlier line that sits lower on the page.
+- A contents-page entry counts with or without its period; without it, the
+  next line must sit at the title indent.
+- `section_levels` lists the label levels, outer first. Each has a
+  `label_pattern` (fully matches the label line and names a `label`
+  group), `label_max_left` (default 90
+  points), `title_indent_min` and `title_indent_max` (the title's left edge
+  minus the label's, default 18 to 54), `title_max_chars` (default 90),
+  `long_title_pattern` (a longer title it fully matches is accepted) and
+  `title_upper` (the title must be in capitals).
+- A label opens a unit only when its title starts with a capital, does not
+  end in `.`, `,`, `;` or `:` and closes every parenthesis it opens; when the
+  next line does not go on in lower case (a sub-label such as `a.` may
+  follow) and is not a label of the same level; and when the labels of the
+  Part run in order. Where the Part's contents page lists its labels, only a
+  listed label opens a unit, and a title that starts with the same two words
+  as the listed one admits a label printed without its period and a title
+  that is not in capitals.
+- `appendix_start_pattern` matches the first line of an appendix that prints
+  no appendix in its header.
+- `table_page_parts` (`{Part: section letter}`) makes each page of that
+  section a `table` unit (`.../table-page-1`); the section is a container.
+- `form_parts` lists Parts of forms; each form is a unit
+  (`.../form-<number>`). `form_number_pattern` (names a `number` group)
+  reads the form numbers from the Part's contents page and from each page. A
+  page goes to the form whose printed page range its header page falls in,
+  else to the form whose number it prints, else to the form before it. A
+  form that the contents page lists and that gets no page stops the
+  extraction.
+- A path that would open two units stops the extraction.
+
+`scripts/build_va_snap_page_section_migration.py` maps the Virginia manual's
+former page paths to the units that hold each page's text, and the excerpts
+that rulespec-us cites from those pages to the one unit that holds each
+(`data/corpus/migrations/us-va/`).
 
 ### Retained copies (`local_path`)
 

@@ -1,0 +1,1 @@
+Added the `volume_part_sections` PDF segmentation (one unit per Part, lettered section, numbered subsection, appendix, allotment-table page and form of a manual with a Part running header) and re-cut the Virginia SNAP Full Manual from 677 page units into 630 units, with a page-to-unit map for the former page paths and the cited excerpts.
