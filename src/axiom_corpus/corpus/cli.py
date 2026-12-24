@@ -1719,6 +1719,7 @@ def _cmd_extract_belgian_eli(args: argparse.Namespace) -> int:
     expression_date = date.fromisoformat(args.expression_date) if args.expression_date else None
     source_urls = list(args.source_url or ())
     source_jurisdiction_overrides: dict[str, str] = {}
+    source_languages: dict[str, object] = {}
     if args.manifest:
         manifest = CorpusManifest.load(args.manifest)
         manifest.require_unique_sources()
@@ -1731,6 +1732,18 @@ def _cmd_extract_belgian_eli(args: argparse.Namespace) -> int:
                 f"found {', '.join(unsupported)}"
             )
         source_urls.extend(source.source_url for source in manifest.sources if source.source_url)
+        # `--language` is about the sources named on the command line, so a manifest
+        # source without a language gets None here, not that default.
+        statements = [
+            (row["source_url"], row.get("language"))
+            for row in yaml.safe_load(args.manifest.read_text()).get("sources") or ()
+            if row.get("source_url")
+        ]
+        statements.extend((url, args.language) for url in args.source_url or ())
+        for url, language in statements:
+            if None not in (language, stated := source_languages.get(url)) and language != stated:
+                raise ValueError(f"{url!r} is stated as both {stated!r} and {language!r}")
+            source_languages[url] = language if stated is None else stated
         source_jurisdiction_overrides.update(
             {
                 source.source_url: source.jurisdiction
@@ -1750,6 +1763,8 @@ def _cmd_extract_belgian_eli(args: argparse.Namespace) -> int:
         request_timeout=args.request_timeout,
         limit=args.limit,
         source_jurisdiction_overrides=source_jurisdiction_overrides,
+        source_languages=source_languages,
+        language=args.language,
     )
     print(json.dumps(_belgian_eli_report_json(report), indent=2, sort_keys=True))
     return (
@@ -6329,6 +6344,15 @@ def build_parser() -> argparse.ArgumentParser:
         "--source-url",
         action="append",
         help="Belgian ELI, Moniteur, or Justel URL to fetch; repeat for multiple URLs.",
+    )
+    extract_be_cmd.add_argument(
+        "--language",
+        choices=("fr", "nl", "de"),
+        help=(
+            "Language of the text of the --source-html, --source-dir and --source-url "
+            "sources. A saved page needs it unless its path is its ELI address; a "
+            "manifest source states its own `language`."
+        ),
     )
     extract_be_cmd.add_argument("--source-as-of", "--as-of", dest="source_as_of")
     extract_be_cmd.add_argument("--expression-date")
