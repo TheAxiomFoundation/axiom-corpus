@@ -1,0 +1,14 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us",
+  "document_class": "regulation",
+  "version": "2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text",
+  "files": [
+    {"path": "data/corpus/coverage/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text.json", "sha256": "6cc2f4dae1521ee08202345923eff7ef6242ce2376f878ec6dac89cfd0673c05", "size": 389},
+    {"path": "data/corpus/inventory/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text.json", "sha256": "5b79e5932a923c9a043a8f55814968909b0531dc0e1b5c7a99cda6fbcd67efc5", "size": 167937},
+    {"path": "data/corpus/provisions/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text.jsonl", "sha256": "e66de5951a70272ac0225af59d57d7827211d8479c1ed4c8aad7389b9d719ff6", "size": 547310},
+    {"path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text/ecfr/title-42-part-435.xml", "sha256": "177fc70138051526f4f36a58af13d894f3de5b7b2fb4d87839656441d3a31a07", "size": 449258},
+    {"path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text/ecfr/title-42.structure.json", "sha256": "5267c1e3dc3c5998bb3161c51ee77d881b757ef1004d5ef52e3aa1f009a582ed", "size": 5148480},
+    {"path": "data/corpus/sources/us/regulation/2026-06-25-title-42-part-435-r2026-12-23-ecfr-extract-text-r2026-12-24-cms-2454-text/official-documents/federal-register-2026-11094.html", "sha256": "eeb1393b1017b7092da6bb9d714d12bd6bad8a0b1b89f55e3ae5070fdb619af5", "size": 1277858}
+  ]
+}
