@@ -555,7 +555,7 @@ def _pair_page(now=_LAW, later=_LATER_LAW, now_lines=(), later_lines=()) -> str:
 )
 def test_unreviewed_page_keeps_both_dated_versions(as_of, variant, status, text):
     # "reserved" in the law is not the status of the section. A word may change.
-    rest = "(2) All of the rights of the state under section 63-3022D are reserved."
+    rest = "(2) On January 1, 2027, all rights of the state under section 63-3022D are reserved."
     page = _pair_page(now_lines=[rest.replace("rights", "claims")], later_lines=[rest])
     if variant.startswith("effective-until"):
         rest = rest.replace("rights", "claims")
@@ -701,9 +701,13 @@ def _more(old: str, new: str) -> str:
             )
         ),
         ("chapter header", _pair_page().replace("REVENUE AND TAXATION", "(2) No credit.")),
-        ("chapter header", _pair_page().replace("INCOME TAX", "Income tax, 2028.")),
+        ("chapter header", _pair_page().replace("INCOME TAX", "INCOME TAX, 2028")),
         ("other than a History", _pair_page().replace("[63-3029L, added 2026", "[(2) No credit")),
         ("strike", _pair_page().replace("<body>", '<body style="text-decoration: line-through">')),
+        ("strike", _pair_page(now=_LAW.replace("(1)", "<b hidden>(1)</b>"))),
+        # An amendment that adds law to one version only.
+        (_SENTENCES, _pair_page(later_lines=["(2) It is refundable."])),
+        (_SENTENCES, _pair_page(later=f"{_LATER_LAW} It is refundable.")),
         # Later paragraphs without a label of their own.
         ("may be a note", _pair_page(now_lines=[_FOREIGN], later_lines=[_FOREIGN])),
         # The parser would take a paragraph of the law for a note.

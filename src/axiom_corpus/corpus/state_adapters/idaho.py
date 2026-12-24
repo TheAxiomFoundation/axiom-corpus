@@ -19,7 +19,7 @@ from urllib.parse import urljoin
 
 import requests
 from bs4 import BeautifulSoup
-from bs4.element import NavigableString, Tag
+from bs4.element import Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import variant_segment
@@ -904,10 +904,8 @@ def _check_unreviewed_pair(
         divs[0].find_parent(lambda tag: tag.name in ("s", "strike", "del") or tag.has_attr("style"))
     ):
         raise ValueError("has markup that can strike or hide text")
-    # _validated_renditions allows only a one-paragraph History, then notes.
-    if any(map(_is_note_marker, suffix)) or (
-        suffix and not re.match(r"\[\(?\d+-\d+", suffix[-1])
-    ):
+    # A History ends in a citation such as [63-3002, added 1959, ch. 299]; notes do not.
+    if suffix and not re.match(r"\[\(?\d+-\d+", suffix[-1]):
         raise ValueError("has text after its law other than a History")
     first, second = pair
     if first.heading != second.heading:
@@ -925,11 +923,10 @@ def _check_unreviewed_pair(
 def _text_outside(soup: BeautifulSoup, block: Tag) -> str:
     """The visible text of a page that is neither in ``block`` nor page furniture."""
     texts = (
+        # Empty for a comment, a script or a style.
         _clean_text(node)
         for node in soup.find_all(string=True)
-        # Comments, scripts and styles are subclasses.
-        if type(node) is NavigableString
-        and block not in node.parents
+        if block not in node.parents
         and node.find_parent(_PAGE_FURNITURE) is None
     )
     return " ".join(text for text in texts if text and text not in _PAGE_FURNITURE_TEXTS)
