@@ -381,17 +381,12 @@ def test_a_row_that_is_not_its_evidence_stops_the_build(
     with pytest.raises(ValueError, match="differ from what their evidence gives"):
         build.text_dates(edited, evidence, history)
     # A section without paragraph rows is not covered by that check.
-    parents = {(row.metadata or {}).get("assertion_frontier") for row in rows}
-    at = next(
-        i
-        for i, row in enumerate(rows)
-        if row.kind == "section"
-        and row.citation_path.startswith(f"{build.PART}/")
-        and row.citation_path not in parents
-        and (row.body or "").strip()
-    )
-    edited = [*rows]
-    edited[at] = dataclasses.replace(rows[at], source_as_of="2026-01-01")
+    section = "us/regulation/7/273/4"
+    edited = [
+        dataclasses.replace(row, source_as_of="2026-01-01") if row.citation_path == section else row
+        for row in rows
+        if not row.citation_path.startswith(f"{section}/")
+    ]
     with pytest.raises(ValueError, match="another date|source_as_of"):
         build.text_dates(edited, evidence, history)
 
@@ -435,15 +430,23 @@ def test_the_dates_of_273_4(
     assert found["/a/6/i/A"] == "2017-01-01"
 
 
-def test_the_locked_successor_is_what_the_script_builds(tmp_path: Path) -> None:
+@pytest.fixture(scope="module")
+def built(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, dict[str, Any]]:
+    base = tmp_path_factory.mktemp("built")
+    return base, build.build_scope(SOURCE_VERSION, source_base=CORPUS, base=base)
+
+
+def test_the_locked_successor_is_what_the_script_builds(
+    built: tuple[Path, dict[str, Any]],
+) -> None:
+    base, report = built
     version = f"{SOURCE_VERSION}-{build.REVISION}"
-    report = build.build_scope(SOURCE_VERSION, source_base=CORPUS, base=tmp_path)
     lock = json.loads((ROOT / f".axiom/corpus-locks/{SCOPE}/{version}.json").read_text())
     assert len(lock["files"]) == report["source_file_count"] + 4
-    for built in (path for path in tmp_path.rglob("*") if path.is_file()):
-        assert (CORPUS / built.relative_to(tmp_path)).read_bytes() == built.read_bytes()
+    for file in (path for path in base.rglob("*") if path.is_file()):
+        assert (CORPUS / file.relative_to(base)).read_bytes() == file.read_bytes()
     old = load_provisions(CORPUS / f"provisions/{SCOPE}/{SOURCE_VERSION}.jsonl")
-    new = load_provisions(tmp_path / f"provisions/{SCOPE}/{version}.jsonl")
+    new = load_provisions(base / f"provisions/{SCOPE}/{version}.jsonl")
     dated = []
     for before, after in zip(old, new, strict=True):
         path = after.source_path
@@ -464,9 +467,10 @@ def test_the_locked_successor_is_what_the_script_builds(tmp_path: Path) -> None:
     assert all(f"{path}/".startswith("us/regulation/7/273/4/") for path in dated)
 
 
-def test_the_successor_changes_only_273_4_against_the_pinned_scope(tmp_path: Path) -> None:
+def test_the_successor_changes_only_273_4_against_the_pinned_scope(
+    built: tuple[Path, dict[str, Any]],
+) -> None:
     """The release takes it in place of the scope that kept the old 273.4 text."""
-    build.build_scope(SOURCE_VERSION, source_base=CORPUS, base=tmp_path)
     pinned = SOURCE_VERSION.replace("r2026-12-04-ecfr-273-text", "r2026-12-14-ecfr-273-2-8-text")
     old = {
         row.citation_path: row
@@ -475,7 +479,7 @@ def test_the_successor_changes_only_273_4_against_the_pinned_scope(tmp_path: Pat
     new = {
         row.citation_path: row
         for row in load_provisions(
-            tmp_path / f"provisions/{SCOPE}/{SOURCE_VERSION}-{build.REVISION}.jsonl"
+            built[0] / f"provisions/{SCOPE}/{SOURCE_VERSION}-{build.REVISION}.jsonl"
         )
     }
     assert not old.keys() - new.keys()

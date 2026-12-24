@@ -49,5 +49,7 @@ and not before axiom-encode reads the field (TheAxiomFoundation/axiom-encode#296
 - The field proves that the text stood. It is not an effective date and not proof that the rule was
   the law. Section 10108 of Public Law 119-21 changed who is eligible on 2025-07-04, and eCFR shows no
   change to 273.4 since. For months from July 2025, 7 U.S.C. 2015(f) can override this text.
-- axiom-encode#2966 doesn't use the field for a paragraph that prints a date. Of the 57 paragraphs
-  of 273.4 without a paragraph below them, 11 print one.
+- axiom-encode#2966 (at 2413f8f1) doesn't use the field yet for any row of 273.4. It ignores the field
+  of a paragraph that prints a date, or that stands under text that prints one, and it counts the
+  section's three footnotes as such text. Each names a guidance of November 17, 1997. Eleven of the
+  57 paragraphs without a paragraph below them print a date themselves.
