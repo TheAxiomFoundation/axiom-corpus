@@ -1,4 +1,7 @@
-"""``mark_section_images`` leaves a marker where an eCFR section prints a picture."""
+"""``mark_section_images`` leaves a marker where an eCFR section prints a picture.
+
+``keep_empty_cells`` keeps the place of a table's empty cells. Both are off by default.
+"""
 
 from pathlib import Path
 from typing import Any
@@ -6,7 +9,7 @@ from typing import Any
 import pytest
 
 from axiom_corpus.corpus import ecfr
-from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.artifacts import CorpusArtifactStore, sha256_bytes
 from axiom_corpus.corpus.cli import main
 from axiom_corpus.corpus.io import load_provisions
 
@@ -109,3 +112,82 @@ def test_the_command_passes_the_option_and_leaves_it_off(tmp_path: Path) -> None
     assert main([*command, "--base", str(tmp_path / "on"), "--mark-section-images"]) == 0
     assert _blocks(tmp_path / "off" / stored) == UNMARKED
     assert _blocks(tmp_path / "on" / stored) == MARKED
+
+
+PICTURES = {f"ER01NO99.00{number}": b"\x89PNG\r\n\x1a\n%d" % number for number in (0, 2, 3)}
+TEXTS = {"ER01NO99.000": "part / whole", "ER01NO99.002": "D_x = v^x * l_x"}
+
+
+def _known(**changed: bytes) -> dict[str, ecfr.EcfrGraphicTranscription]:
+    return {
+        name: ecfr.EcfrGraphicTranscription(sha256_bytes(changed.get("bytes", PICTURES[name])), text)
+        for name, text in TEXTS.items()
+    }
+
+
+def test_a_verified_transcription_takes_the_place_of_the_marker(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The picture ER01NO99.001 has no transcription, so it isn't fetched and keeps its marker.
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    expected = [
+        f"Picture ({name}, verified official image): {TEXTS[name]}"
+        if (name := block.rsplit("/", 1)[-1].removesuffix("_original_size.png]")) in TEXTS
+        else block
+        for block in MARKED
+    ]
+    assert expected != MARKED
+    assert (
+        _extract(tmp_path, mark_section_images=True, graphic_transcriptions=_known()) == expected
+    )
+    saved = tmp_path / "sources/us/regulation/v-title-34-part-685/ecfr/graphics"
+    assert {path.stem: path.read_bytes() for path in saved.glob("*.png")} == PICTURES
+
+
+def test_a_picture_that_differs_from_its_transcription_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
+    with pytest.raises(AssertionError, match="sha256 does not match transcription manifest"):
+        _extract(tmp_path, mark_section_images=True, graphic_transcriptions=_known(bytes=b"new"))
+
+
+def test_a_transcription_changes_nothing_without_the_option(tmp_path: Path) -> None:
+    assert _extract(tmp_path, graphic_transcriptions=_known()) == UNMARKED
+
+
+TABLE_ROWS = [
+    ("Transfers | Applicable regulations",) * 2,
+    ("After | Before",) * 2,
+    # The date is one of the column "Before". Without the empty cell it reads as "After".
+    ("01-01-52 | § 25.2512-5A(a)", " | 01-01-52 | § 25.2512-5A(a)"),
+    ("12-31-51 | 01-01-71", "12-31-51 | 01-01-71 | "),
+]
+
+
+@pytest.mark.parametrize("keep", (False, True))
+@pytest.mark.parametrize("node", ("DIV8", "DIV9"))
+def test_an_empty_cell_keeps_its_place_only_with_the_option(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, node: str, keep: bool
+) -> None:
+    """A table of 26 CFR 25.2512-5(c), in a section and in an appendix."""
+    table = """<TABLE><TR><TH colspan="2">Transfers</TH><TH rowspan="2">Applicable
+<br/>regulations</TH></TR><TR><TH>After</TH><TH>Before</TH></TR>
+<TR><TD> </TD><TD>01-01-52</TD><TD>§ 25.2512-5A(a)</TD></TR><TR><TD/><TD> </TD></TR>
+<TR><TD>12-31-51</TD><TD>01-01-71</TD><TD></TD></TR></TABLE>"""
+    kinds = {"DIV8": ("SECTION", "685.203"), "DIV9": ("APPENDIX", "Appendix A to Part 685")}
+    children = [{"identifier": name, "type": kind.lower()} for kind, name in kinds.values()]
+    structure = {**STRUCTURE, "children": [{**STRUCTURE["children"][0], "children": children}]}
+    xml = "".join(
+        f'<{tag} N="{name}" TYPE="{kind}"><HEAD>H</HEAD>{table if tag == node else "<P>x</P>"}</{tag}>'
+        for tag, (kind, name) in kinds.items()
+    )
+    monkeypatch.setattr(ecfr, "fetch_ecfr_structure", lambda title, as_of: structure)
+    monkeypatch.setattr(
+        ecfr, "fetch_ecfr_part_xml", lambda *_: f'<DIV5 N="685" TYPE="PART">{xml}</DIV5>'
+    )
+    command = ["extract-ecfr", "--base", str(tmp_path), "--version", "v", "--as-of", "2026-12-21"]
+    command += ["--only-title", "34", "--only-part", "685", "--include-appendices"]
+    assert main(command + ["--keep-empty-cells"] * keep) == 0
+    rows = load_provisions(tmp_path / "provisions/us/regulation/v-title-34-part-685.jsonl")
+    assert {row.body for row in rows} == {None, "x", "\n".join(row[keep] for row in TABLE_ROWS)}
