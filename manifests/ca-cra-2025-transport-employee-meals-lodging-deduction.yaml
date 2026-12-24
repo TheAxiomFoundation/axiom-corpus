@@ -1,6 +1,7 @@
 documents:
   - source_id: cra-2025-transport-employee-meals-lodging-deduction
     jurisdiction: ca
+    language: en
     document_class: policy
     citation_path: ca/policy/cra/t1-2025/transport-employee-meals-lodging-deduction
     title: CRA Form TL2 2025 Claim for Meals and Lodging Expenses
@@ -17,6 +18,7 @@ documents:
       program: transport_employee_meals_lodging_deduction
   - source_id: cra-2025-transport-employee-guide-t4044
     jurisdiction: ca
+    language: en
     document_class: policy
     citation_path: ca/policy/cra/t1-2025/transport-employee-meals-lodging-deduction/guide-t4044
     title: CRA Guide T4044 2025 Employment Expenses
