@@ -79,6 +79,18 @@ def _windows(*windows: dict[str, Any], **extraction: Any) -> dict[str, Any]:
         ("csv", b"year,rate\n2026,5\n", {"csv_filters": {"year": ["2027"]}}),
         ("javascript", b" \n", None),
     ],
+    # Named, because a generated PDF holds a random id and its bytes would name the case.
+    ids=[
+        "blank-pdf",
+        "blank-pdf-single-block",
+        "pdf-no-section-matches",
+        "empty-html",
+        "html-signs-only",
+        "html-no-section-matches",
+        "html-source-only",
+        "csv-no-row-matches",
+        "blank-text",
+    ],
 )
 def test_document_without_text_is_refused_before_any_row_is_written(
     tmp_path: Path, source_format: str, content: bytes, extraction: dict[str, Any] | None
