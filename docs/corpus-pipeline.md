@@ -609,22 +609,29 @@ such PDFs. Without them extraction is unchanged.
     right. The number of an item (`6.2.10.`, `4.1- LR`, `(iii)`) does not count as a text;
   - it stands beside the middle of its option, or beside a line of another option;
   - a line of the page goes through it;
-  - it has no outline, a very light one, or a side of 20 to 30 points.
-  A character of a sign font that is drawn as a box is a box too. The mark stands before the
-  option, and the character stays in the text. A character with a meaning that is not known
-  gets `[?]`. Where an option starts with the number of an item, the mark stands before the
-  number.
+  - it has no outline, a very light one, or a side of 20 to 30 points;
+  - a white shape lies over its middle: a form that was printed from the web can lose the colour
+    of its marks.
+  A box with a light grey ground is a box that the web form did not let the reader change: a
+  grey shape on it is its mark. A ring with a wide line is a marked round button. The last box
+  of a row can have its option to its left, after a wide space. A character of a sign font that
+  is drawn as a box is a box too. The mark stands before the option, and the character stays in
+  the text. A character with a meaning that is not known gets `[?]`. A check mark or a disc of a
+  sign font counts as a mark only on a page that also has an empty box of such a font; on other
+  pages it is a bullet. A sign that the text layer does not name (U+FFFD) is read from its
+  shape. Where an option starts with the number of an item, the mark stands before the number.
   Keep the row of a page with `[?]` on a hold list. The key reads every small outlined
   square or circle as a box, so use it for forms only and compare a sample with
   the page images. It works with the default per-page segmentation, `sort_text` and `ocr`,
   and rejects `force_ocr`. A mark that is typed as a character with no box around it stays
   in the text as it is.
 - `pdf_check_boxes_unread_pages: [2, 3]` names the pages, from 1, whose boxes the key can not
-  read: a page picture, also one with a text layer over it, a page that `ocr` reads, a page whose
-  text is drawn as shapes, and a page with a box that has no text beside it, for example at the page edge. Extraction stops at
-  such a page when it is not in the list, and at a page in the list that can be read. A listed
-  page keeps the text that it has without `pdf_check_boxes`, so the text does not say that it
-  has boxes: keep its row on a hold list too.
+  read: a page picture, also one with a text layer over it, a page that `ocr` reads, a page
+  whose text is drawn as shapes, a page with boxes whose text layer has 10 percent or more
+  characters that can not be read, and a page with a box that has no text beside it, for example
+  at the page edge. Extraction stops at such a page when it is not in the list, and at a page in
+  the list that can be read. A listed page keeps the text that it has without `pdf_check_boxes`,
+  so the text does not say that it has boxes: keep its row on a hold list too.
   `axiom_corpus.corpus.pdf_check_boxes.unmarked_pages` compares the marks of the
   rows with the boxes of the PDF, and names each page where the numbers differ. It uses
   the same reader, so it does not find a box that the reader does not see. Use

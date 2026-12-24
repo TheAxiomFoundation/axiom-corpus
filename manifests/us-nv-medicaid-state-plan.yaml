@@ -109,6 +109,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -140,6 +142,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -173,6 +176,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3, 4]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -206,6 +211,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -237,6 +244,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -269,6 +278,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 4, 5, 6, 7, 8]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -301,6 +312,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -334,6 +346,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -366,6 +380,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -400,6 +416,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -431,6 +449,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3, 4]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -463,6 +483,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -500,6 +522,8 @@ documents:
       "9d, Ye, 9g, 9h, Yi": "9d, 9e, 9g, 9h, 9i"
       "(ii) is subject to regular": "(iii) is subject to regular"
       "(u) has oversight": "(ii) has oversight"
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 7]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -533,6 +557,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [5]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -573,6 +599,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [4, 21]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -609,6 +637,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -643,6 +673,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -676,6 +708,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -709,6 +743,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -743,6 +779,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -776,6 +814,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -811,6 +851,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [7, 8, 9, 35]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -844,6 +886,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -875,6 +919,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [3, 4, 5, 6]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -907,6 +953,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 18, 20, 23, 25, 27, 28, 32, 33, 34, 35, 36, 44, 45, 49, 50, 51, 52, 53, 54, 56, 57]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -939,6 +987,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -970,6 +1020,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 4, 7, 8, 9, 10]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1001,6 +1053,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1032,6 +1086,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1065,6 +1121,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1100,6 +1158,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1, 2, 3, 4, 5]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1131,6 +1191,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1, 2, 3, 4, 5, 6, 7, 8, 9]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1162,6 +1224,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1193,6 +1257,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1, 2]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1223,6 +1289,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1253,6 +1321,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1284,6 +1354,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1314,6 +1386,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1344,6 +1418,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1375,6 +1451,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1, 2]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -1405,6 +1483,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [1]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
