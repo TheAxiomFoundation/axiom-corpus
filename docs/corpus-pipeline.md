@@ -600,15 +600,19 @@ such PDFs. Without them extraction is unchanged.
   state is not certain. The state comes from the page as it is printed (a fill, a
   cross, a dot, an image or a form field), never from the text. In a table with a
   box in each column, the marks of a row stand before the row's label, in column
-  order. A box is `[?]` when its darkness is between empty and marked, when a
-  cross or check mark stands beside it and not in it, and when a "Yes" and the
-  "No" after it are both marked. Keep the row of a page with `[?]` on a hold list.
-  Extraction stops at a box without an option. The key reads every small outlined
+  order; say in the row's metadata which columns these are. A box is `[?]` when its
+  darkness is between empty and marked, when a cross or check mark stands beside it
+  and not in it, and when a "Yes" and the "No" after it are both marked. A square that
+  can be a box but has no outline, a very light one, or a side of 20 to 30 points is
+  `[?]` too. Keep the row of a page with `[?]` on a hold list. Extraction stops at a
+  box with no option to its right, and where an option clearly stands to the left of
+  its box. The key reads every small outlined
   square or circle as a box, so use it for forms only and compare a sample with
   the page images. It works with the default per-page segmentation, and rejects
   `ocr`, `force_ocr` and `sort_text`.
   `axiom_corpus.corpus.pdf_check_boxes.unmarked_pages` compares the marks of the
-  rows with the boxes of the PDF, and names each page where the numbers differ.
+  rows with the boxes of the PDF, and names each page where the numbers differ. It uses
+  the same reader, so it does not find a box that the reader does not see.
 
 `amendment_markup` and `sort_blocks` work only with the default per-page
 segmentation and reject `ocr`, `force_ocr`, `text_replacements`,

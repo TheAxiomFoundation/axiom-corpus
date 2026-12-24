@@ -20,6 +20,29 @@ Each new version is the old one followed by `-r2026-12-23-check-boxes`.
   stops at any other difference.
 - The script also counts the boxes of each PDF page and the marks of its row, and stops where
   the two numbers differ. A page with boxes and no row counts as a difference. There is none.
+  The count comes from the same reader as the marks, so it is no proof that the reader sees
+  every box. The two checks below are.
+
+## Checks by others
+
+- A reader who saw only the images of 40 random pages wrote down every box: 202 marked and 424
+  empty. All 626 are the same in the rows, in state and in place.
+- A reviewer read all 7,513 page rows with another method, from the image files and the drawn
+  lines and not from the darkness: 86,598 boxes, no difference in number or state on any page.
+  A second rule for the option of each box differed for 18 boxes with options of three or four
+  lines, all of one layout; the page image of one of these six pages shows that the row is right.
+- The darkness of a box has only three values in these files (0.00, 0.89 and 1.00), so no box is
+  near a limit. After the review the reader became stricter for other forms; it gives the same
+  text for all pages here.
+
+## What to know when you read a row
+
+- "County Name" is the heading of a column of a county list and has a box of its own. It is empty
+  even where every county is marked. These are 1,932 of the `[ ]` marks, and none is a choice.
+- 126 rows start with a mark, mostly where a county list runs over the page. The question is in
+  the row of the page before.
+- In 31 places a "Yes" and its "No" are both empty. On each of these pages another option is
+  marked: "N/A", or "There are no ITOs in my State".
 
 ## How the boxes are drawn
 
@@ -30,7 +53,8 @@ Each new version is the old one followed by `-r2026-12-23-check-boxes`.
   as a black square.
 - The "Outcome reporting measures" page of each plan has a table with a box in each of three
   columns. The marks of a row stand before the label of the row, in column order: employment
-  and earnings, attainment of a credential, measurable skill gains.
+  and earnings, attainment of a credential, measurable skill gains. `metadata.source_note` of
+  these 50 rows says so.
 
 ## What is not in this run
 

@@ -35,6 +35,8 @@ _INSET = 0.3
 # Mean darkness of that part, from 0 (white) to 1 (black).
 _EMPTY_INK, _MARK_INK = 0.03, 0.1
 _OUTLINE_INK = 0.15
+# A larger square, up to this side, can be a box too, but its state is not read.
+_MAX_DOUBTFUL_SIDE = 30.0
 # A mark that stands outside every box, this near to one, makes the state of that box uncertain.
 _STRAY_GAP = 15.0
 _TYPED_MARKS = frozenset("Xx\u2713\u2714\u2717\u2718")
@@ -59,7 +61,9 @@ def marked_page_text(page: Any, text: str, *, flags: int) -> str:
         return text
     loose = [box.rect for box in boxes if box.word is None]
     if loose:
-        raise ValueError(f"PDF page {page.number + 1}: a check box without an option at {loose[0]}")
+        raise ValueError(
+            f"PDF page {page.number + 1}: a check box without an option to its right at {loose[0]}"
+        )
     words = [str(word[4]) for word in page.get_text("words", flags=flags)]
     # The text output prints a character without a glyph as a control code; "words" does not.
     tokens = [
@@ -97,7 +101,8 @@ def unmarked_pages(document: Any, bodies: dict[int, str]) -> list[str]:
     """Name each page whose row holds another number of marks than the page has boxes.
 
     ``bodies`` maps a page number, from 1, to the text of its row. A page with boxes and
-    without a row is a fault too.
+    without a row is a fault too. The boxes come from the same reader as the marks, so this
+    finds a row that lost its marks and not a box that the reader does not see.
     """
     faults = []
     for page in document:
@@ -110,22 +115,59 @@ def unmarked_pages(document: Any, bodies: dict[int, str]) -> list[str]:
 
 
 def page_check_boxes(page: Any, *, flags: int) -> list[CheckBox]:
-    """Return the visible form boxes of a page, from top to bottom."""
-    rects = _box_rects(page)
-    if not rects:
+    """Return the visible form boxes of a page, from top to bottom.
+
+    A square that can be a box but does not look like one (no outline, a very light one, or
+    a side over the limit) is a box without a certain state if a text starts beside it.
+    """
+    rects, doubtful = _box_rects(page)
+    if not rects and not doubtful:
         return []
     picture = page.get_pixmap(matrix=fitz.Matrix(_SCALE, _SCALE), colorspace=fitz.csGRAY)
     words = page.get_text("words", flags=flags)
+    clear = [rect for rect in rects if _outline_ink(picture, rect) >= _OUTLINE_INK]
     boxes = []
-    for rect in rects:
-        if _outline_ink(picture, rect) >= _OUTLINE_INK:
-            state = _state(picture, rect)
-            word = _option_word(rect, words, [other for other in rects if other != rect])
-            if word is None:
-                boxes.append(CheckBox(tuple(rect), state, _row_label(rect, words), in_table=True))
-            else:
-                boxes.append(CheckBox(tuple(rect), state, word))
-    return _without_contradictions(_without_stray_marks(page, boxes, words), words)
+    for rect in clear:
+        others = [other for other in clear if other != rect]
+        word = _option_word(rect, words, others)
+        if word is not None:
+            first = not any(other.x0 < rect.x0 and _in_one_row(rect, other) for other in others)
+            if first and _option_is_left(rect, words, word):
+                word = None
+            boxes.append(CheckBox(tuple(rect), _state(picture, rect), word))
+        elif any(_in_one_row(rect, other) for other in others):
+            label = _row_label(rect, words)
+            boxes.append(CheckBox(tuple(rect), _state(picture, rect), label, in_table=True))
+        else:
+            boxes.append(CheckBox(tuple(rect), _state(picture, rect), None))
+    boxes = _without_contradictions(_without_stray_marks(page, boxes, words), words)
+    for rect in [rect for rect in rects if rect not in clear] + doubtful:
+        middle = (rect.tl + rect.br) / 2
+        if (
+            _outline_ink(picture, rect) > _EMPTY_INK
+            and not any(fitz.Rect(box.rect).intersects(rect) for box in boxes)
+            and not any(middle in fitz.Rect(word[:4]) for word in words)
+            and (word := _option_word(rect, words, clear)) is not None
+        ):
+            boxes.append(CheckBox(tuple(rect), UNDECIDED, word))
+    return sorted(boxes, key=lambda box: (round(box.rect[1]), box.rect[0]))
+
+
+def _in_one_row(one: fitz.Rect, two: fitz.Rect) -> bool:
+    return bool(one.y0 < two.y1 and two.y0 < one.y1)
+
+
+def _option_is_left(rect: fitz.Rect, words: list[tuple[Any, ...]], word: int) -> bool:
+    """Whether the text to the left of the first box of a row is clearly nearer than its option.
+
+    To the left of a later box stands the option of the box before it.
+    """
+    gaps = [
+        rect.x0 - other[2]
+        for other in words
+        if other[0] < rect.x0 and _overlaps(rect, other) and other[4] not in _TYPED_MARKS
+    ]
+    return bool(gaps) and min(gaps) < words[word][0] - rect.x1 - _LINE_GAP
 
 
 def _state(picture: Any, rect: fitz.Rect) -> str:
@@ -238,7 +280,8 @@ def _overlaps(rect: fitz.Rect, word: tuple[Any, ...]) -> bool:
     return bool(word[1] < rect.y1 - margin and word[3] > rect.y0 + margin)
 
 
-def _box_rects(page: Any) -> list[fitz.Rect]:
+def _box_rects(page: Any) -> tuple[list[fitz.Rect], list[fitz.Rect]]:
+    """The squares that are drawn as a box, and the other squares that can be one."""
     found = [
         fitz.Rect(image["bbox"])
         for image in page.get_image_info()
@@ -249,22 +292,43 @@ def _box_rects(page: Any) -> list[fitz.Rect]:
         for widget in page.widgets() or ()
         if widget.field_type_string in ("CheckBox", "RadioButton")
     ]
+    doubtful: list[fitz.Rect] = []
     tops: list[fitz.Rect] = []
     sides: list[fitz.Rect] = []
     for drawing in page.get_drawings():
         rect = drawing["rect"]
-        if _is_square(rect, _MAX_SIDE) and drawing.get("color") is not None:
+        # One stroke, or the two strokes of a cross, is not an outline.
+        closed = len(drawing["items"]) > 2 or any(item[0] != "l" for item in drawing["items"])
+        if closed and _is_square(rect, _MAX_SIDE) and drawing.get("color") is not None:
             found.append(rect)
+        elif closed and _is_square(rect, _MAX_DOUBTFUL_SIDE):
+            doubtful.append(rect)
         elif rect.height <= _LINE_WIDTH and _MIN_SIDE <= rect.width <= _MAX_SIDE:
             tops.append(rect)
         elif rect.width <= _LINE_WIDTH and _MIN_SIDE <= rect.height <= _MAX_SIDE:
             sides.append(rect)
     found += _outlined(tops, sides)
-    boxes: list[fitz.Rect] = []
+    doubtful += [
+        fitz.Rect(image["bbox"])
+        for image in page.get_image_info()
+        if _is_square(fitz.Rect(image["bbox"]), _MAX_DOUBTFUL_SIDE)
+        and not _is_square(fitz.Rect(image["bbox"]), _MAX_IMAGE_SIDE)
+    ]
+    boxes = _places(page, found)
+    return boxes, [
+        rect
+        for rect in _places(page, doubtful)
+        if not any(_same_place(rect, box) or rect in box for box in boxes)
+    ]
+
+
+def _places(page: Any, found: list[fitz.Rect]) -> list[fitz.Rect]:
+    """Each place on the page once, with its largest square."""
+    places: list[fitz.Rect] = []
     for rect in sorted(found, key=lambda rect: -rect.width):
-        if rect in page.rect and not any(_same_place(rect, box) for box in boxes):
-            boxes.append(rect)
-    return sorted(boxes, key=lambda rect: (round(rect.y0), rect.x0))
+        if rect in page.rect and not any(_same_place(rect, place) for place in places):
+            places.append(rect)
+    return sorted(places, key=lambda rect: (round(rect.y0), rect.x0))
 
 
 def _outlined(tops: Iterable[fitz.Rect], sides: Iterable[fitz.Rect]) -> list[fitz.Rect]:

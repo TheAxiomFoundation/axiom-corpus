@@ -40,6 +40,40 @@ def test_marks_are_added_and_counted(plan: Path) -> None:
     assert dict(counts) == {"rows": 1, "[ ]": 1, "[x]": 1}
 
 
+def _table(tmp_path: Path) -> Path:
+    with fitz.open() as document:
+        page = document.new_page()
+        for column in range(3):
+            page.draw_rect(
+                fitz.Rect(200 + 60 * column, 100, 212 + 60 * column, 112), color=(0, 0, 0)
+            )
+        page.insert_text((40, 110), "Random Sample", fontsize=11)
+        path = tmp_path / "table.pdf"
+        path.write_bytes(document.tobytes())
+    return path
+
+
+def test_table_page_gets_a_note_on_the_order_of_its_marks(tmp_path: Path) -> None:
+    plan = _table(tmp_path)
+    text = f"{repro._TABLE_HEAD} {{}}Random Sample"
+    rows = _rows(text.format(""))
+    counts = repro.marked_rows(
+        rows, {"a": None, "a/page-1": text.format("[ ] [ ] [ ] ")}, {"plan": plan}
+    )
+    assert counts["tables"] == 1
+    assert rows[1]["metadata"]["source_note"] == repro._TABLE_NOTE
+    assert "source_note" not in rows[0]["metadata"]
+
+
+def test_table_with_other_columns_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="a table with other columns"):
+        repro.marked_rows(
+            _rows("Adult Youth Other Random Sample"),
+            {"a": None, "a/page-1": "Adult Youth Other [ ] [ ] [ ] Random Sample"},
+            {"plan": _table(tmp_path)},
+        )
+
+
 @pytest.mark.parametrize(
     ("bodies", "message"),
     [

@@ -177,6 +177,75 @@ def test_box_without_an_option_is_refused() -> None:
         _read(_pdf((_outline, "Yes"), extra=lone))
 
 
+def _side_by_side(*items: tuple[float, Draw | str]) -> bytes:
+    with fitz.open() as document:
+        page = document.new_page()
+        for x, item in items:
+            if isinstance(item, str):
+                page.insert_text((x, 110), item, fontsize=11)
+            else:
+                item(page, fitz.Rect(x, 100, x + 12, 112))
+        return bytes(document.tobytes())
+
+
+@pytest.mark.parametrize("last", ["", "See the guide."])
+def test_options_to_the_left_of_their_boxes_are_refused(last: str) -> None:
+    # "Yes" is marked. A mark before the next text would say "No".
+    content = _side_by_side(
+        (40, "Yes"), (64, _filled), (100, "No"), (118, _outline), (170, last or "")
+    )
+    with pytest.raises(ValueError, match="without an option to its right"):
+        _read(content)
+
+
+def test_box_far_from_its_option_is_not_a_table() -> None:
+    with pytest.raises(ValueError, match="without an option to its right"):
+        _read(_side_by_side((40, "1."), (60, _filled), (130, "Yes")))
+
+
+def test_options_inside_a_sentence_keep_their_own_mark() -> None:
+    content = _side_by_side(
+        (40, "The state"), (92, _filled), (108, "does"), (136, _outline), (152, "does not")
+    )
+    assert _read(content) == "The state [x] does [ ] does not"
+
+
+def test_long_option_that_ends_near_the_next_box_is_read() -> None:
+    content = _side_by_side(
+        (40, _outline), (60, "Yukon-Koyukuk Census Area"), (194, _filled), (218, "Juneau")
+    )
+    assert _read(content) == "[ ] Yukon-Koyukuk Census Area [x] Juneau"
+
+
+def _solid(page: Any, box: fitz.Rect) -> None:
+    page.draw_rect(box, color=None, fill=BLACK)
+
+
+def _light(page: Any, box: fitz.Rect) -> None:
+    page.draw_rect(box, color=(0.9, 0.9, 0.9), width=1)
+
+
+def _large(page: Any, box: fitz.Rect) -> None:
+    page.draw_rect(box + (-12, -4, 0, 8), color=BLACK, width=1)
+
+
+@pytest.mark.parametrize("draw", [_solid, _light, _large])
+def test_square_that_can_be_a_box_is_undecided(draw: Draw) -> None:
+    content = _pdf((draw, "Yes"), (_outline, "No"))
+    assert _read(content) == "Is the program statewide? [?] Yes [ ] No"
+    with fitz.open(stream=content, filetype="pdf") as document:
+        assert unmarked_pages(document, {1: "Is the program statewide? Yes [ ] No"}) == [
+            "page 1: 2 boxes, 1 marks"
+        ]
+
+
+def test_white_square_is_not_a_box() -> None:
+    def white(page: Any, box: fitz.Rect) -> None:
+        page.draw_rect(box, color=None, fill=WHITE)
+
+    assert _read(_pdf((white, "Yes"))) == "Is the program statewide? Yes"
+
+
 def test_two_boxes_for_one_option_are_refused() -> None:
     def second(page: Any, box: fitz.Rect) -> None:
         _outline(page, box + (-16, 0, -16, 0))

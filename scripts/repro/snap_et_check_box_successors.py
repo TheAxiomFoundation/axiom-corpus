@@ -5,7 +5,8 @@ The plans print a list of options with a box before each one, and the box is an 
 a drawing. The rows held every option and not the choice. The manifests now ask for
 ``pdf_check_boxes``, and this script reads the retained files again. Each option gets
 ``[x]``, ``[ ]`` or ``[?]``; the rest of every row, the inventory and the retained files
-are the same as in the predecessor. Nothing is downloaded.
+are the same as in the predecessor. The page with the table of reporting measures gets a
+note on the order of its marks. Nothing is downloaded.
 
     python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-al
 """
@@ -35,6 +36,15 @@ from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OLD = "2026-09-13-snap-et-state-plan"
 NEW = f"{OLD}-r2026-12-23-check-boxes"
+_TABLE_HEAD = (
+    "Employment & Earnings Measures Attainment of Credential / Certificate Measurable Skill Gains"
+)
+_THREE_MARKS = re.compile(r"(?:\[[x ?]\] ){3}")
+_TABLE_NOTE = (
+    "The page has a table with a box in three columns. The three marks before the label of a "
+    "table row are, in this order: Employment & Earnings Measures; Attainment of Credential / "
+    "Certificate; Measurable Skill Gains."
+)
 _MANIFEST = "manifests/{}-snap-et-state-plan.yaml"
 JURISDICTIONS = tuple(
     sorted(path.name[:5] for path in Path("manifests").glob("us-??-snap-et-state-plan.yaml"))
@@ -114,6 +124,13 @@ def marked_rows(
             counts["rows"] += 1
             counts.update(re.findall(r"\[[x ?]\](?= )", body))
             row["body"] = body
+            table = _THREE_MARKS.search(body)
+            if table:
+                before = " ".join(body[: table.start()].split())
+                _require(before.endswith(_TABLE_HEAD), f"{path}: a table with other columns")
+                _require("source_note" not in row["metadata"], f"{path}: has a source note")
+                row["metadata"]["source_note"] = _TABLE_NOTE
+                counts["tables"] += 1
         if row["kind"] == "page":
             pages[row["source_id"]][row["metadata"]["page_number"]] = body
     for source_id, file in retained.items():
