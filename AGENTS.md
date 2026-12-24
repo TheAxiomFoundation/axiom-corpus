@@ -134,7 +134,7 @@ uv run axiom-corpus-ingest sign-ingest-manifest ... --lock --push  # sign, lock 
   The permission covers two dispatches only: `publish.yml`, including the
   Supabase staging and release registration it runs, then, only after that run
   succeeds, `mirror-release.yml`. Activation (`activate-release.yml`,
-  `scripts/activate_release.py`, `publish_corpus.py --activate`) still needs
+  `scripts/activate_release.py`) still needs
   the user's explicit ask and the `release-activation` reviewer.
 - A branch opened before the switch (#774) that tracks corpus files: merge
   `main`, run `axiom-corpus-ingest corpus migrate`, commit, then
@@ -213,9 +213,10 @@ only a cut plan. `scripts/publish_corpus.py` content-addresses and reads back R2
 artifacts, checks exact staged provision and navigation counts, deep-validates, then creates an
 Ed25519-signed release object. Publication does NOT move serving.
 
-Activation is a separate, deliberate step (`scripts/activate_release.py`, or
-`publish_corpus.py --activate`): `corpus.activate_corpus_release` rechecks counts
-and repoints serving. Serving follows a per-`(jurisdiction, document_class)`
+Activation is a separate, deliberate step (`scripts/activate_release.py`, with
+the record a passing release gate wrote): `corpus.activate_corpus_release`
+rechecks counts, refuses if a pair to be moved no longer serves what the gate read, and
+repoints serving. Serving follows a per-`(jurisdiction, document_class)`
 active map (`corpus.active_scope_pointer`), so activating a release repoints only
 the pairs it carries and never un-serves another jurisdiction; overlaps resolve
 last-activation-wins per pair and every takeover is recorded in
