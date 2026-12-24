@@ -12,15 +12,14 @@ from axiom_corpus.corpus import usc
 from axiom_corpus.corpus.resolver import ensure_corpus_paths
 from scripts.repro import us_usc_8_1612_subparagraphs as repro
 from scripts.repro.us_usc_8_1612_subparagraphs import (
-    NEWEST,
     PATHS,
     SECTION,
     SOURCE,
     SOURCE_SCOPE,
     VERSION,
-    amendments,
     date_fields,
-    newest_change,
+    printed_day,
+    read_notes,
 )
 
 BASE = Path(__file__).resolve().parents[1] / "data/corpus"
@@ -114,7 +113,7 @@ def test_only_a_day_that_a_note_prints_is_a_date_field() -> None:
         if note is None:
             continue
         entry, printed = re.fullmatch(
-            r"(?:The day belongs .+?\. .+?\. )?Amendments note, \d{4}: “(.+)” "
+            r"(?:The day belongs .+\. )?Amendments note, \d{4}: “(.+)” "
             r"Effective date note: “(.+)”",
             note,
         ).groups()
@@ -124,70 +123,89 @@ def test_only_a_day_that_a_note_prints_is_a_date_field() -> None:
         assert any(f"{name} {int(day)}, {year}" in printed for name in MONTHS[month])
 
 
-def test_a_day_of_a_cross_reference_says_so() -> None:
+def test_a_day_that_covers_only_a_part_says_so_first() -> None:
+    """The other dated rows, (I), (K) and (L), were added whole on their day."""
     rows = _rows(VERSION)
     said = {
         path.removeprefix(f"{SECTION}/")
         for path, row in rows.items()
-        if "changed cross-reference" in row["metadata"].get("effective_date_note", "")
+        if row["metadata"].get("effective_date_note", "").startswith("The day belongs to")
     }
-    assert said == {"a/2/F", "a/3/B"}
+    assert said == {"a/2/A", "a/2/F", "a/2/G", "a/2/J", "a/3/B"}
     assert "clause (ii) only" in rows[f"{SECTION}/a/2/F"]["metadata"]["effective_date_note"]
-
-
-def test_the_newest_listed_amendment_of_each_row_is_the_named_one() -> None:
-    root = ET.fromstring(_source())
-    entries = amendments(repro._notes(root, "amendments")[0])
-    for path in PATHS:
-        found = newest_change(path, entries)
-        named = NEWEST[path.removeprefix(f"{SECTION}/")]
-        assert (found and found[0]) == (named and named.year)
+    for path in set(DAYS) - said:
+        note = rows[f"{SECTION}/{path}"]["metadata"]["effective_date_note"]
+        assert f"added subpar. ({path[-1]})" in note
 
 
 @pytest.mark.parametrize(
-    ("old", "new", "message"),
+    ("old", "new"),
     [
         (
             "2024—Subsec. (a)(2)(N).",
-            "2025—Subsec. (a)(2)(G). Pub. L. 119–1 amended subpar. (G). 2024—Subsec. (a)(2)(N).",
-            "another newest amendment",
+            "2025—Pub. L. 119–1 amended section generally. 2024—Subsec. (a)(2)(N).",
         ),
-        (
-            "2024—Subsec. (a)(2)(N).",
-            "2025—Subsec. (a)(2). Pub. L. 119–1 amended par. (2). 2024—Subsec. (a)(2)(N).",
-            "an amendment of the text around",
-        ),
-        (
-            "2024—Subsec. (a)(2)(N).",
-            "2025—Subsecs. (a)(2)(G), (b)(2). Pub. L. 119–1 amended both. 2024—Subsec. (a)(2)(N).",
-            "more than one place",
-        ),
-        (
-            "2024—Subsec. (a)(2)(N).",
-            "2025—Subsec. [G]. Pub. L. 119–1. 2024—Subsec. (a)(2)(N).",
-            "wasn't read",
-        ),
-        ("take effect on November 1, 1998", "take effect on November 2, 1998", "don't print"),
+        ("2024—Subsec. (a)(2)(N).", "2025—Par. (2)(G). Pub. L. 119–1. 2024—Subsec. (a)(2)(N)."),
+        ("take effect on November 1, 1998", "take effect on November 2, 1998"),
+        ("Effective Date of 2020 Amendment", "Effective Date of 2020 Amendment changed"),
     ],
 )
-def test_other_notes_stop_the_build(old: str, new: str, message: str) -> None:
+def test_other_notes_than_those_read_stop_the_build(old: str, new: str) -> None:
     root = ET.fromstring(_source())
+    read_notes(root)
     changed = 0
     for note in root.iter():
-        if note.tag.endswith("}note") and note.get("topic") in (
-            "amendments",
-            "effectiveDateOfAmendment",
-        ):
+        topic = note.get("topic")
+        if note.tag.endswith("}note") and topic in ("amendments", "effectiveDateOfAmendment"):
             text = " ".join("".join(note.itertext()).split())
             if old in text:
-                topic = note.get("topic")
                 note.clear()
-                note.set("topic", topic or "")
+                note.set("topic", topic)
                 note.text = text.replace(old, new)
                 changed += 1
     assert changed == 1
+    with pytest.raises(ValueError, match="other notes than those read"):
+        read_notes(root)
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ("2025—Subsec. (a)(2)(G). Pub. L. 119–1 amended subpar. (G). ", "another newest amendment"),
+        (
+            "2025—Subsec. (a)(2). Pub. L. 119–1 amended par. (2). ",
+            "an amendment of the text around",
+        ),
+        ("2025—Subsecs. (a)(2)(G), (b)(2). Pub. L. 119–1 amended both. ", "more than one place"),
+        ("2025—Subsec. [G]. Pub. L. 119–1. ", "wasn't read"),
+    ],
+)
+def test_an_entry_that_the_table_does_not_name_is_refused(entry: str, message: str) -> None:
+    changes, days = read_notes(ET.fromstring(_source()))
+    first = "2024—Subsec. (a)(2)(N)."
+    assert changes.count(first) == 1
     with pytest.raises(ValueError, match=message):
-        date_fields(f"{SECTION}/a/2/G", root)
+        date_fields(f"{SECTION}/a/2/G", changes.replace(first, entry + first), days)
+
+
+def test_the_day_comes_from_the_note() -> None:
+    assert printed_day("Pub. L. 1, June 23, 1998: take effect on November 1, 1998.") == "1998-11-01"
+    assert printed_day("Amendment effective Oct. 1, 2003, see note.") == "2003-10-01"
+    for note in ("Pub. L. 1, June 23, 1998.", "effective May 1, 2008, and effective Oct. 1, 2008"):
+        with pytest.raises(ValueError, match="doesn't print one effective day"):
+            printed_day(note)
+
+
+def test_the_build_gives_the_committed_rows_again(tmp_path: Path) -> None:
+    rows = _rows(VERSION)
+    _source()
+    ensure_corpus_paths([BASE / repro.PROVENANCE])
+    for name in (repro.SOURCE, repro.PROVENANCE):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_bytes((BASE / name).read_bytes())
+    assert repro.build(base=tmp_path)["provision_count"] == 16
+    made = (tmp_path / f"provisions/us/statute/{VERSION}.jsonl").read_text(encoding="utf-8")
+    assert [json.loads(line) for line in made.splitlines()] == list(rows.values())
 
 
 def test_another_source_file_is_refused(tmp_path: Path) -> None:

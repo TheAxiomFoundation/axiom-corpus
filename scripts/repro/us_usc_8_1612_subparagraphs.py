@@ -10,10 +10,10 @@ saved file and holds the sixteen rows one level below. It repeats no row of that
 takes both.
 
 A row gets ``effective_date`` only when the section's own notes print the day on which the newest
-listed amendment of its text took effect. ``effective_date_note`` quotes both notes. The quotes come
-from the file, and the build stops when the notes list another newest amendment than the one named
-here. A row without a printed day gets no date field. The script neither signs nor locks nor uploads
-its output.
+listed amendment of its text took effect. ``effective_date_note`` quotes both notes, and says first
+what the day covers when the rule itself is older. A row without a printed day gets no date field.
+The table below was read by hand from the notes of one file. ``NOTES_SHA256`` fixes their text: other
+notes stop the build. The script neither signs nor locks nor uploads its output.
 """
 
 from __future__ import annotations
@@ -24,6 +24,7 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, replace
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -43,9 +44,11 @@ SECTION = "us/statute/8/1612"
 PATHS = tuple(f"{SECTION}/a/2/{label}" for label in "ABCDEFGHIJKLMN") + tuple(
     f"{SECTION}/a/3/{label}" for label in "AB"
 )
+NOTES_SHA256 = "af3948dfa4f94e19d8e32c1e1d41a3d06f84a3acb490b4ac71846a735c1aaad9"
 NOVEMBER_1998 = (
-    "The amendments made by sections 503 through 509 [amending this section and section 1613 of "
-    "this title] take effect on November 1, 1998."
+    "Pub. L. 105–185, title V, § 510(b), June 23, 1998, 112 Stat. 580, provided that: “The "
+    "amendments made by sections 503 through 509 [amending this section and section 1613 of this "
+    "title] take effect on November 1, 1998.”"
 )
 OCTOBER_2008 = (
     "Amendment by section 4115(c)(2)(D) of Pub. L. 110–246 effective Oct. 1, 2008, see section "
@@ -55,18 +58,25 @@ OCTOBER_2008 = (
 
 @dataclass(frozen=True)
 class Change:
-    """The newest listed amendment of a row's text, and its effective day if a note prints it."""
+    """The newest listed amendment of a row's text, and the note that prints its effective day."""
 
     year: int
     law: str
-    day: str | None = None
     printed: str | None = None
     covers: str | None = None
 
 
 # None: the notes list no amendment of the text.
 NEWEST: dict[str, Change | None] = {
-    "a/2/A": Change(1998, "Pub. L. 105–185, § 503,", "1998-11-01", NOVEMBER_1998),
+    "a/2/A": Change(
+        1998,
+        "Pub. L. 105–185, § 503,",
+        NOVEMBER_1998,
+        covers=(
+            "The day belongs to the change that joined the texts for the two programs. Both "
+            "programs had an exception of this kind before."
+        ),
+    ),
     "a/2/B": None,
     "a/2/C": Change(1997, "Pub. L. 105–33, § 5563(c),"),
     "a/2/D": Change(1997, "Pub. L. 105–33, § 5301(c)(1),"),
@@ -74,31 +84,40 @@ NEWEST: dict[str, Change | None] = {
     "a/2/F": Change(
         2008,
         "Pub. L. 110–246, § 4115(c)(2)(D)(i),",
-        "2008-10-01",
         OCTOBER_2008,
         covers=(
             "The day belongs to the changed cross-reference in clause (ii) only. It is not the day "
             "of the whole subparagraph; the other text is older."
         ),
     ),
-    "a/2/G": Change(1998, "Pub. L. 105–185, § 505,", "1998-11-01", NOVEMBER_1998),
+    "a/2/G": Change(
+        1998,
+        "Pub. L. 105–185, § 505,",
+        NOVEMBER_1998,
+        covers=(
+            "The day belongs to the change that extended the exception from the program in "
+            "paragraph (3)(A) to both programs. For that program the exception is older."
+        ),
+    ),
     "a/2/H": Change(1997, "Pub. L. 105–33, § 5304,"),
-    "a/2/I": Change(1998, "Pub. L. 105–185, § 506,", "1998-11-01", NOVEMBER_1998),
+    "a/2/I": Change(1998, "Pub. L. 105–185, § 506,", NOVEMBER_1998),
     "a/2/J": Change(
         2002,
         "Pub. L. 107–171, § 4401(b)(1),",
-        "2003-10-01",
         "Amendment by section 4401(b)(1) of Pub. L. 107–171 effective Oct. 1, 2003, see section "
         "4401(b)(3) of Pub. L. 107–171, set out as a note under section 2014 of Title 7, "
         "Agriculture.",
+        covers=(
+            "The day belongs to the change that dropped the condition of residence on August 22, "
+            "1996. The exception with that condition is older."
+        ),
     ),
-    "a/2/K": Change(1998, "Pub. L. 105–185, § 508,", "1998-11-01", NOVEMBER_1998),
+    "a/2/K": Change(1998, "Pub. L. 105–185, § 508,", NOVEMBER_1998),
     "a/2/L": Change(
         2002,
         "Pub. L. 107–171, § 4401(c)(1),",
-        "2003-04-01",
-        "The amendment made by paragraph (1) [amending this section] takes effect on April 1, "
-        "2003.",
+        "Pub. L. 107–171, title IV, § 4401(c)(2), May 13, 2002, 116 Stat. 334, provided that: “The "
+        "amendment made by paragraph (1) [amending this section] takes effect on April 1, 2003.”",
     ),
     "a/2/M": Change(2008, "Pub. L. 110–328"),
     "a/2/N": Change(2024, "Pub. L. 118–42, § 209(f)(1)(A),"),
@@ -106,7 +125,6 @@ NEWEST: dict[str, Change | None] = {
     "a/3/B": Change(
         2008,
         "Pub. L. 110–246, § 4115(c)(2)(D)(ii),",
-        "2008-10-01",
         OCTOBER_2008,
         covers=(
             "The day belongs to the changed cross-reference to the Food Stamp Act only. The "
@@ -162,11 +180,25 @@ def newest_change(path: str, entries: list[tuple[int, str, str]]) -> tuple[int, 
     return max(own, key=lambda entry: entry[0]) if own else None
 
 
-def date_fields(path: str, root: ET.Element) -> dict[str, str]:
+def read_notes(root: ET.Element) -> tuple[str, list[str]]:
+    """The amendments note and the effective date notes, if they are the ones read for ``NEWEST``."""
+    changes, days = _notes(root, "amendments"), _notes(root, "effectiveDateOfAmendment")
+    sha256 = hashlib.sha256("\n".join([*changes, "", *days]).encode()).hexdigest()
+    _require(len(changes) == 1 and sha256 == NOTES_SHA256, f"other notes than those read: {sha256}")
+    return changes[0], days
+
+
+def printed_day(note: str) -> str:
+    """The one day that an effective date note gives for its amendment."""
+    days = re.findall(r"(?:effective|effect on) ([A-Z][a-z]+)\.? (\d{1,2}), (\d{4})", note)
+    _require(len(days) == 1, f"the note doesn't print one effective day: {note}")
+    month, day, year = days[0]
+    return datetime.strptime(f"{month[:3]} {day} {year}", "%b %d %Y").date().isoformat()
+
+
+def date_fields(path: str, changes: str, days: list[str]) -> dict[str, str]:
     """The row's effective day and the notes that print it, or nothing."""
-    notes = _notes(root, "amendments")
-    _require(len(notes) == 1, "the section doesn't have one amendments note")
-    found = newest_change(path, amendments(notes[0]))
+    found = newest_change(path, amendments(changes))
     named = NEWEST[path.removeprefix(f"{SECTION}/")]
     if named is None or found is None:
         _require(named is None and found is None, f"another newest amendment of {path}: {found}")
@@ -175,16 +207,15 @@ def date_fields(path: str, root: ET.Element) -> dict[str, str]:
     _require(
         year == named.year and named.law in text, f"another newest amendment of {path}: {text}"
     )
-    if named.day is None:
+    if named.printed is None:
         return {}
-    printed = named.printed or ""
     _require(
-        any(printed in note for note in _notes(root, "effectiveDateOfAmendment")),
+        any(named.printed in note for note in days),
         f"the notes don't print the effective day of {path}",
     )
-    quotes = f"Amendments note, {year}: “{text}” Effective date note: “{printed}”"
+    quotes = f"Amendments note, {year}: “{text}” Effective date note: “{named.printed}”"
     return {
-        "effective_date": named.day,
+        "effective_date": printed_day(named.printed),
         "effective_date_note": f"{named.covers} {quotes}" if named.covers else quotes,
     }
 
@@ -252,14 +283,14 @@ def build(
         if path.rpartition("/")[0] in {f"{SECTION}/a/2", f"{SECTION}/a/3"}
     }
     _require(siblings == set(PATHS), f"the file has other subparagraphs: {sorted(siblings)}")
-    root = ET.fromstring(xml)
+    changes, days = read_notes(ET.fromstring(xml))
     rows = tuple(
         replace(
             records[path],
             metadata={
                 **(records[path].metadata or {}),
                 **footnotes(path, document),
-                **date_fields(path, root),
+                **date_fields(path, changes, days),
             },
         )
         for path in PATHS

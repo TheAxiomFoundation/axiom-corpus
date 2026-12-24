@@ -34,13 +34,15 @@ Read on 2026-12-24 at uscode.house.gov, in the browser, without a download:
 - The page's source credit also ends with Public Law 118-42.
 - The House's classification tables of the 119th Congress, both sessions, list no change of a section of
   title 8 from 1500 to 1699. They cover the laws through Public Law 119-164, 119-155 included.
+- The tables don't cover the Farm, Food, and National Security Act of 2026 (H.R. 11270), signed on December
+  23, 2026. Its enrolled text at govinfo.gov cites no section of title 8.
 
 ## Dates
 
 `effective_date` is the day on which the newest amendment that the section's notes list for the text took
 effect, and only where the notes print that day. `effective_date_note` quotes the entry of the amendments
-note and the effective date note. The build takes the entry from the file. It stops when the newest entry
-is another one than the script names, when an entry changes a wider text, or when an entry can't be read.
+note and the effective date note. The script names the newest entry for each row; the table was read by
+hand. It fixes the text of these notes by digest, so a file with other notes stops the build.
 
 | Row | `effective_date` | Newest listed amendment |
 | --- | --- | --- |
@@ -61,12 +63,13 @@ is another one than the script names, when an entry changes a wider text, or whe
 | (a)(3)(A) | none | none listed |
 | (a)(3)(B) | 2008-10-01 | Pub. L. 110-246, § 4115(c)(2)(D)(ii) |
 
-- **(F) and (a)(3)(B)**: the day is the day of a changed cross-reference to the Food Stamp Act, in (F) in
-  clause (ii) only. It isn't the day of the whole rule. The note says so first. The amendment before it in
-  (F) took effect on October 1, 2002.
+- **(A), (F), (G), (J) and (a)(3)(B)**: the day covers a part of the rule, and the rule is older. The note
+  says so first. In (F) and (a)(3)(B) only a cross-reference to the Food Stamp Act changed, in (F) in clause
+  (ii). In (A) and (G) the 1998 law extended or joined texts for the two programs. In (J) it is the day on
+  which a condition of residence went.
 - **(C), (D), (E), (H)**: the notes say that the amendments of 1997 are effective as if included in the act
   of August 22, 1996. They print no calendar day for the text.
 - **(M) and (N)**: the notes name the laws, of September 30, 2008 and March 9, 2024, and print no effective
   day. The day of enactment isn't in a date field. A rule on (N) needs a reviewed record of its start.
-- The notes list the changes that laws made. The House's editors also change cross-references without a law,
-  such as the section of title 25 that (G) names. The days here aren't the days of such edits.
+- The notes list the changes that laws made. The days here say nothing about edits that the House's editors
+  make without a law, such as the numbers of reclassified sections.
