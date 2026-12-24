@@ -94,6 +94,8 @@ _WORD_NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 _ENGLISH_DEFAULT_COUNTRIES = frozenset({"gh", "ng", "nz", "ug", "uk", "us", "zm"})
 # Parts of those countries that publish their law in another language too.
 _LANGUAGE_REQUIRED_REGIONS = frozenset({("us", "pr")})
+_JURISDICTION_RE = re.compile(r"[a-z]{2}(?:-[a-z0-9]+)*")
+_LANGUAGE_RE = re.compile(r"[a-z]{2,3}(?:-[a-z0-9]{2,8}){0,3}")
 
 
 @dataclass(frozen=True)
@@ -116,6 +118,20 @@ class OfficialDocumentSource:
     extraction: dict[str, Any] | None = None
     metadata: dict[str, Any] | None = None
 
+    def __post_init__(self) -> None:
+        """Refuse a jurisdiction or language that is not a plain lower-case code."""
+        for name, value, pattern in (
+            ("jurisdiction", self.jurisdiction, _JURISDICTION_RE),
+            ("language", self.language, _LANGUAGE_RE),
+        ):
+            if name == "language" and value is None:
+                continue
+            if not isinstance(value, str) or not pattern.fullmatch(value):
+                raise ValueError(
+                    f"official document {self.source_id!r} has an unusable {name} {value!r}; "
+                    "write a lower-case code without spaces, as text"
+                )
+
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> Self:
         request = data.get("request")
@@ -132,7 +148,7 @@ class OfficialDocumentSource:
             )
         return cls(
             source_id=str(data["source_id"]),
-            jurisdiction=str(data["jurisdiction"]),
+            jurisdiction=data["jurisdiction"],
             document_class=str(data.get("document_class", DocumentClass.POLICY.value)),
             title=str(data["title"]),
             source_url=str(data["source_url"]),
@@ -141,7 +157,7 @@ class OfficialDocumentSource:
             source_format=data.get("source_format"),
             source_as_of=data.get("source_as_of"),
             expression_date=data.get("expression_date"),
-            language=str(language) if language is not None else None,
+            language=language,
             local_path=data.get("local_path"),
             request=request,
             extraction=extraction,
@@ -151,9 +167,8 @@ class OfficialDocumentSource:
 
 def _record_language(source: OfficialDocumentSource) -> str:
     """Return the language to write on a source's rows, or refuse to guess it."""
-    language = (source.language or "").strip()
-    if language:
-        return language
+    if source.language is not None:
+        return source.language
     segments = source.jurisdiction.split("-")
     if (
         segments[0] in _ENGLISH_DEFAULT_COUNTRIES

@@ -29,7 +29,6 @@
 documents:
   - source_id: de-pbav-2025
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: pbav_2025
     citation_path: de/regulation/pbav-2025
@@ -46,7 +45,6 @@ documents:
       source_family: social-insurance/long-term-care-contribution-rate
   - source_id: de-milov4
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: milov4
     citation_path: de/regulation/milov4
@@ -63,7 +61,6 @@ documents:
       source_family: labor/minimum-wage
   - source_id: de-bsv-2018
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: bsv_2018
     citation_path: de/regulation/bsv-2018
@@ -89,7 +86,6 @@ documents:
         de-rvbeitrsbek-2025).
   - source_id: de-rvbeitrsbek-2025
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: rvbeitrsbek_2025
     citation_path: de/regulation/rvbeitrsbek-2025

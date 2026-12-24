@@ -13,7 +13,6 @@
 documents:
   - source_id: bo-ley-843-to-titulo-1-iva
     jurisdiction: bo
-    language: es
     document_class: statute
     citation_path: bo/statute/ley-1986-843/titulo-1-iva
     title: 'Ley 843 TO Titulo I: Impuesto al Valor Agregado (13 por ciento, Art. 15) (anchor-range slice of the Gaceta Oficial norm view)'
@@ -35,7 +34,6 @@ documents:
       language: es
   - source_id: bo-ley-843-to-titulo-2-rc-iva
     jurisdiction: bo
-    language: es
     document_class: statute
     citation_path: bo/statute/ley-1986-843/titulo-2-rc-iva
     title: 'Ley 843 TO Titulo II: Regimen Complementario al IVA (RC-IVA, Art. 30) (anchor-range slice of the Gaceta Oficial norm view)'
@@ -57,7 +55,6 @@ documents:
       language: es
   - source_id: bo-ley-843-to-titulo-3-iue
     jurisdiction: bo
-    language: es
     document_class: statute
     citation_path: bo/statute/ley-1986-843/titulo-3-iue
     title: 'Ley 843 TO Titulo III: Impuesto sobre las Utilidades de las Empresas (anchor-range slice of the Gaceta Oficial norm view)'
@@ -79,7 +76,6 @@ documents:
       language: es
   - source_id: bo-ley-843-to-titulo-4-5-inmuebles-regularizacion
     jurisdiction: bo
-    language: es
     document_class: statute
     citation_path: bo/statute/ley-1986-843/titulo-4-5-inmuebles-regularizacion
     title: 'Ley 843 TO Titulos IV-V: propiedad de bienes inmuebles; regularizacion impositiva (anchor-range slice of the Gaceta Oficial norm view)'
@@ -101,7 +97,6 @@ documents:
       language: es
   - source_id: bo-ley-843-to-titulo-6-it
     jurisdiction: bo
-    language: es
     document_class: statute
     citation_path: bo/statute/ley-1986-843/titulo-6-it
     title: 'Ley 843 TO Titulo VI: Impuesto a las Transacciones (anchor-range slice of the Gaceta Oficial norm view)'
@@ -123,7 +118,6 @@ documents:
       language: es
   - source_id: bo-ley-843-to-titulo-7-8-ice-actualizacion
     jurisdiction: bo
-    language: es
     document_class: statute
     citation_path: bo/statute/ley-1986-843/titulo-7-8-ice-actualizacion
     title: 'Ley 843 TO Titulos VII-VIII: Impuesto a los Consumos Especificos; regimen de actualizacion (anchor-range slice of the Gaceta Oficial norm view)'
@@ -145,7 +139,6 @@ documents:
       language: es
   - source_id: bo-ley-843-to-titulo-9-14-coparticipacion-finales
     jurisdiction: bo
-    language: es
     document_class: statute
     citation_path: bo/statute/ley-1986-843/titulo-9-14-coparticipacion-finales
     title: 'Ley 843 TO Titulos IX-XIV: coparticipacion, abrogaciones, sucesiones, salidas aereas, municipal, IEHD (anchor-range slice of the Gaceta Oficial norm view)'

@@ -87,16 +87,6 @@ _STATUTE_DOCUMENT_TYPES = {
     "decreet",
 }
 _REGULATION_DOCUMENT_TYPES = {"arrete", "arrêté", "besluit", "reglement", "règlement"}
-# The name of a document type is French or Dutch. `reglement` is both, so it is left out.
-_DOCUMENT_TYPE_LANGUAGES = {
-    **dict.fromkeys(("wet", "ordonnantie", "decreet", "besluit", "grondwet"), "nl"),
-    **dict.fromkeys(
-        ("loi", "ordonnance", "decret", "arrete", "arrêté", "règlement", "constitution"), "fr"
-    ),
-}
-_EJUSTICE_LANGUAGES = {
-    "d": "de", "de": "de", "f": "fr", "fr": "fr", "n": "nl", "nl": "nl"
-}  # fmt: skip
 _BRUSSELS_DOCUMENT_TYPES = {"ordonnance", "ordonnantie"}
 _OFFICIAL_VERSIONS = {"moniteur", "staatsblad"}
 _FRENCH_MONTHS = {
@@ -1334,7 +1324,7 @@ def _provision_record(
         level=1 if provision.kind == "document" else 2,
         ordinal=_provision_ordinal(provision.label),
         kind=provision.kind,
-        language=_language_for_provision(provision),
+        language=_language_for_document(document),
         legal_identifier=_citation_label(provision),
         identifiers=identifiers,
         metadata={
@@ -1485,23 +1475,10 @@ def _fallback_title(match: re.Match[str]) -> str:
     return f"{document_type} {day}-{month}-{year} {numac}"
 
 
-def _language_for_provision(provision: BelgianELIProvision) -> str:
-    """Return the language of a provision's text, or refuse to guess it."""
-    query = parse_qs(urlparse(provision.source_url).query)
-    # `lg_txt` names the language of the text, `language` that of the page around it.
-    for parameter in ("lg_txt", "language"):
-        code = _first_query_value(query, parameter)
-        if code is not None:
-            language = _EJUSTICE_LANGUAGES.get(code.lower())
-            break
-    else:
-        language = _DOCUMENT_TYPE_LANGUAGES.get(provision.document.document_type)
-    if language is None:
-        raise ValueError(
-            f"cannot tell the language of Belgian source {provision.source_url!r} "
-            f"(document type {provision.document.document_type!r})"
-        )
-    return language
+def _language_for_document(document: BelgianELIDocument) -> str:
+    if document.document_type in {"wet", "ordonnantie", "decreet", "besluit", "grondwet"}:
+        return "nl"
+    return "fr"
 
 
 def _provision_ordinal(label: str) -> int | None:

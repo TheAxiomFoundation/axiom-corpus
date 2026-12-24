@@ -5,9 +5,10 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
-import sys
+from dataclasses import replace
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
+from typing import Any
 from urllib.parse import parse_qsl, urlparse
 
 import pytest
@@ -15,49 +16,21 @@ import yaml
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.documents import (
+    OfficialDocumentManifest,
     OfficialDocumentSource,
     _DocumentBlock,
     _provision_records,
     _record_language,
     extract_official_documents,
 )
+from axiom_corpus.corpus.germany_gii import GERMAN_GII_SOURCE_FORMAT
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Documents whose language the manifest does not settle: bilingual or trilingual
-# gazette prints, and Belgian pages or files published in more than one language.
-# Building one fails until someone reads the source and states its language.
-LANGUAGE_NOT_SETTLED = {
-    "be-bru-circulation-tax-fiscal-sheet-2026",
-    "be-bru-entry-into-service-tax-fiscal-sheet-2026",
-    "be-bru-registration-code-article-131-current",
-    "be-bru-registration-code-article-131bis-current",
-    "be-bru-succession-code-article-48-current",
-    "be-statbel-consumer-price-index-health-index",
-    "be-vat-royal-decree-20-moniteur-original-pdf",
-    "be-wal-registration-code-article-131-current",
-    "be-wal-registration-code-article-131bis-current",
-    "be-wal-succession-code-article-48-current",
-    "et-proc-1341-2024-value-added-tax",
-    "et-proc-714-2011-public-servants-pension",
-    "et-proc-715-2011-private-organization-employees-pension",
-    "et-proc-979-2016-federal-income-tax",
-    "et-reg-410-2017-federal-income-tax",
-    "rw-law-2005-23-military-medical-insurance",
-    "rw-law-2015-03-community-based-health-insurance",
-    "rw-law-2015-05-pension-schemes",
-    "rw-law-2016-003-maternity-leave-benefits",
-    "rw-law-2022-027-taxes-on-income",
-    "rw-law-2022-036-military-medical-insurance",
-    "rw-law-2023-048-decentralised-entities-revenue",
-    "rw-law-2023-049-value-added-tax",
-    "rw-law-2024-066-state-finances-fy2024-25",
-    "rw-law-2025-011-excise-duty",
-    "rw-mo-2016-007-16-10-tc-maternity-base",
-    "rw-og-2026-02-23-cbhi-orders",
-    "rw-pmo-2020-105-03-cbhi-contributions",
-    "rw-po-2024-086-01-pension-contribution-rate",
-}
+# Documents whose language their manifest does not state and nobody has read for
+# this list: some are printed in two or three languages. Building one fails until
+# someone reads the text and states its language, then takes it off the list.
+UNSETTLED = ROOT / "tests" / "fixtures" / "manifest_language_unsettled.txt"
 
 
 def _source(jurisdiction: str, language: str | None = None) -> OfficialDocumentSource:
@@ -94,7 +67,7 @@ def _write_manifest(tmp_path: Path, jurisdiction: str, *languages: str | None) -
     return path
 
 
-@pytest.mark.parametrize("languages", [(None,), ("",), ("  ",), ("es", None)])
+@pytest.mark.parametrize("languages", [(None,), ("es", None)])
 def test_build_refuses_a_foreign_manifest_without_language(
     tmp_path: Path, languages: tuple[str | None, ...]
 ) -> None:
@@ -136,7 +109,7 @@ def test_english_jurisdictions_may_leave_the_language_out(jurisdiction: str) -> 
 
 @pytest.mark.parametrize(
     "jurisdiction",
-    # Spanish-speaking, multilingual, unknown, and names that only start like an English one.
+    # Spanish-speaking, multilingual and new ones.
     [
         "bo",
         "us-pr",
@@ -148,7 +121,6 @@ def test_english_jurisdictions_may_leave_the_language_out(jurisdiction: str) -> 
         "rw",
         "tz-znz",
         "xx",
-        "usa",
     ],
 )
 def test_other_jurisdictions_must_state_the_language(jurisdiction: str) -> None:
@@ -174,32 +146,55 @@ def test_rows_built_outside_a_manifest_are_refused_too() -> None:
         )
 
 
-def test_committed_manifests_state_the_language_of_foreign_documents() -> None:
-    jurisdiction_line = re.compile(
-        r"^\s*(?:- )?\"?jurisdiction\"?:\s*[\"']?([a-z-]+)", re.MULTILINE
-    )
-    defaults = {"title": "", "source_url": ""}
-    checked = 0
-    missing: set[str] = set()
+@pytest.mark.parametrize("language", ["", " ", "es ", "ES", "es,fr", "x" * 10_000, [], {}, 123])
+def test_manifest_refuses_a_language_that_is_not_a_code(tmp_path: Path, language: object) -> None:
+    path = _write_manifest(tmp_path, "bo", language)  # type: ignore[arg-type]
+    with pytest.raises(ValueError, match="'law-1' has an unusable language"):
+        OfficialDocumentManifest.load(path)
+
+
+@pytest.mark.parametrize(
+    "jurisdiction", ["us-pr ", " us-pr", "us-PR", "US", "usa", "us_pr", "", False, 1]
+)
+def test_manifest_refuses_a_jurisdiction_that_is_not_a_code(
+    tmp_path: Path, jurisdiction: str
+) -> None:
+    with pytest.raises(ValueError, match="'law-1' has an unusable jurisdiction"):
+        OfficialDocumentManifest.load(_write_manifest(tmp_path, jurisdiction, "es"))
+
+
+@pytest.fixture(scope="module")
+def manifest_rows() -> list[dict[str, Any]]:
+    """Every document entry of every manifest; parsing them all takes some seconds."""
+    rows = []
     for path in sorted((ROOT / "manifests").rglob("*.y*ml")):
-        text = path.read_text(encoding="utf-8")
-        # Parsing every U.S. manifest takes minutes; this skips the ones with no foreign entry.
-        if all(
-            name.split("-")[0] in {"us", "uk", "nz"} and name != "us-pr"
-            for name in jurisdiction_line.findall(text)
-        ):
-            continue
-        data = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-        documents = data.get("documents") if isinstance(data, dict) else None
-        for row in documents if isinstance(documents, list) else []:
-            checked += 1
-            try:
-                # Manifests of other extractors leave some of these keys out.
-                _record_language(OfficialDocumentSource.from_mapping(defaults | row))
-            except ValueError:
-                missing.add(row["source_id"])
-    assert checked > 500
-    assert missing == LANGUAGE_NOT_SETTLED
+        data = yaml.load(
+            path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+        )
+        if isinstance(data, dict):
+            rows.extend(row for row in data.get("documents") or [] if isinstance(row, dict))
+    assert len(rows) > 39_000
+    return rows
+
+
+def _read(row: dict[str, Any]) -> tuple[OfficialDocumentSource, str | None]:
+    """The source the extractor makes of an entry, and its language or None when refused."""
+    # Manifests of other readers leave some of these keys out.
+    source = OfficialDocumentSource.from_mapping({"title": "", "source_url": "", **row})
+    try:
+        return source, _record_language(source)
+    except ValueError:
+        return source, None
+
+
+def test_only_the_listed_entries_have_no_language(manifest_rows: list[dict[str, Any]]) -> None:
+    refused = [
+        source.source_id
+        for source, language in map(_read, manifest_rows)
+        # The reader of gesetze-im-internet.de writes `de` itself.
+        if language is None and source.source_format != GERMAN_GII_SOURCE_FORMAT
+    ]
+    assert sorted(refused) == UNSETTLED.read_text(encoding="utf-8").split()
 
 
 # How official sites write a language in an address: `language=de`, `lg_txt=d`,
@@ -208,41 +203,39 @@ _LANGUAGE_MARKS = {
     **{code: code for code in ("ar", "da", "de", "en", "es", "fr", "he", "hy", "nl", "no", "pt")},
     **{"d": "de", "f": "fr", "n": "nl", "eng": "en", "vi": "vi", "zh": "zh"},
 }
-_LANGUAGE_PARAMETERS = {"language", "lang", "lg", "lg_txt", "langue", "taal", "locale"}
+_LANGUAGE_PARAMETERS = {"language", "lang", "lg", "langue", "taal", "locale"}
 _PATH_LANGUAGES = {"ar", "da", "de", "en", "es", "fr", "nl", "pt", "vi"}
 
 
 def _url_languages(url: str, *, read_path: bool = True) -> set[str]:
-    """Return every language that an address names."""
+    """Return the languages that an address names for its text.
+
+    `lg_txt` and the end of `view_numac` name the language of the text. `language`
+    and a path part name that of the page, so they count only without the others.
+    """
     parsed = urlparse(url)
-    parts = parsed.path.lower().split("/") if read_path else []
-    found = {part for part in parts if part in _PATH_LANGUAGES}
+    text, page = set(), set()
     for name, value in parse_qsl(parsed.query):
         value = value.lower()
-        if name.lower() in _LANGUAGE_PARAMETERS:
-            code = re.split(r"[-_]", value)[0]
-            found.add(_LANGUAGE_MARKS.get(code, code))
-        elif name == "view_numac" and (suffix := re.search(r"\d(de|fr|nl)$", value)):
-            found.add(suffix[1])
-    return found
-
-
-def _named_languages(row: dict[str, object]) -> set[str]:
-    # The page that is fetched counts; the landing page only when that names none.
-    # In a U.S. address `/ar/`, `/da/` or `/de/` is a state or an agency.
-    read_path = not str(row["jurisdiction"]).startswith("us")
-    for key in ("download_url", "source_url"):
-        if named := _url_languages(str(row.get(key) or ""), read_path=read_path):
-            return named
-    return set()
+        code = re.split(r"[-_]", value)[0]
+        if name.lower() == "lg_txt":
+            text.add(_LANGUAGE_MARKS.get(code, code))
+        elif name.lower() == "view_numac" and (end := re.search(r"\d(de|fr|nl)$", value)):
+            text.add(end[1])
+        elif name.lower() in _LANGUAGE_PARAMETERS:
+            page.add(_LANGUAGE_MARKS.get(code, code))
+    if read_path:
+        page |= {part for part in parsed.path.lower().split("/") if part in _PATH_LANGUAGES}
+    return text or page
 
 
 @pytest.mark.parametrize(
     ("url", "expected"),
     [
         ("https://e.be/cgi/article.pl?language=de&lg_txt=d&view_numac=2018202523de", {"de"}),
-        ("https://e.be/cgi/article.pl?language=fr&lg_txt=n", {"fr", "nl"}),
-        ("https://e.be/cgi/article.pl?view_numac=2018202523nl", {"nl"}),
+        ("https://e.be/cgi/article.pl?language=fr&lg_txt=n", {"nl"}),
+        ("https://e.be/cgi/article.pl?lg_txt=f&lg_txt=d", {"fr", "de"}),
+        ("https://e.be/cgi/article.pl?language=fr&view_numac=2018202523nl", {"nl"}),
         ("https://e.gov/page?lang=en-US", {"en"}),
         ("https://e.be/fr/montants", {"fr"}),
         ("https://e.gov/laws?hl=property", set()),
@@ -253,34 +246,21 @@ def test_languages_named_in_an_address(url: str, expected: set[str]) -> None:
     assert _url_languages(url) == expected
 
 
-def test_stated_languages_agree_with_the_address() -> None:
-    marker = re.compile(
-        r"[?&](?:language|lang|lg|lg_txt|langue|taal|locale|view_numac)="
-        rf"|/(?:{'|'.join(sorted(_PATH_LANGUAGES))})/",
-        re.IGNORECASE,
-    )
+def test_stated_languages_agree_with_the_address(manifest_rows: list[dict[str, Any]]) -> None:
     compared = 0
     wrong = {}
-    for path in sorted((ROOT / "manifests").rglob("*.y*ml")):
-        text = path.read_text(encoding="utf-8")
-        if not marker.search(text):
-            continue
-        data = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
-        if not isinstance(data, dict):
-            continue
-        for row in [*(data.get("documents") or []), *(data.get("sources") or [])]:
-            if not isinstance(row, dict) or "jurisdiction" not in row:
-                continue
-            named = _named_languages(row)
-            defaults = {"title": "", "source_url": ""}
-            try:
-                stated = _record_language(OfficialDocumentSource.from_mapping(defaults | row))
-            except ValueError:
-                continue  # states none; the test above decides whether it may
-            if named:
-                compared += 1
-                if named != {stated}:
-                    wrong[row["source_id"]] = (stated, sorted(named))
+    for row in manifest_rows:
+        source, stated = _read(row)
+        # In a U.S. address `/ar/`, `/da/` or `/de/` is a state or an agency.
+        read_path = source.jurisdiction.split("-")[0] != "us"
+        # The page that is fetched counts; the landing page only when that names none.
+        named = _url_languages(source.download_url or "", read_path=read_path) or _url_languages(
+            source.source_url, read_path=read_path
+        )
+        if stated is not None and named:
+            compared += 1
+            if named != {stated}:
+                wrong[source.source_id] = (stated, sorted(named))
     assert wrong == {}
     assert compared > 20
 
@@ -331,29 +311,77 @@ def test_puerto_rico_generators_write_the_committed_languages(
     assert "language" not in tax._state_document("us-gu", guam, guam["documents"][0])
 
 
-def test_liheap_generator_writes_a_language_for_puerto_rico_only(
+@pytest.mark.parametrize("where", ["document", "entry"])
+def test_recovery_scripts_pass_on_the_language(tmp_path: Path, where: str) -> None:
+    from scripts.recover_ingest import FetchedFile, _document_records
+    from scripts.recover_ingest_batch import _generic
+
+    page = tmp_path / "guide.html"
+    page.write_text(f"<main><h1>Guide</h1><p>{'The rate is ten per cent. ' * 20}</p></main>")
+    language = {"language": "en"}
+    entry = {
+        "jurisdiction": "ca",
+        "document_class": "guidance",
+        "parser": "html-manual",
+        "version": "v1",
+        "documents": [
+            {
+                "file": page.name,
+                "title": "Guide",
+                "citation_path": "ca/guidance/guide",
+                **(language if where == "document" else {}),
+            }
+        ],
+        **(language if where == "entry" else {"language": "fr"}),
+    }
+    row = FetchedFile(page, "https://example.gc.ca/guide", "2026-12-24T00:00:00Z", "0" * 64, page)
+    _, records = _document_records(entry, (row,), {page: "sources/x.html"})
+    assert {record.language for record in records} == {"en"}
+
+    batch = {
+        "document_id": "guide",
+        "jurisdiction": "ca",
+        "document_class": "guidance",
+        "parser": "documents:html",
+        "proposed_version": "v1",
+        "covers_citation_paths": [],
+    }
+    provenance = {"url": row.url, "fetched_at": row.fetched_at, "sha256": row.sha256}
+    arguments = (page, page.read_bytes(), provenance, "sources/x.html")
+    _, records = _generic({**batch, **language}, *arguments)
+    assert {record.language for record in records} == {"en"}
+    with pytest.raises(ValueError, match="states no language"):
+        _generic(batch, *arguments)
+
+
+def test_measuring_a_stored_scope_keeps_its_label(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    liheap = _script("build_liheap_state_plan_manifests")
-    codes = ["PR", *(f"{a}{b}" for a in "XYZ" for b in "ABCDEFGHIJKLMNOPQRS")]
-    page = "".join(
-        f'<a href="/docs/{liheap.FY}/state-plans/{code}_Plan_{liheap.FY}.pdf">{code}</a>'
-        for code in codes
-    )
-    (tmp_path / "manifests").mkdir()
-    (tmp_path / "manifests" / "liheap-agent-queue.yaml").write_text("states: []\n")
-    monkeypatch.setattr(liheap, "ROOT", tmp_path)
-    monkeypatch.setattr(liheap, "ca_bundle", lambda: tmp_path / "bundle.pem")
-    monkeypatch.setattr(
-        liheap.requests,
-        "get",
-        lambda *args, **kwargs: SimpleNamespace(text=page, raise_for_status=lambda: None),
-    )
-    monkeypatch.setattr(sys, "argv", ["build"])
-    assert liheap.main() == 0
-    languages = {}
-    for path in (tmp_path / "manifests").glob("us-*.yaml"):
-        for row in yaml.safe_load(path.read_text())["documents"]:
-            languages[row["jurisdiction"]] = row.get("language")
-    assert languages.pop("us-pr") == "en"
-    assert set(languages.values()) == {None}
+    from scripts import measure_html_navigation_blocks as measure
+
+    # Stored as English, like the scopes that were built before a language was needed.
+    store = CorpusArtifactStore(tmp_path)
+    manifest = _write_manifest(tmp_path, "bo", "en")
+    report = extract_official_documents(store, manifest_path=manifest, version="v1")
+    sources = OfficialDocumentManifest.load(manifest).documents
+    candidates = [
+        measure.Candidate(label, replace(sources[0], language=language))
+        for label, language in (("broken", None), ("today", "es"))
+    ]
+    records = measure._records
+
+    def fail_on_broken(candidate: Any, *args: Any, **kwargs: Any) -> list[dict[str, Any]]:
+        if candidate.manifest == "broken":
+            raise ValueError("unusable candidate")
+        return records(candidate, *args, **kwargs)
+
+    monkeypatch.setattr(measure, "CORPUS", tmp_path)
+    monkeypatch.setattr(measure, "_records", fail_on_broken)
+    with (tmp_path / "dropped.jsonl").open("w") as dropped:
+        result = measure.measure_scope(
+            "bo/statute/v1", {("bo", "statute", "law-1"): candidates}, tmp_path / "out", dropped
+        )
+    assert result["sources"] == {"reproduced": 1}
+    assert result["manifests"] == {"today": 1}
+    rebuilt = tmp_path / "out" / "provisions" / "bo" / "statute" / "v1.jsonl"
+    assert rebuilt.read_text() == report.provisions_path.read_text()

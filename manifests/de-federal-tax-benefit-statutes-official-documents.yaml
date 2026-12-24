@@ -61,7 +61,6 @@
 documents:
   - source_id: de-estg
     jurisdiction: de
-    language: de
     document_class: statute
     slug: estg
     citation_path: de/statute/estg
@@ -78,7 +77,6 @@ documents:
       source_family: income-tax/estg
   - source_id: de-solzg-1995
     jurisdiction: de
-    language: de
     document_class: statute
     slug: solzg_1995
     citation_path: de/statute/solzg-1995
@@ -95,7 +93,6 @@ documents:
       source_family: income-tax/solidarity-surcharge
   - source_id: de-sgb-2
     jurisdiction: de
-    language: de
     document_class: statute
     slug: sgb_2
     citation_path: de/statute/sgb-2
@@ -112,7 +109,6 @@ documents:
       source_family: social-code/basic-income-support
   - source_id: de-sgb-3
     jurisdiction: de
-    language: de
     document_class: statute
     slug: sgb_3
     citation_path: de/statute/sgb-3
@@ -129,7 +125,6 @@ documents:
       source_family: social-code/employment-promotion
   - source_id: de-sgb-4
     jurisdiction: de
-    language: de
     document_class: statute
     slug: sgb_4
     citation_path: de/statute/sgb-4
@@ -146,7 +141,6 @@ documents:
       source_family: social-code/common-provisions
   - source_id: de-sgb-5
     jurisdiction: de
-    language: de
     document_class: statute
     slug: sgb_5
     citation_path: de/statute/sgb-5
@@ -163,7 +157,6 @@ documents:
       source_family: social-code/statutory-health-insurance
   - source_id: de-sgb-6
     jurisdiction: de
-    language: de
     document_class: statute
     slug: sgb_6
     citation_path: de/statute/sgb-6
@@ -180,7 +173,6 @@ documents:
       source_family: social-code/statutory-pension-insurance
   - source_id: de-sgb-11
     jurisdiction: de
-    language: de
     document_class: statute
     slug: sgb_11
     citation_path: de/statute/sgb-11
@@ -197,7 +189,6 @@ documents:
       source_family: social-code/long-term-care-insurance
   - source_id: de-bkgg-1996
     jurisdiction: de
-    language: de
     document_class: statute
     slug: bkgg_1996
     citation_path: de/statute/bkgg-1996
@@ -214,7 +205,6 @@ documents:
       source_family: family-benefits/child-benefit
   - source_id: de-wogg
     jurisdiction: de
-    language: de
     document_class: statute
     slug: wogg
     citation_path: de/statute/wogg
@@ -231,7 +221,6 @@ documents:
       source_family: housing-benefit/wohngeld
   - source_id: de-estdv-1955
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: estdv_1955
     citation_path: de/regulation/estdv-1955
@@ -248,7 +237,6 @@ documents:
       source_family: income-tax/estg-implementing-regulation
   - source_id: de-beeg
     jurisdiction: de
-    language: de
     document_class: statute
     slug: beeg
     citation_path: de/statute/beeg
@@ -264,7 +252,6 @@ documents:
       source_family: family-benefits/elterngeld
   - source_id: de-uhvorschg
     jurisdiction: de
-    language: de
     document_class: statute
     slug: uhvorschg
     citation_path: de/statute/uhvorschg
@@ -280,7 +267,6 @@ documents:
       source_family: family-benefits/unterhaltsvorschuss
   - source_id: de-sgb-12
     jurisdiction: de
-    language: de
     document_class: statute
     slug: sgb_12
     citation_path: de/statute/sgb-12
@@ -296,7 +282,6 @@ documents:
       source_family: social-assistance/sgb-12
   - source_id: de-svbezgrv-2025
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: svbezgrv_2025
     citation_path: de/regulation/svbezgrv-2025
@@ -312,7 +297,6 @@ documents:
       source_family: social-insurance/rechengroessen
   - source_id: de-buergergeld-v
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: algiiv_2008
     citation_path: de/regulation/algiiv-2008
@@ -328,7 +312,6 @@ documents:
       source_family: citizens-benefit/buergergeld-v
   - source_id: de-rbeg-2021
     jurisdiction: de
-    language: de
     document_class: statute
     slug: rbeg_2021
     citation_path: de/statute/rbeg-2021
@@ -344,7 +327,6 @@ documents:
       source_family: citizens-benefit/regelbedarf
   - source_id: de-wogv
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: wogv
     citation_path: de/regulation/wogv
@@ -360,7 +342,6 @@ documents:
       source_family: housing-benefit/wohngeld
   - source_id: de-minuhv
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: minuhv
     citation_path: de/regulation/minuhv
@@ -376,7 +357,6 @@ documents:
       source_family: family-benefits/mindestunterhalt
   - source_id: de-pbav-2025
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: pbav_2025
     citation_path: de/regulation/pbav-2025
@@ -393,7 +373,6 @@ documents:
       source_family: social-insurance/long-term-care-contribution-rate
   - source_id: de-milov4
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: milov4
     citation_path: de/regulation/milov4
@@ -410,7 +389,6 @@ documents:
       source_family: labor/minimum-wage
   - source_id: de-bsv-2018
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: bsv_2018
     citation_path: de/regulation/bsv-2018
@@ -435,7 +413,6 @@ documents:
         continuation notice (source_id de-rvbeitrsbek-2025).
   - source_id: de-rvbeitrsbek-2025
     jurisdiction: de
-    language: de
     document_class: regulation
     slug: rvbeitrsbek_2025
     citation_path: de/regulation/rvbeitrsbek-2025

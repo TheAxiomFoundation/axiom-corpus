@@ -53,7 +53,7 @@ import re
 import subprocess
 from collections import Counter, defaultdict
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any
 
@@ -150,7 +150,8 @@ def _records(
 ) -> list[dict[str, Any]]:
     metadata = root.get("metadata") or {}
     records = documents._provision_records(
-        candidate.source,
+        # The locked rows keep the label they were stored with.
+        replace(candidate.source, language=root.get("language")),
         blocks=blocks,
         version=version,
         source_key=root["source_path"],
@@ -230,9 +231,10 @@ def measure_scope(
         for candidate in candidates:
             try:
                 before = _extract(candidate, content, keep=True, declared=False)
+                records = _records(candidate, before, root, version=version)
             except Exception:  # noqa: BLE001 - a manifest entry that no longer parses
                 continue
-            if _canonical(_records(candidate, before, root, version=version)) == expected:
+            if _canonical(records) == expected:
                 reproduced = candidate
                 break
         if reproduced is None:

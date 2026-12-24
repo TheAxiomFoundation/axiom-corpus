@@ -161,7 +161,6 @@ def main() -> int:
         doc = {
             "source_id": f"{jur}-acf-liheap-plan-fy{FY}",
             "jurisdiction": jur,
-            **({"language": "en"} if jur == "us-pr" else {}),
             "document_class": "policy",
             "title": f"{name} LIHEAP Detailed Model Plan, FY {FY}",
             "source_url": url,

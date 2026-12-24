@@ -118,6 +118,17 @@ def _successor(old: Scope) -> Scope:
     return Scope(old.base, old.jurisdiction, old.document_class, f"{old.version}-{TAG}")
 
 
+def test_reextract_keeps_the_label_of_the_locked_rows(legacy_scope, tmp_path: Path) -> None:
+    old, committed = legacy_scope
+    text = old.provisions_path.read_text()
+    old.provisions_path.write_text(text.replace('"language": "de"', '"language": "en"'))
+    new = _successor(old)
+    reextract(old, new, committed, tmp_path)
+
+    assert {row["language"] for row in new.provisions()} == {"en"}
+    assert verify(old, new)["problems"] == []
+
+
 def test_reextract_changes_only_the_leaked_fields(legacy_scope, tmp_path: Path) -> None:
     old, committed = legacy_scope
     new = _successor(old)

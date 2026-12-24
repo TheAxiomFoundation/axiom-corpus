@@ -457,8 +457,12 @@ axiom-corpus-ingest extract-official-documents \
 
 Each entry of a jurisdiction outside `gh`, `ng`, `nz`, `ug`, `uk`, `us` and
 `zm`, and each `us-pr` entry, must state the `language` of the captured text
-(`language: es`). Without it the build stops before it downloads anything. Read
-the source to find the language; the country alone does not settle it.
+(`language: es`). Without it the build stops before it downloads anything.
+State a language only when the source names the language of the text or someone
+has read the text; the country, the OCR setting or a title does not settle it.
+Entries that wait for a reader are listed in
+`tests/fixtures/manifest_language_unsettled.txt`. `jurisdiction` and `language`
+are lower-case codes without spaces.
 
 ### PDF page filters
 
