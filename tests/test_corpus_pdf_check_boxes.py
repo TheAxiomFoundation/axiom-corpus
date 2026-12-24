@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import base64
+import math
 import zlib
 from collections.abc import Callable
 from typing import Any
@@ -86,7 +87,7 @@ def _widget(checked: bool) -> Draw:
 
 def _faint(page: Any, box: fitz.Rect) -> None:
     _outline(page, box)
-    page.draw_rect(box + (1, 1, -1, -1), color=None, fill=GREY)
+    page.draw_rect(box + (3, 3, -3, -3), color=None, fill=GREY)
 
 
 def _pdf(*options: tuple[Draw, str], extra: Draw | None = None) -> bytes:
@@ -629,11 +630,17 @@ SIGNS = (
 )
 
 
-def _sign_page(*signs: tuple[str, str]) -> bytes:
+def _name_font(document: Any, number: int, name: str) -> None:
+    part = int(document.xref_get_key(number, "DescendantFonts")[1].split()[0].strip("["))
+    document.xref_set_key(part, "BaseFont", f"/{name}")
+
+
+def _sign_page(*signs: tuple[str, str], font_name: str = "Wingdings") -> bytes:
     font = zlib.decompress(base64.b64decode(SIGNS))
 
     def draw(page: Any) -> None:
-        page.insert_font(fontname="S0", fontbuffer=font)
+        number = page.insert_font(fontname="S0", fontbuffer=font)
+        _name_font(page.parent, number, font_name)
         for index, (sign, option) in enumerate(signs):
             base = 110 + 30 * index
             page.insert_text((40, base), sign, fontsize=12, fontname="S0")
@@ -648,6 +655,17 @@ def test_sign_that_is_drawn_as_a_box_gets_a_mark_and_stays() -> None:
     text = _read(content)
     assert without_marks(text) == plain.body
     assert text == "\uf078[x] Yes \uf06f[ ] No \uf0e0[?] Other"
+
+
+def test_sign_of_a_font_without_a_name_is_read_when_it_is_drawn_as_a_box() -> None:
+    text = _read(_sign_page(("\uf078", "Yes"), ("\uf06f", "No"), font_name="CIDFont+F5"))
+    assert text == "\uf078[x] Yes \uf06f[?] No"
+
+
+def test_sign_of_a_font_without_a_name_that_is_no_box_gets_no_mark() -> None:
+    # The sign is a sloping box, and nothing says that the font has a box there.
+    text = _read(_form_page(("\uf0a3", "Yes"), ("\uf06f", "No"), font_name="CIDFont+F1"))
+    assert "Yes" in text and "[ ]" not in text and "[x]" not in text
 
 
 def test_option_does_not_start_in_the_text_that_ends_above_it() -> None:
@@ -700,3 +718,645 @@ def test_boxes_of_two_rows_for_one_option_get_no_state() -> None:
         page.insert_text((76, 116), "Premiums", fontsize=11)
 
     assert _read(_page(draw)) == "[?] [?] Premiums"
+
+
+# The rules for the web forms of the Medicaid state plans and their old Word forms.
+TINT, SHADE = (0.87, 0.87, 0.87), (0.7, 0.7, 0.7)
+
+
+def _grey_ground(page: Any, box: fitz.Rect) -> None:
+    page.draw_rect(box, color=SHADE, fill=TINT, width=1)
+
+
+def _tick(page: Any, box: fitz.Rect, colour: tuple[float, ...]) -> None:
+    """A check mark that is a filled shape."""
+    places = ((3, 6), (5, 9), (9.5, 3), (8.5, 2.5), (5, 7), (4, 5))
+    page.draw_polyline(
+        [(box.x0 + x, box.y0 + y) for x, y in (*places, places[0])], color=None, fill=colour
+    )
+
+
+def _grey_tick(page: Any, box: fitz.Rect) -> None:
+    _grey_ground(page, box)
+    _tick(page, box, SHADE)
+
+
+def _wide_ring(page: Any, box: fitz.Rect) -> None:
+    """A marked round button that is one line, wider than its hole."""
+    page.draw_oval(box + (3.75, 3.75, -3.75, -3.75), color=(0.73, 0.73, 0.73), width=3)
+
+
+@pytest.mark.parametrize(
+    ("draw", "mark"), [(_grey_ground, "[ ]"), (_grey_tick, "[x]"), (_wide_ring, "[x]")]
+)
+def test_grey_box_of_a_web_form_is_read(draw: Draw, mark: str) -> None:
+    assert _read(_pdf((draw, "Yes"))).endswith(f"? {mark} Yes")
+
+
+@pytest.mark.parametrize("turn", [90, 180, 270])
+def test_boxes_of_a_turned_page_are_read(turn: int) -> None:
+    with fitz.open(stream=_pdf((_cross, "Yes"), (_outline, "No")), filetype="pdf") as document:
+        document[0].set_rotation(turn)
+        text = _read(bytes(document.tobytes()))
+    assert text.endswith("[x] Yes [ ] No")
+
+
+def _white_ground(page: Any, box: fitz.Rect) -> None:
+    page.draw_rect(box + (-0.5, -0.5, 0.5, 0.5), color=None, fill=WHITE)
+    _outline(page, box)
+
+
+def test_white_shape_on_a_box_can_be_a_mark() -> None:
+    def hidden(page: Any, box: fitz.Rect) -> None:
+        _white_ground(page, box)
+        _tick(page, box, WHITE)
+
+    assert _read(_pdf((_white_ground, "Yes"), (hidden, "No"))).endswith("[ ] Yes [?] No")
+
+
+def test_white_shape_on_a_box_without_a_ground_can_be_a_mark() -> None:
+    def hidden(page: Any, box: fitz.Rect) -> None:
+        _filled(page, box)
+        page.draw_rect(box + (2, 2, -2, -2), color=None, fill=WHITE)
+
+    assert _read(_pdf((_outline, "Yes"), (hidden, "No"))).endswith("[ ] Yes [?] No")
+
+
+def test_cross_on_the_side_of_an_empty_box_makes_it_undecided() -> None:
+    def beside(page: Any, box: fitz.Rect) -> None:
+        _outline(page, box)
+        place = box + (-6, 0, -6, 0)  # a cross on the other side stands on the option
+        page.draw_line(place.tl, place.br, color=BLACK, width=0.2)
+        page.draw_line(place.tr, place.bl, color=BLACK, width=0.2)
+
+    assert "[ ] No" not in _read(_pdf((_outline, "Yes"), (beside, "No")))
+
+
+def test_bevelled_sides_of_a_box_are_no_cross() -> None:
+    def bevelled(page: Any, box: fitz.Rect) -> None:
+        for shift, tone in ((0, 0.5), (2.2, 0.8)):  # the shadow has two thirds in the box
+            place = box + (shift, shift, shift, shift)
+            page.draw_polyline(
+                [place.bl, place.tl, place.tr, place.tr + (-1.2, 1.2), place.tl + (1.2, 1.2), place.bl],
+                color=(tone,) * 3,
+                width=0.5,
+            )
+        _outline(page, box)
+
+    def thick(page: Any, box: fitz.Rect) -> None:
+        for top in (box.y0, box.y1 - 1.2):
+            points = [(box.x0, top), (box.x1, top), (box.x1 - 1.2, top + 1.2), (box.x0, top + 1.2)]
+            page.draw_polyline([*points, points[0]], color=None, fill=BLACK)
+        for left in (box.x0, box.x1 - 1.2):
+            points = [(left, box.y0), (left + 1.2, box.y0 + 1.2), (left + 1.2, box.y1)]
+            page.draw_polyline([*points, (left, box.y1), points[0]], color=None, fill=BLACK)
+
+    assert _read(_pdf((bevelled, "Yes"), (thick, "No"))).endswith("[ ] Yes [ ] No")
+
+
+def _cells(page: Any, columns: tuple[int, ...], rows: tuple[int, ...]) -> None:
+    for x in columns:
+        page.draw_line((x, rows[0]), (x, rows[-1]), color=BLACK, width=0.5)
+    for y in rows:
+        page.draw_line((columns[0], y), (columns[-1], y), color=BLACK, width=0.5)
+
+
+def test_boxes_alone_in_their_cells_stand_before_the_label_of_the_row() -> None:
+    # The last cell of each row has a text, which is no option of the box before it.
+    def draw(page: Any) -> None:
+        _cells(page, (40, 200, 240, 280, 340), (90, 120, 150))
+        for top, label, first in ((99, "Parents", _cross), (129, "Children", _outline)):
+            page.insert_text((44, top + 10), label, fontsize=11)
+            first(page, fitz.Rect(214, top, 226, top + 12))
+            _outline(page, fitz.Rect(254, top, 266, top + 12))
+            page.insert_text((284, top + 10), "NEW", fontsize=11)
+
+    assert _read(_page(draw)) == "[x] [ ] Parents NEW [ ] [ ] Children NEW"
+
+
+def test_picture_in_strips_is_one_box() -> None:
+    def strips(page: Any, box: fitz.Rect) -> None:
+        with fitz.open() as other:
+            small = other.new_page(width=20, height=20)
+            _filled(small, fitz.Rect(3, 3, 17, 17))
+            for top in (0, 10):
+                part = small.get_pixmap(dpi=144, clip=fitz.Rect(0, top, 20, top + 10))
+                place = fitz.Rect(box.x0 - 3, box.y0 - 3 + top, box.x0 + 17, box.y0 + 7 + top)
+                page.insert_image(place, pixmap=part, keep_proportion=False)
+
+    assert _read(_pdf((strips, "Yes"))).endswith("? [x] Yes")
+
+
+def test_comment_button_is_no_box() -> None:
+    def button(page: Any, box: fitz.Rect) -> None:
+        blue = (0.2, 0.6, 0.8)
+        page.draw_rect(box, color=blue, width=1.5)
+        page.draw_rect(box + (3, 3, -3, -3), color=None, fill=blue)
+
+    assert "[" not in _read(_pdf((_image(button), "Yes")))
+
+
+def _shaded_button(marked: bool) -> Draw:
+    def draw(page: Any, box: fitz.Rect) -> None:
+        page.draw_oval(box, color=(0.75, 0.75, 0.75), fill=(0.9, 0.9, 0.9), width=1.5)
+        if marked:
+            page.draw_oval(box + (3.5, 3.5, -3.5, -3.5), color=None, fill=(0.6, 0.6, 0.6))
+
+    return _image(draw)
+
+
+@pytest.mark.parametrize(("marked", "mark"), [(False, "[ ]"), (True, "[x]")])
+def test_picture_of_a_shaded_button_is_read(marked: bool, mark: str) -> None:
+    assert _read(_pdf((_shaded_button(marked), "Yes"))).endswith(f"? {mark} Yes")
+
+
+def test_letter_of_an_option_starts_the_option() -> None:
+    # A small letter goes on with the line above it. "b." does not.
+    def draw(page: Any) -> None:
+        for index, option in enumerate(("a. SSI", "b. AFDC")):
+            _outline(page, fitz.Rect(40, 100 + 13 * index, 50, 110 + 13 * index))
+            page.insert_text((60, 109 + 13 * index), option, fontsize=11)
+
+    assert _read(_page(draw)) == "[ ] a. SSI [ ] b. AFDC"
+
+
+def test_short_text_left_of_the_last_box_is_its_option() -> None:
+    def draw(page: Any, between: float) -> None:
+        _filled(page, fitz.Rect(40, 100, 52, 112))
+        page.insert_text((60, 110), "Benefits", fontsize=11)
+        left = 60 + fitz.get_text_length("Benefits", fontsize=11) + between
+        page.insert_text((left, 110), "Collapse All", fontsize=11)
+        left += fitz.get_text_length("Collapse All", fontsize=11) + 2
+        _outline(page, fitz.Rect(left, 100, left + 12, 112))
+
+    wide = _page(lambda page: draw(page, 100))
+    assert _read(wide) == "[x] Benefits [ ] Collapse All"
+    # Without the wide space the text can be a part of the first option.
+    assert "[ ]" not in _read(_page(lambda page: draw(page, 20)))
+
+
+def test_list_with_options_in_small_letters_keeps_each_mark() -> None:
+    def draw(page: Any, boxes: int) -> None:
+        for index, option in enumerate(("in person", "by mail", "by telephone")[:boxes]):
+            box = fitz.Rect(40, 100 + 12 * index, 49, 109 + 12 * index)
+            (_cross if index == 1 else _outline)(page, box)
+            page.insert_text((60, 108 + 12 * index), option, fontsize=11)
+
+    three = _read(_page(lambda page: draw(page, 3)))
+    assert three == "[ ] in person [x] by mail [ ] by telephone"
+    assert "[?]" in _read(_page(lambda page: draw(page, 2)))
+
+
+def test_arrow_is_no_box() -> None:
+    def arrow(page: Any, box: fitz.Rect) -> None:
+        places = ((3, 0), (9, 0), (9, 6), (12, 6), (6, 12), (0, 6), (3, 6), (3, 0))
+        page.draw_polyline([(box.x0 + x, box.y0 + y) for x, y in places], color=BLACK, width=1)
+
+    assert "[" not in _read(_pdf((arrow, "Yes")))
+
+
+def test_empty_cell_of_a_ruled_table_is_no_box() -> None:
+    def draw(page: Any) -> None:
+        for left, right in ((40, 200), (201, 217), (218, 300)):
+            for y in (100, 117):
+                page.draw_rect(fitz.Rect(left, y, right, y + 0.5), color=None, fill=BLACK)
+        for x in (200, 217):
+            page.draw_rect(fitz.Rect(x, 100, x + 0.5, 117.5), color=None, fill=BLACK)
+        page.insert_text((44, 112), "Parents", fontsize=11)
+        page.insert_text((222, 112), "E", fontsize=11)
+
+    assert _read(_page(draw)) == "Parents E"
+
+
+def test_filled_cell_of_a_table_is_no_box() -> None:
+    def draw(page: Any) -> None:
+        page.draw_rect(fitz.Rect(40, 100, 56, 116), color=None, fill=TINT)
+        page.draw_line((40, 116), (300, 116), color=BLACK, width=0.5)
+        page.insert_text((60, 112), "Rates", fontsize=11)
+
+    assert _read(_page(draw)) == "Rates"
+
+
+def test_shape_with_the_tone_of_the_page_is_no_box() -> None:
+    # The last strip of a shade beside the number of a slide.
+    def draw(page: Any) -> None:
+        page.draw_rect(fitz.Rect(20, 80, 300, 140), color=None, fill=TINT)
+        page.draw_rect(fitz.Rect(40, 100, 52, 112), color=None, fill=TINT)
+        page.insert_text((60, 110), "Health", fontsize=11)
+
+    assert _read(_page(draw)) == "Health"
+
+
+# A second font that was made for this test. It draws U+F0A1 as a round button, U+F0A4 as one with
+# a dot, U+F06C as a filled one, U+F0FC as a check mark, U+F06F as an empty box, U+F0FE as a box
+# with a check mark that goes out of it, and U+F0A3 and U+F053 as a sloping box, empty and marked.
+FORM_SIGNS = (
+    "eNqVVE1oE1EQnrdv025rdLN2K6EUTNT+HIStjRHR1CKU2lLQ0AqWWppum1/IH2kKETx4SNGDQvFgwZNVDyIiXqwK"
+    "nuKlh4IIelPwEMSfyx7qRZKts2+3a1Kr1glv3zcz35uZzL5ZIADQDFeAgufcmNLrXzrzGoB0o3V6NqVmS99eUdQf"
+    "oR6PJS9FSxdu3AHg0M/djEfUcLh7IIw+w38sjgbhNv8CcRnXoXgqX+jchwjINXwcSGZmVdpGP+BZGXU5pRaysAdO"
+    "oV9A3ZNWUxF178oiAP8S9cfZzFwe60JxJA0/GLXiOv1s4mpIDHwHQj/DNuKQaRE3CpxlwDO0uHEcPYOo9TpkFqlW"
+    "BGZpggDwTOd+C0r5N2QRHJb/H+Kqwf0oANqYpps1YG2rW+ge/MdP/rxY1WDXZXRExidhOw/nWUKXYccsSS2jLWv3"
+    "tYqmb2zUWO6ZFvGpuCTeEqcBREEUavogWHsjyyHDWViGEryDL6SZeMmw2RFaxOopcuCI5JU6vJKXFitrXLnajvvl"
+    "IFc2KpRBplmahRbowtaLVOH7+f38QYUXceun9GJfqLCwUAj1tbbaaELqGQklEqGRHslGpK+ew1A9hSGjI7U5T26X"
+    "tWvTsuP0y+5Oxe9XOt2CYKOdlnS0/hhD2OsCFKiTOrHKXxVyFWV4MhqdHFZcLhuRyXqdIXaP4Qe+Aw/eQ5AcpAt/"
+    "h7nxQLWskY+fyNeAHn0I//GmNnlNIDJeK9L8Pom0GJFNfrDag7G79aHrtBistr/X35I1vUKeB/XiqhmBTZuZCS9K"
+    "hxcfU3RFv1spUSdxV9btfHwdexfLaZ2gxIfIR+pP9pL1sO4kU3o2TBatMNUZbrz6wFjstjbgPSXWjO82J51NSSNq"
+    "xGI4zWnhm9DShrNmYg6/PCcs3ABuGBrM5FKegUQ6NqPm50YjsfmkmjNsmyYYhAzkIIURBiABaYjBDKiQhzkYhQhq"
+    "85BEPWfztrLMyf2L/AT3ABUC"
+)
+
+
+def _form_page(
+    *signs: tuple[str, str], named: bool = True, font_name: str = "Wingdings-Regular"
+) -> bytes:
+    """A page with signs. The text of the page has wrong characters for signs not ``named``."""
+    with fitz.open() as document:
+        page = document.new_page()
+        font = zlib.decompress(base64.b64decode(FORM_SIGNS))
+        number = page.insert_font(fontname="S1", fontbuffer=font)
+        for index, (sign, option) in enumerate(signs):
+            page.insert_text((40, 110 + 30 * index), sign, fontsize=11, fontname="S1")
+            page.insert_text((62, 110 + 30 * index), option, fontsize=11)
+        page.insert_text((40, 400), "The state plan covers these groups. " * 2, fontsize=11)
+        if not named:
+            document.xref_set_key(number, "ToUnicode", "null")
+        _name_font(document, number, font_name)
+        return bytes(document.tobytes())
+
+
+@pytest.mark.parametrize(
+    ("sign", "mark"),
+    [
+        ("\uf0a1", "[ ]"),
+        ("\uf0a4", "[x]"),
+        ("\uf06c", "[x]"),
+        ("\uf0fc", "[x]"),
+        ("\uf0fe", "[x]"),
+    ],
+)
+def test_signs_of_a_word_form_are_read(sign: str, mark: str) -> None:
+    # A disc and a check mark are a choice on a grey field of their own. In a white cell a disc can
+    # be a bullet too.
+    content = _form_page((sign, "Yes"), ("\uf06f", "No"))
+    for alone in (_in_a_cell, _on_a_field):
+        text = _read(_with(content, alone)).replace(" [", "[")
+        state = "[?]" if sign == "\uf06c" and alone is _in_a_cell else mark
+        assert text.startswith(f"{sign}{state} Yes \uf06f[ ] No The")
+
+
+@pytest.mark.parametrize(("sign", "mark"), [("\uf0a3", "[ ]"), ("\uf053", "[x]")])
+def test_signs_of_the_second_font_of_word_are_read(sign: str, mark: str) -> None:
+    content = _form_page((sign, "Yes"), ("\uf0a3", "No"), font_name="Wingdings2")
+    assert _read(content).replace(" [", "[").startswith(f"{sign}{mark} Yes \uf0a3[ ] No The")
+
+
+def _with(content: bytes, draw: Callable[[Any], None]) -> bytes:
+    with fitz.open(stream=content, filetype="pdf") as document:
+        draw(document[0])
+        return bytes(document.tobytes())
+
+
+def _in_a_cell(page: Any) -> None:
+    _cells(page, (36, 58, 300), (95, 118))
+
+
+def _on_a_field(page: Any) -> None:
+    page.draw_rect(fitz.Rect(38, 99, 54, 115), color=None, fill=TINT, overlay=False)
+
+
+@pytest.mark.parametrize("sign", ["\uf06c", "\uf0fc"])
+def test_bullet_beside_an_empty_box_gets_no_mark(sign: str) -> None:
+    options = ((sign, "Income up to 133% FPL"), ("\uf06f", "Pregnant women"), (sign, "Assets"))
+    text = _read(_form_page(*options))
+    assert "[x]" not in text and "[?]" not in text
+    assert "[ ] Pregnant women" in text
+    # A bullet of a text in a cell has words beside it in the cell.
+    wide = _read(_with(_form_page(*options), lambda page: _cells(page, (36, 300), (95, 118))))
+    assert "[x]" not in wide and "[?]" not in wide
+
+
+@pytest.mark.parametrize("sign", ["\uf06c", "\uf0fc"])
+def test_sign_in_a_document_without_empty_boxes_is_a_bullet(sign: str) -> None:
+    content = _form_page((sign, "Parents"), (sign, "Children"))
+    assert _read(_with(content, _in_a_cell)).count("[") == 0
+
+
+def test_empty_box_on_another_page_of_the_document_is_enough_for_a_check_mark() -> None:
+    first = _with(_form_page(("\uf0fc", "Categorically needy")), _in_a_cell)
+    with (
+        fitz.open(stream=first, filetype="pdf") as document,
+        fitz.open(stream=_form_page(("\uf06f", "Yes")), filetype="pdf") as other,
+    ):
+        document.insert_pdf(other)
+        blocks = _extract_pdf_blocks(
+            bytes(document.tobytes()), extraction={"pdf_check_boxes": True}
+        )
+    assert str(blocks[0].body).replace("\uf0fc ", "\uf0fc").startswith("\uf0fc[x] Categorically")
+
+
+@pytest.mark.parametrize("sign", ["\uf0a1", "\uf0a4", "\uf06c", "\uf0fc", "\uf053", "\uf0fe"])
+def test_private_character_of_a_font_without_boxes_has_no_state(sign: str) -> None:
+    # In a font of Greek letters and signs, these characters are letters, arrows and signs.
+    page = _form_page((sign, "133% FPL"), ("\uf06f", "No"), font_name="SymbolMT")
+    for content in (page, _with(page, _in_a_cell), _with(page, _on_a_field)):
+        text = _read(content)
+        assert "[x]" not in text and "[ ]" not in text
+
+
+def test_signs_that_the_text_does_not_name_are_read() -> None:
+    signs = ("\uf0a1", "\uf0a4", "\uf06c", "\uf0fc", "\uf06f", "\uf0fe")
+    options = ("Ring", "Dot", "Bullet", "Check", "Empty", "Out")
+    text = _read(_form_page(*zip(signs, options, strict=True), named=False))
+    marks = [text[: text.index(option)].rstrip()[-3:] for option in options]
+    assert [mark if mark.startswith("[") else "" for mark in marks] == [
+        "[ ]",
+        "[x]",
+        "",
+        "",
+        "[ ]",
+        "[x]",
+    ]
+
+
+def test_box_on_a_line_that_the_text_does_not_name_is_read() -> None:
+    with fitz.open(stream=_form_page(("\uf06f", "Yes"), named=False), filetype="pdf") as document:
+        # The line stops under the box, and its right part touches the place of the letter.
+        for left, right in ((34, 39.8), (52.5, 58)):
+            document[0].draw_line((left, 111), (right, 111), color=BLACK, width=0.6)
+        assert "[ ] Yes" in _read(bytes(document.tobytes()))
+
+
+def _unnamed(option: str, named: str = "") -> bytes:
+    """A page with a box and an option whose letters, but for ``named``, the file does not name."""
+    font = fitz.Font("helv")
+    with fitz.open(stream=_pdf((_outline, "")), filetype="pdf") as document:
+        page = document[0]
+        number = page.insert_font(fontname="F9", fontbuffer=font.buffer)
+        page.insert_text((60, 110), option, fontsize=11, fontname="F9")
+        lines = [f"<{font.has_glyph(ord(letter)):04x}> <{ord(letter):04x}>" for letter in {*named}]
+        document.update_stream(
+            int(document.xref_get_key(number, "ToUnicode")[1].split()[0]),
+            "\n".join(
+                [
+                    "/CIDInit /ProcSet findresource begin 12 dict begin begincmap",
+                    "/CMapName /Part def /CMapType 2 def",
+                    "1 begincodespacerange <0000> <ffff> endcodespacerange",
+                    *([f"{len(lines)} beginbfchar", *lines, "endbfchar"] if lines else []),
+                    "endcmap end end",
+                ]
+            ).encode(),
+        )
+        return bytes(document.tobytes())
+
+
+def test_word_without_a_printed_character_is_no_text() -> None:
+    def draw(page: Any) -> None:
+        _cells(page, (40, 200, 240, 280), (90, 120))
+        page.insert_text((44, 109), "Parents", fontsize=11)
+        page.insert_font(fontname="S1", fontbuffer=zlib.decompress(base64.b64decode(FORM_SIGNS)))
+        page.insert_text((228, 109), "\uf0a1", fontsize=5, fontname="S1", render_mode=3)
+        _cross(page, fitz.Rect(214, 99, 226, 111))
+        _outline(page, fitz.Rect(254, 99, 266, 111))
+
+    assert _read(_page(draw)).startswith("[x] [ ] Parents")
+
+
+def test_garbled_text_layer_is_not_read() -> None:
+    with pytest.raises(UnreadableBoxesError, match="a text layer that can not be read"):
+        _read(_form_page(("\uf06f", "Yes"), ("\uf0fc" * 20, "No"), named=False))
+    assert "[ ] Yes" in _read(_form_page(("\uf06f", "Yes"), ("\uf0fc" * 2, "No"), named=False))
+
+
+def test_square_before_a_number_is_no_box() -> None:
+    # The bullet of a slide number.
+    def draw(page: Any, option: str) -> None:
+        page.draw_rect(fitz.Rect(40, 100, 52, 112), color=None, fill=TINT)
+        page.insert_text((60, 110), option, fontsize=11)
+
+    assert _read(_page(lambda page: draw(page, "Premiums"))) == "[?] Premiums"
+    assert "[" not in _read(_page(lambda page: draw(page, "1234567")))
+
+
+def _grey_ring(marked: bool, parts: int = 1, dot: float = 0.48) -> Draw:
+    """The round button of a web form: a grey ring that is one filled shape, and a darker disc in it.
+
+    The ring is two circles, ``parts`` parts of a ring, or two circles of straight lines (0).
+    """
+
+    def arc(middle: fitz.Point, radius: float, start: int, turns: int) -> list[Any]:
+        step = 1 if turns > 0 else -1
+        bend = 0.5523 * radius * step
+        curves = []
+        for number in range(start, start + turns, step):
+            ways = [
+                fitz.Point(math.cos(math.pi / 2 * way), math.sin(math.pi / 2 * way))
+                for way in (number, number + step)
+            ]
+            one, two = (middle + way * radius for way in ways)
+            curves.append(
+                (
+                    one,
+                    one + fitz.Point(-ways[0].y, ways[0].x) * bend,
+                    two - fitz.Point(-ways[1].y, ways[1].x) * bend,
+                    two,
+                )
+            )
+        return curves
+
+    def draw(page: Any, box: fitz.Rect) -> None:
+        middle, radius = (box.tl + box.br) / 2, 3.4
+        shape = page.new_shape()
+        if parts == 1:
+            for curve in arc(middle, radius, 0, 4) + arc(middle, 0.78 * radius, 0, 4):
+                shape.draw_bezier(*curve)
+        if parts == 0:  # two circles of straight lines
+            for size in (radius, 0.78 * radius):
+                angles = [math.pi / 8 * number for number in range(17)]
+                shape.draw_polyline(
+                    [middle + fitz.Point(math.cos(way), math.sin(way)) * size for way in angles]
+                )
+        for part in range(parts if parts > 1 else 0):
+            outer, inner = arc(middle, radius, part, 1), arc(middle, 0.78 * radius, part + 1, -1)
+            for curve in outer:
+                shape.draw_bezier(*curve)
+            shape.draw_line(outer[-1][-1], inner[0][0])
+            for curve in inner:
+                shape.draw_bezier(*curve)
+            shape.draw_line(inner[-1][-1], outer[0][0])
+        shape.finish(color=None, fill=(0.733,) * 3, even_odd=parts < 2)
+        if marked:
+            for curve in arc(middle, dot * radius, 0, 4):
+                shape.draw_bezier(*curve)
+            shape.finish(color=None, fill=(0.438,) * 3)
+        shape.commit()
+
+    return draw
+
+
+@pytest.mark.parametrize("parts", [1, 4, 0])
+def test_ring_that_is_one_filled_shape_is_a_round_button(parts: int) -> None:
+    text = _read(_pdf((_grey_ring(True, parts), "Yes"), (_grey_ring(False, parts), "No")))
+    assert text.endswith("? [x] Yes [ ] No")
+
+
+def test_ring_with_a_narrow_hole_is_a_letter() -> None:
+    def letter(page: Any, box: fitz.Rect) -> None:
+        shape = page.new_shape()
+        shape.draw_oval(box + (2, 2, -2, -2))
+        shape.draw_oval(box + (3.4, 2.6, -3.4, -2.6))
+        shape.finish(color=None, fill=BLACK, even_odd=True)
+        shape.commit()
+
+    assert "[" not in _read(_pdf((letter, "Yes")))
+
+
+def test_option_under_a_round_button_is_its_option() -> None:
+    # A narrow column of a web form.
+    def draw(page: Any) -> None:
+        for number, words in enumerate((("Bet", "we", "en"), ("Up", "to"))):
+            top = 100 + 60 * number
+            _grey_ring(number == 1)(page, fitz.Rect(200, top, 212, top + 12))
+            for line, word in enumerate(words):
+                page.insert_text((202, top + 22 + 12 * line), word, fontsize=9)
+
+    assert _read(_page(draw)) == "[ ] Bet we en [x] Up to"
+
+
+def test_small_dot_in_a_filled_ring_is_not_certain() -> None:
+    assert _read(_pdf((_grey_ring(True, dot=0.25), "Yes"))).endswith("? [?] Yes")
+
+
+def test_text_that_is_drawn_as_shapes_is_not_read() -> None:
+    def letters(count: int) -> Draw:
+        def draw(page: Any, box: fitz.Rect) -> None:
+            for number in range(count):
+                left = 40 + number % 40 * 8
+                top = 300 + number // 40 * 14
+                points = ((0, 9), (0, 0), (5, 0), (5, 3), (2, 3), (2, 9), (0, 9))
+                page.draw_polyline([(left + x, top + y) for x, y in points], color=None, fill=BLACK)
+
+        return draw
+
+    # The page has 23 printed letters. A few shapes are a sign or a small drawing.
+    assert "[ ] Yes" in _read(_pdf((_outline, "Yes"), extra=letters(19)))
+    with pytest.raises(UnreadableBoxesError, match="a page whose text is drawn as shapes"):
+        _read(_pdf((_outline, "Yes"), extra=letters(40)))
+
+
+def test_option_in_letters_that_the_file_does_not_name_is_not_read() -> None:
+    with pytest.raises(UnreadableBoxesError, match="letters that the file does not name"):
+        _read(_unnamed("XVI"))
+    # One sign without a name in a word is a joined "fi".
+    assert "[ ]" in _read(_unnamed("Xamily", named="amily"))
+
+
+def test_box_with_a_dark_mark_on_the_white_shape_is_read() -> None:
+    def twice(page: Any, box: fitz.Rect) -> None:
+        _white_ground(page, box)
+        for tone in (WHITE, BLACK):
+            page.draw_rect(box + (3, 3, -3, -3), color=None, fill=tone)
+
+    assert _read(_pdf((twice, "Yes"))).endswith("? [x] Yes")
+
+
+def _ground(page: Any, box: fitz.Rect, tone: float) -> None:
+    page.draw_rect(box + (-20, -8, 80, 8), color=None, fill=(tone,) * 3)
+
+
+def test_dark_or_marked_ground_of_a_box_is_not_empty() -> None:
+    def tinted(draw: Draw) -> Draw:
+        def draw_box(page: Any, box: fitz.Rect) -> None:
+            _ground(page, box, 0.87)
+            draw(page, box)
+            _outline(page, box)
+
+        return draw_box
+
+    def faint_mark(page: Any, box: fitz.Rect) -> None:
+        page.draw_oval(box + (3, 3, -3, -3), color=None, fill=(0.82,) * 3)
+
+    assert _read(_pdf((tinted(lambda page, box: None), "Yes"))).endswith("? [ ] Yes")
+    dark = tinted(lambda page, box: _ground(page, box, 0.7))
+    assert _read(_pdf((dark, "Yes"))).endswith("? [?] Yes")
+    assert _read(_pdf((tinted(faint_mark), "Yes"))).endswith("? [?] Yes")
+
+
+def test_shade_behind_a_part_of_the_box_is_no_mark() -> None:
+    def half(page: Any, box: fitz.Rect) -> None:
+        page.draw_rect(
+            (box.x0 - 20, box.y0 - 8, box.x0 + 6, box.y1 + 8), color=None, fill=(0.8,) * 3
+        )
+        _outline(page, box)
+
+    assert _read(_pdf((half, "Yes"))).endswith("? [?] Yes")
+
+
+def test_picture_of_a_grey_box_is_no_round_button() -> None:
+    def grey(page: Any, box: fitz.Rect) -> None:
+        with fitz.open() as other:
+            small = other.new_page(width=14, height=14)
+            small.draw_rect((0.5, 0.5, 13.5, 13.5), color=BLACK, fill=(0.88,) * 3, width=1)
+            page.insert_image(box, pixmap=small.get_pixmap(dpi=144))
+
+    assert _read(_pdf((grey, "Yes"))).endswith("? [?] Yes")
+
+
+def test_text_in_the_cell_of_a_box_is_its_option() -> None:
+    def draw(page: Any) -> None:
+        _cells(page, (40, 200, 300, 400), (90, 120))
+        page.insert_text((44, 109), "Parents", fontsize=11)
+        for left, mark, option in ((214, _cross, "Yes"), (314, _outline, "No")):
+            mark(page, fitz.Rect(left, 99, left + 12, 111))
+            page.insert_text((left + 20, 109), option, fontsize=11)
+
+    assert _read(_page(draw)) == "Parents [x] Yes [ ] No"
+
+
+def test_check_mark_without_a_width_does_not_start_the_option() -> None:
+    def draw(page: Any) -> None:
+        _outline(page, fitz.Rect(40, 98, 52, 110))
+        number = page.insert_font(
+            fontname="S1", fontbuffer=zlib.decompress(base64.b64decode(FORM_SIGNS))
+        )
+        document = page.parent
+        child = int(document.xref_get_key(number, "DescendantFonts")[1].strip("[] ").split()[0])
+        document.xref_set_key(child, "W", "null")
+        document.xref_set_key(child, "DW", "0")
+        page.insert_text((41, 108), "\uf0fc", fontsize=11, fontname="S1")
+        page.insert_text((54, 108), "All Indian programs", fontsize=11)
+
+    content = _page(draw)
+    with fitz.open(stream=content, filetype="pdf") as document:
+        first = next(word for word in document[0].get_text("words") if word[4] == "All")
+        assert first[0] < 46  # the word starts at the sign, which is not in its text
+    assert "[x] All Indian programs" in _read(content)
+
+
+def test_ground_that_fills_the_box_is_no_mark() -> None:
+    def ground(page: Any, box: fitz.Rect) -> None:
+        place = box + (0.3, 0.3, -0.3, -0.3)
+        points = [place.tl, place.tr, place.br, place.bl, place.tl]
+        page.draw_polyline(points, color=None, fill=(0.87,) * 3)
+        _outline(page, box)
+
+    assert _read(_pdf((ground, "Yes"))).endswith("? [ ] Yes")
+
+
+def test_page_with_more_letters_than_shapes_is_read() -> None:
+    def drawing(page: Any, box: fitz.Rect) -> None:
+        for number in range(30):
+            left = 40 + number * 8
+            points = ((0, 9), (0, 0), (5, 0), (5, 3), (2, 3), (2, 9), (0, 9))
+            page.draw_polyline([(left + x, 300 + y) for x, y in points], color=None, fill=BLACK)
+        page.insert_text((40, 400), "The state plan covers these groups. " * 2, fontsize=11)
+
+    assert "[ ] Yes" in _read(_pdf((_outline, "Yes"), extra=drawing))
+
+
+def test_sign_that_is_printed_two_times_is_one_box() -> None:
+    def again(page: Any) -> None:
+        page.insert_font(fontname="S1", fontbuffer=zlib.decompress(base64.b64decode(FORM_SIGNS)))
+        page.insert_text((40.2, 110), "\uf0fe", fontsize=11, fontname="S1")
+
+    text = _read(_with(_form_page(("\uf0fe", "Yes"), named=False), again))
+    assert "[x] Yes" in text and "[?]" not in text

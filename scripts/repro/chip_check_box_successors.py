@@ -222,7 +222,13 @@ def note_lost_cells(rows: list[dict[str, Any]]) -> int:
 
 def missed_squares(page: Any) -> list[tuple[float, float, float, float]]:
     """The squares in the picture of the page that are no box of the reader and no typed box."""
-    squares = drawn_squares(page)
+    return not_read(page, drawn_squares(page))
+
+
+def not_read(
+    page: Any, squares: list[tuple[float, float, float, float]]
+) -> list[tuple[float, float, float, float]]:
+    """The places that touch no box of the reader and are not in a typed box."""
     if not squares:
         return []
     known = [fitz.Rect(box.rect) for box in page_check_boxes(page, flags=fitz.TEXTFLAGS_TEXT)]
