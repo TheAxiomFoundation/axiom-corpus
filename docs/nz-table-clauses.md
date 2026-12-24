@@ -18,7 +18,8 @@ table that no one names stays one row, and other New Zealand scopes don't change
   is the part, as for a clause that isn't in a table.
 - **Body:** the clause's own table rows, one line for each row, with cells joined by ` | `.
   The clause number isn't in the body. (The row of the whole table runs a row into the line
-  above it where that line starts with "(". That hasn't changed.)
+  above it where that line starts with "(", unless the scope was extracted with
+  `--label-lines own`.)
 - **Heading:** the italic line directly above the clause, if there is one. The publisher's
   notes call it the clause's heading.
 - **`identifiers["corpus:table_row"]`:** the path of the row that holds the whole table.

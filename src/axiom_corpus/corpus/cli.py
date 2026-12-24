@@ -1598,6 +1598,7 @@ def _cmd_extract_nz_legislation(args: argparse.Namespace) -> int:
         expression_date=expression_date,
         limit=args.limit,
         table_clauses=tuple(args.table_clauses or ()),
+        own_lines=args.label_lines == "own",
     )
     print(json.dumps(_nz_legislation_report_json(report), indent=2, sort_keys=True))
     return (
@@ -6223,6 +6224,16 @@ def build_parser() -> argparse.ArgumentParser:
         help=(
             "PCO id of a schedule provision that prints numbered clauses as the rows of one "
             "table. Each clause also gets a row of its own."
+        ),
+    )
+    extract_nz_cmd.add_argument(
+        "--label-lines",
+        choices=("own", "joined"),
+        required=True,
+        help=(
+            "own: a heading or label below a line that starts with '(' gets a line of its own; "
+            "choose it for a new capture. joined: it is run into that line, as in the scopes "
+            "locked until 2026-12-24, and only rebuilds one of them."
         ),
     )
     extract_nz_cmd.add_argument("--allow-incomplete", action="store_true")

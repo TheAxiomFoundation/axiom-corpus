@@ -292,6 +292,7 @@ def render_nz_pco_legal_text(
     element: ET.Element,
     *,
     excluded: set[ET.Element] | None = None,
+    own_lines: bool = False,
 ) -> str:
     """Render substantive PCO text once in document order.
 
@@ -300,18 +301,24 @@ def render_nz_pco_legal_text(
     formatting. Editorial, accessibility, and amendment-history metadata are
     excluded from every caller, including schedule hierarchy bodies.
     """
-    return render_nz_pco_marked_text(element, excluded=excluded).text
+    return render_nz_pco_marked_text(element, excluded=excluded, own_lines=own_lines).text
 
 
 def render_nz_pco_marked_text(
     element: ET.Element,
     *,
     excluded: set[ET.Element] | None = None,
+    own_lines: bool = False,
 ) -> NZRenderedText:
     """Render the text of ``render_nz_pco_legal_text`` and mark its publisher elements.
 
     Offsets are carried through every join, never found by searching the text:
     a label ``1`` can occur many times in one body.
+
+    With ``own_lines`` a block starts a line of its own, except the block right after
+    a label printed in parentheses, "(a)". Without it, a block also runs into any line
+    above it that starts with "(", such as a formula, and takes the next label along.
+    The scopes locked until 2026-12-24 are read that way.
     """
     excluded_elements = excluded or set()
     skipped_tags = {
@@ -363,24 +370,30 @@ def render_nz_pco_marked_text(
         return after
 
     def join(
-        parts: list[tuple[str, bool, list[NZPublisherMark | _MovedMarks]]],
+        parts: list[tuple[str, str | None, list[NZPublisherMark | _MovedMarks]]],
     ) -> tuple[str, list[NZPublisherMark | _MovedMarks]]:
         output = ""
         marks: list[NZPublisherMark | _MovedMarks] = []
-        prior_block = False
-        for value, is_block, value_marks in parts:
+        prior_block = after_open_label = False
+        for value, tag, value_marks in parts:
+            is_block = tag in block_tags
             value = settled(value.strip(), value, value_marks)
             if not value:
                 continue
             if output:
                 separator = "\n" if prior_block or is_block else " "
-                if output.rsplit("\n", 1)[-1].strip().startswith("(") and is_block:
+                if is_block and (
+                    after_open_label
+                    if own_lines
+                    else output.rsplit("\n", 1)[-1].strip().startswith("(")
+                ):
                     separator = " "
                 output += separator
             if value_marks:
                 marks.append(_MovedMarks(len(output), value_marks))
             output += value
             prior_block = is_block
+            after_open_label = tag == "label" and value.startswith("(")
         text = "\n".join(
             line for line in (" ".join(line.split()) for line in output.splitlines()) if line
         )
@@ -414,15 +427,15 @@ def render_nz_pco_marked_text(
                     row_text += rendered_cell
             return row_text, row_marks
 
-        parts: list[tuple[str, bool, list[NZPublisherMark | _MovedMarks]]] = []
+        parts: list[tuple[str, str | None, list[NZPublisherMark | _MovedMarks]]] = []
         if value := clean(node.text):
-            parts.append((value, False, []))
+            parts.append((value, None, []))
         for child in node:
             child_text, child_marks = yield child
             if child_text.strip():
-                parts.append((child_text, child.tag in block_tags, child_marks))
+                parts.append((child_text, child.tag, child_marks))
             if tail := clean(child.tail):
-                parts.append((tail, False, []))
+                parts.append((tail, None, []))
         text, marks = join(parts)
         if text and node.tag in NZ_PUBLISHER_MARK_TAGS:
             marks.append(NZPublisherMark(0, len(text), node.tag, text))
@@ -533,12 +546,14 @@ class NZPCOConverter:
     RSS_URL = "https://www.legislation.govt.nz/subscribe/nzpco-rss.xml"
     BASE_URL = "https://www.legislation.govt.nz"
     _SCHEDULE_HIERARCHY_TAGS = frozenset({"head1", "head2", "part", "subpart"})
+    _own_lines = False
 
     def __init__(
         self,
         timeout: int = 30,
         api_key: str | None = None,
         transport: httpx.BaseTransport | None = None,
+        own_lines: bool = False,
     ):
         """Initialize the converter.
 
@@ -549,10 +564,13 @@ class NZPCOConverter:
                 variable.
             transport: httpx transport for the converter's client, such as a
                 mock; closed with the client.
+            own_lines: Give each block of a provision a line of its own
+                (``render_nz_pco_marked_text``).
         """
         self.timeout = timeout
         self._api_key = api_key or os.environ.get(NZ_LEGISLATION_API_KEY_ENV) or None
         self._transport = transport
+        self._own_lines = own_lines
         self._client: httpx.Client | None = None
 
     @property
@@ -765,7 +783,7 @@ class NZPCOConverter:
 
         prov_body = elem.find("prov.body")
         if prov_body is not None:
-            rendered = render_nz_pco_marked_text(prov_body)
+            rendered = render_nz_pco_marked_text(prov_body, own_lines=self._own_lines)
 
             for subprov in self._immediate_structural_descendants(
                 prov_body,
@@ -964,7 +982,7 @@ class NZPCOConverter:
         *,
         excluded: set[ET.Element] | None = None,
     ) -> str:
-        return render_nz_pco_legal_text(elem, excluded=excluded)
+        return render_nz_pco_legal_text(elem, excluded=excluded, own_lines=self._own_lines)
 
     def _extract_text_recursive(self, elem: ET.Element) -> str:
         """Extract all text content from an element, including nested elements."""

@@ -1373,6 +1373,8 @@ def test_extract_uk_legislation_cli(tmp_path, capsys, monkeypatch):
 def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
     import axiom_corpus.corpus.cli as cli
 
+    own_lines: list[bool] = []
+
     base = tmp_path / "corpus"
     source_xml = tmp_path / "nz.xml"
     source_xml.write_text("<act />")
@@ -1396,6 +1398,7 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
         assert kwargs["source_as_of"] == "2026-06-16"
         assert kwargs["expression_date"].isoformat() == "2026-04-01"
         assert kwargs["limit"] == 10
+        own_lines.append(kwargs["own_lines"])
         return NZLegislationExtractReport(
             version="2026-06-16-nz",
             source_count=1,
@@ -1418,30 +1421,36 @@ def test_extract_nz_legislation_cli(tmp_path, capsys, monkeypatch):
 
     monkeypatch.setattr(cli, "extract_nz_legislation", fake_extract)
 
-    exit_code = main(
-        [
-            "extract-nz-legislation",
-            "--base",
-            str(base),
-            "--version",
-            "2026-06-16-nz",
-            "--source-xml",
-            str(source_xml),
-            "--source-dir",
-            str(source_dir),
-            "--as-of",
-            "2026-06-16",
-            "--expression-date",
-            "2026-04-01",
-            "--limit",
-            "10",
-        ]
-    )
+    arguments = [
+        "extract-nz-legislation",
+        "--base",
+        str(base),
+        "--version",
+        "2026-06-16-nz",
+        "--source-xml",
+        str(source_xml),
+        "--source-dir",
+        str(source_dir),
+        "--as-of",
+        "2026-06-16",
+        "--expression-date",
+        "2026-04-01",
+        "--limit",
+        "10",
+    ]
+    exit_code = main([*arguments, "--label-lines", "own"])
     output = capsys.readouterr().out
 
     assert exit_code == 0
     assert '"jurisdiction": "nz"' in output
     assert '"document_class": "statute"' in output
+
+    # The choice changes the stored text, so a run has to state it.
+    main([*arguments, "--label-lines", "joined"])
+    assert own_lines == [True, False]
+    with pytest.raises(SystemExit):
+        main(arguments)
+    assert "--label-lines" in capsys.readouterr().err
 
 
 def test_extract_belgian_eli_cli(tmp_path, capsys, monkeypatch):
