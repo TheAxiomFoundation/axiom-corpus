@@ -597,22 +597,40 @@ such PDFs. Without them extraction is unchanged.
   the result against a rendering. This key works with every PDF segmentation.
 - `pdf_check_boxes: true` writes the state of a form's drawn boxes before their
   options: `[x]` for a marked box, `[ ]` for an empty one and `[?]` for one whose
-  state is not certain. The state comes from the page as it is printed (a fill, a
+  state or option is not certain. The state comes from the page as it is printed (a fill, a
   cross, a dot, an image or a form field), never from the text. In a table with a
   box in each column, the marks of a row stand before the row's label, in column
-  order; say in the row's metadata which columns these are. A box is `[?]` when its
-  darkness is between empty and marked, when a cross or check mark stands beside it
-  and not in it, and when a "Yes" and the "No" after it are both marked. A square that
-  can be a box but has no outline, a very light one, or a side of 20 to 30 points is
-  `[?]` too. Keep the row of a page with `[?]` on a hold list. Extraction stops at a
-  box with no option to its right, and where an option clearly stands to the left of
-  its box. The key reads every small outlined
+  order; say in the row's metadata which columns these are. A box is `[?]` when
+  - a text, a tint or a watermark is in it, or its darkness is between empty and marked;
+  - a cross, a check mark or a filled sign stands beside it and not in it;
+  - a "Yes" and the "No" after it are both marked;
+  - two boxes have the same option;
+  - the text to its left is nearer than the text to its right, or it has no text to its
+    right. The number of an item (`6.2.10.`, `4.1- LR`, `(iii)`) does not count as a text;
+  - it stands beside the middle of its option, or beside a line of another option;
+  - a line of the page goes through it;
+  - it has no outline, a very light one, or a side of 20 to 30 points.
+  A character of a sign font that is drawn as a box is a box too. The mark stands before the
+  option, and the character stays in the text. A character with a meaning that is not known
+  gets `[?]`. Where an option starts with the number of an item, the mark stands before the
+  number.
+  Keep the row of a page with `[?]` on a hold list. The key reads every small outlined
   square or circle as a box, so use it for forms only and compare a sample with
-  the page images. It works with the default per-page segmentation, and rejects
-  `ocr`, `force_ocr` and `sort_text`.
+  the page images. It works with the default per-page segmentation, `sort_text` and `ocr`,
+  and rejects `force_ocr`. A mark that is typed as a character with no box around it stays
+  in the text as it is.
+- `pdf_check_boxes_unread_pages: [2, 3]` names the pages, from 1, whose boxes the key can not
+  read: a page picture, also one with a text layer over it, a page that `ocr` reads, a page whose
+  text is drawn as shapes, and a page with a box that has no text beside it, for example at the page edge. Extraction stops at
+  such a page when it is not in the list, and at a page in the list that can be read. A listed
+  page keeps the text that it has without `pdf_check_boxes`, so the text does not say that it
+  has boxes: keep its row on a hold list too.
   `axiom_corpus.corpus.pdf_check_boxes.unmarked_pages` compares the marks of the
   rows with the boxes of the PDF, and names each page where the numbers differ. It uses
-  the same reader, so it does not find a box that the reader does not see.
+  the same reader, so it does not find a box that the reader does not see. Use
+  `scripts/repro/check_box_second_look.py` for that: `drawn_squares` finds squares in the picture
+  of the page and shares no code with the reader. It also finds letters of logos and headlines, so
+  keep the number of the squares that were looked at for each page, and stop at a page that has more.
 
 `amendment_markup` and `sort_blocks` work only with the default per-page
 segmentation and reject `ocr`, `force_ocr`, `text_replacements`,

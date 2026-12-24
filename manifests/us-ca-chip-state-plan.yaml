@@ -45,6 +45,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -78,6 +79,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -112,6 +114,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -145,6 +148,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -179,6 +183,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -211,6 +216,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -245,6 +251,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -277,6 +284,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -311,6 +319,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -342,6 +352,8 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 4, 5]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -374,6 +386,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -406,6 +419,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -437,6 +451,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -468,6 +483,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -498,6 +514,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -529,6 +546,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -559,6 +577,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)
@@ -591,6 +610,7 @@ documents:
   request: *id001
   extraction:
     ocr: true
+    pdf_check_boxes: true
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services (medicaid.gov)

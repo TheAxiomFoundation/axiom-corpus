@@ -62,6 +62,8 @@ documents:
   citation_path: us/policy/cms/chip-spa/ca/ca-chipspa-20
   extraction:
     page_citation_prefix: page
+    pdf_check_boxes: true
+    pdf_check_boxes_unread_pages: [2, 3, 4, 5, 6]
   metadata:
     primary_source: true
     source_authority: Centers for Medicare & Medicaid Services

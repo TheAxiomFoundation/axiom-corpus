@@ -51,6 +51,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [2, 3]
   - source_id: cms-chip-spa-al-al-21-0022-109811-summary
     jurisdiction: us
     document_class: policy
@@ -101,6 +103,9 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      ocr: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [3]
   - source_id: cms-chip-spa-al-al-23-0026-rim2-147101-summary
     jurisdiction: us
     document_class: policy
@@ -151,6 +156,9 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      ocr: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [14, 15, 16, 18, 20, 21, 22, 23, 24, 31, 38, 42, 48, 55, 56, 62, 63]
   - source_id: cms-chip-spa-al-al-24-0031-fcep-and-al-24-0031-absc-164786-summary
     jurisdiction: us
     document_class: policy
@@ -201,6 +209,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [24]
   - source_id: cms-chip-spa-ca-ca-24-0046-167541-summary
     jurisdiction: us
     document_class: policy
@@ -251,6 +261,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-ca-ca-21-0032-126251-summary
     jurisdiction: us
     document_class: policy
@@ -301,6 +312,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-ct-ct-22-0001-and-ct-22-0001-chip-145381-summary
     jurisdiction: us
     document_class: policy
@@ -351,6 +363,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-il-il-21-0006-chip-144706-summary
     jurisdiction: us
     document_class: policy
@@ -401,6 +414,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [105, 106]
   - source_id: cms-chip-spa-il-il-21-0007-chip-144711-summary
     jurisdiction: us
     document_class: policy
@@ -451,6 +466,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-il-il-21-0014-126246-summary
     jurisdiction: us
     document_class: policy
@@ -501,6 +517,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-ma-ma-chipspa-15-3381-summary
     jurisdiction: us
     document_class: policy
@@ -551,6 +568,9 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      ocr: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [2, 3]
   - source_id: cms-chip-spa-md-md-23-0002-chip-and-md-23-0003-chip-and-md-23-0004-chip-152926-summary
     jurisdiction: us
     document_class: policy
@@ -601,6 +621,9 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      ocr: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [174, 175, 176, 177, 178]
   - source_id: cms-chip-spa-me-me-23-0025-158866-summary
     jurisdiction: us
     document_class: policy
@@ -651,6 +674,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-me-me-20-0021-144721-summary
     jurisdiction: us
     document_class: policy
@@ -701,6 +725,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [4]
   - source_id: cms-chip-spa-me-me-22-0020-144716-summary
     jurisdiction: us
     document_class: policy
@@ -751,6 +777,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [4]
   - source_id: cms-chip-spa-me-me-23-0006-me-23-0007-147821-summary
     jurisdiction: us
     document_class: policy
@@ -801,6 +829,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-mi-mi-13-0001-mc1-3216-summary
     jurisdiction: us
     document_class: policy
@@ -851,6 +880,9 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      ocr: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [2, 4, 5, 6, 7, 8, 9]
   - source_id: cms-chip-spa-mn-mn-chipspa-4-3596-summary
     jurisdiction: us
     document_class: policy
@@ -901,6 +933,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [2, 3]
   - source_id: cms-chip-spa-mn-mn-22-0001-136871-summary
     jurisdiction: us
     document_class: policy
@@ -951,6 +985,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-mo-mo-15-0009-3401-summary
     jurisdiction: us
     document_class: policy
@@ -1001,6 +1036,9 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      ocr: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [2, 3]
   - source_id: cms-chip-spa-ne-ne-cspa-07-1396-summary
     jurisdiction: us
     document_class: policy
@@ -1051,6 +1089,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-ny-ny-23-0034-chip-and-ny-23-0034a-chip-158071-summary
     jurisdiction: us
     document_class: policy
@@ -1101,6 +1140,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [34]
   - source_id: cms-chip-spa-ny-ny-25-0041-chip-192526-summary
     jurisdiction: us
     document_class: policy
@@ -1151,6 +1192,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-ok-ok-cspa-05-1801-summary
     jurisdiction: us
     document_class: policy
@@ -1201,6 +1243,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-cspa-7-1401-summary
     jurisdiction: us
     document_class: policy
@@ -1251,6 +1294,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-cspa-7-1401-pdf-2
     jurisdiction: us
     document_class: policy
@@ -1275,6 +1319,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-24-0141-and-or-24-0140-186976-summary
     jurisdiction: us
     document_class: policy
@@ -1325,6 +1370,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [187]
   - source_id: cms-chip-spa-or-or-cspa-16-1591-summary
     jurisdiction: us
     document_class: policy
@@ -1375,6 +1422,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-cspa-16-1591-pdf-2
     jurisdiction: us
     document_class: policy
@@ -1399,6 +1447,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-23-0136-148841-summary
     jurisdiction: us
     document_class: policy
@@ -1449,6 +1498,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-cspa-14-1641-summary
     jurisdiction: us
     document_class: policy
@@ -1499,6 +1549,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-cspa-14-1641-pdf-2
     jurisdiction: us
     document_class: policy
@@ -1523,6 +1574,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-cspa-11-1451-summary
     jurisdiction: us
     document_class: policy
@@ -1573,6 +1625,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-or-or-cspa-11-1451-pdf-2
     jurisdiction: us
     document_class: policy
@@ -1597,6 +1650,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-ri-ri-22-0026-170526-summary
     jurisdiction: us
     document_class: policy
@@ -1647,6 +1701,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-sd-sd-16-0006-3686-summary
     jurisdiction: us
     document_class: policy
@@ -1697,6 +1752,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
   - source_id: cms-chip-spa-tn-tn-24-0023-167536-summary
     jurisdiction: us
     document_class: policy
@@ -1747,6 +1804,7 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
   - source_id: cms-chip-spa-va-va-21-0027-110751-summary
     jurisdiction: us
     document_class: policy
@@ -1797,6 +1855,9 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      ocr: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [3]
   - source_id: cms-chip-spa-wa-wa-24-3000-and-wa-24-5000-184011-summary
     jurisdiction: us
     document_class: policy
@@ -1847,6 +1908,8 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204]
   - source_id: cms-chip-spa-wi-wi-13-0028-mc1-3246-summary
     jurisdiction: us
     document_class: policy
@@ -1897,3 +1960,6 @@ documents:
     extraction:
       page_citation_prefix: page
       sort_text: true
+      ocr: true
+      pdf_check_boxes: true
+      pdf_check_boxes_unread_pages: [2, 4, 5, 6, 7, 8, 9]

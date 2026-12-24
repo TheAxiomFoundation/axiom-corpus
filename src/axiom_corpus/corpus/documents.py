@@ -44,7 +44,7 @@ from axiom_corpus.corpus.content_quality import (
 )
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
-from axiom_corpus.corpus.pdf_check_boxes import marked_page_text
+from axiom_corpus.corpus.pdf_check_boxes import UnreadableBoxesError, marked_page_text
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
@@ -1285,6 +1285,9 @@ def _extract_pdf_blocks(
         value = extraction_config.get(key)
         if value is not None and not isinstance(value, bool):
             raise ValueError(f"{key} must be true or false, not {value!r}")
+    unread_box_pages = _pdf_check_box_unread_pages(extraction_config)
+    if extraction_config.get("pdf_check_boxes") and extraction_config.get("force_ocr"):
+        raise ValueError("pdf_check_boxes cannot be combined with force_ocr")
     # ocr_dpi and ocr_orientation are read only when OCR runs (force_ocr, or ocr on a
     # page with no text layer); check them up front so a bad value fails every PDF
     # extraction.
@@ -1336,6 +1339,11 @@ def _extract_pdf_blocks(
     blocks: list[_DocumentBlock] = []
     page_citation_prefix = extraction_config.get("page_citation_prefix")
     with fitz.open(stream=content, filetype="pdf") as document:
+        if max(unread_box_pages, default=0) > document.page_count:
+            raise ValueError(
+                f"pdf_check_boxes_unread_pages names page {max(unread_box_pages)}, and the PDF "
+                f"has {document.page_count} pages"
+            )
         if markup is not None and markup.start_page > document.page_count:
             raise ValueError(
                 f"amendment_markup start_page {markup.start_page} is past the last page "
@@ -4046,15 +4054,66 @@ def _pdf_line_extent(line: dict[str, Any]) -> tuple[float, float] | None:
     return (float(bbox[1]), float(bbox[3]))
 
 
+def _pdf_check_box_unread_pages(extraction: dict[str, Any]) -> frozenset[int]:
+    """The pages, from 1, whose boxes the manifest says ``pdf_check_boxes`` can not read."""
+    value = extraction.get("pdf_check_boxes_unread_pages")
+    if value is None:
+        return frozenset()
+    if not extraction.get("pdf_check_boxes"):
+        raise ValueError("pdf_check_boxes_unread_pages needs pdf_check_boxes")
+    if (
+        not isinstance(value, list)
+        or not value
+        or any(isinstance(page, bool) or not isinstance(page, int) or page < 1 for page in value)
+        or value != sorted(set(value))
+    ):
+        raise ValueError(
+            "pdf_check_boxes_unread_pages must be a list of page numbers in ascending order"
+        )
+    return frozenset(value)
+
+
+def _pdf_check_box_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
+    """The page text with a mark before each option.
+
+    A page that can not be read stops the extraction, except where the manifest lists it: then
+    it keeps the text that it has without the key. A listed page that can be read stops the
+    extraction too, so the list always names the pages without marks and no other.
+    """
+    number = page.number + 1
+    listed = number in _pdf_check_box_unread_pages(extraction)
+    sort = bool(extraction.get("sort_text"))
+    flags = _pdf_text_flags(extraction, default=fitz.TEXTFLAGS_TEXT)
+    text = str(page.get_text("text", sort=sort, flags=flags))
+    try:
+        if _normalize_text(text) and extraction.get("ocr") and _pdf_page_needs_ocr(page, text):
+            raise UnreadableBoxesError(f"PDF page {number}: a page that is read by OCR")
+        marked = marked_page_text(page, text, flags=flags, sort=sort)
+    except UnreadableBoxesError as error:
+        if not listed:
+            raise UnreadableBoxesError(
+                f"{error}; list the page in pdf_check_boxes_unread_pages and keep its row on a "
+                "hold list"
+            ) from error
+        return _pdf_page_text(
+            page,
+            extraction={
+                key: value
+                for key, value in extraction.items()
+                if key not in ("pdf_check_boxes", "pdf_check_boxes_unread_pages")
+            },
+        )
+    if listed:
+        raise ValueError(
+            f"PDF page {number} is in pdf_check_boxes_unread_pages, but its boxes can be read"
+        )
+    return _replace_text(marked, _text_replacements(extraction))
+
+
 def _pdf_page_text(page: Any, *, extraction: dict[str, Any]) -> str:
-    text_replacements = _text_replacements(extraction)
     if extraction.get("pdf_check_boxes"):
-        unsupported = [key for key in ("ocr", "force_ocr", "sort_text") if extraction.get(key)]
-        if unsupported:
-            raise ValueError(f"pdf_check_boxes cannot be combined with {', '.join(unsupported)}")
-        flags = _pdf_text_flags(extraction, default=fitz.TEXTFLAGS_TEXT)
-        text = str(page.get_text("text", flags=flags))
-        return _replace_text(marked_page_text(page, text, flags=flags), text_replacements)
+        return _pdf_check_box_page_text(page, extraction=extraction)
+    text_replacements = _text_replacements(extraction)
     if extraction.get("force_ocr"):
         text = _ocr_pdf_page_text(page, extraction=extraction)
         return _replace_text(text, text_replacements)
