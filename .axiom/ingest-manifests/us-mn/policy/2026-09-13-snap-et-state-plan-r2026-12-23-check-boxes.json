@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mn/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "9c6db8bfe57d9481f412f9e455689cb364ce595ddc31c4211d981fbf43ac329c"
+    },
+    {
+      "path": "data/corpus/inventory/us-mn/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.json",
+      "sha256": "717d2efd1d4400f8919253df61a769c2904f2fc41cd1d23e149ba9e56482310a"
+    },
+    {
+      "path": "data/corpus/provisions/us-mn/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes.jsonl",
+      "sha256": "bc4460b3b32f1f07e568d5decd11e71a90bb556c4a3c2d75054cad3031a88cb9"
+    },
+    {
+      "path": "data/corpus/sources/us-mn/policy/2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes/official-documents/mn-snap-et-state-plan-ffy2026.pdf",
+      "sha256": "7d9055318ceb7a06ad75f110b9be2dd2347a83f10611ee201590acc9940e2b4c"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "384dd5118e67ee1df4cd2c64df4769523314e0a7",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "python -m scripts.repro.snap_et_check_box_successors --jurisdiction us-mn"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 254,
+    "missing_count": 0,
+    "provision_count": 254,
+    "source_count": 254
+  },
+  "document_class": "policy",
+  "generated_at": "2026-12-24T00:18:46.258676+00:00",
+  "jurisdiction": "us-mn",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "xyKFtIrCbfD6a+C0MYBo3Tj1oi4RKGv6oGlQYGqG+O+c6HJ82HlwPqeduhumRHM7etff9uc+Qu/6h5B8j8+nDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-09-13-snap-et-state-plan-r2026-12-23-check-boxes"
+}
