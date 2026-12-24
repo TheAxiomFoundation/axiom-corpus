@@ -1,7 +1,7 @@
 # 2026-12-23: New Zealand's current Social Security Act and Regulations
 
-rulespec-nz encodes benefit rules from the text of June 2026. The Act and the Regulations have been
-amended since. This run stores both as they stand now, and gives each numbered clause that Schedule 4
+rulespec-nz encodes benefit rules from text stored in June 2026: the Act as at April 1, 2026 and the
+Regulations as at April 5. Both have been amended since. This run stores both as they stand now, and gives each numbered clause that Schedule 4
 of the Act prints as rows of a table a row of its own (axiom-corpus issue 1121).
 
 ## Source

@@ -22,7 +22,7 @@ RELEASE = "nz-rulespec-2026-12-23-social-security"
 DESCRIPTION = (
     f"Successor to {BASE_RELEASE}. It holds the Social Security Act 2018 as at 30 November 2026 "
     "and the Social Security Regulations 2018 as at 7 December 2026, each in a scope of its own, "
-    "in place of the text of June 2026. The two June scopes are replaced by successors without "
+    "in place of the text stored in June 2026. The two June scopes are replaced by successors without "
     "those two documents and with every other row unchanged. In the Act, each numbered clause "
     "that Schedule 4 prints as rows of a table also has a row of its own "
     "(docs/nz-table-clauses.md). All other scopes are unchanged. It is a publish-only pin "
