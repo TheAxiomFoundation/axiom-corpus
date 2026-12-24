@@ -157,7 +157,31 @@ Massachusetts CHIPSPA-15 page 10, Maine 23-0006 page 32, Minnesota CHIPSPA-4 pag
 15-0009 page 8, Oklahoma CSPA-05 page 3 and Oregon 24-0141 page 10. The Oklahoma choice in item
 1.1.3 is a typed X with no box; the two boxes above it are empty.
 
-**Maine needs work before a pin takes this scope.** `us-me/policies/cms/maine-chip-eligibility.yaml`
-quotes items 4.1.3.1-PC to 4.1.6 of page 32, and the marks now stand inside the quoted text. The module
-needs a new excerpt or a new encoding. The excerpts of the other 15 modules are in the new rows word for
-word.
+**Two modules need work before a pin takes `us/policy/2026-07-05-cms-chip-fcep-spa`.**
+
+- **Maine.** `us-me/policies/cms/maine-chip-eligibility.yaml` quotes items 4.1.3.1-PC
+  to 4.1.6 of page 32, and the marks now stand inside the quoted text. The module needs a new excerpt or a new encoding.
+- **California 21-0032.** `us/policies/cms/chip-spa/ca/ca-21-0032/summary/block-1.yaml` cites a summary
+  row. Its excerpt is in the new row word for word, but its attestation holds the hash of the old row.
+  The module needs a new encoding or a new attestation. No check mark causes this: the merged
+  `-r2026-10-13-hollow-roots` successor changed the row, and the releases still hold the version before
+  it. A dry run that carries the attestations of `rulespec-us` to the new versions carried 660 and
+  refused this one.
+
+That successor changed the text of all 36 summary rows of the scope: it adds the state, the dates and
+the links to the old text. It changed no page row.
+
+The 16 modules cite 16 rows, all of this scope. Compared with the version that the releases hold:
+
+- Six rows differ only by the marks (the six above).
+- Two summary rows have the added text: California 21-0032 and Washington 24-3000. The excerpt of the
+  Washington module (`us-wa/policies/cms/washington-chip-eligibility.yaml`) is in the new row word for
+  word.
+- Eight rows have the same text.
+- Four rows also have other counts, because pages were added to their documents: `block_count` for
+  Massachusetts, Maryland, Missouri and Virginia, and `ordinal` and `citation_label` for Massachusetts
+  and Missouri.
+
+The excerpts of the 15 modules other than Maine are in the new rows word for word. Only the California
+21-0032 module has a source attestation. The dry run does not test the 15 state modules, so it says
+nothing about Maine or Washington.
