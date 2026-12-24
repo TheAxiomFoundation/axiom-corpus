@@ -21,6 +21,8 @@ from cryptography.hazmat.primitives.asymmetric.ed25519 import (
     Ed25519PublicKey,
 )
 
+import scripts.activate_release as activate_release
+from axiom_corpus.corpus.activation_predecessors import write_predecessors
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.models import ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.releases import (
@@ -3349,24 +3351,146 @@ def test_a_passing_live_gate_records_the_predecessors_it_read(
     assert not record.exists()
 
 
-@pytest.mark.parametrize("failure", ["no_public_key", "bad_retired_keys", "state_file"])
+def _earlier_record(path: Path) -> Path:
+    write_predecessors(
+        path,
+        release_object={"release": "r", "content_sha256": "a" * 64},
+        project_ref="swocpijqqahhuwtuahwc",
+        preview_rows=[],
+    )
+    return path
+
+
+@pytest.mark.parametrize("target", ["option", "runner_temp"])
+@pytest.mark.parametrize(
+    "failure",
+    ["no_public_key", "bad_retired_keys", "state_file", "no_content_sha", "no_mode", "bad_option"],
+)
 def test_a_gate_that_exits_early_leaves_no_earlier_record(
-    tmp_path, monkeypatch, failure: str
+    tmp_path, monkeypatch, failure: str, target: str
 ) -> None:
-    record = tmp_path / "record.json"
-    record.write_text("{}")
-    monkeypatch.delenv("RELEASE_TRUST_ROOT", raising=False)
-    monkeypatch.delenv("AXIOM_CORPUS_RELEASE_PUBLIC_KEY", raising=False)
-    argv = ["--release-object", "o.json", "--release", "r", "--content-sha", "a" * 64]
-    argv += ["--repo-root", str(tmp_path), "--predecessors-output", str(record)]
+    record = _earlier_record(tmp_path / "activation-predecessors.json")
+    for name in ("RELEASE_TRUST_ROOT", "AXIOM_CORPUS_RELEASE_PUBLIC_KEY", "RUNNER_TEMP"):
+        monkeypatch.delenv(name, raising=False)
+    argv = ["--release-object", "o.json", "--release", "r", "--repo-root", str(tmp_path)]
+    if target == "option":
+        argv += ["--predecessors-output", str(record)]
+    else:
+        monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    if failure != "no_content_sha":
+        argv += ["--content-sha", "a" * 64]
+    if failure != "no_mode":
+        argv += ["--mode", "activate"]
+    if failure == "bad_option":
+        argv += ["--unknown"]
     if failure == "bad_retired_keys":
         monkeypatch.setenv("AXIOM_CORPUS_RELEASE_PUBLIC_KEY", _new_key_pair()[1])
         monkeypatch.setenv("AXIOM_CORPUS_RELEASE_LEGACY_PUBLIC_KEYS", "not json")
     if failure == "state_file":
         argv += ["--active-state-file", str(tmp_path / "state.json")]
     with pytest.raises(SystemExit):
-        gate.main([*argv, "--mode", "activate"])
+        gate.main(argv)
     assert not record.exists()
+
+
+def test_a_mirror_gate_leaves_the_record_alone(tmp_path, monkeypatch) -> None:
+    record = _earlier_record(tmp_path / "activation-predecessors.json")
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    with pytest.raises(SystemExit):
+        gate.main(["--mode", "mirror"])
+    assert record.exists()
+
+
+@pytest.mark.parametrize("alias", ["same", "dotted", "symlink", "hardlink", "dangling"])
+@pytest.mark.parametrize("option", ["--release-object", "--active-state-file"])
+def test_the_gate_never_deletes_a_file_that_is_not_its_record(
+    tmp_path, monkeypatch, option: str, alias: str
+) -> None:
+    source = tmp_path / "input.json"
+    source.write_text('[{"release": "r"}]')
+    (tmp_path / "sub").mkdir()
+    output = {"same": source, "dotted": tmp_path / "sub" / ".." / "input.json"}.get(
+        alias, tmp_path / "alias.json"
+    )
+    if alias in ("symlink", "dangling"):
+        output.symlink_to(source if alias == "symlink" else tmp_path / "absent.json")
+    if alias == "hardlink":
+        output.hardlink_to(source)
+    with pytest.raises(SystemExit, match="refusing to replace"):
+        gate.main(["--mode", "activate", option, str(source), "--predecessors-output", str(output)])
+    assert source.read_text() == '[{"release": "r"}]'
+    assert output.is_symlink() or output.exists()
+
+
+@pytest.mark.parametrize("link", ["symlink", "hardlink"])
+def test_the_gate_refuses_a_linked_record(tmp_path, link: str) -> None:
+    record = _earlier_record(tmp_path / "record.json")
+    alias = tmp_path / "alias.json"
+    alias.symlink_to(record) if link == "symlink" else alias.hardlink_to(record)
+    with pytest.raises(SystemExit, match="is a link or has several names"):
+        gate.main(["--mode", "activate", "--predecessors-output", str(alias)])
+    assert record.exists() and alias.exists()
+
+
+def test_the_activation_receives_every_pair_the_gate_judged(
+    release_repo, tmp_path, monkeypatch
+) -> None:
+    """Gate, record and activation script together, for a release of several
+    jurisdictions with a pair no release served, previewed in reverse order."""
+    root, public, make = release_repo
+    manual = ReleaseScope("uk", "manual", "2026-07-26-manual")
+    regulation = ReleaseScope("nz", "regulation", "2026-07-26-regulation")
+    _install_active_manifest(root, "us-active", P1)
+    _install_active_manifest(root, "uk-active", manual)
+    obj, path = make("all-next", [P1, P2, manual, regulation])
+    rows = [
+        {**_layered_row(_STATUTE, [P1.version], None), "current_content_sha256": "1" * 64},
+        {
+            **_layered_row(("uk", "manual"), [manual.version], None, release="uk-active"),
+            "current_content_sha256": "2" * 64,
+        },
+        {
+            "jurisdiction": "nz",
+            "document_class": "regulation",
+            "changes": True,
+            "current_release_name": None,
+            "current_content_sha256": None,
+            "current_versions": [],
+        },
+    ]
+    monkeypatch.setattr(
+        gate, "_supabase_active_state_provider", lambda *_a, **_k: lambda _object: rows
+    )
+    monkeypatch.setenv("AXIOM_CORPUS_RELEASE_PUBLIC_KEY", public)
+    monkeypatch.setenv("SUPABASE_ACCESS_TOKEN", "token")
+    monkeypatch.delenv("SUPABASE_DB_URL", raising=False)
+    # An explicit path wins over the job's default.
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path / "job"))
+    record = tmp_path / "record.json"
+    identity = ["--release-object", str(path), "--release", "all-next"]
+    identity += ["--content-sha", obj["content_sha256"]]
+    gate_argv = [*identity, "--repo-root", str(root), "--mode", "activate"]
+    assert gate.main([*gate_argv, "--predecessors-output", str(record)]) == 0
+    assert not (tmp_path / "job").exists()
+
+    received: list[Any] = []
+    monkeypatch.setattr(
+        activate_release,
+        "activate_corpus_release",
+        lambda _object, **kwargs: received.append(kwargs["expected_predecessors"]) or {},
+    )
+    assert activate_release.main([*identity, "--expected-predecessors", str(record)]) == 0
+    assert received == [
+        [
+            {
+                "jurisdiction": row["jurisdiction"],
+                "document_class": row["document_class"],
+                "release": row["current_release_name"],
+                "content_sha256": row["current_content_sha256"],
+            }
+            for row in rows
+        ]
+    ]
 
 
 # A null current_release_name means no active pointer serves the pair, so the row

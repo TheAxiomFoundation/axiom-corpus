@@ -871,8 +871,9 @@ Known limits of the activation gate:
   `scripts/activate_release.py` refuses to activate without the record a
   passing gate run writes for the same release, digest and project, and deletes
   that record once the activation succeeds, so a rollback cannot make it valid
-  again. After a failure the record stays, so the command can be retried. It
-  is a plain file, not a signature: it guards against a mistake, not against
+  again. After a failure the record stays, so the command can be retried. A
+  link to a record is refused, but a copy is not detected: the record is a
+  plain file, not a signature. So it guards against a mistake, not against
   someone who writes one by hand. Activate production releases through the
   workflow.
 - The gate judges serving as its preview read it. In the workflow's activate

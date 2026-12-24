@@ -3154,12 +3154,22 @@ def test_a_predecessor_is_its_name_and_its_digest(db: Any) -> None:
         ),
         (
             lambda rows: [{k: v for k, v in rows[0].items() if k != "release"}, rows[1]],
-            "lacks its pair, release or content_sha256",
+            "lacks its pair or holds half a release identity",
         ),
+        (
+            lambda rows: [rows[0], {**rows[1], "content_sha256": None}],
+            "lacks its pair or holds half a release identity",
+        ),
+        (
+            lambda rows: [{**rows[0], "content_sha256": "0" * 64}, rows[1]],
+            "lacks its pair or holds half a release identity",
+        ),
+        (lambda rows: [*rows, rows[1]], "name a pair twice"),
+        (lambda rows: [*rows, {**rows[1], "release": "other"}], "name a pair twice"),
         (lambda rows: {"rows": rows}, "must be an array"),
         (lambda rows: None, "must be an array"),
     ],
-    ids=["missing-pair", "extra-pair", "missing-field", "not-an-array", "json-null"],
+    ids=["missing-pair", "extra-pair", "missing-field", "name-only", "digest-only", "duplicate", "conflicting", "not-an-array", "json-null"],
 )
 def test_incomplete_predecessors_refuse_the_activation(
     db: Any, change: Callable[[Any], Any], match: str

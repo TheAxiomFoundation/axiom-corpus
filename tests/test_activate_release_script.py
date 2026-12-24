@@ -193,3 +193,33 @@ def test_a_record_is_spent_only_by_a_successful_activation(
             activation(*argv)
         assert len(activation.calls) == 1
     assert record.exists() is (outcome != "activated")
+
+
+@pytest.mark.parametrize("link", ["symlink", "hardlink"])
+def test_activation_refuses_a_linked_record(activation, tmp_path, link):
+    # Deleting one name of the record would leave another to activate from.
+    record = _record(tmp_path / "record.json")
+    alias = tmp_path / "alias.json"
+    if link == "symlink":
+        alias.symlink_to(record)
+    else:
+        alias.hardlink_to(record)
+    with pytest.raises(SystemExit, match="is a link or has several names"):
+        activation("--expected-predecessors", str(alias))
+    assert activation.calls == []
+
+
+@pytest.mark.parametrize("text", ["{", "[]"])
+def test_an_unreadable_record_is_refused(activation, tmp_path, text):
+    record = tmp_path / "record.json"
+    record.write_text(text)
+    with pytest.raises(SystemExit, match="refusing to activate"):
+        activation("--expected-predecessors", str(record))
+    assert activation.calls == []
+
+
+def test_a_dry_run_needs_no_record(activation, monkeypatch):
+    monkeypatch.setattr(
+        activate_release, "preview_corpus_release_activation", lambda *_a, **_k: []
+    )
+    assert activation("--dry-run") == []

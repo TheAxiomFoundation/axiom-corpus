@@ -414,8 +414,10 @@ def test_publish_reports_no_activation(tmp_path: Path, monkeypatch) -> None:
         r2_config=_config(),
         private_key=private,
         public_key=public,
+        activate=False,
     )
 
+    assert report.activation is None
     assert report.to_mapping()["activation"] is None
     assert report.release_object["content"]["validation"]["passed"] is True
 
@@ -426,6 +428,28 @@ def test_activate_flag_is_refused_before_anything_is_published(monkeypatch, caps
     with pytest.raises(SystemExit):
         publish.main(["--release", "nz-rulespec-2026-07-10", "--activate"])
     assert "check_release_gate.py" in capsys.readouterr().err
+
+
+def test_a_dry_run_with_the_activate_flag_still_only_plans(monkeypatch, capsys) -> None:
+    monkeypatch.setattr(publish, "plan_named_release", lambda **_: {"planned": True})
+    monkeypatch.setattr(publish, "publish_named_release", lambda **_: pytest.fail("must not"))
+    assert publish.main(["--release", "nz-rulespec-2026-07-10", "--dry-run", "--activate"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"planned": True}
+
+
+def test_publishing_refuses_to_activate_before_it_reads_anything(tmp_path: Path) -> None:
+    unread = dict.fromkeys(
+        ("supabase_url", "service_key", "access_token", "private_key", "public_key"), ""
+    )
+    with pytest.raises(ValueError, match="check_release_gate.py"):
+        publish.publish_named_release(
+            repo_root=tmp_path,
+            base=tmp_path,
+            selector_path=tmp_path / "absent.json",
+            r2_config=_config(),
+            activate=True,
+            **unread,
+        )
 
 
 def test_count_mismatch_never_uploads_the_signed_object(tmp_path: Path, monkeypatch) -> None:

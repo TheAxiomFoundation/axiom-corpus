@@ -82,6 +82,13 @@ from axiom_corpus.release.publication import (
 RELEASE_OBJECT_LEGACY_PUBLIC_KEYS_ENV = "AXIOM_CORPUS_RELEASE_LEGACY_PUBLIC_KEYS"
 
 
+_ACTIVATE_REFUSED = (
+    "publishing does not activate: publish first, then run scripts/check_release_gate.py "
+    "--mode activate --predecessors-output PATH and scripts/activate_release.py "
+    "--expected-predecessors PATH"
+)
+
+
 @dataclass(frozen=True)
 class PublicationReport:
     release: str
@@ -89,6 +96,7 @@ class PublicationReport:
     scope_count: int
     provision_rows: int
     r2_release_object_key: str
+    activation: None  # publishing never activates; kept for existing readers
     release_object: Mapping[str, Any]
 
     def to_mapping(self) -> dict[str, Any]:
@@ -98,7 +106,7 @@ class PublicationReport:
             "scope_count": self.scope_count,
             "provision_rows": self.provision_rows,
             "r2_release_object_key": self.r2_release_object_key,
-            "activation": None,
+            "activation": self.activation,
             "release_object": dict(self.release_object),
         }
 
@@ -152,6 +160,7 @@ def publish_named_release(
     public_key: str,
     legacy_public_keys: Sequence[str] = (),
     chunk_size: int = 500,
+    activate: bool = False,
     r2_client: Any | None = None,
     r2_workers: int = DEFAULT_R2_STAGING_WORKERS,
     progress_stream: TextIO | None = None,
@@ -169,6 +178,8 @@ def publish_named_release(
     receives one flushed, timestamped line at the start and end of every
     publication phase so a CI log shows where wall time goes.
     """
+    if activate:
+        raise ValueError(_ACTIVATE_REFUSED)
     if r2_workers < 1:
         raise ValueError("r2_workers must be positive")
     root = repo_root.resolve()
@@ -417,6 +428,7 @@ def publish_named_release(
         scope_count=len(release.scopes),
         provision_rows=staged_rows,
         r2_release_object_key=release_key,
+        activation=None,
         release_object=signed,
     )
 
@@ -926,12 +938,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.r2_workers < 1:
         parser.error("--r2-workers must be at least 1")
-    if args.activate:
-        parser.error(
-            "--activate is refused: publish first, then run scripts/check_release_gate.py "
-            "--mode activate --predecessors-output PATH and scripts/activate_release.py "
-            "--expected-predecessors PATH"
-        )
+    if args.activate and not args.dry_run:
+        parser.error(_ACTIVATE_REFUSED)
     repo_root = args.repo_root.resolve()
     base = (repo_root / args.base).resolve() if not args.base.is_absolute() else args.base.resolve()
     selector = resolve_release_manifest_path(args.release)

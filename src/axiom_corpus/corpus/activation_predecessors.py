@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import stat
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
@@ -24,6 +25,30 @@ RECORD_NAME = "activation-predecessors.json"
 def default_record_path() -> Path | None:
     runner_temp = os.environ.get("RUNNER_TEMP")
     return Path(runner_temp) / RECORD_NAME if runner_temp else None
+
+
+def _require_single_name(path: Path) -> None:
+    """Refuse links: deleting one name of a record would leave it usable."""
+    status = path.lstat()
+    if not stat.S_ISREG(status.st_mode) or status.st_nlink != 1:
+        raise ValueError(f"{path} is a link or has several names, or is not a file")
+
+
+def clear_record(path: Path) -> None:
+    """Delete an earlier record; refuse, and delete nothing, if it is not one.
+
+    The path may name another file by mistake, such as the gate's own input.
+    """
+    if not os.path.lexists(path):
+        return
+    try:
+        _require_single_name(path)
+        record = json.loads(path.read_bytes())
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"refusing to replace {path}: {exc}") from exc
+    if not isinstance(record, dict) or record.get("schema") != RECORD_SCHEMA:
+        raise ValueError(f"refusing to replace {path}: it is not a release gate record")
+    path.unlink()
 
 
 def write_predecessors(
@@ -57,6 +82,7 @@ def read_predecessors(
 ) -> list[dict[str, object]]:
     """The recorded predecessors, refused unless recorded for this activation."""
     try:
+        _require_single_name(path)
         record = json.loads(path.read_bytes())
     except (OSError, ValueError) as exc:
         raise ValueError(f"cannot read the release gate's record {path}: {exc}") from exc

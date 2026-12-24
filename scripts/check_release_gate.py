@@ -15,7 +15,11 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any, cast
 
-from axiom_corpus.corpus.activation_predecessors import default_record_path, write_predecessors
+from axiom_corpus.corpus.activation_predecessors import (
+    clear_record,
+    default_record_path,
+    write_predecessors,
+)
 from axiom_corpus.corpus.releases import LAYER_BASE, LAYER_PRIMARY, parse_release_scope
 from axiom_corpus.corpus.selector_lineage import LineageBaseline
 from axiom_corpus.corpus.source_path_succession import (
@@ -1373,15 +1377,29 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _clear_earlier_record(argv: Sequence[str] | None) -> Path | None:
+    """Clear an earlier run's record; return where this run's record belongs.
+
+    Reads only the two options it needs, so it runs before the full parser or
+    anything else can exit: a gate run that fails must leave no record behind.
+    """
+    parser = argparse.ArgumentParser(add_help=False)
+    parser.add_argument("--mode", nargs="?")
+    parser.add_argument("--predecessors-output", type=Path, nargs="?")
+    args, _ = parser.parse_known_args(argv)
+    path = args.predecessors_output or default_record_path()
+    if args.mode == "mirror" or path is None:
+        return None
+    try:
+        clear_record(path)
+    except ValueError as exc:
+        raise SystemExit(str(exc)) from exc
+    return path
+
+
 def main(argv: Sequence[str] | None = None) -> int:
+    record_path = _clear_earlier_record(argv)
     args = build_parser().parse_args(argv)
-    record_path: Path | None = None
-    if args.mode == "activate":
-        record_path = args.predecessors_output or default_record_path()
-        if record_path is not None:
-            # First, before anything below can exit: a gate run that fails must
-            # leave no earlier run's record behind.
-            record_path.unlink(missing_ok=True)
     public_key = os.environ.get(RELEASE_OBJECT_PUBLIC_KEY_ENV) or os.environ.get(
         "RELEASE_TRUST_ROOT"
     )

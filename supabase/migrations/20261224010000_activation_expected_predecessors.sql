@@ -7,7 +7,7 @@
 --   {"jurisdiction": ..., "document_class": ...,
 --    "release": <name or null>, "content_sha256": <digest or null>}
 --
--- with both nulls for a pair no release served. Every pair is checked before
+-- with both nulls for a pair no release served, and each pair once. Every pair is checked before
 -- the one-argument function runs, so a refusal moves nothing. A pair that
 -- already serves the incoming release is not moved, so its predecessor is not
 -- compared: repeating an activation that committed stays a reaffirm.
@@ -46,8 +46,18 @@ BEGIN
     SELECT 1
     FROM jsonb_array_elements(p_expected_predecessors) entry(value)
     WHERE NOT entry.value ?& ARRAY['jurisdiction', 'document_class', 'release', 'content_sha256']
+       OR (jsonb_typeof(entry.value -> 'release'), jsonb_typeof(entry.value -> 'content_sha256'))
+          NOT IN (('null', 'null'), ('string', 'string'))
   ) THEN
-    RAISE EXCEPTION 'an expected predecessor lacks its pair, release or content_sha256';
+    RAISE EXCEPTION 'an expected predecessor lacks its pair or holds half a release identity';
+  END IF;
+  IF EXISTS (
+    SELECT 1
+    FROM jsonb_array_elements(p_expected_predecessors) entry(value)
+    GROUP BY entry.value ->> 'jurisdiction', entry.value ->> 'document_class'
+    HAVING COUNT(*) > 1
+  ) THEN
+    RAISE EXCEPTION 'expected predecessors name a pair twice';
   END IF;
 
   LOCK TABLE corpus.provisions IN SHARE MODE;

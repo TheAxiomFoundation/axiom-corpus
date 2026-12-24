@@ -1699,8 +1699,9 @@ PREDECESSORS = [
 ]
 
 
+@pytest.mark.parametrize("direct", [True, False])
 @pytest.mark.parametrize("missing", [True, False])
-def test_a_database_without_the_predecessor_check_is_explained(monkeypatch, missing):
+def test_a_database_without_the_predecessor_check_is_explained(monkeypatch, missing, direct):
     import axiom_corpus.corpus.supabase as supabase
 
     release_object, public_key = _signed_release_object()
@@ -1717,6 +1718,26 @@ def test_a_database_without_the_predecessor_check_is_explained(monkeypatch, miss
 
     monkeypatch.setattr(supabase, "_management_api_post_json_with_curl", fake_post)
     expected = "cannot check expected predecessors yet" if missing else reason
+    if direct:
+
+        class Cursor(_FakeDirectCursor):
+            def execute(self, statement, parameters=None):
+                if "corpus.activate_corpus_release(" in statement:
+                    raise RuntimeError(reason)
+                super().execute(statement, parameters)
+
+        connection = _FakeDirectConnection({})
+        connection.cursor = lambda: Cursor(connection)
+        _install_fake_psycopg2(monkeypatch, connection)
+        with pytest.raises(RuntimeError, match=expected):
+            supabase.activate_corpus_release_direct(
+                release_object,
+                database_url="postgresql://postgres:pw@db.abcdefghijklmnop.supabase.co/postgres",
+                public_key=public_key,
+                expected_project_ref="abcdefghijklmnop",
+                expected_predecessors=[],
+            )
+        return
     with pytest.raises(RuntimeError, match=expected):
         activate_corpus_release(
             release_object,
