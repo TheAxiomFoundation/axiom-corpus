@@ -35,6 +35,8 @@ from urllib.parse import quote
 
 import yaml
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_ccdf_state_plan_manifests import ROOT, attach_family  # noqa: E402
@@ -52,7 +54,7 @@ from build_tanf_state_policy_manual_manifests import (  # noqa: E402
 SOURCE_AS_OF = "2026-09-15"
 VERSION = f"{SOURCE_AS_OF}-ccdf-subsidy-rules"
 FAMILY = "ccdf_subsidy_rulebook"
-PLAIN_UA = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+PLAIN_UA = OFFICIAL_DOCUMENT_USER_AGENT
 NAMES = {
     "id": "Idaho", "ne": "Nebraska", "ok": "Oklahoma", "sd": "South Dakota", "ri": "Rhode Island",
     "nm": "New Mexico", "me": "Maine", "ky": "Kentucky", "sc": "South Carolina", "in": "Indiana",

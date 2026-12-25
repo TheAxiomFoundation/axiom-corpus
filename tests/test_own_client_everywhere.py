@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import importlib.util
+import re
 from collections.abc import Callable
 from pathlib import Path
 from types import ModuleType
@@ -34,12 +35,25 @@ def test_no_code_sends_or_writes_a_browsers_name() -> None:
     found: list[str] = []
     for path in CODE:
         source = path.read_text()
-        if not any(word in source for word in ("Mozilla/", "curl_cffi", "browser_")):
+        markers = ("Mozilla/", "Chrome/", "curl_cffi", "browser_", "@axiom-foundation.org")
+        if not any(word in source for word in markers):
             continue
         for node in ast.walk(ast.parse(source)):
             names: list[str] = []
             if isinstance(node, ast.Constant) and isinstance(node.value, str):
-                names = [node.value] if node.value.startswith("Mozilla/") else []
+                names = [node.value] if node.value.startswith(("Mozilla/", "Chrome/")) else []
+                addresses = re.findall(r"[\w.+-]+@axiom-foundation\.org", node.value.lower())
+                if any(address != "contact@axiom-foundation.org" for address in addresses):
+                    names = ["personal contact"]
+            elif isinstance(node, ast.keyword) and node.arg in SETTINGS:
+                names = [str(node.arg)]
+            elif (
+                isinstance(node, ast.Subscript)
+                and isinstance(node.ctx, ast.Store)
+                and isinstance(node.slice, ast.Constant)
+                and node.slice.value in SETTINGS
+            ):
+                names = [node.slice.value]
             elif isinstance(node, ast.Import):
                 names = [alias.name for alias in node.names if alias.name.startswith("curl_cffi")]
             elif isinstance(node, ast.ImportFrom) and (node.module or "").startswith("curl_cffi"):

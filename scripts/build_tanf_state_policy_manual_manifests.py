@@ -1290,7 +1290,7 @@ def build_id() -> dict[str, Any]:
     import requests as plain_requests  # adminrules.idaho.gov rejects curl-cffi's chrome TLS profile; plain requests verify fine
 
     index = "https://adminrules.idaho.gov/current-rules/"
-    headers = {"User-Agent": "axiom-corpus-ingest/1.0"}
+    headers = HEADERS
     page = plain_requests.get(index, timeout=60, headers=headers).text
     nonce = re.search(r'dfmFetchDocuments = \{"nonce":"([0-9a-f]+)"', page).group(1)
     listing = plain_requests.post(
@@ -1637,7 +1637,7 @@ RETRY_STAMP = "2026-09-10T21:34Z"
 RETRY_NOTE = f"Retried {RETRY_STAMP} from a US network (batch 4): the publisher answered plain and browser clients"
 
 
-def plain_fetch(url: str, *, head: bool = False, timeout: int = 120, user_agent: str = "axiom-corpus-ingest") -> Any:
+def plain_fetch(url: str, *, head: bool = False, timeout: int = 120, user_agent: str = OFFICIAL_DOCUMENT_USER_AGENT) -> Any:
     """Plain ``requests`` fetch for hosts where curl-cffi's chrome TLS profile is not wanted (honours REQUESTS_CA_BUNDLE)."""
     import requests as plain_requests
 
@@ -2105,7 +2105,7 @@ def build_ne() -> dict[str, Any]:
 def build_or() -> dict[str, Any]:
     """OAR chapter 461 descriptor: the existing extract-oregon-administrative-rules adapter does the extraction."""
     chapter_url = "https://secure.sos.state.or.us/oard/displayChapterRules.action?selectedChapter=90"
-    page = plain_fetch(chapter_url, user_agent="axiom-corpus/0.1 (max@axiom-foundation.org)").text
+    page = plain_fetch(chapter_url).text
     divisions = sorted(set(re.findall(r"Division (\d+)(?:&nbsp;|\s)*-(?:&nbsp;|\s)*([^<]+?)\s*<", page)), key=lambda d: int(d[0]))
     rules = set(re.findall(r"ruleVrsnRsn=(\d+)", page))
     if not divisions or not rules:
@@ -2164,7 +2164,7 @@ def build_oh() -> dict[str, Any]:
     """OAC 5101:1 descriptor: the existing extract-ohio-administrative-code adapter does the extraction."""
     host = "https://codes.ohio.gov"
     agency_url = host + "/ohio-administrative-code/5101:1"
-    page = plain_fetch(agency_url, user_agent="axiom-corpus/0.1 (max@axiom-foundation.org)").text
+    page = plain_fetch(agency_url).text
     chapters = []
     for href, text in links(page):
         if re.match(r"^/ohio-administrative-code/chapter-5101:1-\d+$", href):
@@ -2173,7 +2173,7 @@ def build_oh() -> dict[str, Any]:
         raise RuntimeError("no 5101:1 chapter links on codes.ohio.gov")
     rule_count = 0
     for _, _, url in chapters:
-        rule_count += len(set(re.findall(r'href="/ohio-administrative-code/rule-5101:1-[\d.\-]+"', plain_fetch(url, user_agent="axiom-corpus/0.1 (max@axiom-foundation.org)").text)))
+        rule_count += len(set(re.findall(r'href="/ohio-administrative-code/rule-5101:1-[\d.\-]+"', plain_fetch(url).text)))
     run_id = f"{VERSION}-agency-5101-1"
     doc = base_doc(
         source_id="us-oh-odjfs-oac-5101-1",

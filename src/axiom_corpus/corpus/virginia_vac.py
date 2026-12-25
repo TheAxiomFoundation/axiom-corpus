@@ -19,13 +19,14 @@ from bs4.element import Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 VIRGINIA_VAC_BASE_URL = "https://law.lis.virginia.gov"
 VIRGINIA_VAC_API_BASE_URL = f"{VIRGINIA_VAC_BASE_URL}/api"
 VIRGINIA_VAC_SOURCE_FORMAT = "virginia-vac-json"
-VIRGINIA_VAC_USER_AGENT = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+VIRGINIA_VAC_USER_AGENT = OFFICIAL_DOCUMENT_USER_AGENT
 
 
 @dataclass(frozen=True)
