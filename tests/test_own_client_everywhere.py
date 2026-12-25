@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import ast
+import asyncio
 import importlib.util
 import re
 from collections.abc import Callable
 from pathlib import Path
-from types import ModuleType
+from types import ModuleType, SimpleNamespace
+from unittest.mock import AsyncMock
 
 import pytest
 import requests
@@ -174,3 +176,14 @@ def test_refused_head_supplies_no_date(status, answer):
     assert builder.last_modified(URL) == builder.SOURCE_AS_OF
     assert "Last-Modified" not in builder.plain_fetch(URL, head=True).headers
     assert agents == [OFFICIAL_DOCUMENT_USER_AGENT] * 2
+
+
+def test_crawl_records_refusal():
+    from axiom_corpus.crawl import StateCrawler
+
+    crawler = StateCrawler(SimpleNamespace(jurisdiction="us-xx", name="Test", codes=[]))
+    client = AsyncMock()
+    client.get.return_value.status_code = 403
+    assert asyncio.run(crawler._crawl_page_for_links(client, URL, 0)) == (set(), [], 0)
+    assert len(crawler.stats.errors) == 1
+    assert URL in crawler.stats.errors[0] and "403" in crawler.stats.errors[0]

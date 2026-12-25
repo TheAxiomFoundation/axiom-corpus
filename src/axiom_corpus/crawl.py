@@ -580,6 +580,9 @@ class StateCrawler:
             try:
                 resp = await client.get(url, timeout=30)
                 if resp.status_code != 200:
+                    self.stats.errors.append(
+                        f"[{self.config.jurisdiction}] Crawl {url}: HTTP {resp.status_code}"
+                    )
                     return section_urls, child_links, depth
 
                 soup = BeautifulSoup(resp.text, "html.parser")
