@@ -1,0 +1,92 @@
+{
+  "scope": "us-az/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-az-manual-snap-fy2027-state-documents.yaml",
+  "rows": 21,
+  "provisions_sha256": "a33c300fabd6972946196c6b9f549e07760f72989209776c141cd4059f3adcb7",
+  "inventory_sha256": "1a69d2a467d3d9f8b0356b307bcb09377d5ade8282a5fe17c5289fb4b596b855",
+  "coverage_sha256": "a1e70a0de264758c2de13006270ba0ef6aac5b896d3f3bf6f540db95dcaacd4f",
+  "expect": {
+    "az-des-faa5-na-medical-expenses-and-deduction--edition-2026-10": {
+      "block-1": [
+        "The NA Standard Medical Deduction is an allowable deduction for participants who have medical expenses and are elderly or have a disability."
+      ],
+      "block-2": [
+        "at least one member is 60 years or older or has a verified disability."
+      ],
+      "block-3": [
+        "Total Verified Monthly Expenses Deduction Allowed What Must Be Verified $35 or less $0 (No deduction) Nothing required $35.01 to $195 $160 deduction (SMD) Only the first $35.01 Over $195 Actual expenses minus $35 All reported expenses",
+        "When $35 or less, there is no SMD allowed and nothing must be verified.",
+        "When between $35.01 and $195, the $160 SMD is allowed when at least $35.01 of expenses are verified.",
+        "When over $195, actual expenses minus $35 are allowed for all verified expenses over $195."
+      ],
+      "block-4": [
+        "Medical travel (23.5¢/mile for car, or actual bus or taxi fare).",
+        "Lodging for medical care ($40/day if over 50 miles away)."
+      ],
+      "block-5": [
+        "Medical marijuana (even if prescribed).",
+        "Food costs when lodging is needed."
+      ],
+      "block-6": [
+        "Verify at least $35.01 for SMD; verify all expenses when over $195.",
+        "changed by more than $25.",
+        "from $0 to over $35, get verification",
+        "already getting the $160 SMD"
+      ],
+      "block-7": [
+        "1) Screen members to check whether someone is elderly (60+) or disabled.",
+        "When total expenses are under $195, verify at least $35.01."
+      ],
+      "block-8": [
+        "AZTECS will automatically subtract the $35 once per household and apply either the $160 SMD or use the actual expenses."
+      ],
+      "block-9": [
+        "Example 1) Partial Verification ($160 SMD Granted)",
+        "50 miles × 23.5¢/mile = $11.75 mileage + $30 copay = $41.75 total monthly medical expense.",
+        "gives an actual deduction of $185 ($220 - $35).",
+        "Example 5) High Claims, Partial Verification"
+      ],
+      "block-10": [
+        "7 CFR 273.10(d)(4)",
+        "Demonstration Project until 2025",
+        "last revised 09/14/2026"
+      ]
+    },
+    "az-des-whats-changed-2026-09-14": {
+      "block-1": [
+        "This page notifies staff and the public of changes to the Cash and Nutrition Assistance Policy (CNAP) Manual"
+      ],
+      "block-2": [
+        "EFFECTIVE DATE: For determinations completed on or after 10/2026.",
+        "Effective for the budget month of 10/2026 and ongoing, the following updates apply to elderly participants or participants with a disability:",
+        "The medical transportation rate is now 23.5 cents per mile (up from 20.5 cents).",
+        "The net Standard Medical Deduction (SMD) is now $160 (up from $145)."
+      ],
+      "block-3": [
+        "FAA5.I03E – NA Medical Expenses and Deduction Prior Policy 09/14/2026 Updated the standard medical deduction amounts. (Updated as of 09/14/2026)",
+        "Updated the milage standard."
+      ],
+      "block-4": [
+        "the net Standard Medical Deduction (SMD) will increase from $145 to $160 for the October 2026 budget month and ongoing."
+      ]
+    },
+    "az-des-whats-changed-2026-09-14-other-items": {
+      "block-1": [
+        "EFFECTIVE DATE: Applications received on or after 09/21/2026.",
+        "no longer follow the new application (60 day) time frame.",
+        "have 30 calendar days after the NA approval period ends"
+      ],
+      "block-2": [
+        "FAA1.B05B.01 – Timely or Untimely NA Renewal",
+        "no later than the 30th calendar day from the date of the application."
+      ],
+      "block-3": [
+        "Refer to FAA6.Q01P.37 titled Public Charge Definition."
+      ],
+      "block-4": [
+        "Changes to Forms – 09/05/2026 through 09/11/2026",
+        "Standard Medical Deduction (SMD) Worksheet (FAA-1813A) form."
+      ]
+    }
+  }
+}
