@@ -663,28 +663,39 @@ A table is a paragraph of its own in the row, with one line for each table row:
 - A cell can hold a list: several amounts or marks under one another, each beside its
   own line of another cell. Then the row is written printed line by printed line:
   `HSUA (Heating Standard Utility Allowance) $930`. An amount or mark is a printed
-  line without a word of three letters, such as `$306`, `9-17`, `N` or `Yes`, or one with
-  a sum in dollars or a percentage, such as `$50 per month`. A list is a cell in which
-  most lines are of this kind. Sums with words don't count if a line of the cell starts
-  with a small letter, because then it's running text.
+  line without a word of three letters, such as `$306`, `9-17` or `N`, the words `Yes` and
+  `None`, a line with a sum of money or a percentage, such as `$50 per month`, or one that
+  starts with a number, such as `30 days`. A list is a cell in which most lines are of
+  this kind. Amounts with words don't count if a line of the cell starts with a small
+  letter, because then it's running text.
+- The amounts of a list can stand a little lower or higher than their labels. Then each
+  belongs to the nearest label, up to half the height of the text away.
 - Tables beside each other are written one after the other, the left one first. A
-  table inside a cell of another table is written whole, among the rows of the outer
-  one. If that cell has several printed lines of its own, as the border around a page
-  has, each of them is a line of the row.
+  table that the finder shows inside a cell of another table is written whole, among the
+  rows of the outer one. If that cell has several printed lines of its own, as the border
+  around a page has, each of them is a line of the row.
 - A table that the file draws after the text below it moves to its printed place. If
   it still stands in the wrong place, name the page in `sort_blocks` as well.
 
-PyMuPDF's `find_tables` finds the tables: first those with ruled lines, then, where
-none of these stands, those that only shaded boxes show. In a table of the second
-kind each shaded box is a row, so a wrapped label can take several lines. Extraction
-stops with an error that names the page if the page has no table, if the page or most
-text of a table is turned, or if the words of the finished text, without the bars, aren't
-exactly the words of the page's default text.
+PyMuPDF's `find_tables` finds the tables: first those with ruled lines, then those that
+only shaded boxes show, where no ruled table stands or inside one cell of a ruled table.
+In a table of the second kind each shaded box is a row, so a wrapped label can take
+several lines. Extraction stops with an error that names the page:
 
-Three things still come out wrong without an error:
+- if the page has no table, or if the page or most text of a table is turned;
+- if an amount of a list stands about as near to one label as to the next, or more than
+  half the height of the text but less than a line away from the nearest;
+- if shaded boxes join the ruled lines of a cell and set its words in rows and columns,
+  or if only some rows of a shaded table are ruled;
+- if the words of the finished text, without the bars, aren't exactly the words of the
+  page's default text.
+
+Some things still come out wrong without an error:
 
 - A list of words alone, such as `Exempt` and `Counted` beside two labels, is written
-  after all the labels. So is a list in which only half of the lines are amounts.
+  after all the labels. So is a list in which no more than half of the lines are amounts,
+  and one of amounts with words in which a line starts with a small letter, such as
+  `$930 per month` and `up to $50`.
 - A cell that reaches over several columns has one place. So an amount after it stands
   one or more places too early in its line.
 - On a chart of boxes the finder can take the frames around the boxes for the cells of
