@@ -96,6 +96,10 @@ def answer(monkeypatch: pytest.MonkeyPatch) -> Callable[[int, bytes], list[str]]
             response = requests.Response()
             response.status_code, response._content, response.url = status, body, URL
             response.request = request
+            response._content_consumed = True
+            response.encoding = "ISO-8859-1"
+            if request.method == "HEAD":
+                response.headers["Last-Modified"] = "Wed, 21 Oct 2015 07:28:00 GMT"
             return response
 
         monkeypatch.setattr(requests.adapters.HTTPAdapter, "send", send)
@@ -161,3 +165,12 @@ def test_a_page_without_a_charset_is_read_as_utf_8(answer: Callable[..., list[st
     answer(200, "Policy – TANF".encode())
     builder = _builder("build_tanf_state_policy_manual_manifests")
     assert builder.fetch(URL).text == "Policy – TANF"
+
+
+@pytest.mark.parametrize("status", [403, 406])
+def test_refused_head_supplies_no_date(status, answer):
+    agents = answer(status)
+    builder = _builder("build_tanf_state_policy_manual_manifests")
+    assert builder.last_modified(URL) == builder.SOURCE_AS_OF
+    assert "Last-Modified" not in builder.plain_fetch(URL, head=True).headers
+    assert agents == [OFFICIAL_DOCUMENT_USER_AGENT] * 2

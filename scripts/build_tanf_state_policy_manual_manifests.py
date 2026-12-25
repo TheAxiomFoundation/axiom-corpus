@@ -411,6 +411,13 @@ OK_EXTRACTION = {
 }
 
 
+def _head_metadata(response: requests.Response) -> requests.Response:
+    if response.status_code in (403, 406):
+        # A refusal's date describes the error page, not the document.
+        response.headers.pop("Last-Modified", None)
+    return response
+
+
 def fetch(url: str, *, attempts: int = 3, head: bool = False) -> Any:
     last: Exception | None = None
     for attempt in range(attempts):
@@ -418,6 +425,8 @@ def fetch(url: str, *, attempts: int = 3, head: bool = False) -> Any:
             response = (requests.head if head else requests.get)(
                 url, headers=HEADERS, timeout=120, allow_redirects=True
             )
+            if head:
+                return _head_metadata(response)
             if response.status_code in (403, 406):
                 # Never read as an absent page: the run stops before it writes a manifest.
                 raise SystemExit(f"{url}: refused with HTTP {response.status_code}")
@@ -1306,7 +1315,7 @@ def build_id() -> dict[str, Any]:
         raise RuntimeError(f"expected one IDAPA 16.03.08 link, found {target}")
     href, text = target[0]
     url = "https://adminrules.idaho.gov" + href
-    head = plain_requests.head(url, timeout=60, headers=headers)
+    head = plain_fetch(url, head=True, timeout=60)
     modified = http_date(head.headers.get("last-modified")) or SOURCE_AS_OF
     body = plain_requests.get(url, timeout=120, headers=headers).content
     import fitz
@@ -1643,7 +1652,8 @@ def plain_fetch(url: str, *, head: bool = False, timeout: int = 120, user_agent:
 
     headers = {"User-Agent": user_agent}
     if head:
-        return plain_requests.head(url, timeout=timeout, headers=headers, allow_redirects=True)
+        response = plain_requests.head(url, timeout=timeout, headers=headers, allow_redirects=True)
+        return _head_metadata(response)
     response = plain_requests.get(url, timeout=timeout, headers=headers, allow_redirects=True)
     response.raise_for_status()
     return response
