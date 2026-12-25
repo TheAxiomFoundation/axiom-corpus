@@ -7,10 +7,10 @@ extractor gives the whole table one row, such as
 `nz/statute/act/public/2018/0032/schedule/4/part/7/clause/lms118453`. The Act itself and
 the publisher's amendment notes cite the clauses: "Schedule 4 Part 7 clause 7".
 
-`extract-nz-legislation --table-clauses LMS118453` also gives each clause of that table a
+`extract-nz-legislation --label-lines own --table-clauses LMS118453` also gives each clause of that table a
 row: `…/schedule/4/part/7/clause/1` to `…/clause/8`. Repeat the option for each provision.
-The library call is `extract_nz_legislation(table_clauses=[...])`. Nothing is guessed: a
-table that no one names stays one row, and other New Zealand scopes don't change.
+The library call is `extract_nz_legislation(table_clauses=[...], own_lines=True)`.
+Nothing is guessed: a table that no one names stays one row, and other New Zealand scopes don't change.
 
 ## What a clause row holds
 
@@ -18,7 +18,8 @@ table that no one names stays one row, and other New Zealand scopes don't change
   is the part, as for a clause that isn't in a table.
 - **Body:** the clause's own table rows, one line for each row, with cells joined by ` | `.
   The clause number isn't in the body. (The row of the whole table runs a row into the line
-  above it where that line starts with "(". That hasn't changed.)
+  above it where that line starts with "(", unless the scope was extracted with
+  `--label-lines own`.)
 - **Heading:** the italic line directly above the clause, if there is one. The publisher's
   notes call it the clause's heading.
 - **`identifiers["corpus:table_row"]`:** the path of the row that holds the whole table.

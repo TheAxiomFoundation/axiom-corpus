@@ -60,7 +60,7 @@ tiers:
     state_manifests: liheap|energy-assistance|heap
     known_sources: 0
     in_scope_by_layer:
-      federal: 6
+      federal: 12
       state: 215
 layers:
 - jurisdiction: us
@@ -294,6 +294,7 @@ layers:
     part: Income
     sources:
     - screener
+    - manifests/us-liheap-annual-figures-2026.yaml
     scope: in
   - key: us/regulation/45/96/85
     name: 45 CFR 96.85
@@ -367,6 +368,28 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Income
+  - key: us/guidance/acf/ocs/liheap-im/2026-01/memorandum
+    name: 'LIHEAP IM 2026-01 (ACF-OCS-LIHEAP-IM-2026-01): Federal Poverty Guidelines and State Median Income Estimates
+      for LIHEAP Income Eligibility (memorandum)'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-im/2026-01/memorandum
+    source_url: https://acf.gov/ocs/policy-guidance/liheap-im2026-01-federal-poverty-guidelines-fpg-and-state-median-income-smi
+    sources:
+    - manifests/us-liheap-annual-figures-2026.yaml
+    manifest: manifests/us-liheap-annual-figures-2026.yaml
+    scope: in
+    part: Income
+  - key: us/guidance/acf/ocs/liheap-im/2026-01/attachment-2-fpg-tables
+    name: 'LIHEAP IM 2026-01 Attachment 2: 100, 110 and 150 percent of the 2026 Federal Poverty Guidelines for the
+      50 States and the District of Columbia'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-im/2026-01/attachment-2-fpg-tables
+    source_url: https://acf.gov/ocs/policy-guidance/liheap-im2026-01-federal-poverty-guidelines-fpg-and-state-median-income-smi
+    sources:
+    - manifests/us-liheap-annual-figures-2026.yaml
+    manifest: manifests/us-liheap-annual-figures-2026.yaml
+    scope: in
+    part: Income
   - key: us/guidance/acf/ocs/liheap-at/2026-4
     name: 'LIHEAP-AT-2026-4: Model Plan Application for LIHEAP Funding for Federal Fiscal Year 2027 (FY27) (page)'
     layer: federal
@@ -377,6 +400,48 @@ layers:
     manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
     scope: in
     part: Household and eligibility
+  - key: us/guidance/acf/ocs/liheap-at/2026-4/transmittal
+    name: 'LIHEAP-AT-2026-4: Model Plan Application for LIHEAP Funding for Federal Fiscal Year 2027 (transmittal)'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-at/2026-4/transmittal
+    source_url: https://acf.gov/ocs/policy-guidance/model-plan-application-liheap-funding-federal-fiscal-year-2027-fy27
+    sources:
+    - manifests/us-liheap-model-plan-2026-09-15.yaml
+    manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
+    scope: in
+    part: Income
+  - key: us/guidance/acf/ocs/liheap-at/2026-4/attachment-1-oldc-cloning-instructions
+    name: 'LIHEAP-AT-2026-4 Attachment 1: OLDC instructions for cloning the FY26 Model Plan into the FY27 Model
+      Plan'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-at/2026-4/attachment-1-oldc-cloning-instructions
+    source_url: https://acf.gov/ocs/policy-guidance/model-plan-application-liheap-funding-federal-fiscal-year-2027-fy27
+    sources:
+    - manifests/us-liheap-model-plan-2026-09-15.yaml
+    manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
+  - key: us/guidance/acf/ocs/liheap-at/2026-4/attachment-2-model-plan-reference-guide
+    name: 'LIHEAP-AT-2026-4 Attachment 2: LIHEAP Model Plan Reference Guide (FY 2027)'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-at/2026-4/attachment-2-model-plan-reference-guide
+    source_url: https://acf.gov/ocs/policy-guidance/model-plan-application-liheap-funding-federal-fiscal-year-2027-fy27
+    sources:
+    - manifests/us-liheap-model-plan-2026-09-15.yaml
+    manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
+    scope: in
+    part: Other
+  - key: us/guidance/acf/ocs/liheap-at/2026-4/attachment-3-model-plan-template
+    name: 'LIHEAP-AT-2026-4 Attachment 3: LIHEAP Model Plan template (OMB Clearance No. 0970-0075, FY 2027)'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-at/2026-4/attachment-3-model-plan-template
+    source_url: https://acf.gov/ocs/policy-guidance/model-plan-application-liheap-funding-federal-fiscal-year-2027-fy27
+    sources:
+    - manifests/us-liheap-model-plan-2026-09-15.yaml
+    manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
+    scope: in
+    part: Other
   - key: us/guidance/acf/ocs/liheap-at/2025-04
     name: 'LIHEAP-AT-2025-04: LIHEAP-AT-2025-04 Model Plan Application for LIHEAP Funding for Federal Fiscal Year
       2026 (FY26) (page)'
@@ -389,6 +454,50 @@ layers:
     scope: excluded
     reason: 'Back-year table: not current law'
     part: Household and eligibility
+  - key: us/guidance/acf/ocs/liheap-at/2025-04/transmittal
+    name: 'LIHEAP-AT-2025-04: Model Plan Application for LIHEAP Funding for Federal Fiscal Year 2026 (transmittal)'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-at/2025-04/transmittal
+    source_url: https://acf.gov/ocs/policy-guidance/liheap-2025-04-model-plan-application-liheap-funding-federal-fiscal-year-2026
+    sources:
+    - manifests/us-liheap-model-plan-2026-09-15.yaml
+    manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
+    scope: in
+    part: Income
+  - key: us/guidance/acf/ocs/liheap-at/2025-04/attachment-1-oldc-cloning-instructions
+    name: 'LIHEAP-AT-2025-04 Attachment 1: OLDC instructions for cloning the FY25 Model Plan into the FY26 Model
+      Plan'
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-at/2025-04/attachment-1-oldc-cloning-instructions
+    source_url: https://acf.gov/ocs/policy-guidance/liheap-2025-04-model-plan-application-liheap-funding-federal-fiscal-year-2026
+    sources:
+    - manifests/us-liheap-model-plan-2026-09-15.yaml
+    manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
+  - key: us/guidance/acf/ocs/liheap-at/2025-04/attachment-model-plan-reference-guide
+    name: LIHEAP-AT-2025-04 LIHEAP Model Plan Reference Guide (FY 2026)
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-at/2025-04/attachment-model-plan-reference-guide
+    source_url: https://acf.gov/ocs/policy-guidance/liheap-2025-04-model-plan-application-liheap-funding-federal-fiscal-year-2026
+    sources:
+    - manifests/us-liheap-model-plan-2026-09-15.yaml
+    manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
+  - key: us/guidance/acf/ocs/liheap-at/2025-04/attachment-model-plan-template
+    name: LIHEAP-AT-2025-04 LIHEAP Model Plan template (OMB Clearance No. 0970-0075, FY 2026, Word)
+    layer: federal
+    citation_path: us/guidance/acf/ocs/liheap-at/2025-04/attachment-model-plan-template
+    source_url: https://acf.gov/ocs/policy-guidance/liheap-2025-04-model-plan-application-liheap-funding-federal-fiscal-year-2026
+    sources:
+    - manifests/us-liheap-model-plan-2026-09-15.yaml
+    manifest: manifests/us-liheap-model-plan-2026-09-15.yaml
+    scope: excluded
+    reason: 'Back-year table: not current law'
+    part: Other
 - jurisdiction: us-al
   screener: []
   full:
