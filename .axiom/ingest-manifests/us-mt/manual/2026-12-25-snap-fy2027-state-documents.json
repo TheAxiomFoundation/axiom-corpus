@@ -1,0 +1,77 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-mt/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "56eb4b088e399a4d806e2fcdef458286022093ce807525a740123ec941b582ab"
+    },
+    {
+      "path": "data/corpus/inventory/us-mt/manual/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "091a35b3102f466c3cf4420c0872f2f9356c2e2013959b88cdea6449903dcadf"
+    },
+    {
+      "path": "data/corpus/provisions/us-mt/manual/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "338eb2c3fe4f08fcdb62377c777469f066143662960e9455e740a7d02386a37a"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mt-dphhs-snap-snap001-table-of-standards-gmi-nmi-thrifty-food--edition-2026-10.pdf",
+      "sha256": "88963cda0eea65150a75f1d52db23926569b7c0be39ab1f7a925c97b52c67d8d"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mt-dphhs-snap-snap304-1-categorical-and-expanded-categorical-eli--edition-2026-10.pdf",
+      "sha256": "886a583a89509f03a6fce4801c8deb0b32a07f74335a6f2465b5f6fa29c206ac"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mt-dphhs-snap-snap602-2-deductions-earned-standard-dependent-car--edition-2026-10.pdf",
+      "sha256": "6c35b8498db008344db4cff8c92135be944fe070fe0255db69ee9b9e1f6a5bff"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mt-dphhs-snap-snap602-4-shelter-deductions--edition-2026-10.pdf",
+      "sha256": "979d0e13d3a84e8a49fcd15508cd3b6d479cf108b58918b09c958e7342a9e841"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/provenance/mt-dphhs-snap-snap001-table-of-standards-gmi-nmi-thrifty-food--edition-2026-10.json",
+      "sha256": "9cd5320b4a7ea6ae3d4c2bc0ce6c3965bf7562b7c5b1774d726f81eb4fdebaa0"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/provenance/mt-dphhs-snap-snap304-1-categorical-and-expanded-categorical-eli--edition-2026-10.json",
+      "sha256": "b971d7f91d4b323d532a8831240322bca2d3c4f24702337611377156a88ee525"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/provenance/mt-dphhs-snap-snap602-2-deductions-earned-standard-dependent-car--edition-2026-10.json",
+      "sha256": "e9ee4376194148f34274dd95b3b8eea288a5ca3db4080c97a69731f1f6f3b926"
+    },
+    {
+      "path": "data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/provenance/mt-dphhs-snap-snap602-4-shelter-deductions--edition-2026-10.json",
+      "sha256": "f481dbcf92a87a12abaadcc333f0479a281bb2083b2517abad806e0229d46e74"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-mt-manual-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-mt.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 24,
+    "missing_count": 0,
+    "provision_count": 24,
+    "source_count": 24
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T12:21:43.866883+00:00",
+  "jurisdiction": "us-mt",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "9NXW5h32xtfK36gEGRsMxXA+0YvXhK1TZIvClfnzFvQnBJjWsoDdA3vzHKrXroKpyb0P2EInfrAmLnU0d28mCQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

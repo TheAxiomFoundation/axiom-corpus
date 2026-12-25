@@ -1,0 +1,120 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: mt-dphhs-snap-snap001-table-of-standards-gmi-nmi-thrifty-food--edition-2026-10
+  jurisdiction: us-mt
+  document_class: manual
+  citation_path: us-mt/manual/dphhs/snap-policy-manual/snap001-table-of-standards-gmi-nmi-thrifty-food-plan--edition-2026-10
+  title: 'Montana SNAP Policy Manual 001: Table of Standards: GMI & NMI Thrifty Food Plan (October 2026 edition)'
+  source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP001.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mt-dphhs-snap-snap001-table-of-standards-gmi-nmi-thrifty-food--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: https://dphhs.mt.gov/hcsd/Manuals/snapmanual
+    official_section_number: '001'
+    official_listing_title: 'Table of Standards: GMI & NMI Thrifty Food Plan'
+    source_sha256: 88963cda0eea65150a75f1d52db23926569b7c0be39ab1f7a925c97b52c67d8d
+    extraction_granularity: pdf_page
+    source_discovery_group: us-mt/manual/snap
+    discovered_via: official-manual-index:montana-dphhs-snap
+    edition: 'Effective Date: October 1, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Effective Date: October 1, 2025'
+    source_last_modified: '2026-12-19'
+    effective_end: '2027-09-30'
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-mt/manual/dphhs/snap-policy-manual/snap001-table-of-standards-gmi-nmi-thrifty-food-plan
+- source_id: mt-dphhs-snap-snap304-1-categorical-and-expanded-categorical-eli--edition-2026-10
+  jurisdiction: us-mt
+  document_class: manual
+  citation_path: us-mt/manual/dphhs/snap-policy-manual/snap304-1-categorical-and-expanded-categorical-eligibility--edition-2026-10
+  title: 'Montana SNAP Policy Manual 304-1: Categorical and Expanded Categorical Eligibility (October 2026 edition)'
+  source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP304.1.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mt-dphhs-snap-snap304-1-categorical-and-expanded-categorical-eli--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: https://dphhs.mt.gov/hcsd/Manuals/snapmanual
+    official_section_number: 304-1
+    official_listing_title: Categorical and Expanded Categorical Eligibility
+    source_sha256: 886a583a89509f03a6fce4801c8deb0b32a07f74335a6f2465b5f6fa29c206ac
+    extraction_granularity: pdf_page
+    source_discovery_group: us-mt/manual/snap
+    discovered_via: official-manual-index:montana-dphhs-snap
+    edition: 'Effective Date: October 1, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Effective Date: October 1, 2024'
+    source_last_modified: '2026-12-19'
+    variant: edition-2026-10
+    canonical_citation_path: us-mt/manual/dphhs/snap-policy-manual/snap304-1-categorical-and-expanded-categorical-eligibility
+- source_id: mt-dphhs-snap-snap602-2-deductions-earned-standard-dependent-car--edition-2026-10
+  jurisdiction: us-mt
+  document_class: manual
+  citation_path: us-mt/manual/dphhs/snap-policy-manual/snap602-2-deductions-earned-standard-dependent-care-and-child-support--edition-2026-10
+  title: 'Montana SNAP Policy Manual 602-2: Deductions (Earned, Standard, Dependent Care and Child Support) (October 2026 edition)'
+  source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP602.2.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mt-dphhs-snap-snap602-2-deductions-earned-standard-dependent-car--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: https://dphhs.mt.gov/hcsd/Manuals/snapmanual
+    official_section_number: 602-2
+    official_listing_title: Deductions (Earned, Standard, Dependent Care and Child Support)
+    source_sha256: 6c35b8498db008344db4cff8c92135be944fe070fe0255db69ee9b9e1f6a5bff
+    extraction_granularity: pdf_page
+    source_discovery_group: us-mt/manual/snap
+    discovered_via: official-manual-index:montana-dphhs-snap
+    edition: 'Effective Date: October 1, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Effective Date: October 1, 2025'
+    source_last_modified: '2026-12-19'
+    variant: edition-2026-10
+    canonical_citation_path: us-mt/manual/dphhs/snap-policy-manual/snap602-2-deductions-earned-standard-dependent-care-and-child-support
+- source_id: mt-dphhs-snap-snap602-4-shelter-deductions--edition-2026-10
+  jurisdiction: us-mt
+  document_class: manual
+  citation_path: us-mt/manual/dphhs/snap-policy-manual/snap602-4-shelter-deductions--edition-2026-10
+  title: 'Montana SNAP Policy Manual 602-4: Shelter Deductions (October 2026 edition)'
+  source_url: https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP602.4.pdf
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-mt/manual/2026-12-25-snap-fy2027-state-documents/official-documents/mt-dphhs-snap-snap602-4-shelter-deductions--edition-2026-10.pdf
+  metadata:
+    primary_source: true
+    source_authority: Montana Department of Public Health and Human Services
+    document_subtype: policy_manual_section
+    program: SNAP
+    federal_program: SNAP
+    manual_landing_page: https://dphhs.mt.gov/hcsd/Manuals/snapmanual
+    official_section_number: 602-4
+    official_listing_title: Shelter Deductions
+    source_sha256: 979d0e13d3a84e8a49fcd15508cd3b6d479cf108b58918b09c958e7342a9e841
+    extraction_granularity: pdf_page
+    source_discovery_group: us-mt/manual/snap
+    discovered_via: official-manual-index:montana-dphhs-snap
+    edition: 'Effective Date: October 1, 2026'
+    effective_start: '2026-10-01'
+    supersedes_edition: 'Effective Date: October 1, 2025'
+    source_last_modified: '2026-12-19'
+    variant: edition-2026-10
+    canonical_citation_path: us-mt/manual/dphhs/snap-policy-manual/snap602-4-shelter-deductions

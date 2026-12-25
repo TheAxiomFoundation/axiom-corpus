@@ -1,0 +1,46 @@
+{
+  "manifest": "manifests/us-guidance-hud-rents.yaml",
+  "reader": [
+    "extract-official-documents",
+    "--version",
+    "2026-12-25-hud-rents",
+    "--manifest",
+    "manifests/us-guidance-hud-rents.yaml"
+  ],
+  "run_note": "docs/ingest-runs/2026-12-25-us-hud-rents.md",
+  "documents": {
+    "hud-pih-2026-15": "us/guidance/hud/pih/2026-15",
+    "hud-fair-market-rents-fy2026": "us/guidance/hud/fair-market-rents/fy2026"
+  },
+  "scope": "us/guidance/2026-12-25-hud-rents",
+  "rows": 15,
+  "provisions_sha256": "2d74acee910f758e6c68fa8e17f7930a4b3514e104b94db721cb972553f32df5",
+  "inventory_sha256": "9bc0be9762c6f459b8b9f34e8fb3dcf3b8ecde9e097a03b757a4351d292f9c5a",
+  "coverage_sha256": "2773091706ab19ddab5de5d29e0ca5107a6ad9fc43ab15676857327a47499a28",
+  "expect": {
+    "hud-pih-2026-15": {
+      "page-1": [
+        "Issued: May 14, 2026",
+        "starting on January 1, 2027, HUD will enforce compliance with sections 102 and 104"
+      ],
+      "page-5": [
+        "De minimis errors All PHAs No later than July 1, 2025"
+      ],
+      "page-8": [
+        "exceeds $52,787 in calendar year 2026",
+        "in calendar year 2026, it is 0.4 percent"
+      ],
+      "page-12": [
+        "For income examinations in 2026, the dependent deduction is $500",
+        "Eligible families will generally use 10 percent of annual income"
+      ]
+    },
+    "hud-fair-market-rents-fy2026": {
+      "table": [
+        "Boston-Cambridge-Quincy, MA-NH HUD Metro FMR Area | 2359 | 2476 | 2941 | 3526 | 3894 | METRO14460MM1120",
+        "Topeka, KS MSA | 792 | 820 | 1057 | 1392 | 1411 | METRO45820M45820",
+        "St. Thomas Island, VI | 1024 | 1189 | 1467 | 1759 | 1942 | NCNTY78030N78030"
+      ]
+    }
+  }
+}

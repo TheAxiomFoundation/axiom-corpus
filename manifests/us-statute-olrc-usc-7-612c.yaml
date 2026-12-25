@@ -1,0 +1,67 @@
+version: 2026-12-25-olrc-usc-7-612c
+documents:
+- source_id: us-usc-7-612c
+  jurisdiction: us
+  document_class: statute
+  title: 7 U.S.C. 612c, Appropriation to encourage exportation and domestic consumption of agricultural products, with its notes
+  source_url: https://uscode.house.gov/us/usc/t7/s612c/
+  source_as_of: '2026-12-25'
+  expression_date: '2026-12-17'
+  citation_path: us/statute/7/612c
+  source_format: html
+  extraction:
+    segmentation: labeled_sections
+    html_content_selector: .section-page
+    section_heading_pattern: ^(?P<heading>(?P<label>§612c\. Appropriation to encourage exportation and domestic consumption of agricultural products|Editorial Notes|References in Text|Codification|Amendments|Statutory Notes and Related Subsidiaries|Effective Date of 1948 Amendment|Additional Appropriations|Reduction in Appropriation|Cancellation or Rescission of Appropriation|Report on Specialty Crop Purchases|Domestic Fish or Fish Product Compliance With Food Safety Standards or Procedures Deemed To Have Met Requirements for Federal Commodity Purchase Programs|Report on Entitlement Commodity Processing|Soup Kitchens and Other Emergency Food Aid|Gleaning Clearinghouses|Continuation of Provision of Cheese Supplies|Encouragement of Food Processing and Distribution by Eligible Recipient Agencies|Food Bank Demonstration Projects|Commodity Distribution Reform|Food Bank Demonstration Project|Continuation of Distribution of Agricultural Commodities to Low\-Income Elderly at Existing Levels|Report to Congress on Activities of Program Conducted Under Temporary Emergency Food Assistance Act of 1983|Emergency Food Assistance Act of 1983|Agricultural Export Promotion|Distribution of Commodities to Individuals in Cases of Hardship|Commodity Distribution Program; Purchase of Agricultural Commodities; Furnishing Commodities to Summer Camps|Commodity Supplemental Food Program|Direct Distribution Programs for Diet of Needy Children and Low\-Income Persons Suffering From General and Continued Hunger; Additional Funds|Use of Funds for School Lunch Program Under Section 1753 of Title 42|Transfer of Funds to Schools in Need of Additional Assistance in School Breakfast Program|Additional Funds for Food Service Programs for Children; Apportionment to States; Special Assistance; Consultation With Child Nutrition Council; Reimbursement From Supplemental Appropriation|Meal and Flour for Relief|Eligibility of Supplemental Security Income Recipients for Food Stamps During the Period Ending September 30, 1978|Food Stamp Plan|Distribution of Surplus Commodities to Other United States Areas|Fishery Products; Use of Funds|Home Economics Training|Executive Documents|Transfer of Functions))$
+    section_label_replacements:
+      §612c. Appropriation to encourage exportation and domestic consumption of agricultural products: text
+      Editorial Notes: editorial-notes
+      References in Text: note-references-in-text
+      Codification: note-codification
+      Amendments: note-amendments
+      Statutory Notes and Related Subsidiaries: statutory-notes
+      Effective Date of 1948 Amendment: note-effective-date-of-1948-amendment
+      Additional Appropriations: note-additional-appropriations
+      Reduction in Appropriation: note-reduction-in-appropriation
+      Cancellation or Rescission of Appropriation: note-cancellation-or-rescission-of-appropriation
+      Report on Specialty Crop Purchases: note-report-on-specialty-crop-purchases
+      ? Domestic Fish or Fish Product Compliance With Food Safety Standards or Procedures Deemed To Have Met Requirements for Federal Commodity Purchase Programs
+      : note-domestic-fish-or-fish-product-compliance-with-food-safety
+      Report on Entitlement Commodity Processing: note-report-on-entitlement-commodity-processing
+      Soup Kitchens and Other Emergency Food Aid: note-soup-kitchens-and-other-emergency-food-aid
+      Gleaning Clearinghouses: note-gleaning-clearinghouses
+      Continuation of Provision of Cheese Supplies: note-continuation-of-provision-of-cheese-supplies
+      Encouragement of Food Processing and Distribution by Eligible Recipient Agencies: note-encouragement-of-food-processing-and-distribution
+      Food Bank Demonstration Projects: note-food-bank-demonstration-projects
+      Commodity Distribution Reform: note-commodity-distribution-reform
+      Food Bank Demonstration Project: note-food-bank-demonstration-project
+      Continuation of Distribution of Agricultural Commodities to Low-Income Elderly at Existing Levels: note-continuation-of-distribution-of-agricultural-commodities
+      Report to Congress on Activities of Program Conducted Under Temporary Emergency Food Assistance Act of 1983: note-report-to-congress-on-activities-of-program-conducted
+      Emergency Food Assistance Act of 1983: note-emergency-food-assistance-act-of-1983
+      Agricultural Export Promotion: note-agricultural-export-promotion
+      Distribution of Commodities to Individuals in Cases of Hardship: note-distribution-of-commodities-to-individuals-in-cases
+      Commodity Distribution Program; Purchase of Agricultural Commodities; Furnishing Commodities to Summer Camps: note-commodity-distribution-program-purchase-of-agricultural
+      Commodity Supplemental Food Program: note-commodity-supplemental-food-program
+      ? Direct Distribution Programs for Diet of Needy Children and Low-Income Persons Suffering From General and Continued Hunger; Additional Funds
+      : note-direct-distribution-programs-for-diet-of-needy-children
+      Use of Funds for School Lunch Program Under Section 1753 of Title 42: note-use-of-funds-for-school-lunch-program-under-section-1753
+      Transfer of Funds to Schools in Need of Additional Assistance in School Breakfast Program: note-transfer-of-funds-to-schools-in-need-of-additional
+      ? Additional Funds for Food Service Programs for Children; Apportionment to States; Special Assistance; Consultation With Child Nutrition Council; Reimbursement From Supplemental Appropriation
+      : note-additional-funds-for-food-service-programs-for-children
+      Meal and Flour for Relief: note-meal-and-flour-for-relief
+      Eligibility of Supplemental Security Income Recipients for Food Stamps During the Period Ending September 30, 1978: note-eligibility-of-supplemental-security-income-recipients
+      Food Stamp Plan: note-food-stamp-plan
+      Distribution of Surplus Commodities to Other United States Areas: note-distribution-of-surplus-commodities-to-other-united-states
+      Fishery Products; Use of Funds: note-fishery-products-use-of-funds
+      Home Economics Training: note-home-economics-training
+      Executive Documents: executive-documents
+      Transfer of Functions: note-transfer-of-functions
+  metadata:
+    primary_source: true
+    source_authority: Office of the Law Revision Counsel, U.S. House of Representatives
+    edition: Text contains those laws in effect through Public Law 119-162 (December 17, 2026), except for Public Law 119-155.
+    expression_date_note: The day to which the page says the text is current. Many notes are much older laws; each names its own.
+    source_scope_note: The section, its source credit and all its editorial and statutory notes, one row each. The commodity supplemental food program (Public Law 93-86, sections 4 and 5) stands only in these notes.
+    source_last_modified: '2026-12-24'
+    source_sha256: 87b037eec4234a1487fbed6067b2cfa271468c44577f5f7b1b9781d8cb99a856
+  local_path: ../data/corpus/sources/us/statute/2026-12-25-olrc-usc-7-612c/official-documents/us-usc-7-612c.html

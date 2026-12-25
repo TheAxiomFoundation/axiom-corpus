@@ -1,0 +1,13 @@
+{
+  "schema_version": "axiom-corpus/corpus-lock/v1",
+  "jurisdiction": "us-de",
+  "document_class": "guidance",
+  "version": "2026-12-25-snap-fy2027-state-documents",
+  "files": [
+    {"path": "data/corpus/coverage/us-de/guidance/2026-12-25-snap-fy2027-state-documents.json", "sha256": "822edd512603e4909d324607fd1d515faa3c3f8cefac1ab3d5db4e7c91a68b65", "size": 338},
+    {"path": "data/corpus/inventory/us-de/guidance/2026-12-25-snap-fy2027-state-documents.json", "sha256": "2f0e22696c9ba9f23c66f6cfb473c9fbfb75754e4388db7972ca60228dac8634", "size": 15046},
+    {"path": "data/corpus/provisions/us-de/guidance/2026-12-25-snap-fy2027-state-documents.jsonl", "sha256": "703a31452b48a50660c7610783f490b2c52212d1dd32f2ab628ad35d678af941", "size": 28848},
+    {"path": "data/corpus/sources/us-de/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-de-dss-snap-income-limits-and-maximum-benefits-fy2027.html", "sha256": "da7bcc50e33cb9160f9d35f487d8605dff4d5f43ca9b313f2f6ac893278bdf22", "size": 310033},
+    {"path": "data/corpus/sources/us-de/guidance/2026-12-25-snap-fy2027-state-documents/provenance/us-de-dss-snap-income-limits-and-maximum-benefits-fy2027.json", "sha256": "af245a84a22e57f496f5e17091a7e2a996cd3fc3e389ddb7575c678617f067d6", "size": 626}
+  ]
+}

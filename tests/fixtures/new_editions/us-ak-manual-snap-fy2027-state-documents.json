@@ -1,0 +1,27 @@
+{
+  "scope": "us-ak/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ak-manual-snap-fy2027-state-documents.yaml",
+  "rows": 2,
+  "provisions_sha256": "53528987086031bf092433c9ba750efa7406f3dae8d26df02a8c20c646601d4e",
+  "inventory_sha256": "b43a83037337f3751607cc20ff2be97e1aff2739916c4f3826b3db2113c35574",
+  "coverage_sha256": "ae1081712b486d97347387b5533a1e454d05f7145a2025c4832d67d43f3db0fb",
+  "expect": {
+    "ak-dpa-snap-addenda-addendum-4--edition-2026-10": {
+      "block-1": [
+        "ADDENDUM 4",
+        "EFFECTIVE OCTOBER 1, 2026 through SEPTEMBER 30, 2027",
+        "$4,750 per household with at least one member disabled or age 60 years or older.",
+        "1 $2,162 $1,663 $2,744 $3,326 $371",
+        "8 $7,546 $5,805 $9,577 $11,610 $385",
+        "20% of Gross Income No Limit $1,229 Amount in excess of $35",
+        "MAXIMUM and MINIMUM SNAP ALLOTMENTS EFFECTIVE OCTOBER 1, 2026",
+        "1 $392 $31 $499 $40 $608 $49",
+        "4 $1,306 N/A $1,666 N/A $2,027 N/A",
+        "Central (CE) $647 $138 $27 $63 $61",
+        "Southwest (SW) $1,101 $175 $37 $56 $115",
+        "Additional Member + $770 + $592 + $977 + $1,184 + $385",
+        "$371 < 6 $385 = or > 6"
+      ]
+    }
+  }
+}

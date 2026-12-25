@@ -1,0 +1,98 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: tx-twh-c-120-snap-deduction-amounts--edition-2026-10
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/c-120-supplemental-nutrition-assistance-program--edition-2026-10
+  title: Texas Works Handbook C-120 Supplemental Nutrition Assistance Program — C-121.1 Deduction Amounts (October 2026 edition)
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/c-120-supplemental-nutrition-assistance-program
+  source_format: html
+  extraction:
+    html_content_selector: article.c-article div.c-field--name-body
+    html_drop_selectors:
+    - .c-field__label
+    html_navigation_heading_selectors:
+    - :is(h2, h3, h4, h5, h6):-soup-contains("Related"):-soup-contains("Polic"):not(:-soup-contains("0", "1", "2", "3", "4", "5", "6", "7", "8", "9"))
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/official-documents/tx-twh-c-120-snap-deduction-amounts--edition-2026-10.html
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: policy_manual_section
+    document_number: C-121.1
+    program: SNAP
+    topic: fy2027_standard_utility_allowance_amounts
+    discovered_via: snap_qc_oracle_state_expansion
+    edition: Revision 26-4; Effective Oct. 1, 2026 (every section)
+    effective_start: '2026-10-01'
+    supersedes_edition: Revision 25-4; Effective Oct. 1, 2025
+    source_last_modified: '2026-12-24'
+    source_sha256: 8ea3fab82285868721a68e8daf217f8b7a47923adaf7297d1807ec6b4950a73b
+    fiscal_year: '2027'
+    variant: edition-2026-10
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/c-120-supplemental-nutrition-assistance-program
+- source_id: tx-hhs-texas-works-a-1420--edition-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions--edition-2026-11
+  title: Texas Works Handbook A-1420 Types of Deductions (November 2026 edition)
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-11-01'
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/official-documents/tx-hhs-texas-works-a-1420--edition-2026-11.html
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services
+    document_subtype: handbook_section
+    program: texas_works
+    source_discovery_group: us-tx/manual/manuals
+    discovered_via: policyengine-us:source-discovery
+    edition: 'By section; newest: Revision 26-5; Effective Nov. 1, 2026 (A-1428.2) and Revision 26-4; Effective Oct. 1, 2026 (A-1428.1, A-1429.3.1, A-1429.3.3)'
+    supersedes_edition: 'By section, as saved on May 27, 2026: Revision 24-2; Effective April 1, 2024 (A-1428.2), Revision 25-2; Effective April 1, 2025 (A-1428.1), Revision 24-4; Effective Oct. 1, 2024 (A-1429.3.1, A-1429.3.3)'
+    source_last_modified: '2026-12-25'
+    source_sha256: f09dd77836966a118fcbce21e6c3c6b121e5ffe7ce1ff6471cdbf447b928f53d
+    expression_date_note: 'The page is dated by section: each section''s own revision line, in the row that carries the section''s number, gives the day from which that section applies. expression_date is the day of the newest section, A-1428.2. A-1428.1, A-1429.3.1 and A-1429.3.3 apply from October 1, 2026, the other sections from earlier days.'
+    variant: edition-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/a-1420-types-deductions
+  extraction:
+    html_content_selector: article.c-article div.c-field--name-body
+    html_drop_selectors:
+    - .c-field__label
+    html_navigation_heading_selectors:
+    - :is(h2, h3, h4, h5, h6):-soup-contains("Related"):-soup-contains("Polic"):not(:-soup-contains("0", "1", "2", "3", "4", "5", "6", "7", "8", "9"))
+- source_id: tx-hhs-texas-works-b-470-categorically-eligible-households--edition-2026-11
+  jurisdiction: us-tx
+  document_class: manual
+  citation_path: us-tx/manual/hhs/texas-works-handbook/b-470-categorically-eligible-households--edition-2026-11
+  title: 'Texas Works Handbook: B-470, Categorically Eligible Households (November 2026 edition)'
+  source_url: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/b-470-categorically-eligible-households
+  source_format: html
+  source_as_of: '2026-12-25'
+  expression_date: '2026-11-01'
+  extraction:
+    html_content_selector: article.c-article div.c-field--name-body
+    html_drop_selectors:
+    - .c-field__label
+    html_navigation_heading_selectors:
+    - :is(h2, h3, h4, h5, h6):-soup-contains("Related"):-soup-contains("Polic"):not(:-soup-contains("0", "1", "2", "3", "4", "5", "6", "7", "8", "9"))
+  local_path: ../data/corpus/sources/us-tx/manual/2026-12-25-snap-fy2027-state-documents/official-documents/tx-hhs-texas-works-b-470-categorically-eligible-households--edition-2026-11.html
+  metadata:
+    primary_source: true
+    source_authority: Texas Health and Human Services Commission
+    document_subtype: handbook_section
+    program: SNAP
+    state_program: Texas Works (SNAP, TANF and Medicaid for children and families)
+    federal_program: SNAP
+    manual: Texas Works Handbook
+    manual_landing_page: https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    source_discovery_group: us-tx/manual/snap
+    discovered_via: manual-review:snap-completion-agent-queue batch 1 (https://github.com/TheAxiomFoundation/axiom-corpus/issues/680); publisher index https://fhb.hhs.texas.gov/handbooks/texas-works-handbook
+    edition: 'By section; newest: Revision 26-5; Effective Nov. 1, 2026 (B-472)'
+    supersedes_edition: 'By section, as saved on September 10, 2026: Revision 26-1; Effective Jan.1,2026 (B-472)'
+    source_last_modified: '2026-12-24'
+    source_sha256: fe5c93aede00b064edcef9e1723d04363ef5923d98bbde53cf0603865fdb21a2
+    expression_date_note: 'The page is dated by section: each section''s own revision line, in the row that carries the section''s number, gives the day from which that section applies. expression_date is the day of the newest section, B-472. The other sections apply from earlier days.'
+    variant: edition-2026-11
+    canonical_citation_path: us-tx/manual/hhs/texas-works-handbook/b-470-categorically-eligible-households

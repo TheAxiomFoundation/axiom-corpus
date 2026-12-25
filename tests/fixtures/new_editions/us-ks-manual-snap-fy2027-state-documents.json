@@ -1,0 +1,57 @@
+{
+  "scope": "us-ks/manual/2026-12-25-snap-fy2027-state-documents",
+  "manifest": "manifests/us-ks-manual-snap-fy2027-state-documents.yaml",
+  "rows": 6,
+  "provisions_sha256": "e75d0d7e220341892237d219b73c5ea66b72d58c9ab455e965b57268755c48ad",
+  "inventory_sha256": "7493a92dc5349c3e4122193c983bb9736534b229ff813e66f88c5ded826bf225",
+  "coverage_sha256": "6c14a9d769f271b9eb07a747660d6b4e3e2300da5cc554838abe173d9efd0fa3",
+  "expect": {
+    "ks-dcf-keesm-134-keesm7220--edition-2026-12": {
+      "block-1": [
+        "7220 Deductions for Food Assistance",
+        "Household sizes from 1 - 3 = $217",
+        "Household size of 4=$229",
+        "Household size of 5 = $268",
+        "Household sizes of 6 and more = $308",
+        "a Standard Medical Deduction of $175"
+      ]
+    },
+    "ks-dcf-keesm-137-keesm7226--edition-2026-12": {
+      "block-1": [
+        "7226 Shelter Costs -",
+        "- Limit is $769.",
+        "A standard utility allowance (SUA) of $485 is mandatory",
+        "must use the Limited Utility Allowance (LUA) of $357.",
+        "are entitled to the standard telephone expense of $46.",
+        ") may be allowed the Homeless Shelter Expense of $205.66."
+      ]
+    },
+    "us-ks-dcf-keesm-appendix-f-2-fy2027": {
+      "page-1": [
+        "10-26",
+        "FOOD ASSISTANCE PROGRAM STANDARDS EFFECTIVE October 1, 2026 – September 30, 2027",
+        "1 $306 $1729 $1330",
+        "2 562 2345 1804",
+        "3 808 2960 2277",
+        "4 1023 3575 2750",
+        "5 1217 4191 3224",
+        "9 2066 6653 5118",
+        "10 2291 7269 5592",
+        "17 3866 11581 8910",
+        "18 3887 12197 9384",
+        "20 3887 13429 10332",
+        "Each Additional Person +225 +616 +474",
+        "$217",
+        "$229",
+        "$268",
+        "$308",
+        "$769",
+        "$205.66",
+        "$485",
+        "$357",
+        "$46",
+        "$175"
+      ]
+    }
+  }
+}
