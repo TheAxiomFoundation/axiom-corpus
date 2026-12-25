@@ -19,6 +19,7 @@ from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.citation_segment import citation_segment, variant_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -763,7 +764,7 @@ def _section_from_tag(
     body = "\n".join(body_lines).strip() or None
     history = _section_history(section_tag)
     notes = _heading_notes(heading)
-    status = _status(heading, body, history)
+    status = _status(heading, body or "", history)
     occurrence_key = (title, section_id)
     occurrence_by_section[occurrence_key] = occurrence_by_section.get(occurrence_key, 0) + 1
     occurrence = occurrence_by_section[occurrence_key]
@@ -1295,48 +1296,21 @@ def _status(
     body: str | None,
     history: tuple[str, ...],
 ) -> str | None:
+    status = section_label(
+        heading, body, "repealed", "expired", "transferred", "redesignated", "reserved"
+    )
+    if status:
+        return status
     text = " ".join([heading or "", *history]).lower()
-    if "repealed" in text:
-        return "repealed"
-    if "expired" in text:
-        return "expired"
-    if "transferred" in text:
-        return "transferred"
-    if "redesignated" in text:
-        return "redesignated"
-    if "reserved" in text:
-        return "reserved"
     if "effective until" in text or "effective through" in text:
         return "effective_until"
     if "effective upon" in text or "[effective" in text:
         return "future_or_conditional"
-    body_status = _body_status(body)
-    if body_status is not None:
-        return body_status
     body_text = (body or "").lower()
     if "effective until" in body_text or "effective through" in body_text:
         return "effective_until"
     if "effective upon" in body_text or "[effective" in body_text:
         return "future_or_conditional"
-    return None
-
-
-def _body_status(body: str | None) -> str | None:
-    if body is None:
-        return None
-    text = _clean_text(body).strip()
-    if not text:
-        return None
-    normalized = text.strip("[](). ").lower()
-    for keyword, status in (
-        ("repealed", "repealed"),
-        ("expired", "expired"),
-        ("transferred", "transferred"),
-        ("redesignated", "redesignated"),
-        ("reserved", "reserved"),
-    ):
-        if normalized == keyword or normalized.startswith(f"{keyword} by "):
-            return status
     return None
 
 

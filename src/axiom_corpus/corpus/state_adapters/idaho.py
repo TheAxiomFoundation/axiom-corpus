@@ -748,6 +748,11 @@ def _rendition_digest(texts: tuple[str, ...]) -> str:
     return hashlib.sha256("\n".join(texts).encode("utf-8")).hexdigest()
 
 
+def _has_marker(text: str) -> bool:
+    # Besides spaces, drop the soft hyphen and the characters of no width.
+    return "[eff" in re.sub(r"[\s\u00ad\u200b-\u200d\u2060\ufeff]+", "", text).lower()
+
+
 def parse_idaho_section_versions(
     html: str | bytes,
     *,
@@ -758,7 +763,8 @@ def parse_idaho_section_versions(
     """Split only the reviewed texts of §§63-3022E and 63-3025D.
 
     Other pages retain the plain parser's result. A literal "[eff" anywhere
-    in their HTML warns the operator even if the marker is outside the text.
+    in their HTML or in their text, where tags, entities and spaces cannot
+    split it, warns the operator even if the marker is outside the law.
     The following shape checks apply only after the section and digest match.
 
     One div.pgbrk contains sibling Courier divs, separated only by whitespace
@@ -779,11 +785,12 @@ def parse_idaho_section_versions(
     unrecognized split, IdahoRenditionError carries the original plain row.
     """
     raw = _decode(html)
-    divs = _section_content_divs(BeautifulSoup(raw, "lxml"))
+    soup = BeautifulSoup(raw, "lxml")
+    divs = _section_content_divs(soup)
     expected = _REVIEWED_RENDITIONS.get(listing.section)
     texts = tuple(_rendition_text(div) for div in divs) if expected else ()
     reviewed = expected is not None and _rendition_digest(texts) == expected
-    if not reviewed and "[eff" in raw.lower():
+    if not reviewed and (_has_marker(raw) or _has_marker(soup.get_text())):
         warnings.warn(
             f"Idaho section {listing.section} contains '[eff' outside the reviewed texts. "
             "No dated variant will be added.",

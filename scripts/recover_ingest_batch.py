@@ -892,46 +892,46 @@ def _assembled_html_pages(
     return items, records
 
 
+def _names_a_page(citation_path: str) -> bool:
+    return re.fullmatch(r"page-\d+", citation_path.rsplit("/", 1)[-1]) is not None
+
+
 def _materialize_planned_targets(
     entry: dict[str, Any],
     items: list[SourceInventoryItem],
     records: list[ProvisionRecord],
 ) -> tuple[list[SourceInventoryItem], list[ProvisionRecord]]:
-    """Emit exact RuleSpec paths only when the parsed source proves the target exists."""
+    """Copy planned pages to their exact paths; refuse a planned section.
+
+    The extractor behind ``_generic`` returns a PDF's pages, or the text between a web
+    page's headings. Neither is a section. This step used to file the first row that
+    printed a section's number as that section, so a rule's amendment history, a list of
+    section numbers or one page of a longer section became the law of the citation
+    (axiom-corpus#594).
+    """
     targets = list(entry.get("covers_citation_paths") or [])
     if not targets:
         return items, records
     existing = {record.citation_path for record in records}
+    planned = [target for target in targets if target not in existing]
+    sections = [target for target in planned if not _names_a_page(target)]
+    if sections:
+        raise ValueError(
+            "the document reader returns pages and blocks, not the planned section "
+            f"{', '.join(sections)}: extract sections with an official-documents manifest "
+            "(segmentation: labeled_sections)"
+        )
     source_item = items[0]
     aliases: list[ProvisionRecord] = []
     alias_items: list[SourceInventoryItem] = []
-    for target in targets:
-        if target in existing:
-            continue
+    for target in planned:
         label = target.rsplit("/", 1)[-1]
-        candidates: list[ProvisionRecord]
-        if label.startswith("page-"):
-            candidates = [
-                record
-                for record in records
-                if record.citation_path.rsplit("/", 1)[-1] == label
-            ]
-        else:
-            printed = label.replace("-", "[:-]")
-            pattern = re.compile(rf"(?<![\w.])(?:§\s*)?{printed}(?![\w.])", re.I)
-            candidates = [record for record in records if pattern.search(record.body or "")]
-            heading_candidates = [
-                record
-                for record in candidates
-                if re.search(rf"(?:§\s*)?{printed}\b", (record.body or "")[:500], re.I)
-            ]
-            if heading_candidates:
-                candidates = heading_candidates
-        if not candidates:
-            raise ValueError(f"parsed source does not print planned citation label {label}")
-        # A compiled PDF may repeat a heading on continuation pages.  The first
-        # heading-bearing page is the canonical start and is retained whole.
-        source = candidates[0]
+        source = next(
+            (record for record in records if record.citation_path.rsplit("/", 1)[-1] == label),
+            None,
+        )
+        if source is None:
+            raise ValueError(f"parsed source has no planned page {label}")
         parent_path = target.rsplit("/", 1)[0]
         metadata = dict(source.metadata or {})
         metadata["recovery_target_alias"] = True
@@ -944,7 +944,7 @@ def _materialize_planned_targets(
             parent_id=deterministic_provision_id(parent_path),
             level=target.count("/") - 1,
             ordinal=len(records) + len(aliases) + 1,
-            kind="section" if not label.startswith("page-") else "page",
+            kind="page",
             metadata=metadata,
         )
         aliases.append(alias)

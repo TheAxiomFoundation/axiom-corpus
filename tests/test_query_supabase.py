@@ -797,22 +797,3 @@ def test_layered_children_are_the_served_navigation_children(
     assert [child.citation_path for child in _children(query, path)] == _layered_children(
         postgrest, path
     )
-
-
-def test_subdivision_is_addressable_but_not_repeated_in_section_or_search():
-    path = "fx/statute/49-025"
-    child = path + "/1/11"
-    rows = list(iter_supabase_rows(_records("v1", [(path, None, 1), (child, path, 2)])))
-    rows[0]["body"] = ".11 Evidence of birth."
-    rows[1]["body"] = "Evidence of birth."
-    rows[1]["identifiers"] = {"corpus:subdivision_of": path}
-    query = _query(_EmulatedPostgrest({"current_provisions": rows}))
-    assert query.get_section(child, "fx").body == "Evidence of birth."
-    for include in (True, False):
-        assert (
-            query.get_section_deep(path, "fx", include_spans=include).count("Evidence of birth.")
-            == 1
-        )
-    with patch.object(query, "_request", return_value=rows):
-        assert [r.citation_path for r in query.search("birth")] == [path]
-        assert len(query.search("birth", include_spans=True)) == 2

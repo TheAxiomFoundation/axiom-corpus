@@ -10,6 +10,8 @@ documents:
     citation_path: be/regulation/moniteur/1971-11-05/mopdf/page-59/1971102528/guaranteed-family-benefits
     request:
       browser_user_agent: true
+    extraction:
+      no_text_reason: Image-only scan of the original publication; no OCR is configured for it.
     metadata:
       legal_authority_url: https://www.ejustice.just.fgov.be/eli/arrete/1971/10/25/1971102528/moniteur
       official_publication_landing_url: 'https://www.ejustice.just.fgov.be/cgi/article.pl?language=fr&sum_date=1971-11-05&lg_txt=f&pd_search=1971-11-05&s_editie=&numac_search=1971102528&caller=&1971102528=&view_numac=1971102528fr'

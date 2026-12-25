@@ -19,6 +19,7 @@ from collections.abc import Iterator, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
+from difflib import get_close_matches
 from io import BytesIO, StringIO
 from json import dumps as json_dumps
 from json import loads as json_loads
@@ -44,6 +45,7 @@ from axiom_corpus.corpus.content_quality import (
 )
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.mpp_subdivisions import split_mpp_subdivisions
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
@@ -142,6 +144,14 @@ class OfficialDocumentSource:
                 raise ValueError(
                     f"official document {self.source_id!r} has an unusable {name} {value!r}; "
                     f"write {form}"
+                )
+        extraction = self.extraction or {}
+        if "no_text_reason" in extraction:
+            reason = extraction["no_text_reason"]
+            if not isinstance(reason, str) or not _has_text(reason):
+                raise ValueError(
+                    f"official document {self.source_id!r} has an unusable no_text_reason "
+                    f"{reason!r}; write why the document has no text to keep"
                 )
 
     @classmethod
@@ -263,6 +273,8 @@ class OfficialDocumentExtractReport:
     coverage_path: Path
     coverage: ProvisionCoverageReport
     source_paths: tuple[Path, ...]
+    # Source ids that gave no text, as their manifest entries say.
+    documents_without_text: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -280,7 +292,6 @@ class _DocumentBlock:
     heading: str | None
     body: str
     metadata: dict[str, Any]
-    subdivision_of: str | None = None
 
 
 def official_documents_run_id(
@@ -309,7 +320,12 @@ def extract_official_documents(
     limit: int | None = None,
     progress_stream: TextIO | None = None,
 ) -> OfficialDocumentExtractReport:
-    """Snapshot official HTML/PDF documents and extract normalized records."""
+    """Snapshot official HTML/PDF documents and extract normalized records.
+
+    Coverage compares citation paths, not text, so a document that gave no text would
+    count as covered by its bare root row. The run stops instead, before it writes any
+    row, unless the manifest says the document has none (``_text_refusal``).
+    """
     manifest = OfficialDocumentManifest.load(manifest_path)
     manifest.require_unique_sources()
     documents = _select_documents(manifest.documents, only_source_id=only_source_id, limit=limit)
@@ -335,6 +351,8 @@ def extract_official_documents(
     inventory: list[SourceInventoryItem] = []
     records: list[ProvisionRecord] = []
     block_count = 0
+    documents_without_text: list[str] = []
+    refused: list[str] = []
 
     for source in documents:
         _progress(progress_stream, f"extracting {source.source_id}")
@@ -361,6 +379,11 @@ def extract_official_documents(
             )
         )
         block_count += len(blocks)
+        if not any(_has_text(block.body) for block in blocks):
+            documents_without_text.append(source.source_id)
+        refusal = _text_refusal(source, source_format, blocks)
+        if refusal is not None:
+            refused.append(refusal)  # read the rest, so that one run names them all
         inventory.extend(
             _inventory_items(
                 source,
@@ -384,6 +407,14 @@ def extract_official_documents(
                 content_type=downloaded.content_type,
                 final_url=downloaded.final_url,
             )
+        )
+
+    if refused:
+        raise ValueError(
+            f"{len(refused)} of {len(documents)} official documents refused, no rows written. "
+            "A document that gave no text needs other extraction settings (content selector, "
+            "section pattern, page filter, OCR) or, if it has no text to keep, an "
+            "extraction.no_text_reason that says why:\n" + "\n".join(refused)
         )
 
     inventory_path = store.inventory_path(jurisdiction, document_class, run_id)
@@ -411,6 +442,38 @@ def extract_official_documents(
         coverage_path=coverage_path,
         coverage=coverage,
         source_paths=tuple(source_paths),
+        documents_without_text=tuple(documents_without_text),
+    )
+
+
+def _has_text(text: str) -> bool:
+    """Whether a text holds a letter or digit of any script."""
+    return any(character.isalnum() for character in text)
+
+
+def _text_refusal(
+    source: OfficialDocumentSource, source_format: str, blocks: tuple[_DocumentBlock, ...]
+) -> str | None:
+    """Return why a document's text, or its lack of any, stops the run; None if it does not.
+
+    A manifest entry says that a document has no text to keep with
+    ``extraction.no_text_reason`` or, for JSON, with ``segmentation: source_only``. A
+    reason on a document that did give text is refused too: left in place, it would hide
+    the next loss.
+    """
+    extraction = source.extraction or {}
+    reason = extraction.get("no_text_reason")
+    if any(_has_text(block.body) for block in blocks):
+        if reason is None:
+            return None
+        return f"- {source.source_id}: gave text; remove its no_text_reason {reason!r}"
+    if reason is not None or (
+        source_format == "json" and extraction.get("segmentation") == "source_only"
+    ):
+        return None
+    return (
+        f"- {source.source_id}: {len(blocks)} blocks read from its {source_format} source, "
+        "none with text"
     )
 
 
@@ -579,9 +642,7 @@ def _download_document_by_browser_impersonation(
     try:
         from curl_cffi import requests as curl_requests
     except ImportError as exc:  # pragma: no cover - exercised only in incomplete installs
-        raise RuntimeError(
-            "browser_impersonation official-document fetches require curl-cffi"
-        ) from exc
+        raise RuntimeError("browser_impersonation official-document fetches require curl-cffi") from exc
 
     request_headers = _browser_impersonation_headers(headers, impersonate=impersonate)
     for attempt in range(1, _REQUEST_RETRY_ATTEMPTS + 1):
@@ -621,9 +682,7 @@ def _download_document_by_browser_impersonation(
             if attempt >= _REQUEST_RETRY_ATTEMPTS:
                 raise
             _sleep_before_retry(attempt)
-    raise RuntimeError(
-        f"failed to fetch official document with browser impersonation: {download_url}"
-    )
+    raise RuntimeError(f"failed to fetch official document with browser impersonation: {download_url}")
 
 
 _BROWSER_RENDER_FRAME_ATTRIBUTE = "data-axiom-frame-index"
@@ -1066,7 +1125,9 @@ def _pdf_is_access_denial(content: bytes) -> bool:
         with fitz.open(stream=content, filetype="pdf") as document:
             if document.page_count > 2:
                 return False
-            text = " ".join(" ".join(page.get_text().split()) for page in document).strip().lower()
+            text = " ".join(
+                " ".join(page.get_text().split()) for page in document
+            ).strip().lower()
     except (RuntimeError, ValueError):
         return False
     return len(text) <= 500 and text.startswith("the request is blocked.")
@@ -1179,12 +1240,15 @@ def _extract_blocks(
 ) -> tuple[_DocumentBlock, ...]:
     if source_format not in {"html", "json"}:
         _reject_declared_navigation(extraction or {}, f"reads {source_format}")
+    if (extraction or {}).get("page_revision_stamp") is not None and (
+        source_format != "docx" or (extraction or {}).get("segmentation") != "labeled_sections"
+    ):
+        raise ValueError("page_revision_stamp supports only DOCX labeled_sections")
     if source_format == "pdf":
         return _extract_pdf_blocks(content, extraction=extraction)
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
-    if "section_subdivisions" in (extraction or {}):
-        raise ValueError(_SECTION_SUBDIVISIONS_SCOPE)
+    _section_subdivisions(extraction or {}, supported=False)
     if source_format == "html":
         return _extract_html_blocks(
             content, source_url=source_url, fallback_title=title, extraction=extraction
@@ -1260,11 +1324,16 @@ def _extract_csv_blocks(
             delimiter = ","
 
     try:
-        rows = [tuple(row) for row in csv.reader(StringIO(text), delimiter=delimiter, strict=True)]
+        rows = [
+            tuple(row)
+            for row in csv.reader(StringIO(text), delimiter=delimiter, strict=True)
+        ]
     except csv.Error as exc:
         raise ValueError(f"invalid csv source: {exc}") from exc
     header_row_number = int(
-        config["csv_header_row"] if "csv_header_row" in config else config.get("header_row", 1)
+        config["csv_header_row"]
+        if "csv_header_row" in config
+        else config.get("header_row", 1)
     )
     start_row_configured = "csv_start_row" in config or "start_row" in config
     start_row_number = int(
@@ -1284,7 +1353,9 @@ def _extract_csv_blocks(
         raise ValueError("csv header cells must be non-empty")
     headers = _xlsx_headers(header_row)
     index = _xlsx_header_index(headers)
-    output_columns = _xlsx_configured_strings(config.get("csv_columns") or config.get("columns"))
+    output_columns = _xlsx_configured_strings(
+        config.get("csv_columns") or config.get("columns")
+    )
     filters = _xlsx_filters(config.get("csv_filters") or config.get("filters"))
     missing_columns = [column for column in output_columns if column not in index]
     if missing_columns:
@@ -1293,7 +1364,9 @@ def _extract_csv_blocks(
     if missing_filter_columns:
         raise ValueError(f"csv filter column not found: {', '.join(missing_filter_columns)}")
     row_columns = output_columns or headers
-    max_rows = config["csv_max_rows"] if "csv_max_rows" in config else config.get("max_rows")
+    max_rows = (
+        config["csv_max_rows"] if "csv_max_rows" in config else config.get("max_rows")
+    )
     row_limit = int(max_rows) if max_rows is not None else None
     if row_limit is not None and row_limit < 1:
         raise ValueError("csv max rows must be positive")
@@ -1310,7 +1383,9 @@ def _extract_csv_blocks(
             (
                 row_number,
                 tuple(
-                    _xlsx_cell_text(row[index[column]]) if index[column] < len(row) else ""
+                    _xlsx_cell_text(row[index[column]])
+                    if index[column] < len(row)
+                    else ""
                     for column in row_columns
                 ),
             )
@@ -1378,8 +1453,7 @@ def _extract_pdf_blocks(
         and extraction_config.get("section_citation_suffix_replacements") is not None
     ):
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
-    if segmentation != "labeled_sections" and "section_subdivisions" in extraction_config:
-        raise ValueError(_SECTION_SUBDIVISIONS_SCOPE)
+    _section_subdivisions(extraction_config, supported=segmentation == "labeled_sections")
     if segmentation == "numbered_sections":
         return _extract_numbered_pdf_section_blocks(content, extraction=extraction_config)
     if segmentation == "labeled_sections":
@@ -2578,9 +2652,7 @@ def _extract_dated_pdf_section_blocks(
             continue
         candidates = []
         for candidate in range(date_index - 1, max(-1, date_index - 1 - max_lines), -1):
-            if starts and candidate <= (
-                starts[-1][1] if starts[-1][1] is not None else starts[-1][0]
-            ):
+            if starts and candidate <= (starts[-1][1] if starts[-1][1] is not None else starts[-1][0]):
                 break
             if label_of(candidate) is not None:
                 candidates.append(candidate)
@@ -2617,9 +2689,7 @@ def _extract_dated_pdf_section_blocks(
             previous_page = page
 
     if outline:
-        heading_lines = {
-            index for start in starts for index in range(start[0], (start[1] or start[0]) + 1)
-        }
+        heading_lines = {index for start in starts for index in range(start[0], (start[1] or start[0]) + 1)}
         anchored: set[str] = set()
         for index, (_line, page) in enumerate(lines):
             match = label_of(index)
@@ -2630,11 +2700,7 @@ def _extract_dated_pdf_section_blocks(
                 continue
             if not any(abs(page - listed) <= 1 for listed in outline[label]):
                 continue
-            if (
-                index + 1 >= len(lines)
-                or date_re.fullmatch(texts[index + 1])
-                or label_of(index + 1)
-            ):
+            if index + 1 >= len(lines) or date_re.fullmatch(texts[index + 1]) or label_of(index + 1):
                 continue
             anchored.add(label)
             starts.append((index, None))
@@ -2743,7 +2809,9 @@ def _extract_single_block_pdf(
     root provision.
     """
     page_texts: list[str] = []
-    if any(extraction.get(key) is not None for key in _SINGLE_BLOCK_PDF_FILTER_KEYS):
+    if any(
+        extraction.get(key) is not None for key in _SINGLE_BLOCK_PDF_FILTER_KEYS
+    ):
         current_page: int | None = None
         for line, page_index in _filtered_pdf_lines(content, extraction=extraction):
             if page_index != current_page:
@@ -2826,66 +2894,6 @@ def _extract_numbered_pdf_section_blocks(
     return tuple(sections)
 
 
-_SECTION_SUBDIVISIONS_SCOPE = "section_subdivisions supports only PDF labeled_sections"
-# Lowercase words or a second number after the number make it no subdivision's own.
-_DOTTED_LABEL_RE = re.compile(r"^\.(?P<number>[1-9]+)(?:\s+(?P<text>(?![a-z]|\.\d).*))?$")
-_REFERENCE_END_RE = re.compile(r"(?:\bSections?|\d-\d+)$", re.I)
-
-
-def _dotted_subdivisions(
-    section: str, lines: list[str], pages: list[int]
-) -> Iterator[tuple[str, list[str], list[int]]]:
-    """Yield the subdivisions ``.1``, ``.11``, ``.111`` of a section with their own lines.
-
-    Each digit is a level, as in the California MPP. A subdivision holds what is printed
-    from its number to the next one, and none of its children. "HANDBOOK BEGINS HERE" above
-    a number goes with that number. A line that starts with a number that can't come next, or
-    that continues a sentence, is an error: it is a reference wrapped onto a line of its own,
-    or a number is missing, and no reading of it would be safe.
-    """
-    last = before = ""
-    own: tuple[str, list[str], list[int]] | None = None
-    for index, (line, page) in enumerate(zip(lines, pages, strict=True)):
-        location = f"section {section}, page {page}, body line {index + 1} {line!r}"
-        match = _DOTTED_LABEL_RE.match(line)
-        if re.search(r"\s\.\d+(?:\s+[A-Z]|$)", line):
-            raise ValueError(f"{location} has an unclear subdivision number within the line")
-        if (
-            match
-            and not match["text"]
-            and index + 1 < len(lines)
-            and re.match(r"[a-z]", lines[index + 1])
-        ):
-            raise ValueError(f"{location} may continue a sentence")
-        above, before = before, line
-        if match is None:
-            if re.match(r"^\.\d", line):
-                raise ValueError(f"{location} has an unclear subdivision number")
-            if own is not None:
-                own[1].append(line)
-                own[2].append(page)
-            continue
-        number = match["number"]
-        following = {f"{last}1"} | {
-            f"{last[:level]}{int(last[level]) + 1}" for level in range(len(last))
-        }
-        if number not in following:
-            raise ValueError(f"{location} prints .{number} after .{last or '(nothing)'}")
-        if _REFERENCE_END_RE.search(above):
-            raise ValueError(f"{location} prints .{number} after a reference: {above!r}")
-        opened = [above] if above == "HANDBOOK BEGINS HERE" else []
-        if own is not None:
-            if opened:
-                own[1].pop()
-                own[2].pop()
-            yield own
-        last = number
-        own_pages = [pages[index - 1], page] if opened else [page]
-        own = (number, [*opened, *([match["text"]] if match["text"] else [])], own_pages)
-    if own is not None:
-        yield own
-
-
 def _extract_labeled_pdf_section_blocks(
     content: bytes, *, extraction: dict[str, Any]
 ) -> tuple[_DocumentBlock, ...]:
@@ -2914,14 +2922,21 @@ def _extract_labeled_pdf_section_blocks(
     reserved_section_labels = extraction.get("reserved_section_labels", [])
     if (
         not isinstance(reserved_section_labels, list)
-        or any(not isinstance(label, str) or not label for label in reserved_section_labels)
+        or any(
+            not isinstance(label, str) or not label
+            for label in reserved_section_labels
+        )
         or len(set(reserved_section_labels)) != len(reserved_section_labels)
     ):
-        raise ValueError("reserved_section_labels must be a list of unique nonempty labels")
+        raise ValueError(
+            "reserved_section_labels must be a list of unique nonempty labels"
+        )
     reserved_labels = set(reserved_section_labels)
     matched_reserved_labels: set[str] = set()
     label_requires_heading = bool(extraction.get("label_only_requires_heading", False))
-    label_heading_continuation = bool(extraction.get("label_only_heading_continuation", True))
+    label_heading_continuation = bool(
+        extraction.get("label_only_heading_continuation", True)
+    )
     drop_repeated = bool(extraction.get("drop_repeated_section_headings", True))
     heading_requires_bold = bool(extraction.get("section_heading_requires_bold", False))
     allow_unstyled_repeated = bool(
@@ -2933,6 +2948,7 @@ def _extract_labeled_pdf_section_blocks(
     join_hyphens = extraction.get("join_line_end_hyphens", False)
     if not isinstance(join_hyphens, bool):
         raise ValueError("join_line_end_hyphens must be true or false")
+    subdivisions = _section_subdivisions(extraction, supported=True)
     if heading_requires_bold:
         styled_lines = _filtered_pdf_styled_lines(content, extraction=extraction)
         lines = tuple((line, page) for line, page, _style in styled_lines)
@@ -2942,10 +2958,6 @@ def _extract_labeled_pdf_section_blocks(
         line_styles = ()
 
     sections: list[_DocumentBlock] = []
-    subdivisions = extraction.get("section_subdivisions")
-    if "section_subdivisions" in extraction and subdivisions != "dotted":
-        raise ValueError("section_subdivisions must be 'dotted'")
-    children: list[_DocumentBlock] = []
     matched_suffix_keys: set[str] = set()
     current_label: str | None = None
     current_citation_label: str | None = None
@@ -2955,7 +2967,9 @@ def _extract_labeled_pdf_section_blocks(
     current_start_page: int | None = None
     index = 0
 
-    def is_heading_continuation(candidate_index: int, *, heading_style: int) -> bool:
+    def is_heading_continuation(
+        candidate_index: int, *, heading_style: int
+    ) -> bool:
         candidate = lines[candidate_index][0]
         is_distinct_section = _match_labeled_pdf_section(
             candidate,
@@ -2980,6 +2994,11 @@ def _extract_labeled_pdf_section_blocks(
             label_replacements=label_replacements,
         )
 
+    def section_text(body_lines: list[str]) -> str:
+        return _normalize_text(
+            _join_line_end_hyphens(body_lines) if join_hyphens else "\n".join(body_lines)
+        )
+
     def flush() -> None:
         nonlocal current_label, current_citation_label, current_heading
         nonlocal current_body, current_body_pages
@@ -2992,9 +3011,7 @@ def _extract_labeled_pdf_section_blocks(
         ):
             return
         pages = current_body_pages or [current_start_page]
-        body = _normalize_text(
-            _join_line_end_hyphens(current_body) if join_hyphens else "\n".join(current_body)
-        )
+        body = section_text(current_body)
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -3022,30 +3039,26 @@ def _extract_labeled_pdf_section_blocks(
                 metadata=metadata,
             )
         )
-        if subdivisions is not None:
-            if re.search(r"\s\.\d", current_heading):
-                raise ValueError(f"section heading holds a subdivision: {current_heading!r}")
-            for number, own_lines, own_pages in _dotted_subdivisions(
-                current_label, current_body, current_body_pages
-            ):
-                levels = [number[: level + 1] for level in range(len(number))]
-                children.append(
+        if subdivisions:
+            for part in split_mpp_subdivisions(current_body, section=current_label):
+                part_pages = current_body_pages[part.start : part.end]
+                parent = f".{part.parent_number}" if part.parent_number else ""
+                part_metadata: dict[str, Any] = {
+                    "citation_suffix": f"{current_citation_label}.{part.number}",
+                    "parent_citation_suffix": f"{current_citation_label}{parent}",
+                    "section_label": f"{current_label}.{part.number}",
+                    "page_start": min(part_pages),
+                    "page_end": max(part_pages),
+                }
+                if part.starts_in_handbook:
+                    part_metadata["starts_in_handbook"] = True
+                sections.append(
                     _DocumentBlock(
                         kind="subsection",
-                        ordinal=len(children) + 1,
-                        heading=f"{current_label}.{number}",
-                        subdivision_of=current_citation_label,
-                        body=_normalize_text(
-                            _join_line_end_hyphens(own_lines)
-                            if join_hyphens
-                            else "\n".join(own_lines)
-                        ),
-                        metadata={
-                            "citation_suffix": "/".join([current_citation_label, *levels]),
-                            "section_label": f"{current_label}.{number}",
-                            "page_start": min(own_pages),
-                            "page_end": max(own_pages),
-                        },
+                        ordinal=len(sections) + 1,
+                        heading=f"{current_label}.{part.number}",
+                        body=section_text(current_body[part.start : part.end]),
+                        metadata=part_metadata,
                     )
                 )
         current_label = None
@@ -3093,11 +3106,6 @@ def _extract_labeled_pdf_section_blocks(
             heading_style = line_styles[index] if heading_requires_bold else 0
             consumed_label_heading = False
             if drop_repeated and citation_label == current_citation_label:
-                if subdivisions is not None and (inline_body or re.search(r"\s\.\d", line)):
-                    raise ValueError(
-                        f"repeated heading on page {page}, line {index + 1} "
-                        f"holds body text or a subdivision: {line!r}"
-                    )
                 repeated_heading_text = heading_text
                 consumed_repeated_heading = False
                 if current_label in reserved_labels or label in reserved_labels:
@@ -3132,7 +3140,9 @@ def _extract_labeled_pdf_section_blocks(
                     continuation_line = lines[index][0]
                     if not remaining_heading.startswith(continuation_line):
                         break
-                    remaining_heading = remaining_heading.removeprefix(continuation_line).strip()
+                    remaining_heading = remaining_heading.removeprefix(
+                        continuation_line
+                    ).strip()
                     index += 1
                 continue
             if not heading_text and label_heading_re is not None:
@@ -3167,7 +3177,9 @@ def _extract_labeled_pdf_section_blocks(
                     if not continuation_heading:
                         break
                     heading_lines.append(continuation_heading)
-                    continuation_body = (continuation_match.groupdict().get("body") or "").strip()
+                    continuation_body = (
+                        continuation_match.groupdict().get("body") or ""
+                    ).strip()
                     index += 1
                     if continuation_body:
                         continuation_bodies.append((continuation_body, continuation_page))
@@ -3210,11 +3222,7 @@ def _extract_labeled_pdf_section_blocks(
             "reserved_section_labels matched no section label: "
             + ", ".join(repr(label) for label in unmatched_reserved)
         )
-    # A row's label holds its ordinal, so the sections keep theirs and the subdivisions follow.
-    return (
-        *sections,
-        *(replace(child, ordinal=len(sections) + child.ordinal) for child in children),
-    )
+    return tuple(sections)
 
 
 def _extract_docx_blocks(
@@ -3593,6 +3601,84 @@ def _require_start_marker(started: bool, pattern: object, *, context: str) -> No
         raise ValueError(f"{context}: start_after_pattern did not match: {str(pattern)!r}")
 
 
+def _docx_page_revision_stamps(
+    lines: tuple[str, ...], config: object
+) -> tuple[tuple[str, date] | None, ...]:
+    """Give each line the revision stamp of the page whose text it is.
+
+    ``page_start_pattern`` matches the first line of a page header and
+    ``stamp_line_pattern`` its last, with the month and year in a ``stamp`` group.
+    The header stands *above* the text of its page, so the header of a section's
+    first page is in the body of the section before it: a stamp read from a body
+    can be the date of the next section.
+
+    A stamp is (as printed, first day of the month); a header line has none. A page
+    without a stamp, and text or a stamp outside a page, is an error: the text would
+    otherwise take the date of the page before it. That still happens on a page whose
+    header neither pattern matches: this reader cannot see it, so count the pages.
+    """
+    if config is None:
+        return (None,) * len(lines)
+    keys = {"page_start_pattern", "stamp_line_pattern"}
+    if not isinstance(config, dict) or set(config) != keys:
+        raise ValueError(f"page_revision_stamp must be a mapping with the keys {sorted(keys)}")
+    page_start_re = re.compile(str(config["page_start_pattern"]))
+    stamp_line_re = re.compile(str(config["stamp_line_pattern"]))
+    if "stamp" not in stamp_line_re.groupindex:
+        raise ValueError("page_revision_stamp: stamp_line_pattern needs a stamp group")
+
+    stamps: list[tuple[str, date] | None] = []
+    current: tuple[str, date] | None = None
+    page_start: str | None = None  # set from the first line of a header to its stamp
+    for line in lines:
+        if page_start_re.search(line):
+            if page_start is not None:
+                break
+            page_start = line
+            stamps.append(None)
+        elif stamp_line := stamp_line_re.search(line):
+            if page_start is None:
+                raise ValueError(f"page_revision_stamp: stamp outside a page header: {line!r}")
+            current, page_start = _printed_revision_stamp(stamp_line["stamp"] or ""), None
+            stamps.append(None)
+        elif page_start is None and current is None:
+            raise ValueError(f"page_revision_stamp: text before the first page: {line!r}")
+        else:
+            stamps.append(current if page_start is None else None)
+    if page_start is not None:
+        raise ValueError(f"page_revision_stamp: a page has no stamp: {page_start!r}")
+    return tuple(stamps)
+
+
+def _printed_revision_stamp(text: str) -> tuple[str, date]:
+    """Read ``3/2018`` or ``Rev. 5/2019``; the DOCX reader spaces runs: ``Rev . 5 /20 24``.
+
+    A year outside 1900 to 2099 is a misprint or not a year.
+    """
+    printed = re.sub(r"\s+(?=[./])|(?<=/)\s+|(?<=\d)\s+(?=\d)", "", text.strip())
+    match = re.fullmatch(r"(?:Rev\.\s*)?([0-9]{1,2})/((?:19|20)[0-9]{2})", printed)
+    if match is None:
+        raise ValueError(f"page_revision_stamp: not a month and year: {text!r}")
+    return printed, date(int(match[2]), int(match[1]), 1)
+
+
+def _revision_stamp_metadata(stamps: list[tuple[str, date]]) -> dict[str, Any]:
+    """Metadata of a section whose text stands on pages with these stamps.
+
+    If all pages have one month, it is the section's revision date. If not, no one
+    month dates the whole text, so only the printed stamps are recorded.
+    """
+    if not stamps:
+        return {}
+    metadata: dict[str, Any] = {
+        "manual_revision_stamps": list(dict.fromkeys(printed for printed, _day in stamps))
+    }
+    days = {day for _printed, day in stamps}
+    if len(days) == 1:
+        metadata["manual_revision_date"] = days.pop().isoformat()
+    return metadata
+
+
 def _extract_labeled_docx_section_blocks(
     content: bytes, *, extraction: dict[str, Any]
 ) -> tuple[_DocumentBlock, ...]:
@@ -3623,10 +3709,11 @@ def _extract_labeled_docx_section_blocks(
     current_label: str | None = None
     current_heading: str | None = None
     current_body: list[str] = []
+    current_stamps: list[tuple[str, date]] = []
     started = start_after_re is None
 
     def flush() -> None:
-        nonlocal current_label, current_heading, current_body
+        nonlocal current_label, current_heading, current_body, current_stamps
         if current_label is None:
             return
         sections.append(
@@ -3638,14 +3725,18 @@ def _extract_labeled_docx_section_blocks(
                 metadata={
                     "citation_suffix": current_label,
                     "section_label": current_label,
+                    **_revision_stamp_metadata(current_stamps),
                 },
             )
         )
         current_label = None
         current_heading = None
         current_body = []
+        current_stamps = []
 
-    for line in _docx_lines(content):
+    lines = _docx_lines(content)
+    stamps = _docx_page_revision_stamps(lines, extraction.get("page_revision_stamp"))
+    for line, stamp in zip(lines, stamps, strict=True):
         if not started:
             if start_after_re is not None and start_after_re.search(line):
                 started = True
@@ -3668,9 +3759,12 @@ def _extract_labeled_docx_section_blocks(
             current_label = label
             current_heading = heading or label
             current_body = []
+            current_stamps = [stamp] if stamp is not None else []
             continue
         if current_label is not None:
             current_body.append(line)
+            if stamp is not None:
+                current_stamps.append(stamp)
     _require_start_marker(started, start_after_pattern, context="labeled_sections DOCX")
     flush()
     return tuple(sections)
@@ -3702,7 +3796,9 @@ def _extract_styled_labeled_docx_section_blocks(
     """
     heading_pattern = extraction.get("section_heading_pattern")
     if heading_pattern is None:
-        raise ValueError("styled_labeled_sections DOCX extraction requires section_heading_pattern")
+        raise ValueError(
+            "styled_labeled_sections DOCX extraction requires section_heading_pattern"
+        )
     section_heading_re = re.compile(str(heading_pattern))
     label_template = extraction.get("section_label_template")
     label_replacements = _section_label_replacements(extraction)
@@ -3932,7 +4028,9 @@ def _filtered_pdf_lines(
 ) -> tuple[tuple[str, int], ...]:
     return tuple(
         (line, page)
-        for line, page, _style in _filtered_pdf_styled_lines(content, extraction=extraction)
+        for line, page, _style in _filtered_pdf_styled_lines(
+            content, extraction=extraction
+        )
     )
 
 
@@ -4043,7 +4141,9 @@ def _windowed_pdf_lines(
 ) -> tuple[tuple[str, int], ...]:
     return tuple(
         (line, page)
-        for line, page, _style in _windowed_pdf_styled_lines(content, extraction=extraction)
+        for line, page, _style in _windowed_pdf_styled_lines(
+            content, extraction=extraction
+        )
     )
 
 
@@ -4060,6 +4160,9 @@ def _windowed_pdf_styled_lines(
     manifest entry capture discontiguous sections of a large statute PDF —
     one source snapshot instead of one per slice — while keeping stray
     neighbour-section fragments out of the extracted bodies.
+
+    A window whose ``start_at_pattern`` never matches is an error, and so is a window
+    that keeps no text: the rest of the document would hide the loss.
     """
     windows = _parse_pdf_page_windows(extraction)
     drop_lines = {str(line).strip() for line in extraction.get("drop_lines", ())}
@@ -4106,10 +4209,24 @@ def _windowed_pdf_styled_lines(
                 break
             lines.append((line, page_index, style))
     for window in windows:
+        window_pages = range(window.start_page, window.end_page + 1)
+        read = [
+            line.text[:120] for page, on_page in pages if page in window_pages for line in on_page
+        ]
+        context = f"PDF page window {window.start_page}-{window.end_page} of {page_count} pages"
         if window.start_at_re is not None and not started[id(window)]:
+            pattern = window.start_at_re.pattern
+            # OCR misreads signs ("§" as "8" or "$"), so show the lines nearest the pattern.
+            closest = get_close_matches(pattern, read, n=3, cutoff=0.0)
             raise ValueError(
-                f"PDF page window {window.start_page}-{window.end_page} of {page_count} "
-                f"pages: start_at_pattern did not match: {window.start_at_re.pattern!r}"
+                f"{context}: start_at_pattern did not match: {pattern!r}; "
+                f"closest of the {len(read)} lines read: {closest!r}"
+            )
+        if extraction.get("no_text_reason") is None and not any(
+            page in window_pages and _has_text(line) for line, page, _style in lines
+        ):
+            raise ValueError(
+                f"{context}: no text kept; {len(read)} lines read, the first {read[:3]!r}"
             )
     return tuple(lines)
 
@@ -5635,7 +5752,8 @@ def _pdf_font_code_shifts(lines: list[_LayerChars], ocr_text: str) -> dict[str, 
                 glyphs.setdefault((font, shift), set()).update(
                     decoded_char
                     for char, char_font in chars
-                    if char_font is not None and (decoded_char := chr(ord(char) + shift)).isalnum()
+                    if char_font is not None
+                    and (decoded_char := chr(ord(char) + shift)).isalnum()
                 )
     shifts: dict[str, int] = {}
     for font, by_shift in evidence.items():
@@ -5720,7 +5838,9 @@ def _recognition_layer_failed(invisible_lines: list[str], ocr_text: str) -> bool
     return found * 3 < len(words)
 
 
-def _without_failed_recognition_lines(lines: list[tuple[str, bool]], ocr_text: str) -> list[str]:
+def _without_failed_recognition_lines(
+    lines: list[tuple[str, bool]], ocr_text: str
+) -> list[str]:
     """The text-layer lines worth merging into ``ocr_text``, from (text, painted) pairs.
 
     A line holding a control character (``_has_control_character``) is a garbled font's
@@ -5846,7 +5966,9 @@ class _TesseractRead:
     words: tuple[_TesseractWord, ...]
 
 
-def _tesseract_read(image_path: Path, language: str, page_segmentation_mode: Any) -> _TesseractRead:
+def _tesseract_read(
+    image_path: Path, language: str, page_segmentation_mode: Any
+) -> _TesseractRead:
     """The page's text, as ``_tesseract_text`` reads it, with word locations and confidence.
 
     One Tesseract run writes the ``txt`` and ``tsv`` outputs of a single recognition; the
@@ -5870,9 +5992,7 @@ def _tsv_words(tsv: str) -> tuple[_TesseractWord, ...]:
             x, y, width, height = map(int, cells[6:10])
             words.append(
                 _TesseractWord(
-                    cells[11],
-                    float(cells[10]),
-                    (page, block, paragraph, line),
+                    cells[11], float(cells[10]), (page, block, paragraph, line),
                     (x, y, x + width, y + height),
                 )
             )
@@ -5922,11 +6042,7 @@ def _tesseract_osd_turn(image_path: Path, *, min_characters: int | None) -> int 
         if turn not in (0, 90, 180, 270):
             raise RuntimeError(f"PDF OCR orientation detection gave Rotate: {turn}")
         return turn
-    if (
-        result.returncode == 1
-        and not result.stdout
-        and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS
-    ):
+    if result.returncode == 1 and not result.stdout and result.stderr in _TESSERACT_TOO_FEW_CHARACTERS:
         return None
     message = result.stderr.strip() or result.stdout.strip()
     raise RuntimeError(f"PDF OCR orientation detection failed: {message}")
@@ -6061,7 +6177,9 @@ def _turned_read_is_better(
     ):
         return False
 
-    mapped = [w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident]
+    mapped = [
+        w._replace(box=_rendered_box(w.box, degrees, width, height)) for w in confident
+    ]
     lines: dict[tuple[int, int, int, int], list[_TesseractWord]] = {}
     for word in rendered.words:
         lines.setdefault(word.line, []).append(word)
@@ -6511,7 +6629,9 @@ class _DeclaredNavigation:
     def _holds(self, node: Tag) -> bool:
         if _within(node, self._elements):
             return True
-        return all(_within(string, self._elements) for string in node.strings if string.strip())
+        return all(
+            _within(string, self._elements) for string in node.strings if string.strip()
+        )
 
 
 def _html_selectors(extraction: dict[str, Any] | None, key: str) -> tuple[str, ...]:
@@ -6692,7 +6812,9 @@ def _extract_json_record_blocks(
     if label_field is not None and not isinstance(label_field, str):
         raise ValueError("json_record_label_field must be a string when configured")
     if (include_labels or include_label_prefixes) and not label_field:
-        raise ValueError("JSON record label filters require json_record_label_field")
+        raise ValueError(
+            "JSON record label filters require json_record_label_field"
+        )
     if citation_suffix_field is not None and not isinstance(citation_suffix_field, str):
         raise ValueError("json_record_citation_suffix_field must be a string when configured")
     if heading_field is not None and not isinstance(heading_field, str):
@@ -6750,14 +6872,18 @@ def _extract_json_record_blocks(
         prefix_matches = tuple(
             prefix for prefix in include_label_prefixes if label.startswith(prefix)
         )
-        if (include_label_set or include_label_prefixes) and not (exact_match or prefix_matches):
+        if (include_label_set or include_label_prefixes) and not (
+            exact_match or prefix_matches
+        ):
             continue
 
         citation_suffix_value = _json_record_value(row, citation_suffix_field)
         heading_value = _json_record_value(row, heading_field)
         kind_value = _json_record_value(row, kind_field)
         citation_suffix = (
-            str(citation_suffix_value).strip() if citation_suffix_value not in {None, ""} else label
+            str(citation_suffix_value).strip()
+            if citation_suffix_value not in {None, ""}
+            else label
         )
         if citation_suffix_slugify:
             citation_suffix = _json_record_citation_suffix_slug(citation_suffix)
@@ -6796,7 +6922,9 @@ def _extract_json_record_blocks(
 
     unmatched_labels = [label for label in include_labels if label not in matched_labels]
     unmatched_prefixes = [
-        prefix for prefix in include_label_prefixes if prefix not in matched_label_prefixes
+        prefix
+        for prefix in include_label_prefixes
+        if prefix not in matched_label_prefixes
     ]
     if unmatched_labels or unmatched_prefixes:
         missing = [
@@ -6804,7 +6932,8 @@ def _extract_json_record_blocks(
             *(f"prefix {prefix!r}" for prefix in unmatched_prefixes),
         ]
         raise ValueError(
-            "JSON record label filters did not match text-bearing records: " + ", ".join(missing)
+            "JSON record label filters did not match text-bearing records: "
+            + ", ".join(missing)
         )
     return tuple(blocks)
 
@@ -7178,6 +7307,24 @@ def _section_citation_suffix_replacements(extraction: dict[str, Any]) -> dict[st
     return replacements
 
 
+def _section_subdivisions(extraction: dict[str, Any], *, supported: bool) -> bool:
+    """Whether the manifest asks for a row for each numbered part of a section.
+
+    ``section_subdivisions: cdss-mpp`` (PDF ``labeled_sections`` only) reads the numbers
+    that California's Manual of Policies and Procedures prints (``mpp_subdivisions``). The
+    section's own row is the same with and without it. Each part's row holds the part as
+    printed, with the parts below it, and is a child of the part or section that holds it.
+    """
+    value = extraction.get("section_subdivisions")
+    if value is None:
+        return False
+    if not supported:
+        raise ValueError("section_subdivisions supports only PDF labeled_sections")
+    if value != "cdss-mpp":
+        raise ValueError(f"section_subdivisions must be 'cdss-mpp', not {value!r}")
+    return True
+
+
 def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
     raw = extraction.get("text_replacements")
     if raw is None:
@@ -7190,7 +7337,12 @@ def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
         if not search:
             raise ValueError("text_replacements search strings must not be empty")
         replacement = str(value)
-        if "\n" in search or "\r" in search or "\n" in replacement or "\r" in replacement:
+        if (
+            "\n" in search
+            or "\r" in search
+            or "\n" in replacement
+            or "\r" in replacement
+        ):
             raise ValueError("text_replacements must contain single-line strings")
         replacements[search] = replacement
     return replacements
@@ -7424,7 +7576,9 @@ def _html_text_nodes(root: Tag, *, extraction: dict[str, Any] | None) -> tuple[T
     selected = [node for node in root.select(str(selector)) if isinstance(node, Tag)]
     selected_ids = {id(node) for node in selected}
     return tuple(
-        node for node in selected if not any(id(parent) in selected_ids for parent in node.parents)
+        node
+        for node in selected
+        if not any(id(parent) in selected_ids for parent in node.parents)
     )
 
 
@@ -7480,7 +7634,10 @@ def _html_root_text(root: Tag) -> str:
     preformatted = [
         node
         for node in root.find_all(_PREFORMATTED_TAGS)
-        if not any(parent.name in _PREFORMATTED_TAGS for parent in _parents_within(node, root))
+        if not any(
+            parent.name in _PREFORMATTED_TAGS
+            for parent in _parents_within(node, root)
+        )
     ]
     if not preformatted:
         return _normalize_text(root.get_text(" ", strip=True))
@@ -7646,10 +7803,17 @@ def _provision_records(
     ]
     block_paths = tuple(_block_citation_path(source, block) for block in blocks)
     available_parent_paths = {root_path, *block_paths}
+    levels: dict[str, int] = {}
     for block, citation_path in zip(blocks, block_paths, strict=True):
         relative_path = citation_path.removeprefix(f"{root_path}/")
         level = len(relative_path.split("/")) + 1
         parent_citation_path = citation_path.rsplit("/", 1)[0]
+        parent_suffix = block.metadata.get("parent_citation_suffix")
+        if parent_suffix is not None:
+            # A numbered part (49-025.11) stands beside its section in the path.
+            parent_citation_path = f"{root_path}/{_block_citation_suffix(source, parent_suffix)}"
+            level = levels.get(parent_citation_path, 0) + 1
+        levels[citation_path] = level
         if parent_citation_path not in available_parent_paths:
             raise ValueError(
                 f"document block citation path {citation_path!r} has missing parent "
@@ -7663,15 +7827,6 @@ def _provision_records(
                 citation_path=citation_path,
                 body=block.body,
                 heading=block.heading,
-                identifiers=(
-                    {
-                        "corpus:subdivision_of": (
-                            f"{root_path}/{_block_citation_suffix(source, block.subdivision_of)}"
-                        )
-                    }
-                    if block.subdivision_of
-                    else None
-                ),
                 citation_label=f"{source.title} {block.ordinal}",
                 version=version,
                 source_url=source.source_url,
@@ -7705,6 +7860,11 @@ def _source_metadata(
     block_count: int,
 ) -> dict[str, Any]:
     metadata = dict(source.metadata or {})
+    if (source.extraction or {}).get("page_revision_stamp") is not None and (
+        "manual_revision_date" in metadata
+    ):
+        # A section with several stamps would take the document's date.
+        raise ValueError(f"{source.source_id}: page_revision_stamp and manual_revision_date")
     metadata.update(
         {
             "title": source.title,
@@ -7755,9 +7915,7 @@ def _block_citation_suffix(source: OfficialDocumentSource, citation_suffix: str)
     )
 
 
-def _block_segment_metadata(
-    source: OfficialDocumentSource, block: _DocumentBlock
-) -> dict[str, str]:
+def _block_segment_metadata(source: OfficialDocumentSource, block: _DocumentBlock) -> dict[str, str]:
     """Record the publisher identifier when the path segment had to be slugified."""
     citation_suffix = block.metadata.get("citation_suffix")
     if not isinstance(citation_suffix, str) or not citation_suffix:
