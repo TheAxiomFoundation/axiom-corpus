@@ -1660,7 +1660,8 @@ def _require_revision_id(html: str, source: IsraelOpenLawSource) -> None:
     The whole file, with any part that is later cut off, must spell the setting's name
     once, and the startup script must set it to the pinned integer.  This reads the page
     and does not run it: a script that builds the name from parts, or writes it with an
-    escape, goes unseen.  The manifest's sha256 is what fixes the file's bytes.
+    escape outside those settings, goes unseen.  Inside them an escaped name is decoded and
+    counted.  The manifest's sha256 is what fixes the file's bytes.
     """
     pinned = source.source_revision_id
     if pinned is None:
