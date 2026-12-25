@@ -194,11 +194,7 @@ class SupabaseQuery:
         self.url = url or os.environ.get("AXIOM_SUPABASE_URL", DEFAULT_AXIOM_SUPABASE_URL)
         self.anon_key = (
             anon_key
-            or (
-                os.environ.get("SUPABASE_SERVICE_ROLE_KEY")
-                if include_legacy
-                else None
-            )
+            or (os.environ.get("SUPABASE_SERVICE_ROLE_KEY") if include_legacy else None)
             or os.environ.get("SUPABASE_ANON_KEY")
             or os.environ.get("NEXT_PUBLIC_SUPABASE_ANON_KEY")
             or DEFAULT_AXIOM_SUPABASE_ANON_KEY

@@ -98,7 +98,16 @@ def test_a_number_that_cannot_come_next_stops_the_run(line: str, message: str) -
 
 def test_a_handbook_marker_goes_with_the_text_it_opens() -> None:
     # MPP 49-010.14 and .141.
-    pages = [["49-010", "ELIGIBILITY", ".1", "HANDBOOK BEGINS HERE", ".11 Example.", "HANDBOOK ENDS HERE"]]
+    pages = [
+        [
+            "49-010",
+            "ELIGIBILITY",
+            ".1",
+            "HANDBOOK BEGINS HERE",
+            ".11 Example.",
+            "HANDBOOK ENDS HERE",
+        ]
+    ]
     bodies = [block.body for block in _blocks(pages, DOTTED)[1:]]
     assert bodies == ["", "HANDBOOK BEGINS HERE Example. HANDBOOK ENDS HERE"]
 
