@@ -1,1 +1,3 @@
-The readers for Belgium, Germany, New York regulations, Illinois, Indiana, Pennsylvania and IsoPlan, the two crawlers and the manifest builders name our own client, from one shared constant. A reader that retries stops at a refusal (HTTP 403 or 406), and new manifests from the builders no longer hold `browser_impersonation`, `browser_impersonation_direct` or `browser_user_agent`. The curl-cffi dependency is gone.
+The state readers, New Zealand legislation client, crawlers and manifest builders use the shared Axiom contact. Retrying readers stop on HTTP 403 or 406. Crawls record failed HTTP statuses. A refused TANF date lookup leaves the date unavailable. An unavailable FNA index stops the build before writes, and blocked WIC rows explain the failure.
+
+New manifests omit obsolete browser settings and download claims. CCDF plan, appendix and amendment rebuilds preserve the request block for the same document and version. The curl-cffi dependency is gone.

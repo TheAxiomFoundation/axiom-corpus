@@ -134,9 +134,9 @@ REPROBE: list[tuple[str, str, dict[str, Any]]] = [
             "notes": (
                 "2026-10-20 wave-8 reprobe: already held, nothing new taken. ldh.la.gov answers again, and the "
                 "block is on the user agent only: the corpus user agent gets a 118-byte '403 Forbidden' body, "
-                "while the browser-user-agent fallback the extractor already retries with on a 403 is served "
+                "while the browser user agent tested that day was served "
                 "the real pages (the eligibility-manual index HTTP 200, 189,146 bytes; H-3040m.pdf HTTP 200, "
-                "29,941 bytes of application/pdf). No browser impersonation is needed on this host. "
+                "29,941 bytes of application/pdf). "
                 "FAQ category 19 is the LaCHIP Affordable Plan question set, not a policy document; "
                 "the eligibility document LDH's own index lists as current for that program is H-3040 LaCHIP "
                 "Affordable Plan on https://ldh.la.gov/medicaid/medicaid-eligibility-manual. All 99 documents "
@@ -336,8 +336,7 @@ def _documents(toc: dict[str, tuple[str, str]]) -> list[dict[str, Any]]:
                     "ccr_toc_path": TOC_PATH,
                     "selected_for": purpose,
                     "publisher_note": (
-                        "govt.westlaw.com answers the plain corpus client a Cloudflare interstitial "
-                        "(HTTP 403); fetched with curl_cffi chrome120 impersonation, TLS verified. OAL "
+                        "OAL "
                         f"names this site as the official online CCR at {OAL_PUBLICATION_PAGE}."
                     ),
                 },
@@ -375,7 +374,7 @@ def _queue_row(documents: list[dict[str, Any]], toc: dict[str, tuple[str, str]])
             "2026-10-20 wave-8 reprobe: the official CCR publisher answers again. OAL (Government Code "
             "section 11344) names govt.westlaw.com/calregs as the official online CCR, so the host is the "
             "state's own publication channel, not a vendor repost; the plain corpus client still meets a "
-            "Cloudflare interstitial, so the rows fetch with chrome120 impersonation (TLS verified). "
+            "Cloudflare interstitial. "
             f"{len(documents)} of the {len(toc)} sections the Article 2 table of contents lists taken into "
             f"us-ca/regulation/{VERSION} (unsigned, uncommitted; controller signs and selects). The queue "
             "row's own search URL names 10 CCR 2699.200, not a title 22 section. See "
@@ -466,8 +465,7 @@ def main(argv: list[str] | None = None) -> int:
         "govt.westlaw.com, version "
         f"{VERSION}, document_class regulation, citation root us-ca/regulation/<title>-ccr. OAL (Government "
         "Code section 11344) names govt.westlaw.com/calregs as the official online CCR, so the vendor host is "
-        "the state's own publication channel; the plain corpus client meets a Cloudflare interstitial, so the "
-        "rows carry browser_impersonation_direct (TLS verified). Generator: "
+        "the state's own publication channel. Generator: "
         "scripts/build_medicaid_ca_ccr_section_manifests.py."
     )
     notes = queue.setdefault("policy", {}).setdefault("notes", [])

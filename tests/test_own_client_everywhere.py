@@ -226,3 +226,11 @@ def test_builders_decode_utf8_without_charset(answer):
     assert california._fetch(URL) == body
     assert cms.fetch(URL)[0] == body
     assert ssi.fetch_cached(URL, None, pause=0) == body
+
+
+def test_guidance_notes_do_not_claim_browser_downloads():
+    builder = _builder("build_federal_guidance_layer_manifests")
+    docs = builder.build_snap() + builder.build_wic() + builder.build_liheap_model_plan()
+    assert docs
+    for doc in docs:
+        assert "browser impersonation" not in str(doc["metadata"]).lower()

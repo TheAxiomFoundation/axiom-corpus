@@ -260,7 +260,7 @@ def build_federal() -> tuple[str, int, dict]:
                 "access_note": (
                     "www.fna.usda.gov / www.fns.usda.gov answer HTTP 403 to every client; the memo page was read from the "
                     "publisher's origin host fns-prod.azureedge.us and carries only an embedded PDF from the USDA guidance "
-                    "portal, which is downloaded with browser impersonation."
+                    "portal."
                 ),
             },
         })
@@ -354,7 +354,7 @@ def build_tx() -> tuple[str, int, dict]:
             "us-tx", "hhsc", label, f"Texas WIC Policy and Procedures Manual {m.group(1)}:{m.group(2)}{' (T)' if draft else ''} {m.group(4)}",
             urljoin(index, a["href"]), authority="Texas Health and Human Services Commission, WIC",
             index_url=index, manual="Texas WIC Policy and Procedures Manual",
-            extra={"working_draft": draft, "access_note": "hhs.texas.gov answers 403 to non-browser clients; fetched with browser impersonation"},
+            extra={"working_draft": draft},
         ))
     if len(docs) < 100:
         raise RuntimeError(f"TX index yielded only {len(docs)} policies")
@@ -421,7 +421,6 @@ def build_mi() -> tuple[str, int, dict]:
             "us-mi", "mdhhs", label, f"MI-WIC Policy Manual {label}: {text}",
             urljoin(index, a["href"]), authority="Michigan Department of Health and Human Services, WIC Division",
             index_url=index, manual="MI-WIC Policy Manual",
-            extra={"access_note": "michigan.gov answers 403 to non-browser clients; fetched with browser impersonation"},
         ))
     if len(docs) < 80:
         raise RuntimeError(f"MI index yielded only {len(docs)} policies")
@@ -1771,7 +1770,7 @@ def main(argv: list[str] | None = None) -> int:
             "notes": (
                 "FNS became the Food and Nutrition Administration on 2026-06-01; www.fns.usda.gov and www.fna.usda.gov answer 403 "
                 "to every client, so the index and memo pages were read from the publisher's origin host fns-prod.azureedge.us and "
-                "the memo PDFs from the USDA guidance portal with browser impersonation. Taken: FY2025 memos #2025-1..#2025-5, "
+                "the memo PDFs from the USDA guidance portal. Taken: FY2025 memos #2025-1..#2025-5, "
                 "FY2026 memos #2026-1, #2026-2, #2026-4, #2026-5 (no #2026-3 is listed), and the 2025-2026 and 2026-2027 Income "
                 "Eligibility Guidelines Federal Register notices from govinfo. 7 CFR 246 is already in the corpus "
                 "(data/corpus/provisions/us/regulation/2026-07-13-recovery-r2026-07-17-dedup.jsonl, 268 provisions under "

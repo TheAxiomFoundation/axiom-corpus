@@ -329,9 +329,8 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
         row.update(
             status="not_published",
             checks=[c.record() for c in checks],
-            notes="Texas is not on the FNA index. The Texas Workforce Commission SNAP program page (twc.texas.gov/programs/snap; "
-            "the host answers an AWS WAF JavaScript challenge, HTTP 202 / 2,007 bytes, to the Chrome fingerprint and serves "
-            "the page to the Safari fingerprint) links the SNAP E&T Guide, the TPP guide, TAC Title 40 Chapter 813 and an HHSC "
+            notes="Texas is not on the FNA index. The Texas Workforce Commission SNAP program page "
+            "(twc.texas.gov/programs/snap) links the SNAP E&T Guide, the TPP guide, TAC Title 40 Chapter 813 and an HHSC "
             "report page 'SNAP E&T State Plan FFY 2024' that answers HTTP 404; it links no FFY 2025 or 2026 plan. The HHSC "
             "site search for 'SNAP E&T State Plan' returns no plan, the Reports and Presentations listing ignores its keyword "
             "filter, and the HHSC sitemap (2,012 URLs) carries no E&T plan. Not taken; the plan exists (every state files "
@@ -385,9 +384,6 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
                     extra={
                         "publisher_index_url": media.url,
                         "media_library_uploaded": chosen.get("date", "")[:10],
-                        "tls_note": "humanservices.arkansas.gov (Cloudflare) answers 403 to the plain client and the Chrome "
-                        "fingerprint; the Safari 17 fingerprint is served. curl_cffi needs CURL_CA_BUNDLE or "
-                        "SSL_CERT_FILE pointed at certifi on this machine.",
                     },
                 ),
             }
@@ -880,9 +876,6 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
                         fiscal_year="2027",
                         plan_period="2026-10-01 to 2027-09-30",
                         plan_status="current (FFY 2027 plan as posted)",
-                        extra={
-                            "tls_note": "mass.gov answers HTTP 403 to non-browser clients; the Safari 17 fingerprint is served"
-                        },
                     )
                 )
                 break
@@ -891,7 +884,7 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
             index_document_count=len(documents),
             notes=(
                 "The mass.gov 'Massachusetts WIC State Plan' page links the 'Massachusetts WIC State Plan 2027' PDF (41 pages). "
-                "The WIC Program Manual it names is not published (wic-agent-queue). Taken with the Safari fingerprint."
+                "The WIC Program Manual it names is not published (wic-agent-queue)."
             ),
         )
     elif jurisdiction == "us-wi":
@@ -924,9 +917,6 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
                     fiscal_year="2025",
                     plan_period="2024-10-01 to 2025-09-30",
                     plan_status="current (the two sections the publisher serves)",
-                    extra={
-                        "tls_note": "dhs.wisconsin.gov answers HTTP 403 to the Chrome fingerprint; the Safari 17 fingerprint is served"
-                    },
                 )
             )
         row.update(

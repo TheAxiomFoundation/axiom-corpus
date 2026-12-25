@@ -14,10 +14,8 @@ blocked and needs-review rows from a US network: SC, KY, TN, VT, NM, NE build ma
 OR and OH are descriptor manifests for the existing OAR/OAC adapters; NY stays blocked.
 The Nebraska builder needs ``REQUESTS_CA_BUNDLE`` (certifi plus data/certs/digicert-*.pem).
 
-Every index is fetched live from the publisher. Some publishers (Montana DPHHS,
-Mississippi SoS, CDSS) answer plain HTTP clients with 403/reset pages, so index
-fetches use curl-cffi browser impersonation; the manifests carry
-``request: browser_impersonation: true`` where the document host needs it.
+Indexes are fetched under our own client name. A refusal stops the run.
+An optional HEAD request supplies no modification date if refused.
 
     uv run python scripts/build_tanf_state_policy_manual_manifests.py \
         [--mo-title-cache <json>]
@@ -1017,7 +1015,6 @@ def build_ok() -> dict[str, Any]:
             "title_number": "340",
             "chapter_number": "10",
             "segment_counts": counts,
-            "access_note": "rules.ok.gov and the tecuity rules API answer plain clients with Cloudflare 403; fetched with browser impersonation (same API as us-ok-snap-rules)",
         },
         extraction=OK_EXTRACTION,
     )
@@ -1647,7 +1644,7 @@ RETRY_NOTE = f"Retried {RETRY_STAMP} from a US network (batch 4): the publisher 
 
 
 def plain_fetch(url: str, *, head: bool = False, timeout: int = 120, user_agent: str = OFFICIAL_DOCUMENT_USER_AGENT) -> Any:
-    """Plain ``requests`` fetch for hosts where curl-cffi's chrome TLS profile is not wanted (honours REQUESTS_CA_BUNDLE)."""
+    """Fetch with requests, honouring REQUESTS_CA_BUNDLE."""
     import requests as plain_requests
 
     headers = {"User-Agent": user_agent}

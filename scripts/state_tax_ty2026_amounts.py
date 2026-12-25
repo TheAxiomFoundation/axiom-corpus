@@ -30,9 +30,7 @@ RESEARCH_DATE = "2026-09-13"
 AMOUNTS_VERSION = "2026-09-14-ty2026-indexed-amounts"
 STATUTE_VERSION = "2026-09-14-income-tax-chapter"
 SINGLE_BLOCK = {"segmentation": "single_block"}
-# Publisher edges that answer HTTP 403 to the corpus client and serve a browser (CO
-# CloudFront, OH). The extractor tries the corpus client first and falls back to
-# curl_cffi with the named Chrome fingerprint; TLS stays verified.
+# If a publisher refuses the corpus client, use an official download or a retained copy.
 
 
 def _doc(
@@ -136,7 +134,7 @@ STATES: dict[str, dict[str, Any]] = {
         "publisher": "Colorado Department of Revenue, Taxation Division",
         "index_url": "https://tax.colorado.gov/individual-income-tax-forms",
         "index_document_count": 23,
-        "index_count_method": "unique form links on the Individual Income Tax Forms page (read with a browser user agent)",
+        "index_count_method": "unique form links on the Individual Income Tax Forms page",
         "indexes_for_inflation": False,
         "documents": [
             _doc("us-co", "cdor", "dr-0104ep", document_class="form",
