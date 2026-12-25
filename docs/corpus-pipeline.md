@@ -685,8 +685,8 @@ several lines. Extraction stops with an error that names the page:
 - if the page has no table, or if the page or most text of a table is turned;
 - if an amount of a list stands about as near to one label as to the next, or more than
   half the height of the text but less than a line away from the nearest;
-- if shaded boxes join the ruled lines of a cell and set its words in rows and columns,
-  or if only some rows of a shaded table are ruled;
+- if a table that only shading shows fills a ruled cell, so that its boxes join the ruled
+  lines, if other words of the cell stand beside it, or if only some of its rows are ruled;
 - if the words of the finished text, without the bars, aren't exactly the words of the
   page's default text.
 
@@ -698,6 +698,8 @@ Some things still come out wrong without an error:
   `$930 per month` and `up to $50`.
 - A cell that reaches over several columns has one place. So an amount after it stands
   one or more places too early in its line.
+- A column without shading of a table that only shading shows stands outside that table,
+  after or before it.
 - On a chart of boxes the finder can take the frames around the boxes for the cells of
   one table. Then a heading and a note of the box beside it can share a line, as on
   Connecticut's chart of program standards: `AABD / MAABD / LTSS No asset test if ...`,

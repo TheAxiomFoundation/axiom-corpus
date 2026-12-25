@@ -369,6 +369,12 @@ def test_an_amount_can_stand_a_little_lower_or_higher_than_its_label(points: flo
             id="labels on the same line before a nearer cell",
         ),
         pytest.param(
+            "Paid each\nmonth only",
+            [(4, "Heating\nTelephone"), (4, "$930\n$50")],
+            "Paid each\n| Heating | $930\nmonth only\n| Telephone | $50",
+            id="labels on the same line after a first cell",
+        ),
+        pytest.param(
             "Heating\nTelephone",
             [(4, "$930\n$50"), (8, "Paid each\nmonth only")],
             "Heating $930\n|  | Paid each\nTelephone $50\n|  | month only",
@@ -471,7 +477,7 @@ def test_tables_inside_a_frame_are_written_whole() -> None:
 
 
 def _shaded_in_frame(top: float, *tables: tuple[tuple[float, ...], list[tuple[str, ...]]]) -> bytes:
-    """A ruled frame whose first cell holds shaded tables beside each other."""
+    """A ruled frame around shaded tables that stand beside each other."""
     document = fitz.open()
     frame = [("STANDARDS", "ASSETS"), ("\n" * 6, "Vehicle: excluded")]
     page = _page(document, _Table((60, 330, 560), 80, frame))
@@ -508,6 +514,11 @@ def _shaded_in_frame(top: float, *tables: tuple[tuple[float, ...], list[tuple[st
             id="one row is no table",
         ),
         pytest.param(
+            [((70, 130, 190), [("Example", ""), ("22", "Ann applies."), ("", "She waits.")])],
+            "Example 22 Ann applies. She waits. Vehicle: excluded",
+            id="one row with two filled cells is no table",
+        ),
+        pytest.param(
             [((70, 190), [("Wages count,",), ("and so do tips.",)])],
             "Wages count, and so do tips. Vehicle: excluded",
             id="shaded lines of text are no table",
@@ -526,8 +537,31 @@ def test_a_shaded_table_that_fills_a_ruled_cell_is_refused() -> None:
     with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
         _bodies(content, table_rows=[1])
 
+    # A clear table in the other cell doesn't help.
+    document = fitz.open("pdf", _shaded_in_frame(101, ((331, 440, 559), SIZES)))
+    clear = _Table((70, 130, 190), 110, SIZES)
+    clear.shading(document[0])
+    for index in range(3):
+        clear.row(document[0], index)
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
+        _bodies(document.tobytes(), table_rows=[1])
+
     one_line = _shaded_in_frame(101, ((61, 140, 329), SIZES[:1]))
     assert _table_body(one_line) == "STANDARDS ASSETS\nSize Amount Vehicle: excluded"
+
+
+def test_words_beside_a_shaded_table_in_a_ruled_cell_are_refused() -> None:
+    document = fitz.open("pdf", _shaded_in_frame(124, ((70, 130, 190), SIZES)))
+    _text(document[0], 70, 114, "Limits")
+    _text(document[0], 200, 156, " ")
+    assert _table_body(document.tobytes()) == (
+        "STANDARDS ASSETS\nLimits Vehicle: excluded\nSize Amount\n1 $306\n2 $562"
+    )
+
+    # The last column has no shading, so the finder leaves it out.
+    _text(document[0], 200, 156, "a month")
+    with pytest.raises(ValueError, match="page 1: table_rows cannot tell which table shaded"):
+        _bodies(document.tobytes(), table_rows=[1])
 
 
 @pytest.mark.parametrize("ruled", [0, 1])

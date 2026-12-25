@@ -2315,12 +2315,10 @@ def _pdf_page_table_text(page: Any, *, extraction: dict[str, Any], page_number: 
         sort=bool(extraction.get("sort_blocks")),
         page_number=page_number,
     )
-    tables, shaded = _pdf_page_tables(page, page_number=page_number)
-    if any(_pdf_shading_makes_a_table(blocks, tables, grid) for grid in shaded):
-        raise ValueError(
-            f"PDF page {page_number}: table_rows cannot tell which table shaded boxes and "
-            "ruled lines make up together"
-        )
+    tables, grids = _pdf_page_tables(page, page_number=page_number)
+    tables.extend(_pdf_shaded_tables(blocks, tables, grids, page_number=page_number))
+    # From top to bottom: a table comes before any inside it.
+    tables.sort(key=lambda table: (table.box[1], table.box[0]))
     outside: list[_PdfWords] = []
     waiting: list[_PdfTable] = []
     for block in blocks:
@@ -2383,28 +2381,26 @@ def _pdf_page_table_text(page: Any, *, extraction: dict[str, Any], page_number: 
 
 
 def _pdf_page_tables(page: Any, *, page_number: int) -> tuple[list[_PdfTable], list[_PdfTable]]:
-    """Find the page's tables, from top to bottom: a table comes before any inside it.
+    """Find the page's tables, and the grids of shaded boxes that overlap them.
 
     The finder runs twice. By default it takes the edges of shaded boxes for ruled lines,
     and Word shades each printed line of a cell with a box of its own. So the ruled lines
-    alone (``lines_strict``) give the cells first. A table that the default finds counts
-    only where no ruled table stands, or if it stands clear inside one cell of a ruled
-    table and has several rows. The second list holds the tables that don't count.
+    alone (``lines_strict``) give the cells first, and a table that the default finds
+    counts only where no ruled table stands. Elsewhere it's a grid, which
+    ``_pdf_shaded_tables`` looks at.
     """
     fitz.no_recommend_layout()  # it prints an advertisement on standard output
     tables: list[_PdfTable] = []
-    shaded: list[_PdfTable] = []
+    grids: list[_PdfTable] = []
     for strategy in ("lines_strict", "lines"):
         finder = page.find_tables(strategy=strategy)
         if finder is None:
             raise ValueError(f"PDF page {page_number}: PyMuPDF's table finder failed")
-        ruled = list(tables)
+        ruled = [table.box for table in tables]
         for table in finder.tables:
             box = _pdf_rect(fitz.Rect(table.bbox))
-            counts = not any(
-                (_pdf_box_holds(box, other.box) or _pdf_box_holds(other.box, box))
-                and not (table.row_count > 1 and _pdf_stands_in_one_cell(box, other))
-                for other in ruled
+            overlaps = any(
+                _pdf_box_holds(box, other) or _pdf_box_holds(other, box) for other in ruled
             )
             rows: list[list[_PdfRect]] = []
             for row in table.rows:
@@ -2413,31 +2409,8 @@ def _pdf_page_tables(page: Any, *, page_number: int) -> tuple[list[_PdfTable], l
                 # Its words stand in the first of its rows, so here it is an empty cell.
                 taller = [cell for cell in rows[-1] if cell[3] > cells[0][1]] if rows else []
                 rows.append(sorted([*cells, *taller]))
-            (tables if counts else shaded).append(_PdfTable(box=box, rows=rows, cells={}))
-    return sorted(tables, key=lambda table: (table.box[1], table.box[0])), shaded
-
-
-def _pdf_shading_makes_a_table(
-    blocks: list[dict[str, Any]], tables: list[_PdfTable], grid: _PdfTable
-) -> bool:
-    """Whether a table that doesn't count, the ``grid``, has rows and columns of its own.
-
-    So it is if it sets the words of one ruled cell, or words outside every table, in
-    several columns on several rows: a shaded table that fills a ruled cell, whose boxes
-    join its rules, or one of which only some rows are ruled. Its rows would run together.
-    """
-    columns: dict[tuple[int, int, int] | None, dict[int, set[int]]] = {}
-    for block in blocks:
-        for line in block["lines"]:
-            for owner, words in _pdf_line_words_by_cell(line, [grid]):
-                if owner is not None:
-                    cell = _pdf_cell_at(words.box, tables)
-                    place = (tables.index(cell[0]), cell[1], cell[2]) if cell else None
-                    rows = columns.setdefault(place, {})
-                    rows.setdefault(owner[1], set()).add(owner[2])
-    return any(
-        sum(len(numbers) > 1 for numbers in rows.values()) > 1 for rows in columns.values()
-    )
+            (grids if overlaps else tables).append(_PdfTable(box=box, rows=rows, cells={}))
+    return tables, grids
 
 
 def _pdf_box_holds(outer: _PdfRect, inner: _PdfRect) -> bool:
@@ -2446,12 +2419,65 @@ def _pdf_box_holds(outer: _PdfRect, inner: _PdfRect) -> bool:
     return outer[0] <= x <= outer[2] and outer[1] <= y <= outer[3]
 
 
-def _pdf_stands_in_one_cell(box: _PdfRect, table: _PdfTable) -> bool:
-    return any(
-        cell[0] <= box[0] and cell[1] <= box[1] and cell[2] >= box[2] and cell[3] >= box[3]
-        for row in table.rows
-        for cell in row
+def _pdf_shaded_tables(
+    blocks: list[dict[str, Any]],
+    ruled: list[_PdfTable],
+    grids: list[_PdfTable],
+    *,
+    page_number: int,
+) -> list[_PdfTable]:
+    """Return the shaded tables that stand inside one cell of a ruled table.
+
+    Most grids only cut the cells of a ruled table along its shaded lines of text. A grid
+    is a table if it sets words of one ruled cell, or words outside every ruled table, in
+    several columns on several rows. If it isn't clear inside one cell then (its boxes can
+    join the rules of the cell, or only some of its rows are ruled), or if other words of
+    the cell stand beside it, its rows can't be told, and the page is refused.
+    """
+    inside: list[_PdfTable] = []
+    clear = True
+    for grid in grids:
+        columns: dict[tuple[int, int, int] | None, dict[int, set[int]]] = {}
+        for owner, words in _pdf_words_by_cell(blocks, [grid]):
+            if owner is not None:
+                cell = _pdf_cell_at(words.box, ruled)
+                place = (ruled.index(cell[0]), cell[1], cell[2]) if cell else None
+                columns.setdefault(place, {}).setdefault(owner[1], set()).add(owner[2])
+        if any(
+            sum(len(numbers) > 1 for numbers in rows.values()) > 1 for rows in columns.values()
+        ):
+            inside.append(grid)
+            clear = clear and any(
+                cell[0] <= grid.box[0]
+                and cell[1] <= grid.box[1]
+                and cell[2] >= grid.box[2]
+                and cell[3] >= grid.box[3]
+                for table in ruled
+                for cells in table.rows
+                for cell in cells
+            )
+    beside = (
+        words.text
+        and grid.box[1] <= (words.box[1] + words.box[3]) / 2 <= grid.box[3]
+        and _pdf_cell_at(words.box, ruled) == _pdf_cell_at(grid.box, ruled)
+        for owner, words in _pdf_words_by_cell(blocks, inside)
+        if owner is None
+        for grid in inside
     )
+    if not clear or any(beside):
+        raise ValueError(
+            f"PDF page {page_number}: table_rows cannot tell which table shaded boxes and "
+            "ruled lines make up together"
+        )
+    return inside
+
+
+def _pdf_words_by_cell(
+    blocks: list[dict[str, Any]], tables: list[_PdfTable]
+) -> Iterator[tuple[tuple[_PdfTable, int, int] | None, _PdfWords]]:
+    for block in blocks:
+        for line in block["lines"]:
+            yield from _pdf_line_words_by_cell(line, tables)
 
 
 def _pdf_line_words_by_cell(
