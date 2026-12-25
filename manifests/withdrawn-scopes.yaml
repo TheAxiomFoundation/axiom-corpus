@@ -81,6 +81,7 @@ selector_digests:
   us-rulespec-2026-12-23-tier1-hhapi-gaps-stable-sources: b8293e471e5fb66ca5a8358c1e70c9a593dcbc17b09db894205343a411fe6532
   us-rulespec-2026-12-23-trust-income-tax-sections: 490a3fcbc5341191e45cd31ac6086891d9357e3ebdcf907ec5fd5b284123d318
   us-rulespec-2026-12-24-trust-income-tax-sources: ccb387af83192732ae443d3cdf14be0a86e9f4ddf940d6e3d8378d5937335942
+  us-rulespec-2026-12-25-benefit-documents: 94f5e924aab4a55b1708d99d5b3e1a2861a3b598cb54239e77d2bbcb5d77aa16
   us-rulespec-2026-12-25-student-loans: a6cf4246cd1e68353edaa8e72bcbf077f38e891f3f49fb0681ffdac46483a168
   us-rulespec-2026-12-25-table-numbers: 767351deccf2503ca72bf74ff43677dad4e6e7b5519182120f0070e0fd5ac749
   us-rulespec-ny-snap-2026-07-17: 7ff17ffafe5c61205dd9b8ee92d6580093d9fd30d1e4692eaab30893835ffb3c
@@ -657,6 +658,12 @@ scopes:
           docs/ingest-runs/2026-12-24-table-number-successors.md: this successor of
           us-rulespec-2026-12-25-student-loans keeps the scope for the same reason;
           rulespec-us#1365 is still closed without a merge (checked 2026-12-24).
+      - selector: us-rulespec-2026-12-25-benefit-documents
+        reason: >-
+          Benefit document pin release recorded in
+          docs/ingest-runs/2026-12-25-benefit-documents-release.md: this successor of
+          us-rulespec-2026-12-25-student-loans keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-25).
   - scope: us-mi/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -889,6 +896,12 @@ scopes:
           docs/ingest-runs/2026-12-24-table-number-successors.md: this successor of
           us-rulespec-2026-12-25-student-loans keeps the scope for the same reason;
           rulespec-us#1365 is still closed without a merge (checked 2026-12-24).
+      - selector: us-rulespec-2026-12-25-benefit-documents
+        reason: >-
+          Benefit document pin release recorded in
+          docs/ingest-runs/2026-12-25-benefit-documents-release.md: this successor of
+          us-rulespec-2026-12-25-student-loans keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-25).
   - scope: us-mn/statute/2026-07-13-recovery
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"
@@ -1123,6 +1136,12 @@ scopes:
           docs/ingest-runs/2026-12-24-table-number-successors.md: this successor of
           us-rulespec-2026-12-25-student-loans keeps the scope for the same reason;
           rulespec-us#1365 is still closed without a merge (checked 2026-12-24).
+      - selector: us-rulespec-2026-12-25-benefit-documents
+        reason: >-
+          Benefit document pin release recorded in
+          docs/ingest-runs/2026-12-25-benefit-documents-release.md: this successor of
+          us-rulespec-2026-12-25-student-loans keeps the scope for the same reason;
+          rulespec-us#1365 is still closed without a merge (checked 2026-12-25).
   - scope: us-ny/statute/2026-07-06-ny-tax-article22-core-us-ny-sections-tax-601-tax-606-tax-614-tax-615-tax-616
     withdrawn_on: "2026-10-03"
     listed_on: "2026-10-13"

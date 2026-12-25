@@ -1,0 +1,1 @@
+Add the release selector `us-rulespec-2026-12-25-benefit-documents`: the 912 scopes of `us-rulespec-2026-12-25-student-loans` and 41 more, with the October 2026 SNAP documents of twelve States and D.C. and texts on phone discounts, housing, food boxes, school meals and student aid. It is a pin release for rulespec-us and isn't activated.
