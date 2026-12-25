@@ -656,6 +656,92 @@ The option changes stored rows, so use it only for a new scope. Leave it out of 
 manifest from which a locked scope is rebuilt;
 `scripts/repro/us_ma_tafdc_page_revision_dates.py` is an example.
 
+### Numbers split over inline elements (`html_join_inline_text`)
+
+The reader writes a space between any two strings of a web page. Some publishers' pages
+print one number or word in several inline elements: the Belgian tax office's
+`<span>21.526</span><span>,79</span>` reads `21.526 ,79`. For such a page, also when it is
+a field of a JSON file:
+
+```yaml
+extraction:
+  html_join_inline_text: true
+```
+
+Inline pieces then join where the page has no white space between them (`21.526,79`). The
+option takes only `true` or `false`, for the whole document; any other value, `"false"` in
+quotes too, and the option inside an entry of `anchor_ranges` are errors that name the
+document.
+
+An inline element that the page hides, with `hidden` or `display:none`, is left out and parts
+nothing: `145`, a hidden `6` and `7` read `1457`. Anything else that is hidden reads as
+without the option: a block, such as a section that opens on a click, keeps its text, apart
+from the text around it, and a line break parts. Nothing else in a text changes but its
+spaces.
+
+With the option, what `html_text_selector` matched is all that is read. If none of it has
+text that is read, the document has no text and the run refuses it. Without the option, and
+if the selector matches nothing, the reader takes the whole page then.
+
+The patterns of `labeled_sections` and the navigation filter read the joined text, so a row
+can appear or drop out:
+
+- a heading pattern that finds a split number behaves differently with the option on. Where
+  a page prints `20.` in two pieces, `(?P<label>\d(?: \d)?)\.` finds `2 0.` without the option
+  and nothing with it, and section 20 runs on in the row of the section before it. A pattern
+  for the whole number (`\d+`) finds it only with the option;
+- two links without a space between them, `Accueil` and `Contact`, become the row
+  `AccueilContact`.
+
+These still part words:
+
+- a block, a table cell, a line break, an image, and any element that is not a known
+  inline element;
+- a raised or lowered figure (`sup`, `sub`, `vertical-align`), on both sides: `145` with a
+  raised `6` reads `145 6`, as without the option. A raised figure in two pieces is one
+  figure, unless one of them is in a link that the other isn't in: the footnotes `1` and `2`
+  don't read `12`;
+- struck text, and the place of an element that a drop selector removes, unless the page
+  hides that element;
+- an inline element with a `class`. The reader does not read style sheets, so it cannot see
+  whether one raises the class. A number split at such an element stays split;
+- an inline element whose `style` has a `display` other than `inline`, a `position`, a
+  `float`, a `font-variant-position`, a `visibility` other than `visible`, or a margin or a
+  padding that is not zero or that is computed (`var(--gap)`). A border alone does not part,
+  nor does `display:inline` or `margin:0`;
+- an inline element with a `style` that the reader cannot read whole, such as one with
+  brackets in brackets (`rgb(var(--ink))`). It reads as without the option, also when it is
+  hidden. Of the declarations with one name the last counts, and one marked `!important`
+  before all others. A `text-decoration` with a `var(…)`, of its color too, counts as struck.
+
+Preformatted text is not joined by the option. A `pre` element reads as its source has it,
+with the option and without, so `145` with a raised `6` and then `7` reads `14567` there. Only
+an element that a drop selector takes out leaves a space there too, with the option on. A
+`pre` that is read as a part of something else (a table, a list item, a `blockquote`, an
+`anchor_range`, an HTML field that is read as one text) is read like the text around it, with
+the option too.
+
+Pieces that only a style sheet or a script keeps apart grow together: `145` with a footnote
+link `6` beside it reads `1456`, unless the link is raised by a tag or a style of its own.
+
+The option changes stored rows, so use it only for a new scope. Compare the numbers of the
+rows with the page before you sign.
+
+### Dates in Excel files
+
+A date cell of an `.xls` or `.xlsx` workbook reads as `2025-02-01T00:00:00`, whether the
+workbook counts its days from 1900 or 1904. Before 25 December 2026 a date cell of an `.xls`
+file read as its day number (`45689`). A filter or column name that is a date must have
+the same form as the row.
+
+In an `.xls` file only a cell whose format is one date (`d/mm/yyyy`), or one date and `;@` for
+text, reads as a date. A format with more parts, for negative numbers and zero, or with a
+condition can print a number as something else, so such a cell keeps its number: `45689` stays
+`45689` with `0;yyyy-mm-dd` and also with `d/m/yy;#,##0.00`. A negative number stays a number.
+
+In `.xls` and `.xlsx` files alike, a column name that stands twice gets `_2` at its second place.
+If a third column is already called that, a row shows its value for both.
+
 ### Retained copies (`local_path`)
 
 A manifest entry with `local_path` reads the document's bytes from that file
