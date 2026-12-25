@@ -1,0 +1,1 @@
+The build script of the five gift tax sections leaves nothing in the corpus folder when it refuses a build, so a refused build can't be signed. `extract-ecfr --keep-empty-cells` puts each value in its column after a cell that spans columns or rows, too. A verified picture text beside a table's cells is no longer lost, and one inside a sentence or cell stands in brackets.

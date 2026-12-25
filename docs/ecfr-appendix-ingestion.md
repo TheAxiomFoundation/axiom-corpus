@@ -307,12 +307,14 @@ With `--mark-section-images`, non-formula pictures in sections leave address mar
 Markers for pictures inside paragraphs and tables follow the block, once per address.
 Supplying `--graphic-transcriptions` as well lets the reader save a listed picture,
 verify its SHA-256 and print `Picture (<ID>, verified official image): <text>` at
-each occurrence, including inside sentences and table cells. The reader accepts
+each occurrence, in brackets inside sentences and table cells. The reader accepts
 eCFR `/graphics/<ID>.gif` paths, including HTTPS addresses on `www.ecfr.gov` and
 `ecfr.gov`, and exact `https://img.federalregister.gov/<ID>/<ID>_original_size.png`
 addresses. Other references keep a marker and trigger no section picture download.
 
-With `--keep-empty-cells`, empty cells retain their columns in sections and appendices.
+With `--keep-empty-cells`, each table value stands in its column, in sections and
+appendices. An empty field is an empty cell, a further column of the cell before it, or a
+place that a cell of an earlier row covers. A line ends with the last cell of its own row.
 Entirely empty rows are still omitted. Both rendering switches default to off.
 
 A run with `--keep-empty-cells` records its rendering options and the SHA-256 of the

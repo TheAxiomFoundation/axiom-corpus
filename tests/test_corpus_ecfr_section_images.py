@@ -6,6 +6,7 @@ A verified text can take the marker's place. ``keep_empty_cells`` keeps a table'
 import json
 from pathlib import Path
 from typing import Any
+from xml.etree import ElementTree as ET
 
 import pytest
 
@@ -132,7 +133,7 @@ def test_a_verified_text_takes_the_marker_s_place(
     monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
     expected = list(MARKED)
     expected[1] = "Picture (ER01NO99.000, verified official image): part / whole"
-    expected[4:6] = ["cellPicture (ER01NO99.002, verified official image): D_x = v^x"]
+    expected[4:6] = ["cell[Picture (ER01NO99.002, verified official image): D_x = v^x]"]
     assert _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS) == expected
     saved = tmp_path / "sources/us/regulation/v-title-34-part-685/ecfr/graphics"
     assert {path.stem: path.read_bytes() for path in saved.glob("*.png")} == PICTURES
@@ -172,13 +173,14 @@ def test_each_picture_stays_in_its_sentence_and_cell(
     )
     monkeypatch.setattr(ecfr, "fetch_ecfr_part_xml", lambda *args: xml)
     monkeypatch.setattr(ecfr, "fetch_ecfr_graphic", PICTURES.__getitem__)
-    picture = "Picture (ER01NO99.000, verified official image): part / whole"
+    picture = "[Picture (ER01NO99.000, verified official image): part / whole]"
     blocks = _extract(tmp_path, mark_section_images=True, graphic_transcriptions=TEXTS)
     assert blocks[1:3] == [f"A{picture}B{picture}C", f"{picture} | {picture}"]
-    assert _extract(tmp_path / "legacy", mark_section_images=True)[1:4] == [
+    assert _extract(tmp_path / "legacy", mark_section_images=True)[1:5] == [
         "ABC",
         _marker(0),
         _marker(0),
+        MARKED[2],
     ]
 
 
@@ -402,3 +404,79 @@ def test_subpart_section_and_nested_appendices(keep: bool) -> None:
         keep_empty_cells=keep,
     )
     assert [record.body for record in records if record.body] == [" | cell" if keep else "cell"] * 3
+
+
+FIXTURES = Path(__file__).parent / "fixtures/ecfr_section_text"
+
+
+def _table(rows: str) -> ET.Element:
+    return ET.fromstring(f"<TABLE>{rows}</TABLE>")
+
+
+@pytest.mark.parametrize(
+    ("rows", "lines"),
+    [
+        # A cell that spans columns, with a text, empty, and at the end of its row.
+        ('<TR><TD colspan="2">a</TD><TD>b</TD></TR>', ["a |  | b"]),
+        ('<TR><TD colspan="2"/><TD>b</TD></TR><TR><TD>c</TD><TD/></TR>', [" |  | b", "c | "]),
+        ('<TR><TD>a</TD><TD colspan="3">b</TD></TR>', ["a | b"]),
+        # A cell that covers rows below: at the left, in the middle, at the right.
+        (
+            '<TR><TD rowspan="2">a</TD><TD>b</TD><TD>c</TD></TR>'
+            "<TR><TD/><TD>d</TD></TR><TR><TD>e</TD></TR>",
+            ["a | b | c", " |  | d", "e"],
+        ),
+        (
+            '<TR><TD>a</TD><TD colspan="2" rowspan="2">b</TD><TD>c</TD></TR>'
+            "<TR><TD>d</TD><TD>e</TD></TR>",
+            ["a | b |  | c", "d |  |  | e"],
+        ),
+        (
+            '<TR><TH colspan="2">a</TH><TH rowspan="2">b</TH></TR><TR><TH>c</TH><TH>d</TH></TR>',
+            ["a |  | b", "c | d"],
+        ),
+        # It covers no row of the next group, and none of a table in a cell.
+        (
+            '<THEAD><TR><TH rowspan="3">a</TH><TH>b</TH></TR></THEAD>'
+            "<TBODY><TR><TD>c</TD><TD>d</TD></TR></TBODY>",
+            ["a | b", "c | d"],
+        ),
+        (
+            '<TR><TD rowspan="2">a</TD><TD><TABLE><TR><TD>n</TD></TR></TABLE></TD></TR>'
+            "<TR><TD>b</TD></TR>",
+            ["a | n", "n", " | b"],
+        ),
+    ],
+)
+def test_each_value_stands_in_its_column(rows: str, lines: list[str]) -> None:
+    table = _table(rows)
+    assert ecfr._table_text(table, keep_empty_cells=True).split("\n") == lines
+    plain = [" | ".join(field for field in line.split(" | ") if field) for line in lines]
+    assert ecfr._table_text(table).split("\n") == [line.removesuffix(" |") for line in plain]
+
+
+def test_a_total_does_not_stand_among_the_amounts_it_adds_up() -> None:
+    """26 CFR 1.661(c)-2(b): the deductions stand in the second column, their total in the third."""
+    section = ET.parse(FIXTURES / "26-cfr-1-661-c-2.xml").getroot()
+    body = ecfr._section_body(section, keep_empty_cells=True)
+    table = next(block for block in body.split("\n\n") if "Less:" in block and "$2,000" in block)
+    assert table.split("\n")[3:] == [
+        "Rents |  | 20,000",
+        "Total |  | 50,000",
+        "Less: |  | ",
+        "Rental expenses | $2,000 | ",
+        "Depreciation | 3,000 | ",
+        "Trustee's commissions | 5,000 | ",
+        " |  | 10,000",
+        "Income as computed under section 643(b) |  | 40,000",
+    ]
+
+
+@pytest.mark.parametrize("rows", ["{}<TR><TD>x</TD></TR>", "<TR>{}<TD>x</TD></TR>"])
+def test_a_verified_picture_outside_the_cells_is_not_lost(rows: str) -> None:
+    table = rows.format('<img src="/graphics/er01no99.000.gif"/>')
+    section = ET.fromstring(f"<DIV8><TABLE><CAPTION>c</CAPTION>{table}</TABLE></DIV8>")
+    texts = {"ER01NO99.000": "part / whole"}
+    body = ecfr._section_body(section, texts, mark_section_images=True)
+    picture = "Picture (ER01NO99.000, verified official image): part / whole"
+    assert body.split("\n\n") == ["[Table caption: c]", "x", picture]
