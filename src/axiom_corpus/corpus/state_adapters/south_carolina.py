@@ -21,6 +21,7 @@ from bs4.element import CData, NavigableString, Tag
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
 from axiom_corpus.corpus.coverage import compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.state_adapters._section_status import section_label
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -85,7 +86,7 @@ _NOTICE_ACT = (
     r"(?:(?:, and |, | and )\d[A-Z0-9]*(?:[.-][A-Z0-9]+)*(?:\([A-Z0-9]+\))*)*)?"
 )
 _SECTION_NOTICE_RE = re.compile(
-    r"(?P<open>\[)?(?P<status>Repealed|Reserved(?: for future use)?)"
+    r"(?P<open>\[)?(?P<label>(?:This section is (?:hereby )?)?[a-z]+(?: for future use)?)"
     rf"(?:,? {_NOTICE_ACT})?(?:,? {_NOTICE_DATE})?\.?(?(open)\]\.?)",
     re.I,
 )
@@ -1721,7 +1722,9 @@ def _status(heading: str | None, lines: list[str]) -> str | None:
     if below is not None and not _SECTION_NOTE_RE.match(below):
         return None
     notice = _SECTION_NOTICE_RE.fullmatch(" ".join(filter(None, lines[:end])))
-    return notice["status"].split()[0].lower() if notice else None
+    # The first line can be law, so never let it count as a separate caption.
+    # Strip only a complete publisher citation (including forms such as Part II).
+    return section_label(None, notice["label"], "repealed", "reserved") if notice else None
 
 
 def _clean_heading(value: str | None) -> str | None:

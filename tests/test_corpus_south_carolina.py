@@ -1,3 +1,5 @@
+import pytest
+
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.io import load_provisions, load_source_inventory
 from axiom_corpus.corpus.state_adapters.south_carolina import (
@@ -457,3 +459,65 @@ def test_extract_south_carolina_code_applies_official_session_law(tmp_path):
     assert "(ii) Preserved nonresident-estate and trust rule." in (
         records_by_citation["us-sc/statute/12-6-1720"].body or ""
     )
+
+
+# Additional forms from #1162. The first line can be law even when it looks like a title.
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("This section is repealed.", "repealed"),
+        ("This section is hereby repealed.", "repealed"),
+        ("Repealed by 2016 Act No. 270 (S.667), SECTIONS 7 and 8.", "repealed"),
+        ("Repealed by 2016 Act No. 270,<br />SECTION 7.", "repealed"),
+        ("Repealed by 2016 Act No. 270 (R110, H.4216), SECTION 7.", "repealed"),
+        ("Credits.<br />[Repealed effective July 1, 2016.]", None),
+        ("Credits.<br />Reserved for future use.", None),
+        ("Credits.<br />Repealed by 2016 Act No. 270,<br />SECTION 7.", None),
+        ("Old credits [Repealed effective July 1, 2016].", None),
+        ("Credits.<br />Reserved for future use are funds collected under this section.", None),
+        ("Credits.<br />Repealed by the federal act, the former tax shall be refunded.", None),
+        ("Credits.<br />Repealed, June 30, 2023, the former tax shall be refunded.", None),
+        ("Credits.<br />Repealed.<br />A credit is allowed.", None),
+        ("Credits.<br />Reserved powers.", None),
+        ("Credits.<br />Repealed by 2016 Act No. 270, section headings.", None),
+        ("Repealed to the extent of any conflict.", None),
+        ("Credits.<br />Repealed by 2016 Act No. 270 (the former tax shall be refunded).", None),
+        ("Repealed by 2016 Act No. 270 (S.667 shall be refunded).", None),
+        ("Old credits [Repealed as to later years only].", None),
+        ("Old credits [Repealed].<br />A credit is allowed.", None),
+        ("Old credits [Repealed effective January 1, 2030].<br />A credit is allowed.", None),
+        ("Laws repealed.<br />The former act is repealed.", None),
+        ("Credits.<br />A credit.<br />HISTORY: Repealed and reenacted by 1995 Act 76.", None),
+    ],
+)
+def test_south_carolina_section_status(text, expected):
+    page = f"""<div>CHAPTER 6</div><div>Taxes</div>
+    <span>SECTION 12-6-10.</span> {text}<br />
+    <span>SECTION 12-6-20.</span> Title.<br />Law.<br />"""
+    first, second = parse_south_carolina_chapter_html(page, title=12, chapter=6)
+    assert (first.status, second.status) == (expected, None)
+
+
+def test_south_carolina_conditional_repeals():
+    page = """<div>CHAPTER 6</div><div>Taxes</div>
+    <span>SECTION 12-6-515.</span> Bracket reduction.<br />
+    Section repealed upon contingency. See, Editor's Note.<br />
+    For taxable years beginning after 2006, the rate is reduced to zero percent.<br />
+    <span>SECTION 12-6-3530.</span> Repealed.<br />HISTORY: 1995 Act No. 76.<br />
+    <span>SECTION 12-6-3770.</span> Repealed.<br />Editor's Note<br />Former credit.<br />
+    <span>SECTION 12-6-3775.</span> Repealed.<br />HISTORY: 1995 Act No. 76.<br />"""
+    sections = parse_south_carolina_chapter_html(page, title=12, chapter=6)
+    assert {s.section: s.status for s in sections} == {
+        "12-6-515": None,
+        "12-6-3530": "repealed",
+        "12-6-3770": "repealed",
+        "12-6-3775": "repealed",
+    }
+
+    page = """<div>CHAPTER 27</div><div>Employment</div>
+    <span>SECTION 41-27-640.</span> Extension of coverage mandated by P.L. 94-566.<br />
+    Any extension shall be continued to the extent any part of P.L. 94-566
+    is repealed by an act of Congress.<br />"""
+    (section,) = parse_south_carolina_chapter_html(page, title=41, chapter=27)
+    assert section.section == "41-27-640"
+    assert section.status is None
