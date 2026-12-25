@@ -1,0 +1,57 @@
+version: 2026-12-25-snap-fy2027-state-documents
+documents:
+- source_id: us-ma-dta-eligibility-chart-standard-utility-allowances-fy2027
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Standard Utility Allowances (SUA) as referenced at 106 CMR 364.945 (effective 10/01/2026)
+  source_url: https://www.mass.gov/lists/department-of-transitional-assistance-program-eligibility-charts-and-tables
+  download_url: https://www.mass.gov/doc/standard-utility-allowance-sua-as-referenced-at-106-cmr-364945/download
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us-ma/guidance/dta/eligibility-charts/fy2027/standard-utility-allowances
+  local_path: ../data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-ma-dta-eligibility-chart-standard-utility-allowances-fy2027.pdf
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance (DTA)
+    program: SNAP
+    source_discovery_group: us-ma/guidance
+    index_url: https://www.mass.gov/lists/department-of-transitional-assistance-program-eligibility-charts-and-tables
+    closure_element: snap_s04
+    also_closes: snap_s05, snap_s06
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: eligibility_chart
+    cmr_reference: 106 CMR 364.945
+    edition: Effective 10/01/2026
+    effective_start: '2026-10-01'
+    supersedes_edition: Effective 10/01/2025
+    source_last_modified: '2026-09-19'
+    source_sha256: c48035038d0a951f142557fc53af6143569cfdc7aa8e8a9683f772c2b164eac6
+    fiscal_year: '2027'
+- source_id: us-ma-dta-eligibility-chart-bay-state-cap-standard-utility-allowance-fy2027
+  jurisdiction: us-ma
+  document_class: guidance
+  title: Bay State CAP Standard Utility Allowance as referenced at 106 CMR 366.910 (effective 10/01/2026)
+  source_url: https://www.mass.gov/lists/department-of-transitional-assistance-program-eligibility-charts-and-tables
+  download_url: https://www.mass.gov/doc/bay-state-cap-standard-utility-allowance-as-referenced-at-106-cmr-366910-2/download
+  source_format: pdf
+  source_as_of: '2026-12-25'
+  expression_date: '2026-10-01'
+  citation_path: us-ma/guidance/dta/eligibility-charts/fy2027/bay-state-cap-standard-utility-allowance
+  local_path: ../data/corpus/sources/us-ma/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-ma-dta-eligibility-chart-bay-state-cap-standard-utility-allowance-fy2027.pdf
+  metadata:
+    primary_source: true
+    source_authority: Massachusetts Department of Transitional Assistance (DTA)
+    program: SNAP
+    source_discovery_group: us-ma/guidance
+    index_url: https://www.mass.gov/lists/department-of-transitional-assistance-program-eligibility-charts-and-tables
+    closure_element: snap_s39
+    discovered_via: manual-review:state-snap-manual-agent-queue
+    document_subtype: eligibility_chart
+    cmr_reference: 106 CMR 366.910
+    edition: Effective 10/01/2026
+    effective_start: '2026-10-01'
+    supersedes_edition: Effective 10/01/2025
+    source_last_modified: '2026-09-19'
+    source_sha256: ac274014c7edf8bc10060fc86fda46e14a5d5f3a016e31610144527341ae8ca1
+    fiscal_year: '2027'

@@ -65,7 +65,8 @@ def test_the_path_names_the_month_of_the_edition(record: dict) -> None:
     for document in documents(record):
         path, held = document["citation_path"], document["metadata"].get("canonical_citation_path")
         if held is None:  # the path names its year, release, letter or issue itself
-            assert re.search(r"/(fy20\d\d|release-\d\d-\d\d|acl-\d\d-\d\d|transmittals-previous-transmittals-20[\w-]+)$", path)
+            assert re.search(r"/(fy20\d\d(/[\w-]+)?|release-\d\d-\d\d|acl-\d\d-\d\d|transmittals-previous-transmittals-20[\w-]+"
+                             r"|state-register/20\d\d-\d\d-\d\d/[\w-]+)$", path)
             continue
         step = f"edition-{document['expression_date'][:7]}"
         assert document["metadata"]["variant"] == step
