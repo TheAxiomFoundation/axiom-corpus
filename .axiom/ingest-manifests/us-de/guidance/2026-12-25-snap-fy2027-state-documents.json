@@ -1,0 +1,53 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-de/guidance/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "822edd512603e4909d324607fd1d515faa3c3f8cefac1ab3d5db4e7c91a68b65"
+    },
+    {
+      "path": "data/corpus/inventory/us-de/guidance/2026-12-25-snap-fy2027-state-documents.json",
+      "sha256": "2f0e22696c9ba9f23c66f6cfb473c9fbfb75754e4388db7972ca60228dac8634"
+    },
+    {
+      "path": "data/corpus/provisions/us-de/guidance/2026-12-25-snap-fy2027-state-documents.jsonl",
+      "sha256": "703a31452b48a50660c7610783f490b2c52212d1dd32f2ab628ad35d678af941"
+    },
+    {
+      "path": "data/corpus/sources/us-de/guidance/2026-12-25-snap-fy2027-state-documents/official-documents/us-de-dss-snap-income-limits-and-maximum-benefits-fy2027.html",
+      "sha256": "da7bcc50e33cb9160f9d35f487d8605dff4d5f43ca9b313f2f6ac893278bdf22"
+    },
+    {
+      "path": "data/corpus/sources/us-de/guidance/2026-12-25-snap-fy2027-state-documents/provenance/us-de-dss-snap-income-limits-and-maximum-benefits-fy2027.json",
+      "sha256": "af245a84a22e57f496f5e17091a7e2a996cd3fc3e389ddb7575c678617f067d6"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-snap-fy2027-state-documents --manifest manifests/us-de-guidance-snap-fy2027-state-documents.yaml (run note: docs/ingest-runs/2026-12-25-snap-fy2027-us-de.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 8,
+    "missing_count": 0,
+    "provision_count": 8,
+    "source_count": 8
+  },
+  "document_class": "guidance",
+  "generated_at": "2026-12-25T12:22:23.276404+00:00",
+  "jurisdiction": "us-de",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "wGKWAprLF+07f+sM/599i9IhUdGbkyo8iSNx5ddGbgubnlLLUaTJfDLcGX1DpUlhepwgA3MWoeQgT3FFpKBXBg=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-snap-fy2027-state-documents"
+}

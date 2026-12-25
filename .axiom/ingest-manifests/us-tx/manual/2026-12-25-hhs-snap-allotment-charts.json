@@ -1,0 +1,61 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us-tx/manual/2026-12-25-hhs-snap-allotment-charts.json",
+      "sha256": "642112e8e7a67082db7facd99a9febc5cd501599f917183787bc0dfc5402c4a0"
+    },
+    {
+      "path": "data/corpus/inventory/us-tx/manual/2026-12-25-hhs-snap-allotment-charts.json",
+      "sha256": "4dd5bc49f4aa1d7e6c45a9480860f08126852eb0fe36a562fc6bf0fceb353a88"
+    },
+    {
+      "path": "data/corpus/provisions/us-tx/manual/2026-12-25-hhs-snap-allotment-charts.jsonl",
+      "sha256": "9ded3d4c2b8aa4854d8d7032b7fa02569bec49448aa011583091936161f5b837"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-hhs-snap-allotment-charts/official-documents/tx-hhs-texas-works-c-1430-snap-allotment-charts--edition-2026-10.html",
+      "sha256": "e6d5a75f2937f30d868fa152751820969bffa509e4a8b7d6b74b6a3861114e45"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-hhs-snap-allotment-charts/official-documents/tx-hhs-texas-works-c-1431-snap-allotment-chart-fy2027.pdf",
+      "sha256": "f66cf1ebe77069796f86da322dce2e0e8d05676c58d7024e794b4ee6b2ac2870"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-hhs-snap-allotment-charts/provenance/tx-hhs-texas-works-c-1430-snap-allotment-charts--edition-2026-10.json",
+      "sha256": "bdcef78b1c0f20a3a5838128a9959bf00cec497ce1c58331bcd6cb79b5334662"
+    },
+    {
+      "path": "data/corpus/sources/us-tx/manual/2026-12-25-hhs-snap-allotment-charts/provenance/tx-hhs-texas-works-c-1431-snap-allotment-chart-fy2027.json",
+      "sha256": "2e33fafadfdcb19b2ea61a65ed8c9d8a9a492c8ebb26535e5a603ce66d872687"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "527af8fc854a0e4fd7b7b31a4868572e86ca49fb",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev axiom-corpus-ingest extract-official-documents --base data/corpus --version 2026-12-25-hhs-snap-allotment-charts --manifest manifests/us-tx-hhs-snap-allotment-charts.yaml (run note: docs/ingest-runs/2026-12-25-hhs-snap-allotment-charts-us-tx.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 40,
+    "missing_count": 0,
+    "provision_count": 40,
+    "source_count": 40
+  },
+  "document_class": "manual",
+  "generated_at": "2026-12-25T12:23:26.952051+00:00",
+  "jurisdiction": "us-tx",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "IPNFBSP6a4uljCC/fYq1I8TCfD/q7RNcnbTQPDWucThw84aGBbC5JGWB24wUrbIVjXOcHY6M/FFVWySgs/+pBQ=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-hhs-snap-allotment-charts"
+}
