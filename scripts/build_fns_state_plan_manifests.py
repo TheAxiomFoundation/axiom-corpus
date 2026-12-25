@@ -326,6 +326,13 @@ def build_et(jurisdiction: str, listed: dict[str, str], index_page: Fetched) -> 
                 "https://www.hhs.texas.gov/search?keys=SNAP+E%26T+State+Plan",
             ),
         ]
+        if refused := [c.status for c in checks if c.status in (403, 406)]:
+            row.update(
+                status="blocked_primary_source",
+                checks=[c.record() for c in checks],
+                notes=f"The publisher refused the request (HTTP {refused[0]}).",
+            )
+            return row
         row.update(
             status="not_published",
             checks=[c.record() for c in checks],
@@ -596,6 +603,7 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
     row: dict[str, Any] = {}
     checks: list[dict[str, Any]] = []
     skipped: list[dict[str, Any]] = []
+    refused_parts: list[int] = []
 
     if jurisdiction == "us-mt":
         index = "https://dphhs.mt.gov/ecfsd/wic/wicstateplan"
@@ -722,6 +730,9 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
         for section_url, section_label in section_pages:
             section_page = fetch(section_url)
             checks.append(section_page.record())
+            if section_page.status in (403, 406):
+                refused_parts.append(section_page.status)
+                continue
             roman = re.match(r"Section\s+([IVX]+)", section_label)
             section_slug = f"section-{roman.group(1).lower()}" if roman else slug(section_label)
             main = re.search(r"<main.*?</main>", section_page.text, re.S)
@@ -903,6 +914,8 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
             checks.append(head.record())
             if head.status != 200:
                 skipped.append({"url": href, "reason": f"HTTP {head.status}"})
+                if head.status in (403, 406):
+                    refused_parts.append(head.status)
                 continue
             documents.append(
                 wic_document(
@@ -962,8 +975,13 @@ def build_wic(jurisdiction: str) -> dict[str, Any]:
             ),
         )
 
+    if refused_parts:
+        # A plan without its refused part would read as the whole plan.
+        documents = []
     if not documents:
-        refused = [check["status"] for check in checks if check.get("status") in (403, 406)]
+        refused = refused_parts or [
+            check["status"] for check in checks if check.get("status") in (403, 406)
+        ]
         row["notes"] = (
             f"The publisher refused the request (HTTP {refused[0]})."
             if refused

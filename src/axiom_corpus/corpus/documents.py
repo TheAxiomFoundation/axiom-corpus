@@ -702,11 +702,12 @@ def _download_document_by_browser_render(
             if attempt >= _REQUEST_RETRY_ATTEMPTS:
                 raise
             _sleep_before_retry(attempt)
-    _require_document(source, main_html.encode(), "text/html", final_url)
-    html = _flatten_rendered_frames(main_html, frames)
+    content = _flatten_rendered_frames(main_html, frames).encode("utf-8")
+    # The text can stand in a frame, so the whole page is checked, not the outer one.
+    _require_document(source, content, "text/html", final_url)
     return _DownloadedDocument(
         source=source,
-        content=html.encode("utf-8"),
+        content=content,
         content_type="text/html; charset=utf-8",
         final_url=final_url,
     )
@@ -730,24 +731,25 @@ def _render_page_in_browser(
             response = page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
             if response and (reason := _refusal_reason(response.status, response.headers)):
                 raise OfficialDocumentRefusedError(url, reason)
-            # A check page cannot satisfy a selector for the requested document.
-            if (config.wait_for_selector or config.frame_wait_selector) and (
-                _is_check_host(page.url) or _is_check_page(page.content().encode(), "text/html")
-            ):
-                raise OfficialDocumentRefusedError(url, "a check page")
-            if config.wait_for_selector:
-                page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
-                # Single-page apps fetch more content once the element appears.
-                page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
-            child_frames = page.main_frame.child_frames
-            if config.frame_wait_selector:
-                for frame in child_frames:
-                    frame.wait_for_function(
-                        "selector => { const node = document.querySelector(selector);"
-                        " return !!node && node.textContent.trim().length > 0; }",
-                        arg=config.frame_wait_selector,
-                        timeout=config.timeout_ms,
-                    )
+            try:
+                if config.wait_for_selector:
+                    page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
+                    # Single-page apps fetch more content once the element appears.
+                    page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
+                if config.frame_wait_selector:
+                    for frame in page.main_frame.child_frames:
+                        frame.wait_for_function(
+                            "selector => { const node = document.querySelector(selector);"
+                            " return !!node && node.textContent.trim().length > 0; }",
+                            arg=config.frame_wait_selector,
+                            timeout=config.timeout_ms,
+                        )
+            except Exception:
+                # The text of a real page can come late, so the page is read as a
+                # check page only when the wait fails.
+                if _is_check_host(page.url) or _is_check_page(page.content().encode(), "text/html"):
+                    raise OfficialDocumentRefusedError(url, "a check page") from None
+                raise
             page.wait_for_timeout(config.settle_ms)
             page.main_frame.evaluate(
                 "attribute => document.querySelectorAll('iframe')"
@@ -993,6 +995,8 @@ def _download_document_by_curl_ranges(
                     final_url=final_url,
                 )
             if status_code != 206:
+                if status_code < 300:
+                    _require_document(source, response_content, content_type, final_url)
                 raise RuntimeError(
                     f"curl range fetch for {source.source_id} returned HTTP {status_code}"
                 )

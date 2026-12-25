@@ -165,7 +165,7 @@ def test_a_refusal_ends_the_document_after_one_request(
 
 
 @pytest.mark.skipif(shutil.which("curl") is None, reason="needs curl")
-@pytest.mark.parametrize("reply", [(403, HTML, b"no"), (200, HTML, CHECK)])
+@pytest.mark.parametrize("reply", [(403, HTML, b"no"), (200, HTML, CHECK), (202, HTML, b"")])
 def test_a_refusal_ends_a_curl_range_fetch(tmp_path: Path, site: Site, reply: Reply) -> None:
     site.replies = [reply]
     with pytest.raises(OfficialDocumentRefusedError, match="127.0.0.1 refused"):
@@ -275,22 +275,63 @@ def test_redirect_to_check_host_is_refused(monkeypatch, tmp_path, site, host):
         _extract(tmp_path, site)
 
 
-@pytest.mark.parametrize(
-    "status,body,wait", [(403, PAGE, False), (200, CHECK, True), (200, CHECK, False)]
-)
-def test_rendered_refusal_is_asked_once(monkeypatch, tmp_path, site, status, body, wait):
+def _browser(monkeypatch: pytest.MonkeyPatch, url: str, status: int, body: bytes) -> MagicMock:
+    """The page of a stand-in for the browser, which serves ``body``."""
     api = MagicMock()
     monkeypatch.setitem(sys.modules, "playwright.sync_api", api)
-    browser = api.sync_playwright.return_value.__enter__.return_value.chromium.launch.return_value
-    page = browser.new_page.return_value
+    chromium = api.sync_playwright.return_value.__enter__.return_value.chromium
+    page = chromium.launch.return_value.new_page.return_value
     page.goto.return_value.status = status
     page.goto.return_value.headers = {}
-    page.url = site.url
+    page.url = url
     page.content.return_value = body.decode()
+    return page
+
+
+@pytest.mark.parametrize("selector", [None, "wait_for_selector", "frame_wait_selector"])
+@pytest.mark.parametrize("status,body", [(403, PAGE), (200, CHECK)])
+def test_rendered_refusal_is_asked_once(monkeypatch, tmp_path, site, status, body, selector):
+    page = _browser(monkeypatch, site.url, status, body)
     page.wait_for_selector.side_effect = TimeoutError
-    config = {"wait_for_selector": "#missing"} if wait else True
+    frame = MagicMock()
+    frame.wait_for_function.side_effect = TimeoutError
+    page.main_frame.child_frames = [frame] if selector else []
     with pytest.raises(OfficialDocumentRefusedError):
-        _extract(tmp_path, site, {"browser_render": config})
-    browser.new_page.assert_called_once_with(user_agent=OFFICIAL_DOCUMENT_USER_AGENT)
+        _extract(tmp_path, site, {"browser_render": {selector: "#missing"} if selector else True})
     page.goto.assert_called_once()
+    launched = sys.modules["playwright.sync_api"].sync_playwright.return_value.__enter__.return_value
+    launched.chromium.launch.return_value.new_page.assert_called_once_with(
+        user_agent=OFFICIAL_DOCUMENT_USER_AGENT
+    )
     assert not (tmp_path / "corpus").exists()
+
+
+@pytest.mark.parametrize("config", [True, {"frame_wait_selector": "p"}])
+def test_a_rendered_page_with_its_text_in_a_frame_is_kept(monkeypatch, tmp_path, site, config):
+    outer = INCAPSULA.replace(b"<body>", b'<body><iframe data-axiom-frame-index="0"></iframe>')
+    page = _browser(monkeypatch, site.url, 200, outer)
+    frame = MagicMock(url=f"{site.url}/frame")
+    frame.is_detached.return_value = False
+    frame.frame_element.return_value.get_attribute.return_value = "0"
+    frame.evaluate.return_value = "<p>Section 1. Rule text.</p>" * 20
+    page.main_frame.child_frames = [frame]
+    assert b"Section 1. Rule text." in _extract(tmp_path, site, {"browser_render": config})
+
+
+def test_a_rendered_page_whose_text_comes_late_is_kept(monkeypatch, tmp_path, site):
+    page = _browser(monkeypatch, site.url, 200, INCAPSULA)
+    page.main_frame.child_frames = []
+    late = INCAPSULA.replace(b"<body>", b"<body>" + b"<p>Section 1. Rule text.</p>" * 20).decode()
+    page.wait_for_selector.side_effect = lambda *a, **kw: setattr(
+        page.content, "return_value", late
+    )
+    config = {"wait_for_selector": "p"}
+    assert b"Section 1. Rule text." in _extract(tmp_path, site, {"browser_render": config})
+
+
+def test_a_failed_wait_on_a_real_page_is_no_refusal(monkeypatch, tmp_path, site):
+    page = _browser(monkeypatch, site.url, 200, PAGE)
+    page.wait_for_selector.side_effect = TimeoutError
+    with pytest.raises(TimeoutError):
+        _extract(tmp_path, site, {"browser_render": {"wait_for_selector": "#missing"}})
+    assert page.goto.call_count > 1
