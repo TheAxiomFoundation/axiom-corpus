@@ -47,9 +47,10 @@ The other files are the six pictures below.
   symbol. The row prints it as "U Dx", "U Nx-factor" and "U Mx-factor". They are ᵘD_x, ᵘN̊_x and ᵘM̄_x of
   Figure 3, one symbol each.
 - **What the rows leave out:** the source note under each section, as in every eCFR scope, and italics,
-  small capitals and raised or lowered print. Without italics, `(3) Transitional rule` and `(4) Publications and actuarial
-  computations` of 25.2512-5 look like parts of (d)(2)(v)(B). They are (d)(3) and (d)(4).
-  `generate-anchors` files them wrongly, for the reason that `docs/provision-anchors.md` gives.
+  small capitals and raised or lowered print. Without italics, `(3) Transitional rule` and
+  `(4) Publications and actuarial computations` of 25.2512-5 look like parts of (d)(2)(v)(B). They are
+  (d)(3) and (d)(4). `generate-anchors` files them wrongly, for the reason that
+  `docs/provision-anchors.md` gives.
 
 ## Checks
 
@@ -90,8 +91,9 @@ scope is stored. If the rows aren't among the files that differ, the five sectio
 and a pull request can put the new hashes into the script and this note. If the rows differ, they need a new
 check.
 
-A picture that differs stops the reader first, and the reader names it. Its text then needs a new check, and
-its hash changes in the script and in the manifest with the picture texts.
+If a picture differs, the reader stops there, so other files are missing or differ too. The picture's text then
+needs a new check. Its hash changes in the script and in the manifest with the picture texts, and the hash of
+`transcriptions.json` changes in the script and in this note.
 
 ## Left out
 

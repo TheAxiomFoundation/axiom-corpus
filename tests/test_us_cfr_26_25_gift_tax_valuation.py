@@ -175,7 +175,7 @@ def test_recipe_arguments_and_command_failure(
     def fail(arguments: list[str]) -> int:
         own = Path(arguments[2])
         assert own.parent == tmp_path / "own" and not _files(own)
-        (own / "half-read").write_bytes(b"x")
+        (own / "half-read").write_bytes(b"other")
         expected = ["extract-ecfr", "--base", str(own)]
         expected += ["--version", "2026-12-24-gift-tax-valuation"]
         expected += ["--as-of", "2026-12-22", "--expression-date", "2026-12-22"]
@@ -189,8 +189,11 @@ def test_recipe_arguments_and_command_failure(
 
     # Run the file as the note's block does.
     monkeypatch.setattr("axiom_corpus.corpus.cli.main", fail)
-    with pytest.raises(SystemExit, match="26 CFR part 25 could not be read"):
+    with pytest.raises(SystemExit) as refusal:
         runpy.run_path(str(recipe.__file__), run_name="__main__")
+    listed = dict(reversed(line.split("  ")) for line in str(refusal.value).splitlines()[1:])
+    missing = dict.fromkeys(recipe.CHECKED, "missing")
+    assert listed == {"half-read": sha256(b"other").hexdigest(), **missing}
     assert not (tmp_path / "data").exists()
 
 

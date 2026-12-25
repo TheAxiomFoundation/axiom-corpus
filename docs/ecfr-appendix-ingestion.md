@@ -315,10 +315,10 @@ addresses. Other references keep a marker and trigger no section picture downloa
 
 With `--keep-empty-cells`, each table value stands in its column, in sections and
 appendices. An empty field is a cell without text, a further column of the cell before it,
-or a place that a cell of an earlier row covers. A cell that holds only a formula, or a
-picture without a verified text, counts as a cell without text. A line ends with the last
-cell of its own row. Entirely empty rows are still omitted. Both rendering switches default
-to off.
+or a place that a cell of an earlier row covers. A cell that holds only a formula picture,
+or another picture without a verified text, counts as a cell without text. A line ends with
+the last cell of its own row. Entirely empty rows are still omitted. Both rendering switches
+default to off.
 
 A run with `--keep-empty-cells` records its rendering options and the SHA-256 of the
 provision file in the coverage file, and reuses saved rows only if both fit. One of the
