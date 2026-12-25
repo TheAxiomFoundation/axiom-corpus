@@ -27,25 +27,6 @@ def main(ctx: click.Context, db: str):
     ctx.obj["db"] = db
 
 
-@main.command("extract-usc")
-@click.option("--base", type=click.Path(path_type=Path), required=True)
-@click.option("--version", required=True)
-@click.option("--source-xml", type=click.Path(exists=True, path_type=Path))
-@click.option("--source-zip", type=click.Path(exists=True, path_type=Path))
-@click.option("--law-text-only", is_flag=True)
-@click.option("--numbered-lines", is_flag=True, help="Start each nested provision on a new line.")
-def extract_usc_command(base: Path, **options):
-    """Extract one local USLM title into a corpus directory."""
-    from axiom_corpus.corpus.artifacts import CorpusArtifactStore
-    from axiom_corpus.corpus.usc import extract_usc
-
-    try:
-        report = extract_usc(CorpusArtifactStore(base), **options)
-    except ValueError as exc:
-        raise click.UsageError(str(exc)) from exc
-    click.echo(report.provisions_path)
-
-
 @main.command()
 @click.argument("citation")
 @click.option("--json", "as_json", is_flag=True, help="Output as JSON")

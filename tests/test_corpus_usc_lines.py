@@ -4,13 +4,12 @@ import json
 import re
 from pathlib import Path
 
-from click.testing import CliRunner
 from hypothesis import given
 from hypothesis import strategies as st
 
-from axiom_corpus.cli import main
 from axiom_corpus.corpus import usc
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
+from axiom_corpus.corpus.cli import main
 
 PAGE = Path(__file__).parent / "fixtures/usc/1087e-q.xml"
 LEVELS = ["subsection", "paragraph", "subparagraph", "clause", "subclause", "item", "subitem"]
@@ -104,8 +103,7 @@ def test_layout_record_and_command(tmp_path):
     for enabled in (False, True):
         base = tmp_path / str(enabled)
         args = ["extract-usc", "--source-xml", str(source), "--version", "v", "--base", str(base)]
-        result = CliRunner().invoke(main, args + (["--numbered-lines"] if enabled else []))
-        assert result.exit_code == 0, result.output
+        assert main(args + (["--numbered-lines"] if enabled else [])) == 0
         report = usc.extract_usc_directory(
             CorpusArtifactStore(tmp_path / f"dir-{enabled}"),
             source_dir=tmp_path,
@@ -160,3 +158,17 @@ def test_nested_content_keeps_layout():
     assert _section(
         "<content><content><p>lead<paragraph>(1) text</paragraph></p></content></content>"
     ) == "lead\n(1) text"
+
+
+def test_capture_preserves_loose_text_and_dates(tmp_path):
+    source = tmp_path / "usc20.xml"
+    source.write_text(
+        _xml("<content>loose <p>one<paragraph>(1) law</paragraph></p> tail</content>")
+    )
+    args = ["extract-usc", "--source-xml", str(source), "--version", "v", "--base", str(tmp_path)]
+    args += ["--section", "1", "--source-as-of", "2026-12-01", "--expression-date", "2026-11-30"]
+    assert main([*args, "--numbered-lines", "--law-text-only"]) == 0
+    row = json.loads((tmp_path / "provisions/us/statute/v-title-20.jsonl").read_text())
+    assert row["body"] == "loose\n\none\n(1) law\n\ntail"
+    assert row["source_as_of"] == "2026-12-01"
+    assert row["expression_date"] == "2026-11-30"

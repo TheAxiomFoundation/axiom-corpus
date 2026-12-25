@@ -1396,6 +1396,7 @@ def _cmd_extract_usc(args: argparse.Namespace) -> int:
         allowed_citation_paths=allowed_citation_paths,
         prior_release_point=args.prior_release_point,
         law_text_only=args.law_text_only,
+        numbered_lines=args.numbered_lines,
     )
     print(
         json.dumps(
@@ -6085,6 +6086,14 @@ def build_parser() -> argparse.ArgumentParser:
             "Keep all of the law's text and nothing else in the rows: the House's footnotes "
             "go to the metadata, text beside a paragraph block stays, and a second "
             "provision with the same number has no row of its own (its parent's row says so)."
+        ),
+    )
+    extract_usc_cmd.add_argument(
+        "--numbered-lines",
+        action="store_true",
+        help=(
+            "Start nested provisions on separate lines. For captures, use both "
+            "--numbered-lines and --law-text-only to keep text beside paragraph blocks."
         ),
     )
     extract_usc_cmd.add_argument("--allow-incomplete", action="store_true")
