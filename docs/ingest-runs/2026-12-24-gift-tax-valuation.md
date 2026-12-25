@@ -42,9 +42,16 @@ the five sections. The source is the eCFR's file of the part as of December 22, 
 
 ## Checks
 
-- **Every row against the eCFR's file**, block by block and cell by cell, with a few lines that don't use
-  the reader: nothing is missing and nothing is added. `tests/test_us_cfr_26_25_gift_tax_valuation.py` does
-  this. It ran on this build and skips until the scope is ingested.
+- **Rows against the eCFR XML.** `tests/test_us_cfr_26_25_gift_tax_valuation.py` reads the
+  XML independently of the extractor and compares blocks and cells. Expected picture words
+  come from the same transcription manifest used to build the rows. Agreement checks that
+  the words survived extraction. Only comparison with the images can establish fidelity.
+- **Figure placement.** The test expects ER07JN23.016 through ER07JN23.021 once each, in order,
+  as separate blocks in 25.2512-5, at the positions given by the XML, and none in the other
+  four sections. It checks these identifiers independently of the manifest. The stored-row
+  comparison skips when the scope is absent. The offline repair used synthetic XML and did
+  not regenerate the three files above. The original comparison treated all six figures as
+  standalone blocks, so the inline rendering change implies no change to those digests.
 - **Every section against its own page on ecfr.gov:** the same text, apart from spaces and the pictures.
 - **The pictures:** three separate readings, made without sight of the first, give the same text for all
   six. The calculations in Figures 2, 4, 5 and 6 add up, and a test repeats them. The formulas of Figures 1

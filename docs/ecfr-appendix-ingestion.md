@@ -297,19 +297,27 @@ ordinary section-only recovery. Preserve appendix artifacts and use an
 appendix-aware inventory/extraction workflow for a separate run instead; these
 recovery scripts do not certify an appendix replay as complete.
 
-Sections capture only formula images, even in an appendix-enabled run.
+By default, sections capture only formula images, even in an appendix-enabled run.
 Appendices also capture and mark non-math images. Standalone `MATH` elements
 keep their transcription or marker even when a paragraph or cell inside
 `MATH` holds the image. A formula inside a flattened paragraph,
 heading or table cell still has no marker.
 
-Two options change this for a new scope. Both are off by default, so that stored scopes
-rebuild to the same bytes. With `--mark-section-images`, a section's other pictures leave
-a marker with their public address. If `--graphic-transcriptions` names such a picture,
-the run saves it, checks its SHA-256 and prints
-`Picture (<ID>, verified official image): <text>` instead. With `--keep-empty-cells`, an
-empty table cell keeps its place between the `|` separators, in sections and appendices.
-Without it the cells after it move to the left.
+With `--mark-section-images`, non-formula pictures in sections leave address markers.
+Markers for pictures inside paragraphs and tables follow the block, once per address.
+Supplying `--graphic-transcriptions` as well lets the reader save a listed picture,
+verify its SHA-256 and print `Picture (<ID>, verified official image): <text>` at
+each occurrence, including inside sentences and table cells. The reader accepts
+eCFR `/graphics/<ID>.gif` paths, including HTTPS addresses on `www.ecfr.gov` and
+`ecfr.gov`, and exact `https://img.federalregister.gov/<ID>/<ID>_original_size.png`
+addresses. Other references keep a marker and trigger no section picture download.
+
+With `--keep-empty-cells`, empty cells retain their columns in sections and appendices.
+Entirely empty rows are still omitted. Both rendering switches default to off.
+
+Coverage records the rendering options and the SHA-256 of the provision file.
+The reader reparses the XML when either is missing or differs. Section selections
+and runs supplying transcriptions always reparse.
 
 The retained 20 CFR 416 source remains a 622-entry inventory by default, and its
 approved 14-record deeming slice reproduces the prior producer's bytes. The
