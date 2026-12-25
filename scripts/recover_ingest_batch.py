@@ -1190,6 +1190,33 @@ def main() -> int:
     plan_documents = plan.get("documents") if isinstance(plan, dict) else plan
     if not isinstance(plan_documents, list):
         raise ValueError("recovery plan must be a list or an object with a documents list")
+    store = CorpusArtifactStore(BASE)
+    placed: dict[str, ScopeKey] = {}
+    destinations: dict[ScopeKey, tuple[Path, ...]] = {}
+    for entry in plan_documents:
+        try:
+            scope = (
+                str(entry["jurisdiction"]),
+                str(entry["document_class"]),
+                str(entry["proposed_version"]),
+            )
+            if not all(names_a_file(part) for part in scope):
+                continue
+            destinations[scope] = (
+                store.source_path(*scope, ""),
+                store.inventory_path(*scope),
+                store.provisions_path(*scope),
+            )
+        except (KeyError, ValueError):
+            # Unplaceable entries are reported as unparsed in the processing loop.
+            continue
+        placed[str(entry["document_id"])] = scope
+    refuse_base_writes(
+        BASE,
+        destinations,
+        checkouts=[REPO],
+        ingest_manifests=REPO / ".axiom/ingest-manifests",
+    )
     entries = {str(row["document_id"]): row for row in plan_documents}
     previous_results = json.loads(REPORT.read_text()) if REPORT.exists() else {}
     previous_summary = previous_results.get("_summary", {})
@@ -1225,7 +1252,6 @@ def main() -> int:
     for document_id in files:
         assert_ecfr_recovery_supported(entries[document_id], base=BASE)
 
-    store = CorpusArtifactStore(BASE)
     # Fetch, before the first write, what this run may read from each scope it
     # writes into (no-op without locks): the scope's sources directory, which
     # is listed into its ingest manifest, and the inventory and provisions
@@ -1233,47 +1259,13 @@ def main() -> int:
     # (an assembled replacement whose marked rows come back rewrites the scope
     # instead), which is known only after the first write, so every written
     # scope gets all three. An unfetched scope would read as empty. The scope
-    # is derived as the loop below derives it. An entry with a missing scope
-    # part, or one the store rejects as an unsafe path segment, fails there, is
-    # recorded as unparsed and writes nothing, so it is skipped here rather
-    # than aborting the batch (the appendix check above still refuses an eCFR
-    # entry like that).
-    written: set[ScopeKey] = set()
-    for document_id in files:
-        if document_id in previously_parsed and document_id not in REPROCESS:
-            continue
-        entry = entries[document_id]
-        try:
-            written.add(
-                (
-                    str(entry["jurisdiction"]),
-                    str(entry["document_class"]),
-                    str(entry["proposed_version"]),
-                )
-            )
-        except KeyError:
-            continue
-    preflight: list[Path] = []
-    placed: list[ScopeKey] = []
-    for scope in sorted(written):
-        if not all(names_a_file(part) for part in scope):
-            # The store takes a NUL or a lone surrogate, but no file can be
-            # named with one: the loop's first write fails and records the
-            # entry as unparsed.
-            continue
-        try:
-            scope_paths = (
-                store.source_path(*scope, ""),
-                store.inventory_path(*scope),
-                store.provisions_path(*scope),
-            )
-        except ValueError:
-            continue
-        placed.append(scope)
-        preflight.extend(path.absolute() for path in scope_paths)
-    refuse_base_writes(
-        BASE, placed, checkouts=[REPO], ingest_manifests=REPO / ".axiom/ingest-manifests"
-    )
+    # was checked for every plan entry, including any prior success we reuse.
+    written = {
+        placed[doc]
+        for doc in files
+        if doc in placed and (doc not in previously_parsed or doc in REPROCESS)
+    }
+    preflight = [path.absolute() for scope in sorted(written) for path in destinations[scope]]
     ensure_corpus_paths(preflight, repo=REPO)
     # The final reconciliation reads every provisions file and retained page in
     # the corpus (_all_ingested_citation_paths). Fetch them now too: a fetch that

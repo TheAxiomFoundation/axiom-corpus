@@ -234,6 +234,21 @@ def test_a_link_to_a_base_is_refused(tmp_path) -> None:
         refuse_base_writes(repo / "data/corpus", [("us", "statute", "copy")])
 
 
+def _plan(repo, monkeypatch, documents):
+    batch = recover_ingest_batch
+    for name, value in {
+        "REPO": repo,
+        "BASE": repo / "data/corpus",
+        "FETCHED": repo / "fetched",
+        "PLAN": repo / "plan.json",
+        "REPORT": repo / "recovered-coverage-report.json",
+    }.items():
+        monkeypatch.setattr(batch, name, value)
+    batch.FETCHED.mkdir()
+    batch.PLAN.write_text(json.dumps({"documents": documents}))
+    return batch
+
+
 def test_nested_source_checkout(tmp_path, monkeypatch):
     repo = _checkout(tmp_path, layer="primary")
     inner = repo / "data/corpus/sources/us/statute" / SCOPE[2] / "uslm"
@@ -245,6 +260,31 @@ def test_nested_source_checkout(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match=f"checkout.*{inner}"):
         _usc_directory(repo, monkeypatch)
     assert _tree(repo) == before
+
+
+@pytest.mark.parametrize("fetched", [True, False])
+def test_batch_checks_plan_before_inventory(tmp_path, monkeypatch, fetched):
+    repo = _checkout(tmp_path, layer="base", key_scope=("us", "regulation", "v"))
+    batch = _plan(
+        repo,
+        monkeypatch,
+        [
+            {
+                "document_id": "doc-a",
+                "jurisdiction": "us",
+                "document_class": "regulation",
+                "proposed_version": "v",
+                "parser": "ecfr:xml",
+            }
+        ],
+    )
+    if fetched:
+        (batch.FETCHED / "doc-a.xml").write_text("<law/>")
+    path = batch.BASE / "inventory/us/regulation/v.json"
+    path.parent.mkdir()
+    path.write_text('{"items":[{"metadata":{"kind":"appendix"}}]}')
+    with pytest.raises(ValueError, match="base scopes.*us/regulation/v"):
+        batch.main()
 
 
 @pytest.mark.parametrize("kind", ["inventory", "source"])
