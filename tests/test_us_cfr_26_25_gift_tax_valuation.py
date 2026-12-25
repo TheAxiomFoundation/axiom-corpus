@@ -1,9 +1,7 @@
-"""The five gift tax sections of 26 CFR part 25 hold the eCFR's text, all of it and nothing else.
-
-The comparison reads the eCFR's file with a few lines of its own, not with the reader.
-"""
+"""Compare section text to XML and picture wording to the shared transcription manifest."""
 
 import json
+import re
 from collections.abc import Iterator
 from decimal import Decimal
 from hashlib import sha256
@@ -17,10 +15,18 @@ from scripts.repro import us_cfr_26_25_gift_tax_valuation as recipe
 
 ROOT = Path(__file__).resolve().parents[1]
 PICTURES = json.loads((ROOT / recipe.PICTURE_TEXTS).read_text(encoding="utf-8"))["graphics"]
+FIGURES = [f"ER07JN23.{number:03}" for number in range(16, 22)]
+
+
+def _picture_name(node: ET.Element) -> str:
+    return node.attrib["src"].rsplit("/", 1)[-1].removesuffix(".gif").upper()
 
 
 def _text(elem: ET.Element) -> str:
     def words(node: ET.Element) -> str:
+        if node.tag == "img":
+            name = _picture_name(node)
+            return f"Picture ({name}, verified official image): {PICTURES[name]['text']}"
         inner = "".join(words(child) + (child.tail or "") for child in node)
         return " " if node.tag == "br" else (node.text or "") + inner
 
@@ -38,10 +44,38 @@ def _printed(elem: ET.Element) -> Iterator[str]:
             yield f"[Table caption: {_text(child.findall('CAPTION')[0])}]"
             yield "\n".join(" | ".join(map(_text, row)) for row in child.iter("TR"))
         elif child.tag == "img":
-            name = child.attrib["src"].rsplit("/", 1)[-1].removesuffix(".gif").upper()
-            yield f"Picture ({name}, verified official image): {PICTURES[name]['text']}"
+            yield _text(child)
         elif child.tag not in {"HEAD", "CITA"}:
             yield from _printed(child)
+
+
+def _check_figures(section: str, xml: ET.Element, blocks: list[str]) -> None:
+    expected = FIGURES if section == "25.2512-5" else []
+    assert [_picture_name(img) for img in xml.iter("img")] == expected
+    # Each figure occupies its own block, in the same position as in the XML.
+    positions = [
+        (index, name)
+        for index, block in enumerate(blocks)
+        for name in re.findall(r"Picture \(([^,]+), verified official image\):", block)
+    ]
+    assert [name for _, name in positions] == expected
+    printed = list(_printed(xml))
+    for index, name in positions:
+        assert printed[index].startswith(f"Picture ({name},")
+        assert blocks[index] == printed[index]
+
+
+def test_figure_sequence_and_placement() -> None:
+    assert sorted(PICTURES) == FIGURES
+    images = "".join(f'<img src="/graphics/{name.lower()}.gif"/>' for name in FIGURES)
+    xml = ET.fromstring(f"<DIV8><P>Before</P>{images}<P>After</P></DIV8>")
+    blocks = list(_printed(xml))
+    _check_figures("25.2512-5", xml, blocks)
+    for wrong in (blocks[1:], blocks[:-2], blocks + blocks[1:2], blocks[::-1]):
+        with pytest.raises(AssertionError):
+            _check_figures("25.2512-5", xml, wrong)
+    with pytest.raises(AssertionError):
+        _check_figures("25.2702-1", xml, blocks)
 
 
 def test_every_row_holds_the_text_of_the_publisher_and_nothing_else() -> None:
@@ -58,7 +92,9 @@ def test_every_row_holds_the_text_of_the_publisher_and_nothing_else() -> None:
     for name, row in zip(recipe.SECTIONS, rows, strict=True):
         assert row["citation_path"] == f"us/regulation/26/25/{name.removeprefix('25.')}"
         assert _text(sections[name].findall("HEAD")[0]) == f"§ {name} {row['heading']}."
-        assert row["body"].split("\n\n") == list(_printed(sections[name])), name
+        blocks = row["body"].split("\n\n")
+        _check_figures(name, sections[name], blocks)
+        assert blocks == list(_printed(sections[name])), name
 
 
 @pytest.mark.parametrize(
@@ -82,13 +118,55 @@ def test_the_transcribed_calculations_add_up(picture: str, steps: str) -> None:
             assert result.quantize(values[letter]) == values[letter], (picture, letter, column)
 
 
-def test_the_build_refuses_other_bytes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    def write_others(arguments: list[str]) -> int:
-        for name in recipe.CHECKED:
-            (tmp_path / name).parent.mkdir(parents=True)
-            (tmp_path / name).write_text("other", encoding="utf-8")
-        return 0
+def test_recipe_arguments_and_command_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def fail(arguments: list[str]) -> int:
+        expected = ["extract-ecfr", "--base", str(tmp_path)]
+        expected += ["--version", "2026-12-24-gift-tax-valuation"]
+        expected += ["--as-of", "2026-12-22", "--expression-date", "2026-12-22"]
+        expected += ["--only-title", "26", "--only-part", "25", "--workers", "1"]
+        for section in ("25.2512-5", "25.2702-1", "25.2702-2", "25.2702-3", "25.7520-1"):
+            expected += ["--section", section]
+        manifest = ROOT / "manifests/us-gift-tax-ecfr-graphic-transcriptions.json"
+        expected += ["--mark-section-images", "--graphic-transcriptions", str(manifest)]
+        assert arguments == [*expected, "--keep-empty-cells"]
+        return 2
 
-    monkeypatch.setattr(recipe, "corpus_cli", write_others)
-    with pytest.raises(SystemExit, match="Don't sign this build"):
+    monkeypatch.setattr(recipe, "corpus_cli", fail)
+    with pytest.raises(SystemExit, match="26 CFR part 25 could not be read"):
         recipe.build(base=tmp_path)
+
+
+@pytest.mark.parametrize("bad", [recipe.SOURCE, recipe.INVENTORY, recipe.ROWS])
+def test_the_build_refuses_other_bytes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, bad: str
+) -> None:
+    names = (recipe.SOURCE, recipe.INVENTORY, recipe.ROWS)
+    assert set(recipe.CHECKED) == set(names)
+    for name in names:
+        path = tmp_path / name
+        path.parent.mkdir(parents=True)
+        path.write_bytes(name.encode())
+        monkeypatch.setitem(recipe.CHECKED, name, sha256(path.read_bytes()).hexdigest())
+    monkeypatch.setattr(recipe, "corpus_cli", lambda arguments: 0)
+    recipe.build(base=tmp_path)
+    (tmp_path / bad).write_bytes(b"other")
+    with pytest.raises(SystemExit) as error:
+        recipe.build(base=tmp_path)
+    assert str(error.value) == f"Don't sign this build: {bad} differs from the checked one"
+
+
+def test_comparison_keeps_pictures_inside_paragraphs_and_cells() -> None:
+    img = '<img src="/graphics/er07jn23.016.gif"/>'
+    section = ET.fromstring(
+        f"<DIV8><P>A{img}B{img}C</P><TABLE><CAPTION>T</CAPTION>"
+        f"<TR><TD/><TD>{img}</TD></TR></TABLE></DIV8>"
+    )
+    text = PICTURES["ER07JN23.016"]["text"]
+    picture = f"Picture (ER07JN23.016, verified official image): {text}"
+    assert list(_printed(section)) == [
+        f"A{picture}B{picture}C",
+        "[Table caption: T]",
+        f" | {picture}",
+    ]
