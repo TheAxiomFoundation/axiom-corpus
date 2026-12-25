@@ -1,0 +1,49 @@
+{
+  "applied_files": [
+    {
+      "path": "data/corpus/coverage/us/statute/2026-12-25-usc-119-162-title-12-housing-act-sections.json",
+      "sha256": "d22bac6bc4e5c518afebf0bfd03776c538c00f27720d94506335808991c65842"
+    },
+    {
+      "path": "data/corpus/inventory/us/statute/2026-12-25-usc-119-162-title-12-housing-act-sections.json",
+      "sha256": "dcba0ec369c3b305529c83255d0f1ccebc967c15071828ce61611abf36c34f6b"
+    },
+    {
+      "path": "data/corpus/provisions/us/statute/2026-12-25-usc-119-162-title-12-housing-act-sections.jsonl",
+      "sha256": "c1f0b04520a5c7ce563abbc3afffaaaca668e992ac0c3df7987707ff34c39545"
+    },
+    {
+      "path": "data/corpus/sources/us/statute/2026-12-25-usc-119-162-title-12-housing-act-sections/olrc/xml_usc12@119-162not155.zip",
+      "sha256": "2a1b82320f7f4ef23e10c3597423c4f037f24930e4a7dc39abae37a0d19d821b"
+    }
+  ],
+  "axiom_corpus_git": {
+    "commit": "36277a4b7c778c8e8b3c3e7e63a8c919ec05b549",
+    "dirty_tracked": false,
+    "root": "."
+  },
+  "axiom_corpus_version": "0.1.0",
+  "command": {
+    "text": "uv run --extra dev python -m scripts.repro.us_statute_119_162_housing_act_sections --title 12 (run note: docs/ingest-runs/2026-12-25-usc-119-162-housing-act-sections.md)"
+  },
+  "coverage": {
+    "complete": true,
+    "extra_count": 0,
+    "matched_count": 1117,
+    "missing_count": 0,
+    "provision_count": 1117,
+    "source_count": 1117
+  },
+  "document_class": "statute",
+  "generated_at": "2026-12-25T17:53:59.464026+00:00",
+  "jurisdiction": "us",
+  "reasoning_logs": [],
+  "schema_version": "axiom-corpus/ingest-manifest/v1",
+  "signature": {
+    "algorithm": "ed25519",
+    "key_id": "axiom-corpus-ingest-v1",
+    "value": "S3uB8C8C3jBKyM0c3mUT6dpwp/KCFRodluDQcN8D00su9JFTnmno+csBsbtEjtYe1rVBllBoWO0AcztijR3uDA=="
+  },
+  "tool": "axiom-corpus-ingest signed ingest manifest",
+  "version": "2026-12-25-usc-119-162-title-12-housing-act-sections"
+}
