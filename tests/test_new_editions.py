@@ -35,7 +35,9 @@ def scope_rows(record: dict) -> list[dict]:
     return [json.loads(line) for line in lines if line]
 
 
-def test_a_reading_of_the_locked_files_gives_the_recorded_scope(record: dict, tmp_path: Path) -> None:
+def test_a_reading_of_the_locked_files_gives_the_recorded_scope(
+    record: dict, tmp_path: Path
+) -> None:
     version = record["scope"].rsplit("/", 1)[1]
     extract_official_documents(
         CorpusArtifactStore(tmp_path), manifest_path=ROOT / record["manifest"], version=version
@@ -65,9 +67,12 @@ def test_the_path_names_the_month_of_the_edition(record: dict) -> None:
     for document in documents(record):
         path, held = document["citation_path"], document["metadata"].get("canonical_citation_path")
         if held is None:  # the path names its year, release, letter or issue itself
-            assert re.search(r"/(fy20\d\d(/[\w-]+)?|snap-income-update/20\d\d|release-\d\d-\d\d|sr/\d\d-\d\d|acl-\d\d-\d\d|transmittals-previous-transmittals-20[\w-]+"
-                             r"|state-register/20\d\d-\d\d-\d\d/[\w-]+|archived-policy/20\d\d-\d\d-\d\d-[\w-]+"
-                             r"|acin-20\d\d-i-\d\d-\d\d|acl-20\d\d-\d\d-\d\d(-approval-letter)?)$", path)
+            assert re.search(
+                r"/(fy20\d\d(/[\w-]+)?|snap-income-update/20\d\d|release-\d\d-\d\d|sr/\d\d-\d\d|acl-\d\d-\d\d|transmittals-previous-transmittals-20[\w-]+"
+                r"|state-register/20\d\d-\d\d-\d\d/[\w-]+|archived-policy/20\d\d-\d\d-\d\d-[\w-]+"
+                r"|acin-20\d\d-i-\d\d-\d\d|acl-20\d\d-\d\d-\d\d(-approval-letter)?)$",
+                path,
+            )
             continue
         step = f"edition-{document['expression_date'][:7]}"
         assert document["metadata"]["variant"] == step
@@ -75,7 +80,10 @@ def test_the_path_names_the_month_of_the_edition(record: dict) -> None:
 
 
 def test_the_rows_hold_the_new_edition(record: dict) -> None:
-    bodies = {row["citation_path"]: " ".join((row.get("body") or "").split()) for row in scope_rows(record)}
+    bodies = {
+        row["citation_path"]: " ".join((row.get("body") or "").split())
+        for row in scope_rows(record)
+    }
     for document in documents(record):
         texts = record["expect"][document["source_id"]]
         assert texts
