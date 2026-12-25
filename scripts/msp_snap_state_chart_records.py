@@ -8,7 +8,7 @@ blocked and image-only publishers are recorded without a manifest.
 """
 from __future__ import annotations
 
-from build_msp_snap_state_charts_manifests import IMPERSONATE, Doc, State
+from build_msp_snap_state_charts_manifests import Doc, State
 
 # ------------------------------------------------------------------------------------ MSP
 # One scope per state, version 2026-09-14-msp-income-standards (medicare.md MED-ST-7; the
@@ -50,7 +50,7 @@ MSP_STATES: list[State] = [
                 "HCPF OM 26-025: 2026 Increase to Income Limits, Medicare Savings Programs and Low-Income Subsidy",
                 "https://hcpf.colorado.gov/sites/hcpf/files/HCPF%20OM%2026-025%202026%20Increase%20to%20Income%20"
                 "Limits-Medicare%20Savings%20Programs%20and%20Low-Income%20Subsidy_Accessible.pdf",
-                "us-co/guidance/hcpf/operational-memo/om-26-025", "2026-04-01", request=IMPERSONATE,
+                "us-co/guidance/hcpf/operational-memo/om-26-025", "2026-04-01",
                 metadata={"document_subtype": "operational_memo", "document_number": "HCPF OM 26-025",
                           "issue_date": "2026-04-08", "effective_date": "2026-04-01",
                           "closure_elements_extra": ["MED-ST-2", "MED-ST-4"]}),
@@ -58,7 +58,7 @@ MSP_STATES: list[State] = [
                 "HCPF OM 25-078: 2026 Increase to Resource Limits, Medicare Savings Programs and Low-Income Subsidy",
                 "https://hcpf.colorado.gov/sites/hcpf/files/HCPF%20OM%2025-078%202026%20Increase%20to%20Resource%20"
                 "Limits%20-%20Medicare%20Savings%20Programs%20and%20Low-Income%20Subsidy.pdf",
-                "us-co/guidance/hcpf/operational-memo/om-25-078", "2026-01-01", request=IMPERSONATE,
+                "us-co/guidance/hcpf/operational-memo/om-25-078", "2026-01-01",
                 metadata={"document_subtype": "operational_memo", "document_number": "HCPF OM 25-078",
                           "issue_date": "2025-12-29", "effective_date": "2026-01-01",
                           "index_url": "https://hcpf.colorado.gov/2025-memo-series-communication",
@@ -236,7 +236,6 @@ MSP_STATES: list[State] = [
             "https://www.kancare.ks.gov/providers/presumptive-eligibility",
             "us-ks/guidance/kdhe/medical-assistance-standards-f-8/2026-07", "2026-04-01",
             download_url="https://www.kancare.ks.gov/home/showpublisheddocument/4880/639165970250700000",
-            request=IMPERSONATE,
             metadata={"document_subtype": "standards_appendix", "document_number": "F-8 (07-26)",
                       "msp_table_updated": "2026-04-01", "closure_elements_extra": ["MED-ST-2", "MED-ST-3"]},
         )],
@@ -279,13 +278,13 @@ MSP_STATES: list[State] = [
                 "Buy-In and MassHealth Buy-In)",
                 "https://www.mass.gov/doc/eom-24-03-medicare-savings-programs-formerly-known-as-masshealth-senior-buy-in-"
                 "and-masshealth-buy-in-programs-0/download",
-                "us-ma/guidance/masshealth/eom/24-03", "2024-03-01", request=IMPERSONATE,
+                "us-ma/guidance/masshealth/eom/24-03", "2024-03-01",
                 metadata={"document_subtype": "eligibility_operations_memo", "document_number": "EOM 24-03",
                           "closure_elements_extra": ["MED-ST-1", "MED-ST-2", "MED-ST-3", "MED-ST-4"]}),
             Doc("us-ma-masshealth-income-standards-fpl-2026-03",
                 "2026 MassHealth Income Standards and Federal Poverty Guidelines, Effective March 1, 2026 (DG-FPL_2026-03)",
                 "https://www.mass.gov/doc/2026-masshealth-income-standards-and-federal-poverty-guidelines-0/download",
-                "us-ma/guidance/masshealth/income-standards-and-fpl/2026-03", "2026-03-01", request=IMPERSONATE,
+                "us-ma/guidance/masshealth/income-standards-and-fpl/2026-03", "2026-03-01",
                 metadata={"document_subtype": "income_standards_chart", "document_number": "DG-FPL_2026-03",
                           "closure_elements_extra": ["MED-ST-2"]}),
         ],
@@ -416,7 +415,7 @@ MSP_STATES: list[State] = [
             "us-nh-dhhs-sr-26-03",
             "SR 26-03 Dated 03/26: Updated Income Limits for QMB, SLMB/SLMB135, GA, EMA, CM, PW (Service Release)",
             "https://www.dhhs.nh.gov/sr_htm/html/sr_26-03_dated_03_26.htm",
-            "us-nh/manual/dhhs/sr/26-03", "2026-03-01", source_format="html", request=IMPERSONATE,
+            "us-nh/manual/dhhs/sr/26-03", "2026-03-01", source_format="html",
             metadata={"document_subtype": "service_release", "document_number": "SR 26-03",
                       "pointer": "us-nh/manual/dhhs/mam/601-table-c-qualified-medicare-beneficiary-qmb-mam and "
                                  "601-table-d-... (selected scope) carry the twelve-size tables",
@@ -495,20 +494,20 @@ MSP_STATES: list[State] = [
             Doc("us-ny-doh-gis-26-ma-05",
                 "GIS 26 MA/05: 2026 Federal Poverty Levels",
                 "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05.pdf",
-                "us-ny/guidance/doh/gis/26-ma-05", "2026-01-01", request=IMPERSONATE,
+                "us-ny/guidance/doh/gis/26-ma-05", "2026-01-01",
                 metadata={"document_subtype": "general_information_system_message", "document_number": "GIS 26 MA/05",
                           "issue_date": "2026-02-13", "closure_elements_extra": ["MED-ST-2"]}),
             Doc("us-ny-doh-gis-26-ma-05-attachment-1",
                 "GIS 26 MA/05 Attachment 1: New York State Income and Resource Standards for Non-MAGI Population, "
                 "Effective January 1, 2026",
                 "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma05_att1.pdf",
-                "us-ny/guidance/doh/gis/26-ma-05/attachment-1", "2026-01-01", request=IMPERSONATE,
+                "us-ny/guidance/doh/gis/26-ma-05/attachment-1", "2026-01-01",
                 metadata={"document_subtype": "standards_chart", "document_number": "GIS 26 MA/05 Att. 1",
                           "closure_elements_extra": ["MED-ST-2", "MED-ST-3"]}),
             Doc("us-ny-doh-medicare-savings-programs-2026",
                 "Medicare Savings Programs 2026 (NYSDOH page, revised May 2026)",
                 "https://www.health.ny.gov/health_care/medicaid/program/update/savingsprogram/medicaresavingsprogram.htm",
-                "us-ny/guidance/doh/medicare-savings-programs/2026", "2026-05-01", source_format="html", request=IMPERSONATE,
+                "us-ny/guidance/doh/medicare-savings-programs/2026", "2026-05-01", source_format="html",
                 metadata={"document_subtype": "agency_program_page", "closure_elements_extra": ["MED-ST-2", "MED-ST-4"]}),
         ],
     ),
@@ -873,7 +872,6 @@ SNAP_STATES: list[State] = [
             "us-ma/guidance/dta/snap-issuance-tables/fy2026/households-1-10", "2025-10-01",
             download_url="https://www.mass.gov/doc/snap-program-issuance-tables-number-of-persons-in-household-1-to-10-"
                          "as-referenced-at-106-cmr-364980/download",
-            request=IMPERSONATE,
             metadata={"document_subtype": "benefit_issuance_table", "table_date": "2025-12-16", "fiscal_year": "2026",
                       "pointer": "us-ma/guidance/dta/policy-online/snap-cola/2025-10-01 (selected scope) carries the COLA notice"},
         )],
@@ -892,7 +890,7 @@ SNAP_STATES: list[State] = [
             "us-mn-dhs-combined-manual-description-of-changes-2025-10",
             "Combined Manual Description of Changes Attachment: Revised Sections, Issued 10/2025 (MNDHS-072723)",
             "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-072723.pdf",
-            "us-mn/guidance/dhs/combined-manual-description-of-changes/2025-10", "2025-10-01", request=IMPERSONATE,
+            "us-mn/guidance/dhs/combined-manual-description-of-changes/2025-10", "2025-10-01",
             metadata={"document_subtype": "manual_change_attachment", "document_number": "MNDHS-072723", "fiscal_year": "2026",
                       "caveat": "page 1 carries a DRAFT / PROPOSED CHANGES watermark; the revised sections are the issued text"},
         )],
@@ -969,7 +967,7 @@ SNAP_STATES: list[State] = [
             "SR 25-32 Dated 10/25: October 2025 SNAP Mass Change, Annual Update of the Minimum and Maximum SNAP "
             "Allotments, Maximum Income Limits, Standard Utility Allowances, Resource Limit and Certain Income Deductions",
             "https://www.dhhs.nh.gov/sr_htm/html/sr_25-32_dated_10_25.htm",
-            "us-nh/manual/dhhs/sr/25-32", "2025-10-01", source_format="html", request=IMPERSONATE,
+            "us-nh/manual/dhhs/sr/25-32", "2025-10-01", source_format="html",
             metadata={"document_subtype": "service_release", "document_number": "SR 25-32", "signed_date": "2025-09-18",
                       "fiscal_year": "2026"},
         )],
@@ -1188,7 +1186,6 @@ def _ma_chart(slug: str, title: str, doc_slug: str, expression_date: str, elemen
         f"us-ma/guidance/dta/eligibility-charts/fy2026/{slug}",
         expression_date,
         download_url=f"https://www.mass.gov/doc/{doc_slug}/download",
-        request=IMPERSONATE,
         metadata={"document_subtype": "eligibility_chart", "fiscal_year": "2026", "closure_element": element, **metadata},
     )
 

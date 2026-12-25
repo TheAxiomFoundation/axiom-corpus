@@ -10,8 +10,8 @@ version ``2026-09-15-ccdf-subsidy-rules``; the CCDF queue row gets an ``addition
 Publisher conventions are the ones the TANF whole-rulebook generator proved for the same hosts
 (``scripts/build_tanf_state_policy_manual_manifests.py``): OARC PDF for Idaho, the rules.nebraska.gov
 API for Nebraska (needs REQUESTS_CA_BUNDLE with the DigiCert intermediate in data/certs), the
-tecuity rules API with browser impersonation for Oklahoma, the LRC rules API with browser
-impersonation for South Dakota, the RICR part page for Rhode Island, the SRCA part files listed on
+tecuity rules API for Oklahoma, the LRC rules API for South Dakota, the RICR part page for
+Rhode Island, the SRCA part files listed on
 the HCA ISD page for New Mexico. Oregon (OAR 414-175) and Ohio (OAC 5180:6-1) are descriptor
 manifests: the existing ``extract-oregon-administrative-rules`` and ``extract-ohio-administrative-code``
 adapters do the extraction. Kentucky, South Carolina, Indiana, Maine and Vermont are agency PDFs.
@@ -35,6 +35,8 @@ from urllib.parse import quote
 
 import yaml
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from build_ccdf_state_plan_manifests import ROOT, attach_family  # noqa: E402
@@ -52,7 +54,7 @@ from build_tanf_state_policy_manual_manifests import (  # noqa: E402
 SOURCE_AS_OF = "2026-09-15"
 VERSION = f"{SOURCE_AS_OF}-ccdf-subsidy-rules"
 FAMILY = "ccdf_subsidy_rulebook"
-PLAIN_UA = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+PLAIN_UA = OFFICIAL_DOCUMENT_USER_AGENT
 NAMES = {
     "id": "Idaho", "ne": "Nebraska", "ok": "Oklahoma", "sd": "South Dakota", "ri": "Rhode Island",
     "nm": "New Mexico", "me": "Maine", "ky": "Kentucky", "sc": "South Carolina", "in": "Indiana",
@@ -303,9 +305,7 @@ def build_ok() -> dict[str, Any]:
             "title_number": "340",
             "chapter_number": "40",
             "segment_counts": counts,
-            "access_note": "rules.ok.gov and the tecuity rules API answer plain clients with Cloudflare 403; fetched with browser impersonation (same API as us-ok-snap-rules and the OAC 340:10 TANF scope)",
         },
-        request={"browser_impersonation": True, "browser_impersonation_direct": True},
         extraction=OK_EXTRACTION,
     )
     doc["download_url"] = api
@@ -363,7 +363,6 @@ def build_sd() -> dict[str, Any]:
                 "chapter": ":".join(parts[:3]),
                 "extraction_note": "JSON 'Html' field rendered as the rule text; the source note at the end of each rule carries its history",
             },
-            request={"browser_impersonation": True},
             extraction={"json_html_field": "Html"},
         )
         doc["download_url"] = api + number

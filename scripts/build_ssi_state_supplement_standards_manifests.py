@@ -23,8 +23,6 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = "2026-09-14-ssi-state-supplement-standards"
 SOURCE_AS_OF = "2026-09-14"
 RUN_NOTE = "docs/ingest-runs/2026-09-14-liheap-matrix-ssi-standards.md"
-CHROME = {"browser_impersonation": "chrome120"}
-CHROME_DIRECT = {"browser_impersonation": "chrome120", "browser_impersonation_direct": True}
 
 
 @dataclass
@@ -87,7 +85,7 @@ STATES: dict[str, State] = {
                   title="Massachusetts State Supplement Program: Federal and State Payment Levels for Calendar Year 2026",
                   url="https://www.mass.gov/doc/federal-and-state-payment-levels-for-calendar-year-cy-2026/download",
                   document_class="guidance", expression_date="2026-01-01", expression_note="Calendar Year 2026 payment levels",
-                  subtype="annual_payment_standards_chart_pdf", closure_elements=["SSI-ST-4"], pages=1, request=CHROME)],
+                  subtype="annual_payment_standards_chart_pdf", closure_elements=["SSI-ST-4"], pages=1)],
     ),
     "us-mn": State(
         name="Minnesota",
@@ -102,7 +100,7 @@ STATES: dict[str, State] = {
                 title="Minnesota DHS Combined Manual 0020.21: MSA Assistance Standards (issue date 03/2026)",
                 url="https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_002021",
                 document_class="manual", expression_date="2026-03-01", expression_note="printed 'ISSUE DATE: 03/2026'; the 2026 standards correspond with the 01/26 COLA",
-                subtype="policy_manual_section_html", closure_elements=["SSI-ST-4"], fmt="html", request=CHROME_DIRECT,
+                subtype="policy_manual_section_html", closure_elements=["SSI-ST-4"], fmt="html",
                 extra_metadata={"related_selected_scopes": ["us-mn/manual/2026-05-27-mn-combined-manual-r2026-07-15-self-contained (page 914-915, 09/2020 print)", "us-mn/manual/2026-06-27-mn-dhs-msa-revised-sections-2026-01 (on disk, unselected)"]}),
             Doc(citation_path="us-mn/statute/256d/44",
                 title="Minnesota Statutes 256D.44: Minnesota Supplemental Aid, standard of assistance (2025 Minnesota Statutes)",
@@ -146,12 +144,12 @@ STATES: dict[str, State] = {
                 title="New Hampshire DHHS Supervisory Release SR 26-01 (dated 01/26): COLA for 2026 and the OAA, APTD and ANB standards of need",
                 url="https://www.dhhs.nh.gov/sr_htm/html/sr_26-01_dated_01_26.htm",
                 document_class="guidance", expression_date="2026-01-01", expression_note="SR 26-01 dated 01/26, effective with the 2026 COLA",
-                subtype="supervisory_release_html", closure_elements=["SSI-ST-4"], fmt="html", request=CHROME),
+                subtype="supervisory_release_html", closure_elements=["SSI-ST-4"], fmt="html"),
             Doc(citation_path="us-nh/guidance/dhhs/bds/2026-standard-of-need-and-income-changes",
                 title="New Hampshire DHHS Bureau of Developmental Services: 2026 Standard of Need and Income Changes (January 1, 2026)",
                 url="https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/documents2/bdsstandardofneed.pdf",
                 document_class="guidance", expression_date="2026-01-01", expression_note="printed 'January 1, 2026'",
-                subtype="agency_memo_pdf", closure_elements=["SSI-ST-4"], pages=2, request=CHROME),
+                subtype="agency_memo_pdf", closure_elements=["SSI-ST-4"], pages=2),
         ],
     ),
     "us-oh": State(

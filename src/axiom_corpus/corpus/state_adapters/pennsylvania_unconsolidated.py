@@ -17,6 +17,7 @@ from bs4.element import NavigableString, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.states import StateStatuteExtractReport
 from axiom_corpus.corpus.supabase import deterministic_provision_id
@@ -26,10 +27,6 @@ PENNSYLVANIA_UNCONSOLIDATED_VIEW_URL = (
 )
 PENNSYLVANIA_UNCONSOLIDATED_SOURCE_FORMAT = (
     "pennsylvania-unconsolidated-statutes-html"
-)
-PENNSYLVANIA_UNCONSOLIDATED_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 Chrome/120 Safari/537.36"
 )
 PENNSYLVANIA_UNCONSOLIDATED_TIMEOUT_SECONDS = 120.0
 PENNSYLVANIA_UNCONSOLIDATED_REQUEST_ATTEMPTS = 3
@@ -391,7 +388,7 @@ def _download_article(
         try:
             response = requests.get(
                 source_url,
-                headers={"User-Agent": PENNSYLVANIA_UNCONSOLIDATED_USER_AGENT},
+                headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT},
                 timeout=timeout_seconds,
             )
             response.raise_for_status()
@@ -401,6 +398,11 @@ def _download_article(
             return data
         except (requests.RequestException, ValueError) as exc:
             last_error = exc
+            response = getattr(exc, "response", None)
+            if not isinstance(exc, requests.RequestException) or (
+                response is not None and response.status_code in (403, 406)
+            ):
+                break  # the site refused: it is not asked again
             if attempt < request_attempts:
                 time.sleep(min(2**attempt, 8))
     raise ValueError(f"failed to download Pennsylvania source {source_url}: {last_error}")

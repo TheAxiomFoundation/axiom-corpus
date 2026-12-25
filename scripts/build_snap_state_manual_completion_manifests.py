@@ -60,6 +60,7 @@ from urllib.parse import urljoin
 import requests
 import yaml
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.resolver import locked_entries_under, require_materialized
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -101,12 +102,9 @@ def fetch(url: str, *, session: requests.Session | None = None) -> str:
     raise AssertionError("unreachable")
 
 
-def fetch_impersonated(url: str, *, timeout: int = 20) -> tuple[int, bytes]:
-    """GET through curl-cffi browser impersonation (the existing manifest option
-    `request: browser_impersonation: true`); TLS verification stays on."""
-    from curl_cffi import requests as curl_requests
-
-    resp = curl_requests.get(url, impersonate="chrome120", timeout=timeout)
+def fetch_status(url: str, *, timeout: int = 20) -> tuple[int, bytes]:
+    """GET under our own client's name, returning the status; TLS verification stays on."""
+    resp = requests.get(url, headers={"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT}, timeout=timeout)
     return resp.status_code, resp.content
 
 
@@ -297,7 +295,9 @@ def build_nh() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     toc_pages: list[tuple[str, str]] = []
     for i in range(0, 500):
         toc_url = f"{base}whgdata/whlstt{i}.htm"
-        status, content = fetch_impersonated(toc_url)
+        status, content = fetch_status(toc_url)
+        if status in (403, 406):
+            raise RuntimeError(f"{toc_url}: refused with HTTP {status}")
         if status != 200:
             break
         toc_pages.append((f"whlstt{i}.htm", content.decode("utf-8", "replace")))
@@ -317,7 +317,7 @@ def build_nh() -> tuple[list[dict[str, Any]], dict[str, Any]]:
     families["webhelp_toc_links"] = {"found": toc_links, "taken": 0}
 
     def probe(url: str) -> tuple[str, int, set[str]]:
-        status, content = fetch_impersonated(url)
+        status, content = fetch_status(url)
         text = content.decode("utf-8", "replace") if status == 200 else ""
         srs = {urljoin(url, html.unescape(h)).split("#", 1)[0] for h in re.findall(r'href="([^"]*sr_htm/[^"]+)"', text)}
         return url, status, srs
@@ -351,7 +351,6 @@ def build_nh() -> tuple[list[dict[str, Any]], dict[str, Any]]:
                 "source_as_of": SOURCE_AS_OF,
                 "expression_date": EXPRESSION_DATE,
                 "citation_path": f"us-nh/manual/dhhs/fsm/{label}",
-                "request": {"browser_impersonation": True},
                 "extraction": {"html_drop_selectors": ["#header", ".no-print", ".navBtnCusStyle"]},
                 "metadata": {
                     "primary_source": True,
@@ -699,25 +698,24 @@ PR_ADSEF_REGLAMENTOS = "https://serviciosenlinea.adsef.pr.gov/sobre-adsef/reglam
 PR_NAP_VERSION = "2026-09-11-snap-nap-regulation"
 MP_NAP_INDEX = "https://cnminap.gov.mp/"
 MP_NAP_VERSION = "2026-09-11-snap-nap-mou"
-TERRITORY_BROWSER_UA = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36"
-)
 
 
 def fetch_territory_index(url: str, *, must_contain: str, attempts: int = 4) -> str:
-    """GET a territory publisher index with a cookie-keeping browser session; retry when the host
+    """GET a territory publisher index with a cookie-keeping session; retry when the host
     answers a transient redirect loop (serviciosenlinea.adsef.pr.gov, ASP.NET) or a page that lacks
     the expected link text (cnminap.gov.mp occasionally serves a truncated page). TLS stays on."""
     last: Exception | None = None
     for attempt in range(attempts):
         session = requests.Session()
-        session.headers.update({"User-Agent": TERRITORY_BROWSER_UA})
+        session.headers.update({"User-Agent": OFFICIAL_DOCUMENT_USER_AGENT})
         try:
             page = fetch(url, session=session)
             if must_contain in page:
                 return page
             last = RuntimeError(f"{url}: page without {must_contain!r} ({len(page)} bytes)")
         except requests.RequestException as exc:  # TooManyRedirects, HTTPError, timeouts
+            if exc.response is not None and exc.response.status_code in (403, 406):
+                raise
             last = exc
         time.sleep(3 * (attempt + 1))
     raise RuntimeError(f"territory index fetch failed after {attempts} attempts: {last}")

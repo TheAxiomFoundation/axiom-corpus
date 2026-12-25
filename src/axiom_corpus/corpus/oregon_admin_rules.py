@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment, sha256_bytes
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -25,7 +26,7 @@ OREGON_OARD_BASE_URL = "https://secure.sos.state.or.us"
 OREGON_OARD_APP_URL = f"{OREGON_OARD_BASE_URL}/oard/"
 OREGON_ADMIN_RULES_SEARCH_URL = urljoin(OREGON_OARD_APP_URL, "ruleSearch.action")
 OREGON_ADMIN_RULES_SOURCE_FORMAT = "oregon-administrative-rules-html"
-OREGON_ADMIN_RULES_USER_AGENT = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+OREGON_ADMIN_RULES_USER_AGENT = OFFICIAL_DOCUMENT_USER_AGENT
 
 _SOURCE_PREFIX = "oregon-administrative-rules"
 _WHITESPACE_RE = re.compile(r"[ \t\r\f\v]+")
