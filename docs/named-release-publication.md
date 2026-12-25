@@ -512,11 +512,20 @@ outside that. Six writers that rewrite a scope in place refuse a base as well
 `scripts/slim_us_recovery_statutes.py`,
 `scripts/repair_us_release_source_references.py`, `scripts/recover_ingest.py`,
 `scripts/recover_ingest_batch.py` and the extract writer in
-`src/axiom_corpus/corpus/usc.py`. They read the selectors committed at HEAD of
-the checkouts that hold the scope's files, and the last four scripts also those
-of the checkout they run for. In a directory that no checkout holds, the
-extract writer and `self_contain_usc_scope.py` can build a base again, to
-compare its bytes.
+`src/axiom_corpus/corpus/usc.py`. They consult selectors committed at HEAD
+in checkouts found along the scope artifact paths and source roots by
+`checkouts_holding`. Recovery and release repair also check their repository.
+Source writers refuse nested Git checkouts below the source root. Sharing a
+read-only input through a hard link does not make it an output.
+
+Batch recovery checks the scopes named by the plan before reading destination
+inventories. Release repair checks the selected scopes before fetching them
+and checks targets discovered during validation and manifest reconciliation.
+Batch and slim recovery reject linked, shared or base-owned reports and
+replace the report atomically. The USC extractor and self-containment script
+can still rebuild in scratch space outside a checkout.
+`scripts/repro/us_usc_119_162.py` checks the destination before fetching a
+retained ZIP and again before copying the finished artifacts back.
 
 **Composing a cut.** `axiom_corpus.corpus.successors.compose_successor` builds
 a successor's `ReleaseManifest` from its predecessor's. Each change names
