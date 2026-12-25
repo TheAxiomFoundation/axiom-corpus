@@ -1297,3 +1297,11 @@ def test_snap_flag_requires_boolean_true(tmp_path, monkeypatch):
     doc = {"citation_path": "us-ca/manual/a", "metadata": {"includes_snap_policy": "true"}}
     manifests = {"manifests/us-ca-manuals.yaml": [doc]}
     assert not state_documents(tmp_path, monkeypatch, manifests)
+
+
+def test_washington_capture_dates():
+    path = bundle.REPO / "manifests/us-wa-snap-wac-388-450.yaml"
+    manifest = yaml.safe_load(path.read_text())
+    assert manifest["version"] == "2026-06-25-388-450"
+    doc = manifest["documents"][0]
+    assert doc["source_as_of"] == doc["expression_date"] == "2026-06-03"
