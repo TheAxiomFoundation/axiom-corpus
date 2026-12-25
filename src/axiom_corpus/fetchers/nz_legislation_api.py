@@ -12,6 +12,8 @@ from typing import Any
 
 import httpx
 
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
+
 NZ_LEGISLATION_API_BASE_URL = "https://api.legislation.govt.nz"
 NZ_LEGISLATION_API_KEY_ENV = "NZ_LEGISLATION_API_KEY"
 NZ_LEGISLATION_API_KEY_HEADER = "X-Api-Key"
@@ -381,7 +383,7 @@ class NZLegislationAPIClient:
             url,
             headers={
                 "Accept": "application/xml,text/xml,*/*",
-                "User-Agent": "Axiom/1.0 (max@axiom-foundation.org)",
+                "User-Agent": OFFICIAL_DOCUMENT_USER_AGENT,
             },
         )
         if response.status_code == 202 and response.headers.get("x-amzn-waf-action"):

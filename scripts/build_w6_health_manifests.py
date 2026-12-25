@@ -34,7 +34,6 @@ WORK_ORDER = (
 )
 DISCOVERED_VIA = "program-bundle-gaps-2026-10-06 wave 6 health; bundle address fetched from the official publisher"
 
-IMPERSONATE = {"browser_impersonation": True, "browser_impersonation_direct": True}
 MAIN = {"html_content_selector": "main"}
 
 AUTH = {
@@ -152,20 +151,17 @@ DOCS: list[dict] = [
          url="https://hcpf.colorado.gov/child-health-plan-plus",
          path="us-co/guidance/hcpf/child-health-plan-plus",
          title="HCPF: Child Health Plan Plus (CHP+)", fmt="html", extraction=dict(MAIN),
-         request=IMPERSONATE, subtype="agency_program_page",
-         access="hcpf.colorado.gov answers CloudFront 403 to the corpus client; browser impersonation as documented in docs/ingest-runs/2026-09-14-msp-charts-snap-fy2026.md"),
+         subtype="agency_program_page"),
     dict(row=31, jur="us-co", cls="guidance", auth="hcpf", program="CHIP",
          url="https://hcpf.colorado.gov/sites/hcpf/files/April%202022%20CHP%2B%20Income%20Chart.pdf",
          path="us-co/guidance/hcpf/chp-plus-income-chart/2022-04",
          title="HCPF Child Health Plan Plus Monthly Maximum Income Guidelines (April 2022)",
-         fmt="pdf", expr="2022-04-01", request=IMPERSONATE, subtype="income_standards_chart_pdf",
-         access="hcpf.colorado.gov answers CloudFront 403 to the corpus client; browser impersonation as documented in docs/ingest-runs/2026-09-14-msp-charts-snap-fy2026.md"),
+         fmt="pdf", expr="2022-04-01", subtype="income_standards_chart_pdf"),
     dict(row=32, jur="us-co", cls="guidance", auth="hcpf", program="CHIP",
          url="https://hcpf.colorado.gov/sites/hcpf/files/April%202023%20CHP%2B%20Income%20Chart%20_.pdf",
          path="us-co/guidance/hcpf/chp-plus-income-chart/2023-04",
          title="HCPF Child Health Plan Plus Monthly Maximum Income Guidelines (April 2023)",
-         fmt="pdf", expr="2023-04-01", request=IMPERSONATE, subtype="income_standards_chart_pdf",
-         access="hcpf.colorado.gov answers CloudFront 403 to the corpus client; browser impersonation as documented in docs/ingest-runs/2026-09-14-msp-charts-snap-fy2026.md"),
+         fmt="pdf", expr="2023-04-01", subtype="income_standards_chart_pdf"),
     # --- Connecticut ---
     dict(row=33, jur="us-ct", cls="guidance", auth="ct-dss", program="MEDICAID",
          url="https://portal.ct.gov/-/media/Departments-and-Agencies/DSS/HIT/MedCoverageGroupsOLD.pdf",
@@ -326,8 +322,7 @@ DOCS: list[dict] = [
     # --- Michigan (michigan.gov, browser impersonation documented in the WIC run note) ---
     *[
         dict(row=r, jur="us-mi", cls="guidance", auth="mi-mdhhs", program=prog, url=u, path=p, title=t,
-             fmt=f, extraction=ex, request=IMPERSONATE, subtype=st,
-             access="michigan.gov answers 403 to non-browser clients; browser impersonation as documented in docs/ingest-runs/2026-09-10-wic-fns-guidance-and-state-manuals.md")
+             fmt=f, extraction=ex, subtype=st)
         for r, prog, u, p, t, f, ex, st in [
             (83, "MEDICAID", "https://www.michigan.gov/healthymiplan", "us-mi/guidance/mdhhs/healthy-michigan-plan",
              "MDHHS: Healthy Michigan Plan", "html", dict(MAIN), "agency_program_page"),
@@ -513,8 +508,6 @@ def entry(doc: dict) -> dict:
     }
     if doc.get("final"):
         meta["final_url"] = doc["final"]
-    if doc.get("access"):
-        meta["access_note"] = doc["access"]
     if doc.get("note"):
         meta["note"] = doc["note"]
     out = {

@@ -36,6 +36,7 @@ import yaml
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore, safe_segment
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -49,12 +50,6 @@ DISTRICT_PLAN_DEFINITIONS_CHAPTER = "definitions"
 ISOPLAN_SOURCE_FORMAT = "isoplan-eplan-json"
 ISOPLAN_REVISION_SOURCE_FORMAT = "isoplan-eplan-revision-json"
 
-# IsoPlan viewer endpoints sit behind a WAF that rejects non-browser clients; a
-# browser-shaped request with an XHR marker and same-origin referer is accepted.
-ISOPLAN_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
-)
 
 # IsoPlan ``ruleTextSize`` is a heading-level marker: 7 is a provision (rule /
 # standard) heading, 5 is body / self-contained policy-objective content, and
@@ -1067,13 +1062,13 @@ def _inventory_for(
 # Small utilities
 # ---------------------------------------------------------------------------
 def _default_fetcher(base_url: str) -> DistrictPlanFetcher:
-    """Build the live IsoPlan fetcher (lazy httpx import; browser-shaped headers)."""
+    """Build the live IsoPlan fetcher (lazy httpx import)."""
 
     def fetch(url: str) -> bytes:
         import httpx
 
         headers = {
-            "User-Agent": ISOPLAN_USER_AGENT,
+            "User-Agent": OFFICIAL_DOCUMENT_USER_AGENT,
             "Accept": "application/json, text/plain, */*",
             "X-Requested-With": "XMLHttpRequest",
         }

@@ -44,12 +44,6 @@ AGENCY = {
 }
 
 PDF = {"segmentation": "single_block"}
-NH_REQUEST = {
-    "browser_user_agent": True,
-    "browser_impersonation": True,
-    "browser_impersonation_direct": True,
-}
-OH_REQUEST = {"browser_impersonation": True}
 
 DOCS: list[dict] = []
 
@@ -495,11 +489,11 @@ for ty, file, extra in [
     (2024, "dp-10-2024.pdf", []),
 ]:
     form("us-nh", ty, "dp-10", f"{ty} Form DP-10, Interest and Dividends Tax Return", NHD + file,
-         rows=[NHD + file, *extra], request=NH_REQUEST, sub="return_form")
+         rows=[NHD + file, *extra], sub="return_form")
 for ty, extra in [(2022, ["https://www.revenue.nh.gov/forms/2023/documents/dp-10-instructions-2022.pdf"]), (2023, []), (2024, [])]:
     url = f"{NHD}dp-10-instructions-{ty}.pdf"
     form("us-nh", ty, "dp-10-instructions", f"{ty} Form DP-10 Interest and Dividends Tax Return, General Instructions",
-         url, rows=[url, *extra], request=NH_REQUEST, sub="instructions")
+         url, rows=[url, *extra], sub="instructions")
 
 # --------------------------------------------------------------------------------------------
 # New Jersey (nj.gov/treasury/taxation, pub.njleg.gov)
@@ -674,26 +668,26 @@ for ty, ident, title, url, rows, req in [
      "https://dam.assets.ohio.gov/image/upload/v1735920104/tax.ohio.gov/forms/ohio_individual/individual/2024/it1040-booklet.pdf",
      [OH_MANIFEST + "dam.assets.ohio.gov/image/upload/v1735920104/tax.ohio.gov/forms/ohio_individual/individual/2024/it1040-booklet"], None),
     (2021, "it-1040-sd-100-instructions", "2021 Ohio IT 1040 / SD 100 Instructions", OHS + "2021/pit-it1040-booklet.pdf",
-     [OH_MANIFEST + "tax.ohio.gov/static/forms/ohio_individual/individual/2021/pit-it1040-booklet"], OH_REQUEST),
+     [OH_MANIFEST + "tax.ohio.gov/static/forms/ohio_individual/individual/2021/pit-it1040-booklet"], None),
     (2021, "schedule-of-credits", "2021 Ohio Schedule of Credits", OHS + "2021/sch-cre.pdf",
-     [OH_MANIFEST + "tax.ohio.gov/static/forms/ohio_individual/individual/2021/sch-cre"], OH_REQUEST),
+     [OH_MANIFEST + "tax.ohio.gov/static/forms/ohio_individual/individual/2021/sch-cre"], None),
     (2022, "form-it-1040", "2022 Ohio IT 1040, Individual Income Tax Return", OHS + "2022/it1040-bundle.pdf",
-     [OH_MANIFEST + "tax.ohio.gov/static/forms/ohio_individual/individual/2022/it1040-bundle"], OH_REQUEST),
+     [OH_MANIFEST + "tax.ohio.gov/static/forms/ohio_individual/individual/2022/it1040-bundle"], None),
     (2022, "schedule-of-credits", "2022 Ohio Schedule of Credits", OHS + "2022/itschedule-credits.pdf",
-     [OH_MANIFEST + "tax.ohio.gov/static/forms/ohio_individual/individual/2022/itschedule-credits"], OH_REQUEST),
+     [OH_MANIFEST + "tax.ohio.gov/static/forms/ohio_individual/individual/2022/itschedule-credits"], None),
     (2024, "form-it-1040", "2024 Ohio IT 1040, Individual Income Tax Return (fillable bundle)", OHS + "2024/1040-bundle-original-fi.pdf",
-     [OH_MANIFEST + "tax.ohio.gov/static/webview/view1/uiextension/1/pdf-view/41fe23480d"], OH_REQUEST),
+     [OH_MANIFEST + "tax.ohio.gov/static/webview/view1/uiextension/1/pdf-view/41fe23480d"], None),
 ]:
     form("us-oh", ty, ident, title, url, rows=rows, request=req, sub="instructions" if "instructions" in ident else "return_form")
 guidance("us-oh", "odt/individual-income-tax-ohio-publication", "Individual Income Tax - Ohio (department publication)",
          "https://tax.ohio.gov/static/communications/publications/individual_income_tax_ohio.pdf",
          download_url="https://dam.assets.ohio.gov/image/upload/tax.ohio.gov/communications/publications/individual_income_tax_ohio.pdf",
-         fmt="pdf", sub="publication", request=OH_REQUEST)
+         fmt="pdf", sub="publication")
 guidance("us-oh", "odt/faq-income-individual-credits",
          "Income - Individual Credits (Education, Displaced Workers and Adoption) FAQs",
          "https://tax.ohio.gov/wps/portal/gov/tax/help-center/faqs/income+-+individual+credits/income-individual-credits",
          download_url="https://tax.ohio.gov/help-center/faqs/income+-+individual+credits/income-individual-credits",
-         fmt="html", selector="main#odx-main-content", sub="faq", request=OH_REQUEST)
+         fmt="html", selector="main#odx-main-content", sub="faq")
 OHL = "https://search-prod.lis.state.oh.us/api/v2/"
 statute("us-oh", "session-laws/134th-ga/hb45", "Am. Sub. H.B. 45, 134th General Assembly (as enacted)",
         OHL + "general_assembly_134/legislation/hb45/07_EN/pdf/", authority="Ohio General Assembly", fmt="pdf",

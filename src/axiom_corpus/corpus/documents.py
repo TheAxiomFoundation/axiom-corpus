@@ -15,15 +15,17 @@ import unicodedata
 import warnings
 import zipfile
 from collections import Counter
-from collections.abc import Iterator, Sequence
+from collections.abc import Iterator, Mapping, Sequence
 from copy import copy
 from dataclasses import dataclass, replace
 from datetime import date
+from difflib import get_close_matches
 from io import BytesIO, StringIO
 from json import dumps as json_dumps
 from json import loads as json_loads
 from pathlib import Path
 from typing import Any, NamedTuple, Self, TextIO, cast
+from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 import fitz
@@ -44,18 +46,39 @@ from axiom_corpus.corpus.content_quality import (
 )
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
+from axiom_corpus.corpus.mpp_subdivisions import split_mpp_subdivisions
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
 OFFICIAL_DOCUMENT_USER_AGENT = (
     "Axiom/1.0 (Legal Archive; contact@axiom-foundation.org) "
     "https://github.com/TheAxiomFoundation/axiom-corpus"
 )
-OFFICIAL_DOCUMENT_BROWSER_USER_AGENT = (
-    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+# Request settings that recorded how a past capture named a browser. Signed
+# manifests keep them; a new download ignores them.
+_IGNORED_BROWSER_SETTINGS = (
+    "browser_impersonation",
+    "browser_impersonation_direct",
+    "browser_user_agent",
 )
-OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION = "chrome120"
-_BROWSER_FALLBACK_STATUSES = {403, 404, 406}
+_REFUSAL_STATUSES = {403, 406}
+# Response headers a bot check answers with, whatever the status.
+_CHECK_PAGE_HEADERS = {
+    "cf-mitigated": {"challenge"},
+    "x-amzn-waf-action": {"challenge", "captcha"},
+}
+# Whole titles of the check and refusal pages that answer with HTTP 200.
+_CHECK_PAGE_TITLES = {
+    "access denied",
+    "attention required! | cloudflare",
+    "just a moment...",
+    "pardon our interruption",
+    "radware page",
+    "request rejected",
+}
+# Scripts of a bot check. A page that also has text is the site's own page.
+_CHECK_PAGE_SCRIPTS = (b"_Incapsula_Resource", b"_cf_chl_opt", b"/TSPD/")
+_CHECK_PAGE_MAX_TEXT = 200
+_CHECK_PAGE_TITLE_RE = re.compile(rb"<title[^>]*>(.*?)</title>", re.IGNORECASE | re.DOTALL)
 _REQUEST_RETRY_STATUSES = {429, 500, 502, 503, 504}
 _REQUEST_RETRY_ATTEMPTS = 4
 _REQUEST_RETRY_BASE_DELAY_SECONDS = 0.5
@@ -143,6 +166,14 @@ class OfficialDocumentSource:
                     f"official document {self.source_id!r} has an unusable {name} {value!r}; "
                     f"write {form}"
                 )
+        extraction = self.extraction or {}
+        if "no_text_reason" in extraction:
+            reason = extraction["no_text_reason"]
+            if not isinstance(reason, str) or not _has_text(reason):
+                raise ValueError(
+                    f"official document {self.source_id!r} has an unusable no_text_reason "
+                    f"{reason!r}; write why the document has no text to keep"
+                )
 
     @classmethod
     def from_mapping(cls, data: dict[str, Any]) -> Self:
@@ -211,6 +242,17 @@ class _ManifestLoader(yaml.SafeLoader):
         return node
 
 
+class OfficialDocumentRefusedError(RuntimeError):
+    """A site refused an official document, so it is not asked for it again."""
+
+    def __init__(self, url: str, reason: str) -> None:
+        site = urlsplit(url).hostname or url
+        super().__init__(
+            f"{site} refused {url} ({reason}). It is not asked again: use an official "
+            "download, or a retained copy (local_path)"
+        )
+
+
 @dataclass(frozen=True)
 class OfficialDocumentManifest:
     """Manifest of primary official documents for one corpus scope."""
@@ -263,6 +305,8 @@ class OfficialDocumentExtractReport:
     coverage_path: Path
     coverage: ProvisionCoverageReport
     source_paths: tuple[Path, ...]
+    # Source ids that gave no text, as their manifest entries say.
+    documents_without_text: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -308,7 +352,12 @@ def extract_official_documents(
     limit: int | None = None,
     progress_stream: TextIO | None = None,
 ) -> OfficialDocumentExtractReport:
-    """Snapshot official HTML/PDF documents and extract normalized records."""
+    """Snapshot official HTML/PDF documents and extract normalized records.
+
+    Coverage compares citation paths, not text, so a document that gave no text would
+    count as covered by its bare root row. The run stops instead, before it writes any
+    row, unless the manifest says the document has none (``_text_refusal``).
+    """
     manifest = OfficialDocumentManifest.load(manifest_path)
     manifest.require_unique_sources()
     documents = _select_documents(manifest.documents, only_source_id=only_source_id, limit=limit)
@@ -317,6 +366,7 @@ def extract_official_documents(
     jurisdiction, document_class = _single_scope(documents)
     for source in documents:
         _record_language(source)  # refuse before downloading or writing anything
+    _warn_ignored_browser_settings(documents)
     run_id = official_documents_run_id(version, only_source_id=only_source_id, limit=limit)
     default_source_as_of = source_as_of or version
     default_expression_date = _date_text(expression_date, default_source_as_of)
@@ -334,6 +384,8 @@ def extract_official_documents(
     inventory: list[SourceInventoryItem] = []
     records: list[ProvisionRecord] = []
     block_count = 0
+    documents_without_text: list[str] = []
+    refused: list[str] = []
 
     for source in documents:
         _progress(progress_stream, f"extracting {source.source_id}")
@@ -360,6 +412,11 @@ def extract_official_documents(
             )
         )
         block_count += len(blocks)
+        if not any(_has_text(block.body) for block in blocks):
+            documents_without_text.append(source.source_id)
+        refusal = _text_refusal(source, source_format, blocks)
+        if refusal is not None:
+            refused.append(refusal)  # read the rest, so that one run names them all
         inventory.extend(
             _inventory_items(
                 source,
@@ -383,6 +440,14 @@ def extract_official_documents(
                 content_type=downloaded.content_type,
                 final_url=downloaded.final_url,
             )
+        )
+
+    if refused:
+        raise ValueError(
+            f"{len(refused)} of {len(documents)} official documents refused, no rows written. "
+            "A document that gave no text needs other extraction settings (content selector, "
+            "section pattern, page filter, OCR) or, if it has no text to keep, an "
+            "extraction.no_text_reason that says why:\n" + "\n".join(refused)
         )
 
     inventory_path = store.inventory_path(jurisdiction, document_class, run_id)
@@ -410,6 +475,38 @@ def extract_official_documents(
         coverage_path=coverage_path,
         coverage=coverage,
         source_paths=tuple(source_paths),
+        documents_without_text=tuple(documents_without_text),
+    )
+
+
+def _has_text(text: str) -> bool:
+    """Whether a text holds a letter or digit of any script."""
+    return any(character.isalnum() for character in text)
+
+
+def _text_refusal(
+    source: OfficialDocumentSource, source_format: str, blocks: tuple[_DocumentBlock, ...]
+) -> str | None:
+    """Return why a document's text, or its lack of any, stops the run; None if it does not.
+
+    A manifest entry says that a document has no text to keep with
+    ``extraction.no_text_reason`` or, for JSON, with ``segmentation: source_only``. A
+    reason on a document that did give text is refused too: left in place, it would hide
+    the next loss.
+    """
+    extraction = source.extraction or {}
+    reason = extraction.get("no_text_reason")
+    if any(_has_text(block.body) for block in blocks):
+        if reason is None:
+            return None
+        return f"- {source.source_id}: gave text; remove its no_text_reason {reason!r}"
+    if reason is not None or (
+        source_format == "json" and extraction.get("segmentation") == "source_only"
+    ):
+        return None
+    return (
+        f"- {source.source_id}: {len(blocks)} blocks read from its {source_format} source, "
+        "none with text"
     )
 
 
@@ -474,20 +571,6 @@ def _download_document(
             download_url,
             config=_browser_render_config(request_config["browser_render"]),
         )
-    if request_config.get("browser_impersonation_direct"):
-        impersonation_config = request_config.get("browser_impersonation")
-        impersonate = (
-            OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION
-            if impersonation_config in (None, True)
-            else str(impersonation_config)
-        )
-        return _download_document_by_browser_impersonation(
-            source,
-            download_url,
-            headers=request_headers,
-            verify=verify,
-            impersonate=impersonate,
-        )
     if request_config.get("range_fetch"):
         if request_config.get("range_backend") == "curl":
             return _download_document_by_curl_ranges(
@@ -514,111 +597,18 @@ def _download_document(
         fresh_session.headers.update(session.headers)
         session = fresh_session
     response = _get_with_retries(session, download_url, headers=request_headers, verify=verify)
-    if _needs_browser_fallback(source, response):
+    content_type = response.headers.get("content-type")
+    if reason := _response_refusal(response):
         response.close()
-        headers = {str(key): str(value) for key, value in session.headers.items()}
-        headers["User-Agent"] = OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
-        response = _get_with_retries(session, download_url, headers=headers, verify=verify)
-    if _needs_browser_fallback(source, response) and request_config.get("browser_impersonation"):
-        response.close()
-        impersonation_config = request_config.get("browser_impersonation")
-        impersonate = (
-            OFFICIAL_DOCUMENT_BROWSER_IMPERSONATION
-            if impersonation_config is True
-            else str(impersonation_config)
-        )
-        return _download_document_by_browser_impersonation(
-            source,
-            download_url,
-            headers={**(request_headers or {}), "User-Agent": OFFICIAL_DOCUMENT_BROWSER_USER_AGENT},
-            verify=verify,
-            impersonate=impersonate,
-        )
-    if _needs_browser_fallback(source, response):
-        response.close()
-        raise RuntimeError(f"official document remained access-blocked: {download_url}")
+        raise OfficialDocumentRefusedError(download_url, reason)
     response.raise_for_status()
+    _require_document(source, response.content, content_type, response.url)
     return _DownloadedDocument(
         source=source,
         content=response.content,
-        content_type=response.headers.get("content-type"),
+        content_type=content_type,
         final_url=response.url,
     )
-
-
-def _browser_impersonation_headers(
-    headers: dict[str, str] | None,
-    *,
-    impersonate: str,
-) -> dict[str, str]:
-    """Headers for a curl_cffi fetch that stay consistent with the impersonated browser.
-
-    Chromium profiles (the default ``chrome120``, ``edge``) keep the official Chrome
-    User-Agent. For a Safari or Firefox profile no User-Agent is forced: a Chrome
-    User-Agent on a Safari TLS fingerprint is itself a bot signal (Cloudflare answers
-    HTTP 403 to it), so curl_cffi sends the profile's own User-Agent instead.
-    """
-    request_headers = dict(headers or {})
-    if impersonate.startswith(("chrome", "edge")):
-        request_headers.setdefault("User-Agent", OFFICIAL_DOCUMENT_BROWSER_USER_AGENT)
-    else:
-        request_headers.pop("User-Agent", None)
-    return request_headers
-
-
-def _download_document_by_browser_impersonation(
-    source: OfficialDocumentSource,
-    download_url: str,
-    *,
-    headers: dict[str, str] | None,
-    verify: bool,
-    impersonate: str,
-) -> _DownloadedDocument:
-    """Fetch a document through curl_cffi for sources blocked by TLS fingerprinting."""
-    try:
-        from curl_cffi import requests as curl_requests
-    except ImportError as exc:  # pragma: no cover - exercised only in incomplete installs
-        raise RuntimeError("browser_impersonation official-document fetches require curl-cffi") from exc
-
-    request_headers = _browser_impersonation_headers(headers, impersonate=impersonate)
-    for attempt in range(1, _REQUEST_RETRY_ATTEMPTS + 1):
-        try:
-            response = curl_requests.get(
-                download_url,
-                headers=request_headers,
-                timeout=90,
-                allow_redirects=True,
-                verify=verify,
-                impersonate=cast(Any, impersonate),
-            )
-            if (
-                response.status_code in _REQUEST_RETRY_STATUSES
-                and attempt < _REQUEST_RETRY_ATTEMPTS
-            ):
-                cast(Any, response).close()
-                _sleep_before_retry(attempt)
-                continue
-            cast(Any, response).raise_for_status()
-            if _needs_browser_fallback(source, cast(requests.Response, response)):
-                cast(Any, response).close()
-                if attempt < _REQUEST_RETRY_ATTEMPTS:
-                    _sleep_before_retry(attempt)
-                    continue
-                raise RuntimeError(
-                    f"official document remained access-blocked after browser "
-                    f"impersonation: {download_url}"
-                )
-            return _DownloadedDocument(
-                source=source,
-                content=response.content,
-                content_type=response.headers.get("content-type"),
-                final_url=str(response.url),
-            )
-        except Exception:
-            if attempt >= _REQUEST_RETRY_ATTEMPTS:
-                raise
-            _sleep_before_retry(attempt)
-    raise RuntimeError(f"failed to fetch official document with browser impersonation: {download_url}")
 
 
 _BROWSER_RENDER_FRAME_ATTRIBUTE = "data-axiom-frame-index"
@@ -706,16 +696,18 @@ def _download_document_by_browser_render(
         try:
             final_url, main_html, frames = _render_page_in_browser(download_url, config=config)
             break
-        except ImportError:
+        except (ImportError, OfficialDocumentRefusedError):
             raise
         except Exception:
             if attempt >= _REQUEST_RETRY_ATTEMPTS:
                 raise
             _sleep_before_retry(attempt)
-    html = _flatten_rendered_frames(main_html, frames)
+    content = _flatten_rendered_frames(main_html, frames).encode("utf-8")
+    # The text can stand in a frame, so the whole page is checked, not the outer one.
+    _require_document(source, content, "text/html", final_url)
     return _DownloadedDocument(
         source=source,
-        content=html.encode("utf-8"),
+        content=content,
         content_type="text/html; charset=utf-8",
         final_url=final_url,
     )
@@ -735,21 +727,29 @@ def _render_page_in_browser(
         else:
             browser = playwright.chromium.launch(headless=True)
         try:
-            page = browser.new_page()
-            page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
-            if config.wait_for_selector:
-                page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
-                # Single-page apps fetch more content once the element appears.
-                page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
-            child_frames = page.main_frame.child_frames
-            if config.frame_wait_selector:
-                for frame in child_frames:
-                    frame.wait_for_function(
-                        "selector => { const node = document.querySelector(selector);"
-                        " return !!node && node.textContent.trim().length > 0; }",
-                        arg=config.frame_wait_selector,
-                        timeout=config.timeout_ms,
-                    )
+            page = browser.new_page(user_agent=OFFICIAL_DOCUMENT_USER_AGENT)
+            response = page.goto(url, wait_until="networkidle", timeout=config.timeout_ms)
+            if response and (reason := _refusal_reason(response.status, response.headers)):
+                raise OfficialDocumentRefusedError(url, reason)
+            try:
+                if config.wait_for_selector:
+                    page.wait_for_selector(config.wait_for_selector, timeout=config.timeout_ms)
+                    # Single-page apps fetch more content once the element appears.
+                    page.wait_for_load_state("networkidle", timeout=config.timeout_ms)
+                if config.frame_wait_selector:
+                    for frame in page.main_frame.child_frames:
+                        frame.wait_for_function(
+                            "selector => { const node = document.querySelector(selector);"
+                            " return !!node && node.textContent.trim().length > 0; }",
+                            arg=config.frame_wait_selector,
+                            timeout=config.timeout_ms,
+                        )
+            except Exception:
+                # The text of a real page can come late, so the page is read as a
+                # check page only when the wait fails.
+                if _is_check_host(page.url) or _is_check_page(page.content().encode(), "text/html"):
+                    raise OfficialDocumentRefusedError(url, "a check page") from None
+                raise
             page.wait_for_timeout(config.settle_ms)
             page.main_frame.evaluate(
                 "attribute => document.querySelectorAll('iframe')"
@@ -856,6 +856,9 @@ def _download_document_by_ranges(
             verify=verify,
             stream=True,
         )
+        if reason := _response_refusal(response):
+            response.close()
+            raise OfficialDocumentRefusedError(download_url, reason)
         response.raise_for_status()
         content_type = response.headers.get("content-type") or content_type
         final_url = response.url
@@ -866,6 +869,7 @@ def _download_document_by_ranges(
                 raise RuntimeError(
                     f"range fetch for {source.source_id} returned full response after partial chunks"
                 )
+            _require_document(source, response_content, content_type, final_url)
             return _DownloadedDocument(
                 source=source,
                 content=response_content,
@@ -874,6 +878,8 @@ def _download_document_by_ranges(
             )
         if response.status_code != 206:
             response.close()
+            if response.status_code < 300:
+                _require_document(source, response_content, content_type, final_url)
             raise RuntimeError(
                 f"range fetch for {source.source_id} returned HTTP {response.status_code}"
             )
@@ -892,6 +898,7 @@ def _download_document_by_ranges(
             total = range_total
         if not chunks[-1] and total is None:
             break
+    _require_document(source, b"".join(chunks), content_type, final_url)
     return _DownloadedDocument(
         source=source,
         content=b"".join(chunks),
@@ -929,6 +936,8 @@ def _download_document_by_curl_ranges(
                 "--fail",
                 "--silent",
                 "--show-error",
+                "--write-out",
+                "%{url_effective}",
                 "--connect-timeout",
                 "10",
                 "--max-time",
@@ -953,10 +962,24 @@ def _download_document_by_curl_ranges(
                     download_url,
                 ]
             )
-            subprocess.run(command, check=True)
+            header_path.unlink(missing_ok=True)
+            try:
+                result = subprocess.run(command, check=True, stdout=subprocess.PIPE)
+                final_url = result.stdout.decode()
+            except subprocess.CalledProcessError:
+                # curl fails on HTTP errors but still writes their headers.
+                if header_path.exists() and header_path.stat().st_size:
+                    failed = _parse_curl_header_dump(header_path.read_text(errors="replace"))
+                    if reason := _refusal_reason(*failed):
+                        raise OfficialDocumentRefusedError(download_url, reason) from None
+                raise
             status_code, response_headers = _parse_curl_header_dump(
                 header_path.read_text(errors="replace")
             )
+            if _is_check_host(final_url):
+                raise OfficialDocumentRefusedError(download_url, "a check page")
+            if reason := _refusal_reason(status_code, response_headers):
+                raise OfficialDocumentRefusedError(download_url, reason)
             response_content = body_path.read_bytes()
             content_type = response_headers.get("content-type") or content_type
             if status_code == 200:
@@ -964,13 +987,16 @@ def _download_document_by_curl_ranges(
                     raise RuntimeError(
                         f"curl range fetch for {source.source_id} returned full response after partial chunks"
                     )
+                _require_document(source, response_content, content_type, final_url)
                 return _DownloadedDocument(
                     source=source,
                     content=response_content,
                     content_type=content_type,
-                    final_url=download_url,
+                    final_url=final_url,
                 )
             if status_code != 206:
+                if status_code < 300:
+                    _require_document(source, response_content, content_type, final_url)
                 raise RuntimeError(
                     f"curl range fetch for {source.source_id} returned HTTP {status_code}"
                 )
@@ -987,11 +1013,12 @@ def _download_document_by_curl_ranges(
                 total = range_total
             if not response_content and total is None:
                 break
+    _require_document(source, b"".join(chunks), content_type, final_url)
     return _DownloadedDocument(
         source=source,
         content=b"".join(chunks),
         content_type=content_type,
-        final_url=download_url,
+        final_url=final_url,
     )
 
 
@@ -1030,8 +1057,6 @@ def _parse_curl_header_dump(header_dump: str) -> tuple[int, dict[str, str]]:
 
 def _request_headers_from_config(request_config: dict[str, Any]) -> dict[str, str] | None:
     headers: dict[str, str] = {}
-    if request_config.get("browser_user_agent"):
-        headers["User-Agent"] = OFFICIAL_DOCUMENT_BROWSER_USER_AGENT
     cookies = request_config.get("cookies")
     if isinstance(cookies, dict) and cookies:
         # Publisher-declared cookies (for example the govt.westlaw.com browser-check
@@ -1040,18 +1065,92 @@ def _request_headers_from_config(request_config: dict[str, Any]) -> dict[str, st
     return headers or None
 
 
-def _needs_browser_fallback(
-    source: OfficialDocumentSource,
-    response: requests.Response,
-) -> bool:
-    if response.status_code in _BROWSER_FALLBACK_STATUSES:
+def _ignored_browser_settings(source: OfficialDocumentSource) -> set[str]:
+    """The settings of one document that would have named a browser."""
+    request_config = source.request or {}
+    ignored = {key for key in _IGNORED_BROWSER_SETTINGS if request_config.get(key)}
+    headers = request_config.get("headers")
+    if isinstance(headers, dict) and any(
+        str(key).lower() == "user-agent" and value != OFFICIAL_DOCUMENT_USER_AGENT
+        for key, value in headers.items()
+    ):
+        ignored.add("headers.User-Agent")
+    return ignored
+
+
+def _warn_ignored_browser_settings(documents: Sequence[OfficialDocumentSource]) -> None:
+    """Say once per run which settings the downloads ignore."""
+    ignoring = [
+        settings
+        for source in documents
+        if not source.local_path and (settings := _ignored_browser_settings(source))
+    ]
+    if ignoring:
+        warnings.warn(
+            f"ignored in {len(ignoring)} of {len(documents)} documents: "
+            f"{', '.join(sorted(set().union(*ignoring)))}. Every download names our own client",
+            stacklevel=3,
+        )
+
+
+def _refusal_reason(status_code: int, headers: Mapping[str, str]) -> str | None:
+    """Why the status or headers of a response are a refusal, if they are."""
+    for name, values in _CHECK_PAGE_HEADERS.items():
+        if (headers.get(name) or "").strip().lower() in values:
+            return f"HTTP {status_code}, a check page"
+    return f"HTTP {status_code}" if status_code in _REFUSAL_STATUSES else None
+
+
+def _is_html(content: bytes, content_type: str | None) -> bool:
+    return "html" in (content_type or "").lower() or content[:1024].lstrip().lower().startswith(
+        (b"<!doctype html", b"<html")
+    )
+
+
+def _is_check_page(content: bytes, content_type: str | None) -> bool:
+    if not _is_html(content, content_type):
+        return False
+    match = _CHECK_PAGE_TITLE_RE.search(content)
+    title = " ".join(match.group(1).decode("utf-8", "replace").split()).lower() if match else ""
+    if title in _CHECK_PAGE_TITLES:
         return True
-    declared_format = (source.source_format or "").lower()
-    content_type = (response.headers.get("content-type") or "").lower()
-    stripped = response.content.lstrip()
-    if declared_format == "pdf" and not response.content.startswith(b"%PDF"):
-        return "html" in content_type or stripped.startswith((b"<!doctype", b"<html"))
-    return declared_format == "pdf" and _pdf_is_access_denial(response.content)
+    if not any(script in content for script in _CHECK_PAGE_SCRIPTS):
+        return False
+    soup = BeautifulSoup(content, "html.parser")
+    for element in soup(["script", "style", "noscript"]):
+        element.decompose()
+    return len(" ".join(soup.get_text(" ").split())) <= _CHECK_PAGE_MAX_TEXT
+
+
+def _is_check_host(url: str) -> bool:
+    return urlsplit(url).hostname in {"unblock.federalregister.gov", "validate.perfdrive.com"}
+
+
+def _response_refusal(response: requests.Response) -> str | None:
+    """Why a response is a refusal, if its status, headers or error page say so."""
+    if _is_check_host(response.url):
+        return "a check page"
+    reason = _refusal_reason(response.status_code, response.headers)
+    if reason or response.status_code < 400:
+        return reason
+    is_check = _is_check_page(response.content, response.headers.get("content-type"))
+    return f"HTTP {response.status_code}, a check page" if is_check else None
+
+
+def _require_document(
+    source: OfficialDocumentSource, content: bytes, content_type: str | None, url: str
+) -> None:
+    """Refuse a served body that is a check or refusal page, not the document."""
+    if _is_check_host(url) or _is_check_page(content, content_type):
+        raise OfficialDocumentRefusedError(url, "a check page")
+    if not content:
+        raise OfficialDocumentRefusedError(url, "an empty body")
+    if (source.source_format or "").lower() != "pdf":
+        return
+    if not content.startswith(b"%PDF") and _is_html(content, content_type):
+        raise OfficialDocumentRefusedError(url, "a web page in place of the PDF")
+    if _pdf_is_access_denial(content):
+        raise OfficialDocumentRefusedError(url, "a refusal in place of the PDF")
 
 
 def _pdf_is_access_denial(content: bytes) -> bool:
@@ -1094,6 +1193,7 @@ def _get_with_retries(
                 response = session.get(url, **kwargs)
             if (
                 response.status_code in _REQUEST_RETRY_STATUSES
+                and _response_refusal(response) is None
                 and attempt < _REQUEST_RETRY_ATTEMPTS
             ):
                 response.close()
@@ -1176,10 +1276,15 @@ def _extract_blocks(
 ) -> tuple[_DocumentBlock, ...]:
     if source_format not in {"html", "json"}:
         _reject_declared_navigation(extraction or {}, f"reads {source_format}")
+    if (extraction or {}).get("page_revision_stamp") is not None and (
+        source_format != "docx" or (extraction or {}).get("segmentation") != "labeled_sections"
+    ):
+        raise ValueError("page_revision_stamp supports only DOCX labeled_sections")
     if source_format == "pdf":
         return _extract_pdf_blocks(content, extraction=extraction)
     if (extraction or {}).get("section_citation_suffix_replacements") is not None:
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    _section_subdivisions(extraction or {}, supported=False)
     if source_format == "html":
         return _extract_html_blocks(
             content, source_url=source_url, fallback_title=title, extraction=extraction
@@ -1384,6 +1489,7 @@ def _extract_pdf_blocks(
         and extraction_config.get("section_citation_suffix_replacements") is not None
     ):
         raise ValueError(_CITATION_SUFFIX_REPLACEMENTS_SCOPE)
+    _section_subdivisions(extraction_config, supported=segmentation == "labeled_sections")
     if segmentation == "numbered_sections":
         return _extract_numbered_pdf_section_blocks(content, extraction=extraction_config)
     if segmentation == "labeled_sections":
@@ -2878,6 +2984,7 @@ def _extract_labeled_pdf_section_blocks(
     join_hyphens = extraction.get("join_line_end_hyphens", False)
     if not isinstance(join_hyphens, bool):
         raise ValueError("join_line_end_hyphens must be true or false")
+    subdivisions = _section_subdivisions(extraction, supported=True)
     if heading_requires_bold:
         styled_lines = _filtered_pdf_styled_lines(content, extraction=extraction)
         lines = tuple((line, page) for line, page, _style in styled_lines)
@@ -2923,6 +3030,11 @@ def _extract_labeled_pdf_section_blocks(
             label_replacements=label_replacements,
         )
 
+    def section_text(body_lines: list[str]) -> str:
+        return _normalize_text(
+            _join_line_end_hyphens(body_lines) if join_hyphens else "\n".join(body_lines)
+        )
+
     def flush() -> None:
         nonlocal current_label, current_citation_label, current_heading
         nonlocal current_body, current_body_pages
@@ -2935,9 +3047,7 @@ def _extract_labeled_pdf_section_blocks(
         ):
             return
         pages = current_body_pages or [current_start_page]
-        body = _normalize_text(
-            _join_line_end_hyphens(current_body) if join_hyphens else "\n".join(current_body)
-        )
+        body = section_text(current_body)
         metadata: dict[str, Any] = {
             "citation_suffix": current_citation_label,
             "section_label": current_label,
@@ -2965,6 +3075,28 @@ def _extract_labeled_pdf_section_blocks(
                 metadata=metadata,
             )
         )
+        if subdivisions:
+            for part in split_mpp_subdivisions(current_body, section=current_label):
+                part_pages = current_body_pages[part.start : part.end]
+                parent = f".{part.parent_number}" if part.parent_number else ""
+                part_metadata: dict[str, Any] = {
+                    "citation_suffix": f"{current_citation_label}.{part.number}",
+                    "parent_citation_suffix": f"{current_citation_label}{parent}",
+                    "section_label": f"{current_label}.{part.number}",
+                    "page_start": min(part_pages),
+                    "page_end": max(part_pages),
+                }
+                if part.starts_in_handbook:
+                    part_metadata["starts_in_handbook"] = True
+                sections.append(
+                    _DocumentBlock(
+                        kind="subsection",
+                        ordinal=len(sections) + 1,
+                        heading=f"{current_label}.{part.number}",
+                        body=section_text(current_body[part.start : part.end]),
+                        metadata=part_metadata,
+                    )
+                )
         current_label = None
         current_citation_label = None
         current_heading = None
@@ -3505,6 +3637,84 @@ def _require_start_marker(started: bool, pattern: object, *, context: str) -> No
         raise ValueError(f"{context}: start_after_pattern did not match: {str(pattern)!r}")
 
 
+def _docx_page_revision_stamps(
+    lines: tuple[str, ...], config: object
+) -> tuple[tuple[str, date] | None, ...]:
+    """Give each line the revision stamp of the page whose text it is.
+
+    ``page_start_pattern`` matches the first line of a page header and
+    ``stamp_line_pattern`` its last, with the month and year in a ``stamp`` group.
+    The header stands *above* the text of its page, so the header of a section's
+    first page is in the body of the section before it: a stamp read from a body
+    can be the date of the next section.
+
+    A stamp is (as printed, first day of the month); a header line has none. A page
+    without a stamp, and text or a stamp outside a page, is an error: the text would
+    otherwise take the date of the page before it. That still happens on a page whose
+    header neither pattern matches: this reader cannot see it, so count the pages.
+    """
+    if config is None:
+        return (None,) * len(lines)
+    keys = {"page_start_pattern", "stamp_line_pattern"}
+    if not isinstance(config, dict) or set(config) != keys:
+        raise ValueError(f"page_revision_stamp must be a mapping with the keys {sorted(keys)}")
+    page_start_re = re.compile(str(config["page_start_pattern"]))
+    stamp_line_re = re.compile(str(config["stamp_line_pattern"]))
+    if "stamp" not in stamp_line_re.groupindex:
+        raise ValueError("page_revision_stamp: stamp_line_pattern needs a stamp group")
+
+    stamps: list[tuple[str, date] | None] = []
+    current: tuple[str, date] | None = None
+    page_start: str | None = None  # set from the first line of a header to its stamp
+    for line in lines:
+        if page_start_re.search(line):
+            if page_start is not None:
+                break
+            page_start = line
+            stamps.append(None)
+        elif stamp_line := stamp_line_re.search(line):
+            if page_start is None:
+                raise ValueError(f"page_revision_stamp: stamp outside a page header: {line!r}")
+            current, page_start = _printed_revision_stamp(stamp_line["stamp"] or ""), None
+            stamps.append(None)
+        elif page_start is None and current is None:
+            raise ValueError(f"page_revision_stamp: text before the first page: {line!r}")
+        else:
+            stamps.append(current if page_start is None else None)
+    if page_start is not None:
+        raise ValueError(f"page_revision_stamp: a page has no stamp: {page_start!r}")
+    return tuple(stamps)
+
+
+def _printed_revision_stamp(text: str) -> tuple[str, date]:
+    """Read ``3/2018`` or ``Rev. 5/2019``; the DOCX reader spaces runs: ``Rev . 5 /20 24``.
+
+    A year outside 1900 to 2099 is a misprint or not a year.
+    """
+    printed = re.sub(r"\s+(?=[./])|(?<=/)\s+|(?<=\d)\s+(?=\d)", "", text.strip())
+    match = re.fullmatch(r"(?:Rev\.\s*)?([0-9]{1,2})/((?:19|20)[0-9]{2})", printed)
+    if match is None:
+        raise ValueError(f"page_revision_stamp: not a month and year: {text!r}")
+    return printed, date(int(match[2]), int(match[1]), 1)
+
+
+def _revision_stamp_metadata(stamps: list[tuple[str, date]]) -> dict[str, Any]:
+    """Metadata of a section whose text stands on pages with these stamps.
+
+    If all pages have one month, it is the section's revision date. If not, no one
+    month dates the whole text, so only the printed stamps are recorded.
+    """
+    if not stamps:
+        return {}
+    metadata: dict[str, Any] = {
+        "manual_revision_stamps": list(dict.fromkeys(printed for printed, _day in stamps))
+    }
+    days = {day for _printed, day in stamps}
+    if len(days) == 1:
+        metadata["manual_revision_date"] = days.pop().isoformat()
+    return metadata
+
+
 def _extract_labeled_docx_section_blocks(
     content: bytes, *, extraction: dict[str, Any]
 ) -> tuple[_DocumentBlock, ...]:
@@ -3535,10 +3745,11 @@ def _extract_labeled_docx_section_blocks(
     current_label: str | None = None
     current_heading: str | None = None
     current_body: list[str] = []
+    current_stamps: list[tuple[str, date]] = []
     started = start_after_re is None
 
     def flush() -> None:
-        nonlocal current_label, current_heading, current_body
+        nonlocal current_label, current_heading, current_body, current_stamps
         if current_label is None:
             return
         sections.append(
@@ -3550,14 +3761,18 @@ def _extract_labeled_docx_section_blocks(
                 metadata={
                     "citation_suffix": current_label,
                     "section_label": current_label,
+                    **_revision_stamp_metadata(current_stamps),
                 },
             )
         )
         current_label = None
         current_heading = None
         current_body = []
+        current_stamps = []
 
-    for line in _docx_lines(content):
+    lines = _docx_lines(content)
+    stamps = _docx_page_revision_stamps(lines, extraction.get("page_revision_stamp"))
+    for line, stamp in zip(lines, stamps, strict=True):
         if not started:
             if start_after_re is not None and start_after_re.search(line):
                 started = True
@@ -3580,9 +3795,12 @@ def _extract_labeled_docx_section_blocks(
             current_label = label
             current_heading = heading or label
             current_body = []
+            current_stamps = [stamp] if stamp is not None else []
             continue
         if current_label is not None:
             current_body.append(line)
+            if stamp is not None:
+                current_stamps.append(stamp)
     _require_start_marker(started, start_after_pattern, context="labeled_sections DOCX")
     flush()
     return tuple(sections)
@@ -3978,6 +4196,9 @@ def _windowed_pdf_styled_lines(
     manifest entry capture discontiguous sections of a large statute PDF —
     one source snapshot instead of one per slice — while keeping stray
     neighbour-section fragments out of the extracted bodies.
+
+    A window whose ``start_at_pattern`` never matches is an error, and so is a window
+    that keeps no text: the rest of the document would hide the loss.
     """
     windows = _parse_pdf_page_windows(extraction)
     drop_lines = {str(line).strip() for line in extraction.get("drop_lines", ())}
@@ -4024,10 +4245,24 @@ def _windowed_pdf_styled_lines(
                 break
             lines.append((line, page_index, style))
     for window in windows:
+        window_pages = range(window.start_page, window.end_page + 1)
+        read = [
+            line.text[:120] for page, on_page in pages if page in window_pages for line in on_page
+        ]
+        context = f"PDF page window {window.start_page}-{window.end_page} of {page_count} pages"
         if window.start_at_re is not None and not started[id(window)]:
+            pattern = window.start_at_re.pattern
+            # OCR misreads signs ("§" as "8" or "$"), so show the lines nearest the pattern.
+            closest = get_close_matches(pattern, read, n=3, cutoff=0.0)
             raise ValueError(
-                f"PDF page window {window.start_page}-{window.end_page} of {page_count} "
-                f"pages: start_at_pattern did not match: {window.start_at_re.pattern!r}"
+                f"{context}: start_at_pattern did not match: {pattern!r}; "
+                f"closest of the {len(read)} lines read: {closest!r}"
+            )
+        if extraction.get("no_text_reason") is None and not any(
+            page in window_pages and _has_text(line) for line, page, _style in lines
+        ):
+            raise ValueError(
+                f"{context}: no text kept; {len(read)} lines read, the first {read[:3]!r}"
             )
     return tuple(lines)
 
@@ -7108,6 +7343,24 @@ def _section_citation_suffix_replacements(extraction: dict[str, Any]) -> dict[st
     return replacements
 
 
+def _section_subdivisions(extraction: dict[str, Any], *, supported: bool) -> bool:
+    """Whether the manifest asks for a row for each numbered part of a section.
+
+    ``section_subdivisions: cdss-mpp`` (PDF ``labeled_sections`` only) reads the numbers
+    that California's Manual of Policies and Procedures prints (``mpp_subdivisions``). The
+    section's own row is the same with and without it. Each part's row holds the part as
+    printed, with the parts below it, and is a child of the part or section that holds it.
+    """
+    value = extraction.get("section_subdivisions")
+    if value is None:
+        return False
+    if not supported:
+        raise ValueError("section_subdivisions supports only PDF labeled_sections")
+    if value != "cdss-mpp":
+        raise ValueError(f"section_subdivisions must be 'cdss-mpp', not {value!r}")
+    return True
+
+
 def _text_replacements(extraction: dict[str, Any]) -> dict[str, str] | None:
     raw = extraction.get("text_replacements")
     if raw is None:
@@ -7586,10 +7839,17 @@ def _provision_records(
     ]
     block_paths = tuple(_block_citation_path(source, block) for block in blocks)
     available_parent_paths = {root_path, *block_paths}
+    levels: dict[str, int] = {}
     for block, citation_path in zip(blocks, block_paths, strict=True):
         relative_path = citation_path.removeprefix(f"{root_path}/")
         level = len(relative_path.split("/")) + 1
         parent_citation_path = citation_path.rsplit("/", 1)[0]
+        parent_suffix = block.metadata.get("parent_citation_suffix")
+        if parent_suffix is not None:
+            # A numbered part (49-025.11) stands beside its section in the path.
+            parent_citation_path = f"{root_path}/{_block_citation_suffix(source, parent_suffix)}"
+            level = levels.get(parent_citation_path, 0) + 1
+        levels[citation_path] = level
         if parent_citation_path not in available_parent_paths:
             raise ValueError(
                 f"document block citation path {citation_path!r} has missing parent "
@@ -7636,6 +7896,11 @@ def _source_metadata(
     block_count: int,
 ) -> dict[str, Any]:
     metadata = dict(source.metadata or {})
+    if (source.extraction or {}).get("page_revision_stamp") is not None and (
+        "manual_revision_date" in metadata
+    ):
+        # A section with several stamps would take the document's date.
+        raise ValueError(f"{source.source_id}: page_revision_stamp and manual_revision_date")
     metadata.update(
         {
             "title": source.title,

@@ -18,6 +18,7 @@ from bs4 import BeautifulSoup, Tag
 
 from axiom_corpus.corpus.artifacts import CorpusArtifactStore
 from axiom_corpus.corpus.coverage import ProvisionCoverageReport, compare_provision_coverage
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.models import DocumentClass, ProvisionRecord, SourceInventoryItem
 from axiom_corpus.corpus.supabase import deterministic_provision_id
 
@@ -25,7 +26,7 @@ ILLINOIS_ADMIN_CODE_BASE_URL = "https://ftp.ilga.gov/JCAR/AdminCode/"
 ILLINOIS_ADMIN_CODE_HOSTS = frozenset({"ftp.ilga.gov", "www.ilga.gov"})
 ILLINOIS_ADMIN_CODE_INDEX_URL = urljoin(ILLINOIS_ADMIN_CODE_BASE_URL, "titles.html")
 ILLINOIS_ADMIN_CODE_SOURCE_FORMAT = "illinois-admin-code-html"
-ILLINOIS_ADMIN_CODE_USER_AGENT = "axiom-corpus/0.1 (max@axiom-foundation.org)"
+ILLINOIS_ADMIN_CODE_USER_AGENT = OFFICIAL_DOCUMENT_USER_AGENT
 ILLINOIS_ADMIN_CODE_SOURCE_NOTE = (
     "Illinois General Assembly public file repository (ftp.ilga.gov, synchronized "
     "nightly from the JCAR Administrative Code database maintained and updated weekly), "

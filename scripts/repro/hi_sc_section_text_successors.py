@@ -10,8 +10,8 @@ Without ``--scope`` it builds every scope in ``SCOPES``.
 The stored rows were read before three changes to the readers: a Hawaii section takes its
 status from its own heading or notice alone, its heading and first paragraph are the printed
 ones, and a section's text ends where the next heading or the site's footer starts. The
-script reads each predecessor's saved pages again with today's readers. One status it
-corrects itself, because the South Carolina reader still gets it wrong: see ``in_force``.
+script reads each predecessor's saved pages again with today's readers. One status it puts
+back itself, because the locked successor holds a wrong one: see ``stored_status``.
 
 ``SCOPES`` declares each row that changes, with the fields that differ and a hash of the
 result. The other Hawaii rows that change regain words and marks that their pages print and
@@ -125,9 +125,9 @@ class Scope:
     # Other rows regain the words and marks that their pages print. The hash of what they give
     # today, from ``printed_digest``, so that a row more, a row less or another text is refused.
     printed: str | None = None
-    # Sections that the reader calls repealed and whose pages print law, each with the words
-    # that its law opens with.
-    in_force: Mapping[str, str] = field(default_factory=dict)
+    # Statuses that the locked successor holds and the reader no longer gives (#1162). The
+    # sections are in force; a later successor corrects them.
+    stored_status: Mapping[str, str] = field(default_factory=dict)
 
 
 _STATUS = frozenset({"metadata.status"})
@@ -193,6 +193,8 @@ SCOPES: dict[tuple[str, str], Scope] = {
                 _BODY, "e648a9276f60f732a8831d6a523555f8b392d75cee2d89d3d47556a95dc92aaf"
             )
         },
+        # The page says "Section repealed upon contingency." above the law.
+        stored_status={"us-sc/statute/12-6-515": "repealed"},
     ),
     ("us-sc", SC_59_2): Scope(
         (SC_59_2,),
@@ -205,7 +207,7 @@ SCOPES: dict[tuple[str, str], Scope] = {
     ("us-sc", "2026-12-20-ui-statute-sc-consolidated"): Scope(
         (SC_41_27, SC_41_35),
         {
-            # See in_force below.
+            # In force. The page only says what happens if a federal law "is repealed".
             "us-sc/statute/41-27-640": Change(
                 _STATUS, "9f58c8a8f90d5db59d3f2535fbe21a80cf7b7a86f0c908f798fbfa46060108e2"
             ),
@@ -215,14 +217,6 @@ SCOPES: dict[tuple[str, str], Scope] = {
             "us-sc/statute/41-35-760": Change(
                 _BODY, "c558e88da5554bda28c51c05ef1ad3fb3f853ecf6a1b651c030a96cee855b1ae"
             ),
-        },
-        # The page prints the law. The reader calls the section repealed, because its opening
-        # lines say what happens if a federal law "is repealed by an act of Congress".
-        in_force={
-            "us-sc/statute/41-27-640": (
-                "Notwithstanding the provisions of this act, any extension of unemployment "
-                "insurance coverage to political subdivisions in this State"
-            )
         },
     ),
 }
@@ -298,7 +292,7 @@ def read_pages_again(
     """The rows and inventory items that a scope's saved pages give today.
 
     Their source paths are the scope's own. Their ids and versions are the readers'. A
-    section that the scope declares in force has no status, and its page has to print its law.
+    section whose old status the scope declares has that one; the reader must give none.
     """
     rows: dict[str, dict[str, Any]] = {}
     items: dict[str, dict[str, Any]] = {}
@@ -331,11 +325,12 @@ def read_pages_again(
                 value["source_path"] = folder + value["source_path"].removeprefix(own)
                 # Two chapters' pages can list the same volume. The first set holds its row.
                 kept.setdefault(path, value)
-    for path, law in SCOPES[jurisdiction, version].in_force.items():
-        body = rows.get(path, {}).get("body") or ""
-        _require(body.startswith(law), f"the page doesn't print the law of a section: {path}")
+    for path, status in SCOPES[jurisdiction, version].stored_status.items():
         for kept in (rows, items):
-            kept[path]["metadata"].pop("status", None)
+            metadata = kept[path]["metadata"]
+            _require("status" not in metadata, f"the reader gives a status itself: {path}")
+            # The reader can give a row and its item the same metadata object.
+            kept[path]["metadata"] = {**metadata, "status": status}
     return rows, items
 
 

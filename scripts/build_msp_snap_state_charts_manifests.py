@@ -52,7 +52,6 @@ SNAP_VERSION = "2026-09-14-snap-fy2026-state-transmittal"
 SNAP_CHARTS_VERSION = "2026-09-15-snap-eligibility-charts"
 SNAP_CHARTS_RUN_NOTE = "docs/ingest-runs/2026-09-15-snap-wic.md"
 SNAP_CHARTS_SOURCE_AS_OF = "2026-09-15"
-IMPERSONATE = {"browser_impersonation": True, "browser_impersonation_direct": True}
 
 STATE_NAMES = {
     "us-al": "Alabama", "us-ak": "Alaska", "us-az": "Arizona", "us-ar": "Arkansas", "us-ca": "California",

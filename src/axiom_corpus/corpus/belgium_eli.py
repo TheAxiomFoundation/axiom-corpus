@@ -22,6 +22,7 @@ from axiom_corpus.corpus.coverage import (
     ProvisionCoverageReport,
     compare_provision_coverage,
 )
+from axiom_corpus.corpus.documents import OFFICIAL_DOCUMENT_USER_AGENT
 from axiom_corpus.corpus.io import load_provisions
 from axiom_corpus.corpus.models import (
     DocumentClass,
@@ -41,10 +42,7 @@ BELGIAN_MONITEUR_POLICY_SECTION_TITLES = (
     "autres arretes",
 )
 BELGIAN_MONITEUR_REQUEST_HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (compatible; axiom-corpus/0.1; "
-        "+https://axiom-foundation.org; max@axiom-foundation.org)"
-    ),
+    "User-Agent": OFFICIAL_DOCUMENT_USER_AGENT,
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "fr-BE,fr;q=0.9,nl-BE;q=0.8,en;q=0.7",
 }
@@ -637,7 +635,8 @@ def _get_ejustice(
             return response
         except requests.RequestException as exc:
             last_error = exc
-            if attempt == 4:
+            refused = exc.response is not None and exc.response.status_code in (403, 406)
+            if refused or attempt == 4:
                 break
             time.sleep(min(2**attempt, 10))
     if last_error is not None:
