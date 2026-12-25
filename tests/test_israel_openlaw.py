@@ -2366,10 +2366,20 @@ def test_plain_items_of_a_schedule_with_no_heading_follow_a_parted_schedule() ->
 
 # --- an earlier text of a page, pinned to its revision ----------------------
 
-SAMPLE_REVISION_HTML = SAMPLE_HTML.replace(
-    "  <body>\n",
-    '  <head><script>RLCONF={"wgCurRevisionId":99,"wgRevisionId":42};</script></head>\n  <body>\n',
-)
+IL_121_2025_EXCERPT = REPO_ROOT / "tests/fixtures/il_openlaw/ito-rev2971879-section-121.html"
+# The script that opens a captured page, with its settings replaced by the test's own.
+_CAPTURED_SCRIPT = IL_121_2025_EXCERPT.read_text(encoding="utf-8").split("<script>")[1]
+_OPENING = _CAPTURED_SCRIPT.split("RLCONF=")[0]
+_ENDING = '\nRLSTATE={"site.styles":"ready"};RLPAGEMODULES=["site"];'
+_CONFIG_42 = 'RLCONF={"wgCurRevisionId":99,"wgRevisionId":42};'
+_SCRIPT_42 = f"{_OPENING}{_CONFIG_42}{_ENDING}"
+
+
+def _page(head: str, body: str = "") -> str:
+    return SAMPLE_HTML.replace("  <body>\n", f"  <head>{head}</head>\n  <body>\n{body}")
+
+
+SAMPLE_REVISION_HTML = _page(f"<script>{_SCRIPT_42}</script>")
 
 
 def _extract(
@@ -2429,100 +2439,167 @@ def test_a_manifest_without_the_dated_text_fields_writes_no_trace_of_them(tmp_pa
 
 @pytest.mark.parametrize(
     ("html", "states"),
-    [(SAMPLE_REVISION_HTML, r"\[42\]"), (SAMPLE_HTML, "none")],
+    [
+        (SAMPLE_REVISION_HTML, r"render states \[42\]"),
+        (SAMPLE_HTML, "no startup script of the known form"),
+    ],
 )
 def test_a_render_of_another_revision_is_refused(tmp_path: Path, html: str, states: str) -> None:
     # 99 is the page's current revision, which the render also names.
-    with pytest.raises(ValueError, match=f"manifest pins 99, render states {states}"):
+    with pytest.raises(ValueError, match=f"manifest pins 99, .*{states}"):
         _extract(tmp_path, _sample_mapping(source_revision_id=99), html)
     assert not (tmp_path / "corpus").exists()
 
 
-_CONFIG_42 = 'RLCONF={"wgCurRevisionId":99,"wgRevisionId":42};'
-_ELSEWHERE = "a script names wgRevisionId outside a readable"
-# The shape of the script on a captured page: code with strings and a regular
-# expression comes first, and the page settings follow in a second statement.
-_CAPTURED_SCRIPT = (
-    '(function(){var className="client-js";var cookie=document.cookie.match('
-    "/(?:^|; )hewikisourcemwclientpreferences=([^;]+)/);if(cookie){cookie[1].split('%2C')"
-    ".forEach(function(pref){className=className.replace(new RegExp('(^| )'+pref+'( |$)'),"
-    "'$1'+pref+'$2');});}document.documentElement.className=className;}());"
-    f'{_CONFIG_42}RLSTATE={{"site.styles":"ready"}};RLPAGEMODULES=["site"];'
-)
+_NO_FORM = "no startup script of the known form"
+_NAMED_TWICE = "names wgRevisionId 2 times, not once"
+
+
+def _assert_refused(tmp_path: Path, html: str, reason: str) -> None:
+    with pytest.raises(ValueError, match=f"revision mismatch: manifest pins 42.*{reason}"):
+        _extract(tmp_path, _sample_mapping(source_revision_id=42), html)
+    assert not (tmp_path / "corpus").exists()
 
 
 @pytest.mark.parametrize(
-    ("script", "body", "states"),
+    ("settings", "reason"),
     [
-        ('RLCONF={"wgRevisionId":42.5};', "", r"render states \['42.5'\]"),
-        ('RLCONF={"wgRevisionId":42e1};', "", r"render states \['42e1'\]"),
-        ('RLCONF={"wgRevisionId":420};', "", r"render states \[420\]"),
-        ('RLCONF={"wgRevisionId":"42"};', "", r"render states \['42'\]"),
-        # The words appear only in the page's text or inside another setting.
-        ("", _CONFIG_42, "render states none"),
-        ('RLCONF={"wgOther":{"wgRevisionId":42}};', "", "render states none"),
-        # Two values, in two statements or in one.
-        (f'{_CONFIG_42}mw.config.set({{"wgRevisionId":43}});', "", r"render states \[42, 43\]"),
-        ('RLCONF={"wgRevisionId":43,"wgRevisionId":42};', "", r"render states \[43, 42\]"),
-        (f'{_CONFIG_42}mw.config.set ({{"wgRevisionId":43}});', "", r"render states \[42, 43\]"),
-        # The script names the id somewhere other than a whole configuration statement.
-        ('RLCONF={"wgRevisionId":42', "", _ELSEWHERE),
-        ('RLCONF={"wgRevisionId":42abc};', "", _ELSEWHERE),
-        ('RLCONF={"wgRevisionId":42}.other;', "", _ELSEWHERE),
-        ('mw.config.set({"wgRevisionId":42}', "", _ELSEWHERE),
-        ('mw.config.set({"wgRevisionId":42},1);', "", _ELSEWHERE),
-        ('var other={"wgRevisionId":42};', "", _ELSEWHERE),
-        ('other.RLCONF={"wgRevisionId":42};', "", _ELSEWHERE),
-        ('other.mw.config.set({"wgRevisionId":42});', "", _ELSEWHERE),
-        ('//RLCONF={"wgRevisionId":42};', "", _ELSEWHERE),
-        ('// a;RLCONF={"wgRevisionId":42};', "", _ELSEWHERE),
-        ('/* a;\nRLCONF={"wgRevisionId":42}; */', "", _ELSEWHERE),
-        ('a(); /* b/c;RLCONF={"wgRevisionId":42}; */', "", _ELSEWHERE),
-        ("var a='RLCONF={\"wgRevisionId\":42};';", "", _ELSEWHERE),
-        ("var a='b\\';RLCONF={\"wgRevisionId\":42};';", "", _ELSEWHERE),
-        ('var a=`b;RLCONF={"wgRevisionId":42};`;', "", _ELSEWHERE),
-        ('var a=/b;RLCONF={"wgRevisionId":42};/;', "", _ELSEWHERE),
-        # The configuration is good, and another setter contradicts it.
-        (f'{_CONFIG_42}mw.config.set("wgRevisionId",99);', "", _ELSEWHERE),
-        (f"{_CONFIG_42}mw.config.values.wgRevisionId=99;", "", _ELSEWHERE),
+        ('{"wgRevisionId":42.0}', r"render states \['42.0'\]"),
+        ('{"wgRevisionId":42e1}', r"render states \['42e1'\]"),
+        ('{"wgRevisionId":420}', r"render states \[420\]"),
+        ('{"wgRevisionId":"42"}', r"render states \['42'\]"),
+        ('{"wgRevisionId":true}', r"render states \[True\]"),
+        ('{"wgCurRevisionId":42}', "render states none"),
+        ('{"other":{"wgRevisionId":42}}', "render states none"),
+        ('{"note":"wgRevisionId"}', "render states none"),
+        ("{}", "render states none"),
+        # One value is right, and the settings name the id again.
+        ('{"wgRevisionId":43,"wgRevisionId":42}', r"render states \[43, 42\]"),
+        ('{"wgRevisionId":42,"wgRevisionId":42}', r"render states \[42, 42\]"),
+        (r'{"wgRevisionId":42,"wg\u0052evisionId":99}', r"render states \[42, 99\]"),
+        ('{"wgRevisionId":42,"note":"wgRevisionId"}', _NAMED_TWICE),
+        ('{"wgRevisionId":42,"other":{"wgRevisionId":99}}', _NAMED_TWICE),
+        # The value is not one whole JSON object.
+        ('{"wgRevisionId":42', _NO_FORM),
+        ('{"wgRevisionId":42abc}', _NO_FORM),
+        ('{"wgRevisionId":42}.other', _NO_FORM),
+        ('{"wgRevisionId":42},{"a":1}', _NO_FORM),
+        ('{"wgRevisionId":42};a={}', _NO_FORM),
+        ('{"wgRevisionId":42}/* a */', _NO_FORM),
+        ('[{"wgRevisionId":42}]', _NO_FORM),
     ],
 )
-def test_a_revision_id_that_is_not_one_whole_configured_integer_is_refused(
-    tmp_path: Path, script: str, body: str, states: str
+def test_settings_that_do_not_give_the_pinned_revision_once_are_refused(
+    tmp_path: Path, settings: str, reason: str
 ) -> None:
-    html = SAMPLE_REVISION_HTML.replace(_CONFIG_42, script).replace(
-        "  <body>\n", f"  <body>\n    <p>{body}</p>\n"
-    )
-    with pytest.raises(ValueError, match=f"revision mismatch: manifest pins 42.*{states}"):
-        _extract(tmp_path, _sample_mapping(source_revision_id=42), html)
-    assert not (tmp_path / "corpus").exists()
+    script = f"{_OPENING}RLCONF={settings};{_ENDING}"
+    _assert_refused(tmp_path, _page(f"<script>{script}</script>"), reason)
 
 
 @pytest.mark.parametrize(
     "script",
     [
-        'RLCONF = { "wgRevisionId" : 42 , "wgCurRevisionId" : 99 };',
-        'mw.config.set({"wgRevisionId":42});',
-        f'{_CONFIG_42}RLSTATE={{}};mw.config.set({{"wgHostname":"a","wgRevisionId":42}});',
-        f"/* settings */{_CONFIG_42}// end",
-        _CAPTURED_SCRIPT,
-        f'{_CONFIG_42}(RLQ=window.RLQ||[]).push(function(){{mw.config.set({{"wgHostname":"a"}});}});',
+        "",
+        # The settings alone, or written or passed in another way.
+        _CONFIG_42,
+        f"{_CONFIG_42}{_ENDING}",
+        f"{_OPENING}{_CONFIG_42}",
+        f"{_OPENING}{_CONFIG_42.replace('=', ' = ')}{_ENDING}",
+        f'{_OPENING}mw.config.set({{"wgRevisionId":42}});{_ENDING}',
+        f"{_OPENING}other.{_CONFIG_42}{_ENDING}",
+        # Code before, inside or after the known form.
+        f"a();{_SCRIPT_42}",
+        f"{_SCRIPT_42}a();",
+        f"{_SCRIPT_42}\n",
+        f"{_OPENING}a();{_CONFIG_42}{_ENDING}",
+        f"{_OPENING}{_CONFIG_42}a();{_ENDING}",
+        f"{_OPENING}{_CONFIG_42}{_ENDING.replace(';RLPAGE', ';a();RLPAGE')}",
+        f"{_OPENING.replace('var cookie', 'a();var cookie')}{_CONFIG_42}{_ENDING}",
+        _SCRIPT_42.replace('"ready"};', '"ready"};a();b={};'),
+        _SCRIPT_42.replace('["site"];', '["site"];a();b=[];'),
+        _SCRIPT_42.replace('className="', 'className="a";b="', 1),
+        _SCRIPT_42.replace('className="', 'className="\\"', 1),
+        # The words stand in a comment, a string, a regular expression or a template.
+        f"//{_SCRIPT_42}",
+        f"/*{_SCRIPT_42}*/",
+        f"<!--{_SCRIPT_42}",
+        f"--> ;{_CONFIG_42}",
+        f"a();\n--> ;{_CONFIG_42}{_ENDING}",
+        f"var a='{_CONFIG_42}';",
+        f"var a=`b;{_CONFIG_42}`;",
+        f"const x=`a${{`b;{_CONFIG_42}`}}`;",
+        f"/a;{_CONFIG_42}/;",
+        f"function f(){{return /a;{_CONFIG_42}/;}}",
     ],
 )
-def test_a_whole_configured_revision_id_is_accepted(tmp_path: Path, script: str) -> None:
-    html = SAMPLE_REVISION_HTML.replace(_CONFIG_42, script)
-    assert len(_extract(tmp_path, _sample_mapping(source_revision_id=42), html)) == 9
+def test_a_startup_script_of_any_other_form_is_refused(tmp_path: Path, script: str) -> None:
+    _assert_refused(tmp_path, _page(f"<script>{script}</script>"), _NO_FORM)
 
 
 @pytest.mark.parametrize(
-    "attribute", ['type="text/plain"', 'type="application/json"', 'src="a.js"']
+    "page",
+    [
+        _page("", f"<script>{_SCRIPT_42}</script>"),
+        _page("", f"<p>{_SCRIPT_42}</p>"),
+        _page(f"<!-- <script>{_SCRIPT_42}</script> -->"),
+        _page(f"<noscript><script>{_SCRIPT_42}</script></noscript>"),
+        _page(f"<template><script>{_SCRIPT_42}</script></template>"),
+        _page(f"<script>a();</script><script>{_SCRIPT_42}</script>"),
+        *(
+            _page(f"<script {attribute}>{_SCRIPT_42}</script>")
+            for attribute in ('type="text/plain"', 'type="text/javascript"', 'src="a.js"', "async")
+        ),
+    ],
 )
-def test_a_script_that_a_browser_does_not_run_states_no_revision(
-    tmp_path: Path, attribute: str
+def test_a_startup_script_in_any_other_place_is_refused(tmp_path: Path, page: str) -> None:
+    _assert_refused(tmp_path, page, _NO_FORM)
+
+
+def test_a_setting_of_true_is_not_the_revision_1(tmp_path: Path) -> None:
+    html = _page(f'<script>{_OPENING}RLCONF={{"wgRevisionId":true}};{_ENDING}</script>')
+    with pytest.raises(ValueError, match=r"manifest pins 1, render states \[True\]"):
+        _extract(tmp_path, _sample_mapping(source_revision_id=1), html)
+
+
+@pytest.mark.parametrize(
+    "second",
+    [
+        '<script>mw.config.set("wgRevisionId",99);</script>',
+        '<script type="application/ecmascript">mw.config.set("wgRevisionId",99);</script>',
+        '<script type="text/plain">wgRevisionId</script>',
+        "<script>mw.config.values.wgRevisionId=99;</script>",
+        "<script>/* wgRevisionId */</script>",
+        "<!-- wgRevisionId -->",
+        '<meta name="wgRevisionId" content="42">',
+        "<p>wgRevisionId</p>",
+    ],
+)
+def test_a_page_that_names_the_revision_id_a_second_time_is_refused(
+    tmp_path: Path, second: str
 ) -> None:
-    html = SAMPLE_REVISION_HTML.replace("<script>", f"<script {attribute}>")
-    with pytest.raises(ValueError, match="manifest pins 42, render states none"):
-        _extract(tmp_path, _sample_mapping(source_revision_id=42), html)
+    in_head, in_body = tmp_path / "head", tmp_path / "body"
+    in_head.mkdir()
+    in_body.mkdir()
+    script = f"<script>{_SCRIPT_42}</script>"
+    _assert_refused(in_head, _page(f"{script}{second}"), _NAMED_TWICE)
+    _assert_refused(in_body, _page(script, second), _NAMED_TWICE)
+
+
+@pytest.mark.parametrize(
+    "script",
+    [
+        _SCRIPT_42,
+        # Only the class list and the three values vary between captured pages.
+        _SCRIPT_42.replace('className="', 'className="another-class ', 1),
+        f'{_OPENING}RLCONF={{"wgTitle":"a \\"b\\"; RLSTATE={{}};","wgRevisionId":42}};{_ENDING}',
+        f"{_OPENING}{_CONFIG_42}\nRLSTATE={{}};RLPAGEMODULES=[];",
+    ],
+)
+def test_the_startup_script_of_a_captured_page_is_accepted(tmp_path: Path, script: str) -> None:
+    html = _page(
+        f'<meta charset="UTF-8"><title>a</title><script>{script}</script><script>b();</script>'
+    )
+    assert len(_extract(tmp_path, _sample_mapping(source_revision_id=42), html)) == 9
 
 
 def test_only_the_asked_for_sections_and_their_ancestors_are_written(tmp_path: Path) -> None:
@@ -2630,9 +2707,6 @@ def test_a_start_date_for_a_section_printed_twice_is_refused(tmp_path: Path) -> 
 
 IL_121_2025_VERSION = "2026-12-24-il-ito-section-121-2025"
 IL_121_2025_MANIFEST = REPO_ROOT / "manifests" / "il-ito-section-121-2025-openlaw.yaml"
-IL_121_2025_EXCERPT = (
-    REPO_ROOT / "tests" / "fixtures" / "il_openlaw" / "ito-rev2971879-section-121.html"
-)
 ITO_2025 = "il/statute/income-tax-ordinance-as-of-2025-12-31"
 SECTION_121_2025_BODY = """\
 (א) המס על הכנסתו החייבת של יחיד בשנת המס יהיה כלהלן:

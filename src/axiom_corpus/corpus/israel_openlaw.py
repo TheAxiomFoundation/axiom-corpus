@@ -125,23 +125,24 @@ _HEBREW_ORDINAL_WORDS = {
     "תשיעית": 9,
     "עשירית": 10,
 }
-# MediaWiki writes the id of the rendered revision into the page's JS config, a JSON
-# object that a script assigns to RLCONF or passes to mw.config.set.  Only a whole
-# statement counts, so the text before it must be the script's start or ; { or }.
+# MediaWiki writes the id of the rendered revision into the settings in the page's startup
+# script.  That script is matched whole, from its first character to its last: this opening,
+# in which only the list of CSS classes varies, and then three assignments of JSON values.
+# The opening is MediaWiki's own code, as it stood in the pages captured in 2026.  If
+# MediaWiki changes it, a pinned page is refused until the new form is added here.
 _REVISION_ID_KEY = "wgRevisionId"
-_JAVASCRIPT_TYPES = frozenset({"", "text/javascript", "application/javascript", "module"})
-_MEDIAWIKI_CONFIG_RE = re.compile(
-    r"(?:\A|[;{}])\s*(?:RLCONF\s*=|(?P<call>mw\s*\.\s*config\s*\.\s*set\s*\())\s*(?=\{)"
-)
-_ASSIGNMENT_END_RE = re.compile(r"\s*(?:;|\Z)")
-_CALL_END_RE = re.compile(r"\s*\)\s*(?:[;}]|\Z)")
-_JAVASCRIPT_COMMENT_OR_LITERAL_RE = re.compile(
-    r"""(?P<comment>//[^\r\n]*|<!--[^\r\n]*|/\*.*?(?:\*/|\Z))
-    |"(?:[^"\\\r\n]|\\.)*"
-    |'(?:[^'\\\r\n]|\\.)*'
-    |`(?:[^`\\]|\\.)*`
-    |(?<=[=(,:;!&|?{}\[])\s*/(?![*/])(?:[^/\\\[\r\n]|\\.|\[(?:[^\]\\\r\n]|\\.)*\])+/""",
-    re.DOTALL | re.VERBOSE,
+_STARTUP_SCRIPT_RE = re.compile(
+    re.escape("(function(){var className=")
+    + r'"[^"\\\r\n]*"'
+    + re.escape(
+        ";var cookie=document.cookie.match(/(?:^|; )hewikisourcemwclientpreferences=([^;]+)/);"
+        "if(cookie){cookie[1].split('%2C').forEach(function(pref){className=className.replace("
+        r"new RegExp('(^| )'+pref.replace(/-clientpref-\w+$|[^\w-]+/g,'')+"
+        r"'-clientpref-\\w+( |$)'),'$1'+pref+'$2');});}"
+        "document.documentElement.className=className;}());"
+    )
+    + r"RLCONF=(?P<settings>\{.*\});\nRLSTATE=(?P<states>\{.*\});RLPAGEMODULES=(?P<modules>\[.*\]);",
+    re.DOTALL,
 )
 # MediaWiki stops expanding templates once a page exceeds its 2 MiB
 # post-expand include budget, and says so in an HTML comment.  The Ordinance
@@ -1100,7 +1101,7 @@ def _parse_fragment(
     parsed: list[IsraelOpenLawProvision] = []
 
     if primary:
-        _require_revision_id(soup, source)
+        _require_revision_id(html, soup, source)
         publication_history = _require_source_identity(root, source)
         parsed.append(
             IsraelOpenLawProvision(
@@ -1617,66 +1618,51 @@ def _strip_hebrew_punctuation(value: str) -> str:
     return normalized.strip()
 
 
-def _blank_comments_and_literals(script: str) -> str:
-    """Return the script at the same length, with only its code left readable.
+def _startup_settings(soup: BeautifulSoup) -> tuple[tuple[str, object], ...] | None:
+    """Return the settings in the page's startup script, or None if it has another form.
 
-    A comment becomes spaces.  A string or regular expression becomes quote marks, so
-    that words inside it cannot look like a statement.
+    The script must be the first one directly in the page's head, have no attributes, and
+    match the known form from end to end.  Each of its three values must be one whole JSON value, so
+    no other code fits between them.
     """
-    return _JAVASCRIPT_COMMENT_OR_LITERAL_RE.sub(
-        lambda match: (" " if match["comment"] else '"') * len(match[0]), script
-    )
-
-
-def _configured_revision_ids(script: str) -> tuple[list[object], bool]:
-    """Return the revision ids a script configures, and whether it names one elsewhere.
-
-    The configuration is read as JSON, so a value is taken whole: ``42.5`` and
-    ``42e1`` come back as text and are not the integer 42.  The script is read, not
-    run, so this does not tell whether a statement is ever reached.
-    """
+    script = soup.select_one("html > head > script")
+    if script is None or script.attrs:
+        return None
+    match = _STARTUP_SCRIPT_RE.fullmatch(script.get_text())
+    if match is None:
+        return None
+    # Pairs keep a repeated name, and a number such as 42.0 stays text, not the integer 42.
     decoder = json.JSONDecoder(object_pairs_hook=tuple, parse_float=str)
-    code = _blank_comments_and_literals(script)
-    found: list[object] = []
-    rest: list[str] = []
-    read_to = 0
-    for config in _MEDIAWIKI_CONFIG_RE.finditer(code):
-        try:
-            entries, end = decoder.raw_decode(script, config.end())
-        except ValueError:
-            continue
-        if not (_CALL_END_RE if config["call"] else _ASSIGNMENT_END_RE).match(code, end):
-            continue
-        found.extend(value for name, value in entries if name == _REVISION_ID_KEY)
-        rest.append(script[read_to : config.end()])
-        read_to = end
-    rest.append(script[read_to:])
-    return found, any(_REVISION_ID_KEY in part for part in rest)
+    try:
+        settings = decoder.decode(match["settings"])
+        json.loads(match["states"])
+        json.loads(match["modules"])
+    except ValueError:
+        return None
+    return cast(tuple[tuple[str, object], ...], settings)
 
 
-def _require_revision_id(soup: BeautifulSoup, source: IsraelOpenLawSource) -> None:
-    """Refuse a render that is not the page revision the manifest pins."""
+def _require_revision_id(html: str, soup: BeautifulSoup, source: IsraelOpenLawSource) -> None:
+    """Refuse a render that is not the page revision the manifest pins.
+
+    The file must spell the setting's name once, and the startup script must set it to the
+    pinned integer.  This reads the page and does not run it: a script that builds the name
+    from parts goes unseen.  The manifest's sha256 is what fixes the file's bytes.
+    """
     pinned = source.source_revision_id
     if pinned is None:
         return
-    rendered: list[object] = []
-    for script in soup.find_all("script"):
-        # A browser does not run a data block, or the text inside a script with a src.
-        script_type = str(script.get("type") or "").strip().lower()
-        if script_type not in _JAVASCRIPT_TYPES or script.get("src") is not None:
-            continue
-        found, named_elsewhere = _configured_revision_ids(script.get_text())
-        if named_elsewhere:
-            raise ValueError(
-                f"Israel source {source.source_id} revision mismatch: manifest pins "
-                f"{pinned}, and a script names {_REVISION_ID_KEY} outside a readable "
-                "MediaWiki configuration statement"
-            )
-        rendered.extend(found)
-    if not rendered or any(type(value) is not int or value != pinned for value in rendered):
+    mismatch = f"Israel source {source.source_id} revision mismatch: manifest pins {pinned}"
+    settings = _startup_settings(soup)
+    if settings is None:
+        raise ValueError(f"{mismatch}, and the page has no startup script of the known form")
+    rendered = [value for name, value in settings if name == _REVISION_ID_KEY]
+    if len(rendered) != 1 or type(rendered[0]) is not int or rendered[0] != pinned:
+        raise ValueError(f"{mismatch}, render states {rendered or 'none'}")
+    named = html.count(_REVISION_ID_KEY)
+    if named != 1:
         raise ValueError(
-            f"Israel source {source.source_id} revision mismatch: manifest pins "
-            f"{pinned}, render states {rendered or 'none'}"
+            f"{mismatch}, and the file names {_REVISION_ID_KEY} {named} times, not once"
         )
 
 
